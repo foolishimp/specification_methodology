@@ -33,7 +33,7 @@ asking for a choice. If a material choice remains, put the concise question
 first and explain the dependent action it holds. Continue already-authorized
 independent work while waiting; do not treat time or silence as an answer.
 Do not execute installation, setup or ticket mutations from this read-only
-skill (`ACTIVATION` §1 Roles and delegation and §7).
+skill (`ACTIVATION`, Roles and delegation and `ACTIVATION`, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -65,12 +65,12 @@ guidance. This skill remains read-only.
    A fresh actor enters on that entrypoint, or on the frame its packet
    names on an exact basis its assigning authority verified, unless the
    procedure governing its work requires the declared entrypoint, as the
-   selected basis's `SPEC_METHOD.md` section 4, Procedures, does when
+   selected basis's `SPEC_METHOD.md`, Procedures, does when
    bootstrapping a project or repricing a requirement surface. It adopts the
    frame it enters on in the senses of the selected basis's standards
    `README.md`, Reference frames: it reads what that frame marks to read
    first and acquires each other route when the task makes it material. Acquire any further owning
-   section under the selected basis's `ACTIVATION.md` section 2,
+   section under the selected basis's `ACTIVATION.md`, Context construction under an envelope,
    Acquisition, from that exact basis only.
 2. Read the smallest relevant project surface: Goals, Intent, Product, affected
    requirements, accepted design, work carrier, then the owning standard.

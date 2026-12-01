@@ -10,6 +10,6 @@ Cross-tenant Architecture Decision Records live under `design/adrs/`.
 
 ADRs at this surface govern decisions that apply to two or more build tenants. Tenant-local decisions belong under `build_tenants/<tenant-path>/design/adrs/`, not here.
 
-ADR conventions and frontmatter shape are defined in `SPEC_METHOD.md` section 10, Design records. See `design/adrs/README.md` for the full conventions and `design/adrs/ADR_TEMPLATE.md` for the canonical ADR shape.
+ADR conventions and frontmatter shape are defined in [SPEC_METHOD, Design records](../../../../SPEC_METHOD.md#design-records). See `design/adrs/README.md` for the full conventions and `design/adrs/ADR_TEMPLATE.md` for the canonical ADR shape.
 
 Numbering is local to this `adrs/` directory; cross-tenant ADR IDs do not share numbering with tenant-local ADR IDs.

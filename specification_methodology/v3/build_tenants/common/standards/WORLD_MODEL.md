@@ -20,29 +20,29 @@ refinements of the core result algebra. It imports
 [SPEC_METHOD](SPEC_METHOD.md),
 [PRODUCT_DEFINITION](PRODUCT_DEFINITION.md), [RELEASE](RELEASE.md) and
 [TICKETS](TICKETS.md) by reference under
-[PROFILES §1](PROFILES.md#1-the-boundary) and defines none of their
-objects again: Object, Authority and Basis are FOUNDATIONS §2, the
-product-lineage objects FOUNDATIONS §2 Product lineage objects, scoped
-identity IDENTITY §2, the import of a concept
-[FOUNDATIONS §2 Imports between members](FOUNDATIONS.md#imports-between-members),
+[PROFILES, The boundary](PROFILES.md#the-boundary) and defines none of their
+objects again: Object, Authority and Basis are [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology), the
+product-lineage objects [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects), scoped
+identity [IDENTITY, Core law](IDENTITY.md#core-law), the import of a concept
+[FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members),
 the relations between bounded contexts (import, translation, equivalence
 and disambiguation) and their carrier
-[PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution),
-the core result algebra [FOUNDATIONS §4 Results](FOUNDATIONS.md#results),
+[PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution),
+the core result algebra [FOUNDATIONS, Results](FOUNDATIONS.md#results),
 the step's refinements of it
-[ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition), and the
-statistical Markov boundary a hypothesis of FOUNDATIONS §5. The
+[ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), and the
+statistical Markov boundary a hypothesis of [FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses). The
 graph-execution profile is [ODD](ODD.md), indexed in
-[PROFILES §2](PROFILES.md#2-graph-execution) (P6, P2).
+[PROFILES, Graph execution](PROFILES.md#graph-execution) (P6, P2).
 
-This profile's own terms are those of §6 Units (App, Builder Project,
+This profile's own terms are those of [Units](#units) (App, Builder Project,
 Published Domain Artifact, Fragment, World Model Object, Assurance,
 Attribute Ledger, Markov Object, Entity Cut, Markov-Object Overlay,
 Treatment Surface, Covariance Edge, Adjoint Mapping, Temporal Reference
 Artifact, Composed World Model, Projection, Query Plane), with effective
 blanket, identity direction, null peer, core and coat, representation
 space, epistemic overlay, semantic kernel, publication ledger, control
-plane and data plane. Binding declared under PROFILES §1: where FOUNDATIONS §2 defines an Object as
+plane and data plane. Binding declared under [PROFILES, The boundary](PROFILES.md#the-boundary): where [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) defines an Object as
 a subject with scoped identity, a boundary, current state and declared
 material relations, and P3 makes a boundary a claim with a proof
 obligation, a world-model builder binds them to the published entity cut
@@ -50,14 +50,14 @@ of §6 and its admissibility test of §9. Direction: profile to tier 1;
 preserved meaning: identity is declared and survives admissible change,
 and the boundary carries its own proof; narrowed scope: world-model
 publication under this profile, where admissible change is treatment
-across adjacent domains; invalidation: a change of §9 or of FOUNDATIONS
+across adjacent domains; invalidation: a change of [Entity cut construction](#entity-cut-construction) or of FOUNDATIONS
 §2 Object or P3 re-evaluates the binding (P3, P1).
 
 Each clause names the principle that requires it (P0 to P6, FOUNDATIONS
-§3), as [FOUNDATIONS §1](FOUNDATIONS.md#1-vocabulary-of-standing)
+§3), as [FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)
 requires.
 
-## 1. Position
+## Position
 
 Most institutional systems preserve values and lose the semantic context
 needed to interpret them. World-model work builds a governed semantic
@@ -79,7 +79,7 @@ configurations, documents and downstream obligations (P1, P6). The profile start
   substrate for reasoning and correspondence.
 
 The profile builds inspectable, versioned, machine-reasonable domain truth
-(P3, P6). §5 states each core claim in full.
+(P3, P6). [Core claims](#core-claims) states each core claim in full.
 
 ### Constitutional intents
 
@@ -134,17 +134,17 @@ world-model-driven (P6).
 
 This member is material family F21, world model. The table below shows
 which of its rules follow from which premises, in the format of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law),
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. The family imports
-five families under [PROFILES §1](PROFILES.md#1-the-boundary): F2,
+five families under [PROFILES, The boundary](PROFILES.md#the-boundary): F2,
 transitions, steps and configuration, for refinement
-([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement)); F3,
+([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)); F3,
 results and their combination
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)); F8, identity
-([IDENTITY §1](IDENTITY.md#1-position)); F9, the `a_c` calculus
-([AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position)); and F12,
+([FOUNDATIONS, Results](FOUNDATIONS.md#results)); F8, identity
+([IDENTITY, Position](IDENTITY.md#position)); F9, the `a_c` calculus
+([AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position)); and F12,
 binding a project to the method
-([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)). This
+([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)). This
 profile's ledgers, cuts, overlays, treatments and projections are its own
 concepts and are not the calculus's records of similar name by spelling.
 Its instance premises hold where world-model work is done under this
@@ -164,49 +164,49 @@ profile; they are adopted with it and do not follow from the foundations
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P1 (independent), P6 (independent); I1, I2 | By P1 a record does not carry its meaning, and by I2 the people who work with records already commit to the objects, so data is evidence of function and never meaning in isolation, and the world model is a derived semantic layer that makes those commitments explicit; by P6 and I1 the source systems keep operational truth, so the published semantic layer is the one truth surface for meaning, with overlays, query planes and compiled artifacts downstream of it | [§1](#1-position); [§3](#3-what-a-world-model-is), with [Single truth surface](#single-truth-surface); [§5](#5-core-claims) | the two constitutional intents, the manifesto and the order of the evidence hierarchy: this profile | 2, 6, 9 |
-| P3 (independent), P6 (independent); F8 imported ([IDENTITY §1](IDENTITY.md#1-position)); I2 | By P3 an identity binds its boundary and basis, and F8 resolves identity under owner, context and basis, so the primary published unit carries a declared identity with its boundary, authority, state, evidence, treatment, covariance and ambiguity; by P6 a claim holds only on its evidence, so the unit is discriminated from plausible alternatives at evidence altitude proportional to its claim; by P1 equal names do not establish equal meaning, so fully qualified naming removes preventable aliasing | [§6](#6-units), Entity Cut; [§8 Representation law](#representation-law); [§9 Admissibility](#admissibility); [§9 Discrimination](#discrimination); [§5](#5-core-claims) | the entity cut as that unit, its eight surfaces with three lawful values each, and its binding of FOUNDATIONS §2 Object and P3's boundary claim (this member's lead): this profile; which discrimination techniques a cut uses, none of them mandatory: the builder project | 2, 9 |
-| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P6 (independent), P3 (independent); I1 | By P4b accepted facts are not erased and are not re-acquirable from memory, and by P3 a published value binds its exact cut, so accepted facts and their provenance remain recoverable, and published truth should be immutable per cut and superseded by later cuts; by P6 and I1 an attribute's authority is its traced source, so every accepted attribute should be recoverable through its cut, its ledger entries, their assurance and that source | [§7](#7-flow); [§8 Materialisation law](#materialisation-law); [§8 Publication law](#publication-law); [§8 Attribute ledger law](#attribute-ledger-law); [§9 Publishing a cut](#publishing-a-cut) | the append-only attribute ledger as the selected mechanism for retaining accepted facts and provenance, and Git and the filesystem as the publication ledger in the initial lane, with a later database as query plane: this profile; carriers, layouts, schemas and storage topology: consumer realisation | 2, 6, 9 |
-| P1 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); F2 imported ([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement)), F9 imported ([AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position)) | By P1 a mapping of fields does not carry meaning across domains, so cross-domain change is modelled as treatment, covariance and adjoint interpretation, not as naked field mapping; by F2 a treatment is a refinement or rewrite step, so it declares what it preserves and where it is not exact; by P4b a projection keeps its derivation, so it is a downstream convenience over the semantic kernel, should remain traceable to it, and is not semantic authority | [§5](#5-core-claims); [§6](#6-units), Treatment Surface, Covariance Edge, Adjoint Mapping; [§11 Projection law](#projection-law) | what a treatment preserves, its licensing law and, where it changes meaning, its adequacy relation: [ACTIVATION §4 Refinement](ACTIVATION.md#refinement); the five declared fields of a treatment and the preferred order world model, API contract, schema contract: this profile | 3, 6, 10 |
-| P1 (independent), P3 (independent); F12 imported ([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)) | By P1 equal spelling does not establish equal meaning, and by P3 a concept binds its owner and context, so imported product-lineage concepts keep their owner and meaning, and a narrower concept enters only by a declared directional specialisation, never as an alias | [§2](#2-role-and-imports); [§2 Builder Project specialisation](#builder-project-specialisation) | Builder Project and its narrowed meaning: this profile; the source concepts: [FOUNDATIONS §2 Product lineage objects](FOUNDATIONS.md#product-lineage-objects); the relation carrier: [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution) | 1, 2 |
-| P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise); F3 imported ([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)) | By P5 a construct's standing is what its evidence establishes, so the Markov-object construct remains at candidate status unless its declared formal condition is met; by F3 a failed run falsifies that run's predicate only, so the gate is not relocated; by P6 evidence is not authority, so overlays inherit the candidate class, entity cuts do not, and research evidence does not amend the profile | [§4 Epistemic status](#epistemic-status); [§4 Four working refinements](#four-working-refinements); [§13 Companion surfaces](#companion-surfaces) | the construct as load-bearing working vocabulary, the four working refinements and the promotion gate: this profile; the statistical Markov boundary: a hypothesis of [FOUNDATIONS §5](FOUNDATIONS.md#5-hypotheses) | 2, 9 |
-| P3 (independent), P6 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); F9 imported ([AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position)); I4 | Under I4 identity is a direction in a declared representation space, and by P3 the direction binds that space, so it is published and stored with its space, evidence and verification trace and never composed across spaces; by P6 it is accepted only on evidence, so only when a verification under held-out treatment preserves identity; by P4b and F9 its derivation from paired evidence stays traceable | [§10](#10-markov-object-overlay-construction) | the mean-offset form and its admissible supervised variants, the exclusion of principal-component and maximum-variance constructions, the three verifications, the seven publication items and the six storage items: this profile | 2, 6, 10 |
-| P2 (independent), P6 (independent), P0 (recovered); I3 | Under I3 probabilistic systems propose correspondences, and by P6 a proposal is not an accepted fact, so probabilistic correspondence belongs in an epistemic overlay on the control plane, outside the identity of the published object; by P0 and P2 delivery at volume cannot repeat judgment at each use, so accepted understanding governs compilation, and execution at scale should run through deterministic compiled artifacts | [§5](#5-core-claims); [§7](#7-flow), stages 11 and 13; [§12 Control plane and data plane](#control-plane-and-data-plane) | the split into a semantic control plane and a deterministic data plane: this profile | 8, 9 |
-| P2 (independent), P5 (derived from P0 and P6, with P0's open-world premise), P4a (independent) | By P2 work serves a bounded outcome, and by P5 incomplete evidence is a declared gap, so a builder project may work a bounded source-object set repeatedly until its ledger is judged sufficiently saturated, with the remaining gaps explicit, and sparse first publication is lawful with its bound on evidence altitude declared; by P4a separate parts compose only through declared relations, so local published artifacts are stitched into higher-order models that keep their authority, not replaced by a central monolith | [§9 Admissibility](#admissibility); [§11 Saturation law](#saturation-law); [§11 Composition law](#composition-law) | the federated mesh as the preferred end state, with mesh topology product-local until its law is ratified: this profile | 2, 5, 9 |
-| P2 (independent) | By P2 obligations follow a bounded outcome, so adoption need not wait for the standardisation argument: a bounded wedge proves the substrate by emitting conventional and covariant outputs side by side | [§12 Proof law](#proof-law); [§12 World-model-driven development](#world-model-driven-development) | a policy of this profile: the five-step wedge, and where normative application specs serve instead of the world model | 1, 5 |
-| P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); F3 imported ([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)) | By P5 a value decides only what its evidence establishes, and F3 gives one core, so each verdict of this profile is a refined value mapped to exactly one core value for a named predicate, and a verification that was not run has no result | [§14](#14-results-of-this-profile) | the seven refinements and their values: this profile | 3, 9 |
+| P1 (independent), P6 (independent); I1, I2 | By P1 a record does not carry its meaning, and by I2 the people who work with records already commit to the objects, so data is evidence of function and never meaning in isolation, and the world model is a derived semantic layer that makes those commitments explicit; by P6 and I1 the source systems keep operational truth, so the published semantic layer is the one truth surface for meaning, with overlays, query planes and compiled artifacts downstream of it | [Position](#position); [What a world model is](#what-a-world-model-is), with [Single truth surface](#single-truth-surface); [Core claims](#core-claims) | the two constitutional intents, the manifesto and the order of the evidence hierarchy: this profile | 2, 6, 9 |
+| P3 (independent), P6 (independent); F8 imported ([IDENTITY, Position](IDENTITY.md#position)); I2 | By P3 an identity binds its boundary and basis, and F8 resolves identity under owner, context and basis, so the primary published unit carries a declared identity with its boundary, authority, state, evidence, treatment, covariance and ambiguity; by P6 a claim holds only on its evidence, so the unit is discriminated from plausible alternatives at evidence altitude proportional to its claim; by P1 equal names do not establish equal meaning, so fully qualified naming removes preventable aliasing | [Units](#units), Entity Cut; [Representation law](#representation-law); [Admissibility](#admissibility); [Discrimination](#discrimination); [Core claims](#core-claims) | the entity cut as that unit, its eight surfaces with three lawful values each, and its binding of [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) Object and P3's boundary claim (this member's lead): this profile; which discrimination techniques a cut uses, none of them mandatory: the builder project | 2, 9 |
+| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P6 (independent), P3 (independent); I1 | By P4b accepted facts are not erased and are not re-acquirable from memory, and by P3 a published value binds its exact cut, so accepted facts and their provenance remain recoverable, and published truth should be immutable per cut and superseded by later cuts; by P6 and I1 an attribute's authority is its traced source, so every accepted attribute should be recoverable through its cut, its ledger entries, their assurance and that source | [Flow](#flow); [Materialisation law](#materialisation-law); [Publication law](#publication-law); [Attribute ledger law](#attribute-ledger-law); [Publishing a cut](#publishing-a-cut) | the append-only attribute ledger as the selected mechanism for retaining accepted facts and provenance, and Git and the filesystem as the publication ledger in the initial lane, with a later database as query plane: this profile; carriers, layouts, schemas and storage topology: consumer realisation | 2, 6, 9 |
+| P1 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); F2 imported ([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)), F9 imported ([AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position)) | By P1 a mapping of fields does not carry meaning across domains, so cross-domain change is modelled as treatment, covariance and adjoint interpretation, not as naked field mapping; by F2 a treatment is a refinement or rewrite step, so it declares what it preserves and where it is not exact; by P4b a projection keeps its derivation, so it is a downstream convenience over the semantic kernel, should remain traceable to it, and is not semantic authority | [Core claims](#core-claims); [Units](#units), Treatment Surface, Covariance Edge, Adjoint Mapping; [Projection law](#projection-law) | what a treatment preserves, its licensing law and, where it changes meaning, its adequacy relation: [ACTIVATION, Refinement](ACTIVATION.md#refinement); the five declared fields of a treatment and the preferred order world model, API contract, schema contract: this profile | 3, 6, 10 |
+| P1 (independent), P3 (independent); F12 imported ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)) | By P1 equal spelling does not establish equal meaning, and by P3 a concept binds its owner and context, so imported product-lineage concepts keep their owner and meaning, and a narrower concept enters only by a declared directional specialisation, never as an alias | [Role and imports](#role-and-imports); [Builder Project specialisation](#builder-project-specialisation) | Builder Project and its narrowed meaning: this profile; the source concepts: [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects); the relation carrier: [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | 1, 2 |
+| P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise); F3 imported ([FOUNDATIONS, Results](FOUNDATIONS.md#results)) | By P5 a construct's standing is what its evidence establishes, so the Markov-object construct remains at candidate status unless its declared formal condition is met; by F3 a failed run falsifies that run's predicate only, so the gate is not relocated; by P6 evidence is not authority, so overlays inherit the candidate class, entity cuts do not, and research evidence does not amend the profile | [Epistemic status](#epistemic-status); [Four working refinements](#four-working-refinements); [Companion surfaces](#companion-surfaces) | the construct as load-bearing working vocabulary, the four working refinements and the promotion gate: this profile; the statistical Markov boundary: a hypothesis of [FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses) | 2, 9 |
+| P3 (independent), P6 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); F9 imported ([AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position)); I4 | Under I4 identity is a direction in a declared representation space, and by P3 the direction binds that space, so it is published and stored with its space, evidence and verification trace and never composed across spaces; by P6 it is accepted only on evidence, so only when a verification under held-out treatment preserves identity; by P4b and F9 its derivation from paired evidence stays traceable | [Markov-object overlay construction](#markov-object-overlay-construction) | the mean-offset form and its admissible supervised variants, the exclusion of principal-component and maximum-variance constructions, the three verifications, the seven publication items and the six storage items: this profile | 2, 6, 10 |
+| P2 (independent), P6 (independent), P0 (recovered); I3 | Under I3 probabilistic systems propose correspondences, and by P6 a proposal is not an accepted fact, so probabilistic correspondence belongs in an epistemic overlay on the control plane, outside the identity of the published object; by P0 and P2 delivery at volume cannot repeat judgment at each use, so accepted understanding governs compilation, and execution at scale should run through deterministic compiled artifacts | [Core claims](#core-claims); [Flow](#flow), stages 11 and 13; [Control plane and data plane](#control-plane-and-data-plane) | the split into a semantic control plane and a deterministic data plane: this profile | 8, 9 |
+| P2 (independent), P5 (derived from P0 and P6, with P0's open-world premise), P4a (independent) | By P2 work serves a bounded outcome, and by P5 incomplete evidence is a declared gap, so a builder project may work a bounded source-object set repeatedly until its ledger is judged sufficiently saturated, with the remaining gaps explicit, and sparse first publication is lawful with its bound on evidence altitude declared; by P4a separate parts compose only through declared relations, so local published artifacts are stitched into higher-order models that keep their authority, not replaced by a central monolith | [Admissibility](#admissibility); [Saturation law](#saturation-law); [Composition law](#composition-law) | the federated mesh as the preferred end state, with mesh topology product-local until its law is ratified: this profile | 2, 5, 9 |
+| P2 (independent) | By P2 obligations follow a bounded outcome, so adoption need not wait for the standardisation argument: a bounded wedge proves the substrate by emitting conventional and covariant outputs side by side | [Proof law](#proof-law); [World-model-driven development](#world-model-driven-development) | a policy of this profile: the five-step wedge, and where normative application specs serve instead of the world model | 1, 5 |
+| P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); F3 imported ([FOUNDATIONS, Results](FOUNDATIONS.md#results)) | By P5 a value decides only what its evidence establishes, and F3 gives one core, so each verdict of this profile is a refined value mapped to exactly one core value for a named predicate, and a verification that was not run has no result | [Results of this profile](#results-of-this-profile) | the seven refinements and their values: this profile | 3, 9 |
 
-No row cites the opening of §4; §4 Effective blanket; §4 Relation to
-the design profile; the units of §6 other than Entity Cut, Treatment
-Surface, Covariance Edge and Adjoint Mapping; the opening of §9; or §13
+No row cites the opening of [The Markov-object construct](#the-markov-object-construct); [Effective blanket](#effective-blanket); [The Markov-object construct](#the-markov-object-construct) Relation to
+the design profile; the units of [Units](#units) other than Entity Cut, Treatment
+Surface, Covariance Edge and Adjoint Mapping; the opening of [Entity cut construction](#entity-cut-construction); or [Output and companion surfaces](#output-and-companion-surfaces)
 Output. These sections apply the consequences above, and every clause
 names the principle that requires it
-([FOUNDATIONS §1](FOUNDATIONS.md#1-vocabulary-of-standing)). Purpose and material relation: an actor started on
+([FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)). Purpose and material relation: an actor started on
 this member sees which rules follow from the foundations and the imported
 families, and which are choices of this profile, the builder project or a
 consumer, with their owners, so no choice is presented as derived and no
 candidate construct as established (P6, P1).
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, the derived semantic layer and the single truth surface: [§7](#7-flow), stage 1, which gathers evidence in the order of §3 Evidence hierarchy; [§8 Materialisation law](#materialisation-law), where the source systems stay sovereign for operational truth under §5; [§12 Control plane and data plane](#control-plane-and-data-plane), whose plane split leaves the semantic truth surface at §3 Single truth surface; otherwise no separate consumer applies: [ODD §2](ODD.md#2-method-role) and [UX §2 Relationship to other members](UX.md#relationship-to-other-members) defer world-model semantics to this profile and apply no rule of these sections.
-- Row 2, the entity cut, its representation, admissibility and discrimination: [§3](#3-what-a-world-model-is), whose primary unit is the entity cut of §6; [§4 Four working refinements](#four-working-refinements), whose first refinement reads the Representation law as a test of identity surviving treatment, and which leave entity-cut admissibility to §9; [§4 Epistemic status](#epistemic-status), where an entity cut is lawful on its own admissibility test under §9 and inherits no candidate status; [§6](#6-units), Markov Object, whose discovery obligations are §9's; [§7](#7-flow), stage 7, where sparse first publication is lawful under §9 Admissibility; [§8 Materialisation law](#materialisation-law), where §9 states the obligation the cut's selection discharges; [§10](#10-markov-object-overlay-construction), the representation-substrate specialisation of §9, and [§10 Verification by treatment](#verification-by-treatment), where publishing an unverified direction violates the Representation law; [§14](#14-results-of-this-profile), cut admissibility and overlay publication.
-- Row 3, the ledger, materialisation and publication: [§6](#6-units), Markov Object, whose published object is an immutable cut projected from the attribute ledger and not an in-place mutable record; [§10 Overlay publication](#overlay-publication), where overlays are never mutated in place under §8 Publication law; otherwise no separate consumer applies: carriers, layouts, schemas and storage topology are a consumer realisation, as the choice column states, and no section of another member names these sections.
-- Row 4, treatments, covariance, adjoint interpretation and projection: [§7](#7-flow), stage 8, where cross-domain meaning becomes explicit through treatment surfaces, covariance edges and adjoint mappings, and stage 12, where projections are emitted from the same semantic kernel; otherwise no separate consumer applies: what a treatment preserves and its licensing law are [ACTIVATION §4 Refinement](ACTIVATION.md#refinement)'s, as the choice column states, and no section of another member names these sections.
-- Row 5, imported lineage concepts and the Builder Project specialisation: [§6](#6-units), Builder Project, whose relation to Source Project is the directional specialisation of §2 and is not read as an unchanged import or general equivalence; otherwise no separate consumer applies: [GLOSSARY §10](GLOSSARY.md#10-recursive-product) and [§13](GLOSSARY.md#13-world-model) record the specialisation and decide nothing.
-- Row 6, the epistemic status of the construct: [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 12; [FOUNDATIONS §5](FOUNDATIONS.md#5-hypotheses), which carries the statistical Markov boundary at the candidate status this section states; [§4 Effective blanket](#effective-blanket), where the construct remains candidate-class; [§6](#6-units), Markov Object, whose theory is §4; [§10 Verification by treatment](#verification-by-treatment), where a verification battery is not a closed Markov blanket under §4 Epistemic status; [§14](#14-results-of-this-profile), promotion gate, and its closing paragraph, where a failed gate run does not falsify the construct.
-- Row 7, the Markov-object overlay construction: [§4 Four working refinements](#four-working-refinements), whose fourth refinement grounds the exclusion of principal-component and maximum-variance constructions under §10; [§6](#6-units), Markov-Object Overlay, constructed and verified under §10, and Markov Object, whose representation-substrate obligations are §10's; [§8 Materialisation law](#materialisation-law), where §10 applies when the cut's selection is expressed geometrically in a declared representation space; [§14](#14-results-of-this-profile), direction acceptance, overlay publication, overlay storage and null-peer discrimination, and A verification not run, where an unrun verification leaves the direction a candidate.
-- Row 8, probabilistic correspondence and deterministic compilation: no separate consumer applies. The split is applied by a builder project when it aligns and compiles, at the stages this row names, and by the tooling it runs under them; [§13 Output](#output) lists the resulting epistemic overlays and compiled artifacts and decides nothing, and no section of another member names these sections.
-- Row 9, saturation, composition and sparse publication: [§4 Four working refinements](#four-working-refinements), whose third refinement keeps sparse first publication lawful under the Saturation law; [§7](#7-flow), stage 7, where sparse first publication is lawful under §9 Admissibility, and stage 10, where composition keeps local authority under §11 Composition law; [§14](#14-results-of-this-profile), cut admissibility and saturation.
+- Row 1, the derived semantic layer and the single truth surface: [Flow](#flow), stage 1, which gathers evidence in the order of [Evidence hierarchy](#evidence-hierarchy); [Materialisation law](#materialisation-law), where the source systems stay sovereign for operational truth under [Core claims](#core-claims); [Control plane and data plane](#control-plane-and-data-plane), whose plane split leaves the semantic truth surface at [Single truth surface](#single-truth-surface); otherwise no separate consumer applies: [ODD, Method role](ODD.md#method-role) and [UX, Relationship to other members](UX.md#relationship-to-other-members) defer world-model semantics to this profile and apply no rule of these sections.
+- Row 2, the entity cut, its representation, admissibility and discrimination: [What a world model is](#what-a-world-model-is), whose primary unit is the entity cut of [Units](#units); [Four working refinements](#four-working-refinements), whose first refinement reads the Representation law as a test of identity surviving treatment, and which leave entity-cut admissibility to [Entity cut construction](#entity-cut-construction); [Epistemic status](#epistemic-status), where an entity cut is lawful on its own admissibility test under [Entity cut construction](#entity-cut-construction) and inherits no candidate status; [Units](#units), Markov Object, whose discovery obligations are [Entity cut construction](#entity-cut-construction)'s; [Flow](#flow), stage 7, where sparse first publication is lawful under [Admissibility](#admissibility); [Materialisation law](#materialisation-law), where [Entity cut construction](#entity-cut-construction) states the obligation the cut's selection discharges; [Markov-object overlay construction](#markov-object-overlay-construction), the representation-substrate specialisation of [Entity cut construction](#entity-cut-construction), and [Verification by treatment](#verification-by-treatment), where publishing an unverified direction violates the Representation law; [Results of this profile](#results-of-this-profile), cut admissibility and overlay publication.
+- Row 3, the ledger, materialisation and publication: [Units](#units), Markov Object, whose published object is an immutable cut projected from the attribute ledger and not an in-place mutable record; [Overlay publication](#overlay-publication), where overlays are never mutated in place under [Publication law](#publication-law); otherwise no separate consumer applies: carriers, layouts, schemas and storage topology are a consumer realisation, as the choice column states, and no section of another member names these sections.
+- Row 4, treatments, covariance, adjoint interpretation and projection: [Flow](#flow), stage 8, where cross-domain meaning becomes explicit through treatment surfaces, covariance edges and adjoint mappings, and stage 12, where projections are emitted from the same semantic kernel; otherwise no separate consumer applies: what a treatment preserves and its licensing law are [ACTIVATION, Refinement](ACTIVATION.md#refinement)'s, as the choice column states, and no section of another member names these sections.
+- Row 5, imported lineage concepts and the Builder Project specialisation: [Units](#units), Builder Project, whose relation to Source Project is the directional specialisation of [Role and imports](#role-and-imports) and is not read as an unchanged import or general equivalence; otherwise no separate consumer applies: [GLOSSARY, Recursive product](GLOSSARY.md#recursive-product) and [GLOSSARY, World model](GLOSSARY.md#world-model) record the specialisation and decide nothing.
+- Row 6, the epistemic status of the construct: [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 12; [FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses), which carries the statistical Markov boundary at the candidate status this section states; [Effective blanket](#effective-blanket), where the construct remains candidate-class; [Units](#units), Markov Object, whose theory is §4; [Verification by treatment](#verification-by-treatment), where a verification battery is not a closed Markov blanket under §4 Epistemic status; [Results of this profile](#results-of-this-profile), promotion gate, and its closing paragraph, where a failed gate run does not falsify the construct.
+- Row 7, the Markov-object overlay construction: [Four working refinements](#four-working-refinements), whose fourth refinement grounds the exclusion of principal-component and maximum-variance constructions under [Markov-object overlay construction](#markov-object-overlay-construction); [Units](#units), Markov-Object Overlay, constructed and verified under [Markov-object overlay construction](#markov-object-overlay-construction), and Markov Object, whose representation-substrate obligations are [Markov-object overlay construction](#markov-object-overlay-construction)'s; [Materialisation law](#materialisation-law), where [Markov-object overlay construction](#markov-object-overlay-construction) applies when the cut's selection is expressed geometrically in a declared representation space; [Results of this profile](#results-of-this-profile), direction acceptance, overlay publication, overlay storage and null-peer discrimination, and A verification not run, where an unrun verification leaves the direction a candidate.
+- Row 8, probabilistic correspondence and deterministic compilation: no separate consumer applies. The split is applied by a builder project when it aligns and compiles, at the stages this row names, and by the tooling it runs under them; [Output](#output) lists the resulting epistemic overlays and compiled artifacts and decides nothing, and no section of another member names these sections.
+- Row 9, saturation, composition and sparse publication: [Four working refinements](#four-working-refinements), whose third refinement keeps sparse first publication lawful under the Saturation law; [Flow](#flow), stage 7, where sparse first publication is lawful under [Admissibility](#admissibility), and stage 10, where composition keeps local authority under [Composition law](#composition-law); [Results of this profile](#results-of-this-profile), cut admissibility and saturation.
 - Row 10, the proof law and world-model-driven development: no separate consumer applies. The wedge is a policy of this profile that an adopting builder project applies under its own authority; no section of this or another member applies these sections, and PROFILES names them in its inventory without applying them.
-- Row 11, the results of this profile: no separate consumer applies. The values are returned by the evaluations that §9, §10 and §11 require, which §14 names from its side; no section of this or another member returns them by name, and the core they map to is [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), which owns it and applies no rule of this section.
+- Row 11, the results of this profile: no separate consumer applies. The values are returned by the evaluations that [Entity cut construction](#entity-cut-construction), [Markov-object overlay construction](#markov-object-overlay-construction) and [Saturation, composition and projection](#saturation-composition-and-projection) require, which [Results of this profile](#results-of-this-profile) names from its side; no section of this or another member returns them by name, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this section.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
 
-## 2. Role and imports
+## Role and imports
 
 SPEC_METHOD defines the general constitutional method for spec-driven
 work; this profile is a domain-specific refinement of it for products
@@ -222,16 +222,16 @@ narrower Product-owned contexts without changing this profile's context by
 proximity (P1, P6).
 
 Where a product is both graph-native and world-model-driven, the
-graph-execution profile (PROFILES §2) governs graph-native execution
+graph-execution profile ([PROFILES, Graph execution](PROFILES.md#graph-execution)) governs graph-native execution
 shape, traversal law and product-authoring structure, and this profile
 governs world-model semantics, publication and composition law. The two
 compose; they do not compete (P6, P4a).
 
 This profile imports these exact concepts from the bounded context
 `urn:stdo:bounded-context:recursive-product-taxonomy`, owned by
-FOUNDATIONS §2 Product lineage objects, into
+[FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects), into
 `urn:stdo:bounded-context:world-model` (P1, P3; a Semantic Import under
-PRODUCT_DEFINITION §5, which applies FOUNDATIONS §2 Imports between
+[PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution), which applies [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) Imports between
 members between bounded contexts and gives the carrier's coordinates):
 
 - `urn:stdo:concept:recursive-product-taxonomy:source-project`;
@@ -240,7 +240,7 @@ members between bounded contexts and gives the carrier's coordinates):
 - `urn:stdo:concept:recursive-product-taxonomy:artifact`.
 
 The meanings are adopted unchanged for this profile's scope under the
-selected complete method basis. Their owner in FOUNDATIONS §2 is
+selected complete method basis. Their owner in [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) is
 retained, and a change to either context, any cited concept or taxonomy
 clause, or the selected method basis invalidates the import until it is
 reevaluated. The GLOSSARY only locates those source-owned meanings. No
@@ -263,15 +263,15 @@ mints no alias or new semantic owner (P1, P6). In particular:
 Builder Project is not an unchanged import or an alias for Source
 Project. It is the target of this explicit directional semantic
 translation of kind specialisation, stated with the coordinates
-PRODUCT_DEFINITION §5 requires (P1, P3):
+[PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) requires (P1, P3):
 
 - source concept: `urn:stdo:concept:recursive-product-taxonomy:source-project`,
   term Source Project, in
   `urn:stdo:bounded-context:recursive-product-taxonomy`, owned by
-  FOUNDATIONS §2 Product lineage objects;
+  [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects);
 - target concept: `urn:stdo:concept:world-model:builder-project`, term
   Builder Project, in `urn:stdo:bounded-context:world-model`, owned by
-  this member's §6 Units, Builder Project;
+  this member's [Units](#units), Builder Project;
 - direction: source to target only; no inverse, equivalence, or
   assertion that every Source Project is a Builder Project;
 - preserved meaning: a mutable workspace builds a next release cut and
@@ -295,13 +295,13 @@ PRODUCT_DEFINITION §5 requires (P1, P3):
   governed scope invalidates the translation until the owning authorities
   reevaluate it; each is a named instance of a material input change or a
   changed basis under
-  [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse).
+  [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse).
 
-## 3. What a world model is
+## What a world model is
 
 A world model is a governed semantic layer built over existing source
 systems. It is descriptive before it is generative (P3, P6). Its primary semantic unit is the published
-entity cut (§6 Units). Generic references to a "world-model object" are
+entity cut ([Units](#units)). Generic references to a "world-model object" are
 shorthand for this unit unless the text explicitly names a looser
 candidate or intermediate surface. A world model should make explicit:
 
@@ -363,7 +363,7 @@ proprietary, partially visible, or only intelligible through their
 outputs and effects. The profile therefore never depends on code
 availability as a prerequisite for comprehension (P6, P0).
 
-## 4. The Markov-object construct
+## The Markov-object construct
 
 The profile treats "Markov object" as a load-bearing construct, not as
 borrowed vocabulary (P3, P1). A Markov object is
@@ -380,7 +380,7 @@ structure hypothesised for biological systems, re-expressed through
 another substrate. The profile is the practice of making that structure explicit,
 traceable and publishable (P3, P6). The generic law for boundary claims,
 their evidence and the limit on stronger Markov claims is
-[IDENTITY §2 Boundaries and sufficiency claims](IDENTITY.md#boundaries-and-sufficiency-claims);
+[IDENTITY, Boundaries and sufficiency claims](IDENTITY.md#boundaries-and-sufficiency-claims);
 this section refines it for the Markov-object construct.
 
 ### Effective blanket
@@ -424,7 +424,7 @@ refinement replaces the promotion gate (P3, P6).
    stated as attribute-column membership leaks under bypass. The
    load-bearing structure is the identity axis, and a set-valued boundary
    over columns is an epistemic convenience rather than the object. The
-   Representation law (§8) is read this way: the test is whether identity
+   Representation law ([Representation and publication](#representation-and-publication)) is read this way: the test is whether identity
    survives treatment, not which attributes are in the member set.
 2. Attribute schemas sense and fragment; they do not isolate. Any fixed
    attribute basis partially aligns with a given object's identity and
@@ -435,19 +435,19 @@ refinement replaces the promotion gate (P3, P6).
    lawful object; a rich attribute cluster with nothing invariant under
    context variation is not. More columns do not buy more objecthood.
    This is why sparse first publication remains lawful under the
-   Saturation law (§11).
+   Saturation law ([Saturation, composition and projection](#saturation-composition-and-projection)).
 4. Identity is a DC shift, not a principal-variance axis. Object
    identity appears as a mean offset in representation space, not as the
    dominant-variance direction. Characterisation by "the biggest source of
    variance in the attribute set" systematically misses identity;
    characterise by typical offset from a null peer instead. This is the
    basis for excluding principal-component and maximum-variance
-   constructions as identity directions (§10).
+   constructions as identity directions ([Markov-object overlay construction](#markov-object-overlay-construction)).
 
 These refinements do not weaken the construct; they sharpen it into one
 that can be operationally validated and reproduced in published overlays.
 They constrain the construct and overlays built on it. They are not
-admissibility conditions for entity cuts, which §9 governs (P3, P6).
+admissibility conditions for entity cuts, which [Entity cut construction](#entity-cut-construction) governs (P3, P6).
 
 ### Epistemic status
 
@@ -455,7 +455,7 @@ The profile commits to the Markov-object construct as load-bearing
 working vocabulary at candidate status. Its geometric-blanket reading
 does not by itself establish the conditional-independence condition for
 a Markov object in the statistical sense;
-[FOUNDATIONS §5](FOUNDATIONS.md#5-hypotheses) carries that condition as a
+[FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses) carries that condition as a
 hypothesis. Adopting this profile does not require the hypothesis to be
 established. Claims that an overlay is the blanket rather than a
 candidate for it remain working commitments until the promotion gate is
@@ -474,7 +474,7 @@ This status attaches to the construct and to overlays built on it. A
 published Markov-object overlay is a candidate-class overlay of a
 candidate construct, not a certified blanket of a formally established
 object. It does not attach to entity cuts: an entity cut is lawful
-published truth on its own admissibility test (§9) and does not inherit
+published truth on its own admissibility test ([Entity cut construction](#entity-cut-construction)) and does not inherit
 the construct's candidate status. A candidate entity that has not met
 that test is a candidate; a published entity cut is not (P3, P6). The
 status is inherited downstream: tooling that materialises Markov-object
@@ -505,7 +505,7 @@ profile gives one theoretical framing for why these boundary disciplines
 are sound, and DESIGN_MODULE gives the general engineering law that
 remains valid even outside world-model products (P2, P6).
 
-## 5. Core claims
+## Core claims
 
 Source systems remain sovereign. Operational truth remains with the
 systems that enact it. The world model is a derived semantic layer over
@@ -526,7 +526,7 @@ Mappings are semantic treatments. Cross-domain transformation is not
 plain structural rewrite. Every treatment declares preserved structure,
 changed meaning, loss, surplus and ambiguity (P1, P4b). A treatment is a refinement or
 rewrite step of
-[ACTIVATION §4 Refinement](ACTIVATION.md#refinement): what it preserves
+[ACTIVATION, Refinement](ACTIVATION.md#refinement): what it preserves
 and its licensing law are that section's, and a treatment that changes
 meaning is an approximate step with its adequacy relation. The five
 declared fields are this profile's domain fields for that statement;
@@ -535,7 +535,7 @@ loss, surplus and ambiguity state where and how it is not exact.
 
 Fully qualified naming is mandatory. Many cross-domain failures are
 preventable naming collisions. Fully qualified naming removes aliasing,
-so the remaining hard work is real semantic transformation; IDENTITY §2
+so the remaining hard work is real semantic transformation; [IDENTITY, Core law](IDENTITY.md#core-law)
 states the scoped identity it applies (P3, P1).
 
 Value lists are domain artifacts too. Changing code sets,
@@ -560,14 +560,14 @@ the same thing as published semantic truth: accepted semantic treatments,
 published domain artifacts and compiled deterministic execution artifacts
 remain distinct from probabilistic overlays (P6, P0).
 
-## 6. Units
+## Units
 
 The profile's units (P3):
 
 | Unit | Definition | Requires |
 |---|---|---|
 | App | a world-model builder application | P3 |
-| Builder Project | concept identity `urn:stdo:concept:world-model:builder-project`; a configured project instance of the builder with its own source inputs, settings and publication lane; its relation to Source Project is the directional specialisation of §2 Builder Project specialisation, and this clause is not read as an unchanged import or general equivalence | P3, P1 |
+| Builder Project | concept identity `urn:stdo:concept:world-model:builder-project`; a configured project instance of the builder with its own source inputs, settings and publication lane; its relation to Source Project is the directional specialisation of [Builder Project specialisation](#builder-project-specialisation), and this clause is not read as an unchanged import or general equivalence | P3, P1 |
 | Published Domain Artifact | a published immutable world-model output built by a builder project | P3, P4b |
 | Fragment | a bounded published slice inside a published domain artifact | P3 |
 | World Model Object | a generic shorthand for something treated as real in the institutional operating model; intentionally weaker than Markov Object; useful during observation, extraction, review and discussion; not the preferred name for the primary published semantic unit once the builder has constructed a governed identity-bearing cut | P3, P1 |
@@ -575,7 +575,7 @@ The profile's units (P3):
 | Attribute Ledger | an append-only ordered record of qualified attribute claims over a stable object identity; entries may carry observed values, derived values, interpreted meanings, rule or constraint claims, topology or relation claims, provenance and authority claims, and effective, observed and publication coordinates | P4b, P3 |
 | Markov Object | below | P3 |
 | Entity Cut | below | P3, P6 |
-| Markov-Object Overlay | an optional geometric overlay on an entity cut, admissible only where a declared representation space exists; it adds an identity direction, projection support and effective coordinate, constructed and verified under §10; the overlay strengthens an entity cut, and its absence does not weaken one | P3, P6 |
+| Markov-Object Overlay | an optional geometric overlay on an entity cut, admissible only where a declared representation space exists; it adds an identity direction, projection support and effective coordinate, constructed and verified under [Markov-object overlay construction](#markov-object-overlay-construction); the overlay strengthens an entity cut, and its absence does not weaken one | P3, P6 |
 | Treatment Surface | a semantic reinterpretation from one domain into another | P1 |
 | Covariance Edge | a declared relation showing how changes in one object correspond to changes in another | P1, P3 |
 | Adjoint Mapping | the interpret-back contract for a treatment | P1 |
@@ -585,7 +585,7 @@ The profile's units (P3):
 | Query Plane | an optional downstream serving surface that makes published domain artifacts or composed world models queryable or traversable without becoming the constitutional publication authority | P6 |
 
 Markov Object. A stable self-bounding world-model object whose internal
-state can be reasoned about through its effective blanket (§4). The
+state can be reasoned about through its effective blanket ([The Markov-object construct](#the-markov-object-construct)). The
 published Markov object is an immutable object cut projected from the
 attribute ledger, not an in-place mutable record; the cut is an identity
 direction together with the distributed attribute evidence that supports
@@ -598,9 +598,9 @@ explicitly in schemas and policy, and the profile's practical work is to
 trawl existing systems and recover them. A recovered entity is published
 as an Entity Cut; where the builder additionally operates over a
 representation space in which identity is a geometric direction, the
-entity cut may carry a Markov-object overlay. The theory is §4, the
-discovery obligations §9, and the representation-substrate obligations
-§10 (P3, P6).
+entity cut may carry a Markov-object overlay. The theory is [The Markov-object construct](#the-markov-object-construct), the
+discovery obligations [Entity cut construction](#entity-cut-construction), and the representation-substrate obligations
+[Markov-object overlay construction](#markov-object-overlay-construction) (P3, P6).
 
 Entity Cut. The primary published semantic unit: an identity-bearing,
 bounded, evidence-backed cut of a recovered entity, projected from the
@@ -613,12 +613,12 @@ them into entity cuts, or explicitly leaves them as non-object artifacts
 such as treatment surfaces, covariance edges or temporal reference
 artifacts (P3, P5).
 
-## 7. Flow
+## Flow
 
 The profile proceeds through these stages (P4b, P6):
 
 1. Observe. Gather source evidence from the strongest available surfaces
-   (§3 Evidence hierarchy): runtime behaviour; source records and events;
+   ([Evidence hierarchy](#evidence-hierarchy)): runtime behaviour; source records and events;
    code and configuration when available; interfaces and schemas; docs and
    metadata.
 2. Trace. Index and locate the source surfaces that may support semantic
@@ -646,18 +646,18 @@ The profile proceeds through these stages (P4b, P6):
 7. Materialise. Project entity cuts from the attribute ledger with enough
    semantic context for alignment and reasoning. Sparse first publication
    is lawful if the object is bounded, distinguishable and evidence-backed
-   (§9 Admissibility).
+   ([Admissibility](#admissibility)).
 8. Relate. Add treatment surfaces, covariance edges, adjoint mappings and
    temporal reference artifacts. This is where cross-domain meaning
    becomes explicit.
 9. Publish. Publish immutable cuts of the published domain artifact; do
    not mutate prior published truth in place. In the low-volume lane, Git
-   and the filesystem are sufficient as publication authority (§8
+   and the filesystem are sufficient as publication authority ([Representation and publication](#representation-and-publication)
    Publication law).
 10. Compose. Stitch published domain artifacts, their fragments and their
     published entity cuts into higher-order world models without erasing
     local authority. Composition is recursive, inspectable and bounded
-    (§11 Composition law).
+    ([Composition law](#composition-law)).
 11. Align (optional). Use the semantic kernel as a tether for
     probabilistic alignment across domains, entity cuts, artifacts and
     projections. This stage may produce correspondence candidates,
@@ -682,7 +682,7 @@ The profile proceeds through these stages (P4b, P6):
     composed world models. This may remain filesystem-first in the
     low-volume lane or later move behind a dedicated query plane.
 
-## 8. Representation and publication
+## Representation and publication
 
 ### Representation law
 
@@ -699,13 +699,13 @@ boundary takes its geometric form, the low-rank projection along which
 identity is preserved under treatment, and a Markov-object overlay should
 then expose both the distributed attribute evidence and the projection
 that recovers identity from it. Outside such a space the same law is
-discharged semantically under §9 (P3, P1).
+discharged semantically under [Entity cut construction](#entity-cut-construction) (P3, P1).
 
 ### Materialisation law
 
 The materialised entity cut is an artifact of the world-model builder,
 not a raw artifact of the source system (P6). The governing split: source systems remain
-sovereign for operational truth (§5); the builder observes and
+sovereign for operational truth ([Core claims](#core-claims)); the builder observes and
 comprehends that truth; the published entity cut is the canonical
 object-level truth of the world-model layer; projections are derived from
 that semantic artifact. This is why published domain artifacts should be
@@ -718,8 +718,8 @@ emitted the object directly (P6, P4b). More specifically:
 The entity cut is the immutable projection, not the mutable source of
 truth. "Projection" is literal: the cut selects one bounded identity and
 boundary over the distributed evidence in the ledger, accompanied by that
-evidence and the basis on which it was accepted; §9 states the
-obligation, and §10 applies where the selection is expressed
+evidence and the basis on which it was accepted; [Entity cut construction](#entity-cut-construction) states the
+obligation, and [Markov-object overlay construction](#markov-object-overlay-construction) applies where the selection is expressed
 geometrically in a declared representation space (P3). The attribute
 ledger is the accepted semantic record over which the entity cut is
 projected. A single ledger state can support many different cuts at
@@ -761,7 +761,7 @@ code for derivation logic or invariants, and data for observed state or
 emitted values. The profile does not assume one source per attribute; it
 assumes one lawful claim record per accepted attribute fact (P6, P3).
 
-## 9. Entity cut construction
+## Entity cut construction
 
 Entities are recovered, not invented. A builder project constructs an
 entity cut by trawling authoritative source surfaces for the boundaries
@@ -832,9 +832,9 @@ identity or boundary produces a new cut that supersedes the prior one
 consumer realisation; this profile requires that the published surfaces
 survive and does not select the form they are stored in (P0, P2).
 
-## 10. Markov-object overlay construction
+## Markov-object overlay construction
 
-This law is the representation-substrate specialisation of §9. It
+This law is the representation-substrate specialisation of [Entity cut construction](#entity-cut-construction). It
 applies only where the builder operates over a declared representation
 space in which identity is a geometric direction (a learned
 representation, an embedding over ledger claims, or an equivalent metric
@@ -893,11 +893,11 @@ at least one acceptable verification (P6, P3):
 
 A direction that has no acceptable verification is a candidate, not an
 accepted overlay. Publishing an unverified direction violates the
-Representation law (§8). The underlying entity cut remains lawful and
+Representation law ([Representation and publication](#representation-and-publication)). The underlying entity cut remains lawful and
 publishable without the overlay (P6, P3). Passing this battery establishes
 that a direction is verified for
 publication under this profile; it does not establish a formally closed
-Markov blanket (§4 Epistemic status) (P6).
+Markov blanket ([Epistemic status](#epistemic-status)) (P6).
 
 ### Core and coat decomposition
 
@@ -948,7 +948,7 @@ because new contexts, new evidence or a re-fitted representation space
 became available, produces a new overlay that supersedes the prior one.
 A change of representation space changes every direction expressed in it
 and is therefore a supersession even when no ledger entry changed. Prior
-overlays are never mutated in place (§8 Publication law) (P4b, P3).
+overlays are never mutated in place ([Publication law](#publication-law)) (P4b, P3).
 
 ### Storage shape
 
@@ -968,7 +968,7 @@ Markov-object storage layout. Query planes and projection surfaces
 derived from stored cuts are downstream conveniences and do not
 substitute for this storage shape (P6, P4b).
 
-## 11. Saturation, composition and projection
+## Saturation, composition and projection
 
 ### Saturation law
 
@@ -978,7 +978,7 @@ is judged sufficiently saturated for publication (P2, P5). Sufficient saturation
 attributes have traceable support; remaining gaps are explicit
 ambiguities rather than silent misses; and the resulting object cut is
 stable enough to publish and supersede later if needed. Sparse first
-publication remains lawful (§9 Admissibility); silent unsupported
+publication remains lawful ([Admissibility](#admissibility)); silent unsupported
 attribute creation does not (P5, P6).
 
 ### Composition law
@@ -1008,7 +1008,7 @@ also downstream-facing conveniences in this sense: they may be a
 first-class delivery pillar without becoming the constitutional core of
 this profile (P6, P2).
 
-## 12. Planes, proof and development
+## Planes, proof and development
 
 ### Control plane and data plane
 
@@ -1022,7 +1022,7 @@ accepted semantic understanding. That means: world-model artifacts carry
 semantic truth; epistemic overlays carry probabilistic correspondence and
 uncertainty; compiled execution artifacts carry deterministic runtime
 behaviour. This is a plane split, not a truth split; the semantic truth
-surface remains the published world-model layer (§3 Single truth
+surface remains the published world-model layer ([What a world model is](#what-a-world-model-is) Single truth
 surface) (P6).
 
 LLMs and other probabilistic systems belong primarily on the semantic
@@ -1071,7 +1071,7 @@ beyond the domain semantics themselves. Use the world model as the
 semantic substrate wherever the software is mainly an interface over
 stable domain reality (P2, P1).
 
-## 13. Output and companion surfaces
+## Output and companion surfaces
 
 ### Output
 
@@ -1103,17 +1103,17 @@ The companion surfaces of this profile are local method owners (P6):
 
 Research evidence can support or challenge a hypothesis, but it does not
 amend this profile or replace its promotion gate. Changes to the working
-commitments follow [SPEC_METHOD §4](SPEC_METHOD.md#4-change-management)
+commitments follow [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)
 under their governing authority (P6, P3).
 
-## 14. Results of this profile
+## Results of this profile
 
 This section owns this profile's refinements of the core result algebra
-of [FOUNDATIONS §4 Results](FOUNDATIONS.md#results). Each refinement names
+of [FOUNDATIONS, Results](FOUNDATIONS.md#results). Each refinement names
 the question it answers and the predicate its mapping is for, and maps
 each of its values to exactly one core value. The predicate travels with
 the value, so a `satisfied` for one predicate never counts toward another
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
 and no mapping raises a result's standing: nothing is coerced to
 `satisfied` (P5, P6). Purpose and material relation: this profile's verdicts decide publication of entity
 cuts and overlays and enter conjunctions with the results of other
@@ -1123,13 +1123,13 @@ unverified direction or a failed gate run is never read as publishable
 
 | Refinement | Question | Predicate of the mapping |
 |---|---|---|
-| cut admissibility | is the entity cut admissible (§9 Admissibility) | the entity cut's eight surfaces are explicit, traceable and discriminated from plausible alternatives at evidence altitude proportional to its claim |
-| direction acceptance | is a candidate identity direction accepted (§10 Identity-direction extraction, Verification by treatment) | the identity direction is built by an admissible extraction, projection along it preserves object identity under held-out treatments, and at least one acceptable verification is recorded |
-| overlay publication | does a published overlay rest on an accepted direction (§8 Representation law, §10 Verification by treatment) | the published overlay's direction has a recorded acceptable verification |
-| overlay storage | does the stored overlay keep its package (§10 Storage shape) | the stored overlay retains the six surfaces of §10 Storage shape |
-| null-peer discrimination | is the candidate a lawful Markov object by null-peer comparison (§10 Null-peer discrimination) | the candidate passes the uniqueness test and the transfer test |
-| promotion gate | does a run of the promotion gate meet its predicate (§4 Epistemic status) | this run of the direction-native conditional-independence test meets its predicate |
-| saturation | is the attribute ledger sufficiently saturated for publication (§11 Saturation law) | materially important attributes have traceable support, the remaining gaps are explicit ambiguities, and the resulting cut is stable enough to publish |
+| cut admissibility | is the entity cut admissible ([Admissibility](#admissibility)) | the entity cut's eight surfaces are explicit, traceable and discriminated from plausible alternatives at evidence altitude proportional to its claim |
+| direction acceptance | is a candidate identity direction accepted ([Identity-direction extraction](#identity-direction-extraction), Verification by treatment) | the identity direction is built by an admissible extraction, projection along it preserves object identity under held-out treatments, and at least one acceptable verification is recorded |
+| overlay publication | does a published overlay rest on an accepted direction ([Representation law](#representation-law), [Verification by treatment](#verification-by-treatment)) | the published overlay's direction has a recorded acceptable verification |
+| overlay storage | does the stored overlay keep its package ([Storage shape](#storage-shape)) | the stored overlay retains the six surfaces of [Storage shape](#storage-shape) |
+| null-peer discrimination | is the candidate a lawful Markov object by null-peer comparison ([Null-peer discrimination](#null-peer-discrimination)) | the candidate passes the uniqueness test and the transfer test |
+| promotion gate | does a run of the promotion gate meet its predicate ([Epistemic status](#epistemic-status)) | this run of the direction-native conditional-independence test meets its predicate |
+| saturation | is the attribute ledger sufficiently saturated for publication ([Saturation law](#saturation-law)) | materially important attributes have traceable support, the remaining gaps are explicit ambiguities, and the resulting cut is stable enough to publish |
 
 | Refinement | Value | Core value | Ground |
 |---|---|---|---|
@@ -1140,9 +1140,9 @@ unverified direction or a failed gate run is never read as publishable
 | direction acceptance | `extraction_inadmissible` | falsified | the direction is built by a principal-component or maximum-variance construction, which is not admissible as an identity direction, whatever its verification shows; that construction is the counterexample |
 | direction acceptance | `verification_failed` | falsified | the extraction is admissible, and a recorded verification shows identity not preserved under held-out treatment; that verification is the counterexample |
 | direction acceptance | `verification_inconclusive` | indeterminate | the extraction is admissible in a declared representation space, no recorded verification establishes an acceptable preservation or shows identity lost, and a recorded verification ran without establishing either; the value names the held-out treatment or verification that would decide |
-| direction acceptance | `representation_space_invalid` | invalid_basis | no counterexample of `extraction_inadmissible` or `verification_failed` is found, and the overlay declares no representation space, or its direction is composed with directions computed in another space; that basis cannot support the evaluation (§10) |
+| direction acceptance | `representation_space_invalid` | invalid_basis | no counterexample of `extraction_inadmissible` or `verification_failed` is found, and the overlay declares no representation space, or its direction is composed with directions computed in another space; that basis cannot support the evaluation ([Markov-object overlay construction](#markov-object-overlay-construction)) |
 | overlay publication | `published_verified` | satisfied | the published direction has a recorded acceptable verification |
-| overlay publication | `published_unverified` | falsified | a direction with no acceptable verification is published, which violates §8 Representation law (§10 Verification by treatment); that publication is the counterexample |
+| overlay publication | `published_unverified` | falsified | a direction with no acceptable verification is published, which violates [Representation law](#representation-law) ([Verification by treatment](#verification-by-treatment)); that publication is the counterexample |
 | overlay storage | `storage_retained` | satisfied | the stored package retains the declared representation space and its version, the geometric object, the distributed evidence, the verification trace, the provenance and authority record, and the supersession record |
 | overlay storage | `storage_lossy` | falsified | the stored layout loses one of those surfaces; the lost surface is the counterexample |
 | null-peer discrimination | `null_peer_discriminated` | satisfied | the identity-loaded attributes in the candidate's core are unique to it among its null peers, and its identity direction transfers more cleanly than a random diagonal |
@@ -1153,7 +1153,7 @@ unverified direction or a failed gate run is never read as publishable
 | saturation | `not_saturated` | falsified | a condition fails, as where an attribute exists without traceable support (silent unsupported attribute creation) or a gap is a silent miss; that attribute or gap is the counterexample |
 
 Where none of these values applies, the evaluation returns a core value
-directly under [FOUNDATIONS §4 Results](FOUNDATIONS.md#results):
+directly under [FOUNDATIONS, Results](FOUNDATIONS.md#results):
 `indeterminate` where the admissible evidence cannot decide its predicate,
 naming the evidence that would decide; `out_of_frame` where its claim
 needs a relation or capability that its frame does not declare; and
@@ -1167,18 +1167,18 @@ the verification is the evaluation of that predicate, and it was not
 performed, so it has no
 closed result and is never mapped to
 `indeterminate` or to any other core value
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Not performed). The
-direction stays a candidate (§10 Verification by treatment). In every
+([FOUNDATIONS, Results](FOUNDATIONS.md#results), Not performed). The
+direction stays a candidate ([Verification by treatment](#verification-by-treatment)). In every
 conjunction over its acceptance, the unrun verification is a planned
 assessment without a closed result
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results),
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results),
 Gaps) where the verification was planned; where none was planned, the
 obligation it would have discharged is uncovered coverage. A step whose output needed that verification and that stopped
 without it ends `incomplete`, which
-[ACTIVATION §3 Construction availability](ACTIVATION.md#construction-availability)
+[ACTIVATION, Construction availability](ACTIVATION.md#construction-availability)
 maps for the predicate "a candidate is available", never to
 `indeterminate`; the step's work state carries the unrun verification as
-a residual ([ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart)).
+a residual ([ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)).
 Publishing the unverified direction is `published_unverified` (P5, P6).
 
 Two readings keep the mapping total without coercion (P5, P1). A stated

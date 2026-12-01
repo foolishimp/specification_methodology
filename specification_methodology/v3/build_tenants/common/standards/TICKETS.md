@@ -13,23 +13,23 @@ declaration, checklist and review rules; one-truth state projection; the
 recommended ticket and sprint shape; the operating mode. It is realised
 from [FOUNDATIONS](FOUNDATIONS.md), [ACTIVATION](ACTIVATION.md) and
 [EVALUATION](EVALUATION.md) and is the T area named by
-[SPEC_METHOD §1](SPEC_METHOD.md#method-identity): nothing here is
+[SPEC_METHOD, Method identity](SPEC_METHOD.md#method-identity): nothing here is
 foundational, every clause names the principle that requires it (P0 to P6,
-FOUNDATIONS §3), and each mechanism could be realised differently under the
+[FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)), and each mechanism could be realised differently under the
 same principles. The change classes a ticket records are
-[SPEC_METHOD §4](SPEC_METHOD.md#change-classes), which is the triage target
+[SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes), which is the triage target
 of every clause here that names a class; the step side of admission is
-[ACTIVATION §1](ACTIVATION.md#admission); the generic law of claims,
-independent assessment and acceptance is EVALUATION §1, §3 and §5; the
+[ACTIVATION, Admission](ACTIVATION.md#admission); the generic law of claims,
+independent assessment and acceptance is [EVALUATION, Claims](EVALUATION.md#claims), [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) and [EVALUATION, Acceptance](EVALUATION.md#acceptance); the
 testing law is ASSURANCE. This member defines none of those twice. Its
-family table (F13) opens §5.
+family table (F13) opens [From carrier to execution](#from-carrier-to-execution).
 
-## 1. Work carriers
+## Work carriers
 
 ### Goals
 
 The product definition's `ticketing.goals` binding locates the current epic
-layer; `GOALS.md` is the default file (PRODUCT_DEFINITION §1). Goals are
+layer; `GOALS.md` is the default file ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)). Goals are
 broader than one ticket, narrower and more current than the intent surface,
 and the place to state the active work wave and what matters now. Goals are
 not the durable unit of execution tracking (P2, P3).
@@ -51,7 +51,7 @@ body of work; a place to batch repeated authority references, closure law,
 evidence expectations and deferred local compliance debt; and closed by an
 explicit sprint-close review. Sprints are not constitutional authority: they
 operate under SPEC_METHOD and the project surfaces they cite
-([SPEC_METHOD §4](SPEC_METHOD.md#sprint-execution-boundary) states the
+([SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary) states the
 sprint boundary; this member states the mechanics) (P2, P6).
 
 A sprint may contain durable tickets, manifest-local iteration entries, or
@@ -70,7 +70,7 @@ with their reasoning. Comments are not task status authority. A comment
 is a post of [POSTING_GUIDE](POSTING_GUIDE.md), which states what it
 carries, its structure and its discussion state. A decision recorded in a
 comment takes its authority from the surface that owns the decision, once
-it is adopted there ([POSTING_GUIDE §9](POSTING_GUIDE.md#9-ratification)),
+it is adopted there ([POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification)),
 and has none of its own (P6, P3).
 
 ### Execution contracts
@@ -91,9 +91,9 @@ an event log where the execution binding requires one; assemble prompts
 from admitted work law instead of from raw user phrasing; and evaluate
 closure against the same admitted criteria. The intended loop: work
 arrives; the system selects the smallest lawful work carrier for its
-required lifetime (§5); an agent drafts one run-scoped execution contract
+required lifetime ([From carrier to execution](#from-carrier-to-execution)); an agent drafts one run-scoped execution contract
 from that carrier; the system validates and admits or rejects the contract
-(ACTIVATION §1, Admission); execution may proceed in the same invocation
+([ACTIVATION, Admission](ACTIVATION.md#admission)); execution may proceed in the same invocation
 under the admitted contract; closure is checked against that same contract;
 the resulting state still flows through normal proof, gap analysis and
 repricing (P6, P2).
@@ -109,13 +109,13 @@ Milestone acceptance proves only its declared claim. Accepted design does
 not satisfy implementation, installed proof, qualification or release.
 Ticket completion requires every closure-bearing milestone to be accepted;
 optional or deferred work requires an explicit disposition and owner. Each
-milestone is a work claim under §7 Condition-based closure and reuse, so
+milestone is a work claim under [Condition-based closure and reuse](#condition-based-closure-and-reuse), so
 its acceptance follows that condition for its own declared claim, and a
 ticket is complete only when the condition holds for each of them.
 Commentary and generated summaries cannot mutate milestone or ticket truth
 (P6, P4b).
 
-## 2. Layout and authority
+## Layout and authority
 
 ### Default layout
 
@@ -138,12 +138,12 @@ specification/
 ```
 
 The applicable product definition resolves POSTING_GUIDE and this member
-from its exact shared installed basis (PRODUCT_DEFINITION §4); their
+from its exact shared installed basis ([PRODUCT_DEFINITION, Shared installed release basis and toolchain manager](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager)); their
 absence from the project tree is not absence from the governing method. A
 conforming `stdo_<label>.json` definition may bind the same ticket, comment
 and sprint roles to existing directories, repository resources, tracker
 collections, API endpoints or product-scoped queries without restructuring
-the project (PRODUCT_DEFINITION §1).
+the project ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)).
 
 ### Bindings and projections
 
@@ -160,13 +160,13 @@ There is no separate mandatory `ACTIVE_TASKS.md` in this model. A project
 that wants a board view may generate one from the bound ticket authority;
 that board is a projection only and does not become the source of truth
 unless the product definition explicitly rebinds the ticket authority to
-that carrier and no rival remains (§7).
+that carrier and no rival remains ([Authority, judgment, closure and state](#authority-judgment-closure-and-state)).
 
 ### Carrier substitution
 
 The durable local-file model is the default and remains valid whenever it
 is selected. Another carrier is not required to reproduce its folders, but
-it preserves the same ticket authority and refusal laws (§3 and §4, one
+it preserves the same ticket authority and refusal laws ([Sprint rules](#sprint-rules) and [Ticket rules](#ticket-rules), one
 durable record). Growth the model admits includes a generated active board,
 ticket dependency checks, links from tickets to scenario, requirement or
 ADR surfaces, external sync with a real ticketing system, and message-board
@@ -176,7 +176,7 @@ is lawful only as an explicit rebinding of the ticket authority by the
 product definition with no rival surface remaining, so neither growth
 changes the authority or refusal laws (P2, P6).
 
-## 3. Sprint rules
+## Sprint rules
 
 ### One durable record per sprint
 
@@ -227,7 +227,7 @@ conditions, and a paydown policy for deferred compliance (P6, P2).
 The sprint may batch repeated closure criteria that would otherwise be
 copied into every included ticket. It may not batch away intake triage:
 substantive included tickets still record their lawful `change_class` and
-`re_entry_point` (§4, Triage metadata). Manifest-local iteration entries
+`re_entry_point` ([Triage metadata](#triage-metadata)). Manifest-local iteration entries
 may rely on the sprint's declared class only while they remain inside the
 sprint scope and excluded boundaries (P4b).
 
@@ -239,7 +239,7 @@ surface; the expected correction cost is lower than the per-change proof
 cost; the sprint is short enough that the debt remains reviewable; and the
 close review classifies and pays down the debt. Deferred compliance is not
 silent debt: it is escrow held by the sprint, and
-[SPEC_METHOD §4](SPEC_METHOD.md#sprint-execution-boundary) states that
+[SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary) states that
 escrow satisfies no method, release or product closure until paid down,
 accepted or repriced (P2, P4b, P6).
 
@@ -283,12 +283,12 @@ Close classifications and the core. A close classification is the
 outcome of close review for one reviewed item, made against the sprint
 authority the manifest cites; the close review must classify, under that
 authority. The classification uses
-[ACTIVATION §3 Disposition](ACTIVATION.md#disposition) only for its
+[ACTIVATION, Disposition](ACTIVATION.md#disposition) only for its
 result mapping: the candidate is the reviewed item, its boundary is the
 sprint's close under the cited authority, and the classification consumes
 the core results of the item's review and stays separate from them, as
 acceptance stays separate from assessment
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)). Each classification
+([FOUNDATIONS, Results](FOUNDATIONS.md#results)). Each classification
 takes exactly one core value, for the predicate "the reviewed item is
 accepted as compliant under the sprint authority", and the table names
 the disposition whose condition it matches, where one does (P5, P6):
@@ -300,13 +300,13 @@ the disposition whose condition it matches, where one does (P5, P6):
 | `design_reframe` | `re_enter` | invalid_basis | the accepted design that governs the item must change, so the authority the sprint cites cannot support accepting it |
 | `requirement_reprice` | `re_enter` | invalid_basis | a governing requirement must change, with the same consequence |
 | `product_reprice` | `re_enter` | invalid_basis | the work changes the product definition, which the authority the sprint cites cannot support |
-| `remove` | none | falsified | the work is backed out or kept out of closure; the reason for removal is the counterexample. No disposition of ACTIVATION §3 has this condition, because removal does not require a violated governing relation or a competing truth path |
+| `remove` | none | falsified | the work is backed out or kept out of closure; the reason for removal is the counterexample. No disposition of [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) has this condition, because removal does not require a violated governing relation or a competing truth path |
 
 The layer that `design_reframe`, `requirement_reprice` and
 `product_reprice` name is a declared fact, not a further result: it is
-the change class of [SPEC_METHOD §4](SPEC_METHOD.md#change-classes) at
+the change class of [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes) at
 which the work re-enters, and it travels with the core value as the
-domain outcome (FOUNDATIONS §4 Results, Recording). The outcome of a
+domain outcome ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Recording). The outcome of a
 debt entry, accepted, ticketed, repriced or removed (Sprint status,
 `closed`), is likewise classified by the close review and mapped at the
 close boundary, for the predicate "the debt entry is accepted under the
@@ -322,7 +322,7 @@ Purpose and material relation: a consumer that combines close outcomes
 with other results cannot read remaining debt, needed repricing or
 removal as compliance (P5, P6).
 
-## 4. Ticket rules
+## Ticket rules
 
 ### One durable record per ticket
 
@@ -340,7 +340,7 @@ local-file naming:
 ### Multi-build-tenant independence
 
 This clause consumes the build-tenancy bounded context
-`urn:stdo:bounded-context:build-tenancy` declared by PRODUCT_DEFINITION §8.
+`urn:stdo:bounded-context:build-tenancy` declared by [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers).
 This member owns the multi-build-tenant work-item and ticket-lifecycle
 relation inside that context; it does not redefine build-tenant identity or
 realisation meaning (P3, P1).
@@ -396,14 +396,14 @@ and `build_tenant` when the ticket is tenant-local.
 For `ticket_category: implementation_migration` the ticket also carries
 `migration_strategy` and `library_usage`; `governing_library` when
 `library_usage` is `consume` or `extend`; and `library_rationale` when
-`library_usage` is `none` (§6). A tenant-local implementation migration
+`library_usage` is `none` ([Implementation migration](#implementation-migration)). A tenant-local implementation migration
 also carries `build_tenant`, and `source_ticket` when it duplicates or
 derives from an upstream source, product or design ticket.
 
 For execution-contract admission the runtime-drafted contract should also
 carry, at minimum, `target_truth`, `superseded_truth` when relevant,
 `closure_law`, `evaluation_criteria`, `non_closure_conditions` and
-`proof_surface` (§5).
+`proof_surface` ([From carrier to execution](#from-carrier-to-execution)).
 
 ### Types
 
@@ -431,7 +431,7 @@ bridge path or compatibility facade from an authoritative contract family.
 
 For `ticket_category: implementation_migration`, ticket sequencing reflects
 the inside-out rule of
-[SPEC_METHOD §7](SPEC_METHOD.md#inside-out-first-sequencing) (P4b, P6). Tickets that publish or admit
+[SPEC_METHOD, Inside-out first sequencing](SPEC_METHOD.md#inside-out-first-sequencing) (P4b, P6). Tickets that publish or admit
 the new authoritative source carrier are the upstream tickets in the wave.
 Tickets that harden prompt assembly, projections, reports, dossiers, review
 surfaces or other downstream consumers depend on those upstream source
@@ -449,7 +449,7 @@ Ticket type and change class are orthogonal: type answers what kind of
 work record this is; change class answers where the change lawfully
 re-enters the constitutional chain. A ticket records the `change_class`
 declared by intake triage, using the classes of
-[SPEC_METHOD §4](SPEC_METHOD.md#change-classes) (P4b, P2).
+[SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes) (P4b, P2).
 
 Common pairings: `feature` with `goal_reprice`, `intent_reprice`,
 `product_reprice`, `requirement_reprice` or `design_reframe`; `bug` with
@@ -468,7 +468,7 @@ without contradiction (P3).
 ### Upward propagation check
 
 Triage consumes the computed classification of
-[SPEC_METHOD §4](SPEC_METHOD.md#computed-classification-and-treatment) for
+[SPEC_METHOD, Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment) for
 the declared owner and layer traversal, the complete relevant public
 membership and value delta, the accepted-design scope and trace coverage,
 and the rule-determined treatment. The owning work carrier references that
@@ -482,7 +482,7 @@ proves no coverage. Missing or ambiguous evidence leaves the affected
 treatment unknown; it is not proof that the governing layer itself is
 absent (P6).
 
-The re-entry rule is SPEC_METHOD §4's: the
+The re-entry rule is [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)'s: the
 [change classes](SPEC_METHOD.md#change-classes) with their re-entry
 points, and the smallest lawful re-entry that step 4 of
 [Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment)
@@ -509,7 +509,7 @@ paragraph states (P2, P6).
 
 Because tickets are the durable authority surface for work tracking, a
 ticket for substantive work carries the minimum metadata required by the
-intake triage of [SPEC_METHOD §4](SPEC_METHOD.md#universal-intake-triage):
+intake triage of [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage):
 the declared `change_intent`, the lawful `change_class`, the lawful
 `re_entry_point`, and when triage occurred in `triaged_at` (P4b, P2). The recorded values are those intake triage declared
 (Change class and Upward propagation check above).
@@ -521,14 +521,14 @@ project may add `blocked`, `cancelled` or other explicit local states; the
 base method starts with the three (P5, P3).
 
 The ticket statuses, any local state a project adds, the lanes below, the
-sprint statuses of §3 and the `migration_strategy` and `library_usage`
-values of §6 are declared states of their carriers, not results, and map
+sprint statuses of [Sprint rules](#sprint-rules) and the `migration_strategy` and `library_usage`
+values of [Implementation migration](#implementation-migration) are declared states of their carriers, not results, and map
 to no core value; the recorded `change_class` is a declared state under
-[SPEC_METHOD §4](SPEC_METHOD.md#change-classes). The close
-classifications and debt-entry outcomes of §3
+[SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes). The close
+classifications and debt-entry outcomes of [Sprint rules](#sprint-rules)
 Close review are results, mapped there. An evaluation that reads a
 declared state returns its own core value with its predicate under
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results). Purpose and material
+[FOUNDATIONS, Results](FOUNDATIONS.md#results). Purpose and material
 relation: a declared state is never combined as an evaluation result, so
 a ticket marked `completed`, or a sprint marked `closed`, cannot stand in
 for a `satisfied` result (P5, P1).
@@ -570,7 +570,7 @@ These are carrier states, not core evaluation results or acceptance. A required
 recheck keeps its affected items unverified until the required result is
 available and applicable. A test-verified fix needs no invented Reviewer when
 the governing basis requires none; the optional Executive cadence is
-[EXECUTIVE_BASELINE §12](EXECUTIVE_BASELINE.md#qa-cadence-and-repair-rechecks).
+[EXECUTIVE_BASELINE, QA cadence and repair rechecks](EXECUTIVE_BASELINE.md#qa-cadence-and-repair-rechecks).
 Retained or deferred findings stay linked until their selected boundary, or
 transfer with owner, disposition and destination when the work item closes.
 Changing priority does not erase the original severity or the obligation (P6,
@@ -590,12 +590,12 @@ current execution focus; `active` is the current bounded execution set;
 execution set small enough that `rg` remains fast and readable without
 forcing deferred work into comments or goals.
 
-## 5. From carrier to execution
+## From carrier to execution
 
 If a derived surface or projected frame of this member is insufficient,
 the actor reads this member only for the named unresolved lifecycle or
 proof question and cites the clauses used (P2, P6; prompt construction is
-[ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope)).
+[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope)).
 
 Before the derivation table, the deciding routes are
 [Carrier selection](#carrier-selection) for the work record and its lifetime;
@@ -608,7 +608,7 @@ completion. The table traces these owners; it does not decide their questions.
 ### Foundation to law: work carriers
 
 This family (F13 in the index of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law))
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law))
 decides which record carries a piece of work, what that record may claim
 and when the work closes. Its instance premises, which the commitments do
 not supply, are named in the rows as follows: lifetimes, work and its
@@ -619,42 +619,42 @@ more than one build tenant; migrations, some work replaces one
 authoritative truth path with another across producers, consumers and
 proofs; carriers vary, a project may keep its carriers in files, trackers
 or services. Each commitment's standing is written as the table of
-commitments in FOUNDATIONS §3 states it.
+commitments in [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) states it.
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); P2 (independent); P6 (independent); P0 (recovered); instance: lifetimes | By P0 an actor's context does not outlive its run, and by P4b a step-produced fact that is not recorded is lost, so an obligation that must outlive the run is recorded on a carrier whose lifetime covers it before the run returns. By P2 nothing is added that the outcome does not need, so every execution runs under one run-scoped contract drawn from the smallest such carrier (an admitted ticket, a sprint entry or the run itself), and a durable ticket is created only for state that must survive; by P6 creating one needs ticket-state authority. | [Carrier selection](#carrier-selection); §1 [Goals](#goals), [Ticket records](#ticket-records), [Execution contracts](#execution-contracts) | the carrier kinds and the selection table, which apply this order to named lifetimes: a policy of this member; where each carrier lives: the product definition ([PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers)) | 1, 8, 9 |
-| P6 (independent); P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); instance: lifetimes | By P6 work needs an admitted authority, and a record's presence or prose creates none, so work executes only under admitted upstream work authority, and a carrier's presence, lane, status or prose is neither the admission of a contract nor the admission of a growth basis. By P3 execution and closure bind one exact basis, so both read the same admitted contract, which shows what counts as completion and what still counts as failure. | [Carrier selection](#carrier-selection); [Execution contract admission](#execution-contract-admission); [Evaluation criteria and non-closure conditions](#evaluation-criteria-and-non-closure-conditions) | the contract's minimum fields: this member; the admission mechanism and the result and evidence surface: the product definition. The step side of admission is law at [ACTIVATION §1](ACTIVATION.md#admission), not a choice | 1, 8, 9 |
-| P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P0 (recovered); instance: several surfaces, carriers vary | By P3 one state binds one authority and basis, and by P6 a projection is not authority, so work state has one authority chain: goals own the work wave, the ticket owns its state and milestone authority its milestones, and a board, comment, index or summary is a projection that answers one question. By P5 contradictory authorities cannot both be read as satisfied, so contradiction among them blocks closure; by P4b a milestone's acceptance establishes only its own claim. A comment is a post: provisional until its content is adopted into the owning surface, with its own discussion state. Another carrier is lawful only as an explicit rebinding with no rival left. | [One-truth state projection and drift refusal (UP-009)](#one-truth-state-projection-and-drift-refusal-up-009); §1 [Comments](#comments), [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006); §2 [Default layout](#default-layout), [Bindings and projections](#bindings-and-projections), [Carrier substitution](#carrier-substitution); §4 [Status](#status), [Lanes](#lanes); §9 [Relationship to other surfaces](#relationship-to-other-surfaces); [POSTING_GUIDE §2](POSTING_GUIDE.md#2-boundary), [§7](POSTING_GUIDE.md#7-discussion-state-and-mutability), [§9](POSTING_GUIDE.md#9-ratification) | the default layout, the lanes and the minimum status sets: domain choices of this member, which a project may extend; a rebinding of ticket authority: the product definition; the post categories, structure and discussion states: [POSTING_GUIDE](POSTING_GUIDE.md) | 1, 6, 9 |
-| P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P3 (independent); instance: lifetimes | By P2 closure law repeated over one bounded scope can be applied once, so a sprint batches it; by P4b a deferred proof persists until paid, and by P6 closure needs its evidence, so a sprint defers only declared local proof, as escrow paid down at close review, and never batches away triage. Law-changing work re-enters at its own layer (P2), so it leaves the sprint. By P5 each close outcome is a result, so the sprint closes only when the close review has classified every item and debt entry, each classification mapped into the core, and the follow-up work is durable. | [§3](#3-sprint-rules); §1 [Sprints](#sprints) | the manifest fields, the sprint statuses, the escrow lists and the six close classifications and the debt outcomes with their mappings: domain choices of this member; whether debt may survive as follow-up: the governing method; the decision to offer a sprint as a batching carrier at all: a policy of this member | 1, 3, 9 |
-| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P6 (independent); P3 (independent); P1 (independent) | By P4b the reason a ticket exists must survive the run, so a ticket records the triage that admitted it: change intent, change class and re-entry point. By P2 work re-enters where the authorised outcome is unmet, and by P1 a familiar file carries no authority, so the upward walk checks each layer and re-enters at the highest layer found missing or insufficient, never at a familiar file. | §4 [Required fields](#required-fields), [Types](#types), [Category](#category), [Change class](#change-class), [Upward propagation check](#upward-propagation-check), [Triage metadata](#triage-metadata), [One durable record per ticket](#one-durable-record-per-ticket) | the required fields and the minimum types and categories: domain choices of this member, which a project may extend; the change classes: domain choices of [SPEC_METHOD §4](SPEC_METHOD.md#4-change-management) | 1, 9 |
-| P3 (independent); P6 (independent); P1 (independent); instance: several tenants | By P3 a lifecycle binds one exact subject, and each build tenant realises a separate subject, so one ticket closes at most one build-tenant lifecycle, and proof, closure, repricing and reopening stay tenant-local. By P6 one subject's evidence decides nothing for another, so one tenant's green status hides no other tenant's blocker. | §4 [Multi-build-tenant independence](#multi-build-tenant-independence); §6 [Multi-build-tenant review](#multi-build-tenant-review) | the suffixed ticket identifier and the `source_ticket` and `build_tenant` fields: domain choices of this member; tenant identity: the product definition's tenant registry | 1, 8, 9 |
-| P6 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); P4a (independent); P1 (independent); instance: migrations | By P6 two truth paths cannot both hold authority over one scope, and by P5 an absence is shown only by evidence, so a migration ticket closes only when the old truth path no longer holds authority in its declared scope, shown by negative or structural proof. By P1 a proxy or wrapper that imitates the new path is not it, so mixed state, proxies, wrappers and green tests alone do not count; by P4a a downstream path depends on its source, so a downstream ticket does not close while its source-carrier ticket is open. By P2 each further local rebuild adds cost with no new route to the outcome, and by P3 similar code does not establish one identity, so a credible recurrence forces an explicit library or commonisation review, never an automatic merge. | §6 [Declaration and checklist](#declaration-and-checklist), [Closure of a migration ticket](#closure-of-a-migration-ticket), [Strategy requirements](#strategy-requirements), [Recurring realisation and library declaration](#recurring-realisation-and-library-declaration), [Review disambiguation](#review-disambiguation), [Impacted interface review checklist](#impacted-interface-review-checklist), [Break order and break-to-closure map](#break-order-and-break-to-closure-map), [Mixed-state negative proof](#mixed-state-negative-proof); §4 [Inside-out sequencing](#inside-out-sequencing) | the declaration, the checklist, the strategy and library values, the recurrence thresholds, the review questions and the break order: domain choices of this member. The migration law is [SPEC_METHOD §7](SPEC_METHOD.md#7-migration), not a choice | 4, 9 |
-| P6 (independent); P1 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P5 (derived from P0 and P6, with P0's open-world premise); P0 (recovered); P2 (independent); P3 (independent) | By P6 authority to author is not independent authority to verify. By P1 and P3 a verdict means only the claim it binds, so a review verdict is bounded by its claim and traceable to it. By P0 and P4b a judgment or ruling must survive a change of actor, so it is recorded once, in its original terms, and reused while it applies; by P5 changed evidence invalidates what it affects. | §7 [Execution and verification authority separation (UP-007)](#execution-and-verification-authority-separation-up-007), [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity) | the four repricing dispositions and the predicate and refinement for a material repricing decision: this member. The assessment protocol and the reuse law are [EVALUATION §3](EVALUATION.md#3-independent-assessment) and [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse), not choices | 7, 9 |
-| P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable) | By P5 a claim is satisfied only by valid evidence for each obligation, under the conjunction of FOUNDATIONS §4, so a work claim is complete only when every applicable obligation is satisfied and no non-closure condition remains. By P6 review evaluates and does not decide, so its occurrence is not the closing event; by P6 a test's expected result needs work authority, so it comes from admitted work authority, never from the implementation. | §7 [Condition-based closure and reuse](#condition-based-closure-and-reuse), [Test case authority](#test-case-authority) | the five-step reconciliation order: this member. The conjunction and the general test law are [FOUNDATIONS §4](FOUNDATIONS.md#conjunction-of-results) and [ASSURANCE §3](ASSURANCE.md#3-test-authority), not choices | 3, 9 |
-| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise) | By P1 a term's spelling carries no meaning, and by P3 it resolves under one context and basis, so a ticket's terms resolve under the project's semantic resolution. By P5 an unresolved or multiply resolved material term leaves the claim undecided, so it blocks admission and closure of the affected claim until its owner resolves it. | [Bounded-context term binding](#bounded-context-term-binding) | none here: the resolution law is [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution) | 2, 6 |
-| P2 (independent); P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P0 (recovered); instance: carriers vary | By P2 the method fixes only what the outcome needs, so any carrier shape that keeps the required fields and sections is lawful. By P0 an actor holds only bounded context, so it reads this member only for the question a derived surface leaves open. | [§8](#8-recommended-shapes); §9 [Operating mode](#operating-mode); the opening paragraph of this section | the three recommended shapes, the default local-file carrier and its search commands: domain choices of this member; a policy of this member: an actor reads this member only for the question a derived surface leaves open, applying ACTIVATION §2 Acquisition | 1, 6 |
+| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); P2 (independent); P6 (independent); P0 (recovered); instance: lifetimes | By P0 an actor's context does not outlive its run, and by P4b a step-produced fact that is not recorded is lost, so an obligation that must outlive the run is recorded on a carrier whose lifetime covers it before the run returns. By P2 nothing is added that the outcome does not need, so every execution runs under one run-scoped contract drawn from the smallest such carrier (an admitted ticket, a sprint entry or the run itself), and a durable ticket is created only for state that must survive; by P6 creating one needs ticket-state authority. | [Carrier selection](#carrier-selection); [Work carriers](#work-carriers) [Goals](#goals), [Ticket records](#ticket-records), [Execution contracts](#execution-contracts) | the carrier kinds and the selection table, which apply this order to named lifetimes: a policy of this member; where each carrier lives: the product definition ([PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers)) | 1, 8, 9 |
+| P6 (independent); P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); instance: lifetimes | By P6 work needs an admitted authority, and a record's presence or prose creates none, so work executes only under admitted upstream work authority, and a carrier's presence, lane, status or prose is neither the admission of a contract nor the admission of a growth basis. By P3 execution and closure bind one exact basis, so both read the same admitted contract, which shows what counts as completion and what still counts as failure. | [Carrier selection](#carrier-selection); [Execution contract admission](#execution-contract-admission); [Evaluation criteria and non-closure conditions](#evaluation-criteria-and-non-closure-conditions) | the contract's minimum fields: this member; the admission mechanism and the result and evidence surface: the product definition. The step side of admission is law at [ACTIVATION, Admission](ACTIVATION.md#admission), not a choice | 1, 8, 9 |
+| P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P0 (recovered); instance: several surfaces, carriers vary | By P3 one state binds one authority and basis, and by P6 a projection is not authority, so work state has one authority chain: goals own the work wave, the ticket owns its state and milestone authority its milestones, and a board, comment, index or summary is a projection that answers one question. By P5 contradictory authorities cannot both be read as satisfied, so contradiction among them blocks closure; by P4b a milestone's acceptance establishes only its own claim. A comment is a post: provisional until its content is adopted into the owning surface, with its own discussion state. Another carrier is lawful only as an explicit rebinding with no rival left. | [One-truth state projection and drift refusal (UP-009)](#one-truth-state-projection-and-drift-refusal-up-009); [Work carriers](#work-carriers) [Comments](#comments), [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006); [Layout and authority](#layout-and-authority) [Default layout](#default-layout), [Bindings and projections](#bindings-and-projections), [Carrier substitution](#carrier-substitution); [Ticket rules](#ticket-rules) [Status](#status), [Lanes](#lanes); [Operating mode and relationships](#operating-mode-and-relationships) [Relationship to other surfaces](#relationship-to-other-surfaces); [POSTING_GUIDE, Boundary](POSTING_GUIDE.md#boundary), [POSTING_GUIDE, Discussion state and mutability](POSTING_GUIDE.md#discussion-state-and-mutability), [POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification) | the default layout, the lanes and the minimum status sets: domain choices of this member, which a project may extend; a rebinding of ticket authority: the product definition; the post categories, structure and discussion states: [POSTING_GUIDE](POSTING_GUIDE.md) | 1, 6, 9 |
+| P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P3 (independent); instance: lifetimes | By P2 closure law repeated over one bounded scope can be applied once, so a sprint batches it; by P4b a deferred proof persists until paid, and by P6 closure needs its evidence, so a sprint defers only declared local proof, as escrow paid down at close review, and never batches away triage. Law-changing work re-enters at its own layer (P2), so it leaves the sprint. By P5 each close outcome is a result, so the sprint closes only when the close review has classified every item and debt entry, each classification mapped into the core, and the follow-up work is durable. | [Sprint rules](#sprint-rules); [Work carriers](#work-carriers) [Sprints](#sprints) | the manifest fields, the sprint statuses, the escrow lists and the six close classifications and the debt outcomes with their mappings: domain choices of this member; whether debt may survive as follow-up: the governing method; the decision to offer a sprint as a batching carrier at all: a policy of this member | 1, 3, 9 |
+| P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P6 (independent); P3 (independent); P1 (independent) | By P4b the reason a ticket exists must survive the run, so a ticket records the triage that admitted it: change intent, change class and re-entry point. By P2 work re-enters where the authorised outcome is unmet, and by P1 a familiar file carries no authority, so the upward walk checks each layer and re-enters at the highest layer found missing or insufficient, never at a familiar file. | [Ticket rules](#ticket-rules) [Required fields](#required-fields), [Types](#types), [Category](#category), [Change class](#change-class), [Upward propagation check](#upward-propagation-check), [Triage metadata](#triage-metadata), [One durable record per ticket](#one-durable-record-per-ticket) | the required fields and the minimum types and categories: domain choices of this member, which a project may extend; the change classes: domain choices of [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) | 1, 9 |
+| P3 (independent); P6 (independent); P1 (independent); instance: several tenants | By P3 a lifecycle binds one exact subject, and each build tenant realises a separate subject, so one ticket closes at most one build-tenant lifecycle, and proof, closure, repricing and reopening stay tenant-local. By P6 one subject's evidence decides nothing for another, so one tenant's green status hides no other tenant's blocker. | [Ticket rules](#ticket-rules) [Multi-build-tenant independence](#multi-build-tenant-independence); [Implementation migration](#implementation-migration) [Multi-build-tenant review](#multi-build-tenant-review) | the suffixed ticket identifier and the `source_ticket` and `build_tenant` fields: domain choices of this member; tenant identity: the product definition's tenant registry | 1, 8, 9 |
+| P6 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P3 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); P4a (independent); P1 (independent); instance: migrations | By P6 two truth paths cannot both hold authority over one scope, and by P5 an absence is shown only by evidence, so a migration ticket closes only when the old truth path no longer holds authority in its declared scope, shown by negative or structural proof. By P1 a proxy or wrapper that imitates the new path is not it, so mixed state, proxies, wrappers and green tests alone do not count; by P4a a downstream path depends on its source, so a downstream ticket does not close while its source-carrier ticket is open. By P2 each further local rebuild adds cost with no new route to the outcome, and by P3 similar code does not establish one identity, so a credible recurrence forces an explicit library or commonisation review, never an automatic merge. | [Implementation migration](#implementation-migration) [Declaration and checklist](#declaration-and-checklist), [Closure of a migration ticket](#closure-of-a-migration-ticket), [Strategy requirements](#strategy-requirements), [Recurring realisation and library declaration](#recurring-realisation-and-library-declaration), [Review disambiguation](#review-disambiguation), [Impacted interface review checklist](#impacted-interface-review-checklist), [Break order and break-to-closure map](#break-order-and-break-to-closure-map), [Mixed-state negative proof](#mixed-state-negative-proof); [Ticket rules](#ticket-rules) [Inside-out sequencing](#inside-out-sequencing) | the declaration, the checklist, the strategy and library values, the recurrence thresholds, the review questions and the break order: domain choices of this member. The migration law is [SPEC_METHOD, Migration](SPEC_METHOD.md#migration), not a choice | 4, 9 |
+| P6 (independent); P1 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P5 (derived from P0 and P6, with P0's open-world premise); P0 (recovered); P2 (independent); P3 (independent) | By P6 authority to author is not independent authority to verify. By P1 and P3 a verdict means only the claim it binds, so a review verdict is bounded by its claim and traceable to it. By P0 and P4b a judgment or ruling must survive a change of actor, so it is recorded once, in its original terms, and reused while it applies; by P5 changed evidence invalidates what it affects. | [Authority, judgment, closure and state](#authority-judgment-closure-and-state) [Execution and verification authority separation (UP-007)](#execution-and-verification-authority-separation-up-007), [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity) | the four repricing dispositions and the predicate and refinement for a material repricing decision: this member. The assessment protocol and the reuse law are [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) and [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), not choices | 7, 9 |
+| P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable) | By P5 a claim is satisfied only by valid evidence for each obligation, under the conjunction of [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra), so a work claim is complete only when every applicable obligation is satisfied and no non-closure condition remains. By P6 review evaluates and does not decide, so its occurrence is not the closing event; by P6 a test's expected result needs work authority, so it comes from admitted work authority, never from the implementation. | [Authority, judgment, closure and state](#authority-judgment-closure-and-state) [Condition-based closure and reuse](#condition-based-closure-and-reuse), [Test case authority](#test-case-authority) | the five-step reconciliation order: this member. The conjunction and the general test law are [FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results) and [ASSURANCE, Test authority](ASSURANCE.md#test-authority), not choices | 3, 9 |
+| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise) | By P1 a term's spelling carries no meaning, and by P3 it resolves under one context and basis, so a ticket's terms resolve under the project's semantic resolution. By P5 an unresolved or multiply resolved material term leaves the claim undecided, so it blocks admission and closure of the affected claim until its owner resolves it. | [Bounded-context term binding](#bounded-context-term-binding) | none here: the resolution law is [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution) | 2, 6 |
+| P2 (independent); P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P0 (recovered); instance: carriers vary | By P2 the method fixes only what the outcome needs, so any carrier shape that keeps the required fields and sections is lawful. By P0 an actor holds only bounded context, so it reads this member only for the question a derived surface leaves open. | [Recommended shapes](#recommended-shapes); [Operating mode and relationships](#operating-mode-and-relationships) [Operating mode](#operating-mode); the opening paragraph of this section | the three recommended shapes, the default local-file carrier and its search commands: domain choices of this member; a policy of this member: an actor reads this member only for the question a derived surface leaves open, applying [ACTIVATION, Acquisition](ACTIVATION.md#acquisition) | 1, 6 |
 
 The standing of these consequences is stated in
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §1 to §9, and for POSTING_GUIDE §2, §7 and §9,
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
+The table accounts for §1 to §9, and for [POSTING_GUIDE, Boundary](POSTING_GUIDE.md#boundary), [POSTING_GUIDE, Discussion state and mutability](POSTING_GUIDE.md#discussion-state-and-mutability) and [POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification),
 which have no family table of their own.
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, the carrier for a lifetime: [SPEC_METHOD §4 Carriers](SPEC_METHOD.md#carriers), which selects a change's carrier for its required lifetime and takes the smallest lawful carrier from Carrier selection; [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), which binds where each carrier kind lives and selects none; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 41, where a proposed change to work carriers is judged under Carrier selection; [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity), whose record lives in the carrier selected under §5.
-- Row 2, execution under admitted authority: [ACTIVATION §1 Admission](ACTIVATION.md#admission), where a contract carries the states this section names and a carrier's presence, lane or label is never admission; the [ODD family table](ODD.md#foundation-to-law), whose row for the manual walkthrough imports F13 for admission against deterministic criteria.
-- Row 3, one authority chain and its projections: [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), whose `ticketing` bindings locate the carriers and keep the work wave with goals, ticket state with the ticket and commentary outside authority; [§8](#8-recommended-shapes), where another shape is bound under §2 only with the same fields.
-- Row 4, sprints as batches: [SPEC_METHOD §4 Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary), whose close review takes its mechanics, escrow and classifications from §3, and [Change classes](SPEC_METHOD.md#change-classes), where a close classification that names a layer is a result mapped at §3 and carries the class at which the work re-enters; [UX §12 UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), where each finding takes one of the six close classifications, [UX §15](UX.md#15-results-of-this-profile), which maps none of them again, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F13; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 48, where a sprint status or classification decides no admission, compliance or closure; [Status](#status), where the sprint statuses are declared states and the close classifications are results mapped at §3; [Condition-based closure and reuse](#condition-based-closure-and-reuse), where sprint-close law still applies to a result recorded without review; [§8](#8-recommended-shapes), whose sprint manifest carries the fields of §3.
-- Row 5, the triage a ticket records and the upward walk: [SPEC_METHOD §4 Change classes](SPEC_METHOD.md#change-classes), which has the class recorded on the carrier under §4 Change class; [Sprint admission](#sprint-admission), whose included tickets still record their triage metadata; [Carrier selection](#carrier-selection), whose ticket-shaped contract carries the required fields of §4; [§8](#8-recommended-shapes), whose ordinary ticket carries the required fields and triage metadata.
-- Row 6, tenant-local lifecycles: [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding), Development of several tenants, where the independence of each tenant's ticket lifecycle and the review of its tickets are this section's; [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), which names the multi-build-tenant work-item relation in the build-tenancy context and whose tenant registry supplies tenant identity.
-- Row 7, migration tickets: [DESIGN_MODULE §10 Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), which refines the recurrence rule of Recurring realisation and library declaration as a design-review obligation for a Product that adopts that profile; [Status](#status), where `migration_strategy` and `library_usage` are declared states of their carriers; [§8](#8-recommended-shapes), whose migration ticket carries the declaration and checklist of §6.
-- Row 8, authority to author, to verify and to rule: [EVALUATION §3](EVALUATION.md#3-independent-assessment), which takes from UP-007 the boundaries at which independent assessment is required and relabels no self-review in a fresh context; [EXECUTIVE_BASELINE §10](EXECUTIVE_BASELINE.md#10-derived-reviewer-frame), [§12 step 4](EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result) and [§17](EXECUTIVE_BASELINE.md#17-actor-binding-and-independence), and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for the Reviewer imports F13 for when independent assessment is required; [SPEC_METHOD §4 Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment), where the recorded J and O continuity rules are Recorded judgment and owner-ruling continuity's; [Recurring realisation and library declaration](#recurring-realisation-and-library-declaration), where a repricing input blocks no bounded claim unless the owning authority admits the follow-up.
-- Row 9, closure by condition and test authority: [SPEC_METHOD §4 Consistency gate](SPEC_METHOD.md#consistency-gate), which applies the closure condition as the gate over a change span and the ticket-local test-case rule to a code and test mismatch, and [§9](SPEC_METHOD.md#9-evidence), which names the evidence the condition requires for a realisation claim; [EXECUTIVE_BASELINE §22](EXECUTIVE_BASELINE.md#22-closure), where a work item closes by this condition, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for qualification and closure imports F13 for the closure condition; [ASSURANCE §3](ASSURANCE.md#3-test-authority), where the derivation of each test case from admitted work authority is Test case authority's; [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006), where each milestone is a work claim under the closure condition.
-- Row 10, term binding: no separate consumer applies. The resolution law a ticket's terms resolve under is [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution)'s, as the choice column states; the block on admission and closure acts inside Execution contract admission and Condition-based closure and reuse of this member, and no section of another member names this binding.
-- Row 11, carrier shape and reading this member: no separate consumer applies. A project's carrier layout is bound under [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers) and scaffolded by [§12](PRODUCT_DEFINITION.md#12-bootstrap), which name their own defaults and not these shapes; the reading rule applies ACTIVATION §2 Acquisition, as the choice column states, and no other section applies it.
+- Row 1, the carrier for a lifetime: [SPEC_METHOD, Carriers](SPEC_METHOD.md#carriers), which selects a change's carrier for its required lifetime and takes the smallest lawful carrier from Carrier selection; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which binds where each carrier kind lives and selects none; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 41, where a proposed change to work carriers is judged under Carrier selection; [Recorded judgment and owner-ruling continuity](#recorded-judgment-and-owner-ruling-continuity), whose record lives in the carrier selected under §5.
+- Row 2, execution under admitted authority: [ACTIVATION, Admission](ACTIVATION.md#admission), where a contract carries the states this section names and a carrier's presence, lane or label is never admission; the [ODD family table](ODD.md#foundation-to-law), whose row for the manual walkthrough imports F13 for admission against deterministic criteria.
+- Row 3, one authority chain and its projections: [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose `ticketing` bindings locate the carriers and keep the work wave with goals, ticket state with the ticket and commentary outside authority; [Recommended shapes](#recommended-shapes), where another shape is bound under §2 only with the same fields.
+- Row 4, sprints as batches: [SPEC_METHOD, Sprint execution boundary](SPEC_METHOD.md#sprint-execution-boundary), whose close review takes its mechanics, escrow and classifications from §3, and [Change classes](SPEC_METHOD.md#change-classes), where a close classification that names a layer is a result mapped at §3 and carries the class at which the work re-enters; [UX, UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), where each finding takes one of the six close classifications, [UX, Results of this profile](UX.md#results-of-this-profile), which maps none of them again, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F13; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 48, where a sprint status or classification decides no admission, compliance or closure; [Status](#status), where the sprint statuses are declared states and the close classifications are results mapped at §3; [Condition-based closure and reuse](#condition-based-closure-and-reuse), where sprint-close law still applies to a result recorded without review; [Recommended shapes](#recommended-shapes), whose sprint manifest carries the fields of §3.
+- Row 5, the triage a ticket records and the upward walk: [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes), which has the class recorded on the carrier under §4 Change class; [Sprint admission](#sprint-admission), whose included tickets still record their triage metadata; [Carrier selection](#carrier-selection), whose ticket-shaped contract carries the required fields of §4; [Recommended shapes](#recommended-shapes), whose ordinary ticket carries the required fields and triage metadata.
+- Row 6, tenant-local lifecycles: [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), Development of several tenants, where the independence of each tenant's ticket lifecycle and the review of its tickets are this section's; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which names the multi-build-tenant work-item relation in the build-tenancy context and whose tenant registry supplies tenant identity.
+- Row 7, migration tickets: [DESIGN_MODULE, Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), which refines the recurrence rule of Recurring realisation and library declaration as a design-review obligation for a Product that adopts that profile; [Status](#status), where `migration_strategy` and `library_usage` are declared states of their carriers; [Recommended shapes](#recommended-shapes), whose migration ticket carries the declaration and checklist of §6.
+- Row 8, authority to author, to verify and to rule: [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), which takes from UP-007 the boundaries at which independent assessment is required and relabels no self-review in a fresh context; [EXECUTIVE_BASELINE, Derived Reviewer frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame), [EXECUTIVE_BASELINE, Executive evaluates the work result](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result) and [EXECUTIVE_BASELINE, Actor binding and independence](EXECUTIVE_BASELINE.md#actor-binding-and-independence), and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for the Reviewer imports F13 for when independent assessment is required; [SPEC_METHOD, Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment), where the recorded J and O continuity rules are Recorded judgment and owner-ruling continuity's; [Recurring realisation and library declaration](#recurring-realisation-and-library-declaration), where a repricing input blocks no bounded claim unless the owning authority admits the follow-up.
+- Row 9, closure by condition and test authority: [SPEC_METHOD, Consistency gate](SPEC_METHOD.md#consistency-gate), which applies the closure condition as the gate over a change span and the ticket-local test-case rule to a code and test mismatch, and [SPEC_METHOD, Evidence of claims](SPEC_METHOD.md#evidence-of-claims), which names the evidence the condition requires for a realisation claim; [EXECUTIVE_BASELINE, Closure](EXECUTIVE_BASELINE.md#closure), where a work item closes by this condition, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for qualification and closure imports F13 for the closure condition; [ASSURANCE, Test authority](ASSURANCE.md#test-authority), where the derivation of each test case from admitted work authority is Test case authority's; [Milestones and phase-scoped truth (UP-006)](#milestones-and-phase-scoped-truth-up-006), where each milestone is a work claim under the closure condition.
+- Row 10, term binding: no separate consumer applies. The resolution law a ticket's terms resolve under is [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution)'s, as the choice column states; the block on admission and closure acts inside Execution contract admission and Condition-based closure and reuse of this member, and no section of another member names this binding.
+- Row 11, carrier shape and reading this member: no separate consumer applies. A project's carrier layout is bound under [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers) and scaffolded by [PRODUCT_DEFINITION, Bootstrap](PRODUCT_DEFINITION.md#bootstrap), which name their own defaults and not these shapes; the reading rule applies [ACTIVATION, Acquisition](ACTIVATION.md#acquisition), as the choice column states, and no other section applies it.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -664,9 +664,9 @@ applies the same P3/P4b identity and retained-obligation premises to findings
 that outlive review. P6 keeps the assessment source, decision ledger and
 artifact effects distinct, and P2 avoids an empty report or redundant ticket.
 One report per finding-bearing review, the item fields and the three item
-states are explicit carrier choices of §4. Verification still uses EVALUATION
+states are explicit carrier choices of [Ticket rules](#ticket-rules). Verification still uses EVALUATION
 and the applicable cadence rather than treating a state label as proof. The
-consumers are EVALUATION §4's report effect, EXECUTIVE_BASELINE §5/§12's triage
+consumers are [EVALUATION, Review results](EVALUATION.md#review-results)'s report effect, [EXECUTIVE_BASELINE, Profile terms](EXECUTIVE_BASELINE.md#profile-terms)/§12's triage
 and repair decisions, §7's closure and §8's ticket shape.
 
 ### Carrier selection
@@ -688,7 +688,7 @@ is the current run (P2, P4b, P6).
 
 "Ticket-shaped" describes the categorisation, closure criteria, proof
 surface, non-closure conditions and the other required execution-contract
-fields (§4, Required fields). It creates no durable ticket identity and no
+fields ([Required fields](#required-fields)). It creates no durable ticket identity and no
 ticket-lane state (P3).
 
 Absence of a durable ticket neither requires nor authorises creating one.
@@ -700,7 +700,7 @@ explicit instruction from ticket-state authority to create a durable record
 selects that durability; it does not admit an execution contract or widen
 its upstream work authority (P6, P2).
 
-The step side of admission is [ACTIVATION §1](ACTIVATION.md#admission) and
+The step side of admission is [ACTIVATION, Admission](ACTIVATION.md#admission) and
 is defined there once: drafting versus admission inside one invocation, the
 condition under which execution may begin, what admission may never be
 inferred from (including ticket or sprint presence, lane placement and
@@ -714,7 +714,7 @@ result with its coordinates is recorded there. A carrier's lane, status or
 prose that asserts admission without those coordinates is not admission
 evidence, and the contract it describes remains drafted or rejected.
 
-When admission is absent or rejected, ACTIVATION §1 returns the missing
+When admission is absent or rejected, [ACTIVATION, The step](ACTIVATION.md#the-step) returns the missing
 work authority without execution. Before that return, an obligation that
 must survive the run is carried as follows (P4b, P6): it becomes a
 sprint-local entry when its lifetime stays inside the admitted sprint;
@@ -731,10 +731,10 @@ through proof, gap analysis and repricing (P6, P2).
 The selected carrier is also the work reference for context construction and
 continuation: bind its current question, subject and basis, result and evidence
 references, and surviving obligations. Apply
-[ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope) to that
-bounded acquisition, [§5](ACTIVATION.md#5-work-state-and-restart) to current
+[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) to that
+bounded acquisition, [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) to current
 work state, the disposable actor account and resumption, and
-[§7](ACTIVATION.md#7-closed-result-and-reuse) to closed results and reuse.
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) to closed results and reuse.
 The ticket retains its [work-state authority](#one-truth-state-projection-and-drift-refusal-up-009);
 an actor's account cannot replace the carrier, governing sources or current
 evidence. Preserve results, step-produced facts and owner rulings through
@@ -747,23 +747,23 @@ requirement and confers no ticket-state authority (P0, P3, P4b, P6).
 
 The runtime execution flow should treat a ticket, a sprint entry or a
 drafted work contract as an admission candidate, never as automatic truth;
-the contract carries at minimum the states named in ACTIVATION §1
+the contract carries at minimum the states named in [ACTIVATION, The step](ACTIVATION.md#the-step)
 (drafted, admitted, rejected, superseded). An admitted execution contract
 should be recorded on the selected durable work carrier, including an event log
 where the execution binding requires one. It is available to prompt assembly
 where applicable, and to later closure checking, so that execution and
 closure read the same admitted basis. A binding that requires an event log
 still requires that log; a human or mixed binding may select another durable
-carrier under [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding)
+carrier under [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding)
 (P6, P4b). The refusal of self-certification
-is ACTIVATION §1.
+is [ACTIVATION, The step](ACTIVATION.md#the-step).
 
 Admission validates a contract against its cited product outcome,
 prerequisite or experiment basis and does not admit that basis (ACTIVATION
 §1). Admission or renewal of the basis belongs to the authority owning the
 selected goals work wave, or its explicitly bounded proxy, and stays
 durably legible in the existing goals or ticket authority
-([SPEC_METHOD §3](SPEC_METHOD.md#3-outcome-conservation)). A ticket's
+([SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation)). A ticket's
 `active` status, its lane, or an admitted or retained contract is therefore
 never the admission of a growth basis (P6, P2).
 
@@ -787,12 +787,12 @@ they are the anti-self-deception surface for execution (P6).
 Residual implementation debt outside the claimed acceptance path is not by
 itself a non-closure condition. It may be deferred only under the
 path-relative authority and explicit disposition rules of
-[SPEC_METHOD §7](SPEC_METHOD.md#constitutional-migration-options) (P2).
+[SPEC_METHOD, Constitutional migration options](SPEC_METHOD.md#constitutional-migration-options) (P2).
 
 ### Bounded-context term binding
 
 Ticket and work-instruction terms resolve under the bounded-context
-semantic resolution of PRODUCT_DEFINITION §5. A ticket may use an
+semantic resolution of [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution). A ticket may use an
 unqualified term when its cited product, re-entry surface, execution basis
 and affected scope select exactly one bounded-context meaning (P1, P3).
 
@@ -808,18 +808,18 @@ admission and closure for the affected claim. Opening or updating the
 ticket records the pressure and does not cure it; resolution re-enters at
 the authority that owns the missing context or semantic relation (P1, P5).
 
-## 6. Implementation migration
+## Implementation migration
 
 ### Declaration and checklist
 
 A ticket with `ticket_category: implementation_migration` carries both an
 explicit migration declaration block and a hard migration checklist. Both
 are part of the ticket authority, not optional commentary.
-[SPEC_METHOD §7](SPEC_METHOD.md#7-migration) defines the migration law;
+[SPEC_METHOD, Migration](SPEC_METHOD.md#migration) defines the migration law;
 this category defines the minimum ticket-local declaration and checklist
 that a reviewer can check before accepting a closure claim on one concrete
 work item, and is the local enforcement surface for the inside-out
-migration law of SPEC_METHOD §7 (P6, P4b, P3).
+migration law of [SPEC_METHOD, Migration](SPEC_METHOD.md#migration) (P6, P4b, P3).
 
 The declaration states: the migration strategy used for this work item; the
 exact affected migration scope; every explicitly excluded or disjoint
@@ -852,7 +852,7 @@ The ticket carries at least this checklist in live markdown form:
 ```
 
 Where no excluded or disjoint scope exists, the second item is satisfied by
-declaring that absence explicitly, as the migration example of §8 writes
+declaring that absence explicitly, as the migration example of [Recommended shapes](#recommended-shapes) writes
 it; silence does not satisfy it (P6).
 
 The required fields are `migration_strategy`, with the values
@@ -884,16 +884,16 @@ successor ticket is created, because a false closure claim is a
 ticket-method defect, not only a code defect (P6, P4b).
 
 An intermediate product-slice milestone inside an open migration ticket may
-be accepted under the path-relative promotion rule of SPEC_METHOD §7, which
+be accepted under the path-relative promotion rule of [SPEC_METHOD, Migration](SPEC_METHOD.md#migration), which
 also states how the slice's identity and acceptance criteria derive and
 that ticket wording cannot narrow that authority away. The ticket-local
 consequence: the ticket remains active and does not claim migration
 closure until the migration checklist and the final closure law are
 satisfied; its `active` status renews none of the accepted slice's
 exhausted growth authority; and removal, demotion and closure-proof work
-may continue within the bound SPEC_METHOD §7 states, further material
+may continue within the bound [SPEC_METHOD, Migration](SPEC_METHOD.md#migration) states, further material
 producer or consumer growth requiring another basis admitted under
-SPEC_METHOD §3 (P2, P6; §1, Milestones).
+[SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation) (P2, P6; §1, Milestones).
 
 ### Strategy requirements
 
@@ -912,7 +912,7 @@ sideways reference line or prior implementation boundary treated as source
 material; the module and interface adjudication surface; and explicit
 classifications for inherited modules, interfaces, carriers, projections
 and proof surfaces, each `carry_across`, `redundant` or `rewrite`
-([SPEC_METHOD §7](SPEC_METHOD.md#fundamental-migration) defines the three).
+([SPEC_METHOD, Fundamental migration](SPEC_METHOD.md#fundamental-migration) defines the three).
 Unclassified inherited implementation blocks closure (P6, P3).
 
 ### Recurring realisation and library declaration
@@ -935,7 +935,7 @@ boundary-local cleanup, then a tenant-local reusable library or
 commonisation surface, then shared or common propagation only through
 separate design re-entry (P2, P3). A Product that adopts DESIGN_MODULE
 also applies its refinement,
-[§10 Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction),
+[DESIGN_MODULE, Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction),
 which makes the same rule a design-review obligation and states what
 counts as a commonisation candidate; it adds no rival threshold.
 
@@ -943,7 +943,7 @@ A reusable pattern discovered during the active ticket remains under the
 second- and third-recurrence rules. Outside those rules and the current
 claim's applicable hard stops it is repricing input: it does not block the
 bounded claim or require a follow-up ticket unless the owning authority
-admits that follow-up (P2; §7, Execution and verification authority
+admits that follow-up (P2; [Authority, judgment, closure and state](#authority-judgment-closure-and-state), Execution and verification authority
 separation).
 
 ### Multi-build-tenant review
@@ -955,7 +955,7 @@ own proof surface and closure law; one tenant's green proof does not stand
 in for another tenant's closure; and reopening, repricing and successor
 work remain tenant-local unless the upstream source, product or design
 ticket itself must change (P3, P6;
-§4, Multi-build-tenant independence).
+[Multi-build-tenant independence](#multi-build-tenant-independence)).
 
 ### Review disambiguation
 
@@ -1038,7 +1038,7 @@ An implementation migration ticket that touches a core interface includes
 a `Required Break Order` or an equivalent ordered execution section. The
 order starts at the authoritative source carrier and moves outward
 (P4b, P6;
-[SPEC_METHOD §7](SPEC_METHOD.md#hard-break-discipline)):
+[SPEC_METHOD, Hard-break discipline](SPEC_METHOD.md#hard-break-discipline)):
 
 1. discover the full best-guess interface family;
 2. publish or admit the new source carrier;
@@ -1090,14 +1090,14 @@ that one legacy shim is bypassed is not sufficient when the live authority
 path already bypasses that shim through other helpers, loaders or rebuild
 paths (P4b, P6).
 
-## 7. Authority, judgment, closure and state
+## Authority, judgment, closure and state
 
 The generic law is tier 1: a constructor's self-review is construction
 output and the independent-assessment protocol is
-[EVALUATION §3](EVALUATION.md#3-independent-assessment); acceptance as the
+[EVALUATION, Independent assessment](EVALUATION.md#independent-assessment); acceptance as the
 decision owner's disposition, and closure by stated condition rather than
-by reviewer approval, is [EVALUATION §5](EVALUATION.md#5-acceptance); reuse
-of a closed result is [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse).
+by reviewer approval, is [EVALUATION, Acceptance](EVALUATION.md#acceptance); reuse
+of a closed result is [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse).
 This section states what those laws require of work carriers.
 
 ### Execution and verification authority separation (UP-007)
@@ -1106,7 +1106,7 @@ Authority to author or implement a change is not independent authority to
 verify it. What counts as independent, including that the reviewer is
 not the author of the reviewed subject, and the protocol an independent
 assessment follows are
-[EVALUATION §3](EVALUATION.md#3-independent-assessment). Where
+[EVALUATION, Independent assessment](EVALUATION.md#independent-assessment). Where
 independent review is required, the reviewer identifies the exact
 subject, basis, scope, exclusions, evidence, verdict and unresolved
 findings (P6). Review
@@ -1117,7 +1117,7 @@ Self-review remains useful authoring evidence and cannot be relabelled as
 independent. Human authority may accept or reject the claim; it does not
 make implementer self-review independent. The boundaries at which this
 method requires independent assessment are this member's policy, which
-EVALUATION §3 names; a governing basis may add others, as that section
+[EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) names; a governing basis may add others, as that section
 states. Independent review is required at
 product, qualification, release and explicitly risk-bearing boundaries that
 claim it, not for every local implementation step (P6, P2).
@@ -1132,7 +1132,7 @@ review round (P6, P4b).
 A ticket's review verdict is bounded by the exact reviewed claim and its
 applicable hard stops. When a finding blocks current promotion, and what a
 valid observation outside that boundary does, are stated once at
-[EVALUATION §5 When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion);
+[EVALUATION, When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion);
 this carrier applies that section to a ticket's review and adds no
 trigger (P2, P6).
 
@@ -1142,8 +1142,8 @@ distinct from agent interpretation. Opening a ticket records the
 obligation and does not satisfy it, and an agent cannot widen the ruling
 while recording it (P6, P4b).
 
-Where the agentic construction relation applies (ACTIVATION §1, bound to
-this method by [SPEC_METHOD §8](SPEC_METHOD.md#8-bounded-execution-in-this-method)),
+Where the agentic construction relation applies ([ACTIVATION, The step](ACTIVATION.md#the-step), bound to
+this method by [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method)),
 the active work item identifies the selected execution basis, the bounded
 affected relation set, the delegated construction and assessment authority,
 and the re-entry conditions. It may point to accepted design and existing
@@ -1151,29 +1151,29 @@ evidence carriers rather than restate them. Ticket state, ticket prose or
 an admitted execution contract cannot widen that basis or substitute for
 the live-surface assessment the relation requires (P6, P0).
 
-The reviewable transition (ACTIVATION §7, Transition evidence) may be
+The reviewable transition ([ACTIVATION, Transition evidence](ACTIVATION.md#transition-evidence)) may be
 carried by an existing ticket, commentary, commit, qualification or
 release-evidence surface. No new ticket state, document type, review round
 or approval ceremony is required. This member carries selection and
-traceability; ACTIVATION §1 and SPEC_METHOD §8 own the execution semantics
+traceability; [ACTIVATION, The step](ACTIVATION.md#the-step) and [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method) own the execution semantics
 (P2, P6).
 
 ### Recorded judgment and owner-ruling continuity
 
 A residual judgment that another activation needs is recorded once, with
-its owning work, in the existing carrier selected under §5. The record
+its owning work, in the existing carrier selected under [From carrier to execution](#from-carrier-to-execution). The record
 identifies the question; the exact subject and governing basis; the
 supporting computed facts and evidence; the responsible actor and its
 authority; the conclusion and its scope; the uncertainty; and a concrete
 revising observation that lets a consumer determine whether the conclusion
 still applies. A question settled by rule needs no invented J record (P4b,
 P6; C, J and O are
-the annotations of [SPEC_METHOD §4](SPEC_METHOD.md#computed-classification-and-treatment)).
+the annotations of [SPEC_METHOD, Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment)).
 
 Later roles and resumed runs recover the result and check its
 applicability rather than re-author unchanged judgment. Reuse and
 invalidation are
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse): changed material
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse): changed material
 inputs, a declared revising observation or a changed basis invalidate
 the affected result, preserving the original result and its successor
 relation and keeping only demonstrably independent results, and a new
@@ -1185,7 +1185,7 @@ current C outputs; reuse cannot silently turn unknown facts into
 established premises (P4b, P5). Required independent assessment may consume valid C, but
 its assessor acquires sufficient exact evidence and supplies its own
 judgment under the actual independence condition; reusing the author's J
-cannot satisfy that condition (P6; EVALUATION §3).
+cannot satisfy that condition (P6; [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)).
 
 A direct or lawfully proxied owner ruling is recorded in its original
 wording, with its owner, exact subject and basis, permitted scope and
@@ -1224,10 +1224,10 @@ owner lawfully establishes the recorded disposition for this exact
 obligation, subject and basis, with every applicable condition satisfied
 and every surviving obligation preserved.** This is the repricing predicate
 owned here; it is not candidate acceptance under
-[ACTIVATION §3 Disposition](ACTIVATION.md#disposition), and it does not claim
+[ACTIVATION, Disposition](ACTIVATION.md#disposition), and it does not claim
 that the underlying work was delivered. The result retains the decision,
 its chosen state and its evidence, and refines the core values of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results) as follows:
+[FOUNDATIONS, Results](FOUNDATIONS.md#results) as follows:
 
 | Repricing result | Core value | Meaning for the repricing predicate |
 |---|---|---|
@@ -1259,20 +1259,20 @@ This condition is the
 [conjunction of results](FOUNDATIONS.md#conjunction-of-results) with the
 declared obligations as required coverage. This section owns the
 closure condition of a work claim;
-[SPEC_METHOD §4 Consistency gate](SPEC_METHOD.md#consistency-gate)
+[SPEC_METHOD, Consistency gate](SPEC_METHOD.md#consistency-gate)
 applies it as the gate over a declared change span.
 
 Review evaluates these conditions; its occurrence is not the closing event.
 Where applicable law requires no independent review or reserved
 acceptance, a work claim is recorded as
-[ACTIVATION §1 Roles and delegation](ACTIVATION.md#roles-and-delegation)
+[ACTIVATION, Roles and delegation](ACTIVATION.md#roles-and-delegation)
 states in Recording a result without review, with the ticket as the
 existing carrier. The conditions that still apply include sprint-close
-law (§3) and the design profile's law (P6, P2).
+law ([Sprint rules](#sprint-rules)) and the design profile's law (P6, P2).
 
 An unchanged obligation reuses valid applicable evidence and recorded J
 and O under the reuse rule of
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse). For a work
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse). For a work
 claim, the changed material inputs and revising observations that rule
 names include a material counterexample, changed evidence and a stated
 revising observation of a recorded J; with a changed basis, each
@@ -1283,7 +1283,7 @@ Closure recording preserves the exact evaluated scope, the satisfied
 conditions, the evidence and the remaining residuals (P4b, P2).
 
 Landing a candidate and releasing it are distinct from this condition; apply
-[EVALUATION §5](EVALUATION.md#landing-closure-and-release) and any explicitly
+[EVALUATION, Landing, closure and release](EVALUATION.md#landing-closure-and-release) and any explicitly
 declared Product acceptance gate. An open required review withholds the work
 claim that depends on its complete coverage, not an independently authorized
 landing merely because review is open. Keep the linked Bug items and their
@@ -1329,17 +1329,17 @@ ticket-method defect. A test that predates a lawful ticket repricing is
 updated or removed only after naming the governing ticket and the authority
 change that superseded the old expectation. If the ticket is stale,
 ambiguous or missing the authority needed to decide the expectation, the
-work re-enters triage (§4) before either the code or the test is treated as
+work re-enters triage ([Ticket rules](#ticket-rules)) before either the code or the test is treated as
 correct. A passing test is closure evidence only when its expectation
 traces back to the admitted ticket and its governing authority chain (P6,
-P4b). The general test authority law is ASSURANCE §3; this clause is its
+P4b). The general test authority law is [ASSURANCE, Test authority](ASSURANCE.md#test-authority); this clause is its
 ticket-local rule.
 
 ### One-truth state projection and drift refusal (UP-009)
 
 Work state has one authority chain: goals own the bounded work wave, the
 ticket owns ticket state, milestone authority owns subordinate milestone
-state (§1), and accepted design owns realisation decisions. Comments,
+state ([Work carriers](#work-carriers)), and accepted design owns realisation decisions. Comments,
 dashboards, registers, indexes and generated summaries are projections
 (P6, P3).
 
@@ -1349,14 +1349,14 @@ current goals or the cited acceptance evidence blocks closure. Superseded
 evidence remains history and cannot be projected as current acceptance
 (P6, P4b).
 
-## 8. Recommended shapes
+## Recommended shapes
 
 These shapes are the recommended carriers of the fields and sections the
 rules above require; a project may bind another shape that carries the
-same fields (§2; P3, P4b). Each shape carries the `title` field in its
+same fields ([Layout and authority](#layout-and-authority); P3, P4b). Each shape carries the `title` field in its
 level-one heading.
 
-The sprint manifest, carrying the fields of §3:
+The sprint manifest, carrying the fields of [Sprint rules](#sprint-rules):
 
 ```md
 # SPRINT-2026-04-30 Operational Projection UX Iteration
@@ -1406,7 +1406,7 @@ interaction affordance, and visual evidence quality.
 - paydown_policy: open paydown tickets for accepted local debt; reprice authority drift
 ```
 
-An ordinary ticket, carrying the required fields and triage metadata of §4:
+An ordinary ticket, carrying the required fields and triage metadata of [Ticket rules](#ticket-rules):
 
 ```md
 # T-001 Add Product Layer To SPEC_METHOD
@@ -1451,7 +1451,7 @@ and disposition.
 ```
 
 An implementation migration ticket, carrying the declaration, fields and
-checklist of §6:
+checklist of [Implementation migration](#implementation-migration):
 
 ```md
 # B-010 Replace Mixed Gap Projection With One Authoritative Carrier
@@ -1505,7 +1505,7 @@ checklist of §6:
 - [ ] ticket wording, product wording, and proof claims are reconciled before closure
 ```
 
-## 9. Operating mode and relationships
+## Operating mode and relationships
 
 ### Operating mode
 
@@ -1533,4 +1533,4 @@ publications are structured and named.
 
 The separation prevents goals becoming an overloaded backlog; active work
 being diluted by every deferred ticket; comments becoming informal task
-status; and task boards becoming accidental authority (§2, §7).
+status; and task boards becoming accidental authority ([Layout and authority](#layout-and-authority), [Authority, judgment, closure and state](#authority-judgment-closure-and-state)).

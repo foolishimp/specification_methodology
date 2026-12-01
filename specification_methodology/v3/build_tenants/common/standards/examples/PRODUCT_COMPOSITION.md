@@ -1,6 +1,6 @@
 # Recursive Product composition example
 
-This finite worked example applies [PRODUCT_DEFINITION §9](../PRODUCT_DEFINITION.md#product-composition-contract). Its synthetic contracts and expected deductions are not installed Products or executed qualification evidence (P6).
+This finite worked example applies [PRODUCT_DEFINITION, Product composition contract](../PRODUCT_DEFINITION.md#product-composition-contract). Its synthetic contracts and expected deductions are not installed Products or executed qualification evidence (P6).
 
 ## Boundaries and concrete contracts
 

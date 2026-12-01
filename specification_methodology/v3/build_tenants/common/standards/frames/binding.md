@@ -6,7 +6,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.
 
-Result: the build-tenant binding of each tenant, what the structural check establishes, and the core value of the conformance predicate ([SPEC_METHOD §11 Build-tenant binding](../SPEC_METHOD.md#11-build-tenant-binding); [FOUNDATIONS, Results](../FOUNDATIONS.md#results)).
+Result: the build-tenant binding of each tenant, what the structural check establishes, and the core value of the conformance predicate ([SPEC_METHOD, Build-tenant binding](../SPEC_METHOD.md#build-tenant-binding); [FOUNDATIONS, Results](../FOUNDATIONS.md#results)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -25,26 +25,26 @@ The owning sections for build-tenant binding, ambiguity governance with the admi
 
 Routes, in bytes:
 
-1. [SPEC_METHOD §11 Build-tenant binding](../SPEC_METHOD.md#11-build-tenant-binding): 12257.
-2. [SPEC_METHOD §5 Ambiguity governance and lifecycle](../SPEC_METHOD.md#5-ambiguity-governance-and-lifecycle): 3982.
-3. [FOUNDATIONS §2 Ontology](../FOUNDATIONS.md#2-ontology): 22874.
-4. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-5. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
-6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 556.
+1. [SPEC_METHOD, Build-tenant binding](../SPEC_METHOD.md#build-tenant-binding): 12842.
+2. [SPEC_METHOD, Ambiguity governance and lifecycle](../SPEC_METHOD.md#ambiguity-governance-and-lifecycle): 4097.
+3. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
+4. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+5. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
+6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 904.
-8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
-9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
-10. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 9.
-11. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 9, 14 and 18 of 19.
-13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9 and 10 of 17.
-14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5 and 6 of 13.
-15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 21336; family-table rows 11, 12 and 13 of 13.
-16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 18734; family-table rows 3, 5 and 7 of 10.
-17. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
+9. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+10. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 9.
+11. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+12. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26558; family-table rows 9, 14 and 18 of 19.
+13. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6, 7, 8, 9, 10 and 15 of 17.
+14. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5 and 6 of 13.
+15. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 22427; family-table rows 11, 12 and 13 of 13.
+16. [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19643; family-table rows 3, 5 and 7 of 10.
+17. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -54,8 +54,8 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 261342; read first 18646; bound outside the routes 41695.
+Bytes: routes 273346; read first 19357; bound outside the routes 44288.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -28,22 +28,22 @@ to the next heading at its own level or shallower.
 
 | Name | Members |
 |---|---|
-| `frame` | `REFERENCE_FRAME.md`; `FOUNDATIONS.md` §2 and §4; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md` §7 |
-| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md` §7 to §13; `EVALUATION.md` §4 |
-| `spec` | `SPEC_METHOD.md`; `ACTIVATION.md`; `PRODUCT_DEFINITION.md`; `ASSURANCE.md`; `EVALUATION.md`; `TICKETS.md`; `FOUNDATIONS.md` §2 and §3; `PROFILES.md` §2 and §3 |
-| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md` §14 to §16; `ACTIVATION.md` §1, §4 and §6; `SPEC_METHOD.md` §2; `FOUNDATIONS.md` §4 |
+| `frame` | `REFERENCE_FRAME.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md`, Qualification of frames and of the method |
+| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md` §7 to §13; `EVALUATION.md`, Review results |
+| `spec` | `SPEC_METHOD.md`; `ACTIVATION.md`; `PRODUCT_DEFINITION.md`; `ASSURANCE.md`; `EVALUATION.md`; `TICKETS.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Commitments; `PROFILES.md`, Graph execution and `PROFILES.md`, Software design |
+| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md` §14 to §16; `ACTIVATION.md`, The step, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Cost and proportionality; `SPEC_METHOD.md`, The chain; `FOUNDATIONS.md`, Algebra |
 | `odd` | `ODD.md` |
-| `ux` | `UX.md`; `TICKETS.md` §3; `PROFILES.md` §2 |
+| `ux` | `UX.md`; `TICKETS.md`, Sprint rules; `PROFILES.md`, Graph execution |
 | `writing` | `WRITING_GUIDE.md` |
-| `posting` | `POSTING_GUIDE.md`; `SPEC_METHOD.md` §6 |
-| `ticket` | `TICKETS.md`; `ACTIVATION.md` §1; `SPEC_METHOD.md` §3 and §7 |
-| `release` | `RELEASE.md`; `FOUNDATIONS.md` §1 and §2; `PRODUCT_DEFINITION.md` §4; `EVALUATION.md` §5 |
-| `identity` | `IDENTITY.md`; `RELEASE.md` §1, §3 and §8; `DESIGN_MODULE.md` §12 |
-| `world` | `WORLD_MODEL.md`; `FOUNDATIONS.md` §3 |
-| `glossary` | `GLOSSARY.md`; `PROFILES.md` §2 |
+| `posting` | `POSTING_GUIDE.md`; `SPEC_METHOD.md`, Lineage and release |
+| `ticket` | `TICKETS.md`; `ACTIVATION.md`, The step; `SPEC_METHOD.md`, Outcome conservation and `SPEC_METHOD.md`, Migration |
+| `release` | `RELEASE.md`; `FOUNDATIONS.md`, Vocabulary of standing and `FOUNDATIONS.md`, Ontology; `PRODUCT_DEFINITION.md`, Shared installed release basis and toolchain manager; `EVALUATION.md`, Acceptance |
+| `identity` | `IDENTITY.md`; `RELEASE.md`, Context and position, `RELEASE.md`, Phases and `RELEASE.md`, Acceptance; `DESIGN_MODULE.md`, Adoption and relations |
+| `world` | `WORLD_MODEL.md`; `FOUNDATIONS.md`, Commitments |
+| `glossary` | `GLOSSARY.md`; `PROFILES.md`, Graph execution |
 | `calculus` | `AXIOMATIC_CALCULUS.md` |
-| `traversal` | `TRAVERSAL_OCCURRENCE.md`; `AXIOMATIC_CALCULUS.md` §8 |
-| `library` | `README.md`; `PRODUCT_DEFINITION.md` §4 and §12; `RELEASE.md` §3 and §4 |
+| `traversal` | `TRAVERSAL_OCCURRENCE.md`; `AXIOMATIC_CALCULUS.md`, Calculus identity |
+| `library` | `README.md`; `PRODUCT_DEFINITION.md`, Shared installed release basis and toolchain manager and `PRODUCT_DEFINITION.md`, Bootstrap; `RELEASE.md`, Phases and `RELEASE.md`, Selector and consumer adoption |
 
 ## Owner And Task Entries
 
@@ -76,7 +76,7 @@ whose routes name the owning sections its task needs.
 Task frames own no determination. Adopt a loaded declaration in the senses
 of the [standards README, Reference frames](../../../standards/README.md#reference-frames):
 read what it marks to read first, and acquire each other route when the task
-makes it material, under ACTIVATION §2. Check its current source bindings; do
+makes it material, under ACTIVATION, Context construction under an envelope. Check its current source bindings; do
 not treat a route as proof that the frame is sufficient for every task.
 
 ## Procedure

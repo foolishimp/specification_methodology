@@ -85,11 +85,11 @@ do not merge these roles or create a composition edge.
 - resumption acquisition and uncertain-effect reconciliation routes:
   `<current material subject and evidence references>`.
 
-These bindings apply [TICKETS §5](../TICKETS.md#carrier-selection) and
+These bindings apply [TICKETS, Carrier selection](../TICKETS.md#carrier-selection) and
 [§7 continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity),
-and [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope),
-[§5](../ACTIVATION.md#5-work-state-and-restart) and
-[§7](../ACTIVATION.md#7-closed-result-and-reuse). The selected ticket retains
+and [ACTIVATION, Context construction under an envelope](../ACTIVATION.md#context-construction-under-an-envelope),
+[ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart) and
+[ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse). The selected ticket retains
 its work-state authority; current material evidence corrects a retained
 account. Record the result and facts needed for lawful continuation through
 the granted surface before return. No prior private conversation is required.
@@ -107,7 +107,7 @@ per-tool record, effect grant or mandatory coordination.
 - capability envelope, measured acquisition boundary and unresolved fit:
 
 Acquire the current subject before relying on a retained account, under
-`ACTIVATION.md` §5 and §7. Select sufficient attention under §2; excluded
+[ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart) and [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse). Select sufficient attention under §2; excluded
 work remains recorded with its standing. Where the Executive profile is
 adopted, its §6 attention cycle governs the selected Product view. Under
 another configuration, bind its own admitted coordination and decision owner.
@@ -128,7 +128,7 @@ For every known material evaluation record:
 - required-result identity and current satisfied/missing/invalid evidence:
 
 Determine applicable evaluations from their owners, not only a caller's list,
-under `ACTIVATION.md` section 1, Applicability, which states what a false or
+under [ACTIVATION, Applicability](../ACTIVATION.md#applicability), which states what a false or
 unknown predicate does. Retain every required constraining result in the
 declared conjunction. Frame availability alone does not activate it.
 
@@ -153,7 +153,7 @@ frames only where every authority and independence condition remains valid.
 
 - exact current Product and MVP or release mandate:
 - Product-selected severity scale, direction, and evidence criteria:
-- for the selected review flow: bind EXECUTIVE_BASELINE §5's 1 highest–5 lowest
+- for the selected review flow: bind [EXECUTIVE_BASELINE, Profile terms](../EXECUTIVE_BASELINE.md#profile-terms)'s 1 highest–5 lowest
   convention and Product-specific consequence criteria, or identify the retained
   alternative scale; preserve historical grades and any explicit translation:
 - severity-3 downstream/blast-radius evidence, containment, disposition reason
@@ -162,12 +162,12 @@ frames only where every authority and independence condition remains valid.
 - current-boundary decision cutoff and the decision owner's required
   disposition (the Executive where the executive profile is adopted):
 - the authority, safety, integrity, and retained-claim hard stops this Product
-  binds, under `ACTIVATION.md` section 4, Hard stops, which owns them:
+  binds, under [ACTIVATION, Hard stops](../ACTIVATION.md#hard-stops), which owns them:
 - claim-relative release-blocking and scope-narrowing rule:
 - required Reviewer technical-triage fields and capability envelope:
 - unsupported or indeterminate technical-assessment return route:
 - selected response policy and its authority (optional P0–P5 example only
-  when expressly adopted from EXECUTIVE_BASELINE §5):
+  when expressly adopted from [EXECUTIVE_BASELINE, Profile terms](../EXECUTIVE_BASELINE.md#profile-terms)):
 - separate landing, work-closure and release conditions:
 - review size and rationale; a review-to-work ratio only if selected:
 - finding-report effect/visibility bindings and the reviewed work item's
@@ -181,17 +181,17 @@ assessment where supportable, blast radius, workaround, repair complexity,
 regression risk, confidence, and residual uncertainty. Under the executive
 profile, Executive assigns priority and determines promotion-boundary effect against the complete Product
 view and current mandate. Severity, priority, frame result, boundary effect,
-and disposition under [ACTIVATION §3](../ACTIVATION.md#disposition) remain distinct.
+and disposition under [ACTIVATION, Disposition](../ACTIVATION.md#disposition) remain distinct.
 
 This template does not silently select or translate a scale. A project may bind `S0..Sn`
 and `P0..Pn`, including a `P2` decision cutoff, only by defining their exact
 direction and effect here. When a finding blocks promotion, and that a
 cutoff cannot waive a hard stop or turn an out-of-claim observation into a
-blocker, is decided by `EVALUATION.md` section 5, When a finding blocks
+blocker, is decided by [EVALUATION, Acceptance](../EVALUATION.md#acceptance), When a finding blocks
 promotion.
 
 Pending review alone is not a landing hold. Required review and declared
-acceptance gates retain their closure/release effects under EVALUATION §5.
+acceptance gates retain their closure/release effects under [EVALUATION, Acceptance](../EVALUATION.md#acceptance).
 Keep downstream provisional dependencies and invalidation routes explicit.
 No numeric ratio, extra capture landing hold or particular Product gate is
 selected by leaving these fields blank.
@@ -241,7 +241,7 @@ existing authority
 
 No child result, tool output, model response, shared actor, or lateral handoff
 activates another frame or authorizes continuation by itself
-(`ACTIVATION.md` section 1, Admission).
+([ACTIVATION, Admission](../ACTIVATION.md#admission)).
 
 Executive performs no file or Git mutation. The same actor may construct only
 after entering a separately bound Writer activation with the inherited exact
@@ -259,7 +259,7 @@ grant. Changing roles does not create authority or independent assessment.
 
 Coverage is complete only when every mandatory material evaluation and
 interaction is closed, or governing authority explicitly retains its residual
-consistently with the claim (`REFERENCE_FRAME.md` section 8, Operational full
+consistently with the claim ([REFERENCE_FRAME, Workspace coverage](../REFERENCE_FRAME.md#workspace-coverage), Operational full
 coverage). Record each material row's status in the values of that section's
 Coverage ledger. A `residual` row is
 `excluded_by_authority` where governing authority explicitly retains its
@@ -272,7 +272,7 @@ Reuse a valid result after checking its question, subject/basis, evidence and
 invalidators. Record reusable judgments and original owner rulings through the
 existing work carrier under TICKETS, separately from interpretation.
 Changed material premises invalidate affected claims under the invalidators
-of `ACTIVATION.md` section 7; a new role or session alone does not. Required independent assessments still supply their own
+of [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse); a new role or session alone does not. Required independent assessments still supply their own
 judgment. Closure requires satisfied applicable obligations, valid evidence,
 required judgments/rulings and no active non-closure condition; review is not
 itself the closing event.
@@ -312,6 +312,6 @@ invalidates every affected prior result.
 - ambiguous, missing, stale, or substituted-source refusal:
 
 Prompts, summaries, symbolic maps, compressions, and other projections are
-derived surfaces under `ACTIVATION.md` section 2, Acquisition and Staleness of
+derived surfaces under [ACTIVATION, Acquisition](../ACTIVATION.md#acquisition) and Staleness of
 derived surfaces, which state when one may be used and when the owning sources
 are acquired instead. None replaces this accepted binding.

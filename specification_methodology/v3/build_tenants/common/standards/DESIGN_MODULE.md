@@ -16,21 +16,21 @@ defaults of a bound runtime realisation. It imports
 [EVALUATION](EVALUATION.md), [IDENTITY](IDENTITY.md),
 [SPEC_METHOD](SPEC_METHOD.md), [ASSURANCE](ASSURANCE.md),
 [TICKETS](TICKETS.md) and [RELEASE](RELEASE.md) by reference and defines
-none of their objects again: proportionality is ACTIVATION §6, the
-execution unit and its seam rule ACTIVATION §1, complete enclosing-relation
-admission ACTIVATION §4, authority identity IDENTITY §6, shared machinery
-FOUNDATIONS §4, the realisation core rule and the non-goals SPEC_METHOD §2,
+none of their objects again: proportionality is [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality), the
+execution unit and its seam rule [ACTIVATION, The step](ACTIVATION.md#the-step), complete enclosing-relation
+admission [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), authority identity [IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004), shared machinery
+[FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra), the realisation core rule and the non-goals [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain),
 and the design-to-module evidence route, module-derived unit tests and
 module lifecycle confirmation ASSURANCE §14 to §16. The graph-execution and
 UX profiles ([ODD](ODD.md) and [UX](UX.md)) refine or bound this one where their own scope
 applies.
 
 This profile's own terms are Ontology (the engineering Ontology of one
-designed boundary, §5), Prime (§5, §6), the Irreducible Architectural
-Carrier Set (IACS, §6), Subordinate Payload, Promotion Test and Boundary
-Inflation (§6), carrier, three-view design asset (§7), module (§9) and the
-predicates `decision_complete(B)` and `co_evolution_admissible(B)` (§5).
-Binding declared under PROFILES §1: where ASSURANCE (tier 2) names "the
+designed boundary, [Ontology-first design](#ontology-first-design)), Prime ([Ontology-first design](#ontology-first-design), [Prime law](#prime-law)), the Irreducible Architectural
+Carrier Set (IACS, [Prime law](#prime-law)), Subordinate Payload, Promotion Test and Boundary
+Inflation ([Prime law](#prime-law)), carrier, three-view design asset ([Ontology and three-view design gate](#ontology-and-three-view-design-gate)), module ([Module taxonomy](#module-taxonomy)) and the
+predicates `decision_complete(B)` and `co_evolution_admissible(B)` ([Ontology-first design](#ontology-first-design)).
+Binding declared under [PROFILES, The boundary](PROFILES.md#the-boundary): where ASSURANCE (tier 2) names "the
 carrier inventory the design declares", "the accepted ontology and
 design", "the design's domain, sequence and state projections" and "the
 design's decision-completeness and co-evolution conditions", a boundary
@@ -43,28 +43,28 @@ object re-evaluates the binding (P1, P6).
 
 Results and design records. A performed evaluation under this profile
 returns a value of the core result algebra of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results), directly or through one
+[FOUNDATIONS, Results](FOUNDATIONS.md#results), directly or through one
 of this profile's two refinements, each mapped where it is defined: the
 reconstruction decisions of §7 Invariant reconstruction sufficiency and
 the axiom verdicts of §7 Cross-view axiom evaluation. The Ontology verdict
 and the design verdict are dispositions under
-[ACTIVATION §3 Disposition](ACTIVATION.md#disposition), as §7 Gate and
+[ACTIVATION, Disposition](ACTIVATION.md#disposition), as §7 Gate and
 retrospective work states. The profile's other closed vocabularies are
 entries of the design record, which a design author declares and an
 assessment examines; they are not results and map to no core value: the
 function-derivation dispositions and the entries of the entity-lifecycle
-matrix (§5), a `not_applicable` entry for a discovery category or for an
-unsupported admission form (§5), the competing-path dispositions (§5), the
-classes of an IACS revision and the entries of a reference mapping (§6),
-the two-part disposition of an algorithmic obligation (§7) and the module
-roles (§9). An evaluation of such a record, such as the cross-view proof
+matrix ([Ontology-first design](#ontology-first-design)), a `not_applicable` entry for a discovery category or for an
+unsupported admission form ([Ontology-first design](#ontology-first-design)), the competing-path dispositions ([Ontology-first design](#ontology-first-design)), the
+classes of an IACS revision and the entries of a reference mapping ([Prime law](#prime-law)),
+the two-part disposition of an algorithmic obligation ([Ontology and three-view design gate](#ontology-and-three-view-design-gate)) and the module
+roles ([Module taxonomy](#module-taxonomy)). An evaluation of such a record, such as the cross-view proof
 that every discovered functionality row has a disposition, returns its own
 core value. This member uses `not_applicable` in two senses. A
 `not_applicable` record entry, in the entity-lifecycle matrix, for a
-discovery category or for an unsupported admission form (§5), records an
+discovery category or for an unsupported admission form ([Ontology-first design](#ontology-first-design)), records an
 exclusion: the excluded obligation has no result, under
-[ACTIVATION §1 Applicability](ACTIVATION.md#applicability), Exclusion and
-the core, which decides exclusions. A `not_applicable` axiom verdict (§7
+[ACTIVATION, Applicability](ACTIVATION.md#applicability), Exclusion and
+the core, which decides exclusions. A `not_applicable` axiom verdict ([Ontology and three-view design gate](#ontology-and-three-view-design-gate)
 Cross-view axiom evaluation) is a value of a predicate declared as a
 disjunction that includes non-application, mapped there under the same
 paragraph. Purpose and material relation: a consumer that combines this profile's outcomes with other
@@ -74,7 +74,7 @@ as a result (P5, P6).
 Every clause names the principle that requires it (P0 to P6, FOUNDATIONS
 §3).
 
-## 1. Purpose and position
+## Purpose and position
 
 ### Purpose
 
@@ -94,7 +94,7 @@ It does not mandate one optimal authoring path for every agent, worker or
 runtime. Agentic coders may sometimes move faster by deriving
 implementation and proof in the same work pass; that is acceptable only
 when `co_evolution_admissible(B)` holds under proportional design
-sequencing (§5) and the boundary reaches decision completeness before any
+sequencing ([Ontology-first design](#ontology-first-design)) and the boundary reaches decision completeness before any
 design-method closure claim (P0, P2).
 
 One pillar of specification-driven development is bounded intermediate
@@ -104,11 +104,11 @@ implementation, evaluation, proof and later refactor. A module boundary is
 one realisation-level tool for creating that unit; it is not the only
 possible bounded traversal. Without bounded units, reviewers and agents
 traverse too much context at once, and correctness depends on memory
-rather than on preserved structure (P0; ACTIVATION §1 Execution unit).
+rather than on preserved structure (P0; [ACTIVATION, Execution unit](ACTIVATION.md#execution-unit)).
 
 The profile does not replace constitutional authority (SPEC_METHOD) and
 does not replace the graph-native law of the graph-execution profile
-(PROFILES §2). It governs how the Ontology, architecture and realisation
+([PROFILES, Graph execution](PROFILES.md#graph-execution)). It governs how the Ontology, architecture and realisation
 modules should be derived once the project has decided the outcomes and
 capabilities it is building. A product decision that functionality is
 required does not decide how many entities, functions, public operations,
@@ -116,7 +116,7 @@ carriers or modules should exist (P2, P6). For a product governed by the
 graph-execution profile, this profile does not authorise replacing a graph
 function, edge traversal or graph module with deterministic implementation
 modules; it governs the deterministic realisation shape inside or beneath
-those carriers (P6, §2).
+those carriers (P6, [Graph-execution alignment and escalation](#graph-execution-alignment-and-escalation)).
 
 These rules apply to module boundaries, schema and carrier families,
 entity and record design, and interface contracts. They are not limited to
@@ -138,7 +138,7 @@ in explicit carriers and transforms rather than hidden orchestration.
 The core rule, with the test that a design is too imperative and too
 coupled when a reader has to inspect orchestration to learn what the
 system means, is stated once in
-[SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape),
+[SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape),
 scoped to boundaries this profile governs; every rule below refines it
 (P1, P6).
 
@@ -146,33 +146,33 @@ scoped to boundaries this profile governs; every rule below refines it
 
 This member is material family F17, software design. The table below
 shows which of its rules follow from which premises, in the format of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law),
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. An actor enters the
 family here, when it designs, implements or reviews a boundary that this
 profile governs. The family imports these families under
-[PROFILES §1](PROFILES.md#1-the-boundary), and its rows cite them as
+[PROFILES, The boundary](PROFILES.md#the-boundary), and its rows cite them as
 premises: F1, frames and context, for
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds); F2,
-transitions, steps and configuration ([ACTIVATION §1](ACTIVATION.md#1-the-step));
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); F2,
+transitions, steps and configuration ([ACTIVATION, The step](ACTIVATION.md#the-step));
 F3, results and their combination
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)); F4, work state,
-resumption and reuse ([ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse));
+([FOUNDATIONS, Results](FOUNDATIONS.md#results)); F4, work state,
+resumption and reuse ([ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse));
 F6, claims, evidence, assessment and acceptance
-([EVALUATION §1](EVALUATION.md#1-claims)); F8, identity
-([IDENTITY §1](IDENTITY.md#1-position)); F10, constitutional chain,
-outcome and build-tenant binding ([SPEC_METHOD §2](SPEC_METHOD.md#2-the-chain));
+([EVALUATION, Claims](EVALUATION.md#claims)); F8, identity
+([IDENTITY, Position](IDENTITY.md#position)); F10, constitutional chain,
+outcome and build-tenant binding ([SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain));
 F12, binding a project to the method
-([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence));
-and F13, work carriers ([TICKETS §5](TICKETS.md#5-from-carrier-to-execution)),
+([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence));
+and F13, work carriers ([TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution)),
 whose implementation-migration rule Recurrence extraction refines.
 Standing of the commitments cited
-([FOUNDATIONS §3](FOUNDATIONS.md#3-commitments)): P0 recovered; P1, P2,
+([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)): P0 recovered; P1, P2,
 P3, P4a and P6 independent; P4b derived from P0 and P2, with P0's premise
 that step-produced facts are not re-acquirable; P5 derived from P0 and P6,
 with P0's open-world premise. Its instance premises hold where a project
 adopts this profile for a boundary; they are adopted with it and do not
 follow from the foundations (P1, P6):
-It also imports F18, graph-native construction ([ODD §1](ODD.md#1-position)), for the constructive-carrier law its first row defers to.
+It also imports F18, graph-native construction ([ODD, Position](ODD.md#position)), for the constructive-carrier law its first row defers to.
 
 - I1: a Product has decided the outcomes and capabilities it builds, and
   adopts this profile for a named boundary of its realisation;
@@ -188,89 +188,89 @@ It also imports F18, graph-native construction ([ODD §1](ODD.md#1-position)), f
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P6 (independent), P1 (independent); F10 imported; I1; F18 imported | the constitutional chain decides what the Product does (F10) and authority stays with its owner (P6), so this profile governs only how a decided outcome is realised; one meaning admits several realisation shapes (P1), so a decision that functionality is required does not decide how many entities, functions, operations, carriers or modules exist; where the graph-execution profile governs, its graph carriers own the constructive law (F18), so no deterministic module this profile governs replaces a graph function, edge traversal or graph module | [§1 Purpose](#purpose), [Position](#position), [Core rule](#core-rule); [§2](#2-graph-execution-alignment-and-escalation); [§8](#8-theoretical-framing); [§12 Relationship to other members](#relationship-to-other-members), [Non-goals](#non-goals) | the functional bias and its preferences at "should" force, and the profile's scope, which adopts no world-model theory (§8): this profile; the core rule and the non-goals: [SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape); the graph-native carrier law: [ODD](ODD.md#1-position) | 1, 4, 5 |
-| P5 (derived from P0 and P6), P6 (independent); F3 imported | an evaluation under this profile can meet a condition outside its context and cannot report success on it (P5), and a record is not a judgment (P6), so every performed evaluation returns a core value of F3, directly or through a refinement mapped where it is defined, and an entry of the design record, a `not_applicable` exclusion included, is not a result | [the head of this member](#design_module), Results and design records | the two refinements, their predicates and the record vocabularies: this profile; what an exclusion is: [ACTIVATION §1 Applicability](ACTIVATION.md#applicability), Exclusion and the core | 3, 9 |
-| P3 (independent), P1 (independent), P6 (independent); I2 | a meaning has one declared identity and is read through a declared contract (P3, P1), and code can hold one meaning in several places (I2), so a change that adds a place for a meaning adds a rival truth surface; hence a change adds no truth surface, and foreign input is lawful only at ingress, where it collapses into local carrier truth under a declared contract; a check is evidence, not authority (P6), so typing or schemas enforce only a seam already made real | [§3](#3-boundary-closure-evaluators) | that the three evaluators override other heuristics, at "should" force; the fail-closed test; the four-step ingress shape: this profile | 4, 6 |
-| P4a (independent), P1 (independent), P6 (independent); I2 | steps compose only through declared result types and domains (P4a), and meaning holds only under a declared contract (P1); meaning held in closed typed carriers, explicit return values and small composed transforms can be checked, while meaning in open payloads, implicit `Any` or untyped definitions cannot (I2), so the latter are not typed design; a typing claim needs its evidence (P6), so a boundary whose strict checker does not run cleanly is not yet implementation-conformant | [§4](#4-functional-bias-and-typing) | the preferences and avoidances at "should" force, the Python rule, the requirement of a strict checking pass, and the conditions for `Any`, `cast` and `# type: ignore`: this profile; which strict checker and its configuration: the project | 4, 3 |
-| P1 (independent), P3 (independent), P6 (independent); F10 imported; I1 | the constitutional WHAT owns Product meaning (F10) and no realisation mints authority (P6), so a new or materially changed semantic boundary derives its semantic model from one accepted Ontology subordinate to that WHAT, and implementation cannot self-ratify missing Ontology authority; identities are declared and survive change (P3), so the Ontology carries stable identities and a basis that makes staleness decidable; a projection keeps meaning only through a declared contract (P1), so every design projection traces to the Ontology, an untraceable element is ungrounded, and a realisation derived from a reference line shows its derivation, not code comparison alone | [§5](#5-ontology-first-design), its opening, [Ontology projection](#ontology-projection); [§6 Reference-derived module design](#reference-derived-module-design); [§7 Ontology evidence](#ontology-evidence) | the ten terms of the Ontology, the definition of a material semantic boundary and the evidence items: this profile; who accepts the Ontology: the design authority ([§7 Gate and retrospective work](#gate-and-retrospective-work)); proportionality: [ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality); the invalidators, of which a reprice is an instance: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse) | 1, 2, 6 |
-| P2 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated), P6 (independent); F2 imported; I3 | implementation output is a candidate until evaluated (P0) and evidence does not mint authority (P6), and a later actor does not hold the design reasoning (I3), so a material relation that implementation fixes before design acceptance becomes a decision no one owns; adequacy is set by the outcome (P2), so where no material alternative remains a prior gate adds nothing; hence design, implementation and tests may evolve together only while the boundary is decision-complete, otherwise the affected design decision is accepted before retained implementation establishes it, and implementation is evidence about the design, never authority over it, so a repeated surprise reframes the design only where diagnosis under F2 establishes that the boundary is not decision-complete | [Proportional design sequencing](#proportional-design-sequencing); [Decision-complete symbolic design](#decision-complete-symbolic-design) | the nineteen terms of `M(B)` and the predicates `decision_complete(B)` and `co_evolution_admissible(B)`: this profile; the proportionality relation that selects between the two modes: [ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality) | 4, 9 |
-| P4b (derived from P0 and P2), P0 (recovered); F2 imported; I3 | a bounded design action is one transition inside a frame that does not own the relations its lawfulness depends on (P0, F2), and its actor does not hold the reasoning behind those relations (I3), so the relations must be recorded where it can re-acquire them (P4b); hence the action is evaluated against every governing frame it derives from, a result that changes a governing relation re-enters at that relation, and the selected method basis with the accepted design suffices, without conversation history, to decide whether the action preserves, changes, duplicates or violates each governing relation in its affected set | [Bounded frame conservation (UP-017)](#bounded-frame-conservation-up-017); [§7 Invariant reconstruction sufficiency (UP-018)](#invariant-reconstruction-sufficiency-up-018) | the five frame items, the four decisions and their core values: this profile; reconstruction without history: [ACTIVATION §1 Intake](ACTIVATION.md#intake); the seam rule: [ACTIVATION §1 Execution unit](ACTIVATION.md#execution-unit) | 7, 3 |
-| P2 (independent), P5 (derived from P0 and P6), P6 (independent); I4 | a design is adequate only if its outcome can be realised (P2), and success cannot be reported on a capability the substrate lacks (P5), so a design whose substrate cannot natively construct it is not acceptable, and the missing capability stays an explicit gap or re-enters; a mechanism can come from several sources (I4), and unknown evidence supports no claim (P6), so a material generic capability or dependency is chosen by a bounded, recorded discovery and comparison that eliminates on hard failures, keeps unknowns unknown and selects no dominated candidate; reuse confers no authority (P6) | [Native constructability (UP-002)](#native-constructability-up-002); [Capability and foundation selection (UP-023)](#capability-and-foundation-selection-up-023) | the substrate and the evidence mechanism: the consumer; the candidate sources and comparison dimensions: this profile; the priorities and risk tolerances that resolve a frontier: declared for the exact Product and applied by its existing trade-off owner; whether one implementation serves several instances: [FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) Shared machinery, which this procedure refines; what creates no authority: [FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds); invalidation of selection evidence: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse) | 4, 9 |
-| P3 (independent), P5 (derived from P0 and P6), P4a (independent) | an entity keeps its declared identity across admissible change (P3), so every lifecycle question of an entity (declare, read, update, retire) has an answer; a step cannot report success on a case it did not decide (P5), so silence is no answer: each question is answered by a lawful function, declared `not_applicable` with a reason, or named as an owned gap, and each discovered functionality item is derived, deferred, excluded or a named gap; steps compose only under declared types (P4a), so higher-order behaviour names its composition and effect algebra, and no private helper becomes an undeclared constructor | [Entity and lifecycle completeness](#entity-and-lifecycle-completeness); [Atomic functions and higher-order composition](#atomic-functions-and-higher-order-composition) | the matrix columns, the lifecycle readings at "should normally" force and the row dispositions: this profile; what a `not_applicable` entry is: [ACTIVATION §1 Applicability](ACTIVATION.md#applicability), Exclusion and the core; the composition and effect algebra: the project, such as graph composition and runtime interpretation under [ODD](ODD.md#1-position) | 2, 3, 4 |
-| P6 (independent), P4b (derived from P0 and P2), P3 (independent); F1, F2 imported | authority permits only within its scope and is never minted by actor, capability, composition or projection (P6; F1, What creates no authority), so authority is part of the Ontology, actor and capability are not authority, and a composed function has no more authority than its inputs and constituents; an admission decision is a step-produced fact the outer contract needs (P4b) and an identity is declared and one (P3), so each consequential entity-transition domain has one complete admission relation, with every competing path explicitly related to it | [Authority model](#authority-model); [Transformation admission completeness (UP-016)](#transformation-admission-completeness-up-016) | the authority roles, the named typed transition and owning admission boundary that carry an explicit authority decision in the design, and the fields of the admission relation: this profile; the list of what creates no authority: [FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds); admission and standing-qualification semantics: [ACTIVATION §4](ACTIVATION.md#complete-enclosing-relation-admission); authority identity: [IDENTITY §6](IDENTITY.md#6-authority-identity-and-conservation-stdo-up-004) | 9, 4 |
-| P3 (independent), P6 (independent), P2 (independent) | a semantic meaning has one declared identity and owner (P3), so a realisation unit that introduces, duplicates or reinterprets it makes one meaning two; hence a top-level unit is Prime-conformant only when it projects accepted Prime atoms, each governing its declared domain, and adds no semantic authority (P6); a design is judged by the outcome it serves (P2), so contraction covers the whole candidate family, preserves root authority, and does not succeed when it increases authority centres, truth surfaces or review burden | [Prime semantic atoms and admitted domain](#prime-semantic-atoms-and-admitted-domain); [Whole-family Prime contraction](#whole-family-prime-contraction); [Recursive Prime and root conservation (UP-003)](#recursive-prime-and-root-conservation-up-003); [§6](#6-prime-law); [Boundary and governance cost (UP-005)](#boundary-and-governance-cost-up-005) | the Prime vocabulary, the review questions of contraction and the typical lawful reasons for a top-level unit: this profile; weighing ambiguity removed against reasoning complexity: [ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality) | 4, 2 |
-| P3 (independent), P2 (independent); F6 imported | a carrier is an identity-bearing boundary, which is a claim with a proof obligation (P3), and a carrier with no route to the boundary's functionality or authority flow is unjustified (P2), so a schema or typed boundary declares from the accepted Ontology the smallest carrier set for that functionality and authority flow, any other shape is subordinate unless it passes a declared test, and extra boundaries are design debt; a revision changes a claim about the whole set, which is assessed on its whole basis (F6), so a revision re-derives the whole set and reruns its gates over all of it | [Irreducible architectural carrier set](#irreducible-architectural-carrier-set); [IACS revision](#iacs-revision); [Promotion test](#promotion-test); [Boundary inflation prohibition](#boundary-inflation-prohibition) | the IACS, Subordinate Payload, Promotion Test and Boundary Inflation terms, the six example roles and the five promotion grounds: this profile; the assurance law a revision consumes: [EVALUATION §1](EVALUATION.md#1-claims) | 4, 2 |
-| P1 (independent), P5 (derived from P0 and P6), P6 (independent); F3 imported; I3 | a view is a representation, not the meaning (P1), so each of three distinct views is a fidelity-checked projection of the accepted Ontology, not a peer truth surface, and a later actor reads the behaviour from them, not from memory (I3); a gate cannot report success on an axiom it did not decide (P5) and needs evidence for each claim (P6), so before promotion or a design-method closure claim every applicable axiom is evaluated across the views, and each verdict maps to one core value of F3; an axiom that does not apply satisfies only the declared disjunction and never counts as met | [§7](#7-ontology-and-three-view-design-gate); [Domain model](#domain-model), [Sequence model](#sequence-model), [State model](#state-model); [Cross-view axiom evaluation](#cross-view-axiom-evaluation) | the three Mermaid views, the stereotypes, the ten matrix columns, and the axiom verdicts with their disjunctive predicate: this profile; another text-native format: the project's ratification; applicability and exclusion: [ACTIVATION §1 Applicability](ACTIVATION.md#applicability), Exclusion and the core | 6, 3, 9 |
-| P6 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated); F3, F4, F6 imported | a produced design pack is a candidate until evaluated (P0), and acceptance is the owner's disposition, distinct from assessment (P6, F6), so the Ontology verdict and the design verdict are the design authority's dispositions at the design gate, and no assessment result or produced pack is the verdict; a combination with a non-satisfied mandatory result or a gap is never `satisfied` (F3), so without both verdicts `accepted` a new or semantically changed boundary is not promoted, published or closed, and implementation under co-evolution stays provisional evidence until the gate is accepted; an unchanged consumer reuses a closed result (F4), so an unchanged `realization_refactor` reuses its verdict on a proof of no delta | [Gate and retrospective work](#gate-and-retrospective-work) | the design gate as the acceptance boundary of a semantic boundary: this profile; the decision owner: the design authority that accepts the Ontology (§5); the dispositions and their core values: [ACTIVATION §3](ACTIVATION.md#disposition) | 9, 3 |
-| P1 (independent), P3 (independent), P6 (independent), P2 (independent); I2, and this row's instance premise that domain views do not show the machinery that realises them | domain views do not show the machinery that realises them (instance premise), and similar code can carry different meanings (I2); representation is not meaning (P1) and identity is declared, not read from shape (P3), so similarity yields only a commonisation candidate, a materially non-equivalent law requires separation, and by P2 an obligation the outcome needs must have a route, so at a material semantic boundary the design projects its computational realisation, giving each material algorithmic obligation a semantic and a realisation disposition; reuse mints no authority (P6), so a local realisation does not present an accepted relation as newly owned | [Computational realisation projection (UP-019)](#computational-realisation-projection-up-019) | the two-part disposition and its values: this profile; supported workloads and acceptance limits: the Product; the separation of costs: [ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality); shared machinery: [FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) | 4, 3, 6 |
-| P0 (recovered), P1 (independent); I3 | a finite actor reasons over a bounded unit (P0), and later actors do not hold the design reasoning (I3), so modules are realisation-level units that bound traversal reasoning and are classified by role; the tier-2 assurance law names objects this profile defines, and each name keeps one meaning only under a declared binding (P1), so the binding at the head maps those names to this profile's objects, and the assurance law applies to them unchanged | [§9](#9-module-taxonomy); the binding at [the head of this member](#design_module) | the six module roles, at "recommended" force, and the binding: this profile; the design-to-module evidence route, module-derived unit tests and module lifecycle confirmation: [ASSURANCE §14 to §16](ASSURANCE.md#14-design-to-module-evidence-route) | 4, 1 |
-| P3 (independent), P5 (derived from P0 and P6); I2 | a value keeps its identity only across admissible change (P3), so source truth held in values that change only by admitted transition keeps one identity, while shared mutable state can change it unobserved (I2); a function with no outcome for part of its domain would report success on a case it did not decide (P5), so semantic functions should be total or as close to total as the language and problem allow | [§10](#10-realisation-rules): [Immutable carriers](#immutable-carriers), [Totality](#totality) | typed immutable values as the preferred carrier, at "should" force, and the justifications for mutation: this profile; the outcome values of a semantic function: the Product, as its domain values | 4, 2 |
+| P6 (independent), P1 (independent); F10 imported; I1; F18 imported | the constitutional chain decides what the Product does (F10) and authority stays with its owner (P6), so this profile governs only how a decided outcome is realised; one meaning admits several realisation shapes (P1), so a decision that functionality is required does not decide how many entities, functions, operations, carriers or modules exist; where the graph-execution profile governs, its graph carriers own the constructive law (F18), so no deterministic module this profile governs replaces a graph function, edge traversal or graph module | [Purpose](#purpose), [Position](#position), [Core rule](#core-rule); [Graph-execution alignment and escalation](#graph-execution-alignment-and-escalation); [Theoretical framing](#theoretical-framing); [Relationship to other members](#relationship-to-other-members), [Non-goals](#non-goals) | the functional bias and its preferences at "should" force, and the profile's scope, which adopts no world-model theory ([Theoretical framing](#theoretical-framing)): this profile; the core rule and the non-goals: [SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape); the graph-native carrier law: [ODD](ODD.md#position) | 1, 4, 5 |
+| P5 (derived from P0 and P6), P6 (independent); F3 imported | an evaluation under this profile can meet a condition outside its context and cannot report success on it (P5), and a record is not a judgment (P6), so every performed evaluation returns a core value of F3, directly or through a refinement mapped where it is defined, and an entry of the design record, a `not_applicable` exclusion included, is not a result | [the head of this member](#design_module), Results and design records | the two refinements, their predicates and the record vocabularies: this profile; what an exclusion is: [ACTIVATION, Applicability](ACTIVATION.md#applicability), Exclusion and the core | 3, 9 |
+| P3 (independent), P1 (independent), P6 (independent); I2 | a meaning has one declared identity and is read through a declared contract (P3, P1), and code can hold one meaning in several places (I2), so a change that adds a place for a meaning adds a rival truth surface; hence a change adds no truth surface, and foreign input is lawful only at ingress, where it collapses into local carrier truth under a declared contract; a check is evidence, not authority (P6), so typing or schemas enforce only a seam already made real | [Boundary closure evaluators](#boundary-closure-evaluators) | that the three evaluators override other heuristics, at "should" force; the fail-closed test; the four-step ingress shape: this profile | 4, 6 |
+| P4a (independent), P1 (independent), P6 (independent); I2 | steps compose only through declared result types and domains (P4a), and meaning holds only under a declared contract (P1); meaning held in closed typed carriers, explicit return values and small composed transforms can be checked, while meaning in open payloads, implicit `Any` or untyped definitions cannot (I2), so the latter are not typed design; a typing claim needs its evidence (P6), so a boundary whose strict checker does not run cleanly is not yet implementation-conformant | [Functional bias and typing](#functional-bias-and-typing) | the preferences and avoidances at "should" force, the Python rule, the requirement of a strict checking pass, and the conditions for `Any`, `cast` and `# type: ignore`: this profile; which strict checker and its configuration: the project | 4, 3 |
+| P1 (independent), P3 (independent), P6 (independent); F10 imported; I1 | the constitutional WHAT owns Product meaning (F10) and no realisation mints authority (P6), so a new or materially changed semantic boundary derives its semantic model from one accepted Ontology subordinate to that WHAT, and implementation cannot self-ratify missing Ontology authority; identities are declared and survive change (P3), so the Ontology carries stable identities and a basis that makes staleness decidable; a projection keeps meaning only through a declared contract (P1), so every design projection traces to the Ontology, an untraceable element is ungrounded, and a realisation derived from a reference line shows its derivation, not code comparison alone | [Ontology-first design](#ontology-first-design), its opening, [Ontology projection](#ontology-projection); [Reference-derived module design](#reference-derived-module-design); [Ontology evidence](#ontology-evidence) | the ten terms of the Ontology, the definition of a material semantic boundary and the evidence items: this profile; who accepts the Ontology: the design authority ([Gate and retrospective work](#gate-and-retrospective-work)); proportionality: [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality); the invalidators, of which a reprice is an instance: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) | 1, 2, 6 |
+| P2 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated), P6 (independent); F2 imported; I3 | implementation output is a candidate until evaluated (P0) and evidence does not mint authority (P6), and a later actor does not hold the design reasoning (I3), so a material relation that implementation fixes before design acceptance becomes a decision no one owns; adequacy is set by the outcome (P2), so where no material alternative remains a prior gate adds nothing; hence design, implementation and tests may evolve together only while the boundary is decision-complete, otherwise the affected design decision is accepted before retained implementation establishes it, and implementation is evidence about the design, never authority over it, so a repeated surprise reframes the design only where diagnosis under F2 establishes that the boundary is not decision-complete | [Proportional design sequencing](#proportional-design-sequencing); [Decision-complete symbolic design](#decision-complete-symbolic-design) | the nineteen terms of `M(B)` and the predicates `decision_complete(B)` and `co_evolution_admissible(B)`: this profile; the proportionality relation that selects between the two modes: [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality) | 4, 9 |
+| P4b (derived from P0 and P2), P0 (recovered); F2 imported; I3 | a bounded design action is one transition inside a frame that does not own the relations its lawfulness depends on (P0, F2), and its actor does not hold the reasoning behind those relations (I3), so the relations must be recorded where it can re-acquire them (P4b); hence the action is evaluated against every governing frame it derives from, a result that changes a governing relation re-enters at that relation, and the selected method basis with the accepted design suffices, without conversation history, to decide whether the action preserves, changes, duplicates or violates each governing relation in its affected set | [Bounded frame conservation (UP-017)](#bounded-frame-conservation-up-017); [§7 Invariant reconstruction sufficiency (UP-018)](#invariant-reconstruction-sufficiency-up-018) | the five frame items, the four decisions and their core values: this profile; reconstruction without history: [ACTIVATION, Intake](ACTIVATION.md#intake); the seam rule: [ACTIVATION, Execution unit](ACTIVATION.md#execution-unit) | 7, 3 |
+| P2 (independent), P5 (derived from P0 and P6), P6 (independent); I4 | a design is adequate only if its outcome can be realised (P2), and success cannot be reported on a capability the substrate lacks (P5), so a design whose substrate cannot natively construct it is not acceptable, and the missing capability stays an explicit gap or re-enters; a mechanism can come from several sources (I4), and unknown evidence supports no claim (P6), so a material generic capability or dependency is chosen by a bounded, recorded discovery and comparison that eliminates on hard failures, keeps unknowns unknown and selects no dominated candidate; reuse confers no authority (P6) | [Native constructability (UP-002)](#native-constructability-up-002); [Capability and foundation selection (UP-023)](#capability-and-foundation-selection-up-023) | the substrate and the evidence mechanism: the consumer; the candidate sources and comparison dimensions: this profile; the priorities and risk tolerances that resolve a frontier: declared for the exact Product and applied by its existing trade-off owner; whether one implementation serves several instances: [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery, which this procedure refines; what creates no authority: [FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); invalidation of selection evidence: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) | 4, 9 |
+| P3 (independent), P5 (derived from P0 and P6), P4a (independent) | an entity keeps its declared identity across admissible change (P3), so every lifecycle question of an entity (declare, read, update, retire) has an answer; a step cannot report success on a case it did not decide (P5), so silence is no answer: each question is answered by a lawful function, declared `not_applicable` with a reason, or named as an owned gap, and each discovered functionality item is derived, deferred, excluded or a named gap; steps compose only under declared types (P4a), so higher-order behaviour names its composition and effect algebra, and no private helper becomes an undeclared constructor | [Entity and lifecycle completeness](#entity-and-lifecycle-completeness); [Atomic functions and higher-order composition](#atomic-functions-and-higher-order-composition) | the matrix columns, the lifecycle readings at "should normally" force and the row dispositions: this profile; what a `not_applicable` entry is: [ACTIVATION, Applicability](ACTIVATION.md#applicability), Exclusion and the core; the composition and effect algebra: the project, such as graph composition and runtime interpretation under [ODD](ODD.md#position) | 2, 3, 4 |
+| P6 (independent), P4b (derived from P0 and P2), P3 (independent); F1, F2 imported | authority permits only within its scope and is never minted by actor, capability, composition or projection (P6; F1, What creates no authority), so authority is part of the Ontology, actor and capability are not authority, and a composed function has no more authority than its inputs and constituents; an admission decision is a step-produced fact the outer contract needs (P4b) and an identity is declared and one (P3), so each consequential entity-transition domain has one complete admission relation, with every competing path explicitly related to it | [Authority model](#authority-model); [Transformation admission completeness (UP-016)](#transformation-admission-completeness-up-016) | the authority roles, the named typed transition and owning admission boundary that carry an explicit authority decision in the design, and the fields of the admission relation: this profile; the list of what creates no authority: [FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); admission and standing-qualification semantics: [ACTIVATION, Complete enclosing-relation admission](ACTIVATION.md#complete-enclosing-relation-admission); authority identity: [IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004) | 9, 4 |
+| P3 (independent), P6 (independent), P2 (independent) | a semantic meaning has one declared identity and owner (P3), so a realisation unit that introduces, duplicates or reinterprets it makes one meaning two; hence a top-level unit is Prime-conformant only when it projects accepted Prime atoms, each governing its declared domain, and adds no semantic authority (P6); a design is judged by the outcome it serves (P2), so contraction covers the whole candidate family, preserves root authority, and does not succeed when it increases authority centres, truth surfaces or review burden | [Prime semantic atoms and admitted domain](#prime-semantic-atoms-and-admitted-domain); [Whole-family Prime contraction](#whole-family-prime-contraction); [Recursive Prime and root conservation (UP-003)](#recursive-prime-and-root-conservation-up-003); [Prime law](#prime-law); [Boundary and governance cost (UP-005)](#boundary-and-governance-cost-up-005) | the Prime vocabulary, the review questions of contraction and the typical lawful reasons for a top-level unit: this profile; weighing ambiguity removed against reasoning complexity: [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality) | 4, 2 |
+| P3 (independent), P2 (independent); F6 imported | a carrier is an identity-bearing boundary, which is a claim with a proof obligation (P3), and a carrier with no route to the boundary's functionality or authority flow is unjustified (P2), so a schema or typed boundary declares from the accepted Ontology the smallest carrier set for that functionality and authority flow, any other shape is subordinate unless it passes a declared test, and extra boundaries are design debt; a revision changes a claim about the whole set, which is assessed on its whole basis (F6), so a revision re-derives the whole set and reruns its gates over all of it | [Irreducible architectural carrier set](#irreducible-architectural-carrier-set); [IACS revision](#iacs-revision); [Promotion test](#promotion-test); [Boundary inflation prohibition](#boundary-inflation-prohibition) | the IACS, Subordinate Payload, Promotion Test and Boundary Inflation terms, the six example roles and the five promotion grounds: this profile; the assurance law a revision consumes: [EVALUATION, Claims](EVALUATION.md#claims) | 4, 2 |
+| P1 (independent), P5 (derived from P0 and P6), P6 (independent); F3 imported; I3 | a view is a representation, not the meaning (P1), so each of three distinct views is a fidelity-checked projection of the accepted Ontology, not a peer truth surface, and a later actor reads the behaviour from them, not from memory (I3); a gate cannot report success on an axiom it did not decide (P5) and needs evidence for each claim (P6), so before promotion or a design-method closure claim every applicable axiom is evaluated across the views, and each verdict maps to one core value of F3; an axiom that does not apply satisfies only the declared disjunction and never counts as met | [Ontology and three-view design gate](#ontology-and-three-view-design-gate); [Domain model](#domain-model), [Sequence model](#sequence-model), [State model](#state-model); [Cross-view axiom evaluation](#cross-view-axiom-evaluation) | the three Mermaid views, the stereotypes, the ten matrix columns, and the axiom verdicts with their disjunctive predicate: this profile; another text-native format: the project's ratification; applicability and exclusion: [ACTIVATION, Applicability](ACTIVATION.md#applicability), Exclusion and the core | 6, 3, 9 |
+| P6 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated); F3, F4, F6 imported | a produced design pack is a candidate until evaluated (P0), and acceptance is the owner's disposition, distinct from assessment (P6, F6), so the Ontology verdict and the design verdict are the design authority's dispositions at the design gate, and no assessment result or produced pack is the verdict; a combination with a non-satisfied mandatory result or a gap is never `satisfied` (F3), so without both verdicts `accepted` a new or semantically changed boundary is not promoted, published or closed, and implementation under co-evolution stays provisional evidence until the gate is accepted; an unchanged consumer reuses a closed result (F4), so an unchanged `realization_refactor` reuses its verdict on a proof of no delta | [Gate and retrospective work](#gate-and-retrospective-work) | the design gate as the acceptance boundary of a semantic boundary: this profile; the decision owner: the design authority that accepts the Ontology ([Ontology-first design](#ontology-first-design)); the dispositions and their core values: [ACTIVATION, Disposition](ACTIVATION.md#disposition) | 9, 3 |
+| P1 (independent), P3 (independent), P6 (independent), P2 (independent); I2, and this row's instance premise that domain views do not show the machinery that realises them | domain views do not show the machinery that realises them (instance premise), and similar code can carry different meanings (I2); representation is not meaning (P1) and identity is declared, not read from shape (P3), so similarity yields only a commonisation candidate, a materially non-equivalent law requires separation, and by P2 an obligation the outcome needs must have a route, so at a material semantic boundary the design projects its computational realisation, giving each material algorithmic obligation a semantic and a realisation disposition; reuse mints no authority (P6), so a local realisation does not present an accepted relation as newly owned | [Computational realisation projection (UP-019)](#computational-realisation-projection-up-019) | the two-part disposition and its values: this profile; supported workloads and acceptance limits: the Product; the separation of costs: [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality); shared machinery: [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) | 4, 3, 6 |
+| P0 (recovered), P1 (independent); I3 | a finite actor reasons over a bounded unit (P0), and later actors do not hold the design reasoning (I3), so modules are realisation-level units that bound traversal reasoning and are classified by role; the tier-2 assurance law names objects this profile defines, and each name keeps one meaning only under a declared binding (P1), so the binding at the head maps those names to this profile's objects, and the assurance law applies to them unchanged | [Module taxonomy](#module-taxonomy); the binding at [the head of this member](#design_module) | the six module roles, at "recommended" force, and the binding: this profile; the design-to-module evidence route, module-derived unit tests and module lifecycle confirmation: [ASSURANCE §14 to §16](ASSURANCE.md#design-to-module-evidence-route) | 4, 1 |
+| P3 (independent), P5 (derived from P0 and P6); I2 | a value keeps its identity only across admissible change (P3), so source truth held in values that change only by admitted transition keeps one identity, while shared mutable state can change it unobserved (I2); a function with no outcome for part of its domain would report success on a case it did not decide (P5), so semantic functions should be total or as close to total as the language and problem allow | [Realisation rules](#realisation-rules): [Immutable carriers](#immutable-carriers), [Totality](#totality) | typed immutable values as the preferred carrier, at "should" force, and the justifications for mutation: this profile; the outcome values of a semantic function: the Product, as its domain values | 4, 2 |
 | P6 (independent), P1 (independent); I2 | code can decide one meaning in several places (I2), and each further place is a possible rival authority (P6) whose reading has no declared contract (P1), so effects should be explicit and isolated at the edge, no controller should be the hidden semantic centre, and coupling should be reduced by dependency shape, so fewer places can invent meaning | [Effect edge](#effect-edge), [No semantic centre](#no-semantic-centre), [Coupling](#coupling) | the typical edges, the preferred sequence and the dependency direction, at "should" force: this profile | 4, 9 |
 | P0 (recovered, with its boundary commitment), P6 (independent) | the method governs a step's boundary and not an actor's internal path (P0's boundary commitment), and authority acts only within its scope (P6), so a boundary that governs, observes or evaluates another actor publishes state, boundary and admissible routes, not strategy, unless strategy is part of its ratified responsibility | [Governance and strategy separation](#governance-and-strategy-separation) | the seven lawful publications and the four drifts: this profile | 9, 4 |
-| P2 (independent), P6 (independent) | a change is justified by the claim it serves (P2), and a change outside that claim acts beyond the authority admitted for it (P6), so clean-up is lawful only when boundary-local and neutral in behaviour, authority, visibility and effect, and a cross-boundary opportunity is repricing input for its owner | [Opportunistic optimisation](#opportunistic-optimisation) | that clean-up should leave an opened boundary better, at "should" force, with its conditions and examples: this profile; admission of follow-up work: the owning authority at the smallest re-entry point ([SPEC_METHOD §4](SPEC_METHOD.md#4-change-management)) | 1, 9 |
-| P2 (independent), P3 (independent); F13 imported; I4 | similar computation recurs (I4), and each further local rebuild adds cost with no new route to the outcome (P2), while similar code does not establish one identity (P3), so a credible recurrence yields a commonisation review, never an automatic merge, as the generic ticket rule decides (F13) | [Recurrence extraction](#recurrence-extraction) | the rule of two, the third-rebuild threshold and the commonisation order: [TICKETS §6](TICKETS.md#recurring-realisation-and-library-declaration), the generic owner; their refinement as design-method conformance: this profile; whether one implementation serves several instances: [FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) Shared machinery | 4 |
-| P6 (independent), P2 (independent); F3, F4, F6 imported | a closure claim needs evidence for the exact claim, and implementation status is not that evidence (P6, F6), so a bounded check reconstructs the function of the exact claim before the claim is made, reusing accepted evidence only under the reuse law (F4); a falsified claim is never `satisfied` (F3), so an issue that falsifies the claim or an applicable hard stop blocks the design-method closure claim; a discovery outside the claim has no route to that claim (P2), so it is repricing input, not scope | [Post-ticket design review](#post-ticket-design-review) | the check's five determinations as domain triggers and the absorption conditions for boundary-local clean-up: this profile; when a finding blocks current promotion: [EVALUATION §5 When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion); reuse and its invalidators: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse); ticket status and closure mechanics: [TICKETS](TICKETS.md) | 9, 1 |
-| P6 (independent), P1 (independent), P3 (independent) | a meaning has one owner, declared and one (P3), with no rival authority (P6), and is read through a declared contract (P1), so each interface family has one authoritative source truth that downstream interfaces consume, and a proxy that keeps an old authority path behind a new surface leaves two owners for one meaning, which is bridge debt | [Interface bleed prohibition](#interface-bleed-prohibition); [Proxy interface prohibition](#proxy-interface-prohibition) | retained compatibility with its own authority and proof: the project's design; the bridge prohibition: [SPEC_METHOD §7](SPEC_METHOD.md#bridge-prohibition) | 9, 6 |
-| P6 (independent), P1 (independent), P2 (independent) | a design claim needs evidence (P6), so review checks the rules above for the boundary; an unanswered required relation withholds its conformance claim, and diagnosis follows evidence to the relation's actual owner under [ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation); missing authority or observation alone does not establish excessive coupling or imperative design; a prompt clause that enforces design law is justified only by its route to the behaviour it governs (P2), so it needs provenance and proof that it still causes or prevents that behaviour | [§11](#11-review) | the 56 questions, the 43 checks and the 14 hard-gate checks: this profile; prompt construction: [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope) | 9, 4 |
-| P6 (independent), P2 (independent); F12 imported; I1 | an optional profile governs a boundary only where the authority that may adopt it has adopted it (P6, F12), so the project applies it consistently across the named boundary; a completion claim needs its evidence (P6), and obligations follow the boundary's outcome (P2), so a design-method completion claim for a new or materially changed boundary needs its declared or cited Ontology and evidence, and partial adoption names the adopted boundary and rule family and claims no completion whose evidence it skipped | [§12 Adoption](#adoption); [the head of this member](#design_module), which declares the profile optional | who adopts: Product authority, under [PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis); the adopted boundary and rule family: that authority; the means of recording adoption, at "may" force: this profile | 1, 9 |
-| P3 (independent), P6 (independent); F8 imported | identity is declared by its authority (P3, F8) and a default confers no authority (P6), so identity generators, validators and normalisers that a runtime realisation publishes are defaults, which the owner of the identity can override | [Identity defaults from a bound runtime realisation](#identity-defaults-from-a-bound-runtime-realisation) | the permission for a consumer-bound realisation of the runtime role to publish defaults for its own runtime surfaces and the default surface kinds, limited to that role: this profile; the defaults' standing and the override law: [IDENTITY §7](IDENTITY.md#7-default-formats-and-overrides) | 2 |
+| P2 (independent), P6 (independent) | a change is justified by the claim it serves (P2), and a change outside that claim acts beyond the authority admitted for it (P6), so clean-up is lawful only when boundary-local and neutral in behaviour, authority, visibility and effect, and a cross-boundary opportunity is repricing input for its owner | [Opportunistic optimisation](#opportunistic-optimisation) | that clean-up should leave an opened boundary better, at "should" force, with its conditions and examples: this profile; admission of follow-up work: the owning authority at the smallest re-entry point ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)) | 1, 9 |
+| P2 (independent), P3 (independent); F13 imported; I4 | similar computation recurs (I4), and each further local rebuild adds cost with no new route to the outcome (P2), while similar code does not establish one identity (P3), so a credible recurrence yields a commonisation review, never an automatic merge, as the generic ticket rule decides (F13) | [Recurrence extraction](#recurrence-extraction) | the rule of two, the third-rebuild threshold and the commonisation order: [TICKETS, Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration), the generic owner; their refinement as design-method conformance: this profile; whether one implementation serves several instances: [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery | 4 |
+| P6 (independent), P2 (independent); F3, F4, F6 imported | a closure claim needs evidence for the exact claim, and implementation status is not that evidence (P6, F6), so a bounded check reconstructs the function of the exact claim before the claim is made, reusing accepted evidence only under the reuse law (F4); a falsified claim is never `satisfied` (F3), so an issue that falsifies the claim or an applicable hard stop blocks the design-method closure claim; a discovery outside the claim has no route to that claim (P2), so it is repricing input, not scope | [Post-ticket design review](#post-ticket-design-review) | the check's five determinations as domain triggers and the absorption conditions for boundary-local clean-up: this profile; when a finding blocks current promotion: [EVALUATION, When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion); reuse and its invalidators: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); ticket status and closure mechanics: [TICKETS](TICKETS.md) | 9, 1 |
+| P6 (independent), P1 (independent), P3 (independent) | a meaning has one owner, declared and one (P3), with no rival authority (P6), and is read through a declared contract (P1), so each interface family has one authoritative source truth that downstream interfaces consume, and a proxy that keeps an old authority path behind a new surface leaves two owners for one meaning, which is bridge debt | [Interface bleed prohibition](#interface-bleed-prohibition); [Proxy interface prohibition](#proxy-interface-prohibition) | retained compatibility with its own authority and proof: the project's design; the bridge prohibition: [SPEC_METHOD, Bridge prohibition](SPEC_METHOD.md#bridge-prohibition) | 9, 6 |
+| P6 (independent), P1 (independent), P2 (independent) | a design claim needs evidence (P6), so review checks the rules above for the boundary; an unanswered required relation withholds its conformance claim, and diagnosis follows evidence to the relation's actual owner under [ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation); missing authority or observation alone does not establish excessive coupling or imperative design; a prompt clause that enforces design law is justified only by its route to the behaviour it governs (P2), so it needs provenance and proof that it still causes or prevents that behaviour | [Review](#review) | the 56 questions, the 43 checks and the 14 hard-gate checks: this profile; prompt construction: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) | 9, 4 |
+| P6 (independent), P2 (independent); F12 imported; I1 | an optional profile governs a boundary only where the authority that may adopt it has adopted it (P6, F12), so the project applies it consistently across the named boundary; a completion claim needs its evidence (P6), and obligations follow the boundary's outcome (P2), so a design-method completion claim for a new or materially changed boundary needs its declared or cited Ontology and evidence, and partial adoption names the adopted boundary and rule family and claims no completion whose evidence it skipped | [Adoption](#adoption); [the head of this member](#design_module), which declares the profile optional | who adopts: Product authority, under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis); the adopted boundary and rule family: that authority; the means of recording adoption, at "may" force: this profile | 1, 9 |
+| P3 (independent), P6 (independent); F8 imported | identity is declared by its authority (P3, F8) and a default confers no authority (P6), so identity generators, validators and normalisers that a runtime realisation publishes are defaults, which the owner of the identity can override | [Identity defaults from a bound runtime realisation](#identity-defaults-from-a-bound-runtime-realisation) | the permission for a consumer-bound realisation of the runtime role to publish defaults for its own runtime surfaces and the default surface kinds, limited to that role: this profile; the defaults' standing and the override law: [IDENTITY, Default formats and overrides](IDENTITY.md#default-formats-and-overrides) | 2 |
 
 Consumers outside this member that apply these rows, each keeping its
-owner: [ASSURANCE §14 to §16](ASSURANCE.md#14-design-to-module-evidence-route)
+owner: [ASSURANCE §14 to §16](ASSURANCE.md#design-to-module-evidence-route)
 apply the module-taxonomy row through the binding at the head;
-[UX](UX.md#1-position) refines the §4 and §10 rows for modules that
-realise a UX surface ([PROFILES §4](PROFILES.md#4-ux)); the recurrence row
-refines the ticket rule of TICKETS §6;
-[FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) Shared machinery is refined for
+[UX](UX.md#position) refines the §4 and §10 rows for modules that
+realise a UX surface ([PROFILES, UX](PROFILES.md#ux)); the recurrence row
+refines the ticket rule of [TICKETS, Implementation migration](TICKETS.md#implementation-migration);
+[FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery is refined for
 software design by the capability-selection row; and
-[ACTIVATION §1 Intake](ACTIVATION.md#intake) uses the design evidence of
+[ACTIVATION, Intake](ACTIVATION.md#intake) uses the design evidence of
 the frame-conservation row when this profile governs the boundary.
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, purpose, position and core rule: [SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape), which states the core rule and the non-goals for a boundary this profile governs; [UX §2](UX.md#2-role-and-composition) and [UX Relationship to other members](UX.md#relationship-to-other-members), which compose this profile with the UX and graph-execution profiles per surface; [WORLD_MODEL §4 Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for §8; [ODD §10](ODD.md#10-what-an-odd-product-is), which keeps this profile's realisation modules inside the ODD ownership split, as §2 requires.
-- Row 2, results and design records: [Invariant reconstruction sufficiency (UP-018)](#invariant-reconstruction-sufficiency-up-018) and [Cross-view axiom evaluation](#cross-view-axiom-evaluation), which map the two refinements where they are defined; [Gate and retrospective work](#gate-and-retrospective-work), which places the Ontology and design verdicts under ACTIVATION §3 Disposition.
+- Row 1, purpose, position and core rule: [SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape), which states the core rule and the non-goals for a boundary this profile governs; [UX, Role and composition](UX.md#role-and-composition) and [UX Relationship to other members](UX.md#relationship-to-other-members), which compose this profile with the UX and graph-execution profiles per surface; [WORLD_MODEL, Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for §8; [ODD, What an ODD product is](ODD.md#what-an-odd-product-is), which keeps this profile's realisation modules inside the ODD ownership split, as §2 requires.
+- Row 2, results and design records: [Invariant reconstruction sufficiency (UP-018)](#invariant-reconstruction-sufficiency-up-018) and [Cross-view axiom evaluation](#cross-view-axiom-evaluation), which map the two refinements where they are defined; [Gate and retrospective work](#gate-and-retrospective-work), which places the Ontology and design verdicts under [ACTIVATION, Disposition](ACTIVATION.md#disposition).
 - Row 3, boundary closure evaluators: [Adoption](#adoption), which makes the evaluators explicit in the governing ADR or ticket for carrier, schema and governance migrations; [Design review questions](#design-review-questions) 4, 5, 7, 9 and 17 to 19; the [Functional realisation checklist](#functional-realisation-checklist), ingress and truth-surface checks.
-- Row 4, functional bias and typing: [UX §10](UX.md#10-type-sharing), which makes the §4 preference for parsing foreign data once at ingress an obligation at six seams; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 11; [Design review questions](#design-review-questions) 12 and 18.
-- Row 5, ontology-first design and its projections: [PRODUCT_DEFINITION §3](PRODUCT_DEFINITION.md#3-constitutional-set-sufficiency), which keeps an accepted design Ontology below the constitutional WHAT; [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route) and [§15](ASSURANCE.md#15-module-derived-unit-tests), whose evidence chains start from the accepted Ontology and, where a reference realisation exists, from the reference-to-ontology mapping, through the binding at the head; [Adoption](#adoption), which requires the accepted Ontology, the Ontology evidence and the reference-to-target derivation asset before a completion claim; [Design review questions](#design-review-questions) 21 and 41 to 48.
-- Row 6, proportional sequencing and decision completeness: [SPEC_METHOD §4 Procedures](SPEC_METHOD.md#procedures), where design, implementation and tests co-evolve only when the co-evolution predicate holds; [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route), which gates the evidence relation on decision completeness through the binding at the head; [Gate and retrospective work](#gate-and-retrospective-work), whose precondition it is; [Design review questions](#design-review-questions) 40.
-- Row 7, bounded frame conservation and invariant reconstruction: [ACTIVATION §1 Intake](ACTIVATION.md#intake), which consumes the affected set and the invariants these laws supply; [EXECUTIVE_BASELINE §8](EXECUTIVE_BASELINE.md#8-derived-executive-frame) and [§14](EXECUTIVE_BASELINE.md#14-coverage-application), which carry the bounded-frame conservation laws as governing invariants of the Executive frame and of the affected causal cone; [Post-ticket design review](#post-ticket-design-review), which treats a changed governing relation under §7 as a material input change for the affected claim.
-- Row 8, native constructability and capability selection: [EXECUTIVE_BASELINE §11](EXECUTIVE_BASELINE.md#11-derived-generic-specialist-frame-set), Reuse/Foundation, and [§14](EXECUTIVE_BASELINE.md#14-coverage-application), bounded realisation and self-review, which apply the capability-and-foundation selection law where material; [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route), which forbids compensating for an unrealised declared constructor with a hidden controller; the [Functional realisation checklist](#functional-realisation-checklist), foundation-selection check; [Design review questions](#design-review-questions) 49 to 56.
-- Row 9, entity, lifecycle and function completeness: [ASSURANCE §15](ASSURANCE.md#15-module-derived-unit-tests), whose unit tests trace to the entity, lifecycle and function law of the accepted Ontology through the binding at the head; [Ontology evidence](#ontology-evidence), which carries the two matrices and the composition and effect algebra; [Design review questions](#design-review-questions) 42, 44 and 46.
-- Row 10, authority model and transformation admission: [ACTIVATION §1 Intake](ACTIVATION.md#intake), which consumes the accepted admission relations; [ODD §11.5B](ODD.md#115b-execution-authority-audit), where consequential transformations apply ACTIVATION's admission law and runtime control retains its separately bound authority; [Ontology evidence](#ontology-evidence), authority matrix; [Design review questions](#design-review-questions) 43.
-- Row 11, Prime law: [SPEC_METHOD §3](SPEC_METHOD.md#3-outcome-conservation), where a prerequisite or experiment cannot waive the prime law of a design profile; [Essential carrier consolidation](#essential-carrier-consolidation), which declares the IACS first; [Ontology evidence](#ontology-evidence) and [Adoption](#adoption), which require whole-family Prime contraction and each atom's admitted domain before a completion claim; [Design review questions](#design-review-questions) 10 and 45.
-- Row 12, the irreducible architectural carrier set: [ASSURANCE §2](ASSURANCE.md#2-testing-strategy-taxonomy), [§7 Unit frame](ASSURANCE.md#unit-frame), [§14](ASSURANCE.md#14-design-to-module-evidence-route) and [§15](ASSURANCE.md#15-module-derived-unit-tests), where the carrier inventory the design declares is the IACS through the binding at the head; [UX §12](UX.md#12-adoption), step 3, and [UX §14](UX.md#14-review-questions), question 13; [WORLD_MODEL §4 Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for a Markov object read as a candidate cut; [Design review questions](#design-review-questions) 13 to 16 and 22.
-- Row 13, the three-view design gate: [ASSURANCE §7 Unit frame](ASSURANCE.md#unit-frame), [§14](ASSURANCE.md#14-design-to-module-evidence-route) and [§15](ASSURANCE.md#15-module-derived-unit-tests), where the design's domain, sequence and state projections with axiom evaluation are the three-view asset through the binding at the head; [UX §12](UX.md#12-adoption), step 3, and [UX §14](UX.md#14-review-questions), question 13, for the structural carrier diagram; [Design review questions](#design-review-questions) 35 to 39.
-- Row 14, gate and retrospective work: [SPEC_METHOD §2 Reconstruction litmus](SPEC_METHOD.md#reconstruction-litmus), which neither waives the gate nor recreates unchanged accepted views; [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route), where retained implementation follows design acceptance; [§5 Ontology-first design](#5-ontology-first-design) and [Decision-complete symbolic design](#decision-complete-symbolic-design), which reach the gate; [Post-ticket design review](#post-ticket-design-review), for unchanged-boundary reuse; the [Functional realisation checklist](#functional-realisation-checklist), hard gate and unchanged-boundary paragraph.
-- Row 15, computational realisation projection: [ACTIVATION §1 Intake](ACTIVATION.md#intake), which consumes the computational dispositions; [ASSURANCE §13 Computational whole-path evaluation](ASSURANCE.md#computational-whole-path-evaluation), which evaluates one complete producer-to-consumer path under this law.
-- Row 16, module taxonomy and the binding: [ASSURANCE §2](ASSURANCE.md#2-testing-strategy-taxonomy), [§7 Unit frame](ASSURANCE.md#unit-frame), [§14](ASSURANCE.md#14-design-to-module-evidence-route), [§15](ASSURANCE.md#15-module-derived-unit-tests) and [§16](ASSURANCE.md#16-module-lifecycle-confirmation), which apply the module-ownership and unit-proof law through the binding at the head; [Adoption](#adoption), which classifies implementation modules by §9; [Design review questions](#design-review-questions) 23.
-- Row 17, immutable carriers and totality: [UX §2](UX.md#2-role-and-composition), which cites and extends §10 for UX modules; [Design review questions](#design-review-questions) 6; the [Functional realisation checklist](#functional-realisation-checklist), carrier and purity checks.
-- Row 18, effect edge, no semantic centre and coupling: [UX §6](UX.md#6-effect-membrane), which refines Effect edge into the effect membrane; [UX §2](UX.md#2-role-and-composition); [Design review questions](#design-review-questions) 1 to 3; the [Functional realisation checklist](#functional-realisation-checklist), effect-edge and coupling checks.
+- Row 4, functional bias and typing: [UX, Type sharing](UX.md#type-sharing), which makes the §4 preference for parsing foreign data once at ingress an obligation at six seams; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 11; [Design review questions](#design-review-questions) 12 and 18.
+- Row 5, ontology-first design and its projections: [PRODUCT_DEFINITION, Constitutional-set sufficiency](PRODUCT_DEFINITION.md#constitutional-set-sufficiency), which keeps an accepted design Ontology below the constitutional WHAT; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), whose evidence chains start from the accepted Ontology and, where a reference realisation exists, from the reference-to-ontology mapping, through the binding at the head; [Adoption](#adoption), which requires the accepted Ontology, the Ontology evidence and the reference-to-target derivation asset before a completion claim; [Design review questions](#design-review-questions) 21 and 41 to 48.
+- Row 6, proportional sequencing and decision completeness: [SPEC_METHOD, Procedures](SPEC_METHOD.md#procedures), where design, implementation and tests co-evolve only when the co-evolution predicate holds; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), which gates the evidence relation on decision completeness through the binding at the head; [Gate and retrospective work](#gate-and-retrospective-work), whose precondition it is; [Design review questions](#design-review-questions) 40.
+- Row 7, bounded frame conservation and invariant reconstruction: [ACTIVATION, Intake](ACTIVATION.md#intake), which consumes the affected set and the invariants these laws supply; [EXECUTIVE_BASELINE, Derived Executive frame](EXECUTIVE_BASELINE.md#derived-executive-frame) and [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), which carry the bounded-frame conservation laws as governing invariants of the Executive frame and of the affected causal cone; [Post-ticket design review](#post-ticket-design-review), which treats a changed governing relation under §7 as a material input change for the affected claim.
+- Row 8, native constructability and capability selection: [EXECUTIVE_BASELINE, Derived generic specialist frame set](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set), Reuse/Foundation, and [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), bounded realisation and self-review, which apply the capability-and-foundation selection law where material; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), which forbids compensating for an unrealised declared constructor with a hidden controller; the [Functional realisation checklist](#functional-realisation-checklist), foundation-selection check; [Design review questions](#design-review-questions) 49 to 56.
+- Row 9, entity, lifecycle and function completeness: [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), whose unit tests trace to the entity, lifecycle and function law of the accepted Ontology through the binding at the head; [Ontology evidence](#ontology-evidence), which carries the two matrices and the composition and effect algebra; [Design review questions](#design-review-questions) 42, 44 and 46.
+- Row 10, authority model and transformation admission: [ACTIVATION, Intake](ACTIVATION.md#intake), which consumes the accepted admission relations; [ODD, Execution authority audit](ODD.md#execution-authority-audit), where consequential transformations apply ACTIVATION's admission law and runtime control retains its separately bound authority; [Ontology evidence](#ontology-evidence), authority matrix; [Design review questions](#design-review-questions) 43.
+- Row 11, Prime law: [SPEC_METHOD, Outcome conservation](SPEC_METHOD.md#outcome-conservation), where a prerequisite or experiment cannot waive the prime law of a design profile; [Essential carrier consolidation](#essential-carrier-consolidation), which declares the IACS first; [Ontology evidence](#ontology-evidence) and [Adoption](#adoption), which require whole-family Prime contraction and each atom's admitted domain before a completion claim; [Design review questions](#design-review-questions) 10 and 45.
+- Row 12, the irreducible architectural carrier set: [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the carrier inventory the design declares is the IACS through the binding at the head; [UX, Adoption](UX.md#adoption), step 3, and [UX, Review questions](UX.md#review-questions), question 13; [WORLD_MODEL, Relation to the design profile](WORLD_MODEL.md#relation-to-the-design-profile), for a Markov object read as a candidate cut; [Design review questions](#design-review-questions) 13 to 16 and 22.
+- Row 13, the three-view design gate: [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests), where the design's domain, sequence and state projections with axiom evaluation are the three-view asset through the binding at the head; [UX, Adoption](UX.md#adoption), step 3, and [UX, Review questions](UX.md#review-questions), question 13, for the structural carrier diagram; [Design review questions](#design-review-questions) 35 to 39.
+- Row 14, gate and retrospective work: [SPEC_METHOD, Reconstruction litmus](SPEC_METHOD.md#reconstruction-litmus), which neither waives the gate nor recreates unchanged accepted views; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), where retained implementation follows design acceptance; [Ontology-first design](#ontology-first-design) and [Decision-complete symbolic design](#decision-complete-symbolic-design), which reach the gate; [Post-ticket design review](#post-ticket-design-review), for unchanged-boundary reuse; the [Functional realisation checklist](#functional-realisation-checklist), hard gate and unchanged-boundary paragraph.
+- Row 15, computational realisation projection: [ACTIVATION, Intake](ACTIVATION.md#intake), which consumes the computational dispositions; [ASSURANCE, Computational whole-path evaluation](ASSURANCE.md#computational-whole-path-evaluation), which evaluates one complete producer-to-consumer path under this law.
+- Row 16, module taxonomy and the binding: [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Unit frame](ASSURANCE.md#unit-frame), [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests) and [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation), which apply the module-ownership and unit-proof law through the binding at the head; [Adoption](#adoption), which classifies implementation modules by §9; [Design review questions](#design-review-questions) 23.
+- Row 17, immutable carriers and totality: [UX, Role and composition](UX.md#role-and-composition), which cites and extends §10 for UX modules; [Design review questions](#design-review-questions) 6; the [Functional realisation checklist](#functional-realisation-checklist), carrier and purity checks.
+- Row 18, effect edge, no semantic centre and coupling: [UX, Effect membrane](UX.md#effect-membrane), which refines Effect edge into the effect membrane; [UX, Role and composition](UX.md#role-and-composition); [Design review questions](#design-review-questions) 1 to 3; the [Functional realisation checklist](#functional-realisation-checklist), effect-edge and coupling checks.
 - Row 19, governance and strategy separation: [Design review questions](#design-review-questions) 20; the [Functional realisation checklist](#functional-realisation-checklist), governance and observability check. No section of another member applies it; the rule binds a realisation boundary that governs another actor, which only this profile designs.
-- Row 20, opportunistic optimisation: [Design review questions](#design-review-questions) 24 and 25; the [Functional realisation checklist](#functional-realisation-checklist), clean-up and cross-boundary checks. No section of another member applies it; a cross-boundary opportunity re-enters as repricing input through SPEC_METHOD §4, which owns that re-entry and not this rule.
-- Row 21, recurrence extraction (a refinement of the rule [TICKETS §6 Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration) owns): [ASSURANCE §13 Computational whole-path evaluation](ASSURANCE.md#computational-whole-path-evaluation), for recurrence work; [Capability and foundation selection (UP-023)](#capability-and-foundation-selection-up-023), [Whole-family Prime contraction](#whole-family-prime-contraction) and [§9 Module taxonomy](#9-module-taxonomy), which bound what recurrence review may do; [Design review questions](#design-review-questions) 26 and 27.
-- Row 22, post-ticket design review: [Design review questions](#design-review-questions) 28; the [Functional realisation checklist](#functional-realisation-checklist), closure-claim check. No section of another member applies it; the hard stops and the finding law are ACTIVATION §4's and EVALUATION §5's, which this rule applies and which apply nothing of it.
-- Row 23, interface bleed and proxy interfaces: [Design review questions](#design-review-questions) 8 and 11; the [Functional realisation checklist](#functional-realisation-checklist), one-owner check. No section of another member applies them; the migration-time proxy and bridge rules are SPEC_METHOD §7's, which this rule cites and which apply nothing of it.
-- Row 24, review: [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope), which names §11 as the design specialisation of prompt construction; [Adoption](#adoption), which uses the questions as review criteria for implementation-migration tickets.
-- Row 25, adoption: [SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape), which applies to a boundary adopted under this rule; [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route), which applies to a boundary a design profile governs; [UX §2](UX.md#2-role-and-composition), which reads this profile and the UX profile together for a UX module and this profile alone for any other. Who adopts is PRODUCT_DEFINITION §7's rule, as the choice column states.
-- Row 26, identity defaults: [IDENTITY §7 Derived domain overrides](IDENTITY.md#derived-domain-overrides), which keeps such defaults overridable and places what a realisation publishes here.
+- Row 20, opportunistic optimisation: [Design review questions](#design-review-questions) 24 and 25; the [Functional realisation checklist](#functional-realisation-checklist), clean-up and cross-boundary checks. No section of another member applies it; a cross-boundary opportunity re-enters as repricing input through [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management), which owns that re-entry and not this rule.
+- Row 21, recurrence extraction (a refinement of the rule [TICKETS, Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration) owns): [ASSURANCE, Computational whole-path evaluation](ASSURANCE.md#computational-whole-path-evaluation), for recurrence work; [Capability and foundation selection (UP-023)](#capability-and-foundation-selection-up-023), [Whole-family Prime contraction](#whole-family-prime-contraction) and [Module taxonomy](#module-taxonomy), which bound what recurrence review may do; [Design review questions](#design-review-questions) 26 and 27.
+- Row 22, post-ticket design review: [Design review questions](#design-review-questions) 28; the [Functional realisation checklist](#functional-realisation-checklist), closure-claim check. No section of another member applies it; the hard stops and the finding law are [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)'s and [EVALUATION, Acceptance](EVALUATION.md#acceptance)'s, which this rule applies and which apply nothing of it.
+- Row 23, interface bleed and proxy interfaces: [Design review questions](#design-review-questions) 8 and 11; the [Functional realisation checklist](#functional-realisation-checklist), one-owner check. No section of another member applies them; the migration-time proxy and bridge rules are [SPEC_METHOD, Migration](SPEC_METHOD.md#migration)'s, which this rule cites and which apply nothing of it.
+- Row 24, review: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), which names §11 as the design specialisation of prompt construction; [Adoption](#adoption), which uses the questions as review criteria for implementation-migration tickets.
+- Row 25, adoption: [SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape), which applies to a boundary adopted under this rule; [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), which applies to a boundary a design profile governs; [UX, Role and composition](UX.md#role-and-composition), which reads this profile and the UX profile together for a UX module and this profile alone for any other. Who adopts is [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis)'s rule, as the choice column states.
+- Row 26, identity defaults: [IDENTITY, Derived domain overrides](IDENTITY.md#derived-domain-overrides), which keeps such defaults overridable and places what a realisation publishes here.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
 
 The table accounts for this whole member: the head, §1 to §12 and the
-binding the head declares. Its Pillar column follows FOUNDATIONS §3.
+binding the head declares. Its Pillar column follows [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments).
 Purpose and material relation: a reader of this profile sees
 which of its rules rest on the commitments and imported families and which
 are choices this profile, the adopting Product or another owner makes, so
 no profile choice is presented as following from the foundations (P6, P2).
 
-## 2. Graph-execution alignment and escalation
+## Graph-execution alignment and escalation
 
 When this profile is used inside a product governed by the graph-execution
-profile (PROFILES §2), reviewers first ask whether the boundary is an
+profile ([PROFILES, Graph execution](PROFILES.md#graph-execution)), reviewers first ask whether the boundary is an
 operative graph traversal (P6, P0). If the boundary represents product
 movement from one typed asset state to another, the governing shape is:
 
@@ -290,7 +290,7 @@ prompt or dispatch code (P0 boundary commitment, P6).
 
 That governance scope does not depend on F_D eligibility. An operation
 claiming common `F_D` additionally meets
-[AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds),
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
 with its unchanged-subject profile when it evaluates that subject. The
 kind's authority boundary is owned there, not by this profile. A
 deterministic transform or effect shell is not automatically
@@ -306,7 +306,7 @@ profile before claiming design-method closure. In such products the module
 boundary is a realisation cut inside the graph program; it is not the
 program (P6).
 
-## 3. Boundary closure evaluators
+## Boundary closure evaluators
 
 When this profile governs a boundary, each design or implementation change
 should be judged against three overriding evaluators (P6, P2). They are not optional heuristics. A
@@ -339,7 +339,7 @@ missing source truth.
 
 Each change should collapse the slice to the few real identity-bearing
 carrier families (P3, P2). This
-means declaring the IACS first (§6), keeping Subordinate Payloads
+means declaring the IACS first ([Prime law](#prime-law)), keeping Subordinate Payloads
 subordinate by default, and avoiding fragment classes, interfaces or result
 records created only to satisfy typing, serialisation or convenience
 extraction. Progress is fewer, sharper carrier families, less duplicate
@@ -373,7 +373,7 @@ round-trip ceremony that preserves the same open authority; loaders that
 merely relabel stored JSON or map data without validating it; semantic
 kernels that continue to inspect open payload fragments directly.
 
-## 4. Functional bias and typing
+## Functional bias and typing
 
 ### Functional bias without language mandate
 
@@ -390,7 +390,7 @@ shared registries or mutable service state; typed envelopes over open
 payload truth; dynamic payload mutation at the semantic centre; effectful
 helpers that both decide meaning and perform writes; and proxy interfaces
 that partially imitate a new design while preserving the old authority
-path (P6, P4a; §10).
+path (P6, P4a; [Realisation rules](#realisation-rules)).
 
 Both lists bind. A project that adopts this profile prefers the first
 and avoids the second as an obligation of the profile, not as a
@@ -398,7 +398,7 @@ description of practice: a realisation that takes an avoided shape, or
 forgoes a preferred one, does not conform unless a rule of this profile
 permits that departure and the realisation records the justification the
 rule requires. The permitted departures are those the owning rules state:
-mutable carrier state where it is materially necessary, under §10
+mutable carrier state where it is materially necessary, under [Realisation rules](#realisation-rules)
 [Immutable carriers](#immutable-carriers), and the failure-carrier
 preference only where practical. Convenience permits no departure (P6,
 P2).
@@ -435,7 +435,7 @@ configuration. If the checker cannot run cleanly on the adopted boundary,
 the boundary is not yet implementation-conformant under this profile (P1,
 P6).
 
-## 5. Ontology-first design
+## Ontology-first design
 
 Every new or materially changed active semantic boundary derives its
 semantic model from one accepted Ontology (P1, P6). Before a new or changed entity, function,
@@ -454,23 +454,23 @@ or module design: accepted design remains the structural HOW for topology,
 interfaces, carrier placement, module boundaries, algorithms and local
 realisation. Implementation and tests derive from requirements plus
 accepted design and preserve the accepted Ontology; they are not direct
-substitutes for either layer (P6; SPEC_METHOD §2 Constitutional chain).
+substitutes for either layer (P6; [SPEC_METHOD, Constitutional chain](SPEC_METHOD.md#constitutional-chain)).
 
 Ontology acceptance identifies the constitutional sources it derives from
 and the design authority that accepted it. It carries stable element and
 relation identities plus a version or basis that makes source change,
-staleness and the affected projection set decidable (P3; FOUNDATIONS §2,
+staleness and the affected projection set decidable (P3; [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology),
 Basis). A reprice of a governing source invalidates only the affected
 Ontology relations and downstream projections until their impact is
 re-evaluated; the reprice is an instance of the material input change of
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse), which owns the
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), which owns the
 invalidators. Code, tests, generated schemas or a single implementing
 agent cannot self-ratify missing Ontology authority (P6). The Ontology
 verdict may live in the same design pack and acceptance record as the
-three-view verdict (§7); this rule does not require a second document,
+three-view verdict ([Ontology and three-view design gate](#ontology-and-three-view-design-gate)); this rule does not require a second document,
 ticket or approval ceremony.
 
-Proportionality applies (ACTIVATION §6). A material semantic boundary is
+Proportionality applies ([ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality)). A material semantic boundary is
 one whose change affects identity, authority, lifecycle, public contract,
 externally observable Product meaning, cross-module topology, or accepted
 effect or closure law. A `realization_refactor` wholly inside an accepted
@@ -526,7 +526,7 @@ without becoming the selected design.
 Neither mode is the global default; the same proportionality relation
 selects between them. Proportionality decides which relations are material
 and bounds the smallest affected gate; decision completeness is the
-resulting admissibility test (ACTIVATION §6). Where a bounded symbolic
+resulting admissibility test ([ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality)). Where a bounded symbolic
 model can contract the material semantic alternatives within effective
 reasoning capacity, the code, runtime-state, test, review and
 reconciliation space it removes is counterfactual evidence of that
@@ -550,7 +550,7 @@ cross-cutting material surprises are evidence for diagnosis under
 [ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation),
 not a diagnosis. Where the diagnosis establishes that the affected design
 cut is underconstrained, so that `decision_complete(B)` fails, one bounded
-`design_reframe` follows (SPEC_METHOD §4 Change classes), and retained code
+`design_reframe` follows ([SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes)), and retained code
 remains provisional evidence until that reframe is accepted. Where the
 accepted design is decision-complete and the realisation alone deviates
 from it, the repair is a `realization_refactor`, however often the surprise
@@ -593,7 +593,7 @@ Ontology, Prime contraction, IACS, target design, the domain, sequence and
 state views, public contracts, module boundaries, implementation and tests
 are projections of that one network at different reasoning altitudes.
 Their presence, section names, individual plausibility or mechanical
-validity does not establish decision completeness (P1, EVALUATION §1).
+validity does not establish decision completeness (P1, [EVALUATION, Claims](EVALUATION.md#claims)).
 
 The boundary is underconstrained whenever `decision_complete(B)` is false,
 including when implementation has to introduce a new material semantic
@@ -603,7 +603,7 @@ choices may remain open only when every admitted choice is semantically
 equivalent under the accepted network. Contradictory projections make the
 design unsatisfiable and block promotion (P1, P5): an unsatisfiable design
 fails the design gate's acceptance criterion, so this block is a
-precondition of the gate (§7 Gate and retrospective work), not a decision
+precondition of the gate ([Gate and retrospective work](#gate-and-retrospective-work)), not a decision
 on a review finding. Decision completeness
 does not require another document: the constraint network may be expressed
 through the existing Ontology, algebra, module mapping and views when those
@@ -631,8 +631,8 @@ governing frame is lawful where the structure is genuinely hierarchical,
 and is not required. Governing frames form a constraint network for the
 same reason `M(B)` does (P4b, P6).
 
-The seam rule is [ACTIVATION §1 Execution unit](ACTIVATION.md#execution-unit)
-and [§4](ACTIVATION.md#4-totality-and-refinement). Applied to a design
+The seam rule is [ACTIVATION, Execution unit](ACTIVATION.md#execution-unit)
+and [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement). Applied to a design
 frame, it makes the declared set testable against its own declared seams without a closure algorithm or
 recursive expansion through irrelevant relations (P0).
 
@@ -640,7 +640,7 @@ The result is evaluated against every affected governing frame, preserves
 each applicable accepted relation, and updates only affected subordinate
 projections. A bounded local action conserves governing truth; it does not
 rewrite it. A result that changes a governing relation re-enters at that
-relation before acceptance (P4b; FOUNDATIONS §3 P4b, frame instance). A
+relation before acceptance (P4b; [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) P4b, frame instance). A
 subordinate frame opens only when a material distinction cannot be
 resolved at the governing altitude; this rule does not require recursively
 documenting irrelevant descendants (P2). The law is false if a change is
@@ -672,9 +672,9 @@ substrate cannot natively construct the required identities,
 relationships, transitions, authority boundaries, effects, lifecycle,
 composition, publication and retirement behaviour (P2, P5). A missing
 substrate capability remains an explicit design gap or triggers lawful
-re-entry (SPEC_METHOD §4); it is not hidden behind a reference bridge,
+re-entry ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)); it is not hidden behind a reference bridge,
 adapter, filesystem runner, test double or promised future feature (P6;
-SPEC_METHOD §7 Bridge prohibition). This is a constructability obligation,
+[SPEC_METHOD, Bridge prohibition](SPEC_METHOD.md#bridge-prohibition)). This is a constructability obligation,
 not a prescribed implementation; the consumer chooses the substrate and the
 evidence mechanism (P0).
 
@@ -686,7 +686,7 @@ mechanism is the best realisation. Before constructing a material generic
 capability, common mechanic or algorithm, or selecting a material
 dependency, the active design boundary performs a proportional
 foundation-selection pass (P2, P6). Its governing law
-is [FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) Shared machinery; this
+is [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery; this
 section is its selection procedure.
 
 The pass first states the required capability without Product, domain,
@@ -719,12 +719,12 @@ could materially alter the lawful frontier invalidates the affected
 selection evidence and re-enters this relation (P6, P5, P3); such a
 candidate is newly acquired admissible evidence material to the selection,
 an instance of the material input change of
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse).
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse).
 
 This relation operates inside the Product boundary and, where applicable,
 the migration strategy already admitted by their existing owners. It does
 not choose bounded evolution versus fundamental re-adoption or override
-the rebuttable strategy presumption of SPEC_METHOD §7 Constitutional
+the rebuttable strategy presumption of [SPEC_METHOD, Migration](SPEC_METHOD.md#migration) Constitutional
 migration options. A working predecessor may therefore constrain the
 admitted candidate set at migration altitude. Within that admitted
 boundary and the generic-capability decision, discovery may begin with the
@@ -773,8 +773,8 @@ richest feature set. A rejected material candidate records the decisive
 evidence or falsifier. Unsupported preference is not design closure (P6).
 
 Reuse does not automatically confer or transfer semantic, admission or
-other operation authority (IDENTITY §6; an instance of
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+other operation authority ([IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004); an instance of
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority). A selected foundation may realise
 an explicitly assigned authority-bearing role when accepted design
 preserves the declared relation's owner, role kind, subject, scope, basis
@@ -789,14 +789,14 @@ the same comparison; it is not the default (P6).
 If construction exposes another material generic subproblem, that
 subproblem recursively re-enters this selection relation before its
 implementation is retained. This prior selection pass is distinct from
-recurrence extraction (§10): recurrence review detects repeated
+recurrence extraction ([Realisation rules](#realisation-rules)): recurrence review detects repeated
 realisation after patterns exist, while this rule prevents avoidable
 reproduction before construction (P2). Apply the pass proportionally. It
 is mandatory for material algorithms, common mechanics, new dependencies
 and locally rebuilt foundation capabilities. It does not require a package
 survey or ledger for a trivial helper whose choice cannot materially affect
 authority, Product behaviour, lifecycle cost or the accepted design network
-(P2; ACTIVATION §6).
+(P2; [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality)).
 
 ### Entity and lifecycle completeness
 
@@ -812,7 +812,7 @@ an equivalent closed representation:
 The matrix applies to identity-bearing entities and independently governed
 value families (P3, P2). A Subordinate Payload or value object inherits the
 lifecycle and authority of its owning entity unless it passes the
-Promotion Test (§6); it does not require a ceremonial peer lifecycle row.
+Promotion Test ([Prime law](#prime-law)); it does not require a ceremonial peer lifecycle row.
 
 The lifecycle columns are completeness questions, not a mandate for
 mutable CRUD: create may be declaration, construction, admission or
@@ -826,8 +826,8 @@ declares `not_applicable` with a reason, or names a `Gap:` or
 (P5, P6).
 
 This entity lifecycle is distinct from the operational module lifecycle of
-ASSURANCE §16: the Ontology describes what states and transformations
-exist for domain entities; ASSURANCE §16 confirms how the resulting
+[ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation): the Ontology describes what states and transformations
+exist for domain entities; [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation) confirms how the resulting
 realisation is built, released, deployed, observed and retired (P1).
 
 ### Authority model
@@ -846,7 +846,7 @@ The model distinguishes actor identity from authority; available
 capability from authority admitted for the current basis; proposal from
 evaluation, verification, admission, execution, projection and retirement;
 attribution from permission; and ownership of domain meaning from
-ownership of runtime effects (P6; FOUNDATIONS §2 Authority kinds). One
+ownership of runtime effects (P6; [FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds)). One
 owner may lawfully occupy more than one role only when the governing
 authority explicitly says so; role coincidence is not inferred from
 implementation convenience. Pure subordinate helpers inherit the authority
@@ -854,10 +854,10 @@ envelope of their owning Ontology function and do not require peer
 authority rows unless they cross one of those boundaries.
 
 What cannot create authority is stated once in
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority. This paragraph applies its items on composition,
 projection, labels, capability strings and payload shape to the Ontology's
-functions and adds only these design instances (P6; IDENTITY §6).
+functions and adds only these design instances (P6; [IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004)).
 Composition does not widen authority implicitly: a composed or
 higher-order function has no more authority than the authority law
 admitted for its inputs, constituent functions and current basis.
@@ -904,7 +904,7 @@ compact relation or equivalent representation (P6, P4b, P3):
 - competing-path disposition.
 
 The declaration binds the admission and standing-test semantics of
-ACTIVATION §4 (Complete enclosing-relation admission; Standing structural
+[ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) (Complete enclosing-relation admission; Standing structural
 qualification), which solely owns them. Qualification is instantiated per
 owner and supported boundary. Unsupported composite or nested forms use
 `not_applicable` only when accepted domain or design excludes the form and
@@ -925,7 +925,7 @@ its cardinality and adjudication law are declared (P6).
 Competing-path disposition does not imply deletion. An equivalent path may
 be a lawful constituent, replica, replacement or deliberately independent
 realisation, provided its relationship to the singular admission law is
-explicit. A superseded responsibility remains subject to SPEC_METHOD §7
+explicit. A superseded responsibility remains subject to [SPEC_METHOD, Migration](SPEC_METHOD.md#migration)
 Core interface migration: retention requires a distinct supported purpose,
 not merely a path label or an existing test (P6, P2). A projection may
 produce a candidate transformation, but projection status does not confer
@@ -933,7 +933,7 @@ admission authority; any consequential result re-enters the governing
 admission relation against its explicit predecessor basis, and a
 reconstructed projection state is not self-authenticating admission
 evidence (P6; projection is an item of
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority).
 
 This law is false if any of the following holds (P6, P4b): two materially
@@ -969,9 +969,9 @@ or lift, sequential composition, parallel or applicative composition, fold
 or evaluation, retry or recovery, recursion or fixed point, and
 projection. The design states the applicable identity, closure,
 associativity, cardinality, effect and authority-conservation laws rather
-than hiding them in controller flow (P4a, P6; FOUNDATIONS §4 Composition).
+than hiding them in controller flow (P4a, P6; [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Composition).
 This does not require monadic or category-theory vocabulary
-(SPEC_METHOD §2 Realisation shape). A product under the graph-execution
+([SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape)). A product under the graph-execution
 profile may bind the requirement to graph composition and interpretation by
 its runtime; another product may use another explicit algebra.
 
@@ -1036,7 +1036,7 @@ establish whole-family Prime (P3, P2). Before promotion, review asks:
 A family of individually plausible functions is not Prime when one
 parameterised template plus closed variants carries the same meaning and
 authority. Recurrence is contracted during design when visible; the
-post-implementation recurrence rule (§10) is not a substitute for this
+post-implementation recurrence rule ([Realisation rules](#realisation-rules)) is not a substitute for this
 prior pass (P2).
 
 ### Recursive Prime and root conservation (UP-003)
@@ -1056,7 +1056,7 @@ each atom's stable identity, irreducible relation, admitted domain and
 falsification condition; the whole-family contraction relation; retained
 meaning and authority before and after contraction; accepted loss; and the
 explicit total mapping from every proposed realisation projection to its
-accepted atom or atoms (P4b, FOUNDATIONS §4 Conservation accounting). Work
+accepted atom or atoms (P4b, [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Conservation accounting). Work
 inside an accepted boundary cites the existing Prime basis rather than
 recreating it (P2).
 
@@ -1074,7 +1074,7 @@ requirements and accepted design.
 Each design projection identifies its Ontology source and the identity,
 relationship, lifecycle, authority, function or effect law it preserves.
 Any intentional omission or flattening declares accepted loss and a
-failure condition (FOUNDATIONS §4 Reference versus body). Target design
+failure condition ([FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Reference versus body). Target design
 may add structural HOW absent from the Ontology, but it may not originate
 rival semantic meaning. Implementation and tests trace through that
 accepted design rather than bypassing it (P1, P6).
@@ -1084,9 +1084,9 @@ effect cannot be traced through accepted design to the accepted Ontology,
 it is ungrounded design and does not enter the active product line. An
 implementation branch or test expectation traces to requirements plus
 accepted design; it preserves, but need not be enumerated by, the
-Ontology (P6; SPEC_METHOD §2 Trace closure and anti-drift).
+Ontology (P6; [SPEC_METHOD, Trace closure and anti-drift](SPEC_METHOD.md#trace-closure-and-anti-drift)).
 
-## 6. Prime law
+## Prime law
 
 Using the logically complete candidate Ontology, derive the Prime semantic
 atoms before proposing top-level realisation units. Whole-family Prime is
@@ -1141,7 +1141,7 @@ architecture (P2).
 ### Boundary and governance cost (UP-005)
 
 The proportionality relation that weighs ambiguity removed against
-reasoning complexity introduced is ACTIVATION §6; this clause applies it to
+reasoning complexity introduced is [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality); this clause applies it to
 Prime contraction (P2, P0). Review cuts, realisation
 units, runtime modules and work items are distinct boundaries. They may
 relate many-to-one or one-to-many and are not forced into one-to-one
@@ -1160,7 +1160,7 @@ implementation modules (P3, P6). The IACS is the smallest
 set of carriers required to carry the real functionality and authority
 flow of the boundary. It should be named before subordinate payload
 records, helper result shapes or internal branch detail. It is the carrier
-inventory the design declares, to which ASSURANCE §2, §7 and §15 bind
+inventory the design declares, to which [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Product testing frame set](ASSURANCE.md#product-testing-frame-set) and [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests) bind
 design and module conformance tests and unit proof (the binding declared
 at the head of this member).
 
@@ -1197,7 +1197,7 @@ that meaning. Before the affected boundary is promoted or claims
 design-method closure, the Ontology and IACS are accepted and the typed
 implementation is reconciled to them. Under design-gated sequencing, the
 affected unresolved, contradictory or materially non-equivalent relation is
-accepted before retained implementation establishes it (P6, P2; §5).
+accepted before retained implementation establishes it (P6, P2; [Ontology-first design](#ontology-first-design)).
 
 ### IACS revision
 
@@ -1212,7 +1212,7 @@ design:
   the full revised set, not only newly introduced carriers;
 - updates every conformance or checker subject to the declared composite
   carrier relation under the assurance-boundary congruence law of
-  EVALUATION §1 (with its freeze and revision in §3); and
+  [EVALUATION, Claims](EVALUATION.md#claims) (with its freeze and revision in §3); and
 - reconciles implementation to the revised set before promotion or
   closure.
 
@@ -1285,7 +1285,7 @@ target design surfaces that replace or bind those source surfaces; an
 explicit mapping that says what is preserved, reshaped, deferred or
 demoted to delivery binding in the target line; and the target module
 boundary assets required by this profile, including the Ontology-derived
-IACS and the three-view design asset (§7) (P6, P4b).
+IACS and the three-view design asset ([Ontology and three-view design gate](#ontology-and-three-view-design-gate)) (P6, P4b).
 
 The design question is not "how do I port these files?" but "what is the
 target module boundary, and how does the new realisation derive it from
@@ -1293,7 +1293,7 @@ the reference design without inheriting incidental implementation drift?"
 If a target realisation cannot show that derivation chain, it is not yet
 design-method complete under this profile (P6).
 
-## 7. Ontology and three-view design gate
+## Ontology and three-view design gate
 
 Every new or materially changed semantic or typed module boundary carries
 one accepted Ontology and one complete three-view Mermaid design asset
@@ -1342,11 +1342,11 @@ reasoning state a bounded actor needs, because the actor selecting a local
 action generally does not hold the reasoning that produced the governing
 frames. Dialogue, commentary, prior-agent memory and implementation
 folklore are not that state (P0, P4b). The general
-reconstruction rule is [ACTIVATION §1 Intake](ACTIVATION.md#intake); this
+reconstruction rule is [ACTIVATION, Intake](ACTIVATION.md#intake); this
 clause states what design evidence supplies to it.
 
 Given an accepted material-frame basis, as determined by the material
-semantic boundary definition (§5), and a proposed bounded action, the
+semantic boundary definition ([Ontology-first design](#ontology-first-design)), and a proposed bounded action, the
 selected method basis together with the accepted design is sufficient to
 recover every governing relation in the action's causally closed affected
 set, and to decide whether the action preserves, changes, duplicates or
@@ -1374,7 +1374,7 @@ not a claim over an unbounded space of possible future changes, and the
 performance of any particular reviewer is not evidence either way (P0).
 
 The four decisions are a refinement of the core result algebra
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)). They answer what the
+([FOUNDATIONS, Results](FOUNDATIONS.md#results)). They answer what the
 action does to one governing relation, and each maps to exactly one core
 value for the predicate "the action is admissible in the acting frame on
 the current governing basis"; the value travels with that predicate and
@@ -1383,11 +1383,11 @@ disposed `duplicates` leave the relation as accepted. For `changes`, the
 relation itself must change at its own locus before the action can be
 accepted, so the current governing basis cannot support accepting it in
 the acting frame, as for the disposition `re_enter` of
-[ACTIVATION §3](ACTIVATION.md#disposition). For `violates`, the
+[ACTIVATION, Disposition](ACTIVATION.md#disposition). For `violates`, the
 contradiction or the undisposed equivalent path is the counterexample. An
 evaluation that reaches none of the four decisions returns the core value
 its cause selects, `indeterminate` where the admissible evidence cannot
-decide, naming what would decide (FOUNDATIONS §4 Results); where the
+decide, naming what would decide ([FOUNDATIONS, Results](FOUNDATIONS.md#results)); where the
 cause is that the selected method basis and the accepted design do not
 suffice, the case falsifies this law, as stated below. Purpose and material relation: a lawful change is
 never read as a violation or as an action the acting frame may accept, and
@@ -1405,7 +1405,7 @@ commentary, prior-worker memory or implementation folklore. Where the
 sufficiency of a boundary is tested, the test uses named cases with known
 governing relations and expected decisions, evaluated with conversation
 history, commentary, prior-worker memory and implementation folklore
-withheld (P6; EVALUATION §3).
+withheld (P6; [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)).
 
 ### Domain model
 
@@ -1489,7 +1489,7 @@ not be replaced by imperative glue in a plugin, shell, service, script or
 test harness (P6, P5).
 
 Axiom verdicts. The three verdicts are a refinement of the core result
-algebra ([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)). They answer
+algebra ([FOUNDATIONS, Results](FOUNDATIONS.md#results)). They answer
 what the design pack concludes about one axiom for the active boundary,
 and each maps to exactly one core value for the predicate "on the exact
 Ontology and design basis, the boundary's design meets the axiom, or the
@@ -1497,7 +1497,7 @@ axiom does not apply to the boundary"; the value travels with that
 predicate and with the verdict, whose meaning stays here (P5, P6). This
 profile declares that predicate as a disjunction that includes
 non-application, the case that
-[ACTIVATION §1 Applicability](ACTIVATION.md#applicability), Exclusion and
+[ACTIVATION, Applicability](ACTIVATION.md#applicability), Exclusion and
 the core, permits and bounds. That paragraph decides what follows for the
 verdicts: `not_applicable` rests on a false applicability premise, an
 unresolved premise supports no `not_applicable`, and the `satisfied` of a
@@ -1507,11 +1507,11 @@ the predicate that the design meets the axiom:
 | Verdict | Ground | Core value |
 |---|---|---|
 | `pass` | the cited Ontology, view and enforcement evidence establishes that the design meets the axiom | `satisfied` |
-| `not_applicable` | the axiom's applicability premise is false for the active boundary on basis-bound facts, and the reason names those facts and the authority whose scope declaration excludes the axiom ([ACTIVATION §1 Applicability](ACTIVATION.md#applicability)) | `satisfied` |
+| `not_applicable` | the axiom's applicability premise is false for the active boundary on basis-bound facts, and the reason names those facts and the authority whose scope declaration excludes the axiom ([ACTIVATION, Applicability](ACTIVATION.md#applicability)) | `satisfied` |
 | `fail` | the axiom applies, and the evidence names an element, message, transition, authority path or enforcement that violates it; that is the counterexample | `falsified` |
 
 The verdict, recorded with its value, keeps the distinction between not
-applying and meeting the axiom (FOUNDATIONS §4 Results, Recording). An evaluated axiom that reaches none of the three
+applying and meeting the axiom ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Recording). An evaluated axiom that reaches none of the three
 verdicts records in the Verdict column the core value its cause selects,
 with what would decide it: `indeterminate` where the admissible evidence
 cannot decide the predicate, as where the applicability premise is
@@ -1519,7 +1519,7 @@ unresolved and the design does not meet the axiom; `out_of_frame` where
 the evaluation needs a relation or evaluator capability that the activated
 frame does not declare; `invalid_basis` where the Ontology or design basis
 cannot support it. An applicable axiom that the pack did not evaluate has
-no result (FOUNDATIONS §4 Results, Not performed). None of these is
+no result ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Not performed). None of these is
 `pass`. Purpose and material relation: a design gate that combines axiom verdicts
 with other results reads them in the one core, so an excluded axiom is
 never read as conforming or as failing, and an undecided or unevaluated
@@ -1537,9 +1537,9 @@ non-accepted (P6).
 The Ontology verdict and the design verdict are each an acceptance
 result: a decision that consumes the results of assessment, distinct from
 them. The decision owner is the
-design authority that accepts the Ontology (§5), and the verdict is its
+design authority that accepts the Ontology ([Ontology-first design](#ontology-first-design)), and the verdict is its
 disposition of the Ontology or of the design pack at the design gate,
-under [ACTIVATION §3 Disposition](ACTIVATION.md#disposition), which owns
+under [ACTIVATION, Disposition](ACTIVATION.md#disposition), which owns
 the dispositions and their core values. `accepted` is the disposition
 `accept`, which maps to `satisfied` for "the candidate is accepted at its
 declared boundary", the candidate being the Ontology or the design pack
@@ -1548,9 +1548,9 @@ of the other three dispositions, mapped there, or no disposition yet,
 which is no acceptance result. The verdict consumes the pack's availability
 and assessment results, among them the evaluation of decision
 completeness, which is the design gate's acceptance criterion
-([§5 Decision-complete symbolic design](#decision-complete-symbolic-design)),
+([Decision-complete symbolic design](#decision-complete-symbolic-design)),
 the axiom verdicts and the cross-view proofs, and stays separate from both
-(FOUNDATIONS §4 Results, availability, assessment and acceptance): a matrix in which every applicable axiom is
+([FOUNDATIONS, Results](FOUNDATIONS.md#results), availability, assessment and acceptance): a matrix in which every applicable axiom is
 `pass` is evidence for the design authority, never the verdict, and a
 step that produced the pack establishes neither. An axiom whose result
 is not `satisfied`, whether `fail` or a core value recorded directly, an
@@ -1558,7 +1558,7 @@ applicable axiom with no result, or an axiom with no result whose
 applicability is not established false, keeps the verdict non-accepted
 as a failed axiom does, because a combination with a non-satisfied
 mandatory result or a gap is never `satisfied`
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results))
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results))
 (P6, P5). Purpose and material relation: neither a passing matrix nor a produced design pack is
 read as acceptance, and the design gate's acceptance combines with other
 results in the one core (P6).
@@ -1568,7 +1568,7 @@ the accepted Ontology and design basis, identify the touched projection
 set, and prove that entities, relationships, lifecycle, authority,
 functions, effects and public semantics have no delta. That proof reuses
 the existing verdict; it does not create a new Ontology or acceptance
-ceremony (P2; ACTIVATION §7).
+ceremony (P2; [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)).
 
 When `co_evolution_admissible(B)` holds, implementation may precede or
 develop with design evidence and may be retained after reconciliation.
@@ -1609,10 +1609,10 @@ within its own entity (P1).
 Component role sets. Every material realisation component has an explicit
 set of semantic and operational roles. Technology capability does not
 confer authority (an instance of
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority). A component's declared role set is design authority;
 where a role carries authority, composition and use preserve the
-applicable authority relation under IDENTITY §6, which is supporting law
+applicable authority relation under [IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004), which is supporting law
 here rather than the owner of the role model (P6). A component may
 lawfully hold several roles. Three cases are distinguished: behaviour
 already inside an abstract declared role is ordinary variation; a new
@@ -1631,18 +1631,18 @@ and this projection describe one system (P1). For a material
 producer-to-consumer path, the projection identifies fact establishment,
 consuming operations, applicable basis and invalidators, effect
 boundaries, retained alternatives and accumulated work, using the validity
-and reuse relation of ACTIVATION §4 (Complete enclosing-relation
+and reuse relation of [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) (Complete enclosing-relation
 admission) and §7; method and assurance operations are included where
 material. Component-local success cannot establish the complete-path
 claim, and different names do not establish different computational
-responsibilities (P4b, P6; ASSURANCE §13 Computational whole-path
+responsibilities (P4b, P6; [ASSURANCE, End-to-end interface integration frame](ASSURANCE.md#end-to-end-interface-integration-frame) Computational whole-path
 evaluation).
 
 Operational assumptions. Material algorithmic work declares the supported
 input dimensions, workload and growth, and the operational assumptions
 needed for the selected outcome; the separation of material startup, framework
 processing, external computation, transport and assurance costs is
-ACTIVATION §6. Bind
+[ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality). Bind
 any acceptance limits and their owning authority before qualification;
 limits and workloads are Product-owned, not universal method constants.
 Challenge the assumptions on representative supported paths and material
@@ -1653,7 +1653,7 @@ algorithmic complexity is required (P2, P6).
 
 The projection is subordinate. It reveals repeated implementation
 structure; it cannot decide semantic identity, ownership or authority
-(FOUNDATIONS §4 Shared machinery). The evaluation sequence (P1, P6):
+([FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery). The evaluation sequence (P1, P6):
 
 ```text
 computational similarity
@@ -1691,11 +1691,11 @@ commonised despite different identity, ordering, failure, ownership or
 lifecycle law; or a local realisation presents an existing accepted
 relation as newly owned local truth.
 
-## 8. Theoretical framing
+## Theoretical framing
 
 This profile is operational and stands on its own. It does not require a
 user to adopt the world-model domain or accept any empirical ontology
-programme before using it (P1). The capitalised Ontology of §5
+programme before using it (P1). The capitalised Ontology of [Ontology-first design](#ontology-first-design)
 is the engineering Ontology of one designed boundary; it does not require
 adoption of the Constraint-Emergence Ontology, a world-model theory, or
 any other metaphysical or empirical claim.
@@ -1719,10 +1719,10 @@ remaining fuzzy, reconstructive or controller-owned (P1, P3).
 This is a theoretical justification, not an extra prerequisite. The rules
 of this profile remain engineering law even where the Markov-object
 construct is irrelevant, unavailable or still only candidate-class
-(FOUNDATIONS §5). The framing sharpens the ask; it does not expand the
+([FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses)). The framing sharpens the ask; it does not expand the
 scope of the profile (P1).
 
-## 9. Module taxonomy
+## Module taxonomy
 
 When this profile governs a realisation boundary, modules should be
 classified by role (P0, P6). Recommended
@@ -1753,17 +1753,17 @@ owns, what it consumes, what it emits and what proof is sufficient without
 re-reading the whole system. The same constrained surface makes later
 consolidation into reusable libraries easier: repeated module-local
 computations are visible as recurrence candidates instead of disappearing
-into broad orchestration code (P2; §10 Recurrence extraction).
+into broad orchestration code (P2; [Recurrence extraction](#recurrence-extraction)).
 
 The design-to-module evidence route, the module-derived unit-test rule and
 the module lifecycle confirmation rule are assurance law, stated in
-[ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route),
-[§15](ASSURANCE.md#15-module-derived-unit-tests) and
-[§16](ASSURANCE.md#16-module-lifecycle-confirmation); for a boundary this
+[ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route),
+[ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests) and
+[ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation); for a boundary this
 profile governs they read through the binding declared at the head of this
 member (P6, P1).
 
-## 10. Realisation rules
+## Realisation rules
 
 Projects using this profile prefer one algebraic primitive plus
 projections over several local decision systems, and prefer total
@@ -1786,10 +1786,10 @@ Convenience is not sufficient justification.
 
 Semantic functions should be total or as close to total as the language
 and problem allow (P5). The rule applies P5
-([FOUNDATIONS §3](FOUNDATIONS.md#3-commitments)) to a semantic function,
+([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)) to a semantic function,
 which can meet an input outside its admitted domain. The method's own
 results, with their non-success values, are the core result algebra of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results). The outcome values a
+[FOUNDATIONS, Results](FOUNDATIONS.md#results). The outcome values a
 semantic function returns are the Product's domain values, not results of
 this method; an evaluation that consumes them returns its own core value
 (P5, P1). Preferred: invalid input is rejected at the boundary; semantic
@@ -1858,7 +1858,7 @@ and admissible routes; strategy surfaces prescribe how another actor
 should do the work. A system meant to remain governance and observability
 over another actor does not drift into replacement decision-engine
 behaviour through contexts, projections, prompts or route helpers
-(FOUNDATIONS §3 P0 boundary commitment).
+([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) P0 boundary commitment).
 
 ### Opportunistic optimisation
 
@@ -1890,7 +1890,7 @@ product expectations rather than only improving local realisation quality
 A cross-boundary opportunity discovered during lawful clean-up is not
 silently absorbed into the active boundary; it is repricing input. If the
 owning authority admits follow-up implementation, that work enters
-separately at the smallest lawful re-entry point (SPEC_METHOD §4). This
+separately at the smallest lawful re-entry point ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)). This
 profile owns the scope-separation rule, not the work-tracking mechanism;
 for ticketed work, TICKETS governs whether admitted follow-up is recorded
 and how it affects ticket closure (P6). The test: if the improvement stays
@@ -1917,7 +1917,7 @@ helpers that do not own semantic law.
 
 The rule of two, its third-rebuild threshold and the commonisation order
 are owned by
-[TICKETS §6 Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration),
+[TICKETS, Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration),
 which applies them to every implementation migration ticket together with
 the fields `library_usage`, `governing_library` and `library_rationale`.
 This profile refines that rule for design review: a third local rebuild
@@ -1928,7 +1928,7 @@ do-not-commonise decision and why the pattern is still boundary-specific
 (P2). This section defines the design review obligation, not a rival
 ticket rule or lifecycle (P6).
 
-Under the commonisation order that TICKETS §6 owns, if a reusable
+Under the commonisation order that [TICKETS, Implementation migration](TICKETS.md#implementation-migration) owns, if a reusable
 pattern remains tenant-local and authority-neutral, it should be extracted into a reusable
 library or common realisation surface rather than recreated inside each
 module. If commonisation would change ownership, public carriers, module
@@ -1936,7 +1936,7 @@ boundaries or shared common law, it is no longer recurrence extraction; it
 is a separate design decision and is treated that way (P6). Commonisation
 closes only when the selected path consumes the accepted relation and the
 superseded production responsibility is retired or satisfies the retention
-relation of SPEC_METHOD §7 Closure criterion. Compare removed work and
+relation of [SPEC_METHOD, Closure criterion](SPEC_METHOD.md#closure-criterion). Compare removed work and
 maintained responsibilities across the path; shared names, fewer lines or
 an unused common helper do not establish contraction (P2, P4b).
 
@@ -1969,17 +1969,17 @@ and end with the previous review findings. Exact hashes establish subject
 identity; headings and artifact presence establish location; green tests
 establish only the properties they actually assert. None supplies a
 missing semantic relation or substitutes a weaker property for the
-governed claim (P6; EVALUATION §1).
+governed claim (P6; [EVALUATION, Claims](EVALUATION.md#claims)).
 
 The complete selected function is the causal closure of the declared
 claim, not the whole Product or the whole history of its construction. The
-unchanged-boundary rules of §5 and §7 permit reuse of a current accepted
+unchanged-boundary rules of [Ontology-first design](#ontology-first-design) and [Ontology and three-view design gate](#ontology-and-three-view-design-gate) permit reuse of a current accepted
 Ontology, design verdict and sufficient reconstruction evidence as closed
-results under [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse),
+results under [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse),
 which owns reuse and its three invalidators: the check confirms their
 exact scope, traces and applicability, and that none of those invalidators
 has occurred. The invalidators those rules name are instances of
-ACTIVATION §7's three, and no fourth exists: a reprice of a governing
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)'s three, and no fourth exists: a reprice of a governing
 source, which invalidates only the affected Ontology relations and
 downstream projections until their impact is re-evaluated (§5), is a
 changed basis for those relations and projections; a later candidate
@@ -1993,16 +1993,16 @@ recreating the three views. Missing, stale or ambiguous coverage is not a
 no-delta proof. A material changed relation or a new counterexample is an
 instance of that section's material input change: it requires affected
 reconstruction and the applicable design gate, conserving supported
-unaffected relations. This reuse does not weaken §7's complete Ontology
+unaffected relations. This reuse does not weaken [Ontology and three-view design gate](#ontology-and-three-view-design-gate)'s complete Ontology
 and three-view coverage for a new or materially changed boundary (P2, P6).
 
 The required consequence: an issue that falsifies the current claim or an
 applicable hard stop blocks the design-method closure claim, because that
 claim is then `falsified`, which never becomes `satisfied`
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)), and a hard stop is not
-waived ([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement)). Whether
+([FOUNDATIONS, Results](FOUNDATIONS.md#results)), and a hard stop is not
+waived ([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)). Whether
 a finding also blocks the boundary's current promotion is decided by
-[EVALUATION §5 When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion).
+[EVALUATION, When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion).
 The check's determinations above are this profile's domain triggers for
 that section's four conditions: a discovered falsifying issue for the
 first; competing or ambiguous authority on the acceptance path for the
@@ -2015,11 +2015,11 @@ boundary-local clean-up or commonisation is absorbed only when required to
 make the current claim true, preserve singular authority, satisfy accepted
 design, or avoid the durable architectural foreclosure above; other
 clean-up, recurrence, generality and cross-boundary opportunities are
-observations outside the exact claim, which EVALUATION §5 returns as
+observations outside the exact claim, which [EVALUATION, Acceptance](EVALUATION.md#acceptance) returns as
 repricing inputs that do not automatically widen the subject, block its
 bounded claim or require a follow-up ticket; and any repricing admitted by
 the owning authority enters through the smallest lawful re-entry point
-(SPEC_METHOD §4) (P6, P2). The rule keeps design closure truthful without turning discovery
+([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)) (P6, P2). The rule keeps design closure truthful without turning discovery
 into automatic scope expansion: current defects and hard stops remain
 blocking, useful observations may survive as repricing input, and
 unclaimed future capability and optional clean-up do not become implicit
@@ -2042,7 +2042,7 @@ coupling requires semantic non-bleed, not only small functions.
 
 Projects using this profile do not use proxy or partial interface
 implementation as a substitute for real migration or real design
-completion (P6; SPEC_METHOD §7
+completion (P6; [SPEC_METHOD, Migration](SPEC_METHOD.md#migration)
 Bridge prohibition). A proxy interface is a new-looking surface that
 forwards to the old authority path, reconstructs missing truth from the
 old path, keeps the old path executable behind a new name, or allows
@@ -2051,10 +2051,10 @@ not progress. If compatibility is intentionally retained, it is treated as
 an explicit feature with its own bounded authority and proof; otherwise
 the proxy path is removed.
 
-## 11. Review
+## Review
 
 Prompts under this profile follow
-[ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope),
+[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope),
 prompt construction. A worker may be told where to inspect and what
 contract to satisfy. A prompt clause that exists to enforce design law
 needs provenance and a proof that the clause still causes or prevents the
@@ -2131,7 +2131,7 @@ When reviewing code under this profile, ask (P6):
     subordinate to the declared graph carrier and runtime rather than becoming
     the hidden program?
 32. Does the boundary have a lifecycle confirmation against the canonical
-    operational lifecycle chain of SPEC_METHOD §2, or named `Gap:` or
+    operational lifecycle chain of [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain), or named `Gap:` or
     `Unanswered:` items for unresolved phases?
 33. Are release, deployment, live usage, observed telemetry and retirement
     questions answered by the proper authority surface rather than invented
@@ -2215,7 +2215,7 @@ decide it, then diagnose the gap at its actual owner under
 A missing authority declaration or observation does not by itself show
 excessive coupling or imperative design. That diagnosis requires evidence
 that meaning is held in orchestration or outside the declared carriers
-and transforms, under [SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape)
+and transforms, under [SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape)
 (P6, P2, P1).
 
 ### Functional realisation checklist
@@ -2255,7 +2255,7 @@ explicitly checks (P6, P5):
       reference design to target design to target module boundary before
       implementation;
 - [ ] before constructing a material generic capability, the boundary ran
-      the proportional foundation-selection pass (UP-023, §5), recorded
+      the proportional foundation-selection pass (UP-023, [Ontology-first design](#ontology-first-design)), recorded
       bounded discovery and the undominated frontier, distinguished
       declared relations from generic mechanics, preserved every assigned
       role and authority tuple, and recorded decisive evidence for
@@ -2330,7 +2330,7 @@ explicitly checks (P6, P5):
       semantic target movement or graph-function identity, the boundary
       has been repriced under the graph-execution profile;
 - [ ] the active boundary carries lifecycle confirmation against the
-      canonical operational lifecycle chain of SPEC_METHOD §2, with each
+      canonical operational lifecycle chain of [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain), with each
       phase answered, declared not applicable with a reason, or recorded
       as a named `Gap:` or `Unanswered:` item; and
 - [ ] release, deployment, live usage, telemetry and retirement claims are
@@ -2364,7 +2364,7 @@ this checklist is (P6):
 - [ ] functional equivalence to specification and, when present, the
       reference realisation at the semantic boundary;
 - [ ] lifecycle confirmation or named lifecycle gaps against the canonical
-      operational lifecycle chain of SPEC_METHOD §2; and
+      operational lifecycle chain of [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain); and
 - [ ] negative proof for imperative or open bypass.
 
 The checklist is language-agnostic. It governs module design, carrier
@@ -2372,28 +2372,28 @@ design, data-entity design and review of realisation work in any language
 (P1). For an unchanged boundary, the hard gate is the accepted basis plus
 evidence of no material semantic-boundary delta; it does not require a new
 Ontology, IACS, three-view asset, cross-view evaluation or unit-test lane
-(P2; §7 Gate and retrospective work).
+(P2; [Gate and retrospective work](#gate-and-retrospective-work)).
 
-## 12. Adoption and relations
+## Adoption and relations
 
 ### Adoption
 
 Who may adopt this profile is stated once in
-[PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis):
+[PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis):
 inclusion in the selected method cut makes the profile available, and only
 Product authority adopts it. This profile adds no adopter. The adopting
 Product's authority may record its adoption by citing the profile in ADRs
 or design surfaces; naming it in the project's agent entry surface (such
 as `AGENTS.md`) as the preferred realisation discipline; using it as
 review criteria for implementation-migration tickets; and classifying
-implementation modules by the taxonomy of §9 (P2, P6).
+implementation modules by the taxonomy of [Module taxonomy](#module-taxonomy) (P2, P6).
 
 When the profile is adopted, the project applies it consistently across the
 named boundary: Ontology and architecture derivation; design modules;
 runtime or execution kernels; prompt assembly and reporting paths;
 constructors and materialisers; and projection and query surfaces. For
 migrations involving carrier closure, schema closure or governance
-boundaries, projects should make the boundary closure evaluators (§3)
+boundaries, projects should make the boundary closure evaluators ([Boundary closure evaluators](#boundary-closure-evaluators))
 explicit in the governing ADR or ticket rather than leaving them implicit
 (P6).
 
@@ -2410,7 +2410,7 @@ existing realisation, the project also publishes the reference-to-target
 derivation asset and the Ontology-derived three-view design asset before
 claiming design-method completion for the changed boundary. When the new or
 materially changed boundary has active implementation, the project also
-publishes a module-derived unit test lane (ASSURANCE §15) before claiming
+publishes a module-derived unit test lane ([ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests)) before claiming
 closure for that change (P6).
 
 Partial adoption is allowed, but the adopted boundary and adopted rule
@@ -2440,12 +2440,12 @@ For products governed by the graph-execution profile, that profile decides
 whether the operative unit is an outcome traversal, graph function, graph
 module or runtime boundary; this profile then governs the
 deterministic module structure that realises, evaluates, adapts or
-projects inside that boundary (§2). When that boundary includes a UX
+projects inside that boundary ([Graph-execution alignment and escalation](#graph-execution-alignment-and-escalation)). When that boundary includes a UX
 surface, the UX profile adds the render-purity, reducer-purity,
 effect-membrane and AssetSurface-binding rules required for strong
 functional consistency between front end and back end (P6).
 
-The module lifecycle confirmation rule (ASSURANCE §16) detects whether the
+The module lifecycle confirmation rule ([ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation)) detects whether the
 realisation has enough lifecycle signal to be safely built and reviewed.
 It does not decide release eligibility, exact-cut acceptance, selector
 promotion, install policy or operational rollout; those remain governed by
@@ -2461,9 +2461,9 @@ kinds used by default `F_D` helpers; the permission is scoped to that role
 and does not extend to other runtime realisations (P3, P6). Their standing as
 defaults and the identity law of their override, its preservation
 conditions and its publication surface are
-[IDENTITY §7](IDENTITY.md#7-default-formats-and-overrides).
+[IDENTITY, Default formats and overrides](IDENTITY.md#default-formats-and-overrides).
 
-The helper's F_D eligibility is the common §5 contract referenced in §2; an
+The helper's F_D eligibility is the common [Ontology-first design](#ontology-first-design) contract referenced in [Graph-execution alignment and escalation](#graph-execution-alignment-and-escalation); an
 identity default grants neither that eligibility nor additional writes.
 
 ### Non-goals
@@ -2474,5 +2474,5 @@ replacing every exception with a custom algebraic type), what it does
 require of implementation shape, and the composition and effect algebra
 that remains required where a boundary composes higher-order or effectful
 computation are stated once in
-[SPEC_METHOD §2 Realisation shape](SPEC_METHOD.md#realisation-shape) (P1,
+[SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape) (P1,
 P4a).

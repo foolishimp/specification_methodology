@@ -21,9 +21,9 @@ applicable obligations, actors and decision owner, evidence and stop conditions.
 Use a sufficient direct Writer where the accepted configuration permits one.
 Use coordination only for the material authority, dependency, capability or
 attention boundary that requires it; adopt the optional Executive profile
-separately. Sources: [ACTIVATION §1](ACTIVATION.md#1-the-step),
-[TICKETS §5](TICKETS.md#5-from-carrier-to-execution) and
-[EXECUTIVE_BASELINE §3](EXECUTIVE_BASELINE.md#3-engagement-applicability).
+separately. Sources: [ACTIVATION, The step](ACTIVATION.md#the-step),
+[TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution) and
+[EXECUTIVE_BASELINE, Engagement applicability](EXECUTIVE_BASELINE.md#engagement-applicability).
 
 ## Selected default flow
 
@@ -39,8 +39,8 @@ separately. Sources: [ACTIVATION §1](ACTIVATION.md#1-the-step),
    supports that bounded predicate; it supplies no unnamed Product acceptance,
    qualification or release claim. Preserve selected gates and mandatory
    conditions. Sources: [ASSURANCE](ASSURANCE.md),
-   [EVALUATION §1](EVALUATION.md#1-claims) and
-   [EVALUATION §5](EVALUATION.md#landing-closure-and-release).
+   [EVALUATION, Claims](EVALUATION.md#claims) and
+   [EVALUATION, Landing, closure and release](EVALUATION.md#landing-closure-and-release).
 3. **Triage a discrepancy before selecting a repair.** Use the causal routes
    below and retain plausible unresolved causes. Repeated failure, escalating
    repair cost or growing review context calls for bounded diagnosis of the
@@ -58,7 +58,7 @@ separately. Sources: [ACTIVATION §1](ACTIVATION.md#1-the-step),
    requirement, design, implementation, tests and displaced path; retain
    unaffected valid support. Apply the verification and stopping rules below.
    The authorized decision owner chooses `accept`, `local_repair`, `re_enter`
-   or `reject` under [ACTIVATION §3](ACTIVATION.md#disposition). Preserve the
+   or `reject` under [ACTIVATION, Disposition](ACTIVATION.md#disposition). Preserve the
    result and lawful next action through the named durable surface before
    return. A new scope or missing authority returns to that owner before
    continuation.
@@ -82,7 +82,7 @@ record the required measurement, capacity and comparison before reading.
 Without complete active inputs or a supported upper bound, complete-fit
 judgment remains unresolved unless a measured excess falsifies it. Where no
 capacity is declared, no measurement gate is added. Source:
-[ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope).
+[ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope).
 
 ### Recording before return
 
@@ -94,7 +94,7 @@ adds no second state ledger or per-tool logging requirement. An actor without th
 returns to the permitted Writer; Executive still performs no file or Git
 mutation in that role. Sources:
 [ACTIVATION admission](ACTIVATION.md#admission),
-[closed results](ACTIVATION.md#7-closed-result-and-reuse),
+[closed results](ACTIVATION.md#closed-result-and-reuse),
 [TICKETS continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity).
 
 ### Resuming work
@@ -104,9 +104,9 @@ check exact applicability and invalidators, and reopen only affected support.
 Reconcile uncertain external effects before a retry or dependent action;
 unresolved completion remains unresolved. Handoff needs sufficient closed
 results and references, not the prior actor's private conversation. Sources:
-[ACTIVATION state and restart](ACTIVATION.md#5-work-state-and-restart),
+[ACTIVATION state and restart](ACTIVATION.md#work-state-and-restart),
 [actor account](ACTIVATION.md#the-workspace-and-an-actors-account) and
-[reuse](ACTIVATION.md#7-closed-result-and-reuse).
+[reuse](ACTIVATION.md#closed-result-and-reuse).
 
 ## Causal triage
 
@@ -146,7 +146,7 @@ Bind a review to one exact claim, subject, coverage population, exclusions,
 capability and time/attention envelope. A budget cannot shrink a declared
 claim or make missing coverage satisfied. Return its finite findings and
 residuals; do not keep expanding the review until no possible issue remains.
-Sources: [EVALUATION assessment](EVALUATION.md#3-independent-assessment),
+Sources: [EVALUATION assessment](EVALUATION.md#independent-assessment),
 [REFERENCE_FRAME closure](REFERENCE_FRAME.md#rf-012-closed-results).
 
 Where the accepted basis selects
@@ -157,7 +157,7 @@ Use an independent bounded recheck when the governing boundary requires or
 claims independence, the repair concerns a hard stop or material capture
 fidelity, there is no reproducing test, or selected review left declared
 coverage incomplete. Required independence follows
-[EVALUATION §3](EVALUATION.md#3-independent-assessment); another actor name
+[EVALUATION, Independent assessment](EVALUATION.md#independent-assessment); another actor name
 or a fresh context does not establish it. Other adopted configurations retain
 their own recheck conditions. Tests never impersonate required assessment.
 
@@ -176,7 +176,7 @@ Re-evaluate affected claims after changed material inputs, basis or capability;
 retain demonstrably independent valid evidence. Required independent judgment
 is not replaced by reused constructor judgment. A material frame revision
 reopens every result bound to its old revision until applicability is checked.
-Sources: [ACTIVATION reuse](ACTIVATION.md#7-closed-result-and-reuse),
+Sources: [ACTIVATION reuse](ACTIVATION.md#closed-result-and-reuse),
 [REFERENCE_FRAME revision](REFERENCE_FRAME.md#revision-actions),
 [FOUNDATIONS change impact](FOUNDATIONS.md#change-impact-and-evidence-reuse).
 

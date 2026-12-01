@@ -15,13 +15,13 @@ selecting this release.
 
 - [The Operating Loop](#the-operating-loop)
 - [Keep The Ticket And Context In Step](#keep-the-ticket-and-context-in-step)
-- [Get Ready To Work](#1-get-ready-to-work)
+- [Get Ready To Work](#get-ready-to-work)
 - [Install Current Host Bindings](#install-current-host-bindings)
 - [Choose And Consume Task Context](#choose-and-consume-task-context)
 - [New Project: Fixed Release Bootstrap](#new-project)
-- [Iterate Requirements](#2-iterate-requirements)
-- [Start Code Development And Testing](#3-start-code-development-and-testing)
-- [Monitor And Help Triage](#4-monitor-and-help-triage)
+- [Iterate Requirements](#iterate-requirements)
+- [Start Code Development And Testing](#start-code-development-and-testing)
+- [Monitor And Help Triage](#monitor-and-help-triage)
 - [Coordinate Work And Review](#coordinate-work-and-review)
 - [Read The Installed Documentation](#read-the-installed-documentation)
 - [Common Stops](#common-stops)
@@ -93,7 +93,7 @@ against the actual basis; do not import newer law into an older installation.
 ## Keep The Ticket And Context In Step
 
 The constitutional application belongs to
-[TICKETS carrier-to-execution](../../../standards/TICKETS.md#5-from-carrier-to-execution),
+[TICKETS carrier-to-execution](../../../standards/TICKETS.md#from-carrier-to-execution),
 with generic context/restart owned by ACTIVATION. The selected default frames
 project those owners; native Skills apply them. This guide explains their use
 and is not the authority that makes them binding.
@@ -116,7 +116,7 @@ log. A Reviewer returns its granted report; the authorized Writer performs any
 ticket-state update. Where the selected work law permits a sufficient sprint
 entry or run contract, no redundant durable ticket is required.
 
-[Context construction](../../../standards/ACTIVATION.md#2-context-construction-under-an-envelope)
+[Context construction](../../../standards/ACTIVATION.md#context-construction-under-an-envelope)
 projects the material needed for the next decision. Use the matching Purpose
 Context index and follow deciding source/evidence references when the derived
 surface is stale or insufficient. References must be accessible and retain the
@@ -128,7 +128,7 @@ does not fit, refine or sequence the work, use a preserving compression or the
 applicable envelope/actor re-entry. Recover clipped windows; do not treat a
 saved file or truncated response as complete receipt.
 
-[Work state and restart](../../../standards/ACTIVATION.md#5-work-state-and-restart)
+[Work state and restart](../../../standards/ACTIVATION.md#work-state-and-restart)
 require step-produced facts and results to survive the actor. Persist those facts,
 decisions, evidence links, residuals and effect uncertainty through the granted
 work-record update before returning or handing off. A handoff points to the
@@ -183,7 +183,7 @@ those properties.
 These use the same handoff, with their own operation and result boundaries.
 For example, a status request cannot silently run a proof or edit a ticket.
 
-## 1. Get Ready To Work
+## Get Ready To Work
 
 ### Existing STDO-Governed Project
 
@@ -225,7 +225,7 @@ Before acting, resolve:
 1. the Product Definition bootstrap entrypoint, or the frame a packet names
    on an exact basis its assigning authority verified, unless the procedure
    governing the work requires the entrypoint, as the basis's
-   `SPEC_METHOD.md` section 4, Procedures, does when bootstrapping a project
+   `SPEC_METHOD.md`, Procedures, does when bootstrapping a project
    or repricing a requirement surface;
 2. the Product-owned accepted Project Reference-Frame Basis;
 3. current Goals;
@@ -234,7 +234,7 @@ Before acting, resolve:
 6. the admitted ticket, sprint entry, or equivalent work carrier; and
 7. only the exact owning standard needed for the action.
 
-Acquire item 7 under the basis's `ACTIVATION.md` section 2, Acquisition: a
+Acquire item 7 under the basis's `ACTIVATION.md`, Acquisition: a
 derived surface whose sources are current where one serves the task,
 otherwise the owning sections that decide it. Do not bulk-load the
 standards corpus. A new LLM should be able to state this
@@ -642,7 +642,7 @@ proposes the SDLC default for adoption. Complete and bind that selection through
 the Product's authorized frame basis; copying or installing it does not supply
 that owner decision.
 
-## 2. Iterate Requirements
+## Iterate Requirements
 
 Every feature, bug, failed test, operator finding, scenario failure, or release
 concern begins with intake triage. The intake label does not decide where work
@@ -654,7 +654,7 @@ Their tools report exact inputs, outputs and explicit unknowns. Judge the
 remaining question of meaning or materiality and record that judgment with its
 support in the existing work carrier. Reuse it while the question, subject,
 basis and supporting premises still apply; a role change alone is no reason to
-repeat the classification. The owning rule is `SPEC_METHOD.md` section 4,
+repeat the classification. The owning rule is `SPEC_METHOD.md`, Change management,
 Computed classification and treatment, in a basis that contains that successor rule.
 On an earlier basis, re-enter its owning intake and construction law; this
 guide does not adopt a successor.
@@ -667,7 +667,7 @@ the next action needs.
 
 ### Find The First Changed Layer
 
-The table quotes SPEC_METHOD §4 Change classes, which owns them.
+The table quotes SPEC_METHOD, Change classes, which owns them.
 
 | Change | Change class | Re-entry point |
 |---|---|---|
@@ -739,7 +739,7 @@ If the requirement already exists but its structural realization is missing,
 re-enter design. If requirements and design are current and code deviated, use
 `realization_refactor`. Current code is evidence, not authority.
 
-## 3. Start Code Development And Testing
+## Start Code Development And Testing
 
 Raw prompt wording does not authorize implementation. Code work begins when an
 admitted work carrier supplies a reconstructable basis:
@@ -815,7 +815,7 @@ Repair invalidates affected claims and support, while unrelated valid results
 remain usable. Candidate qualification, publication and adoption are distinct
 outcomes with their own conditions.
 
-## 4. Monitor And Help Triage
+## Monitor And Help Triage
 
 Monitoring is read-only unless the user separately authorizes a state change.
 Read in this order:
@@ -912,7 +912,7 @@ graph, proof or source archive supplies no changed-source qualification.
 | requirement truth is missing | re-enter requirements, not code |
 | structural decision is missing | re-enter design |
 | code and test disagree | reconcile through governing authority |
-| independent review is required (the boundaries TICKETS §7 names) | stabilise one exact review subject as EVALUATION §3 Protocol states (frozen before material reference exposure where method qualification requires it; otherwise an immutable identity or an equivalent exact-subject relation sufficient for the claim) and activate Reviewer |
+| independent review is required (the boundaries TICKETS, Authority, judgment, closure and state names) | stabilise one exact review subject as EVALUATION, Independent assessment Protocol states (frozen before material reference exposure where method qualification requires it; otherwise an immutable identity or an equivalent exact-subject relation sufficient for the claim) and activate Reviewer |
 | a finding is adjacent to the current claim | return it as triage input; do not automatically block |
 | context source, purpose or query does not match | withhold that index use; follow the exact owning-source route and retain the gap |
 | context facts or declared review coverage remain unknown | preserve the unknown and withhold only the dependent claim |

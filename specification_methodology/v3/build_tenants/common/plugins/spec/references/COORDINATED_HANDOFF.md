@@ -7,9 +7,9 @@ writing “Executive”, “Worker” or “receive” in a prompt grants nothin
 
 Start with your own [Control Intake](#control-intake), then resolve only the
 needed owner sections through [Product Basis Selection](PRODUCT_BASIS.md)
-on the Product's exact basis. `REFERENCE_FRAME` §11 owns the packet;
+on the Product's exact basis. `REFERENCE_FRAME`, The activation packet owns the packet;
 `ACTIVATION` §1–3, §5 and §7 own admission, acquisition, effects and reuse;
-`EXECUTIVE_BASELINE` §6, §12–13 and §19 apply where that profile is adopted.
+`EXECUTIVE_BASELINE`, Executive attention, evaluation and action, §12–13 and §19 apply where that profile is adopted.
 This reference supplies their interaction route, not replacement authority.
 A missing owner route is unresolved; do not substitute a neighbouring cut.
 
@@ -48,8 +48,8 @@ subject merely because its Worker may do so.
 
 ## Work Carrier And Context Continuity
 
-Apply the selected basis's [TICKETS carrier-to-execution law](../../../standards/TICKETS.md#5-from-carrier-to-execution)
-and [ACTIVATION context/restart law](../../../standards/ACTIVATION.md#2-context-construction-under-an-envelope).
+Apply the selected basis's [TICKETS carrier-to-execution law](../../../standards/TICKETS.md#from-carrier-to-execution)
+and [ACTIVATION context/restart law](../../../standards/ACTIVATION.md#context-construction-under-an-envelope).
 After your own control intake, bind the current ticket or other sufficient
 authorized work carrier, admitted contract, exact subject/basis and result route.
 The ticket owns its unit's durable work state; its linked governing sources and
@@ -72,7 +72,7 @@ next authorized action/owner. A Reviewer writes only its granted assessment;
 no universal new artifact or per-command ticket update follows.
 
 On resumption, reacquire relevant current state, check invalidators and reopen
-only affected support under [ACTIVATION work state and restart](../../../standards/ACTIVATION.md#5-work-state-and-restart).
+only affected support under [ACTIVATION work state and restart](../../../standards/ACTIVATION.md#work-state-and-restart).
 A lost private context resets no work. Reconcile uncertain effects before retry
 or dependent action; a missing chat record is no evidence of an absent effect.
 Reuse a sufficient sprint/run carrier when that is what the selected work law
@@ -160,7 +160,7 @@ unperformed; its consumer still checks the exact intake before using it.
 The issuer remains in its coordinating frame. It acquires no mutation grant
 by arranging the work. Where one same-actor role transition is sufficient and
 permitted, bind and record that transition explicitly; do not pretend it
-cleared information already acquired (`EXECUTIVE_BASELINE` §6 and §17).
+cleared information already acquired (`EXECUTIVE_BASELINE`, Executive attention, evaluation and action and `EXECUTIVE_BASELINE`, Actor binding and independence).
 
 ## Receive
 
@@ -181,7 +181,7 @@ reads while activation is being checked; it does not validate itself.
    referenced digests/currentness and predecessor validity. Check commands
    and inline material against the same recipient boundary as the issuer.
    A known mismatch returns `activation_refusal` with its cause and the core
-   result prescribed by `ACTIVATION` §3; do not manufacture a Worker result
+   result prescribed by `ACTIVATION`, Step results and disposition; do not manufacture a Worker result
    for an activation that never occurred. Keep an unresolved required binding
    unresolved and return the owning missing-input/capability re-entry.
 3. On a valid binding, run this skill's ordinary procedure within the packet's
@@ -206,7 +206,7 @@ only the return projection its own frame permits; a link to a full artifact
 does not authorize reading it. A digest authenticates bytes, not their claims.
 
 Reconcile an effect whose completion or end remains unknown before retry or
-any dependent action (`ACTIVATION` §3 Effects and §5). A timeout, missing
+any dependent action (`ACTIVATION`, Effects and `ACTIVATION`, Work state and restart). A timeout, missing
 message or lost context is not evidence that no effect occurred. Retain valid
 progress; do not replay a step merely because its actor changed.
 
@@ -214,7 +214,7 @@ Apply the governing result/disposition relation and determine whether the
 exact candidate requires independent review. Issue `stdo-review` separately
 where required. Reviewer severity remains its technical assessment; the
 decision owner assigns priority and boundary effect within its grant
-(`EXECUTIVE_BASELINE` §12 steps 4–7). Do not turn a closed result into implicit
+(`EXECUTIVE_BASELINE`, Complete engagement transition steps 4–7). Do not turn a closed result into implicit
 authority to repair, accept, publish or start the next stage.
 
 A proposed next action is not an executable activation. Before calling it
@@ -227,7 +227,7 @@ For an admitted sequence, each continuation uses the previous closed result
 and current bindings. Retain the boundaries the contract actually declares:
 neither a new human check-in at every pass nor review only at the end is a
 universal rule. Refresh affected bindings on material change, not every
-unchanged status observation (`ACTIVATION` §1 Roles and delegation; §7).
+unchanged status observation (`ACTIVATION`, Roles and delegation; §7).
 
 ## Review Flow From The Selected Basis
 
@@ -239,8 +239,8 @@ release assessment as separate claims. If an older selected cut has no such
 projection, use its actual owning clauses below; the skill supplies no adoption
 or amendment. A separately admitted projection still cannot change those laws.
 
-Acquire the selected basis's `EVALUATION` §5, `TICKETS` §4 and §7, and, where
-adopted, `EXECUTIVE_BASELINE` §5 and §12. Use their actual clauses. A loaded
+Acquire the selected basis's `EVALUATION`, Acceptance, `TICKETS`, Ticket rules and `TICKETS`, Authority, judgment, closure and state, and, where
+adopted, `EXECUTIVE_BASELINE`, Profile terms and `EXECUTIVE_BASELINE`, Complete engagement transition. Use their actual clauses. A loaded
 skill cannot amend the method the Product selects, including one older than
 the skill's own release, or silently adopt a candidate method's review
 cadence or optional priority policy.
@@ -330,7 +330,7 @@ limits. Tool availability alone grants no operation.
   in the issuer's context.
 
 Neither host's fresh context alone proves information-flow enforcement or
-independent assessment. Independence additionally uses `EVALUATION` §3's
+independent assessment. Independence additionally uses `EVALUATION`, Independent assessment's
 authorship and evidence conditions and the Product's actor-family policy.
 Do not broaden permissions, change host configuration or install a runtime
 to make a dispatch work without the existing authority for those effects.

@@ -7,12 +7,12 @@ outcome conservation, change management with intake triage and computed
 classification, the consistency gate, the sprint boundary, ambiguity
 governance, lifecycle sufficiency, lineage and the release version boundary,
 migration law, the method's procedures, the design-record conventions and
-the general law of build-tenant binding (§11). Its two families of rules
-are laid out from premises to law at §2 and §4.
+the general law of build-tenant binding ([Build-tenant binding](#build-tenant-binding)). Its two families of rules
+are laid out from premises to law at [The chain](#the-chain) and [Change management](#change-management).
 It is realised from [FOUNDATIONS](FOUNDATIONS.md),
 [REFERENCE_FRAME](REFERENCE_FRAME.md), [ACTIVATION](ACTIVATION.md) and
 [EVALUATION](EVALUATION.md): nothing here is foundational, every clause
-names the principle that requires it (P0 to P6, FOUNDATIONS §3), and each
+names the principle that requires it (P0 to P6, [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)), and each
 mechanism could be realised differently under the same principles. The
 tier's other members carry what this one points to:
 [PRODUCT_DEFINITION](PRODUCT_DEFINITION.md) (how one project binds to the
@@ -20,7 +20,7 @@ method), [ASSURANCE](ASSURANCE.md) (testing law),
 [TICKETS](TICKETS.md) (work carriers) and [RELEASE](RELEASE.md) (release
 mechanics).
 
-## 1. Position and identity
+## Position and identity
 
 ### Position
 
@@ -37,7 +37,7 @@ Imperative procedure still exists and is subordinate to declared authority
 Constitutional examples use neutral capability and authority identities:
 they demonstrate enabled capabilities rather than cite a consumer as
 precedent, whose particulars cannot become method law
-([PROFILES §1](PROFILES.md#1-the-boundary)) (P1, P6).
+([PROFILES, The boundary](PROFILES.md#the-boundary)) (P1, P6).
 
 ### Process constitution
 
@@ -61,11 +61,11 @@ including capabilities still to be built; a requirement surface, conventionally
 the product definition; a shared design surface plus any tenant-local design
 surfaces choose the concrete mechanism. The product's definition binds the
 actual authority locations
-([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)); the conventional names
+([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)); the conventional names
 require no existing project to move or duplicate its files, and the
 definition's tenant registry entries locate the project-owned realisations
 beneath one shared specification
-([PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers)).
+([PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers)).
 
 The authoritative split is strict: the surfaces bound as WHAT define WHAT;
 design and realisation surfaces define HOW; no build tenant, design, code,
@@ -102,49 +102,49 @@ cut with its exact member inventory ([RELEASE](RELEASE.md)).
 The method in one statement, each clause owned by a section of this corpus
 . Specification is constitutional source, not
 commentary on code. The method defines the process constitution; intent,
-product definition and requirements define the project constitution (§1).
-Specification defines WHAT; design and realisation define HOW (§2). Every
+product definition and requirements define the project constitution ([Position and identity](#position-and-identity)).
+Specification defines WHAT; design and realisation define HOW ([The chain](#the-chain)). Every
 product under this method publishes a layout-neutral definition that locates
 its governing constitution, local constitutional decisions, collective
 reference-frame bases, WHAT, independent build-tenant HOW realisations, work
 surfaces and explicit product composition; the definition is a routing
 overlay, not a rival truth surface
-([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)). A material term
+([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)). A material term
 resolves only under its bounded-context identity, owning authority, selected
 basis and governed scope; equal spelling creates no cross-context meaning or
 authority; explicit imports, translations, equivalences and disambiguations
 govern those seams, and zero or multiple applicable meanings fail closed
-([PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution)). Requirements define the full constitutional what:
+([PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution)). Requirements define the full constitutional what:
 capabilities, guarantees, governance and verification obligations; design
 defines the structural how, and ADRs are one durable form of that record
-(§2, §10). The lifecycle is a governed disambiguation pipeline: each major
+([The chain](#the-chain), [Design records](#design-records)). The lifecycle is a governed disambiguation pipeline: each major
 boundary reduces the space of lawful interpretations and surfaces major
 ambiguity explicitly; detection is mandatory; blocking or escalation is
 policy under declared risk appetite, except for hard-stop prerequisite
-failures (§5; ACTIVATION §4). Products, applications, modules, functions,
+failures ([Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle); [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)). Products, applications, modules, functions,
 build tenants and runtime surfaces are implementations of the constitutional
 documents, not substitutes for them. Scenarios verify operational meaning
-where capability claims need end-to-end proof ([ASSURANCE §4](ASSURANCE.md#4-scenario-bundle)). Code realises
+where capability claims need end-to-end proof ([ASSURANCE, Scenario bundle](ASSURANCE.md#scenario-bundle)). Code realises
 decisions. Design is derivable from requirements, which are derivable from
 goals, intent and product definition; code is derivable from requirements
-and design (§2). Iteration is cumulative repricing, not waterfall. Events,
+and design ([The chain](#the-chain)). Iteration is cumulative repricing, not waterfall. Events,
 projection and delta reveal drift. Every live requirement family has design
 ownership, explicit classification and downstream closure or explicit
 deferment; every design record grounds itself in requirements; shipping
-behaviour traces back to constitutional authority (§2). Live constitutional
+behaviour traces back to constitutional authority ([The chain](#the-chain)). Live constitutional
 surfaces are versioned history that change by supersession or withdrawal,
-never by silent in-place mutation (§2). New intent emerges from real use
+never by silent in-place mutation ([The chain](#the-chain)). New intent emerges from real use
 cases hitting the current model through explicit gap analysis, not from ad
-hoc pressure (§2). Sprints are execution-control batches for pricing proof
+hoc pressure ([The chain](#the-chain)). Sprints are execution-control batches for pricing proof
 cost and forcing close review; they are not authority layers and cannot hide
-drift (§4).
+drift ([Change management](#change-management)).
 
-## 2. The chain
+## The chain
 
 ### Foundation to law: chain, outcome and build-tenant binding
 
 This family (F10 in the index of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law))
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law))
 decides how a product's specification governs its realisations. Its
 instance premises, which the commitments do not supply, are named in the
 rows as follows: owned layers, a product has a selected outcome and an
@@ -152,7 +152,7 @@ owning authority for each layer of its specification; layered surfaces,
 its specification is written as layered surfaces that actors interpret;
 several realisations, one specification may have several realisations,
 which change over time; immutable releases, a release is an immutable
-identity. Standing of the commitments cited (FOUNDATIONS §3): P0
+identity. Standing of the commitments cited ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)): P0
 recovered; P1, P2, P3, P4a and P6 independent; P4b derived from P0 and
 P2, with P0's premise that step-produced facts are not re-acquirable; P5
 derived from P0 and P6, with P0's open-world premise.
@@ -160,46 +160,46 @@ derived from P0 and P6, with P0's open-world premise.
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
 | P6 independent; P1 independent; instance: owned layers, several realisations | By P6 authority exists only where it is declared and admitted, and by P1 a realisation's form carries no meaning of its own, so the declared specification governs: a build tenant, a design, code, a definition overlay or a derived view realises, locates or projects it and never becomes co-equal authority. | [Process constitution](#process-constitution); [Manifesto](#manifesto); [Constitutional chain](#constitutional-chain) | the declarative bias and the neutral constitutional examples of [Position](#position): policy choices of this member | 1, 9 |
-| P2 independent; P6 independent; instance: owned layers, layered surfaces | By P2 every obligation serves the selected outcome, so each live requirement has an owning design decision and downstream closure or explicit deferment. By P6 behaviour has authority only through what authorises it, so it traces back to the requirement and design that authorise it, and a break in that trace is drift. | [Trace closure and anti-drift](#trace-closure-and-anti-drift); [Spec-drivenness litmus](#spec-drivenness-litmus) items 6 to 8; [Requirement categories and classification](#requirement-categories-and-classification), the status axis; [§10](#10-design-records), `Implements:` | the four categories, the four statuses, the legacy classifications and the `Status` and `Category` fields; the ADR fields, ADRs per decision boundary, their storage defaults, their append-only lifecycle and the move of a narrowed shared ADR: domain choices of this member (§2, §10) | 1, 4, 9 |
-| P1 independent; P2 independent; instance: layered surfaces, several realisations | By P2 a layer exists so that the next can be derived from it, so a layer is sufficient when a competent actor can derive a conformant next layer from it, and a failure to derive is a defect of the upper layer. By P1 one meaning admits several representations, so several conformant realisations may satisfy one layer; the generic law is [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations), Layered sufficiency. A realisation choice that no upper layer constrains belongs to design. | [Reconstruction litmus](#reconstruction-litmus); [Spec-drivenness litmus](#spec-drivenness-litmus) items 1 to 5; [Specification surface rule](#specification-surface-rule); [Design rule](#design-rule); [Requirement categories and classification](#requirement-categories-and-classification), the category axis | the layers of the chain and their order, and the conventional surface names: domain choices of this member ([Constitutional chain](#constitutional-chain), [Process constitution](#process-constitution)); where each surface lives: the product definition ([PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence)) | 1, 4, 6 |
-| P3 independent; P0 recovered; P4b derived; instance: layered surfaces, immutable releases | By P3 a result binds the exact surface it read, so a live constitutional surface that changed in place would silently change what earlier results bound; it therefore changes by supersession or withdrawal, never in place, and is versioned history. For the same reason a version label binds an identity: an explicit one is reserved for an immutable release fact, a selector binding, or clearly historical or superseded material, never recency, and current truth is stated in the present tense. By P3 one identity has one binding, so an authored page depends on a stable name and refers to the release it stands on as the basis, and an element's id is never renumbered or reused. By P0 and P4b a value that can be re-acquired from its binding is not copied, since every copy must be repaired when the binding changes, so exact values live in generated records and evidence, and a repetition a reader needs is generated. | [Live surface immutability](#live-surface-immutability); [Specification surface rule](#specification-surface-rule); [§6](#6-lineage-and-release), the release version boundary; [Spec-drivenness litmus](#spec-drivenness-litmus) item 9; [Reference binding](#reference-binding) | the exact tag `v<version>-rc.<n>` and the selector tag `v<version>`: a domain choice of this member, with release mechanics at [RELEASE](RELEASE.md#2-release-identities); the Product Definition's `constitution.stdo.basis` as the one binding place of the basis, and the adoption clause: choices of this member | 1, 2, 9 |
+| P2 independent; P6 independent; instance: owned layers, layered surfaces | By P2 every obligation serves the selected outcome, so each live requirement has an owning design decision and downstream closure or explicit deferment. By P6 behaviour has authority only through what authorises it, so it traces back to the requirement and design that authorise it, and a break in that trace is drift. | [Trace closure and anti-drift](#trace-closure-and-anti-drift); [Spec-drivenness litmus](#spec-drivenness-litmus) items 6 to 8; [Requirement categories and classification](#requirement-categories-and-classification), the status axis; [Design records](#design-records), `Implements:` | the four categories, the four statuses, the legacy classifications and the `Status` and `Category` fields; the ADR fields, ADRs per decision boundary, their storage defaults, their append-only lifecycle and the move of a narrowed shared ADR: domain choices of this member ([The chain](#the-chain), [Design records](#design-records)) | 1, 4, 9 |
+| P1 independent; P2 independent; instance: layered surfaces, several realisations | By P2 a layer exists so that the next can be derived from it, so a layer is sufficient when a competent actor can derive a conformant next layer from it, and a failure to derive is a defect of the upper layer. By P1 one meaning admits several representations, so several conformant realisations may satisfy one layer; the generic law is [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), Layered sufficiency. A realisation choice that no upper layer constrains belongs to design. | [Reconstruction litmus](#reconstruction-litmus); [Spec-drivenness litmus](#spec-drivenness-litmus) items 1 to 5; [Specification surface rule](#specification-surface-rule); [Design rule](#design-rule); [Requirement categories and classification](#requirement-categories-and-classification), the category axis | the layers of the chain and their order, and the conventional surface names: domain choices of this member ([Constitutional chain](#constitutional-chain), [Process constitution](#process-constitution)); where each surface lives: the product definition ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)) | 1, 4, 6 |
+| P3 independent; P0 recovered; P4b derived; instance: layered surfaces, immutable releases | By P3 a result binds the exact surface it read, so a live constitutional surface that changed in place would silently change what earlier results bound; it therefore changes by supersession or withdrawal, never in place, and is versioned history. For the same reason a version label binds an identity: an explicit one is reserved for an immutable release fact, a selector binding, or clearly historical or superseded material, never recency, and current truth is stated in the present tense. By P3 one identity has one binding, so an authored page depends on a stable name and refers to the release it stands on as the basis, and an element's id is never renumbered or reused. By P0 and P4b a value that can be re-acquired from its binding is not copied, since every copy must be repaired when the binding changes, so exact values live in generated records and evidence, and a repetition a reader needs is generated. | [Live surface immutability](#live-surface-immutability); [Specification surface rule](#specification-surface-rule); [Lineage and release](#lineage-and-release), the release version boundary; [Spec-drivenness litmus](#spec-drivenness-litmus) item 9; [Reference binding](#reference-binding) | the exact tag `v<version>-rc.<n>` and the selector tag `v<version>`: a domain choice of this member, with release mechanics at [RELEASE](RELEASE.md#release-identities); the Product Definition's `constitution.stdo.basis` as the one binding place of the basis, and the adoption clause: choices of this member | 1, 2, 9 |
 | P2 independent; P5 derived; instance: layered surfaces | By P2 the specification serves an outcome that use keeps testing, so use exposes conditions the current specification cannot express. By P5 an unexpressed condition is an open gap, not a satisfied one, so a constitutional gap reprices the surface that cannot express it, or is carried as recorded, governed debt, and an unanswered lifecycle phase is a recorded gap, never a silent absence. | [Renewal path](#renewal-path); [Operational lifecycle sufficiency](#operational-lifecycle-sufficiency); [Spec-drivenness litmus](#spec-drivenness-litmus) items 11 and 13 | the phases of the operational lifecycle and the `Gap:` and `Unanswered:` markers: domain choices of this member | 1, 5 |
-| P2 independent; P6 independent; instance: owned layers | By P2 progress is movement toward one selected outcome, so product progress is judged against it. By P6 evidence evaluates and does not decide, so it never selects, enlarges or replaces the outcome, and growth authority comes from an admitted basis and ends with it. A regression or unresolved gap falsifies the claim of the path it affects, so it blocks further promotion only on that path. | [§3](#3-outcome-conservation) | one selected, directly verifiable outcome per work wave; the four kinds of evidence, refining the progress categories of [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart), with the promotion block added to regression; admission recorded in the existing goals or ticket authority: policy choices of this member, with the carriers at [TICKETS](TICKETS.md); deletion, archival, quarantine and salvage mechanics: consumers | 5, 9 |
-| P6 independent; P4b derived; P5 derived; instance: owned layers | By P6 closure needs evidence, and by P4b and P5 what remains open stays recorded, so the evidence for closing a realisation claim includes its authority trace, its realisation proof, negative proof where drift is plausible and the open pressure that remains. | [§9](#9-evidence); [Spec-drivenness litmus](#spec-drivenness-litmus) item 10 | none here: the closure condition is [TICKETS §7](TICKETS.md#condition-based-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |
-| P3 independent; P6 independent; instance: immutable releases, several realisations | By P3 each lineage object binds its own identity, so lineage objects keep distinct identities, and a consumer selects one complete released version. By P6 a reusable method change has authority only through its relation to its evidence, so it keeps one authority relation from that evidence to the consumer that realises it. | [§6](#6-lineage-and-release); [Shared method adoption and propagation](#shared-method-adoption-and-propagation-stdo-up-012) | the eight-step adoption chain: a policy choice of this member; the lineage objects: [FOUNDATIONS §2](FOUNDATIONS.md#product-lineage-objects) | 1, 2 |
+| P2 independent; P6 independent; instance: owned layers | By P2 progress is movement toward one selected outcome, so product progress is judged against it. By P6 evidence evaluates and does not decide, so it never selects, enlarges or replaces the outcome, and growth authority comes from an admitted basis and ends with it. A regression or unresolved gap falsifies the claim of the path it affects, so it blocks further promotion only on that path. | [Outcome conservation](#outcome-conservation) | one selected, directly verifiable outcome per work wave; the four kinds of evidence, refining the progress categories of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart), with the promotion block added to regression; admission recorded in the existing goals or ticket authority: policy choices of this member, with the carriers at [TICKETS](TICKETS.md); deletion, archival, quarantine and salvage mechanics: consumers | 5, 9 |
+| P6 independent; P4b derived; P5 derived; instance: owned layers | By P6 closure needs evidence, and by P4b and P5 what remains open stays recorded, so the evidence for closing a realisation claim includes its authority trace, its realisation proof, negative proof where drift is plausible and the open pressure that remains. | [Evidence of claims](#evidence-of-claims); [Spec-drivenness litmus](#spec-drivenness-litmus) item 10 | none here: the closure condition is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |
+| P3 independent; P6 independent; instance: immutable releases, several realisations | By P3 each lineage object binds its own identity, so lineage objects keep distinct identities, and a consumer selects one complete released version. By P6 a reusable method change has authority only through its relation to its evidence, so it keeps one authority relation from that evidence to the consumer that realises it. | [Lineage and release](#lineage-and-release); [Shared method adoption and propagation](#shared-method-adoption-and-propagation-stdo-up-012) | the eight-step adoption chain: a policy choice of this member; the lineage objects: [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects) | 1, 2 |
 | P3 independent; P1 independent; instance: layered surfaces | By P1 a term's spelling carries no meaning, and by P3 it resolves under one declared context, so the method's own terms resolve within a declared bounded context. | [Method identity](#method-identity) | the context identity and the reading of STDO as four named areas with their owning members: domain choices of this member | 2, 6 |
 | P1 independent; P4a independent; P6 independent; instance: several realisations | By P1 meaning lies in the declared semantics, not in the form of the code, and by P4a parts compose only through declared relations, so where a design profile governs a boundary, its semantic steps read as transforms over admitted truth with effects explicit at the edge, and a boundary that composes higher-order or effectful computation has an explicit composition and effect algebra. | [Realisation shape](#realisation-shape) | the "should" force of the core rule, its scope to boundaries the design profile governs, and the optional vocabulary: choices of this member, with the profile at [DESIGN_MODULE](DESIGN_MODULE.md) | 3, 4 |
-| P2 independent; P1 independent; P6 independent; instance: several realisations | By P2 obligations follow the outcome, not the means, so the same obligations may be realised by different means, and the obligations decide fitness. By P6 executing an operation is not adjudicating it, so the kind of executor alone neither accepts nor rejects a realisation, a person performing an operation does not thereby adjudicate, and a convenient stack weakens no obligation; by P1 a representation that validates structurally is not thereby executed correctly. Only an obligation's owner can weaken it (P6), so a change that needs a weaker obligation is a change to the WHAT at its owning layer. | [§11](#11-build-tenant-binding), rules 1, 2, 4 and 6, and Application in this method | the division of a binding into requirements calculus, computational calculus and execution environment: a domain choice of this member; each tenant's calculus and environment: that tenant's design | 4, 8 |
-| P0 recovered; P1 independent; P2 independent; P4a independent; P6 independent; P5 derived; instance: several realisations | By P0 and P5 a binding's results must be evaluable by a finite actor, so a binding identifies its operations, their outcome values mapped into the core, and resource measures with units and boundaries. By P4a a calculus composes by its declared laws, so it may serve wherever its laws hold, whoever executes it. By P6 a project's mechanics for developing several tenants are that project's own law. | [§11](#11-build-tenant-binding), rules 3 and 5, and Development of several tenants | which resources are measured, the limits on them, and their units and boundaries: each tenant's binding, as its obligations require, under the resource-limit law of [ACTIVATION §6 Resource limits](ACTIVATION.md#resource-limits); the development mechanics: the project's product definition or the tenant's design | 3, 8 |
-| P1 independent; P0 recovered; P4a independent; P6 independent; instance: several realisations | By P1 and P4a the steps of a construction, what its data means and how it is carried out are separately declared, so they stay three separate accounts across the binding. A mapping from one account to another is a transformation, so it states and discharges its preservation under the law of [ACTIVATION §4 Refinement](ACTIVATION.md#refinement) and, where it is recorded in a_c, of [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation). | [§11](#11-build-tenant-binding), rule 7 | which accounts a mapping joins, and the evidence that discharges its preservation in the environment: each tenant's binding; the three accounts of a construction: an added choice owned by [FOUNDATIONS §2 Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction) | 6, 8 |
+| P2 independent; P1 independent; P6 independent; instance: several realisations | By P2 obligations follow the outcome, not the means, so the same obligations may be realised by different means, and the obligations decide fitness. By P6 executing an operation is not adjudicating it, so the kind of executor alone neither accepts nor rejects a realisation, a person performing an operation does not thereby adjudicate, and a convenient stack weakens no obligation; by P1 a representation that validates structurally is not thereby executed correctly. Only an obligation's owner can weaken it (P6), so a change that needs a weaker obligation is a change to the WHAT at its owning layer. | [Build-tenant binding](#build-tenant-binding), rules 1, 2, 4 and 6, and Application in this method | the division of a binding into requirements calculus, computational calculus and execution environment: a domain choice of this member; each tenant's calculus and environment: that tenant's design | 4, 8 |
+| P0 recovered; P1 independent; P2 independent; P4a independent; P6 independent; P5 derived; instance: several realisations | By P0 and P5 a binding's results must be evaluable by a finite actor, so a binding identifies its operations, their outcome values mapped into the core, and resource measures with units and boundaries. By P4a a calculus composes by its declared laws, so it may serve wherever its laws hold, whoever executes it. By P6 a project's mechanics for developing several tenants are that project's own law. | [Build-tenant binding](#build-tenant-binding), rules 3 and 5, and Development of several tenants | which resources are measured, the limits on them, and their units and boundaries: each tenant's binding, as its obligations require, under the resource-limit law of [ACTIVATION, Resource limits](ACTIVATION.md#resource-limits); the development mechanics: the project's product definition or the tenant's design | 3, 8 |
+| P1 independent; P0 recovered; P4a independent; P6 independent; instance: several realisations | By P1 and P4a the steps of a construction, what its data means and how it is carried out are separately declared, so they stay three separate accounts across the binding. A mapping from one account to another is a transformation, so it states and discharges its preservation under the law of [ACTIVATION, Refinement](ACTIVATION.md#refinement) and, where it is recorded in a_c, of [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation). | [Build-tenant binding](#build-tenant-binding), rule 7 | which accounts a mapping joins, and the evidence that discharges its preservation in the environment: each tenant's binding; the three accounts of a construction: an added choice owned by [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction) | 6, 8 |
 
 The standing of these consequences is stated in
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §1 to §3, §6 and §9 to §11. §1 Canonical statement
-decides nothing of its own: each clause names its owning section. §8
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
+The table accounts for §1 to §3, [Lineage and release](#lineage-and-release) and §9 to §11. [Canonical statement](#canonical-statement)
+decides nothing of its own: each clause names its owning section. [Bounded execution in this method](#bounded-execution-in-this-method)
 binds the step of ACTIVATION to this method's terms; its delivery
-priority is accounted for by family F5 at ACTIVATION §6, and the rest of
-it by family F2 at ACTIVATION §1, whose paragraph after its table names
+priority is accounted for by family F5 at [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality), and the rest of
+it by family F2 at [ACTIVATION, The step](ACTIVATION.md#the-step), whose paragraph after its table names
 the rows §8 applies and the families that trace its statement of the
 step's results and its use of the tenant's binding.
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, the declared specification governs: [ASSURANCE §1](ASSURANCE.md#1-verification-layers), where each layer of the chain preserves a distinct kind of truth; [DESIGN_MODULE §5](DESIGN_MODULE.md#5-ontology-first-design), where implementation and tests substitute for no layer, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for purpose, position and the core rule imports F10; the [ODD family table](ODD.md#foundation-to-law), whose row for method role and composition imports F10 for the chain that domain-correct work needs.
-- Row 2, trace closure, requirement status and design records: [DESIGN_MODULE §5 Ontology projection](DESIGN_MODULE.md#ontology-projection), where every implementation branch and test expectation traces to requirements plus accepted design; [TICKETS §7 Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose repricing dispositions record standing as the lifecycle statuses record a requirement's; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 48, where a lifecycle label or classification decides no admission, compliance or closure; [Fundamental migration](#fundamental-migration), where an adopted inherited requirement takes a lifecycle status of the live surface; [§11](#11-build-tenant-binding), rule 1, where a tenant's bindings are recorded as design decisions under §10.
-- Row 3, layer sufficiency and several realisations: [§11](#11-build-tenant-binding), rule 1 and Application in this method, where the execution binding is chosen under the Design rule; [WRITING_GUIDE §7](WRITING_GUIDE.md#7-specification-artifact-practice), whose discipline, with the layer checks of its §8, keeps each sentence in its layer and asks whether the next layer can derive from the artifact.
-- Row 4, live surface immutability, the version boundary and reference binding: [RELEASE §6 Release-scoped assets](RELEASE.md#release-scoped-assets), where a live constitutional surface's use of version labels follows the surface rule; [WRITING_GUIDE §9](WRITING_GUIDE.md#9-current-surface-writing), which writes the current surface in the present tense, removes what is no longer live and sends a page's references to Reference binding; [IDENTITY §9](IDENTITY.md#9-release-version-boundary), where an immutable release cut is the only exact operative release identifier and release version is not object identity; [Fundamental migration](#fundamental-migration), a supersession by a new constitutional surface and no in-place mutation; [Procedures](#procedures), where bootstrapping a project writes every surface under Reference binding.
-- Row 5, the renewal path and lifecycle sufficiency: [ASSURANCE §16](ASSURANCE.md#16-module-lifecycle-confirmation), which applies the three answers to the design evidence of a governed boundary; [DESIGN_MODULE §11 Design review questions](DESIGN_MODULE.md#design-review-questions), question 32, and [Functional realisation checklist](DESIGN_MODULE.md#functional-realisation-checklist), whose lifecycle items are confirmed against the canonical chain.
-- Row 6, outcome conservation: [TICKETS §5 Execution contract admission](TICKETS.md#execution-contract-admission), where a ticket's status, lane or contract is never the admission of a growth basis, and [§6 Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where growth after an accepted slice needs another admitted basis; [ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions), where the selected outcome is external authority for traversal, and the [ODD family table](ODD.md#foundation-to-law), whose row for the selected outcome imports F10; [CONFORMANCE §1](CONFORMANCE.md#1-counterexample-cases), case C-08; [§8](#8-bounded-execution-in-this-method), which binds a step's selected outcome to the product outcome, prerequisite or experiment of this section; [Constitutional migration options](#constitutional-migration-options), where ticket activity alone is no basis for further growth.
-- Row 7, the evidence for closing a realisation claim: no separate consumer applies. The closure condition the evidence serves is [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this section nowhere, and the rules of evidence it points to are EVALUATION's and ASSURANCE's own, as the choice column states; the kinds of evidence are assembled where a claim closes, under that condition.
-- Row 8, lineage objects and shared method adoption: [PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence), where changing a released Product does not repurpose the definition identity as release identity, and [§7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis), whose map keeps the lineage objects as distinct identities; [ASSURANCE §5](ASSURANCE.md#5-installed-dev-proof), which takes the install and development-product roles from §6; [POSTING_GUIDE §10](POSTING_GUIDE.md#10-shared-method-adoption), where a post that carries evidence or proposes a change adopts nothing.
+- Row 1, the declared specification governs: [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), where each layer of the chain preserves a distinct kind of truth; [DESIGN_MODULE, Ontology-first design](DESIGN_MODULE.md#ontology-first-design), where implementation and tests substitute for no layer, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for purpose, position and the core rule imports F10; the [ODD family table](ODD.md#foundation-to-law), whose row for method role and composition imports F10 for the chain that domain-correct work needs.
+- Row 2, trace closure, requirement status and design records: [DESIGN_MODULE, Ontology projection](DESIGN_MODULE.md#ontology-projection), where every implementation branch and test expectation traces to requirements plus accepted design; [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose repricing dispositions record standing as the lifecycle statuses record a requirement's; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 48, where a lifecycle label or classification decides no admission, compliance or closure; [Fundamental migration](#fundamental-migration), where an adopted inherited requirement takes a lifecycle status of the live surface; [Build-tenant binding](#build-tenant-binding), rule 1, where a tenant's bindings are recorded as design decisions under §10.
+- Row 3, layer sufficiency and several realisations: [Build-tenant binding](#build-tenant-binding), rule 1 and Application in this method, where the execution binding is chosen under the Design rule; [WRITING_GUIDE, Specification artifact practice](WRITING_GUIDE.md#specification-artifact-practice), whose discipline, with the layer checks of its §8, keeps each sentence in its layer and asks whether the next layer can derive from the artifact.
+- Row 4, live surface immutability, the version boundary and reference binding: [RELEASE, Release-scoped assets](RELEASE.md#release-scoped-assets), where a live constitutional surface's use of version labels follows the surface rule; [WRITING_GUIDE, Current-surface writing](WRITING_GUIDE.md#current-surface-writing), which writes the current surface in the present tense, removes what is no longer live and sends a page's references to Reference binding; [IDENTITY, Release version boundary](IDENTITY.md#release-version-boundary), where an immutable release cut is the only exact operative release identifier and release version is not object identity; [Fundamental migration](#fundamental-migration), a supersession by a new constitutional surface and no in-place mutation; [Procedures](#procedures), where bootstrapping a project writes every surface under Reference binding.
+- Row 5, the renewal path and lifecycle sufficiency: [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation), which applies the three answers to the design evidence of a governed boundary; [DESIGN_MODULE, Design review questions](DESIGN_MODULE.md#design-review-questions), question 32, and [Functional realisation checklist](DESIGN_MODULE.md#functional-realisation-checklist), whose lifecycle items are confirmed against the canonical chain.
+- Row 6, outcome conservation: [TICKETS, Execution contract admission](TICKETS.md#execution-contract-admission), where a ticket's status, lane or contract is never the admission of a growth basis, and [TICKETS, Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where growth after an accepted slice needs another admitted basis; [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions), where the selected outcome is external authority for traversal, and the [ODD family table](ODD.md#foundation-to-law), whose row for the selected outcome imports F10; [CONFORMANCE, Counterexample cases](CONFORMANCE.md#counterexample-cases), case C-08; [Bounded execution in this method](#bounded-execution-in-this-method), which binds a step's selected outcome to the product outcome, prerequisite or experiment of this section; [Constitutional migration options](#constitutional-migration-options), where ticket activity alone is no basis for further growth.
+- Row 7, the evidence for closing a realisation claim: no separate consumer applies. The closure condition the evidence serves is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this section nowhere, and the rules of evidence it points to are EVALUATION's and ASSURANCE's own, as the choice column states; the kinds of evidence are assembled where a claim closes, under that condition.
+- Row 8, lineage objects and shared method adoption: [PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence), where changing a released Product does not repurpose the definition identity as release identity, and [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), whose map keeps the lineage objects as distinct identities; [ASSURANCE, Installed dev proof](ASSURANCE.md#installed-dev-proof), which takes the install and development-product roles from §6; [POSTING_GUIDE, Shared method adoption](POSTING_GUIDE.md#shared-method-adoption), where a post that carries evidence or proposes a change adopts nothing.
 - Row 9, method identity: [TICKETS](TICKETS.md#tickets), its preamble, which places that member as the T area of the method identity and makes nothing in it foundational.
-- Row 10, realisation shape: [DESIGN_MODULE §1 Core rule](DESIGN_MODULE.md#core-rule), which every rule of that profile refines; [§5 Atomic functions and higher-order composition](DESIGN_MODULE.md#atomic-functions-and-higher-order-composition), where the explicit algebra needs no particular vocabulary; [§12 Non-goals](DESIGN_MODULE.md#non-goals).
-- Row 11, the division of a binding and the kind of executor: [Constitutional chain](#constitutional-chain), where Code, Events and Projection are carried in the carrier the binding selects; [Design rule](#design-rule), where a tenant's choice of stack, human process or combination is its execution binding; [§5](#5-ambiguity-governance-and-lifecycle), where who performs an operation does not decide its kind; [ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation), Binding A and Z, where the tenant's declared calculi govern which transformations are lawful, and [§5](ACTIVATION.md#5-work-state-and-restart), whose resumption procedures bind to no particular carrier; [FOUNDATIONS §2 Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction), where a build tenant's execution environment is the one this section defines; [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), whose tenant registry locates each tenant's surfaces and leaves the binding they declare to this section; [CONFORMANCE §4](CONFORMANCE.md#4-cases-for-method-discriminators), case CD-02, and [§5](CONFORMANCE.md#5-discriminator-coverage), discriminators 42 to 45.
-- Row 12, operations, outcome values, resource measures and several tenants: [ACTIVATION §6 Resource limits](ACTIVATION.md#resource-limits), whose values, units and boundaries are set by the binding this section defines; [§8](#8-bounded-execution-in-this-method), whose resource limits are those of the step's execution binding; [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), whose tenant registry identifies the tenants whose development the project's own law governs; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 44.
-- Row 13, the three accounts across the binding: no separate consumer applies. The accounts are defined at [FOUNDATIONS §2 Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction), which names this section for the execution environment and states no mapping rule; a mapping's preservation is discharged under [ACTIVATION §4 Refinement](ACTIVATION.md#refinement) and, where recorded in a_c, [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation), which the row names and which name this rule nowhere; which accounts a mapping joins and the evidence that discharges it are each tenant's binding, as the choice column states.
+- Row 10, realisation shape: [DESIGN_MODULE, Core rule](DESIGN_MODULE.md#core-rule), which every rule of that profile refines; [DESIGN_MODULE, Atomic functions and higher-order composition](DESIGN_MODULE.md#atomic-functions-and-higher-order-composition), where the explicit algebra needs no particular vocabulary; [DESIGN_MODULE, Non-goals](DESIGN_MODULE.md#non-goals).
+- Row 11, the division of a binding and the kind of executor: [Constitutional chain](#constitutional-chain), where Code, Events and Projection are carried in the carrier the binding selects; [Design rule](#design-rule), where a tenant's choice of stack, human process or combination is its execution binding; [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle), where who performs an operation does not decide its kind; [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Binding A and Z, where the tenant's declared calculi govern which transformations are lawful, and [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart), whose resumption procedures bind to no particular carrier; [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction), where a build tenant's execution environment is the one this section defines; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose tenant registry locates each tenant's surfaces and leaves the binding they declare to this section; [CONFORMANCE, Cases for method discriminators](CONFORMANCE.md#cases-for-method-discriminators), case CD-02, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 42 to 45.
+- Row 12, operations, outcome values, resource measures and several tenants: [ACTIVATION, Resource limits](ACTIVATION.md#resource-limits), whose values, units and boundaries are set by the binding this section defines; [Bounded execution in this method](#bounded-execution-in-this-method), whose resource limits are those of the step's execution binding; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose tenant registry identifies the tenants whose development the project's own law governs; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 44.
+- Row 13, the three accounts across the binding: no separate consumer applies. The accounts are defined at [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction), which names this section for the execution environment and states no mapping rule; a mapping's preservation is discharged under [ACTIVATION, Refinement](ACTIVATION.md#refinement) and, where recorded in a_c, [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation), which the row names and which name this rule nowhere; which accounts a mapping joins and the evidence that discharges it are each tenant's binding, as the choice column states.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -223,7 +223,7 @@ topology that make those truths achievable; ADRs are one durable form of
 design record, not a second constitutional layer above design. Code
 realises those decisions where the selected execution environment is
 software; a performed human procedure realises them where it is a human
-process, and both where it is mixed (§11). Events are the retained
+process, and both where it is mixed ([Build-tenant binding](#build-tenant-binding)). Events are the retained
 record of what happened, in the carrier the binding selects: an event
 stream, a ledger, a signed record or an observation log. Projection
 reconstructs current truth from that retained record where the record is
@@ -243,7 +243,7 @@ link, goals with no downstream repricing path, an unowned requirement, an
 ungrounded design record, code without a design decision, creates
 accidental law (P6). Load-bearing means owned, not software: the links
 Code, Events and Projection name responsibilities every realisation
-carries in the carrier its binding selects (§11), and no product owes a
+carries in the carrier its binding selects ([Build-tenant binding](#build-tenant-binding)), and no product owes a
 code base or an event store that its binding does not select (P2, P6).
 
 The goals surface is the bounded work-wave surface: it identifies the current
@@ -272,7 +272,7 @@ to exist and be delivered; design chooses where and how they are realised
 unless the path itself is constitutional (P2, P1).
 
 The relation between the WHAT and the build tenants that realise it is
-[§11](#11-build-tenant-binding) (P2).
+[Build-tenant binding](#build-tenant-binding) (P2).
 
 ### Manifesto
 
@@ -337,7 +337,7 @@ The generic law, that a layered specification is sufficient when a competent
 actor can derive each layer from the one above, that sufficiency is not
 determinism, that a boundary crossed only by hiding a major ambiguity is not
 sufficient, and that an accepted relation may be reused on its exact basis
-after checking applicability and invalidation, is EVALUATION §6. Applied to
+after checking applicability and invalidation, is [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations). Applied to
 this chain (P2, P1), the method is
 specification-driven only if the layers are reconstructable in order: given
 goals, a competent team should be able to derive a conformant intent
@@ -362,11 +362,11 @@ not operational enough. ADRs and design documents are therefore not
 decorative explanation; they are the load-bearing bridge between
 constitutional truth and executable realisation.
 
-Reconstruction sufficiency depends on ambiguity governance (§5). The
+Reconstruction sufficiency depends on ambiguity governance ([Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle)). The
 hidden-ambiguity limit, reuse of an accepted relation's evidence, what
 reconstructability requires and grants, and the reconstruction span are
 stated once at
-[EVALUATION §6 Layered sufficiency](EVALUATION.md#6-conformance-of-realisations);
+[EVALUATION §6 Layered sufficiency](EVALUATION.md#conformance-of-realisations);
 this litmus applies them to the method's own chain, where the span of a
 local selected function excludes recreating the whole product. The design
 profile owns design-view coverage, its material-change gate and
@@ -434,14 +434,14 @@ the live constitutional surface is written in terms of the current truth
 and the declared affected boundary; version-line branding such as `2.0` or
 `3.0` is not used merely to indicate recency, and explicit version labels
 are reserved for immutable release facts, selector bindings, or clearly
-historical or superseded material (§6); [Reference binding](#reference-binding) states where a Product that keeps it places each.
+historical or superseded material ([Lineage and release](#lineage-and-release)); [Reference binding](#reference-binding) states where a Product that keeps it places each.
 
 Before a downstream specification artifact is treated as complete, the
 whole affected span is checked: is the change class clear; is the re-entry
 point lawful for that class; can each downstream layer still be derived
 from the upstream layer; do the active intent, product, requirements,
 design and qualification surfaces still say the same thing in the affected
-scope. If not, the gate is not closed (§4, consistency gate).
+scope. If not, the gate is not closed ([Change management](#change-management), consistency gate).
 
 ### Design rule
 
@@ -450,13 +450,13 @@ decides the concrete mechanism that realises them. If a technology stack,
 carrier or runtime is not already constrained by an upstream constitutional
 surface, choosing it is part of design, not a separate upstream authority
 (P2, P1). A tenant's choice of stack, human process or
-combination is its execution binding, declared in that design under §11.
+combination is its execution binding, declared in that design under [Build-tenant binding](#build-tenant-binding).
 The boundary matters especially for
 agent-facing bootstrap and control surfaces: requirements may say that
 authoritative bootstrap or control surfaces must be present, carry bare
 axioms and route to the canonical method; design decides whether those
 surfaces are entry documents, embedded blocks, standalone compiled
-artifacts or another lawful topology (PRODUCT_DEFINITION §12). If
+artifacts or another lawful topology ([PRODUCT_DEFINITION, Bootstrap](PRODUCT_DEFINITION.md#bootstrap)). If
 filenames and placement are hardcoded in requirements without
 constitutional necessity, the requirement surface has absorbed design
 detail and made re-derivation harder.
@@ -530,17 +530,17 @@ nothing live remains unclassified (P3):
 The lifecycle statuses (Active, Deferred, Superseded, Orphaned), the
 categories and the legacy classifications are declared states of a
 requirement, not results, and map to no core value. So are the other
-declared classes of this member: the kinds of evidence of §3 (material
+declared classes of this member: the kinds of evidence of [Outcome conservation](#outcome-conservation) (material
 advance, prerequisite readiness, preservation, regression), the old-path
-classes of §7 Required migration protocol, the inherited-material
+classes of [Required migration protocol](#required-migration-protocol), the inherited-material
 classes adopted, superseded, deferred and orphaned and the
 implementation classifications `carry_across`, `redundant` and `rewrite`
-of §7 Fundamental migration, and the ADR `Status:` values of §10; the change
-classes are declared states under §4 Change classes. Each records
+of [Fundamental migration](#fundamental-migration), and the ADR `Status:` values of [Design records](#design-records); the change
+classes are declared states under [Change classes](#change-classes). Each records
 a declared classification of its subject, not the answer to a predicate
 that an evaluation decides. An evaluation that reads them returns its own
 core value with its predicate under
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results). Purpose and material
+[FOUNDATIONS, Results](FOUNDATIONS.md#results). Purpose and material
 relation: a declared state is never combined as an evaluation result, so
 a requirement marked Active, or evidence classed as material advance,
 cannot stand in for a `satisfied` result, and a requirement marked
@@ -549,11 +549,11 @@ Deferred or Orphaned cannot stand in for a `falsified` one (P5, P1).
 The legacy classification answers one question: what standing an
 inherited requirement holds in the project's own live requirement
 surface. The disposition of a predecessor claim under
-[RELEASE §9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015)
+[RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015)
 answers another: what a successor release does with a claim of the
 released predecessor it evolves, a claim that qualification evaluates.
 Where a project's work is also such a successor, each predecessor claim
-takes its RELEASE §9 disposition by that section's predicates, and no
+takes its [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015) disposition by that section's predicates, and no
 lifecycle status or legacy classification supplies or replaces it: a
 requirement marked Active may still be `superseded` where its meaning
 changed, Superseded names no accepted successor relation, and Orphaned
@@ -614,7 +614,7 @@ actions are to supersede it with a new version or to withdraw or delete it
 from the live surface. Transitional implementation paths, migration
 scaffolds and fallback behaviours have no permanent authority in the live
 surface: once superseded they are retired, and any retained responsibility
-satisfies the retention relation of §7 (closure criterion). The past is
+satisfies the retention relation of [Migration](#migration) (closure criterion). The past is
 preserved by version control, operational event history where present and
 superseded constitutional artifacts. The method does not require shipping
 compatibility shims forever, and it does not allow silent mutation of live
@@ -649,18 +649,18 @@ section owns them: the phase is answered by the surface; if a phase is
 not applicable, the surface says why; if it is unknown, a named gap such
 as `Gap:` or `Unanswered:` is recorded.
 Silent absence is not a valid lifecycle answer.
-[ASSURANCE §16](ASSURANCE.md#16-module-lifecycle-confirmation) applies
+[ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation) applies
 the three answers to the design evidence of a governed boundary. When the lifecycle signal is
 missing, downstream design may not fill the gap by local convention,
 implementation precedent, prompt prose or test fixture; it reprices the
 appropriate constitutional surface or carries the ambiguity as explicit,
-governed debt (§5).
+governed debt ([Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle)).
 
 A phase answered, a phase declared not applicable with its reason, and a
 named `Gap:` or `Unanswered:` marker are declared states of the surface
 for that phase, not results, and map to no core value. An evaluation that
 reads them returns its own core value with its predicate under
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results). Purpose and material
+[FOUNDATIONS, Results](FOUNDATIONS.md#results). Purpose and material
 relation: a declared state is never combined as an evaluation result, so
 a phase marked answered or not applicable cannot stand in for a
 `satisfied` result (P5, P1).
@@ -736,18 +736,18 @@ and repairing the copies spends an actor's finite context on no change of
 meaning; one binding place and stable names confine a change to the
 binding and the records generated from it (P0, P2, P3).
 
-## 3. Outcome conservation
+## Outcome conservation
 
 Every product-outcome-bearing work wave identifies one explicitly selected,
 unresolved, directly verifiable product-defined outcome and declares the
 acceptance interval for that instance. Product-progress claims and
 promotion onto the supported product path are judged against that same
-outcome (P2; FOUNDATIONS §2
+outcome (P2; [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)
 Outcome U is the generic object).
 
 Evidence distinguishes material advance, prerequisite readiness,
 preservation and regression. The four refine the progress
-categories of [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart)
+categories of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)
 (Progress) for a product outcome: material advance is progress there,
 accepted material movement toward the selected product outcome, and only
 material advance projects product progress; prerequisite readiness is
@@ -756,7 +756,7 @@ here also remains bounded; preservation is its preservation and repeated
 proof, useful evidence, not progress; regression maps to evidence that
 is not new progress, and this member adds one need to it: the promotion
 block in the last paragraph of this section. Churn and the revision of the forecast are
-ACTIVATION §5's, unchanged here.
+[ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)'s, unchanged here.
 
 The exact bound outcome instance stops selecting later product-progress
 work when the owning authority accepts it; its witnesses remain regression
@@ -766,12 +766,12 @@ a recurring obligation or a broader product family beyond the accepted
 instance. Further work against the accepted instance is preservation, a
 named bounded prerequisite for another admitted outcome, or a new change
 requiring lawful repricing; it is not additional progress against the
-accepted instance (EVALUATION §5).
+accepted instance ([EVALUATION, Acceptance](EVALUATION.md#acceptance)).
 
 Selecting the next unresolved outcome already defined by the product is a
 goals and work-sequencing decision. Changing an outcome's meaning or scope,
 or introducing a new product outcome, requires lawful re-entry at the
-product (§4).
+product ([Change management](#change-management)).
 
 Evidence evaluates and constrains its bound product claim. Completion of a
 proof surface, matrix, coverage ledger, inventory, design-method artifact,
@@ -800,7 +800,7 @@ falsification condition. Satisfaction of an experiment's stated
 decision-discriminating observation exhausts that experiment. Drafting or
 validating a ticket or execution contract, retaining active status, or
 holding a prior admission cannot create, extend or renew the basis
-(ACTIVATION §1, Admission).
+([ACTIVATION, Admission](ACTIVATION.md#admission)).
 
 Acceptance of the selected outcome, discharge of an admitted prerequisite,
 or resolution of an admitted experiment's stated decision exhausts that
@@ -823,9 +823,9 @@ path until repaired, repriced or accepted by the owning authority. It does
 not globally serialise independent work: parallel work may proceed under
 its own admitted basis and cannot be laundered into the governed outcome's
 progress claim. Outcome success is necessary delivery evidence, not
-complete product or release closure (§6).
+complete product or release closure ([Lineage and release](#lineage-and-release)).
 
-## 4. Change management
+## Change management
 
 For an arriving report, start at [Universal intake triage](#universal-intake-triage).
 [Change classes](#change-classes) locates the owning layer;
@@ -841,7 +841,7 @@ change intent and a lawful re-entry point into the constitutional chain
 ### Foundation to law: change management and ambiguity
 
 This family (F11 in the index of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law))
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law))
 decides how a change enters the chain, how its classification is computed
 and reused, how ambiguity is governed and how a shared interface is
 migrated. Its instance premises, which the commitments do not supply, are
@@ -850,42 +850,42 @@ changes while work proceeds; one front door, reports of every kind arrive
 at one product; shared interfaces, a shared interface has several
 producers and consumers; reserved decisions, a decision may be taken
 under declared policy or be reserved to a human authority. Standing of
-the commitments cited (FOUNDATIONS §3): P0 recovered; P1, P2, P3, P4a and
+the commitments cited ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)): P0 recovered; P1, P2, P3, P4a and
 P6 independent; P4b derived from P0 and P2, with P0's premise that
 step-produced facts are not re-acquirable; P5 derived from P0 and P6,
 with P0's open-world premise.
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P6 independent; P2 independent; instance: changing specification, one front door | By P6 a governing relation is accepted only by its owner, so a change re-enters at the layer that owns what it changes and is accepted there. By P2 the work follows what changes, not what the report is called, so the label a report arrives under does not select its process, and a change that re-enters below Goals asserts that nothing above it changes. | [§4](#4-change-management); [Universal intake triage](#universal-intake-triage), the six determinations; [Change classes](#change-classes); [Procedures](#procedures) | the six change classes with their names, re-entry points and flows, and the four procedures: domain choices of this member; where the class is recorded: [TICKETS §4](TICKETS.md#change-class) | 1, 9 |
-| P1 independent; P6 independent; P5 derived; instance: one front door | By P1 a frame's name carries no meaning, and by P5 a diagnosis holds only where evidence tests it, so a diagnosis is supported only by frames that test it against their own variables and evidence, and the same analysis under another frame name adds no evidence. The frame that exposes a failure need not contain its cause, and by P6 a diagnosis grants no repair. | [Universal intake triage](#universal-intake-triage), the triangulation | the smallest sufficient frame configuration for each case: chosen under [REFERENCE_FRAME §5](REFERENCE_FRAME.md#5-method-functions) and §6 | 7, 9 |
-| P4b derived; P6 independent; P3 independent; instance: changing specification | By P4b a computed classification cannot be re-derived from memory, so it is recorded with its producer, inputs, unknowns and invalidators, and by P3 it is reused only after its applicability to the exact basis is checked. By P6 fact, judgment and ruling are distinct authorities, so they stay apart, and candidate behaviour cannot author its own target law. | [Computed classification and treatment](#computed-classification-and-treatment) | the C, J and O annotations, the order of the four steps and the material inputs of C named as instances of the reuse rule's: domain choices of this member; reuse and invalidation: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse); continuity of recorded judgments and rulings: [TICKETS §7](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) | 3, 9 |
+| P6 independent; P2 independent; instance: changing specification, one front door | By P6 a governing relation is accepted only by its owner, so a change re-enters at the layer that owns what it changes and is accepted there. By P2 the work follows what changes, not what the report is called, so the label a report arrives under does not select its process, and a change that re-enters below Goals asserts that nothing above it changes. | [Change management](#change-management); [Universal intake triage](#universal-intake-triage), the six determinations; [Change classes](#change-classes); [Procedures](#procedures) | the six change classes with their names, re-entry points and flows, and the four procedures: domain choices of this member; where the class is recorded: [TICKETS, Change class](TICKETS.md#change-class) | 1, 9 |
+| P1 independent; P6 independent; P5 derived; instance: one front door | By P1 a frame's name carries no meaning, and by P5 a diagnosis holds only where evidence tests it, so a diagnosis is supported only by frames that test it against their own variables and evidence, and the same analysis under another frame name adds no evidence. The frame that exposes a failure need not contain its cause, and by P6 a diagnosis grants no repair. | [Universal intake triage](#universal-intake-triage), the triangulation | the smallest sufficient frame configuration for each case: chosen under [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and §6 | 7, 9 |
+| P4b derived; P6 independent; P3 independent; instance: changing specification | By P4b a computed classification cannot be re-derived from memory, so it is recorded with its producer, inputs, unknowns and invalidators, and by P3 it is reused only after its applicability to the exact basis is checked. By P6 fact, judgment and ruling are distinct authorities, so they stay apart, and candidate behaviour cannot author its own target law. | [Computed classification and treatment](#computed-classification-and-treatment) | the C, J and O annotations, the order of the four steps and the material inputs of C named as instances of the reuse rule's: domain choices of this member; reuse and invalidation: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); continuity of recorded judgments and rulings: [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) | 3, 9 |
 | P5 derived; instance: changing specification | By P5 an unknown is not a value, so an unknown relation, delta or effect stays unknown: it withholds the reliance and promotion that depend on it, not unrelated authorised work, and an effect of uncertain completion is never treated as no effect. | [Computed classification and treatment](#computed-classification-and-treatment), its last paragraphs | none | 3, 9 |
-| P6 independent; P4b derived; P5 derived; instance: changing specification | By P5 inconsistent surfaces cannot all be satisfied, so no gate closes while the affected surfaces are inconsistent. By P6 and P4b closure is decided only by recorded evidence for the declared obligations, so closure is their conjunction with valid evidence; an event, an aggregate or a status does not replace it, and implementation behaviour is evidence, not authority. | [Consistency gate](#consistency-gate) | none; the closure condition, which the gate applies to its change span: [TICKETS §7](TICKETS.md#condition-based-closure-and-reuse); reuse: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse) | 3, 9 |
-| P2 independent; P0 recovered; instance: changing specification | By P2 proof serves the outcome, and by P0 an actor can carry only bounded deferred work, so proof cost may be deferred inside a batch only while the deferred cost stays local, visible, bounded and repayable. A sprint batches work and admits none, so it is not an authority layer, and a carrier is chosen for the lifetime the work needs. | [Sprint execution boundary](#sprint-execution-boundary); [Carriers](#carriers) | the sprint with its required statements and close triggers: a policy choice of this member, its mechanics at [TICKETS §3](TICKETS.md#3-sprint-rules); whether escrow suits a domain: the profile that adopts it | 1, 5 |
-| P5 derived; P6 independent; P2 independent; instance: reserved decisions | By P5 an ambiguity left unrecorded would be read as resolved, so major ambiguity at a boundary is detected and recorded with its outcome, and no dependent claim rests on an ambiguity that is carried, escalated or blocked as if it were resolved. By P2 whether it blocks depends on the risk the outcome bears, so it is policy, and by P6 a hard stop holds whatever the policy. | [§5](#5-ambiguity-governance-and-lifecycle); [Spec-drivenness litmus](#spec-drivenness-litmus) item 12 | the risk appetite, which sets the threshold between probabilistic decision and human adjudication: the project's declared policy; the order of narrowing, the major and micro split and the two concept identities: domain choices of this member; the hard-stop classes: [ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement) | 6, 9 |
+| P6 independent; P4b derived; P5 derived; instance: changing specification | By P5 inconsistent surfaces cannot all be satisfied, so no gate closes while the affected surfaces are inconsistent. By P6 and P4b closure is decided only by recorded evidence for the declared obligations, so closure is their conjunction with valid evidence; an event, an aggregate or a status does not replace it, and implementation behaviour is evidence, not authority. | [Consistency gate](#consistency-gate) | none; the closure condition, which the gate applies to its change span: [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse); reuse: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) | 3, 9 |
+| P2 independent; P0 recovered; instance: changing specification | By P2 proof serves the outcome, and by P0 an actor can carry only bounded deferred work, so proof cost may be deferred inside a batch only while the deferred cost stays local, visible, bounded and repayable. A sprint batches work and admits none, so it is not an authority layer, and a carrier is chosen for the lifetime the work needs. | [Sprint execution boundary](#sprint-execution-boundary); [Carriers](#carriers) | the sprint with its required statements and close triggers: a policy choice of this member, its mechanics at [TICKETS, Sprint rules](TICKETS.md#sprint-rules); whether escrow suits a domain: the profile that adopts it | 1, 5 |
+| P5 derived; P6 independent; P2 independent; instance: reserved decisions | By P5 an ambiguity left unrecorded would be read as resolved, so major ambiguity at a boundary is detected and recorded with its outcome, and no dependent claim rests on an ambiguity that is carried, escalated or blocked as if it were resolved. By P2 whether it blocks depends on the risk the outcome bears, so it is policy, and by P6 a hard stop holds whatever the policy. | [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle); [Spec-drivenness litmus](#spec-drivenness-litmus) item 12 | the risk appetite, which sets the threshold between probabilistic decision and human adjudication: the project's declared policy; the order of narrowing, the major and micro split and the two concept identities: domain choices of this member; the hard-stop classes: [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) | 6, 9 |
 | P3 independent; P6 independent; instance: shared interfaces | By P3 each identity and state binds one authority, and by P6 two authorities on one acceptance path compete, so one authority governs each request, fact, identity, state and projection on an acceptance path. A migration therefore stays incomplete while old and new contracts both stay authoritative, a projection stays downstream of the authoritative carrier, and a promoted slice does not close its migration. | [Core interface migration](#core-interface-migration); [Constitutional migration options](#constitutional-migration-options); [What counts as a core interface](#what-counts-as-a-core-interface); [Required migration protocol](#required-migration-protocol); [Bridge prohibition](#bridge-prohibition); [Projection discipline](#projection-discipline); [Transformation wave](#transformation-wave) | the two strategies, the presumption for bounded evolution, and the old-path classes `remove`, `replace`, `re-authorize` and `temporary scaffolding`: policy and domain choices of this member; selecting fundamental re-adoption: the human authority owning the affected product boundary | 2, 4, 9 |
 | P6 independent; P4a independent; P4b derived; instance: shared interfaces | By P4a producers and consumers compose only through a shared declared contract, so complete migration-closure proof is valid only once they share the new contract. By P6 and P4b a break is shown by evidence that persists, so each break shows that its severed seam is rejected, and a retained mechanism identifies its own supported obligation and owner. | [Inside-out first sequencing](#inside-out-first-sequencing); [Hard-break discipline](#hard-break-discipline); [Proof-last rule](#proof-last-rule); [Closure criterion](#closure-criterion) | the inside-out order, from the source carrier outward: a policy choice of this member | 4, 9 |
 | P3 independent; P6 independent; instance: changing specification | By P6 inherited material has no authority in a new line unless that line adopts it, and by P3 adoption binds the new line's own surfaces, so in a fundamental migration nothing carries forward by default: inherited material has no authority in the new line until it is explicitly re-adopted and classified. | [Fundamental migration](#fundamental-migration) | the classes `carry_across`, `redundant` and `rewrite`: domain choices of this member | 1, 9 |
 
 The standing of these consequences is stated in
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §4, §5 and §7.
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
+The table accounts for [Change management](#change-management), [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle) and [Migration](#migration).
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, re-entry at the owning layer and the change classes: [§2 Constitutional chain](#constitutional-chain) and [Renewal path](#renewal-path), where a constitutional gap re-enters at the layer its change class names; [Spec-drivenness litmus](#spec-drivenness-litmus), item 11, and [Trace closure and anti-drift](#trace-closure-and-anti-drift), its drift signals, where intake triage diagnoses the cause of drift; [§3](#3-outcome-conservation), where a change to an outcome's meaning or scope re-enters at the product; [§8](#8-bounded-execution-in-this-method), whose re-entry conditions are the change classes; [§11](#11-build-tenant-binding), Application in this method, where a change to a binding enters through intake triage and takes its class; [Requirement categories and classification](#requirement-categories-and-classification), where the change classes are declared states that map to no core value; [TICKETS §4 Change class](TICKETS.md#change-class), [Upward propagation check](TICKETS.md#upward-propagation-check), [Triage metadata](TICKETS.md#triage-metadata) and [Status](TICKETS.md#status), which record the class, the re-entry point and the walk that finds them; [TICKETS §3 Sprint admission](TICKETS.md#sprint-admission), which batches away no intake triage, and [Close review](TICKETS.md#close-review), whose layer-naming classification carries the class at which the work re-enters; [TICKETS §7 Test case authority](TICKETS.md#test-case-authority), whose derivation chain starts at the ticket's intake triage and re-entry point; [ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation), Feedback and diagnosis, where a bug enters the same intake; [RELEASE §1](RELEASE.md#1-context-and-position), where release handling is downstream of intake triage, and [§3 Mutable candidate construction](RELEASE.md#mutable-candidate-construction), where bounded fixes follow it; [ASSURANCE §2](ASSURANCE.md#2-testing-strategy-taxonomy), where tests derive from the ticket's lawful re-entry point, [§12](ASSURANCE.md#12-counterexample-localisation), where a resulting change follows the re-entry relation, and [§14](ASSURANCE.md#14-design-to-module-evidence-route), where an unchanged `realization_refactor` cites the accepted relation; [DESIGN_MODULE §5 Proportional design sequencing](DESIGN_MODULE.md#proportional-design-sequencing), [Native constructability](DESIGN_MODULE.md#native-constructability-up-002), [§10 Opportunistic optimisation](DESIGN_MODULE.md#opportunistic-optimisation) and [Post-ticket design review](DESIGN_MODULE.md#post-ticket-design-review), where a reframe or admitted follow-up enters at the smallest lawful re-entry point; [FOUNDATIONS §4 Preservation through construction](FOUNDATIONS.md#preservation-through-construction) and [Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), where a change to the governing outcome or a proposed correction follows the change authority; [ODD §11.7A](ODD.md#117a-conforming-agentic-development), where an agentic coder works through intake triage and the smallest lawful re-entry, and the [ODD family table](ODD.md#foundation-to-law), whose rows for the selected outcome and for method governance import F11; the [UX family table](UX.md#foundation-to-law), whose row for product truth and admitted carriers imports F11 for the re-entry that authors a missing carrier; [CONFORMANCE §1](CONFORMANCE.md#1-counterexample-cases), case C-10, and [§5](CONFORMANCE.md#5-discriminator-coverage), discriminator 41.
-- Row 2, the triangulation: no separate consumer applies. The frames that test a diagnosis are selected under REFERENCE_FRAME §5 and §6, as the choice column states; the four causes a diagnosis distinguishes are [ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation)'s, Feedback and diagnosis, which names this section as its consumer; and localisation of a counterexample is [ASSURANCE §12](ASSURANCE.md#12-counterexample-localisation)'s, which this section applies.
-- Row 3, the computed classification and its reuse: [TICKETS §4 Upward propagation check](TICKETS.md#upward-propagation-check), where triage consumes the classification and a new role repeats no unchanged walk; [TICKETS §7 Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose C, J and O are this section's annotations; [EXECUTIVE_BASELINE §5 Work result](EXECUTIVE_BASELINE.md#work-result), which references the current classification through its carriers and reconstructs no unchanged C, J or O.
-- Row 4, an unknown stays unknown: [TICKETS §4 Upward propagation check](TICKETS.md#upward-propagation-check), where missing or ambiguous evidence leaves the affected treatment unknown and proves no absence of the governing layer.
-- Row 5, the consistency gate: [Specification surface rule](#specification-surface-rule), whose span check leaves the gate open while the affected surfaces disagree; otherwise no separate consumer applies: the closure condition the gate applies is [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this gate as its consumer, and reuse of the gate's evidence is ACTIVATION §7's, as the choice column states.
-- Row 6, the sprint boundary and carriers: [TICKETS §1 Sprints](TICKETS.md#sprints), where sprints operate under the boundary this section states, and [§3 Compliance escrow](TICKETS.md#compliance-escrow), where escrow satisfies no closure until paid down, accepted or repriced; [UX §12 UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), the profile statement the boundary admits of when escrow suits UX, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F11; [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers), which binds where each carrier kind lives and selects none.
-- Row 7, ambiguity governance: [Reconstruction litmus](#reconstruction-litmus), whose sufficiency depends on this governance, and [Operational lifecycle sufficiency](#operational-lifecycle-sufficiency), which carries an unanswered phase as governed debt under it; [§11](#11-build-tenant-binding), rule 2, where this section's admission makes an operation human adjudication, and Application in this method, where a major ambiguity about stack or execution admissibility is recorded and governed here; [ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement), which takes the default ambiguity policy and its risk appetite from this section and owns the hard stops; [ODD §5 Probabilistic compute](ODD.md#probabilistic-compute) and [§11.5B](ODD.md#115b-execution-authority-audit), which bind the F_P and F_H roles to this section's candidate-producer and human-adjudication concepts through declared specialisations; [UX §1 Authority](UX.md#authority), where an ambiguous case fails closed under this section, and the [UX family table](UX.md#foundation-to-law), whose row for UX realisation authority imports F11 for the ambiguity outcomes.
-- Row 8, core interface migration: [TICKETS §5 Evaluation criteria and non-closure conditions](TICKETS.md#evaluation-criteria-and-non-closure-conditions), where a deferral follows the path-relative authority and disposition rules of Constitutional migration options, [§6 Declaration and checklist](TICKETS.md#declaration-and-checklist), the local enforcement surface of the migration law, and [Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where an accepted slice closes no migration; [Requirement categories and classification](#requirement-categories-and-classification), where the old-path classes are declared states; [DESIGN_MODULE §5 Native constructability](DESIGN_MODULE.md#native-constructability-up-002) and [§10 Proxy interface prohibition](DESIGN_MODULE.md#proxy-interface-prohibition), under the Bridge prohibition, [§5 Capability and foundation selection](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), which overrides no strategy presumption of Constitutional migration options, and [Transformation admission completeness](DESIGN_MODULE.md#transformation-admission-completeness-up-016), where a superseded responsibility stays subject to Core interface migration.
-- Row 9, inside-out sequencing, hard breaks, proof last and the closure criterion: [TICKETS §4 Inside-out sequencing](TICKETS.md#inside-out-sequencing); [TICKETS §6 Break order and break-to-closure map](TICKETS.md#break-order-and-break-to-closure-map), under the Hard-break discipline, and [Declaration and checklist](TICKETS.md#declaration-and-checklist), the local enforcement surface of the inside-out law; [Live surface immutability](#live-surface-immutability), where a retained transitional responsibility satisfies the retention relation of the Closure criterion; [DESIGN_MODULE §10 Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), where a superseded responsibility is retired or satisfies that relation.
-- Row 10, fundamental migration: [TICKETS §6 Strategy requirements](TICKETS.md#strategy-requirements), where inherited implementation is classified `carry_across`, `redundant` or `rewrite` and unclassified material blocks closure; [Requirement categories and classification](#requirement-categories-and-classification), where the inherited-material classes and the three implementation classifications are declared states; [DESIGN_MODULE §5 Capability and foundation selection](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), which does not choose between bounded evolution and fundamental re-adoption.
+- Row 1, re-entry at the owning layer and the change classes: [Constitutional chain](#constitutional-chain) and [Renewal path](#renewal-path), where a constitutional gap re-enters at the layer its change class names; [Spec-drivenness litmus](#spec-drivenness-litmus), item 11, and [Trace closure and anti-drift](#trace-closure-and-anti-drift), its drift signals, where intake triage diagnoses the cause of drift; [Outcome conservation](#outcome-conservation), where a change to an outcome's meaning or scope re-enters at the product; [Bounded execution in this method](#bounded-execution-in-this-method), whose re-entry conditions are the change classes; [Build-tenant binding](#build-tenant-binding), Application in this method, where a change to a binding enters through intake triage and takes its class; [Requirement categories and classification](#requirement-categories-and-classification), where the change classes are declared states that map to no core value; [TICKETS, Change class](TICKETS.md#change-class), [Upward propagation check](TICKETS.md#upward-propagation-check), [Triage metadata](TICKETS.md#triage-metadata) and [Status](TICKETS.md#status), which record the class, the re-entry point and the walk that finds them; [TICKETS, Sprint admission](TICKETS.md#sprint-admission), which batches away no intake triage, and [Close review](TICKETS.md#close-review), whose layer-naming classification carries the class at which the work re-enters; [TICKETS, Test case authority](TICKETS.md#test-case-authority), whose derivation chain starts at the ticket's intake triage and re-entry point; [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Feedback and diagnosis, where a bug enters the same intake; [RELEASE, Context and position](RELEASE.md#context-and-position), where release handling is downstream of intake triage, and [RELEASE, Mutable candidate construction](RELEASE.md#mutable-candidate-construction), where bounded fixes follow it; [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), where tests derive from the ticket's lawful re-entry point, [ASSURANCE, Counterexample localisation](ASSURANCE.md#counterexample-localisation), where a resulting change follows the re-entry relation, and [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), where an unchanged `realization_refactor` cites the accepted relation; [DESIGN_MODULE, Proportional design sequencing](DESIGN_MODULE.md#proportional-design-sequencing), [Native constructability](DESIGN_MODULE.md#native-constructability-up-002), [DESIGN_MODULE, Opportunistic optimisation](DESIGN_MODULE.md#opportunistic-optimisation) and [Post-ticket design review](DESIGN_MODULE.md#post-ticket-design-review), where a reframe or admitted follow-up enters at the smallest lawful re-entry point; [FOUNDATIONS, Preservation through construction](FOUNDATIONS.md#preservation-through-construction) and [Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), where a change to the governing outcome or a proposed correction follows the change authority; [ODD, Conforming agentic development](ODD.md#conforming-agentic-development), where an agentic coder works through intake triage and the smallest lawful re-entry, and the [ODD family table](ODD.md#foundation-to-law), whose rows for the selected outcome and for method governance import F11; the [UX family table](UX.md#foundation-to-law), whose row for product truth and admitted carriers imports F11 for the re-entry that authors a missing carrier; [CONFORMANCE, Counterexample cases](CONFORMANCE.md#counterexample-cases), case C-10, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 41.
+- Row 2, the triangulation: no separate consumer applies. The frames that test a diagnosis are selected under [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction), as the choice column states; the four causes a diagnosis distinguishes are [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation)'s, Feedback and diagnosis, which names this section as its consumer; and localisation of a counterexample is [ASSURANCE, Counterexample localisation](ASSURANCE.md#counterexample-localisation)'s, which this section applies.
+- Row 3, the computed classification and its reuse: [TICKETS, Upward propagation check](TICKETS.md#upward-propagation-check), where triage consumes the classification and a new role repeats no unchanged walk; [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose C, J and O are this section's annotations; [EXECUTIVE_BASELINE, Work result](EXECUTIVE_BASELINE.md#work-result), which references the current classification through its carriers and reconstructs no unchanged C, J or O.
+- Row 4, an unknown stays unknown: [TICKETS, Upward propagation check](TICKETS.md#upward-propagation-check), where missing or ambiguous evidence leaves the affected treatment unknown and proves no absence of the governing layer.
+- Row 5, the consistency gate: [Specification surface rule](#specification-surface-rule), whose span check leaves the gate open while the affected surfaces disagree; otherwise no separate consumer applies: the closure condition the gate applies is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this gate as its consumer, and reuse of the gate's evidence is [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)'s, as the choice column states.
+- Row 6, the sprint boundary and carriers: [TICKETS, Sprints](TICKETS.md#sprints), where sprints operate under the boundary this section states, and [TICKETS, Compliance escrow](TICKETS.md#compliance-escrow), where escrow satisfies no closure until paid down, accepted or repriced; [UX, UX sprint compliance escrow](UX.md#ux-sprint-compliance-escrow), the profile statement the boundary admits of when escrow suits UX, and the [UX family table](UX.md#foundation-to-law), whose row for scaffold, exemption and escrow imports F11; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), which binds where each carrier kind lives and selects none.
+- Row 7, ambiguity governance: [Reconstruction litmus](#reconstruction-litmus), whose sufficiency depends on this governance, and [Operational lifecycle sufficiency](#operational-lifecycle-sufficiency), which carries an unanswered phase as governed debt under it; [Build-tenant binding](#build-tenant-binding), rule 2, where this section's admission makes an operation human adjudication, and Application in this method, where a major ambiguity about stack or execution admissibility is recorded and governed here; [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), which takes the default ambiguity policy and its risk appetite from this section and owns the hard stops; [ODD, Probabilistic compute](ODD.md#probabilistic-compute) and [ODD, Execution authority audit](ODD.md#execution-authority-audit), which bind the F_P and F_H roles to this section's candidate-producer and human-adjudication concepts through declared specialisations; [UX, Authority](UX.md#authority), where an ambiguous case fails closed under this section, and the [UX family table](UX.md#foundation-to-law), whose row for UX realisation authority imports F11 for the ambiguity outcomes.
+- Row 8, core interface migration: [TICKETS, Evaluation criteria and non-closure conditions](TICKETS.md#evaluation-criteria-and-non-closure-conditions), where a deferral follows the path-relative authority and disposition rules of Constitutional migration options, [TICKETS, Declaration and checklist](TICKETS.md#declaration-and-checklist), the local enforcement surface of the migration law, and [Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where an accepted slice closes no migration; [Requirement categories and classification](#requirement-categories-and-classification), where the old-path classes are declared states; [DESIGN_MODULE, Native constructability (UP-002)](DESIGN_MODULE.md#native-constructability-up-002) and [DESIGN_MODULE, Proxy interface prohibition](DESIGN_MODULE.md#proxy-interface-prohibition), under the Bridge prohibition, [DESIGN_MODULE, Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), which overrides no strategy presumption of Constitutional migration options, and [Transformation admission completeness](DESIGN_MODULE.md#transformation-admission-completeness-up-016), where a superseded responsibility stays subject to Core interface migration.
+- Row 9, inside-out sequencing, hard breaks, proof last and the closure criterion: [TICKETS, Inside-out sequencing](TICKETS.md#inside-out-sequencing); [TICKETS, Break order and break-to-closure map](TICKETS.md#break-order-and-break-to-closure-map), under the Hard-break discipline, and [Declaration and checklist](TICKETS.md#declaration-and-checklist), the local enforcement surface of the inside-out law; [Live surface immutability](#live-surface-immutability), where a retained transitional responsibility satisfies the retention relation of the Closure criterion; [DESIGN_MODULE, Recurrence extraction](DESIGN_MODULE.md#recurrence-extraction), where a superseded responsibility is retired or satisfies that relation.
+- Row 10, fundamental migration: [TICKETS, Strategy requirements](TICKETS.md#strategy-requirements), where inherited implementation is classified `carry_across`, `redundant` or `rewrite` and unclassified material blocks closure; [Requirement categories and classification](#requirement-categories-and-classification), where the inherited-material classes and the three implementation classifications are declared states; [DESIGN_MODULE, Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), which does not choose between bounded evolution and fundamental re-adoption.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -903,7 +903,7 @@ scope; the lawful change class; the lawful re-entry point into the
 constitutional chain; the downstream surfaces and evidence that must be
 repriced, re-derived or re-proved, a determination whose evidence part is
 the selection `S_Δ` over the impact cover `I(Δ)` of the affected surfaces
-([FOUNDATIONS §4 Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse));
+([FOUNDATIONS, Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse));
 and whether the work remains within the
 currently declared release scope or requires repricing of that release
 plan. No bug, feature, issue or other intake bypasses this triage by going
@@ -918,7 +918,7 @@ inaccurate predictive model, and insufficient observation, and routes each
 supported repair to the owner of its cause rather than inferring it from
 the intake label; severity and priority follow the policies that
 [TICKETS](TICKETS.md) owns; a bug list projects existing work state. This
-paragraph applies ACTIVATION §1 Feedback and diagnosis and states no
+paragraph applies [ACTIVATION, The step](ACTIVATION.md#the-step) Feedback and diagnosis and states no
 second relation (P2, P6).
 
 Triage triangulates a failure across the applicable reference frames over
@@ -930,7 +930,7 @@ scope of repair. The frame that exposes a failure need not contain its
 cause. Repeating the same analysis under different frame names supplies no
 additional causal evidence. The smallest sufficient applicable frame
 configuration is used, under frame applicability and frames in conjunction
-(REFERENCE_FRAME §5 and §6). The frames' results combine under the one
+([REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction)). The frames' results combine under the one
 [conjunction of results](FOUNDATIONS.md#conjunction-of-results): each
 keeps the diagnosis it evaluated as its predicate, a counterexample that
 one frame finds survives the join, and a frame planned and not applied
@@ -958,16 +958,16 @@ Smaller changes may re-enter below Goals only if they explicitly assert
 that no upstream constitutional surface is changing. The absence of a
 declared change class is process drift. A changed governing relation is
 accepted only at its owner; accepting it inside the acting frame is a
-violation whatever the size of the delta (ACTIVATION §1).
+violation whatever the size of the delta ([ACTIVATION, The step](ACTIVATION.md#the-step)).
 Triage records the change intent, the class, the re-entry point and when
 triage occurred, wherever substantive work begins.
-[TICKETS §4](TICKETS.md#change-class) records the class on the carrier.
+[TICKETS, Change class](TICKETS.md#change-class) records the class on the carrier.
 
 The change classes are declared states of a change that intake triage
 records, not results, and map to no core value. An evaluation that reads
 a declared class returns its own core value with its predicate under
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results). A close classification
-of [TICKETS §3](TICKETS.md#close-review) that names a layer, such as
+[FOUNDATIONS, Results](FOUNDATIONS.md#results). A close classification
+of [TICKETS, Close review](TICKETS.md#close-review) that names a layer, such as
 `design_reframe`, is a result for its own predicate, mapped there, and
 carries the class at which the work re-enters as its domain outcome.
 Purpose and material relation: a declared class is never combined as an
@@ -982,7 +982,7 @@ of determination apart: C denotes reproducible facts and declared rule
 application; J denotes residual semantic or materiality judgment; O denotes
 a ruling reserved to its actual owner. The annotations grant no authority,
 an instance of
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority, and introduce no calculus kind, runtime, classifier interface or mandatory
 document.
 
@@ -1033,7 +1033,7 @@ an identity added, removed or retained with a changed value, and evidence
 covered, missing, stale, ambiguous or outside scope, are facts of the
 computed result. They are not results of an evaluation and map to no core
 value. An evaluation that consumes them returns its own core value with
-its predicate under [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), and
+its predicate under [FOUNDATIONS, Results](FOUNDATIONS.md#results), and
 an unknown it consumes stays unknown. Purpose and material relation: a
 classification fact is never combined as an evaluation result, so
 evidence classified covered, or a relation classified unchanged, cannot
@@ -1060,14 +1060,14 @@ affected owner, preserving the original cause, the attempted subject, the
 observed effect state and valid progress. Retry requires the applicable
 outcome, authority and safe-recovery conditions; an effect of uncertain
 completion (`completion_unknown`, or `not_effected` with its end not
-established, under [ACTIVATION §3 Effects](ACTIVATION.md#effects)) cannot
+established, under [ACTIVATION, Effects](ACTIVATION.md#effects)) cannot
 be silently treated
-as no effect, and is reconciled as ACTIVATION §5 states before any retry
+as no effect, and is reconciled as [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) states before any retry
 or dependent action (P5).
 
 A new role, conversation or resumption reuses valid C after checking exact
 applicability; reuse and invalidation are
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse), which this
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), which this
 paragraph applies to C. The material inputs of C, whose change is that
 rule's material input change and invalidates the affected claims of C
 before reliance, are by name: the request, the candidate, an owner or
@@ -1077,8 +1077,8 @@ and a declared revising observation, that rule's other two
 invalidators, invalidate likewise. Predecessor and
 successor identities, changed inputs, surviving facts and affected J
 dependencies are preserved; the wider frontier is recomputed where
-independence is unproved (ACTIVATION §7).
-[TICKETS §7](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) owns
+independence is unproved ([ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)).
+[TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) owns
 the existing carrier and the recorded J and O continuity rules.
 
 ### Consistency gate
@@ -1093,24 +1093,24 @@ missing the change remains open even if one local artifact already looks
 correct.
 
 The gate closes only under the closure condition that
-[TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)
+[TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)
 owns, applied here with the obligations declared for the change span as
 its required coverage. A material counterexample
 to a mandatory constraint, a required judgment or ruling without a closed
 result, or an obligation that no evidence addresses keeps the gate from
 closing, and each stays recorded by kind (P5, P6). Reuse of the gate's
 evidence and results is
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse); TICKETS §7
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); [TICKETS, Authority, judgment, closure and state](TICKETS.md#authority-judgment-closure-and-state)
 records the work state on its carrier. A
 review event, a passing aggregate, a completed artifact or a status change
-cannot substitute for that conjunction (EVALUATION §5).
+cannot substitute for that conjunction ([EVALUATION, Acceptance](EVALUATION.md#acceptance)).
 
 When a code and test mismatch appears during ticketed work, implementation
 behaviour is evidence but not authority. The mismatch is reconciled through
 the admitted ticket, its intake triage, its lawful re-entry point and the
 governing requirement, design, module, carrier or closure surface.
-[TICKETS §7](TICKETS.md#test-case-authority) defines the ticket-local
-test-case authority rule (ASSURANCE §3 states the test authority rule).
+[TICKETS, Test case authority](TICKETS.md#test-case-authority) defines the ticket-local
+test-case authority rule ([ASSURANCE, Test authority](ASSURANCE.md#test-authority) states the test authority rule).
 
 ### Sprint execution boundary
 
@@ -1152,7 +1152,7 @@ change class. If a sprint discovers a goal, intent, product, requirement,
 design, runtime, data-contract, governance or other product-truth change,
 the sprint manifest does not authorise landing it; the work is split,
 escalated, repriced or carried as explicit paydown.
-[TICKETS §3](TICKETS.md#3-sprint-rules) defines the sprint mechanics,
+[TICKETS, Sprint rules](TICKETS.md#sprint-rules) defines the sprint mechanics,
 including compliance escrow, and §4 the ticket mechanics; a profile may
 define when sprint compliance escrow is an appropriate cost optimisation
 for its domain (PROFILES).
@@ -1164,9 +1164,9 @@ durable ticket where the work needs identity across sessions; a
 sprint-local entry where its only value is traceability inside a batch; a
 run or return record where the work lives and dies with one activation.
 The triage fields are required wherever substantive work begins; a ticket
-per change is not (P2, P4b; [TICKETS §1](TICKETS.md#1-work-carriers) owns
+per change is not (P2, P4b; [TICKETS, Work carriers](TICKETS.md#work-carriers) owns
 the carrier model and
-[TICKETS §5](TICKETS.md#carrier-selection) the selection of the smallest
+[TICKETS, Carrier selection](TICKETS.md#carrier-selection) the selection of the smallest
 lawful carrier).
 
 ### Procedures
@@ -1212,7 +1212,7 @@ requirements.
 
 When bootstrapping a project or repricing a requirement surface: resolve
 the applicable product definition, verify its exact installed basis, load
-its declared bootstrap entrypoint (PRODUCT_DEFINITION §12), then load the
+its declared bootstrap entrypoint ([PRODUCT_DEFINITION, Bootstrap](PRODUCT_DEFINITION.md#bootstrap)), then load the
 goals surface or the bound equivalent current work-wave carrier; write every surface under [Reference binding](#reference-binding); perform
 the goals-to-intent step and write or confirm the intent surface; perform
 the intent-to-product step and write or confirm the product definition as
@@ -1243,7 +1243,7 @@ failed test case, release blocker or operator observation still enters
 through intake triage first, then follows the lawful change class selected
 there.
 
-## 5. Ambiguity governance and lifecycle
+## Ambiguity governance and lifecycle
 
 This member owns the substrate-neutral ambiguity-governance bounded context
 `urn:stdo:bounded-context:ambiguity-governance` under the selected complete
@@ -1256,7 +1256,7 @@ disambiguation pipeline. The upstream chain progressively reduces
 ambiguity: goals narrow active priority and work-wave focus; intent narrows
 direction and scope; product narrows current realisation shape and terms;
 requirements narrow constitutional obligation; build-tenant or stack
-choice, a tenant's binding under §11, narrows the executable realisation
+choice, a tenant's binding under [Build-tenant binding](#build-tenant-binding), narrows the executable realisation
 class; design narrows structural
 interpretation; implementation narrows local realisation detail (P2).
 
@@ -1272,7 +1272,7 @@ the affected invariant, asset or decision boundary; records the decision
 taken if work proceeds; and records whether the ambiguity was resolved,
 carried forward, escalated or blocked. Those outcomes are `resolved`,
 `carried`, `escalated` and `blocked` of
-[ACTIVATION §3 Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), which
+[ACTIVATION, Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), which
 gives each its core value for the predicate "the declared ambiguity is
 resolved on the exact basis". Only `resolved` is `satisfied`, so a later
 boundary rests no dependent claim on an ambiguity that is carried,
@@ -1290,7 +1290,7 @@ human adjudication. A person who relays, records or carries out a step
 does not adjudicate by doing so, and a person who carries or decides a
 declared ambiguity where policy permits it, without that admission, acts
 under the policy and recording that govern lawful probabilistic
-processing; who performs an operation does not decide its kind (§11, rule
+processing; who performs an operation does not decide its kind ([Build-tenant binding](#build-tenant-binding), rule
 2). The default governance model: ambiguity
 may be carried or decided by lawful probabilistic processing when project
 policy allows it; it may be escalated to explicit human adjudication when
@@ -1301,30 +1301,30 @@ appetite escalates more major ambiguity to explicit human judgment; a
 higher one permits more bounded probabilistic decision-making. In either
 case the ambiguity and the decision are recorded.
 
-The hard stops of [ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement)
+The hard stops of [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)
 hold regardless of risk appetite. The method is therefore not "eliminate
 all ambiguity before work"; it is "make ambiguity visible, govern it
 explicitly, and reduce it progressively until downstream realisation is
 sufficiently constrained".
 
-The operational lifecycle sufficiency rule (§2) is this governance applied
+The operational lifecycle sufficiency rule ([The chain](#the-chain)) is this governance applied
 to lifecycle phases: an unanswered phase is a recorded gap, never a silent
 absence.
 
-## 6. Lineage and release
+## Lineage and release
 
 Software is recursive and compositional. A released product may build the
 next released version of itself, a dependent product, or downstream project
 artifacts. The roles are distinct objects with distinct identities,
 substrate, development product, source project, release cut, product,
-install, artifact and product definition, defined once in FOUNDATIONS §2
+install, artifact and product definition, defined once in [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)
 (product lineage objects) with their governing rules and the compiler
 analogy; the product definition is the source project's present-tense
 surface, not the released artifact and not the builder that happens to be
 running the build (P3).
 
 The only exact operative release identifier is an immutable release-cut
-tag under the selected [RELEASE profile](RELEASE.md#2-release-identities):
+tag under the selected [RELEASE profile](RELEASE.md#release-identities):
 an RC cut or an explicit stable cut (P3). That cut is a
 point-in-time release identity, a boundary over the feature set accepted
 for that cut, and part of release metadata and release-process evaluation;
@@ -1332,25 +1332,25 @@ it is not part of the live project specification. On an RC line the mutable
 `v<version>` tag is a discovery selector to the highest published ordinal; it is not an exact dependency, evidence or constitutional
 basis and cannot silently change a consumer selection. How an active
 constitutional surface uses version labels is the
-[§2 Specification surface rule](#specification-surface-rule); shared
+[Specification surface rule](#specification-surface-rule); shared
 realisation surfaces should likewise describe current truth by role,
 boundary and status rather than by release-line version labels. Release criteria, immutable
 release-cut publication, selector advancement and the process for cutting a
-release belong to [RELEASE §2 to §8](RELEASE.md#2-release-identities)
+release belong to [RELEASE §2 to §8](RELEASE.md#release-identities)
 .
 
 Successor baseline conservation is
-[RELEASE §9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015)
+[RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015)
 (P3, P6).
 
 Layer and release separation holds
-([AXIOMATIC_CALCULUS §7](AXIOMATIC_CALCULUS.md#ac-020-layer-and-release-separation)):
+([AXIOMATIC_CALCULUS, AC-020 Layer and release separation](AXIOMATIC_CALCULUS.md#ac-020-layer-and-release-separation)):
 a calculus, its interpretation of a subject and its carrier encoding keep
 independent content identities, judgments, supersession relations and
 proof obligations, and none is automatically an independently released
 product. One constitutional surface and its version boundary for a project
 are
-[PRODUCT_DEFINITION §11](PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary).
+[PRODUCT_DEFINITION, One constitutional surface and version boundary](PRODUCT_DEFINITION.md#one-constitutional-surface-and-version-boundary).
 
 ### Shared method adoption and propagation (STDO-UP-012)
 
@@ -1375,9 +1375,9 @@ accompanies a method lesson; it requires its own Product authorisation
 (P6). Other standards consume admitted law by reference (P3, P6), and a
 consumer selects a complete released version rather than mixing members from different cuts (P3;
 the release version boundary above,
-[PRODUCT_DEFINITION §4](PRODUCT_DEFINITION.md#4-shared-installed-release-basis-and-toolchain-manager)).
+[PRODUCT_DEFINITION, Shared installed release basis and toolchain manager](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager)).
 
-## 7. Migration
+## Migration
 
 ### Core interface migration
 
@@ -1469,7 +1469,7 @@ an accepted slice's exhausted growth authority: work that only discharges
 already admitted removal, demotion and migration-closure proof obligations
 may continue within that existing bound without claiming further product
 progress; further material producer or consumer growth requires another
-still-live basis admitted under §3, and ticket activity alone is not that
+still-live basis admitted under [Outcome conservation](#outcome-conservation), and ticket activity alone is not that
 basis.
 
 ### What counts as a core interface
@@ -1640,13 +1640,13 @@ prompt, proof or review dependence on the sideways implementation line is
 bridge debt; proxy interfaces that partially imitate the target line while
 still depending on the sideways line are not lawful closure. This is a
 lawful form of supersession, not a violation of live surface immutability
-(§2), because the new line creates a new constitutional surface rather than
+([The chain](#the-chain)), because the new line creates a new constitutional surface rather than
 silently mutating the old one.
 
 The four classes of inherited constitutional material record the
 adoption decision the new line takes on each inherited statement. For an
 inherited requirement, the legacy classifications of
-[§2 Requirement categories and classification](#requirement-categories-and-classification)
+[Requirement categories and classification](#requirement-categories-and-classification)
 record a different thing: the standing of a requirement that is in the
 live surface. The two relate as follows, and are not one classification:
 - an adopted requirement enters the live surface as Active, or as Deferred
@@ -1659,9 +1659,9 @@ live surface. The two relate as follows, and are not one classification:
 
 For other inherited
 constitutional material the classes keep their names and the steps
-above. They are declared states of the new line's surfaces and, as §2
+above. They are declared states of the new line's surfaces and, as [The chain](#the-chain)
 states, none of them is or supplies the
-[RELEASE §9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015)
+[RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015)
 disposition of a predecessor claim (P3, P6). Purpose and material
 relation: an inherited requirement in a migration falls under both this
 step and the legacy classification rule, and stating how the two records
@@ -1692,7 +1692,7 @@ as current product behaviour, justified in the specification, bounded in
 scope and tested as an intentional feature. Otherwise the correct action is
 deletion, not passive preservation.
 
-## 8. Bounded execution in this method
+## Bounded execution in this method
 
 Construction delegated to a probabilistic or agentic worker is governed as
 the step of ACTIVATION: the execution relation from accepted governing
@@ -1700,17 +1700,17 @@ basis through bounded affected relation set, selected computational
 relations, delegated execution and decision authority, construction and
 self-review, independent live-surface assessment where required, one of
 accept, local repair, re-enter or reject, the exact accepted checkpoint,
-and the next already-authorised bounded action (ACTIVATION §1, §3, §5 and
+and the next already-authorised bounded action ([ACTIVATION, The step](ACTIVATION.md#the-step), [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) and
 §7). The
 construction relation that the step serves, from the bound current state
 to the destination through a selected strategy, feedback and the distinct
 claims of preservation, progress and completion, is
-[ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation);
+[ACTIVATION, Construction relation](ACTIVATION.md#construction-relation);
 this member applies it to delivery and correction (§4) and states no
 second relation (P6). The
 step states its results in the core of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results) through the refinements
-of [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition): that a
+[FOUNDATIONS, Results](FOUNDATIONS.md#results) through the refinements
+of [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition): that a
 candidate is available, how each assessment of it came out, and the
 decision owner's disposition (`accept`, `local_repair`, `re_enter` or
 `reject`) are separate results, so a candidate that is available or
@@ -1718,21 +1718,21 @@ assessed is not thereby accepted (P6). The selected computational relations
 are drawn from the computational calculus of the tenant doing the work;
 the actors, tools and processes that carry out the step belong to that
 tenant's execution environment, and the step's time, spend and other
-resource limits are those of its execution binding (§11). The
-declared work boundary of a probabilistic unit is FOUNDATIONS §2 (work
+resource limits are those of its execution binding ([Build-tenant binding](#build-tenant-binding)). The
+declared work boundary of a probabilistic unit is [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) (work
 boundary) and §3 (P0); the complete enclosing-relation admission of a
 material transition and its standing structural qualification are
-ACTIVATION §4; proportionality is ACTIVATION §6. This member binds the
+[ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement); proportionality is [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality). This member binds the
 generic terms to its own: the selected outcome of a step is the product
-outcome, prerequisite or experiment of §3; the owning relations are the
-chain's layers; the re-entry conditions are the change classes of §4.
+outcome, prerequisite or experiment of [Outcome conservation](#outcome-conservation); the owning relations are the
+chain's layers; the re-entry conditions are the change classes of [Change management](#change-management).
 
 Delivery priority applies the proportionality relation to the current
 product outcome, likelihood, impact, reversibility, dependency and the cost
 of delayed product feedback. Probability informs lawful priority; it does
 not waive authority, integrity, safety, retained release claims or another
 hard stop. A probability stated for priority is a quantified claim under
-[FOUNDATIONS §4 Quantified assurance](FOUNDATIONS.md#quantified-assurance);
+[FOUNDATIONS, Quantified assurance](FOUNDATIONS.md#quantified-assurance);
 unsupported numeric confidence stays unresolved (P6). The default priority is work that exposes or advances the
 smallest supported product path and its highest-value likely failures.
 Defensive or prerequisite work that displaces that path identifies the
@@ -1742,12 +1742,12 @@ global execution sequence or a scheduling runtime (P2, P0).
 
 Which frames carry construction, assessment and disposition, and which
 consumer receives a step's return, is set by the configuration that
-[ACTIVATION §1 Configuration](ACTIVATION.md#configuration) derives from the
+[ACTIVATION, Configuration](ACTIVATION.md#configuration) derives from the
 task's operations, dependencies, actor capabilities and required
 assurance; this member adds no role inventory, coordinator or sequence. A
 step's return goes to the consumer the configuration declares. Where the
 configuration has a coordinator, the coordinator decides as
-[ACTIVATION §1 Configuration](ACTIVATION.md#configuration), Coordination
+[ACTIVATION, Configuration](ACTIVATION.md#configuration), Coordination
 across tasks, states, within its decision grant, and selects the next
 authorised action. The executive configuration, with its Executive,
 Worker and Reviewer frames, is one such configuration; the executive
@@ -1761,24 +1761,24 @@ passing path establishes only the relations it exercised. This is a
 sequencing heuristic for any realisation, not law; the baseline's
 steel-thread delivery governs its profile unchanged (P2).
 
-## 9. Evidence
+## Evidence of claims
 
 The rules that govern how constitutional claims are proved in practice are
-tier-1 law: proof target identity and adequacy (EVALUATION §1); semantic,
-evidence and projection separation (EVALUATION §2); assurance-boundary
-congruence and method qualification (EVALUATION §1, §3, §6 and §7).
+tier-1 law: proof target identity and adequacy ([EVALUATION, Claims](EVALUATION.md#claims)); semantic,
+evidence and projection separation ([EVALUATION, Separation](EVALUATION.md#separation)); assurance-boundary
+congruence and method qualification ([EVALUATION, Claims](EVALUATION.md#claims), [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)).
 Verification layers, the testing strategy taxonomy with fixture and proof
 portability, test authority, scenario bundles, installed development proof
 and significant path coverage are ASSURANCE §1 to §6 (P6).
 
 For a realisation claim, the evidence that the closure condition of
-[TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)
+[TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)
 requires includes an authority trace, realisation proof, negative proof
 where drift is plausible, and a present-tense statement of the residual
 open pressure; this section adds no second closure condition (P6, P4b,
 P5).
 
-## 10. Design records
+## Design records
 
 Each ADR explicitly includes `Status:` (`active`, `superseded` or
 `retired`); `Implements:` (the requirement identifiers the ADR makes true);
@@ -1814,7 +1814,7 @@ capability-oriented `<product-family>/<realization-variant>` paths and
 single-label `<realization-variant>` paths are lawful, the former is the
 recommended default, existing or alternative layouts remain conformant and
 need no migration, and in every layout the product's tenant registry entry
-records the tenant identity and locations used (PRODUCT_DEFINITION §1).
+records the tenant identity and locations used ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)).
 The governing design surface is the closest design surface whose authority
 owns the decision. ADRs are not placed in comments, generated views,
 runtime archives or requirement folders. The filename convention is
@@ -1826,7 +1826,7 @@ index alongside the ADR files is recommended for tooling and review and is
 not required: the constitutional source remains each ADR file, and a
 registry is a read model that may drift unless tooling maintains it.
 
-## 11. Build-tenant binding
+## Build-tenant binding
 
 This section owns the relation between a product's WHAT and the build
 tenants that realise it: what a tenant binds, what stays fixed while it
@@ -1837,7 +1837,7 @@ Terms used in this section:
 
 - A build tenant is one independent, project-owned HOW realisation of a
   product's WHAT. The build-tenancy context of
-  [PRODUCT_DEFINITION §8](PRODUCT_DEFINITION.md#8-what-how-and-work-carriers)
+  [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers)
   names it, and the product definition's tenant registry locates each one.
 - The requirements calculus of a product is the set of obligations its
   WHAT states, the outcomes it permits, and its rules for refining and
@@ -1864,7 +1864,7 @@ Terms used in this section:
   execution binding of a generic procedure that requires none of them
   (P1, P6).
 - Author identity and actor identity are as
-  [EVALUATION §3](EVALUATION.md#3-independent-assessment) defines them:
+  [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) defines them:
   authorship is one condition of an assessment's independence there, and
   an actor's identity is not an authority.
   Operation kind is what an operation does, such as construct, assess,
@@ -1872,7 +1872,7 @@ Terms used in this section:
   of operation requires.
 
 The common deterministic functor kind is a separate coordinate owned by
-[AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds).
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds).
 A binding that claims F_D establishes the common kind's total-domain contract.
 It retains the operation's subject, evidence and effect permissions. Human,
 machine and mixed bindings preserve these same distinctions; no runtime,
@@ -1884,12 +1884,12 @@ Rules:
    independent build tenants, whatever the physical layout. The WHAT is
    constitutional and each tenant's realisation is HOW; a tenant-local
    realisation stays derivative until its governing truth is ratified in
-   specification (§2). Each tenant binds the product's requirements
+   specification ([The chain](#the-chain)). Each tenant binds the product's requirements
    calculus to a declared computational calculus and binds that calculus
    to a concrete execution environment. Both bindings are that tenant's
    design and realisation: they are declared in its existing design and
-   realisation surfaces, chosen under the Design rule (§2) and recorded as
-   design decisions (§10), and the method requires no further carrier. The
+   realisation surfaces, chosen under the Design rule ([The chain](#the-chain)) and recorded as
+   design decisions ([Design records](#design-records)), and the method requires no further carrier. The
    tenant owns its binding, its realisation and their evidence; the WHAT
    keeps its meaning (P2, P6).
 2. Selection. The execution environment may be a technology stack, a
@@ -1902,7 +1902,7 @@ Rules:
    operations of several kinds, each under its own grant; and an actor's
    identity neither decides the kind of an operation nor grants authority
    for it. A person performing an operation does not by that make it human
-   adjudication: §5 states the admission that makes an operation human
+   adjudication: [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle) states the admission that makes an operation human
    adjudication and how a person who decides under policy without it is
    governed. The same holds for every decision the requirements reserve to
    a human: the person the governing authority admits for it takes it, and
@@ -1911,9 +1911,9 @@ Rules:
    identifies:
    - the operations, each with its inputs, outputs, effects and outcome
      values; each outcome value maps to exactly one core value under
-     [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), and an intended
+     [FOUNDATIONS, Results](FOUNDATIONS.md#results), and an intended
      external effect, one of uncertain completion included, is recorded as
-     [ACTIVATION §3 Effects](ACTIVATION.md#effects) states;
+     [ACTIVATION, Effects](ACTIVATION.md#effects) states;
    - the composition laws, and the transformations the calculus permits;
    - the resource measures;
    - the operational assumptions on which conformance depends, among them
@@ -1924,16 +1924,16 @@ Rules:
    unit and its boundary: what is counted, and where measurement starts and
    stops. A resource claim without its unit or its boundary supports no
    conformance claim. The size of a selected context is measured as
-   [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope)
+   [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope)
    step 3 measures it, against the capacity the binding declares for the
    actor. The law for declaring, measuring and honouring resource limits
-   is [ACTIVATION §6 Resource limits](ACTIVATION.md#resource-limits), and
+   is [ACTIVATION, Resource limits](ACTIVATION.md#resource-limits), and
    this rule binds it: the values of a step's time, spend and other
    resource limits, and the units and boundaries the environment can
    measure, are those of the execution binding, stated before the
    activation they limit. Where a configuration states its resource limits
    and its assumptions about failure
-   ([ACTIVATION §1 Configuration](ACTIVATION.md#configuration)), it takes
+   ([ACTIVATION, Configuration](ACTIVATION.md#configuration)), it takes
    them from this binding (P0, P2, P5).
 4. Conformance evidence. The obligations of the requirements calculus
    decide fitness; the kind of executor alone neither accepts nor rejects a
@@ -1941,7 +1941,7 @@ Rules:
    the required meaning and constraints, including the applicable
    authority, independence, failure and recovery conditions. Conformance is
    judged under
-   [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations), and two
+   [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), and two
    conforming tenants need not behave identically outside the contract.
    Each assessment returns a core value for its predicate, and the tenant's
    conformance is their
@@ -1956,8 +1956,8 @@ Rules:
    outputs, lower cost or a faster run do not discharge the lost
    independence or authority. A claim that a binding preserves categorical
    structure is a further claim: it meets the Formal fragment of
-   [FOUNDATIONS §4](FOUNDATIONS.md#4-algebra) and stays distinct from
-   conformance on the equivalence ladder of EVALUATION §6 (P6, P1, P4b).
+   [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) and stays distinct from
+   conformance on the equivalence ladder of [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) (P6, P1, P4b).
 5. Reuse. A computational calculus may be reused across tenants and
    execution environments wherever each binding satisfies its laws, and
    each binding shows that it does. A different language, tool, team or
@@ -1975,14 +1975,14 @@ Rules:
    rule 4 (P1, P6).
 7. Three accounts. The algorithmic, informational and computational
    accounts of a construction, which
-   [FOUNDATIONS §2 Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction)
+   [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction)
    defines, apply across the binding, from the requirements calculus
    through the computational calculus to the execution environment. The
    binding keeps the three accounts apart. A mapping from one account to
    another is a transformation: what it preserves, the law that licenses
    it, and whether it is exact or approximate with its adequacy relation
    and end-to-end bound, are stated and discharged under
-   [ACTIVATION §4 Refinement](ACTIVATION.md#refinement), and where it is
+   [ACTIVATION, Refinement](ACTIVATION.md#refinement), and where it is
    recorded in a_c its record is
    [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation). The binding adds
    only which accounts the mapping joins and the evidence, in its
@@ -1990,27 +1990,27 @@ Rules:
    P6).
 
 Application in this method. The relation governs realisation at four
-points. The Design rule (§2) places the choice of stack, human process or
+points. The Design rule ([The chain](#the-chain)) places the choice of stack, human process or
 combination in design, and that choice is the execution binding.
-Ambiguity governance (§5) treats the choice as the step that narrows the
+Ambiguity governance ([Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle)) treats the choice as the step that narrows the
 executable realisation class, so a major ambiguity about stack or
 execution admissibility is recorded and governed there. A change to a
-binding enters through intake triage and takes its change class (§4); a
+binding enters through intake triage and takes its change class ([Change management](#change-management)); a
 change that needs a weaker obligation is a change to the WHAT at its
-owning layer, never a tenant's choice. The steps of construction (§8) are
+owning layer, never a tenant's choice. The steps of construction ([Bounded execution in this method](#bounded-execution-in-this-method)) are
 carried out under the binding of the tenant doing the work (P2, P6).
 
 Development of several tenants. How a source project keeps its tenants'
 work apart and merges it, including branches, working copies, territories,
 review points and the merge rule, is that project's own law, bound in its
 product definition as local axioms
-([PRODUCT_DEFINITION §6](PRODUCT_DEFINITION.md#6-local-constitutional-binding))
+([PRODUCT_DEFINITION, Local constitutional binding](PRODUCT_DEFINITION.md#local-constitutional-binding))
 or chosen in a tenant's design. This method prescribes none of these
 mechanics. What it does prescribe for several tenants, the independence
 of each tenant's ticket lifecycle and the review of each tenant's
 tickets, is
-[TICKETS §4](TICKETS.md#multi-build-tenant-independence) and
-[§6 Multi-build-tenant review](TICKETS.md#multi-build-tenant-review)
+[TICKETS, Multi-build-tenant independence](TICKETS.md#multi-build-tenant-independence) and
+[TICKETS, Multi-build-tenant review](TICKETS.md#multi-build-tenant-review)
 (P6, P0).
 
 Purpose and material relation: the same obligations can be realised by
@@ -2023,6 +2023,6 @@ structural validation can change what satisfies an obligation, or grant
 authority (P2, P1, P6). The constitutional chain requires one WHAT
 realised by one or more independent tenants whatever the layout, with
 tenant-local realisation derivative until ratified (rule 1). Rule 4 applies
-[EVALUATION §6](EVALUATION.md#6-conformance-of-realisations): conforming
+[EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations): conforming
 tenants need not behave identically outside the contract.
 

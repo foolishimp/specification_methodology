@@ -6,7 +6,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met.
 
-Result: for the assessed candidate or the release cut, one disposition with its core value, or the recommended one where the actor holds no decision authority ([ACTIVATION, Disposition](../ACTIVATION.md#disposition); [EVALUATION §5 Acceptance](../EVALUATION.md#5-acceptance); [RELEASE §8 Acceptance](../RELEASE.md#8-acceptance)).
+Result: for the assessed candidate or the release cut, one disposition with its core value, or the recommended one where the actor holds no decision authority ([ACTIVATION, Disposition](../ACTIVATION.md#disposition); [EVALUATION, Acceptance](../EVALUATION.md#acceptance); [RELEASE, Acceptance](../RELEASE.md#acceptance)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -25,25 +25,25 @@ The owning sections for review results and triage, acceptance and when a finding
 
 Routes, in bytes:
 
-1. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
-2. [EVALUATION §5 Acceptance](../EVALUATION.md#5-acceptance): 6488.
-3. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 6, 9, 10, 11, 12 and 13 of 18.
-5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 4.
-6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2473.
-8. [RELEASE §8 Acceptance](../RELEASE.md#8-acceptance): 2002.
-9. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
-10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 11, 14, 15 and 17 of 17.
-11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 7, 11 and 12 of 12.
-13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 21491; family-table rows 2, 8 and 9 of 11.
-14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-15. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-16. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+1. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
+2. [EVALUATION, Acceptance](../EVALUATION.md#acceptance): 6755.
+3. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 6, 9, 10, 11, 12 and 13 of 18.
+5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
+6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
+8. [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
+9. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7698.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6, 11, 14, 15 and 17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5, 6 and 13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 23905; family-table rows 7, 11 and 12 of 12.
+13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23204; family-table rows 2, 8, 9 and 11 of 11.
+14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+15. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+16. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -53,14 +53,14 @@ Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
 
 [Common lines](../README.md#invariants).
 
 ## Authorities
 
-- Decision: a disposition where the actor holds decision authority or an admitted proxy grant, otherwise a recommendation with its core value returned to the decision owner ([ACTIVATION, Disposition](../ACTIVATION.md#disposition); [EVALUATION §4](../EVALUATION.md#4-review-results)).
+- Decision: a disposition where the actor holds decision authority or an admitted proxy grant, otherwise a recommendation with its core value returned to the decision owner ([ACTIVATION, Disposition](../ACTIVATION.md#disposition); [EVALUATION, Review results](../EVALUATION.md#review-results)).
 
 [Common lines](../README.md#authorities).
 
@@ -70,7 +70,7 @@ Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the
 
 ## Capability Envelope
 
-Bytes: routes 220252; read first 17336; bound outside the routes 41695.
+Bytes: routes 232028; read first 17918; bound outside the routes 44288.
 
 [Common lines](../README.md#capability-envelope).
 

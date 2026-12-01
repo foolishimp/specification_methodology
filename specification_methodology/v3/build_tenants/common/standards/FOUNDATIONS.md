@@ -1,24 +1,24 @@
 # FOUNDATIONS
 
-Tier 1. Owns the vocabulary of standing (§1); the ontology, with the frame,
+Tier 1. Owns the vocabulary of standing ([Vocabulary of standing](#vocabulary-of-standing)); the ontology, with the frame,
 authority, lineage and work-boundary objects, the three accounts of a
-construction, and the rule for imports between members (§2); the commitments P0 to P6 with their standing, the
+construction, and the rule for imports between members ([Ontology](#ontology)); the commitments P0 to P6 with their standing, the
 foundation-to-law format with the standing of its consequences, and the
-index of material families (§3); the algebra of composition and
+index of material families ([Commitments](#commitments)); the algebra of composition and
 conservation, the core result algebra, the conjunction of results and the
-demonstration a categorical claim requires (§4); and the hypotheses (§5).
+demonstration a categorical claim requires ([Algebra](#algebra)); and the hypotheses ([Hypotheses](#hypotheses)).
 Other members import these definitions
 ([Imports between members](#imports-between-members)) or refine them. A
 refinement names its owner here and never redefines it; a refinement of
 results maps each of its values into the core ([Results](#results)).
 
-## 1. Vocabulary of standing
+## Vocabulary of standing
 
 The standing of a foundational claim is what grounds it relative to the
 other foundational claims: whether the method adopts it as a premise,
 taking it without derivation, derives it from them or holds it for test
-(P6). A foundational claim is a commitment (P0 to P6, §3) or a hypothesis
-(§4 Formal fragment, §5). Each has exactly one of four standings:
+(P6). A foundational claim is a commitment (P0 to P6, [Commitments](#commitments)) or a hypothesis
+([Algebra](#algebra) Formal fragment, [Hypotheses](#hypotheses)). Each has exactly one of four standings:
 
 - recovered: an adopted premise that states as one commitment what
   several rules of the method state in parts; those rules are named as its
@@ -28,28 +28,28 @@ taking it without derivation, derives it from them or holds it for test
 - derived: a consequence of other commitments, with the premises it
   follows from named;
 - hypothesis: a claim that no clause and no argument of this method
-  establishes; it is not law and is carried for falsification (§5).
+  establishes; it is not law and is carried for falsification ([Hypotheses](#hypotheses)).
 
 The recovered and independent commitments are the method's adopted
 premises, and the derived ones are consequences of them. A premise is
 never presented as derived, and a hypothesis never as law (P6). This
 standing is distinct from the standing of a result, which is what the
-result establishes about its predicate (§4 Results), and from the
+result establishes about its predicate ([Results](#results)), and from the
 disposition a successor gives a predecessor claim
-([RELEASE §9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015))
-(P1, P6). Every clause names the principle (P0 to P6, §3) that requires it.
+([RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015))
+(P1, P6). Every clause names the principle (P0 to P6, [Commitments](#commitments)) that requires it.
 
 Four uses of "join" in this corpus are distinct, and each is named where
-it is used: a categorical join is a map between categories (§4 Formal
+it is used: a categorical join is a map between categories ([Algebra](#algebra) Formal
 fragment); a composition boundary is the join between successive steps
 ([ACTIVATION §1 Composition boundaries](ACTIVATION.md#construction-relation));
 the join of results is the combination of closed results under one
 decision rule (§4 Conjunction of results); and a relation join is the
 equality join of participants in an enclosing relation
-([ACTIVATION §4](ACTIVATION.md#complete-enclosing-relation-admission)). An
+([ACTIVATION, Complete enclosing-relation admission](ACTIVATION.md#complete-enclosing-relation-admission)). An
 unqualified "join" in a result context means the join of results (P1).
 
-## 2. Ontology
+## Ontology
 
 | Term | Definition | Requires |
 |---|---|---|
@@ -59,7 +59,7 @@ unqualified "join" in a result context means the join of results (P1).
 | Context | the declared scope under which an interpretation holds: subject, definitions, basis, admissible observations | P1 |
 | Outcome U | a selected, owner-defined, directly verifiable state with an acceptance interval; adequacy of a transformation is judged against it | P2 |
 | Object O | a subject with scoped identity (authority, kind, value), a boundary, current state and declared material relations; identity survives admissible state and encoding change | P3 |
-| Actor | whoever performs a step within a declared capability envelope (context, attention, time, capability); a role is a relation an actor occupies, not a kind of actor, and which roles exist is set by a configuration ([ACTIVATION §1 Configuration](ACTIVATION.md#configuration)), not by this definition | P0, P6 |
+| Actor | whoever performs a step within a declared capability envelope (context, attention, time, capability); a role is a relation an actor occupies, not a kind of actor, and which roles exist is set by a configuration ([ACTIVATION, Configuration](ACTIVATION.md#configuration)), not by this definition | P0, P6 |
 | Step | one bounded unit of work: intake, selected context, grant, execution, output | P0 |
 | Step-produced fact | a judgment, residual, observation or authority decision produced by a step that cannot be re-acquired from declared sources; an observation reproducible from declared sources is re-acquirable and is not one | P0, P4b |
 | Claim | an assertion with subject, property, basis, witness relation and falsifier | P6 |
@@ -68,7 +68,7 @@ unqualified "join" in a result context means the join of results (P1).
 | Authority | an identity-bearing permission to operate or to dispose acceptance within a scope; its kinds, and what creates none, are defined under Authority kinds below | P6 |
 | Residual | a material uncertainty, omission, loss or unproven relation that remains until an authorised disposition | P4b |
 | Basis | the exact state a step, claim, result or evaluation binds: every version, identity, time, topology, authority, configuration or evidence coordinate whose change can alter it; immutable, or moving with a declared way of detecting advancement and a declared condition for reevaluation; mixed bases need an explicit composite relation | P6, P3 |
-| Material | of a relation: its lawful change can change an evaluation's result, invalidate its basis, change the admissible evidence, change who may perform a material operation, or change who may decide the evaluation or a material operation; of an uncertainty or closure: likewise; materiality is evaluation-relative, so a relation material in one frame may be irrelevant in another; the relation family of ACTIVATION §2 is the material relations of a step | P2, P6 |
+| Material | of a relation: its lawful change can change an evaluation's result, invalidate its basis, change the admissible evidence, change who may perform a material operation, or change who may decide the evaluation or a material operation; of an uncertainty or closure: likewise; materiality is evaluation-relative, so a relation material in one frame may be irrelevant in another; the relation family of [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) is the material relations of a step | P2, P6 |
 
 ### Frame objects
 
@@ -148,9 +148,9 @@ Proxy authority does not make a constructor's self-review independent,
 confers no unrelated runtime or domain authority, and does not replace
 direct human acceptance where the governing product or release law
 requires it. The contents of a proxy grant are
-[IDENTITY §6](IDENTITY.md#6-authority-identity-and-conservation-stdo-up-004)'s,
+[IDENTITY, Authority identity and conservation (STDO-UP-004)](IDENTITY.md#authority-identity-and-conservation-stdo-up-004)'s,
 and the decisions a proxy may take inside a step are
-[ACTIVATION §1 Roles and delegation](ACTIVATION.md#roles-and-delegation)'s.
+[ACTIVATION, Roles and delegation](ACTIVATION.md#roles-and-delegation)'s.
 
 Purpose and material relation of the list and the proxy limit: each
 member that names what cannot create authority decides the same question,
@@ -168,7 +168,7 @@ subject, overlap in their manifolds and later supply closed results to one
 conjunction. Assurance independence is claim-relative: the governing
 assurance law states the non-authorship, evidence-acquisition,
 reference-exposure, actor and configuration separation a verdict needs to
-count as independent assurance (EVALUATION §3). Disjoint frames need not
+count as independent assurance ([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)). Disjoint frames need not
 be independently evaluated; independently activated evaluations need not
 be disjoint; and the unqualified word "independent" establishes none of
 the three.
@@ -180,7 +180,7 @@ A reference frame F is the tuple ⟨Q, B, M, C, I, A, E, X, R, J, K, D⟩
 material-relation manifold; C the coordinate and equality law; I the
 applicable invariant set; A the authority relation; E the admissible
 evidence and provenance law; X the exclusion and prohibited-assumption set;
-R the closed result algebra (§4 [Results](#results), or a refinement mapped
+R the closed result algebra ([Algebra](#algebra) [Results](#results), or a refinement mapped
 into it); J the invalidation and rechart
 condition; K the actor capability envelope; and D the optional set of
 declared dependencies, overlaps, inputs and outputs involving other frames.
@@ -227,7 +227,7 @@ build the next version of themselves or other products. The compiler
 analogy is the intended model: bootstrap source, release P0, install P0,
 use P0 to build the source for P1, release P1. The taxonomy is load-bearing:
 blurred, dependency and self-hosting errors compound quickly and are
-expensive to unwind. SPEC_METHOD §6 applies these objects to lineage and
+expensive to unwind. [SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release) applies these objects to lineage and
 release.
 
 Release objects. A release cut has three neighbours that release keeps
@@ -240,10 +240,10 @@ carrier that holds it does not thereby make co-located material a
 member. A version-line selector is a mutable
 alias naming the highest-ordinal published release cut on one version
 line of one project; it is convenient discovery, not immutable identity,
-and not sufficient as an exact basis ([RELEASE §1](RELEASE.md#1-context-and-position)
+and not sufficient as an exact basis ([RELEASE, Context and position](RELEASE.md#context-and-position)
 states which).
 Equal version text does not collapse these objects. A selector or a
-mutable carrier may move; a release cut never moves. RELEASE §2 realises
+mutable carrier may move; a release cut never moves. [RELEASE, Release identities](RELEASE.md#release-identities) realises
 them, with the carriers that hold them, as refs of one release source. A
 release profile need not provide a mutable selector: discovery can resolve
 an immutable cut directly without changing that cut into a selector.
@@ -260,13 +260,13 @@ evidence and evaluator regime; the provenance obligation; and the lawful
 stop, hold, gap, continuation or completion states. The worker, tool, agent
 or domain implementation owns the internal HOW inside that boundary unless
 the product explicitly promotes part of that HOW into reusable declared
-structure. The step of ACTIVATION §1 is this unit with its intake, context
+structure. The step of [ACTIVATION, The step](ACTIVATION.md#the-step) is this unit with its intake, context
 and result algebra made exact.
 
 ### Accounts of a construction
 
 A construction is the realisation of a selected outer contract through
-steps, as P0 states it (§3). Three accounts of a construction stay
+steps, as P0 states it ([Commitments](#commitments)). Three accounts of a construction stay
 distinct (P1, P0):
 
 - the algorithmic description: the steps;
@@ -275,13 +275,13 @@ distinct (P1, P0):
 - the computational realisation: how people, machines or combinations of
   them carry it out in a declared execution environment; for a build
   tenant that environment is the one
-  [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding) defines.
+  [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding) defines.
 
 The distinction is kept for any construction and is independent of the
 tiers of this corpus: a construction may need all three accounts, and no
 account is a tier (P1). This section owns the distinction as an added
-choice in the sense of §3 Foundation to law, not a commitment; it has none
-of the standings of §1. Purpose and material relation: the steps, the
+choice in the sense of [Foundation to law](#foundation-to-law), not a commitment; it has none
+of the standings of [Vocabulary of standing](#vocabulary-of-standing). Purpose and material relation: the steps, the
 meaning of the data and the means of execution can each change while the others
 hold, so a claim about one account is never taken for a claim about
 another (P1, P6).
@@ -332,7 +332,7 @@ P5). For an evaluation that depends on the imported concept, a missing
 source meaning, adoption or authority binding is an undeclared material
 relation, the ground of `out_of_frame` ([Results](#results), Out of frame
 or indeterminate); a changed member or basis whose applicability is not
-yet re-established is the ground of `invalid_basis` (§4 Results).
+yet re-established is the ground of `invalid_basis` ([Results](#results)).
 
 Purpose and material relation of the declaration's contents, its two
 forms, a member as source context and the two grounds above: a concept
@@ -340,11 +340,11 @@ used outside its owning section keeps one meaning and one owner, so two
 members cannot answer one question two ways, and using a concept grants
 no authority over it (P1, P6).
 
-## 3. Commitments
+## Commitments
 
-Each commitment has exactly one standing, in the terms §1 defines; the
+Each commitment has exactly one standing, in the terms [Vocabulary of standing](#vocabulary-of-standing) defines; the
 table states it, with a distinction the commitment retains. The adopted
-premises, which §1 identifies as the recovered and independent
+premises, which [Vocabulary of standing](#vocabulary-of-standing) identifies as the recovered and independent
 commitments, are commitments adopted for the domain this method governs,
 not theorems derived from finite capacity alone, that is, from the bound
 on an actor's envelope (P0). Particular method rules need these premises
@@ -368,19 +368,19 @@ and no consequence is taken for a premise (P6).
 
 P0 Bounded construction. A finite actor realises a selected outer contract
 through steps. Each step's selected context fits the actor's envelope.
-Sources, named as sources and not as proof (§1): finite attention within a
+Sources, named as sources and not as proof ([Vocabulary of standing](#vocabulary-of-standing)): finite attention within a
 declared envelope ([RF-002](REFERENCE_FRAME.md#rf-002-finite-attention)),
 material sufficiency ([RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency)),
 material closure ([AC-010](AXIOMATIC_CALCULUS.md#ac-010-material-closure)),
 the [work boundary](#work-boundary), and the refinement of one outer
 contract into inner steps
-([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement), Refinement).
+([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), Refinement).
 Premises: a selected outcome (P2); the actor of one step need not be the
 actor of the next and may re-acquire declared sources but not private
 memory; step-produced facts are not re-acquirable; the world is open; a
 step's output is a candidate until evaluated.
 
-P0's boundary commitment (the work boundary of §2): deterministic checks
+P0's boundary commitment (the work boundary of [Ontology](#ontology)): deterministic checks
 and validation are evidence surfaces; they may optimise or prove a
 domain-local path where the domain can make part of the work precise, and
 they do not authorise the method, a runtime or a framework to absorb domain
@@ -391,7 +391,7 @@ control truth of the boundary. A framework layer that prescribes domain
 solution strategy beyond the declared work contract and control truth has
 crossed its authority boundary (P6). A profile may bind the unit to its own
 traversal unit, in which that traversal is the admissible external space;
-PROFILES §2 keeps that binding.
+[PROFILES, Graph execution](PROFILES.md#graph-execution) keeps that binding.
 
 P1 Interpretation. Subject, representation and interpretation are distinct;
 meaning holds within a declared context through a declared contract.
@@ -460,8 +460,8 @@ algebra therefore carries first-class outcomes other than success for such
 a condition, and its control model names the next move. The three values
 `indeterminate`, `out_of_frame` and `invalid_basis` are a declared choice
 of [Results](#results), family F3.
-[REFERENCE_FRAME §3](REFERENCE_FRAME.md#rf-012-closed-results) and
-[AXIOMATIC_CALCULUS §4](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
+[REFERENCE_FRAME, RF-012 Closed results](REFERENCE_FRAME.md#rf-012-closed-results) and
+[AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
 apply the same core to their respective domains.
 
 P6 Justification and authority. Definitions, assumptions, observations,
@@ -475,7 +475,7 @@ label as acceptance.
 The commitments together govern movement from an observed current state
 to an acceptable destination under finite resources. This is a synthesis
 of their relations, stated once so that every consumer of the construction
-relation, which [ACTIVATION §1](ACTIVATION.md#construction-relation), a
+relation, which [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), a
 tier 1 foundations member of this corpus, owns, can see which commitment grounds each part. It is derived, not a further
 commitment, and has the standing of a consequence under Foundation to law
 below (P6).
@@ -518,7 +518,7 @@ consequence, in five columns:
 - Premises, with standing: the commitments the row rests on, each with its
   standing from the table of commitments above, and the instance premises
   it uses. A profile's table also names the families it imports, under
-  [PROFILES §1](PROFILES.md#1-the-boundary).
+  [PROFILES, The boundary](PROFILES.md#the-boundary).
 - Consequence that follows: what those premises together require of the
   family.
 - Rule in this member that states it: the owning section or clause,
@@ -579,40 +579,40 @@ table (P1, P6). Every family table in this corpus has its consumers paragraph.
 
 | ID | Family | Table | Accounts for | Pillar |
 |---|---|---|---|---|
-| F1 | Frames and context | [REFERENCE_FRAME §1](REFERENCE_FRAME.md#1-the-frame-as-the-engagement-unit) | REFERENCE_FRAME; ACTIVATION §2; FOUNDATIONS §2 Frame objects, Authority kinds, Disjointness and independence, The frame tuple | 1–9 |
-| F2 | Transitions, steps and configuration | [ACTIVATION §1](ACTIVATION.md#1-the-step) | ACTIVATION §1 including the construction relation, §4; SPEC_METHOD §8 except delivery priority | 1, 3, 4, 5, 6, 7, 8, 9 |
-| F3 | Results and their combination | [FOUNDATIONS §4 Results](#results) | FOUNDATIONS §4, and the result grounds of §2 Imports between members; ACTIVATION §3; RF-012; AC-007; EVALUATION §4 | 3, 4, 6, 7, 9 |
-| F4 | Work state, resumption and reuse | [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart) | ACTIVATION §5, §7 | 2, 4, 5, 6, 7, 9 |
-| F5 | Proportionality and cost | [ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality) | ACTIVATION §6; SPEC_METHOD §8 delivery priority | 1, 4, 5, 6, 7, 8, 9 |
-| F6 | Claims, evidence, assessment and acceptance | [EVALUATION §1](EVALUATION.md#1-claims) | EVALUATION §1 to §5 | 1, 2, 3, 6, 7, 8, 9 |
-| F7 | Conformance, equivalence and qualification | [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations) | EVALUATION §6, §7; CONFORMANCE | 1, 3, 4, 6, 7, 8, 9 |
-| F8 | Identity | [IDENTITY §1](IDENTITY.md#1-position) | IDENTITY | 1, 2, 6, 7, 8, 9 |
-| F9 | The a_c calculus | [AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position) | AXIOMATIC_CALCULUS | 1, 2, 3, 4, 6, 7, 8, 9, 10 |
-| F10 | Constitutional chain, outcome and build-tenant binding | [SPEC_METHOD §2](SPEC_METHOD.md#2-the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9 |
-| F11 | Change management and ambiguity | [SPEC_METHOD §4](SPEC_METHOD.md#4-change-management) | SPEC_METHOD §4, §5, §7 | 1, 2, 3, 4, 5, 6, 7, 9 |
-| F12 | Binding a project to the method | [PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence) | PRODUCT_DEFINITION; FOUNDATIONS §2 Imports between members except its result grounds (F3) | 1, 2, 4, 6, 7, 8, 9 |
-| F13 | Work carriers | [TICKETS §5](TICKETS.md#5-from-carrier-to-execution) | TICKETS; POSTING_GUIDE §2, §7, §9 | 1, 2, 3, 4, 6, 7, 8, 9 |
-| F14 | Assurance and testing | [ASSURANCE §1](ASSURANCE.md#1-verification-layers) | ASSURANCE | 1, 3, 4, 5, 6, 7, 8, 9 |
-| F15 | Release and successor conservation | [RELEASE §1](RELEASE.md#1-context-and-position) | RELEASE; FOUNDATIONS §2 Product lineage objects | 1, 2, 3, 6, 7, 8, 9 |
-| F16 | Engagement baseline (operational profile) | [EXECUTIVE_BASELINE §3](EXECUTIVE_BASELINE.md#3-engagement-applicability) | EXECUTIVE_BASELINE | 1–9 |
-| F17 | Software design | [DESIGN_MODULE §1](DESIGN_MODULE.md#1-purpose-and-position) | DESIGN_MODULE | 1, 2, 3, 4, 5, 6, 7, 9 |
-| F18 | Outcome-driven development | [ODD §1](ODD.md#1-position) | ODD | 1–9 |
+| F1 | Frames and context | [REFERENCE_FRAME, The frame as the engagement unit](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit) | REFERENCE_FRAME; [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope); [Frame objects](#frame-objects), Authority kinds, Disjointness and independence, The frame tuple | 1–9 |
+| F2 | Transitions, steps and configuration | [ACTIVATION, The step](ACTIVATION.md#the-step) | [ACTIVATION, The step](ACTIVATION.md#the-step) including the construction relation, §4; [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method) except delivery priority | 1, 3, 4, 5, 6, 7, 8, 9 |
+| F3 | Results and their combination | [Results](#results) | [Algebra](#algebra), and the result grounds of [Imports between members](#imports-between-members); [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition); RF-012; AC-007; [EVALUATION, Review results](EVALUATION.md#review-results) | 3, 4, 6, 7, 9 |
+| F4 | Work state, resumption and reuse | [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) | [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart), [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) | 2, 4, 5, 6, 7, 9 |
+| F5 | Proportionality and cost | [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality) | [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality); [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method) delivery priority | 1, 4, 5, 6, 7, 8, 9 |
+| F6 | Claims, evidence, assessment and acceptance | [EVALUATION, Claims](EVALUATION.md#claims) | EVALUATION §1 to §5 | 1, 2, 3, 6, 7, 8, 9 |
+| F7 | Conformance, equivalence and qualification | [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) | [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method); CONFORMANCE | 1, 3, 4, 6, 7, 8, 9 |
+| F8 | Identity | [IDENTITY, Position](IDENTITY.md#position) | IDENTITY | 1, 2, 6, 7, 8, 9 |
+| F9 | The a_c calculus | [AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position) | AXIOMATIC_CALCULUS | 1, 2, 3, 4, 6, 7, 8, 9, 10 |
+| F10 | Constitutional chain, outcome and build-tenant binding | [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9 |
+| F11 | Change management and ambiguity | [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) | [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management), [SPEC_METHOD, Ambiguity governance and lifecycle](SPEC_METHOD.md#ambiguity-governance-and-lifecycle), [SPEC_METHOD, Migration](SPEC_METHOD.md#migration) | 1, 2, 3, 4, 5, 6, 7, 9 |
+| F12 | Binding a project to the method | [PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence) | PRODUCT_DEFINITION; [Imports between members](#imports-between-members) except its result grounds (F3) | 1, 2, 4, 6, 7, 8, 9 |
+| F13 | Work carriers | [TICKETS, From carrier to execution](TICKETS.md#from-carrier-to-execution) | TICKETS; [POSTING_GUIDE, Boundary](POSTING_GUIDE.md#boundary), [POSTING_GUIDE, Discussion state and mutability](POSTING_GUIDE.md#discussion-state-and-mutability), [POSTING_GUIDE, Ratification](POSTING_GUIDE.md#ratification) | 1, 2, 3, 4, 6, 7, 8, 9 |
+| F14 | Assurance and testing | [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers) | ASSURANCE | 1, 3, 4, 5, 6, 7, 8, 9 |
+| F15 | Release and successor conservation | [RELEASE, Context and position](RELEASE.md#context-and-position) | RELEASE; [Product lineage objects](#product-lineage-objects) | 1, 2, 3, 6, 7, 8, 9 |
+| F16 | Engagement baseline (operational profile) | [EXECUTIVE_BASELINE, Engagement applicability](EXECUTIVE_BASELINE.md#engagement-applicability) | EXECUTIVE_BASELINE | 1–9 |
+| F17 | Software design | [DESIGN_MODULE, Purpose and position](DESIGN_MODULE.md#purpose-and-position) | DESIGN_MODULE | 1, 2, 3, 4, 5, 6, 7, 9 |
+| F18 | Outcome-driven development | [ODD, Position](ODD.md#position) | ODD | 1–9 |
 | F19 | Traversal occurrence | [TRAVERSAL_OCCURRENCE, Position](TRAVERSAL_OCCURRENCE.md#position) | TRAVERSAL_OCCURRENCE | 1, 2, 3, 4, 6, 7, 8, 9, 10 |
-| F20 | UX | [UX §1](UX.md#1-position) | UX | 1–9 |
-| F21 | World model | [WORLD_MODEL §1](WORLD_MODEL.md#1-position) | WORLD_MODEL | 1, 2, 3, 5, 6, 8, 9, 10 |
-| F22 | Assurance relations | [FOUNDATIONS §4 Assurance relations](#assurance-relations) | FOUNDATIONS §4 Preservation through construction, Assertions and observation, Parallel derivation and mutual assurance, Quantified assurance, Change impact and evidence reuse, Formal representation | 2, 3, 4, 6, 7, 9, 10 |
+| F20 | UX | [UX, Position](UX.md#position) | UX | 1–9 |
+| F21 | World model | [WORLD_MODEL, Position](WORLD_MODEL.md#position) | WORLD_MODEL | 1, 2, 3, 5, 6, 8, 9, 10 |
+| F22 | Assurance relations | [Assurance relations](#assurance-relations) | [Preservation through construction](#preservation-through-construction), Assertions and observation, Parallel derivation and mutual assurance, Quantified assurance, Change impact and evidence reuse, Formal representation | 2, 3, 4, 6, 7, 9, 10 |
 
 Members and sections with no family table, each with its reason:
 
-- FOUNDATIONS §1, the ontology table of §2, and §3: they state the
+- [Vocabulary of standing](#vocabulary-of-standing), the ontology table of [Ontology](#ontology), and [Commitments](#commitments): they state the
   vocabulary of standing, the objects the commitments are about, and the
   commitments themselves with this format, which every family table cites
-  as its premises. §3 Construction synthesis relates the commitments to the
-  construction relation that ACTIVATION §1 states and decides no outcome of
+  as its premises. [Construction synthesis](#construction-synthesis) relates the commitments to the
+  construction relation that [ACTIVATION, The step](ACTIVATION.md#the-step) states and decides no outcome of
   its own. §2 Work boundary is the object that P0's boundary
   commitment states. §2 Accounts of a construction states a distinction
   and decides no outcome of its own; family F10 traces its use at
-  SPEC_METHOD §11. FOUNDATIONS §5: its hypotheses are not law and decide
+  [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding). [Hypotheses](#hypotheses): its hypotheses are not law and decide
   no outcome.
 - PROFILES: §1 owns the family-import rule, which families a profile imports and how a row cites them under the import rule of §2, that every profile table cites in its
   premise column; §2 to §6 index the profiles, whose own tables trace
@@ -639,7 +639,7 @@ whole method (P6, P2). The Pillar column binds each argument to the
 contributions it helps account for, so a contribution that no row names
 is visible as unaccounted (P2).
 
-## 4. Algebra
+## Algebra
 
 Composition. For steps s₁: X → Y and s₂: Y → Z, s₂ ∘ s₁ exists only under P4a.
 The composite's output carries both steps' step-produced facts; its result
@@ -689,7 +689,7 @@ requires, as far as each part applies to it:
   carriers are
   [AC-020](AXIOMATIC_CALCULUS.md#ac-020-layer-and-release-separation)'s,
   and what a structural check of the representation establishes is
-  [EVALUATION §2](EVALUATION.md#2-separation)'s;
+  [EVALUATION, Separation](EVALUATION.md#separation)'s;
 - it names its supporting evidence and its scope, distinguishing mechanical
   checks, mathematical arguments and tests against independently specified
   oracles; what that evidence leaves unresolved is recorded separately, not
@@ -697,11 +697,11 @@ requires, as far as each part applies to it:
 
 Whether a claim asserts conformance, an equivalence or a map's preservation
 of structure, and how those claims differ, is the equivalence ladder of
-[EVALUATION §6](EVALUATION.md#6-conformance-of-realisations). What a
+[EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations). What a
 refinement or rewrite step preserves, and the law that licenses it, are
-[ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement), Refinement. A
+[ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), Refinement. A
 categorical statement without the demonstration it requires is a
-hypothesis: it is not law and is carried for falsification with §5. A model claiming functor laws defines its source and target categories
+hypothesis: it is not law and is carried for falsification with [Hypotheses](#hypotheses). A model claiming functor laws defines its source and target categories
 and proves identity and composition preservation. The definition alone
 asserts no categorical functor. Purpose and material relation of
 arrow equality, associativity, the representation in a_c and the supporting
@@ -727,7 +727,7 @@ S and R_H are not defined on arrows, and no preservation of identities or
 composition is proved. Until its objects, arrows, arrow equality,
 identities and composition are written and preservation is proved, the
 diagram is notation; it is not law and is carried for falsification with
-§5. H names an architecture, never a runtime.
+[Hypotheses](#hypotheses). H names an architecture, never a runtime.
 
 ### Results
 
@@ -760,7 +760,7 @@ value keeps it, and a consumer that needs the domain distinction reads the
 domain outcome, never the core value alone (P1, P6).
 
 Standing. The standing of a result is what it establishes about its
-predicate; it is distinct from the standing of a commitment (§1). Only
+predicate; it is distinct from the standing of a commitment ([Vocabulary of standing](#vocabulary-of-standing)). Only
 `satisfied` establishes the predicate. `falsified` establishes that the
 predicate fails and names the counterexample. `indeterminate`,
 `out_of_frame` and `invalid_basis` establish neither, and each names what
@@ -776,7 +776,7 @@ No refinement or mapping raises a result's standing (P5, P6):
   `satisfied`;
 - an evaluation that was not performed stays distinct from one whose
   evidence cannot decide: it has no
-  [closed result](ACTIVATION.md#7-closed-result-and-reuse), and it is never mapped
+  [closed result](ACTIVATION.md#closed-result-and-reuse), and it is never mapped
   to `indeterminate` or to any other core value;
 - an effect whose completion is unknown never maps to no effect or to
   completed.
@@ -789,9 +789,9 @@ the declared result algebra and returns its own value under it, never
 `satisfied`, and a missing result, being no result, enters every
 conjunction over it as a gap: a planned assessment without a closed result
 where an assessment was planned, and uncovered coverage where none was.
-[REFERENCE_FRAME §3](REFERENCE_FRAME.md#rf-012-closed-results) states
+[REFERENCE_FRAME, RF-012 Closed results](REFERENCE_FRAME.md#rf-012-closed-results) states
 RF-012 as a law over frames and
-[AXIOMATIC_CALCULUS §4](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
+[AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
 states AC-007 as a law over constraints; each uses this core and neither
 defines it again.
 
@@ -816,7 +816,7 @@ material relation: a consumer that reads a parent value reads the same
 core value from each of its children, so a split by cause adds a domain
 distinction and never changes what the parent establishes (P5, P6). The
 refinements for admission, activation and steps are
-[ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition); each other
+[ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition); each other
 member, profile and adopting Product states its mapping where it defines
 its values.
 
@@ -828,9 +828,9 @@ its declared criteria; and that the
 [decision owner](ACTIVATION.md#roles-and-delegation) accepts it at its
 boundary. A step having produced a candidate never maps to the candidate's
 fitness or acceptance, and acceptance is never inferred from a successful
-step (P6; [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition),
-[EVALUATION §4](EVALUATION.md#4-review-results) and
-[§5](EVALUATION.md#5-acceptance)).
+step (P6; [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition),
+[EVALUATION, Review results](EVALUATION.md#review-results) and
+[EVALUATION, Acceptance](EVALUATION.md#acceptance)).
 
 #### Out of frame or indeterminate
 
@@ -845,7 +845,7 @@ the third names none:
   evaluator capability that the activated frame does not declare. The
   result names the missing relation or capability, its owner where the
   subject gives one, and the reconfiguration pressure it creates
-  ([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement)). A term the claim depends on and the frame
+  ([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)). A term the claim depends on and the frame
   leaves undefined is an undeclared material relation: its meaning can
   alter the result and it enters through no declared input (RF-003; P1). Whether the step exercised anything is
   irrelevant to this value; the ground is the missing declaration.
@@ -868,7 +868,7 @@ the third names none:
   performed and has no result: the step's stop state carries it,
   `incomplete` under
   [construction availability](ACTIVATION.md#construction-availability), and
-  its work state ([ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart))
+  its work state ([ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart))
   carries the unexercised capability as a residual (P6). In either case
   the unexercised part, B above, has no result: in every conjunction over
   it, it is a planned assessment without a closed result, and the known
@@ -880,10 +880,10 @@ the third names none:
 #### Foundation to law for results and their combination
 
 Foundation to law for results and their combination (family F3). The
-table covers every rule of §4 and the result grounds of §2 Imports
+table covers every rule of [Algebra](#algebra) and the result grounds of [Ontology](#ontology) Imports
 between members, in the format of
 [Foundation to law](#foundation-to-law), which states the standing of its
-consequences. Purpose and material relation: a reader of §4 sees which
+consequences. Purpose and material relation: a reader of [Algebra](#algebra) sees which
 commitments each result rule rests on and which choices it adds, with their
 owners (P6, P2). Instance premises, which the commitments do not supply:
 (i) an evaluation declares its predicate, subject and basis; (ii) results
@@ -897,51 +897,51 @@ core.
 | P6 (independent), P5 (derived from P0 and P6) | a result claims no more than it establishes: only `satisfied` establishes the predicate, and no refinement or mapping raises a result's standing | [Results](#results), Standing, and the rule that nothing raises standing; for the choice, [Conjunction of results](#conjunction-of-results), Reported value | the order among the four other values within one combination; owner: the member or profile that applies the conjunction, in its declared rule | 9 |
 | P1 (independent), P6 (independent); (iii) | a core value alone does not carry a refined value's domain meaning, so a result records its predicate and domain outcome, and the definer of a refined value keeps its meaning | [Results](#results), Recording | each refined value and its domain meaning; owner: the member, profile or adopting Product that defines it | 6, 3 |
 | P6 (independent) | an evaluation that was not performed supports no claim, so it has no closed result and is never read as undecided | [Results](#results), Not performed, and the third item of the rule that nothing raises standing | recording non-performance as the absence of a closed result, not as a core value; owner: this section | 9 |
-| P5 (derived from P0 and P6), P1 (independent); (ii), (iii) | results from different members combine only if every refined value reads as exactly one core value and `indeterminate`, `out_of_frame` and `invalid_basis` stay explicit | [Results](#results), Refinements | each refinement's question, predicate and values; owner: [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition) for admission, activation and steps, otherwise the member, profile, project or adopting Product that defines it | 3, 6 |
-| P6 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated) | that a candidate exists, that it meets its criteria and that its owner accepts it are three claims with three predicates, and producing a candidate establishes neither of the others | [Results](#results), availability, assessment and acceptance | the acceptance boundary and who accepts there; owner: the decision authority that [EVALUATION §5](EVALUATION.md#5-acceptance) names | 9 |
-| P5 (derived from P0 and P6), P0 (recovered), P6 (independent) | a claim that needs a relation or capability the frame does not declare cannot be decided in that frame; one the admissible evidence cannot decide is a different case; and a declared capability left unexercised leaves its part without a result, while a counterexample already found stands | [Results](#results), Out of frame or indeterminate | the stop state that carries an unexercised capability; owner: [ACTIVATION §3](ACTIVATION.md#construction-availability), construction availability | 7, 9 |
+| P5 (derived from P0 and P6), P1 (independent); (ii), (iii) | results from different members combine only if every refined value reads as exactly one core value and `indeterminate`, `out_of_frame` and `invalid_basis` stay explicit | [Results](#results), Refinements | each refinement's question, predicate and values; owner: [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) for admission, activation and steps, otherwise the member, profile, project or adopting Product that defines it | 3, 6 |
+| P6 (independent), P0 (recovered, with its premise that a step's output is a candidate until evaluated) | that a candidate exists, that it meets its criteria and that its owner accepts it are three claims with three predicates, and producing a candidate establishes neither of the others | [Results](#results), availability, assessment and acceptance | the acceptance boundary and who accepts there; owner: the decision authority that [EVALUATION, Acceptance](EVALUATION.md#acceptance) names | 9 |
+| P5 (derived from P0 and P6), P0 (recovered), P6 (independent) | a claim that needs a relation or capability the frame does not declare cannot be decided in that frame; one the admissible evidence cannot decide is a different case; and a declared capability left unexercised leaves its part without a result, while a counterexample already found stands | [Results](#results), Out of frame or indeterminate | the stop state that carries an unexercised capability; owner: [ACTIVATION, Construction availability](ACTIVATION.md#construction-availability), construction availability | 7, 9 |
 | P1 (independent), P3 (independent), P5 (derived from P0 and P6) | for an evaluation that depends on a concept imported from another member, a missing source meaning, adoption or authority binding is a relation the frame does not declare, and a changed member or basis whose applicability is not re-established cannot support the evaluation | [Imports between members](#imports-between-members), the grounds of `out_of_frame` and `invalid_basis` | none | 6 |
 | P4b (derived from P0 and P2), P5 (derived from P0 and P6), P6 (independent); (ii) | a combination keeps failures, unperformed assessments and uncovered obligations apart and carries each through every join; agreement among contributors discards no counterexample | [Conjunction of results](#conjunction-of-results): its three inputs, Gaps, Survival, Predicates travel | none | 3, 9 |
 | P3 (independent), P5 (derived from P0 and P6), P6 (independent); (i), (ii) | a result supports its predicate only on the basis it binds, so a component held only on another basis has, on the basis the composite requires, no performed evaluation and is a gap, while an evaluation performed on a basis that cannot support it decides its own predicate as `invalid_basis`; one component is never answered both ways | [Conjunction of results](#conjunction-of-results), Stale results | none | 3, 9 |
 | P5 (derived from P0 and P6), P6 (independent); (ii) | a composite with a gap or a non-satisfied mandatory result is never `satisfied`; where every mandatory result is `satisfied`, its own value is `invalid_basis` if the declared basis relations disagree, and otherwise `indeterminate` while a gap remains; with every mandatory result `satisfied`, agreeing bases and no gap, a material counterexample to a mandatory constraint falsifies it whichever contributor found it, and without one its value is the one its declared rule gives over the mandatory results; a `falsified` result that is not mandatory stays in its record | [Conjunction of results](#conjunction-of-results), Reported value | which non-satisfied value is reported; owner: the member or profile that applies the conjunction, in its declared rule | 3, 9 |
 | P6 (independent), P4a (independent); (ii) | a conjunction decides only under a declared rule and transfers no contributor's semantic authority | [Conjunction of results](#conjunction-of-results), The declared rule | the mandatory results, the handling of conflict and indeterminacy, the basis relations that must agree, the decision authority that owns the conjunction, how results that are not mandatory count, and any veto or deferral; owner: the member or profile that applies the conjunction, in its declared rule | 3, 9 |
-| P4a (independent), P4b (derived from P0 and P2) | composed steps exist only under typed composition; the composite carries both steps' step-produced facts, and its result for the outer predicate is the conjunction over the outer contract's obligations | [§4](#4-algebra) Composition; [Conjunction of results](#conjunction-of-results), Composition of results; [RF-010](REFERENCE_FRAME.md#rf-010-composition-on-demand), outside this member | whether a composition law is needed, under the conditions RF-010 states; owner: the governing evaluation | 3, 4 |
-| P4b (derived from P0 and P2), P3 (independent) | every transformation records what it preserved, introduced and removed, its external witnesses and its residuals, so no fact is lost unrecorded | [§4](#4-algebra) Conservation accounting | the record's fields; owner: [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation) | 3 |
-| P4b (derived from P0 and P2), P5 (derived from P0 and P6), P0 (recovered) | a reference stands for a body only where it supports the same consuming decision; otherwise the shortfall is a residual, never success, and no carrier or budget limit trims a required member | [§4](#4-algebra) Reference versus body | none | 6, 7 |
-| P1 (independent), P6 (independent) | two values differ lawfully only through a declared relation; preference, probabilistic choice and human presence supply none | [§4](#4-algebra) Latitude | each latitude or transformation relation; owner: the owner of the contract that declares it | 3 |
-| P3 (independent), P6 (independent) | similar computation proposes shared machinery and never decides identity or authority; each instance keeps its responsibility and binding | [§4](#4-algebra) Shared machinery | whether one implementation serves several instances; owner: the accepted design of the realisation that would share it, which [DESIGN_MODULE §5](DESIGN_MODULE.md#capability-and-foundation-selection-up-023) refines for software design where that profile is selected | 4 |
-| P6 (independent), P1 (independent) | a categorical claim is established only with its demonstration, and without it is a hypothesis | [§4](#4-algebra) Formal fragment | which categorical claims are made; owner: the member, profile or adopting Product that makes the claim | 3 |
+| P4a (independent), P4b (derived from P0 and P2) | composed steps exist only under typed composition; the composite carries both steps' step-produced facts, and its result for the outer predicate is the conjunction over the outer contract's obligations | [Algebra](#algebra) Composition; [Conjunction of results](#conjunction-of-results), Composition of results; [RF-010](REFERENCE_FRAME.md#rf-010-composition-on-demand), outside this member | whether a composition law is needed, under the conditions RF-010 states; owner: the governing evaluation | 3, 4 |
+| P4b (derived from P0 and P2), P3 (independent) | every transformation records what it preserved, introduced and removed, its external witnesses and its residuals, so no fact is lost unrecorded | [Algebra](#algebra) Conservation accounting | the record's fields; owner: [AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation) | 3 |
+| P4b (derived from P0 and P2), P5 (derived from P0 and P6), P0 (recovered) | a reference stands for a body only where it supports the same consuming decision; otherwise the shortfall is a residual, never success, and no carrier or budget limit trims a required member | [Algebra](#algebra) Reference versus body | none | 6, 7 |
+| P1 (independent), P6 (independent) | two values differ lawfully only through a declared relation; preference, probabilistic choice and human presence supply none | [Algebra](#algebra) Latitude | each latitude or transformation relation; owner: the owner of the contract that declares it | 3 |
+| P3 (independent), P6 (independent) | similar computation proposes shared machinery and never decides identity or authority; each instance keeps its responsibility and binding | [Algebra](#algebra) Shared machinery | whether one implementation serves several instances; owner: the accepted design of the realisation that would share it, which [DESIGN_MODULE, Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023) refines for software design where that profile is selected | 4 |
+| P6 (independent), P1 (independent) | a categorical claim is established only with its demonstration, and without it is a hypothesis | [Algebra](#algebra) Formal fragment | which categorical claims are made; owner: the member, profile or adopting Product that makes the claim | 3 |
 
-RF-012 in [REFERENCE_FRAME §3](REFERENCE_FRAME.md#rf-012-closed-results),
+RF-012 in [REFERENCE_FRAME, RF-012 Closed results](REFERENCE_FRAME.md#rf-012-closed-results),
 AC-007 in
-[AXIOMATIC_CALCULUS §4](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
-and [EVALUATION §4](EVALUATION.md#4-review-results) apply the first row's
+[AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
+and [EVALUATION, Review results](EVALUATION.md#review-results) apply the first row's
 algebra to frames, constraints and reviews and add no choice of their own
 beyond any refinement they map under the fifth row;
-[ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition) holds the
+[ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) holds the
 step's refinements of the fifth row and the stop state of the seventh.
 
 Consumers of these rows, one list per row, each consumer linked to its own
 locus:
 
-- Row 1, the value table: [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition), where a step returns each performed evaluation's core value, and [§1 Applicability](ACTIVATION.md#applicability), whose applicability decision is a core value; [REFERENCE_FRAME §3 RF-012](REFERENCE_FRAME.md#rf-012-closed-results); [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal) and [§9 Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces), required results; [EVALUATION §4](EVALUATION.md#4-review-results) and [Result and triage projection](EVALUATION.md#result-and-triage-projection), total over the core values; [RELEASE §1](RELEASE.md#1-context-and-position), Results, and [§9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015), where qualification records a core value for each disposition; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, where an assessment returns a core value for the case's predicate; [ASSURANCE §7 The set](ASSURANCE.md#the-set); [DESIGN_MODULE §10 Totality](DESIGN_MODULE.md#totality); [SPEC_METHOD §2 Requirement categories and classification](SPEC_METHOD.md#requirement-categories-and-classification) and [Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency), [§4 Change classes](SPEC_METHOD.md#change-classes) and [Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment), and [TICKETS §4 Status](TICKETS.md#status) and [§7 Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), where an evaluation that reads a declared state or classification returns its own core value; [EXECUTIVE_BASELINE §12 step 6](EXECUTIVE_BASELINE.md#6-reviewer-returns-to-executive), the Reviewer's core result; [UX §15](UX.md#15-results-of-this-profile) and [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where an evaluation returns a core value directly when none of the profile's values applies; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 50.
-- Row 2, standing and the rule that nothing raises it: [ACTIVATION §3 Effects](ACTIVATION.md#effects), where success is never claimed for an effect that may still be acting; [ASSURANCE §13 Claim boundaries](ASSURANCE.md#claim-boundaries), where a claim with an unresolved condition is never `satisfied`; [EXECUTIVE_BASELINE §22 Closure](EXECUTIVE_BASELINE.md#22-closure), where `indeterminate` never maps to `satisfied`; [DESIGN_MODULE §10 Post-ticket design review](DESIGN_MODULE.md#post-ticket-design-review), where a falsified closure claim never becomes `satisfied`; [AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds), whose stop values never map to `satisfied`; [UX §15](UX.md#15-results-of-this-profile) and [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where no mapping raises a result's standing; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 47; for the choice, the consumers of row 11.
-- Row 3, recording: [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where each value keeps its vocabulary, residual and re-entry law beside its core value; [ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions), where each traversal evaluation carries its predicate, basis, evidence and core result; [REFERENCE_FRAME §5 Method functions](REFERENCE_FRAME.md#5-method-functions), where the value travels with the predicate and the outcome's meaning stays there; [ACTIVATION §3 Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), where each outcome keeps its domain outcome with the value; [DESIGN_MODULE §7 Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation), where a verdict recorded with its value keeps the distinction between not applying and meeting the axiom; [TICKETS §3 Close review](TICKETS.md#close-review), where the change class travels with the core value as the domain outcome; [ASSURANCE §7 The set](ASSURANCE.md#the-set), where a core result is recorded with the predicate the frame's claim states; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 47 and 48.
-- Row 4, not performed: [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition), where an evaluation the step did not perform has no result, [§1 Roles and delegation](ACTIVATION.md#roles-and-delegation), where an actor cannot report an evaluation it did not perform, and [§5 The workspace and an actor's account](ACTIVATION.md#the-workspace-and-an-actors-account); [EVALUATION §4 Result and triage projection](EVALUATION.md#result-and-triage-projection), where a predicate not performed has no payload; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, and [§5](CONFORMANCE.md#5-discriminator-coverage), Coverage, where a case not run and assessed on this revision has no result, and discriminator 39; [RELEASE §8 External qualification dependencies](RELEASE.md#external-qualification-dependencies), where a clean skip is an evaluation not performed, and [§9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015), where an unresolved disposition has no result; [DESIGN_MODULE §7 Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation), where an applicable axiom the pack did not evaluate has no result; [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where an unrun verification has no closed result.
-- Row 5, refinements: [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition), which owns the refinements for admission, activation and steps in [Admission and activation](ACTIVATION.md#admission-and-activation), [Construction availability](ACTIVATION.md#construction-availability), [Disposition](ACTIVATION.md#disposition), [Ambiguity outcome](ACTIVATION.md#ambiguity-outcome) and [Effects](ACTIVATION.md#effects); [REFERENCE_FRAME §5 Method functions](REFERENCE_FRAME.md#5-method-functions), the outcomes of `activate`, `conjoin` and `translate`, and [§8 Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), the statuses; [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal), a refinement the owning signature declares, and [§5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds), the stop algebra; [ASSURANCE §12](ASSURANCE.md#12-counterexample-localisation), the four forms; [DESIGN_MODULE](DESIGN_MODULE.md#design_module), its lead, with [§7 Invariant reconstruction sufficiency](DESIGN_MODULE.md#invariant-reconstruction-sufficiency-up-018) and [Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation); [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds) and [Mutable-subject effect relation](TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation); [ODD §9](ODD.md#9-method-governance-and-audit); [UX §15](UX.md#15-results-of-this-profile) and [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile); [TICKETS §3 Close review](TICKETS.md#close-review), whose classifications each take one core value; [SPEC_METHOD §8](SPEC_METHOD.md#8-bounded-execution-in-this-method) and [§11](SPEC_METHOD.md#11-build-tenant-binding), where each operation outcome maps to exactly one core value; [PRODUCT_DEFINITION §4 Explicit complete consumer update](PRODUCT_DEFINITION.md#explicit-complete-consumer-update); [EXECUTIVE_BASELINE §5 Work result](EXECUTIVE_BASELINE.md#work-result) and [§9](EXECUTIVE_BASELINE.md#9-derived-worker-frame), which carry the construction-availability refinement; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 5, 47 and 48.
-- Row 6, availability, assessment and acceptance: [ACTIVATION §3 Construction availability](ACTIVATION.md#construction-availability), whose `satisfied` establishes availability only, [Disposition](ACTIVATION.md#disposition), which consumes the availability and assessment results and stays separate from both, and [§1 Roles and delegation](ACTIVATION.md#roles-and-delegation), where an assessment is no disposition at a boundary owned elsewhere; [REFERENCE_FRAME §5 Method functions](REFERENCE_FRAME.md#5-method-functions), where `decision(holds)` is not acceptance; [TICKETS §3 Close review](TICKETS.md#close-review) and [§7 Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), where acceptance stays separate from assessment; [EXECUTIVE_BASELINE §5 Work result](EXECUTIVE_BASELINE.md#work-result) and [§12 step 7](EXECUTIVE_BASELINE.md#7-executive-disposes-and-checkpoints), where no work-result value is an assessment or an acceptance; [DESIGN_MODULE §7 Gate and retrospective work](DESIGN_MODULE.md#gate-and-retrospective-work), where neither a passing matrix nor a produced pack is the verdict; [ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions), where traversal closure and construction availability answer different predicates. The acceptance boundary and who accepts there are [EVALUATION §5](EVALUATION.md#5-acceptance)'s, as the choice column states.
-- Row 7, out of frame or indeterminate: [Imports between members](#imports-between-members), whose result grounds the next row traces; [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope), where a question owned by another member returns `out_of_frame` naming its owners, [§3 Construction availability](ACTIVATION.md#construction-availability), whose stop state carries an unexercised capability, as the choice column states, and [Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), which names the halting condition and what would lift it; [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution), where an evaluation on unresolved meaning returns `out_of_frame`, or `indeterminate` where the evidence also cannot decide, naming the ground; [EXECUTIVE_BASELINE §5 Technical triage, severity, priority and boundary effect](EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect), where the Reviewer returns `indeterminate` or `out_of_frame` pressure and invents no precision, [Drift locks](EXECUTIVE_BASELINE.md#drift-locks), missing material scope, and [§15](EXECUTIVE_BASELINE.md#15-missing-frame-and-re-entry-application), whose closed result names the missing relation; [ODD §9](ODD.md#9-method-governance-and-audit), where `valid and worth incorporating` carries the reconfiguration pressure of `out_of_frame`; [UX §15](UX.md#15-results-of-this-profile) and [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), where a review returns `out_of_frame` naming the term and its owner; [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where stop `hold` is `indeterminate` naming the evidence that would decide; [DESIGN_MODULE §7 Invariant reconstruction sufficiency](DESIGN_MODULE.md#invariant-reconstruction-sufficiency-up-018), where an undecided reconstruction names what would decide; [REFERENCE_FRAME §13 Minimal evaluation result](REFERENCE_FRAME.md#minimal-evaluation-result), whose residual field carries what an `out_of_frame` result names.
-- Row 8, the result grounds of imports: [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope), where a question owned by another member is decided from those members at their current digests or returns `out_of_frame`; [PRODUCT_DEFINITION §5](PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution), which refines the import rule between bounded contexts, and the [PRODUCT_DEFINITION family table](PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method), whose sixth row applies the rule to an activation that reports a missing binding before relying on the concept.
-- Row 9, the three inputs, gaps, survival and predicates travel: [ACTIVATION §1 Applicability](ACTIVATION.md#applicability), where a required result that is absent, stale or bound to another subject cannot satisfy a dependent conjunction and a `satisfied` for the declared disjunction counts toward no other predicate, and [§3](ACTIVATION.md#3-step-results-and-disposition); [EVALUATION §3](EVALUATION.md#3-independent-assessment), Protocol, where a result bound to another subject satisfies no planned assessment, and [§4](EVALUATION.md#4-review-results), which keeps findings apart from undecided predicates and uncovered coverage; [ASSURANCE §7 The set](ASSURANCE.md#the-set), [§10](ASSURANCE.md#10-testing-evidence-composition), where a missing result stays visible under aggregate green status, and [§13 Claim boundaries](ASSURANCE.md#claim-boundaries), where an unselected claim is uncovered coverage; [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal), where a refusal keeps its predicate and `refusal(basis)` is a closed result, not a gap; [EXECUTIVE_BASELINE Drift locks](EXECUTIVE_BASELINE.md#drift-locks), coverage-and-return lock, and [§11 Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), where a seam without a result is a gap; [REFERENCE_FRAME §5 Method functions](REFERENCE_FRAME.md#5-method-functions), where gaps are no outcome of `conjoin` and are recorded beside the reported value, [§6 Result conjunction](REFERENCE_FRAME.md#result-conjunction) and [§8 Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), where an uncovered row is uncovered coverage, never a `falsified` component; [RELEASE §9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015), where an unresolved disposition is a gap in the qualification of the affected claim; [SPEC_METHOD §4 Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where a counterexample one frame finds survives the join, and [§11](SPEC_METHOD.md#11-build-tenant-binding), where tenant conformance is the conjunction of its assessments with the requirements calculus as required coverage; [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), where the closing condition is the conjunction with the declared obligations as required coverage; [ODD §11.5D](ODD.md#115d-evidence-and-bounded-decisions) and [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where no value counts toward another predicate and a `partial_effect` residual survives every join; [UX §15](UX.md#15-results-of-this-profile) and [WORLD_MODEL §14](WORLD_MODEL.md#14-results-of-this-profile), with the [WORLD_MODEL family table](WORLD_MODEL.md#foundation-to-law), whose row for the Markov-object construct lets a failed run falsify that run's predicate only; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 23 and 24, and [§2](CONFORMANCE.md#2-construction-trials), trial T-04.
-- Row 10, stale results: [EXECUTIVE_BASELINE Drift locks](EXECUTIVE_BASELINE.md#drift-locks), where a stale held result before disposition is a gap, never relabelled `invalid_basis`, and [§11 Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction); [ACTIVATION §1 Applicability](ACTIVATION.md#applicability), for a required result bound to another basis; [REFERENCE_FRAME §8 Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), where a stale coverage tuple returns `invalid_basis` for the audit's own predicate; [EVALUATION §7 Method self-qualification](EVALUATION.md#method-self-qualification), the `conjoin` row of its population table; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 24.
-- Row 11, reported value: [EXECUTIVE_BASELINE §11 Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), where a composite claim takes the value its declared conjunction gives, and [§12 step 7](EXECUTIVE_BASELINE.md#7-executive-disposes-and-checkpoints), where the Executive applies the declared conjunction before disposing; [DESIGN_MODULE §7 Gate and retrospective work](DESIGN_MODULE.md#gate-and-retrospective-work), where a combination with a non-satisfied mandatory result or a gap is never `satisfied`; [REFERENCE_FRAME §5 Method functions](REFERENCE_FRAME.md#5-method-functions), where `conjoin` returns the outcome whose cause holds for the reported value, and [§6 Result conjunction](REFERENCE_FRAME.md#result-conjunction); [EVALUATION §7 Method self-qualification](EVALUATION.md#method-self-qualification), the `conjoin` row; [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), where a work claim is complete only when every applicable obligation is satisfied; [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding), for a tenant's conformance; [ASSURANCE §13 Claim boundaries](ASSURANCE.md#claim-boundaries), where a usability claim needs all four results and their explicit conjunction; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 23 and check J55, where the decision owner applies the core result conjunction.
-- Row 12, the declared rule: [EXECUTIVE_BASELINE §11 Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), the profile's declared rule, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for specialist frames leaves which non-satisfied value a composite reports to the adopting project's rule; [REFERENCE_FRAME §6 Result conjunction](REFERENCE_FRAME.md#result-conjunction), where a declared decision rule consumes the closed results of several frames; [ASSURANCE §10](ASSURANCE.md#10-testing-evidence-composition), where bound results combine only through declared relations; [TICKETS §7 Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), whose declared obligations are the mandatory results.
-- Row 13, composition of steps: [ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation), Composition boundaries, where steps compose through compatible preconditions, effects, results and authority and a composition is distinct from a categorical join; [DESIGN_MODULE §5 Atomic functions and higher-order composition](DESIGN_MODULE.md#atomic-functions-and-higher-order-composition), where a design states its composition laws rather than hiding them in controller flow; [SPEC_METHOD §4 Universal intake triage](SPEC_METHOD.md#universal-intake-triage), [ASSURANCE §7 The set](ASSURANCE.md#the-set) and [§10](ASSURANCE.md#10-testing-evidence-composition), where frames used together return closed results to one conjunction instead of composing; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 22, and [§2](CONFORMANCE.md#2-construction-trials), trial T-03. What each step preserves and the law that licenses it are [ACTIVATION §4 Refinement](ACTIVATION.md#refinement)'s, as Composition of results states.
-- Row 14, conservation accounting: [DESIGN_MODULE §5 Recursive Prime and root conservation](DESIGN_MODULE.md#recursive-prime-and-root-conservation-up-003), where a contraction records the total mapping from every projection to its accepted atoms; otherwise no separate consumer applies: the record's fields are [AXIOMATIC_CALCULUS §4 AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation)'s, as the choice column states, and the sections that record a transformation apply AC-013 directly.
-- Row 15, reference versus body: [AXIOMATIC_CALCULUS §4 AC-011](AXIOMATIC_CALCULUS.md#ac-011-projection), where a projection is a reference that trims no required member; [DESIGN_MODULE §5 Ontology projection](DESIGN_MODULE.md#ontology-projection), where an intentional omission or flattening declares its accepted loss and a failure condition.
-- Row 16, latitude: [EVALUATION §6 Conformance of realisations](EVALUATION.md#6-conformance-of-realisations), which applies it where a specification declares its latitude or is repaired; otherwise no separate consumer applies: each latitude is declared in the contract that admits it, whose owner the choice column names.
-- Row 17, shared machinery: [DESIGN_MODULE §5 Capability and foundation selection](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), its selection procedure, and [§7 Computational realisation projection](DESIGN_MODULE.md#computational-realisation-projection-up-019), where a projection reveals repeated structure and decides no identity, ownership or authority; [ACTIVATION §1 Intake](ACTIVATION.md#intake), which binds which shared machinery serves the step and under what binding; the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for recurrence extraction leaves whether one implementation serves several instances to this paragraph.
-- Row 18, the formal fragment: [AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position), for category-theoretic status, and [§5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds), where a model claiming functor laws carries the demonstration; [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations), Equivalence ladder, where a categorical equivalence claim meets each applicable item; [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding), rule 4, where a claim that a binding preserves categorical structure meets it; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 51.
+- Row 1, the value table: [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), where a step returns each performed evaluation's core value, and [ACTIVATION, Applicability](ACTIVATION.md#applicability), whose applicability decision is a core value; [REFERENCE_FRAME §3 RF-012](REFERENCE_FRAME.md#rf-012-closed-results); [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal) and [AXIOMATIC_CALCULUS, Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces), required results; [EVALUATION, Review results](EVALUATION.md#review-results) and [Result and triage projection](EVALUATION.md#result-and-triage-projection), total over the core values; [RELEASE, Context and position](RELEASE.md#context-and-position), Results, and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015), where qualification records a core value for each disposition; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, where an assessment returns a core value for the case's predicate; [ASSURANCE, The set](ASSURANCE.md#the-set); [DESIGN_MODULE, Totality](DESIGN_MODULE.md#totality); [SPEC_METHOD, Requirement categories and classification](SPEC_METHOD.md#requirement-categories-and-classification) and [Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency), [SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes) and [Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment), and [TICKETS, Status](TICKETS.md#status) and [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), where an evaluation that reads a declared state or classification returns its own core value; [EXECUTIVE_BASELINE, Reviewer returns to Executive](EXECUTIVE_BASELINE.md#reviewer-returns-to-executive), the Reviewer's core result; [UX, Results of this profile](UX.md#results-of-this-profile) and [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile), where an evaluation returns a core value directly when none of the profile's values applies; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 50.
+- Row 2, standing and the rule that nothing raises it: [ACTIVATION, Effects](ACTIVATION.md#effects), where success is never claimed for an effect that may still be acting; [ASSURANCE, Claim boundaries](ASSURANCE.md#claim-boundaries), where a claim with an unresolved condition is never `satisfied`; [EXECUTIVE_BASELINE, Closure](EXECUTIVE_BASELINE.md#closure), where `indeterminate` never maps to `satisfied`; [DESIGN_MODULE, Post-ticket design review](DESIGN_MODULE.md#post-ticket-design-review), where a falsified closure claim never becomes `satisfied`; [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds), whose stop values never map to `satisfied`; [UX, Results of this profile](UX.md#results-of-this-profile) and [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile), where no mapping raises a result's standing; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 47; for the choice, the consumers of row 11.
+- Row 3, recording: [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where each value keeps its vocabulary, residual and re-entry law beside its core value; [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions), where each traversal evaluation carries its predicate, basis, evidence and core result; [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), where the value travels with the predicate and the outcome's meaning stays there; [ACTIVATION, Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), where each outcome keeps its domain outcome with the value; [DESIGN_MODULE, Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation), where a verdict recorded with its value keeps the distinction between not applying and meeting the axiom; [TICKETS, Close review](TICKETS.md#close-review), where the change class travels with the core value as the domain outcome; [ASSURANCE, The set](ASSURANCE.md#the-set), where a core result is recorded with the predicate the frame's claim states; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 47 and 48.
+- Row 4, not performed: [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), where an evaluation the step did not perform has no result, [ACTIVATION, Roles and delegation](ACTIVATION.md#roles-and-delegation), where an actor cannot report an evaluation it did not perform, and [ACTIVATION, The workspace and an actor's account](ACTIVATION.md#the-workspace-and-an-actors-account); [EVALUATION, Result and triage projection](EVALUATION.md#result-and-triage-projection), where a predicate not performed has no payload; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), Coverage, where a case not run and assessed on this revision has no result, and discriminator 39; [RELEASE, External qualification dependencies](RELEASE.md#external-qualification-dependencies), where a clean skip is an evaluation not performed, and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015), where an unresolved disposition has no result; [DESIGN_MODULE, Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation), where an applicable axiom the pack did not evaluate has no result; [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile), where an unrun verification has no closed result.
+- Row 5, refinements: [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), which owns the refinements for admission, activation and steps in [Admission and activation](ACTIVATION.md#admission-and-activation), [Construction availability](ACTIVATION.md#construction-availability), [Disposition](ACTIVATION.md#disposition), [Ambiguity outcome](ACTIVATION.md#ambiguity-outcome) and [Effects](ACTIVATION.md#effects); [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), the outcomes of `activate`, `conjoin` and `translate`, and [REFERENCE_FRAME, Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), the statuses; [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal), a refinement the owning signature declares, and [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds), the stop algebra; [ASSURANCE, Counterexample localisation](ASSURANCE.md#counterexample-localisation), the four forms; [DESIGN_MODULE](DESIGN_MODULE.md#design_module), its lead, with [DESIGN_MODULE, Invariant reconstruction sufficiency (UP-018)](DESIGN_MODULE.md#invariant-reconstruction-sufficiency-up-018) and [Cross-view axiom evaluation](DESIGN_MODULE.md#cross-view-axiom-evaluation); [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds) and [Mutable-subject effect relation](TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation); [ODD, Method governance and audit](ODD.md#method-governance-and-audit); [UX, Results of this profile](UX.md#results-of-this-profile) and [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile); [TICKETS, Close review](TICKETS.md#close-review), whose classifications each take one core value; [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method) and [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), where each operation outcome maps to exactly one core value; [PRODUCT_DEFINITION, Explicit complete consumer update](PRODUCT_DEFINITION.md#explicit-complete-consumer-update); [EXECUTIVE_BASELINE, Work result](EXECUTIVE_BASELINE.md#work-result) and [EXECUTIVE_BASELINE, Derived Worker frame](EXECUTIVE_BASELINE.md#derived-worker-frame), which carry the construction-availability refinement; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 5, 47 and 48.
+- Row 6, availability, assessment and acceptance: [ACTIVATION, Construction availability](ACTIVATION.md#construction-availability), whose `satisfied` establishes availability only, [Disposition](ACTIVATION.md#disposition), which consumes the availability and assessment results and stays separate from both, and [ACTIVATION, Roles and delegation](ACTIVATION.md#roles-and-delegation), where an assessment is no disposition at a boundary owned elsewhere; [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), where `decision(holds)` is not acceptance; [TICKETS, Close review](TICKETS.md#close-review) and [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), where acceptance stays separate from assessment; [EXECUTIVE_BASELINE, Work result](EXECUTIVE_BASELINE.md#work-result) and [EXECUTIVE_BASELINE, Executive disposes and checkpoints](EXECUTIVE_BASELINE.md#executive-disposes-and-checkpoints), where no work-result value is an assessment or an acceptance; [DESIGN_MODULE, Gate and retrospective work](DESIGN_MODULE.md#gate-and-retrospective-work), where neither a passing matrix nor a produced pack is the verdict; [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions), where traversal closure and construction availability answer different predicates. The acceptance boundary and who accepts there are [EVALUATION, Acceptance](EVALUATION.md#acceptance)'s, as the choice column states.
+- Row 7, out of frame or indeterminate: [Imports between members](#imports-between-members), whose result grounds the next row traces; [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), where a question owned by another member returns `out_of_frame` naming its owners, [ACTIVATION, Construction availability](ACTIVATION.md#construction-availability), whose stop state carries an unexercised capability, as the choice column states, and [Ambiguity outcome](ACTIVATION.md#ambiguity-outcome), which names the halting condition and what would lift it; [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution), where an evaluation on unresolved meaning returns `out_of_frame`, or `indeterminate` where the evidence also cannot decide, naming the ground; [EXECUTIVE_BASELINE, Technical triage, severity, priority and boundary effect](EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect), where the Reviewer returns `indeterminate` or `out_of_frame` pressure and invents no precision, [Drift locks](EXECUTIVE_BASELINE.md#drift-locks), missing material scope, and [EXECUTIVE_BASELINE, Missing-frame and re-entry application](EXECUTIVE_BASELINE.md#missing-frame-and-re-entry-application), whose closed result names the missing relation; [ODD, Method governance and audit](ODD.md#method-governance-and-audit), where `valid and worth incorporating` carries the reconfiguration pressure of `out_of_frame`; [UX, Results of this profile](UX.md#results-of-this-profile) and [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile), where a review returns `out_of_frame` naming the term and its owner; [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where stop `hold` is `indeterminate` naming the evidence that would decide; [DESIGN_MODULE, Invariant reconstruction sufficiency (UP-018)](DESIGN_MODULE.md#invariant-reconstruction-sufficiency-up-018), where an undecided reconstruction names what would decide; [REFERENCE_FRAME, Minimal evaluation result](REFERENCE_FRAME.md#minimal-evaluation-result), whose residual field carries what an `out_of_frame` result names.
+- Row 8, the result grounds of imports: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope), where a question owned by another member is decided from those members at their current digests or returns `out_of_frame`; [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution), which refines the import rule between bounded contexts, and the [PRODUCT_DEFINITION family table](PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method), whose sixth row applies the rule to an activation that reports a missing binding before relying on the concept.
+- Row 9, the three inputs, gaps, survival and predicates travel: [ACTIVATION, Applicability](ACTIVATION.md#applicability), where a required result that is absent, stale or bound to another subject cannot satisfy a dependent conjunction and a `satisfied` for the declared disjunction counts toward no other predicate, and [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition); [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), Protocol, where a result bound to another subject satisfies no planned assessment, and [EVALUATION, Review results](EVALUATION.md#review-results), which keeps findings apart from undecided predicates and uncovered coverage; [ASSURANCE, The set](ASSURANCE.md#the-set), [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), where a missing result stays visible under aggregate green status, and [ASSURANCE, Claim boundaries](ASSURANCE.md#claim-boundaries), where an unselected claim is uncovered coverage; [AXIOMATIC_CALCULUS §4 AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal), where a refusal keeps its predicate and `refusal(basis)` is a closed result, not a gap; [EXECUTIVE_BASELINE Drift locks](EXECUTIVE_BASELINE.md#drift-locks), coverage-and-return lock, and [EXECUTIVE_BASELINE, Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), where a seam without a result is a gap; [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), where gaps are no outcome of `conjoin` and are recorded beside the reported value, [REFERENCE_FRAME, Result conjunction](REFERENCE_FRAME.md#result-conjunction) and [REFERENCE_FRAME, Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), where an uncovered row is uncovered coverage, never a `falsified` component; [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015), where an unresolved disposition is a gap in the qualification of the affected claim; [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where a counterexample one frame finds survives the join, and [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), where tenant conformance is the conjunction of its assessments with the requirements calculus as required coverage; [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), where the closing condition is the conjunction with the declared obligations as required coverage; [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions) and [TRAVERSAL_OCCURRENCE Closed constraint, judgment, residual and stop kinds](TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds), where no value counts toward another predicate and a `partial_effect` residual survives every join; [UX, Results of this profile](UX.md#results-of-this-profile) and [WORLD_MODEL, Results of this profile](WORLD_MODEL.md#results-of-this-profile), with the [WORLD_MODEL family table](WORLD_MODEL.md#foundation-to-law), whose row for the Markov-object construct lets a failed run falsify that run's predicate only; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 23 and 24, and [CONFORMANCE, Construction trials](CONFORMANCE.md#construction-trials), trial T-04.
+- Row 10, stale results: [EXECUTIVE_BASELINE Drift locks](EXECUTIVE_BASELINE.md#drift-locks), where a stale held result before disposition is a gap, never relabelled `invalid_basis`, and [EXECUTIVE_BASELINE, Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction); [ACTIVATION, Applicability](ACTIVATION.md#applicability), for a required result bound to another basis; [REFERENCE_FRAME, Coverage ledger](REFERENCE_FRAME.md#coverage-ledger), where a stale coverage tuple returns `invalid_basis` for the audit's own predicate; [EVALUATION, Method self-qualification](EVALUATION.md#method-self-qualification), the `conjoin` row of its population table; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 24.
+- Row 11, reported value: [EXECUTIVE_BASELINE, Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), where a composite claim takes the value its declared conjunction gives, and [EXECUTIVE_BASELINE, Executive disposes and checkpoints](EXECUTIVE_BASELINE.md#executive-disposes-and-checkpoints), where the Executive applies the declared conjunction before disposing; [DESIGN_MODULE, Gate and retrospective work](DESIGN_MODULE.md#gate-and-retrospective-work), where a combination with a non-satisfied mandatory result or a gap is never `satisfied`; [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), where `conjoin` returns the outcome whose cause holds for the reported value, and [REFERENCE_FRAME, Result conjunction](REFERENCE_FRAME.md#result-conjunction); [EVALUATION, Method self-qualification](EVALUATION.md#method-self-qualification), the `conjoin` row; [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), where a work claim is complete only when every applicable obligation is satisfied; [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), for a tenant's conformance; [ASSURANCE, Claim boundaries](ASSURANCE.md#claim-boundaries), where a usability claim needs all four results and their explicit conjunction; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 23 and check J55, where the decision owner applies the core result conjunction.
+- Row 12, the declared rule: [EXECUTIVE_BASELINE, Refinement and conjunction](EXECUTIVE_BASELINE.md#refinement-and-conjunction), the profile's declared rule, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for specialist frames leaves which non-satisfied value a composite reports to the adopting project's rule; [REFERENCE_FRAME, Result conjunction](REFERENCE_FRAME.md#result-conjunction), where a declared decision rule consumes the closed results of several frames; [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), where bound results combine only through declared relations; [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), whose declared obligations are the mandatory results.
+- Row 13, composition of steps: [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Composition boundaries, where steps compose through compatible preconditions, effects, results and authority and a composition is distinct from a categorical join; [DESIGN_MODULE, Atomic functions and higher-order composition](DESIGN_MODULE.md#atomic-functions-and-higher-order-composition), where a design states its composition laws rather than hiding them in controller flow; [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), [ASSURANCE, The set](ASSURANCE.md#the-set) and [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), where frames used together return closed results to one conjunction instead of composing; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 22, and [CONFORMANCE, Construction trials](CONFORMANCE.md#construction-trials), trial T-03. What each step preserves and the law that licenses it are [ACTIVATION, Refinement](ACTIVATION.md#refinement)'s, as Composition of results states.
+- Row 14, conservation accounting: [DESIGN_MODULE, Recursive Prime and root conservation (UP-003)](DESIGN_MODULE.md#recursive-prime-and-root-conservation-up-003), where a contraction records the total mapping from every projection to its accepted atoms; otherwise no separate consumer applies: the record's fields are [AXIOMATIC_CALCULUS §4 AC-013](AXIOMATIC_CALCULUS.md#ac-013-transformation)'s, as the choice column states, and the sections that record a transformation apply AC-013 directly.
+- Row 15, reference versus body: [AXIOMATIC_CALCULUS §4 AC-011](AXIOMATIC_CALCULUS.md#ac-011-projection), where a projection is a reference that trims no required member; [DESIGN_MODULE, Ontology projection](DESIGN_MODULE.md#ontology-projection), where an intentional omission or flattening declares its accepted loss and a failure condition.
+- Row 16, latitude: [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), which applies it where a specification declares its latitude or is repaired; otherwise no separate consumer applies: each latitude is declared in the contract that admits it, whose owner the choice column names.
+- Row 17, shared machinery: [DESIGN_MODULE, Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), its selection procedure, and [DESIGN_MODULE, Computational realisation projection (UP-019)](DESIGN_MODULE.md#computational-realisation-projection-up-019), where a projection reveals repeated structure and decides no identity, ownership or authority; [ACTIVATION, Intake](ACTIVATION.md#intake), which binds which shared machinery serves the step and under what binding; the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for recurrence extraction leaves whether one implementation serves several instances to this paragraph.
+- Row 18, the formal fragment: [AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position), for category-theoretic status, and [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds), where a model claiming functor laws carries the demonstration; [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), Equivalence ladder, where a categorical equivalence claim meets each applicable item; [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), rule 4, where a claim that a binding preserves categorical structure meets it; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 51.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -980,7 +980,7 @@ assessment without a closed result is never reported as uncovered or as an
 Stale results. A held result is stale for a composite when the basis it
 binds is not the basis the composite requires of that component, because
 a later state has superseded or advanced it or because it binds another
-subject or basis (§2, Basis). Two questions stay apart, so that one
+subject or basis ([Ontology](#ontology), Basis). Two questions stay apart, so that one
 composite has one reported value (P3, P5, P6):
 
 - an evaluation performed on a subject or basis that is stale, advanced,
@@ -1036,7 +1036,7 @@ the member or profile that applies the conjunction declares its own in
 its declared rule. Where every mandatory returned result is `satisfied`
 and the declared basis relations disagree, the conjunction reports
 `invalid_basis`, because no coherent composite basis supports the
-composite predicate (§2, Basis); any gaps stay recorded by kind. Where
+composite predicate ([Ontology](#ontology), Basis); any gaps stay recorded by kind. Where
 every mandatory returned result is `satisfied`, the declared basis
 relations agree and a gap remains, the conjunction reports
 `indeterminate`, because the results it holds cannot decide the composite
@@ -1052,7 +1052,7 @@ mandatory results.
 The declared rule. A conjunction declares which results are mandatory; how
 conflict and indeterminacy are handled; which basis relations must agree,
 results on different bases combining only under a declared coherent
-composite basis (§2, Basis); which decision authority owns the
+composite basis ([Ontology](#ontology), Basis); which decision authority owns the
 conjunction; how results that are not mandatory count; and whether any
 result may veto or defer the decision.
 Conjunction does not transfer the semantic authority of a contributing
@@ -1062,7 +1062,7 @@ Composition of results. The result of composed steps for the outer
 predicate is the conjunction of the steps' results, with the outer
 contract's obligations as the required coverage. That each step returned
 `satisfied` supports the outer predicate only where the refinement's
-premises hold ([ACTIVATION §4](ACTIVATION.md#4-totality-and-refinement),
+premises hold ([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement),
 Refinement).
 
 ### Assurance relations
@@ -1077,15 +1077,15 @@ The family table below explains those owners and adds no separate decision.
 The relations below connect construction to the assertions, observations
 and evidence that support claims about it. They are the shared owner for
 the preservation, assertion, provenance, quantified-assurance, reuse and
-formal-representation obligations in this corpus; ACTIVATION §1, §4, §5 and §7, EVALUATION §1 and §3,
-ASSURANCE §3, §10, §11 and §14, RELEASE §8 and §9, SPEC_METHOD §4 and
+formal-representation obligations in this corpus; [ACTIVATION, The step](ACTIVATION.md#the-step), [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) and [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), [EVALUATION, Claims](EVALUATION.md#claims) and [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment),
+[ASSURANCE, Test authority](ASSURANCE.md#test-authority), [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition), [ASSURANCE, Assurance subject acquisition and evaluation](ASSURANCE.md#assurance-subject-acquisition-and-evaluation) and [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), [RELEASE, Acceptance](RELEASE.md#acceptance) and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015), [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and
 any a_c interpretation apply them and state no second relation (P6).
 A tenant chooses its representation and execution within these obligations. The notation
 states proof obligations; writing an implication does not discharge it.
 
 Foundation to law. This family, assurance relations, covers the six
 subsections that follow. Its instance premises are: (a) a construction
-with the governing basis bound at intake under ACTIVATION §1 and the
+with the governing basis bound at intake under [ACTIVATION, The step](ACTIVATION.md#the-step) and the
 material assumptions, together written Γ here; (b) a declared domain Ω of cases, each with the inputs,
 behaviour and environment material to an obligation; (c) a checker with
 declared observations and an admitted evaluation relation. They are
@@ -1097,22 +1097,22 @@ conditions of the situations the family governs, not commitments.
 | P4a (independent), P2 (independent), P6 (independent); instance premise a | By P4a the composite's property follows only through compatible boundaries, by P2 the final property matters only through its connection to Z, and by P6 that connection is argued, not assumed, so an end-to-end argument establishes the initial condition, each step's premises, compatibility at each boundary and the connection to Z, and preservation is distinct from progress and termination | [Preservation through construction](#preservation-through-construction) | the composition law for concurrency, branches and external effects: the owner of the construction's design | 3, 4, 7 |
 | P1 (independent), P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise); instance premises a, b | By P1 an assertion's predicate is distinct from the obligation it is derived from, by P6 passing a necessary condition establishes no more than that condition, and by P5 a conjunction's coverage is a claim of its own, so each assertion states whether its predicate is the obligation, a necessary condition or part of a sufficient conjunction, conditional on Γ and Ω | [Assertions and observation](#assertions-and-observation) | the declared domain Ω and the interpretation: the owner of the obligation and the assessor's activation | 6, 9 |
 | P3 (independent), P1 (independent), P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); instance premises b, c | By P3 two admissible cases can differ while their observations agree, by P1 agreement of observations is not agreement of meaning, by P5 an undecidable case is `indeterminate` and never `satisfied`, and by P6 soundness covers every admitted conclusion, so a checker claiming sound complete decision needs observations that separate the cases, and otherwise acquires evidence, narrows its scope or returns `indeterminate`; a continuation-sufficiency claim likewise preserves the fixed consumer-required decision and transition distinctions | [Assertions and observation](#assertions-and-observation), Observation sufficiency | the checker's admitted relation T and observation π, and the consumer's declared policy, domain, horizon and readouts: the owner of the assessment or consuming contract | 6, 7, 9 |
-| P6 (independent), P1 (independent), P4a (independent); instance premises a, c | By P6 an expected answer is justified by its derivation from the obligation and an execution by its record, by P1 a copied answer carries no independent interpretation, and by P4a shared dependencies compose into shared causes of error, so assertion provenance and execution provenance are both required, agreement among paths with shared causes is not independent evidence, and disagreement requires diagnosis | [Parallel derivation and mutual assurance](#parallel-derivation-and-mutual-assurance) | which paths are run and compared: the strategy's owner; the authorship of ported material: [EVALUATION §3](EVALUATION.md#3-independent-assessment) | 6, 9 |
+| P6 (independent), P1 (independent), P4a (independent); instance premises a, c | By P6 an expected answer is justified by its derivation from the obligation and an execution by its record, by P1 a copied answer carries no independent interpretation, and by P4a shared dependencies compose into shared causes of error, so assertion provenance and execution provenance are both required, agreement among paths with shared causes is not independent evidence, and disagreement requires diagnosis | [Parallel derivation and mutual assurance](#parallel-derivation-and-mutual-assurance) | which paths are run and compared: the strategy's owner; the authorship of ported material: [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) | 6, 9 |
 | P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise), P1 (independent); instance premise c | By P6 a number is a claim on its model and evidence, by P5 an unsupported estimate stays unknown, and by P1 a probability over outcomes is distinct from the truth of the predicate, so a quantified assurance claim states its population, priors, likelihoods, shared causes and calibration limits, and no threshold is imposed by this member | [Quantified assurance](#quantified-assurance) | the risk policy and any threshold: the actor exercising the admitted work authority, under the adopting Product | 9 |
-| P3 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); instance premise a | By P3 a changed dependency changes what an earlier observation applies to, by P4b retained evidence is conserved with its subject, by P5 unknown impact leaves the dependent assurance undecided, and by P6 retention is justified and not assumed, so validity dependencies are kept apart from justification links, affected checks are selected conservatively, and evidence is retained only under its validity conditions while mandatory gates stay applicable, which ACTIVATION §7 applies to closed results and handoffs | [Change impact and evidence reuse](#change-impact-and-evidence-reuse) | the representation of dependencies and the selection model: the realisation; mandatory gates: RELEASE §8 and the adopting Product | 2, 9 |
+| P3 (independent), P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable), P5 (derived from P0 and P6, with P0's open-world premise), P6 (independent); instance premise a | By P3 a changed dependency changes what an earlier observation applies to, by P4b retained evidence is conserved with its subject, by P5 unknown impact leaves the dependent assurance undecided, and by P6 retention is justified and not assumed, so validity dependencies are kept apart from justification links, affected checks are selected conservatively, and evidence is retained only under its validity conditions while mandatory gates stay applicable, which [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) applies to closed results and handoffs | [Change impact and evidence reuse](#change-impact-and-evidence-reuse) | the representation of dependencies and the selection model: the realisation; mandatory gates: [RELEASE, Acceptance](RELEASE.md#acceptance) and the adopting Product | 2, 9 |
 | P1 (independent), P6 (independent); instance premise a | By P1 a representation is distinct from the meaning it carries, and by P6 a label is not evidence, so the formal interpretation distinguishes a stated formula, a discharged argument, checked structure, an external predicate and execution evidence, and finite examples prove no universal implication | [Formal representation](#formal-representation) | the carrier, checker and projections: the tenant's a_c design under AXIOMATIC_CALCULUS | 6, 10 |
 
 Consumers of these rows, one list per row, each consumer linked to its own
 locus:
 
-- Row 1, the step obligation: [ACTIVATION §1 Composition boundaries](ACTIVATION.md#construction-relation); [ACTIVATION §4 Refinement](ACTIVATION.md#refinement).
-- Row 2, the end-to-end argument: [ACTIVATION §1 Composition boundaries](ACTIVATION.md#construction-relation) and [ACTIVATION §4 Refinement](ACTIVATION.md#refinement), as for row 1.
-- Row 3, assertion directions: [EVALUATION §1](EVALUATION.md#1-claims); [ASSURANCE §3](ASSURANCE.md#3-test-authority); [ASSURANCE §10](ASSURANCE.md#10-testing-evidence-composition).
-- Row 4, observation sufficiency: [ASSURANCE §1](ASSURANCE.md#1-verification-layers), where a failing scenario shows a disagreement of actual behaviour only where its observation binding is supported; [ASSURANCE §11](ASSURANCE.md#11-assurance-subject-acquisition-and-evaluation). [AC-011](AXIOMATIC_CALCULUS.md#ac-011-projection) and [AC-016](AXIOMATIC_CALCULUS.md#ac-016-typed-composition) apply consumer-relative sufficiency to projections and composition; [ACTIVATION §2](ACTIVATION.md#2-context-construction-under-an-envelope) applies it to qualified references, and [§7](ACTIVATION.md#7-closed-result-and-reuse) to handoff and reuse; [CONFORMANCE D301-05/06](CONFORMANCE.md#deterministic-kind-and-continuation-discriminators) and their [finite examples](examples/DETERMINISTIC_CONTRACTS.md) exercise the distinctions.
-- Row 5, provenance and mutual assurance: [EVALUATION §1](EVALUATION.md#1-claims); [EVALUATION §3](EVALUATION.md#3-independent-assessment), including its authorship rule for a received contribution; [ASSURANCE §3](ASSURANCE.md#3-test-authority); [ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route).
-- Row 6, quantified assurance: [EXECUTIVE_BASELINE Technical triage](EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect), whose causal assessment records a confidence; [SPEC_METHOD §8](SPEC_METHOD.md#8-bounded-execution-in-this-method), where a probability informs priority; [ASSURANCE §8](ASSURANCE.md#8-combinatorial-coverage-and-testing-value), where a project may define a testing-value scalar. At each, an unsupported numeric confidence remains unresolved.
-- Row 7, change impact and reuse: [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse), through which [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart) and [EVALUATION §3](EVALUATION.md#3-independent-assessment) reach it; [RELEASE §8](RELEASE.md#8-acceptance) and [§9](RELEASE.md#9-successor-baseline-conservation-stdo-up-015); [SPEC_METHOD §4 Universal intake triage](SPEC_METHOD.md#universal-intake-triage), whose determination of the surfaces and evidence to re-derive is the selection `S_Δ`.
-- Row 8, formal representation: [AXIOMATIC_CALCULUS Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces), whose first condition of use keeps each element's kind of support; [CONFORMANCE §4](CONFORMANCE.md#4-cases-for-method-discriminators), cases AR-01 to AR-04, which carry the demonstration cases this owner requires. The interpretation that records the kinds is a derived view under AXIOMATIC_CALCULUS, not a consumer of the rule.
+- Row 1, the step obligation: [ACTIVATION §1 Composition boundaries](ACTIVATION.md#construction-relation); [ACTIVATION, Refinement](ACTIVATION.md#refinement).
+- Row 2, the end-to-end argument: [ACTIVATION §1 Composition boundaries](ACTIVATION.md#construction-relation) and [ACTIVATION, Refinement](ACTIVATION.md#refinement), as for row 1.
+- Row 3, assertion directions: [EVALUATION, Claims](EVALUATION.md#claims); [ASSURANCE, Test authority](ASSURANCE.md#test-authority); [ASSURANCE, Testing evidence composition](ASSURANCE.md#testing-evidence-composition).
+- Row 4, observation sufficiency: [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), where a failing scenario shows a disagreement of actual behaviour only where its observation binding is supported; [ASSURANCE, Assurance subject acquisition and evaluation](ASSURANCE.md#assurance-subject-acquisition-and-evaluation). [AC-011](AXIOMATIC_CALCULUS.md#ac-011-projection) and [AC-016](AXIOMATIC_CALCULUS.md#ac-016-typed-composition) apply consumer-relative sufficiency to projections and composition; [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) applies it to qualified references, and [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) to handoff and reuse; [CONFORMANCE D301-05/06](CONFORMANCE.md#deterministic-kind-and-continuation-discriminators) and their [finite examples](examples/DETERMINISTIC_CONTRACTS.md) exercise the distinctions.
+- Row 5, provenance and mutual assurance: [EVALUATION, Claims](EVALUATION.md#claims); [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), including its authorship rule for a received contribution; [ASSURANCE, Test authority](ASSURANCE.md#test-authority); [ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route).
+- Row 6, quantified assurance: [EXECUTIVE_BASELINE Technical triage](EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect), whose causal assessment records a confidence; [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method), where a probability informs priority; [ASSURANCE, Combinatorial coverage and testing value](ASSURANCE.md#combinatorial-coverage-and-testing-value), where a project may define a testing-value scalar. At each, an unsupported numeric confidence remains unresolved.
+- Row 7, change impact and reuse: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), through which [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) and [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment) reach it; [RELEASE, Acceptance](RELEASE.md#acceptance) and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015); [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), whose determination of the surfaces and evidence to re-derive is the selection `S_Δ`.
+- Row 8, formal representation: [AXIOMATIC_CALCULUS Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces), whose first condition of use keeps each element's kind of support; [CONFORMANCE, Cases for method discriminators](CONFORMANCE.md#cases-for-method-discriminators), cases AR-01 to AR-04, which carry the demonstration cases this owner requires. The interpretation that records the kinds is a derived view under AXIOMATIC_CALCULUS, not a consumer of the rule.
 
 Each consumer applies the rule and decides nothing this section does not
 (P2, P6).
@@ -1120,7 +1120,7 @@ Each consumer applies the rule and decides nothing this section does not
 ### Preservation through construction
 
 A construction binds its starting state A and required outcome Z under
-[ACTIVATION §1 Construction relation](ACTIVATION.md#construction-relation);
+[ACTIVATION, Construction relation](ACTIVATION.md#construction-relation);
 the governing basis bound at its intake and the material assumptions are
 together written Γ here. The
 predicate for Z includes required effects and trace properties where
@@ -1139,7 +1139,7 @@ The relation accounts for the outcomes, effects and assumptions material
 to the claim. A relation covering successful completion alone supplies no
 claim about refusal, failure, interruption or unknown effects; those
 cases follow Results above and the result, authority and recovery
-contracts of ACTIVATION §3 and §5. The real execution's conformance to
+contracts of [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) and [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart). The real execution's conformance to
 the relation is a separate obligation (P4a, P1, P6).
 
 An end-to-end argument establishes the initial condition, each step's
@@ -1155,16 +1155,16 @@ and the availability of a suitable next step (P4a, P2, P6).
 Exact transformations preserve the declared meaning. Approximate
 transformations state their adequacy relation and an established bound
 for the complete composition; local tolerances cannot be assumed to add or
-to remain unchanged. [ACTIVATION §4 Refinement](ACTIVATION.md#refinement),
+to remain unchanged. [ACTIVATION, Refinement](ACTIVATION.md#refinement),
 Exact and approximate steps, owns the per-step law and applies this
 obligation to refinement steps. A
 change to the governing outcome or meaning follows its owner and the
-successor rules of SPEC_METHOD §4 and RELEASE §9 (P1, P6).
+successor rules of [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015) (P1, P6).
 
 The algorithmic account states the required operation, the informational
 account the meaning and distinctions retained, and the computational
 binding how work and observations are realised
-([§2 Accounts of a construction](#accounts-of-a-construction)). A claim
+([Accounts of a construction](#accounts-of-a-construction)). A claim
 across these accounts identifies its maps and preservation obligations;
 execution by a person, a machine or a mixed arrangement does not
 discharge them by itself. A commuting diagram, functor or equivalence
@@ -1201,8 +1201,8 @@ conclusions, not a favourable selected run. `indeterminate` is the core
 judgment whose admissible evidence cannot decide the predicate (Results).
 It is distinct from an evaluation that was not performed, and from work
 or coverage that remains unresolved, which is a state of the work
-([ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition),
-[§5](ACTIVATION.md#5-work-state-and-restart)) and not a judgment value.
+([ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition),
+[ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)) and not a judgment value.
 Writing `sat` and `fal` for the satisfied and falsified judgments about
 `q_t`, not new execution states:
 
@@ -1286,7 +1286,7 @@ derived from the requirement check its applicable conditions in the
 realisation; assertions derived from the refinement check its more
 detailed obligations there. Acceptance tests and build-level tests can
 instantiate these paths
-([ASSURANCE §14](ASSURANCE.md#14-design-to-module-evidence-route)); the
+([ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route)); the
 roles identify the selected sources and subject in this example and
 prescribe no stage names or test classes (P1, P6).
 
@@ -1298,7 +1298,7 @@ inputs, observations and result. Both are needed for the claims they
 support; execution records alone cannot establish that the expected
 answer follows from the requirement. Authentication of a returned
 assessment, which binds a result to its producer, subject, basis and
-evidence ([EVALUATION §3](EVALUATION.md#3-independent-assessment)), is a
+evidence ([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)), is a
 third thing and establishes neither provenance (P6, P3).
 
 An implementation-derived test can be useful for regression or a stated
@@ -1319,13 +1319,13 @@ shared specifications, interpretations, tools, fixtures, observations,
 copied material and other material failure causes. Different actors,
 model families or codebases do not establish statistical independence.
 Porting retains authorship and common dependencies
-([EVALUATION §3](EVALUATION.md#3-independent-assessment)). Repeating
+([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)). Repeating
 evidence does not create a new independent observation. Agreement with
 an incorrect common model cannot validate that model against the desired
 real-world outcome; validation of the governing expectations uses its
 declared purpose and external observations through their owners, and
 proposed corrections preserve counterexamples and follow the applicable
-change authority ([SPEC_METHOD §4](SPEC_METHOD.md#4-change-management))
+change authority ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management))
 (P4a, P6, P1).
 
 These relationships are recoverable from the existing sources, bindings
@@ -1412,7 +1412,7 @@ evidence of non-influence. Unknown impact widens reassessment or leaves
 the dependent assurance unresolved. New obligations or cases create
 assessment work even when no existing check covers them. A mandatory
 gate, an assessment that the governing policy requires irrespective of
-selection ([RELEASE §8](RELEASE.md#8-acceptance)), remains applicable
+selection ([RELEASE, Acceptance](RELEASE.md#acceptance)), remains applicable
 (P5, P6).
 
 For a new subject and basis, let `E_old` be the existing evidence records,
@@ -1446,14 +1446,14 @@ reassesses the affected implementation and integration under the
 still-applicable obligations. These are semantic dependency boundaries,
 not file or directory boundaries. Recovery reacquires current reality and
 invalidates affected claims; it need not erase valid work or rerun every
-check ([ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart)) (P3, P6).
+check ([ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)) (P3, P6).
 
 The governing assurance can be established from applicable retained
 evidence together with new evidence; the completeness of that account is
 distinct from the freshness of every execution. Selection considers
 impact-analysis, acquisition, execution and assessment costs together,
 with anticipated costs distinguished from measurements
-([ACTIVATION §6](ACTIVATION.md#6-cost-and-proportionality)). The
+([ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality)). The
 required assurance, risk policy and mandatory gates constrain that
 optimisation; a cheap selection that leaves a required obligation
 uncovered is insufficient. Broad or
@@ -1465,7 +1465,7 @@ optimisation removes a separately required gate. Failures enter diagnosis
 and an authorised response
 ([ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation));
 the next selected action may acquire evidence before any repair is
-justified. [ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse)
+justified. [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)
 applies this relation to closed results and handoffs; its three
 invalidators are kinds of change Δ, and a closed result is affected when
 its `D*(t)` meets `I(Δ)` (P5, P6).
@@ -1475,7 +1475,7 @@ its `D*(t)` meets `I(Δ)` (P5, P6).
 An a_c interpretation of these assurance relations represents their
 material obligations and dependency relationships. Its fidelity and the
 acquired views that project it follow
-[AXIOMATIC_CALCULUS §6](AXIOMATIC_CALCULUS.md#6-interpretation-and-models)
+[AXIOMATIC_CALCULUS, Interpretation and models](AXIOMATIC_CALCULUS.md#interpretation-and-models)
 and [Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces).
 It distinguishes five kinds of support for a statement: a
 stated formula, a discharged mathematical argument, mechanically checked
@@ -1496,8 +1496,8 @@ unresolved while bounded construction and assurance proceed where their
 governing conditions permit them (P5, P6).
 
 Assessment of these owners and their consumers follows
-[EVALUATION §6](EVALUATION.md#6-conformance-of-realisations) and
-[§7](EVALUATION.md#7-qualification-of-frames-and-of-the-method).
+[EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) and
+[EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method).
 Source semantics, formal fidelity and actual use retain their separate
 evidence within the applicable conformance and qualification criteria;
 these obligations do not make each test a theorem-proving exercise (P6).
@@ -1507,10 +1507,10 @@ construction results to the obligations they support, expose shared
 errors, and direct reassessment to affected claims while retaining
 evidence whose applicability is established (P6, P2).
 
-## 5. Hypotheses
+## Hypotheses
 
 Not law; carried for falsification: categorical equivalence of 𝒜 and ℐ under
 some reformulation; universal algorithmic capture of meaning; the statistical
 Markov boundary (candidate status under
-[WORLD_MODEL §4](WORLD_MODEL.md#epistemic-status));
+[WORLD_MODEL, Epistemic status](WORLD_MODEL.md#epistemic-status));
 traversal composition laws of any runtime.

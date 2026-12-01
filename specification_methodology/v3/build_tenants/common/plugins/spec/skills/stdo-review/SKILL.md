@@ -27,10 +27,10 @@ If receiving a coordinated packet, apply
 discovery or candidate reads, then execute the review below within its grant.
 
 A coordinating issuer uses [Issue](../../references/COORDINATED_HANDOFF.md#issue)
-with `EXECUTIVE_BASELINE` §12 step 5B and §19's Reviewer additions. Bind the
+with `EXECUTIVE_BASELINE`, Candidate requires independent review and `EXECUTIVE_BASELINE`, Baseline-specific basis and activation additions's Reviewer additions. Bind the
 exact claim, candidate, evidence population, severity scale and required
 authorship/evidence independence. Let the Reviewer derive expectations from
-governing source before candidate exposure (`EVALUATION` §3). Label supplied
+governing source before candidate exposure (`EVALUATION`, Independent assessment). Label supplied
 hypotheses or counterexamples as inputs; they neither prescribe the verdict
 nor replace independent assessment. Do not hide relevant evidence to create
 an appearance of independence.
@@ -72,13 +72,13 @@ cannot replace the governing source, ticket's admitted claim or current evidence
    exclusions, evidence population, required independence, Reviewer capability
    envelope, Executive baseline profile technical-triage fields where adopted, the
    Product-selected severity scale, review time, and invalidation under the
-   three invalidators of `ACTIVATION.md` section 7, a subject, capability or
+   three invalidators of `ACTIVATION.md`, Closed result and reuse, a subject, capability or
    scale change being a named instance of a material input change or a
    changed basis.
 2. Reacquire live authority, implementation, tests, fixtures, installed or
    runtime evidence, and material history. Do not use the Worker summary as
    evidence. Acquire owning sections under the selected basis's
-   `ACTIVATION.md` section 2, Acquisition; review law is `EVALUATION.md`
+   `ACTIVATION.md`, Acquisition; review law is `EVALUATION.md`
    sections 3 and 4.
    Reuse exact applicable computed facts and traceable prior judgments after
    checking their support and invalidation. This does not replace your own
@@ -98,7 +98,7 @@ cannot replace the governing source, ticket's admitted claim or current evidence
 - Bind findings and affected acceptance predicates to a violated property,
   supported entry/state, governing operating/threat model and credible causal
   path. An excluded threat gives no guard a retention claim; test presence
-  creates no authority (FOUNDATIONS §2 What creates no authority). Internal location alone does not establish trust.
+  creates no authority (FOUNDATIONS, Ontology What creates no authority). Internal location alone does not establish trust.
   Preserve supported input, mutable-state, authority and effect checks.
 - For material computational composition or recurrence, evaluate one complete
   producer-to-consumer path, including established facts, invalidators, effects,
@@ -116,7 +116,7 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   unknown impact contained or relabel an older finding's scale. The Executive
   still owns priority and any repair/deferral decision.
 - Never turn technical severity into Executive priority or promotion-boundary
-  effect. Whether a finding blocks promotion is decided by EVALUATION §5 When
+  effect. Whether a finding blocks promotion is decided by EVALUATION, Acceptance When
   a finding blocks promotion.
 - Distinguish repair of a nonconforming candidate under unchanged law from an
   intentional governing change. A failure alone does not require repricing.

@@ -27,35 +27,35 @@ The owning sections for the default flow, recording before return, criteria and 
 
 Routes, in bytes, each with what it decides:
 
-1. [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 2579; which step of the flow comes next.
-2. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 718, within route 11; what to record before return, and where.
-3. [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1185; which criteria count, and what still counts as failure.
-4. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2368; what a test may expect.
-5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 2888; which availability value the work result returns.
-6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1151, within route 21; what the transition evidence must identify.
-7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 23; which core value each criterion takes, and how it is recorded.
-8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3234; what the work result reports for each value.
-9. [TICKETS, Status](../TICKETS.md#status): 994; what a ticket status proves.
+1. [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 2616; which step of the flow comes next.
+2. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716, within route 11; what to record before return, and where.
+3. [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1215; which criteria count, and what still counts as failure.
+4. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2437; what a test may expect.
+5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3042; which availability value the work result returns.
+6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1261, within route 21; what the transition evidence must identify.
+7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 23; which core value each criterion takes, and how it is recorded.
+8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3894; what the work result reports for each value.
+9. [TICKETS, Status](../TICKETS.md#status): 1105; what a ticket status proves.
 10. [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
-11. [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2551; which reference and context the work rests on.
-12. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2722; when the work claim closes, and where the step stops.
+11. [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
+12. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the work claim closes, and where the step stops.
 13. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
-14. [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1378; where the admitted contract is recorded.
-15. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3253; whether the result needs independent review.
-16. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5763; how a judgment or owner ruling is recorded.
-17. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 9732; what completion must show.
-18. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4425; which role the actor holds, and when it may record a result without review.
-19. [ACTIVATION §5 Work state and restart](../ACTIVATION.md#5-work-state-and-restart): 19042; how interrupted work resumes.
-20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3577, within route 19; whether a retained summary still holds.
-21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208; whether a prior result still holds.
-22. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594; whether an assessment counts as independent.
-23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; how a result is refined, and what it establishes.
-24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569; which authority each decision needs, and what creates none.
-25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970; what counts as evidence.
-26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657; who may choose a remedy when the context does not fit.
+14. [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1472; where the admitted contract is recorded.
+15. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
+16. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923; how a judgment or owner ruling is recorded.
+17. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 10353; what completion must show.
+18. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4529; which role the actor holds, and when it may record a result without review.
+19. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20264; how interrupted work resumes.
+20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3832, within route 19; whether a retained summary still holds.
+21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531; whether a prior result still holds.
+22. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657; whether an assessment counts as independent.
+23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; how a result is refined, and what it establishes.
+24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
+25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
+26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783; who may choose a remedy when the context does not fit.
 27. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 3855; how a page names a release, a digest, a section or a requirement.
 
-Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -65,15 +65,15 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
 
 [Common lines](../README.md#invariants).
 
 ## Authorities
 
 - Operation: the admitted contract's grant ([ACTIVATION, Intake](../ACTIVATION.md#intake)); admission is never inferred from a draft, a carrier or an `active` label ([ACTIVATION, Admission](../ACTIVATION.md#admission)).
-- Decision: the owner the inputs name; the constructor reports only evaluations it performed and accepts nothing at a boundary owned elsewhere ([ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation); [EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
+- Decision: the owner the inputs name; the constructor reports only evaluations it performed and accepts nothing at a boundary owned elsewhere ([ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation); [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 
 [Common lines](../README.md#authorities).
 
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 164066; read first 19246; bound outside the routes 31963.
+Bytes: routes 172277; read first 20505; bound outside the routes 33935.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

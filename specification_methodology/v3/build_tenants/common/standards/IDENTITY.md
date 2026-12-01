@@ -14,15 +14,15 @@ definition to tier 1. [AC-002](AXIOMATIC_CALCULUS.md#ac-002-scoped-identity)
 applies the scoped identity of §2 to every identity within the calculus,
 with a map of its coordinates to authority, kind and value. The identity
 of one calculus edition is
-[AXIOMATIC_CALCULUS §8](AXIOMATIC_CALCULUS.md#8-calculus-identity), which
+[AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity), which
 this member does not restate. Release identity, its names and its forms are
 the release law of [RELEASE](RELEASE.md); this member states only the
 boundary between it and object identity. Each clause names the principle
 (P0 to P6) that requires it, as
-[FOUNDATIONS §1](FOUNDATIONS.md#1-vocabulary-of-standing) requires:
+[FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing) requires:
 identity is P3's commitment and authority P6's.
 
-## 1. Position
+## Position
 
 Identity is scoped, typed, unique, and stable enough for the governed
 purpose. Identity is not a flat global string convention; it is made
@@ -42,7 +42,7 @@ semantic identity law for its own constitutional objects (P3, P6).
 
 This member is material family F8, identity. The table below shows which
 of its rules follow from which premises, in the format of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law),
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. Instance premises,
 which the commitments do not supply:
 
@@ -55,46 +55,46 @@ which the commitments do not supply:
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P3 (independent); (i) | By P3 an identity is declared as (authority, kind, value), and by (i) a project holds objects of many kinds and owners, so identity is always scoped and should be interpretable at minimum through authority, kind and value; it is unique within its lawful scope rather than as a naked global string, and, because kind is a coordinate, different kinds of thing should not be collapsed into one identity space | [Scoped identity](#scoped-identity), [Uniqueness](#uniqueness), [Type](#type) | the optional further coordinates and the identity kinds in use: the authority that owns the objects, under [§5](#5-authority-split) | 2 |
+| P3 (independent); (i) | By P3 an identity is declared as (authority, kind, value), and by (i) a project holds objects of many kinds and owners, so identity is always scoped and should be interpretable at minimum through authority, kind and value; it is unique within its lawful scope rather than as a naked global string, and, because kind is a coordinate, different kinds of thing should not be collapsed into one identity space | [Scoped identity](#scoped-identity), [Uniqueness](#uniqueness), [Type](#type) | the optional further coordinates and the identity kinds in use: the authority that owns the objects, under [Authority split](#authority-split) | 2 |
 | P3 (independent), P4b (derived from P0 and P2) | By P3 identity survives admissible change, and by P4b a recorded identity is a fact later steps rely on, so identity should remain stable for the lifecycle it serves, and a changed identity should be related explicitly to the old one, never silently reused for a different object | [Stability](#stability) | none | 2, 9 |
-| P3 (independent), P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise); (i) | By P3 a boundary is a claim with a proof obligation, and by P6 a claim holds only on its evidence, so a boundary claim names its object, evidence and basis and holds only as far as that evidence goes. By P5 a claim beyond the evidence is undecided, so a sufficiency claim is bounded by its task and is not completeness, and the stronger statistical Markov boundary stays a hypothesis that no work relies on as established | [Boundaries and sufficiency claims](#boundaries-and-sufficiency-claims) | the Markov-object construct and its epistemic status: [WORLD_MODEL §4](WORLD_MODEL.md#4-the-markov-object-construct), a refinement; material sufficiency: [RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency) | 2, 6, 9 |
-| P3 (independent), P1 (independent); (ii) | By P1 a readable form carries no meaning of its own, and by P3 uniqueness is a property of the scope, so readability is a convenience for recognition: by (ii) people and parsers read the form, an opaque identity is lawful, a readable one is lawful only while it preserves uniqueness in scope, and no reader should infer that a readable form is safer or more authoritative | [§3](#3-readable-and-opaque-identity) | whether an identity is opaque, readable or hybrid: the authority that owns it, under §5 | 2, 6 |
-| P3 (independent); (i), (ii) | By P3 kind is a coordinate of identity, and by (i) and (ii) different kinds and owners serialise alike, so identity should be made unique by hierarchy where appropriate, and a family and its members, or a runtime identity and a domain identity, stay distinct kinds even where both serialise as strings | [§4](#4-identity-hierarchy) | the general model `authority / kind / value / revision`: this member; which segments a serialisation shows: the authority that owns the identity | 2 |
-| P3 (independent), P6 (independent); (i) | By P6 an authority decides only what it owns, and by (i) a runtime and a domain own different objects, so a runtime may give its own objects opaque identities under its own generation rules and should not impose domain grammar on domain objects; the domain owns the semantic identity grammar of its constitutional objects, which the runtime may transport but should not silently invent their meaning | [§5](#5-authority-split) | the generation rules of runtime identities: the runtime; the domain's identity kinds, distinctions, uniqueness and parsing: the domain | 2, 9 |
-| P6 (independent), P3 (independent), P4b (derived from P0 and P2) | P6 makes authority a permission that capability, labels and reachability never create, and P3 scopes every identity by authority and kind, so authority is an identity-bearing relation whose owner, kind, subject, scope and basis must survive every carrier: composition, delegation and projection restrict it or carry it faithfully and never widen it. P4b makes an authority decision a step-produced fact that cannot be re-acquired, so elevation, transfer, split, merge, proxy grant, revocation and retirement need an explicit authority decision with an identifiable basis, and a recorded ruling keeps its coordinates and cannot be widened by recording. Proxy identity and human-authority identity stay distinct for the same reason as any two kinds under P3 | [§6](#6-authority-identity-and-conservation-stdo-up-004) | what creates no authority and what a proxy can never decide: [FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), with this section's instances; the nine grant fields: this section; each authority decision and proxy grant: the authority that issues it; the term under which a profile projects the human-authority relation: that profile | 2, 7, 9 |
-| P3 (independent), P6 (independent) | By P3 an identity's grammar belongs to its owner, and by P6 a default is not that owner's decision, so a default identity format that a runtime realisation publishes is lawful only while derived domains may override it; an override must keep what P3 requires (scoped uniqueness, kind distinction, deterministic parsing or reading, non-aliasing between family and member identities and stable downstream traceability), and by P6 it is published in domain authority, not only as regex assumptions hidden in implementation code | [§7](#7-default-formats-and-overrides) | the defaults: the bound runtime realisation ([DESIGN_MODULE §12](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation)); each override and its publication surface: the domain | 2, 8 |
-| P3 (independent), P1 (independent); (ii) | By P1 a pattern over prose is not the identity it matches, and by P3 kinds stay distinct, so regex over prose is at most a provisional extractor, and a parser distinguishes concrete identity kinds from grouping labels, and subordinate identities from the identity their readable form derives from | [§8](#8-parsing) | whether the domain needs family identities: the domain | 2, 6 |
-| P3 (independent), P6 (independent); (iii) | By P3 an object's identity and a release's identity are different coordinates, and by (iii) versions belong to releases, so release version is not object identity, and object identity, release identity, publication or revision coordinates and mutable discovery selectors may relate and are not interchangeable; by P6 none grants the other's authority | [§9](#9-release-version-boundary) | release identity, its names and its forms: [RELEASE](RELEASE.md) | 1, 2 |
-| P3 (independent), P6 (independent) | By P3 and P6 an identity surface must let a reader recover owner, kind, scope and relations, so an identity surface that cannot answer the minimum questions is under-defined | [§10](#10-minimum-questions) | the seven questions: this member | 2 |
-| P3 (independent), P1 (independent), P0 (recovered) | By P3 and P1 identity is read through its published law, not mined from text, so implementations should prefer typed identity readers and published identity law over regex mining; by P0 a repair is bounded to the step at hand, so the first lawful repair contains the immediate bug, and the enduring repair publishes identity law and moves implementations onto it | [§12](#12-consequence-for-implementations) | a policy of this member: the enduring repair publishes identity law and moves implementations onto it | 2, 8 |
+| P3 (independent), P6 (independent), P5 (derived from P0 and P6, with P0's open-world premise); (i) | By P3 a boundary is a claim with a proof obligation, and by P6 a claim holds only on its evidence, so a boundary claim names its object, evidence and basis and holds only as far as that evidence goes. By P5 a claim beyond the evidence is undecided, so a sufficiency claim is bounded by its task and is not completeness, and the stronger statistical Markov boundary stays a hypothesis that no work relies on as established | [Boundaries and sufficiency claims](#boundaries-and-sufficiency-claims) | the Markov-object construct and its epistemic status: [WORLD_MODEL, The Markov-object construct](WORLD_MODEL.md#the-markov-object-construct), a refinement; material sufficiency: [RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency) | 2, 6, 9 |
+| P3 (independent), P1 (independent); (ii) | By P1 a readable form carries no meaning of its own, and by P3 uniqueness is a property of the scope, so readability is a convenience for recognition: by (ii) people and parsers read the form, an opaque identity is lawful, a readable one is lawful only while it preserves uniqueness in scope, and no reader should infer that a readable form is safer or more authoritative | [Readable and opaque identity](#readable-and-opaque-identity) | whether an identity is opaque, readable or hybrid: the authority that owns it, under [Authority split](#authority-split) | 2, 6 |
+| P3 (independent); (i), (ii) | By P3 kind is a coordinate of identity, and by (i) and (ii) different kinds and owners serialise alike, so identity should be made unique by hierarchy where appropriate, and a family and its members, or a runtime identity and a domain identity, stay distinct kinds even where both serialise as strings | [Identity hierarchy](#identity-hierarchy) | the general model `authority / kind / value / revision`: this member; which segments a serialisation shows: the authority that owns the identity | 2 |
+| P3 (independent), P6 (independent); (i) | By P6 an authority decides only what it owns, and by (i) a runtime and a domain own different objects, so a runtime may give its own objects opaque identities under its own generation rules and should not impose domain grammar on domain objects; the domain owns the semantic identity grammar of its constitutional objects, which the runtime may transport but should not silently invent their meaning | [Authority split](#authority-split) | the generation rules of runtime identities: the runtime; the domain's identity kinds, distinctions, uniqueness and parsing: the domain | 2, 9 |
+| P6 (independent), P3 (independent), P4b (derived from P0 and P2) | P6 makes authority a permission that capability, labels and reachability never create, and P3 scopes every identity by authority and kind, so authority is an identity-bearing relation whose owner, kind, subject, scope and basis must survive every carrier: composition, delegation and projection restrict it or carry it faithfully and never widen it. P4b makes an authority decision a step-produced fact that cannot be re-acquired, so elevation, transfer, split, merge, proxy grant, revocation and retirement need an explicit authority decision with an identifiable basis, and a recorded ruling keeps its coordinates and cannot be widened by recording. Proxy identity and human-authority identity stay distinct for the same reason as any two kinds under P3 | [Authority identity and conservation (STDO-UP-004)](#authority-identity-and-conservation-stdo-up-004) | what creates no authority and what a proxy can never decide: [FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), with this section's instances; the nine grant fields: this section; each authority decision and proxy grant: the authority that issues it; the term under which a profile projects the human-authority relation: that profile | 2, 7, 9 |
+| P3 (independent), P6 (independent) | By P3 an identity's grammar belongs to its owner, and by P6 a default is not that owner's decision, so a default identity format that a runtime realisation publishes is lawful only while derived domains may override it; an override must keep what P3 requires (scoped uniqueness, kind distinction, deterministic parsing or reading, non-aliasing between family and member identities and stable downstream traceability), and by P6 it is published in domain authority, not only as regex assumptions hidden in implementation code | [Default formats and overrides](#default-formats-and-overrides) | the defaults: the bound runtime realisation ([DESIGN_MODULE, Identity defaults from a bound runtime realisation](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation)); each override and its publication surface: the domain | 2, 8 |
+| P3 (independent), P1 (independent); (ii) | By P1 a pattern over prose is not the identity it matches, and by P3 kinds stay distinct, so regex over prose is at most a provisional extractor, and a parser distinguishes concrete identity kinds from grouping labels, and subordinate identities from the identity their readable form derives from | [Parsing](#parsing) | whether the domain needs family identities: the domain | 2, 6 |
+| P3 (independent), P6 (independent); (iii) | By P3 an object's identity and a release's identity are different coordinates, and by (iii) versions belong to releases, so release version is not object identity, and object identity, release identity, publication or revision coordinates and mutable discovery selectors may relate and are not interchangeable; by P6 none grants the other's authority | [Release version boundary](#release-version-boundary) | release identity, its names and its forms: [RELEASE](RELEASE.md) | 1, 2 |
+| P3 (independent), P6 (independent) | By P3 and P6 an identity surface must let a reader recover owner, kind, scope and relations, so an identity surface that cannot answer the minimum questions is under-defined | [Minimum questions](#minimum-questions) | the seven questions: this member | 2 |
+| P3 (independent), P1 (independent), P0 (recovered) | By P3 and P1 identity is read through its published law, not mined from text, so implementations should prefer typed identity readers and published identity law over regex mining; by P0 a repair is bounded to the step at hand, so the first lawful repair contains the immediate bug, and the enduring repair publishes identity law and moves implementations onto it | [Consequence for implementations](#consequence-for-implementations) | a policy of this member: the enduring repair publishes identity law and moves implementations onto it | 2, 8 |
 
-§11 applies these rows to examples and decides nothing beyond them. The
+[Examples](#examples) applies these rows to examples and decides nothing beyond them. The
 table is stated here. Purpose and material relation: an actor
 started on this member sees which identity rules follow from the
 foundations and which are choices, with the owner of each choice, so no
 choice is presented as derived (P6, P3).
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, scoped, unique and typed identity: [AXIOMATIC_CALCULUS §4 AC-002](AXIOMATIC_CALCULUS.md#ac-002-scoped-identity), which applies the scoped identity to every identity in the calculus with a map of its coordinates; [WORLD_MODEL §5](WORLD_MODEL.md#5-core-claims), where fully qualified naming applies it, and the [WORLD_MODEL family table](WORLD_MODEL.md#foundation-to-law), whose row for the entity cut imports F8; [PRODUCT_DEFINITION §1](PRODUCT_DEFINITION.md#1-overlay-and-layout-independence), where a definition, Product, context or tenant URI is an identity carrier under this law and not a self-authorising string; [§3](#3-readable-and-opaque-identity), where a readable identity is lawful only while it preserves uniqueness in scope; [§7 Derived domain overrides](#derived-domain-overrides), whose override keeps scoped uniqueness and kind distinction; [§10](#10-minimum-questions), questions 1 to 3.
-- Row 2, stability: [§7 Derived domain overrides](#derived-domain-overrides), whose override keeps stable downstream traceability; [§10](#10-minimum-questions), question 4; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminator 21; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where an authored page cites an element by an id that is never renumbered or reused.
-- Row 3, boundaries and sufficiency claims: [WORLD_MODEL §4](WORLD_MODEL.md#4-the-markov-object-construct), which refines it and states the epistemic status of its construct; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 10 and 12.
-- Row 4, readable and opaque identity: [§10](#10-minimum-questions), question 5, which asks whether the readable form is over-trusted; otherwise no separate consumer applies, because whether an identity is opaque, readable or hybrid is the owning authority's choice under §5, and no section of another member names this rule.
-- Row 5, identity hierarchy: [§7 Derived domain overrides](#derived-domain-overrides), whose override keeps family and member identities from aliasing; [§8](#8-parsing), where a family identity is published as its own kind and not read from string shape; [§10](#10-minimum-questions), question 6; [§12](#12-consequence-for-implementations), which avoids silent coercion between family and concrete identities.
-- Row 6, the authority split: [§7 Derived domain overrides](#derived-domain-overrides) and [Override publication surface](#override-publication-surface), where a domain overrides a runtime's defaults for its own kinds and publishes the override in domain authority; [§10](#10-minimum-questions), question 7; [§12](#12-consequence-for-implementations), which avoids leaking engine identity grammar into domain semantics.
-- Row 7, authority identity and conservation: [FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), whose proxy limit takes the contents of a proxy grant from this section; [EVALUATION §5](EVALUATION.md#5-acceptance), which applies the proxy sentences to acceptance; [DESIGN_MODULE §5 Authority model](DESIGN_MODULE.md#authority-model), where delegation, elevation, transfer and retirement carry an explicit authority decision, [Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), where reuse transfers no authority, and [§7 Computational realisation projection (UP-019)](DESIGN_MODULE.md#computational-realisation-projection-up-019), where a component's roles preserve the authority relation under this section.
-- Row 8, default formats and overrides: [DESIGN_MODULE §12 Identity defaults from a bound runtime realisation](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation), whose published defaults take their standing and override law from here, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for identity defaults imports F8 for the owner's override; [§12](#12-consequence-for-implementations), whose enduring repair publishes explicit identity law.
-- Row 9, parsing: [§7 Derived domain overrides](#derived-domain-overrides), whose override keeps deterministic parsing or reading; [§10](#10-minimum-questions), question 6; [§12](#12-consequence-for-implementations), which prefers typed identity readers over regex mining.
-- Row 10, the release version boundary: [§10](#10-minimum-questions), question 7, which asks whether an identity is a release identity; otherwise no separate consumer applies: release identity, its names and its forms are RELEASE's, as the choice column states, which imports this member at its lead and applies no rule of this section, and SPEC_METHOD §6 states the boundary from the lineage side and names this section nowhere.
+- Row 1, scoped, unique and typed identity: [AXIOMATIC_CALCULUS §4 AC-002](AXIOMATIC_CALCULUS.md#ac-002-scoped-identity), which applies the scoped identity to every identity in the calculus with a map of its coordinates; [WORLD_MODEL, Core claims](WORLD_MODEL.md#core-claims), where fully qualified naming applies it, and the [WORLD_MODEL family table](WORLD_MODEL.md#foundation-to-law), whose row for the entity cut imports F8; [PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence), where a definition, Product, context or tenant URI is an identity carrier under this law and not a self-authorising string; [Readable and opaque identity](#readable-and-opaque-identity), where a readable identity is lawful only while it preserves uniqueness in scope; [Derived domain overrides](#derived-domain-overrides), whose override keeps scoped uniqueness and kind distinction; [Minimum questions](#minimum-questions), questions 1 to 3.
+- Row 2, stability: [Derived domain overrides](#derived-domain-overrides), whose override keeps stable downstream traceability; [Minimum questions](#minimum-questions), question 4; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator 21; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where an authored page cites an element by an id that is never renumbered or reused.
+- Row 3, boundaries and sufficiency claims: [WORLD_MODEL, The Markov-object construct](WORLD_MODEL.md#the-markov-object-construct), which refines it and states the epistemic status of its construct; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 10 and 12.
+- Row 4, readable and opaque identity: [Minimum questions](#minimum-questions), question 5, which asks whether the readable form is over-trusted; otherwise no separate consumer applies, because whether an identity is opaque, readable or hybrid is the owning authority's choice under [Authority split](#authority-split), and no section of another member names this rule.
+- Row 5, identity hierarchy: [Derived domain overrides](#derived-domain-overrides), whose override keeps family and member identities from aliasing; [Parsing](#parsing), where a family identity is published as its own kind and not read from string shape; [Minimum questions](#minimum-questions), question 6; [Consequence for implementations](#consequence-for-implementations), which avoids silent coercion between family and concrete identities.
+- Row 6, the authority split: [Derived domain overrides](#derived-domain-overrides) and [Override publication surface](#override-publication-surface), where a domain overrides a runtime's defaults for its own kinds and publishes the override in domain authority; [Minimum questions](#minimum-questions), question 7; [Consequence for implementations](#consequence-for-implementations), which avoids leaking engine identity grammar into domain semantics.
+- Row 7, authority identity and conservation: [FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), whose proxy limit takes the contents of a proxy grant from this section; [EVALUATION, Acceptance](EVALUATION.md#acceptance), which applies the proxy sentences to acceptance; [DESIGN_MODULE, Authority model](DESIGN_MODULE.md#authority-model), where delegation, elevation, transfer and retirement carry an explicit authority decision, [Capability and foundation selection (UP-023)](DESIGN_MODULE.md#capability-and-foundation-selection-up-023), where reuse transfers no authority, and [§7 Computational realisation projection (UP-019)](DESIGN_MODULE.md#computational-realisation-projection-up-019), where a component's roles preserve the authority relation under this section.
+- Row 8, default formats and overrides: [DESIGN_MODULE, Identity defaults from a bound runtime realisation](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation), whose published defaults take their standing and override law from here, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for identity defaults imports F8 for the owner's override; [Consequence for implementations](#consequence-for-implementations), whose enduring repair publishes explicit identity law.
+- Row 9, parsing: [Derived domain overrides](#derived-domain-overrides), whose override keeps deterministic parsing or reading; [Minimum questions](#minimum-questions), question 6; [Consequence for implementations](#consequence-for-implementations), which prefers typed identity readers over regex mining.
+- Row 10, the release version boundary: [Minimum questions](#minimum-questions), question 7, which asks whether an identity is a release identity; otherwise no separate consumer applies: release identity, its names and its forms are RELEASE's, as the choice column states, which imports this member at its lead and applies no rule of this section, and [SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release) states the boundary from the lineage side and names this section nowhere.
 - Row 11, the minimum questions: no separate consumer applies. The questions are asked by whoever defines or audits an identity surface, each applying a rule traced above; the seven questions are this member's choice, and no section of another member names them.
 - Row 12, the consequence for implementations: no separate consumer applies. The preference for typed readers and the two-step repair are a policy of this member for implementations; a project that repairs an implementation applies them under its own design authority, and no section of another member names this section.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
 
-## 2. Core law
+## Core law
 
 ### Scoped identity
 
@@ -105,7 +105,7 @@ through authority, kind and value. So the minimum semantic model is:
 identity = authority + kind + value
 ```
 
-This is the scoped identity of an Object (FOUNDATIONS §2). Optional
+This is the scoped identity of an Object ([FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)). Optional
 additional coordinates may include parent scope, revision, publication
 version and temporal coordinates (P3).
 
@@ -145,7 +145,7 @@ different object (P3, P4b).
 
 An object's boundary, what belongs to the object and what its identity
 does not depend on, is a claim with a proof obligation
-([FOUNDATIONS §3](FOUNDATIONS.md#3-commitments), P3), not a property that
+([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments), P3), not a property that
 its storage, schema or name establishes. A boundary claim names its
 object, the evidence that supports it and the basis it holds on, and it
 holds only as far as that evidence goes (P3, P6). A claim that an
@@ -155,16 +155,16 @@ sufficiency claim of
 that task: it is not completeness, and it does not establish that the
 boundary screens the object's interior from everything outside it. That
 stronger claim, a statistical Markov boundary, is a hypothesis
-([FOUNDATIONS §5](FOUNDATIONS.md#5-hypotheses)); no work relies on it as
+([FOUNDATIONS, Hypotheses](FOUNDATIONS.md#hypotheses)); no work relies on it as
 established, and a profile that uses such a construct states its
 epistemic status (P5). Purpose and material relation: this law was
 decided only in the optional world-model profile, so a Product that does
 not adopt that profile had no rule for boundary claims, and the common
 single ownership requirement, item 8, requires generic law to be
-available without an optional profile; [WORLD_MODEL §4](WORLD_MODEL.md#4-the-markov-object-construct)
+available without an optional profile; [WORLD_MODEL, The Markov-object construct](WORLD_MODEL.md#the-markov-object-construct)
 refines it.
 
-## 3. Readable and opaque identity
+## Readable and opaque identity
 
 Identity may be opaque, such as a GUID or UUID; human-readable, such as
 `REQ-F-CAPABILITY-001`; or hybrid, where one component is readable and
@@ -178,7 +178,7 @@ actual law (P3, P1). Therefore:
 - no reader should infer that a readable identity is safer or more
   authoritative than an opaque one merely because it looks meaningful.
 
-## 4. Identity hierarchy
+## Identity hierarchy
 
 Identity should be made unique by hierarchy where appropriate. One useful
 general model is:
@@ -200,7 +200,7 @@ are not the same kind of identity, and that a runtime `run_id` and a
 domain requirement identity do not belong to the same semantic category
 even if both serialise as strings (P3).
 
-## 5. Authority split
+## Authority split
 
 ### Engine-owned identity
 
@@ -221,18 +221,18 @@ are distinguished, what makes them unique, and how they are parsed or
 read. The runtime may transport those identities, but it should not
 silently invent their meaning (P3, P6).
 
-## 6. Authority identity and conservation (STDO-UP-004)
+## Authority identity and conservation (STDO-UP-004)
 
 Authority is an identity-bearing semantic relation, not a display label,
 capability string, actor identity or reachable code path. Its identity
 preserves owner, kind, governed subject, scope and governing basis (P6,
 P3; the Authority
-object and its kinds are FOUNDATIONS §2).
+object and its kinds are [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)).
 
 What composition, delegation, adapters, wrappers and registries may do
 with admitted authority, what creates none, and which changes need an
 explicit authority decision are stated once at
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds), What
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority. Its instances for an identity-bearing relation are
 these: a projection is such a carrier, and actor identity, payload shape
 and available capability create no authority (P6, P4b).
@@ -248,14 +248,14 @@ A direct or proxied decision preserves its source, subject and basis,
 acting identity and mode, scope, change class, disposition and
 supersession. Recording a ruling cannot widen it. What a proxy can never
 decide is stated at
-[FOUNDATIONS §2 Authority kinds](FOUNDATIONS.md#authority-kinds); for
+[FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds); for
 authority identity its instances are that proxy authority does not make
 implementer self-review independent
-([EVALUATION §3](EVALUATION.md#3-independent-assessment)) and confers no
-unrelated runtime or domain authority (P6, P4b). EVALUATION §5 applies
+([EVALUATION, Independent assessment](EVALUATION.md#independent-assessment)) and confers no
+unrelated runtime or domain authority (P6, P4b). [EVALUATION, Acceptance](EVALUATION.md#acceptance) applies
 this law to acceptance.
 
-## 7. Default formats and overrides
+## Default formats and overrides
 
 ### Derived domain overrides
 
@@ -264,7 +264,7 @@ starter conventions and convenience contracts, not universal doctrine;
 they are lawful only so long as derived domains may override them (P3,
 P6). What such a realisation publishes, and for which surfaces, is
 realisation law outside this member
-([DESIGN_MODULE §12](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation)).
+([DESIGN_MODULE, Identity defaults from a bound runtime realisation](DESIGN_MODULE.md#identity-defaults-from-a-bound-runtime-realisation)).
 
 Derived domains may override identity format and structure for their own
 kinds. An override is lawful only if it preserves (P3):
@@ -307,7 +307,7 @@ The important rule is that identity overrides are visible in domain
 authority, auditable, and recoverable without reverse-engineering regexes
 from implementation code (P6, P3).
 
-## 8. Parsing
+## Parsing
 
 Regex extraction from prose is not a complete identity model. At most,
 regex may be a provisional extractor over a surface whose identity law is
@@ -326,17 +326,17 @@ If a domain needs family identities, it should publish them explicitly as
 `requirement_family` identities rather than rely on string-shape
 accidents (P3).
 
-## 9. Release version boundary
+## Release version boundary
 
 Release version is not the same thing as object identity (P3). Under the release law
-([RELEASE §1 and §2](RELEASE.md#2-release-identities), with
-[SPEC_METHOD §6](SPEC_METHOD.md#6-lineage-and-release)):
+([RELEASE §1 and §2](RELEASE.md#release-identities), with
+[SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release)):
 
 - an immutable release cut is the only exact operative release
   identifier;
 - an RC-profile mutable version-line selector only names the highest-ordinal
-  published immutable cut on its line (FOUNDATIONS §2); a stable profile
-  discovers its immutable tag directly under RELEASE §2;
+  published immutable cut on its line ([FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)); a stable profile
+  discovers its immutable tag directly under [RELEASE, Release identities](RELEASE.md#release-identities);
 - release version is a release-process fact; and
 - release version is not the live constitutional identity of every
   object in the project.
@@ -345,7 +345,7 @@ So the method distinguishes object identity, release identity,
 publication or revision coordinates, and mutable discovery selectors.
 These may relate, but they are not interchangeable (P3, P6).
 
-## 10. Minimum questions
+## Minimum questions
 
 When defining or auditing an identity surface, ask (P3, P6):
 
@@ -362,7 +362,7 @@ When defining or auditing an identity surface, ask (P3, P6):
 If those questions cannot be answered, the identity surface is
 under-defined (P3).
 
-## 11. Examples
+## Examples
 
 ### Lawful
 
@@ -388,7 +388,7 @@ Unlawful (P3):
 - assuming a readable string is globally unique without its authority
   and kind.
 
-## 12. Consequence for implementations
+## Consequence for implementations
 
 Implementations should prefer typed identity readers, explicit
 identity-kind distinctions, and source-of-authority parsing contracts.

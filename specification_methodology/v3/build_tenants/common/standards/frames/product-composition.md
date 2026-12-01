@@ -6,7 +6,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant.
 
-Result: the composition binding with its constituent outcome, edge authority and actor context, and the assessment of each join, replacement and continuation ([PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition)).
+Result: the composition binding with its constituent outcome, edge authority and actor context, and the assessment of each join, replacement and continuation ([PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -20,21 +20,21 @@ Result: the composition binding with its constituent outcome, edge authority and
 
 ## Material Manifold
 
-PRODUCT_DEFINITION section 9 owns the clauses. This frame covers the composition owner and binds required shared laws; it does not establish full task sufficiency or acceptance.
+[PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) owns the clauses. This frame covers the composition owner and binds required shared laws; it does not establish full task sufficiency or acceptance.
 
 Routes, in bytes:
 
-1. [PRODUCT_DEFINITION §9 Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#9-recursive-discovery-and-explicit-composition): 12778.
-2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786.
-3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 2.
-4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5942.
-6. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3281.
-7. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-8. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-9. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+1. [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12811.
+2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787.
+3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 2.
+4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
+6. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3355.
+7. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+9. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 1 and 3; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -44,9 +44,9 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Invariants
 
-- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5223 bytes).
-- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
-- Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4671 bytes).
+- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5228 bytes).
+- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4734 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -60,7 +60,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 114411; read first 16197; bound outside the routes 27963.
+Bytes: routes 119134; read first 16320; bound outside the routes 29813.
 
 [Common lines](../README.md#capability-envelope).
 

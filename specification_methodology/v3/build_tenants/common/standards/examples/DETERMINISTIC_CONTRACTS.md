@@ -1,9 +1,9 @@
 # Deterministic contracts and sufficient observations
 
 These self-contained finite examples apply
-[AXIOMATIC_CALCULUS §5](../AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds),
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
 [FOUNDATIONS observation sufficiency](../FOUNDATIONS.md#assertions-and-observation)
-and [ACTIVATION results](../ACTIVATION.md#3-step-results-and-disposition).
+and [ACTIVATION results](../ACTIVATION.md#step-results-and-disposition).
 They select no runtime or mandatory representation. Each fixture's finite
 domain, policy and oracle below are its basis Γ. The companion
 [Python program](deterministic_contracts.py) exhausts the computational
@@ -80,7 +80,7 @@ without inspecting a pair. An observed inversion falsifies sortedness even
 when later pairs remain unexamined. No result is inferred from a planned
 invocation. These are distinct bounded traversals, not totality proofs for
 an unbounded operation. The setup-before-invocation row is a logical-review
-case under ACTIVATION §3, not a result of the executable example.
+case under [ACTIVATION, Step results and disposition](../ACTIVATION.md#step-results-and-disposition), not a result of the executable example.
 
 ## Continuation-sensitive sufficiency
 

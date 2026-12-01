@@ -2,7 +2,7 @@
 
 Template only. Replace each bracketed selection with the actual owner-controlled
 binding or an exact source reference. The single owner is
-[PRODUCT_DEFINITION §9](../PRODUCT_DEFINITION.md#product-composition-contract).
+[PRODUCT_DEFINITION, Product composition contract](../PRODUCT_DEFINITION.md#product-composition-contract).
 This template grants no authority and creates no acceptance standing (P6).
 
 ## Identity and capability

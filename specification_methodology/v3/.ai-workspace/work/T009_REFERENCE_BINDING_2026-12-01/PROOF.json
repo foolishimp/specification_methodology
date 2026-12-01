@@ -1,0 +1,1923 @@
+{
+ "kind": "stdo.t009-reference-proof",
+ "standing": "proof of no change of target; decides nothing",
+ "before": {
+  "references": 6149,
+  "targets": 698,
+  "unresolved": 307
+ },
+ "after": {
+  "references": 6149,
+  "targets": 698,
+  "unresolved": 307
+ },
+ "retitles": {
+  "standards/SPEC_METHOD.md": {
+   "9. Evidence": "Evidence of claims"
+  }
+ },
+ "heading_problems": [],
+ "members_missing": [],
+ "lines_differing": [],
+ "target_sections_differing": [],
+ "unresolved_after": [
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:11",
+   "text": "`ACTIVATION` §1",
+   "reason": "range",
+   "context": "`ACTIVATION` §1–3, §5 and §7 own admission, acquisition"
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:11",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "`ACTIVATION` §1–3, §5 and §7 own admission, acquisition, effe"
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:11",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "`ACTIVATION` §1–3, §5 and §7 own admission, acquisition, effects and"
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:12",
+   "text": "§12",
+   "reason": "range",
+   "context": "`EXECUTIVE_BASELINE`, Executive attention, evaluation and action, §12–13 and §19 apply where that profile is "
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:12",
+   "text": "§19",
+   "reason": "another member is named earlier in the sentence",
+   "context": "IVE_BASELINE`, Executive attention, evaluation and action, §12–13 and §19 apply where that profile is adopted."
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:230",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "unchanged status observation (`ACTIVATION`, Roles and delegation; §7)."
+  },
+  {
+   "where": "plugins/spec/references/COORDINATED_HANDOFF.md:383",
+   "text": "§12",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§12's particular activation/return subsecti"
+  },
+  {
+   "where": "plugins/spec/references/GETTING_STARTED.md:927",
+   "text": "section 8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  construction, and proportional delivery (section 8);"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:31",
+   "text": "`ACTIVATION.md` §1",
+   "reason": "range",
+   "context": "_FRAME.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md`, Qualific"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:31",
+   "text": "§4",
+   "reason": "range",
+   "context": "NS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md`, Qualification "
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:31",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": " Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md` §1 to §4 and §7; `EVALUATION.md`, Qualification of fram"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:32",
+   "text": "`ASSURANCE.md` §7",
+   "reason": "range",
+   "context": "| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md` §7 to §13; `EVALUATION.md`, Review results"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:32",
+   "text": "§13",
+   "reason": "range",
+   "context": "| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md` §7 to §13; `EVALUATION.md`, Review results |"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:34",
+   "text": "`ASSURANCE.md` §14",
+   "reason": "range",
+   "context": "| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md` §14 to §16; `ACTIVATION.md`, The step, `ACT"
+  },
+  {
+   "where": "plugins/spec/references/REFRESH.md:34",
+   "text": "§16",
+   "reason": "range",
+   "context": "| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md` §14 to §16; `ACTIVATION.md`, The step, `ACTIVATION"
+  },
+  {
+   "where": "plugins/spec/skills/stdo-review/SKILL.md:137",
+   "text": "section 4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "section 4, Results:"
+  },
+  {
+   "where": "plugins/spec/skills/stdo-status/SKILL.md:59",
+   "text": "section 5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "   section 5."
+  },
+  {
+   "where": "plugins/spec/skills/stdo-work/SKILL.md:34",
+   "text": "§12",
+   "reason": "another member is named earlier in the sentence",
+   "context": "under §12 steps 3–4 and determines required revie"
+  },
+  {
+   "where": "release/release-note.md:79",
+   "text": "EVALUATION §2",
+   "reason": "range",
+   "context": "  lanes; `candidate-evaluate` reads first EVALUATION §2 to §4, RF-007, the"
+  },
+  {
+   "where": "release/release-note.md:79",
+   "text": "§4",
+   "reason": "range",
+   "context": "  lanes; `candidate-evaluate` reads first EVALUATION §2 to §4, RF-007, the"
+  },
+  {
+   "where": "standards/ACTIVATION.md:18",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "[REFERENCE_FRAME](REFERENCE_FRAME.md) (§5). It defines the step-level"
+  },
+  {
+   "where": "standards/ACTIVATION.md:80",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "these rows, except its delivery priority, which family F5 traces at §6."
+  },
+  {
+   "where": "standards/ACTIVATION.md:204",
+   "text": "ACTIVATION §2",
+   "reason": "range",
+   "context": "section owns that relation. ACTIVATION §2 to §7, [EVALUATION, Claims](EVALUATION."
+  },
+  {
+   "where": "standards/ACTIVATION.md:204",
+   "text": "§7",
+   "reason": "range",
+   "context": "section owns that relation. ACTIVATION §2 to §7, [EVALUATION, Claims](EVALUATION.md#cla"
+  },
+  {
+   "where": "standards/ACTIVATION.md:343",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "closed results of §7); the relation adds no independent ledg"
+  },
+  {
+   "where": "standards/ACTIVATION.md:365",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  a refinement mapped into it (§3);"
+  },
+  {
+   "where": "standards/ACTIVATION.md:543",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and its activation (§2)."
+  },
+  {
+   "where": "standards/ACTIVATION.md:672",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(§3 Disposition). Where an assessment or a "
+  },
+  {
+   "where": "standards/ACTIVATION.md:800",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "   §1): the compressing step records the comp"
+  },
+  {
+   "where": "standards/ACTIVATION.md:882",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "outcomes of §3 Admission and activation. Work does not"
+  },
+  {
+   "where": "standards/ACTIVATION.md:1031",
+   "text": "§2 step 3",
+   "reason": "no heading carries this number",
+   "context": "ext-construction-under-an-envelope), Activation), or no fit option of §2 step 3 fits the selected context to an actor's"
+  },
+  {
+   "where": "standards/ACTIVATION.md:1545",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "([FOUNDATIONS, Results](FOUNDATIONS.md#results); §3 Construction"
+  },
+  {
+   "where": "standards/ACTIVATION.md:1629",
+   "text": "§2 step 3",
+   "reason": "no heading carries this number",
+   "context": "context is measured and fitted under §2 step 3, which refines the"
+  },
+  {
+   "where": "standards/ACTIVATION.md:1696",
+   "text": "§2 step 3",
+   "reason": "no heading carries this number",
+   "context": "  reported separately; §2 step 3 refines this for the measurement of the"
+  },
+  {
+   "where": "standards/ACTIVATION.md:1804",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "disposition, with the decision owner's beside it once one is made (§3)."
+  },
+  {
+   "where": "standards/ASSURANCE.md:12",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "Consumes [FOUNDATIONS](FOUNDATIONS.md) (§2 claim, evidence, judgment,"
+  },
+  {
+   "where": "standards/ASSURANCE.md:13",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "authority; §4 [Results](FOUNDATIONS.md#results), the "
+  },
+  {
+   "where": "standards/ASSURANCE.md:19",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(§1 applicability and the execution relatio"
+  },
+  {
+   "where": "standards/ASSURANCE.md:19",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(§1 applicability and the execution relation, §6 proportionality, §7"
+  },
+  {
+   "where": "standards/ASSURANCE.md:19",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(§1 applicability and the execution relation, §6 proportionality, §7"
+  },
+  {
+   "where": "standards/ASSURANCE.md:26",
+   "text": "§7",
+   "reason": "range",
+   "context": "interface-integration law are §7 to §13; the profile that maps engagemen"
+  },
+  {
+   "where": "standards/ASSURANCE.md:26",
+   "text": "§13",
+   "reason": "range",
+   "context": "interface-integration law are §7 to §13; the profile that maps engagement roles"
+  },
+  {
+   "where": "standards/ASSURANCE.md:109",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for §1 to §16."
+  },
+  {
+   "where": "standards/ASSURANCE.md:109",
+   "text": "§16",
+   "reason": "range",
+   "context": "The table accounts for §1 to §16."
+  },
+  {
+   "where": "standards/ASSURANCE.md:115",
+   "text": "§2",
+   "reason": "range",
+   "context": "arate consumer applies. The layers are applied inside this member, by §2 to §6, which the rows below trace; [SPE"
+  },
+  {
+   "where": "standards/ASSURANCE.md:115",
+   "text": "§6",
+   "reason": "range",
+   "context": "consumer applies. The layers are applied inside this member, by §2 to §6, which the rows below trace; [SPEC_METH"
+  },
+  {
+   "where": "standards/ASSURANCE.md:115",
+   "text": "§1",
+   "reason": "range",
+   "context": "_METHOD, Evidence of claims](SPEC_METHOD.md#evidence-of-claims) names §1 to §6 as the rules of realisation proof"
+  },
+  {
+   "where": "standards/ASSURANCE.md:115",
+   "text": "§6",
+   "reason": "range",
+   "context": "D, Evidence of claims](SPEC_METHOD.md#evidence-of-claims) names §1 to §6 as the rules of realisation proof and a"
+  },
+  {
+   "where": "standards/ASSURANCE.md:115",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "this member as the owner of the taxonomy and states no application of §1."
+  },
+  {
+   "where": "standards/ASSURANCE.md:121",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "k-result), where a missing or contradicted frame result is read under §10; [EXECUTIVE_BASELINE, Coverage applicat"
+  },
+  {
+   "where": "standards/ASSURANCE.md:121",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "rface-integration-frame), which relates its families to the frames of §7, and [Module-derived unit tests](#modul"
+  },
+  {
+   "where": "standards/ASSURANCE.md:121",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ests), whose lane claims, and leaves unclosed, what the unit frame of §7 states."
+  },
+  {
+   "where": "standards/ASSURANCE.md:124",
+   "text": "§11",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ber's [Obligations](#obligations), whose evidence acquisition follows §11."
+  },
+  {
+   "where": "standards/ASSURANCE.md:125",
+   "text": "§12",
+   "reason": "another member is named earlier in the sentence",
+   "context": "located, and [Obligations](#obligations), obligation 6, which applies §12 to preserve diagnostic cause."
+  },
+  {
+   "where": "standards/ASSURANCE.md:344",
+   "text": "§8",
+   "reason": "range",
+   "context": "set, and the law of §8 to §13 that serves it, available; it ad"
+  },
+  {
+   "where": "standards/ASSURANCE.md:344",
+   "text": "§13",
+   "reason": "range",
+   "context": "set, and the law of §8 to §13 that serves it, available; it adopts no"
+  },
+  {
+   "where": "standards/ASSURANCE.md:392",
+   "text": "§13",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and in §13, is a value of the core result algebra "
+  },
+  {
+   "where": "standards/ASSURANCE.md:403",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": " declared user role, environment, and harnessed or live sandbox mode (§2) |"
+  },
+  {
+   "where": "standards/ASSURANCE.md:877",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§6)."
+  },
+  {
+   "where": "standards/ASSURANCE.md:1021",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "acceptance meaning, which stays with Product authority under §2 (P6)."
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:197",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ts stops under AC-007 and refines them under the parent-value rule of §5; [AC-010](#ac-010-material-closure), [A"
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:204",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "sidual-and-stop-kinds), whose functor-kind refs leave their laws with §5, and [Occurrence identity](TRAVERSAL_OC"
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:206",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and issues this edition's record under AC-020. RELEASE's lead imports §7 and §8 and applies no rule of them."
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:206",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ues this edition's record under AC-020. RELEASE's lead imports §7 and §8 and applies no rule of them."
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:207",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "us-basis identity resolves the record and the derivation account that §8 defines; otherwise no separate consumer"
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:207",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ition's record is its release's act under RELEASE, whose lead imports §8 and applies no rule of it, and IDENTITY"
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:207",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": " it, and IDENTITY's lead leaves the identity of a calculus edition to §8 without restating it."
+  },
+  {
+   "where": "standards/AXIOMATIC_CALCULUS.md:1179",
+   "text": "§5",
+   "reason": "possessive names another member",
+   "context": "   application satisfies AC-015 and its bound kind's §5 contract;"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:97",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ATION, Effects](ACTIVATION.md#effects) and Construction availability, §7 | the actor acquires the current subjec"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:143",
+   "text": "ACTIVATION §1",
+   "reason": "range",
+   "context": "s to ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), ACTIVATION §1 to §7, [EVALUATION, Independent assessm"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:143",
+   "text": "§7",
+   "reason": "range",
+   "context": "S, Authority kinds](FOUNDATIONS.md#authority-kinds), ACTIVATION §1 to §7, [EVALUATION, Independent assessment](E"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:158",
+   "text": "§9",
+   "reason": "another member is named earlier in the sentence",
+   "context": "rames-and-of-the-method) Derived guidance; AXIOMATIC_CALCULUS AC-008, §9 | L-18 |"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:165",
+   "text": "ACTIVATION §2 step 3",
+   "reason": "no heading carries this number",
+   "context": "r capable actor, or a truthful stop keeps the material obligations. | ACTIVATION §2 step 3, §4 Refinement; REFERENCE_FRAME RF-014 "
+  },
+  {
+   "where": "standards/CONFORMANCE.md:165",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "truthful stop keeps the material obligations. | ACTIVATION §2 step 3, §4 Refinement; REFERENCE_FRAME RF-014 | T-"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:167",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "alification](EVALUATION.md#frame-qualification) (Adequate attention), §3 Protocol | L-27 |"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:170",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "d#transitions) (Discovery, Destination change, Completion, Progress), §5 (Progress) | L-30 discovery and destina"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:173",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ATION, Configuration](ACTIVATION.md#configuration) (Reconfiguration), §3 Effects, §5 | CD-01 |"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:173",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "guration](ACTIVATION.md#configuration) (Reconfiguration), §3 Effects, §5 | CD-01 |"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:175",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "figuration](ACTIVATION.md#configuration) (Coordination across tasks), §7 | L-35 a compact result hides no blocke"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:177",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ON, Configuration](ACTIVATION.md#configuration) (Distinct relations), §2 (Activation) | L-37 a rule packet is no"
+  },
+  {
+   "where": "standards/CONFORMANCE.md:190",
+   "text": "§11",
+   "reason": "another member is named earlier in the sentence",
+   "context": "it. | each frame whose task returns a result; REFERENCE_FRAME RF-012, §11; [ACTIVATION, Context construction unde"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:24",
+   "text": "ASSURANCE §14",
+   "reason": "range",
+   "context": "module lifecycle confirmation ASSURANCE §14 to §16. The graph-execution and"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:24",
+   "text": "§16",
+   "reason": "range",
+   "context": "module lifecycle confirmation ASSURANCE §14 to §16. The graph-execution and"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:38",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "target design, the three-view design asset and the two predicates of §5."
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:48",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "reconstruction decisions of §7 Invariant reconstruction sufficiency an"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:49",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "the axiom verdicts of §7 Cross-view axiom evaluation. The Ontolo"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:51",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "[ACTIVATION, Disposition](ACTIVATION.md#disposition), as §7 Gate and"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:75",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§3)."
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:221",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "[UX](UX.md#position) refines the §4 and §10 rows for modules that"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:221",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "[UX](UX.md#position) refines the §4 and §10 rows for modules that"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:233",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "e design profile](WORLD_MODEL.md#relation-to-the-design-profile), for §8; [ODD, What an ODD product is](ODD.md#w"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:233",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "this profile's realisation modules inside the ODD ownership split, as §2 requires."
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:236",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "s and typing: [UX, Type sharing](UX.md#type-sharing), which makes the §4 preference for parsing foreign data onc"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:239",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "icket-design-review), which treats a changed governing relation under §7 as a material input change for the affe"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:248",
+   "text": "§9",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ad; [Adoption](#adoption), which classifies implementation modules by §9; [Design review questions](#design-revi"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:249",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and composition](UX.md#role-and-composition), which cites and extends §10 for UX modules; [Design review question"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:256",
+   "text": "§11",
+   "reason": "another member is named earlier in the sentence",
+   "context": "e](ACTIVATION.md#context-construction-under-an-envelope), which names §11 as the design specialisation of prompt "
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:263",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for this whole member: the head, §1 to §12 and the"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:263",
+   "text": "§12",
+   "reason": "range",
+   "context": "The table accounts for this whole member: the head, §1 to §12 and the"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:1215",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ATION, Claims](EVALUATION.md#claims) (with its freeze and revision in §3); and"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:1635",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "admission) and §7; method and assurance operations are in"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:1984",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "downstream projections until their impact is re-evaluated (§5), is a"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:1987",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "lawful frontier (§7) is a material input change for the aff"
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:1989",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "defeats a dominance relation (§7) is a material input change for that"
+  },
+  {
+   "where": "standards/EVALUATION.md:64",
+   "text": "§1",
+   "reason": "range",
+   "context": "It covers §1 to §5 of this member. Its instance prem"
+  },
+  {
+   "where": "standards/EVALUATION.md:64",
+   "text": "§5",
+   "reason": "range",
+   "context": "It covers §1 to §5 of this member. Its instance premises a"
+  },
+  {
+   "where": "standards/EVALUATION.md:85",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ualification subject; where the freeze applies: method qualification (§7) | 2, 7, 9 |"
+  },
+  {
+   "where": "standards/EVALUATION.md:93",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": " such as a design check's: the profile or work carrier that refers to §5 | 9 |"
+  },
+  {
+   "where": "standards/EVALUATION.md:101",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "what §4 decides about the review record, triage"
+  },
+  {
+   "where": "standards/EVALUATION.md:109",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "s observed or planned is assessed where the claim is relied on, under §3 and §4 of this member; no section of an"
+  },
+  {
+   "where": "standards/EVALUATION.md:109",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ved or planned is assessed where the claim is relied on, under §3 and §4 of this member; no section of another m"
+  },
+  {
+   "where": "standards/EVALUATION.md:593",
+   "text": "CONFORMANCE §1",
+   "reason": "range",
+   "context": "CONFORMANCE §1 to §4 list the cases, which are the cho"
+  },
+  {
+   "where": "standards/EVALUATION.md:593",
+   "text": "§4",
+   "reason": "range",
+   "context": "CONFORMANCE §1 to §4 list the cases, which are the choices n"
+  },
+  {
+   "where": "standards/EVALUATION.md:594",
+   "text": "§5",
+   "reason": "possessive names another member",
+   "context": "last two rows; its §5 maps the method discriminators to cases"
+  },
+  {
+   "where": "standards/EVALUATION.md:655",
+   "text": "ACTIVATION §2 step 3",
+   "reason": "no heading carries this number",
+   "context": "representation, measured as ACTIVATION §2 step 3 measures it, against the"
+  },
+  {
+   "where": "standards/EVALUATION.md:680",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "sufficiency of §6; it creates no second process. A fresh "
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:11",
+   "text": "§5",
+   "reason": "range",
+   "context": "prohibitions, and the explanation of their allocation (§5 to §10); the"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:11",
+   "text": "§10",
+   "reason": "range",
+   "context": "prohibitions, and the explanation of their allocation (§5 to §10); the"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:13",
+   "text": "§12",
+   "reason": "range",
+   "context": ", evaluation and action](#executive-attention-evaluation-and-action), §12 to §15); the reading of"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:13",
+   "text": "§15",
+   "reason": "range",
+   "context": "ation and action](#executive-attention-evaluation-and-action), §12 to §15); the reading of"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:15",
+   "text": "§16",
+   "reason": "range",
+   "context": "adoption, project configuration, qualification and closure (§16 to §22)."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:15",
+   "text": "§22",
+   "reason": "range",
+   "context": "adoption, project configuration, qualification and closure (§16 to §22)."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:33",
+   "text": "ASSURANCE §7",
+   "reason": "range",
+   "context": "ASSURANCE §7 to §13. Each clause names the principle"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:33",
+   "text": "§13",
+   "reason": "range",
+   "context": "ASSURANCE §7 to §13. Each clause names the principle that r"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:103",
+   "text": "§16",
+   "reason": "another member is named earlier in the sentence",
+   "context": "guration](ACTIVATION.md#configuration), Admission of a configuration; §16)."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:113",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§7 owns the Product-binding relation, and "
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:128",
+   "text": "ASSURANCE §1",
+   "reason": "range",
+   "context": " testing taxonomy, claim, ordinary user path and acceptance meaning | ASSURANCE §1 to §3 and §7; the current Product, requ"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:128",
+   "text": "§3",
+   "reason": "range",
+   "context": "y, claim, ordinary user path and acceptance meaning | ASSURANCE §1 to §3 and §7; the current Product, requiremen"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:128",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "m, ordinary user path and acceptance meaning | ASSURANCE §1 to §3 and §7; the current Product, requirements, acc"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:144",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§7). Mutable authoring source, the presenc"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:265",
+   "text": "§12 step 4",
+   "reason": "another member is named earlier in the sentence",
+   "context": " field binds the coordinated branch's work result and is read only at §12 step 4, which the row names."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:272",
+   "text": "§16",
+   "reason": "another member is named earlier in the sentence",
+   "context": "), where existing authority selects it or another configuration under §16; [Profile qualification](#profile-quali"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:278",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for this whole member: the lead and §1 to §22, each"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:278",
+   "text": "§22",
+   "reason": "range",
+   "context": "The table accounts for this whole member: the lead and §1 to §22, each"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:572",
+   "text": "§12 step 4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  permits it (§12 step 4);"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:649",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "([ACTIVATION, Configuration](ACTIVATION.md#configuration), Example; §7);"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:801",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§2)."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:866",
+   "text": "§8",
+   "reason": "range",
+   "context": "ion grant existing authority admits ([Profile terms](#profile-terms), §8 to §10). It is"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:866",
+   "text": "§10",
+   "reason": "range",
+   "context": "ant existing authority admits ([Profile terms](#profile-terms), §8 to §10). It is"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:902",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  would decide on its own effects, so the Executive makes none (§6); a"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:904",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  revalidates the drift locks before activation and disposition (§6); an"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:906",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  no Worker result (§5 Work result); an effectful activation c"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:913",
+   "text": "§12 step 4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  action is taken (§12 step 4, §13); and a"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:913",
+   "text": "§13",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  action is taken (§12 step 4, §13); and a"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:942",
+   "text": "§13",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§13; P6, P0):"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1021",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "p-results-and-disposition) maps it to for \"a candidate is available\" (§5 Work result); each evaluation the Worke"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1136",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§8) disposes every family as one of (P2, P"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1158",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§4)."
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1225",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§5) to the sufficient execution intake of "
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1234",
+   "text": "ASSURANCE §7",
+   "reason": "range",
+   "context": "  oracles and forbidden-path exclusions (ASSURANCE §7 to §9);"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1234",
+   "text": "§9",
+   "reason": "range",
+   "context": "  oracles and forbidden-path exclusions (ASSURANCE §7 to §9);"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1268",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "read as in §5 Work result; the mapping applies only a"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1451",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and of the Executive's exclusions (§8):"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1597",
+   "text": "ASSURANCE §7",
+   "reason": "range",
+   "context": "  inventory (ASSURANCE §7 to §9);"
+  },
+  {
+   "where": "standards/EXECUTIVE_BASELINE.md:1597",
+   "text": "§9",
+   "reason": "range",
+   "context": "  inventory (ASSURANCE §7 to §9);"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:47",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "decision rule (§4 Conjunction of results); and a relation"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:583",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "he step](ACTIVATION.md#the-step) including the construction relation, §4; [SPEC_METHOD, Bounded execution in thi"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:587",
+   "text": "EVALUATION §1",
+   "reason": "range",
+   "context": "essment and acceptance | [EVALUATION, Claims](EVALUATION.md#claims) | EVALUATION §1 to §5 | 1, 2, 3, 6, 7, 8, 9 |"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:587",
+   "text": "§5",
+   "reason": "range",
+   "context": "tance | [EVALUATION, Claims](EVALUATION.md#claims) | EVALUATION §1 to §5 | 1, 2, 3, 6, 7, 8, 9 |"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:591",
+   "text": "SPEC_METHOD §1",
+   "reason": "range",
+   "context": "tenant binding | [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:591",
+   "text": "§3",
+   "reason": "range",
+   "context": "SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:591",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "_METHOD, The chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9 |"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:591",
+   "text": "§9",
+   "reason": "range",
+   "context": "HOD, The chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9 |"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:591",
+   "text": "§11",
+   "reason": "range",
+   "context": "he chain](SPEC_METHOD.md#the-chain) | SPEC_METHOD §1 to §3, §6, §9 to §11 | 1, 2, 3, 4, 5, 6, 8, 9 |"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:612",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  its own. §2 Work boundary is the object that P0's b"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:613",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "  commitment states. §2 Accounts of a construction states a dis"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:617",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "- PROFILES: §1 owns the family-import rule, which fami"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:617",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "s a profile imports and how a row cites them under the import rule of §2, that every profile table cites in its"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:618",
+   "text": "§2",
+   "reason": "range",
+   "context": "  premise column; §2 to §6 index the profiles, whose own tab"
+  },
+  {
+   "where": "standards/FOUNDATIONS.md:618",
+   "text": "§6",
+   "reason": "range",
+   "context": "  premise column; §2 to §6 index the profiles, whose own tables tr"
+  },
+  {
+   "where": "standards/GLOSSARY.md:170",
+   "text": "ACTIVATION §1",
+   "reason": "range",
+   "context": "the closed result of ACTIVATION §1 to §3 and §7, and the qualification of"
+  },
+  {
+   "where": "standards/GLOSSARY.md:170",
+   "text": "§3",
+   "reason": "range",
+   "context": "the closed result of ACTIVATION §1 to §3 and §7, and the qualification of"
+  },
+  {
+   "where": "standards/GLOSSARY.md:170",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "the closed result of ACTIVATION §1 to §3 and §7, and the qualification of"
+  },
+  {
+   "where": "standards/GLOSSARY.md:212",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(P3). §8 names the build tenant, the realisation"
+  },
+  {
+   "where": "standards/GLOSSARY.md:214",
+   "text": "§11",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§11, and the multi-build-tenant work item a"
+  },
+  {
+   "where": "standards/GLOSSARY.md:215",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "cite those owners and name §8 as relation clause (§2; P1, P3)."
+  },
+  {
+   "where": "standards/GLOSSARY.md:215",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "cite those owners and name §8 as relation clause (§2; P1, P3)."
+  },
+  {
+   "where": "standards/GLOSSARY.md:339",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "imports (§2; P1, P3)."
+  },
+  {
+   "where": "standards/GLOSSARY.md:357",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ebra`](FOUNDATIONS.md#algebra); `Semantic Equivalence` of concepts in §5 is another concept |"
+  },
+  {
+   "where": "standards/IDENTITY.md:10",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "implementations. It consumes [FOUNDATIONS](FOUNDATIONS.md) §2, where"
+  },
+  {
+   "where": "standards/IDENTITY.md:14",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "applies the scoped identity of §2 to every identity within the calculus,"
+  },
+  {
+   "where": "standards/ODD.md:356",
+   "text": "§11.8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "function that refines one outer vector, with the §11.8 environment as its"
+  },
+  {
+   "where": "standards/ODD.md:366",
+   "text": "§11.8",
+   "reason": "another member is named earlier in the sentence",
+   "context": ", Totality and refinement](ACTIVATION.md#totality-and-refinement), to §11.8, to the outer"
+  },
+  {
+   "where": "standards/POSTING_GUIDE.md:14",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "(§10 below). Every clause names the principl"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:29",
+   "text": "§1",
+   "reason": "range",
+   "context": "owned here: product-definition-routing (§1 to §4, [Recursive discovery and explici"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:29",
+   "text": "§4",
+   "reason": "range",
+   "context": "owned here: product-definition-routing (§1 to §4, [Recursive discovery and explicit comp"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:32",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "member's family table (F12) closes §1."
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:117",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "forms the method accepts as interoperability boundaries: this member (§1, §4); any widening of Product scope to "
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:117",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "s the method accepts as interoperability boundaries: this member (§1, §4); any widening of Product scope to an e"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:122",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for §1 to §12 and for [FOUNDATIONS, Ontology]("
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:122",
+   "text": "§12",
+   "reason": "range",
+   "context": "The table accounts for §1 to §12 and for [FOUNDATIONS, Ontology](FOUNDAT"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:135",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "oject's mechanics for several tenants are bound as local axioms under §6; [GLOSSARY, Index contract](GLOSSARY.md"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:136",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "rts), whose import of the lineage concepts is a Semantic Import under §5; [GLOSSARY, Locator law](GLOSSARY.md#lo"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:703",
+   "text": "§4",
+   "reason": "possessive names another member",
+   "context": "its §4 the shape of a frame-set declaration; a"
+  },
+  {
+   "where": "standards/PRODUCT_DEFINITION.md:1108",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§2 states (P3, P5, P6)."
+  },
+  {
+   "where": "standards/PROFILES.md:5",
+   "text": "§2",
+   "reason": "range",
+   "context": "([The boundary](#the-boundary)), and indexes the profiles (§2 to §6). A profile is a domain or"
+  },
+  {
+   "where": "standards/PROFILES.md:5",
+   "text": "§6",
+   "reason": "range",
+   "context": "([The boundary](#the-boundary)), and indexes the profiles (§2 to §6). A profile is a domain or"
+  },
+  {
+   "where": "standards/PROFILES.md:68",
+   "text": "§11.8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "efinement) to graph functions, with the cumulative environment law of §11.8 declared as its specialised contract fo"
+  },
+  {
+   "where": "standards/PROFILES.md:91",
+   "text": "ASSURANCE §14",
+   "reason": "range",
+   "context": "ASSURANCE §14 to §16, and its core rule and non-goals"
+  },
+  {
+   "where": "standards/PROFILES.md:91",
+   "text": "§16",
+   "reason": "range",
+   "context": "ASSURANCE §14 to §16, and its core rule and non-goals [SPEC_"
+  },
+  {
+   "where": "standards/README.md:64",
+   "text": "§1",
+   "reason": "range",
+   "context": "NCE.md) | 2 | the cases this corpus must pass before it is qualified (§1 to §4) and the complete expected distin"
+  },
+  {
+   "where": "standards/README.md:64",
+   "text": "§4",
+   "reason": "range",
+   "context": ") | 2 | the cases this corpus must pass before it is qualified (§1 to §4) and the complete expected distinctions"
+  },
+  {
+   "where": "standards/README.md:64",
+   "text": "§5",
+   "reason": "no heading carries this number",
+   "context": "or method discriminators by those cases and by logical-review checks (§5) |"
+  },
+  {
+   "where": "standards/README.md:65",
+   "text": "§1",
+   "reason": "no heading carries this number",
+   "context": "d) | 3 | the core boundary and the import rule every profile applies (§1), and the index of the profiles (§2 to "
+  },
+  {
+   "where": "standards/README.md:65",
+   "text": "§2",
+   "reason": "range",
+   "context": "mport rule every profile applies (§1), and the index of the profiles (§2 to §6) |"
+  },
+  {
+   "where": "standards/README.md:65",
+   "text": "§6",
+   "reason": "range",
+   "context": "rule every profile applies (§1), and the index of the profiles (§2 to §6) |"
+  },
+  {
+   "where": "standards/README.md:82",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "S, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing) and §3. The"
+  },
+  {
+   "where": "standards/README.md:154",
+   "text": "ACTIVATION §2 step 3",
+   "reason": "no heading carries this number",
+   "context": "tested under ACTIVATION §2 step 3 on the whole acquired context, which"
+  },
+  {
+   "where": "standards/REFERENCE_FRAME.md:158",
+   "text": "ACTIVATION §2 step 2",
+   "reason": "no heading carries this number",
+   "context": "(excluded, external, unresolved, translated, invalidation-sensitive): ACTIVATION §2 step 2, applying [AC-011](AXIOMATIC_CALCULUS.m"
+  },
+  {
+   "where": "standards/REFERENCE_FRAME.md:169",
+   "text": "ACTIVATION §2 step 3",
+   "reason": "no heading carries this number",
+   "context": "he owner of the grant or envelope (another actor, a larger envelope): ACTIVATION §2 step 3 | 7, 8 |"
+  },
+  {
+   "where": "standards/REFERENCE_FRAME.md:544",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ACTIVATION.md#closed-result-and-reuse); `conjoin` and `translate` are §6;"
+  },
+  {
+   "where": "standards/REFERENCE_FRAME.md:545",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "`audit_coverage` is §8, which maps the statuses of its ledger "
+  },
+  {
+   "where": "standards/REFERENCE_FRAME.md:546",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "`revise` is §10. [EVALUATION, Qualification of frames a"
+  },
+  {
+   "where": "standards/RELEASE.md:12",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "Foundation to law. It consumes [FOUNDATIONS](FOUNDATIONS.md) (§2 the"
+  },
+  {
+   "where": "standards/RELEASE.md:15",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "once; §4 [Results](FOUNDATIONS.md#results), the "
+  },
+  {
+   "where": "standards/RELEASE.md:19",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "version), [EVALUATION](EVALUATION.md) (§1 claims, §5 acceptance),"
+  },
+  {
+   "where": "standards/RELEASE.md:19",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "version), [EVALUATION](EVALUATION.md) (§1 claims, §5 acceptance),"
+  },
+  {
+   "where": "standards/RELEASE.md:121",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for §1 to §9 and for [FOUNDATIONS, Ontology](F"
+  },
+  {
+   "where": "standards/RELEASE.md:121",
+   "text": "§9",
+   "reason": "range",
+   "context": "The table accounts for §1 to §9 and for [FOUNDATIONS, Ontology](FOUNDAT"
+  },
+  {
+   "where": "standards/RELEASE.md:122",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "objects. §10 records open questions and decides noth"
+  },
+  {
+   "where": "standards/RELEASE.md:136",
+   "text": "§2",
+   "reason": "range",
+   "context": "D.md#lineage-and-release) refers the process for cutting a release to §2 to §8 and applies none of it."
+  },
+  {
+   "where": "standards/RELEASE.md:136",
+   "text": "§8",
+   "reason": "range",
+   "context": "ineage-and-release) refers the process for cutting a release to §2 to §8 and applies none of it."
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:168",
+   "text": "EVALUATION §1",
+   "reason": "range",
+   "context": ".md#condition-based-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:168",
+   "text": "§3",
+   "reason": "range",
+   "context": "ed-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:168",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "losure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:168",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:178",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for §1 to §3, [Lineage and release](#lineage-a"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:178",
+   "text": "§3",
+   "reason": "range",
+   "context": "The table accounts for §1 to §3, [Lineage and release](#lineage-and-rel"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:178",
+   "text": "§9",
+   "reason": "range",
+   "context": "ccounts for §1 to §3, [Lineage and release](#lineage-and-release) and §9 to §11. [Canonical statement](#canonica"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:178",
+   "text": "§11",
+   "reason": "range",
+   "context": "s for §1 to §3, [Lineage and release](#lineage-and-release) and §9 to §11. [Canonical statement](#canonical-state"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:183",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "the rows §8 applies and the families that trace its"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:191",
+   "text": "§10",
+   "reason": "another member is named earlier in the sentence",
+   "context": "e 1, where a tenant's bindings are recorded as design decisions under §10."
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:192",
+   "text": "§8",
+   "reason": "possessive names another member",
+   "context": "on-artifact-practice), whose discipline, with the layer checks of its §8, keeps each sentence in its layer and a"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:197",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ev-proof), which takes the install and development-product roles from §6; [POSTING_GUIDE, Shared method adoption"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:261",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§2 (P3)."
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:482",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§4 Composition). The vocabulary is optiona"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:861",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "NCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and §6 | 7, 9 |"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1156",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "including compliance escrow, and §4 the ticket mechanics; a profile may"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1704",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§7). The"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1709",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "this member applies it to delivery and correction (§4) and states no"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1723",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "boundary) and §3 (P0); the complete enclosing-relation a"
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1772",
+   "text": "ASSURANCE §1",
+   "reason": "range",
+   "context": "and significant path coverage are ASSURANCE §1 to §6 (P6)."
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1772",
+   "text": "§6",
+   "reason": "range",
+   "context": "and significant path coverage are ASSURANCE §1 to §6 (P6)."
+  },
+  {
+   "where": "standards/TICKETS.md:640",
+   "text": "§1",
+   "reason": "range",
+   "context": "The table accounts for §1 to §9, and for [POSTING_GUIDE, Boundary"
+  },
+  {
+   "where": "standards/TICKETS.md:640",
+   "text": "§9",
+   "reason": "range",
+   "context": "The table accounts for §1 to §9, and for [POSTING_GUIDE, Boundary](POST"
+  },
+  {
+   "where": "standards/TICKETS.md:647",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "-ruling-continuity), whose record lives in the carrier selected under §5."
+  },
+  {
+   "where": "standards/TICKETS.md:649",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "nded shapes](#recommended-shapes), where another shape is bound under §2 only with the same fields."
+  },
+  {
+   "where": "standards/TICKETS.md:650",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ose close review takes its mechanics, escrow and classifications from §3, and [Change classes](SPEC_METHOD.md#ch"
+  },
+  {
+   "where": "standards/TICKETS.md:650",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "where a close classification that names a layer is a result mapped at §3 and carries the class at which the work"
+  },
+  {
+   "where": "standards/TICKETS.md:650",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "e declared states and the close classifications are results mapped at §3; [Condition-based closure and reuse](#c"
+  },
+  {
+   "where": "standards/TICKETS.md:650",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "es](#recommended-shapes), whose sprint manifest carries the fields of §3."
+  },
+  {
+   "where": "standards/TICKETS.md:651",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "md#change-classes), which has the class recorded on the carrier under §4 Change class; [Sprint admission](#sprin"
+  },
+  {
+   "where": "standards/TICKETS.md:651",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "lection), whose ticket-shaped contract carries the required fields of §4; [Recommended shapes](#recommended-shap"
+  },
+  {
+   "where": "standards/TICKETS.md:653",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "pes), whose migration ticket carries the declaration and checklist of §6."
+  },
+  {
+   "where": "standards/TICKETS.md:669",
+   "text": "§12",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ECUTIVE_BASELINE, Profile terms](EXECUTIVE_BASELINE.md#profile-terms)/§12's triage"
+  },
+  {
+   "where": "standards/TICKETS.md:670",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and repair decisions, §7's closure and §8's ticket shape."
+  },
+  {
+   "where": "standards/TICKETS.md:670",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "and repair decisions, §7's closure and §8's ticket shape."
+  },
+  {
+   "where": "standards/TICKETS.md:763",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§1). Admission or renewal of the basis bel"
+  },
+  {
+   "where": "standards/TICKETS.md:896",
+   "text": "§1",
+   "reason": "another member is named earlier in the sentence",
+   "context": ", Outcome conservation](SPEC_METHOD.md#outcome-conservation) (P2, P6; §1, Milestones)."
+  },
+  {
+   "where": "standards/UX.md:38",
+   "text": "§8",
+   "reason": "another member is named earlier in the sentence",
+   "context": "urface governed by this profile binds them to the Msg-replay proof of §8"
+  },
+  {
+   "where": "standards/UX.md:40",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§7. Direction: profile to tier 2; preserve"
+  },
+  {
+   "where": "standards/UX.md:47",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§3), as [FOUNDATIONS, Vocabulary of standi"
+  },
+  {
+   "where": "standards/UX.md:78",
+   "text": "§15",
+   "reason": "another member is named earlier in the sentence",
+   "context": "design module before implementation proceeds (P5, P6; §15 states the"
+  },
+  {
+   "where": "standards/UX.md:104",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "modules that realise a UX surface (§2); where a row's rule refines a"
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§4",
+   "reason": "range",
+   "context": "guage-mandate): this profile; the two compliance tests, the test over §4 to §10 with no §13 failure pattern and "
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§10",
+   "reason": "range",
+   "context": "mandate): this profile; the two compliance tests, the test over §4 to §10 with no §13 failure pattern and the tes"
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§13",
+   "reason": "another member is named earlier in the sentence",
+   "context": "is profile; the two compliance tests, the test over §4 to §10 with no §13 failure pattern and the test over §4 to"
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§4",
+   "reason": "range",
+   "context": "the test over §4 to §10 with no §13 failure pattern and the test over §4 to §8, differ in scope; §15 applies the"
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§8",
+   "reason": "range",
+   "context": "st over §4 to §10 with no §13 failure pattern and the test over §4 to §8, differ in scope; §15 applies the stric"
+  },
+  {
+   "where": "standards/UX.md:128",
+   "text": "§15",
+   "reason": "another member is named earlier in the sentence",
+   "context": "h no §13 failure pattern and the test over §4 to §8, differ in scope; §15 applies the stricter under the fail-clo"
+  },
+  {
+   "where": "standards/UX.md:147",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "n-under-an-envelope), which routes prompt construction for UX work to §7; [Relationship to other members](#relat"
+  },
+  {
+   "where": "standards/UX.md:147",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "members), where a UX surface over world-model state still binds under §7; [Process model without stack mandate]("
+  },
+  {
+   "where": "standards/UX.md:147",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": " discretion](#realisation-discretion), whose compliance tests require §7 to hold; [Adoption](#adoption), step 5;"
+  },
+  {
+   "where": "standards/UX.md:147",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "eeps the UX layer from becoming the hidden constructive carrier under §3; [Failure patterns](#failure-patterns),"
+  },
+  {
+   "where": "standards/UX.md:148",
+   "text": "§4",
+   "reason": "range",
+   "context": "tion against the [Process model](#process-model), the first requiring §4 to §8 and the second §4 to §10 to hold;"
+  },
+  {
+   "where": "standards/UX.md:148",
+   "text": "§8",
+   "reason": "range",
+   "context": "gainst the [Process model](#process-model), the first requiring §4 to §8 and the second §4 to §10 to hold; [Adop"
+  },
+  {
+   "where": "standards/UX.md:148",
+   "text": "§4",
+   "reason": "range",
+   "context": "s model](#process-model), the first requiring §4 to §8 and the second §4 to §10 to hold; [Adoption](#adoption), "
+  },
+  {
+   "where": "standards/UX.md:148",
+   "text": "§10",
+   "reason": "range",
+   "context": "l](#process-model), the first requiring §4 to §8 and the second §4 to §10 to hold; [Adoption](#adoption), steps 4"
+  },
+  {
+   "where": "standards/UX.md:198",
+   "text": "§12",
+   "reason": "another member is named earlier in the sentence",
+   "context": "compliance escrow under §12 when the sprint boundary makes deferred"
+  },
+  {
+   "where": "standards/UX.md:202",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "state still bind through AssetSurface, or its equivalent, under §7 (P6)."
+  },
+  {
+   "where": "standards/UX.md:270",
+   "text": "§4",
+   "reason": "range",
+   "context": "realisation that preserves §4 to §8 is compliant with this profile. T"
+  },
+  {
+   "where": "standards/UX.md:270",
+   "text": "§8",
+   "reason": "range",
+   "context": "realisation that preserves §4 to §8 is compliant with this profile. This"
+  },
+  {
+   "where": "standards/UX.md:296",
+   "text": "§4",
+   "reason": "range",
+   "context": "frameworks; it tests realisations against §4 to §8 (P1)."
+  },
+  {
+   "where": "standards/UX.md:296",
+   "text": "§8",
+   "reason": "range",
+   "context": "frameworks; it tests realisations against §4 to §8 (P1)."
+  },
+  {
+   "where": "standards/UX.md:314",
+   "text": "§4",
+   "reason": "range",
+   "context": "realisations. A realisation is compliant with this profile when §4 to §10"
+  },
+  {
+   "where": "standards/UX.md:314",
+   "text": "§10",
+   "reason": "range",
+   "context": "realisations. A realisation is compliant with this profile when §4 to §10"
+  },
+  {
+   "where": "standards/UX.md:440",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§2) and the product is a cooperative bound"
+  },
+  {
+   "where": "standards/UX.md:750",
+   "text": "§7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "    §7)?"
+  },
+  {
+   "where": "standards/UX.md:776",
+   "text": "§11",
+   "reason": "possessive names another member",
+   "context": " the surface carries its Msg-replay proof and the surface carries its §11 declarations, unless a recorded exempti"
+  },
+  {
+   "where": "standards/UX.md:781",
+   "text": "§4",
+   "reason": "range",
+   "context": "| surface review | `compliant` | satisfied | §4 to §10 hold under inspection and no [Fa"
+  },
+  {
+   "where": "standards/UX.md:781",
+   "text": "§10",
+   "reason": "range",
+   "context": "| surface review | `compliant` | satisfied | §4 to §10 hold under inspection and no [Failure p"
+  },
+  {
+   "where": "standards/UX.md:781",
+   "text": "§4",
+   "reason": "range",
+   "context": "cess-model-without-stack-mandate) counts a realisation that preserves §4 to §8 as compliant. The tests differ in"
+  },
+  {
+   "where": "standards/UX.md:781",
+   "text": "§8",
+   "reason": "range",
+   "context": "odel-without-stack-mandate) counts a realisation that preserves §4 to §8 as compliant. The tests differ in scope"
+  },
+  {
+   "where": "standards/UX.md:782",
+   "text": "§4",
+   "reason": "range",
+   "context": "](#process-model-without-stack-mandate) rejects is used, or a rule of §4 to §10 does not hold under inspection; "
+  },
+  {
+   "where": "standards/UX.md:782",
+   "text": "§10",
+   "reason": "range",
+   "context": "cess-model-without-stack-mandate) rejects is used, or a rule of §4 to §10 does not hold under inspection; the pat"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:49",
+   "text": "§6",
+   "reason": "another member is named earlier in the sentence",
+   "context": "of §6 and its admissibility test of §9. Direc"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:49",
+   "text": "§9",
+   "reason": "another member is named earlier in the sentence",
+   "context": "of §6 and its admissibility test of §9. Direction: profile to tier 1;"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:54",
+   "text": "§2",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§2 Object or P3 re-evaluates the binding ("
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:57",
+   "text": "§3",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§3), as [FOUNDATIONS, Vocabulary of standi"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:199",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "ains candidate-class; [Units](#units), Markov Object, whose theory is §4; [Verification by treatment](#verificat"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:199",
+   "text": "§4",
+   "reason": "another member is named earlier in the sentence",
+   "context": "t), where a verification battery is not a closed Markov blanket under §4 Epistemic status; [Results of this prof"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:488",
+   "text": "§8",
+   "reason": "possessive names another member",
+   "context": "pressure that also appears in DESIGN_MODULE, whose §8 Theoretical framing"
+  },
+  {
+   "where": "standards/WORLD_MODEL.md:1188",
+   "text": "§5",
+   "reason": "another member is named earlier in the sentence",
+   "context": "§5's hypothesis standing, and candidate-cl"
+  },
+  {
+   "where": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md:76",
+   "text": "TICKETS §5",
+   "reason": "sign inside code",
+   "context": "  and authoritative binding: `<existing carrier under TICKETS §5>`;"
+  },
+  {
+   "where": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md:110",
+   "text": "§2",
+   "reason": "no heading carries this number",
+   "context": "VATION.md#closed-result-and-reuse). Select sufficient attention under §2; excluded"
+  },
+  {
+   "where": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md:112",
+   "text": "§6",
+   "reason": "possessive names another member",
+   "context": "adopted, its §6 attention cycle governs the selected Pr"
+  },
+  {
+   "where": "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md:300",
+   "text": "section 7",
+   "reason": "another member is named earlier in the sentence",
+   "context": "section 7)."
+  }
+ ],
+ "link_text_naming_another_section_before": [
+  {
+   "where": "standards/DESIGN_MODULE.md:206",
+   "text": "ASSURANCE §14 to §16",
+   "sign": "16",
+   "target": "standards/ASSURANCE.md :: Design-to-module evidence route",
+   "enclosing": [
+    "14"
+   ]
+  },
+  {
+   "where": "standards/DESIGN_MODULE.md:219",
+   "text": "ASSURANCE §14 to §16",
+   "sign": "16",
+   "target": "standards/ASSURANCE.md :: Design-to-module evidence route",
+   "enclosing": [
+    "14"
+   ]
+  },
+  {
+   "where": "standards/EVALUATION.md:589",
+   "text": "CONFORMANCE §1–§5",
+   "sign": "5",
+   "target": "standards/CONFORMANCE.md :: Counterexample cases",
+   "enclosing": [
+    "1"
+   ]
+  },
+  {
+   "where": "standards/IDENTITY.md:332",
+   "text": "RELEASE §1 and §2",
+   "sign": "1",
+   "target": "standards/RELEASE.md :: Release identities",
+   "enclosing": [
+    "2"
+   ]
+  },
+  {
+   "where": "standards/README.md:39",
+   "text": "ASSURANCE §14 to §16",
+   "sign": "16",
+   "target": "standards/ASSURANCE.md :: Design-to-module evidence route",
+   "enclosing": [
+    "14"
+   ]
+  },
+  {
+   "where": "standards/SPEC_METHOD.md:1339",
+   "text": "RELEASE §2 to §8",
+   "sign": "8",
+   "target": "standards/RELEASE.md :: Release identities",
+   "enclosing": [
+    "2"
+   ]
+  }
+ ]
+}

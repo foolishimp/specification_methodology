@@ -26,28 +26,28 @@ Routes, in bytes:
 
 1. [AXIOMATIC_CALCULUS, AC-003 Reference closure](../AXIOMATIC_CALCULUS.md#ac-003-reference-closure): 435.
 2. [AXIOMATIC_CALCULUS, AC-004 Relation typing](../AXIOMATIC_CALCULUS.md#ac-004-relation-typing): 238.
-3. [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 7975.
+3. [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
 4. [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1537.
 5. [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9050.
-6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26063.
+6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26265.
 7. [TRAVERSAL_OCCURRENCE, Occurrence identity](../TRAVERSAL_OCCURRENCE.md#occurrence-identity): 2066.
 8. [TRAVERSAL_OCCURRENCE, Candidate, judgment, event and relation separation](../TRAVERSAL_OCCURRENCE.md#candidate-judgment-event-and-relation-separation): 4775.
 9. [TRAVERSAL_OCCURRENCE, Causality and typed lineage](../TRAVERSAL_OCCURRENCE.md#causality-and-typed-lineage): 1078.
-10. [TRAVERSAL_OCCURRENCE, Mutable-subject effect relation](../TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation): 7413.
+10. [TRAVERSAL_OCCURRENCE, Mutable-subject effect relation](../TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation): 7446.
 11. [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
-12. [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1197.
-13. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3588.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
-15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 14.
-16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 25785; family-table rows 3, 4, 6, 9 and 18 of 19.
-18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13392; family-table rows 1, 2, 4, 5, 6, 7, 8 and 9 of 9.
-19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-20. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-21. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+12. [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1225.
+13. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 14.
+16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 26558; family-table rows 3, 4, 6, 9 and 18 of 19.
+18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13539; family-table rows 1, 2, 4, 5, 6, 7, 8 and 9 of 9.
+19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 8, 9 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 8, 9 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -59,8 +59,8 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 205244; read first 9272; bound outside the routes 41695.
+Bytes: routes 211440; read first 9362; bound outside the routes 44288.
 
 [Common lines](../README.md#capability-envelope).
 

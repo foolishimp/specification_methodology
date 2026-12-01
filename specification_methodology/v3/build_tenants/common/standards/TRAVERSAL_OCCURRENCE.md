@@ -3,18 +3,18 @@
 Tier 3. The `a_c` traversal occurrence profile over mutable subjects: an
 optional model-family signature for immutable application histories. It
 imports [AXIOMATIC_CALCULUS](AXIOMATIC_CALCULUS.md) by reference under
-[PROFILES §1](PROFILES.md#1-the-boundary) and restates none of it: the
+[PROFILES, The boundary](PROFILES.md#the-boundary) and restates none of it: the
 signature, `RecordKind_ac` and `Population_M` are
-[AXIOMATIC_CALCULUS §2](AXIOMATIC_CALCULUS.md#2-signature); the typed
-records are [§3](AXIOMATIC_CALCULUS.md#3-typed-records); reference closure
+[AXIOMATIC_CALCULUS, Signature](AXIOMATIC_CALCULUS.md#signature); the typed
+records are [AXIOMATIC_CALCULUS, Typed records](AXIOMATIC_CALCULUS.md#typed-records); reference closure
 is [AC-003](AXIOMATIC_CALCULUS.md#ac-003-reference-closure); the traversal
 record and the functor kinds F_D, F_P and F_H are
-[§5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds), with typed
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds), with typed
 composition at [AC-016](AXIOMATIC_CALCULUS.md#ac-016-typed-composition);
-the calculus basis is [§8](AXIOMATIC_CALCULUS.md#8-calculus-identity). The
-core result algebra is [FOUNDATIONS §4 Results](FOUNDATIONS.md#results),
+the calculus basis is [AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity). The
+core result algebra is [FOUNDATIONS, Results](FOUNDATIONS.md#results),
 and the effect refinement this profile refines is
-[ACTIVATION §3 Effects](ACTIVATION.md#effects).
+[ACTIVATION, Effects](ACTIVATION.md#effects).
 Here occurrence, lineage, frontier, cut and projection name only this
 profile's sorts and relations: `Occurrence`, its `lineage_refs` and typed
 lineage relations, `EventFrontier`, `SemanticAdmissionCut` and
@@ -53,11 +53,11 @@ consumer identities (P6, P1).
 
 This member is material family F19, traversal occurrence. The table below
 shows which of its rules follow from which premises, in the format of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law),
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. The family imports
-two families under [PROFILES §1](PROFILES.md#1-the-boundary): F3, results
-and their combination ([FOUNDATIONS §4 Results](FOUNDATIONS.md#results)),
-and F9, the `a_c` calculus ([AXIOMATIC_CALCULUS §1](AXIOMATIC_CALCULUS.md#1-position)).
+two families under [PROFILES, The boundary](PROFILES.md#the-boundary): F3, results
+and their combination ([FOUNDATIONS, Results](FOUNDATIONS.md#results)),
+and F9, the `a_c` calculus ([AXIOMATIC_CALCULUS, Position](AXIOMATIC_CALCULUS.md#position)).
 Its instance premises hold where a Product adopts the profile; they are
 adopted with it and do not follow from the foundations (P1, P6):
 
@@ -69,7 +69,7 @@ adopted with it and do not follow from the foundations (P1, P6):
 
 Standing of the commitments cited: P0 recovered; P1, P3 and P6
 independent; P4b derived from P0 and P2, and P5 derived from P0 and P6
-([FOUNDATIONS §3](FOUNDATIONS.md#3-commitments)).
+([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)).
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
@@ -80,17 +80,17 @@ independent; P4b derived from P0 and P2, and P5 derived from P0 and P6
 | P1 (independent); P6 (independent) | By P1 a representation does not carry its meaning, and by P6 evaluation, admission and decision are separate authorities, so a candidate, its judgment, its admitting event and the materialised relation stay distinct; precedence orders admitted facts and decides no authority | [Candidate, judgment, event and relation separation](#candidate-judgment-event-and-relation-separation), [OP-004](#op-004-precedence-is-not-authority) | the precedence law, evaluators and authorities of an application: the adopting Product | 2, 9 |
 | P3 (independent); P6 (independent) | By P3 a relation holds only on its declared basis, and by P6 only an authority admits it, so cause is admitted typed lineage and is never inferred from time, order, adjacency, containment or correlation | [Causality and typed lineage](#causality-and-typed-lineage), [OP-001](#op-001-seed-acyclicity) | which causal claims an application admits: the adopting Product, under its authorities; that each identity or causal subgraph is acyclic: a policy of this member, chosen so that every lineage walk ends at a first cause | 2, 9 |
 | P3 (independent); P4b (derived from P0 and P2); P5 (derived from P0 and P6) | By P3 a projection binds its exact inputs, and by P4b admitted events persist, so a projection binds one complete event frontier, and a new event makes a new frontier rather than advancing an old projection; for the same reason the members of one admitted semantic cut name one identical source frontier, its successor is that frontier plus exactly the admitted event, and a cut with missing or inconsistent members refuses; by P5 a projection is not read beyond the frontier it binds | [Event frontier and projection](#event-frontier-and-projection), [OP-002](#op-002-atomic-semantic-admission), [OP-007](#op-007-scope-conservation) | the event scope and frontier laws: the adopting Product | 2, 6, 9 |
-| P5 (derived from P0 and P6); F3 and F9 imported | By P5 a value decides only what its evidence establishes, and F3 gives one core, so every judgment decision and stop, and every effect disposition of an occurrence that intends an effect, maps to exactly one core value for a named predicate; an effect whose outcome the evidence cannot decide stays indeterminate, an established non-attainment of its intended outcome is falsified whether or not its end is established, and no refusal maps to success | [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), [Mutable-subject effect relation](#mutable-subject-effect-relation) | the decision, stop and residual vocabularies and their mapping, and the exclusion of `out_of_frame` from the constraint value set: this member; the meanings and core values of `hold`, `gap` and the two `refusal` values, and the cause of each refusal: [AXIOMATIC_CALCULUS AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal); a refinement of those four values by cause for one traversal, each refined value keeping its parent's core value: that traversal record, under [AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds) | 3, 9, 10 |
-| P6 (independent) | By P6 authority exists only through an admitted grant, and inclusion in a method cut is no grant, so availability is not adoption, and the profile grants no authority | [Authority and adoption](#authority-and-adoption) | who adopts: Product authority, under [PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis); the subject interpretation, vocabulary mappings and authorities an adoption declares: the adopting Product | 1, 7, 9 |
+| P5 (derived from P0 and P6); F3 and F9 imported | By P5 a value decides only what its evidence establishes, and F3 gives one core, so every judgment decision and stop, and every effect disposition of an occurrence that intends an effect, maps to exactly one core value for a named predicate; an effect whose outcome the evidence cannot decide stays indeterminate, an established non-attainment of its intended outcome is falsified whether or not its end is established, and no refusal maps to success | [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), [Mutable-subject effect relation](#mutable-subject-effect-relation) | the decision, stop and residual vocabularies and their mapping, and the exclusion of `out_of_frame` from the constraint value set: this member; the meanings and core values of `hold`, `gap` and the two `refusal` values, and the cause of each refusal: [AXIOMATIC_CALCULUS AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal); a refinement of those four values by cause for one traversal, each refined value keeping its parent's core value: that traversal record, under [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) | 3, 9, 10 |
+| P6 (independent) | By P6 authority exists only through an admitted grant, and inclusion in a method cut is no grant, so availability is not adoption, and the profile grants no authority | [Authority and adoption](#authority-and-adoption) | who adopts: Product authority, under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis); the subject interpretation, vocabulary mappings and authorities an adoption declares: the adopting Product | 1, 7, 9 |
 
 The Scope, the Exclusions and the Conformance obligations apply these
 consequences, and every clause names the principle that requires it
-([FOUNDATIONS §1](FOUNDATIONS.md#1-vocabulary-of-standing)). Purpose and material relation: an actor started on
+([FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)). Purpose and material relation: an actor started on
 this member sees which rules follow from the foundations and which are
 choices, and who owns each choice, so no choice is presented as derived
 (P6, P1).
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
@@ -101,8 +101,8 @@ its own locus:
 - Row 5, candidate, judgment, event and relation separation, and precedence: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), judgments `claim_admission`, `event_admission` and `semantic_cut_admission` with constraint `relation_claim_admissible`, and the refusal cause of a cross-basis required edge; [Exclusions](#exclusions), under which the profile is no admission, evaluation or decision authority; [Conformance obligations](#conformance-obligations), items 4, 5 and 6.
 - Row 6, causality, typed lineage and seed acyclicity: [Closed relation families](#closed-relation-families), whose `identity_depends_on`, `causally_precedes_occurrence` and `causally_precedes_event` are acyclic and carry only admitted material cause; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `identity_dependency_acyclic`, `occurrence_causation_acyclic` and `event_causation_acyclic` and residual `unresolved_cause`; [Exclusions](#exclusions), under which the profile claims no acyclicity for every typed lineage graph; [Conformance obligations](#conformance-obligations), items 3, 7, 8 and 19.
 - Row 7, event frontier, projection, atomic semantic admission and scope conservation: [Closed relation families](#closed-relation-families), whose `event_for` is permitted only by the event's declared scope law, whose `frontier_contains` is complete membership under one exact frontier basis and whose `projects_frontier` binds exactly one unchanged frontier; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `semantic_cut_complete`, `event_scope_compatible` and `frontier_complete`, judgment `frontier_projection` and residuals `unresolved_scope`, `competing_lineage` and `stale_frontier`; [Exclusions](#exclusions), under which the profile is no event store or projection implementation and no guarantee that every framework event belongs to an occurrence; [Conformance obligations](#conformance-obligations), items 9, 17 and 18.
-- Row 8, the closed kinds and the effect dispositions in the core: [Conformance obligations](#conformance-obligations), item 12; otherwise no separate consumer applies. The mapped values are returned by the judgments, stops and dispositions that this row's sections close, and the core they map to is [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), which owns it and applies no rule of this row.
-- Row 9, authority and adoption: [Conformance obligations](#conformance-obligations), item 20, and its closing paragraph, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
+- Row 8, the closed kinds and the effect dispositions in the core: [Conformance obligations](#conformance-obligations), item 12; otherwise no separate consumer applies. The mapped values are returned by the judgments, stops and dispositions that this row's sections close, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this row.
+- Row 9, authority and adoption: [Conformance obligations](#conformance-obligations), item 20, and its closing paragraph, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -837,10 +837,10 @@ Each constraint declares zero latitude unless its exact record names a
 | `unobserved_external_mutation` | `SubjectBinding` | observe or retain an explicit material unknown |
 
 Mapping to the core result algebra. Purpose:
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results) states every outcome in
+[FOUNDATIONS, Results](FOUNDATIONS.md#results) states every outcome in
 the core or in a refinement that maps each refined value to exactly one
 core value, and
-[AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds)
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds)
 requires a traversal's stop algebra to map totally to that core (P5).
 Material relation: a consumer that joins an occurrence's results with
 other results reads each decision, stop and effect disposition as one
@@ -853,7 +853,7 @@ is for:
 |---|---|---|
 | judgment decisions | the first decision the judgment kind lists holds for the unchanged subject on the exact basis | this section |
 | stop kinds | the traversal application can reach its declared result on the exact basis | this section |
-| effect dispositions | the intended effect occurred ([ACTIVATION §3 Effects](ACTIVATION.md#effects)) | [Mutable-subject effect relation](#mutable-subject-effect-relation) |
+| effect dispositions | the intended effect occurred ([ACTIVATION, Effects](ACTIVATION.md#effects)) | [Mutable-subject effect relation](#mutable-subject-effect-relation) |
 
 A judgment decision is the evaluation's result and a stop is the step's.
 Where values emitted together map to different core values, as `stale`
@@ -861,14 +861,14 @@ with `hold` does, each answers its own predicate. The stop's predicate is
 not the predicate of
 [construction availability](ACTIVATION.md#construction-availability), "a
 candidate is available", and no value counts toward another predicate
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)).
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)).
 Each value keeps its own vocabulary, residual and re-entry law beside its
-core value (FOUNDATIONS §4 Results, Recording) (P5, P6).
+core value ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Recording) (P5, P6).
 
 Refined by cause. Where a stop or decision would map to one of two core
 values according to its cause, the cause is part of the refined value,
 written in parentheses as in `refusal(basis)`, and each refined value maps
-once (FOUNDATIONS §4 Results, Refinements). The cause is read from what
+once ([FOUNDATIONS, Results](FOUNDATIONS.md#results), Refinements). The cause is read from what
 the record already carries: for a refusal, the conditions it names; for a
 `partial_effect` or `partial`, the effect evidence and the bounded
 post-observation, read against the intended outcome under its outcome
@@ -963,7 +963,7 @@ unchanged; a refined value names a kind and its cause and adds no kind
   Whether the effect has ended is not part of this cause: where the
   evidence does not establish the end, the `partial_effect`
   residual records it beside the value, as
-  [ACTIVATION §3 Effects](ACTIVATION.md#effects) states.
+  [ACTIVATION, Effects](ACTIVATION.md#effects) states.
 - `partial_effect(undecided)`: every other `partial_effect`, that is,
   one whose admitted evidence does not establish non-attainment. The
   admitted evidence cannot decide whether the intended outcome is or will be met:
@@ -976,14 +976,14 @@ unchanged; a refined value names a kind and its cause and adds no kind
   counterexample is observed. A lost response, an absent record or an
   actor's context holding no trace of the effect is no evidence about the
   subject, so it establishes neither non-attainment nor the end of the
-  effect ([ACTIVATION §3 Effects](ACTIVATION.md#effects)).
+  effect ([ACTIVATION, Effects](ACTIVATION.md#effects)).
 - `partial(not_attained)` and `partial(undecided)`: decision `partial` of
   `transition_evaluation`, by the cause of the stop `partial_effect` it
   yields.
 
 | Value | Core value | Ground |
 |---|---|---|
-| stop `hold` | indeterminate | the step stops with the deciding evidence not yet admitted (missing seed, unresolved cause or scope, stale frontier or currentness, unobserved state), so the admissible evidence cannot decide whether the application can reach its declared result ([FOUNDATIONS §4 Results](FOUNDATIONS.md#results); RF-012); its residual names the evidence that would decide |
+| stop `hold` | indeterminate | the step stops with the deciding evidence not yet admitted (missing seed, unresolved cause or scope, stale frontier or currentness, unobserved state), so the admissible evidence cannot decide whether the application can reach its declared result ([FOUNDATIONS, Results](FOUNDATIONS.md#results); RF-012); its residual names the evidence that would decide |
 | stop `gap` | invalid_basis | a reference or lineage member the judgment requires is unresolved, its resolution still open as AC-007 defines for `gap`, so the closure it rests on is undefined on this basis (AC-003, AC-010) and the basis cannot support the judgment until repaired |
 | stop `refusal(constraint)` | falsified | the falsified constraint's defect is the counterexample, as construction availability maps `refused` to falsified (P5, P6) |
 | stop `refusal(basis)` | invalid_basis | the basis cannot support the judgment; the constraint rule above maps `invalid_basis` only to that core value |
@@ -1011,10 +1011,10 @@ traversal does not re-map it. `hold`, `gap`, `refusal(constraint)` and
 [AXIOMATIC_CALCULUS AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
 gives them, as the table above states. A traversal record's `stop_states`
 may refine those four values by cause for that traversal, by a binding
-declared in the shape of [PROFILES §1](PROFILES.md#1-the-boundary): its
+declared in the shape of [PROFILES, The boundary](PROFILES.md#the-boundary): its
 direction, preserved meaning, narrowed scope and invalidation. A refined
 value adds no kind and takes its core value under the parent-value rule
-of [AXIOMATIC_CALCULUS §5](AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds),
+of [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
 which this profile applies and does not restate. The other stops and
 every judgment decision keep the mapping above unrefined, and a record
 that declares no binding takes it unrefined (P5, P3, P1).
@@ -1041,7 +1041,7 @@ admission ([Closed relation families](#closed-relation-families)). Each
 is the refusal of a falsified structural constraint: the closed structure
 is the declared predicate, and the unknown kind, unknown or missing
 field, wrong type or mismatched edge is the counterexample that defeats
-it (FOUNDATIONS §4 Results). A basis mismatch at any of these sources
+it ([FOUNDATIONS, Results](FOUNDATIONS.md#results)). A basis mismatch at any of these sources
 is not among them: it is the mixed bases of AC-007, a condition of the
 basis, so a refusal that names only such a mismatch takes
 `refusal(basis)`, as stated for that value above. A stop `refusal` or
@@ -1066,18 +1066,18 @@ Neither core value to which the `partial` and `partial_effect` values map
 records that the subject changed or whether the effect has ended. The
 `partial_effect` residual and its re-entry carry both facts and survive
 every join
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)).
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)).
 Falsified never licenses treating the effect as absent; indeterminate
 never licenses treating it as absent or as complete; neither licenses
 treating it as ended where the evidence does not establish its end. Under
 either value the explicit re-entry precedes any further effect, and an
 effect whose end is not established is reconciled under
-[ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart) before any
+[ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) before any
 repetition (P5, P4b).
 
 `Sigma_occurrence.FunctorKind` contains exact refs to `F_D`, `F_P` and
 `F_H` from `b_ac` and no other functor kind. The profile changes none of
-their laws, which are AXIOMATIC_CALCULUS §5 (P3, P6).
+their laws, which are [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds) (P3, P6).
 
 `b_ac` selects an immutable calculus edition, not the latest meaning of a
 stable concept URN. A successor occurrence that claims common `F_D` requires
@@ -1359,8 +1359,8 @@ establish the absence of a mutation. Where an unauthorised mutation
 occurred or remains possible within the material effect boundary, retain
 the actual invocation, observations and uncertainty. Such a case does not
 satisfy the evidence condition for `refused_effect`; its effect result
-and recovery follow [ACTIVATION §3 Effects](ACTIVATION.md#effects) and
-[ACTIVATION §5 Recovery](ACTIVATION.md#5-work-state-and-restart). `not_effected` means that
+and recovery follow [ACTIVATION, Effects](ACTIVATION.md#effects) and
+[ACTIVATION §5 Recovery](ACTIVATION.md#work-state-and-restart). `not_effected` means that
 the intended outcome was not attained, not that no effects occurred
 (P5, P6).
 
@@ -1371,12 +1371,12 @@ immutable `EffectInvocation` contains no future disposition, and
 invocation (P3, P6).
 
 Mapping of the dispositions to the core. Purpose:
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results) places the results of
+[FOUNDATIONS, Results](FOUNDATIONS.md#results) places the results of
 effects in the core. Material relation: whether an occurrence's effect
 may be repeated or relied on, which is the material relation of
-[ACTIVATION §3 Effects](ACTIVATION.md#effects) (P5, P6). An occurrence
+[ACTIVATION, Effects](ACTIVATION.md#effects) (P5, P6). An occurrence
 intends an effect when an `EffectInvocation` names it. For such an
-occurrence the disposition refines ACTIVATION §3 Effects and maps for its
+occurrence the disposition refines [ACTIVATION, Effects](ACTIVATION.md#effects) and maps for its
 predicate, "the intended effect occurred"; the causes of the two
 `partial_effect` values are those stated under
 [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds):
@@ -1390,7 +1390,7 @@ predicate, "the intended effect occurred"; the causes of the two
 | `no_effect` | `not_effected` | falsified | the admitted disposition records that no invocation was dispatched, and the record is exact because `invokes_effect` exists if and only if one was; so the occurrence effected nothing on the subject |
 
 An occurrence that no `EffectInvocation` names intends no effect.
-ACTIVATION §3 Effects poses no predicate for it, and its `no_effect`
+[ACTIVATION, Effects](ACTIVATION.md#effects) poses no predicate for it, and its `no_effect`
 records only that no domain effect was attempted: it is a record, not an
 effect result (P5, P6).
 
@@ -1459,7 +1459,7 @@ resolves an existing owner-issued grant. Copying a profile record or
 adopting the profile transfers no authority (P6).
 
 Only Product authority adopts the profile, as
-[PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)
+[PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis)
 states for every available profile; this section adds no adopter. For
 this profile, a Product adoption declares at least (P6, P1):
 
@@ -1565,7 +1565,7 @@ urn:stdo:traversal-occurrence-profile-basis:sha256:
 
 The imported calculus basis resolves as the exact RFC 8785 bytes of an
 `AxiomaticCalculusBasis` record and satisfies
-[AXIOMATIC_CALCULUS §8](AXIOMATIC_CALCULUS.md#8-calculus-identity). Its
+[AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity). Its
 calculated identity equals both `calculus_basis_identity` fields. Its
 publication manifest digest resolves the exact manifest bytes; that
 manifest contains the calculus member path and digest once; the resolved
@@ -1579,7 +1579,7 @@ names the normative premises and owners, and the publication basis names
 the calculus member that states their application. The principle-ref
 population is exactly the sorted, duplicate-free expansion of the local
 derivation addresses that the resolved calculus member declares under
-[AXIOMATIC_CALCULUS §8](AXIOMATIC_CALCULUS.md#8-calculus-identity): neither
+[AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity): neither
 a selected subset nor an independently invented list. Every
 referenced member resolves to exact bytes whose digest occurs once in
 the package manifest, and each fragment resolves one heading under the
@@ -1595,8 +1595,8 @@ publication identity (P3, P6).
 
 `publication_basis.release_uri` is one absolute immutable
 `stdo://releases/v<version>-rc.<positive-ordinal>/` URI under
-[RELEASE §2](RELEASE.md#2-release-identities). Acceptance under
-[RELEASE §8](RELEASE.md#acceptance-criteria) is a verdict over that exact
+[RELEASE, Release identities](RELEASE.md#release-identities). Acceptance under
+[RELEASE, Acceptance criteria](RELEASE.md#acceptance-criteria) is a verdict over that exact
 cut and creates no second release identity. Its spelling establishes
 identity, not acceptance or release standing.
 `publication_basis.member_uri` is exactly that URI plus

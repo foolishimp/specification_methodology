@@ -1,7 +1,7 @@
 # Generic register example
 
 This is an illustrative tool, not an additional standard or required file
-format. [ODD §11.5D](../ODD.md#115d-evidence-and-bounded-decisions) owns the
+format. [ODD, Evidence and bounded decisions](../ODD.md#evidence-and-bounded-decisions) owns the
 tracking and reconciliation requirement. FOUNDATIONS P4b owns conservation
 of needed step-produced facts; ACTIVATION and EVALUATION own acquisition,
 evidence and decisions. An LLM or another tool may provide equivalent

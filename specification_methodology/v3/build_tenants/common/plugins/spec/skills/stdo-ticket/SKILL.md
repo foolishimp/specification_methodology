@@ -42,7 +42,7 @@ already covers the operation, record that binding instead of asking again.
 For a missing material choice, lead with the concrete decision needed: the
 carrier/contract identity and digest where applicable, bounded effect and
 unresolved choice. Ask through the owning admission mechanism; no universal
-human phrase or additional approval round is required (`ACTIVATION` §1 and §7).
+human phrase or additional approval round is required (`ACTIVATION`, The step and `ACTIVATION`, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -62,8 +62,8 @@ uncertainty; a generated context or summary cannot silently change that state.
 1. From the verified definition and installed basis, read Goals, Intent,
    Product, affected requirements, accepted design, ticket bindings, and
    relevant existing work. Acquire owning sections under the selected basis's
-   `ACTIVATION.md` section 2, Acquisition; intake triage and change classes
-   are `SPEC_METHOD.md` section 4, ticket fields `TICKETS.md` section 4.
+   `ACTIVATION.md`, Acquisition; intake triage and change classes
+   are `SPEC_METHOD.md`, Change management, ticket fields `TICKETS.md`, Ticket rules.
 2. Confirm explicit authority to create or update ticket state. Without it,
    return proposed triage and stop without writing.
 3. Create or update a durable ticket only when the work or an open obligation
@@ -125,7 +125,7 @@ required; occurrence of review is not the closing event. Record reusable
 judgments with their question, subject/basis, support, actor/authority,
 conclusion, uncertainty and revising observation. Preserve an owner's original
 ruling separately from interpretation and invalidate only affected support,
-under the invalidators of `ACTIVATION.md` section 7.
+under the invalidators of `ACTIVATION.md`, Closed result and reuse.
 Use this ticket's existing proof/result routes; do not create a judgment registry.
 When repricing, give each affected obligation a retained, superseded, deferred
 or withdrawn disposition with its owner and applicable evidence. Preserve

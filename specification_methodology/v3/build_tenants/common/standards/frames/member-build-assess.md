@@ -6,7 +6,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.
 
-Result: the member with its family table, and its assessment against the discriminators ([FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law); [CONFORMANCE §5 Discriminator coverage](../CONFORMANCE.md#5-discriminator-coverage); [EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction)).
+Result: the member with its family table, and its assessment against the discriminators ([FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law); [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage); [EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction)).
 
 [Common lines](../README.md#evaluation-family).
 
@@ -24,23 +24,23 @@ The owning sections for the foundation-to-law table format and family index, aut
 
 Routes, in bytes:
 
-1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3569.
-2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3093.
-3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 10559.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table row 8 of 18.
-5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 4.
-6. [EVALUATION §3 Independent assessment](../EVALUATION.md#3-independent-assessment): 4594.
-7. [EVALUATION §4 Review results](../EVALUATION.md#4-review-results): 5138.
-8. [RELEASE §9 Successor baseline conservation (STDO-UP-015)](../RELEASE.md#9-successor-baseline-conservation-stdo-up-015): 7670.
-9. [CONFORMANCE §5 Discriminator coverage](../CONFORMANCE.md#5-discriminator-coverage): 41311.
-10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5, 6, 7, 8, 9, 10, 11, 15 and 17 of 17.
-11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 22398; family-table rows 11 and 12 of 12.
-13. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
-14. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
+3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 12216.
+4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table row 8 of 18.
+5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 4.
+6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657.
+7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
+8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7698.
+9. [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 48533.
+10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6, 7, 8, 9, 10, 11, 15 and 17 of 17.
+11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5, 6 and 13 of 13.
+12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 23905; family-table rows 11 and 12 of 12.
+13. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+14. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 
-Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -50,9 +50,9 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
-- As the reconstruction task, its return distinguishes semantic conservation, demonstrated reduction and mere relocation ([EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction); 1156 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
+- As the reconstruction task, its return distinguishes semantic conservation, demonstrated reduction and mere relocation ([EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction); 1211 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -66,9 +66,9 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 238146; read first 17071; bound outside the routes 42851.
+Bytes: routes 256606; read first 18826; bound outside the routes 45499.
 
-Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION §3](../EVALUATION.md#3-independent-assessment)).
+Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 
 [Common lines](../README.md#capability-envelope).
 

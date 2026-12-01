@@ -32,7 +32,7 @@ The standards' `README.md` has a new section,
 [Reference frames](../standards/README.md#reference-frames). It opens with
 the rule for a frame whose selected context does not fit the actor's
 capacity: silent omission to fit is never a remedy, and the remedies are
-those of the common Over capacity line, which ACTIVATION §2, Construction
+those of the common Over capacity line, which [ACTIVATION, Context construction under an envelope](../standards/ACTIVATION.md#context-construction-under-an-envelope), Construction
 steps, step 3, owns. It says what it is to adopt a frame: an actor's
 selection of a frame for one piece of work, which grants no authority and
 is not Product adoption. Its subsection
@@ -64,11 +64,11 @@ states each declaration's qualification standing.
   that pins this cut, now ends: "when your packet names the frame to adopt
   on an exact basis its assigning authority verified, adopt that frame
   instead of the entrypoint, unless the procedure that governs your work
-  requires the entrypoint, as SPEC_METHOD §4 Procedures does when
+  requires the entrypoint, as [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures) does when
   bootstrapping a project or repricing a requirement surface". In 3.1.0
   every actor loaded the entrypoint first. The README common parts say the
   same, link
-  [SPEC_METHOD §4 Procedures](../standards/SPEC_METHOD.md#procedures), and
+  [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures), and
   say that the actor still binds that basis; the skills `stdo-help` and
   `stdo-work` and Getting Started name the same alternative and the same
   exception.
@@ -89,7 +89,7 @@ carry over to its declaration.
 
 ## Changes to the standards
 
-- [PRODUCT_DEFINITION §11](../standards/PRODUCT_DEFINITION.md#11-one-constitutional-surface-and-version-boundary)
+- [PRODUCT_DEFINITION, One constitutional surface and version boundary](../standards/PRODUCT_DEFINITION.md#one-constitutional-surface-and-version-boundary)
   names the frame declarations among the derived surfaces it governs and
   gains a staleness clause: "a frame declaration carries, in the manifest
   `frames/FRAME_INPUTS.json`, the path and section digest of each section
@@ -100,9 +100,9 @@ carry over to its declaration.
 - [FOUNDATIONS, Results](../standards/FOUNDATIONS.md#results) gains five
   subheadings, from [Core values](../standards/FOUNDATIONS.md#core-values)
   to the foundation-to-law table.
-  [ACTIVATION §2](../standards/ACTIVATION.md#2-context-construction-under-an-envelope)
+  [ACTIVATION, Context construction under an envelope](../standards/ACTIVATION.md#context-construction-under-an-envelope)
   gains eight, from Qualified-reference guidance to Joined laws, and
-  [ACTIVATION §4](../standards/ACTIVATION.md#4-totality-and-refinement) gains
+  [ACTIVATION, Totality and refinement](../standards/ACTIVATION.md#totality-and-refinement) gains
   [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration.
   [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
   [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
@@ -129,7 +129,7 @@ carry over to its declaration.
   adds the candidate's authors, adopted contributions included, to what a
   reviewable transition identifies, so that an assigning authority can tell
   who may not assess the candidate independently.
-- [EVALUATION §3](../standards/EVALUATION.md#3-independent-assessment) has
+- [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) has
   the assessor record its expectations on the durable result and evidence
   surface of its admitted contract before it opens the candidate.
 - [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
@@ -144,22 +144,22 @@ carry over to its declaration.
   item. The bootstrapping procedure, the routes for writing a specification
   artifact, the `bootstrap` and `ticket-build` frames and Getting Started's
   New Project route to it.
-- [RELEASE §7](../standards/RELEASE.md#7-coordinated-release-matched-asset-cohorts)
+- [RELEASE, Coordinated release-matched asset cohorts](../standards/RELEASE.md#coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
   are not independent semantic authorities.
-- [TICKETS §8](../standards/TICKETS.md#8-recommended-shapes) says that each
+- [TICKETS, Recommended shapes](../standards/TICKETS.md#recommended-shapes) says that each
   recommended shape carries the `title` field in its level-one heading.
-- [GLOSSARY §17](../standards/GLOSSARY.md#17-labels-with-several-senses)
+- [GLOSSARY, Labels with several senses](../standards/GLOSSARY.md#labels-with-several-senses)
   gains two rows for senses of adoption: an actor's selection of a frame for
   one piece of work, not Product adoption, owned by the README's Reference
   frames; and a contribution adopted into a realised subject, which is
-  authorship of it, owned by EVALUATION §3.
+  authorship of it, owned by [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment).
 - The standards' `README.md` lists the SDLC default first among its routes;
   its routes table sends an actor that adopts frames to Reference frames and
   the frame index; its list of installed members describes frame
   declarations, which link each task's routes and binds to their owning
   sections and copy none; and its Product composition frame routes to
-  PRODUCT_DEFINITION §9 and is a declaration, not automatic permission or
+  [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../standards/PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) and is a declaration, not automatic permission or
   semantic sufficiency.
 - The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
   item 4 of their bootstrap block, as above.
@@ -181,7 +181,7 @@ carry over to its declaration.
 - `references/PRODUCT_BASIS.md` step 5 verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not
-  the basis's member inventory. `references/GETTING_STARTED.md` section 1
+  the basis's member inventory. `references/[GETTING_STARTED, Get Ready To Work](../plugins/spec/references/GETTING_STARTED.md#get-ready-to-work)
   gives the same command, before and after `stdo sync`, and its list of
   what to resolve before acting names the frame a packet names beside the
   entrypoint, with the same exception.

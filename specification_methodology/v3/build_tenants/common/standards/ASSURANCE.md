@@ -7,7 +7,7 @@ scenario bundles, installed dev proof, significant path coverage, the
 product testing frame set, combinatorial coverage and testing value,
 legitimate-path and technical-debt erasure, testing evidence composition,
 assurance subject acquisition, counterexample localisation and the
-end-to-end interface integration frame. Its family table (F14) is §1
+end-to-end interface integration frame. Its family table (F14) is [Verification layers](#verification-layers)
 Foundation to law.
 Consumes [FOUNDATIONS](FOUNDATIONS.md) (§2 claim, evidence, judgment,
 authority; §4 [Results](FOUNDATIONS.md#results), the core result algebra,
@@ -20,17 +20,17 @@ assessment, acceptance, conformance) and [ACTIVATION](ACTIVATION.md)
 reuse); adds no definition to tier 1. The particular
 method's chain and change classes are [SPEC_METHOD](SPEC_METHOD.md); the
 project's bindings are [PRODUCT_DEFINITION](PRODUCT_DEFINITION.md). The
-design profile's module-derived unit-proof law (its 6A to 6C) is §14 to
-§16, and the ticket law's test-case authority is
-[TICKETS §7](TICKETS.md#test-case-authority); this text pre-empts neither. The testing frames and
+design profile's module-derived unit-proof law (its 6A to 6C) is [Design-to-module evidence route](#design-to-module-evidence-route) to
+[Module lifecycle confirmation](#module-lifecycle-confirmation), and the ticket law's test-case authority is
+[TICKETS, Test case authority](TICKETS.md#test-case-authority); this text pre-empts neither. The testing frames and
 interface-integration law are §7 to §13; the profile that maps engagement roles and specialist
 families onto them is [EXECUTIVE_BASELINE](EXECUTIVE_BASELINE.md), tier 3,
 and nothing here depends on it. Every clause names the principle that
-requires it (P0 to P6, FOUNDATIONS §3).
+requires it (P0 to P6, [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)).
 
-## 1. Verification layers
+## Verification layers
 
-Each layer of the chain ([SPEC_METHOD §2 Constitutional chain](SPEC_METHOD.md#constitutional-chain)) preserves a distinct kind of truth
+Each layer of the chain ([SPEC_METHOD, Constitutional chain](SPEC_METHOD.md#constitutional-chain)) preserves a distinct kind of truth
 (P2, P6):
 
 | Layer | What it preserves | Primary question answered |
@@ -57,10 +57,10 @@ with the scenario's expected outcome, which no comparison of the
 specification's words with its other words could show. That report is an
 observation, so it shows that actual behaviour disagrees only where its
 observation binding is supported
-([FOUNDATIONS §4 Assertions and observation](FOUNDATIONS.md#assertions-and-observation)).
+([FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation)).
 The failure alone does not show whether the realisation, the governing
 claim, the scenario's expected outcome or its observation is wrong;
-[§12 Counterexample localisation](#12-counterexample-localisation) locates
+[Counterexample localisation](#counterexample-localisation) locates
 the cause as far as the evidence supports (P2, P6).
 
 Scenarios do not replace requirement categories. They primarily validate
@@ -72,7 +72,7 @@ scenarios (P2).
 ### Foundation to law: assurance and testing
 
 This family (F14 in the index of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law))
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law))
 decides what evidence proves a claim about a realised product and how
 that evidence is organised. Its instance premises, which the commitments
 do not supply, are named in the rows as follows: runnable product, a
@@ -85,52 +85,52 @@ product's supported surfaces; external boundaries, a product or its proof
 may depend on workers, transports or fixtures outside its source boundary;
 designed modules, a design profile may govern a realisation boundary and
 declare module ownership. Each commitment's standing is written as the
-table of commitments in FOUNDATIONS §3 states it.
+table of commitments in [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) states it.
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P2 (independent); P6 (independent); instance: runnable product, users | By P6 each layer keeps its own authority, so requirements, design and scenarios preserve distinct truths. By P2 a capability matters as the use it serves, so while no concrete scenario for it can be written its operational meaning is unverified and diagnosis under [ACTIVATION §1](ACTIVATION.md#construction-relation) locates the cause, and a failing scenario is operational evidence that its observed outcome and the expected outcome disagree; by P6 that evidence shows a disagreement of actual behaviour only where its observation binding is supported, and [§12](#12-counterexample-localisation) locates its cause; scenarios do not replace the evidence other kinds of requirement need. | [§1](#1-verification-layers) | the three layers and scenarios as the product-owner layer: domain choices of this member; the layers of the chain: [SPEC_METHOD §2 Constitutional chain](SPEC_METHOD.md#constitutional-chain) (family F10); diagnosis: [ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation) (family F2); the observation binding: [FOUNDATIONS §4 Assertions and observation](FOUNDATIONS.md#assertions-and-observation) (family F3) | 1, 5, 9 |
-| P6 (independent); P2 (independent); P1 (independent); instance: runnable product | By P6 a proof has authority only through what authorises it, so every executable proof surface declares its authority source, and its expected results derive from that authority, never from current implementation behaviour. By P1 and P2 a name or breadth of execution carries no authority, so breadth of execution is not authority, and a project's lane names map back to one taxonomy before closure is claimed. | [§2](#2-testing-strategy-taxonomy) | the two primary authorities, design or module conformance and UAT, the product-assurance bounded context and the terminology list: domain choices of this member; each project's lane names: that project, mapped back here | 4, 9 |
-| P6 (independent); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product, users, external boundaries | By P6 acceptance needs evidence of the claim itself, and by P1 a substitute is not the thing substituted, so acceptance evidence comes only from the composed product form exercised through its declared surfaces, and a substituted external worker or transport proves only the relations exercised. By P5 a claim about the real boundary is undecided without evidence that crosses it, so narrower green lanes are necessary and not sufficient for it. | [§2](#2-testing-strategy-taxonomy), the sandbox paragraphs; [§7 User-acceptance frame](#user-acceptance-frame), last paragraph | the sandbox lane and its harnessed and live modes: domain choices of this member | 8, 9 |
-| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: external boundaries | By P3 a lane binds an exact source boundary, so a required closure lane is reproducible from it: an external dependency is checked in, declared with its acquisition rule, or the lane is classified outside required closure. By P5 a missing fixture means the evaluation was not performed, so it is reported as such, never as a product semantic failure. | [§2 Fixture and proof portability](#fixture-and-proof-portability) | the three admissible forms: domain choices of this member | 8, 9 |
-| P6 (independent); P2 (independent); instance: composition | By P6 a proof needs written authority, so every live requirement's proof rests on written, traceable test-case authority. By P2 a behaviour claim is about use, so where a requirement claims meaningful behaviour the proving surface should be an ordered sequence through a coherent use; an undeclared path leaves coverage unjudgeable and an unexercised one leaves the behaviour unproved, so the significant paths are declared and exercised. | [§3](#3-test-authority); [§4](#4-scenario-bundle); [§6](#6-significant-path-coverage) | the scenario bundle and the five usual significant paths: domain choices of this member; the derivation of each test case from admitted work: [TICKETS §7](TICKETS.md#test-case-authority) (family F13) | 1, 5, 9 |
-| P6 (independent); P3 (independent); instance: runnable product | By P3 a claim about an installable system binds its installed form, and by P6 a source-level check is evidence of another subject, so the decisive proof runs against an installed development form as an external target, and source-level checks do not replace it. | [§5](#5-installed-dev-proof) | the preference for a fresh sandbox, at "should": a policy choice of this member; the install and development-product roles: [FOUNDATIONS §2 Product lineage objects](FOUNDATIONS.md#product-lineage-objects) (family F15) | 8, 9 |
-| P0 (recovered); P6 (independent); P1 (independent); P4a (independent); instance: composition | By P0 a finite actor evaluates one bounded claim at a time, and by P4a results combine only through declared relations, so where testing frames are selected, testing is a claim-relative set of frames, each bound to one exact claim, subject, path, population, oracle and falsifier, and every result stays bound to its claim. By P1 and P6 a label, runner, count or coverage measure confers no assurance, so a broader frame cannot make a narrower law true, and narrower green results cannot establish an unevaluated broader claim. | [§7](#7-product-testing-frame-set), Terms and The set; [§10](#10-testing-evidence-composition) | the four ordinary frames and their declarations: domain choices of this member; selecting the set for a claim: the governing frame configuration ([PRODUCT_DEFINITION §7](PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)) or the admitted work authority; the mapping of engagement roles onto the frames: [EXECUTIVE_BASELINE](EXECUTIVE_BASELINE.md) (family F16) | 3, 7, 9 |
-| P6 (independent); P3 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product, composition | By P3 a path claim binds the exact path, and by P5 an absence is shown only by evidence, so a product path claim needs two-sided evidence: the required path witnessed through the supported ordinary path, and each forbidden path absent or refused, in the production graph and in the assurance graph. By P6 equal output is evidence of output, not of path, so equal output through a forbidden path falsifies the path claim. | [§7 Terms](#terms), authoritative Product path; [§9](#9-legitimate-path-and-technical-debt-erasure) | path-sensitive mutation where proportionate and safe: a policy choice of this member | 4, 9 |
-| P2 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4a (independent); instance: composition | By P2 a test's value is what it decides for the claim, so testing value is the material combinations a frame discriminates for its claim, not a count. By P5 an omitted interaction is undecided, so a reduced covering set is lawful only with a reason why the omitted interactions cannot change the claim, or with them kept as residuals; by P4a and P6 code coverage shows only what was visited. | [§7 Terms](#terms), material combinatorial complexity; [§8](#8-combinatorial-coverage-and-testing-value) | the eight index terms and the nine product factors: domain choices of this member; any scalar score: Product, requirement or accepted-design authority | 3, 9 |
-| P6 (independent); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product | By P6 the owner issues the subject, and by P1 a reconstruction is not the subject, so the assurance subject is the owner-issued subject, acquired through its owner surface, and an evaluator never builds a parallel owner state and evaluates it as the product. By P5 a missing owner projection leaves its claim undecided, so it stays a named gap. | [§11](#11-assurance-subject-acquisition-and-evaluation) | none | 6, 9 |
-| P5 (derived from P0 and P6, with P0's open-world premise); P1 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); instance: composition | By P5 a counterexample locates only as far as its evidence supports, and by P4b it persists until disposed, so it is returned to the earliest causal frontier the evidence supports. By P1 the four forms mean different things, so a unique locus, a joint set, unresolved alternatives and an unbounded frontier stay distinct, each read as one core value; localisation authorises no repair. | [§12](#12-counterexample-localisation) | the four localisation forms: domain choices of this member; any resulting change: the re-entry of [SPEC_METHOD §4](SPEC_METHOD.md#4-change-management) (family F11) | 3, 9 |
-| P0 (recovered); P1 (independent); P4a (independent); P5 (derived from P0 and P6, with P0's open-world premise); P6 (independent); instance: composition, users | By P0 and P4a each seam is a separately declared relation, so across an interface chain contract sufficiency, boundary congruence, path realisation and user usability are distinct claims with distinct results, and a full usability claim needs all four and their conjunction. By P1 and P5 a seam is evaluated only on its own coordinates, so each seam binds its domains, available context, translation, current observation, actual path and diagnostic cause; by P6 diagnosis grants no repair, and a complete-path result is not replaced by local successes. | [§13](#13-end-to-end-interface-integration-frame), Claim boundaries, Obligations and Computational whole-path evaluation | the frame identity, its twelve elements, the four claims, the six obligations and the ten qualification cases: domain choices of this member; activation: the governing frame configuration or admitted work authority; the family names: [EXECUTIVE_BASELINE](EXECUTIVE_BASELINE.md) (family F16); computational realisation and recurrence law: [DESIGN_MODULE](DESIGN_MODULE.md) (family F17) | 4, 7, 9 |
-| P6 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); instance: designed modules | By P6 the accepted ontology, design and module boundary are the authority for a designed module, so where a design profile governs a boundary, implementation and unit tests derive from them, and evidence feeds back without selecting the semantic answer. By P4b and P2 module proof needs a record that traces to the module's ownership, so module-owned unit tests are authoritative for module proof and should trace to module ownership, not helper shape, and a module without that lane is not closure-ready. | [§14](#14-design-to-module-evidence-route); [§15](#15-module-derived-unit-tests) | the two evidence chains, the completeness requirements and the traceability sources: domain choices of this member; the binding of the written terms to the profile's objects: [DESIGN_MODULE](DESIGN_MODULE.md) (family F17) | 4, 9 |
-| P2 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: designed modules | By P2 every lifecycle phase of a designed surface bears on its outcome, and by P5 an unanswered phase is undecided, so before closure each phase is answered, declared not applicable with a reason, or recorded as a named gap. By P6 implementation proves a lifecycle path only within its own authority, and a gap proceeds only when governed. | [§16](#16-module-lifecycle-confirmation) | the nine stated items: domain choices of this member; the lifecycle chain and its markers: [SPEC_METHOD §2 Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency) (family F10) | 1, 9 |
+| P2 (independent); P6 (independent); instance: runnable product, users | By P6 each layer keeps its own authority, so requirements, design and scenarios preserve distinct truths. By P2 a capability matters as the use it serves, so while no concrete scenario for it can be written its operational meaning is unverified and diagnosis under [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation) locates the cause, and a failing scenario is operational evidence that its observed outcome and the expected outcome disagree; by P6 that evidence shows a disagreement of actual behaviour only where its observation binding is supported, and [Counterexample localisation](#counterexample-localisation) locates its cause; scenarios do not replace the evidence other kinds of requirement need. | [Verification layers](#verification-layers) | the three layers and scenarios as the product-owner layer: domain choices of this member; the layers of the chain: [SPEC_METHOD, Constitutional chain](SPEC_METHOD.md#constitutional-chain) (family F10); diagnosis: [ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation) (family F2); the observation binding: [FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation) (family F3) | 1, 5, 9 |
+| P6 (independent); P2 (independent); P1 (independent); instance: runnable product | By P6 a proof has authority only through what authorises it, so every executable proof surface declares its authority source, and its expected results derive from that authority, never from current implementation behaviour. By P1 and P2 a name or breadth of execution carries no authority, so breadth of execution is not authority, and a project's lane names map back to one taxonomy before closure is claimed. | [Testing strategy taxonomy](#testing-strategy-taxonomy) | the two primary authorities, design or module conformance and UAT, the product-assurance bounded context and the terminology list: domain choices of this member; each project's lane names: that project, mapped back here | 4, 9 |
+| P6 (independent); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product, users, external boundaries | By P6 acceptance needs evidence of the claim itself, and by P1 a substitute is not the thing substituted, so acceptance evidence comes only from the composed product form exercised through its declared surfaces, and a substituted external worker or transport proves only the relations exercised. By P5 a claim about the real boundary is undecided without evidence that crosses it, so narrower green lanes are necessary and not sufficient for it. | [Testing strategy taxonomy](#testing-strategy-taxonomy), the sandbox paragraphs; [User-acceptance frame](#user-acceptance-frame), last paragraph | the sandbox lane and its harnessed and live modes: domain choices of this member | 8, 9 |
+| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: external boundaries | By P3 a lane binds an exact source boundary, so a required closure lane is reproducible from it: an external dependency is checked in, declared with its acquisition rule, or the lane is classified outside required closure. By P5 a missing fixture means the evaluation was not performed, so it is reported as such, never as a product semantic failure. | [Fixture and proof portability](#fixture-and-proof-portability) | the three admissible forms: domain choices of this member | 8, 9 |
+| P6 (independent); P2 (independent); instance: composition | By P6 a proof needs written authority, so every live requirement's proof rests on written, traceable test-case authority. By P2 a behaviour claim is about use, so where a requirement claims meaningful behaviour the proving surface should be an ordered sequence through a coherent use; an undeclared path leaves coverage unjudgeable and an unexercised one leaves the behaviour unproved, so the significant paths are declared and exercised. | [Test authority](#test-authority); [Scenario bundle](#scenario-bundle); [Significant path coverage](#significant-path-coverage) | the scenario bundle and the five usual significant paths: domain choices of this member; the derivation of each test case from admitted work: [TICKETS, Test case authority](TICKETS.md#test-case-authority) (family F13) | 1, 5, 9 |
+| P6 (independent); P3 (independent); instance: runnable product | By P3 a claim about an installable system binds its installed form, and by P6 a source-level check is evidence of another subject, so the decisive proof runs against an installed development form as an external target, and source-level checks do not replace it. | [Installed dev proof](#installed-dev-proof) | the preference for a fresh sandbox, at "should": a policy choice of this member; the install and development-product roles: [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects) (family F15) | 8, 9 |
+| P0 (recovered); P6 (independent); P1 (independent); P4a (independent); instance: composition | By P0 a finite actor evaluates one bounded claim at a time, and by P4a results combine only through declared relations, so where testing frames are selected, testing is a claim-relative set of frames, each bound to one exact claim, subject, path, population, oracle and falsifier, and every result stays bound to its claim. By P1 and P6 a label, runner, count or coverage measure confers no assurance, so a broader frame cannot make a narrower law true, and narrower green results cannot establish an unevaluated broader claim. | [Product testing frame set](#product-testing-frame-set), Terms and The set; [Testing evidence composition](#testing-evidence-composition) | the four ordinary frames and their declarations: domain choices of this member; selecting the set for a claim: the governing frame configuration ([PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis)) or the admitted work authority; the mapping of engagement roles onto the frames: [EXECUTIVE_BASELINE](EXECUTIVE_BASELINE.md) (family F16) | 3, 7, 9 |
+| P6 (independent); P3 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product, composition | By P3 a path claim binds the exact path, and by P5 an absence is shown only by evidence, so a product path claim needs two-sided evidence: the required path witnessed through the supported ordinary path, and each forbidden path absent or refused, in the production graph and in the assurance graph. By P6 equal output is evidence of output, not of path, so equal output through a forbidden path falsifies the path claim. | [Terms](#terms), authoritative Product path; [Legitimate path and technical-debt erasure](#legitimate-path-and-technical-debt-erasure) | path-sensitive mutation where proportionate and safe: a policy choice of this member | 4, 9 |
+| P2 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4a (independent); instance: composition | By P2 a test's value is what it decides for the claim, so testing value is the material combinations a frame discriminates for its claim, not a count. By P5 an omitted interaction is undecided, so a reduced covering set is lawful only with a reason why the omitted interactions cannot change the claim, or with them kept as residuals; by P4a and P6 code coverage shows only what was visited. | [Terms](#terms), material combinatorial complexity; [Combinatorial coverage and testing value](#combinatorial-coverage-and-testing-value) | the eight index terms and the nine product factors: domain choices of this member; any scalar score: Product, requirement or accepted-design authority | 3, 9 |
+| P6 (independent); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: runnable product | By P6 the owner issues the subject, and by P1 a reconstruction is not the subject, so the assurance subject is the owner-issued subject, acquired through its owner surface, and an evaluator never builds a parallel owner state and evaluates it as the product. By P5 a missing owner projection leaves its claim undecided, so it stays a named gap. | [Assurance subject acquisition and evaluation](#assurance-subject-acquisition-and-evaluation) | none | 6, 9 |
+| P5 (derived from P0 and P6, with P0's open-world premise); P1 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); instance: composition | By P5 a counterexample locates only as far as its evidence supports, and by P4b it persists until disposed, so it is returned to the earliest causal frontier the evidence supports. By P1 the four forms mean different things, so a unique locus, a joint set, unresolved alternatives and an unbounded frontier stay distinct, each read as one core value; localisation authorises no repair. | [Counterexample localisation](#counterexample-localisation) | the four localisation forms: domain choices of this member; any resulting change: the re-entry of [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) (family F11) | 3, 9 |
+| P0 (recovered); P1 (independent); P4a (independent); P5 (derived from P0 and P6, with P0's open-world premise); P6 (independent); instance: composition, users | By P0 and P4a each seam is a separately declared relation, so across an interface chain contract sufficiency, boundary congruence, path realisation and user usability are distinct claims with distinct results, and a full usability claim needs all four and their conjunction. By P1 and P5 a seam is evaluated only on its own coordinates, so each seam binds its domains, available context, translation, current observation, actual path and diagnostic cause; by P6 diagnosis grants no repair, and a complete-path result is not replaced by local successes. | [End-to-end interface integration frame](#end-to-end-interface-integration-frame), Claim boundaries, Obligations and Computational whole-path evaluation | the frame identity, its twelve elements, the four claims, the six obligations and the ten qualification cases: domain choices of this member; activation: the governing frame configuration or admitted work authority; the family names: [EXECUTIVE_BASELINE](EXECUTIVE_BASELINE.md) (family F16); computational realisation and recurrence law: [DESIGN_MODULE](DESIGN_MODULE.md) (family F17) | 4, 7, 9 |
+| P6 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); instance: designed modules | By P6 the accepted ontology, design and module boundary are the authority for a designed module, so where a design profile governs a boundary, implementation and unit tests derive from them, and evidence feeds back without selecting the semantic answer. By P4b and P2 module proof needs a record that traces to the module's ownership, so module-owned unit tests are authoritative for module proof and should trace to module ownership, not helper shape, and a module without that lane is not closure-ready. | [Design-to-module evidence route](#design-to-module-evidence-route); [Module-derived unit tests](#module-derived-unit-tests) | the two evidence chains, the completeness requirements and the traceability sources: domain choices of this member; the binding of the written terms to the profile's objects: [DESIGN_MODULE](DESIGN_MODULE.md) (family F17) | 4, 9 |
+| P2 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: designed modules | By P2 every lifecycle phase of a designed surface bears on its outcome, and by P5 an unanswered phase is undecided, so before closure each phase is answered, declared not applicable with a reason, or recorded as a named gap. By P6 implementation proves a lifecycle path only within its own authority, and a gap proceeds only when governed. | [Module lifecycle confirmation](#module-lifecycle-confirmation) | the nine stated items: domain choices of this member; the lifecycle chain and its markers: [SPEC_METHOD, Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency) (family F10) | 1, 9 |
 
 The standing of these consequences is stated in
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law).
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 The table accounts for §1 to §16.
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, the verification layers: no separate consumer applies. The layers are applied inside this member, by §2 to §6, which the rows below trace; [SPEC_METHOD §9](SPEC_METHOD.md#9-evidence) names §1 to §6 as the rules of realisation proof and applies none of them to a case, and EXECUTIVE_BASELINE §2 names this member as the owner of the taxonomy and states no application of §1.
-- Row 2, the authority source of a proof surface and the lane mapping: [DESIGN_MODULE §6 Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the carrier inventory to which design and module conformance tests bind; this member's [§15](#15-module-derived-unit-tests), which keeps module-derived unit proof within the product-assurance bounded context and leaves acceptance meaning with Product authority.
-- Row 3, acceptance evidence from the composed product: this member's [§13 Obligations](#obligations), where a live claim needs live evidence under §2; otherwise no separate consumer applies: which lane a project runs is its assurance design, and the acceptance decision that consumes the evidence is EVALUATION §5's and RELEASE §8's, which apply the claim law of EVALUATION and name these paragraphs nowhere.
-- Row 4, fixture and proof portability: no separate consumer applies. A lane's external dependencies are declared by the project's assurance design under this paragraph; a missing fixture is reported as an evaluation not performed, in the core value of FOUNDATIONS §4 Results that this paragraph applies; no section of another member names it.
-- Row 5, test authority, scenario bundles and significant paths: [TICKETS §7 Test case authority](TICKETS.md#test-case-authority), the ticket-local rule of the general test authority law; [SPEC_METHOD §4 Consistency gate](SPEC_METHOD.md#consistency-gate), where implementation behaviour is evidence and not authority and the test authority rule is this member's.
-- Row 6, installed dev proof: [ODD §13](ODD.md#13-installed-dev-rule), which binds the rule for its profile; the install and development-product roles are FOUNDATIONS §2 Product lineage objects', as the choice column states; which installed form a claim binds is the claim's own.
-- Row 7, the testing frames and evidence composition: [EXECUTIVE_BASELINE §1](EXECUTIVE_BASELINE.md#1-canonical-compression), where the four frames are activated inside the engagement relation and no narrower green frame establishes an unevaluated composition; [§5 Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance); [§8 Steel-thread delivery](EXECUTIVE_BASELINE.md#steel-thread-delivery), where unit evidence covers module-owned laws under the frames and the frames keep their distinct claims; [§11 Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames); [§12 step 2](EXECUTIVE_BASELINE.md#2-executive-activates-worker), whose activation names the testing claims, subjects, topology and populations, and [step 4](EXECUTIVE_BASELINE.md#4-executive-evaluates-the-work-result), where a missing or contradicted frame result is read under §10; [§14](EXECUTIVE_BASELINE.md#14-coverage-application), whose rows for the user outcome, the installed path, material interfaces and module-owned laws name the frames; [§16 Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose inventory the adoption declares; [§18](EXECUTIVE_BASELINE.md#18-profile-qualification), obligations 12 to 15; this member's [§13](#13-end-to-end-interface-integration-frame), which relates its families to the frames of §7, and [§15](#15-module-derived-unit-tests), whose lane claims, and leaves unclosed, what the unit frame of §7 states.
-- Row 8, path claims: [EXECUTIVE_BASELINE §5 Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for the authoritative Product path; [§12 step 2](EXECUTIVE_BASELINE.md#2-executive-activates-worker) and [§16 Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the forbidden-path exclusions; [§14](EXECUTIVE_BASELINE.md#14-coverage-application), whose row for obsolete and rival paths names the production-closure and assurance-closure graphs; [§18](EXECUTIVE_BASELINE.md#18-profile-qualification), obligation 13, where an end-to-end frame falsifies an equal output obtained through a forbidden path.
-- Row 9, testing value and combinatorial coverage: [EXECUTIVE_BASELINE §5 Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for material combinatorial complexity; [§12 step 2](EXECUTIVE_BASELINE.md#2-executive-activates-worker) and [§16 Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the material combination populations; [§18](EXECUTIVE_BASELINE.md#18-profile-qualification), obligation 14, where omitted higher-order combinations stay residuals; [§20](EXECUTIVE_BASELINE.md#20-failure-classification), where one sunny path reported as combinatorial coverage is an undeclared interaction population.
-- Row 10, the assurance subject: [EXECUTIVE_BASELINE §20](EXECUTIVE_BASELINE.md#20-failure-classification), where a harness that derives owner state from raw events beside an installed owner projection is an invalid assurance subject, and [§21](EXECUTIVE_BASELINE.md#21-anti-patterns), items 25 and 27; this member's [§13 Obligations](#obligations), whose evidence acquisition follows §11.
-- Row 11, counterexample localisation: [SPEC_METHOD §4 Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where localisation applies to a supported diagnosis where required; [EXECUTIVE_BASELINE §20](EXECUTIVE_BASELINE.md#20-failure-classification), where a symptom assigned to one owner without causal-frontier evidence is unsupported localisation, and [§21](EXECUTIVE_BASELINE.md#21-anti-patterns), item 26; this member's [§1](#1-verification-layers), where the cause of a failing scenario is located, and [§13 Obligations](#obligations), obligation 6, which applies §12 to preserve diagnostic cause.
-- Row 12, the interface integration frame: [DESIGN_MODULE §7 Computational realisation projection](DESIGN_MODULE.md#computational-realisation-projection-up-019), where component-local success establishes no complete-path claim; [EXECUTIVE_BASELINE §11 Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames), which relates the frame's families to the Executive's generic specialist frames.
-- Row 13, the design-to-module route and module-derived unit tests: [DESIGN_MODULE §9](DESIGN_MODULE.md#9-module-taxonomy), where a boundary's modules are proved under this assurance law; [§6 Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the inventory to which unit proof binds; [§12 Adoption](DESIGN_MODULE.md#adoption), where a module-derived unit test lane is published before closure is claimed; [EXECUTIVE_BASELINE §18](EXECUTIVE_BASELINE.md#18-profile-qualification), obligation 15, where every coded module has a module-derived unit lane; [FOUNDATIONS §4 Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), whose example instantiates the route's paths in acceptance and build-level tests.
-- Row 14, module lifecycle confirmation: [DESIGN_MODULE §5 Entity and lifecycle completeness](DESIGN_MODULE.md#entity-and-lifecycle-completeness), which keeps the entity lifecycle apart from the operational lifecycle this section confirms; [§9](DESIGN_MODULE.md#9-module-taxonomy); [§12 Relationship to other members](DESIGN_MODULE.md#relationship-to-other-members), where the rule detects lifecycle signal and decides no release eligibility or acceptance.
+- Row 1, the verification layers: no separate consumer applies. The layers are applied inside this member, by §2 to §6, which the rows below trace; [SPEC_METHOD, Evidence of claims](SPEC_METHOD.md#evidence-of-claims) names §1 to §6 as the rules of realisation proof and applies none of them to a case, and [EXECUTIVE_BASELINE, Status and authority boundary](EXECUTIVE_BASELINE.md#status-and-authority-boundary) names this member as the owner of the taxonomy and states no application of §1.
+- Row 2, the authority source of a proof surface and the lane mapping: [DESIGN_MODULE, Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the carrier inventory to which design and module conformance tests bind; this member's [Module-derived unit tests](#module-derived-unit-tests), which keeps module-derived unit proof within the product-assurance bounded context and leaves acceptance meaning with Product authority.
+- Row 3, acceptance evidence from the composed product: this member's [Obligations](#obligations), where a live claim needs live evidence under [Testing strategy taxonomy](#testing-strategy-taxonomy); otherwise no separate consumer applies: which lane a project runs is its assurance design, and the acceptance decision that consumes the evidence is [EVALUATION, Acceptance](EVALUATION.md#acceptance)'s and [RELEASE, Acceptance](RELEASE.md#acceptance)'s, which apply the claim law of EVALUATION and name these paragraphs nowhere.
+- Row 4, fixture and proof portability: no separate consumer applies. A lane's external dependencies are declared by the project's assurance design under this paragraph; a missing fixture is reported as an evaluation not performed, in the core value of [FOUNDATIONS, Results](FOUNDATIONS.md#results) that this paragraph applies; no section of another member names it.
+- Row 5, test authority, scenario bundles and significant paths: [TICKETS, Test case authority](TICKETS.md#test-case-authority), the ticket-local rule of the general test authority law; [SPEC_METHOD, Consistency gate](SPEC_METHOD.md#consistency-gate), where implementation behaviour is evidence and not authority and the test authority rule is this member's.
+- Row 6, installed dev proof: [ODD, Installed-dev rule](ODD.md#installed-dev-rule), which binds the rule for its profile; the install and development-product roles are [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects)', as the choice column states; which installed form a claim binds is the claim's own.
+- Row 7, the testing frames and evidence composition: [EXECUTIVE_BASELINE, Canonical compression](EXECUTIVE_BASELINE.md#canonical-compression), where the four frames are activated inside the engagement relation and no narrower green frame establishes an unevaluated composition; [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance); [EXECUTIVE_BASELINE, Steel-thread delivery](EXECUTIVE_BASELINE.md#steel-thread-delivery), where unit evidence covers module-owned laws under the frames and the frames keep their distinct claims; [EXECUTIVE_BASELINE, Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames); [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker), whose activation names the testing claims, subjects, topology and populations, and [step 4](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result), where a missing or contradicted frame result is read under §10; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose rows for the user outcome, the installed path, material interfaces and module-owned laws name the frames; [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose inventory the adoption declares; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligations 12 to 15; this member's [End-to-end interface integration frame](#end-to-end-interface-integration-frame), which relates its families to the frames of §7, and [Module-derived unit tests](#module-derived-unit-tests), whose lane claims, and leaves unclosed, what the unit frame of §7 states.
+- Row 8, path claims: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for the authoritative Product path; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the forbidden-path exclusions; [EXECUTIVE_BASELINE, Coverage application](EXECUTIVE_BASELINE.md#coverage-application), whose row for obsolete and rival paths names the production-closure and assurance-closure graphs; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 13, where an end-to-end frame falsifies an equal output obtained through a forbidden path.
+- Row 9, testing value and combinatorial coverage: [EXECUTIVE_BASELINE, Terms owned by ASSURANCE](EXECUTIVE_BASELINE.md#terms-owned-by-assurance), for material combinatorial complexity; [EXECUTIVE_BASELINE, Executive activates Worker](EXECUTIVE_BASELINE.md#executive-activates-worker) and [EXECUTIVE_BASELINE, Adopt this baseline](EXECUTIVE_BASELINE.md#adopt-this-baseline), whose activation and inventory carry the material combination populations; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 14, where omitted higher-order combinations stay residuals; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where one sunny path reported as combinatorial coverage is an undeclared interaction population.
+- Row 10, the assurance subject: [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a harness that derives owner state from raw events beside an installed owner projection is an invalid assurance subject, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), items 25 and 27; this member's [Obligations](#obligations), whose evidence acquisition follows §11.
+- Row 11, counterexample localisation: [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage), where localisation applies to a supported diagnosis where required; [EXECUTIVE_BASELINE, Failure classification](EXECUTIVE_BASELINE.md#failure-classification), where a symptom assigned to one owner without causal-frontier evidence is unsupported localisation, and [EXECUTIVE_BASELINE, Anti-patterns](EXECUTIVE_BASELINE.md#anti-patterns), item 26; this member's [Verification layers](#verification-layers), where the cause of a failing scenario is located, and [Obligations](#obligations), obligation 6, which applies §12 to preserve diagnostic cause.
+- Row 12, the interface integration frame: [DESIGN_MODULE, Computational realisation projection (UP-019)](DESIGN_MODULE.md#computational-realisation-projection-up-019), where component-local success establishes no complete-path claim; [EXECUTIVE_BASELINE, Relation to the testing and interface frames](EXECUTIVE_BASELINE.md#relation-to-the-testing-and-interface-frames), which relates the frame's families to the Executive's generic specialist frames.
+- Row 13, the design-to-module route and module-derived unit tests: [DESIGN_MODULE, Module taxonomy](DESIGN_MODULE.md#module-taxonomy), where a boundary's modules are proved under this assurance law; [DESIGN_MODULE, Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set), the inventory to which unit proof binds; [DESIGN_MODULE, Adoption](DESIGN_MODULE.md#adoption), where a module-derived unit test lane is published before closure is claimed; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), obligation 15, where every coded module has a module-derived unit lane; [FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance), whose example instantiates the route's paths in acceptance and build-level tests.
+- Row 14, module lifecycle confirmation: [DESIGN_MODULE, Entity and lifecycle completeness](DESIGN_MODULE.md#entity-and-lifecycle-completeness), which keeps the entity lifecycle apart from the operational lifecycle this section confirms; [DESIGN_MODULE, Module taxonomy](DESIGN_MODULE.md#module-taxonomy); [DESIGN_MODULE, Relationship to other members](DESIGN_MODULE.md#relationship-to-other-members), where the rule detects lifecycle signal and decides no release eligibility or acceptance.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
 
-## 2. Testing strategy taxonomy
+## Testing strategy taxonomy
 
 This member owns the product-assurance bounded context,
 `urn:stdo:bounded-context:product-assurance`, under the selected complete
@@ -142,7 +142,7 @@ sources (P6).
 Every executable proof surface declares its authority source (P6). For
 ticketed work the immediate proof authority is the admitted ticket and its
 triage path: tests derive from the ticket's lawful re-entry point
-(SPEC_METHOD §4) and from the governing constitutional or realisation-law
+([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management)) and from the governing constitutional or realisation-law
 surfaces it cites; they never derive expected results from current
 implementation behaviour (P6, P2).
 
@@ -156,7 +156,7 @@ primary authorities (P6, P1):
 Design or module conformance tests derive from realisation authority: the
 governing design, module ownership, the carrier inventory the design
 declares (the design profile's irreducible architectural carrier set,
-[DESIGN_MODULE §6](DESIGN_MODULE.md#irreducible-architectural-carrier-set),
+[DESIGN_MODULE, Irreducible architectural carrier set](DESIGN_MODULE.md#irreducible-architectural-carrier-set),
 or an equivalent), structural carrier diagrams where present, and boundary-local
 fail-closed law. They answer one question: did the implementation realise
 the module or design boundary correctly? Unit tests are design or module
@@ -177,7 +177,7 @@ product form through declared application, public, runtime or control
 surfaces, and is driven by a requirement-sourced scenario or acceptance
 case. Direct source-level unit tests, helper tests and module integration
 tests may be valuable proof; they are not UAT and cannot close user
-acceptance by themselves (P6; EVALUATION §1, the weaker property never
+acceptance by themselves (P6; [EVALUATION, Claims](EVALUATION.md#claims), the weaker property never
 substitutes for the claimed one).
 
 Sandbox UAT has two lawful execution modes (P6, P1):
@@ -233,7 +233,7 @@ A missing external fixture fails with a governed diagnostic that names the
 fixture authority and the lane; it never masquerades as a product semantic
 failure (P5, P6).
 
-## 3. Test authority
+## Test authority
 
 Every live requirement has written test-case authority (P6). That authority may include scenario bundles,
 ordered test-case sequences, negative or control cases and other explicit
@@ -243,15 +243,15 @@ provenance of each expected result: the owning obligation, its
 interpretation, assumptions, derivation and shared dependencies, and
 whether the asserted predicate is the obligation, a necessary condition of
 it or part of a sufficient conjunction
-([FOUNDATIONS §4 Assertions and observation](FOUNDATIONS.md#assertions-and-observation),
+([FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation),
 [Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance))
 (P6). No live requirement is fully proved on
 informal operator confidence, ambient habit or an unlabelled test corpus
-(P6; EVALUATION §5, green labels are not acceptance). The derivation of
+(P6; [EVALUATION, Acceptance](EVALUATION.md#acceptance), green labels are not acceptance). The derivation of
 each test case from admitted work authority is
-[TICKETS §7 Test case authority](TICKETS.md#test-case-authority).
+[TICKETS, Test case authority](TICKETS.md#test-case-authority).
 
-## 4. Scenario bundle
+## Scenario bundle
 
 Features are not proved by isolated assertions alone. Where a requirement
 claims meaningful system behaviour, the proving surface should be a scenario
@@ -269,9 +269,9 @@ pressure on feature intent and design decisions by forcing the project to
 name the real operational boundary, sequence, actors, controls and
 expected outcomes that matter. For that reason they are also the best
 source for identifying the significant code and control paths the proving
-surface must exercise (§6; P2).
+surface must exercise ([Significant path coverage](#significant-path-coverage); P2).
 
-## 5. Installed dev proof
+## Installed dev proof
 
 Where a system has an installable or runnable development form, the
 decisive proving lane runs against an installed development version as if
@@ -281,10 +281,10 @@ proof should prefer a fresh sandbox or equivalent isolated environment, an
 installed or built development artifact, and execution through the same
 declared entry, control and runtime surfaces the real product uses. Direct
 source-level or unit-level checks may stay useful; they do not replace
-installed-dev proof of the system under test (P6; SPEC_METHOD §6 for the
+installed-dev proof of the system under test (P6; [SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release) for the
 install and development-product roles).
 
-## 6. Significant path coverage
+## Significant path coverage
 
 The proving surface declares and exercises the significant paths for the
 behaviour being claimed (P6, P2).
@@ -300,14 +300,14 @@ intentionally. The significant paths usually include, where relevant:
 
 If the significant paths are not declared, scenario coverage cannot be
 judged. If they are declared and not exercised, the behaviour is not fully
-proved (P6; EVALUATION §1, a claim's scope cannot exceed its evaluated
+proved (P6; [EVALUATION, Claims](EVALUATION.md#claims), a claim's scope cannot exceed its evaluated
 evidence).
 
-## 7. Product testing frame set
+## Product testing frame set
 
 ### Terms
 
-A testing frame is a frame (REFERENCE_FRAME §1) whose evaluation executes
+A testing frame is a frame ([REFERENCE_FRAME, The frame as the engagement unit](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit)) whose evaluation executes
 or observes a declared subject to discriminate one exact claim through an
 explicit oracle, evidence population, path boundary and falsification
 condition. A test file, suite, runner, fixture, scenario label, coverage
@@ -337,17 +337,17 @@ evidence (P2, P6).
 
 ### The set
 
-Where the governing frame configuration (PRODUCT_DEFINITION §7) or the
+Where the governing frame configuration ([PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis)) or the
 admitted work authority selects testing frames for a Product promotion,
 closure or release-assurance claim, testing is configured as a
 claim-relative set of testing frames. Placement in this member makes the
 set, and the law of §8 to §13 that serves it, available; it adopts nothing,
-and each activation is decided by ACTIVATION §1 (Applicability). The kind
+and each activation is decided by [ACTIVATION, The step](ACTIVATION.md#the-step) (Applicability). The kind
 of runner does not select the frame; the evaluated claim, subject, path,
 population, oracle and falsification boundary do (P6, P2). Each frame's `invalidation` row,
-here and in §13, lists named instances of the material input change or
+here and in [End-to-end interface integration frame](#end-to-end-interface-integration-frame), lists named instances of the material input change or
 the changed basis of
-[ACTIVATION §7](ACTIVATION.md#7-closed-result-and-reuse); it adds no
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); it adds no
 other kind of invalidator. The ordinary configuration holds four
 distinct frames:
 
@@ -377,20 +377,20 @@ bound results -> declared conjunction -> Product or release disposition
 The fan-out assigns claims to evidence; it is neither an authority
 hierarchy nor a claim that one frame decomposes into another. Evidence
 may relate through declared conjunction
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
-translation (REFERENCE_FRAME §6), falsification and re-entry (P4a). A
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
+translation ([REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction)), falsification and re-entry (P4a). A
 broader frame cannot make a module-owned
 law true, and any number of narrower green frames cannot establish an
-unevaluated Product composition or user outcome (EVALUATION §1, the weaker
+unevaluated Product composition or user outcome ([EVALUATION, Claims](EVALUATION.md#claims), the weaker
 property never substitutes for the claimed one).
 
 The frames may overlap, and one execution may supply evidence to several of
 them; every result stays bound to its own claim. A label such as `UAT`,
 `E2E`, `integration` or `unit` has no assurance value without the
 corresponding frame declaration (P1, P6). Each frame below is given in the
-shape of a frame declaration (REFERENCE_FRAME §13); "core result", here
+shape of a frame declaration ([REFERENCE_FRAME, Minimal declarations](REFERENCE_FRAME.md#minimal-declarations)); "core result", here
 and in §13, is a value of the core result algebra of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results), recorded with the
+[FOUNDATIONS, Results](FOUNDATIONS.md#results), recorded with the
 predicate the frame's claim states.
 
 ### User-acceptance frame
@@ -403,7 +403,7 @@ predicate the frame's claim states.
 | subject and basis | the exact deployed, installed or otherwise runnable Product form the claim names; current Product, requirement, UX, identity, policy and acceptance authority; the declared user role, environment, and harnessed or live sandbox mode (§2) |
 | material manifold | user goal, supported entry surfaces, permissions, inputs, Product configuration, ordinary dependencies, any declared external-worker or transport substitution boundary, user-visible state and outputs, refusal and recovery behaviour, and the acceptance interval |
 | coordinates | exact Product and artifact identity, install, user role, capability, configuration, dependency realisation, harnessed or live mode, data, workspace, invocation, time, outcome and scenario identity |
-| governing invariants | the applicable Product and requirement outcomes; supported-interface, identity, UX, safety, persistence and release law; RF-001 to RF-017; EVALUATION §1, §2, §3, §6 and §7 (proof target, evidence separation, assurance-boundary congruence, freeze and post-exposure revision, comparison, method qualification) |
+| governing invariants | the applicable Product and requirement outcomes; supported-interface, identity, UX, safety, persistence and release law; RF-001 to RF-017; [EVALUATION, Claims](EVALUATION.md#claims), [EVALUATION, Separation](EVALUATION.md#separation), [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method) (proof target, evidence separation, assurance-boundary congruence, freeze and post-exposure revision, comparison, method qualification) |
 | authority | bounded evaluation only; the frame mints no Product meaning or acceptance authority, and an automated actor does not become the human or Product acceptance owner |
 | evidence | actual supported-surface requests and responses, user-visible projections, durable side effects where claimed, refusals, recovery observations, scenario records, exact-subject identity, and the declared live or substituted dependency identity |
 | capability envelope | ability to operate the Product as the declared user would, perceive the material outcome and refusal surfaces, and distinguish hidden setup or unsupported assistance |
@@ -415,9 +415,9 @@ User acceptance is the primary Product-outcome evidence frame when the
 claim is that a user can use the Product. It may be automated only when the
 automation faithfully occupies the declared user frame and gains no path or
 capability that user lacks. Automation can execute acceptance evidence; it
-cannot assume acceptance authority (P6; EVALUATION §5).
+cannot assume acceptance authority (P6; [EVALUATION, Acceptance](EVALUATION.md#acceptance)).
 
-Where harnessed sandbox UAT is admitted (§2), a deterministic, fake,
+Where harnessed sandbox UAT is admitted ([Testing strategy taxonomy](#testing-strategy-taxonomy)), a deterministic, fake,
 recorded or injected external worker or transport limits the result to the
 composed Product relations actually exercised; it does not prove that the
 live external boundary works. When a Product or release claim depends on
@@ -458,7 +458,7 @@ carries an end-to-end label (P6, P1).
 | subject and basis | the exact interface or composition declaration, the actual participating implementations or exact substitutes the bounded claim admits, the governing Product, requirement and design law, and the interaction population |
 | material manifold | both sides of the boundary, shared carriers, preconditions, postconditions, authority and ownership, ordering, state, configuration, failure, retry, recovery, translation and competing participants |
 | coordinates | participant and version identities, interface and carrier revision, state, configuration, dependency, interaction case, input, output, failure and evidence identity |
-| governing invariants | declared interface and composition law, complete participant admission, atomicity and reconstruction where applicable, and the exact assurance boundary (EVALUATION §1) |
+| governing invariants | declared interface and composition law, complete participant admission, atomicity and reconstruction where applicable, and the exact assurance boundary ([EVALUATION, Claims](EVALUATION.md#claims)) |
 | authority | bounded boundary evaluation only; no integration result establishes an unevaluated Product outcome or authorises a substitute participant |
 | evidence | actual exchanges, admitted carriers, state transitions, contract verdicts, failures, retries, recovery observations, interaction combinations and participant identities |
 | capability envelope | competence and access to exercise and observe the real composition seam, identify participant substitution and vary every material interaction dimension |
@@ -469,7 +469,7 @@ carries an end-to-end label (P6, P1).
 A substitute or test double may support a deliberately narrower claim only
 when its equivalence boundary and exclusions are explicit. Its result
 cannot be promoted to evidence that the real participant or Product
-composition was exercised (P6, EVALUATION §1).
+composition was exercised (P6, [EVALUATION, Claims](EVALUATION.md#claims)).
 
 ### Unit frame
 
@@ -516,9 +516,9 @@ No Product, user-outcome, installed-path, cross-module composition or
 release claim may be closed from unit evidence, whatever the test count,
 assertion count, source coverage, mutation score, runtime or historical
 pass rate. Treating unit green as broader assurance is a frame error (P6,
-EVALUATION §1).
+[EVALUATION, Claims](EVALUATION.md#claims)).
 
-## 8. Combinatorial coverage and testing value
+## Combinatorial coverage and testing value
 
 Testing value is indexed first by the material combinations a frame can
 discriminate for its exact claim, not by test, assertion, file, line,
@@ -538,7 +538,7 @@ No universal scalar is required. A project may define one only through
 Product, requirement or accepted-design authority, and keeps the
 underlying coverage coordinates rather than flattening them into a score
 (P1, P6). A project-defined scalar is a quantified claim under
-[FOUNDATIONS §4 Quantified assurance](FOUNDATIONS.md#quantified-assurance)
+[FOUNDATIONS, Quantified assurance](FOUNDATIONS.md#quantified-assurance)
 and keeps its model and limits explicit (P6).
 
 At unit altitude the relevant dimensions are module-bounded. Unit-testing
@@ -571,7 +571,7 @@ lawful only where the basis explains why the omitted higher-order
 interactions cannot change the claim, or keeps them as residuals.
 High-consequence authority, persistence, concurrency, recovery, migration
 and historically failure-prone relations normally need explicit
-higher-strength combinations (P5, P2; REFERENCE_FRAME §8, interaction and
+higher-strength combinations (P5, P2; [REFERENCE_FRAME, Workspace coverage](REFERENCE_FRAME.md#workspace-coverage), interaction and
 failure coverage).
 
 Source, line, branch and function coverage may diagnose whether code was
@@ -579,7 +579,7 @@ visited. They do not establish semantic combination coverage,
 authoritative path selection, user-outcome coverage or the absence of a
 rival path (P6, P1).
 
-## 9. Legitimate path and technical-debt erasure
+## Legitimate path and technical-debt erasure
 
 Every Product path claim needs two-sided evidence (P6, P3):
 
@@ -629,19 +629,19 @@ claim, not a passing Product test. A negative-path test that mutates the
 exact subject without isolation, restoration and subject revalidation
 invalidates its own assurance basis (P6, P3).
 
-## 10. Testing evidence composition
+## Testing evidence composition
 
 One execution may provide several bound results. A supported user scenario
 may supply user-acceptance evidence for the outcome, end-to-end evidence for
 the runnable causal path, integration evidence for selected seams and unit
 counterexamples for a module-owned algebra. Those claims stay distinct and
-combine only through the declared relations of REFERENCE_FRAME §6, whose
+combine only through the declared relations of [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction), whose
 result conjunction is
-[FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)
+[FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)
 (P4a, P6). Each bound result states which
 predicate it establishes; a result over a necessary condition does not
 establish the obligation, and the sufficiency of a conjunction is a claim
-of its own ([FOUNDATIONS §4 Assertions and observation](FOUNDATIONS.md#assertions-and-observation))
+of its own ([FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation))
 (P6).
 
 The default proof responsibilities are (P6, P2):
@@ -658,10 +658,10 @@ combinations unevaluated. Integration and unit results cannot stand in for
 either broader claim. When the Product claim requires all of them, a
 conflict or a missing result stays visible to the decision owner's
 disposition and cannot be hidden by aggregate green status (P5, P6;
-FOUNDATIONS §4 Conjunction of results, Survival; REFERENCE_FRAME §8,
+[FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results), Survival; [REFERENCE_FRAME, Workspace coverage](REFERENCE_FRAME.md#workspace-coverage),
 operational full coverage item 6).
 
-## 11. Assurance subject acquisition and evaluation
+## Assurance subject acquisition and evaluation
 
 Acquiring the assurance subject and evaluating it are distinct relations
 (P6, P1). Where a
@@ -677,7 +677,7 @@ separate two admissible subjects on which the assessed predicate takes
 opposite truth values, the frame returns further evidence, a justified
 narrower scope or `indeterminate`. The binding of the
 observation itself needs support
-([FOUNDATIONS §4 Assertions and observation](FOUNDATIONS.md#assertions-and-observation),
+([FOUNDATIONS, Assertions and observation](FOUNDATIONS.md#assertions-and-observation),
 Observation sufficiency) (P1, P6).
 
 After lawful acquisition, an independently derived oracle may evaluate the
@@ -686,7 +686,7 @@ ordering, equality, set membership, completeness and conjunction over
 owner-issued evidence. Those mechanics stay evidence evaluators: they
 cannot mint owner carriers, choose the current history, select the
 authoritative path, interpret domain lifecycle or admission meaning, or
-become a runtime fallback (P6; EVALUATION §2).
+become a runtime fallback (P6; [EVALUATION, Separation](EVALUATION.md#separation)).
 
 The rule does not require an evaluator to trust the implementation under
 test as its semantic oracle; the oracle derives from Product, requirement
@@ -696,7 +696,7 @@ runtime meaning. If the required owner projection or observable seam is
 absent, the result keeps a named assurance or design gap; the proof harness
 does not fill it with rival semantics (P6, P5).
 
-## 12. Counterexample localisation
+## Counterexample localisation
 
 A testing counterexample is returned to its earliest supported causal
 frontier on the declared path. The frontier holds the causally minimal
@@ -714,7 +714,7 @@ The localisation result represents exactly one of (P5, P1):
 - `indeterminate`, when the evidence cannot support a bounded frontier.
 
 The four forms are a refinement of the core under the rule of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results), for the predicate "the
+[FOUNDATIONS, Results](FOUNDATIONS.md#results), for the predicate "the
 evidence establishes the counterexample's earliest violated loci on the
 declared path". One unique violated locus and a jointly established set
 map to `satisfied`. Unresolved alternative frontiers map to
@@ -736,9 +736,9 @@ unresolved alternatives as a joint cause (P5, P4b).
 A localised frontier does not itself authorise broader test expansion,
 compatibility repair, another controller or a reinterpretation of unchanged
 upstream meaning. A resulting scope or design change follows the existing
-re-entry relation (SPEC_METHOD §4; P6).
+re-entry relation ([SPEC_METHOD, Change management](SPEC_METHOD.md#change-management); P6).
 
-## 13. End-to-end interface integration frame
+## End-to-end interface integration frame
 
 `urn:stdo:reference-frame:end-to-end-interface-integration:v1` is a
 composite refinement whose identity resolves in
@@ -746,7 +746,7 @@ composite refinement whose identity resolves in
 REFERENCE_FRAME) under the exact selected basis; its assurance law is
 stated here. It relates the evaluation of public boundaries, design,
 operators, owners and proof to the integration, end-to-end and
-user-acceptance frames of §7. Like the set, it is available and is
+user-acceptance frames of [Product testing frame set](#product-testing-frame-set). Like the set, it is available and is
 activated only where the governing frame configuration or admitted work
 authority selects it. It adds no fifth testing type, role or
 universal activation gate (P2, P3).
@@ -757,12 +757,12 @@ universal activation gate (P2, P3).
 | subject and basis | one Product outcome and an independently stated oracle; the governing requirements and design basis, exact source or workspace checkpoint, contracts and finite case population; for design claims, the declared participant roles, functional path, dependencies, configuration and capabilities; for claims over their realisation, the actual participants, callable selection, supported entry and exit, and the exact runnable artifact or install |
 | material manifold | the producers, consumers, transformations and effect owners, as declared for design claims or actually selected for realised claims; at each material seam, the functional preconditions and postconditions, value and reference domains, lifecycle and time, supplied context, mutable subject, refusals, observations and user-visible result |
 | coordinates and equality | distinct Product, artifact or install, workspace, observation, invocation, candidate, admitted result and evidence identities; exact revisions, domain, units, cardinality, ordering, empty, null or default meaning and validity interval; equal shape or output implies no equal meaning, provenance or authority |
-| governing invariants | the selected Product, requirement, design and interface law; REFERENCE_FRAME declaration and translation law; the conjunction of results of FOUNDATIONS §4; the claim boundaries and obligations below; the existing testing and assurance owners keep their laws |
+| governing invariants | the selected Product, requirement, design and interface law; REFERENCE_FRAME declaration and translation law; the conjunction of results of [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra); the claim boundaries and obligations below; the existing testing and assurance owners keep their laws |
 | authority | existing owners keep semantic, operation, admission and reserved decision authority; the activation grants bounded evaluation, with construction only under its existing exact operation grant; the declared decision consumer disposes the closed result |
 | evidence | source-linked contracts and both selected sides; for design claims, design relations and explicitly unresolved realisation facts; for claims over realised relations, the actual supplied request, context and response, callable and configuration identity, owner validation, effect and observation records and the ordinary caller's outcome; independently derived expected relations and disclosed substitution limits |
 | capability envelope | competence in the outcome, functional composition, domain and lifecycle semantics, participant capabilities and causal diagnosis; sufficient access to the exact subject and evidence without altering a reviewed subject; required independence stays claim-relative |
 | exclusions | hidden context or privilege, rival contract truth, inferred authority, undeclared substitutes, private or test-only paths for ordinary-path claims, candidate output treated as admission, fixture success treated as real user evidence, and unsupported whole-Product or all-future-case conclusions |
-| result and relations | each activated claim returns a core result with its exact evidence, coverage, causal findings and residuals; shared evidence is referenced once; mandatory claims compose only through a declared same-basis or lawful-translation conjunction (FOUNDATIONS §4 Conjunction of results) to the named decision consumer |
+| result and relations | each activated claim returns a core result with its exact evidence, coverage, causal findings and residuals; shared evidence is referenced once; mandatory claims compose only through a declared same-basis or lawful-translation conjunction ([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)) to the named decision consumer |
 | invalidation | a material change of contract, domain, participant, prompt or context, capability, callable path, configuration, translation, relevant workspace observation, lifecycle, oracle or evidence population invalidates the affected conclusions; unchanged valid evidence and owner rulings stay reusable |
 | qualification | the representative sensitivity and refusal cases below, bound to actual subjects, actor envelopes and independently stated expected relations; mechanical source checks supply no semantic or live-user qualification |
 
@@ -777,17 +777,17 @@ universal activation gate (P2, P3).
 | path realisation | Does the exact runnable subject use the authoritative entry-to-outcome path through its material state, effect and observation boundaries? Matching output through another path is insufficient. |
 | user usability | Can the ordinary human, LLM or software caller obtain the selected outcome using only its declared context, access and supported surface? Internal success or validator-aware fixtures cannot establish this claim. |
 
-The activation selects claims from the work's applicability (ACTIVATION §1)
+The activation selects claims from the work's applicability ([ACTIVATION, The step](ACTIVATION.md#the-step))
 and states the scope reason for each unselected claim; an unselected claim
 has no result. Design-only work
 does not require unavailable runtime evidence and does not report runtime or
 UAT satisfaction. An unknown material condition keeps its dependent claim
 unresolved: the claim's result is never `satisfied` and names the
 condition as what would decide it
-([FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Standing); omission
+([FOUNDATIONS, Results](FOUNDATIONS.md#results), Standing); omission
 cannot close it. A full end-to-end usability claim
 needs all four distinct results and their explicit conjunction
-([FOUNDATIONS §4 Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
+([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)),
 in which an unselected claim is uncovered coverage. Transport,
 parse, admission, semantic satisfaction, operation completion and user
 success are not interchangeable (P5, P6).
@@ -823,21 +823,21 @@ not become another contract owner (P6, P2). For each material seam:
    governing owner and refusal conditions. Distinguish proposed, admitted,
    assessed and completed states; active input from historical context;
    current validity from mere byte availability. Equal wire shape is no
-   translation proof (P1, P3; REFERENCE_FRAME §6).
+   translation proof (P1, P3; [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction)).
 4. Observe the relevant current mutable workspace for each later
    operation, and bind that observation separately from immutable
    authority, artifacts, history and prior candidates. Changed support
    invalidates dependent conclusions; unaffected accepted work stays
    reusable. A snapshot does not replace the current subject, and a change
    of actor alone is no reason to repeat still-valid work (P3, P4b;
-   ACTIVATION §7).
+   [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)).
 5. Follow the actual callable path and the existing effect owners through
    the selected exit and any required fresh observation. A hidden fallback,
    state injection, manually repaired output, private entry or undeclared
    retry cannot support an ordinary real-path claim. A pure function
    acquires no new event lifecycle because this frame evaluates it (P6,
    P3).
-6. Preserve diagnostic cause through wrappers and projections. Apply §12:
+6. Preserve diagnostic cause through wrappers and projections. Apply [Counterexample localisation](#counterexample-localisation):
    report the supported causal frontier, not merely the first log or clock
    occurrence. Keep the originating seam, bounded field or path, expected
    domain or basis, observed mismatch and evidence locator where available,
@@ -848,7 +848,7 @@ not become another contract owner (P6, P2). For each material seam:
    stays a named gap. Return the smallest supported owner or re-entry;
    diagnosis grants no repair or retry (P5, P4b, P6).
 
-Evidence acquisition follows §11: owner facts are acquired through existing
+Evidence acquisition follows [Assurance subject acquisition and evaluation](#assurance-subject-acquisition-and-evaluation): owner facts are acquired through existing
 surfaces and evaluated with an independent contract-derived oracle.
 Computed facts, contextual judgments and reserved owner rulings keep their
 distinct owners and validity scopes (P6).
@@ -861,11 +861,11 @@ ambiguity and negative cases material to the claim are included.
 Substitutes are disclosed; replayed or fabricated responses prove only
 their stated narrower relation, not live-provider usability. Responses are
 not edited, and nothing is silently retried until green. Live claims need
-live evidence under §2, not a new universal live-provider requirement
-during design (P6, P5; EVALUATION §3, expectations before exposure).
+live evidence under [Testing strategy taxonomy](#testing-strategy-taxonomy), not a new universal live-provider requirement
+during design (P6, P5; [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), expectations before exposure).
 
 An early sunny thread can establish bounded evidence while the unexercised
-claims stay open (the sequencing heuristic of SPEC_METHOD §8). This frame
+claims stay open (the sequencing heuristic of [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method)). This frame
 adds no exhaustive-hardening prerequisite, scenario quota, controller,
 runtime, generator, routine human approval, new ledger or automatic extra
 agent. Existing authority selects proportionate assurance and any further
@@ -904,7 +904,7 @@ review or a separate accounting ledger (P4b, P2).
 These are representative source-contract discriminators: not an executed
 trial, a universal test quota or whole-Product qualification. Each selected
 case binds its own exact subject, oracle, evidence and claim scope (P6,
-P5; EVALUATION §7).
+P5; [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)).
 
 | Case | Required discrimination |
 |---|---|
@@ -919,7 +919,7 @@ P5; EVALUATION §7).
 | wrapped or ambiguous failure | The supported originating causal frontier and its uncertainty are kept, not replaced by a downstream symptom or an invented unique cause. |
 | design-only sufficient contract | A bounded contract result can close while runtime and user claims stay unclaimed or unresolved according to their applicability; no runtime or UAT satisfaction is inferred. |
 
-## 14. Design-to-module evidence route
+## Design-to-module evidence route
 
 For a new or materially changed realisation boundary governed by a design
 profile (DESIGN_MODULE, tier 3, whose binding of the objects named here is
@@ -944,19 +944,19 @@ chains are this member's instance of parallel derivation: expected results
 carry assertion provenance from the first chain and executions carry
 execution provenance from the second; agreement between them is
 compatible with a shared error, and disagreement requires diagnosis
-([FOUNDATIONS §4 Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance))
+([FOUNDATIONS, Parallel derivation and mutual assurance](FOUNDATIONS.md#parallel-derivation-and-mutual-assurance))
 (P6, P1). When the
 design's co-evolution condition holds, the two chains may proceed together
 without making implementation semantic authority; design still owns the
 structural HOW. Where the design is not decision-complete, the relation is
 design-gated at the smallest causally closed affected decision set and
 retained implementation follows its acceptance. An unchanged
-`realization_refactor` (SPEC_METHOD §4 Change classes) cites the accepted
+`realization_refactor` ([SPEC_METHOD, Change classes](SPEC_METHOD.md#change-classes)) cites the accepted
 relation and proves no material semantic-boundary delta; it does not
 recreate the evidence (P2, P6).
 
 Where construction is probabilistic or agentic, the execution relation of
-ACTIVATION §1 governs the handoff from this accepted design basis into
+[ACTIVATION, The step](ACTIVATION.md#the-step) governs the handoff from this accepted design basis into
 bounded construction, assessment, disposition, checkpoint and
 continuation. The design profile supplies the governing-frame,
 transformation-admission, invariant-reconstruction,
@@ -1011,9 +1011,9 @@ Where a reference realisation exists, the complete evidence chain becomes
 If a change jumps from design or code straight to tests and never
 reconstructs the module boundary, the proof surface is too weak (P6).
 
-## 15. Module-derived unit tests
+## Module-derived unit tests
 
-Within the product-assurance bounded context of §2, the two authority
+Within the product-assurance bounded context of [Testing strategy taxonomy](#testing-strategy-taxonomy), the two authority
 sources stay distinct: the module-derived unit test and its proof relation
 derive from realisation authority, which the design profile owns
 (DESIGN_MODULE), and this section states that relation so both sources sit
@@ -1047,16 +1047,16 @@ proof families; transitional slice-gating tests may exist, but they do not
 replace module-derived unit proof. If a module has code but no
 module-derived unit test lane, the module is not closure-ready under the
 design profile. What such a lane claims, and what it never closes, is
-the unit frame of §7.
+the unit frame of [Product testing frame set](#product-testing-frame-set).
 
-## 16. Module lifecycle confirmation
+## Module lifecycle confirmation
 
 Every designed module, function, application surface, runtime surface,
 plugin surface, public interface, data surface, and published function or
 module of a profile exists inside an operational lifecycle. Under the
 design profile that lifecycle signal is confirmed at the realisation
 boundary before design-method closure (P2, P6). The
-canonical operational lifecycle chain is SPEC_METHOD §2 Operational
+canonical operational lifecycle chain is [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain) Operational
 lifecycle sufficiency; this section consumes that chain and does not
 redefine its phases. The checklist is not a release plan and does not
 replace RELEASE; it is an ambiguity detector for ultimate intended use.
@@ -1076,7 +1076,7 @@ surface that states (P6, P5):
   decisions.
 
 Each lifecycle phase takes one of the three answers that
-[SPEC_METHOD §2 Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency)
+[SPEC_METHOD, Operational lifecycle sufficiency](SPEC_METHOD.md#operational-lifecycle-sufficiency)
 owns, applied here to design evidence: answered by the active design,
 requirement, release, deployment or telemetry surface; declared not
 applicable with a reason; or recorded as a named `Gap:` or `Unanswered:`
@@ -1085,7 +1085,7 @@ list without answers, not-applicable reasons or named gaps is not
 design-method evidence (P5, P6). The three are declared states of the
 design evidence for a phase under that section, not result values; a
 named gap is a residual
-([FOUNDATIONS §2](FOUNDATIONS.md#2-ontology)) that remains until its
+([FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology)) that remains until its
 owning follow-up disposes it (P4b, P5).
 
 Implementation proves the selected lifecycle path only within the

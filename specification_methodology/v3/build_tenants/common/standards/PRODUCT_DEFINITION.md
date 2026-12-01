@@ -15,23 +15,23 @@ residual, imports between members, results),
 activation packet), [ACTIVATION](ACTIVATION.md) (the step) and
 [EVALUATION](EVALUATION.md) (claims, separation, conformance); adds no
 definition to tier 1. The generic WHAT and HOW law is
-[SPEC_METHOD §2](SPEC_METHOD.md#2-the-chain); the recursive product
+[SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain); the recursive product
 taxonomy is
-[FOUNDATIONS §2 Product lineage objects](FOUNDATIONS.md#product-lineage-objects),
-which SPEC_METHOD §6 applies; the relation
+[FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects),
+which [SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release) applies; the relation
 between a WHAT and the build tenants that realise it is
-[SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding); release identities, cohorts and selectors are the
+[SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding); release identities, cohorts and selectors are the
 release law (the [RELEASE](RELEASE.md) member); assurance and testing law is
 [ASSURANCE](ASSURANCE.md). The schemas, templates, filenames, manifest
 fields and commands named here are this Product's own realisation shapes,
-accepted as interoperability boundaries under §11; they are not profile
+accepted as interoperability boundaries under [One constitutional surface and version boundary](#one-constitutional-surface-and-version-boundary); they are not profile
 terms. Three bounded contexts are
-owned here: product-definition-routing (§1 to §4, §9, §12),
-semantic-resolution (§5, §6, §10) and build-tenancy (§8). Every clause
-names the principle that requires it (P0 to P6, FOUNDATIONS §3); the
+owned here: product-definition-routing (§1 to §4, [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), [Bootstrap](#bootstrap)),
+semantic-resolution ([Bounded-context semantic resolution](#bounded-context-semantic-resolution), [Local constitutional binding](#local-constitutional-binding), [Semantic-resolution conformance cases](#semantic-resolution-conformance-cases)) and build-tenancy ([WHAT, HOW and work carriers](#what-how-and-work-carriers)). Every clause
+names the principle that requires it (P0 to P6, [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)); the
 member's family table (F12) closes §1.
 
-## 1. Overlay and layout independence
+## Overlay and layout independence
 
 This member owns the product-definition-routing bounded context,
 `urn:stdo:bounded-context:product-definition-routing`, under the selected
@@ -62,7 +62,7 @@ successive Product releases. Every immutable Product or release produced
 from the line keeps its own Product and release identity. A fork, a
 replacement or an independently governed WHAT definition receives another
 `product.definition_id`; changing a released Product does not repurpose
-the definition identity as release identity (P3; SPEC_METHOD §6).
+the definition identity as release identity (P3; [SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release)).
 
 Product-definition, immutable Product, bounded-context and build-tenant
 identity URIs are identity carriers, not self-authorising strings. They
@@ -79,7 +79,7 @@ authority (P6).
 The normative schema is `schemas/product-definition.schema.json`; the
 single fill-in form is `templates/PRODUCT_DEFINITION_TEMPLATE.json`. This
 concrete JSON shape is an accepted interoperability boundary under
-STDO-SURFACE-001 (§11). It standardises only identity, location, relation
+STDO-SURFACE-001 ([One constitutional surface and version boundary](#one-constitutional-surface-and-version-boundary)). It standardises only identity, location, relation
 and discovery fields and absorbs no meaning owned by a referenced
 constitutional, Product, requirement, design, ticket or commentary surface
 (P6, P2).
@@ -87,7 +87,7 @@ constitutional, Product, requirement, design, ticket or commentary surface
 ### Foundation to law: binding a project to the method
 
 This family (F12 in the index of
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law))
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law))
 decides how one project binds to the method. Its instance premises, which
 the commitments do not supply, are named in the rows as follows: own
 authorities, a project has its own product WHAT under its own authorities
@@ -99,50 +99,50 @@ recurring terms, one term occurs in several bounded contexts with
 different meanings; released method, the method is published as
 immutable released versions that a project selects, installs and later
 replaces. The index also assigns to this family the rule of
-[FOUNDATIONS §2 Imports between members](FOUNDATIONS.md#imports-between-members);
+[FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members);
 the table traces that rule in its sixth row, whose rule column names that
 section, and owns none of it. Each commitment's standing is written as the
-table of commitments in FOUNDATIONS §3 states it.
+table of commitments in [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) states it.
 
 | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|
-| P6 (independent); P3 (independent); P2 (independent); P1 (independent); instance: own authorities, chosen layout | By P6 each surface keeps its own authority, and by P2 binding adds only what the outcome needs, so a project binds to the method through one definition for each distinct product WHAT, which locates the governing surfaces and records their relations without holding their content; adoption therefore needs no restructuring, and by P3 content repeated in the definition would be a second record of one fact, a rival authority. | [§1](#1-overlay-and-layout-independence); [§2](#2-required-definition-relations) | the JSON overlay, the filename convention and Definition Label, the schema and template, and the relation fields of §2: interoperability choices of this member, accepted under [§11](#11-one-constitutional-surface-and-version-boundary) | 1, 9 |
-| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P1 (independent); instance: own authorities, shared workspace | By P3 each identity binds its own exact basis, and by P1 a locator, filename, path or nesting carries no meaning, so each definition line, Product, release, tenant and project keeps its own identity, and location mints no identity, authority, inheritance or composition. By P5 an ambiguous selection is no selection, so discovery selects exactly one applicable definition for a scope or fails closed, and by P6 composition is explicit and verifies the identity it expects. | [§1](#1-overlay-and-layout-independence), the identity paragraphs; [§9](#9-recursive-discovery-and-explicit-composition) | the composition entry fields and the checks of a conforming discovered set: domain choices of this member | 1, 2 |
-| P2 (independent); P1 (independent); P3 (independent); P6 (independent); instance: own authorities | By P2 the selected documents exist to let actors interpret the project, so together they make recoverable what those actors need, whatever their number. By P1 and P6 an entry point or a design ontology is a representation without Product authority, so a derived entry point neither narrows nor replaces the complete selected set, and a design ontology supplies no missing Product meaning. | [§3](#3-constitutional-set-sufficiency) | the five dimensions, axioms, ontology, epistemology, taxonomy and semantics: a domain choice of this member | 1, 6 |
-| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P1 (independent); instance: released method, shared workspace | By P3 a project's law binds one exact basis, so one complete immutable release governs it, selected by exact identity and verified before use, and no mutable selector, cache, registry entry, alias or local copy replaces that selection. By P6 a change takes effect only through its owner's acceptance, so a change of release or a consumer update takes effect only on acceptance of the exact plan presented; by P5 and P4b a state that cannot be verified fails closed, with prior state kept or recovered. | [§4](#4-shared-installed-release-basis-and-toolchain-manager); [Explicit complete consumer update](#explicit-complete-consumer-update); [§12](#12-bootstrap), the authority split | the toolchain manager, its shared store, its commands and their boundaries, the canonical hashing rule, the marker-bounded bootstrap block and the discovery prune list: interoperability choices of this member under §11 | 1, 8, 9 |
-| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); instance: recurring terms | By P1 spelling, location and proximity carry no meaning, and by P3 a term resolves under one context and basis, so a material term occurrence admits exactly one concept under an explicit bounded context, and by P5 zero or several candidates fail closed. By P6 meaning crosses contexts only by an explicit owner-authorised relation, so a local disambiguation names its owner, scope and candidates. | [§5](#5-bounded-context-semantic-resolution); [§6](#6-local-constitutional-binding); [§10](#10-semantic-resolution-conformance-cases) | the semantic address, the resolution order, the relation kinds other than import, the carrier coordinates and the minimum conformance cases: domain choices of this member; each local axiom, override and disambiguation: the authority its entry names | 2, 6 |
-| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: shared workspace | By P1 and P3 a concept means what its owner defines on its basis, so a member that uses it outside the owning section refers to that owner, defines nothing again, loses nothing, and by P6 gains no authority over it. By P5 a missing binding leaves the use undecided, so an activation binds each member's coordinates, re-establishes applicability after a change, and reports a missing source meaning, adoption or authority binding before relying on the concept. | [FOUNDATIONS §2 Imports between members](FOUNDATIONS.md#imports-between-members); its use between a project's bounded contexts: [§5](#5-bounded-context-semantic-resolution), Semantic Import | the contents of an import declaration and the two forms of an import: choices of FOUNDATIONS §2 | 2, 6, 9 |
-| P0 (recovered); P6 (independent); P3 (independent); P2 (independent); P1 (independent); instance: own authorities | By P0 actors are finite and engage the Product only through what they acquire, and by P6 that engagement needs an admitted basis, so they engage through a frame basis the Product's authority admits. By P6 availability grants nothing, so profile availability, Product adoption and activation for one actor and subject are distinct relations, and by P3 frames, actors and lineage identities stay distinct; the definition locates the shared basis and records no activation, agent or temporary configuration. | [§7](#7-collective-reference-frame-basis) | who adopts an available profile or a project configuration, its frame set and every grant: the adopting Product's authority, which is the one adopter every profile refers to; the basis template: a starter of this member, not authority | 1, 7, 9 |
-| P3 (independent); P2 (independent); P6 (independent); P1 (independent); instance: own authorities, chosen layout | By P6 each surface keeps its own authority, and by P3 each realisation is a separate subject, so the definition locates the constitutional WHAT, each independent realisation of it and each work carrier, and each keeps its own authority: one registry identifies the tenants, goals own the work wave, tickets own ticket state and comments stay commentary. | [§8](#8-what-how-and-work-carriers) | the `what`, `how` and `ticketing` fields and the registry companion as a projection: choices of this member; each tenant's binding of the WHAT: that tenant's design, under [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding) | 1, 4, 9 |
-| P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); instance: released method | By P6 and P3 one law has one owner on one released basis, so the method has one authority surface, each law has one owning member, and the members govern only together, as one released version. By P4b a derived surface depends on its sources, so it preserves the owning clauses' conditions, carries their digests and is stale when one changes; by P1 a matching digest establishes identity, not fidelity. | [§11](#11-one-constitutional-surface-and-version-boundary) | the generic staleness law, which the digest binding refines for the carriers of a cut or installation: [ACTIVATION §2 Staleness of derived surfaces](ACTIVATION.md#staleness-of-derived-surfaces); which concrete forms the method accepts as interoperability boundaries: this member (§1, §4); any widening of Product scope to an executable tool, runtime or realisation: separate explicit human authorisation; a policy of this member: the members govern only together, as one released version | 1, 6, 9 |
-| P2 (independent); P3 (independent); P6 (independent); instance: chosen layout, released method | By P3 a project binds one exact release, and by P6 a local copy of the method would be a rival authority, so a project begins by copying the definition template from its selected release and binding its existing surfaces, and creates no competing local method root; by P2 its first requirement surface may come from any legitimate constitutional input. | [§12](#12-bootstrap) | the default scaffold, the folder shape and the order of the fourteen steps: template defaults of this member, not path law | 1 |
+| P6 (independent); P3 (independent); P2 (independent); P1 (independent); instance: own authorities, chosen layout | By P6 each surface keeps its own authority, and by P2 binding adds only what the outcome needs, so a project binds to the method through one definition for each distinct product WHAT, which locates the governing surfaces and records their relations without holding their content; adoption therefore needs no restructuring, and by P3 content repeated in the definition would be a second record of one fact, a rival authority. | [Overlay and layout independence](#overlay-and-layout-independence); [Required definition relations](#required-definition-relations) | the JSON overlay, the filename convention and Definition Label, the schema and template, and the relation fields of [Required definition relations](#required-definition-relations): interoperability choices of this member, accepted under [One constitutional surface and version boundary](#one-constitutional-surface-and-version-boundary) | 1, 9 |
+| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P1 (independent); instance: own authorities, shared workspace | By P3 each identity binds its own exact basis, and by P1 a locator, filename, path or nesting carries no meaning, so each definition line, Product, release, tenant and project keeps its own identity, and location mints no identity, authority, inheritance or composition. By P5 an ambiguous selection is no selection, so discovery selects exactly one applicable definition for a scope or fails closed, and by P6 composition is explicit and verifies the identity it expects. | [Overlay and layout independence](#overlay-and-layout-independence), the identity paragraphs; [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition) | the composition entry fields and the checks of a conforming discovered set: domain choices of this member | 1, 2 |
+| P2 (independent); P1 (independent); P3 (independent); P6 (independent); instance: own authorities | By P2 the selected documents exist to let actors interpret the project, so together they make recoverable what those actors need, whatever their number. By P1 and P6 an entry point or a design ontology is a representation without Product authority, so a derived entry point neither narrows nor replaces the complete selected set, and a design ontology supplies no missing Product meaning. | [Constitutional-set sufficiency](#constitutional-set-sufficiency) | the five dimensions, axioms, ontology, epistemology, taxonomy and semantics: a domain choice of this member | 1, 6 |
+| P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P2 (independent); P1 (independent); instance: released method, shared workspace | By P3 a project's law binds one exact basis, so one complete immutable release governs it, selected by exact identity and verified before use, and no mutable selector, cache, registry entry, alias or local copy replaces that selection. By P6 a change takes effect only through its owner's acceptance, so a change of release or a consumer update takes effect only on acceptance of the exact plan presented; by P5 and P4b a state that cannot be verified fails closed, with prior state kept or recovered. | [Shared installed release basis and toolchain manager](#shared-installed-release-basis-and-toolchain-manager); [Explicit complete consumer update](#explicit-complete-consumer-update); [Bootstrap](#bootstrap), the authority split | the toolchain manager, its shared store, its commands and their boundaries, the canonical hashing rule, the marker-bounded bootstrap block and the discovery prune list: interoperability choices of this member under [One constitutional surface and version boundary](#one-constitutional-surface-and-version-boundary) | 1, 8, 9 |
+| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); instance: recurring terms | By P1 spelling, location and proximity carry no meaning, and by P3 a term resolves under one context and basis, so a material term occurrence admits exactly one concept under an explicit bounded context, and by P5 zero or several candidates fail closed. By P6 meaning crosses contexts only by an explicit owner-authorised relation, so a local disambiguation names its owner, scope and candidates. | [Bounded-context semantic resolution](#bounded-context-semantic-resolution); [Local constitutional binding](#local-constitutional-binding); [Semantic-resolution conformance cases](#semantic-resolution-conformance-cases) | the semantic address, the resolution order, the relation kinds other than import, the carrier coordinates and the minimum conformance cases: domain choices of this member; each local axiom, override and disambiguation: the authority its entry names | 2, 6 |
+| P1 (independent); P3 (independent); P6 (independent); P5 (derived from P0 and P6, with P0's open-world premise); instance: shared workspace | By P1 and P3 a concept means what its owner defines on its basis, so a member that uses it outside the owning section refers to that owner, defines nothing again, loses nothing, and by P6 gains no authority over it. By P5 a missing binding leaves the use undecided, so an activation binds each member's coordinates, re-establishes applicability after a change, and reports a missing source meaning, adoption or authority binding before relying on the concept. | [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members); its use between a project's bounded contexts: [Bounded-context semantic resolution](#bounded-context-semantic-resolution), Semantic Import | the contents of an import declaration and the two forms of an import: choices of [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) | 2, 6, 9 |
+| P0 (recovered); P6 (independent); P3 (independent); P2 (independent); P1 (independent); instance: own authorities | By P0 actors are finite and engage the Product only through what they acquire, and by P6 that engagement needs an admitted basis, so they engage through a frame basis the Product's authority admits. By P6 availability grants nothing, so profile availability, Product adoption and activation for one actor and subject are distinct relations, and by P3 frames, actors and lineage identities stay distinct; the definition locates the shared basis and records no activation, agent or temporary configuration. | [Collective reference-frame basis](#collective-reference-frame-basis) | who adopts an available profile or a project configuration, its frame set and every grant: the adopting Product's authority, which is the one adopter every profile refers to; the basis template: a starter of this member, not authority | 1, 7, 9 |
+| P3 (independent); P2 (independent); P6 (independent); P1 (independent); instance: own authorities, chosen layout | By P6 each surface keeps its own authority, and by P3 each realisation is a separate subject, so the definition locates the constitutional WHAT, each independent realisation of it and each work carrier, and each keeps its own authority: one registry identifies the tenants, goals own the work wave, tickets own ticket state and comments stay commentary. | [WHAT, HOW and work carriers](#what-how-and-work-carriers) | the `what`, `how` and `ticketing` fields and the registry companion as a projection: choices of this member; each tenant's binding of the WHAT: that tenant's design, under [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding) | 1, 4, 9 |
+| P6 (independent); P3 (independent); P4b (derived from P0 and P2, with P0's premise that step-produced facts are not re-acquirable); P1 (independent); P5 (derived from P0 and P6, with P0's open-world premise); P2 (independent); instance: released method | By P6 and P3 one law has one owner on one released basis, so the method has one authority surface, each law has one owning member, and the members govern only together, as one released version. By P4b a derived surface depends on its sources, so it preserves the owning clauses' conditions, carries their digests and is stale when one changes; by P1 a matching digest establishes identity, not fidelity. | [One constitutional surface and version boundary](#one-constitutional-surface-and-version-boundary) | the generic staleness law, which the digest binding refines for the carriers of a cut or installation: [ACTIVATION, Staleness of derived surfaces](ACTIVATION.md#staleness-of-derived-surfaces); which concrete forms the method accepts as interoperability boundaries: this member (§1, §4); any widening of Product scope to an executable tool, runtime or realisation: separate explicit human authorisation; a policy of this member: the members govern only together, as one released version | 1, 6, 9 |
+| P2 (independent); P3 (independent); P6 (independent); instance: chosen layout, released method | By P3 a project binds one exact release, and by P6 a local copy of the method would be a rival authority, so a project begins by copying the definition template from its selected release and binding its existing surfaces, and creates no competing local method root; by P2 its first requirement surface may come from any legitimate constitutional input. | [Bootstrap](#bootstrap) | the default scaffold, the folder shape and the order of the fourteen steps: template defaults of this member, not path law | 1 |
 
 The standing of these consequences is stated in
-[FOUNDATIONS §3 Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §1 to §12 and for FOUNDATIONS §2 Imports between
+[FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
+The table accounts for §1 to §12 and for [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) Imports between
 members; the grounds of `out_of_frame` and `invalid_basis` stated there
 are traced by family F3 at
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results).
+[FOUNDATIONS, Results](FOUNDATIONS.md#results).
 
-Consumers of these rows, where an actor enters them (FOUNDATIONS §3
+Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
 Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
-- Row 1, the definition overlay and its relations: [SPEC_METHOD §1 Process constitution](SPEC_METHOD.md#process-constitution), where the definition binds the actual authority locations of the chain's surfaces, and [§10 Design records](SPEC_METHOD.md#10-design-records), whose ADR convention records the tenant identity and locations the definition binds; [ODD §6](ODD.md#6-product-boundary), where the target project owns the surfaces the definition locates, and [§10](ODD.md#10-what-an-odd-product-is), where the definition binds the actual locations of an ODD product's topology; [TICKETS §1 Goals](TICKETS.md#goals), whose default file the definition binds, and [§2 Default layout](TICKETS.md#default-layout), where a conforming definition binds the ticket, comment and sprint roles to existing carriers without restructuring the project; [§12](#12-bootstrap), step 3, which copies the template to the definition root.
-- Row 2, identity, discovery and composition: [§4](#4-shared-installed-release-basis-and-toolchain-manager), whose fleet discovery fails closed on ambiguous discovery and infers no composition or inheritance from directory nesting; [§7](#7-collective-reference-frame-basis), whose Product-role map records each composition edge with its roles, authority, contracts, lifecycle and invalidation; [§12](#12-bootstrap), steps 4 and 13 and its discovery paragraph; otherwise no separate consumer applies, because discovery and composition are checked by the tooling that resolves a definition under §9, and no section of another member names §9 or the identity paragraphs of §1.
-- Row 3, constitutional-set sufficiency: [§12](#12-bootstrap), step 5, which confirms that the bound set defines the five dimensions, and [§9](#9-recursive-discovery-and-explicit-composition), whose conformance checks include constitutional sufficiency; otherwise no separate consumer applies: the design profile derives its Ontology from the constitutional WHAT under its own rule and names this section nowhere, and the standing of an entry point is decided here.
-- Row 4, the installed release basis and consumer update: [RELEASE §4](RELEASE.md#4-selector-and-consumer-adoption), where a consumer's operative basis is the installed release basis and adoption uses the Adoption Plan, its hashing and the manager's commands defined here; [ODD §4](ODD.md#4-method-library-classes), where a definition addresses the installed distribution by exact release URI and manifest digest and a project-local copy is not the default; [SPEC_METHOD §6 Shared method adoption and propagation (STDO-UP-012)](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012), where a consumer selects one complete released version rather than mixing cuts; [TICKETS §2 Default layout](TICKETS.md#default-layout), which resolves POSTING_GUIDE and TICKETS from the exact installed basis; [§3](#3-constitutional-set-sufficiency), where the STDO basis identifies one complete immutable cut and its manifest; [§9](#9-recursive-discovery-and-explicit-composition), whose fail-closed discovery restates this section; [§12](#12-bootstrap), steps 1, 2 and 14; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where the definition's basis binding is the one place that binds the basis of a Product's authored pages.
-- Row 5, bounded-context semantic resolution: [TICKETS §5 Bounded-context term binding](TICKETS.md#bounded-context-term-binding), where ticket and work-instruction terms resolve under this law; [EXECUTIVE_BASELINE §11](EXECUTIVE_BASELINE.md#11-derived-generic-specialist-frame-set), where the family labels do not become equal to same-spelled Product, authority or runtime concepts; [EVALUATION §6](EVALUATION.md#6-conformance-of-realisations), which keeps semantic equivalence of realisations apart from the equivalence of concepts across bounded contexts; [WORLD_MODEL §2](WORLD_MODEL.md#2-role-and-imports) and [Builder Project specialisation](WORLD_MODEL.md#builder-project-specialisation), whose import and specialisation carry the coordinates this section requires; [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding), Development of several tenants, where a project's mechanics for several tenants are bound as local axioms under §6; [GLOSSARY §1](GLOSSARY.md#1-index-contract), where resolution follows this section and the index supplies no fallback; [§8](#8-what-how-and-work-carriers), whose concepts owned in other members enter the build-tenancy context by an explicit owner relation; [§9](#9-recursive-discovery-and-explicit-composition), whose conforming set resolves every material cross-context seam through an explicit relation; [§12](#12-bootstrap), step 7.
-- Row 6, imports between members and bounded contexts: [PROFILES §1](PROFILES.md#1-the-boundary), whose import rule has a profile import each concept it uses under that rule; [REFERENCE_FRAME §1 Imports into this context](REFERENCE_FRAME.md#imports-into-this-context), whose declaration states the direction, loss and target context the rule requires; [WORLD_MODEL §2](WORLD_MODEL.md#2-role-and-imports), whose import of the lineage concepts is a Semantic Import under §5; [GLOSSARY §2](GLOSSARY.md#2-locator-law), where a concept defined outside every declared context has its member as source context and a context holds it only by its own import; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 3, 5, 9 and 46.
-- Row 7, the collective reference-frame basis: [EXECUTIVE_BASELINE §1](EXECUTIVE_BASELINE.md#1-canonical-compression), [§2](EXECUTIVE_BASELINE.md#2-status-and-authority-boundary), [§5 Baseline-adoption projection](EXECUTIVE_BASELINE.md#baseline-adoption-projection), [§6 Product-chain basis](EXECUTIVE_BASELINE.md#product-chain-basis), [§12 step 1](EXECUTIVE_BASELINE.md#1-existing-authority-selects-the-basis), [§16 Existing authority selects the configuration](EXECUTIVE_BASELINE.md#existing-authority-selects-the-configuration) and [§19 Project-basis additions](EXECUTIVE_BASELINE.md#project-basis-additions), where inclusion in a cut makes the profile available, only Product authority adopts it and the Product-owned basis records the adoption and the Product-role map, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for status and bindings applies that distinction; [DESIGN_MODULE §12 Adoption](DESIGN_MODULE.md#adoption) and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for adoption imports F12; [TRAVERSAL_OCCURRENCE Authority and adoption](TRAVERSAL_OCCURRENCE.md#authority-and-adoption); [UX §1 Authority](UX.md#authority); [ASSURANCE §7 The set](ASSURANCE.md#the-set), where the governing frame configuration selects testing frames; [ODD §10](ODD.md#10-what-an-odd-product-is), where the `reference_frame_bases` bindings carry the evaluation-frame meaning and a runtime Frame enters the collective frame set only by an explicit declaration, and the [ODD family table](ODD.md#foundation-to-law), whose row for the ownership split imports F12 for that; [§9](#9-recursive-discovery-and-explicit-composition), where every governed scope has a resolvable applicable basis; [§12](#12-bootstrap), step 8.
-- Row 8, WHAT, HOW and work carriers: [SPEC_METHOD §1 Process constitution](SPEC_METHOD.md#process-constitution), where the conventional surface names are bound here, and [§11](SPEC_METHOD.md#11-build-tenant-binding), whose build tenant is named in this context and located by the tenant registry; [TICKETS §4 Multi-build-tenant independence](TICKETS.md#multi-build-tenant-independence), which consumes the build-tenancy context and identifies a tenant by its registry entry; [TICKETS §1 Goals](TICKETS.md#goals), [Sprints](TICKETS.md#sprints) and [Comments](TICKETS.md#comments), [§2 Bindings and projections](TICKETS.md#bindings-and-projections) and [Carrier substitution](TICKETS.md#carrier-substitution), [§4 Lanes](TICKETS.md#lanes) and [§5 Carrier selection](TICKETS.md#carrier-selection), which take their carriers from the `ticketing` bindings; [POSTING_GUIDE §3](POSTING_GUIDE.md#3-location), where posts live at the comments binding; [§12](#12-bootstrap), steps 11 and 12.
-- Row 9, one constitutional surface and the version boundary: [GLOSSARY §2](GLOSSARY.md#2-locator-law), Index watch, where locator drift makes a surface that relies on the index stale under the staleness binding; [CONFORMANCE §5](CONFORMANCE.md#5-discriminator-coverage), discriminators 19 and 46; [§1](#1-overlay-and-layout-independence), whose schema and template are accepted interoperability boundaries under this section.
-- Row 10, bootstrap: [SPEC_METHOD §4 Procedures](SPEC_METHOD.md#procedures), where bootstrapping a project resolves the applicable definition, verifies its basis and loads the bootstrap entrypoint this section declares; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where the marker-bounded discovery block the manager installs and refreshes is a generated repetition.
+- Row 1, the definition overlay and its relations: [SPEC_METHOD, Process constitution](SPEC_METHOD.md#process-constitution), where the definition binds the actual authority locations of the chain's surfaces, and [SPEC_METHOD, Design records](SPEC_METHOD.md#design-records), whose ADR convention records the tenant identity and locations the definition binds; [ODD, Product boundary](ODD.md#product-boundary), where the target project owns the surfaces the definition locates, and [ODD, What an ODD product is](ODD.md#what-an-odd-product-is), where the definition binds the actual locations of an ODD product's topology; [TICKETS, Goals](TICKETS.md#goals), whose default file the definition binds, and [TICKETS, Default layout](TICKETS.md#default-layout), where a conforming definition binds the ticket, comment and sprint roles to existing carriers without restructuring the project; [Bootstrap](#bootstrap), step 3, which copies the template to the definition root.
+- Row 2, identity, discovery and composition: [Shared installed release basis and toolchain manager](#shared-installed-release-basis-and-toolchain-manager), whose fleet discovery fails closed on ambiguous discovery and infers no composition or inheritance from directory nesting; [Collective reference-frame basis](#collective-reference-frame-basis), whose Product-role map records each composition edge with its roles, authority, contracts, lifecycle and invalidation; [Bootstrap](#bootstrap), steps 4 and 13 and its discovery paragraph; otherwise no separate consumer applies, because discovery and composition are checked by the tooling that resolves a definition under [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), and no section of another member names [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition) or the identity paragraphs of [Overlay and layout independence](#overlay-and-layout-independence).
+- Row 3, constitutional-set sufficiency: [Bootstrap](#bootstrap), step 5, which confirms that the bound set defines the five dimensions, and [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), whose conformance checks include constitutional sufficiency; otherwise no separate consumer applies: the design profile derives its Ontology from the constitutional WHAT under its own rule and names this section nowhere, and the standing of an entry point is decided here.
+- Row 4, the installed release basis and consumer update: [RELEASE, Selector and consumer adoption](RELEASE.md#selector-and-consumer-adoption), where a consumer's operative basis is the installed release basis and adoption uses the Adoption Plan, its hashing and the manager's commands defined here; [ODD, Method library classes](ODD.md#method-library-classes), where a definition addresses the installed distribution by exact release URI and manifest digest and a project-local copy is not the default; [SPEC_METHOD §6 Shared method adoption and propagation (STDO-UP-012)](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012), where a consumer selects one complete released version rather than mixing cuts; [TICKETS, Default layout](TICKETS.md#default-layout), which resolves POSTING_GUIDE and TICKETS from the exact installed basis; [Constitutional-set sufficiency](#constitutional-set-sufficiency), where the STDO basis identifies one complete immutable cut and its manifest; [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), whose fail-closed discovery restates this section; [Bootstrap](#bootstrap), steps 1, 2 and 14; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where the definition's basis binding is the one place that binds the basis of a Product's authored pages.
+- Row 5, bounded-context semantic resolution: [TICKETS, Bounded-context term binding](TICKETS.md#bounded-context-term-binding), where ticket and work-instruction terms resolve under this law; [EXECUTIVE_BASELINE, Derived generic specialist frame set](EXECUTIVE_BASELINE.md#derived-generic-specialist-frame-set), where the family labels do not become equal to same-spelled Product, authority or runtime concepts; [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), which keeps semantic equivalence of realisations apart from the equivalence of concepts across bounded contexts; [WORLD_MODEL, Role and imports](WORLD_MODEL.md#role-and-imports) and [Builder Project specialisation](WORLD_MODEL.md#builder-project-specialisation), whose import and specialisation carry the coordinates this section requires; [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), Development of several tenants, where a project's mechanics for several tenants are bound as local axioms under §6; [GLOSSARY, Index contract](GLOSSARY.md#index-contract), where resolution follows this section and the index supplies no fallback; [WHAT, HOW and work carriers](#what-how-and-work-carriers), whose concepts owned in other members enter the build-tenancy context by an explicit owner relation; [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), whose conforming set resolves every material cross-context seam through an explicit relation; [Bootstrap](#bootstrap), step 7.
+- Row 6, imports between members and bounded contexts: [PROFILES, The boundary](PROFILES.md#the-boundary), whose import rule has a profile import each concept it uses under that rule; [REFERENCE_FRAME, Imports into this context](REFERENCE_FRAME.md#imports-into-this-context), whose declaration states the direction, loss and target context the rule requires; [WORLD_MODEL, Role and imports](WORLD_MODEL.md#role-and-imports), whose import of the lineage concepts is a Semantic Import under §5; [GLOSSARY, Locator law](GLOSSARY.md#locator-law), where a concept defined outside every declared context has its member as source context and a context holds it only by its own import; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 3, 5, 9 and 46.
+- Row 7, the collective reference-frame basis: [EXECUTIVE_BASELINE, Canonical compression](EXECUTIVE_BASELINE.md#canonical-compression), [EXECUTIVE_BASELINE, Status and authority boundary](EXECUTIVE_BASELINE.md#status-and-authority-boundary), [EXECUTIVE_BASELINE, Baseline-adoption projection](EXECUTIVE_BASELINE.md#baseline-adoption-projection), [EXECUTIVE_BASELINE, Product-chain basis](EXECUTIVE_BASELINE.md#product-chain-basis), [EXECUTIVE_BASELINE, Existing authority selects the basis](EXECUTIVE_BASELINE.md#existing-authority-selects-the-basis), [EXECUTIVE_BASELINE, Existing authority selects the configuration](EXECUTIVE_BASELINE.md#existing-authority-selects-the-configuration) and [EXECUTIVE_BASELINE, Project-basis additions](EXECUTIVE_BASELINE.md#project-basis-additions), where inclusion in a cut makes the profile available, only Product authority adopts it and the Product-owned basis records the adoption and the Product-role map, and the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for status and bindings applies that distinction; [DESIGN_MODULE, Adoption](DESIGN_MODULE.md#adoption) and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for adoption imports F12; [TRAVERSAL_OCCURRENCE Authority and adoption](TRAVERSAL_OCCURRENCE.md#authority-and-adoption); [UX, Authority](UX.md#authority); [ASSURANCE, The set](ASSURANCE.md#the-set), where the governing frame configuration selects testing frames; [ODD, What an ODD product is](ODD.md#what-an-odd-product-is), where the `reference_frame_bases` bindings carry the evaluation-frame meaning and a runtime Frame enters the collective frame set only by an explicit declaration, and the [ODD family table](ODD.md#foundation-to-law), whose row for the ownership split imports F12 for that; [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition), where every governed scope has a resolvable applicable basis; [Bootstrap](#bootstrap), step 8.
+- Row 8, WHAT, HOW and work carriers: [SPEC_METHOD, Process constitution](SPEC_METHOD.md#process-constitution), where the conventional surface names are bound here, and [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), whose build tenant is named in this context and located by the tenant registry; [TICKETS, Multi-build-tenant independence](TICKETS.md#multi-build-tenant-independence), which consumes the build-tenancy context and identifies a tenant by its registry entry; [TICKETS, Goals](TICKETS.md#goals), [Sprints](TICKETS.md#sprints) and [Comments](TICKETS.md#comments), [TICKETS, Bindings and projections](TICKETS.md#bindings-and-projections) and [Carrier substitution](TICKETS.md#carrier-substitution), [TICKETS, Lanes](TICKETS.md#lanes) and [TICKETS, Carrier selection](TICKETS.md#carrier-selection), which take their carriers from the `ticketing` bindings; [POSTING_GUIDE, Location](POSTING_GUIDE.md#location), where posts live at the comments binding; [Bootstrap](#bootstrap), steps 11 and 12.
+- Row 9, one constitutional surface and the version boundary: [GLOSSARY, Locator law](GLOSSARY.md#locator-law), Index watch, where locator drift makes a surface that relies on the index stale under the staleness binding; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators 19 and 46; [Overlay and layout independence](#overlay-and-layout-independence), whose schema and template are accepted interoperability boundaries under this section.
+- Row 10, bootstrap: [SPEC_METHOD, Procedures](SPEC_METHOD.md#procedures), where bootstrapping a project resolves the applicable definition, verifies its basis and loads the bootstrap entrypoint this section declares; [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), where the marker-bounded discovery block the manager installs and refreshes is a generated repetition.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
 
-## 2. Required definition relations
+## Required definition relations
 
 Each definition contains (P3, P6):
 
@@ -184,7 +184,7 @@ namespace. Those contexts stay defined by their owning authorities, and
 every local disambiguation names the exact context in which its resolution
 applies (P1, P3).
 
-## 3. Constitutional-set sufficiency
+## Constitutional-set sufficiency
 
 A Constitutional Set is the complete set of governing documents selected
 for a product, not a prescribed number of files. Collectively the selected
@@ -222,7 +222,7 @@ by, the bound WHAT. An accepted design ontology of a realisation boundary
 derives from constitutional WHAT and the applicable domain methods, and
 cannot invent missing Product meaning (P6, P2).
 
-## 4. Shared installed release basis and toolchain manager
+## Shared installed release basis and toolchain manager
 
 Within the product-definition-routing context an Installed Release Basis
 is the pair (P3):
@@ -286,7 +286,7 @@ unmanifested alias (P5, P3).
 
 `constitution.stdo.source.repository` identifies the transport source.
 `constitution.stdo.selector` is a `stdo://channels/<version>` discovery
-route whose profile semantics are owned by [RELEASE §4](RELEASE.md#4-selector-and-consumer-adoption).
+route whose profile semantics are owned by [RELEASE, Selector and consumer adoption](RELEASE.md#selector-and-consumer-adoption).
 An RC line resolves its mutable selector; a stable line resolves its exact
 immutable cut without a second selector. Neither discovery nor the transport
 source is operative authority.
@@ -405,18 +405,18 @@ across independent filesystem paths: abrupt process or host loss, or
 unavailable rollback storage, requires recovery from the presented
 preimages before the complete relation can be claimed (P5, P4b).
 
-Outcomes as results. The outcomes of the manager's operations in §4,
+Outcomes as results. The outcomes of the manager's operations in [Shared installed release basis and toolchain manager](#shared-installed-release-basis-and-toolchain-manager),
 its refusals, its reported completion and the recovery that
 loss requires, are stated in the core result algebra of
-[FOUNDATIONS §4 Results](FOUNDATIONS.md#results) through the refinements
-of [ACTIVATION §3](ACTIVATION.md#3-step-results-and-disposition), each
+[FOUNDATIONS, Results](FOUNDATIONS.md#results) through the refinements
+of [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), each
 for its own predicate; the cause of an outcome selects its value, and the
 mapping adds no core value (P5, P6):
 
 - Effect. An operation that writes, such as `install`, `sync`, a mutating
   `adopt`, fleet adoption or the complete consumer update, has an
   intended external effect, recorded under
-  [ACTIVATION §3 Effects](ACTIVATION.md#effects) for the predicate "the
+  [ACTIVATION, Effects](ACTIVATION.md#effects) for the predicate "the
   intended effect occurred". Reported completion is `completed`
   (`satisfied`) only where evidence about the subject establishes the
   effect in full, as the complete update's verification of every
@@ -438,14 +438,14 @@ mapping adds no core value (P5, P6):
   short, is `completion_unknown` (`indeterminate`), never `completed` or
   `not_effected`. `completion_unknown`, and `not_effected` with its end
   not established, are effects of uncertain completion under
-  [ACTIVATION §3 Effects](ACTIVATION.md#effects): recovery from the
+  [ACTIVATION, Effects](ACTIVATION.md#effects): recovery from the
   presented preimages reconciles them, as
-  [ACTIVATION §5](ACTIVATION.md#5-work-state-and-restart) states, before
+  [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) states, before
   any repetition or claim of the complete relation.
 - Refusal. A refusal also answers whether the operation may apply its
   effect on the exact subject and basis it binds. Found before the
   operation begins, it is an outcome of
-  [ACTIVATION §3 Admission and activation](ACTIVATION.md#admission-and-activation),
+  [ACTIVATION, Admission and activation](ACTIVATION.md#admission-and-activation),
   for "the step is lawfully admitted and activated on the exact subject
   and basis"; found after it has begun, as by the recheck after immutable
   staging, it is a value of
@@ -524,7 +524,7 @@ not a digest. For a Product governed on a basis earlier than the rule, the
 report is a measurement until that Product's adoption work item closes
 (P5, P6).
 
-## 5. Bounded-context semantic resolution
+## Bounded-context semantic resolution
 
 This member owns this law in the semantic-resolution bounded context,
 `urn:stdo:bounded-context:semantic-resolution`, under the selected complete
@@ -556,7 +556,7 @@ actor or implementation does not establish equal meaning, concept identity,
 equivalence, inheritance or authority; different spelling does not prove
 different meaning. Those relations follow only from the applicable semantic
 address or from an explicit authorised relation (P1, P3). This applies the
-Representation row of [FOUNDATIONS §2](FOUNDATIONS.md#2-ontology) to
+Representation row of [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) to
 terms; the list names the representations a term takes in this member.
 
 Resolution proceeds in this order (P1, P5):
@@ -586,7 +586,7 @@ a material relation its frame does not declare: the evaluation returns
 `out_of_frame` and names that relation and its owner, or returns
 `indeterminate` where the admissible evidence also cannot decide the
 claim and so gives that ground too, and in either case names the ground,
-as [FOUNDATIONS §4 Results](FOUNDATIONS.md#results), Out of frame or
+as [FOUNDATIONS, Results](FOUNDATIONS.md#results), Out of frame or
 indeterminate, states (P5, P1).
 
 The glossary (the [GLOSSARY](GLOSSARY.md) member) is a non-deciding locator index. Each
@@ -613,7 +613,7 @@ states (P1, P6, P4b):
 - its lifecycle and invalidation conditions.
 
 The four relation kinds refine the rule of
-[FOUNDATIONS §2 Imports between members](FOUNDATIONS.md#imports-between-members),
+[FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members),
 which owns what an import is, its direction, its loss and its lack of
 authority, and states that a use that changes, narrows or loses the source
 meaning is not an import. That rule is stated for members. Here it
@@ -624,17 +624,17 @@ import declaration under that rule; its semantic owners are authorities,
 distinct from the owning clause to which a concept reference resolves.
 Each kind reads in the owner's terms once (P1, P6):
 
-| Kind | In the terms of FOUNDATIONS §2 Imports between members |
+| Kind | In the terms of [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members) |
 |---|---|
-| Semantic Import | an import, applied for its declared target scope; its unchanged meaning, direction, loss and lack of authority are those FOUNDATIONS §2 states |
+| Semantic Import | an import, applied for its declared target scope; its unchanged meaning, direction, loss and lack of authority are those [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) states |
 | Semantic Translation | not an import, because it declares how meaning changes in one direction; its carrier states the coordinates an import declaration states (the concept, its owner, the source and target contexts and the direction) and declares the changed meaning and the loss. A specialisation (below) is a translation |
 | Semantic Equivalence | not an import: each concept keeps its own owner and context, and neither adopts the other's meaning. It requires the governing authorities to establish the claimed equality; neither identical spelling nor two opposing translations proves it automatically |
-| Semantic Disambiguation | not an import: it selects one meaning for one scope and does not make competing concepts equal. Where the selected concept is owned in another bounded context, it enters that scope only by the import, translation or equivalence its carrier declares (§6) |
+| Semantic Disambiguation | not an import: it selects one meaning for one scope and does not make competing concepts equal. Where the selected concept is owned in another bounded context, it enters that scope only by the import, translation or equivalence its carrier declares ([Local constitutional binding](#local-constitutional-binding)) |
 
 No relation widens its source or target authority; for an import,
-FOUNDATIONS §2 states this, and for the other three kinds this section
+[FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) states this, and for the other three kinds this section
 does (P1, P6). These four kinds are related to the typed relations that
-AC-012, AXIOMATIC_CALCULUS §4, names. The reading of each kind in the
+AC-012, [AXIOMATIC_CALCULUS, Fundamental laws](AXIOMATIC_CALCULUS.md#fundamental-laws), names. The reading of each kind in the
 owner's terms is stated here. Purpose and material relation: an
 import has one definition, so a translation, equivalence or
 disambiguation cannot pass as an import that adopts meaning unchanged
@@ -647,7 +647,7 @@ preserved and narrowed meaning, the excluded source instances, and the
 absence or law of any inverse. Calling a term a specialisation without
 those coordinates establishes nothing (P1, P3).
 
-## 6. Local constitutional binding
+## Local constitutional binding
 
 A local axiom, override or disambiguation gains no authority from its file
 category or from being listed in the overlay. Every local entry names (P6):
@@ -674,7 +674,7 @@ P3):
 
 The referenced `uri` owns the resolution. When the candidates cross bounded
 contexts, that carrier also declares the complete import, translation or
-equivalence relation §5 requires. The overlay metadata makes the relation
+equivalence relation [Bounded-context semantic resolution](#bounded-context-semantic-resolution) requires. The overlay metadata makes the relation
 discoverable and checkable; it neither restates the source-owned meanings
 nor mints the decision (P6).
 
@@ -682,7 +682,7 @@ An empty local array explicitly declares that no local entry of that kind
 is bound for the product. Omission is not an equivalent declaration (P6,
 P4b).
 
-## 7. Collective reference-frame basis
+## Collective reference-frame basis
 
 A Project Reference-Frame Basis is the Product-owned accepted declaration
 of the shared frame set through which finite actors collectively engage one
@@ -733,8 +733,8 @@ The collective basis and an actor activation are distinct. An Agent Frame
 Activation is the execution-scoped binding of one agent to an applicable
 frame declaration or active configuration, an exact evaluation, subject,
 basis, evidence boundary and capability envelope; what the agent receives
-is the activation packet of REFERENCE_FRAME §11, and the step it performs
-is ACTIVATION §1. The Product Definition records the durable shared basis;
+is the activation packet of [REFERENCE_FRAME, The activation packet](REFERENCE_FRAME.md#the-activation-packet), and the step it performs
+is [ACTIVATION, The step](ACTIVATION.md#the-step). The Product Definition records the durable shared basis;
 a ticket or other authorised work instruction carries the activation
 packet. An Agent Frame Activation does not mutate the overlay, and the overlay
 registers no agents, assigns no permanent frames and persists no temporary
@@ -750,14 +750,14 @@ The Project Reference-Frame Basis also records the Product-role map when
 the governed outcome crosses a chain of Products. The map keeps mutable
 source projects, Product Definitions, candidate checkpoints, release cuts,
 released Products, installs, artifacts and dependent Products as distinct
-identities (SPEC_METHOD §6), and records each development product as a
+identities ([SPEC_METHOD, Lineage and release](SPEC_METHOD.md#lineage-and-release)), and records each development product as a
 role binding over its exact underlying install identity. Every directed
 Product-composition edge names its source and target roles, governing
 authority and contracts, lifecycle, evidence boundary, refusal and
 invalidation conditions. Common actors, repositories, files,
 implementations, outputs or tool access create no composition or identity
 relation (P3, P6). The recursive capability, authority and context bindings
-of [§9](#9-recursive-discovery-and-explicit-composition) apply equally to
+of [Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition) apply equally to
 peer Products and enclosing/constituent outcomes; the Product-role map
 retains those separate uses rather than flattening their grants.
 
@@ -777,20 +777,20 @@ subject or a coordinate of an evaluation frame. It enters the collective
 frame set only through an explicit frame declaration with the required
 evaluation and authority relations (P1, P3).
 
-## 8. WHAT, HOW and work carriers
+## WHAT, HOW and work carriers
 
 This member owns the build-tenancy bounded context,
 `urn:stdo:bounded-context:build-tenancy`, under the selected complete STDO
 basis. These concepts of the context are owned in other members, each by
-an explicit owner relation (§5) (P1, P3):
+an explicit owner relation ([Bounded-context semantic resolution](#bounded-context-semantic-resolution)) (P1, P3):
 
 - the build tenant, the relation by which one constitutional product WHAT
   is realised by one or more independent project-owned HOW tenants, and
   each tenant's build-tenant binding:
-  [SPEC_METHOD §11](SPEC_METHOD.md#11-build-tenant-binding), its terms and
+  [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding), its terms and
   rule 1;
 - the multi-build-tenant work-item relation:
-  [TICKETS §4](TICKETS.md#multi-build-tenant-independence).
+  [TICKETS, Multi-build-tenant independence](TICKETS.md#multi-build-tenant-independence).
 
 In this context build tenancy is that one-or-more relation; one tenant is
 its singleton case, and multi-build-tenancy begins when the same WHAT has
@@ -804,7 +804,7 @@ specification may cite more than one requirement or specification surface
 The Tenant Registry is the canonical `how.build_tenants` collection for the
 product's independent HOW realisations. Each entry has stable identity and
 locates its root, design and implementation surfaces; the tenant's
-binding, which those surfaces declare, is governed by SPEC_METHOD §11.
+binding, which those surfaces declare, is governed by [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding).
 The Common Build-Tenant Surface is the realisation law bound by `how.common` and
 explicitly adopted across more than one tenant. A separate
 `TENANT_REGISTRY.md` may remain as a human-readable companion or generated
@@ -819,10 +819,10 @@ execution-batch manifests. These bindings may resolve to directories,
 repository resources, tracker collections, API endpoints or product-scoped
 queries. Goals own the bounded work wave, ticket state stays ticket
 authority, and comments stay non-authoritative commentary (P6, P3). Which
-carrier a given work item takes is SPEC_METHOD §4 and the [TICKETS](TICKETS.md) member;
+carrier a given work item takes is [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and the [TICKETS](TICKETS.md) member;
 this section binds where each carrier kind lives.
 
-## 9. Recursive discovery and explicit composition
+## Recursive discovery and explicit composition
 
 Tools discover `stdo_*.json` recursively within the selected workspace
 boundary: definitions at the workspace root and definitions at arbitrarily
@@ -885,7 +885,7 @@ assertion-capable validator, followed separately by resolution, fragment
 existence, selected-release identity, uniqueness across files,
 constitutional sufficiency, semantic-resolution and cross-context-relation
 completeness, and authority-congruence checks. The structural subset and
-the semantic subset of these checks are distinct claims (EVALUATION §2;
+the semantic subset of these checks are distinct claims ([EVALUATION, Separation](EVALUATION.md#separation);
 P1, P6).
 
 ### Product composition contract
@@ -1041,14 +1041,14 @@ and a changed hash alone establishes neither semantic incompatibility nor
 continued validity. Unknown impact holds the dependent assurance or widens
 assessment; it does not require unrelated work to restart.
 
-## 10. Semantic-resolution conformance cases
+## Semantic-resolution conformance cases
 
 Conformance covers both uniquely resolved use and material collision. At
 minimum it establishes these cases under an exact selected basis (P1, P6):
 
 | Term | Candidate contexts | Required result without an explicit cross-context relation |
 |---|---|---|
-| `Frame` | the reference-frame-evaluation context (REFERENCE_FRAME §1) and a consumer-owned runtime carrier | remain distinct; nominal match cannot enrol the runtime carrier as an evaluation frame |
+| `Frame` | the reference-frame-evaluation context ([REFERENCE_FRAME, The frame as the engagement unit](REFERENCE_FRAME.md#the-frame-as-the-engagement-unit)) and a consumer-owned runtime carrier | remain distinct; nominal match cannot enrol the runtime carrier as an evaluation frame |
 | `Owner` | a generic specialist evaluation family and a semantic or decision authority owner | remain distinct; the evaluation family acquires no owner authority |
 | `Product` | an immutable released Product and a mutable Product Definition | remain distinct and select only through the occurrence's declared context |
 | `Tenant` | an STDO build realisation and hosted, customer, account, runtime or data tenancy | remain distinct; build tenancy supplies no default for the other contexts |
@@ -1064,7 +1064,7 @@ downstream behaviour produced through a guessed meaning does not pass
 semantic conformance (P6, P1). [CONFORMANCE](CONFORMANCE.md) may index
 these cases; it does not redefine them.
 
-## 11. One constitutional surface and version boundary
+## One constitutional surface and version boundary
 
 STDO-SURFACE-001. The shared methodology is modular in authorship and
 singular in authority. Each law has one owning member; other members
@@ -1084,25 +1084,25 @@ or its lawful alternative, even when every source digest is correct. A
 summary, bootstrap or index cannot require a stricter or weaker relation by
 compression. Its references are resolvable within the declared actor's
 access; otherwise the required meaning is supplied directly (P4b, P1;
-FOUNDATIONS §4, reference versus body).
+[FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra), reference versus body).
 
 Staleness binding. What a derived surface is, when it is stale, and
 what an actor uses in its place are
-[ACTIVATION §2 Staleness of derived surfaces](ACTIVATION.md#staleness-of-derived-surfaces);
-which questions a derived surface decides on its own is ACTIVATION §2,
+[ACTIVATION, Staleness of derived surfaces](ACTIVATION.md#staleness-of-derived-surfaces);
+which questions a derived surface decides on its own is [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope),
 Standalone scope. This member refines that law for the derived surfaces
 a released cut or an installation carries, among them compressions,
 templates, bootstraps, indexes, projected frames and the frame
 declarations under `frames/`. Each carries the path and digest of each
 deciding source it was derived from, and of each index it watches
-(GLOSSARY §2); a frame declaration carries, in the manifest
+([GLOSSARY, Locator law](GLOSSARY.md#locator-law)); a frame declaration carries, in the manifest
 `frames/FRAME_INPUTS.json`, the path and section digest of each section
 it routes to or binds. A
 change to any of those digests is the source change that makes it stale
 under that law, as is a route or bind that no longer resolves, and it
 must be regenerated or explicitly re-accepted before an installation
 treats it as current. What a matching digest establishes is stated above
-(EVALUATION §7). The raw owning members of the same
+([EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)). The raw owning members of the same
 selected cut remain the deciding authority: a question that a stale or
 insufficient carrier cannot decide is decided from them, as ACTIVATION
 §2 states (P3, P5, P6).
@@ -1113,7 +1113,7 @@ causal order and evidence invariants. Consumers own concrete Product
 realisation: instantiated types and schemas, files, tools, runtime and
 orchestration machinery, tests and executable conformance implementation.
 A concrete form is method law only when the method explicitly accepts it
-as an interoperability boundary, as §1 does for the definition schema and
+as an interoperability boundary, as [Overlay and layout independence](#overlay-and-layout-independence) does for the definition schema and
 template (P2, P6).
 
 A shared-method amendment cannot create an executable tool, workflow
@@ -1126,7 +1126,7 @@ Only a released method version is publication authority. Mutable method
 source may author a future cut; it must not silently govern a consumer
 (P6, P3).
 
-## 12. Bootstrap
+## Bootstrap
 
 Every product defined under this method begins from
 `templates/PRODUCT_DEFINITION_TEMPLATE.json`, copied to the product's
@@ -1211,7 +1211,7 @@ build_tenants/
 This is a starter topology, not a conformance requirement. A monorepo may
 place several `stdo_<label>.json` definitions at one root and bind each to
 a different WHAT. A hierarchical repository may place one or more
-definitions at any nested project root. Recursive discovery (§9) finds both
+definitions at any nested project root. Recursive discovery ([Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition)) finds both
 shapes; explicit composition, never directory nesting, relates their
 products (P3, P2).
 
@@ -1228,7 +1228,7 @@ definition; that is the usual starting point, not the only lawful source
 The bootstrap sequence is (P3, P6, P2):
 
 1. Install the STDO toolchain manager once, resolve the applicable release-profile
-   discovery route (§4), and explicitly select one immutable release cut.
+   discovery route ([Shared installed release basis and toolchain manager](#shared-installed-release-basis-and-toolchain-manager)), and explicitly select one immutable release cut.
 2. Install that complete cut in the shared release store and retain its
    deterministic installed-manifest digest.
 3. Copy `PRODUCT_DEFINITION_TEMPLATE.json` from that exact cut to the
@@ -1241,26 +1241,26 @@ The bootstrap sequence is (P3, P6, P2):
    basis URI and manifest digest, every additional constitutional
    authority and the relevant basis-qualified entrypoints; confirm that
    the set collectively defines axioms, ontology, epistemology, taxonomy
-   and semantics for the governed scope (§3).
+   and semantics for the governed scope ([Constitutional-set sufficiency](#constitutional-set-sufficiency)).
 6. Bind the agent bootstrap entrypoint and portable targets relative to
    the resolved `product.source_project`, then let the manager preflight
    every target and install or refresh only their marker-bounded
    discovery blocks.
 7. Bind, or explicitly empty, the local axiom, override and
-   disambiguation collections (§6).
+   disambiguation collections ([Local constitutional binding](#local-constitutional-binding)).
 8. Bind at least one accepted collective reference-frame basis, its
-   admitting authorities and its exact governed scope (§7).
+   admitting authorities and its exact governed scope ([Collective reference-frame basis](#collective-reference-frame-basis)).
 9. Write or confirm the current Goals carrier, run the goals to intent to
    product steps, and bind the resulting Intent and Product entrypoints.
 10. Gather, derive, classify and bind the live specification or
     requirement surfaces without creating a co-equal rival.
 11. Bind at least one build tenant, including its root, design and
-    implementation surfaces, and bind any shared realisation law (§8).
+    implementation surfaces, and bind any shared realisation law ([WHAT, HOW and work carriers](#what-how-and-work-carriers)).
 12. Bind the Goals carrier, the ticket lanes, the comments root and the
     optional sprint root.
 13. Bind every known product-composition edge explicitly, including its
     target definition identity, relation authority and non-empty contract
-    set (§9). Bind the standalone/composed outcome, material recursive
+    set ([Recursive discovery and explicit composition](#recursive-discovery-and-explicit-composition)). Bind the standalone/composed outcome, material recursive
     reliance and each actor's information boundary under PC-01–PC-07;
     separate authorized inspection from durable consumption.
 14. Validate the JSON shape, assert URI and URI-reference syntax,

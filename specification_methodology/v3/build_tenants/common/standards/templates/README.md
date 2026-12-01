@@ -17,7 +17,7 @@ Use these templates as source material for project-local files such as:
 
 ## Goals, Intent and Product
 
-The starters project the ownership in [SPEC_METHOD §2](../SPEC_METHOD.md#2-the-chain):
+The starters project the ownership in [SPEC_METHOD, The chain](../SPEC_METHOD.md#the-chain):
 
 | Surface | Content it owns |
 |---|---|
@@ -36,7 +36,7 @@ navigation without copying their determinations.
 Product-specific concepts, including a domain concept named goal, remain Product
 terms when the Product owns them. Imported method concepts retain their owner,
 selected basis and explicit binding under
-[PRODUCT_DEFINITION §5](../PRODUCT_DEFINITION.md#5-bounded-context-semantic-resolution).
+[PRODUCT_DEFINITION, Bounded-context semantic resolution](../PRODUCT_DEFINITION.md#bounded-context-semantic-resolution).
 The current Product definition governs what requirements must make true;
 implementation and delivery claims retain their separate evidence.
 
@@ -50,7 +50,7 @@ explicit STDO source, mutable version-line selector, exact installed basis and
 manifest digest, plus `additional_authorities`. Constitutional entrypoints are
 basis-qualified objects, and `agent_bootstrap` declares the entrypoint and local
 instruction targets managed between stable markers. The complete definition
-relations are stated in [PRODUCT_DEFINITION](../PRODUCT_DEFINITION.md#2-required-definition-relations).
+relations are stated in [PRODUCT_DEFINITION](../PRODUCT_DEFINITION.md#required-definition-relations).
 
 Copy it to the logical root of one product definition:
 
@@ -87,7 +87,7 @@ work instruction or activation packet cites the applicable basis.
 
 `PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md` is the copyable structured-prose
 starter for that referenced declaration. It projects the normative binding law
-from `PRODUCT_DEFINITION.md` section 7; it does not become authority by being
+from [PRODUCT_DEFINITION, Collective reference-frame basis](../PRODUCT_DEFINITION.md#collective-reference-frame-basis); it does not become authority by being
 copied. A project
 may use another carrier when it preserves the same exact sources, roles,
 frames, grants, results, coverage, invalidation, and re-entry relations.
@@ -99,7 +99,7 @@ names the exact term, target bounded context, complete material candidate set,
 selected concept, owning resolution carrier and authority, semantic bases, and
 governed scope. When candidates cross contexts, the referenced `uri` also owns
 the complete import, translation, or equivalence relation required by
-`PRODUCT_DEFINITION.md` section 5; the JSON entry does not restate that
+[PRODUCT_DEFINITION, Bounded-context semantic resolution](../PRODUCT_DEFINITION.md#bounded-context-semantic-resolution); the JSON entry does not restate that
 meaning.
 
 Replace at least:
@@ -136,7 +136,7 @@ formats, then resolve every URI and fragment, verify the selected immutable
 constitutional set, confirm unique definition and tenant identities, verify
 composition target identities and contracts, and evaluate constitutional
 sufficiency, semantic resolution, cross-context relation completeness, and
-authority congruence under `PRODUCT_DEFINITION.md` section 9.
+authority congruence under [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition).
 
 For a filled definition, `stdo sync --definition <file>` installs and verifies
 only its already selected exact basis. Run

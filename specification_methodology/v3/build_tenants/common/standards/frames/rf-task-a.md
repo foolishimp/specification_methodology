@@ -25,33 +25,33 @@ The owning sections for the frame declaration, its activation on an exact subjec
 
 Routes, in bytes:
 
-1. [FOUNDATIONS §2 Ontology](../FOUNDATIONS.md#2-ontology): 22874.
+1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
 2. [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
-3. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 686.
+3. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 4. [REFERENCE_FRAME, RF-003 Material sufficiency](../REFERENCE_FRAME.md#rf-003-material-sufficiency): 453.
 5. [REFERENCE_FRAME, RF-004 Irrelevance exclusion](../REFERENCE_FRAME.md#rf-004-irrelevance-exclusion): 245.
-6. [REFERENCE_FRAME, RF-006 Authority conservation](../REFERENCE_FRAME.md#rf-006-authority-conservation): 442.
-7. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 514.
-8. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 796.
+6. [REFERENCE_FRAME, RF-006 Authority conservation](../REFERENCE_FRAME.md#rf-006-authority-conservation): 439.
+7. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520.
+8. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
 9. [REFERENCE_FRAME, RF-013 Reconstructable activation](../REFERENCE_FRAME.md#rf-013-reconstructable-activation): 323.
-10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 657.
+10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 783.
 11. [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
-12. [REFERENCE_FRAME §5 Method functions](../REFERENCE_FRAME.md#5-method-functions): 6056.
-13. [REFERENCE_FRAME §7 Frame relations](../REFERENCE_FRAME.md#7-frame-relations): 1095.
-14. [REFERENCE_FRAME §11 The activation packet](../REFERENCE_FRAME.md#11-the-activation-packet): 3239.
+12. [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6597.
+13. [REFERENCE_FRAME, Frame relations](../REFERENCE_FRAME.md#frame-relations): 1092.
+14. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
 15. [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration): 1083.
-16. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 686.
-17. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2291.
-18. [ACTIVATION §7 Closed result and reuse](../ACTIVATION.md#7-closed-result-and-reuse): 5208.
-19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 39786; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
-20. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3419, within route 19.
-21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6918.
-22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 30852; family-table rows 5 and 6 of 17.
-23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 20121; family-table rows 5, 6 and 8 of 13.
-24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 50429; family-table rows 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 33, 34, 35 and 36 of 36.
-25. [EVALUATION §2 Separation](../EVALUATION.md#2-separation): 2970.
+16. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683.
+17. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
+18. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5531.
+19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41787; family-table rows 2, 9, 10, 11, 12 and 13 of 18.
+20. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3509, within route 19.
+21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 32888; family-table rows 5, 6 and 15 of 17.
+23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 21396; family-table rows 5, 6 and 8 of 13.
+24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 53846; family-table rows 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 33, 34, 35 and 36 of 36.
+25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
-Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15687 bytes). Acquire the rest when material.
+Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15787 bytes). Acquire the rest when material.
 
 [Common lines](../README.md#material-manifold).
 
@@ -61,14 +61,14 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 9732 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 31963 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10353 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 33935 bytes).
 
 [Common lines](../README.md#invariants).
 
 ## Authorities
 
-- Operation: writing the declaration or recording its activation is an effect under the grant the packet carries; only an exact authorised work instruction activates a bound frame, and the Product's existing authority owns the concrete declaration ([PRODUCT_DEFINITION §7](../PRODUCT_DEFINITION.md#7-collective-reference-frame-basis)).
+- Operation: writing the declaration or recording its activation is an effect under the grant the packet carries; only an exact authorised work instruction activates a bound frame, and the Product's existing authority owns the concrete declaration ([PRODUCT_DEFINITION, Collective reference-frame basis](../PRODUCT_DEFINITION.md#collective-reference-frame-basis)).
 
 [Common lines](../README.md#authorities).
 
@@ -78,7 +78,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Capability Envelope
 
-Bytes: routes 238425; read first 11232; bound outside the routes 41695.
+Bytes: routes 250943; read first 11445; bound outside the routes 44288.
 
 [Common lines](../README.md#capability-envelope).
 
