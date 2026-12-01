@@ -1066,7 +1066,7 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )
-    if report.get("standing") == "measure":
+    if report.get("standing") == "measure" and report["breach_count"]:
         lines.append(
             "measure: the basis is earlier than the rule and no adoption work item is stated "
             "closed; these breaches do not fail the check"
