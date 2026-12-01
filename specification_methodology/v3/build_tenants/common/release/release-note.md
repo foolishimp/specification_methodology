@@ -57,7 +57,7 @@ states each declaration's qualification standing.
   makes it material. The manifest bounds each read-first set at 20,000
   bytes and the bytes to adopt a frame alone at 44,000; the frame index
   gives each frame's figures.
-- Item 4 of the bootstrap block in the setup templates
+- The bootstrap block's item that loads the bootstrap entrypoint, in the setup templates
   [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
   [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which
   `stdo bootstrap` writes into the `AGENTS.md` and `CLAUDE.md` of a Product
@@ -76,7 +76,7 @@ states each declaration's qualification standing.
   default flow, recording before return, evaluation criteria and
   non-closure conditions, test case authority, construction availability,
   transition evidence, core values, the work result, ticket status and
-  lanes; `candidate-evaluate` reads first EVALUATION §2 to §4, RF-007, the
+  lanes; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
   minimal evaluation result, recording before return and core values.
 
 ## Breaking change
@@ -162,7 +162,7 @@ carry over to its declaration.
   [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../standards/PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) and is a declaration, not automatic permission or
   semantic sufficiency.
 - The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
-  item 4 of their bootstrap block, as above.
+  their bootstrap block's entrypoint item, as above.
 
 ## Changes to the plugin
 
@@ -178,7 +178,7 @@ carry over to its declaration.
   ACTIVATION, Transition evidence asks.
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
   to adopt a loaded declaration.
-- `references/PRODUCT_BASIS.md` step 5 verifies the selected definition with
+- `references/PRODUCT_BASIS.md` verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not
   the basis's member inventory. `references/[GETTING_STARTED, Get Ready To Work](../plugins/spec/references/GETTING_STARTED.md#get-ready-to-work)
@@ -215,7 +215,7 @@ verifies the installed release that the Product Definition pins against the
 definition's manifest digest, then writes the block of that release's setup
 templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
 into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this cut
-receives this cut's block, with the new item 4: where its two files carry
+receives this cut's block, with the new entrypoint item: where its two files carry
 the block of 3.1.0, `stdo bootstrap --dry-run` reports that it would update
 both. A Product on an earlier basis receives that release's block, and this
 cut's wording only when it adopts this cut. On 3.1.0, where the files hold

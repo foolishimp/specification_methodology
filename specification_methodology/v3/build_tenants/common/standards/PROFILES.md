@@ -2,7 +2,7 @@
 
 Tier 3. Owns the boundary between the core and the profiles, the
 declared-binding rule and the import rule that every profile applies
-([The boundary](#the-boundary)), and indexes the profiles (§2 to §6). A profile is a domain or
+([The boundary](#the-boundary)), and indexes the profiles ([Graph execution](#graph-execution), [Software design](#software-design), [UX](#ux), [World model](#world-model) and [Engagement baseline](#engagement-baseline)). A profile is a domain or
 operational specialisation of the method; the members of tiers 1 and 2
 are the core.
 
@@ -65,7 +65,7 @@ law in full and declares its bindings under [The boundary](#the-boundary) (P0 bo
 
 | Member | Binds or adds |
 |---|---|
-| [ODD](ODD.md) | the bounded step of FOUNDATIONS P0 to one vector or edge traversal and common F_D through an exact-edition import with separate operation profiles, and graph-native F_P and F_H as declared specialisations of [SPEC_METHOD, Ambiguity governance and lifecycle](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) ([ODD, Probabilistic compute](ODD.md#probabilistic-compute)); the refinement of [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) to graph functions, with the cumulative environment law of §11.8 declared as its specialised contract for carrying earlier outputs ([ODD, Graph functions](ODD.md#graph-functions), [ODD, Cumulative environment law is mandatory](ODD.md#cumulative-environment-law-is-mandatory)) |
+| [ODD](ODD.md) | the bounded step of FOUNDATIONS P0 to one vector or edge traversal and common F_D through an exact-edition import with separate operation profiles, and graph-native F_P and F_H as declared specialisations of [SPEC_METHOD, Ambiguity governance and lifecycle](SPEC_METHOD.md#ambiguity-governance-and-lifecycle) ([ODD, Probabilistic compute](ODD.md#probabilistic-compute)); the refinement of [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) to graph functions, with the cumulative environment law of [ODD, Cumulative environment law is mandatory](ODD.md#cumulative-environment-law-is-mandatory) declared as its specialised contract for carrying earlier outputs ([ODD, Graph functions](ODD.md#graph-functions), [ODD, Cumulative environment law is mandatory](ODD.md#cumulative-environment-law-is-mandatory)) |
 | [TRAVERSAL_OCCURRENCE](TRAVERSAL_OCCURRENCE.md) | an optional closed model-family signature over one exact `a_c` basis of AXIOMATIC_CALCULUS for immutable occurrence histories over a mutable subject, with OP-001 to OP-007 |
 
 The ownership split of graph execution (runtime, product, service layers)
@@ -88,7 +88,7 @@ completeness; invariant reconstruction sufficiency; computational
 realisation projection; the module taxonomy and realisation rules; and
 the design review questions and checklist. Its design-to-module evidence
 route, module-derived unit tests and module lifecycle confirmation are
-ASSURANCE §14 to §16, and its core rule and non-goals [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain)
+[ASSURANCE, Design-to-module evidence route](ASSURANCE.md#design-to-module-evidence-route), [ASSURANCE, Module-derived unit tests](ASSURANCE.md#module-derived-unit-tests) and [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation), and its core rule and non-goals [SPEC_METHOD, The chain](SPEC_METHOD.md#the-chain)
 Realisation shape. The per-boundary cost of the derivation chain is
 decided there ([DESIGN_MODULE, Proportional design sequencing](DESIGN_MODULE.md#proportional-design-sequencing), [DESIGN_MODULE, Ontology and three-view design gate](DESIGN_MODULE.md#ontology-and-three-view-design-gate) Gate
 and retrospective work) (P2, P0).

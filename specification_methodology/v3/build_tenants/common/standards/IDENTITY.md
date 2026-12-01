@@ -7,11 +7,11 @@ and its conservation (STDO-UP-004); domain overrides of default identity
 formats and their publication; parsing; the boundary between object
 identity and release version; the minimum questions for an identity
 surface; lawful and unlawful examples; and the consequence for
-implementations. It consumes [FOUNDATIONS](FOUNDATIONS.md) §2, where
+implementations. It consumes [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology), where
 Object (a subject with scoped identity of authority, kind and value),
 Authority with its kinds, and Basis are defined once, and adds no
 definition to tier 1. [AC-002](AXIOMATIC_CALCULUS.md#ac-002-scoped-identity)
-applies the scoped identity of §2 to every identity within the calculus,
+applies the scoped identity of [Core law](#core-law) to every identity within the calculus,
 with a map of its coordinates to authority, kind and value. The identity
 of one calculus edition is
 [AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity), which
@@ -160,7 +160,7 @@ established, and a profile that uses such a construct states its
 epistemic status (P5). Purpose and material relation: this law was
 decided only in the optional world-model profile, so a Product that does
 not adopt that profile had no rule for boundary claims, and the common
-single ownership requirement, item 8, requires generic law to be
+single ownership requirement requires generic law to be
 available without an optional profile; [WORLD_MODEL, The Markov-object construct](WORLD_MODEL.md#the-markov-object-construct)
 refines it.
 

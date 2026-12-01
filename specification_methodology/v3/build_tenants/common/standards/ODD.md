@@ -353,7 +353,7 @@ cumulative carried environment of
 [Cumulative environment law is mandatory](#cumulative-environment-law-is-mandatory) as that specialised
 contract; [Cumulative environment law is mandatory](#cumulative-environment-law-is-mandatory) is conserved as profile law and is not generalised into
 the core. Direction: from the typed refinement of [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) to a graph
-function that refines one outer vector, with the §11.8 environment as its
+function that refines one outer vector, with the environment of [Cumulative environment law is mandatory](#cumulative-environment-law-is-mandatory) as its
 specialised contract. Preserved meaning: the outer vector stays the
 callable contract; the inner steps conserve it and every applicable
 invariant; and each inner function's input satisfies its declared domain
@@ -363,7 +363,7 @@ declare `environment.requires`, `environment.provides` and
 `environment.carries` ([Cumulative environment law is mandatory](#cumulative-environment-law-is-mandatory)); a later function's declared domain is its
 `environment.requires`, which may require any typed binding available in
 the cumulative carried environment, not only the immediately previous
-output. Invalidation: a change to [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), to §11.8, to the outer
+output. Invalidation: a change to [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), to [Cumulative environment law is mandatory](#cumulative-environment-law-is-mandatory), to the outer
 vector or to a function's environment declaration invalidates the binding
 until it is evaluated again (P4a, P4b, P1).
 

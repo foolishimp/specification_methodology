@@ -11,7 +11,7 @@ ratification. Consumes
 (claims and evidence); defines none of them. The shared-method adoption
 law is
 [SPEC_METHOD, Shared method adoption and propagation (STDO-UP-012)](SPEC_METHOD.md#shared-method-adoption-and-propagation-stdo-up-012)
-(§10 below). Every clause names the principle that requires it (P0 to P6,
+([Shared method adoption](#shared-method-adoption) below). Every clause names the principle that requires it (P0 to P6,
 [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)).
 
 ## Position
