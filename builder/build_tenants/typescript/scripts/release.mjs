@@ -149,7 +149,7 @@ for (const [n, [step, cut]] of steps.entries()) {
   } catch (e) {
     for (const path of made) rmSync(path, { recursive: true, force: true })
     for (const path of made) rmSync(`${path}.partial`, { recursive: true, force: true })
-    console.error(`The cut failed at step ${n + 1}, ${step}: ${e instanceof Error ? e.message : String(e)}`)
+    console.error(`The cut failed at ${step}: ${e instanceof Error ? e.message : String(e)}`)
     console.error("It leaves no download, and nothing else it made.")
     process.exit(1)
   }
@@ -157,7 +157,7 @@ for (const [n, [step, cut]] of steps.entries()) {
 console.log(`The release ${version} is cut at ${out}: ${name}, ${bundleName} and ${basename(download)}.`)
 console.log(`Install it: sh ${join(bundle, "install.sh")} <folder>, or from the download, once unpacked.`)
 
-// Step 1. The release of the product.
+// The step "the release of the product".
 function cutRelease() {
   const stage = `${release}.partial`
   rmSync(stage, { recursive: true, force: true })
@@ -246,7 +246,7 @@ function cutRelease() {
   return `${name}, whose program prints ${JSON.stringify(facts.printedVersion)} for its version.`
 }
 
-// Step 2. The bundle.
+// The step "the bundle".
 function cutBundle() {
   const stage = `${bundle}.partial`
   rmSync(stage, { recursive: true, force: true })
@@ -297,7 +297,7 @@ function cutBundle() {
   return `${bundleName}, with ${name} and the standards ${RELEASE.uri}, verified by the method's release manager.`
 }
 
-// Step 3. The download.
+// The step "the download".
 function cutDownload() {
   const members = ofBundle(bundle, bundleName)
   writeFileSync(download, pack(members, Math.floor(Date.now() / 1000)), { flag: "wx" })
@@ -320,7 +320,7 @@ function cutDownload() {
   return `${basename(download)}, ${seen.size} plain files, read back member by member.`
 }
 
-// Step 4. An install from the download, then the guide's commands on it.
+// The step "an install from the download", then the guide's commands on it.
 function installFromDownload() {
   const scratch = mkdtempSync(join(tmpdir(), "stdo-builder-cut-"))
   try {

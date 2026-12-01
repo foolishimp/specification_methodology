@@ -36,13 +36,13 @@ const failedAt = (r: { status: number | null; said: string }, out: string, step:
 }
 
 describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, names that step and leaves no download", () => {
-  it("step 1: the source does not build", () => {
+  it("the release of the product: the source does not build", () => {
     const copy = tenantCopy((c) => writeFileSync(join(c, "src", "library", "broken.ts"), "export const broken: number = \"not a number\"\n"))
     const out = temporary("stdo-builder-fail1-")
-    failedAt(cut(["9.8.7-fail.1", out], { from: copy }), out, "step 1, the release of the product")
+    failedAt(cut(["9.8.7-fail.1", out], { from: copy }), out, "the release of the product")
   }, 240_000)
 
-  it("step 2: the method's release manager does not verify the standards, in a store of the test's own", () => {
+  it("the bundle: the method's release manager does not verify the standards, in a store of the test's own", () => {
     // The store: the release set-up installs where the user names none, as the method keeps it, with one file of the standards changed.
     const kept = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH } })) as { path: string }).path
     const cutName = /releases\/([^/]+)\/$/.exec(RELEASE.uri)?.[1] ?? ""
@@ -57,18 +57,18 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
 
     const out = temporary("stdo-builder-fail2-")
     const r = cut(["9.8.7-fail.2", out], { store })
-    failedAt(r, out, "step 2, the bundle")
+    failedAt(r, out, "the bundle")
     expect(r.said).toContain("SPEC_METHOD.md")
   }, 240_000)
 
-  it("step 3: a history page whose name the download cannot hold", () => {
+  it("the download: a history page whose name the download cannot hold", () => {
     const long = `${"h".repeat(120)}.md`
     const repo = committed({ [long]: "# History\n" })
     const out = temporary("stdo-builder-fail3-")
-    failedAt(cut(["9.8.7-fail.3", out, "--history", join(repo, long)]), out, "step 3, the download")
+    failedAt(cut(["9.8.7-fail.3", out, "--history", join(repo, long)]), out, "the download")
   }, 240_000)
 
-  it("step 4: the guide gives as printed a line the release does not print, and the cut names the line", () => {
+  it("an install from the download: the guide gives as printed a line the release does not print, and the cut names the line", () => {
     // 3.2.0's guide gave the version as `v0.1.0-rc.5`, in a form the product does not print (R-23).
     const copy = tenantCopy((c) => {
       const guide = join(c, "packaging", "GETTING_STARTED.md")
@@ -78,11 +78,11 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     })
     const out = temporary("stdo-builder-fail4-")
     const r = cut(["9.8.7-fail.4", out], { from: copy })
-    failedAt(r, out, "step 4, an install from the download")
+    failedAt(r, out, "an install from the download")
     expect(r.said).toContain("  v9.8.7-fail.4\n")
   }, 240_000)
 
-  it("step 4: the guide gives a command the release refuses, and not the refusal, and the cut names the command and its line", () => {
+  it("an install from the download: the guide gives a command the release refuses, and not the refusal, and the cut names the command and its line", () => {
     // The guide gives one more answer than the walk of the second ticket is asked for: the release refuses it, since no
     // ticket is active. A cut that kept only what each command printed passed it.
     let at = 0
@@ -99,7 +99,7 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     })
     const out = temporary("stdo-builder-fail4-")
     const r = cut(["9.8.7-fail.5", out], { from: copy })
-    failedAt(r, out, "step 4, an install from the download")
+    failedAt(r, out, "an install from the download")
     expect(r.said).toContain(`at its line ${at}, the command\n  stdo-builder answer repo/hello yes\nwhich the release refused`)
     expect(r.said).toContain("No ticket is active, so nothing is asked.")
   }, 240_000)
