@@ -85,7 +85,7 @@ False breaches, before and after (old check, new check):
 | Installed rc.7 tree, 79 pages | 0 | 0 | 0 |
 | Purpose Context | 2 two-part versions | 2 | 0 |
 
-Located binding places on the source project: A_C_DEPENDENCY 13 breaches to 0
+Located binding places on the source project: A_C_DEPENDENCY 12 breaches to 0
 (release URI, release, 2 manifest digests, 4 commits, 4 member digests); the
 frame basis 4 to 3 (the adopted projection's digest is exempt; the basis
 version 3.0.4, `STDO_3_0_4.md` and `bootstrap-v1` stay). Purpose Context's frame
