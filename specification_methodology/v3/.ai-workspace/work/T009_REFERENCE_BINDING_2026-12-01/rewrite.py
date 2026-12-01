@@ -25,8 +25,9 @@ map, then:
    member is named earlier in the sentence and no possessive points elsewhere;
    words after the sign that equal a heading in that section are taken into
    the reference. Pages under `plugins/` cite the selected basis's members,
-   not a sibling tree, so there the form is plain: the member as the page
-   writes it, a comma and the heading words;
+   not a sibling tree, and a page with no link (a setup or design template a
+   Product copies) cannot keep a relative link, so there the form is plain:
+   the member as the page writes it, a comma and the heading words;
 5. gives a heading the RETITLES file lists its new words, where dropping its
    number would leave a title another page or the frame generator also uses;
 6. in the frame manifest, rewrites `anchor` and `span_until` by the owner's
@@ -345,7 +346,7 @@ class Rewrite:
     # files ------------------------------------------------------------------
     def page_text(self, rel, text):
         base = posixpath.dirname(rel)
-        plain = rel.startswith('plugins/') or not rel.endswith('.md')
+        plain = rel.startswith('plugins/') or not rel.endswith('.md') or not LINK.search(text)
         page = self.pages.get(rel)
         heading_at = {h[0]: h for h in page.heads} if page else {}
         lines = text.split('\n')
