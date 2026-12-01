@@ -17,6 +17,8 @@ the files, never from a list of files:
   directories the manager's discovery skips, nor symlinks.
 - Check fixtures a build tenant declares (`fixtures`) hold breaches on
   purpose, as test inputs; they are not authored pages and are not checked.
+  Each lies inside the tenant's root and is not the root itself, or the
+  check refuses.
 - Places are exempt by kind:
   - a binding place (a Product Definition, a package manifest) and a release's
     record (the release note the manager's manifest designates) hold versions,
@@ -338,9 +340,16 @@ def definition_surfaces(path: Path | str) -> Surfaces:
             add("design", reference)
         for reference in tenant.get("implementation") or []:
             add("implementation", reference)
+        tenant_root = _local_reference(tenant.get("root"), root, "build tenant root")
         for reference in tenant.get("fixtures") or []:
             resolved = _local_reference(reference, root, "check fixture")
-            if resolved is not None and resolved not in fixtures:
+            if resolved is None:
+                continue
+            if tenant_root is None or resolved == tenant_root or not _within(resolved, tenant_root):
+                raise StdoError(
+                    f"Product Definition check fixture must lie inside its build tenant's root: {reference!r}"
+                )
+            if resolved not in fixtures:
                 fixtures.append(resolved)
     for basis in document.get("reference_frame_bases") or []:
         if isinstance(basis, dict):

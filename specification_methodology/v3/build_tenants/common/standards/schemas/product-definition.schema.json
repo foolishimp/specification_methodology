@@ -539,7 +539,7 @@
         },
         "fixtures": {
           "$ref": "#/$defs/references",
-          "description": "Check fixtures: the files or directories of test inputs that hold a reference-binding breach on purpose. The reference check lists them and does not read them as authored pages."
+          "description": "Check fixtures: the files or directories of test inputs that hold a reference-binding breach on purpose, each inside the tenant's root and not the root itself. The reference check lists them and does not read them as authored pages."
         }
       },
       "additionalProperties": false

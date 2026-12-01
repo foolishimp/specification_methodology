@@ -880,6 +880,20 @@ class CheckFixtures(unittest.TestCase):
             with self.assertRaises(StdoError):
                 check_references(definition)
 
+    def test_check_fixtures_lie_inside_their_tenant_root(self) -> None:
+        """A tenant's fixtures are its own test inputs: a fixture that is the tenant root,
+        or lies outside it, would exempt pages the tenant does not hold, and is refused."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/requirements/README.md", self.TEXT)
+            for outside in (["./"], ["./specification/"], ["./build_tenants/main/"], ["./build_tenants/other/fixtures/"]):
+                with_tenant(definition, fixtures=outside)
+                with self.assertRaisesRegex(StdoError, "inside its build tenant's root"):
+                    check_references(definition)
+            with_tenant(definition, fixtures=["./build_tenants/main/tests/fixtures/"])
+            self.assertEqual(check_references(definition)["totals"]["content-digest"], 1)
+
     def test_a_definition_declaring_check_fixtures_verifies_against_the_shipped_schema(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project, definition, store = new_project(Path(temporary), lawful_templates())

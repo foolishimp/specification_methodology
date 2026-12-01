@@ -500,8 +500,9 @@ properties of the files, and keeps no list of waived files (P6, P3):
   bootstrap targets, with any URI fragment dropped; a `<path>` narrows the
   check to the surfaces under it;
 - a build tenant's `fixtures` locate its check fixtures, the test inputs
-  that hold a breach on purpose; the report lists them and does not check
-  them, and a breach in a test input anywhere else counts;
+  that hold a breach on purpose, each inside the tenant's root and not the
+  root itself, or the check refuses; the report lists them and does not
+  check them, and a breach in a test input anywhere else counts;
 - the ticket, comment and sprint roots the definition declares are records
   and are not read, nor are the directories that discovery prunes, nor a
   symlink;
