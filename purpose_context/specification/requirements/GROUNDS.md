@@ -2,7 +2,8 @@
 
 A rule of an index rests on named text of its selected source. These
 requirements make each ground a stable name and a rule's standing a function
-of the text it names. They apply to an index whose authored source is
+of the text it names, and let a claim bind only the text one query's answer
+rests on. They apply to an index whose authored source is
 `authoring/<index ID>/`; earlier indexes, their recipes and their generators
 stay exact as recorded. They change neither the index profile nor the runtime.
 
@@ -13,8 +14,14 @@ stay exact as recorded. They change neither the index profile nor the runtime.
 | PC-G03 | A quotation a rule carries is declared with the rule and checked against the text of its resolved grounds at every build. | A quotation that no longer occurs in the rule's grounds refuses. |
 | PC-G04 | An index ID, its corpus subject and its purpose state purpose. The method release is bound once, by the method source the build selects, and appears only in generated records. | A new cut of the method whose grounds are unchanged changes no authored rule, index ID or purpose. |
 | PC-G05 | Finite controls show the property: an unrelated paragraph inserted above a ground changes no rule's standing, and one sentence edited inside one ground marks exactly the rules resting on it. | A control that edits no shared ground, or marks a rule whose grounds do not contain the edit, proves nothing. |
+| PC-G06 | A scoped claim binds what one exact query's answer rests on in one grounded index: the index ID, the closure's member IDs and paths, the purpose digest and the query; the rules the core selects for that query, in order, and its gaps; each selected rule's content without its intervals and the text digest of each of its grounds by name; and, for each member the claim covers, the digest of that member's ungrounded remainder, its non-blank lines in order that lie in no ground of any rule of the index. The claim names its covered members, by default each member holding a selected rule's ground. It carries no judgment; an external judgment binds it by its digest. | A claim that omits the query, the selection, a selected rule's ground or a covered member's remainder, or that carries a status, evaluator or evidence, is not a scoped claim. A covered member outside the closure refuses. |
+| PC-G07 | A scoped claim is verified against the index built from the current source and authored rules. While a rule is marked for review its standing is pending re-entry. Once the build stands, the claim stands when every value it binds is unchanged and is void otherwise; the report names each changed rule, ground or covered member, or the selection. | An edit to an unselected rule's ground, once that rule is accepted, or an edit to a member the claim does not cover leaves it standing. An edit to a selected rule's ground voids it even after acceptance; new text in a covered member's remainder voids it and the report names that member. |
+| PC-G08 | A scoped claim is complete only when it covers every closure member. It shows nothing about text outside its grounds in a member it does not cover, and it never replaces or converts a whole-index assessment, which the core still binds to the exact index, corpus and query. | A claim covering part of the closure is not reported complete. A whole-index assessment is refused after any member edit whether or not a scoped claim stands. |
+| PC-G09 | Finite controls show each standing on a copy of the selected source and authored rules: an edit to an unselected rule's ground, to a selected rule's ground, to a covered member's remainder and to a member the claim does not cover, with the whole-index assessment's behaviour on the same edit. | A control whose edit to an unselected ground also lies in a selected ground, whose remainder edit marks a rule, or that never rebuilds the index, proves nothing. |
 
 Standing decides the author's re-entry, not what an exact assessment binds.
 Any member edit still changes the corpus identity, and moved lines change the
 generated intervals of the index, so an assessment bound to the whole index
-and corpus is still replaced under PC-S09 and PC-R16.
+and corpus is still replaced under PC-S09 and PC-R16. A scoped claim is a
+separate subject: delivery's `covered` still reads only a whole-index
+assessment, and a scoped claim's standing supplies no judgment.
