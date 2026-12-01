@@ -165,7 +165,7 @@ derived from P0 and P6, with P0's open-world premise.
 | F10-R4 | P3 independent; P0 recovered; P4b derived; instance: layered surfaces, immutable releases | By P3 a result binds the exact surface it read, so a live constitutional surface that changed in place would silently change what earlier results bound; it therefore changes by supersession or withdrawal, never in place, and is versioned history. For the same reason a version label binds an identity: an explicit one is reserved for an immutable release fact, a selector binding, or clearly historical or superseded material, never recency, and current truth is stated in the present tense. By P3 one identity has one binding, so an authored page depends on a stable name and refers to the release it stands on as the basis, and an element's id is never renumbered or reused. By P0 and P4b a value that can be re-acquired from its binding is not copied, since every copy must be repaired when the binding changes, so exact values live in generated records and evidence, and a repetition a reader needs is generated. | [Live surface immutability](#live-surface-immutability); [Specification surface rule](#specification-surface-rule); [Lineage and release](#lineage-and-release), the release version boundary; [Spec-drivenness litmus](#spec-drivenness-litmus), SL-9; [Reference binding](#reference-binding) | the exact tag `v<version>-rc.<n>` and the selector tag `v<version>`: a domain choice of this member, with release mechanics at [RELEASE](RELEASE.md#release-identities); the Product Definition's `constitution.stdo.basis` as the one binding place of the basis, and the adoption clause: choices of this member | 1, 2, 9 |
 | F10-R5 | P2 independent; P5 derived; instance: layered surfaces | By P2 the specification serves an outcome that use keeps testing, so use exposes conditions the current specification cannot express. By P5 an unexpressed condition is an open gap, not a satisfied one, so a constitutional gap reprices the surface that cannot express it, or is carried as recorded, governed debt, and an unanswered lifecycle phase is a recorded gap, never a silent absence. | [Renewal path](#renewal-path); [Operational lifecycle sufficiency](#operational-lifecycle-sufficiency); [Spec-drivenness litmus](#spec-drivenness-litmus), SL-11 and SL-13 | the phases of the operational lifecycle and the `Gap:` and `Unanswered:` markers: domain choices of this member | 1, 5 |
 | F10-R6 | P2 independent; P6 independent; instance: owned layers | By P2 progress is movement toward one selected outcome, so product progress is judged against it. By P6 evidence evaluates and does not decide, so it never selects, enlarges or replaces the outcome, and growth authority comes from an admitted basis and ends with it. A regression or unresolved gap falsifies the claim of the path it affects, so it blocks further promotion only on that path. | [Outcome conservation](#outcome-conservation) | one selected, directly verifiable outcome per work wave; the four kinds of evidence, refining the progress categories of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart), with the promotion block added to regression; admission recorded in the existing goals or ticket authority: policy choices of this member, with the carriers at [TICKETS](TICKETS.md); deletion, archival, quarantine and salvage mechanics: consumers | 5, 9 |
-| F10-R7 | P6 independent; P4b derived; P5 derived; instance: owned layers | By P6 closure needs evidence, and by P4b and P5 what remains open stays recorded, so the evidence for closing a realisation claim includes its authority trace, its realisation proof, negative proof where drift is plausible and the open pressure that remains. | [Evidence of claims](#evidence-of-claims); [Spec-drivenness litmus](#spec-drivenness-litmus), SL-10 | none here: the closure condition is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), and the rules of evidence are EVALUATION §1 to §3, §6 and §7, and ASSURANCE | 9 |
+| F10-R7 | P6 independent; P4b derived; P5 derived; instance: owned layers | By P6 closure needs evidence, and by P4b and P5 what remains open stays recorded, so the evidence for closing a realisation claim includes its authority trace, its realisation proof, negative proof where drift is plausible and the open pressure that remains. | [Evidence of claims](#evidence-of-claims); [Spec-drivenness litmus](#spec-drivenness-litmus), SL-10 | none here: the closure condition is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse), and the rules of evidence are [EVALUATION, Claims](EVALUATION.md#claims), [EVALUATION, Separation](EVALUATION.md#separation), [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method), and ASSURANCE | 9 |
 | F10-R8 | P3 independent; P6 independent; instance: immutable releases, several realisations | By P3 each lineage object binds its own identity, so lineage objects keep distinct identities, and a consumer selects one complete released version. By P6 a reusable method change has authority only through its relation to its evidence, so it keeps one authority relation from that evidence to the consumer that realises it. | [Lineage and release](#lineage-and-release); [Shared method adoption and propagation](#shared-method-adoption-and-propagation-stdo-up-012) | the eight-step adoption chain: a policy choice of this member; the lineage objects: [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects) | 1, 2 |
 | F10-R9 | P3 independent; P1 independent; instance: layered surfaces | By P1 a term's spelling carries no meaning, and by P3 it resolves under one declared context, so the method's own terms resolve within a declared bounded context. | [Method identity](#method-identity) | the context identity and the reading of STDO as four named areas with their owning members: domain choices of this member | 2, 6 |
 | F10-R10 | P1 independent; P4a independent; P6 independent; instance: several realisations | By P1 meaning lies in the declared semantics, not in the form of the code, and by P4a parts compose only through declared relations, so where a design profile governs a boundary, its semantic steps read as transforms over admitted truth with effects explicit at the edge, and a boundary that composes higher-order or effectful computation has an explicit composition and effect algebra. | [Realisation shape](#realisation-shape) | the "should" force of the core rule, its scope to boundaries the design profile governs, and the optional vocabulary: choices of this member, with the profile at [DESIGN_MODULE](DESIGN_MODULE.md) | 3, 4 |
@@ -175,12 +175,12 @@ derived from P0 and P6, with P0's open-world premise.
 
 The standing of these consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
-The table accounts for §1 to §3, [Lineage and release](#lineage-and-release) and §9 to §11. [Canonical statement](#canonical-statement)
+The table accounts for [Position and identity](#position-and-identity), [The chain](#the-chain), [Outcome conservation](#outcome-conservation), [Lineage and release](#lineage-and-release), [Evidence of claims](#evidence-of-claims), [Design records](#design-records) and [Build-tenant binding](#build-tenant-binding). [Canonical statement](#canonical-statement)
 decides nothing of its own: each clause names its owning section. [Bounded execution in this method](#bounded-execution-in-this-method)
 binds the step of ACTIVATION to this method's terms; its delivery
 priority is accounted for by family F5 at [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality), and the rest of
 it by family F2 at [ACTIVATION, The step](ACTIVATION.md#the-step), whose paragraph after its table names
-the rows §8 applies and the families that trace its statement of the
+the rows [Bounded execution in this method](#bounded-execution-in-this-method) applies and the families that trace its statement of the
 step's results and its use of the tenant's binding.
 
 Consumers of these rows, where an actor enters them ([FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments)
@@ -188,13 +188,13 @@ Foundation to law, Consumers), one list per row, each consumer linked to
 its own locus:
 
 - F10-R1, the declared specification governs: [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), where each layer of the chain preserves a distinct kind of truth; [DESIGN_MODULE, Ontology-first design](DESIGN_MODULE.md#ontology-first-design), where implementation and tests substitute for no layer, and the [DESIGN_MODULE family table](DESIGN_MODULE.md#foundation-to-law), whose row for purpose, position and the core rule imports F10; the [ODD family table](ODD.md#foundation-to-law), whose row for method role and composition imports F10 for the chain that domain-correct work needs.
-- F10-R2, trace closure, requirement status and design records: [DESIGN_MODULE, Ontology projection](DESIGN_MODULE.md#ontology-projection), where every implementation branch and test expectation traces to requirements plus accepted design; [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose repricing dispositions record standing as the lifecycle statuses record a requirement's; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J48, where a lifecycle label or classification decides no admission, compliance or closure; [Fundamental migration](#fundamental-migration), where an adopted inherited requirement takes a lifecycle status of the live surface; [Build-tenant binding](#build-tenant-binding), Realisations of one WHAT, where a tenant's bindings are recorded as design decisions under §10.
-- F10-R3, layer sufficiency and several realisations: [Build-tenant binding](#build-tenant-binding), Realisations of one WHAT and Application in this method, where the execution binding is chosen under the Design rule; [WRITING_GUIDE, Specification artifact practice](WRITING_GUIDE.md#specification-artifact-practice), whose discipline, with the layer checks of its §8, keeps each sentence in its layer and asks whether the next layer can derive from the artifact.
+- F10-R2, trace closure, requirement status and design records: [DESIGN_MODULE, Ontology projection](DESIGN_MODULE.md#ontology-projection), where every implementation branch and test expectation traces to requirements plus accepted design; [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity), whose repricing dispositions record standing as the lifecycle statuses record a requirement's; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J48, where a lifecycle label or classification decides no admission, compliance or closure; [Fundamental migration](#fundamental-migration), where an adopted inherited requirement takes a lifecycle status of the live surface; [Build-tenant binding](#build-tenant-binding), Realisations of one WHAT, where a tenant's bindings are recorded as design decisions under [Design records](#design-records).
+- F10-R3, layer sufficiency and several realisations: [Build-tenant binding](#build-tenant-binding), Realisations of one WHAT and Application in this method, where the execution binding is chosen under the Design rule; [WRITING_GUIDE, Specification artifact practice](WRITING_GUIDE.md#specification-artifact-practice), whose discipline, with the layer checks of [WRITING_GUIDE, Layer checks](WRITING_GUIDE.md#layer-checks), keeps each sentence in its layer and asks whether the next layer can derive from the artifact.
 - F10-R4, live surface immutability, the version boundary and reference binding: [RELEASE, Release-scoped assets](RELEASE.md#release-scoped-assets), where a live constitutional surface's use of version labels follows the surface rule; [WRITING_GUIDE, Current-surface writing](WRITING_GUIDE.md#current-surface-writing), which writes the current surface in the present tense, removes what is no longer live and sends a page's references to Reference binding; [IDENTITY, Release version boundary](IDENTITY.md#release-version-boundary), where an immutable release cut is the only exact operative release identifier and release version is not object identity; [Fundamental migration](#fundamental-migration), a supersession by a new constitutional surface and no in-place mutation; [Procedures](#procedures), where bootstrapping a project writes every surface under Reference binding.
 - F10-R5, the renewal path and lifecycle sufficiency: [ASSURANCE, Module lifecycle confirmation](ASSURANCE.md#module-lifecycle-confirmation), which applies the three answers to the design evidence of a governed boundary; [DESIGN_MODULE, Design review questions](DESIGN_MODULE.md#design-review-questions), DQ-32, and [Functional realisation checklist](DESIGN_MODULE.md#functional-realisation-checklist), whose lifecycle items are confirmed against the canonical chain.
 - F10-R6, outcome conservation: [TICKETS, Execution contract admission](TICKETS.md#execution-contract-admission), where a ticket's status, lane or contract is never the admission of a growth basis, and [TICKETS, Closure of a migration ticket](TICKETS.md#closure-of-a-migration-ticket), where growth after an accepted slice needs another admitted basis; [ODD, Evidence and bounded decisions](ODD.md#evidence-and-bounded-decisions), where the selected outcome is external authority for traversal, and the [ODD family table](ODD.md#foundation-to-law), whose row for the selected outcome imports F10; [CONFORMANCE, Counterexample cases](CONFORMANCE.md#counterexample-cases), case C-08; [Bounded execution in this method](#bounded-execution-in-this-method), which binds a step's selected outcome to the product outcome, prerequisite or experiment of this section; [Constitutional migration options](#constitutional-migration-options), where ticket activity alone is no basis for further growth.
 - F10-R7, the evidence for closing a realisation claim: no separate consumer applies. The closure condition the evidence serves is [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)'s, which names this section nowhere, and the rules of evidence it points to are EVALUATION's and ASSURANCE's own, as the choice column states; the kinds of evidence are assembled where a claim closes, under that condition.
-- F10-R8, lineage objects and shared method adoption: [PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence), where changing a released Product does not repurpose the definition identity as release identity, and [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), whose map keeps the lineage objects as distinct identities; [ASSURANCE, Installed dev proof](ASSURANCE.md#installed-dev-proof), which takes the install and development-product roles from §6; [POSTING_GUIDE, Shared method adoption](POSTING_GUIDE.md#shared-method-adoption), where a post that carries evidence or proposes a change adopts nothing.
+- F10-R8, lineage objects and shared method adoption: [PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence), where changing a released Product does not repurpose the definition identity as release identity, and [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), whose map keeps the lineage objects as distinct identities; [ASSURANCE, Installed dev proof](ASSURANCE.md#installed-dev-proof), which takes the install and development-product roles from [Lineage and release](#lineage-and-release); [POSTING_GUIDE, Shared method adoption](POSTING_GUIDE.md#shared-method-adoption), where a post that carries evidence or proposes a change adopts nothing.
 - F10-R9, method identity: [TICKETS](TICKETS.md#tickets), its preamble, which places that member as the T area of the method identity and makes nothing in it foundational.
 - F10-R10, realisation shape: [DESIGN_MODULE, Core rule](DESIGN_MODULE.md#core-rule), which every rule of that profile refines; [DESIGN_MODULE, Atomic functions and higher-order composition](DESIGN_MODULE.md#atomic-functions-and-higher-order-composition), where the explicit algebra needs no particular vocabulary; [DESIGN_MODULE, Non-goals](DESIGN_MODULE.md#non-goals).
 - F10-R11, the division of a binding and the kind of executor: [Constitutional chain](#constitutional-chain), where Code, Events and Projection are carried in the carrier the binding selects; [Design rule](#design-rule), where a tenant's choice of stack, human process or combination is its execution binding; [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle), where who performs an operation does not decide its kind; [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Binding A and Z, where the tenant's declared calculi govern which transformations are lawful, and [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart), whose resumption procedures bind to no particular carrier; [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction), where a build tenant's execution environment is the one this section defines; [PRODUCT_DEFINITION, WHAT, HOW and work carriers](PRODUCT_DEFINITION.md#what-how-and-work-carriers), whose tenant registry locates each tenant's surfaces and leaves the binding they declare to this section; [CONFORMANCE, Cases for method discriminators](CONFORMANCE.md#cases-for-method-discriminators), case CD-02, and [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators J42, J43, J44 and J45.
@@ -257,8 +257,8 @@ that adopted destination; implementation status and delivery claims need their
 own evidence. The definition names the product terms and boundaries that
 downstream layers rely on and provides the surface that requirements decompose.
 It is not the immutable release cut
-and not the installed product; those are the lineage objects of FOUNDATIONS
-§2 (P3).
+and not the installed product; those are the lineage objects of
+[FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) (P3).
 
 Requirements are the constitutional what of the project. They are not
 limited to user-visible features: the live requirement surface may include
@@ -366,7 +366,7 @@ Reconstruction sufficiency depends on ambiguity governance ([Ambiguity governanc
 hidden-ambiguity limit, reuse of an accepted relation's evidence, what
 reconstructability requires and grants, and the reconstruction span are
 stated once at
-[EVALUATION §6 Layered sufficiency](EVALUATION.md#conformance-of-realisations);
+[EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations), Layered sufficiency;
 this litmus applies them to the method's own chain, where the span of a
 local selected function excludes recreating the whole product. The design
 profile owns design-view coverage, its material-change gate and
@@ -478,8 +478,8 @@ that the implementation shape remain readable, modular and honest about
 where meaning lives and where effects happen. Where a boundary composes
 higher-order functions or effectful computation, it does require an
 explicit composition and effect algebra with its applicable identity,
-closure, cardinality, effect and authority-conservation laws (FOUNDATIONS
-§4 Composition). The vocabulary is optional; the law is not.
+closure, cardinality, effect and authority-conservation laws
+([FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra), Composition). The vocabulary is optional; the law is not.
 
 ### Requirement categories and classification
 
@@ -755,7 +755,7 @@ its prerequisite work, which names the product obligation it enables and
 here also remains bounded; preservation is its preservation and repeated
 proof, useful evidence, not progress; regression maps to evidence that
 is not new progress, and this member adds one need to it: the promotion
-block in the last paragraph of this section. Churn and the revision of the forecast are
+block of this section's paragraph on regressions and unresolved gaps. Churn and the revision of the forecast are
 [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart)'s, unchanged here.
 
 The exact bound outcome instance stops selecting later product-progress
@@ -858,9 +858,9 @@ with P0's open-world premise.
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|---|
 | F11-R1 | P6 independent; P2 independent; instance: changing specification, one front door | By P6 a governing relation is accepted only by its owner, so a change re-enters at the layer that owns what it changes and is accepted there. By P2 the work follows what changes, not what the report is called, so the label a report arrives under does not select its process, and a change that re-enters below Goals asserts that nothing above it changes. | [Change management](#change-management); [Universal intake triage](#universal-intake-triage), the six determinations; [Change classes](#change-classes); [Procedures](#procedures) | the six change classes with their names, re-entry points and flows, and the four procedures: domain choices of this member; where the class is recorded: [TICKETS, Change class](TICKETS.md#change-class) | 1, 9 |
-| F11-R2 | P1 independent; P6 independent; P5 derived; instance: one front door | By P1 a frame's name carries no meaning, and by P5 a diagnosis holds only where evidence tests it, so a diagnosis is supported only by frames that test it against their own variables and evidence, and the same analysis under another frame name adds no evidence. The frame that exposes a failure need not contain its cause, and by P6 a diagnosis grants no repair. | [Universal intake triage](#universal-intake-triage), the triangulation | the smallest sufficient frame configuration for each case: chosen under [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and §6 | 7, 9 |
+| F11-R2 | P1 independent; P6 independent; P5 derived; instance: one front door | By P1 a frame's name carries no meaning, and by P5 a diagnosis holds only where evidence tests it, so a diagnosis is supported only by frames that test it against their own variables and evidence, and the same analysis under another frame name adds no evidence. The frame that exposes a failure need not contain its cause, and by P6 a diagnosis grants no repair. | [Universal intake triage](#universal-intake-triage), the triangulation | the smallest sufficient frame configuration for each case: chosen under [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions) and [REFERENCE_FRAME, Frames in conjunction](REFERENCE_FRAME.md#frames-in-conjunction) | 7, 9 |
 | F11-R3 | P4b derived; P6 independent; P3 independent; instance: changing specification | By P4b a computed classification cannot be re-derived from memory, so it is recorded with its producer, inputs, unknowns and invalidators, and by P3 it is reused only after its applicability to the exact basis is checked. By P6 fact, judgment and ruling are distinct authorities, so they stay apart, and candidate behaviour cannot author its own target law. | [Computed classification and treatment](#computed-classification-and-treatment) | the C, J and O annotations, the order of the four steps and the material inputs of C named as instances of the reuse rule's: domain choices of this member; reuse and invalidation: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); continuity of recorded judgments and rulings: [TICKETS, Recorded judgment and owner-ruling continuity](TICKETS.md#recorded-judgment-and-owner-ruling-continuity) | 3, 9 |
-| F11-R4 | P5 derived; instance: changing specification | By P5 an unknown is not a value, so an unknown relation, delta or effect stays unknown: it withholds the reliance and promotion that depend on it, not unrelated authorised work, and an effect of uncertain completion is never treated as no effect. | [Computed classification and treatment](#computed-classification-and-treatment), its last paragraphs | none | 3, 9 |
+| F11-R4 | P5 derived; instance: changing specification | By P5 an unknown is not a value, so an unknown relation, delta or effect stays unknown: it withholds the reliance and promotion that depend on it, not unrelated authorised work, and an effect of uncertain completion is never treated as no effect. | [Computed classification and treatment](#computed-classification-and-treatment), its paragraph on unknown treatment | none | 3, 9 |
 | F11-R5 | P6 independent; P4b derived; P5 derived; instance: changing specification | By P5 inconsistent surfaces cannot all be satisfied, so no gate closes while the affected surfaces are inconsistent. By P6 and P4b closure is decided only by recorded evidence for the declared obligations, so closure is their conjunction with valid evidence; an event, an aggregate or a status does not replace it, and implementation behaviour is evidence, not authority. | [Consistency gate](#consistency-gate) | none; the closure condition, which the gate applies to its change span: [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse); reuse: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse) | 3, 9 |
 | F11-R6 | P2 independent; P0 recovered; instance: changing specification | By P2 proof serves the outcome, and by P0 an actor can carry only bounded deferred work, so proof cost may be deferred inside a batch only while the deferred cost stays local, visible, bounded and repayable. A sprint batches work and admits none, so it is not an authority layer, and a carrier is chosen for the lifetime the work needs. | [Sprint execution boundary](#sprint-execution-boundary); [Carriers](#carriers) | the sprint with its required statements and close triggers: a policy choice of this member, its mechanics at [TICKETS, Sprint rules](TICKETS.md#sprint-rules); whether escrow suits a domain: the profile that adopts it | 1, 5 |
 | F11-R7 | P5 derived; P6 independent; P2 independent; instance: reserved decisions | By P5 an ambiguity left unrecorded would be read as resolved, so major ambiguity at a boundary is detected and recorded with its outcome, and no dependent claim rests on an ambiguity that is carried, escalated or blocked as if it were resolved. By P2 whether it blocks depends on the risk the outcome bears, so it is policy, and by P6 a hard stop holds whatever the policy. | [Ambiguity governance and lifecycle](#ambiguity-governance-and-lifecycle); [Spec-drivenness litmus](#spec-drivenness-litmus), SL-12 | the risk appetite, which sets the threshold between probabilistic decision and human adjudication: the project's declared policy; the order of narrowing, the major and micro split and the two concept identities: domain choices of this member; the hard-stop classes: [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement) | 6, 9 |
@@ -912,7 +912,7 @@ tracking bureaucracy; it is to classify impact correctly so the change
 enters the method at the right constitutional boundary.
 
 Triage diagnoses among the four causes of
-[ACTIVATION §1 Feedback and diagnosis](ACTIVATION.md#construction-relation),
+[ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Feedback and diagnosis,
 a defective realisation, an inadequate governing requirement or design, an
 inaccurate predictive model, and insufficient observation, and routes each
 supported repair to the owner of its cause rather than inferring it from
@@ -1153,7 +1153,7 @@ design, runtime, data-contract, governance or other product-truth change,
 the sprint manifest does not authorise landing it; the work is split,
 escalated, repriced or carried as explicit paydown.
 [TICKETS, Sprint rules](TICKETS.md#sprint-rules) defines the sprint mechanics,
-including compliance escrow, and §4 the ticket mechanics; a profile may
+including compliance escrow, and [TICKETS, Ticket rules](TICKETS.md#ticket-rules) the ticket mechanics; a profile may
 define when sprint compliance escrow is an appropriate cost optimisation
 for its domain (PROFILES).
 
@@ -1336,7 +1336,7 @@ constitutional surface uses version labels is the
 realisation surfaces should likewise describe current truth by role,
 boundary and status rather than by release-line version labels. Release criteria, immutable
 release-cut publication, selector advancement and the process for cutting a
-release belong to [RELEASE §2 to §8](RELEASE.md#release-identities)
+release belong to [RELEASE, Release identities](RELEASE.md#release-identities), [RELEASE, Phases](RELEASE.md#phases), [RELEASE, Selector and consumer adoption](RELEASE.md#selector-and-consumer-adoption), [RELEASE, Naming](RELEASE.md#naming), [RELEASE, Release-scoped assets and the Product subject](RELEASE.md#release-scoped-assets-and-the-product-subject), [RELEASE, Coordinated release-matched asset cohorts](RELEASE.md#coordinated-release-matched-asset-cohorts) and [RELEASE, Acceptance](RELEASE.md#acceptance)
 .
 
 Successor baseline conservation is
@@ -1701,12 +1701,12 @@ relations, delegated execution and decision authority, construction and
 self-review, independent live-surface assessment where required, one of
 accept, local repair, re-enter or reject, the exact accepted checkpoint,
 and the next already-authorised bounded action ([ACTIVATION, The step](ACTIVATION.md#the-step), [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition), [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) and
-§7). The
+[ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse)). The
 construction relation that the step serves, from the bound current state
 to the destination through a selected strategy, feedback and the distinct
 claims of preservation, progress and completion, is
 [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation);
-this member applies it to delivery and correction (§4) and states no
+this member applies it to delivery and correction ([Change management](#change-management)) and states no
 second relation (P6). The
 step states its results in the core of
 [FOUNDATIONS, Results](FOUNDATIONS.md#results) through the refinements
@@ -1720,7 +1720,7 @@ the actors, tools and processes that carry out the step belong to that
 tenant's execution environment, and the step's time, spend and other
 resource limits are those of its execution binding ([Build-tenant binding](#build-tenant-binding)). The
 declared work boundary of a probabilistic unit is [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) (work
-boundary) and §3 (P0); the complete enclosing-relation admission of a
+boundary) and [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) (P0); the complete enclosing-relation admission of a
 material transition and its standing structural qualification are
 [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement); proportionality is [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality). This member binds the
 generic terms to its own: the selected outcome of a step is the product
@@ -1769,7 +1769,7 @@ evidence and projection separation ([EVALUATION, Separation](EVALUATION.md#separ
 congruence and method qualification ([EVALUATION, Claims](EVALUATION.md#claims), [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment), [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations) and [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)).
 Verification layers, the testing strategy taxonomy with fixture and proof
 portability, test authority, scenario bundles, installed development proof
-and significant path coverage are ASSURANCE §1 to §6 (P6).
+and significant path coverage are [ASSURANCE, Verification layers](ASSURANCE.md#verification-layers), [ASSURANCE, Testing strategy taxonomy](ASSURANCE.md#testing-strategy-taxonomy), [ASSURANCE, Test authority](ASSURANCE.md#test-authority), [ASSURANCE, Scenario bundle](ASSURANCE.md#scenario-bundle), [ASSURANCE, Installed dev proof](ASSURANCE.md#installed-dev-proof) and [ASSURANCE, Significant path coverage](ASSURANCE.md#significant-path-coverage) (P6).
 
 For a realisation claim, the evidence that the closure condition of
 [TICKETS, Condition-based closure and reuse](TICKETS.md#condition-based-closure-and-reuse)
@@ -1857,7 +1857,7 @@ Terms used in this section:
   binding.
 - A generic procedure is a method procedure whose scope is independent of
   the selected execution environment. It and its projections preserve the
-  bindings Rule 2 permits: code, an event stream or reconstruction from a
+  bindings the Selection rule permits: code, an event stream or reconstruction from a
   complete history is required only where the governing obligations or
   the selected execution binding require it, and an adequate human
   process using current records and direct observation is a permitted
@@ -1972,7 +1972,7 @@ Rules:
    An a_c model of a human process that passes structural validation
    neither selects an automated executor nor shows that the process meets
    its requirements; execution conformance needs its own evidence under
-   rule 4 (P1, P6).
+   the Conformance evidence rule (P1, P6).
 7. Three accounts. The algorithmic, informational and computational
    accounts of a construction, which
    [FOUNDATIONS, Accounts of a construction](FOUNDATIONS.md#accounts-of-a-construction)
@@ -2022,7 +2022,7 @@ kind of executor, a person's participation, a tool's convenience or a
 structural validation can change what satisfies an obligation, or grant
 authority (P2, P1, P6). The constitutional chain requires one WHAT
 realised by one or more independent tenants whatever the layout, with
-tenant-local realisation derivative until ratified (rule 1). Rule 4 applies
+tenant-local realisation derivative until ratified (Realisations of one WHAT). The Conformance evidence rule applies
 [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations): conforming
 tenants need not behave identically outside the contract.
 
