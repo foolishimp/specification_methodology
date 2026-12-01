@@ -3,7 +3,7 @@
 The owner selects this bounded implementation under T-007, which names its
 target release.
 It concerns the five native plugin skills, not the independent `stdo_skills/`
-Product. The builder remains the installed reconstruction predecessor. The successor conserves
+Product. The builder is the installed basis that `stdo_3.json` binds. The successor conserves
 the existing method decisions of its native predecessor, which the [release record](../../.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) names, while making their handoff usable from a
 coordinating invocation.
 

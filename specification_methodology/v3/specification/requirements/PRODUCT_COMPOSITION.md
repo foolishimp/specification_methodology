@@ -5,7 +5,7 @@ under [T-005](../../.ai-workspace/tickets/active/T-005-product-composition-imple
 This source increment extends the published native release candidate that the
 [release selection](../../.ai-workspace/work/STDO302_DELIVERY/SELECTION.md) names; its successor
 version is unselected and its installed basis remains immutable. The builder
-continues to be the exact reconstruction predecessor selected in `stdo_3.json`.
+is the exact installed basis selected in `stdo_3.json`.
 
 Implement the reviewed [composition proposal](../../.ai-workspace/comments/codex/20261025T114149Z_STRATEGY_recursive_product_composition.md)
 through PRODUCT_DEFINITION's single owning PC-01–PC-07 clauses: recursive Product

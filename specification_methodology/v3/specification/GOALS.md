@@ -1,12 +1,14 @@
 # Goals
 
-## Current corrective release
+## Current release work
 
-The owner approves the self-contained method correction and authorizes
-the corrective release candidate that the
-[release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) names.
-The current epic is publication and public verification of that exact six-Product
-cut. Construction remains on the basis; earlier release records retain their subjects.
+The corrective release candidate that the
+[release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) names
+is the published cut on the method's public line. The current epic is the
+method's next release, built from that cut on this source project under the
+release-cut ticket T-008 and the reference-binding ticket T-009; the owner
+decides each candidate's cut and publication. Construction remains on the
+basis; earlier release records retain their subjects.
 
 This file states the current work wave of this source project: what is being worked on now, and the state of each checkpoint. SELECTED means the product owner has chosen the item for current work. A checkpoint is one stage of the construction of the new release; [Checkpoints](PRODUCT.md#checkpoints) lists them.
 

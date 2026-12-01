@@ -6,9 +6,10 @@ Current source packages follow the separate [development tool owners](developmen
 The previous five-Product distribution constructors are archived; they do not
 construct or qualify the current six-Product source arrangement. The publication
 records below describe their original released subjects, not current source bytes.
-The owner now selects **the corrective release candidate on its public line** that the
+The method's public line carries **the corrective release candidate** that the
 [release relation](.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) and
-[activation](../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) name.
+[activation](../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) name;
+[Goals](specification/GOALS.md#current-release-work) states the release in work.
 The exact installed basis remains this source Product's construction
 basis. The native package carries compact current reading routes; independently
 inventoried Products carry context, host binding and optional visual capabilities.
@@ -38,8 +39,7 @@ inventoried Products carry context, host binding and optional visual capabilitie
 
 The [current native Getting Started source](build_tenants/common/plugins/spec/references/GETTING_STARTED.md)
 explains the work loop and separate setup choices. The new default and native
-work/review guidance are selected for the corrective release above with preserved bounded development
-[delivery evidence](../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/DELIVERY.md).
+work/review guidance are part of the corrective release above.
 This Product explicitly selected the default projection in its frame basis;
 the [template](build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
 offers it for another Product's authorized adoption. Finding the guide or

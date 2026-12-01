@@ -2,7 +2,7 @@
 
 The owner selects an offline Lean proof reader as documentation of the release T-006 names.
 This refines DOC-01–DOC-06; it introduces neither methodology law nor a new
-verification operation. The exact installed builder remains the reconstruction predecessor.
+verification operation. The builder is the exact installed basis that `stdo_3.json` binds.
 
 | ID | Required outcome |
 |---|---|
