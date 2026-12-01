@@ -1,0 +1,205 @@
+{
+ "judgments": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC7_2026-12-01/dispositions/JUDGMENTS.json",
+ "judgments_sha256": "29c8407005780f35e53dd2d2afee95b6df58f1d5846c88ee02b216411129a4db",
+ "rc7_claim_keys": {
+  "D01": "plugins/spec/.claude-plugin/plugin.json",
+  "D02": "plugins/spec/.codex-plugin/plugin.json",
+  "D03": "plugins/spec/references/COORDINATED_HANDOFF.md, Review Flow From The Selected Basis",
+  "D04": "plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition",
+  "D05": "plugins/spec/references/GETTING_STARTED.md, Using STDO",
+  "D06": "plugins/spec/references/GETTING_STARTED.md, Existing STDO-Governed Project",
+  "D07": "plugins/spec/references/GETTING_STARTED.md, Install Current Host Bindings",
+  "D08": "plugins/spec/references/GETTING_STARTED.md, Use The Selected Native Skills",
+  "D09": "plugins/spec/references/GETTING_STARTED.md, Choose And Consume Task Context",
+  "D10": "plugins/spec/references/GETTING_STARTED.md, New Project",
+  "D11": "plugins/spec/references/GETTING_STARTED.md, Read The Installed Documentation",
+  "D12": "plugins/spec/references/GETTING_STARTED.md, Owning References",
+  "D13": "plugins/spec/references/PRODUCT_BASIS.md, Procedure",
+  "D14": "plugins/spec/references/REFRESH.md, Owner And Task Entries",
+  "D15": "plugins/spec/skills/stdo-help/SKILL.md, Establish The Basis",
+  "D16": "plugins/spec/skills/stdo-help/SKILL.md, Return",
+  "D17": "plugins/spec/skills/stdo-work/SKILL.md, Acquire The Deciding Owners",
+  "D18": "plugins/spec/skills/stdo-work/SKILL.md, Return",
+  "D19": "release/release-note.md, STDO 3.1.0-rc.3",
+  "D20": "release/release-note.md, Corrected method",
+  "D21": "release/release-note.md, Distribution",
+  "D22": "release/release-note.md, Evidence boundaries",
+  "D23": "standards/ACTIVATION.md, Context construction under an envelope",
+  "D24": "standards/ACTIVATION.md, Totality and refinement",
+  "D25": "standards/ACTIVATION.md, Transition evidence",
+  "D26": "standards/EVALUATION.md, Independent assessment",
+  "D27": "standards/FOUNDATIONS.md, Results",
+  "D28": "standards/GLOSSARY.md, Labels with several senses",
+  "D29": "standards/PRODUCT_DEFINITION.md, One constitutional surface and version boundary",
+  "D30": "standards/README.md, Routes",
+  "D31": "standards/README.md, Documents",
+  "D32": "standards/README.md, Library and installed basis",
+  "D33": "standards/RELEASE.md, Source freeze and stable cohort construction",
+  "D34": "standards/SDLC_DEFAULTS.md, Work reference, context and continuation",
+  "D35": "standards/TICKETS.md, Recommended shapes",
+  "D36": "standards/documentation/README.md, Read and use STDO 3.1",
+  "D37": "standards/documentation/README.md, Work and context",
+  "D38": "standards/documentation/README.md, Optional visual documentation",
+  "D39": "standards/documentation/index.html",
+  "D40": "standards/frames/FRAME_INPUTS.json",
+  "D41": "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap",
+  "D42": "standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap",
+  "D43": "frame ac-task-a: copied section text",
+  "D44": "frame ac-task-a: prior qualification",
+  "D45": "frame acceptance-release: copied section text",
+  "D46": "frame acceptance-release: prior qualification",
+  "D47": "frame binding: copied section text",
+  "D48": "frame binding: prior qualification",
+  "D49": "frame bootstrap: copied section text",
+  "D50": "frame bootstrap: prior qualification",
+  "D51": "frame configuration: copied section text",
+  "D52": "frame configuration: prior qualification",
+  "D53": "frame dm-task-d: copied section text",
+  "D54": "frame dm-task-d: prior qualification",
+  "D55": "frame eb-task-d: copied section text",
+  "D56": "frame eb-task-d: prior qualification",
+  "D57": "frame member-build-assess: copied section text",
+  "D58": "frame member-build-assess: prior qualification",
+  "D59": "frame product-composition: copied section text",
+  "D60": "frame product-composition: prior qualification",
+  "D61": "frame rf-task-a: copied section text",
+  "D62": "frame rf-task-a: prior qualification",
+  "D63": "frame rf-task-b: copied section text",
+  "D64": "frame rf-task-b: prior qualification",
+  "D65": "frame stale-summary: copied section text",
+  "D66": "frame stale-summary: prior qualification",
+  "D67": "frame traversal-task-f: copied section text",
+  "D68": "frame traversal-task-f: prior qualification",
+  "D69": "predecessor cohort: Product archive",
+  "D70": "predecessor cohort: companion Product purpose_context",
+  "D71": "predecessor cohort: companion Product stdo_skills",
+  "D72": "predecessor cohort: companion Product a_c",
+  "D73": "predecessor cohort: companion Product stdo_representation",
+  "D74": "predecessor cohort: companion Product axiom_indexer",
+  "D75": "predecessor cohort: dependency edges",
+  "D76": "byte-equal members under LICENSE",
+  "D77": "byte-equal members under plugins",
+  "D78": "byte-equal members under standards",
+  "D79": "byte-equal members under standards/templates",
+  "D80": "manager stdo_toolchain",
+  "D81": "frame ac-task-a: task",
+  "D82": "frame acceptance-release: task",
+  "D83": "frame binding: task",
+  "D84": "frame bootstrap: task",
+  "D85": "frame configuration: task",
+  "D86": "frame dm-task-d: task",
+  "D87": "frame eb-task-d: task",
+  "D88": "frame member-build-assess: task",
+  "D89": "frame product-composition: task",
+  "D90": "frame rf-task-a: task",
+  "D91": "frame rf-task-b: task",
+  "D92": "frame stale-summary: task",
+  "D93": "frame traversal-task-f: task"
+ },
+ "section_signs_named": [
+  {
+   "judgment": "plugins/spec/references/GETTING_STARTED.md, Existing STDO-Governed Project",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "plugins/spec/skills/stdo-help/SKILL.md, Establish The Basis",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "plugins/spec/skills/stdo-work/SKILL.md, Acquire The Deciding Owners",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "standards/ACTIVATION.md, Transition evidence",
+   "field": "semantic_comparison",
+   "from": "EVALUATION §3",
+   "to": "EVALUATION, Independent assessment"
+  },
+  {
+   "judgment": "standards/EVALUATION.md, Independent assessment",
+   "field": "semantic_comparison",
+   "from": "ACTIVATION §1 Admission",
+   "to": "ACTIVATION, Admission"
+  },
+  {
+   "judgment": "standards/GLOSSARY.md, Labels with several senses",
+   "field": "semantic_comparison",
+   "from": "EVALUATION §3",
+   "to": "EVALUATION, Independent assessment"
+  },
+  {
+   "judgment": "standards/GLOSSARY.md, Labels with several senses",
+   "field": "successor_locus",
+   "from": "GLOSSARY.md §17",
+   "to": "GLOSSARY.md, Labels with several senses"
+  },
+  {
+   "judgment": "standards/PRODUCT_DEFINITION.md, One constitutional surface and version boundary",
+   "field": "successor_locus",
+   "from": "PRODUCT_DEFINITION.md §11",
+   "to": "PRODUCT_DEFINITION.md, One constitutional surface and version boundary"
+  },
+  {
+   "judgment": "standards/README.md, Routes",
+   "field": "semantic_comparison",
+   "from": "ACTIVATION §2",
+   "to": "ACTIVATION, Context construction under an envelope"
+  },
+  {
+   "judgment": "standards/README.md, Documents",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "standards/README.md, Documents",
+   "field": "semantic_comparison",
+   "from": "ACTIVATION §2",
+   "to": "ACTIVATION, Context construction under an envelope"
+  },
+  {
+   "judgment": "standards/RELEASE.md, Source freeze and stable cohort construction",
+   "field": "successor_locus",
+   "from": "RELEASE.md §7, Source freeze and stable cohort construction",
+   "to": "RELEASE.md, Source freeze and stable cohort construction"
+  },
+  {
+   "judgment": "standards/TICKETS.md, Recommended shapes",
+   "field": "successor_locus",
+   "from": "TICKETS.md §8",
+   "to": "TICKETS.md, Recommended shapes"
+  },
+  {
+   "judgment": "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  },
+  {
+   "judgment": "standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap",
+   "field": "semantic_comparison",
+   "from": "SPEC_METHOD §4 Procedures",
+   "to": "SPEC_METHOD, Procedures"
+  }
+ ],
+ "readings_applied": 17,
+ "positions_left": []
+}
