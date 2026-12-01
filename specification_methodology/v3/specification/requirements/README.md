@@ -247,6 +247,6 @@ The method states, at one owning section, how an authored page of a governed Pro
 7. The rule is method law with an adoption clause: a Product that enters on a basis carrying it follows it from its first page; a Product governed on an earlier basis adopts it by its own admitted work item. The method keeps the rule in its own payload.
 8. The entry frame, the frame for building a ticket, the procedure for bootstrapping a project and the new-project guide route to the owning section; none copies it.
 
-Acceptance: before the cut, a census of the payload that can be rerun counts each kind of breach in items 1, 2, 3 and 5 by member and finds none outside the owners of exact identity: the release manifest, the release record, the Product Definition and generated records.
+Acceptance: before the cut, a census of the payload that can be rerun counts, by member, each release or version name, content digest, positional reference and version inside a name and finds none outside the owners of exact identity: the release manifest, the release record, the Product Definition and generated records.
 
 Purpose and material relation: a copied identity is a second binding of one fact. Every change of release, file or order breaks each copy, and repairing the copies spends an actor's finite context on no change of meaning. The method's own pages are the example a model copies.
