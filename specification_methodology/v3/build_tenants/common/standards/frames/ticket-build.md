@@ -45,11 +45,11 @@ Routes, in bytes, each with what it decides:
 16. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923; how a judgment or owner ruling is recorded.
 17. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 10736; what completion must show.
 18. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4541; which role the actor holds, and when it may record a result without review.
-19. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20366; how interrupted work resumes.
+19. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20396; how interrupted work resumes.
 20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 19; whether a retained summary still holds.
 21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
 22. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657; whether an assessment counts as independent.
-23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; how a result is refined, and what it establishes.
+23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047; how a result is refined, and what it establishes.
 24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
 26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
@@ -66,7 +66,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 173080; read first 19990; bound outside the routes 34107.
+Bytes: routes 173194; read first 19990; bound outside the routes 34161.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

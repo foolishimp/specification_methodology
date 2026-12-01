@@ -25,7 +25,7 @@ Result: the composition binding with its constituent outcome, edge authority and
 Routes, in bytes:
 
 1. [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12811.
-2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963.
+2. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047.
 3. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 2.
 4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 5. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
@@ -45,7 +45,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 ## Invariants
 
 - Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5243 bytes).
-- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
+- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
 - Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -60,7 +60,7 @@ Read first: routes 1 and 3; once, on first adopting any shipped frame, the [comm
 
 ## Capability Envelope
 
-Bytes: routes 119671; read first 16212; bound outside the routes 29980.
+Bytes: routes 119755; read first 16212; bound outside the routes 30034.
 
 [Common lines](../README.md#capability-envelope).
 

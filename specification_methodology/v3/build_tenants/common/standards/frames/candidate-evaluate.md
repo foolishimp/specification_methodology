@@ -38,7 +38,7 @@ Routes, in bytes, each with what it decides:
 9. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
 10. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2228; which severity a finding takes.
 11. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375; what provenance the expected answer and the run each need.
-12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 41963; how a result is refined, and what it establishes.
+12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42047; how a result is refined, and what it establishes.
 13. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 12; which core value each predicate takes.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
@@ -54,7 +54,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34107 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -75,7 +75,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Capability Envelope
 
-Bytes: routes 120059; read first 18222; bound outside the routes 41468.
+Bytes: routes 120143; read first 18222; bound outside the routes 41522.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

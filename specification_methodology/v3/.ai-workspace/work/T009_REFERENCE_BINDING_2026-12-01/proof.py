@@ -2,7 +2,7 @@
 """Proof that rewriting the payload's references keeps every target; decides nothing.
 
 usage: proof.py record --root DIR --out FILE
-       proof.py compare BEFORE AFTER [--retitles FILE] [--row-ids] [--out FILE] [--summary FILE]
+       proof.py compare BEFORE AFTER [--retitles FILE] [--row-ids] [--pillar-ids] [--out FILE] [--summary FILE]
 
 `record` reads one payload tree (`build_tenants/common`) and writes, for each
 member, its headings and its lines with every reference masked by the target it
@@ -38,7 +38,8 @@ target, a changed word, or a reference the after tree cannot resolve. For each
 target some reference names, it compares the digest of the target section's
 masked lines. With `--row-ids`, the after side's family-table ids (rows.py) are undone first,
 a declared transform, so that change shows no difference and every other
-change still does. Generated pages (the frames a frame manifest lists, the README
+change still does. With `--pillar-ids`, the after side's Pillar cells (pillars.py)
+read their contribution numbers again: `PL-a to PL-b` is `a–b` and `PL-n` is `n`. Generated pages (the frames a frame manifest lists, the README
 regions between the generator's markers) and the manifest's generated fields
 are left out: the generator rewrites them and check_frames proves them.
 """
@@ -591,7 +592,34 @@ def undo_row_ids(lines):
     return out
 
 
-def compare(before, after, retitles, row_ids=False):
+PILLAR_ROW = re.compile(r'^\| F\d+(?:-R\d+)? \|')
+
+
+def undo_pillar_ids(lines):
+    """The inverse of pillars.py on one file's masked lines: a declared transform, not a resolution.
+
+    In a family-table or index row, the last cell's `PL-a to PL-b` reads `a–b`
+    and each `PL-n` reads `n` again."""
+    out = []
+    for n, t in lines:
+        if PILLAR_ROW.match(t):
+            head, sep, last = t.rpartition('| ')
+            if sep and last.endswith(' |'):
+                last = re.sub(r'PL-(\d+) to PL-(\d+)', r'\1–\2', last)
+                t = head + sep + re.sub(r'PL-(\d+)', r'\1', last)
+        out.append((n, t))
+    return out
+
+
+def undo(lines, row_ids, pillar_ids):
+    if row_ids:
+        lines = undo_row_ids(lines)
+    if pillar_ids:
+        lines = undo_pillar_ids(lines)
+    return lines
+
+
+def compare(before, after, retitles, row_ids=False, pillar_ids=False):
     report = {'headings': [], 'lines': [], 'sections': [], 'files': []}
     for rel, old in before['headings'].items():
         new = after['headings'].get(rel)
@@ -613,8 +641,7 @@ def compare(before, after, retitles, row_ids=False):
         for raw, title in retitles.get(rel, {}).items():
             pattern = re.compile(r'^(H\d):' + re.escape(strip_number(raw)[1]) + '$')
             old = [(n, pattern.sub(lambda m: f'{m[1]}:{title}', t)) for n, t in old]
-        if row_ids:
-            new = undo_row_ids(new)
+        new = undo(new, row_ids, pillar_ids)
         old_text = [t for _, t in old]
         new_text = [t for _, t in new]
         if old_text == new_text:
@@ -632,10 +659,10 @@ def compare(before, after, retitles, row_ids=False):
         other = after['targets'].get(target)
         if other is None:
             continue
-        if row_ids and info['digest'] != other['digest']:
+        if (row_ids or pillar_ids) and info['digest'] != other['digest']:
             rel, k = target.rsplit('#', 1)
             o = dict(before['files'].get(rel, []))
-            a = dict(undo_row_ids(after['files'].get(rel, [])))
+            a = dict(undo(after['files'].get(rel, []), row_ids, pillar_ids))
             s, e = section_lines(before, rel, int(k))
             s2, e2 = section_lines(after, rel, int(k))
             if [o.get(n, '') for n in range(s, e)] == [a.get(n, '') for n in range(s2, e2)]:
@@ -666,6 +693,8 @@ def main(argv=None):
     cmp_.add_argument('--retitles', type=Path)
     cmp_.add_argument('--row-ids', action='store_true',
                       help="undo rows.py's family-table ids on the after side before comparing")
+    cmp_.add_argument('--pillar-ids', action='store_true',
+                      help="undo pillars.py's Pillar ids on the after side before comparing")
     cmp_.add_argument('--out', type=Path)
     cmp_.add_argument('--summary', type=Path, help='a compact record: counts, differences, unresolved after')
     args = ap.parse_args(argv)
@@ -682,7 +711,7 @@ def main(argv=None):
     before = json.loads(args.before.read_text(encoding='utf-8'))
     after = json.loads(args.after.read_text(encoding='utf-8'))
     retitles = json.loads(args.retitles.read_text(encoding='utf-8')) if args.retitles else {}
-    report = compare(before, after, retitles, args.row_ids)
+    report = compare(before, after, retitles, args.row_ids, args.pillar_ids)
     if args.summary:
         summary = {
             'kind': 'stdo.t009-reference-proof',
