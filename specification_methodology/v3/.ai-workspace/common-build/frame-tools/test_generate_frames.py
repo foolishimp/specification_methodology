@@ -472,16 +472,15 @@ class Declarations(unittest.TestCase):
         self.assertEqual(list(entry), ['id', 'path', 'bytes', 'sha256', 'task', 'scope', 'size', 'result',
                                        'binds', 'routes'])
         self.assertEqual(list(entry['routes'][0]),
-                         ['owner', 'anchor', 'acquire', 'owner_sha256', 'section_sha256', 'bytes'])
+                         ['owner', 'anchor', 'acquire', 'section_sha256', 'bytes'])
         for route in entry['routes']:
             owner_bytes = (self.tree.root / route['owner']).read_bytes()
-            self.assertEqual(route['owner_sha256'], sha256(owner_bytes))
             _, _, extent = gf.Member(route['owner'], owner_bytes).section(route['anchor'])
             self.assertEqual(route['section_sha256'], sha256(extent))
             self.assertEqual(route['bytes'], len(extent))
             self.assertIn(f'(../{Path(route["owner"]).name}#{route["anchor"]}): {len(extent)}.', text)
             self.assertNotIn(route['section_sha256'], text)
-            self.assertNotIn(route['owner_sha256'], text)
+            self.assertNotIn(sha256(owner_bytes), text)
         self.assertNotIn('Alpha text.', text)
         self.assertNotIn('## Still inside the tilde block', text)
         self.assertNotIn('alpha body', text)
@@ -603,8 +602,8 @@ class Regeneration(unittest.TestCase):
             manifest = json.loads(tree.inputs.read_text())
             routes = manifest['frames'][0]['routes']
             old = json.loads(first[Path('standards/frames/FRAME_INPUTS.json')])['frames'][0]['routes']
-            self.assertNotEqual(routes[0]['owner_sha256'], old[0]['owner_sha256'])
-            self.assertEqual(routes[0]['section_sha256'], old[0]['section_sha256'])
+            self.assertNotIn('owner_sha256', routes[0])
+            self.assertEqual(routes[0], old[0])
             self.assertNotEqual(routes[1]['section_sha256'], old[1]['section_sha256'])
             self.assertEqual(routes[1]['bytes'], old[1]['bytes'] + len(', changed'))
         finally:
@@ -949,7 +948,7 @@ class RowSelection(unittest.TestCase):
 
 class Bindings(unittest.TestCase):
     """I5, E2E-01: a frame binds obligations by owner section and digest without copying it;
-    --check tells section drift from owner-digest-only drift."""
+    an edit outside the sections a frame names is no drift, and --check names each changed section."""
 
     def test_binds_rendered_and_recorded(self):
         fr = frame('f', ('M.md', 'a'))
@@ -965,7 +964,7 @@ class Bindings(unittest.TestCase):
             self.assertNotIn('\nbeta\n', data)
             self.assertNotIn(owner, data)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
-            self.assertEqual(entry['binds'][0]['owner_sha256'], owner)
+            self.assertNotIn('owner_sha256', entry['binds'][0])
             self.assertEqual(entry['binds'][0]['section_sha256'], sha256(b'## B\n\nbeta\n'))
             self.assertEqual(entry['binds'][0]['bytes'], len(b'## B\n\nbeta\n'))
             self.assertEqual(entry['binds'][1], {'text': 'plain bind'})
@@ -1005,9 +1004,10 @@ class Bindings(unittest.TestCase):
             finally:
                 tree.close()
 
-    def test_check_distinguishes_section_drift_from_owner_drift(self):
+    def test_an_edit_outside_named_sections_is_no_drift_and_check_names_each_changed_section(self):
         fr = frame('f', ('M.md', 'a'))
         fr['binds'] = [{'text': 'bind', 'owner': 'standards/M.md', 'anchor': 'c'}]
+        fr['parts'] = linked_parts('../M.md#a')
         tree = TempTree({'M.md': '## A\n\nalpha\n\n## B\n\nbeta\n\n## C\n\ngamma\n'}, [fr])
         try:
             self.assertEqual(tree.run(), 0)
@@ -1020,15 +1020,110 @@ class Bindings(unittest.TestCase):
                 return out.getvalue()
 
             path.write_text(path.read_text().replace('beta', 'beta more'))
-            got = check_output()
-            self.assertIn('owner-drift-only: f', got)
-            self.assertNotIn('section-drift', got)
+            self.assertEqual(tree.run('--check'), 0)
+            self.assertEqual(tree.check(), [])
             path.write_text(path.read_text().replace('gamma', 'gamma more'))
             self.assertIn('section-drift: f bind M.md#c', check_output())
             path.write_text(path.read_text().replace('alpha', 'alpha more'))
             self.assertIn('section-drift: f M.md#a', check_output())
         finally:
             tree.close()
+
+
+class SectionPins(unittest.TestCase):
+    """The two controls on the tenant's own frames: a frame pins the sections it names, by heading, and
+    nothing else of an owner. An edit outside every named section fails no frame check and changes no
+    record; an edit inside one named section fails exactly the frames that name it."""
+
+    FRAME_FAILURE = re.compile(r'^fail: ([a-z0-9-]+) (?:route|bind|result link|orientation link|part link) \d+: '
+                               r'recorded section_sha256 ')
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.dir.name)
+        shutil.copytree(TENANT / 'standards', self.root / 'standards')
+        self.inputs = self.root / gf.INPUTS_RELATIVE
+        self.manifest = json.loads(self.inputs.read_text())
+        self.assertNotIn('owner_sha256', self.inputs.read_text())
+        self.assertEqual(cf.check(self.root, self.inputs)[0], [])
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def named(self):
+        """{owner: [(frame id, or None for the common parts and preamble, line range)]}: every named section."""
+        members, out = {}, {}
+
+        def add(fid, x):
+            if x.get('owner') and x.get('anchor'):
+                if x['owner'] not in members:
+                    members[x['owner']] = gf.load_member(self.root, x['owner'])
+                lines, _ = gf.section_record(members[x['owner']], x['anchor'], x.get('span_until'))
+                out.setdefault(x['owner'], []).append((fid, lines))
+
+        m = self.manifest
+        for x in (m.get('preamble_links') or []) + (m.get('common_links') or []) + (m.get('common_routes') or []):
+            add(None, x)
+        for f in m['frames']:
+            for x in (f.get('routes', []) + (f.get('binds') or []) + (f.get('result') or {}).get('links', [])
+                      + (f.get('orientation_links') or []) + (f.get('part_links') or [])):
+                add(f['id'], x)
+        return out, members
+
+    def generator_check(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = gf.main(['--root', str(self.root), '--check'])
+        return code, out.getvalue()
+
+    def test_an_edit_outside_every_named_section_fails_nothing(self):
+        named, members = self.named()
+        owner = max((o for o in named if o != gf.README_RELATIVE.as_posix()), key=lambda o: len(named[o]))
+        member = members[owner]
+        covered = set().union(*(set(lines) for _, lines in named[owner]))
+        free = [i for i, raw in enumerate(member.lines)
+                if i not in covered and not raw.strip() and not member.fenced[i]]
+        self.assertTrue(free, f'{owner} has no blank line outside its named sections')
+        lines = list(member.lines)
+        lines.insert(free[-1] + 1, b'A paragraph inserted where no frame routes, binds or links.\n\n')
+        (self.root / owner).write_bytes(b''.join(lines))
+        self.assertEqual(cf.check(self.root, self.inputs)[0], [])
+        self.assertEqual(self.generator_check(), (0, ''))
+
+    def test_an_edit_inside_one_named_section_fails_exactly_the_frames_that_name_it(self):
+        named, members = self.named()
+        frames = {f['id'] for f in self.manifest['frames']}
+        chosen = None
+        for owner in sorted(o for o in named if o != gf.README_RELATIVE.as_posix()):
+            member = members[owner]
+            for i, raw in enumerate(member.lines):
+                text = raw.decode('utf-8')
+                if member.fenced[i] or text.startswith(('#', '|', '<')) or not re.search(r'[a-z]', text):
+                    continue
+                naming = {fid for fid, lines in named[owner] if i in lines}
+                if None in naming or not naming or len(naming) >= len(frames) // 2:
+                    continue
+                chosen = (owner, i, naming)
+                break
+            if chosen:
+                break
+        self.assertIsNotNone(chosen)
+        owner, i, naming = chosen
+        lines = list(members[owner].lines)
+        text = lines[i].decode('utf-8')
+        at = re.search(r'[a-z]', text).start()
+        lines[i] = (text[:at] + text[at].upper() + text[at + 1:]).encode('utf-8')  # same bytes, other content
+        (self.root / owner).write_bytes(b''.join(lines))
+        failures = cf.check(self.root, self.inputs)[0]
+        failed = {m[1] for m in map(self.FRAME_FAILURE.match, failures) if m}
+        self.assertEqual(failed, naming, failures)
+        rest = [f for f in failures if not self.FRAME_FAILURE.match(f)]
+        self.assertEqual(rest, ['fail: regeneration: standards/frames/FRAME_INPUTS.json would change'])
+        code, out = self.generator_check()
+        self.assertEqual(code, 1)
+        drifted = {line.split()[1] for line in out.splitlines() if line.startswith('section-drift: ')}
+        self.assertEqual(drifted, naming, out)
+        self.assertNotIn('frame-drift', out)
 
 
 class Check(unittest.TestCase):

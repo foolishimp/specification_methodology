@@ -13,10 +13,13 @@ member under standards/. No section is copied into a page, and no digest
 appears in a page's prose: digests and sizes live in the manifest. The
 generator records, back into FRAME_INPUTS.json, for each route, bind,
 result link, orientation link, part link, preamble link and common link the
-SHA-256 of the whole owning member and of the owning section, the section's
-size, and, for the frame, the page's bytes and SHA-256 and the size totals.
-Regeneration from the same inputs is byte-identical; a changed member
-changes the recorded digests and sizes.
+SHA-256 of the owning section it names by heading and the section's size,
+and, for the frame, the page's bytes and SHA-256 and the size totals. No
+digest of a whole member is recorded: a frame pins only the sections it
+routes to, binds or links. Regeneration from the same inputs is
+byte-identical; an edit inside a section changes the recorded digest and
+size of that section only, and an edit outside every named section changes
+no record.
 
 Section rule (design/CROSS_SYNTHESIS.md, part 5, requirements 1 to 4):
 - one heading-slug rule, `slug` below, copied from the Codex generator;
@@ -81,7 +84,7 @@ Invariants items apply only to a frame whose binds name them: a bind with
 pointer appears only where some bind names one. Every link of a common
 item names a member under standards/ and an anchor, or a heading of the
 README (`#anchor`); each is recorded under the manifest's `common_links`
-with its digests. A member section a common item links must lie inside a
+with its section digest. A member section a common item links must lie inside a
 route or a bind of every frame the item applies to, so the common lines
 are part of each declaration's manifold and sizes. The README section
 COMMON_ANCHOR is the common parts; its size in bytes is recorded as
@@ -94,7 +97,7 @@ to the frame, placed before the part's pointer. A frame's `"inputs"` are
 its Subject And Basis items. Every relative link in a part names a member
 under standards/ and an anchor, or a page under frames/ of a declared
 frame, or the standards README; each member link is recorded under
-`part_links` with its digests, and so is each README heading that a
+`part_links` with its section digest, and so is each README heading that a
 pointer or a read-first line links. A part link to a member other than the
 README must name a section that lies inside a route or a bind of the same
 frame, so every section a declaration cites is part of its manifold and
@@ -103,7 +106,7 @@ its sizes. A part with no item and no pointer reads `None declared.`.
 Orientation. A frame may carry `"orientation"`: a list of hand-written
 Markdown paragraphs placed above the parts. Every relative link in it must
 name a member under standards/ and an anchor; each is recorded under
-`orientation_links` with its digests, so a changed owner is detected like
+`orientation_links` with its section digest, so a changed section is detected like
 any other. Like a part link, an orientation link to a member other than the
 README must name a section that lies inside a route or a bind of the frame.
 
@@ -163,10 +166,10 @@ Adoption limit. A manifest limit of the form ADOPT_LIMIT records the most
 bytes that adopting one declaration alone reads, its `adopt_alone_bytes`;
 `adopt_limit` reads it and check_frames.py fails a declaration above it.
 
-`--check` reports, for each frame that would change, whether a section it
-links changed (`section-drift`) or only a member's digest changed while
-every linked section is byte-identical (`owner-drift-only`); the exit
-status is 1 in both cases.
+`--check` reports, for each frame that would change, each section it links
+whose digest changed (`section-drift`), or, where every linked section is
+byte-identical, that only the frame's own record or page changed
+(`frame-drift`); the exit status is 1 in both cases.
 
 Refusal, never truncation: on any refusal no file is written, the refusal is
 printed as `refusal: <member>:<line>: <reason>` and the exit status is 2.
@@ -731,8 +734,7 @@ def section_record(member: Member, anchor: str, span_until=None):
         if span_start < start:
             raise Refusal(member.name, span_start + 1, f'span_until "{span_until}" precedes "{anchor}"')
         start, end, extent = member.extent(start, span_end)
-    return range(start, end), {'owner_sha256': member.sha256, 'section_sha256': digest(extent),
-                               'bytes': len(extent)}
+    return range(start, end), {'section_sha256': digest(extent), 'bytes': len(extent)}
 
 
 def link_targets(inputs_path, fid, paragraphs, what='orientation', frame_ids=None):
@@ -1265,7 +1267,7 @@ def linked_sections(frame: dict, common_routes=()):
 
 
 def report_section_drift(root: Path, inputs_path: Path, outputs: dict):
-    """For each frame that would change, say whether a linked section changed or only a member digest."""
+    """For each frame that would change, name each linked section that changed, or say that none did."""
     try:
         before = json.loads(inputs_path.read_bytes().decode('utf-8'))
         after = json.loads(outputs[inputs_path].decode('utf-8'))
@@ -1288,7 +1290,7 @@ def report_section_drift(root: Path, inputs_path: Path, outputs: dict):
             for c in changed:
                 print(f'section-drift: {frame["id"]} {c}')
         else:
-            print(f'owner-drift-only: {frame["id"]}')
+            print(f'frame-drift: {frame["id"]}')
 
 
 def list_member(root: Path, owner: str):

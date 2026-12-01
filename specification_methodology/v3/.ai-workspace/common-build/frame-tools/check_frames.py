@@ -7,7 +7,7 @@ and reports every failure as `fail: <where>: <reason>`. It fails when:
 - a route, common route, bind, result link, orientation link, part link or
   common-part link does not resolve to an existing member under standards/
   and one heading anchor in it (a bind's `span_until` included);
-- a recorded member digest, section digest, section size, named family-table
+- a recorded section digest, section size, named family-table
   rows or frame size total differs from what the owner gives now; a frame's
   totals and named rows are taken over its route set, its own routes and the
   common routes, and count each line once, so a route nested in another
@@ -207,7 +207,7 @@ def common_failures(root: Path, inputs_path: Path, manifest: dict, checker):
     if len(recorded_routes) != len(records):
         out.append(f'fail: common routes: {len(recorded_routes)} recorded, {len(records)} resolved')
     for k, (x, fields) in enumerate(zip(recorded_routes, records), 1):
-        checker.compare(f'common route {k}', x, {key: fields[key] for key in ('owner_sha256', 'section_sha256', 'bytes')})
+        checker.compare(f'common route {k}', x, {key: fields[key] for key in ('section_sha256', 'bytes')})
     if not common:
         if records:
             out.append('fail: common routes: they need the common parts')
