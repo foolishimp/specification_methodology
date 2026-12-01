@@ -29,6 +29,10 @@ the files, never from a list of files:
     authored page.
   The bootstrap block in any file that is not a declared target, such as the
   setup template it is generated from, is authored and checked.
+- A protocol id is an id, not a versioned name: a value that any JSON Schema
+  among the Product's authored surfaces fixes with `const` or `enum`, such as
+  the release profile `stable-v1`, may be cited anywhere. The schema is its
+  binding place.
 
 The check reads files only; it needs no store and resolves no `stdo:` URI.
 """
@@ -132,6 +136,11 @@ _NAME_WITH_VERSION = re.compile(
 # camelCase keyword of another language, such as `stateDiagram-v2`, is not
 # the Product's identifier.
 _KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d+(?![\w.])")
+# A value that a JSON Schema of the Product fixes with `const` or `enum`, such
+# as the release profile `stable-v1`, is a protocol id: the schema is its
+# binding place and its version is part of what it identifies, so citing it
+# is citing the id, not naming a thing by a version.
+_SCHEMA_DIALECT = re.compile(r"^https?://json-schema\.org/")
 # Content digests: 64-hex, 40-hex, and an abbreviated identity of 7 to 12
 # lowercase hex characters holding a digit and a letter. A UUID is an
 # identifier, not a digest.
@@ -440,13 +449,16 @@ def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[i
     return inside
 
 
-def _scan_segment(text: str) -> list[tuple[str, str]]:
+def _scan_segment(text: str, protocol_ids: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
     """(kind, text) for each breach in one line or one JSON string."""
     found: list[tuple[str, str]] = []
     taken: list[tuple[int, int]] = []
     for pattern in (_NAME_WITH_VERSION, _KEBAB_WITH_VERSION):
         for match in pattern.finditer(text):
             if not any(start <= match.start() < end for start, end in taken):
+                if pattern is _KEBAB_WITH_VERSION and match.group(0) in protocol_ids:
+                    taken.append(match.span())
+                    continue
                 found.append(("version-in-name", match.group(0)))
                 taken.append(match.span())
     for match in _VERSION.finditer(text):
@@ -496,6 +508,7 @@ def scan_page(
     skip_lines: set[int] | None = None,
     generated_json_fields: bool = False,
     anchors: _Anchors | None = None,
+    protocol_ids: frozenset[str] = frozenset(),
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions."""
     exempt = PLACE_EXEMPTIONS[place]
@@ -526,9 +539,9 @@ def scan_page(
                     value = json.loads('"' + token.group(1) + '"')
                 except ValueError:
                     value = token.group(1)
-                found.extend(_scan_segment(value))
+                found.extend(_scan_segment(value, protocol_ids))
         else:
-            found.extend(_scan_segment(line))
+            found.extend(_scan_segment(line, protocol_ids))
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
@@ -549,6 +562,27 @@ def scan_page(
 
 
 # --- The check -----------------------------------------------------------
+
+
+def _schema_protocol_ids(document: Any) -> set[str]:
+    """The versioned ids a JSON Schema fixes with `const` or `enum`."""
+    if not (isinstance(document, dict) and _SCHEMA_DIALECT.match(str(document.get("$schema", "")))):
+        return set()
+    values: set[str] = set()
+    pending: list[Any] = [document]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "const" and isinstance(value, str):
+                    values.add(value)
+                elif key == "enum" and isinstance(value, list):
+                    values.update(item for item in value if isinstance(item, str))
+                else:
+                    pending.append(value)
+        elif isinstance(node, list):
+            pending.extend(node)
+    return {value for value in values if _KEBAB_WITH_VERSION.fullmatch(value)}
 
 
 def _place(path: Path, text: str, document: Any, frame_pages: set[Path]) -> str:
@@ -584,9 +618,15 @@ def check_references(
             raise StdoError(f"Checked path is outside product.source_project: {value}")
 
     files: dict[Path, str] = {}
+    protocol_ids: set[str] = set()
     for label, surface in bound.surfaces:
         for path in _walk(surface, bound.records):
             resolved = path.resolve()
+            if path.suffix == ".json":
+                # every schema of the Product binds its ids, whichever paths are checked
+                text = _read_text(path)
+                if text is not None:
+                    protocol_ids |= _schema_protocol_ids(_json_document(path, text))
             if selected and not any(_within(resolved, value) for value in selected):
                 continue
             files.setdefault(resolved, label)
@@ -628,6 +668,7 @@ def check_references(
                 skip_lines=skip,
                 generated_json_fields=place == "generator-record",
                 anchors=anchors,
+                protocol_ids=frozenset(protocol_ids),
             )
         )
 

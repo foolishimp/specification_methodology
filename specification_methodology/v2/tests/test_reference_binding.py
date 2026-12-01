@@ -446,6 +446,43 @@ class PlacesByKind(unittest.TestCase):
                 ],
             )
 
+    def test_a_value_a_schema_fixes_is_a_protocol_id_and_other_versioned_names_are_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            src = root / "build_tenants/main/src"
+            write(
+                src / "schemas/release.schema.json",
+                json.dumps(
+                    {
+                        "$schema": "https://json-schema.org/draft/2020-12/schema",
+                        "properties": {
+                            "profile": {"const": "stable-v1"},
+                            "mode": {"enum": ["strict-v2", "loose"]},
+                            "note": {"description": "A stable-v1 cut; see policy-v1 too"},
+                        },
+                    },
+                    indent=2,
+                )
+                + "\n",
+            )
+            write(src / "data.json", '{"pinned": {"const": "pinned-v3"}}\n')
+            write(
+                root / "build_tenants/main/design/README.md",
+                "# Design\n\nPublish under `stable-v1` or `strict-v2`.\n"
+                "The pointer `policy-v1` names a thing by a version, and so does `pinned-v3`.\n",
+            )
+            expected = [
+                ("build_tenants/main/design/README.md", 4, "version-in-name", "policy-v1"),
+                ("build_tenants/main/design/README.md", 4, "version-in-name", "pinned-v3"),
+                ("build_tenants/main/src/data.json", 1, "version-in-name", "pinned-v3"),
+                ("build_tenants/main/src/schemas/release.schema.json", 14, "version-in-name", "policy-v1"),
+            ]
+            self.assertEqual(lines_of(check_references(definition)), expected)
+            # a schema outside the checked paths still binds its ids
+            narrowed = check_references(definition, [root / "build_tenants/main/design"])
+            self.assertEqual(lines_of(narrowed), expected[:2])
+
     def test_records_tenant_roots_and_undeclared_trees_are_not_walked(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
