@@ -1,0 +1,25 @@
+{
+  "before": {
+    "$schema": "stdo://releases/v3.1.0-rc.3/standards/schemas/product-definition.schema.json",
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/repo.git"
+    },
+    "selector": "stdo://channels/3.1.0",
+    "basis": {
+      "uri": "stdo://releases/v3.1.0-rc.3/",
+      "manifest_sha256": "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
+    }
+  },
+  "after": {
+    "$schema": "urn:stdo:schema:product-definition:3",
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cut-only.git"
+    },
+    "selector": "stdo://channels/3.3.0",
+    "basis": {
+      "uri": "stdo://releases/v3.3.0-rc.10/",
+      "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
+    }
+  },
+  "schema_from": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1/releases/v3.3.0-rc.10/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json"
+}

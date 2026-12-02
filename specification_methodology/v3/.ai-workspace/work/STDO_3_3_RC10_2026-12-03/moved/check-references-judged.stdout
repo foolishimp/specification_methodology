@@ -1,0 +1,421 @@
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.10/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store-moved/releases/v3.3.0-rc.10/standards",
+    "read": true
+  },
+  "breach_count": 37,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "a third party's version lives in its binding place, a package manifest or the page what.dependencies locates, and this Product's own version in its package manifest; name the place, not the value",
+      "kind": "release-version",
+      "line": 4,
+      "path": "specification/PRODUCT.md",
+      "text": "v3.3.0-rc.7"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 26,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "authorities above"
+    },
+    {
+      "in_code": false,
+      "instead": "SDLC_DEFAULTS.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 32,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../SDLC_DEFAULTS.md#selected-default-flow"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 40,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "exact method basis above"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 88,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "TICKETS.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 88,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../TICKETS.md#carrier-selection"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 89,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "TICKETS.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 89,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../TICKETS.md#recorded-judgment-and-owner-ruling-continuity"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a72"
+    },
+    {
+      "in_code": false,
+      "instead": "link to the section's heading anchor, which carries no number",
+      "kind": "numbered-anchor",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#2-context-construction-under-an-envelope"
+    },
+    {
+      "in_code": false,
+      "instead": "ACTIVATION.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#2-context-construction-under-an-envelope"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "link to the section's heading anchor, which carries no number",
+      "kind": "numbered-anchor",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#5-work-state-and-restart"
+    },
+    {
+      "in_code": false,
+      "instead": "ACTIVATION.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#5-work-state-and-restart"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "link to the section's heading anchor, which carries no number",
+      "kind": "numbered-anchor",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#7-closed-result-and-reuse"
+    },
+    {
+      "in_code": false,
+      "instead": "ACTIVATION.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#7-closed-result-and-reuse"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a72"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 112,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a76"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 131,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 1"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 156,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 165,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 4"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 170,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 184,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a73"
+    },
+    {
+      "in_code": false,
+      "instead": "ACTIVATION.md, which the link's path names, does not exist; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers",
+      "kind": "dead-citation",
+      "line": 184,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#disposition"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 190,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 5"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 194,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 201,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "topology below"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 244,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 1"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 262,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 8"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 268,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "inventory above"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 275,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 7"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 300,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 7"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading; the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of each numbered heading of the method's earlier release",
+      "kind": "section-number",
+      "line": 315,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 2"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 47,
+      "path": "stdo_default.json",
+      "text": "#/constitution/entrypoints/0"
+    }
+  ],
+  "by_file": {
+    "specification/PRODUCT.md": {
+      "content-digest": 0,
+      "dead-citation": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 1,
+      "section-number": 0,
+      "version-in-name": 0
+    },
+    "specification/REFERENCE_FRAME_BASIS.md": {
+      "content-digest": 0,
+      "dead-citation": 7,
+      "line-range": 0,
+      "numbered-anchor": 3,
+      "numbered-heading": 0,
+      "ordinal": 4,
+      "release-version": 0,
+      "section-number": 21,
+      "version-in-name": 0
+    },
+    "stdo_default.json": {
+      "content-digest": 0,
+      "dead-citation": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 1,
+      "release-version": 0,
+      "section-number": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/moved-rc7/stdo_default.json",
+  "files_checked": 9,
+  "files_with_breaches": 3,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "not_read": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/design/README.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/moved-rc7",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 7,
+    "line-range": 0,
+    "numbered-anchor": 3,
+    "numbered-heading": 0,
+    "ordinal": 5,
+    "release-version": 1,
+    "section-number": 21,
+    "version-in-name": 0
+  },
+  "valid": false
+}
