@@ -613,6 +613,9 @@ LAWFUL = [
     # direction, and above or below before its object, cite or place nothing by direction
     "The Upward propagation check above, the `verdict` field below and REQ-ALG-007 above hold.",
     "It sits below the cutoff, above every level and below that line; a score above 0.8 counts.",
+    # the acceptance rerun's larder baseline: a threshold with "below which" and a range "or above"
+    "Minimum: the stock level below which the household wants the item bought.",
+    "A lot entry brings the level to the minimum or above, or the cutoff and below.",
     "The layer of [the requirement](#req-new-001-first-requirement) above holds; it stays above it.",
     "The step Admission holds; B5 and 5B are values.",
     # the nearest lawful text to success by list order: the decision by its name, and an order of work

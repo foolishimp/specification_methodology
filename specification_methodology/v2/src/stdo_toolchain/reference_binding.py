@@ -448,14 +448,20 @@ _ELEMENT_KINDS = (
 # drift locks (below)"), stands for what it cites and names it by its place. A
 # capitalised name, an id, a link or code before the direction names the thing
 # ("the Upward propagation check above"), and above or below before an object, a
-# determiner, a pronoun, a number, a name or code, is a preposition ("below the
-# cutoff", "above every level", "below Goals"): neither is one.
+# determiner, a pronoun, a relative pronoun, a number, a name or code, is a preposition
+# ("below the cutoff", "above every level", "below Goals", "the level below which"),
+# and after "or" or "and" a comparison ("the minimum or above"): none is one.
 _DETERMINER = r"(?:the|this|that|these|those|each|every|both|all)"
-_OBJECT = r"(?:the|a|an|this|that|these|those|each|every|all|any|its|their|it|them|one|our|your|\d)"
+_OBJECT = (
+    r"(?:the|a|an|this|that|these|those|each|every|all|any|its|their|it|them|one|our|your"
+    r"|which|whom|whose|\d)"
+)
 # A word of the noun phrase: in small letters, and no determiner, which opens the next phrase.
 _COMMON_WORD = r"(?!(?:" + _DETERMINER[3:-1] + r"|a|an)(?![-\w]))[a-z][\w-]*"
+# The word before the direction: no conjunction, after which the direction is a comparison.
+_LAST_WORD = r"(?!(?:or|and|nor)(?![-\w]))" + _COMMON_WORD
 _DIRECTION = re.compile(
-    r"(?<![-\w`])(?i:" + _DETERMINER + r")\s+(?P<position>(?:" + _COMMON_WORD + r"\s+){0,3}" + _COMMON_WORD + r"\s+"
+    r"(?<![-\w`])(?i:" + _DETERMINER + r")\s+(?P<position>(?:" + _COMMON_WORD + r"\s+){0,3}" + _LAST_WORD + r"\s+"
     r"(?:\((?:above|below)\)|(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`]))))"
 )
 _ORDINAL_ELEMENT = re.compile(
