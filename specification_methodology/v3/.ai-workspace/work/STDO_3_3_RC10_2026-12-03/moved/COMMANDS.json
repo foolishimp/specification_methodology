@@ -261,5 +261,21 @@
     ],
     "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/moved-rc7",
     "exit": 0
+  },
+  {
+    "name": "heading-map-lines-subsections-exact-first",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/heading_map_check.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC10_2026-12-03/moved/check-references-judged.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/moved-rc7",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store-moved/releases/v3.3.0-rc.10/plugins/spec/references/HEADING_MAP.md",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store-moved/releases/v3.3.0-rc.7/standards",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store-moved/releases/v3.3.0-rc.10/standards"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/moved-rc7",
+    "exit": 0
   }
 ]

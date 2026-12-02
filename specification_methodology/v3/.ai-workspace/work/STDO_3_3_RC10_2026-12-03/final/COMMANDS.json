@@ -1,0 +1,12 @@
+[
+  {
+    "name": "codex-paths-in-candidate-dir",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
+  }
+]

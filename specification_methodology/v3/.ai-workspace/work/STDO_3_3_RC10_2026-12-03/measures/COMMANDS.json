@@ -107,5 +107,18 @@
     ],
     "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
     "exit": 0
+  },
+  {
+    "name": "activation-section-2-diff",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10-work/scripts/activation_diff.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10-work/pad/activation/ACTIVATION-b2e21ad0a.md",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1/releases/v3.3.0-rc.10/standards/ACTIVATION.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
   }
 ]

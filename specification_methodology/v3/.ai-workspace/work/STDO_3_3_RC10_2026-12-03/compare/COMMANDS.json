@@ -1,0 +1,54 @@
+[
+  {
+    "name": "manifest-members-against-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/bin/manifest_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/assets/stdo-v3.3.0-rc.10-manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/assets/stdo-v3.3.0-rc.9-manifest.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
+  },
+  {
+    "name": "export-members-against-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/bin/compare_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/export-cut/specification_methodology/v3",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
+  },
+  {
+    "name": "manifest-members-against-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/bin/manifest_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/assets/stdo-v3.3.0-rc.10-manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/assets/stdo-v3.3.0-rc.9-manifest.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
+  },
+  {
+    "name": "export-members-against-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/bin/compare_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/export-cut/specification_methodology/v3",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10",
+    "exit": 0
+  }
+]
