@@ -696,6 +696,10 @@ under
 [PRODUCT_DEFINITION, Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
 The template records the Product's adoption of that rule in
 `constitution.stdo.adopted`, so a breach fails the check from the first page.
+A third-party tool's or library's exact version lives in a package manifest
+or in a page that `what.dependencies` locates, such as
+`./specification/DEPENDENCIES.md`; other pages name that page, not the
+version.
 
 Then verify the basis and preview and install only the marker-owned agent
 bootstrap; `status --verify` prints a summary, and `--members` adds each

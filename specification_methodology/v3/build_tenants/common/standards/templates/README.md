@@ -139,6 +139,13 @@ own authority and are related explicitly. Remove the illustrative
 disambiguation when it does not apply. Empty local-constitution and composition
 arrays are explicit declarations of none.
 
+List in `what.dependencies` each page that holds the exact versions of the
+third-party tools and libraries the Product depends on, such as
+`./specification/DEPENDENCIES.md`, with a fragment where one section holds
+them. The reference check reads each as their binding place, wherever it
+lies, and a copy of such a version elsewhere counts. An empty array declares
+none.
+
 Portable Draft 2020-12 schema validation proves JSON shape. Use an
 assertion-capable RFC 3986 validator for the annotated URI and URI-reference
 formats, then resolve every URI and fragment, verify the selected immutable

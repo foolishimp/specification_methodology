@@ -306,14 +306,17 @@ _KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d
 # A file name that carries a version of one or two parts, such as `loans-v2.md` or
 # `loans-v2.0.md`; three parts are `_NAME_WITH_VERSION`'s.
 _FILE_WITH_VERSION = re.compile(
-    r"(?<![\w/.-])[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*[-_][Vv]\d+(?:\.\d+)?"
+    r"(?<![\w/.-])[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*[-_](?:[Vv]\d+(?:\.\d+)?|\d+\.\d+)"
     r"\.(?:md|json|txt|py|ts|js|ya?ml|html|csv|toml)(?![\w])"
 )
 # A version of one part named by a word that says it is one: "version 2", "revision 3",
-# "rev. 2", and the method's line written "STDO V3" or "STDO 3".
+# "rev. 2", the method's line written "STDO V3" or "STDO 3", a leading `v` standing
+# alone ("SQLite v3"), and one part before "or later" or its kin ("SQLite 3 or later").
 _SINGLE_VERSION = re.compile(
     r"(?<![\w-])(?:[Vv]ersion|[Rr]evision|[Rr]ev\.)\s+v?\d+(?!\w|\\?\.\d|-\d)"
     r"|\bSTDO\s+[Vv]?\d+(?!\w|\\?\.\d)"
+    r"|(?<![\w./:-])v\d+(?![\w-]|\.\d)"
+    r"|(?<![\w.§%/-])\d+(?=\s+(?:or|and) (?:later|newer|earlier|older)\b)"
 )
 # The rule: a protocol or scheme identifier that a schema fixes, as a field's
 # only value or one of its closed set of values, is an id, and the schema is
@@ -459,6 +462,8 @@ _BARE_DIRECTION = re.compile(
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
 _LINE_ANCHOR = re.compile(r"#L\d+(?:-L?\d+)?\b")
+# A line range written as an anchor's lines without the anchor, "L10-L20".
+_LINE_PAIR = re.compile(r"(?<![\w#/-])L\d+-L\d+\b")
 _PATH_LINE = re.compile(
     r"\b[\w./-]+\.(?:md|py|ts|tsx|js|jsx|json|ya?ml|toml|txt|html|sh|rs|go):\d+(?:[-:]\d+)?\b"
 )
@@ -1184,7 +1189,7 @@ def _scan_segment(
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
             found.append(("line-range", match.group(0), match.start()))
-    for pattern in (_LINE_ANCHOR, _PATH_LINE):
+    for pattern in (_LINE_ANCHOR, _PATH_LINE, _LINE_PAIR):
         for match in pattern.finditer(text):
             found.append(("line-range", match.group(0), match.start()))
     return [
@@ -2304,6 +2309,11 @@ def _read_pages(bound: Surfaces) -> _Pages:
                 invalid.setdefault(path, reason)
     # The Product Definition is a binding place, read whether or not a surface holds it.
     labels.setdefault(bound.definition, set()).add("definition")
+    # A page the definition locates as a binding place is read as one, whether or not a
+    # declared surface holds it, such as a dependencies page at the root.
+    for page, _ in bound.located:
+        if page.is_file() and not page.is_symlink() and page not in invalid:
+            labels.setdefault(page, set()).add("located")
 
     protocol_ids: set[str] = set()
     # The values the basis and the binding places hold: an example of a form

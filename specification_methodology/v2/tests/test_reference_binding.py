@@ -3064,6 +3064,7 @@ class MissedVersionForms(unittest.TestCase):
                 "The rules are in larder-1.2.md.\n"  # 5
                 "The claim rests on L10-L20 of the log.\n"  # 6
                 "The `stateDiagram-v2` model, laws L2 and L5, a score of 3 or more and larder-notes.md hold.\n"  # 7
+                "The frame urn:larder:frame:shelf:v1 holds.\n"  # 8
             ))
             self.assertEqual(
                 [(line, kind, text) for _, line, kind, text in lines_of(check_references(definition))],
@@ -3085,9 +3086,16 @@ class LocatedOutsideSurfaces(unittest.TestCase):
             write(definition, json.dumps(document, indent=2) + "\n")
             write(root / "DEPENDENCIES.md", "# Dependencies\n\nSQLite 3.45 or later, under STDO 1.0.\n")
             report = check_references(definition)
-            self.assertEqual(report["places"]["located-binding-place"], ["DEPENDENCIES.md"])
+            # the frame basis the fixture locates in PRODUCT.md is another located page
+            self.assertEqual(report["places"]["located-binding-place"], ["DEPENDENCIES.md", "specification/PRODUCT.md"])
             self.assertEqual([(item["path"], item["text"]) for item in report["breaches"]],
                              [("DEPENDENCIES.md", "STDO 1.0")])
+
+    def test_the_template_and_the_guides_show_the_field(self) -> None:
+        template = json.loads((SOURCE / "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json").read_text())
+        self.assertEqual(template["what"]["dependencies"], [])
+        for relative in ("standards/templates/README.md", "plugins/spec/references/GETTING_STARTED.md"):
+            self.assertIn("what.dependencies", ShippedPagesKeepTheRule.words(relative), relative)
 
 
 class SmallMatters(unittest.TestCase):

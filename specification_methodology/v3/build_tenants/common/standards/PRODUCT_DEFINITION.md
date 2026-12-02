@@ -530,7 +530,8 @@ properties of the files, and keeps no list of waived files (P6, P3):
 - a page the Product Definition locates by a field as the binding place of
   an exact identity the Product depends on, a composition's contract, a
   reference-frame basis or a third-party dependency's page under
-  `what.dependencies` (with a fragment, only that section), may hold the
+  `what.dependencies` (with a fragment, only that section), read wherever it
+lies, on a declared surface or not, may hold the
   exact versions, release URIs and digests of what it binds, never the
   method's release identity, and a dependency's page also a two-part
   version, such as a tool's least version, other than the basis's line;
@@ -604,8 +605,11 @@ earlier", a release it came or went with, or a code name whose words say
 version, needed or required and whose value it is, both in backticks, such
 as a constant `GIT_NEEDED`; a bare one is a decimal. It reads a number of
 one part as a version where a word names it one: after the word version,
-revision or rev., after the method's name, and after `-v` in a name, as
-in a file name that carries a version of one or two parts. It
+revision or rev., after the method's name, after a `v` that stands alone,
+as in SQLite v3, before "or later" or "or earlier", and after `-v` in a
+name. A file name that carries a version of one or two parts, after `-v`
+or as a two-part number, such as `larder-1.2.md`, is a versioned name, and
+a line range written `L10-L20` is a line range. It
 reads a versioned identifier, such as the release profile `stable-v1`, as a
 schema-fixed id of the rule where a JSON Schema among the Product's
 authored surfaces fixes it with `const` or `enum` in a subschema.
