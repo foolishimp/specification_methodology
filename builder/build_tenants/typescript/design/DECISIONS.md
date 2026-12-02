@@ -993,6 +993,15 @@ By the same Worker, 2 December 2026, on the same ticket, on the Executive's ruli
   - **Positions.** A place named by its direction from the citing words, by an opening word or by an acceptance's ordinal is named instead by the decision, the part of a decision, the heading or the id it meant: in the requirements, by the acceptance's id (REQ-ALG-007-A11, REQ-FLOW-004-A12) or by the rule restated in a clause; in the decisions, by the part's bold title or by what the part does; in the user's pages and the tests' page, by the section's heading or what it says; in a test's title, by the acceptance's id.
   - **The least git version.** The row of PARAMETERS (REQ-PARAM-001) is its binding place; the definition file locates it under `what.dependencies` once its basis's schema has that field. `GIT_NEEDED` (`workspace.ts`) is the code's, and `tests/binding.test.ts` holds that it is the version that row states, so a change of the row without the code fails the check. The cut writes it into the release's pages as D273 gives.
 
+## The product's own release, named by no page
+
+By a Worker under the Executive of the method's ticket T-009, 2 December 2026, on the ticket `261202-042649-f649-a-page-names-what-it`, on the Executive's ruling on the README. No requirement changes. It amends D273.
+
+- D278. The product's version is bound once, in the package manifest's `version`; an authored page names no release of the product; where a page of a release shows the version, the cut writes it in where the page says `<version>`, and refuses the page where it does not (REQ-METHOD-007, REQ-INTERFACE-003, REQ-INTERFACE-004). Amends D273.
+  - **The README.** `README.md` of the product names no release of STDO Builder by its number: the download is `stdo-<version>.tar.gz` of the STDO release of that version, its folder `stdo-<version>`, and the earlier release a full review said no to is named by the release notes on the releases page. No cut writes a version into the README, which is not in the release.
+  - **The guide.** The cut writes the release's version into the getting-started guide where it says `<version>` (D196), and refuses, at the release of the product, a guide that does not say it, as it refuses an installation page or instructions that do not say `<the least git version>` (D273). `tests/cut_fails.test.ts` cuts from a copy whose guide does not say it.
+  - **The guard rails.** None is touched: no behaviour of the framework, record or packet changes.
+
 ## Ruled by the product owner (ticket `261119-4e03-first-build-library-and-command-line`)
 
 - D44: accepted.
