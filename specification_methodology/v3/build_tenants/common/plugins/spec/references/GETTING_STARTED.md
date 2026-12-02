@@ -11,9 +11,8 @@ adoptable SDLC default and separate Skills/Purpose Context setup. An existing
 Product retains its selected complete method and frame basis until its own
 authorized adoption. An existing Product that moves its basis to this release
 is measured by `stdo check-references`, repairs its pages under its own work
-item, and then records its adoption of
-[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding)
-in its Product Definition, at `constitution.stdo.adopted`. The fixed bootstrap
+item, and then records its adoption of SPEC_METHOD, Reference binding, in
+its Product Definition, at `constitution.stdo.adopted`. The fixed bootstrap
 below is for a Product explicitly selecting this release.
 
 ## Contents
@@ -63,13 +62,13 @@ The [SDLC default](../../../standards/SDLC_DEFAULTS.md) projects existing law:
 | Insufficient observation | Obtain the missing admissible evidence or retain `indeterminate` and withhold the dependent claim. |
 
 Repeated failure, increasing repair cost or a capability limit calls for the
-[frame diagnostic order](../../../standards/REFERENCE_FRAME.md#diagnostic-order):
+frame diagnostic order of REFERENCE_FRAME, Diagnostic order:
 check frame family, exact subject/basis, actor capability and evidence before
 adding variables, joins or frames. The observation does not itself authorize
 another code patch or a requirement change.
 
-For a basis adopting the
-[Executive QA cadence](../../../standards/EXECUTIVE_BASELINE.md#qa-cadence-and-repair-rechecks),
+For a basis adopting the Executive QA cadence of
+EXECUTIVE_BASELINE, QA cadence and repair rechecks,
 a mechanically decidable repair may close on its failing-before/passing-after
 reproduction, declared suite and other applicable conditions. An independent
 bounded recheck remains required when the boundary requires or claims
@@ -98,12 +97,12 @@ against the actual basis; do not import newer law into an older installation.
 ## Keep The Ticket And Context In Step
 
 The constitutional application belongs to
-[TICKETS carrier-to-execution](../../../standards/TICKETS.md#from-carrier-to-execution),
+TICKETS, From carrier to execution,
 with generic context/restart owned by ACTIVATION. The selected default frames
 project those owners; native Skills apply them. This guide explains their use
 and is not the authority that makes them binding.
 
-The [ticket record](../../../standards/TICKETS.md#ticket-records) is the durable
+The ticket record of TICKETS, Ticket records, is the durable
 source of truth for its unit of work. After the actor's own named control intake,
 resolve the current ticket through the Product Definition and use its admitted
 scope, linked sources and evidence to reconstruct the next task. The ticket owns
@@ -121,7 +120,7 @@ log. A Reviewer returns its granted report; the authorized Writer performs any
 ticket-state update. Where the selected work law permits a sufficient sprint
 entry or run contract, no redundant durable ticket is required.
 
-[Context construction](../../../standards/ACTIVATION.md#context-construction-under-an-envelope)
+Context construction, ACTIVATION, Context construction under an envelope,
 projects the material needed for the next decision. Use the matching Purpose
 Context index and follow deciding source/evidence references when the derived
 surface is stale or insufficient. References must be accessible and retain the
@@ -133,7 +132,7 @@ does not fit, refine or sequence the work, use a preserving compression or the
 applicable envelope/actor re-entry. Recover clipped windows; do not treat a
 saved file or truncated response as complete receipt.
 
-[Work state and restart](../../../standards/ACTIVATION.md#work-state-and-restart)
+Work state and restart, ACTIVATION, Work state and restart,
 require step-produced facts and results to survive the actor. Persist those facts,
 decisions, evidence links, residuals and effect uncertainty through the granted
 work-record update before returning or handing off. A handoff points to the
@@ -141,7 +140,7 @@ current ticket and linked results; it does not become a rival status authority.
 The next actor reacquires relevant actual state, checks invalidators and reopens
 only affected support. Resolve uncertain effects before a dependent retry.
 
-The [actor's account](../../../standards/ACTIVATION.md#the-workspace-and-an-actors-account)
+The actor's account, under ACTIVATION, The workspace and an actor's account,
 is disposable. Replacing a context does not reset the workspace, erase valid work
 or require replaying the full conversation. Purpose Context supplies reusable
 constraints within this cycle; it does not replace the durable work record.
@@ -230,7 +229,7 @@ Before acting, resolve:
 1. the Product Definition bootstrap entrypoint, or the frame a packet names
    on an exact basis its assigning authority verified, unless the procedure
    governing the work requires the entrypoint, as the basis's
-   `SPEC_METHOD.md`, Procedures, does when bootstrapping a project
+   SPEC_METHOD, Procedures, does when bootstrapping a project
    or repricing a requirement surface;
 2. the Product-owned accepted Project Reference-Frame Basis;
 3. current Goals;
@@ -239,7 +238,7 @@ Before acting, resolve:
 6. the admitted ticket, sprint entry, or equivalent work carrier; and
 7. only the exact owning standard needed for the action.
 
-Acquire the exact owning standard under the basis's `ACTIVATION.md`, Acquisition: a
+Acquire the exact owning standard under the basis's ACTIVATION, Acquisition: a
 derived surface whose sources are current where one serves the task,
 otherwise the owning sections that decide it. Do not bulk-load the
 standards corpus. A new LLM should be able to state this
@@ -629,11 +628,12 @@ admit, or infer that acceptance itself. A copied or completed template is not
 accepted merely because it exists.
 
 The Product Definition binds the basis. Write every other page of the Product,
-from its first, under
-[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding).
+from its first, under SPEC_METHOD, Reference binding, which gives the two
+citation forms: a page of the Product by a relative Markdown
+link, such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`, and a
+standard of the method in plain words, such as SPEC_METHOD, Procedures.
 `stdo check-references --definition stdo_default.json` reports each breach
-under the
-[Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
+under PRODUCT_DEFINITION, Reference check.
 The template records the Product's adoption of that rule in
 `constitution.stdo.adopted`, so a breach fails the check from the first page.
 
@@ -665,8 +665,8 @@ Their tools report exact inputs, outputs and explicit unknowns. Judge the
 remaining question of meaning or materiality and record that judgment with its
 support in the existing work carrier. Reuse it while the question, subject,
 basis and supporting premises still apply; a role change alone is no reason to
-repeat the classification. The owning rule is `SPEC_METHOD.md`, Change management,
-Computed classification and treatment, in a basis that contains that successor rule.
+repeat the classification. The owning rule is SPEC_METHOD, Computed classification and treatment,
+under its Change management, in a basis that contains that successor rule.
 On an earlier basis, re-enter its owning intake and construction law; this
 guide does not adopt a successor.
 
@@ -764,7 +764,7 @@ admitted work carrier supplies a reconstructable basis:
 - proof, review, stop, and upstream re-entry conditions.
 
 When the Product adopts the optional Executive baseline profile
-(`EXECUTIVE_BASELINE.md`), the practical
+(EXECUTIVE_BASELINE), the practical
 split is:
 
 | Frame | Owns | Does not gain automatically |
@@ -936,25 +936,25 @@ graph, proof or source archive supplies no changed-source qualification.
 Resolve these from the exact installed basis selected by the Product
 Definition:
 
-- `SPEC_METHOD.md`: constitutional chain, triage, requirements,
-  construction, and proportional delivery (`SPEC_METHOD.md`, Bounded execution in this method);
-- `ACTIVATION.md`: the bounded construction step and proportionality;
-- `ASSURANCE.md`: testing;
-- `TICKETS.md`: work carriers, fields, states, execution contract, test
+- SPEC_METHOD: constitutional chain, triage, requirements,
+  construction, and proportional delivery (SPEC_METHOD, Bounded execution in this method);
+- ACTIVATION: the bounded construction step and proportionality;
+- ASSURANCE: testing;
+- TICKETS: work carriers, fields, states, execution contract, test
   authority, and projection;
-- `RELEASE.md`: immutable cuts, qualified transport refs, publication,
+- RELEASE: immutable cuts, qualified transport refs, publication,
   successor identity, and release evidence;
-- `REFERENCE_FRAME.md`, `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra (Results) and
-  `ACTIVATION.md`, Context construction under an envelope and `ACTIVATION.md`, Step results and disposition: bounded evaluation, acquisition and
+- REFERENCE_FRAME; FOUNDATIONS, Ontology and FOUNDATIONS, Results; and
+  ACTIVATION, Context construction under an envelope and ACTIVATION, Step results and disposition: bounded evaluation, acquisition and
   result law;
 - `frames/` in the standards tree: frame declarations, each routing to the
   owning sections one task needs and copying none, among them the bootstrap
-  frame; the standards' `README.md`, Reference frames, indexes them and says
+  frame; the standards' README, Reference frames, indexes them and says
   how an actor adopts one, reads its read-first routes and acquires the rest
   when material; a frame owns no determination; and
-- `EXECUTIVE_BASELINE.md`: optional Executive, Worker, Reviewer,
+- EXECUTIVE_BASELINE: optional Executive, Worker, Reviewer,
   technical-triage, and disposition profile, with its testing frames in
-  `ASSURANCE.md`.
+  ASSURANCE.
 
 The Claude host provides a manual-only `refresh` loader for the full exact
 owning members of one registry entry. The Codex host resolves and reads those

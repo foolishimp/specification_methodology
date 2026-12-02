@@ -17,7 +17,7 @@ Use these templates as source material for project-local files such as:
 
 ## Goals, Intent and Product
 
-The starters project the ownership in [SPEC_METHOD, The chain](../SPEC_METHOD.md#the-chain):
+The starters project the ownership in SPEC_METHOD, The chain:
 
 | Surface | Content it owns |
 |---|---|
@@ -36,7 +36,7 @@ navigation without copying their determinations.
 Product-specific concepts, including a domain concept named goal, remain Product
 terms when the Product owns them. Imported method concepts retain their owner,
 selected basis and explicit binding under
-[PRODUCT_DEFINITION, Bounded-context semantic resolution](../PRODUCT_DEFINITION.md#bounded-context-semantic-resolution).
+PRODUCT_DEFINITION, Bounded-context semantic resolution.
 The current Product definition governs what requirements must make true;
 implementation and delivery claims retain their separate evidence.
 
@@ -50,7 +50,7 @@ explicit STDO source, mutable version-line selector, exact installed basis and
 manifest digest, plus `additional_authorities`. Constitutional entrypoints are
 basis-qualified objects, and `agent_bootstrap` declares the entrypoint and local
 instruction targets managed between stable markers. The complete definition
-relations are stated in [PRODUCT_DEFINITION](../PRODUCT_DEFINITION.md#required-definition-relations).
+relations are stated in PRODUCT_DEFINITION, Required definition relations.
 
 Copy it to the logical root of one product definition:
 
@@ -88,7 +88,7 @@ work instruction or activation packet cites the applicable basis.
 
 `PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md` is the copyable structured-prose
 starter for that referenced declaration. It projects the normative binding law
-from [PRODUCT_DEFINITION, Collective reference-frame basis](../PRODUCT_DEFINITION.md#collective-reference-frame-basis); it does not become authority by being
+from PRODUCT_DEFINITION, Collective reference-frame basis; it does not become authority by being
 copied. A project
 may use another carrier when it preserves the same exact sources, roles,
 frames, grants, results, coverage, invalidation, and re-entry relations.
@@ -100,7 +100,7 @@ names the exact term, target bounded context, complete material candidate set,
 selected concept, owning resolution carrier and authority, semantic bases, and
 governed scope. When candidates cross contexts, the referenced `uri` also owns
 the complete import, translation, or equivalence relation required by
-[PRODUCT_DEFINITION, Bounded-context semantic resolution](../PRODUCT_DEFINITION.md#bounded-context-semantic-resolution); the JSON entry does not restate that
+PRODUCT_DEFINITION, Bounded-context semantic resolution; the JSON entry does not restate that
 meaning.
 
 Replace at least:
@@ -124,8 +124,12 @@ Replace at least:
   governing contract.
 
 Keep `constitution.stdo.adopted`: it records that the Product has adopted
-[SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding) from its
-first page, and the reference check holds the Product's pages to that rule.
+SPEC_METHOD, Reference binding, from its first page, and the reference check
+holds the Product's pages to that rule. Write each page in the two citation
+forms that the rule gives: a page of the Product by a
+relative Markdown link, such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`,
+and a standard of the method in plain words, such as SPEC_METHOD, Procedures.
+These templates cite in those forms.
 
 Set `product.bounded_context` to `null` when the product does not claim a
 separate enclosing bounded context. The field is not an exhaustive registry;
@@ -140,7 +144,7 @@ formats, then resolve every URI and fragment, verify the selected immutable
 constitutional set, confirm unique definition and tenant identities, verify
 composition target identities and contracts, and evaluate constitutional
 sufficiency, semantic resolution, cross-context relation completeness, and
-authority congruence under [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition).
+authority congruence under PRODUCT_DEFINITION, Recursive discovery and explicit composition.
 
 For a filled definition, `stdo sync --definition <file>` installs and verifies
 only its already selected exact basis. Run

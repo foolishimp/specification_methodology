@@ -40,7 +40,7 @@ provenance, grants and retained obligations from permitted metadata and
 evidence. Separate proposed reuse, preservation, repair or discard from an
 authorized disposition. Metadata alone does not establish semantic adequacy;
 do not delete work or change its status through this read-only skill
-(`ACTIVATION`, Work state and restart and `ACTIVATION`, Closed result and reuse).
+(ACTIVATION, Work state and restart and ACTIVATION, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -55,7 +55,7 @@ read-only.
    exact checkpoint/workspace,
    accepted design, proof, and exact review results. Comments and dashboards
    are projections. Acquire owning sections under the selected basis's
-   `ACTIVATION.md`, Acquisition; work state and resumption are its
+   ACTIVATION, Acquisition; work state and resumption are its
    Work state and restart.
    Resolve each reported ticket to its unique current authoritative carrier,
    including a referenced peer ticket. A historical link, predecessor section

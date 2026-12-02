@@ -2,7 +2,7 @@
 
 This folder holds the Architecture Decision Records that govern this build tenant.
 
-ADRs are the durable design memory for tenant-local realization choices. They are the form of `Design` defined in `SPEC_METHOD.md`, Design records, not a separate constitutional layer above design, and not a second requirement surface.
+ADRs are the durable design memory for tenant-local realization choices. They are the form of `Design` defined in SPEC_METHOD, Design records, not a separate constitutional layer above design, and not a second requirement surface.
 
 ## When to write a tenant-local ADR
 
@@ -15,7 +15,7 @@ Write an ADR here when the decision:
 
 If the decision applies across two or more tenants, write the ADR at `build_tenants/common/design/adrs/` instead.
 
-If the decision changes constitutional truth (intent / product / requirement), it does not belong in an ADR; re-enter through `SPEC_METHOD.md`, Change management intake triage and reprice the appropriate constitutional layer first.
+If the decision changes constitutional truth (intent / product / requirement), it does not belong in an ADR; re-enter through the intake triage of SPEC_METHOD, Change management, and reprice the appropriate constitutional layer first.
 
 ## File shape
 
@@ -23,7 +23,7 @@ Filename: `ADR-<local-id>-short-slug.md`
 
 The local ID is unique within this `adrs/` directory. Numeric IDs (`ADR-001-...`, `ADR-002-...`) are the default. Namespace-prefixed IDs (`ADR-GM-005-...`) are allowed when this tenant's design surface already uses them; pick one convention and stay with it.
 
-Each ADR carries the frontmatter required by `SPEC_METHOD.md`, Design records:
+Each ADR carries the frontmatter required by SPEC_METHOD, Design records:
 
 - `Status:` `active` | `superseded` | `retired`
 - `Implements:` REQ-* IDs this ADR makes true
@@ -40,7 +40,7 @@ One ADR per decision boundary, not per requirement file. The ADR question is: *w
 
 ## Supersession
 
-When a later ADR supersedes this one, set `Status: superseded` and `Superseded by:` to the successor ADR's local ID, and leave the file in place. ADRs are append-only history; do not delete superseded ADRs unless they are being explicitly retired. `SPEC_METHOD.md`, Design records, owns these rules.
+When a later ADR supersedes this one, set `Status: superseded` and `Superseded by:` to the successor ADR's local ID, and leave the file in place. ADRs are append-only history; do not delete superseded ADRs unless they are being explicitly retired. SPEC_METHOD, Design records, owns these rules.
 
 ## Optional registry
 

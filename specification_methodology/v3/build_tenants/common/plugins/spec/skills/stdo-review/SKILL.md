@@ -27,10 +27,10 @@ If receiving a coordinated packet, apply
 discovery or candidate reads, then execute the review below within its grant.
 
 A coordinating issuer uses [Issue](../../references/COORDINATED_HANDOFF.md#issue)
-with `EXECUTIVE_BASELINE`, Candidate requires independent review and `EXECUTIVE_BASELINE`, Baseline-specific basis and activation additions's Reviewer additions. Bind the
+with EXECUTIVE_BASELINE, Candidate requires independent review and EXECUTIVE_BASELINE, Baseline-specific basis and activation additions's Reviewer additions. Bind the
 exact claim, candidate, evidence population, severity scale and required
 authorship/evidence independence. Let the Reviewer derive expectations from
-governing source before candidate exposure (`EVALUATION`, Independent assessment). Label supplied
+governing source before candidate exposure (EVALUATION, Independent assessment). Label supplied
 hypotheses or counterexamples as inputs; they neither prescribe the verdict
 nor replace independent assessment. Do not hide relevant evidence to create
 an appearance of independence.
@@ -72,14 +72,14 @@ cannot replace the governing source, ticket's admitted claim or current evidence
    exclusions, evidence population, required independence, Reviewer capability
    envelope, Executive baseline profile technical-triage fields where adopted, the
    Product-selected severity scale, review time, and invalidation under the
-   three invalidators of `ACTIVATION.md`, Closed result and reuse, a subject, capability or
+   three invalidators of ACTIVATION, Closed result and reuse, a subject, capability or
    scale change being a named instance of a material input change or a
    changed basis.
 2. Reacquire live authority, implementation, tests, fixtures, installed or
    runtime evidence, and material history. Do not use the Worker summary as
    evidence. Acquire owning sections under the selected basis's
-   `ACTIVATION.md`, Acquisition; review law is `EVALUATION.md`,
-   Independent assessment and `EVALUATION.md`, Review results.
+   ACTIVATION, Acquisition; review law is EVALUATION,
+   Independent assessment and EVALUATION, Review results.
    Reuse exact applicable computed facts and traceable prior judgments after
    checking their support and invalidation. This does not replace your own
    assessment where the claim requires independence. Determine required
@@ -120,10 +120,11 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   blocks promotion.
 - Distinguish repair of a nonconforming candidate under unchanged law from an
   intentional governing change. A failure alone does not require repricing.
-- Diagnose the supported cause using the selected `ACTIVATION` and
-  `SPEC_METHOD` owners: realisation, requirement/design, predictive model or
+- Diagnose the supported cause using the selected basis's ACTIVATION,
+  Construction relation, Feedback and diagnosis, and SPEC_METHOD, Universal
+  intake triage: realisation, requirement/design, predictive model or
   observation. If complexity or repeated failure exceeds the frame's fit,
-  return the capability/evidence gap through `REFERENCE_FRAME` diagnostic
+  return the capability/evidence gap through REFERENCE_FRAME, Diagnostic
   order. Do not prescribe unsupported code or specification changes.
 - Check satisfied closure conditions; your review event cannot establish them
   or create an additional closing ceremony.
@@ -133,7 +134,7 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   and return later or unrelated findings for a new bounded disposition instead
   of extending the current review indefinitely.
 
-Keep the result projection total over the core values of `FOUNDATIONS.md`,
+Keep the result projection total over the core values of FOUNDATIONS,
 Results:
 
 - `satisfied`: no finding; triage is `not_applicable`;

@@ -28,22 +28,22 @@ to the next heading at its own level or shallower.
 
 | Name | Members |
 |---|---|
-| `frame` | `REFERENCE_FRAME.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Algebra; `ACTIVATION.md`, The step, `ACTIVATION.md`, Context construction under an envelope, `ACTIVATION.md`, Step results and disposition, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Closed result and reuse; `EVALUATION.md`, Qualification of frames and of the method |
-| `frame-baseline` | `EXECUTIVE_BASELINE.md`; `ASSURANCE.md`, Product testing frame set, `ASSURANCE.md`, Combinatorial coverage and testing value, `ASSURANCE.md`, Legitimate path and technical-debt erasure, `ASSURANCE.md`, Testing evidence composition, `ASSURANCE.md`, Assurance subject acquisition and evaluation, `ASSURANCE.md`, Counterexample localisation and `ASSURANCE.md`, End-to-end interface integration frame; `EVALUATION.md`, Review results |
-| `spec` | `SPEC_METHOD.md`; `ACTIVATION.md`; `PRODUCT_DEFINITION.md`; `ASSURANCE.md`; `EVALUATION.md`; `TICKETS.md`; `FOUNDATIONS.md`, Ontology and `FOUNDATIONS.md`, Commitments; `PROFILES.md`, Graph execution and `PROFILES.md`, Software design |
-| `design` | `DESIGN_MODULE.md`; `ASSURANCE.md`, Design-to-module evidence route, `ASSURANCE.md`, Module-derived unit tests and `ASSURANCE.md`, Module lifecycle confirmation; `ACTIVATION.md`, The step, `ACTIVATION.md`, Totality and refinement and `ACTIVATION.md`, Cost and proportionality; `SPEC_METHOD.md`, The chain; `FOUNDATIONS.md`, Algebra |
-| `odd` | `ODD.md` |
-| `ux` | `UX.md`; `TICKETS.md`, Sprint rules; `PROFILES.md`, Graph execution |
-| `writing` | `WRITING_GUIDE.md` |
-| `posting` | `POSTING_GUIDE.md`; `SPEC_METHOD.md`, Lineage and release |
-| `ticket` | `TICKETS.md`; `ACTIVATION.md`, The step; `SPEC_METHOD.md`, Outcome conservation and `SPEC_METHOD.md`, Migration |
-| `release` | `RELEASE.md`; `FOUNDATIONS.md`, Vocabulary of standing and `FOUNDATIONS.md`, Ontology; `PRODUCT_DEFINITION.md`, Shared installed release basis and toolchain manager; `EVALUATION.md`, Acceptance |
-| `identity` | `IDENTITY.md`; `RELEASE.md`, Context and position, `RELEASE.md`, Phases and `RELEASE.md`, Acceptance; `DESIGN_MODULE.md`, Adoption and relations |
-| `world` | `WORLD_MODEL.md`; `FOUNDATIONS.md`, Commitments |
-| `glossary` | `GLOSSARY.md`; `PROFILES.md`, Graph execution |
-| `calculus` | `AXIOMATIC_CALCULUS.md` |
-| `traversal` | `TRAVERSAL_OCCURRENCE.md`; `AXIOMATIC_CALCULUS.md`, Calculus identity |
-| `library` | `README.md`; `PRODUCT_DEFINITION.md`, Shared installed release basis and toolchain manager and `PRODUCT_DEFINITION.md`, Bootstrap; `RELEASE.md`, Phases and `RELEASE.md`, Selector and consumer adoption |
+| `frame` | REFERENCE_FRAME; FOUNDATIONS, Ontology and FOUNDATIONS, Algebra; ACTIVATION, The step, ACTIVATION, Context construction under an envelope, ACTIVATION, Step results and disposition, ACTIVATION, Totality and refinement and ACTIVATION, Closed result and reuse; EVALUATION, Qualification of frames and of the method |
+| `frame-baseline` | EXECUTIVE_BASELINE; ASSURANCE, Product testing frame set, ASSURANCE, Combinatorial coverage and testing value, ASSURANCE, Legitimate path and technical-debt erasure, ASSURANCE, Testing evidence composition, ASSURANCE, Assurance subject acquisition and evaluation, ASSURANCE, Counterexample localisation and ASSURANCE, End-to-end interface integration frame; EVALUATION, Review results |
+| `spec` | SPEC_METHOD; ACTIVATION; PRODUCT_DEFINITION; ASSURANCE; EVALUATION; TICKETS; FOUNDATIONS, Ontology and FOUNDATIONS, Commitments; PROFILES, Graph execution and PROFILES, Software design |
+| `design` | DESIGN_MODULE; ASSURANCE, Design-to-module evidence route, ASSURANCE, Module-derived unit tests and ASSURANCE, Module lifecycle confirmation; ACTIVATION, The step, ACTIVATION, Totality and refinement and ACTIVATION, Cost and proportionality; SPEC_METHOD, The chain; FOUNDATIONS, Algebra |
+| `odd` | ODD |
+| `ux` | UX; TICKETS, Sprint rules; PROFILES, Graph execution |
+| `writing` | WRITING_GUIDE |
+| `posting` | POSTING_GUIDE; SPEC_METHOD, Lineage and release |
+| `ticket` | TICKETS; ACTIVATION, The step; SPEC_METHOD, Outcome conservation and SPEC_METHOD, Migration |
+| `release` | RELEASE; FOUNDATIONS, Vocabulary of standing and FOUNDATIONS, Ontology; PRODUCT_DEFINITION, Shared installed release basis and toolchain manager; EVALUATION, Acceptance |
+| `identity` | IDENTITY; RELEASE, Context and position, RELEASE, Phases and RELEASE, Acceptance; DESIGN_MODULE, Adoption and relations |
+| `world` | WORLD_MODEL; FOUNDATIONS, Commitments |
+| `glossary` | GLOSSARY; PROFILES, Graph execution |
+| `calculus` | AXIOMATIC_CALCULUS |
+| `traversal` | TRAVERSAL_OCCURRENCE; AXIOMATIC_CALCULUS, Calculus identity |
+| `library` | README; PRODUCT_DEFINITION, Shared installed release basis and toolchain manager and PRODUCT_DEFINITION, Bootstrap; RELEASE, Phases and RELEASE, Selector and consumer adoption |
 
 ## Owner And Task Entries
 
@@ -74,7 +74,7 @@ whose routes name the owning sections its task needs.
 | `task:product-composition` | `frames/product-composition.md` |
 
 Task frames own no determination. Adopt a loaded declaration in the senses
-of the [standards README, Reference frames](../../../standards/README.md#reference-frames):
+of the standards' README, Reference frames:
 read what it marks to read first, and acquire each other route when the task
 makes it material, under ACTIVATION, Context construction under an envelope. Check its current source bindings; do
 not treat a route as proof that the frame is sufficient for every task.

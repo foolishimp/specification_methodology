@@ -29,9 +29,9 @@ through the named surface and consumer, then stop.
 If the active frame coordinates this work across a material boundary, use
 [Issue](../../references/COORDINATED_HANDOFF.md#issue). Select the authorized
 unit from its existing carrier, bind the Worker additions of
-`EXECUTIVE_BASELINE`, Baseline-specific basis and activation additions and dispatch a recipient of this same skill. The
+EXECUTIVE_BASELINE, Baseline-specific basis and activation additions and dispatch a recipient of this same skill. The
 issuer consumes [the return](../../references/COORDINATED_HANDOFF.md#evaluate-the-return)
-under `EXECUTIVE_BASELINE`, Complete engagement transition, Worker returns to
+under EXECUTIVE_BASELINE, Complete engagement transition, Worker returns to
 Executive and Executive evaluates the work result, and determines required review; it does not fall through
 into construction in its Executive frame. If the grant requires another
 actor, a same-actor role change is insufficient.
@@ -67,11 +67,11 @@ Enter through the verified definition's declared bootstrap entrypoint, or,
 when the packet names the frame to adopt on an exact basis its assigning
 authority verified, through that frame, unless the procedure governing the
 work requires the declared entrypoint, as the selected basis's
-`SPEC_METHOD.md`, Procedures, does when bootstrapping a project or
+SPEC_METHOD, Procedures, does when bootstrapping a project or
 repricing a requirement surface. Adopt the frame entered in the senses of the
-selected basis's standards `README.md`, Reference frames: read what it marks
+selected basis's standards README, Reference frames: read what it marks
 to read first, and acquire each other route when the task makes it material. Then acquire what this work needs
-under the selected basis's `ACTIVATION.md`, Acquisition: a derived
+under the selected basis's ACTIVATION, Acquisition: a derived
 surface whose sources are current where one serves the task, and otherwise
 the owning sections that decide the task's questions, which a frame
 declaration's routes name. Acquire only from the exact
@@ -85,7 +85,7 @@ that section names.
 ## Classify From The Available Evidence
 
 Apply the selected basis's intake and agentic-construction rules
-(`SPEC_METHOD.md`, Change management, `SPEC_METHOD.md`, Bounded execution in this method and `ACTIVATION.md`, The step). Use declared source/workspace/proof tools to compute the affected owner
+(SPEC_METHOD, Change management, SPEC_METHOD, Bounded execution in this method and ACTIVATION, The step). Use declared source/workspace/proof tools to compute the affected owner
 and authority-layer routes, the complete relevant Public serialized membership
 and value delta, and accepted-design trace coverage. Bind their exact inputs,
 producer, output and freshness. A file diff alone is not a Public comparison;
@@ -106,10 +106,10 @@ inside the existing grant. Re-enter the requirement owner when the selected
 outcome needs changed governing meaning. Candidate bytes cannot choose that
 outcome or enlarge the grant.
 
-Diagnose discrepancies against the four causes in `ACTIVATION` feedback and
+Diagnose discrepancies against the four causes of ACTIVATION, Construction relation, Feedback and
 diagnosis: defective realisation, inadequate requirement/design, inaccurate
 predictive model, or insufficient observation. Repeated repairs or growing
-complexity also require `REFERENCE_FRAME` diagnostic order, including frame,
+complexity also require REFERENCE_FRAME, Diagnostic order, including frame,
 basis, capability and evidence. Re-enter the supported cause's owner; retain
 uncertain alternatives and the next bounded discriminator. A changed outcome
 or scope needs its owner and updated admission before dependent effects.
@@ -233,7 +233,7 @@ Keep reusable judgments and owner rulings in the existing carrier: exact
 question, subject/basis, supporting computed evidence, actor and authority,
 conclusion, scope, uncertainty and revising observation. Preserve the original
 owner ruling separately from interpretation. Invalidate the affected claim
-when one of the invalidators of `ACTIVATION.md`, Closed result and reuse occurs; retain
+when one of the invalidators of ACTIVATION, Closed result and reuse occurs; retain
 unrelated valid results. Reuse does not
 manufacture an owner ruling or satisfy required independent assessment.
 

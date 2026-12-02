@@ -116,6 +116,7 @@ find the basis's standards.
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import html
 import json
@@ -882,6 +883,12 @@ class Breach:
     kind: str
     text: str
     in_code: bool
+    # Advice that fits this case, in place of the kind's general advice.
+    advice: str = ""
+
+    @property
+    def instead(self) -> str:
+        return self.advice or KINDS[self.kind]
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -890,11 +897,11 @@ class Breach:
             "kind": self.kind,
             "text": self.text,
             "in_code": self.in_code,
-            "instead": KINDS[self.kind],
+            "instead": self.instead,
         }
 
     def as_line(self) -> str:
-        return f"{self.path}:{self.line}: {self.kind}: {self.text}: {KINDS[self.kind]}"
+        return f"{self.path}:{self.line}: {self.kind}: {self.text}: {self.instead}"
 
 
 def _slug(title: str) -> str:
@@ -1323,6 +1330,12 @@ _PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
 _MEMBER_CITATION = re.compile(
     r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[A-Z][a-z])"
 )
+# The same form with the member's name in backticks, "`SPEC_METHOD.md`, Procedures".
+_CODE_MEMBER_CITATION = re.compile(
+    r"(?<![\w`])`([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?`,[ \t]*\n?[ \t]*(?=[A-Z][a-z])"
+)
+# The member that marks a tree as the method's payload: its `standards/` holds it.
+METHOD_MEMBER = "SPEC_METHOD.md"
 _WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
 _FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?:md|html)#[^/\s#][^\s#]*$")
 # A letter or numeral written at an element, such as "(c)" or "(ii)" at a
@@ -1358,9 +1371,9 @@ def _anchor_slug(title: str) -> str:
     return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
 
 
-def _visible(text: str) -> str:
+def _visible(text: str, spans: bool = False) -> str:
     """The text with fenced blocks, HTML comments and code spans blanked, every
-    offset and line kept."""
+    offset and line kept; with `spans`, code spans are kept."""
     lines = text.split("\n")
     fence = None
     for index, line in enumerate(lines):
@@ -1374,6 +1387,8 @@ def _visible(text: str) -> str:
             lines[index] = " " * len(line)
     shown = "\n".join(lines)
     shown = re.sub(r"<!--[\s\S]*?-->", lambda match: re.sub(r"[^\n]", " ", match[0]), shown)
+    if spans:
+        return shown
     return re.sub(r"(`+)[^`\n]*?\1", lambda match: " " * len(match[0]), shown)
 
 
@@ -1442,6 +1457,10 @@ class Citation:
     text: str
     target: Path
     anchors: tuple[str, ...]
+    # A link's label; for a plain citation, where its member was looked for.
+    label: str = ""
+    # Why a citation cannot resolve, where that is known when it is read.
+    advice: str = ""
 
 
 @dataclass
@@ -1501,7 +1520,7 @@ def _link_citation(page: Path, line: int, destination: str, text: str) -> Citati
     target = page if not path else Path(os.path.normpath(page.parent / path))
     if target.suffix.lower() not in _PAGE_TARGETS:
         return None
-    return Citation(page, line, "link", destination, target, (fragment,))
+    return Citation(page, line, "link", destination, target, (fragment,), label=" ".join(text.split()))
 
 
 def _page_citations(
@@ -1576,10 +1595,13 @@ def _page_citations(
             citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], match[1])
             if citation is not None:
                 citations.append(citation)
-    for match in _MEMBER_CITATION.finditer(shown):
-        if any(start <= match.start() < end for start, end in linked):
+    kept = _visible(text, spans=True)
+    plain = [(match, match.start(), match.end()) for match in _MEMBER_CITATION.finditer(shown)]
+    plain += [(match, match.start(), match.end()) for match in _CODE_MEMBER_CITATION.finditer(kept)]
+    for match, start, finish in sorted(plain, key=lambda item: item[1]):
+        if any(begin <= start < end for begin, end in linked):
             continue
-        rest = shown[match.end() : match.end() + 240]
+        rest = shown[finish : finish + 240]
         end = _WORDS_END.search(rest)
         words = (rest[: end.start()] if end else rest).split()[:12]
         if not words:
@@ -1591,9 +1613,9 @@ def _page_citations(
         if len(match[1]) > 1 and initials == match[1]:
             # the member's name spelled out, such as an acronym's expansion, cites nothing
             continue
-        line = _line_at(shown, match.start())
+        line = _line_at(shown, start)
         cited = f"{match[1]}, {named}"
-        target, reason = member(match[1], page)
+        target, reason, advice = member(match[1], page)
         if target is None:
             if reason:
                 unresolved.append({"page": page, "line": line, "text": cited, "reason": reason})
@@ -1601,12 +1623,14 @@ def _page_citations(
         # The heading is the longest run of these words that the page holds; one
         # word alone is a heading only where the words end there, at a comma, or
         # before a word in small letters.
+        # A possessive ending, as in "Independent assessment's conditions", is no part of the heading.
         anchors = tuple(
-            _anchor_slug(" ".join(words[:count]).rstrip(","))
+            _anchor_slug(re.sub(r"['\u2019]s$", "", " ".join(words[:count]).rstrip(",")))
             for count in range(len(words), 0, -1)
             if count > 1 or count == len(words) or words[0].endswith(",") or not words[1][:1].isupper()
+            or re.search(r"['\u2019]s$", words[0])
         )
-        citations.append(Citation(page, line, "plain", cited, target, anchors))
+        citations.append(Citation(page, line, "plain", cited, target, anchors, label=reason, advice=advice))
     # A letter written at an element is its id; its citation names the label.
     for line, cited, label in _lettered(text)[1]:
         citations.append(Citation(page, line, "label", cited, page, (label,)))
@@ -1614,34 +1638,60 @@ def _page_citations(
     return citations, unresolved
 
 
-def _members(pages: Iterable[Path], basis_root: Path | None, root: Path) -> Any:
-    """The page a member's name names: one in the citing page's directory or the
-    nearest directory above it within product.source_project, else the one page
-    of that name on the declared surfaces, else the basis's standard of that
-    name."""
+def _method_trees(bound: Surfaces | None) -> list[Path]:
+    """The trees on the declared surfaces that hold the method's payload, each a
+    directory whose `standards/` holds SPEC_METHOD.md: the method's own source project."""
+    trees: list[Path] = []
+    for _, path in bound.surfaces if bound is not None else ():
+        if path.is_dir() and (path / "standards" / METHOD_MEMBER).is_file() and path not in trees:
+            trees.append(path)
+    return trees
+
+
+def _members(
+    pages: Iterable[Path], basis_root: Path | None, root: Path, bound: Surfaces | None = None
+) -> Any:
+    """The standard a member's name names in the plain form: the method's standard
+    of that name. That is the basis's, or, in the method's own source project, the
+    standard of the payload tree that holds the citing page, or of the one payload
+    tree its declared surfaces hold. A name that is no standard is a dead citation
+    where a page of the Product has that name or it is a near spelling of a
+    standard's name; other capitals before a comma cite nothing.
+
+    `member(name, page)` gives (target, where, advice): the standard, the words
+    that say where it was looked for, and, for a dead citation, why it is dead.
+    """
     index: dict[str, list[Path]] = {}
     for page in pages:
         if page.suffix == ".md":
             index.setdefault(page.stem, []).append(page)
-    standards = basis_root / "standards" if basis_root is not None else None
+    trees = _method_trees(bound)
+    basis = basis_root / "standards" if basis_root is not None else None
 
-    def member(name: str, page: Path) -> tuple[Path | None, str]:
-        directory = page.parent
-        while True:
-            own = directory / f"{name}.md"
-            if own.is_file():
-                return own, ""
-            if directory == root or not _within(directory, root):
-                break
-            directory = directory.parent
-        found = index.get(name, [])
-        if len(found) == 1:
-            return found[0], ""
-        if len(found) > 1:
-            return None, "the member's name names several pages"
-        if standards is not None and (standards / f"{name}.md").is_file():
-            return standards / f"{name}.md", ""
-        return None, ""
+    def member(name: str, page: Path) -> tuple[Path | None, str, str]:
+        tree = next((tree for tree in trees if _within(page, tree)), None)
+        if tree is None and len(trees) == 1:
+            tree = trees[0]
+        if tree is not None:
+            standards = tree / "standards"
+            where, owner = f"the method's {_shown(standards, root)}", f"the method's {_shown(standards, root)}"
+        elif basis is not None:
+            standards, where, owner = basis, "the basis's standards", "the basis"
+        else:
+            return None, "", ""
+        if (standards / f"{name}.md").is_file():
+            return standards / f"{name}.md", f"{where}/{name}.md", ""
+        own = index.get(name, [])
+        if own:
+            relative = os.path.relpath(own[0], page.parent)
+            return standards / f"{name}.md", where, (
+                f"{name} is no standard of {owner}; a page of this Product is cited by a relative "
+                f"Markdown link, such as [{name}, <heading>]({relative}#<anchor>)"
+            )
+        near = difflib.get_close_matches(name, sorted(path.stem for path in standards.glob("*.md")), n=1, cutoff=0.8)
+        if near:
+            return standards / f"{name}.md", where, f"{name} is no standard of {owner}; the nearest is {near[0]}"
+        return None, "", ""
 
     return member
 
@@ -2058,6 +2108,39 @@ def _citations(
     )
 
 
+_PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
+_RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
+
+
+def _dead_advice(citation: Citation, root: Path, basis_root: Path | None) -> str:
+    """What a dead citation was resolved against, and why it resolves to nothing."""
+    if citation.advice:
+        return citation.advice
+    target = citation.target
+    if basis_root is not None and _within(target, basis_root):
+        place = "the basis's " + target.relative_to(basis_root).as_posix()
+    else:
+        place = _shown(target, root)
+    if citation.form == "label":
+        letter = citation.anchors[0].rpartition("(")[2].rstrip(")")
+        return f"the section that holds it writes no label ({letter}) at an element; cite a label it writes or the element's id"
+    if citation.form == "plain":
+        return (
+            f"resolved against {citation.label or place}, the method's standard of that name, "
+            f"which holds no heading, alias or id with these words; cite a heading it holds now" + _RENAMED
+        )
+    if not target.exists():
+        advice = f"{place}, which the {'link' if citation.form == 'link' else 'field'}'s path names, does not exist"
+        if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
+            example = citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
+            return advice + f"; a standard of the method is cited in plain words, such as {example}"
+        return advice + "; a page of this Product is cited by its path from the citing page"
+    return (
+        f"resolved against {place}, the page the {'link' if citation.form == 'link' else 'field'}'s path names, "
+        f"which holds no heading, alias or id {citation.anchors[0]}; cite a heading or id it holds now" + _RENAMED
+    )
+
+
 def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:
     if basis_root is None:
         return {"read": False, "reason": reason}
@@ -2100,7 +2183,7 @@ def check_references(
         # a definition whose declarations make the report invalid is reported as such
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
-    member = _members(labels, basis_root, bound.root)
+    member = _members(labels, basis_root, bound.root, bound)
     targets = _Targets()
     unresolved: list[dict[str, Any]] = []
 
@@ -2146,7 +2229,10 @@ def check_references(
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member)
             found.extend(
-                Breach(shown, citation.line, "dead-citation", citation.text, False)
+                Breach(
+                    shown, citation.line, "dead-citation", citation.text, False,
+                    _dead_advice(citation, bound.root, basis_root),
+                )
                 for citation in citations
                 if not targets.resolves(citation)
             )
@@ -2280,7 +2366,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
     bound = definition_surfaces(definition)
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
-    member = _members(pages.labels, basis_root, bound.root)
+    member = _members(pages.labels, basis_root, bound.root, bound)
     page, anchor = _cited_target(bound, target, basis_root)
     names = frozenset({anchor})
     if page is not None:

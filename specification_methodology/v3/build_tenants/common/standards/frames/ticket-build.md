@@ -56,7 +56,7 @@ Acquire when material:
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
-- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 5301; how a page names a release, a digest, a section or a requirement.
+- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 5841; how a page names a release, a digest, a section or a requirement.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
@@ -89,7 +89,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 174717; read first 19990; bound outside the routes 34155.
+Bytes: routes 175257; read first 19990; bound outside the routes 34155.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

@@ -1968,22 +1968,24 @@ class MethodReleaseAtTheBasis(unittest.TestCase):
 
 
 class Citations(unittest.TestCase):
-    """A heading citation, a link with a fragment, the plain form "MEMBER, Heading words"
-    or a fragment in the definition, resolves against its page's present headings and
-    declared ids, into the basis's standards where the store holds the basis. One that
-    resolves to nothing is a dead citation; the listing names a heading's citers."""
+    """A heading citation, a link with a fragment to a page of the Product, the plain form
+    "MEMBER, Heading words" for a standard of the method, or a fragment in the definition,
+    resolves against its page's present headings and declared ids, into the basis's standards
+    where the store holds the basis. One that resolves to nothing is a dead citation; the
+    listing names a heading's citers."""
 
     CITERS = (
         "# Requirements\n\n## REQ-NEW-001 First requirement\n\nIt holds.\n\n"
         "See [the terms](../PRODUCT.md#product-terms).\n"
-        "As PRODUCT, Product Terms says.\n"
+        "As [PRODUCT, Product Terms](../PRODUCT.md#product-terms) says.\n"
         "A wrapped [link to the\nterms](../PRODUCT.md#product-terms).\n"
-        "Under PRODUCT, Product\nTerms, wrapped.\n"
-        "| Row | PRODUCT, Product Terms |\n"
+        "Under [PRODUCT, Product Terms](../PRODUCT.md#product-terms),\nwrapped.\n"
+        "| Row | [PRODUCT, Product Terms](../PRODUCT.md#product-terms) |\n"
         "The rule is SPEC_METHOD, Reference binding.\n"
         "Not a citation: GOALS, INTENT and PRODUCT; nor `PRODUCT, Product Terms` in code.\n"
         "Nor [a placeholder](../PRODUCT.md#replace-with-term).\n"
         "Nor PRODUCT, Product End State, a heading it does not hold, said in [no link](../PRODUCT.md).\n"
+        "Wrapped: SPEC_METHOD,\nReference binding's rule.\n"
     )
 
     def project(self, root: Path) -> tuple[Path, Path, Store]:
@@ -2091,6 +2093,19 @@ class Citations(unittest.TestCase):
         self.assertEqual(
             [item for item in report["breaches"] if item["kind"] == "dead-citation"], []
         )
+        # the plain form is read and resolved to the payload's own standards, not skipped
+        bound = reference_binding.definition_surfaces(SOURCE.parents[1] / "stdo_3.json")
+        pages = reference_binding._read_pages(bound)
+        member = reference_binding._members(pages.labels, None, bound.root, bound)
+        plain = [
+            citation
+            for path in pages.texts
+            if reference_binding._within(path, SOURCE) and pages.place_of[path] not in reference_binding.SKIPPED_PLACES
+            for citation in reference_binding._citations(bound, pages, path, None, member)[0]
+            if citation.form == "plain"
+        ]
+        self.assertGreater(len(plain), 40)
+        self.assertTrue(all(reference_binding._within(citation.target, SOURCE / "standards") for citation in plain))
 
 
 class OverrideCitations(unittest.TestCase):
@@ -2274,6 +2289,78 @@ class HeadingAliases(unittest.TestCase):
                          (by_new["first_line"], by_new["last_line"], by_new["sha256"]))
         with self.assertRaises(reader.Refusal):
             reader.headings("# M\n\n<div>block</div>\n")
+
+
+class CitationForms(unittest.TestCase):
+    """SPEC_METHOD, Reference binding: one form each. A page of the Product is cited by a
+    relative Markdown link; a standard of the method is cited in plain words, "SPEC_METHOD,
+    Procedures", which names the method's standard of that name whatever pages the Product
+    holds. A dead citation says what it was resolved against and why."""
+
+    STANDARDS = {
+        "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Procedures\n\nSteps.\n",
+        "GLOSSARY.md": b"# Glossary\n\n## Labels with several senses\n\nLabels.\n",
+        "README.md": b"# Standards\n\n## Frame index\n\nFrames.\n",
+    }
+    LOANS = (
+        "# Loans\n\n"
+        "See GLOSSARY, Labels with several senses.\n"  # 3: the basis's standard, not the Product's GLOSSARY
+        "See README, Frame index.\n"  # 4: the basis's standard, not the folder's README
+        "See PRODUCT, Product Terms.\n"  # 5: a Product page in the plain form
+        "See GLOSARY, Terms.\n"  # 6: a misspelt standard
+        "Bind under `SPEC_METHOD.md`, Reference binding.\n"  # 7: the backticked form resolves
+        "Bind under `SPEC_METHOD.md`, Missing words.\n"  # 8: and is checked
+        "See [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures).\n"  # 9: a path to a standard
+        "JSON, Markdown and text files are read.\n"  # 10: capitals before a comma cite nothing
+    )
+
+    def project(self, root: Path) -> tuple[Path, Path, Store]:
+        project, definition, store = new_project(root, lawful_templates(), self.STANDARDS)
+        write(project / "specification/PRODUCT.md", "# Product\n\n## Product Terms\n\nThe terms.\n")
+        write(project / "specification/requirements/README.md", "# Requirements\n\n## Families\n\nLoans.\n")
+        write(project / "specification/requirements/GLOSSARY.md", "# Glossary\n\n## Terms\n\nLocal terms.\n")
+        write(project / "specification/requirements/LOANS.md", self.LOANS)
+        return project, definition, store
+
+    def test_the_plain_form_names_the_method_standard_and_each_dead_citation_says_why(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            report = check_references(definition, store=store)
+            dead = {item["line"]: item for item in report["breaches"]
+                    if item["kind"] == "dead-citation" and item["path"] == "specification/requirements/LOANS.md"}
+            self.assertEqual(sorted(dead), [5, 6, 8, 9])
+            self.assertIn("PRODUCT is no standard of the basis", dead[5]["instead"])
+            self.assertIn("a page of this Product is cited by a relative Markdown link", dead[5]["instead"])
+            self.assertIn("GLOSARY is no standard of the basis; the nearest is GLOSSARY", dead[6]["instead"])
+            self.assertIn("resolved against the basis's standards/SPEC_METHOD.md", dead[8]["instead"])
+            self.assertIn("specification/standards/SPEC_METHOD.md, which the link's path names, does not exist", dead[9]["instead"])
+            self.assertIn("a standard of the method is cited in plain words, such as SPEC_METHOD, Procedures", dead[9]["instead"])
+            listing = cited_by(definition, "standards/GLOSSARY.md#labels-with-several-senses", store=store)
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/LOANS.md", 3)])
+            listing = cited_by(definition, "standards/SPEC_METHOD.md#reference-binding", store=store)
+            self.assertIn(("specification/requirements/LOANS.md", 7, "plain"),
+                          [(item["path"], item["line"], item["form"]) for item in listing["citations"]])
+
+    def test_the_method_source_cites_its_own_standards_in_plain_words(self) -> None:
+        """In the method's own source project, a tree on a declared surface whose `standards/`
+        holds SPEC_METHOD.md is the method being built: its pages and the Product's other pages
+        name its standards, whatever page of the same name is nearer."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            with_tenant(definition, implementation=["./build_tenants/main/src/#code", "./build_tenants/main/payload/"])
+            payload = root / "build_tenants/main/payload"
+            for name, data in self.STANDARDS.items():
+                write(payload / "standards" / name, data.decode())
+            write(payload / "plugins/references/README.md", "# References\n\nThe guides.\n")
+            write(payload / "plugins/references/GUIDE.md", "# Guide\n\nSee README, Frame index, and SPEC_METHOD, Procedures.\n")
+            write(root / "specification/requirements/README.md", "# Requirements\n\nUnder SPEC_METHOD, Reference binding.\n")
+            report = check_references(definition)
+            self.assertEqual([item for item in report["breaches"] if item["kind"] == "dead-citation"], [])
+            listing = cited_by(definition, "build_tenants/main/payload/standards/README.md#frame-index")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("build_tenants/main/payload/plugins/references/GUIDE.md", 3)])
 
 
 class SupersededRecords(unittest.TestCase):

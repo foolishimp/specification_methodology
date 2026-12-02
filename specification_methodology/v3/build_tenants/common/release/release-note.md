@@ -79,9 +79,11 @@ adopt it alone and its qualification standing, and states what adopting
   transition evidence, core values, the work result, ticket status and
   lanes; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
   minimal evaluation result, recording before return and core values.
-- A page cites a section by its member and heading, such as
-  [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures), and an
-  element by its id. Headings carry no numbers, and no page of the release
+- A page cites a section of its own Product by a relative Markdown link,
+  such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`, a
+  standard of the method in plain words, such as SPEC_METHOD, Procedures,
+  and an element by its id; SPEC_METHOD, Reference binding, gives the two
+  forms. Headings carry no numbers, and no page of the release
   cites a section by number, a part by its position or a line by its
   number.
 

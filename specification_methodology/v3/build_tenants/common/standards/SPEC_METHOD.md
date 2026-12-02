@@ -667,6 +667,15 @@ a phase marked answered or not applicable cannot stand in for a
 
 ### Reference binding
 
+A page cites in one of two forms. A page of its own Product is cited by a
+relative Markdown link, with the heading's anchor as the fragment, such as
+`[PRODUCT, Product terms](../PRODUCT.md#product-terms)` from a requirements
+page. A standard of the method is cited in plain words, the member's name
+and the heading's words, such as SPEC_METHOD, Procedures: the plain form
+names the method's standard of that name from every page of every Product,
+where a relative path reaches the standards only from inside the method's
+own payload (P3).
+
 An authored page is a page that a person or agent writes and keeps by
 hand on a surface the Product Definition binds as goals, WHAT, HOW or a
 reference-frame basis, in an agent instruction file it names as a

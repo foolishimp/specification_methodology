@@ -19,7 +19,7 @@ If no common surface is currently adopted, say that explicitly.
 
 ## Computational And Execution Binding
 
-Bind this tenant under the selected method's `SPEC_METHOD.md`, Build-tenant binding:
+Bind this tenant under the selected method's SPEC_METHOD, Build-tenant binding:
 
 - governing requirements and their exact basis:
 - computational calculus: the objects, operations, constraints and result
@@ -40,7 +40,7 @@ output. Adopt a profile only through the existing authority that owns it.
 
 Tenant-local Architecture Decision Records live under `design/adrs/`.
 
-ADRs are the durable design memory layer per `SPEC_METHOD.md`, Design records. Use `design/adrs/ADR-NNN-short-slug.md` as the default filename pattern; namespace-prefixed local IDs are permitted when this tenant's design surface already uses them.
+ADRs are the durable design memory layer per SPEC_METHOD, Design records. Use `design/adrs/ADR-NNN-short-slug.md` as the default filename pattern; namespace-prefixed local IDs are permitted when this tenant's design surface already uses them.
 
 Cross-tenant decisions belong under `build_tenants/common/design/adrs/`, not here.
 

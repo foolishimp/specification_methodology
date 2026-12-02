@@ -644,20 +644,33 @@ that is another heading's anchor or alias in the same page makes the
 report invalid. A lettered
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
-another section, such as "premise (c) of" a link, is not resolved. A member's name
-names the page of that name in the citing page's directory or the nearest
-one above it in the source project, else the one page of that name on the
-declared surfaces, else the basis's standard of that name; a name that
-names several pages is reported as unresolved. In the plain form the
-heading is the longest run of the words, up to a sentence mark, that the
-page holds; one word alone counts only where the words end, at a comma or
-before a word in small letters, and words that spell out the member's name,
-such as an acronym's expansion, cite nothing.
+another section, such as "premise (c) of" a link, is not resolved. The
+member's name in the plain form names the method's standard of that name:
+the basis's, or, in the method's own source project, where a tree on a
+declared surface holds `standards/SPEC_METHOD.md`, that tree's. A page of
+the Product with the same name changes nothing. A name that is no standard
+is a dead citation where a page of the Product has that name, since that
+page is cited by a relative link, or where it is a near spelling of a
+standard's name, such as GLOSARY; other capitals before a comma, such as
+"JSON, Markdown", cite nothing. In the plain form the heading is the longest
+run of the words, up to a sentence mark, that the page holds, without a
+possessive ending; one word alone counts only where the words end, at a
+comma or before a word in small letters, and words that spell out the
+member's name, such as an acronym's expansion, cite nothing. A dead
+citation's message names the page it was resolved against and how: the
+method's standard of the name, or the page a link's or field's path names,
+and whether that page exists.
 
 The check resolves these citation forms and no other: a Markdown link with
 a fragment, inline or by a reference definition; the plain form with the
-heading's words capitalised; an id; a lettered label; and an address in a
-field of the Product Definition. An HTML anchor in a Markdown page, such as
+heading's words capitalised, also with the member's name in backticks, such
+as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
+address in a field of the Product Definition. A sub-part's label after a
+citation, such as ", Fit" after a link to a section whose list names the
+step Fit, heading words alone that name a section of the same page, such as
+"(Intake)", and a span from one cited heading through another are lawful:
+each names its thing by name, so an edit that moves it changes none of
+them, and the check reads the citations they hold. An HTML anchor in a Markdown page, such as
 `<a href="PRODUCT.md#product-terms">`, a bare path in prose, such as
 `PRODUCT.md#product-terms`, prose such as `the Product Terms section of
 PRODUCT`, the plain form in lower case, a comment in a code file and a
