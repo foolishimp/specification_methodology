@@ -486,7 +486,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "ccbf557257ddcc8cb1fa5aece5206c794797a880ac05cb98e13d18e9e6e6f086"
+          "section_sha256": "decc739f6a07d4c3d375446668159d19aaa3c78193cf951c0e92844d96b84f0f"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4881,7 +4881,7 @@
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
       "bytes": 5087,
-      "sha256": "a23aaeccf34db3a191054c246db37baf48084cd29db52e663ae0429b7a685e14",
+      "sha256": "96ada563c0432dd3ecab434599bc0d951201cddd181c1ad6000e04a3f40320fe",
       "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
@@ -4965,9 +4965,9 @@
       ],
       "size": {
         "routes_bytes": 263908,
-        "read_first_bytes": 19994,
+        "read_first_bytes": 17705,
         "binds_outside_routes_bytes": 46237,
-        "adopt_alone_bytes": 40478
+        "adopt_alone_bytes": 38189
       },
       "result": {
         "text": "the member with its family table, and its assessment against the discriminators",
@@ -5038,6 +5038,13 @@
           "bytes": 13394
         },
         {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "citing-and-checking",
+          "acquire": "read_first",
+          "section_sha256": "58892f8233fda9c786af1a909db6554003eaf4be1f86b5bbc3b535add4759313",
+          "bytes": 1166
+        },
+        {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "results",
           "acquire": "when_material",
@@ -5054,7 +5061,7 @@
         {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "core-values",
-          "acquire": "read_first",
+          "acquire": "when_material",
           "section_sha256": "847a5af3ac612e25327439dc8c788a5b456bb2a99a515f735ba4f6e32a248806",
           "bytes": 3455
         },
@@ -5160,13 +5167,6 @@
           "acquire": "when_material",
           "section_sha256": "fcca1421774a558bdb037a5adfe5728a99cec1fb973dcddce1cf69cb3c09edf6",
           "bytes": 790
-        },
-        {
-          "owner": "standards/SPEC_METHOD.md",
-          "anchor": "citing-and-checking",
-          "acquire": "when_material",
-          "section_sha256": "58892f8233fda9c786af1a909db6554003eaf4be1f86b5bbc3b535add4759313",
-          "bytes": 1166
         }
       ]
     },

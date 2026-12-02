@@ -4782,6 +4782,25 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
                   for frame in frames["frames"] if frame["id"] == "ticket-build" for route in frame["routes"]}
         self.assertEqual(routes.get("citing-and-checking"), "read_first")
 
+    def test_the_building_frames_read_citing_and_checking_first_within_the_limits(self) -> None:
+        """REPAIR11 B7 and R-B4: ticket-build and member-build-assess read SPEC_METHOD, Citing and
+        checking first, and each stays within the limits the frame index states (20000 bytes read
+        first, 44000 adopted alone), which are not raised."""
+        inputs = json.loads((SOURCE / "standards/frames/FRAME_INPUTS.json").read_text(encoding="utf-8"))
+        self.assertIn("A read-first set holds at most 20000 bytes.", inputs["limits"])
+        self.assertIn("Adopting a declaration alone reads at most 44000 bytes: the common parts, its page and its "
+                      "read-first set.", inputs["limits"])
+        frames = {frame["id"]: frame for frame in inputs["frames"]}
+        for name in ("ticket-build", "member-build-assess"):
+            with self.subTest(frame=name):
+                frame = frames[name]
+                acquire = {route["anchor"]: route["acquire"] for route in frame["routes"]}
+                self.assertEqual(acquire.get("citing-and-checking"), "read_first")
+                self.assertLessEqual(frame["size"]["read_first_bytes"], 20000)
+                self.assertLessEqual(frame["size"]["adopt_alone_bytes"], 44000)
+        self.assertIn("the `bootstrap`, `ticket-build` and `member-build-assess` frames",
+                      self.words("release/release-note.md"))
+
     def test_the_agent_route_keeps_the_alias_and_the_names_record(self) -> None:
         """REPAIR11 B1 and R-B1: each route that tells an actor to edit pages and run the check
         says, in one sentence, that a renamed heading keeps its earlier anchor as an alias on the

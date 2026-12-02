@@ -26,12 +26,13 @@ Read first, in bytes:
 
 - [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3145.
 - [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13394.
-- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
+- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1166.
 
 Acquire when material:
 
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table row F3-R8 of 18.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
 - [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 - [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7731.
@@ -42,7 +43,6 @@ Acquire when material:
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
-- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1166.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
@@ -70,7 +70,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 263908; read first 19994; bound outside the routes 46237.
+Bytes: routes 263908; read first 17705; bound outside the routes 46237.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 
