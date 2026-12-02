@@ -529,6 +529,201 @@ _RELEASE_NAME_ONLY = re.compile(
 )
 
 
+# Domain text. A numbered part ("clause 4.2", "Rule 5", "step 2"), a section or line named
+# by the word, an ordinal part ("the first row") and a version named by a word ("version 2",
+# "revision 3") name a place of the Product or the method unless the sentence names whose
+# they are and that owner is an outside thing: after it, "of" and an owner of two words or
+# more ("clause 4.2 of the marina design standard", "version 2 of its paper shopping list",
+# not "version 2 of the policy", whose lone noun may be the Product's own); before it, the
+# owner as the noun it qualifies ("freezer section 2", "insurance policy version 2"), or
+# as the subject of a verb of having ("a recipe card lists step 1"); a version's owner also
+# set off by commas ("the harbour bylaws of 2019, revision 3,"); and a step or other part
+# counted earlier in its sentence ("moors a vessel in two steps; in step 2"). An owner is a
+# place of the Product or the method where it holds a link, code, a path or file name, a
+# name in capitals, the Product's name, the words of a heading of the Product, or a word
+# that names a part of a page or a Product's element; a version's owner also where it holds
+# a capitalised or hyphenated name, which names software, or a word that names a release.
+# The section sign, an ordinal of a requirement, family, scenario or criterion, a version
+# with "v", two parts or "or later", and a direction are never domain text; a direction
+# after a file or folder names a place in the file system, not in a page.
+@dataclass(frozen=True)
+class _Domain:
+    """What names a place of this Product beyond the words every Product shares: its name
+    and the titles of its headings, each in small letters, words separated by one space."""
+
+    names: frozenset[str] = frozenset()
+    product: str = ""
+
+
+_OWNER_WORDS = frozenset(
+    """page pages table tables list lists section sections subsection subsections paragraph
+    paragraphs row rows column columns heading headings bullet bullets item items member members
+    procedure procedures requirement requirements family families scenario scenarios criterion
+    criteria specification specifications definition definitions product products file files
+    document documents template templates method""".split()
+)
+_VERSION_OWNER_WORDS = frozenset(
+    """page pages product products release releases method basis standard standards member members
+    specification definition line lines cut cuts candidate candidates package packages library
+    libraries tool tools software app application applications""".split()
+)
+_DETERMINERS = frozenset("the a an this that these those its their our your his her each every".split())
+_PREPOSITIONS = frozenset("in at on from into under per by with for within inside".split())
+_PRONOUNS = frozenset("i we you they he she it them us him who which what".split())
+# Words that join or qualify a clause: never a noun of an owner, and no place an owner starts.
+_JOINING = frozenset(
+    """and or nor but so then than if when where while as to of see is are was were be been
+    being not also only just even here there now""".split()
+)
+# Words that, before a part, are what one does with it, never the thing it belongs to.
+_DOING = frozenset(
+    """follow see read check apply use repeat skip do run perform complete finish start begin
+    satisfy meet cite implement govern cover define state describe say keep obey""".split()
+)
+_HAVING = frozenset("has have had holds hold held lists list listed shows show carries carry contains contain".split())
+# Verbs that end an owner named after "of": "section 10 of the guide says" names the guide.
+_SAYING = frozenset(
+    """says states requires describes defines gives covers governs applies follows shows explains
+    sets notes reads checks decides names needs takes uses runs keeps makes allows permits forbids
+    specifies provides lists holds has""".split()
+)
+_NUMBER_WORDS = frozenset("two three four five six seven eight nine ten eleven twelve".split())
+_WORD_TOKEN = re.compile(r"[A-Za-z][\w'’-]*|\S")
+# an owner ends at a mark, a sentence's end or the end of the code span it stands in
+_OWNER_END = re.compile(r"[,;:!?()`]|\.(?:\s|$)")
+_AFTER_PART = re.compile(r"^(?:\.\d+)*[A-Z]?\s+of\s+")
+_FILE_PLACE = re.compile(r"(?i)\b(?:files?|folders?|director(?:y|ies))\s+\(?(?:above|below)\)?$")
+_VERSION_WORD = re.compile(r"(?i)^(?:version|revision|rev\.)\s")
+_LATER = re.compile(r"^\s+(?:or|and)\s+(?:later|newer|earlier|older)\b")
+
+
+def _owner_words(phrase: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", phrase.lower()))
+
+
+def _owner_place(phrase: str, domain: _Domain, version: bool) -> bool:
+    """Whether an owner names a place of the Product or the method (see Domain text)."""
+    if re.search(r"[\[\]`/\u2060]|\.(?:md|json|txt|py|ts|js|html)\b|\b[A-Z][A-Z0-9_]{2,}\b", phrase):
+        return True
+    words = _owner_words(phrase)
+    if set(words.split()) & (_VERSION_OWNER_WORDS if version else _OWNER_WORDS):
+        return True
+    if version and re.search(r"\b[A-Z]|\w-\w|[A-Za-z]\d", phrase):
+        return True
+    # a heading's title of two words or more anywhere in the owner, one word only as the
+    # whole owner ("the marina design standard" names no heading "Design")
+    padded = f" {words} "
+    if domain.product and f" {domain.product} " in padded:
+        return True
+    return any(f" {name} " in padded if " " in name else name == words for name in domain.names)
+
+
+def _strip_determiners(words: list[str]) -> list[str]:
+    while words and words[0].lower() in _DETERMINERS:
+        words = words[1:]
+    return words
+
+
+def _owner_after(text: str, end: int) -> str | None:
+    """The owner named after a part with "of"; "" where "of" names no owner of its own;
+    None where no "of" follows."""
+    after = _AFTER_PART.match(text[end:])
+    if after is None:
+        return None
+    rest = text[end + after.end():]
+    stop = _OWNER_END.search(rest)
+    words: list[str] = []
+    for word in rest[: stop.start() if stop else len(rest)].split()[:6]:
+        if word.lower() in (_JOINING - {"of"}) | _SAYING:
+            break
+        words.append(word)
+    words = _strip_determiners(words)
+    # a lone noun ("of the policy", "of the guide") names a thing the text has introduced,
+    # which may be the Product's own; a qualified one names its own thing
+    if len(words) < 2 and not re.search(r"[\[`/\u2060]|\.md\b|\b[A-Z][A-Z0-9_]{2,}\b", " ".join(words)):
+        return ""
+    return " ".join(words)
+
+
+def _owner_before(before: str, version: bool, having: bool = True) -> str | None:
+    """The owner named before a part: the noun it qualifies, after a determiner or a
+    preposition (a version's also after a verb), or the subject of a verb of having."""
+    tokens = _WORD_TOKEN.findall(before)
+    collected: list[str] = []
+    index = len(tokens) - 1
+    while index >= 0 and len(collected) < 3:
+        token = tokens[index]
+        plural = token.endswith("s") and not token.endswith(("ss", "us", "is"))
+        if (
+            re.fullmatch(r"[a-z][a-z-]*", token)
+            and token not in _DETERMINERS | _PREPOSITIONS | _PRONOUNS | _DOING | _HAVING | _JOINING
+            and not plural
+        ):
+            collected.insert(0, token)
+            index -= 1
+            continue
+        break
+    stop = tokens[index] if index >= 0 else ""
+    if collected:
+        if any(word in _DOING for word in collected):
+            return None
+        word = re.fullmatch(r"[A-Za-z][\w'’-]*", stop) is not None
+        if not stop or not word or stop.lower() in _DETERMINERS | _PREPOSITIONS:
+            return " ".join(collected)
+        if version and re.fullmatch(r"[a-z]+s", stop):
+            return " ".join(collected)
+        return None
+    if having and stop in _HAVING:
+        return _owner_before(" ".join(tokens[:index]), version, having=False)
+    return None
+
+
+def _appositive_owner(text: str, start: int, end: int) -> str | None:
+    """A version's owner set off by commas: "the harbour bylaws of 2019, revision 3,"."""
+    if not re.match(r"\s*,", text[end:]):
+        return None
+    owner = re.search(
+        r"(?:^|[.;:!?]\s+|`)(?:(?i:the|a|an|its|their)\s+)?"
+        r"(?P<owner>[a-z][\w-]*(?:\s+(?:[a-z][\w-]*|\d+))*),\s*$",
+        text[:start],
+    )
+    return owner["owner"] if owner else None
+
+
+def _counted(text: str, start: int, part: str) -> bool:
+    """Whether the sentence before a numbered part counts parts of its name: "in two steps"."""
+    sentence = re.split(r"[.!?](?:\s+|$)", text[:start])[-1]
+    name = part.lower()
+    return re.search(
+        r"(?i)\b(?:\d+|" + "|".join(sorted(_NUMBER_WORDS)) + r")\s+" + re.escape(name) + r"s\b", sentence
+    ) is not None
+
+
+def _domain_text(pattern: re.Pattern[str], text: str, match: re.Match[str], domain: _Domain | None) -> bool:
+    """Whether one match of a position or version pattern is domain text (see Domain text)."""
+    if domain is None:
+        return False
+    if pattern is _DIRECTION:
+        return _FILE_PLACE.search(match.group("position")) is not None
+    version = pattern is _SINGLE_VERSION
+    if version and (not _VERSION_WORD.match(match.group(0)) or _LATER.match(text[match.end():])):
+        return False
+    if pattern not in (_SINGLE_VERSION, _SECTION_WORD, _NUMBERED_PART, _ORDINAL, _LINES):
+        return False
+    start, end = match.span()
+    owner = _owner_after(text, end)
+    if owner == "":
+        return False
+    if owner is None:
+        owner = _owner_before(text[:start], version)
+    if owner is None and version:
+        owner = _appositive_owner(text, start, end)
+    if owner is None:
+        part = match.group(0).split()[0]
+        return pattern is _NUMBERED_PART and _counted(text, start, part)
+    return not _owner_place(owner, domain, version)
+
+
 # --- Definition ----------------------------------------------------------
 
 
@@ -1289,12 +1484,14 @@ def _scan_segment(
     protocol_ids: frozenset[str] = frozenset(),
     held: frozenset[str] = frozenset(),
     declared: re.Pattern[str] | None = None,
+    domain: _Domain | None = None,
 ) -> list[tuple[str, str]]:
     """(kind, text) for each breach in one line or one JSON string.
 
     An exact value that an example of a form introduces is not reported unless
     it equals a value in `held`, the values the basis and the binding places hold.
-    A declared id that `declared` matches as a whole token is masked first.
+    A declared id that `declared` matches as a whole token is masked first. With a
+    `domain`, domain text is not reported.
     """
     if declared is not None:
         text = declared.sub(lambda match: _MASK * len(match.group(0)), text)
@@ -1319,7 +1516,8 @@ def _scan_segment(
         found.append(("release-version", match.group(0), match.start()))
     for match in _SINGLE_VERSION.finditer(text):
         if not any(start <= match.start() < end for start, end in taken + line_names):
-            found.append(("release-version", match.group(0), match.start()))
+            if not _domain_text(_SINGLE_VERSION, text, match, domain):
+                found.append(("release-version", match.group(0), match.start()))
     for match in _TWO_PART.finditer(text):
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
@@ -1346,10 +1544,12 @@ def _scan_segment(
             found.append(("content-digest", value, match.start()))
     for pattern in (_SECTION_SIGN, _SECTION_WORD):
         for match in pattern.finditer(text):
-            found.append(("section-number", match.group(0), match.start()))
+            if not _domain_text(pattern, text, match, domain):
+                found.append(("section-number", match.group(0), match.start()))
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
-            found.append(("ordinal", match.group(0), match.start()))
+            if not _domain_text(pattern, text, match, domain):
+                found.append(("ordinal", match.group(0), match.start()))
     for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION):
         for match in pattern.finditer(text):
             if pattern is _ORDINAL_ELEMENT and any(
@@ -1362,10 +1562,13 @@ def _scan_segment(
                 for kind, value, start in found if kind == "ordinal"
             ):
                 continue
+            if _domain_text(pattern, text, match, domain):
+                continue
             found.append(("ordinal", match.group("position"), match.start("position")))
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
-            found.append(("line-range", match.group(0), match.start()))
+            if not _domain_text(_LINES, text, match, domain):
+                found.append(("line-range", match.group(0), match.start()))
     for pattern in (_LINE_ANCHOR, _PATH_LINE, _LINE_PAIR):
         for match in pattern.finditer(text):
             found.append(("line-range", match.group(0), match.start()))
@@ -1378,6 +1581,16 @@ def _scan_segment(
             and not _copies_held(kind, value, held)
         )
     ]
+
+
+def _json_token(path: tuple[Any, ...], value: str) -> bool:
+    """Whether a JSON string is a token, not a version: a one-part `v` and a number alone,
+    such as `"v1"` beside `"a1"`, whose key's words name no version."""
+    if not re.fullmatch(r"v\d+", value) or not path:
+        return False
+    key = path[-1] if isinstance(path[-1], str) else ""
+    words = {word.lower() for word in _IDENTIFIER_WORD.findall(key)}
+    return not words & _VERSION_NAME_WORDS
 
 
 def _method_package(page: Path) -> bool:
@@ -1406,13 +1619,16 @@ def scan_page(
     declared: re.Pattern[str] | None = None,
     quoted: frozenset[str] = frozenset(),
     definition: bool = False,
+    domain: _Domain | None = None,
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions.
 
     `declared` masks the declared ids; `quoted` holds the JSON strings an
     evidence record binds by their digest, which are not checked. In a binding
     place the method's release identity is a breach except at the basis, which
-    only a Product Definition (`definition`) holds.
+    only a Product Definition (`definition`) holds. With a `domain`, domain text is not
+    reported, and a JSON string that is a one-part `v` and a number alone, such as `"v1"`, is
+    a token unless its key's words name a version.
     """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
@@ -1445,6 +1661,7 @@ def scan_page(
                 segments = [
                     (value, definition and path[: len(BASIS_PATH)] == BASIS_PATH)
                     for path, value in strings.get(number, [])
+                    if not (domain is not None and _json_token(path, value))
                 ]
             else:
                 segments = []
@@ -1461,7 +1678,7 @@ def scan_page(
                     found.append(("ordinal", value, value, at_basis))
                 found.extend(
                     (kind, text_, value, at_basis)
-                    for kind, text_ in _scan_segment(value, protocol_ids, held, declared)
+                    for kind, text_ in _scan_segment(value, protocol_ids, held, declared, domain)
                 )
         else:
             # Code is not prose: in a Markdown page a code block and a code span hold no
@@ -1469,12 +1686,14 @@ def scan_page(
             prose = shown_lines[number - 1] if number <= len(shown_lines) else line
             spanned = prose != line
             found.extend(
-                (kind, value, line, False) for kind, value in _scan_segment(line, protocol_ids, held, declared)
+                (kind, value, line, False)
+                for kind, value in _scan_segment(line, protocol_ids, held, declared, domain)
                 if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned
             )
             if spanned and not in_code:
                 found.extend(
-                    (kind, value, line, False) for kind, value in _scan_segment(prose, protocol_ids, held, declared)
+                    (kind, value, line, False)
+                    for kind, value in _scan_segment(prose, protocol_ids, held, declared, domain)
                     if kind not in EXACT_VALUE_KINDS
                 )
             if is_markdown and not in_code:
@@ -1514,7 +1733,7 @@ def scan_page(
     if not is_json:
         breaches.extend(
             Breach(shown, number, kind, value, False)
-            for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown)
+            for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
@@ -1543,7 +1762,9 @@ _POSITIONS = (
 )
 
 
-def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> list[tuple[int, str, str]]:
+def _wrapped_positions(
+    lines: list[str], skip: set[int], code: bool = True, domain: _Domain | None = None
+) -> list[tuple[int, str, str]]:
     """(line, text) for each positional citation that wraps across a line of a
     prose paragraph; a table row, a heading, a code block and a skipped line
     end a paragraph, so no phrase is read across them. With `code`, a Markdown
@@ -1570,6 +1791,8 @@ def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> l
                     first = max(number for offset, number in starts if offset <= start)
                     last = max(number for offset, number in starts if offset < end)
                     if any(begin < match.end(group) and match.start(group) < stop for begin, stop in taken):
+                        continue
+                    if pattern is not _SECTION_SIGN and _domain_text(pattern, joined, match, domain):
                         continue
                     if first != last:
                         at = max(number for offset, number in starts if offset <= match.start(group))
@@ -3012,6 +3235,19 @@ _MAP_NOTE = (
 _METHOD_STANDARD_LINK = re.compile(r"(?:^|/)standards/((?:[\w-]+/)*[\w-]+)\.md#([\w.-]+)$")
 
 
+def _product_domain(bound: Surfaces, pages: Any) -> _Domain:
+    """The Product's name and its headings' titles, which make an owner a place of it."""
+    names: set[str] = set()
+    document = pages.documents.get(bound.definition)
+    product = document.get("product") if isinstance(document, dict) else None
+    name = _owner_words(product["name"]) if isinstance(product, dict) and isinstance(product.get("name"), str) else ""
+    for path, text in pages.texts.items():
+        if path.suffix.lower() in _MARKDOWN_SUFFIXES:
+            names.update(_owner_words(title) for _, title in _headings(text.splitlines()))
+    names.discard("")
+    return _Domain(frozenset(names), name)
+
+
 def _heading_map(basis_root: Path | None) -> dict[tuple[str, str], str] | None:
     """(member, earlier anchor) to present heading, from the map that the installed basis
     release at `basis_root` ships, or None."""
@@ -3038,6 +3274,15 @@ def _method_address(value: str, repository: str) -> bool:
     return bool(address) and address in value
 
 
+def _mapped_number(heading_map: dict[tuple[str, str], str], member: str, number: str) -> str | None:
+    """The present heading of a member's earlier heading numbered `number`, from the map."""
+    key = number.replace(".", "")
+    for (name, anchor), heading in heading_map.items():
+        if name == member and anchor.split("-")[0] == key:
+            return heading
+    return None
+
+
 def _located_advice(
     breach: Breach, line: str, heading_map: dict[tuple[str, str], str] | None, repository: str
 ) -> Breach:
@@ -3046,7 +3291,16 @@ def _located_advice(
     by the heading the basis's map gives; a release version inside such a link is the
     method's; a section number names the map where the basis ships it."""
     if breach.kind == "section-number" and heading_map is not None and not breach.advice:
-        return replace(breach, advice=KINDS["section-number"] + _MAP_NOTE)
+        # the map is named only where the line names a member and the map holds its number
+        number = re.search(r"\d+(?:\.\d+)*", breach.text)
+        for name in re.findall(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
+            heading = _mapped_number(heading_map, name, number[0]) if number else None
+            if heading:
+                return replace(breach, advice=(
+                    f"{KINDS['section-number']}: {name}, {heading}, as the basis's {HEADING_MAP} gives "
+                    f"the present heading of {name}'s earlier numbered heading {number[0]}"
+                ))
+        return breach
     if breach.kind == "numbered-anchor":
         link = _METHOD_STANDARD_LINK.search(breach.text)
         if link and _method_address(breach.text, repository):
@@ -3533,6 +3787,7 @@ def check_references(
             shapes.setdefault(_id_shape(ident), ident)
 
     anchors = _Anchors()
+    domain = _product_domain(bound, pages)
     moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root))
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
@@ -3571,6 +3826,7 @@ def check_references(
                 declared=declared_pattern,
                 quoted=frozenset(_quoted_strings(documents[path])) if place == "evidence-record" else frozenset(),
                 definition=path in bound.definitions,
+                domain=domain,
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)

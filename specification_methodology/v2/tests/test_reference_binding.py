@@ -3304,6 +3304,8 @@ class EarlierHeadingMap(unittest.TestCase):
         "As section 9 of the method says.\n"  # 3
         "See [Evidence](stdo://releases/v3.1.0/standards/SPEC_METHOD.md#9-evidence).\n"  # 4
         "See https://github.com/example/method/blob/v3.1.0/standards/SPEC_METHOD.md#9-evidence today.\n"  # 5
+        "As section 9 of SPEC_METHOD says.\n"  # 6
+        "As section 4 of SPEC_METHOD says.\n"  # 7
     )
 
     def advice(self, with_map: bool) -> dict[tuple[int, str], str]:
@@ -3321,12 +3323,17 @@ class EarlierHeadingMap(unittest.TestCase):
 
     def test_the_messages_name_the_map_the_basis_ships(self) -> None:
         advice = self.advice(True)
-        self.assertIn("the basis's plugins/spec/references/HEADING_MAP.md", advice[(3, "section-number")])
+        # REPAIR11 A8: the map is named only where a member is named and the map has the number
+        self.assertNotIn("HEADING_MAP", advice[(3, "section-number")])
+        self.assertIn("SPEC_METHOD, Evidence of claims, as the basis's plugins/spec/references/HEADING_MAP.md",
+                      advice[(6, "section-number")])
+        self.assertNotIn("HEADING_MAP", advice[(7, "section-number")])
         self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(4, "numbered-anchor")])
         self.assertIn("the method's release is named only at the basis", advice[(5, "release-version")])
         self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(5, "numbered-anchor")])
         without = self.advice(False)
         self.assertNotIn("HEADING_MAP", without[(3, "section-number")])
+        self.assertNotIn("HEADING_MAP", without[(6, "section-number")])
         self.assertIn("cite the standard in plain words, SPEC_METHOD, <heading words>", without[(4, "numbered-anchor")])
 
 
@@ -3343,11 +3350,11 @@ class PositionsInCode(unittest.TestCase):
                 "Store it in `freezer section 2`, the `first row` and `recipe step 1`, from `lot log line 12`.\n"  # 3
                 "```text\nfreezer section 2, recipe step 1, the table below\n```\n"  # 4-6
                 "Pinned to `release 3.3.0-rc.7` and `ab12cd34ef`.\n"  # 7
-                "Outside code: freezer section 2.\n"  # 8
+                "Outside code: the table below.\n"  # 8
             ))
             self.assertEqual(
                 [(line, kind) for _, line, kind, _ in lines_of(check_references(definition))],
-                [(7, "release-version"), (7, "content-digest"), (8, "section-number")],
+                [(7, "release-version"), (7, "content-digest"), (8, "ordinal")],
             )
 
 
@@ -4327,9 +4334,71 @@ class LawfulTexts(unittest.TestCase):
     def test_no_lawful_text_is_reported(self) -> None:
         self.assertEqual(self.reported(name for name in [*self.PROBES, *self.FILES] if name not in self.DOMAIN), {})
 
-    @unittest.expectedFailure
     def test_no_domain_text_is_reported(self) -> None:
         self.assertEqual(self.reported(self.DOMAIN), {})
+
+
+class DomainTextBesideBreaches(unittest.TestCase):
+    """REPAIR11 A8: the narrowest test that separates domain text from a position or version
+    of the Product or the method. Each lawful line stands beside the breaches nearest to it:
+    a part or version whose sentence names an outside owner is not reported; one whose owner
+    is a lone noun, a page, a heading, the Product, a member or software is."""
+
+    PAGE = (
+        "# Larder rules\n\n## Fee bands\n\n"
+        "Store meat in freezer section 2.\n"  # 5 lawful
+        "Store meat as section 2 says.\n"  # 6
+        "Widths follow clause 4.2 of the marina design standard.\n"  # 7 lawful
+        "Widths follow clause 4.2 of the guide.\n"  # 8
+        "Widths follow clause 4.2 of the fees page.\n"  # 9
+        "Widths follow clause 4.2 of SPEC_METHOD.\n"  # 10
+        "Vessels keep a look-out under Rule 5 of the collision regulations.\n"  # 11 lawful
+        "Visitors pay under Rule 5 of the fee bands.\n"  # 12
+        "Each vessel holds insurance policy version 2 or a later policy.\n"  # 13 lawful
+        "Version 2 adds lots.\n"  # 14
+        "This is version 2 of the policy.\n"  # 15
+        "The household runs Larder version 2.\n"  # 16
+        "The adapter needs the tidal-predict version 2.\n"  # 17
+        "The crew moors a vessel in two steps; in step 2 they double the stern line.\n"  # 18 lawful
+        "In step 2, the member weighs the lot.\n"  # 19
+        "A recipe card lists step 1 as washing the rice.\n"  # 20 lawful
+        "The review is frozen at step 5.\n"  # 21
+        "Refunds follow section 3.1.\n"  # 22
+        "The lot log line 12 records the consumption.\n"  # 23 lawful
+        "See line 12.\n"  # 24
+        "Eggs go in the first row of the egg carton.\n"  # 25 lawful
+        "Bands go in the first row of the fee table.\n"  # 26
+        "The harbour bylaws of 2019, revision 3, set the speed limit.\n"  # 27 lawful
+        "Release makes the number free before it removes the files below.\n"  # 28 lawful
+        "The rules are in the table below.\n"  # 29
+        "It reads the requirement files two folders above.\n"  # 30 lawful
+        "Each family states a category (the four above).\n"  # 31
+        "Refunds follow §2.4 of the fee rules.\n"  # 32
+        "Step 3 of the allocation procedure checks the tide.\n"  # 33
+    )
+
+    def test_each_lawful_line_passes_and_each_breach_beside_it_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["product"]["name"] = "Larder"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            record_adoption(definition)
+            write(root / "specification/requirements/rules.md", self.PAGE)
+            write(root / "build_tenants/main/src/cases/token.json",
+                  '{"files": {"verdict.json": "v1"}, "version": "v1"}\n')
+            found = sorted((path, line, kind) for path, line, kind, _ in lines_of(check_references(definition)))
+            page = "specification/requirements/rules.md"
+            self.assertEqual(found, sorted([
+                ("build_tenants/main/src/cases/token.json", 1, "release-version"),
+                (page, 6, "section-number"), (page, 8, "ordinal"), (page, 9, "ordinal"), (page, 10, "ordinal"),
+                (page, 12, "ordinal"), (page, 14, "release-version"), (page, 15, "release-version"),
+                (page, 16, "release-version"), (page, 17, "release-version"), (page, 19, "ordinal"),
+                (page, 21, "ordinal"), (page, 22, "section-number"), (page, 24, "line-range"),
+                (page, 26, "ordinal"), (page, 29, "ordinal"), (page, 31, "ordinal"),
+                (page, 32, "section-number"), (page, 33, "ordinal"),
+            ]))
 
 
 class ShippedPagesKeepTheRule(unittest.TestCase):
@@ -4404,14 +4473,15 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("REQ-STOK-002", "`recipe step 1`", "write it in code",
+        for words in ("REQ-STOK-002",
                       "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
                       "Larder 2", "Release 2"):
             self.assertIn(words, limits)
-        # built since: the names record judges a rename without its alias and the last id of a shape
-        for words in ("bound to that shorter heading", "removing the last id"):
+        # built since: the names record judges a rename without its alias and the last id of a
+        # shape; domain text that names its own outside thing is not reported (REPAIR11 A8)
+        for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code"):
             self.assertNotIn(words, limits)
-        check = self.words("standards/PRODUCT_DEFINITION.md")
+        self.assertIn("`a recipe card lists step 1`", check := self.words("standards/PRODUCT_DEFINITION.md"))
         self.assertIn("stdo record-names --definition <definition> --write", check)
         self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
 

@@ -612,6 +612,33 @@ A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,
 such as the byte total "routes 169318", counts and names no part.
+Domain text, a number that names a thing outside the Product and the
+method, is no position. A numbered part, a section or line named by the
+word, an ordinal part, and a version named by the word version, revision
+or rev., are domain text where the sentence names whose they are and that
+owner is an outside thing: after them, "of" and a noun of two words or
+more, such as `clause 4.2 of the marina design standard` or
+`version 2 of its paper shopping list`; before them, the noun they qualify
+after an article or a preposition, such as `freezer section 2` or
+`the lot log line 12`, or the subject of a verb of having, such as
+`a recipe card lists step 1`; for a version also a noun after a verb, such
+as `holds insurance policy version 2`, or one set off by commas, such as
+`the harbour bylaws of 2019, revision 3,`; and a step counted earlier in
+its sentence, such as `moors a vessel in two steps; in step 2`. An owner is
+the Product's or the method's where it holds a link, code, a path or file
+name, a name in capitals, the Product's name or a heading's title of two
+words or more, is a heading's title, or holds a word that names a part of a
+page, an element kind, a procedure, a file or the method, such as
+`step 3 of the allocation procedure`; a version's also where it holds a
+capitalised or hyphenated name, which names software, or a word that names
+a release, a package or a tool. A lone noun after "of" names a thing the
+text has introduced, which may be the Product's own, so the part or
+version before it is reported. The section sign, an ordinal of an element
+kind, a version with `v`, two parts or "or later", and a direction are
+never domain text; a direction after a file or folder, such as
+`the files below`, names a place in the file system, not in a page. A JSON
+string that is `v` and one number alone, such as `v1`, is a token unless
+its key's words name a version.
 "Above" or "below" after a named term, which a name cites, or after a
 predicate, such as `the level is below minimum`, and the next step of a
 procedure name no place and are not positions, but after a heading of the
@@ -866,8 +893,9 @@ numbers, such as `#9-evidence`: a citation of one is a dead citation, and
 the author rewrites it to the heading's present anchor. Where the basis
 ships `plugins/spec/references/HEADING_MAP.md`, a generated table from each
 numbered heading of the method's earlier release to the heading and anchor
-that hold its section now, the dead-citation and section-number messages
-name it, and a link into a release of the method, by its release address or
+that hold its section now, the dead-citation messages name it, a
+section-number message gives the present heading it maps where the line
+names a member and the map holds that member's number, and a link into a release of the method, by its release address or
 an address in the repository `constitution.stdo.source` names, is told the
 standard's plain form with the present heading (P5, P6).
 
@@ -879,13 +907,6 @@ The check reads forms, not meaning, and these limits bind the author
 - An id is known by its declared shape. A token of no declared shape, such
   as a typo REQ-STOK-002 beside declared REQ-STOCK ids or REQ-FOO-001 of a
   prefix no page declares, is not read as an id.
-- Domain text that names its own thing with section, step, row, line or
-  version and a number, such as `version 2 of the paper list`,
-  `recipe step 1` or `lot log line 12`, or a freezer's section by its
-  number, is reported as a position or a version outside code, and no
-  waiver exists. Reword it to name the thing by its own name or id, such as
-  the freezer's shelf F2 or the step Brown the onions, or, where the number
-  is a literal value, write it in code, which holds no position.
 - The forms the check does not resolve, an HTML anchor, a bare path in
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
