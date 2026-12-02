@@ -764,7 +764,7 @@ universal activation gate (P2, P3).
 | exclusions | hidden context or privilege, rival contract truth, inferred authority, undeclared substitutes, private or test-only paths for ordinary-path claims, candidate output treated as admission, fixture success treated as real user evidence, and unsupported whole-Product or all-future-case conclusions |
 | result and relations | each activated claim returns a core result with its exact evidence, coverage, causal findings and residuals; shared evidence is referenced once; mandatory claims compose only through a declared same-basis or lawful-translation conjunction ([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)) to the named decision consumer |
 | invalidation | a material change of contract, domain, participant, prompt or context, capability, callable path, configuration, translation, relevant workspace observation, lifecycle, oracle or evidence population invalidates the affected conclusions; unchanged valid evidence and owner rulings stay reusable |
-| qualification | representative sensitivity and refusal cases, bound to actual subjects, actor envelopes and independently stated expected relations; mechanical source checks supply no semantic or live-user qualification |
+| qualification | the representative sensitivity and refusal cases of [Qualification](#qualification), bound to actual subjects, actor envelopes and independently stated expected relations; mechanical source checks supply no semantic or live-user qualification |
 
 ### Claim boundaries
 
