@@ -3733,10 +3733,59 @@ class _Names:
     ids: tuple[str, ...] = ()
     lines: dict[tuple[str, str], int] = field(default_factory=dict)
     problem: str = ""
+    # A record the command wrote that a merge of two branches left unreadable as JSON, with
+    # conflict marks or not: the names each side lists, read line by line, so that writing
+    # it again keeps every name either side kept.
+    merged: bool = False
 
 
 _NAMES_PAGE_LINE = re.compile(r'^    ("(?:[^"\\]|\\.)*"): \[')
 _NAMES_ENTRY_LINE = re.compile(r'^(?:      |    )("(?:[^"\\]|\\.)*"),?$')
+_MERGE_MARK = re.compile(r"^(?:<{7}|={7}|>{7}|\|{7})(?: |$)")
+
+
+def _merged_names(text: str, definition: str) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...]] | None:
+    """The names a record the command wrote lists, read line by line where a merge left it
+    unreadable as JSON: each side's lines of a conflict, the common ancestor's aside, and the
+    lines outside one. None where the text is not a names record of this definition."""
+    head = {line.strip().rstrip(",") for line in text.splitlines()[:6]}
+    if not {
+        f'"kind": {json.dumps(NAMES_KIND)}', f'"generated": {json.dumps(NAMES_MARK)}',
+        f'"definition": {json.dumps(definition)}',
+    } <= head:
+        return None
+    pages: dict[str, list[str]] = {}
+    ids: list[str] = []
+    page, section, ancestor = None, "", False
+    for line in text.splitlines():
+        if _MERGE_MARK.match(line):
+            # the common ancestor's side (diff3) lists what both sides started from
+            ancestor = line.startswith("|||||||")
+            if line.startswith(("=======", ">>>>>>>")):
+                ancestor = False
+            continue
+        if ancestor:
+            continue
+        if line.startswith('  "pages"'):
+            section, page = "pages", None
+            continue
+        if line.startswith('  "ids"'):
+            section, page = "ids", None
+            continue
+        opening = _NAMES_PAGE_LINE.match(line) if section == "pages" else None
+        if opening:
+            page = json.loads(opening[1])
+            pages.setdefault(page, []).extend(json.loads(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"', line[opening.end():]))
+            continue
+        if line.strip().startswith("]"):
+            page = None
+            continue
+        entry = _NAMES_ENTRY_LINE.match(line)
+        if entry and section == "pages" and page is not None:
+            pages[page].append(json.loads(entry[1]))
+        elif entry and section == "ids":
+            ids.append(json.loads(entry[1]))
+    return {key: tuple(dict.fromkeys(value)) for key, value in pages.items()}, tuple(dict.fromkeys(ids))
 
 
 def _read_names(bound: Surfaces) -> _Names | None:
@@ -3751,6 +3800,14 @@ def _read_names(bound: Surfaces) -> _Names | None:
     except ValueError:
         document = None
     definition = _shown(bound.definition, bound.root)
+    merged = _merged_names(text or "", definition) if document is None else None
+    if merged is not None:
+        record.pages, record.ids, record.merged = merged[0], merged[1], True
+        record.problem = (
+            "a merge left it unreadable as JSON; the command reads the names each side lists and writes "
+            "it again"
+        )
+        return record
     if not isinstance(document, dict) or document.get("kind") != NAMES_KIND or document.get("generated") != NAMES_MARK:
         record.problem = f"it is not a names record that stdo record-names writes, of kind {NAMES_KIND}"
     elif document.get("definition") != definition:
@@ -3915,9 +3972,11 @@ def record_names(
     held, ids = _held_names(bound, pages, targets)
     shown_definition = _shown(bound.definition, bound.root)
     path = names_path(bound.definition)
-    recorded_pages: dict[str, tuple[str, ...]] = record.pages if record and not record.problem else {}
-    recorded_ids: tuple[str, ...] = record.ids if record and not record.problem else ()
-    gone = _gone_names(bound, pages, targets, record) if record and not record.problem else _Gone()
+    # a record a merge left unreadable as JSON is read line by line: every name either side kept
+    readable = record is not None and (not record.problem or record.merged)
+    recorded_pages: dict[str, tuple[str, ...]] = record.pages if readable else {}
+    recorded_ids: tuple[str, ...] = record.ids if readable else ()
+    gone = _gone_names(bound, pages, targets, record) if readable else _Gone()
     wanted = set(drop)
     refused: list[str] = []
     dropped: list[str] = []

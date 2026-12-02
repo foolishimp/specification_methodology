@@ -3852,6 +3852,78 @@ class NamesRecord(unittest.TestCase):
                 main(["--help"])
             self.assertIn("record-names", output.getvalue())
 
+    def test_a_session_that_forgets_the_record_is_told_the_one_command(self) -> None:
+        """REPAIR11 R-B1: a heading added and the record not written: the check's text names
+        the one command to run, and running it is all the repair."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            record_names(definition, write=True)
+            page = root / "specification/requirements/STOCK.md"
+            page.write_text(page.read_text() + "\n## Lot dates\n\nDates.\n")
+            code, text = run_main_as_found("check-references", "--definition", str(definition))
+            self.assertEqual(code, 2, text)
+            command = f"`stdo record-names --definition {definition.name} --write`"
+            self.assertEqual(len([line for line in text.splitlines() if command in line]), 1, text)
+            self.assertEqual(run_main_as_found("record-names", "--definition", str(definition), "--write")[0], 0)
+            self.assertEqual(run_main_as_found("check-references", "--definition", str(definition))[0], 0)
+
+    def test_a_merge_of_two_rewritten_records_is_repaired_by_the_command(self) -> None:
+        """REPAIR11 R-B1: two branches each edit pages and rewrite the record; their merge,
+        conflicted or not, is repaired by running the command again, never by hand, and a
+        name one branch removed without its alias is still reported."""
+        for second in ("## Lot dates\n\nDates.\n", None):
+            with self.subTest(conflict=second is not None), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = self.project(root)
+                record_names(definition, write=True)
+                run_git(root, "init", "-q")
+                run_git(root, "config", "user.name", "Test")
+                run_git(root, "config", "user.email", "test@example.invalid")
+                run_git(root, "add", "-A")
+                run_git(root, "commit", "-qm", "base")
+                run_git(root, "checkout", "-qb", "other")
+                page = root / "specification/requirements/STOCK.md"
+                if second is not None:
+                    # a heading added beside the name the first branch renames: both rewrite one list
+                    page.write_text(page.read_text() + "\n" + second)
+                else:
+                    # an id added: each branch rewrites a different list of the record
+                    page.write_text(page.read_text() + "| AK-3 | A lot carries a weight. |\n")
+                record_names(definition, write=True)
+                run_git(root, "commit", "-qam", "other")
+                run_git(root, "checkout", "-q", "-")
+                page.write_text(page.read_text().replace("## Change record owner\n", "## Ownership of changes\n"))
+                record_names(definition, write=True)
+                run_git(root, "commit", "-qam", "renamed without its alias")
+                merged = subprocess.run(["git", "merge", "-q", "other"], cwd=root, capture_output=True, text=True)
+                record = names_path(definition).read_text()
+                self.assertEqual("<<<<<<<" in record, second is not None, (merged.stdout, record))
+                self.assertNotIn("<<<<<<<", page.read_text())
+                # the merged record is not current; the check says so and names the command
+                if second is not None:
+                    report = check_as_found(definition)
+                    self.assertEqual([item["path"] for item in report["invalid"]], ["stdo_default.names.json"])
+                    self.assertIn("stdo record-names --definition stdo_default.json --write",
+                                  report["invalid"][0]["reason"])
+                result = record_names(definition, write=True)
+                self.assertTrue(result["written"] or result["current"], result)
+                held = json.loads(names_path(definition).read_text())
+                stock = held["pages"]["specification/requirements/STOCK.md"]
+                self.assertIn("change-record-owner", stock)
+                self.assertIn("ownership-of-changes", stock)
+                if second is not None:
+                    self.assertIn("lot-dates", stock)
+                else:
+                    self.assertIn("AK-3", held["ids"])
+                # the name removed without its alias stays reported, at the record
+                self.assertEqual(
+                    [(path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition))],
+                    [("stdo_default.names.json", "dead-citation", "specification/requirements/STOCK.md#change-record-owner")],
+                )
+                # running it again changes nothing
+                self.assertTrue(record_names(definition, write=True)["current"])
+
 
 class ThePayloadAsAProduct(unittest.TestCase):
     """REPAIR11 A11, from the third cold review's self-check: the payload checked as a Product,

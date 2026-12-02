@@ -887,7 +887,10 @@ Writing the record again adds each name the pages hold and keeps each
 one they no longer hold, so the report stands until an alias restores the
 name or `--drop <page>#<anchor>`, `--drop <page>` or `--drop <id>` drops
 one that nothing outside a record cites; a drop of a name still cited is
-refused with its citers, and nothing is written. A predicate needs the
+refused with its citers, and nothing is written. A record that a merge of
+two branches leaves unreadable as JSON, with conflict marks or not, is
+repaired by the same command, never by hand: it reads the names each side
+lists and writes the record again, keeping every name either side kept. A predicate needs the
 record current: one that is absent, not one the command writes, or that
 lacks a name the pages hold makes the report invalid, naming the command;
 a measure notes it (P3, P5).
