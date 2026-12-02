@@ -1,4 +1,4 @@
-# STDO 3.3.0
+# STDO 3.3.0-rc.8
 
 This release belongs to public line **STDO 3.3.0**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
@@ -386,9 +386,9 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 307,386 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 285,622 words, 67 files |
-| `standards/frames/` | 173,168 words, 13 frames | 8,962 words, 15 frames |
+| whole payload | 456,324 words, 77 files | 309,396 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 287,133 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 8,871 words, 15 frames |
 
 ## Distribution
 
