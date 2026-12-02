@@ -86,7 +86,7 @@ export class Checks extends Context.Service<Checks, {
   readonly runs: (kind: Run["kind"], folder: string) => Effect.Effect<boolean>
   /** The reference checks whose report was a measure in this run: for each asset checked, the lines the last such report found (D274). */
   readonly measured: () => Effect.Effect<ReadonlyMap<string, number>>
-  /** The places the reference checks of this run listed as not read: for each asset checked, those its last report listed, each with its reason (D279). */
+  /** The places the reference checks of this run listed as not read: for each asset checked, every place any of its reports in the run listed, each once, with its reason (D279). */
   readonly unread: () => Effect.Effect<ReadonlyMap<string, readonly string[]>>
 }>()("stdo-builder/Checks") {}
 
@@ -149,8 +149,9 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const kept = memo<Ran>()
     // The lines each asset's last measured report found in this run, by the asset (D274).
     const measures = new Map<string, number>()
-    // The places each asset's last report listed as not read in this run, by the asset (D279).
-    const unreads = new Map<string, readonly string[]>()
+    // The places any report of each asset listed as not read in this run, by the asset, each once: a later report that lists none
+    // takes none away (D279).
+    const unreads = new Map<string, Set<string>>()
 
     const textsUnder = (site: Site, places: readonly string[]) =>
       Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.folder}/${f}`)).pipe(
@@ -263,7 +264,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
               return typeof r["path"] === "string" && typeof r["reason"] === "string" ? [`${r["path"]}: ${r["reason"]}`] : []
             }) : []
             const why = typeof error === "string" ? `: ${error}` : entries.length > 0 ? `; it gives the report as invalid: ${entries.join("; ")}` : ""
-            return { result: "cannot", found: `${said} exited with ${o.code}${why}` } satisfies Ran
+            return { result: "cannot", found: `${said} exited with ${o.code}${why}`, ...listing } satisfies Ran
           })
       }
     }
@@ -296,8 +297,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
           if (check.run.kind === "references") {
             if (ran.measured === undefined) measures.delete(site.at)
             else measures.set(site.at, ran.measured)
-            if (ran.unread === undefined) unreads.delete(site.at)
-            else unreads.set(site.at, ran.unread)
+            if (ran.unread !== undefined) unreads.set(site.at, new Set([...(unreads.get(site.at) ?? []), ...ran.unread]))
           }
           return ran
         }
@@ -307,7 +307,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         return timed().pipe(Effect.tap((ran) => Effect.sync(() => kept.keep(key, ran))), Effect.map(tally))
       },
       measured: () => Effect.sync(() => new Map(measures)),
-      unread: () => Effect.sync(() => new Map(unreads)),
+      unread: () => Effect.sync(() => new Map([...unreads].map(([at, places]) => [at, [...places]]))),
       // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272).
       runs: (kind, folder) =>
         kind !== "references"
