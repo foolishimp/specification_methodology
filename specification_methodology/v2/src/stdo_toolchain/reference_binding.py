@@ -82,15 +82,30 @@ the files, never from a list of files:
   `constitution.stdo.adopted`. Without that record the report is a measure:
   it lists every breach, says so, and its breaches do not fail the check.
 
-The check reads files only; it needs no store and resolves no `stdo:` URI.
+- The method's release identity (a `stdo://releases/` or `stdo://channels/`
+  URI, a method version name, the basis's manifest digest) is lawful only at
+  the basis, `constitution.stdo` of the Product Definition, which the check
+  always reads as a binding place; anywhere else it is a breach whether or
+  not it equals the basis.
+- A heading citation (a link with a fragment, the plain form "MEMBER,
+  Heading words", a fragment in a field of the Product Definition) resolves
+  against the cited page's present headings and declared ids, into the
+  basis's standards where the store holds the basis; one that resolves to
+  nothing is a dead citation. `cited_by` lists the citers of one heading or
+  id, before a rename and after it.
+
+The check reads files only and writes nothing; it reads the store only to
+find the basis's standards.
 """
 
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -103,8 +118,10 @@ from .constants import (
     PRODUCT_DEFINITION_KIND,
 )
 from .errors import StdoError
+from .product_definition import basis_cut
 
 REPORT_KIND = "stdo.reference-binding-check"
+CITATIONS_KIND = "stdo.reference-citations"
 
 # The kinds of breach, in report order, each with what the rule asks instead.
 KINDS: dict[str, str] = {
@@ -116,6 +133,7 @@ KINDS: dict[str, str] = {
     "numbered-heading": "name the section by its heading alone, without a number",
     "ordinal": "cite the element by its id or name, not by its position",
     "line-range": "cite the section by its heading or the element by its id; a reader computes lines",
+    "dead-citation": "cite a heading or id the page holds now; before renaming a heading, list its citers with --cited",
 }
 EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
 
@@ -124,8 +142,8 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "authored": frozenset(),
     "binding-place": EXACT_VALUE_KINDS,
     "located-binding-place": EXACT_VALUE_KINDS,
-    "release-record": EXACT_VALUE_KINDS,
-    "evidence-record": EXACT_VALUE_KINDS,
+    "release-record": EXACT_VALUE_KINDS | {"dead-citation"},
+    "evidence-record": EXACT_VALUE_KINDS | {"dead-citation"},
 }
 SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
 # The surfaces whose Markdown pages no file name, attribute or release-note
@@ -1030,6 +1048,270 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_par
     return False
 
 
+# --- Citations ---------------------------------------------------------
+
+# A link destination, as the source tree's link check reads it; link text may
+# wrap across a line, never across a blank line.
+_DESTINATION = r"(<[^>\n]+>|(?:\\.|[^\s()]|\([^()\n]*\))+)"
+_INLINE_LINK = re.compile(r"!?\[((?:[^\[\]\n]|\n(?![ \t]*\n))*)\]\(\s*" + _DESTINATION)
+_LINK_DEFINITION = re.compile(r"(?m)^ {0,3}\[[^\]\n]+\]:\s*" + _DESTINATION)
+_AUTOLINK = re.compile(r"<([^<>\s:]+\.(?:md|html)(?:#[^<>\s]*)?)>")
+_HREF = re.compile(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", re.I)
+_ANCHOR_ATTRIBUTE = re.compile(r"\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+_HEADING_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+_PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
+# The plain form "MEMBER, Heading words": a member's name in capitals, a comma,
+# then words that open with a capital and a small letter.
+_MEMBER_CITATION = re.compile(
+    r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[A-Z][a-z])"
+)
+_WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
+_FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?:md|html)#[^/\s#][^\s#]*$")
+_PAGE_TARGETS = frozenset({".md", ".markdown", ".html"})
+BASIS_REFERENCE = "#/constitution/stdo/basis"
+
+
+def _anchor_slug(title: str) -> str:
+    """A heading's anchor by the source tree's link check: entities and link
+    syntax read as text, then the frame generator's slug rule."""
+    value = _HEADING_LINK.sub(r"\1", html.unescape(title))
+    value = re.sub(r"<[^>]*>", "", value).replace("`", "").lower()
+    value = unicodedata.normalize("NFC", value)
+    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
+
+
+def _visible(text: str) -> str:
+    """The text with fenced blocks, HTML comments and code spans blanked, every
+    offset and line kept."""
+    lines = text.split("\n")
+    fence = None
+    for index, line in enumerate(lines):
+        match = _FENCE.match(line)
+        if fence is not None:
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and line.strip() == match[1]:
+                fence = None
+            lines[index] = " " * len(line)
+        elif match:
+            fence = match[1]
+            lines[index] = " " * len(line)
+    shown = "\n".join(lines)
+    shown = re.sub(r"<!--[\s\S]*?-->", lambda match: re.sub(r"[^\n]", " ", match[0]), shown)
+    return re.sub(r"(`+)[^`\n]*?\1", lambda match: " " * len(match[0]), shown)
+
+
+@dataclass(frozen=True)
+class Citation:
+    """One citation of a heading or declared id: the page and line that cite, its
+    form (`link`, `plain` or `field`), its text, the page cited and the anchors
+    the citation may name (a plain citation's longer word runs first)."""
+
+    page: Path
+    line: int
+    form: str
+    text: str
+    target: Path
+    anchors: tuple[str, ...]
+
+
+@dataclass
+class _Targets:
+    """The anchors of cited pages: each heading's anchor and each declared id
+    (an `id` or `name` attribute); None for a page that does not exist."""
+
+    cache: dict[Path, frozenset[str] | None] = field(default_factory=dict)
+
+    def anchors(self, page: Path) -> frozenset[str] | None:
+        if page not in self.cache:
+            found: set[str] | None = None
+            text = _read_text(page) if page.is_file() else None
+            if text is not None:
+                found = set(_ANCHOR_ATTRIBUTE.findall(text))
+                if page.suffix in {".md", ".markdown"}:
+                    seen: dict[str, int] = {}
+                    for _, title in _headings(text.splitlines()):
+                        base = _anchor_slug(title)
+                        count = seen.get(base, 0)
+                        seen[base] = count + 1
+                        found.add(base if count == 0 else f"{base}-{count}")
+            self.cache[page] = None if found is None else frozenset(found)
+        return self.cache[page]
+
+    def resolves(self, citation: Citation) -> bool:
+        anchors = self.anchors(citation.target)
+        return anchors is not None and any(anchor in anchors for anchor in citation.anchors)
+
+
+def _line_at(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
+    destination = html.unescape(destination.strip("<>"))
+    parsed = urlparse(destination)
+    if parsed.scheme or parsed.netloc or not parsed.fragment or _PLACEHOLDER.search(destination):
+        return None
+    fragment = unquote(parsed.fragment)
+    if fragment.startswith("/"):
+        return None
+    path = unquote(parsed.path)
+    if path.startswith("/"):
+        return None
+    target = page if not path else Path(os.path.normpath(page.parent / path))
+    if target.suffix.lower() not in _PAGE_TARGETS:
+        return None
+    return Citation(page, line, "link", destination, target, (fragment,))
+
+
+def _page_citations(
+    text: str,
+    page: Path,
+    member: Any,
+    document: Any = None,
+    basis_root: Path | None = None,
+    definition: bool = False,
+) -> tuple[list[Citation], list[dict[str, Any]]]:
+    """The citations of headings and declared ids in one page, and each plain
+    citation whose member's name names several pages, which is not resolved.
+
+    `member(name, page)` gives the page a member's name names, or a reason it
+    names none that the report should list.
+    """
+    citations: list[Citation] = []
+    unresolved: list[dict[str, Any]] = []
+    suffix = page.suffix.lower()
+    if suffix == ".json":
+        if not definition:
+            # a field cites a heading only in a Product Definition the check reads
+            return citations, unresolved
+        tokens = _json_strings(text) or []
+        for line, path, value in tokens:
+            if not isinstance(value, str) or "#" not in value or _PLACEHOLDER.search(value):
+                continue
+            parent: Any = document
+            for key in path[:-1] if path and path[-1] == "uri" else path[:-2]:
+                parent = parent[key] if isinstance(parent, (dict, list)) else None
+            in_basis = (
+                definition
+                and isinstance(parent, dict)
+                and parent.get("basis") == BASIS_REFERENCE
+                and (path[-1:] == ("uri",) or path[-2:-1] == ("overrides",))
+            )
+            if in_basis:
+                if basis_root is None:
+                    continue
+                member_path, _, fragment = value.partition("#")
+                target = Path(os.path.normpath(basis_root / unquote(member_path)))
+                if target.suffix.lower() in _PAGE_TARGETS and fragment and not fragment.startswith("/"):
+                    citations.append(Citation(page, line, "field", value, target, (unquote(fragment),)))
+            elif _FRAGMENT_REFERENCE.match(value):
+                citation = _link_citation(page, line, value, value)
+                if citation is not None:
+                    citations.append(Citation(page, line, "field", value, citation.target, citation.anchors))
+        return citations, unresolved
+    if suffix == ".html":
+        for match in _HREF.finditer(text):
+            citation = _link_citation(page, _line_at(text, match.start(1)), match[1], match[1])
+            if citation is not None:
+                citations.append(citation)
+        return citations, unresolved
+    if suffix not in {".md", ".markdown"}:
+        return citations, unresolved
+    shown = _visible(text)
+    linked: list[tuple[int, int]] = []
+    for match in _INLINE_LINK.finditer(shown):
+        citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], match[1])
+        if citation is not None:
+            citations.append(citation)
+            linked.append(match.span(1))
+    for pattern in (_LINK_DEFINITION, _AUTOLINK):
+        for match in pattern.finditer(shown):
+            citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], match[1])
+            if citation is not None:
+                citations.append(citation)
+    for match in _MEMBER_CITATION.finditer(shown):
+        if any(start <= match.start() < end for start, end in linked):
+            continue
+        rest = shown[match.end() : match.end() + 240]
+        end = _WORDS_END.search(rest)
+        words = (rest[: end.start()] if end else rest).split()[:12]
+        if not words:
+            continue
+        # Up to the first comma: the words a reader takes as the heading.
+        head = next((count for count, word in enumerate(words, 1) if word.endswith(",")), len(words))
+        named = " ".join(words[:head]).rstrip(",")
+        initials = "".join(part[0] for part in re.split(r"[\s-]+", named) if part).upper()
+        if len(match[1]) > 1 and initials == match[1]:
+            # the member's name spelled out, such as an acronym's expansion, cites nothing
+            continue
+        line = _line_at(shown, match.start())
+        cited = f"{match[1]}, {named}"
+        target, reason = member(match[1], page)
+        if target is None:
+            if reason:
+                unresolved.append({"page": page, "line": line, "text": cited, "reason": reason})
+            continue
+        # The heading is the longest run of these words that the page holds; one
+        # word alone is a heading only where the words end there, at a comma, or
+        # before a word in small letters.
+        anchors = tuple(
+            _anchor_slug(" ".join(words[:count]).rstrip(","))
+            for count in range(len(words), 0, -1)
+            if count > 1 or count == len(words) or words[0].endswith(",") or not words[1][:1].isupper()
+        )
+        citations.append(Citation(page, line, "plain", cited, target, anchors))
+    citations.sort(key=lambda citation: citation.line)
+    return citations, unresolved
+
+
+def _members(pages: Iterable[Path], basis_root: Path | None, root: Path) -> Any:
+    """The page a member's name names: one in the citing page's directory or the
+    nearest directory above it within product.source_project, else the one page
+    of that name on the declared surfaces, else the basis's standard of that
+    name."""
+    index: dict[str, list[Path]] = {}
+    for page in pages:
+        if page.suffix == ".md":
+            index.setdefault(page.stem, []).append(page)
+    standards = basis_root / "standards" if basis_root is not None else None
+
+    def member(name: str, page: Path) -> tuple[Path | None, str]:
+        directory = page.parent
+        while True:
+            own = directory / f"{name}.md"
+            if own.is_file():
+                return own, ""
+            if directory == root or not _within(directory, root):
+                break
+            directory = directory.parent
+        found = index.get(name, [])
+        if len(found) == 1:
+            return found[0], ""
+        if len(found) > 1:
+            return None, "the member's name names several pages"
+        if standards is not None and (standards / f"{name}.md").is_file():
+            return standards / f"{name}.md", ""
+        return None, ""
+
+    return member
+
+
+def _basis_root(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
+    """The installed basis the store holds, verified against the definition's
+    manifest digest, or the reason its standards are not read."""
+    if store is None:
+        return None, "no store was given"
+    definition = _read_text(bound.definition)
+    try:
+        basis = json.loads(definition or "")["constitution"]["stdo"]["basis"]
+        cut = basis_cut(basis["uri"])
+        report = store.verify(cut, expected_manifest_sha256=basis.get("manifest_sha256"))
+    except (KeyError, TypeError, ValueError, StdoError) as exc:
+        return None, f"the store does not hold the basis: {exc}"
+    if not report["valid"]:
+        return None, "the basis in the store fails verification: " + "; ".join(report["failures"])
+    return Path(report["path"]), ""
+
+
 def _release_version(value: str) -> str:
     return re.sub(r"-?rc[._]?(\d+)$", r"-rc.\1", value.removeprefix("v").replace("_", "."))
 
@@ -1301,26 +1583,24 @@ def _shown(path: Path, root: Path) -> str:
         return str(path)
 
 
-def check_references(
-    definition: Path | str, paths: Iterable[Path | str] = ()
-) -> dict[str, Any]:
-    """The reference-binding report for one Product Definition's authored pages.
+@dataclass
+class _Pages:
+    """What the Product's declared surfaces hold, read once: each page's text,
+    JSON document and place, the entries not read and those that make the
+    report invalid, and the ids and values the binding places declare."""
 
-    The report is a predicate where the definition records the Product's
-    adoption of the rule, and otherwise a measure. A declared surface that does
-    not exist, a symlink on a declared surface and a page that is not UTF-8
-    text make it invalid. It lists every file and directory on a declared
-    surface that it did not read, with the reason.
-    """
-    bound = definition_surfaces(definition)
-    selected = [Path(value).resolve() for value in paths]
-    for value in selected:
-        if not _within(value, bound.root):
-            raise StdoError(f"Checked path is outside product.source_project: {value}")
+    labels: dict[Path, set[str]]
+    not_read: dict[Path, str]
+    invalid: dict[Path, str]
+    texts: dict[Path, str]
+    documents: dict[Path, Any]
+    place_of: dict[Path, str]
+    protocol_ids: set[str]
+    held: set[str]
+    declared: set[str]
 
-    def chosen(path: Path) -> bool:
-        return not selected or any(_within(path, value) for value in selected)
 
+def _read_pages(bound: Surfaces) -> _Pages:
     # Every entry on the declared surfaces, with the labels of the surfaces that hold it.
     labels: dict[Path, set[str]] = {}
     not_read: dict[Path, str] = {}
@@ -1386,12 +1666,73 @@ def check_references(
                 held |= _held_values(
                     "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
                 )
-        if chosen(path):
-            texts[path] = text
-            documents[path] = document
-            place_of[path] = place
+        texts[path] = text
+        documents[path] = document
+        place_of[path] = place
+    return _Pages(labels, not_read, invalid, texts, documents, place_of, protocol_ids, held, declared)
+
+
+def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
+    skip = _region_lines(lines, GENERATED_REGION_MARKERS)
+    if path in bound.bootstrap_targets:
+        skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
+    return skip
+
+
+def _citations(
+    bound: Surfaces, pages: _Pages, path: Path, basis_root: Path | None, member: Any
+) -> tuple[list[Citation], list[dict[str, Any]]]:
+    """The citations one read page makes outside its generated regions."""
+    text = pages.texts[path]
+    skip = _skip_lines(bound, path, text.splitlines())
+    citations, unresolved = _page_citations(
+        text, path, member, pages.documents[path], basis_root, path in bound.definitions
+    )
+    return (
+        [citation for citation in citations if citation.line not in skip],
+        [item for item in unresolved if item["line"] not in skip],
+    )
+
+
+def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:
+    if basis_root is None:
+        return {"read": False, "reason": reason}
+    return {"read": True, "path": str(basis_root / "standards")}
+
+
+def check_references(
+    definition: Path | str, paths: Iterable[Path | str] = (), store: Any = None
+) -> dict[str, Any]:
+    """The reference-binding report for one Product Definition's authored pages.
+
+    The report is a predicate where the definition records the Product's
+    adoption of the rule, and otherwise a measure. A declared surface that does
+    not exist, a symlink on a declared surface and a page that is not UTF-8
+    text make it invalid. It lists every file and directory on a declared
+    surface that it did not read, with the reason. A heading citation that
+    resolves to no present heading or declared id is a dead citation; one into
+    the basis's standards resolves where `store` holds the basis.
+    """
+    bound = definition_surfaces(definition)
+    selected = [Path(value).resolve() for value in paths]
+    for value in selected:
+        if not _within(value, bound.root):
+            raise StdoError(f"Checked path is outside product.source_project: {value}")
+
+    def chosen(path: Path) -> bool:
+        return not selected or any(_within(path, value) for value in selected)
+
+    pages = _read_pages(bound)
+    labels, not_read, invalid = pages.labels, pages.not_read, pages.invalid
+    protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
+    texts = {path: text for path, text in pages.texts.items() if chosen(path)}
+    documents, place_of = pages.documents, pages.place_of
     if selected and not texts and not any(chosen(path) for path in labels):
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
+    basis_root, basis_reason = _basis_root(bound, store)
+    member = _members(labels, basis_root, bound.root)
+    targets = _Targets()
+    unresolved: list[dict[str, Any]] = []
 
     anchors = _Anchors()
     declared_pattern = _declared_pattern(declared)
@@ -1404,17 +1745,14 @@ def check_references(
         if place in SKIPPED_PLACES:
             continue
         lines = text.splitlines()
-        skip = _region_lines(lines, GENERATED_REGION_MARKERS)
-        if path in bound.bootstrap_targets:
-            skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
+        skip = _skip_lines(bound, path, lines)
         binding_lines = None
         two_part_lines: set[int] = set()
         if place == "located-binding-place":
             fragments = {fragment for page, fragment in bound.located if page == path}
             binding_lines = None if "" in fragments else _section_lines(lines, fragments)
             two_part_lines = _two_part_lines(lines, path, bound.dependencies)
-        breaches.extend(
-            scan_page(
+        found = scan_page(
                 text,
                 page=path,
                 shown=shown,
@@ -1430,7 +1768,19 @@ def check_references(
                 quoted=frozenset(_quoted_strings(documents[path])) if place == "evidence-record" else frozenset(),
                 definition=path in bound.definitions,
             )
-        )
+        if "dead-citation" not in PLACE_EXEMPTIONS[place]:
+            citations, ambiguous = _citations(bound, pages, path, basis_root, member)
+            found.extend(
+                Breach(shown, citation.line, "dead-citation", citation.text, False)
+                for citation in citations
+                if not targets.resolves(citation)
+            )
+            unresolved.extend(
+                {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
+                for item in ambiguous
+            )
+        found.sort(key=lambda breach: breach.line)
+        breaches.extend(found)
 
     totals = {kind: 0 for kind in KINDS}
     by_file: dict[str, dict[str, int]] = {}
@@ -1452,6 +1802,8 @@ def check_references(
         "basis": bound.basis,
         "adoption_recorded": bound.adoption_recorded,
         "standing": standing(bound.adoption_recorded),
+        "basis_standards": _basis_standing(basis_root, basis_reason),
+        "citations_unresolved": unresolved,
         "valid": not breaches and not invalid,
         "invalid": [
             {"path": _shown(path, bound.root), "reason": reason}
@@ -1488,6 +1840,10 @@ def render_text(report: dict[str, Any]) -> str:
     ]
     lines += [f"invalid: {item['path']}: {item['reason']}" for item in report.get("invalid", [])]
     lines += [f"not read: {item['path']}: {item['reason']}" for item in report.get("not_read", [])]
+    lines += [
+        f"unresolved: {item['path']}:{item['line']}: {item['text']}: {item['reason']}"
+        for item in report.get("citations_unresolved", [])
+    ]
     exempt = ", ".join(
         f"{key} {len(value)}"
         for key, value in report["places"].items()
@@ -1503,8 +1859,75 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )
+    basis = report.get("basis_standards") or {}
+    if basis and not basis.get("read"):
+        lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
     if report.get("standing") == "measure":
         lines.append(MEASURE)
+    return "\n".join(lines)
+
+
+def _cited_target(bound: Surfaces, target: str, basis_root: Path | None) -> tuple[Path | None, str]:
+    """The page and anchor a `--cited` target names: `<path>#<anchor or heading
+    words>`, the path from product.source_project or, failing that, from the
+    basis; a bare id has no page."""
+    if "#" not in target:
+        return None, target
+    path, _, fragment = target.partition("#")
+    anchor = fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else _anchor_slug(fragment)
+    page = Path(os.path.normpath(bound.root / path))
+    if not page.exists() and basis_root is not None and (basis_root / path).exists():
+        page = Path(os.path.normpath(basis_root / path))
+    return page, anchor
+
+
+def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str, Any]:
+    """Every citation, on the Product's declared surfaces, of one heading or
+    declared id (`<path>#<anchor>`) or of one id (a bare token), whether or not
+    it resolves now: the cost of a rename before it, the repair list after."""
+    bound = definition_surfaces(definition)
+    pages = _read_pages(bound)
+    basis_root, basis_reason = _basis_root(bound, store)
+    member = _members(pages.labels, basis_root, bound.root)
+    page, anchor = _cited_target(bound, target, basis_root)
+    found: list[dict[str, Any]] = []
+    token = None if page is not None else re.compile(r"(?<![\w-])" + re.escape(anchor) + r"(?![\w-])")
+    for path, text in sorted(pages.texts.items()):
+        if pages.place_of[path] in SKIPPED_PLACES:
+            continue
+        shown = _shown(path, bound.root)
+        if token is not None:
+            found.extend(
+                {"path": shown, "line": number, "form": "id", "text": line.strip()}
+                for number, line in enumerate(text.splitlines(), 1)
+                if token.search(line)
+            )
+            continue
+        citations, _ = _citations(bound, pages, path, basis_root, member)
+        found.extend(
+            {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
+            for citation in citations
+            if citation.target == page and anchor in citation.anchors
+        )
+    return {
+        "kind": CITATIONS_KIND,
+        "definition": str(bound.definition),
+        "cited": target,
+        "page": None if page is None else _shown(page, bound.root),
+        "anchor": anchor,
+        "basis_standards": _basis_standing(basis_root, basis_reason),
+        "count": len(found),
+        "citations": found,
+    }
+
+
+def render_citations(listing: dict[str, Any]) -> str:
+    """One line per citation, then whether the basis was read, then the count."""
+    lines = [f"{item['path']}:{item['line']}: {item['form']}: {item['text']}" for item in listing["citations"]]
+    basis = listing.get("basis_standards") or {}
+    if basis and not basis.get("read"):
+        lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
+    lines.append(f"{listing['count']} citations of {listing['cited']}")
     return "\n".join(lines)
 
 

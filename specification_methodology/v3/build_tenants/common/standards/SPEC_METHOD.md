@@ -704,8 +704,10 @@ in evidence, and in a release's record for the releases it relates.
 Evidence binds exactly and names the subject and basis it rests on. The
 other rules of this section hold in those places too (P6, P4b).
 
-A cited element keeps its id or heading while it is live. An id is never
-renumbered or reused for another element: a new element is appended or
+A cited element keeps its id while it is live, and its heading unless
+each citation of the heading changes with it: the Reference check lists
+what cites a heading or id and reports a citation that resolves to nothing.
+An id is never renumbered or reused for another element: a new element is appended or
 takes a new id, and a withdrawn one leaves its id retired, under
 [IDENTITY, Stability](IDENTITY.md#stability) (P3).
 

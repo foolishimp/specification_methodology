@@ -481,15 +481,16 @@ a refusal for missing acceptance as one for a defective basis (P5, P6).
 
 ### Reference check
 
-`check-references --definition <definition> [--json] [<path> ...]` checks
+`check-references --definition <definition> [--json] [--cited <target>] [<path> ...]` checks
 the authored pages of one Product against
 [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding). It
 reports each breach as `<path>:<line>: <kind>: <text found>: <what the
 rule asks instead>`, then a summary by kind; `--json` gives the same report
 as data. It exits 0 when it finds no breach or its report is a measure, 1
 when it finds a breach the rule binds, and 2 when the definition cannot be
-read or the report is invalid. It reads files only: it writes nothing, needs no store and resolves
-no `stdo:` URI (P5, P3).
+read or the report is invalid. It reads files only and writes nothing; it
+reads the basis's standards where the store holds the basis, and the report
+says when it does not (P5, P3).
 
 The command learns what to read from the Product Definition and from
 properties of the files, and keeps no list of waived files (P6, P3):
@@ -602,6 +603,29 @@ release's name as that release's; a digest elsewhere is the method's only
 where it equals the basis's. The definition names its schema by the
 schema's identity, and an override names a clause of the method relative
 to the basis (P3, P6).
+
+A heading citation is a link with a fragment, the plain form "MEMBER,
+Heading words" outside code, or a fragment in a field of the Product
+Definition, a basis-qualified entrypoint's or override's among them. The
+check resolves each against the cited page's present headings, by the
+frame generator's anchor rule, and its declared ids, the `id` and `name`
+attributes; one that resolves to nothing is a dead citation, a breach
+everywhere but a release's record and an evidence record. A member's name
+names the page of that name in the citing page's directory or the nearest
+one above it in the source project, else the one page of that name on the
+declared surfaces, else the basis's standard of that name; a name that
+names several pages is reported as unresolved. In the plain form the
+heading is the longest run of the words, up to a sentence mark, that the
+page holds; one word alone counts only where the words end, at a comma or
+before a word in small letters, and words that spell out the member's name,
+such as an acronym's expansion, cite nothing.
+
+`--cited <path>#<anchor or heading words>` lists, in text and as data,
+every citation of that heading or declared id on the declared surfaces,
+whether it resolves or not, the path read from the source project or else
+from the basis; `--cited <id>` lists each line that holds the id as a whole
+token. A rename is mechanical: list the citers, rename the heading, change
+each citer, and check (P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:

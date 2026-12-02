@@ -26,6 +26,7 @@ from stdo_toolchain.product_definition import install_bootstrap
 from stdo_toolchain.reference_binding import (
     KINDS,
     check_references,
+    cited_by,
     render_text,
     scan_page,
 )
@@ -78,7 +79,7 @@ def write(path: Path, text: str) -> Path:
 
 
 def new_project(
-    root: Path, templates: dict[str, bytes]
+    root: Path, templates: dict[str, bytes], standards: dict[str, bytes] | None = None
 ) -> tuple[Path, Path, Store]:
     """Install a cut that ships `templates`, then make a Product the New Project way.
 
@@ -95,6 +96,8 @@ def new_project(
     directory = fixture.project_root / "specification" / "standards" / "templates"
     for name, data in templates.items():
         write(directory / name, "").write_bytes(data)
+    for name, data in (standards or {}).items():
+        write(fixture.project_root / "specification" / "standards" / name, "").write_bytes(data)
     run_git(fixture.repository, "add", ".")
     run_git(fixture.repository, "commit", "-qm", "setup templates")
     run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
@@ -150,6 +153,10 @@ def new_project(
     return project, definition, store
 
 
+# A basis member that a new Product's pages cite by the plain form.
+BASIS_STANDARDS = {"SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n"}
+
+
 def lawful_templates() -> dict[str, bytes]:
     shipped = {
         name: (SHIPPED_TEMPLATES / name).read_bytes()
@@ -158,7 +165,7 @@ def lawful_templates() -> dict[str, bytes]:
     shipped["PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"] = (
         b"# Project Reference-Frame Basis\n\n"
         b"Each frame is adopted from the basis named by the Product Definition. See\n"
-        b"[SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding).\n"
+        b"SPEC_METHOD, Reference binding.\n"
     )
     shipped["INTENT_TEMPLATE.md"] = b"# Intent\n\nWhat this Product is for.\n"
     shipped["PRODUCT_TEMPLATE.md"] = b"# Product\n\n## Product Terms\n\nThe terms.\n"
@@ -209,9 +216,17 @@ class NewProjectSteelThread(unittest.TestCase):
         made from them passes.
         """
         templates = {name: (SHIPPED_TEMPLATES / name).read_bytes() for name in SETUP_TEMPLATES}
+        standards = {page.name: page.read_bytes() for page in (SOURCE / "standards").glob("*.md")}
         with tempfile.TemporaryDirectory() as temporary:
-            project, definition, _ = new_project(Path(temporary), templates)
-            report = check_references(definition)
+            project, definition, store = new_project(Path(temporary), templates, standards)
+            report = check_references(definition, store=store)
+            # the frame basis's citations resolve where the recipe puts the page: in the basis
+            self.assertTrue(report["basis_standards"]["read"])
+            listing = cited_by(definition, "standards/ACTIVATION.md#closed-result-and-reuse", store=store)
+            self.assertEqual(
+                [(item["path"], item["form"]) for item in listing["citations"]],
+                [("specification/REFERENCE_FRAME_BASIS.md", "plain")] * 4,
+            )
             expected = []
             for name, page in NEW_PROJECT_PAGES.items():
                 expected.extend(
@@ -423,6 +438,7 @@ BREACHES = [
     ("As SPEC_METHOD §4 Procedures requires.", [("section-number", "§4")]),
     ("Under section 10 of the guide.", [("section-number", "section 10")]),
     ("See [Procedures](../SPEC_METHOD.md#4-procedures).", [("numbered-anchor", "../SPEC_METHOD.md#4-procedures")]),
+    ("See [Scope](../SPEC_METHOD.md#scope), a heading it no longer holds.", [("dead-citation", "../SPEC_METHOD.md#scope")]),
     ("## 4. Procedures", [("numbered-heading", "## 4. Procedures")]),
     ("### 11.5D Evidence and bounded decisions", [("numbered-heading", "### 11.5D Evidence and bounded decisions")]),
     ("Then step 3 runs.", [("ordinal", "step 3")]),
@@ -482,6 +498,10 @@ LAWFUL = [
 ]
 
 
+# The page the cases' links cite, beside the Product's specification surfaces.
+CITED_PAGE = "# Spec Method\n\n## Procedures\n\n## 4. Procedures\n\n## Reference binding\n"
+
+
 class EachKind(unittest.TestCase):
     def test_every_kind_has_a_case(self) -> None:
         self.assertEqual({kind for _, found in BREACHES for kind, _ in found}, set(KINDS))
@@ -491,6 +511,7 @@ class EachKind(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             project, definition, _ = new_project(Path(temporary), lawful_templates())
             self.assertTrue(check_references(definition)["valid"])
+            write(project / "specification/SPEC_METHOD.md", CITED_PAGE)
             page = project / "specification/requirements/README.md"
             base = len(page.read_text().splitlines())
             page.write_text(
@@ -515,6 +536,7 @@ class EachKind(unittest.TestCase):
     def test_the_nearest_lawful_text_passes(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project, definition, _ = new_project(Path(temporary), lawful_templates())
+            write(project / "specification/SPEC_METHOD.md", CITED_PAGE)
             page = project / "specification/requirements/README.md"
             page.write_text(page.read_text() + "".join(line + "\n" for line in LAWFUL))
             report = check_references(definition)
@@ -526,16 +548,18 @@ class EachKind(unittest.TestCase):
             root = Path(temporary)
             write(
                 root / "specification/PRODUCT.md",
-                "# Product\n\n## 2026-12-01 ruling\n\n## 3. Scope\n\n"
+                "# Product\n\n## Frames\n\n## 2026-12-01 ruling\n\n## 3. Scope\n\n"
                 "[a](#2026-12-01-ruling) [b](#3-scope) [c](INTENT.md#7-missing)\n",
             )
             report = check_references(definition)
+            # a fragment that names no heading is also a dead citation
             self.assertEqual(
                 [(item[2], item[3]) for item in lines_of(report)],
                 [
                     ("numbered-heading", "## 3. Scope"),
                     ("numbered-anchor", "#3-scope"),
                     ("numbered-anchor", "INTENT.md#7-missing"),
+                    ("dead-citation", "INTENT.md#7-missing"),
                 ],
             )
 
@@ -1510,6 +1534,132 @@ class MethodReleaseAtTheBasis(unittest.TestCase):
             self.assertEqual(code, 0, text)
             self.assertEqual(json.loads(text)["failures"], [])
             self.assertTrue(check_references(definition)["valid"], lines_of(check_references(definition)))
+
+
+class Citations(unittest.TestCase):
+    """A heading citation, a link with a fragment, the plain form "MEMBER, Heading words"
+    or a fragment in the definition, resolves against its page's present headings and
+    declared ids, into the basis's standards where the store holds the basis. One that
+    resolves to nothing is a dead citation; the listing names a heading's citers."""
+
+    CITERS = (
+        "# Requirements\n\n## REQ-NEW-001 First requirement\n\nIt holds.\n\n"
+        "See [the terms](../PRODUCT.md#product-terms).\n"
+        "As PRODUCT, Product Terms says.\n"
+        "A wrapped [link to the\nterms](../PRODUCT.md#product-terms).\n"
+        "Under PRODUCT, Product\nTerms, wrapped.\n"
+        "| Row | PRODUCT, Product Terms |\n"
+        "The rule is SPEC_METHOD, Reference binding.\n"
+        "Not a citation: GOALS, INTENT and PRODUCT; nor `PRODUCT, Product Terms` in code.\n"
+        "Nor [a placeholder](../PRODUCT.md#replace-with-term).\n"
+        "Nor PRODUCT, Product End State, a heading it does not hold, said in [no link](../PRODUCT.md).\n"
+    )
+
+    def project(self, root: Path) -> tuple[Path, Path, Store]:
+        project, definition, store = new_project(root, lawful_templates(), BASIS_STANDARDS)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["product"]["bounded_context"] = {
+            "id": "urn:stdo:bounded-context:new-product",
+            "definition": "./specification/PRODUCT.md#product-terms",
+        }
+        write(definition, json.dumps(document, indent=2) + "\n")
+        write(project / "specification/requirements/README.md", self.CITERS)
+        write(
+            project / "specification/PRODUCT.md",
+            "# Product\n\n## Product Terms\n\nThe terms; [these terms](#product-terms).\nREQ-NEW-001 holds them.\n",
+        )
+        return project, definition, store
+
+    # (path, line) of each citation of PRODUCT, Product Terms in `project`.
+    CITED = [
+        ("specification/PRODUCT.md", 5),
+        ("specification/requirements/README.md", 7),
+        ("specification/requirements/README.md", 8),
+        ("specification/requirements/README.md", 10),
+        ("specification/requirements/README.md", 11),
+        ("specification/requirements/README.md", 13),
+        ("stdo_default.json", 10),
+    ]
+
+    def test_renaming_a_cited_heading_yields_exactly_its_citers_as_dead_citations(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            before = check_references(definition, store=store)
+            self.assertEqual(lines_of(before), [
+                ("specification/requirements/README.md", 17, "dead-citation", "PRODUCT, Product End State"),
+            ])
+            self.assertEqual(before["basis_standards"]["read"], True)
+            listing = cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]], self.CITED)
+            # the heading's words name the same target as its anchor
+            self.assertEqual(
+                cited_by(definition, "specification/PRODUCT.md#Product Terms", store=store)["citations"],
+                listing["citations"],
+            )
+            page = project / "specification/PRODUCT.md"
+            page.write_text(page.read_text().replace("## Product Terms", "## Product Vocabulary"))
+            after = check_references(definition, store=store)
+            dead = [(path, line) for path, line, kind, _ in lines_of(after) if kind == "dead-citation"]
+            self.assertEqual(sorted(set(dead) - {("specification/requirements/README.md", 17)}), self.CITED)
+            self.assertEqual(len(dead), len(self.CITED) + 1)
+            self.assertFalse(after["valid"])
+            # after the rename the listing still names the citers, for the repair
+            self.assertEqual(
+                [(item["path"], item["line"]) for item in
+                 cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)["citations"]],
+                self.CITED,
+            )
+
+    def test_a_citation_into_the_basis_resolves_only_where_the_store_holds_the_basis(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            page = project / "specification/requirements/README.md"
+            page.write_text(page.read_text().replace("SPEC_METHOD, Reference binding", "SPEC_METHOD, Reference rule"))
+            report = check_references(definition, store=store)
+            self.assertIn(
+                ("specification/requirements/README.md", 14, "dead-citation", "SPEC_METHOD, Reference rule"),
+                lines_of(report),
+            )
+            without = check_references(definition)
+            self.assertNotIn(14, [line for path, line, kind, _ in lines_of(without) if kind == "dead-citation"])
+            self.assertEqual(without["basis_standards"]["read"], False)
+            self.assertIn(
+                "basis: citations into the basis's standards are not resolved: no store was given",
+                render_text(without),
+            )
+
+    def test_the_listing_is_an_option_of_the_command_in_text_and_json(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            code, text = run_main(
+                "--store", str(store.root), "check-references", "--definition", str(definition),
+                "--cited", "specification/PRODUCT.md#product-terms",
+            )
+            self.assertEqual(code, 0, text)
+            self.assertEqual(
+                [line.split(": ")[0] for line in text.splitlines()[:-1]],
+                [f"{path}:{line}" for path, line in self.CITED],
+            )
+            self.assertEqual(text.splitlines()[-1], "7 citations of specification/PRODUCT.md#product-terms")
+            code, text = run_main(
+                "--store", str(store.root), "check-references", "--definition", str(definition),
+                "--cited", "REQ-NEW-001", "--json",
+            )
+            self.assertEqual(code, 0, text)
+            listing = json.loads(text)
+            self.assertEqual(listing["kind"], "stdo.reference-citations")
+            self.assertEqual(
+                [(item["path"], item["line"]) for item in listing["citations"]],
+                [("specification/PRODUCT.md", 6), ("specification/requirements/README.md", 3)],
+            )
+
+    def test_the_payload_citations_resolve(self) -> None:
+        """Every heading citation in the shipped standards resolves: the same verdict as
+        the source tree's link check, and the plain form too."""
+        report = check_references(SOURCE.parents[1] / "stdo_3.json", [SOURCE])
+        self.assertEqual(
+            [item for item in report["breaches"] if item["kind"] == "dead-citation"], []
+        )
 
 
 class Adoption(unittest.TestCase):

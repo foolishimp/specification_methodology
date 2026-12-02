@@ -14,7 +14,7 @@ from .composition import verify_fleet_composition
 from .errors import StdoError
 from .git_source import GitSnapshot
 from .manifest import build_manifest, manifest_sha256
-from .reference_binding import check_references, exit_status, render_text
+from .reference_binding import check_references, cited_by, exit_status, render_citations, render_text
 from .product_definition import (
     adopt_definition,
     basis_cut,
@@ -123,6 +123,11 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--definition", type=Path, required=True)
     check.add_argument(
         "--json", action="store_true", help="Print the machine-readable report"
+    )
+    check.add_argument(
+        "--cited",
+        metavar="TARGET",
+        help="List what cites a heading or declared id (<path>#<anchor or heading>) or an id",
     )
     check.add_argument(
         "paths",
@@ -292,7 +297,10 @@ def _run_fleet(arguments: argparse.Namespace, store: Store) -> tuple[Any, int]:
 
 def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "check-references":
-        report = check_references(arguments.definition, arguments.paths)
+        reader = Store(arguments.store)
+        if arguments.cited is not None:
+            return cited_by(arguments.definition, arguments.cited, store=reader), 0
+        report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)
     store = Store(arguments.store)
     if arguments.command == "install":
@@ -384,7 +392,7 @@ def main(argv: list[str] | None = None) -> None:
     try:
         result, exit_code = run(arguments)
         if arguments.command == "check-references" and not arguments.json:
-            print(render_text(result))
+            print(render_citations(result) if arguments.cited is not None else render_text(result))
         else:
             _print(result)
     except StdoError as exc:

@@ -98,7 +98,7 @@ cannot replace the governing source, ticket's admitted claim or current evidence
 - Bind findings and affected acceptance predicates to a violated property,
   supported entry/state, governing operating/threat model and credible causal
   path. An excluded threat gives no guard a retention claim; test presence
-  creates no authority (FOUNDATIONS, Ontology What creates no authority). Internal location alone does not establish trust.
+  creates no authority (FOUNDATIONS, Authority kinds). Internal location alone does not establish trust.
   Preserve supported input, mutable-state, authority and effect checks.
 - For material computational composition or recurrence, evaluate one complete
   producer-to-consumer path, including established facts, invalidators, effects,
@@ -116,8 +116,8 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   unknown impact contained or relabel an older finding's scale. The Executive
   still owns priority and any repair/deferral decision.
 - Never turn technical severity into Executive priority or promotion-boundary
-  effect. Whether a finding blocks promotion is decided by EVALUATION, Acceptance When
-  a finding blocks promotion.
+  effect. Whether a finding blocks promotion is decided by EVALUATION, When a finding
+  blocks promotion.
 - Distinguish repair of a nonconforming candidate under unchanged law from an
   intentional governing change. A failure alone does not require repricing.
 - Diagnose the supported cause using the selected `ACTIVATION` and
