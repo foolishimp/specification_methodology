@@ -305,7 +305,10 @@ no copies!"; the user, in tickets 261123-001543-eae1, 261123-021212-4e94,
 
 The user names a workspace by its URI, a name for the product and a method
 release, and may name a context binding (REQ-ALG-007). Set-up asks for
-nothing else.
+nothing else. Where the address of the method release the user names gives no
+version, from which the definition file's selector of the release's line is
+made, set-up is refused before it writes anything: it says that the address
+names no version, and how a release is named.
 
 Where the workspace lies inside a git repository whose top folder is above it,
 set-up says that the product lies inside a larger repository, and names that
@@ -321,7 +324,12 @@ not ignore it, is set up. Set-up then:
 2. REQ-FLOW-002-S2: installs the method release where the method keeps its releases, and
    verifies it;
 3. REQ-FLOW-002-S3: writes the definition file the method requires: it selects the release by
-   its exact identity, and names the places for the goals, the intent, the
+   its exact identity; names the release's definition schema in the form the
+   release's own definition template names it; records the product's
+   adoption of the method's rule of reference binding where that schema lets
+   a definition record it, so a product set up on such a release is held to
+   the rule from its first page (REQ-METHOD-007); and names the places for
+   the goals, the intent, the
    product definition, the requirements, the three ticket lanes and a build
    tenant, the folder that holds one build of the product;
 4. REQ-FLOW-002-S4: writes the page that says how work on the product is done and accepted: by
@@ -376,6 +384,12 @@ Acceptance:
 - REQ-FLOW-002-A7: Set-up given a context binding whose provider is not on the machine records
   the binding, names the provider, and installs and fetches nothing. Set-up
   given none records none.
+- REQ-FLOW-002-A8: Set-up given a method release whose address names no
+  version is refused, says so, and writes nothing.
+- REQ-FLOW-002-A9: The definition file set-up writes names its schema as the
+  given release's definition template does, and records adoption of the rule
+  of reference binding exactly where the release's definition schema lets a
+  definition record it.
 
 From: product definition, "Set up"; intent, model, "in one workspace: the
 folder that holds the product being built", guard rails 2 and 4 and outcome 5;

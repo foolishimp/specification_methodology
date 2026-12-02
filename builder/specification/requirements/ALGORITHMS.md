@@ -381,8 +381,9 @@ to do its work. It holds:
   reads from and into, the word that marks a requirement as deferred, and the
   families of another product. For `references`, the places it reads, that
   each page there names what it cites by a stable name, and that the
-  framework checks it (REQ-METHOD-007); a run whose method manager has no
-  reference check gives no line of it. For the first vector's working
+  framework checks it (REQ-METHOD-007); a run that leaves the check out, its
+  method manager having none and the definition file recording no adoption
+  of the rule, gives no line of it. For the first vector's working
   session, also that the ticket's term composes (REQ-METHOD-006).
 - **The authority and the territory.** That no capability envelope, and so
   no context capacity, is declared for the session. What the session may
