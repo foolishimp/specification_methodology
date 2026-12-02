@@ -84,6 +84,25 @@ class NewProjectRecipe(unittest.TestCase):
         self.assertIn('"$STDO_PYTHON" -m venv', shell)
         self.assertIn('"${STDO_PYTHON:?', shell)
 
+    def test_the_asset_names_take_the_tag_of_the_interpreter(self) -> None:
+        """REPAIR11 B3: the recipe copies no interpreter tag into an asset's name; it derives
+        the tag from the one interpreter Prerequisites sets, so the version is stated once, in
+        the release note's Distribution."""
+        shell = "\n".join(outside_heredocs(block) for block in shell_blocks())
+        self.assertEqual(re.findall(r"cp3\d+|python3\d\d", shell), [])
+        derive = re.search(r"^STDO_PYTHON_TAG=.*$", shell, re.M)
+        self.assertIsNotNone(derive)
+        for name in ("macos-arm64-cp$STDO_PYTHON_TAG.zip", "python$STDO_PYTHON_TAG.txt",
+                     "requirements-macos-arm64-cp$STDO_PYTHON_TAG.txt"):
+            self.assertIn(name, shell)
+        for python in self.interpreters():
+            with self.subTest(python=python), tempfile.TemporaryDirectory() as temporary:
+                completed = run_block(derive[0] + '\nprintf "%s" "$STDO_PYTHON_TAG"', Path(temporary), python)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                version = subprocess.run([python, "-c", "import sys; print(*sys.version_info[:2], sep='')"],
+                                         capture_output=True, text=True, check=True).stdout.strip()
+                self.assertEqual(completed.stdout, version)
+
     def test_the_product_directory_is_set_before_the_first_product_file(self) -> None:
         text = new_project_text()
         self.assertLess(text.index('cd "$STDO_PRODUCT_DIR"'), text.index("./stdo_default.json"))

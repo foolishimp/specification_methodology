@@ -490,9 +490,9 @@ own version, the wheel version, except as Changes to the manager says; its
 third-party wheels and constraints are those of 3.1.0.
 
 The manager, its offline runtime and its constraints are for CPython 3.13,
-the `cp313` and `python313` of their names; the other pages cite this
-paragraph, and Getting Started's Prerequisites says how to get that
-interpreter. Three steps of the New Project recipe run on the system Python 3
+whose tag their names carry as `cp313` and `python313`. Getting Started's
+Prerequisites cites this paragraph for that interpreter and says how to get
+it, and its New Project recipe derives the tag from the interpreter it runs. Three steps of the New Project recipe run on the system Python 3
 of macOS as well: the template copy, the reads of the paths `stdo resolve`
 prints, and the basis bind; so does the plugin's `scripts/read_basis.py`.
 Downloading and verifying the assets, the manager's environment and the

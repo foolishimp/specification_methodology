@@ -441,7 +441,9 @@ constraints, its offline runtime for macOS arm64 and the CPython of
 [Prerequisites](#prerequisites), one archive each for Purpose Context and STDO
 Skills, and the cohort record. The following manager recipe selects Git,
 macOS arm64 and that CPython, and runs every Python step with
-`"$STDO_PYTHON"`. It creates a new explicit environment, store
+`"$STDO_PYTHON"`. The runtime's and the constraints' names carry that
+CPython's tag, which the recipe derives from `"$STDO_PYTHON"`, so another
+CPython finds no asset of that name and the download stops. It creates a new explicit environment, store
 and directory for the two companion Products. Other platforms use the
 exact constraints with their own compatible wheel acquisition and
 verification; the listed runtime does not qualify them.
@@ -452,6 +454,7 @@ set -eu
 : "${STDO_PYTHON:?set STDO_PYTHON to the CPython that Prerequisites names}"
 STDO_CUT="v$STDO_VERSION"
 STDO_WHEEL_VERSION="$(printf '%s\n' "$STDO_VERSION" | sed 's/-rc\./rc/')"
+STDO_PYTHON_TAG="$("$STDO_PYTHON" -c 'import sys; print(*sys.version_info[:2], sep="")')"
 STDO_ASSETS="https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2F$STDO_CUT"
 STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-$STDO_VERSION"
 STDO_STORE_ROOT="$HOME/.local/share/stdo-store-$STDO_VERSION"
@@ -460,7 +463,8 @@ STDO_DOWNLOAD_DIR="$(mktemp -d)"
 curl --fail --location --output "$STDO_DOWNLOAD_DIR/release.json" \
   "https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2F$STDO_CUT"
 set -- "stdo_toolchain-$STDO_WHEEL_VERSION-py3-none-any.whl" "stdo-$STDO_CUT-manifest.json" \
-  "stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip" "stdo-manager-constraints-$STDO_CUT-python313.txt" \
+  "stdo-manager-runtime-$STDO_CUT-macos-arm64-cp$STDO_PYTHON_TAG.zip" \
+  "stdo-manager-constraints-$STDO_CUT-python$STDO_PYTHON_TAG.txt" \
   "stdo-purpose-context-$STDO_CUT.zip" "stdo-skills-$STDO_CUT.zip" "cohort-release-$STDO_CUT.json"
 for asset in "$@"; do
   curl --fail --location --output "$STDO_DOWNLOAD_DIR/$asset" "$STDO_ASSETS/$asset"
@@ -482,9 +486,9 @@ for asset in assets:
 PYVERIFY
 test ! -e "$STDO_MANAGER_ENV" && test ! -L "$STDO_MANAGER_ENV"
 test ! -e "$STDO_PRODUCTS_ROOT" && test ! -L "$STDO_PRODUCTS_ROOT"
-"$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
+"$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp$STDO_PYTHON_TAG.zip" "$STDO_DOWNLOAD_DIR/runtime"
 "$STDO_PYTHON" -m venv "$STDO_MANAGER_ENV"
-"$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp313.txt"
+"$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp$STDO_PYTHON_TAG.txt"
 "$STDO_MANAGER_ENV/bin/python" -m pip check
 stdo() { "$STDO_MANAGER_ENV/bin/stdo" --store "$STDO_STORE_ROOT" "$@"; }
 stdo --version
