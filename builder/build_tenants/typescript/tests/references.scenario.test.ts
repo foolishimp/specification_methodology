@@ -67,9 +67,10 @@ type Mode = "judges" | "measures" | "none"
  * before it. Where it has the check, the check answers its help, and reports, as the method's check does, a breach of the kind
  * `section-number` on each line of the pages given that cites a section by its number: judged, exit 1 where there is one, or as a measure,
  * exit 0. Without it, the command is not known, and it exits with 2. The places `unread` gives, each with its reason, are listed in its
- * report as not read and are not read, where they lie under the places given, as the method's check lists them. Each call is kept, one per line.
+ * report as not read and are not read, where they lie under the places given, as the method's check lists them; one marked `present` is
+ * listed only while a file is there, as the method's check lists a generated record. Each call is kept, one per line.
  */
-function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string }[] = []): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
+function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = []): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
   const bin = temporary("stdo-references-manager-")
   const calls = join(bin, "calls")
@@ -84,7 +85,7 @@ if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument c
 if (args[1] === "--help") { console.log("usage: stdo check-references --definition DEFINITION [--json] [paths ...]"); process.exit(0) }
 const given = args.slice(args.indexOf("--json") + 1)
 const under = (p, place) => p === place || p.startsWith(place + "/")
-const not_read = ${JSON.stringify(unread)}.filter((u) => given.some((g) => under(u.path, g)))
+const not_read = ${JSON.stringify(unread)}.filter((u) => given.some((g) => under(u.path, g)) && (u.present !== true || fs.existsSync(u.path))).map((u) => ({ path: u.path, reason: u.reason }))
 const pages = (p) => not_read.some((u) => u.path === p) ? [] : fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((n) => pages(path.join(p, n))) : [p]
 const breaches = given.flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
   /section [0-9]/.test(l) ? [{ path: f, line: i + 1, kind: "section-number", text: /section [0-9]+/.exec(l)[0], in_code: false, instead: "cite the section by its heading" }] : []))
@@ -255,7 +256,34 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(stand.calls()).toContainEqual(["check-references", "--definition", definitionOf(ws), "--json", "specification/requirements"])
   }, 180_000)
 
-  it("REQ-METHOD-007-A3: with a manager that has no reference check, in a product that records no adoption, a run says so once, runs none, gives no packet a line of it, and closes each step as it would without it", async () => {
+  it("REQ-METHOD-007-A7: a place the check listed as not read on a session's first check, and not on the check after the next session, is said once, after the run's ending, with its reason (D279)", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const RECORD = "specification/requirements/rules.json"
+    const REASON = "generated record: marked linguist-generated"
+    // The stand-in lists the record as not read only while it is there.
+    const stand = manager(ws.env, "judges", [{ path: RECORD, reason: REASON, present: true }])
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    // The first session that writes the specification cites a section of the method by its number, and writes the record and the attribute
+    // that marks it generated; the next writes the fixture's pages again and removes the record.
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\nprintf '%s\\n' 'rules.json linguist-generated' > specification/requirements/.gitattributes\nprintf '{"see": "%s"}\\n' '${CITES}' > ${RECORD}\n`)
+    const seen = join(agent.state, "seen")
+    agent.each("write-specification.work", `if [ -f "${seen}" ]; then rm -f ${RECORD}; else : > "${seen}"; fi\n`)
+    const { first, second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    expect(ws.read(RECORD)).toBeUndefined()
+    // The check after the next session listed nothing; the run still says the place its first check listed, once, with the reason.
+    expect(lines(second.out, UNREAD)).toEqual([`${UNREAD}this place of the product, for the reason it gives: ${RECORD} (${REASON}).`])
+    expect(first.out).not.toContain(UNREAD)
+    expect(second.out).not.toContain(CITES)
+    // The requirements were checked after each of the two sessions.
+    expect(stand.calls().filter((c) => c[0] === "check-references" && c[1] === "--definition" && c.at(-1) === "specification/requirements").length).toBeGreaterThanOrEqual(2)
+  }, 180_000)
+
+  it("REQ-METHOD-007-A3:with a manager that has no reference check, in a product that records no adoption, a run says so once, runs none, gives no packet a line of it, and closes each step as it would without it", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
     adopt(ws, false)
