@@ -187,7 +187,7 @@ The standing of the consequences below is stated in
 RF-012, and the mapping of the outcomes of [Method functions](#method-functions) and the coverage statuses of
 [Workspace coverage](#workspace-coverage) into the core, apply the core result algebra and its refinement rule;
 they are traced in family F3 at
-[FOUNDATIONS, Results](FOUNDATIONS.md#results), and the rows above trace
+[FOUNDATIONS, Results](FOUNDATIONS.md#results), and the family table traces
 only what those rules decide about frames. CC-9 of [Core claims](#core-claims) and V-8 of [Violations](#violations)
 state RF-012 and go with it to F3. [Core claims](#core-claims) states ten core claims that the rules
 named in the rows, or RF-012, make precise; it adds no rule of its own. [Violations](#violations)
@@ -205,7 +205,7 @@ its own locus:
 - F1-R2, atomic at engagement altitude: no separate consumer applies. The distinction binds the frame declarations that [Frame-set declaration](#frame-set-declaration) and [Minimal declarations](#minimal-declarations) of this member govern; the semantic-contraction law the choice column leaves to an adopting method, such as [DESIGN_MODULE, Prime law](DESIGN_MODULE.md#prime-law), is that method's own rule and applies no row here.
 - F1-R3, scope: [PRODUCT_DEFINITION, Semantic-resolution conformance cases](PRODUCT_DEFINITION.md#semantic-resolution-conformance-cases), whose `Frame` case keeps a same-spelled runtime carrier outside this context.
 - F1-R4, imports: no separate consumer applies. The declaration binds this member alone; its rule is [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members), traced in family F12, and the sections of this member use the imported concepts under it.
-- F1-R5, the frame as a finite specification: [ACTIVATION, Configuration](ACTIVATION.md#configuration), for the active frame configuration; the other objects the row names are used by this member's own sections, which the rows below trace.
+- F1-R5, the frame as a finite specification: [ACTIVATION, Configuration](ACTIVATION.md#configuration), for the active frame configuration; the other objects the row names are used by this member's own sections, which the family table's other rows trace.
 - F1-R6, evaluation relativity: [Revision actions](#revision-actions), through DO-1 of the diagnostic order; the [EXECUTIVE_BASELINE family table](EXECUTIVE_BASELINE.md#foundation-to-law), whose row for specialist frames applies the declaration requirement.
 - F1-R7, finite attention and the size measurement: [ACTIVATION, The step](ACTIVATION.md#the-step); [CONFORMANCE, Construction trials](CONFORMANCE.md#construction-trials); [SPEC_METHOD, Build-tenant binding](SPEC_METHOD.md#build-tenant-binding); [EVALUATION, Frame qualification](EVALUATION.md#frame-qualification); [EXECUTIVE_BASELINE, The three duties](EXECUTIVE_BASELINE.md#the-three-duties).
 - F1-R8, material sufficiency: [IDENTITY, Boundaries and sufficiency claims](IDENTITY.md#boundaries-and-sufficiency-claims); [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J26.

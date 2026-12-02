@@ -76,8 +76,8 @@ internal HOW or replacing the workspace's authoritative inputs (P0, P6).
 
 ### Foundation to law
 
-This member is material family F18, outcome-driven development. The table
-below shows which of its rules follow from which premises, in the format
+This member is material family F18, outcome-driven development. The family
+table shows which of its rules follow from which premises, in the format
 of [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. Under
 [PROFILES, The boundary](PROFILES.md#the-boundary) the family imports the families

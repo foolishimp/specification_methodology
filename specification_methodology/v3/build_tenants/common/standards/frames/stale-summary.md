@@ -38,10 +38,10 @@ Routes, in bytes:
 10. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923.
 11. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
 12. [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 686.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 13.
 15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23947; family-table rows F13-R1, F13-R2, F13-R3, F13-R8, F13-R9 and F13-R11 of 11.
+16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R1, F13-R2, F13-R3, F13-R8, F13-R9 and F13-R11 of 11.
 17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
@@ -74,7 +74,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 179141; read first 12811; bound outside the routes 44897.
+Bytes: routes 179165; read first 12811; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

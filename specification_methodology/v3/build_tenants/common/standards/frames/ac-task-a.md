@@ -26,7 +26,7 @@ Routes, in bytes:
 
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 2. [AXIOMATIC_CALCULUS, Signature](../AXIOMATIC_CALCULUS.md#signature): 4751.
-3. [AXIOMATIC_CALCULUS, Typed records](../AXIOMATIC_CALCULUS.md#typed-records): 3334.
+3. [AXIOMATIC_CALCULUS, Typed records](../AXIOMATIC_CALCULUS.md#typed-records): 3335.
 4. [AXIOMATIC_CALCULUS, AC-002 Scoped identity](../AXIOMATIC_CALCULUS.md#ac-002-scoped-identity): 885.
 5. [AXIOMATIC_CALCULUS, AC-003 Reference closure](../AXIOMATIC_CALCULUS.md#ac-003-reference-closure): 435.
 6. [AXIOMATIC_CALCULUS, AC-005 Authority conservation](../AXIOMATIC_CALCULUS.md#ac-005-authority-conservation): 487.
@@ -37,10 +37,10 @@ Routes, in bytes:
 11. [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6882.
 12. [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 560.
 13. [AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds): 10689.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27162; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
 18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 19. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
 20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 169306; read first 14177; bound outside the routes 44897.
+Bytes: routes 169301; read first 14178; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -28,7 +28,7 @@ The owning sections for assessment, review results, recording before return, sto
 Routes, in bytes, each with what it decides:
 
 1. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; which material is evidence, and which defines meaning.
-2. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4657; whether the assessment is independent, and the protocol it follows.
+2. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794; whether the assessment is independent, and the protocol it follows.
 3. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239; what the review must return.
 4. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520; whether the result keeps meaning, evidence and verdict apart.
 5. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683; which fields the result fills.
@@ -38,7 +38,7 @@ Routes, in bytes, each with what it decides:
 9. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
 10. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2228; which severity a finding takes.
 11. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375; what provenance the expected answer and the run each need.
-12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; how a result is refined, and what it establishes.
+12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
 13. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 12; which core value each predicate takes.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
@@ -75,7 +75,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Capability Envelope
 
-Bytes: routes 120205; read first 18222; bound outside the routes 41522.
+Bytes: routes 120335; read first 18359; bound outside the routes 41522.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

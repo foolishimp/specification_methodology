@@ -554,8 +554,14 @@ The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
 number, a link to a numbered heading's anchor, a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
-condition or other part, or an ordinal word that names one) and a line or
-line range. The check knows an id by its form, a token of letters and
+condition or other part; an ordinal, opening or closing word that names a
+part of a page or a part of a named element; a part of a page named by its
+neighbour or by its direction from the citing text) and a line or line
+range, also where the words wrap across a line of a paragraph. A position
+names a place that an edit moves, not the thing, so a citation names the
+section, row or id instead. "Above" or "below" after what the thing is,
+such as a predicate, and the next step of a procedure name no place and are
+not positions. The check knows an id by its form, a token of letters and
 digits, such as a requirement's acceptance id, and a UUID as an id, not a
 digest. It reads a two-part number as a version only where a word places
 it as one: a leading `v`, a series, a release word, "or later" or "or
@@ -1013,7 +1019,7 @@ P1, P6).
 
 ### Product composition contract
 
-The following clauses apply the shared authority, identity, context,
+This section's clauses apply the shared authority, identity, context,
 preservation and change laws to Product composition. They define no second
 admission or result algebra. A Product may consume, coordinate or assess
 another Product through its declared relation; these roles are neither a closed

@@ -147,7 +147,7 @@ P6).
 
 ### Foundation to law
 
-This member is material family F9, the `a_c` calculus. The table below
+This member is material family F9, the `a_c` calculus. The family table
 shows which of its rules follow from which premises, in the format of
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. Instance premises,
@@ -334,7 +334,7 @@ that every tuple relation is preserved or explicitly refused (P1, P4b).
 
 ## Typed records
 
-The following subsections define the exact shapes of five of the eight
+This section's subsections define the exact shapes of five of the eight
 core record families. `SemanticObject`, `TypedRelation`, `Constraint`,
 `Latitude` and `Residual` populate `O`, `E`, `C`, `L` and `X`. The
 traversal record ([Traversals and functor kinds](#traversals-and-functor-kinds)), the transformation record (AC-013) and the judgment

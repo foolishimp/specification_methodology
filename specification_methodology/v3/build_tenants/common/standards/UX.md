@@ -86,7 +86,7 @@ its recorded residual; until one of them is taken, the ambiguity is
 
 ### Foundation to law
 
-This member is material family F20, UX. The table below shows which of
+This member is material family F20, UX. The family table shows which of
 its rules follow from which premises, in the format of
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. The family imports
@@ -152,7 +152,7 @@ its own locus:
 - F20-R6, the accessibility minimum: [Adoption](#adoption), UA-8; [UX sprint compliance escrow](#ux-sprint-compliance-escrow), which may defer and cannot erase the [Accessibility minimum](#accessibility-minimum) obligations that closure requires; [Failure patterns](#failure-patterns), FP-9; [Review questions](#review-questions), RQ-10; [Results of this profile](#results-of-this-profile), closure obligations.
 - F20-R7, the process model without stack mandate and realisation discretion: [Adoption](#adoption), UA-2; [Review questions](#review-questions), RQ-11; [Results of this profile](#results-of-this-profile), surface review, which applies the stricter of the two compliance tests under [Authority](#authority)'s fail-closed rule, with the ambiguity retained for the governing authority.
 - F20-R8, authority and composition: [Adoption](#adoption), where Product authority adopts the profile under [Authority](#authority) and records the adoption per project; [Failure patterns](#failure-patterns), FP-16; [Results of this profile](#results-of-this-profile), Fail closed, which returns the surface review's value under the stricter interpretation and leaves the other two exits of [Authority](#authority) as a re-entry or a recorded scope.
-- F20-R9, scaffold exemption and sprint compliance escrow: [Relationship to other members](#relationship-to-other-members), where UX work may use sprint compliance escrow under [Adoption](#adoption); [Failure patterns](#failure-patterns), FP-15 and FP-17; [Review questions](#review-questions), RQ-10 and RQ-14; [Results of this profile](#results-of-this-profile), closure obligations, and its closing paragraph, where an exempt scaffold is a recorded scope and the six close classifications stay [TICKETS, Sprint rules](TICKETS.md#sprint-rules)'s.
+- F20-R9, scaffold exemption and sprint compliance escrow: [Relationship to other members](#relationship-to-other-members), where UX work may use sprint compliance escrow under [Adoption](#adoption); [Failure patterns](#failure-patterns), FP-15 and FP-17; [Review questions](#review-questions), RQ-10 and RQ-14; [Results of this profile](#results-of-this-profile), closure obligations, where an exempt scaffold is a recorded scope and the six close classifications stay [TICKETS, Sprint rules](TICKETS.md#sprint-rules)'s.
 - F20-R10, the results of this profile: [Authority](#authority), [Product truth and admitted carriers](#product-truth-and-admitted-carriers), [Process model without stack mandate](#process-model-without-stack-mandate) and [Realisation discretion](#realisation-discretion), each of which states its test or exit and leaves the result to [Results of this profile](#results-of-this-profile); no section of another member returns these values, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this section.
 
 Each consumer applies the rule and decides nothing the owning section does
@@ -808,8 +808,8 @@ two exits of [Authority](#authority), is a re-entry or a scope recorded in the
 design module, not a value of this section (P5, P6).
 
 Blocked for want of a carrier ([Product truth and admitted carriers](#product-truth-and-admitted-carriers), [Carrier binding](#carrier-binding)). The surface's carrier admission
-returns `carrier_missing`, and its review returns `violation` ([Failure patterns](#failure-patterns) pattern
-13), each for its own predicate. A construction step that needs the
+returns `carrier_missing`, and its review returns `violation` ([Failure patterns](#failure-patterns),
+FP-13), each for its own predicate. A construction step that needs the
 missing carrier stops with `re_entry_requested(authority)`, which
 [ACTIVATION, Construction availability](ACTIVATION.md#construction-availability)
 maps; the stop names the missing carrier, its owner in the product's

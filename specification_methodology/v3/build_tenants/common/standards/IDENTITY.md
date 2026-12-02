@@ -40,7 +40,7 @@ semantic identity law for its own constitutional objects (P3, P6).
 
 ### Foundation to law
 
-This member is material family F8, identity. The table below shows which
+This member is material family F8, identity. The family table shows which
 of its rules follow from which premises, in the format of
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. Instance premises,

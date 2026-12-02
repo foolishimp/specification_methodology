@@ -144,7 +144,7 @@ scoped to boundaries this profile governs; every rule below refines it
 
 ### Foundation to law
 
-This member is material family F17, software design. The table below
+This member is material family F17, software design. The family table
 shows which of its rules follow from which premises, in the format of
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. An actor enters the

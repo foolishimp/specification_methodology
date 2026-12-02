@@ -29,7 +29,7 @@ Routes, in bytes:
 3. [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
 4. [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1537.
 5. [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9050.
-6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26265.
+6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26294.
 7. [TRAVERSAL_OCCURRENCE, Occurrence identity](../TRAVERSAL_OCCURRENCE.md#occurrence-identity): 2066.
 8. [TRAVERSAL_OCCURRENCE, Candidate, judgment, event and relation separation](../TRAVERSAL_OCCURRENCE.md#candidate-judgment-event-and-relation-separation): 4775.
 9. [TRAVERSAL_OCCURRENCE, Causality and typed lineage](../TRAVERSAL_OCCURRENCE.md#causality-and-typed-lineage): 1078.
@@ -37,11 +37,11 @@ Routes, in bytes:
 11. [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
 12. [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1225.
 13. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42053; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 14.
 16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27162; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
-18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13723; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
+17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
+18. [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13679; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
 19. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 212927; read first 9254; bound outside the routes 44897.
+Bytes: routes 212906; read first 9254; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

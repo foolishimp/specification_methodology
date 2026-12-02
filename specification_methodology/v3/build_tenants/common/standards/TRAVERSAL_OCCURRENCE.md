@@ -51,7 +51,7 @@ consumer identities (P6, P1).
 
 ### Foundation to law
 
-This member is material family F19, traversal occurrence. The table below
+This member is material family F19, traversal occurrence. The family table
 shows which of its rules follow from which premises, in the format of
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law),
 which also states the standing of the consequences. The family imports
@@ -96,13 +96,13 @@ its own locus:
 
 - F19-R1, the imported calculus boundary and the closed populations: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), where a defect against any of the five closed populations refuses as a falsified structural constraint and a basis mismatch at model validation or structural admission carries `refuse_invalid_basis`; [Exclusions](#exclusions), under which the profile is no change to pure `a_c`; [Conformance obligations](#conformance-obligations), CO-1, CO-2, CO-9 and CO-21.
 - F19-R2, occurrence identity, correction without erasure and immutable iteration history: [Closed relation families](#closed-relation-families), whose `application_of` target equals the exact application seed and whose `corrects_event` does not erase its target; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraint `occurrence_seed_complete` and judgment `occurrence_admission`, where a missing seed retains `hold`; [Conformance obligations](#conformance-obligations), CO-3, CO-14 and CO-15, and CO-18 for correction selection.
-- F19-R3, mutable reality conservation: [Scope](#scope), whose closing paragraph defines no state store or rollback mechanism; [Conformance obligations](#conformance-obligations), CO-13; otherwise no separate consumer applies, because whether snapshot or rollback exists is a separately authorised application of the adopting Product, as the choice column states.
+- F19-R3, mutable reality conservation: [Scope](#scope), which defines no state store or rollback mechanism; [Conformance obligations](#conformance-obligations), CO-13; otherwise no separate consumer applies, because whether snapshot or rollback exists is a separately authorised application of the adopting Product, as the choice column states.
 - F19-R4, the effect relation and its grant: [Closed relation families](#closed-relation-families), whose `invokes_effect` requires an exact operation grant and whose `authorized_by` checks the grant against operation kind, target and territory; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `pre_effect_current` and `operation_grant_contains_effect` and judgment `effect_readiness`, whose `unauthorized` or `stale` value never dispatches an effect; [Conformance obligations](#conformance-obligations), CO-10, CO-11 and CO-16.
 - F19-R5, candidate, judgment, event and relation separation, and precedence: [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), judgments `claim_admission`, `event_admission` and `semantic_cut_admission` with constraint `relation_claim_admissible`, and the refusal cause of a cross-basis required edge; [Exclusions](#exclusions), under which the profile is no admission, evaluation or decision authority; [Conformance obligations](#conformance-obligations), CO-4, CO-5 and CO-6.
 - F19-R6, causality, typed lineage and seed acyclicity: [Closed relation families](#closed-relation-families), whose `identity_depends_on`, `causally_precedes_occurrence` and `causally_precedes_event` are acyclic and carry only admitted material cause; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `identity_dependency_acyclic`, `occurrence_causation_acyclic` and `event_causation_acyclic` and residual `unresolved_cause`; [Exclusions](#exclusions), under which the profile claims no acyclicity for every typed lineage graph; [Conformance obligations](#conformance-obligations), CO-3, CO-7, CO-8 and CO-19.
 - F19-R7, event frontier, projection, atomic semantic admission and scope conservation: [Closed relation families](#closed-relation-families), whose `event_for` is permitted only by the event's declared scope law, whose `frontier_contains` is complete membership under one exact frontier basis and whose `projects_frontier` binds exactly one unchanged frontier; [Closed constraint, judgment, residual and stop kinds](#closed-constraint-judgment-residual-and-stop-kinds), constraints `semantic_cut_complete`, `event_scope_compatible` and `frontier_complete`, judgment `frontier_projection` and residuals `unresolved_scope`, `competing_lineage` and `stale_frontier`; [Exclusions](#exclusions), under which the profile is no event store or projection implementation and no guarantee that every framework event belongs to an occurrence; [Conformance obligations](#conformance-obligations), CO-9, CO-17 and CO-18.
 - F19-R8, the closed kinds and the effect dispositions in the core: [Conformance obligations](#conformance-obligations), CO-12; otherwise no separate consumer applies. The mapped values are returned by the judgments, stops and dispositions that this row's sections close, and the core they map to is [FOUNDATIONS, Results](FOUNDATIONS.md#results), which owns it and applies no rule of this row.
-- F19-R9, authority and adoption: [Conformance obligations](#conformance-obligations), CO-20, and its closing paragraph, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
+- F19-R9, authority and adoption: [Conformance obligations](#conformance-obligations), CO-20, under which a representative example or checker becomes no occurrence engine or semantic authority; [Exclusions](#exclusions), under which the profile is no mandatory profile and no mutation, admission, evaluation or decision authority. No section of another member applies a rule of this profile; an adopting Product does, under the declarations this section lists, and its adoption is Product authority's under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis), as the choice column states, which names every available profile and applies no rule of this section.
 
 Each consumer applies the rule and decides nothing the owning section does
 not (P2, P6).
@@ -775,8 +775,8 @@ Every constraint predicate returns exactly one of `satisfied`,
 `falsified`, `indeterminate` or `invalid_basis`. This value set refines
 the constraint outcomes of
 [AXIOMATIC_CALCULUS AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
-by excluding `out_of_frame`. The reason: each constraint in the table
-below is evaluated only on the record kind its row names and inside the
+by excluding `out_of_frame`. The reason: each constraint in this section's
+table of constraint kinds is evaluated only on the record kind its row names and inside the
 scope its row declares, so AC-007's out-of-scope case, a predicate asked
 outside its `applies_to`, does not arise. An event whose declared scope
 conflicts with the admitting authority falsifies `event_scope_compatible`;
@@ -1009,7 +1009,7 @@ This mapping holds for every traversal under this profile's signature; a
 traversal does not re-map it. `hold`, `gap`, `refusal(constraint)` and
 `refusal(basis)` have the meanings and core values that
 [AXIOMATIC_CALCULUS AC-007](AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal)
-gives them, as the table above states. A traversal record's `stop_states`
+gives them, as the mapping's table states. A traversal record's `stop_states`
 may refine those four values by cause for that traversal, by a binding
 declared in the shape of [PROFILES, The boundary](PROFILES.md#the-boundary): its
 direction, preserved meaning, narrowed scope and invalidation. A refined

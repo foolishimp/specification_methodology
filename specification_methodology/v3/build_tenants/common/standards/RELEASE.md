@@ -97,7 +97,7 @@ services, some claims depend on services outside the carrier; successor
 lines, a product evolves from a predecessor release whose claims may
 affect it. The index also assigns to this family
 [FOUNDATIONS, Product lineage objects](FOUNDATIONS.md#product-lineage-objects);
-the table traces that section in its first two rows, whose rule column
+the table traces that section in F15-R1 and F15-R2, whose rule column
 names it, and owns none of it. Each commitment's standing is written as
 the table of commitments in [FOUNDATIONS, Commitments](FOUNDATIONS.md#commitments) states it.
 

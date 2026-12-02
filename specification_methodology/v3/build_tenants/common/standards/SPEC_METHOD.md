@@ -1296,8 +1296,8 @@ human adjudication. A person who relays, records or carries out a step
 does not adjudicate by doing so, and a person who carries or decides a
 declared ambiguity where policy permits it, without that admission, acts
 under the policy and recording that govern lawful probabilistic
-processing; who performs an operation does not decide its kind ([Build-tenant binding](#build-tenant-binding), rule
-2). The default governance model: ambiguity
+processing; who performs an operation does not decide its kind ([Build-tenant binding](#build-tenant-binding), Selection
+rule). The default governance model: ambiguity
 may be carried or decided by lawful probabilistic processing when project
 policy allows it; it may be escalated to explicit human adjudication when
 project policy requires it; the threshold between those actions is
@@ -1664,8 +1664,8 @@ live surface. The two relate as follows, and are not one classification:
   Orphaned, with that table's meanings.
 
 For other inherited
-constitutional material the classes keep their names and the steps
-above. They are declared states of the new line's surfaces and, as [The chain](#the-chain)
+constitutional material the classes keep their names and this
+section's steps. They are declared states of the new line's surfaces and, as [The chain](#the-chain)
 states, none of them is or supplies the
 [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015)
 disposition of a predecessor claim (P3, P6). Purpose and material
