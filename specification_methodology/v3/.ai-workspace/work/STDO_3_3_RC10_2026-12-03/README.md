@@ -143,6 +143,14 @@ rc.9's groups ran again with its command names, except as stated.
   record now; the manager's offline install under the system Python
   refuses, as `PREPUBLICATION.md` now states (rc.9's scope record kept a
   stale "not tried" line).
+- `read-basis-system-python` (4), outside the check record and run after
+  both records bound their inputs: the plugin's `scripts/read_basis.py
+  check` under `/usr/bin/python3` (3.9.6), with `HOME` and `TMPDIR` under
+  `rc.10-work` (`rc.10-work/env-read-basis-system-python.json`), prints
+  the same bytes as under CPython 3.13 (`cases/basis-check`) and refuses
+  the wrong digest. The release note also says the reads of the paths
+  `stdo resolve` prints run on the system Python; that was not run
+  separately.
 - `recipe` (26): below.
 - `index` (23), `pc-freeze` (9), `pc-commit-b` (9): Purpose Context.
 - `companions/runs` (17): the archives, built twice, byte-equal.

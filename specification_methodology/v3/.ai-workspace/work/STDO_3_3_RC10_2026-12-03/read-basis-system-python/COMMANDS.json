@@ -1,0 +1,81 @@
+[
+  {
+    "name": "system-python3-version",
+    "argv": [
+      "/usr/bin/python3",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "basis-check-system-python",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1/releases/v3.3.0-rc.10/plugins/spec/scripts/read_basis.py",
+      "check",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/basis/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "basis-check-wrong-digest-system-python",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1/releases/v3.3.0-rc.10/plugins/spec/scripts/read_basis.py",
+      "check",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases/basis-wrong-digest/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "same-as-cut-python",
+    "argv": [
+      "/usr/bin/cmp",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC10_2026-12-03/read-basis-system-python/basis-check-system-python.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC10_2026-12-03/cases/basis-check.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/cases",
+    "exit": 0
+  }
+]

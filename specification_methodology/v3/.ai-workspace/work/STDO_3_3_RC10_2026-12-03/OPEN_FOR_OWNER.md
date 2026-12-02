@@ -70,7 +70,8 @@ recipe on a stock Mac now stops where the page says it will (see
   adopter carries the first 36. rc.9 counted 36: this cut's checker also
   reports four direction words of the frame basis ("authorities above",
   "inventory above" and two more) and no longer reports two references
-  inside code spans (`0c5672c0a`, `4c84ae1f8`, `10b2bf853`). MIGRATION's
+  inside code spans; which commits of the last repair made each change
+  was not traced. MIGRATION's
   procedure, measure, repair the pages under the Product's own work item,
   then record adoption, covers all 36; it names neither the frame basis,
   the entrypoint pointer nor the shipped `HEADING_MAP.md`.
