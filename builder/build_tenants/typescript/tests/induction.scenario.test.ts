@@ -272,12 +272,16 @@ describe("CALCULUS L3, D188: where the build writes no code, the code's checks a
   }, 180_000)
 
   it("the design's and the tests' checks are logged as run, and the code's are not; each time the build is left open it names the code and none of the code's checks", () => {
-    // The code's checks in the graph as the run saw it: with the code's reference check where the manager has one (D272, D274).
+    // The checks in the graph as the run saw it: with each node's reference check where the manager has one (D272, D274).
     const graph = seenGraph(ws)
+    const referenced = graph.unrun?.has("references") !== true
     const ofCode = new Set(declaredAt(graph, "code").map((c) => c.name))
-    expect([...ofCode].sort()).toEqual(["the code names every requirement and no other", ...(graph.unrun?.has("references") === true ? [] : ["the code names what it cites by a stable name"]), "the tests pass"])
+    expect([...ofCode].sort()).toEqual(["the code names every requirement and no other", ...(referenced ? ["the code names what it cites by a stable name"] : []), "the tests pass"])
     const run = new Set(log.filter((e) => e.vector === "write-build" && e.check !== undefined).map((e) => e.check))
-    expect([...run].sort()).toEqual(["the design names every requirement and no other", "the tests name every requirement and no other"])
+    expect([...run].sort()).toEqual([
+      "the design names every requirement and no other", ...(referenced ? ["the design names what it cites by a stable name"] : []),
+      "the tests name every requirement and no other", ...(referenced ? ["the tests name what they cite by a stable name"] : [])
+    ])
     const open = log.filter((e) => e.event === "vector left open" && e.vector === "write-build")
     expect(open.length).toBeGreaterThan(0)
     for (const e of open) {
