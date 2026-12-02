@@ -3,8 +3,8 @@
  "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
  "derivation": "step7b/derive_dispositions.py with the step 7d options (--proof-before the predecessor's proof.py record, --proof-after proof.py record of the successor, --list-ids LISTS.json, LISTS-2.json and LISTS-3.json, --retitles RETITLES.json) on the successor below",
  "predecessor": "specification_methodology/v3.1.0-rc.3 export (export-b2e21ad0a)",
- "successor": "build_tenants/common of release-prep/stdo-3.3 at ddd252d5e (tree edb9287c0)",
- "earlier": "step7b/JUDGMENTS.json and step7d/PROPOSALS.json, stated on the step 7d successor, and the 20 repair proposals, stated on the repair head; an earlier proposal whose successor fingerprint changed since it was stated was read against the masked difference and kept or restated",
+ "successor": "build_tenants/common of release-prep/stdo-3.3 at 49e57a8a2 (tree 2d3d912e8)",
+ "earlier": "step7b/JUDGMENTS.json and step7d/PROPOSALS.json, stated on the step 7d successor, and the 20 repair proposals, stated on the repair head; an earlier proposal whose successor fingerprint changed since it was stated was read against the masked difference and kept or restated; this record as the close-up stated it on ddd252d5e (tree edb9287c0), for the two claims whose successor text the Reference check ruling changed after it, each read against the masked difference and noted under after_close_up",
  "summary": {
   "claims": 724,
   "conserved_by_rule": 438,
@@ -67,7 +67,10 @@
    "restated": 21,
    "kept": 61
   },
-  "new_claims": 0
+  "new_claims": 0,
+  "after_close_up": {
+   "kept": 2
+  }
  },
  "conserved_by_rule": {
   "rule": "conserved by rule: only the citation form, a heading number or an added row or Pillar id differs; the masked words are equal",
@@ -1401,7 +1404,8 @@
    "semantic_comparison": "The section states the 3.1 correction (self-contained tiers, optional register, Product and Goals). Those rules live in the owning standards, which are byte-identical except for the sections dispositioned in this record. The successor note states the 3.3 changes in their place: frames are declarations; how an actor reads the method since 3.1.0, that is, a frame as a page of routes read in a stated order under byte limits, the entrypoint item of the setup templates' bootstrap block, and each new frame's read-first set; pages bind by name, with how a Product records its adoption of that rule (`constitution.stdo.adopted`) and when the reference check is a predicate or a measure; the breaking change; and the changes to the standards, the plugin, the manager (among them `check-references` with `--cited` and the schema's four optional fields) and the documentation.",
    "successor_locus": "release-note.md, Frames are declarations through Size",
    "class": "read in full: changed section",
-   "successor_fingerprint": "cb07a5929b20b60eb00ea2ebda7f5325951c4e3dd580c48b161cd61484e7faeb",
+   "after_close_up": "successor text changed after the close-up: the note's Changes to the manager states the same ruling: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the semantic comparison describes the note's content without that detail; read, and the statement holds",
+   "successor_fingerprint": "484bdfbaaee9c171a38c5cde1adf338a121e0817148c7b30da99a8ac89a1ff50",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "release/release-note.md, Distribution": {
@@ -2537,7 +2541,8 @@
    "disposition": "superseded",
    "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
-   "successor_fingerprint": "67bc4ca782024f151bf539d6aea18c6067ac9e8f7ad22be6dafc862a3df728a8",
+   "after_close_up": "successor text changed after the close-up: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds",
+   "successor_fingerprint": "efbbf8b08a7dcbb0249dda7c1efd11fc699b85936ad3c22e7153173892943fba",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "standards/PRODUCT_DEFINITION.md, Collective reference-frame basis": {
