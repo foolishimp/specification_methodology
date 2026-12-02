@@ -76,6 +76,8 @@ export interface Ran {
   readonly seconds?: number
   /** For a reference check whose report was a measure, how many lines it found (D274). */
   readonly measured?: number
+  /** For a reference check, each place under the asset's places that the method's check listed as not read, with its reason (D279). */
+  readonly unread?: readonly string[]
 }
 
 export class Checks extends Context.Service<Checks, {
@@ -84,6 +86,8 @@ export class Checks extends Context.Service<Checks, {
   readonly runs: (kind: Run["kind"], folder: string) => Effect.Effect<boolean>
   /** The reference checks whose report was a measure in this run: for each asset checked, the lines the last such report found (D274). */
   readonly measured: () => Effect.Effect<ReadonlyMap<string, number>>
+  /** The places the reference checks of this run listed as not read: for each asset checked, those its last report listed, each with its reason (D279). */
+  readonly unread: () => Effect.Effect<ReadonlyMap<string, readonly string[]>>
 }>()("stdo-builder/Checks") {}
 
 /** The method's manager, the program the framework runs for the method (D270), and its reference check (D272). */
@@ -97,6 +101,13 @@ const breachOf = (b: unknown): string | undefined => {
   return typeof r["path"] === "string" && typeof r["line"] === "number" && typeof r["kind"] === "string"
     ? `${r["path"]}:${r["line"]}: ${r["kind"]}${typeof r["instead"] === "string" ? `: ${r["instead"]}` : ""}`
     : undefined
+}
+
+/** A place the reference check's report lists as not read, as the framework names it: the place, and the method's reason in brackets (D279). */
+const unreadOf = (e: unknown): string | undefined => {
+  if (typeof e !== "object" || e === null) return undefined
+  const r = e as Record<string, unknown>
+  return typeof r["path"] === "string" && typeof r["reason"] === "string" ? `${r["path"]} (${r["reason"]})` : undefined
 }
 
 const tail = (text: string): string => text.split("\n").slice(-40).join("\n")
@@ -138,6 +149,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const kept = memo<Ran>()
     // The lines each asset's last measured report found in this run, by the asset (D274).
     const measures = new Map<string, number>()
+    // The places each asset's last report listed as not read in this run, by the asset (D279).
+    const unreads = new Map<string, readonly string[]>()
 
     const textsUnder = (site: Site, places: readonly string[]) =>
       Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.folder}/${f}`)).pipe(
@@ -227,17 +240,21 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const report = "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value) ? (got.value as Record<string, unknown>) : undefined
             const listed = report?.["breaches"]
             const lines = Array.isArray(listed) ? listed.map(breachOf) : undefined
+            // What the report lists as not read under the places given, by place and reason, for the run's words; no text of a page (D279).
+            const notRead = report?.["not_read"]
+            const unread = Array.isArray(notRead) ? notRead.flatMap((e) => { const u = unreadOf(e); return u === undefined ? [] : [u] }) : []
+            const listing = unread.length === 0 ? {} : { unread }
             // A measure: the product has not recorded adoption of the rule, so the report judges nothing, though it lists what it found; what it
             // found is counted, and no line of it is given (D274). A report that names anything invalid is no measure.
             const invalid = report?.["invalid"]
             if (o.code === 0 && report?.["standing"] === "measure" && (invalid === undefined || (Array.isArray(invalid) && invalid.length === 0)) && lines !== undefined && lines.every((l) => l !== undefined)) {
-              return { result: "yes", found: `the method's reference check measured the pages under ${there.join(", ")} and judged none, since the definition file records no adoption of its rule: it found ${lines.length} ${lines.length === 1 ? "line that cites" : "lines that cite"} by a copied value or a position`, measured: lines.length } satisfies Ran
+              return { result: "yes", found: `the method's reference check measured the pages under ${there.join(", ")} and judged none, since the definition file records no adoption of its rule: it found ${lines.length} ${lines.length === 1 ? "line that cites" : "lines that cite"} by a copied value or a position`, measured: lines.length, ...listing } satisfies Ran
             }
             if (o.code === 0 && report?.["valid"] === true && lines?.length === 0) {
-              return { result: "yes", found: `the method's reference check finds no page under ${there.join(", ")} that cites by a copied value or a position` } satisfies Ran
+              return { result: "yes", found: `the method's reference check finds no page under ${there.join(", ")} that cites by a copied value or a position`, ...listing } satisfies Ran
             }
             if (o.code === 1 && report?.["valid"] === false && lines !== undefined && lines.length > 0 && lines.every((l) => l !== undefined)) {
-              return { result: "no", found: `the method's reference check finds ${lines.length} ${lines.length === 1 ? "line" : "lines"} under ${there.join(", ")} that cite by a copied value or a position`, detail: tail(lines.join("\n")) } satisfies Ran
+              return { result: "no", found: `the method's reference check finds ${lines.length} ${lines.length === 1 ? "line" : "lines"} under ${there.join(", ")} that cite by a copied value or a position`, detail: tail(lines.join("\n")), ...listing } satisfies Ran
             }
             const error = report?.["error"]
             // Where the manager gives the report as invalid, each entry by its place and the manager's reason; no text of a page is copied.
@@ -274,11 +291,13 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
           })
         // What main holds of the ticket lies outside the folder's identities, so that check is never kept.
         if (check.run.kind === "ticket_kept") return timed()
-        // A reference check's measure is kept for the run's words, as it is given, run or kept (D274).
+        // A reference check's measure, and what it listed as not read, are kept for the run's words, as it is given, run or kept (D274, D279).
         const tally = (ran: Ran): Ran => {
           if (check.run.kind === "references") {
             if (ran.measured === undefined) measures.delete(site.at)
             else measures.set(site.at, ran.measured)
+            if (ran.unread === undefined) unreads.delete(site.at)
+            else unreads.set(site.at, ran.unread)
           }
           return ran
         }
@@ -288,6 +307,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         return timed().pipe(Effect.tap((ran) => Effect.sync(() => kept.keep(key, ran))), Effect.map(tally))
       },
       measured: () => Effect.sync(() => new Map(measures)),
+      unread: () => Effect.sync(() => new Map(unreads)),
       // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272).
       runs: (kind, folder) =>
         kind !== "references"

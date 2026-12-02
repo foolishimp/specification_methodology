@@ -92,6 +92,14 @@ once how many lines the check found:
 The method's reference check measured this product's pages and judged none, since the definition file <file> records no adoption of its rule: it found <n> lines that cite by a copied value or a position; stdo check-references --definition <file> lists them.
 ```
 
+The check also lists each place under the pages it was given that it did not
+read, with its reason, such as a generated record or a symbolic link. The run
+says them once:
+
+```
+The method's reference check did not read these places of the product, for the reason it gives: <path> (<reason>); <path> (<reason>).
+```
+
 A run asks the manager once whether it has the check. Where the definition
 file records adoption and the manager has none, such as one released before
 the check, each reference check cannot be run: the run stops and says to

@@ -16,7 +16,9 @@
  * command to the manager that was first before them: one whose check judges,
  * finding a breach on each line that cites a section by its number; one whose
  * check reports the same lines as a measure; and one that has none, as a
- * manager released before the check. The product's adoption is the user's
+ * manager released before the check. A stand-in that has the check may also
+ * list places under those it is given as not read, each with a reason, as the
+ * method's check does; the run says them once (D279). The product's adoption is the user's
  * change by hand to the definition file set-up wrote, committed before the
  * first run (D274). Where `STDO_REFERENCE_MANAGER` names the folder of a
  * manager that has the method's own check, the case is run with it, on the
@@ -51,6 +53,8 @@ const CITES = readFileSync(join(tenant, "tests", "fixtures", "references", "cite
 const PAGE = "specification/requirements/HELLO.md"
 /** The line the first session adds: the one after the fixture's last. */
 const AT = readFileSync(join(S1_FIXTURES, "write-specification", "work", "files", PAGE), "utf8").split("\n").length
+/** The run's words where a reference check of the run listed places it did not read (D279): their start. */
+const UNREAD = "The method's reference check did not read "
 /** The method's rule of reference binding, by the name a definition file records its adoption under. */
 const RULE = "reference-binding"
 const USER = ["-c", "user.name=User", "-c", "user.email=user@example.com"]
@@ -62,9 +66,10 @@ type Mode = "judges" | "measures" | "none"
  * A stand-in for the method's manager, first on the path. Every command but the reference check goes to the manager first on the path
  * before it. Where it has the check, the check answers its help, and reports, as the method's check does, a breach of the kind
  * `section-number` on each line of the pages given that cites a section by its number: judged, exit 1 where there is one, or as a measure,
- * exit 0. Without it, the command is not known, and it exits with 2. Each call is kept, one per line.
+ * exit 0. Without it, the command is not known, and it exits with 2. The places `unread` gives, each with its reason, are listed in its
+ * report as not read and are not read, where they lie under the places given, as the method's check lists them. Each call is kept, one per line.
  */
-function manager(env: NodeJS.ProcessEnv, mode: Mode): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
+function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string }[] = []): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
   const bin = temporary("stdo-references-manager-")
   const calls = join(bin, "calls")
@@ -77,11 +82,14 @@ fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n")
 if (args[0] !== "check-references") process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] === "--help") { console.log("usage: stdo check-references --definition DEFINITION [--json] [paths ...]"); process.exit(0) }
-const pages = (p) => fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((n) => pages(path.join(p, n))) : [p]
-const breaches = args.slice(args.indexOf("--json") + 1).flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
+const given = args.slice(args.indexOf("--json") + 1)
+const under = (p, place) => p === place || p.startsWith(place + "/")
+const not_read = ${JSON.stringify(unread)}.filter((u) => given.some((g) => under(u.path, g)))
+const pages = (p) => not_read.some((u) => u.path === p) ? [] : fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((n) => pages(path.join(p, n))) : [p]
+const breaches = given.flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
   /section [0-9]/.test(l) ? [{ path: f, line: i + 1, kind: "section-number", text: /section [0-9]+/.exec(l)[0], in_code: false, instead: "cite the section by its heading" }] : []))
 const measures = ${JSON.stringify(mode)} === "measures"
-console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, invalid: [], ...(measures ? { standing: "measure", standing_reason: "measure" } : { standing: "predicate" }), breaches }))
+console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, invalid: [], ...(measures ? { standing: "measure", standing_reason: "measure" } : { standing: "predicate" }), not_read, breaches }))
 process.exit(breaches.length === 0 || measures ? 0 : 1)
 `)
   chmodSync(join(bin, "stdo"), 0o700)
@@ -222,6 +230,27 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     // The packet still names the check in its one line.
     expect(lines(agent.brief("write-specification.work") ?? "", LINE)).toHaveLength(1)
     expect(stand.calls().filter((c) => c[0] === "check-references" && c[1] === "--help")).toHaveLength(2)
+  }, 180_000)
+
+  it("REQ-METHOD-007-A7: with a manager whose check lists a place under the requirements as not read, with its reason, the run says that place and the reason once, after its ending, and copies no text of the page", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const NOTICE = "specification/requirements/NOTICE.txt"
+    const REASON = "third-party text: named as a licence or notice"
+    const stand = manager(ws.env, "judges", [{ path: NOTICE, reason: REASON }, { path: "specification/GOALS.md", reason: "declared, not yet written" }])
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    // The session that writes the specification also writes a notice, which cites a section by its number; the stand-in does not read it.
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' > ${NOTICE}\n`)
+    const { first, second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    // Once, with the place and the reason the check gives; GOALS.md lies under no place a check of this run was given, so it is not said.
+    expect(lines(second.out, UNREAD)).toEqual([`${UNREAD}this place of the product, for the reason it gives: ${NOTICE} (${REASON}).`])
+    expect(first.out).not.toContain(UNREAD)
+    expect(second.out).not.toContain(CITES)
+    expect(stand.calls()).toContainEqual(["check-references", "--definition", definitionOf(ws), "--json", "specification/requirements"])
   }, 180_000)
 
   it("REQ-METHOD-007-A3: with a manager that has no reference check, in a product that records no adoption, a run says so once, runs none, gives no packet a line of it, and closes each step as it would without it", async () => {

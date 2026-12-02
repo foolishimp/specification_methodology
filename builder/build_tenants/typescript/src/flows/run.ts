@@ -319,12 +319,22 @@ const checkable = (ws: Workspace): Flow<{ readonly ws: Workspace; readonly said:
 export const measuredWords = (definition: string, lines: number): string =>
   `The method's reference check measured this product's pages and judged none, since the definition file ${definition} records no adoption of its rule: it found ${lines} ${lines === 1 ? "line that cites" : "lines that cite"} by a copied value or a position; stdo check-references --definition ${definition} lists them.`
 
-/** The run's words once it has ended, with the line on what its reference checks measured where any measured (D274). */
+/** The run's words where a reference check of the run listed places of the product it did not read: once, each place with the method's reason (REQ-METHOD-007, D279). */
+export const unreadWords = (unread: readonly string[]): string =>
+  `The method's reference check did not read ${unread.length === 1 ? "this place" : "these places"} of the product, for the reason it gives: ${unread.join("; ")}.`
+
+/** The run's words once it has ended, with the line on what its reference checks measured where any measured (D274), and the line on what they did not read where they listed any (D279). */
 const withMeasured = (definition: string, f: Flow<Built, Fault>): Flow<Built, Fault> =>
-  decide(f, (b) => using(Checks, (checks) => decide(checks.measured(), (m) => {
+  decide(f, (b) => using(Checks, (checks) => decide(checks.measured(), (m) => decide(checks.unread(), (u) => {
     const lines = [...m.values()].reduce((a, n) => a + n, 0)
-    return end(m.size === 0 ? b : { ...b, noted: [...(b.noted ?? []), measuredWords(definition, lines)] })
-  })))
+    const unread = [...new Set([...u.values()].flat())].sort()
+    return end({
+      ...b,
+      ...(m.size === 0 && unread.length === 0 ? {} : {
+        noted: [...(b.noted ?? []), ...(m.size === 0 ? [] : [measuredWords(definition, lines)]), ...(unread.length === 0 ? [] : [unreadWords(unread)])]
+      })
+    })
+  }))))
 
 /** `run'` past the release check. */
 const runOnMain = (root: string, on: string | undefined, within: string, named: string | undefined, run: string): Flow<Built, Fault> =>
