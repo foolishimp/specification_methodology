@@ -811,7 +811,8 @@ The check reads forms, not meaning, and these limits bind the author
   `--cited <member>#<heading words>`, and keep the earlier anchor as an
   alias.
 - Other forms pass unreported: a bare version that no word places as one,
-  such as SQLite 3.45 or Larder 1.0; an ordinal before a kind
+  such as SQLite 3.45, Larder 1.0 or Larder 2; a number after "release",
+  which is also a verb, such as Release 2; an ordinal before a kind
   that is neither a part of a page nor an element kind, such as `the third
   alert kind`; and a whole citation inside code.
 

@@ -3328,7 +3328,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
         for words in ("REQ-STOK-002", "--cited <id>", "`recipe step 1`", "write it in code",
                       "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
-                      "bound to that shorter heading"):
+                      "bound to that shorter heading", "Larder 2", "Release 2"):
             self.assertIn(words, limits)
         self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
 
