@@ -4,7 +4,7 @@ Both purposes are authored by name: [the SDLC workflow rules](stdo-sdlc-workflow
 and [the Python refactoring rules](stdo-python-pure-refactor/RULES.json), each with
 its purpose and its generated `GROUNDS.lock.json`. A rule names each ground by
 source member and heading words, never by line or digest, and keeps the meaning
-of its lineage: 40 SDLC and 113 Python rule lineages. W11 states Product
+of its lineage: 41 SDLC and 113 Python rule lineages. W11 states Product
 intended end state versus current Goals epics; the W35 acceptance selector and
 the TICKETS carrier application are carried in the rules themselves.
 
