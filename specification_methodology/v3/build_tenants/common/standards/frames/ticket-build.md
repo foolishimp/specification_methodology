@@ -42,7 +42,7 @@ Acquire when material:
 - [TICKETS, Status](../TICKETS.md#status): 1055; what a ticket status proves.
 - [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
 - [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
-- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 3049; when the work claim closes, and where the step stops.
+- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 3255; when the work claim closes, and where the step stops.
 - [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
 - [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1504; where the admitted contract is recorded.
 - [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
@@ -90,7 +90,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 177325; read first 19745; bound outside the routes 34264.
+Bytes: routes 177531; read first 19745; bound outside the routes 34264.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

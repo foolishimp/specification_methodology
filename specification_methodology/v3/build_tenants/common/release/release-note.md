@@ -110,12 +110,14 @@ Definition, at `constitution.stdo.adopted`. The definition template records
 it, so a Product made from that template keeps the rule from its first
 page. A Product governed on an earlier basis moves its basis to this
 release, is measured by the reference check, repairs its pages under its
-own admitted work item, and then records its adoption; until a Product
-records it, the reference check measures that Product's pages and is no
-predicate over them. A move from another version line first sets
-`constitution.stdo.selector` to this line by hand, since `adopt` resolves
-within the selector's line. A citation of a numbered anchor of the earlier
-release keeps no alias and is rewritten to the heading's present anchor. A
+own admitted work item, and then records its adoption, in the order
+[Moving an existing Product](#moving-an-existing-product) gives; until a
+Product records it, the reference check measures that Product's pages and
+is no predicate over them. A Product that records adoption keeps a names
+record beside its Product Definition, which the check judges a renamed or
+removed heading, page or id by: after editing pages, it runs
+`stdo record-names --write`, then `stdo check-references`, and until it
+writes the record the check's report is invalid and names that command. A
 predicate run on a store that does not hold its basis is invalid where its
 pages cite the method's standards in plain words. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap` and `ticket-build`
@@ -147,6 +149,32 @@ The method keeps the rule in its own payload:
   the tag, the asset names and the directories from it. The documentation
   pages, HOST_BINDING, IDENTITY and RELEASE name no exact release; IDENTITY's
   and RELEASE's examples use placeholders.
+
+## Moving an existing Product
+
+A Product governed on an earlier basis moves to this release under its own
+admitted work item, in this order:
+
+1. From another version line, set `constitution.stdo.selector` to this line
+   by hand, since `stdo adopt` resolves within the selector's line; then
+   `stdo adopt --dry-run`, `stdo adopt` with the plan's digest and
+   `stdo sync` move and install the basis.
+2. Run `stdo check-references`. Until the Product records adoption it
+   measures the pages, lists each breach and exits 0.
+3. Rewrite each citation of a numbered heading or anchor of the earlier
+   release to the heading that
+   [the heading map](../plugins/spec/references/HEADING_MAP.md) gives: a
+   generated table from each numbered heading of 3.1.0, at every level, to
+   the heading and anchor that hold its section in this release. A numbered
+   anchor keeps no alias, so its citation is reported as dead; where the
+   line names the member and the map holds its number, the message gives
+   the present heading.
+4. Repair every other breach by name: the basis is called the basis, an
+   exact identity moves to its one binding place, and a position becomes
+   the heading, row or id it stands for.
+5. Record the adoption at `constitution.stdo.adopted`, run
+   `stdo record-names --write`, then `stdo check-references`, which is now a
+   predicate over the pages and passes with no breach.
 
 ## Breaking changes
 

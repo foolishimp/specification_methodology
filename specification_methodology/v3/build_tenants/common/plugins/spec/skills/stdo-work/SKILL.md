@@ -197,8 +197,11 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    Preserve solution space where variation cannot change a governed property.
 2. Implement and self-review the bounded change. Before renaming, moving or
    removing a page, heading or id that a page cites, list its citers with
-   `stdo check-references --cited`; after editing pages, run
-   `stdo check-references` and repair each breach (SPEC_METHOD, Citing and
+   `stdo check-references --cited`. A renamed heading keeps its earlier
+   anchor as an alias on the line directly after it, so no citer changes;
+   `stdo retarget` rewrites the citers of a moved or renamed page. After
+   editing pages, run `stdo record-names --write`, then
+   `stdo check-references`, and repair each breach (SPEC_METHOD, Citing and
    checking).
 3. Derive tests through:
 

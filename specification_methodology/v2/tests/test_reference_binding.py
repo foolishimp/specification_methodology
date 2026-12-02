@@ -4722,6 +4722,33 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
                   for frame in frames["frames"] if frame["id"] == "ticket-build" for route in frame["routes"]}
         self.assertEqual(routes.get("citing-and-checking"), "read_first")
 
+    def test_the_agent_route_keeps_the_alias_and_the_names_record(self) -> None:
+        """REPAIR11 B1 and R-B1: each route that tells an actor to edit pages and run the check
+        says, in one sentence, that a renamed heading keeps its earlier anchor as an alias on the
+        line after it, so no citer changes, and that `stdo retarget` rewrites the citers of a
+        moved or renamed page; and each place that tells it to run the check says to run
+        `stdo record-names --write`, then the check."""
+        guide = (SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text(encoding="utf-8")
+        opening = " ".join(guide[:guide.index("\n## Contents\n")].split())
+        edits = {
+            "SDLC default": self.section("standards/SDLC_DEFAULTS.md", "verification-and-stopping"),
+            "work skill": self.section("plugins/spec/skills/stdo-work/SKILL.md", "construct-and-prove"),
+            "New Project": self.section("plugins/spec/references/GETTING_STARTED.md", "new-project"),
+        }
+        checks = {
+            **edits,
+            "existing Product": opening,
+            "release note": self.section("release/release-note.md", "pages-bind-by-name"),
+        }
+        for name, text in edits.items():
+            with self.subTest(route=name):
+                self.assertRegex(text, r"renamed heading keeps its earlier anchor as an alias on the line "
+                                       r"directly after it, so no citer changes", name)
+                self.assertRegex(text, r"`stdo retarget[^`]*` rewrites the citers of a moved or renamed page", name)
+        for name, text in checks.items():
+            with self.subTest(route=name):
+                self.assertRegex(text, r"runs? `stdo record-names[^`]*--write`, then `stdo check-references", name)
+
     def test_no_shipped_page_shows_a_forbidden_form(self) -> None:
         report = check_references(SOURCE.parents[1] / "stdo_3.json", [SOURCE])
         self.assertEqual([(item["path"], item["line"], item["text"]) for item in report["breaches"]], [])
@@ -4753,9 +4780,11 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertIn("heading's words as written, capitals included", self.words("standards/SPEC_METHOD.md"))
 
     def test_the_small_matters(self) -> None:
-        guide = self.words("plugins/spec/references/GETTING_STARTED.md")
-        self.assertIn("SPEC_METHOD.md#reference-binding)", guide)
-        self.assertIn("PRODUCT_DEFINITION.md#reference-check)", guide)
+        # REPAIR11 B2: the New Project route sends an author to Citing and checking, not to the
+        # Reference check, which states what the check reads
+        new_project = self.section("plugins/spec/references/GETTING_STARTED.md", "new-project")
+        self.assertIn("SPEC_METHOD.md#citing-and-checking)", new_project)
+        self.assertNotIn("PRODUCT_DEFINITION.md#reference-check", new_project)
         template = self.words("standards/templates/requirements/README_TEMPLATE.md")
         self.assertNotIn("00-starter.md", template)
         self.assertNotIn("`SPEC_METHOD.md`", template)

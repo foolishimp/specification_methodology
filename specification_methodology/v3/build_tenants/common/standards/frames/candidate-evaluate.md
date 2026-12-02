@@ -37,7 +37,7 @@ Read first, in bytes, each with what it decides:
 
 Acquire when material:
 
-- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 3049; when the review stops.
+- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 3255; when the review stops.
 - [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415; which disposition the review may recommend, and who decides.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608; whether a prior result still holds.
 - [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2228; which severity a finding takes.
@@ -78,7 +78,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 120862; read first 18434; bound outside the routes 41645.
+Bytes: routes 121068; read first 18434; bound outside the routes 41645.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

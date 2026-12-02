@@ -12,11 +12,16 @@ Product retains its selected complete method and frame basis until its own
 authorized adoption. An existing Product that moves its basis to this release
 is measured by `stdo check-references`, repairs its pages under its own work
 item, and then records its adoption of SPEC_METHOD, Reference binding, in
-its Product Definition, at `constitution.stdo.adopted`. From another version
-line it first sets `constitution.stdo.selector` to this line by hand, since
-`adopt` resolves within the selector's line, and it rewrites each citation of
-a numbered anchor of its earlier release, which keeps no alias. [New Project](#new-project) is
-the fixed bootstrap for a Product explicitly selecting this release.
+its Product Definition, at `constitution.stdo.adopted`; from then on, after
+editing pages, it runs `stdo record-names --write`, then `stdo
+check-references`. From another version line it first sets
+`constitution.stdo.selector` to this line by hand, since `adopt` resolves
+within the selector's line, and it rewrites each citation of a numbered
+anchor of its earlier release, which keeps no alias, to the heading that the
+[heading map](HEADING_MAP.md) gives. The release note's
+[Moving an existing Product](../../../release/release-note.md#moving-an-existing-product)
+gives the order of that work. [New Project](#new-project) is the fixed
+bootstrap for a Product explicitly selecting this release.
 
 ## Contents
 
@@ -691,19 +696,18 @@ admit, or infer that acceptance itself. A copied or completed template is not
 accepted merely because it exists.
 
 The Product Definition binds the basis. Write every other page of the Product,
-from its first, under
-[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding),
+from its first, by
+[SPEC_METHOD, Citing and checking](../../../standards/SPEC_METHOD.md#citing-and-checking),
 which gives two ways to
 cite a place: a page of the Product by a relative Markdown link, such as
 `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`, and a standard of the
 method in plain words, the member's name and the heading's words as written,
 capitals included, such as SPEC_METHOD, Procedures; an element is cited by
-its id.
-`stdo check-references --definition stdo_default.json` reports each breach
-under
-[PRODUCT_DEFINITION, Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
-The template records the Product's adoption of that rule in
-`constitution.stdo.adopted`, so a breach fails the check from the first page.
+its id. A renamed heading keeps its earlier anchor as an alias on the line
+directly after it, so no citer changes; `stdo retarget` rewrites the citers
+of a moved or renamed page. The template records the Product's adoption of
+the rule in `constitution.stdo.adopted`, so a breach fails
+`stdo check-references` from the first page.
 A third-party tool's or library's exact version lives in a package manifest
 or in a page that `what.dependencies` locates, such as
 `./specification/DEPENDENCIES.md`; other pages name that page, not the
@@ -722,7 +726,9 @@ stdo record-names --definition stdo_default.json --write
 ```
 
 `stdo record-names` writes the names record the check judges a renamed or
-removed heading, page or id by; run it again after editing pages.
+removed heading, page or id by. After editing pages, run `stdo record-names
+--definition stdo_default.json --write`, then `stdo check-references
+--definition stdo_default.json`, and repair each breach.
 
 Read the Product Definition and frame-basis template guides from that same
 installed cut when completing this release-specific setup. The installed
