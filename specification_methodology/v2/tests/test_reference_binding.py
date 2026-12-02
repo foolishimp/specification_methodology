@@ -544,6 +544,13 @@ BREACHES = [
     # any kind of thing named by its place in a list a direction points to (the recheck's R-4)
     ("`satisfied` maps to the judgment's positive decision, the first decision listed below.", [("ordinal", "first decision listed below")]),
     ("The last two rules given above and the second judgment kind shown below hold.", [("ordinal", "last two rules given above"), ("ordinal", "second judgment kind shown below")]),
+    # the second cold review's finding 3: a lettered step number, and a direction after any noun
+    # that stands for what it cites (once lawful as "a direction with what the thing is")
+    ("Then step 5B runs.", [("ordinal", "step 5B")]),
+    ("The rule above, the note above and the example below hold.", [("ordinal", "rule above"), ("ordinal", "note above"), ("ordinal", "example below")]),
+    ("Each of the four above and the topology below holds; the authorities above own it.", [("ordinal", "four above"), ("ordinal", "topology below"), ("ordinal", "authorities above")]),
+    ("The predicate above and the bindings below hold; the drift locks (below) apply.", [("ordinal", "predicate above"), ("ordinal", "bindings below"), ("ordinal", "drift locks (below)")]),
+    ("The decisions listed below hold, and the functor-kind refs given above; select the first matching row below.", [("ordinal", "decisions listed below"), ("ordinal", "functor-kind refs given above"), ("ordinal", "first matching row below")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -587,16 +594,22 @@ LAWFUL = [
     "A name such as `stdo-v2.0.0-manifest.json` puts a version in a name, e.g. `policy-v1`.",
     "`TIMEOUT` is `1.5` and `ratio` = `0.75`; `GIT_NEEDED` (`workspace.ts`) names the least version.",
     "The first step for a ticket settles its node; a second requirement surface is not lawful.",
-    "The final closure law holds; select the first matching row below.",
-    "The predicate above and the bindings below hold; each output meets the next step's declared domain.",
+    "The final closure law holds; select the first matching row of the Lanes table.",
+    "Each output meets the next step's declared domain.",
     "A section runs up to the next heading at its own level; a first Id column names the row.",
     "The closing condition of a work item holds, as [the requirement](#req-new-001-first-requirement) states.",
     "One step of a fold: the running result and the next entry give the next result; the next item is queued.",
-    "Faithful refinement, defined above, holds; resumption (above) starts and the drift locks (below) hold.",
-    "Authority kinds above and the functor-kind refs given below hold; it is below the Product boundary.",
+    "Faithful refinement, defined above, holds; resumption (above) starts.",
+    "Authority kinds above hold; it is below the Product boundary.",
     # each names the thing, not its place: the nearest lawful text to the recheck's R-4
     "`satisfied` maps to the judgment's positive decision, `valid`, `admitted`, `ready` or `satisfied` by its kind.",
-    "The decisions listed below hold, and the rules given above; a first decision is a judgment, listed below.",
+    "A first decision is a judgment, listed below.",
+    # the nearest lawful text to finding 3's directions: a name, an id, a link or code before the
+    # direction, and above or below before its object, cite or place nothing by direction
+    "The Upward propagation check above, the `verdict` field below and REQ-ALG-007 above hold.",
+    "It sits below the cutoff, above every level and below that line; a score above 0.8 counts.",
+    "The layer of [the requirement](#req-new-001-first-requirement) above holds; it stays above it.",
+    "The step Admission holds; B5 and 5B are values.",
 ]
 
 
@@ -2824,6 +2837,337 @@ class CommandLine(unittest.TestCase):
                 "check-references", "--definition", str(root / "missing.json")
             )
             self.assertEqual(code, 2)
+
+
+class FilesThatMove(unittest.TestCase):
+    """The second cold review's finding 2: a relative link to a page of the Product that does not
+    exist is a dead citation, with or without a fragment; a heading or id that moved to another page
+    is reported with where it is now and the link to write; `--cited` on a heading also lists the
+    citations of the id the heading declares, and on a page every citer of the page and of
+    anything in it."""
+
+    STOCK = (
+        "# Stock\n\n**Family**: REQ-STOCK-*\n\n### REQ-STOCK-001 Record a lot\n\nA lot is recorded.\n\n"
+        "### REQ-STOCK-003 Expiry date\n\nEach lot has an expiry date.\n"
+    )
+    LOTS = "# Lots\n\n**Family**: REQ-STOCK-*\n\n### REQ-STOCK-002 Lot entry\n\nA lot entry.\n"
+    SHOPPING = (
+        "# Shopping\n\n"
+        "See [the stock rules](stock.md) and [the lots](lots.md).\n"  # 3
+        "Expiry follows [expiry](stock.md#req-stock-003-expiry-date).\n"  # 4
+        "Lots expire under REQ-STOCK-003.\n"  # 5
+        "Entry follows [entry](stock.md#req-stock-002-lot-entry).\n"  # 6: the heading moved to lots.md
+        "See [the intent](../INTENT.md) and [the plan](plan.md).\n"  # 7: plan.md does not exist
+    )
+
+    def project(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        requirements = root / "specification/requirements"
+        write(requirements / "stock.md", self.STOCK)
+        write(requirements / "lots.md", self.LOTS)
+        write(requirements / "shopping.md", self.SHOPPING)
+        return definition
+
+    def test_a_link_to_a_missing_page_is_dead_with_or_without_a_fragment(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            dead = {(line, text): item for item in check_references(definition)["breaches"]
+                    for line, text in [(item["line"], item["text"])] if item["kind"] == "dead-citation"}
+            self.assertEqual(sorted(dead), [(6, "stock.md#req-stock-002-lot-entry"), (7, "plan.md")])
+            self.assertIn("specification/requirements/plan.md, which the link's path names, does not exist",
+                          dead[(7, "plan.md")]["instead"])
+            # a renamed page leaves each link to it dead, a fragment or none
+            (root / "specification/requirements/lots.md").rename(root / "specification/requirements/stock-lots.md")
+            dead = [(item["line"], item["text"]) for item in check_references(definition)["breaches"]
+                    if item["kind"] == "dead-citation"]
+            self.assertIn((3, "lots.md"), dead)
+
+    def test_a_moved_heading_says_where_it_is_now_and_the_link_to_write(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = self.project(Path(temporary))
+            advice = {item["line"]: item["instead"] for item in check_references(definition)["breaches"]
+                      if item["kind"] == "dead-citation"}
+            self.assertIn("req-stock-002-lot-entry is now in specification/requirements/lots.md", advice[6])
+            self.assertIn("[entry](lots.md#req-stock-002-lot-entry)", advice[6])
+
+    def test_cited_lists_the_id_a_heading_declares_and_every_citer_of_a_page(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = self.project(Path(temporary))
+            heading = cited_by(definition, "specification/requirements/stock.md#req-stock-003-expiry-date")
+            self.assertEqual(
+                [(item["path"], item["line"], item["form"]) for item in heading["citations"]],
+                [("specification/requirements/shopping.md", 4, "link"),
+                 ("specification/requirements/shopping.md", 5, "id")],
+            )
+            for target in ("specification/requirements/stock.md", "stock.md"):
+                page = cited_by(definition, target)
+                self.assertEqual(
+                    [(item["path"], item["line"], item["form"]) for item in page["citations"]],
+                    [("specification/requirements/shopping.md", 3, "link"),
+                     ("specification/requirements/shopping.md", 4, "link"),
+                     ("specification/requirements/shopping.md", 5, "id"),
+                     ("specification/requirements/shopping.md", 6, "link")],
+                    target,
+                )
+                self.assertEqual(page["page"], "specification/requirements/stock.md")
+            # a bare id is still an id
+            self.assertEqual(cited_by(definition, "REQ-STOCK-003")["count"], 2)
+            code, text = run_main("check-references", "--definition", str(definition), "--cited", "stock.md")
+            self.assertEqual((code, text.splitlines()[-1]), (0, "4 citations of specification/requirements/stock.md"))
+
+
+class SeveralRenames(unittest.TestCase):
+    """The second cold review's finding 5: a heading renamed several times keeps every earlier
+    name as an anchor on the one alias line directly after it. The check reads each as an alias,
+    `--cited` lists the citers under every name, the collision rule holds for each, and an anchor
+    line below the alias line, which no reader takes as an alias, makes the report invalid."""
+
+    CITERS = (
+        "# Shopping\n\n"
+        "Buy by [units](stock.md#units-of-measure).\n"  # 3
+        "Count in [units](stock.md#measurement-units).\n"  # 4
+        "Weigh in [units](stock.md#units-and-quantities).\n"  # 5
+        "Pack in [units](stock.md#quantities).\n"  # 6
+    )
+    NAMES = ["Units of measure", "Measurement units", "Units and quantities", "Quantities"]
+
+    def page(self, renames: int) -> str:
+        names = self.NAMES[: renames + 1]
+        aliases = "".join(f'<a id="{reference_binding._anchor_slug(name)}"></a>' for name in names[:-1])
+        return "# Stock\n\n## Storage\n\nShelves.\n\n## " + names[-1] + "\n" + (aliases + "\n" if aliases else "") + "\nUnits.\n"
+
+    def test_three_renames_in_a_row_change_no_citer_and_the_listing_stays_complete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            requirements = root / "specification/requirements"
+            for renames in range(4):
+                with self.subTest(renames=renames):
+                    write(requirements / "stock.md", self.page(renames))
+                    citers = "".join(self.CITERS.splitlines(keepends=True)[: 3 + renames])
+                    write(requirements / "shopping.md", citers)
+                    report = check_references(definition)
+                    self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+                    for name in self.NAMES[: renames + 1]:
+                        listing = cited_by(definition, f"specification/requirements/stock.md#{name}")
+                        self.assertEqual([item["line"] for item in listing["citations"]],
+                                         list(range(3, 4 + renames)), name)
+
+    def test_an_alias_line_after_the_alias_line_and_a_colliding_anchor_make_the_report_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            page = write(
+                root / "specification/requirements/stock.md",
+                '# Stock\n\n## Storage\n\nShelves.\n\n## Units and quantities\n<a id="units-of-measure"></a>\n'
+                '<a id="measurement-units"></a>\n\nUnits.\n',
+            )
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [{
+                "path": "specification/requirements/stock.md",
+                "reason": "the anchor line at line 9 is not an alias: the aliases of the heading at line 7 "
+                          "are the anchors on line 8, the one line directly after it; put every earlier name there",
+            }])
+            # an anchor elsewhere that is another heading's anchor names two places
+            page.write_text('# Stock\n\n## Storage\n\nShelves.\n\n## Units\n\n<a id="storage"></a>Units.\n')
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [{
+                "path": "specification/requirements/stock.md",
+                "reason": "the anchor storage at line 9 is the anchor of the heading at line 3",
+            }])
+
+
+class EarlierHeadingMap(unittest.TestCase):
+    """The second cold review's finding 9: where the basis ships the map from its predecessor's
+    numbered headings to the present ones, the section-number and dead-citation messages name it;
+    a link into a release of the method, by its address or its repository, is told to cite the
+    standard in plain words, by the heading the map gives."""
+
+    MAP = (
+        "# Earlier headings\n\n| Member | Earlier heading | Earlier anchor | Present heading | Present anchor |\n"
+        "|---|---|---|---|---|\n"
+        "| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |\n"
+    )
+    STANDARDS = {
+        "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Evidence of claims\n<a id=\"evidence\"></a>\n\nE.\n",
+    }
+    LEGACY = (
+        "# Legacy\n\n"
+        "As section 9 of the method says.\n"  # 3
+        "See [Evidence](stdo://releases/v3.1.0/standards/SPEC_METHOD.md#9-evidence).\n"  # 4
+        "See https://github.com/example/method/blob/v3.1.0/standards/SPEC_METHOD.md#9-evidence today.\n"  # 5
+    )
+
+    def advice(self, with_map: bool) -> dict[tuple[int, str], str]:
+        standards = dict(self.STANDARDS)
+        if with_map:
+            standards["../../plugins/spec/references/HEADING_MAP.md"] = self.MAP.encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), standards)
+            document = json.loads(definition.read_text())
+            document["constitution"]["stdo"]["source"] = {"repository": "https://github.com/example/method.git"}
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(project / "specification/requirements/README.md", self.LEGACY)
+            report = check_references(definition, store=store)
+            return {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
+
+    def test_the_messages_name_the_map_the_basis_ships(self) -> None:
+        advice = self.advice(True)
+        self.assertIn("the basis's plugins/spec/references/HEADING_MAP.md", advice[(3, "section-number")])
+        self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(4, "numbered-anchor")])
+        self.assertIn("the method's release is named only at the basis", advice[(5, "release-version")])
+        self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(5, "numbered-anchor")])
+        without = self.advice(False)
+        self.assertNotIn("HEADING_MAP", without[(3, "section-number")])
+        self.assertIn("cite the standard in plain words, SPEC_METHOD, <heading words>", without[(4, "numbered-anchor")])
+
+
+class PositionsInCode(unittest.TestCase):
+    """The second cold review's finding 7, its code part: a position kind is not reported inside a
+    code span or a fenced block, where a citation is not resolved either; an exact value is."""
+
+    def test_code_holds_domain_numbers_and_still_no_exact_value(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/requirements/README.md", (
+                "# Requirements\n\n"
+                "Store it in `freezer section 2`, the `first row` and `recipe step 1`, from `lot log line 12`.\n"  # 3
+                "```text\nfreezer section 2, recipe step 1, the table below\n```\n"  # 4-6
+                "Pinned to `release 3.3.0-rc.7` and `ab12cd34ef`.\n"  # 7
+                "Outside code: freezer section 2.\n"  # 8
+            ))
+            self.assertEqual(
+                [(line, kind) for _, line, kind, _ in lines_of(check_references(definition))],
+                [(7, "release-version"), (7, "content-digest"), (8, "section-number")],
+            )
+
+
+class MissedVersionForms(unittest.TestCase):
+    """The second cold review's finding 6, the forms that are one pattern each: a one-part
+    version with a leading `v`, one part before "or later", a file name with a two-part number and
+    a line range written `L10-L20`, each beside its nearest lawful text."""
+
+    def test_each_form_is_reported_and_its_neighbour_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/requirements/README.md", (
+                "# Requirements\n\n"
+                "Larder v2 runs on SQLite v3.\n"  # 3
+                "It needs SQLite 3 or later.\n"  # 4
+                "The rules are in larder-1.2.md.\n"  # 5
+                "The claim rests on L10-L20 of the log.\n"  # 6
+                "The `stateDiagram-v2` model, laws L2 and L5, a score of 3 or more and larder-notes.md hold.\n"  # 7
+            ))
+            self.assertEqual(
+                [(line, kind, text) for _, line, kind, text in lines_of(check_references(definition))],
+                [(3, "release-version", "v2"), (3, "release-version", "v3"), (4, "release-version", "3"),
+                 (5, "version-in-name", "larder-1.2.md"), (6, "line-range", "L10-L20")],
+            )
+
+
+class LocatedOutsideSurfaces(unittest.TestCase):
+    """The second cold review's finding 8: a page `what.dependencies` locates outside every
+    declared surface is read as the binding place it is."""
+
+    def test_a_dependency_page_outside_the_surfaces_is_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text())
+            document["what"]["dependencies"] = ["./DEPENDENCIES.md"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / "DEPENDENCIES.md", "# Dependencies\n\nSQLite 3.45 or later, under STDO 1.0.\n")
+            report = check_references(definition)
+            self.assertEqual(report["places"]["located-binding-place"], ["DEPENDENCIES.md"])
+            self.assertEqual([(item["path"], item["text"]) for item in report["breaches"]],
+                             [("DEPENDENCIES.md", "STDO 1.0")])
+
+
+class SmallMatters(unittest.TestCase):
+    """The second cold review's finding 12, the parts this repair takes: the summary says the
+    places are a count of files, and `stdo --help` names where the documentation is."""
+
+    def test_the_summary_counts_files_by_place_and_help_names_the_documentation(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            code, text = run_main("check-references", "--definition", str(definition))
+            summary = next(line for line in text.splitlines() if line.startswith("0 breaches"))
+            self.assertIn("; checked files by place: authored ", summary)
+            self.assertNotIn("(by place:", summary)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
+            main(["--help"])
+        self.assertIn("standards/README.md", output.getvalue())
+        self.assertIn("GETTING_STARTED.md", output.getvalue())
+
+
+class ShippedPagesKeepTheRule(unittest.TestCase):
+    """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
+    names the check, no page shows a form the rule forbids, the interpreter is stated once, the
+    rule's wording is true, and the small matters are repaired."""
+
+    @staticmethod
+    def words(relative: str) -> str:
+        return " ".join((SOURCE / relative).read_text(encoding="utf-8").split())
+
+    @staticmethod
+    def section(relative: str, anchor: str) -> str:
+        lines = (SOURCE / relative).read_text(encoding="utf-8").splitlines()
+        inside = reference_binding._section_lines(lines, {anchor})
+        return " ".join(" ".join(line for number, line in enumerate(lines, 1) if number in inside).split())
+
+    def test_the_work_loop_names_the_check(self) -> None:
+        for relative, anchor in (
+            ("standards/SDLC_DEFAULTS.md", "verification-and-stopping"),
+            ("plugins/spec/skills/stdo-work/SKILL.md", "construct-and-prove"),
+            ("plugins/spec/skills/stdo-ticket/SKILL.md", "procedure"),
+            ("plugins/spec/skills/stdo-review/SKILL.md", "evaluate"),
+        ):
+            text = self.section(relative, anchor)
+            self.assertIn("check-references", text, relative)
+            self.assertIn("--cited", text, relative)
+        frames = json.loads((SOURCE / "standards/frames/FRAME_INPUTS.json").read_text())
+        routes = {route["anchor"]: route["acquire"]
+                  for frame in frames["frames"] if frame["id"] == "ticket-build" for route in frame["routes"]}
+        self.assertEqual(routes.get("citing-and-checking"), "read_first")
+
+    def test_no_shipped_page_shows_a_forbidden_form(self) -> None:
+        report = check_references(SOURCE.parents[1] / "stdo_3.json", [SOURCE])
+        self.assertEqual([(item["path"], item["line"], item["text"]) for item in report["breaches"]], [])
+        self.assertNotIn("step 5B", self.words("standards/EXECUTIVE_BASELINE.md") + self.words("standards/EVALUATION.md"))
+        self.assertNotRegex(self.words("standards/README.md"), r"how one project binds to the method: 1 overlay")
+
+    def test_the_interpreter_is_stated_once(self) -> None:
+        guide = (SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text(encoding="utf-8")
+        self.assertNotRegex(guide, r"python3\.\d+|CPython 3\.\d+|Python 3\.\d+")
+        prerequisites = self.section("plugins/spec/references/GETTING_STARTED.md", "prerequisites")
+        for word in ("macOS", "Linux", "--version", "STDO_PYTHON"):
+            self.assertIn(word, prerequisites)
+        self.assertNotRegex(self.words("plugins/spec/references/COORDINATED_HANDOFF.md"), r"Python 3\.\d+")
+        self.assertNotIn("also runs on the system Python", self.words("release/release-note.md"))
+
+    def test_the_rule_wording_is_true(self) -> None:
+        for relative in ("standards/SPEC_METHOD.md", "plugins/spec/references/GETTING_STARTED.md",
+                         "standards/templates/README.md", "release/release-note.md"):
+            text = self.words(relative)
+            self.assertIn("two ways to cite a place", text, relative)
+            self.assertNotRegex(text, r"two (?:citation )?forms", relative)
+            self.assertNotIn("[PRODUCT, Product terms]", text, relative)
+        self.assertIn("heading's words as written, capitals included", self.words("standards/SPEC_METHOD.md"))
+
+    def test_the_small_matters(self) -> None:
+        guide = self.words("plugins/spec/references/GETTING_STARTED.md")
+        self.assertIn("SPEC_METHOD.md#reference-binding)", guide)
+        self.assertIn("PRODUCT_DEFINITION.md#reference-check)", guide)
+        template = self.words("standards/templates/requirements/README_TEMPLATE.md")
+        self.assertNotIn("00-starter.md", template)
+        self.assertNotIn("`SPEC_METHOD.md`", template)
+        self.assertIn("SPEC_METHOD, Requirement categories and classification", template)
 
 
 if __name__ == "__main__":
