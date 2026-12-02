@@ -422,12 +422,24 @@ _STRUCTURE = (
     r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|tables?|lists?|clauses?)"
 )
 _ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _STRUCTURE + r"\b", re.I)
+# A thing named by its place in a declared list, whatever its kind: "the first decision
+# each judgment lists", "the value listed first", "the first listed value", "the first
+# value of the enum". An order in a list carries no meaning; the thing is named by its
+# name. An ordinal with a verb that is no relative clause ("the first step lists the
+# inputs") and an order of work ("the first decision of a run") are not one.
+_LIST_ORDINAL = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|penultimate)"
+_LIST_ORDER = re.compile(
+    r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?P<position>(?i:" + _LIST_ORDINAL
+    + r"(?:\s+" + _NUMBER_WORD + r")?\s+(?:"
+    r"listed\s+[\w-]+"
+    r"|[\w-]+(?:\s+[\w-]+)?\s+(?:(?:that|which)\s+)?(?:each|every|the|its|their|this|that|an?)\s+"
+    r"(?:[\w-]+\s+){0,2}?(?:lists|listed)"
+    r"|[\w-]+\s+(?:in|of)\s+(?:the|its|their|this|that|each|an?)\s+(?:[\w-]+\s+)?(?:list|array|enum|enumeration|sequence)"
+    r")|[\w-]+\s+listed\s+" + _LIST_ORDINAL + r"))\b"
+)
 # An element that carries an id, such as a requirement, family or scenario, is cited
 # by its id, so an ordinal with its kind names it by its place ("the second requirement",
 # "the 2nd family"), as does a direction ("the requirement above", "the decisions below").
-# "Decision" alone also names a judgment's value, whose order in its declared list is
-# what the list means ("the first decision each judgment lists"), so only a direction
-# makes it a place.
 _ELEMENT_KINDS = (
     r"requirements?|famil(?:y|ies)|scenarios?|ADRs?|acceptance\s+criteri(?:on|a)|criteri(?:on|a)"
 )
@@ -1181,7 +1193,7 @@ def _scan_segment(
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION):
+    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION):
         for match in pattern.finditer(text):
             if pattern is _ORDINAL_ELEMENT and any(
                 start <= match.start("position") < start + len(value)
@@ -1344,7 +1356,8 @@ def scan_page(
 
 _POSITIONS = (
     *(("ordinal", pattern) for pattern in (
-        _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _BARE_DIRECTION,
+        _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT,
+        _BARE_DIRECTION,
         _DIRECTION,
     )),
     ("section-number", _SECTION_WORD),

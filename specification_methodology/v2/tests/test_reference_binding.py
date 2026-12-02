@@ -553,6 +553,9 @@ BREACHES = [
     ("Each of the four above and the topology below holds; the authorities above own it.", [("ordinal", "four above"), ("ordinal", "topology below"), ("ordinal", "authorities above")]),
     ("The predicate above and the bindings below hold; the drift locks (below) apply.", [("ordinal", "predicate above"), ("ordinal", "bindings below"), ("ordinal", "drift locks (below)")]),
     ("The decisions listed below hold, and the functor-kind refs given above; select the first matching row below.", [("ordinal", "decisions listed below"), ("ordinal", "functor-kind refs given above"), ("ordinal", "first matching row below")]),
+    # the independent review's finding: success defined by a value's place in its declared list
+    ("The first decision each judgment lists maps to satisfied; the first decision the judgment kind lists holds.", [("ordinal", "first decision each judgment lists"), ("ordinal", "first decision the judgment kind lists")]),
+    ("The value listed first is the default, and so is the first listed value and the first value of the enum.", [("ordinal", "value listed first"), ("ordinal", "first listed value"), ("ordinal", "first value of the enum")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -612,6 +615,9 @@ LAWFUL = [
     "It sits below the cutoff, above every level and below that line; a score above 0.8 counts.",
     "The layer of [the requirement](#req-new-001-first-requirement) above holds; it stays above it.",
     "The step Admission holds; B5 and 5B are values.",
+    # the nearest lawful text to success by list order: the decision by its name, and an order of work
+    "The positive decision each judgment kind names, `admitted` for occurrence admission, maps to satisfied.",
+    "The first step lists the inputs; the first decision of a run is recorded, not first in log order.",
 ]
 
 

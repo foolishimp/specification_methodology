@@ -852,7 +852,7 @@ is for:
 
 | Refinement | Predicate of the mapping | Stated in |
 |---|---|---|
-| judgment decisions | the first decision the judgment kind lists holds for the unchanged subject on the exact basis | this section |
+| judgment decisions | the judgment kind's positive decision, `valid`, `admitted`, `ready` or `satisfied` by its kind, holds for the unchanged subject on the exact basis | this section |
 | stop kinds | the traversal application can reach its declared result on the exact basis | this section |
 | effect dispositions | the intended effect occurred ([ACTIVATION, Effects](ACTIVATION.md#effects)) | [Mutable-subject effect relation](#mutable-subject-effect-relation) |
 
@@ -998,8 +998,10 @@ are unchanged; a refined value names a kind and its cause and adds no kind
 | decision `refused(constraint)` | falsified | the image of a falsified constraint under the constraint table, or of a falsified structural constraint this section names (P5, P6) |
 | decision `refused(basis)` | invalid_basis | as stop `refusal(basis)` (P5) |
 
-The remaining judgment decisions follow this section's mapping rule: the
-first decision each judgment lists maps to satisfied; `out_of_scope`,
+The remaining judgment decisions follow this section's mapping rule: each
+judgment kind's positive decision, `valid` for `model_validation`, `ready`
+for `effect_readiness`, `satisfied` for `transition_evaluation` and
+`admitted` for the other kinds, maps to satisfied; `out_of_scope`,
 `unauthorized` and `stale`, which the constraint table makes the images
 of a falsified constraint, map to falsified; `hold`, the image of an
 indeterminate constraint, maps to indeterminate; `gap` maps to

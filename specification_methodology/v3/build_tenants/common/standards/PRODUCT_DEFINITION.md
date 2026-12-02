@@ -577,7 +577,9 @@ number, a link to a numbered heading's anchor, a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
 condition or other part; an ordinal, opening or closing word that names a
 part of a page or a part of a named element; an ordinal that names any
-thing by its place in a list a direction from the citing text points to; a
+thing by its place in a list a direction from the citing text points to,
+or by its place in a declared list, such as `the value listed first`, which
+gives the order of a list a meaning that only a name holds; a
 part of a page named by its neighbour or by its direction from the citing
 text; a direction that alone stands for what it cites; a JSON Pointer in
 the Product Definition that names a member of a list by its index, such as
