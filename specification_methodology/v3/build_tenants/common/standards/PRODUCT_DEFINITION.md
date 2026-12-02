@@ -749,7 +749,13 @@ records its adoption. A move to another version line first sets
 within the selector's line. A heading a release renames keeps its earlier anchor
 as an alias, except a numbered anchor of a release whose headings carried
 numbers, such as `#9-evidence`: a citation of one is a dead citation, and
-the author rewrites it to the heading's present anchor (P5, P6).
+the author rewrites it to the heading's present anchor. Where the basis
+ships `plugins/spec/references/HEADING_MAP.md`, a generated table from each
+numbered heading of the method's earlier release to the heading and anchor
+that hold its section now, the dead-citation and section-number messages
+name it, and a link into a release of the method, by its release address or
+an address in the repository `constitution.stdo.source` names, is told the
+standard's plain form with the present heading (P5, P6).
 
 ## Bounded-context semantic resolution
 

@@ -123,7 +123,7 @@ import json
 import os
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import unquote, urlparse
@@ -514,6 +514,9 @@ class Surfaces:
     # Each declared surface or located page not yet written, as in a Product
     # under construction: listed as not read.
     unwritten: tuple[Path, ...] = ()
+    # The repository of the method's source, `constitution.stdo.source.repository`: a URL
+    # into it names a release of the method.
+    method_repository: str = ""
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -730,6 +733,9 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         str(stdo_basis.get("uri", "")), tuple(sorted(dependencies)),
         isinstance(adopted, list) and RULE_NAME in adopted,
         tuple(problems), frozenset(definitions), tuple(unwritten),
+        method_repository=str(
+            (((document.get("constitution") or {}).get("stdo") or {}).get("source") or {}).get("repository") or ""
+        ),
     )
 
 
@@ -2410,10 +2416,92 @@ class _Moved:
         )
 
 
+# The adopter's map a release may ship beside its standards: a generated table from each
+# numbered heading of the method's earlier release to the heading that holds its section now.
+HEADING_MAP = "plugins/spec/references/HEADING_MAP.md"
+_MAP_NOTE = (
+    "; the basis's " + HEADING_MAP + " gives the present heading of each numbered heading "
+    "of the method's earlier release"
+)
+# A link into a standard of the method: `standards/<member>.md#<anchor>` at its end.
+_METHOD_STANDARD_LINK = re.compile(r"(?:^|/)standards/((?:[\w-]+/)*[\w-]+)\.md#([\w.-]+)$")
+
+
+def _heading_map(basis_root: Path | None) -> dict[tuple[str, str], str] | None:
+    """(member, earlier anchor) to present heading, from the map that the installed basis
+    release at `basis_root` ships, or None."""
+    if basis_root is None:
+        return None
+    path = basis_root / HEADING_MAP
+    text = _read_text(path) if path.is_file() else None
+    if text is None:
+        return None
+    rows: dict[tuple[str, str], str] = {}
+    for line in text.splitlines():
+        cells = [cell.strip().strip("`").strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if len(cells) == 5 and line.lstrip().startswith("|") and cells[0] != "Member" and not _TABLE_RULE.match(line):
+            rows[(cells[0], cells[2])] = cells[3].replace("\\|", "|")
+    return rows
+
+
+def _method_address(value: str, repository: str) -> bool:
+    """Whether a link or URL names a release of the method: a release or channel URI, or
+    an address inside the repository the basis's source names."""
+    if value.startswith(("stdo://releases/", "stdo://channels/")):
+        return True
+    address = re.sub(r"^[A-Za-z][\w+.-]*://", "", repository).removesuffix(".git").rstrip("/")
+    return bool(address) and address in value
+
+
+def _located_advice(
+    breach: Breach, line: str, heading_map: dict[tuple[str, str], str] | None, repository: str
+) -> Breach:
+    """A section number, a numbered anchor or a release version given the advice its place
+    asks: a link into a release of the method is told to cite the standard in plain words,
+    by the heading the basis's map gives; a release version inside such a link is the
+    method's; a section number names the map where the basis ships it."""
+    if breach.kind == "section-number" and heading_map is not None and not breach.advice:
+        return replace(breach, advice=KINDS["section-number"] + _MAP_NOTE)
+    if breach.kind == "numbered-anchor":
+        link = _METHOD_STANDARD_LINK.search(breach.text)
+        if link and _method_address(breach.text, repository):
+            heading = (heading_map or {}).get((link[1], link[2]))
+            advice = (
+                "a link into a release of the method names that release, and the release's anchor moves; "
+                f"cite the standard in plain words, {link[1]}, {heading or '<heading words>'}"
+            )
+            if heading:
+                advice += ", as the basis's " + HEADING_MAP + " gives it"
+            elif heading_map is not None:
+                advice += _MAP_NOTE
+            return replace(breach, advice=advice)
+    if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
+        for token in re.findall(r"\S+", line):
+            if breach.text in token and _method_address(token, repository) and "/" in token:
+                return replace(breach, advice=_METHOD_ADVICE)
+    return breach
+
+
 def _dead_advice(
-    citation: Citation, root: Path, basis_root: Path | None, moved: Any = None
+    citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
+    heading_map: dict[tuple[str, str], str] | None = None,
 ) -> str:
-    """What a dead citation was resolved against, and why it resolves to nothing."""
+    """What a dead citation was resolved against, and why it resolves to nothing; where it
+    cites the method's standards and the basis ships the map, the message names the map."""
+    advice = _dead_reason(citation, root, basis_root, moved, heading_map)
+    target = citation.target
+    method = citation.form == "plain" or (
+        target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem) is not None
+    ) or (basis_root is not None and _within(target, basis_root))
+    if heading_map is not None and method and HEADING_MAP not in advice:
+        advice += _MAP_NOTE
+    return advice
+
+
+def _dead_reason(
+    citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
+    heading_map: dict[tuple[str, str], str] | None = None,
+) -> str:
     where = moved(citation) if moved is not None else ""
     if citation.advice:
         return citation.advice
@@ -2433,7 +2521,11 @@ def _dead_advice(
     if not target.exists():
         advice = f"{place}, which the {'link' if citation.form == 'link' else 'field'}'s path names, does not exist"
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
-            example = citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
+            mapped = (heading_map or {}).get((target.stem, citation.anchors[0] if citation.anchors else ""))
+            example = (
+                f"{target.stem}, {mapped}" if mapped
+                else citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
+            )
             return advice + f"; a standard of the method is cited in plain words, such as {example}"
         if where:
             return advice + where
@@ -2491,6 +2583,7 @@ def check_references(
         # a definition whose declarations make the report invalid is reported as such
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
+    heading_map = _heading_map(basis_root)
     member = _members(labels, basis_root, bound.root, bound)
     targets = _Targets()
     unresolved: list[dict[str, Any]] = []
@@ -2552,7 +2645,7 @@ def check_references(
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
-                    _dead_advice(citation, bound.root, basis_root, moved),
+                    _dead_advice(citation, bound.root, basis_root, moved, heading_map),
                 )
                 for citation in citations
                 if not targets.resolves(citation)
@@ -2568,6 +2661,11 @@ def check_references(
                     Breach(shown, line, "dead-citation", cited, False, advice)
                     for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets)
                 )
+        found = [
+            _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
+                            heading_map, bound.method_repository)
+            for breach in found
+        ]
         found.sort(key=lambda breach: breach.line)
         breaches.extend(found)
 

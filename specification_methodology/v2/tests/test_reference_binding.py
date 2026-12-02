@@ -3177,6 +3177,22 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertNotIn("`SPEC_METHOD.md`", template)
         self.assertIn("SPEC_METHOD, Requirement categories and classification", template)
 
+    def test_the_heading_map_is_shipped_generated_and_current(self) -> None:
+        """Finding 9: the payload ships the map from the predecessor's numbered headings,
+        marked generated, with how it is generated stated, and its generator finds it current."""
+        v3 = SOURCE.parents[1]
+        shipped = SOURCE / "plugins/spec/references/HEADING_MAP.md"
+        text = shipped.read_text(encoding="utf-8")
+        self.assertIn("| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |", text)
+        self.assertIn("generate_heading_map.py", text)
+        attributes = (v3 / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("build_tenants/common/plugins/spec/references/HEADING_MAP.md linguist-generated", attributes)
+        generator = v3 / ".ai-workspace/common-build/heading-map/generate_heading_map.py"
+        completed = subprocess.run([sys.executable, "-B", str(generator), "--check"],
+                                   capture_output=True, text=True, timeout=120, check=False)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("HEADING_MAP", self.words("standards/PRODUCT_DEFINITION.md"))
+
 
 if __name__ == "__main__":
     unittest.main()

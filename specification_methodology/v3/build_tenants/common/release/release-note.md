@@ -243,6 +243,10 @@ The method keeps the rule in its own payload:
   ACTIVATION, Transition evidence asks.
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
   to adopt a loaded declaration.
+- `references/HEADING_MAP.md` is new and generated: a table from each
+  numbered heading of the predecessor's standards to the heading and anchor
+  that hold its section now, which the reference check names in its
+  messages. The page states how it is generated.
 - `references/PRODUCT_BASIS.md` verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not
