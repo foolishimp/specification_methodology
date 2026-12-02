@@ -33,7 +33,7 @@ Acquire when material:
 
 - [SPEC_METHOD, Ambiguity governance and lifecycle](../SPEC_METHOD.md#ambiguity-governance-and-lifecycle): 4105.
 - [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23425.
-- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4813.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
 - [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 993.
 - [ACTIVATION, Effects](../ACTIVATION.md#effects): 3696.
@@ -72,7 +72,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 278170; read first 19294; bound outside the routes 44941.
+Bytes: routes 278172; read first 19294; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

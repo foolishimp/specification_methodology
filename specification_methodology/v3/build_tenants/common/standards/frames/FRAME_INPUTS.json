@@ -394,8 +394,8 @@
       "first": "ticket-build",
       "second": "candidate-evaluate",
       "first_alone": 43455,
-      "second_alone": 40984,
-      "second_after_first": 21470,
+      "second_alone": 40986,
+      "second_after_first": 21472,
       "first_after_second": 23941
     }
   ],
@@ -485,7 +485,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "da3cd456987fecc34c74c98464e026939427a3e8e9adf12c9ae0d51fbe0c8b01"
+          "section_sha256": "7820ff1ee6d659a7a0c57d3471b09713abc727dabd0eb1776f2378d64e82563b"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -847,7 +847,7 @@
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
       "bytes": 8755,
-      "sha256": "997aa3b961a4a119c1d004405842f5c424e3732290e5b80cb53bea1b41029298",
+      "sha256": "01ec229a81a00a8a4bd2419a1d9921ec09873646370dd3561fcddeaffb86e274",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
       "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
@@ -897,7 +897,7 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42"
         },
         {
           "owner": "standards/TICKETS.md",
@@ -981,7 +981,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 176754,
+        "routes_bytes": 176756,
         "read_first_bytes": 19303,
         "binds_outside_routes_bytes": 34205,
         "adopt_alone_bytes": 43455
@@ -1217,8 +1217,8 @@
           "anchor": "independent-assessment",
           "acquire": "when_material",
           "variable": "whether an assessment counts as independent",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -1266,7 +1266,7 @@
       "id": "candidate-evaluate",
       "path": "standards/frames/candidate-evaluate.md",
       "bytes": 7209,
-      "sha256": "6c0e1a6d122fb81bdea598d48e572315af7cadce005b1fc98e9f6d060390d953",
+      "sha256": "df3094b1027d7d65eaebad35e497166a3dd5caecbc54e8ab5ceaccd37433b9bf",
       "task": "For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.",
       "scope": "The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.",
       "qualification": "not qualified in this form",
@@ -1312,7 +1312,7 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -1396,10 +1396,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 120689,
-        "read_first_bytes": 18378,
+        "routes_bytes": 120691,
+        "read_first_bytes": 18380,
         "binds_outside_routes_bytes": 41566,
-        "adopt_alone_bytes": 40984
+        "adopt_alone_bytes": 40986
       },
       "result": {
         "text": "one review result, returned to the decision owner through the durable result and evidence surface the admitted contract names: a core value per evaluated predicate, the findings ranked by consequence with their evidence and severity, each planned predicate not performed named without a value, the residuals and the invalidation conditions",
@@ -1454,8 +1454,8 @@
           "anchor": "independent-assessment",
           "acquire": "read_first",
           "variable": "whether the assessment is independent, and the protocol it follows",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -2862,7 +2862,7 @@
       "id": "eb-task-d",
       "path": "standards/frames/eb-task-d.md",
       "bytes": 6614,
-      "sha256": "40eb43ab90e70bfa2085f0cd8f0ea3831003579c613eae725d6748a0b28bb254",
+      "sha256": "d5a98ff48cd5cc50defda295ede9f07fbf7ae6b048335563eb542cadc7ffee57",
       "task": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
       "qualification_task": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
       "scope": "The owning sections for the Executive and Reviewer frames, triage, work-result values, Executive attention and drift locks, the engagement transition, disposition, reuse, review results, and the core result algebra.",
@@ -2957,7 +2957,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 294280,
+        "routes_bytes": 294282,
         "read_first_bytes": 18933,
         "binds_outside_routes_bytes": 44941,
         "adopt_alone_bytes": 40944
@@ -3100,8 +3100,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -3596,7 +3596,7 @@
       "id": "configuration",
       "path": "standards/frames/configuration.md",
       "bytes": 6105,
-      "sha256": "677af82481da0dc87d9f4c3f30b53971bfd7fe6275f91bc764489c46916e8ad1",
+      "sha256": "a516301004e5f293e6895be3574eeb50865a3e8febafc2ed358f7f2d464ed340",
       "task": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
       "qualification_task": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
       "scope": "The owning sections for transitions, intake, configuration with its optimality rule, roles and delegation, context construction with the size measurement, fit test and acquisition, the activation packet, closed results and reuse, construction availability and effects as the step result mappings, finite attention, capability fit and no assumed hierarchy, authority kinds and the kinds of independence, independent assessment and adequate attention, the executive configuration as one example, and the core result algebra with its conjunction.",
@@ -3680,7 +3680,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 300194,
+        "routes_bytes": 300196,
         "read_first_bytes": 15809,
         "binds_outside_routes_bytes": 44941,
         "adopt_alone_bytes": 37311
@@ -3801,8 +3801,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3962,7 +3962,7 @@
       "id": "binding",
       "path": "standards/frames/binding.md",
       "bytes": 5199,
-      "sha256": "f7e0c2cacc1459f14e101a8afc47738476d5dbcb46d64e34d4aab4945ac36d98",
+      "sha256": "b63cda8cd4fd0da0e6abc7b5b5be98aaef64e586e4d6599062b44316a6b01a32",
       "task": "For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.",
       "qualification_task": "State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision.",
       "scope": "The owning sections for build-tenant binding, ambiguity governance with the admission that makes an operation human adjudication, the ontology with actor, authority, representation and interpretation, separation of semantic and evidence bases with structural conformance, independent assessment, structural and semantic separation and the valid model of a_c, effects, and the core result algebra with its conjunction.",
@@ -4036,7 +4036,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 278170,
+        "routes_bytes": 278172,
         "read_first_bytes": 19294,
         "binds_outside_routes_bytes": 44941,
         "adopt_alone_bytes": 39890
@@ -4108,8 +4108,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/AXIOMATIC_CALCULUS.md",
@@ -4879,7 +4879,7 @@
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
       "bytes": 5087,
-      "sha256": "a682037039e570b57c88400a03ee36764d3ea003b3fa5e49b3f1d364fc32d6c1",
+      "sha256": "4e55660849443a47612acaad3bd0d2ff3d17b2e40c2d0a950cc3069ef64fdfe8",
       "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
@@ -4898,7 +4898,7 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42"
         },
         {
           "owner": "standards/README.md",
@@ -4962,7 +4962,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 263633,
+        "routes_bytes": 263635,
         "read_first_bytes": 19926,
         "binds_outside_routes_bytes": 46158,
         "adopt_alone_bytes": 40410
@@ -5060,8 +5060,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
-          "bytes": 4813
+          "section_sha256": "1f85595e259688e3eef793912b5200b7c6bd8a7c82c6bf4c5af2aa4a65442d42",
+          "bytes": 4815
         },
         {
           "owner": "standards/EVALUATION.md",

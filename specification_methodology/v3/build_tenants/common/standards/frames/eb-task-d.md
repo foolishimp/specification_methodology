@@ -41,7 +41,7 @@ Acquire when material:
 - [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
 - [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
-- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4813.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 - [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
@@ -84,7 +84,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 294280; read first 18933; bound outside the routes 44941.
+Bytes: routes 294282; read first 18933; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

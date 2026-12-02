@@ -245,7 +245,7 @@ reporter gains no review authority from having found the defect. A person
 who authored an adopted repair cannot supply its required independent
 assessment by calling that authorship a finding (P6, P3).
 
-Independence rests on authorship and on evidence independence, not
+Independence rests on authorship and on the evidence conditions, not
 on a new context. The assessor may read the same governing sources as the
 constructor. A fresh context alone establishes no independence, and it
 supplies no review authority the author lacks: an author that opens a

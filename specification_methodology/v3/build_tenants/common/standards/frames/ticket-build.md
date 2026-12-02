@@ -52,7 +52,7 @@ Acquire when material:
 - [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20406; how interrupted work resumes.
 - [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within Work state and restart; whether a retained summary still holds.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546; whether a prior result still holds.
-- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4813; whether an assessment counts as independent.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815; whether an assessment counts as independent.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
@@ -90,7 +90,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 176754; read first 19303; bound outside the routes 34205.
+Bytes: routes 176756; read first 19303; bound outside the routes 34205.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

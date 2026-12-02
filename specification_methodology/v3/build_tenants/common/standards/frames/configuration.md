@@ -40,7 +40,7 @@ Acquire when material:
 - [ACTIVATION, Effects](../ACTIVATION.md#effects): 3696.
 - [REFERENCE_FRAME, RF-009 No assumed hierarchy](../REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy): 1172.
 - [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
-- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4813.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
@@ -79,7 +79,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 300194; read first 15809; bound outside the routes 44941.
+Bytes: routes 300196; read first 15809; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

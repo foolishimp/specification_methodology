@@ -32,7 +32,7 @@ Acquire when material:
 
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table row F3-R8 of 18.
-- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4813.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 - [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7731.
 - [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 50046.
@@ -70,7 +70,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 263633; read first 19926; bound outside the routes 46158.
+Bytes: routes 263635; read first 19926; bound outside the routes 46158.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 
