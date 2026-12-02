@@ -1305,6 +1305,36 @@
         "all": [],
         "any": []
       }
+    },
+    {
+      "conditions": [],
+      "depends_on": [
+        "W23"
+      ],
+      "exceptions": [],
+      "grounds": [
+        {
+          "heading": "Verification and stopping",
+          "source": "SDLC_DEFAULTS"
+        },
+        {
+          "heading": "Citing and checking",
+          "source": "SPEC_METHOD"
+        }
+      ],
+      "id": "W41",
+      "kind": "obligation",
+      "precedence": [],
+      "quotes": [
+        "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id.",
+        "After editing pages and before closing the work, run `stdo check-references` and repair each breach it reports"
+      ],
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps each earlier name as an alias, an anchor on the one line directly after the heading; each rename adds one. After editing pages and before closing the work, run `stdo check-references` and repair each breach it reports.",
+      "unknowns": [],
+      "when": {
+        "all": [],
+        "any": []
+      }
     }
   ],
   "source_coverage": [
@@ -1314,7 +1344,7 @@
       "status": "represented"
     },
     {
-      "reason": "Universal intake, change classes and lawful first changed layer for this workflow.",
+      "reason": "Universal intake, change classes, lawful first changed layer, and citing and checking references for this workflow.",
       "source_id": "SPEC_METHOD",
       "status": "represented"
     },
