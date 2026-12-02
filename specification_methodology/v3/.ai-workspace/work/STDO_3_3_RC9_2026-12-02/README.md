@@ -144,7 +144,10 @@ rc.8's groups ran again with its command names, except as stated.
 - `recipe-python` (4): the system Python is 3.9.6 and lacks
   `zip(..., strict=True)`; the guide's template-copy and basis blocks run
   under it. `recipe-python-manager` (4), new and outside the check record:
-  the manager runtime's offline install refuses under it.
+  the manager runtime's offline install refuses under it. It ran after
+  both records bound `PREPUBLICATION.md` by digest, so that file's "The
+  manager recipe was not tried under it" stays as bound; this group
+  supersedes it.
 - `compare` (2): against rc.8, 56 of the 97 manifest members are equal and
   41 differ, the same 41 as a byte comparison of the exported trees.
 - `index` (23), `pc-freeze` (10), `pc-commit-b` (9): Purpose Context.
