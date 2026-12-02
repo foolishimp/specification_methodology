@@ -542,7 +542,7 @@ BREACHES = [
     # a direction that alone identifies what it cites, and a part of a page by direction with one modifier
     ("It holds, as above; see below.", [("ordinal", "as above"), ("ordinal", "see below")]),
     ("The case falsifies this law, as stated below, and those stated above hold.", [("ordinal", "as stated below"), ("ordinal", "those stated above")]),
-    ("What a digest establishes is stated above, by the fail-closed list above.", [("ordinal", "fail-closed list above"), ("ordinal", "is stated above")]),
+    ("What a digest establishes is stated above, by the fail-closed list above.", [("ordinal", "is stated above"), ("ordinal", "fail-closed list above")]),
     # any kind of thing named by its place in a list a direction points to (the recheck's R-4)
     ("`satisfied` maps to the judgment's positive decision, the first decision listed below.", [("ordinal", "first decision listed below")]),
     ("The last two rules given above and the second judgment kind shown below hold.", [("ordinal", "last two rules given above"), ("ordinal", "second judgment kind shown below")]),

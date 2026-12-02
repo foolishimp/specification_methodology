@@ -358,8 +358,9 @@ _PART_NAME = (
     r"[Ss]tage|[Pp]hase|[Oo]bligation|[Cc]ondition|[Pp]attern|[Cc]olumn|[Bb]ullet|[Ss]entence|[Cc]laim|"
     r"[Cc]ase|[Aa]cceptance|[Ll]aw"
 )
+# A lettered number, such as "step 5B", is a number too.
 _NUMBERED_PART = re.compile(
-    r"\b(?:(?:" + _PART_NAME + r"|[Cc]riterion)\s+\d+\b"
+    r"\b(?:(?:" + _PART_NAME + r"|[Cc]riterion)\s+\d+[A-Z]?\b"
     r"|(?:(?:" + _PART_NAME + r")s|[Cc]riteria)\s+\d+\b"
     r"(?=\s*(?:,|–|-|\band\b|\bor\b|\bto\b|\bthrough\b)\s*\d))"
 )
@@ -409,12 +410,11 @@ _ELEMENT_PARTS = (
         r"(?<![-\w])" + _PART_OF_ELEMENT + r"\s+of\s+(?=\[|[A-Z][A-Z0-9_]{2,},|[A-Z][A-Z0-9]*-[A-Z0-9])"
     ),
 )
-# A neighbour by adjacency ("the preceding section", "the next column") or by
-# direction with its kind of part ("the table below"): both name a place on the
-# page, not the thing. A direction with what the thing is ("the predicate
-# above") and the next step of a process name no place. An item, entry or cell
-# is as often data as a part of a page ("the next entry" of a log), so only a
-# direction makes it a place.
+# A neighbour by adjacency ("the preceding section", "the next column") names a
+# place on the page, not the thing, and so does a direction after a common noun
+# (see _DIRECTION). The next step of a process names no place. An item, entry or
+# cell is as often data as a part of a page ("the next entry" of a log), so only
+# a direction makes it a place.
 _STRUCTURE = (
     r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|tables?|lists?|clauses?)"
 )
@@ -428,11 +428,20 @@ _ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _
 _ELEMENT_KINDS = (
     r"requirements?|famil(?:y|ies)|scenarios?|ADRs?|acceptance\s+criteri(?:on|a)|criteri(?:on|a)"
 )
+# A direction after a determiner and a common noun, whatever the noun ("the table
+# below", "the rule above", "the four above", "the decisions listed below", "the
+# drift locks (below)"), stands for what it cites and names it by its place. A
+# capitalised name, an id, a link or code before the direction names the thing
+# ("the Upward propagation check above"), and above or below before an object, a
+# determiner, a pronoun, a number, a name or code, is a preposition ("below the
+# cutoff", "above every level", "below Goals"): neither is one.
+_DETERMINER = r"(?:the|this|that|these|those|each|every|both|all)"
+_OBJECT = r"(?:the|a|an|this|that|these|those|each|every|all|any|its|their|it|them|one|our|your|\d)"
+# A word of the noun phrase: in small letters, and no determiner, which opens the next phrase.
+_COMMON_WORD = r"(?!(?:" + _DETERMINER[3:-1] + r"|a|an)(?![-\w]))[a-z][\w-]*"
 _DIRECTION = re.compile(
-    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:(?!" + _ORDINAL_WORD
-    + r"\b|next\b|previous\b|following\b|preceding\b)[\w-]+\s+)?(?:" + _STRUCTURE[3:-1]
-    + r"|items?|entries|entry|cells?|steps|decisions?|" + _ELEMENT_KINDS + r")\s+(?:above|below))\b",
-    re.I,
+    r"(?<![-\w`])(?i:" + _DETERMINER + r")\s+(?P<position>(?:" + _COMMON_WORD + r"\s+){0,3}" + _COMMON_WORD + r"\s+"
+    r"(?:\((?:above|below)\)|(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`]))))"
 )
 _ORDINAL_ELEMENT = re.compile(
     r"(?<![-\w])(?i:the|its|their)\s+(?P<position>(?i:" + _ORDINAL_WORD[3:-1] + r"|\d+(?:st|nd|rd|th))"
@@ -1126,10 +1135,15 @@ def _scan_segment(
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _DIRECTION, _BARE_DIRECTION):
+    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION):
         for match in pattern.finditer(text):
             if pattern is _ORDINAL_ELEMENT and any(
                 start <= match.start("position") < start + len(value)
+                for kind, value, start in found if kind == "ordinal"
+            ):
+                continue
+            if pattern is _DIRECTION and any(
+                start < match.end("position") and match.start("position") < start + len(value)
                 for kind, value, start in found if kind == "ordinal"
             ):
                 continue
@@ -1271,8 +1285,8 @@ def scan_page(
 
 _POSITIONS = (
     *(("ordinal", pattern) for pattern in (
-        _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _DIRECTION,
-        _BARE_DIRECTION,
+        _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _BARE_DIRECTION,
+        _DIRECTION,
     )),
     ("section-number", _SECTION_WORD),
     ("line-range", _LINES),
@@ -1292,6 +1306,8 @@ def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str,
             for number, line in paragraph:
                 starts.append((len(joined), number))
                 joined += line.strip() + " "
+            # a position two patterns read is reported once, by the first
+            taken: list[tuple[int, int]] = []
             for kind, pattern in _POSITIONS:
                 for match in pattern.finditer(joined):
                     # A match that a line holds whole is the line's own; one that crosses
@@ -1300,9 +1316,12 @@ def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str,
                     start, end = match.start(), match.end()
                     first = max(number for offset, number in starts if offset <= start)
                     last = max(number for offset, number in starts if offset < end)
+                    if any(begin < match.end(group) and match.start(group) < stop for begin, stop in taken):
+                        continue
                     if first != last:
                         at = max(number for offset, number in starts if offset <= match.start(group))
                         found.append((at, kind, " ".join(match.group(group).split())))
+                        taken.append(match.span(group))
         paragraph.clear()
 
     fence = None
