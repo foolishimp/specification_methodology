@@ -409,8 +409,7 @@ The load-bearing reading is geometric (P3):
 This reading is a working hypothesis. Direction-level and behavioural
 evidence can support an overlay without establishing the formal
 conditional-independence condition for a Markov blanket. The construct
-remains candidate-class under the promotion gate in Epistemic status
-below (P6).
+remains candidate-class under the promotion gate in [Epistemic status](#epistemic-status) (P6).
 
 ### Four working refinements
 

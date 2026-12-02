@@ -25,16 +25,16 @@ Result: the composition binding with its constituent outcome, edge authority and
 Read first, in bytes:
 
 - [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12812.
-- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
 
 Acquire when material:
 
-- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-- [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
+- [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 6044.
 - [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
@@ -47,8 +47,8 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Invariants
 
-- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5323 bytes).
-- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
+- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5389 bytes).
+- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34264 bytes).
 - Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -63,7 +63,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 119833; read first 16213; bound outside the routes 30158.
+Bytes: routes 120053; read first 16267; bound outside the routes 30234.
 
 [Common lines](../README.md#capability-envelope).
 

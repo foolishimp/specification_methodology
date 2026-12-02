@@ -673,8 +673,8 @@ a phase marked answered or not applicable cannot stand in for a
 
 There are two ways to cite a place. A page of the Product is cited by a
 relative Markdown link to the page, with the heading's anchor as the
-fragment, such as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`
-from a requirements page. A standard of the method is cited in plain
+fragment, such as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`,
+or within the page by the fragment alone, `[Intake](#intake)`. A standard of the method is cited in plain
 words, the member's name and the heading's words as written, capitals
 included, such as SPEC_METHOD, Procedures. An element, such as a
 requirement, a decision or a table row, is cited by its id.

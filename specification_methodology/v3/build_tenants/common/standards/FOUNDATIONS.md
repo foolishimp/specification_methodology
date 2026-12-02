@@ -302,7 +302,7 @@ An import declaration states, for each imported concept (P1, P3, P6):
 
 - what is imported: the concept, under the name its owner gives it;
 - its owner: the owning section of the member that defines it, which is a
-  place in the text, not a semantic authority (Authority kinds above);
+  place in the text, not a semantic authority ([Authority kinds](#authority-kinds));
 - the source context: the bounded context the owning member declares, or
   that member itself where it declares none;
 - the target context and the member that owns it;
@@ -477,8 +477,7 @@ to an acceptable destination under finite resources. This is a synthesis
 of their relations, stated once so that every consumer of the construction
 relation, which [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), a
 tier 1 foundations member of this corpus, owns, can see which commitment grounds each part. It is derived, not a further
-commitment, and has the standing of a consequence under Foundation to law
-below (P6).
+commitment, and has the standing of a consequence under [Foundation to law](#foundation-to-law) (P6).
 
 | Commitment | Contribution to construction |
 |---|---|
@@ -754,7 +753,7 @@ directly or as a refined value mapped into it (P5):
 This core is the only one. Results of constraints, judgments, frame
 evaluations, stops, work steps and effects are stated in it or in a
 refinement mapped into it, so that results from any members combine under
-one rule (Conjunction of results). Purpose and
+one rule ([Conjunction of results](#conjunction-of-results)). Purpose and
 material relation: no combination can report success while a failure, an
 undecided question, an unperformed evaluation or an uncertain effect
 remains, and none of these can be mistaken for another (P5, P6).
@@ -767,7 +766,7 @@ value keeps it, and a consumer that needs the domain distinction reads the
 domain outcome, never the core value alone (P1, P6).
 
 Standing. The standing of a result is what it establishes about its
-predicate; it is distinct from the standing of a commitment (Vocabulary of standing). Only
+predicate; it is distinct from the standing of a commitment ([Vocabulary of standing](#vocabulary-of-standing)). Only
 `satisfied` establishes the predicate. `falsified` establishes that the
 predicate fails and names the counterexample. `indeterminate`,
 `out_of_frame` and `invalid_basis` establish neither, and each names what
@@ -1002,7 +1001,7 @@ composite has one reported value (P3, P5, P6):
   closed result, in the second input, and a gap. Its stale value is
   neither counted as a returned result nor relabelled `invalid_basis` for
   the composite, and it stays in the record with its own basis;
-- the declared basis relations disagree (Reported value below) only among
+- the declared basis relations disagree ([Reported value](#reported-value)) only among
   returned results, each bound to the basis the composite requires of it,
   whose bases the declared rule requires to agree or to join in a coherent
   composite basis, and which do not.
@@ -1031,7 +1030,7 @@ and from an undecided claim, and a `satisfied` for one predicate never
 counts toward another: a step's `satisfied` for "a candidate is available"
 never counts toward the candidate's fitness or acceptance.
 
-Reported value. The conjunction is `satisfied` only when every mandatory
+<a id="reported-value"></a>Reported value. The conjunction is `satisfied` only when every mandatory
 result is `satisfied` with valid applicable evidence, the declared basis
 relations agree, and the second and third inputs are empty. A composite
 with a material counterexample to a mandatory constraint or an uncovered
@@ -1145,7 +1144,7 @@ For all x, x':  P_i(x) and F_i(x, x')  implies  P_(i+1)(x').
 The relation accounts for the outcomes, effects and assumptions material
 to the claim. A relation covering successful completion alone supplies no
 claim about refusal, failure, interruption or unknown effects; those
-cases follow Results above and the result, authority and recovery
+cases follow [Results](#results) and the result, authority and recovery
 contracts of [ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition) and [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart). The real execution's conformance to
 the relation is a separate obligation (P4a, P1, P6).
 
@@ -1162,8 +1161,8 @@ and the availability of a suitable next step (P4a, P2, P6).
 Exact transformations preserve the declared meaning. Approximate
 transformations state their adequacy relation and an established bound
 for the complete composition; local tolerances cannot be assumed to add or
-to remain unchanged. [ACTIVATION, Refinement](ACTIVATION.md#refinement),
-Exact and approximate steps, owns the per-step law and applies this
+to remain unchanged. [ACTIVATION, Exact and approximate
+steps](ACTIVATION.md#exact-and-approximate-steps) owns the per-step law and applies this
 obligation to refinement steps. A
 change to the governing outcome or meaning follows its owner and the
 successor rules of [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and [RELEASE, Successor baseline conservation (STDO-UP-015)](RELEASE.md#successor-baseline-conservation-stdo-up-015) (P1, P6).
@@ -1201,11 +1200,11 @@ passing tests does not supply it by its count (P1, P6, P5).
 
 Let `π: Ω → O` describe the observations available to a checker and
 `T ⊆ O × R` its admitted evaluation relation, where R is the core result
-algebra of Results above. A deterministic checker is a functional special
+algebra of [Results](#results). A deterministic checker is a functional special
 case. A human or probabilistic checker can admit different conclusions on
 the same observations; a universal soundness claim covers all admitted
 conclusions, not a favourable selected run. `indeterminate` is the core
-judgment whose admissible evidence cannot decide the predicate (Results).
+judgment whose admissible evidence cannot decide the predicate ([Results](#results)).
 It is distinct from an evaluation that was not performed, and from work
 or coverage that remains unresolved, which is a state of the work
 ([ACTIVATION, Step results and disposition](ACTIVATION.md#step-results-and-disposition),
@@ -1229,8 +1228,7 @@ become established satisfaction of the source obligation, and a reported
 failure is treated the same way. The observation binding itself needs
 support: an idealised π does not establish that the instrument, actor or
 execution acquired the required facts correctly. A probabilistic claim
-uses its declared distribution over outcomes under Quantified assurance
-below; the relation alone supplies no probabilities (P6, P5, P1).
+uses its declared distribution over outcomes under [Quantified assurance](#quantified-assurance); the relation alone supplies no probabilities (P6, P5, P1).
 
 Observation sufficiency. A checker that always decides `q_t` correctly
 from π alone requires:
@@ -1247,7 +1245,7 @@ judgment is required. In a classical set model this condition permits a
 predicate on the image of π; it establishes neither an executable decision
 procedure nor its cost. Unknown effects and unavailable observations
 retain their distinctions from falsehood and from an evaluation that was
-not performed (Results) (P3, P1, P5, P6).
+not performed ([Results](#results)) (P3, P1, P5, P6).
 
 Where a representation is claimed sufficient for subsequent decisions,
 identify the consumer-required observations and readouts and material

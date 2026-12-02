@@ -153,6 +153,7 @@ KINDS: dict[str, str] = {
     "line-range": "cite the section by its heading or the element by its id; a reader computes lines",
     "dead-citation": "cite a heading or id the page holds now; before renaming a heading, list its citers with --cited",
     "double-declaration": "declare an id once, at its element; cite it elsewhere, in a list item as `- ID,`",
+    "unlinked-citation": "cite a heading of the same page by a same-page link, [Heading](#anchor), which the check resolves",
 }
 EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
 
@@ -1495,6 +1496,17 @@ def scan_page(
             for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown)
             if kind not in exempt
         )
+    if is_markdown:
+        # a page cites its own headings and lead-ins by a same-page link; a position another
+        # pattern reports on the same line is reported once
+        for number, kind, value, advice in _own_citations(lines, skip):
+            if kind in exempt or any(
+                breach.line == number and breach.kind == kind and (breach.text in value or value in breach.text)
+                for breach in breaches
+            ):
+                continue
+            breaches.append(Breach(shown, number, kind, value, False, advice))
+    if not is_json:
         breaches.sort(key=lambda breach: breach.line)
     return breaches
 
@@ -1550,6 +1562,102 @@ def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> l
             close()
             continue
         paragraph.append((number, line))
+    close()
+    return found
+
+
+# A direction after a name, unless an object follows it, which makes it a preposition.
+_OWN_DIRECTION = re.compile(
+    r"(?<![-\w])(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`\[⁠]))"
+)
+_OWN_PARENTHESES = re.compile(r"(?<!\])\(([^()\n]{1,160})\)")
+_LEAD_IN_END = re.compile(r"[.,:;(]|\s[—–-]\s")
+_OPENING_MARKS = "([\"'“‘*_"
+
+
+def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str, str]]:
+    """(line, kind, text, advice) for each plain-word citation a Markdown page makes of a
+    heading of its own, or of the words one of its paragraphs or list items opens with: those
+    words followed by above or below are a position, and a heading's words alone in parentheses
+    are a citation that no rename keeps; each is cited by a same-page link instead."""
+    blocks = _code_lines(lines)
+    prose = _prose_lines(lines)
+    titles = list(_headings(lines))
+    names: dict[tuple[str, ...], tuple[str, bool]] = {}
+    for (_, title), (_, anchor, _) in zip(titles, _heading_names(lines)):
+        names.setdefault(tuple(_plain_words(title)), (anchor, True))
+    # The words a paragraph or list item opens with, up to its first mark, are its lead-in.
+    opening = True
+    for number, line in enumerate(prose, 1):
+        stripped = line.strip()
+        if number in blocks or not stripped or stripped.startswith("|") or _HEADING.match(line):
+            opening = True
+            continue
+        item = _LIST_ITEM.match(stripped)
+        body = stripped[item.end():] if item else stripped
+        if (opening or item) and body[:1].isupper():
+            end = _LEAD_IN_END.search(body)
+            words = _plain_words(body[: end.start()] if end else body)
+            if words and len(words) <= 8:
+                names.setdefault(tuple(words), (_anchor_slug(" ".join(words)), False))
+        opening = False
+    if not names:
+        return []
+
+    def advice(written: str, anchor: str, heading: bool, position: bool) -> str:
+        link = f"[{written}](#{anchor})"
+        if heading:
+            return (f"cite this page's heading by a same-page link, {link}, which the check resolves and "
+                    f"an alias keeps through a rename" + ("; a direction names a place an edit moves" if position else ""))
+        return (f"give the paragraph that opens with {written} an id, `<a id=\"{anchor}\"></a>` at its opening, "
+                f"and cite it by a same-page link, {link}")
+
+    found: list[tuple[int, str, str, str]] = []
+    paragraph: list[int] = []
+
+    def close() -> None:
+        if not paragraph:
+            return
+        joined, starts = "", []
+        for number in paragraph:
+            starts.append((len(joined), number))
+            joined += prose[number - 1].strip() + " "
+        paragraph.clear()
+
+        def line_at(offset: int) -> int:
+            return max(number for start, number in starts if start <= offset)
+
+        for match in _OWN_DIRECTION.finditer(joined):
+            before = list(re.finditer(r"\S+", joined[: match.start()]))[-12:]
+            for count in range(len(before), 0, -1):
+                run = before[-count:]
+                if any("](" in word.group(0) or "`" in word.group(0) for word in run):
+                    continue
+                first = run[0].group(0).lstrip(_OPENING_MARKS)
+                if not first[:1].isupper():
+                    continue
+                written = " ".join([first] + [word.group(0) for word in run[1:]])
+                named = names.get(tuple(_plain_words(written)))
+                if named is None:
+                    continue
+                start = run[0].start() + len(run[0].group(0)) - len(first)
+                found.append((line_at(start), "ordinal", f"{written} {match.group(0)}",
+                              advice(written, named[0], named[1], True)))
+                break
+        for match in _OWN_PARENTHESES.finditer(joined):
+            inner = match[1].split(";")[0].strip()
+            named = names.get(tuple(_plain_words(inner)))
+            if named is None or not named[1] or not inner[:1].isupper() or "](" in inner or "`" in inner:
+                continue
+            found.append((line_at(match.start()), "unlinked-citation", f"({inner})",
+                          advice(inner, named[0], True, False)))
+
+    for number, line in enumerate(prose, 1):
+        stripped = line.strip()
+        if number in blocks or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
+            close()
+            continue
+        paragraph.append(number)
     close()
     return found
 

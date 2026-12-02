@@ -143,7 +143,7 @@ destination and the obligations: the governed outcome names the
 destination, or the prerequisite towards it, that the step serves; the
 exact subject and basis identify the current state it starts from; and
 the affected relation set with its governing invariants holds the
-obligations it preserves (Intake below; P0, P4a).
+obligations it preserves ([Intake](#intake); P0, P4a).
 Transitions compose only as [Refinement](#refinement) permits.
 
 Discovery. Construction, observation and evaluation change the current
@@ -205,8 +205,8 @@ section owns that relation. [Context construction under an envelope](#context-co
 [SPEC_METHOD, Change management](SPEC_METHOD.md#change-management) and [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method), EXECUTIVE_BASELINE and ODD apply it through their
 local bindings; none creates a competing determination (P6).
 
-Binding A and Z. A construction binds A, the current state of Transitions
-above with its account, and Z, the destination as a predicate over
+Binding A and Z. A construction binds A, the current state of
+[Transitions](#transitions) with its account, and Z, the destination as a predicate over
 realised states that includes the acceptance conditions of the selected
 outcome. The account of A describes the material workspace state, the
 relevant external observations acquired through the interfaces that own
@@ -304,7 +304,7 @@ termination proof is required before bounded work can begin, and where
 such a proof is absent the claim stays within the available evidence.
 Continuing work has a supported purpose under the selected strategy,
 which can include reducing uncertainty or testing a bounded hypothesis.
-Discovery may enlarge the known work (Transitions above), and repeated
+Discovery may enlarge the known work ([Transitions](#transitions)), and repeated
 activity alone establishes no progress. Control handles failure,
 unavailable information, uncertain effects and exhausted resources
 through the continuation, repair, recovery, re-entry, yield or stop that
@@ -523,10 +523,10 @@ out-of-scope and re-entry conditions the failure assumptions (P2, P6).
 
 Direct entry. A one-frame configuration is lawful. One directly
 authorised task that fits a sufficient frame may be entered directly, as
-Roles and delegation below states, subject to any separately required
+[Roles and delegation](#roles-and-delegation) states, subject to any separately required
 assessment (P0, P2).
 
-Evaluation of a configuration. A configuration is evaluated against the
+<a id="evaluation-of-a-configuration"></a>Evaluation of a configuration. A configuration is evaluated against the
 task, its dependencies, the actors' limits, the authority it applies and
 the required assurance. Its labels, its topology, and the presence or
 absence of a coordinator or of familiar roles neither accept nor reject
@@ -539,7 +539,7 @@ section adds no structure to it and drops none. Naming or selecting a
 frame grants no authority
 ([FOUNDATIONS, Authority kinds](FOUNDATIONS.md#authority-kinds), What
 creates no authority): each activation binds its subject, result algebra,
-actor capability and admitted authority through its intake (Intake above)
+actor capability and admitted authority through its intake ([Intake](#intake))
 and its activation ([Context construction under an envelope](#context-construction-under-an-envelope)).
 
 Admission of a configuration. A configuration is admitted by the smallest
@@ -594,14 +594,14 @@ Example. The executive configuration, which the
 [executive baseline profile](EXECUTIVE_BASELINE.md) defines, is one
 configuration, for task-based work in which a bounded change and delivery
 across tasks need separate attention. It allocates construction,
-assessment and disposition (Roles and delegation below) to three frames: a
+assessment and disposition ([Roles and delegation](#roles-and-delegation)) to three frames: a
 Worker frame, specialised as Writer for documents and records, constructs;
 a Reviewer frame assesses; an Executive frame keeps the longer-term
 outcome, selects the next work and disposes within its decision grant, and
 mutates nothing. That profile owns its frames, their grants, limits and
 prohibitions, and its explanation; they apply where it is selected. It is
 not the method's default. A configuration with other frames, names or
-topology is evaluated as Evaluation of a configuration above states.
+topology is evaluated as [Evaluation of a configuration](#evaluation-of-a-configuration) states.
 
 Purpose and material relation: finite context and attention bound each
 responsibility (P0); dependencies between tasks require exchanges and
@@ -619,7 +619,7 @@ decision that needs it.
 ### Roles and delegation
 
 Roles are relations over steps that a configuration allocates
-(Configuration above), not kinds of actor and not a fixed inventory.
+([Configuration](#configuration)), not kinds of actor and not a fixed inventory.
 Where a configuration's operations include construction, assessment or
 disposition, this member names the responsibility for each: a
 constructor owns the bounded implementation and its self-review; an
@@ -649,11 +649,11 @@ governing product or release law requires it (P6).
 When one capable context has sufficient existing work authority, exact
 intake and operation grant, it may enter directly as constructor. No
 coordinating activation is required solely to appoint that constructor.
-The applicable configuration (Configuration above) selects
+The applicable configuration ([Configuration](#configuration)) selects
 coordination when material contexts, authority, capability or required
 independence need it; a role or frame name alone does not create that
 need. Direct entry preserves
-execution-contract admission (Admission above), the smallest lawful
+execution-contract admission ([Admission](#admission)), the smallest lawful
 carrier, the required assessment and the reserved decisions; it permits
 bounded work and condition-based result recording, not self-acceptance at a
 boundary owned elsewhere (P0, P6).
@@ -662,7 +662,7 @@ Recording a result without review. Where the applicable law requires no
 independent assessment and reserves no acceptance, the constructor that
 holds the grant may record the satisfied bounded result, with the conditions
 it found satisfied and their evidence, in the existing durable result
-surface (Admission above), without adding a carrier, coordinating
+surface ([Admission](#admission)), without adding a carrier, coordinating
 appointment, review or recreated design view solely to mark completion. The
 recording waives no condition that actually applies, states only
 conditions that were evaluated, as an actor cannot report an evaluation it
@@ -685,7 +685,7 @@ rehashing an unchanged subject. A material change to the operation, the
 subject, the territory, the authority or the validity conditions requires
 the affected binding to be resolved before effect. Where the selected
 configuration restricts its coordinating role from mutation, as the
-executive configuration (Configuration above) restricts its Executive,
+executive configuration ([Configuration](#configuration)) restricts its Executive,
 the restriction that the coordinating role mutates nothing remains
 applicable; an operation grant covering the sequence does not lift it
 (P6, P3).
@@ -911,7 +911,7 @@ runtime or test still needs that constraint. Construction starts from the
 highest live authority surface the question needs. If the prompt needs an
 upstream ambiguity resolved, it names the unresolved authority gap before
 fallback context is read. The prompt projects the material that
-Acquisition above selects, including the raw owning members where
+[Acquisition](#acquisition) selects, including the raw owning members where
 Acquisition falls back to them (P6, P0, P5). The design, ODD, UX and ticket
 specialisations are
 [DESIGN_MODULE, Review](DESIGN_MODULE.md#review),
@@ -943,7 +943,7 @@ rests on material other than its deciding owners at the selected basis.
 
 ### Staleness of derived surfaces
 
-This subsection owns when a derived surface (Acquisition above) is current
+This subsection owns when a derived surface ([Acquisition](#acquisition)) is current
 and when it is stale, for any method and any carrier (P3, P5, P6):
 
 - A derived surface names the exact identity, such as the path and
@@ -957,14 +957,14 @@ and when it is stale, for any method and any carrier (P3, P5, P6):
   selected basis, or by an explicit re-acceptance that records the new
   source identities and the finding that its content still matches them;
   until then the actor acquires the deciding owner sections directly
-  (Acquisition above).
+  ([Acquisition](#acquisition)).
 - Matching source identities establish only that the surface was derived
   from those sources. They establish neither its fidelity to them nor its
   sufficiency for a question; a surface found insufficient for a named
-  question is handled as Acquisition above states.
+  question is handled as [Acquisition](#acquisition) states.
 - The owning sections at the selected basis remain the deciding source.
   Whether a current surface is insufficient for a question, or decides
-  beyond its own sources, is judged against them (Standalone scope above);
+  beyond its own sources, is judged against them ([Standalone scope](#standalone-scope));
   a derived surface never decides that about itself.
 
 A packaging or installation carrier refines this rule with its own
@@ -1060,7 +1060,7 @@ The mapping is total and exclusive after lawful activation: the cause of
 the stop selects the value, and payload wording, stop timing or actor
 preference cannot select another. A mismatch known during admission or
 activation is no value of this refinement, because no step exists; it
-takes its outcome under Admission and activation above.
+takes its outcome under [Admission and activation](#admission-and-activation).
 
 `satisfied` here establishes availability only and never counts toward the
 candidate's fitness or acceptance ([FOUNDATIONS, Results](FOUNDATIONS.md#results)).
@@ -1069,7 +1069,7 @@ candidate's fitness or acceptance ([FOUNDATIONS, Results](FOUNDATIONS.md#results
 to `indeterminate`. The step's evaluations keep their own results: each
 evaluation it performed returns its core value, `indeterminate` where the
 admissible evidence could not decide; each evaluation it planned and did
-not perform has no result, and its work state (Work state and restart) carries it as a
+not perform has no result, and its work state ([Work state and restart](#work-state-and-restart)) carries it as a
 residual with the capability or the execution left unfinished
 (FOUNDATIONS, Results, Out of frame or indeterminate, its case of a declared capability not exercised). An evaluation
 not performed thus stays distinct from one whose evidence cannot decide
@@ -1263,7 +1263,7 @@ declared domain and preconditions, as typed composition requires (P4a;
 [AXIOMATIC_CALCULUS, AC-016 Typed composition](AXIOMATIC_CALCULUS.md#ac-016-typed-composition)).
 The step and end-to-end preservation obligations this refinement discharges, and what a completion-only relation leaves unclaimed, are [FOUNDATIONS, Preservation through construction](FOUNDATIONS.md#preservation-through-construction); this section applies them to refinement. Then a successful composite of exact steps carries P₀ to Pₙ by induction;
 a composite that contains an approximate step carries only what its
-end-to-end bound states (Exact and approximate steps below). A refinement
+end-to-end bound states ([Exact and approximate steps](#exact-and-approximate-steps)). A refinement
 carries an earlier output to a later step other than the next only through
 a declared adapter, itself a step composed under AC-016, or a declared
 specialised contract, in either case one whose declared domain names what
@@ -1298,7 +1298,7 @@ is neither licensed nor universally valid, such as a partition or
 regrouping that no declared law permits, is inadmissible, and so is a
 refinement or rewrite that relies on it (P4a, P1).
 
-Exact and approximate steps. An exact step preserves meaning: under the
+<a id="exact-and-approximate-steps"></a>Exact and approximate steps. An exact step preserves meaning: under the
 subject's declared interpretation, its output means what the material it
 replaces means, and an exact refinement step carries Pᵢ to Pᵢ₊₁ without
 approximation (P1). Faithful refinement, defined above, requires exact
@@ -1625,10 +1625,10 @@ operational assumptions are qualified under UP-019 below. No universal
 resource quota or separate accounting carrier follows. The delivery
 priority this relation yields for a product outcome is [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method).
 
-Cost is selected, not universal. Where a cost claim is the governed
+<a id="cost-is-selected"></a>Cost is selected, not universal. Where a cost claim is the governed
 question, the activation declares its allowance and reports its spend,
 measured under the selected execution binding or recorded as unmeasured
-(P0; Resource limits below). The size of an activation's
+(P0; [Resource limits](#resource-limits)). The size of an activation's
 context is measured and fitted under the Fit step of [Construction steps](#construction-steps), which refines
 [Resource limits](#resource-limits) for the context dimension. Separate material startup, framework
 processing, external computation, transport and assurance costs so that
@@ -1641,8 +1641,7 @@ coordinator. No universal quota, ticket count, actor count or accounting
 carrier follows.
 
 Foundation to law. This family, proportionality and cost, covers
-[Cost and proportionality](#cost-and-proportionality), with Resource limits
-below, and the delivery priority of
+[Cost and proportionality](#cost-and-proportionality), with [Resource limits](#resource-limits), and the delivery priority of
 [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method). Its instance premises
 are: (a) a selected outcome; (b) method obligations that each add
 reasoning complexity; (c) where one is the governed question, a cost
@@ -1699,7 +1698,7 @@ no value (P0, P2, P5, P6):
   counting repeated reads, and the bound on what it holds at once are
   reported separately; the Fit step of [Construction steps](#construction-steps) refines this for the measurement of the
   selected context before it is read. Measures that answer different
-  questions, such as the cost components of Cost is selected above, are
+  questions, such as the cost components of [Cost is selected](#cost-is-selected), are
   reported separately.
 - Exhaustion. Pressure on a declared limit never licenses omitting or
   truncating a material obligation or input. Before a limit would be
@@ -1805,7 +1804,7 @@ adopted contributions included ([EVALUATION, Independent assessment](EVALUATION.
 the changed realisation paths, the authority paths added or removed, the
 retained and open seams, the focused proof, any required integration
 proof, the explicit non-changes, and any assessor's recommended
-disposition, with the decision owner's beside it once one is made (Step results and disposition).
+disposition, with the decision owner's beside it once one is made ([Step results and disposition](#step-results-and-disposition)).
 Consumers choose the representation. Transition evidence is a read
 model; it does not become specification, design or admission authority
 (P6, P4b).
@@ -1813,7 +1812,7 @@ model; it does not become specification, design or admission authority
 Construction uses the cheapest focused proof capable of falsifying the
 active relation. Expensive whole-candidate qualification occurs at a
 declared candidate boundary rather than after every local edit, unless the
-affected risk makes whole-candidate proof necessary (Cost and proportionality). A durable or
+affected risk makes whole-candidate proof necessary ([Cost and proportionality](#cost-and-proportionality)). A durable or
 reconstructable authority claim is not established solely by a same-process
 proof when loss of incidental process state is a material counterexample:
 the proof destroys or excludes the incidental authority and compares the

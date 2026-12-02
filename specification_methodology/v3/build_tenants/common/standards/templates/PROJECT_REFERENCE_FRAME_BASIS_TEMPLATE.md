@@ -47,7 +47,7 @@ workflow law and does not itself select the optional Executive configuration.
 - alternative or refinement, if selected: `<identity, owner and affected scope,
   or none; retain the default otherwise>`;
 - Product-specific policy values and explicit gates: bind only those this
-  Product selects in Technical Triage And Promotion Policy below;
+  Product selects in [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy);
 - direct Writer use: permitted when one capable context and admitted grant
   suffice and no applicable independence/coordination condition requires more;
 - disposition owner and authorized return surface: `<existing Product owner

@@ -512,7 +512,7 @@ ticket for substantive work carries the minimum metadata required by the
 intake triage of [SPEC_METHOD, Universal intake triage](SPEC_METHOD.md#universal-intake-triage):
 the declared `change_intent`, the lawful `change_class`, the lawful
 `re_entry_point`, and when triage occurred in `triaged_at` (P4b, P2). The recorded values are those intake triage declared
-(Change class and Upward propagation check above).
+([Change class](#change-class) and [Upward propagation check](#upward-propagation-check)).
 
 ### Status
 
@@ -1329,7 +1329,7 @@ ticket-method defect. A test that predates a lawful ticket repricing is
 updated or removed only after naming the governing ticket and the authority
 change that superseded the old expectation. If the ticket is stale,
 ambiguous or missing the authority needed to decide the expectation, the
-work re-enters triage (Ticket rules) before either the code or the test is treated as
+work re-enters triage ([Ticket rules](#ticket-rules)) before either the code or the test is treated as
 correct. A passing test is closure evidence only when its expectation
 traces back to the admitted ticket and its governing authority chain (P6,
 P4b). The general test authority law is [ASSURANCE, Test authority](ASSURANCE.md#test-authority); this clause is its

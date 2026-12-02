@@ -27,7 +27,7 @@ Read first, in bytes:
 - [AXIOMATIC_CALCULUS, Typed records](../AXIOMATIC_CALCULUS.md#typed-records): 3335.
 - [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6882.
 - [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 560.
-- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
 
 Acquire when material:
 
@@ -41,11 +41,11 @@ Acquire when material:
 - [AXIOMATIC_CALCULUS, AC-008 Explicit latitude](../AXIOMATIC_CALCULUS.md#ac-008-explicit-latitude): 368.
 - [AXIOMATIC_CALCULUS, AC-009 Residual conservation](../AXIOMATIC_CALCULUS.md#ac-009-residual-conservation): 264.
 - [AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds): 10689.
-- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
-- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
@@ -60,8 +60,8 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10756 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34264 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -77,7 +77,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 169349; read first 14178; bound outside the routes 44941.
+Bytes: routes 169560; read first 14232; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -26,7 +26,7 @@ The owning sections for the Executive and Reviewer frames, triage, work-result v
 Read first, in bytes:
 
 - [EXECUTIVE_BASELINE, Technical triage, severity, priority and boundary effect](../EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect): 8180.
-- [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602.
+- [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3738.
 - [EXECUTIVE_BASELINE, Drift locks](../EXECUTIVE_BASELINE.md#drift-locks): 2801, within Executive attention, evaluation and action.
 - [EXECUTIVE_BASELINE, Executive evaluates the work result](../EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result): 1935, within Complete engagement transition.
 - [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
@@ -39,14 +39,14 @@ Acquire when material:
 - [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
 - [EXECUTIVE_BASELINE, Complete engagement transition](../EXECUTIVE_BASELINE.md#complete-engagement-transition): 14784.
 - [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
-- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
+- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3061.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
 - [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4815.
 - [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 - [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
-- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
-- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23884; family-table row F14-R7 of 14.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
 - [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5 and F7-R6 of 13.
@@ -65,8 +65,8 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10756 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34264 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -84,7 +84,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 294356; read first 18933; bound outside the routes 44941.
+Bytes: routes 294753; read first 19069; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

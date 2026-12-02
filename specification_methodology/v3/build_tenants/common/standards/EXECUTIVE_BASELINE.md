@@ -559,21 +559,21 @@ the one Step results and disposition gives (P5, P6):
 
 - `candidate_ready` (`satisfied`): the consumer receives the exact
   candidate and its transition evidence and decides whether independent
-  review is required (Executive evaluates the work result); the value is not `accept`;
+  review is required ([Executive evaluates the work result](#executive-evaluates-the-work-result)); the value is not `accept`;
 - `refused` (`falsified`): the work result names the prohibition or
   refusal that is the value's counterexample; the Executive verifies the
-  basis and applies the existing authority relation (Executive evaluates the work result);
+  basis and applies the existing authority relation ([Executive evaluates the work result](#executive-evaluates-the-work-result));
 - `incomplete` (`falsified`): the Worker's residuals and stop basis name
   each evaluation it did not perform, which has no result, each it
   performed that its evidence could not decide, which keeps its own
   `indeterminate`, and whether bounded execution ended first. The work
   result is never read as `indeterminate`, as Step results and disposition states, and
   the Executive reactivates work only where current authority already
-  permits it (Executive evaluates the work result);
+  permits it ([Executive evaluates the work result](#executive-evaluates-the-work-result));
 - `re_entry_requested(authority)` (`out_of_frame`): the Executive returns
   the question to the decision owner the value names; and
 - `re_entry_requested(basis)` (`invalid_basis`): the Executive revalidates
-  the basis lock (Drift locks) before any further activation.
+  the basis lock ([Drift locks](#drift-locks)) before any further activation.
 
 A capability, authority, stale-basis, ambiguous-basis or topology mismatch
 known during activation is an `activation_refusal` with its cause, never a

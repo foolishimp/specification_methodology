@@ -760,7 +760,7 @@ what reconstruction cost. The context transferred is measured as
 [ACTIVATION, Construction steps](ACTIVATION.md#construction-steps), Fit
 measures size; time and spend are measured where measurable, under the
 selected execution binding. The fidelity judgment is actual-use evidence
-under Frame qualification above, and measured size is not evidence of it.
+under [Frame qualification](#frame-qualification), and measured size is not evidence of it.
 A document set that requires private validator knowledge, whole-corpus
 loading or a prior actor's memory fails the benchmark regardless of its
 content.

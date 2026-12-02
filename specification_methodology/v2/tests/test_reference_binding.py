@@ -698,7 +698,8 @@ CITED_PAGE = "# Spec Method\n\n## Procedures\n\n## 4. Procedures\n\n## Reference
 
 class EachKind(unittest.TestCase):
     def test_every_kind_has_a_case(self) -> None:
-        self.assertEqual({kind for _, found in BREACHES for kind, _ in found}, set(KINDS))
+        # a citation of a page's own heading needs that heading, so its case is SamePageCitations
+        self.assertEqual({kind for _, found in BREACHES for kind, _ in found} | {"unlinked-citation"}, set(KINDS))
 
     def test_one_breach_of_each_kind_fails_with_exactly_those_lines(self) -> None:
         """The new Product of the steel thread, with one breach of each kind added."""
@@ -2560,6 +2561,49 @@ class OneDeclarationPerId(unittest.TestCase):
             write(root / "specification/requirements/VISITS.md", "# Visits\n\nA visit pays under FE-R2.\n")
             found = [(line, kind, text) for _, line, kind, text in lines_of(check_references(definition))]
             self.assertEqual(found, [(9, "dead-citation", "FE-R1")])
+
+
+class SamePageCitations(unittest.TestCase):
+    """A page cites a heading of its own by a same-page link, which the check resolves and an
+    alias keeps. A heading's words, or the words a paragraph opens with, followed by above or
+    below are a position; a heading's words alone in parentheses are a citation the check
+    cannot resolve once the heading is renamed, so it is reported with the link to write."""
+
+    PAGE = (
+        "# Visits\n\n"
+        "## Intake\n\n"
+        "Intake opens a visit.\n\n"  # 5
+        "## Fee bands for visitors\n\n"
+        "Exact fees. A fee is set for each band.\n\n"  # 9
+        "A visit pays its band (Fee bands for visitors).\n"  # 11
+        "The desk checks first (Intake above; P0).\n"  # 12
+        "Fees follow Exact fees above, and the band of\n"  # 13
+        "Fee bands for visitors below sets them.\n"  # 14
+    )
+    LAWFUL = (
+        "A visit pays its band ([Fee bands for visitors](#fee-bands-for-visitors)).\n"
+        "The desk checks first ([Intake](#intake), above).\n"
+        "The stock stays above zero, and the level is below Intake.\n"
+        "The intake below the desk opens at nine (Python).\n"
+        "The files below `build_tenants/` hold the code; Exact fees are set.\n"
+    )
+
+    def test_each_plain_citation_of_the_page_itself_is_reported_with_its_link(self) -> None:
+        found = [(breach.line, breach.kind, breach.text) for breach in scan_page(self.PAGE)]
+        self.assertEqual(found, [
+            (11, "unlinked-citation", "(Fee bands for visitors)"),
+            (12, "ordinal", "Intake above"),
+            (13, "ordinal", "Exact fees above"),
+            (14, "ordinal", "Fee bands for visitors below"),
+        ])
+        advice = {breach.line: breach.instead for breach in scan_page(self.PAGE)}
+        self.assertIn("[Fee bands for visitors](#fee-bands-for-visitors)", advice[11])
+        self.assertIn("[Intake](#intake)", advice[12])
+        self.assertIn('<a id="exact-fees"></a>', advice[13])
+
+    def test_the_nearest_lawful_text_passes(self) -> None:
+        page = self.PAGE.split("A visit pays")[0] + self.LAWFUL
+        self.assertEqual([(breach.line, breach.kind, breach.text) for breach in scan_page(page)], [])
 
 
 class OneRuleOnEachPage(unittest.TestCase):

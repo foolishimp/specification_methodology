@@ -25,18 +25,18 @@ The owning sections for transitions, intake, configuration with its optimality r
 
 Read first, in bytes:
 
-- [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7646.
+- [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7759.
 - [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 - [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
 
 Acquire when material:
 
-- [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
-- [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4541.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
-- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
+- [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5073.
+- [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4593.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
+- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3061.
 - [ACTIVATION, Effects](../ACTIVATION.md#effects): 3696.
 - [REFERENCE_FRAME, RF-009 No assumed hierarchy](../REFERENCE_FRAME.md#rf-009-no-assumed-hierarchy): 1172.
 - [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
@@ -44,8 +44,8 @@ Acquire when material:
 - [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
-- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
 - [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5 and F7-R6 of 13.
 - [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43378; family-table rows F16-R1, F16-R2, F16-R4, F16-R5, F16-R6, F16-R7, F16-R8, F16-R10, F16-R11, F16-R12 and F16-R18 of 19.
@@ -62,8 +62,8 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Invariants
 
-- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
+- Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10756 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34264 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -79,7 +79,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 300270; read first 15809; bound outside the routes 44941.
+Bytes: routes 300701; read first 15976; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

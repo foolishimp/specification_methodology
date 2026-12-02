@@ -608,7 +608,11 @@ the element's id, so its citation, such as "instance premise c" or "by
 such as the byte total "routes 169318", counts and names no part.
 "Above" or "below" after a named term, which a name cites, or after a
 predicate, such as `the level is below minimum`, and the next step of a
-procedure name no place and are not positions; nor does "above" or
+procedure name no place and are not positions, but after a heading of the
+same page, or the words one of its paragraphs or list items opens with up
+to the first mark, the direction names a place: the page cites its own
+heading by a same-page link, such as `[Intake](#intake)`, and gives a
+lead-in it cites an id at its opening, such as `<a id="scope"></a>`; nor does "above" or
 "below" as a preposition before its object, such as `below the cutoff` or
 `the level below which`, or as a comparison after "or" or "and", such as
 `the minimum or above`. After the kind of a part of a page or of an element that
@@ -739,10 +743,12 @@ citation of Change record owner is not a citation of Change record. Words
 that two headings of one member hold cite neither and are a dead citation;
 the author links the anchor of the one meant. A sub-part's label after a
 citation, such as ", Fit" after a link to a section whose list names the
-step Fit, heading words alone that name a section of the same page, such as
-"(Intake)", and a span from one cited heading through another are lawful:
+step Fit, and a span from one cited heading through another are lawful:
 each names its thing by name, so an edit that moves it changes none of
-them, and the check reads the citations they hold. An HTML anchor in a Markdown page, such as
+them, and the check reads the citations they hold. A heading of the same
+page named by its words alone in parentheses, such as `(Intake)`, is an
+unlinked citation, a breach: no rename keeps it, so the check reports it
+with the same-page link to write. An HTML anchor in a Markdown page, such as
 `<a href="PRODUCT.md#product-terms">`, a bare path in prose, such as
 `PRODUCT.md#product-terms`, prose such as `the Product Terms section of
 PRODUCT`, the plain form in lower case, a comment in a code file and a

@@ -52,7 +52,7 @@ relation inside the frame is one irreducible semantic atom; a frame may
 carry several semantic atoms and several owner relations without merging
 their meaning or authority (P1, P3).
 
-Scope. This member governs how finite actors construct and use bounded
+<a id="scope"></a>Scope. This member governs how finite actors construct and use bounded
 reasoning or execution contexts over a changing body of work. It applies to
 human work, agentic work, deterministic evaluation, probabilistic
 construction, assurance and mixed work wherever the governing product or
@@ -86,7 +86,7 @@ ownership and confers no authority. As that rule requires of a
 declaration: the direction is from each source member the table names to
 this context, and the loss is none, for every concept in the table; the
 target context is `urn:stdo:bounded-context:reference-frame-evaluation`,
-owned by this member as Scope above declares. FOUNDATIONS, ACTIVATION and
+owned by this member as [Scope](#scope) declares. FOUNDATIONS, ACTIVATION and
 EVALUATION declare no bounded-context identity, so each row's source
 context is its member (P1, P3).
 
@@ -111,7 +111,7 @@ qualification, is imported here, and this member defines it no second
 time. A refinement this member states, such as the function outcomes of [Method functions](#method-functions)
 or the coverage statuses of [Workspace coverage](#workspace-coverage), names its owner in this table and maps
 back to it. A frame or frame family that a profile or product declares in
-this context is that owner's specialisation under Scope above and is not
+this context is that owner's specialisation under [Scope](#scope) and is not
 imported here (P1, P3, P6).
 Purpose and material relation: each
 concept used here keeps one owning section, so its meaning cannot diverge
