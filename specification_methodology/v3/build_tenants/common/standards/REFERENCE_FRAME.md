@@ -67,7 +67,7 @@ bounded context, `urn:stdo:bounded-context:reference-frame-evaluation`,
 under its exact publication basis. This member owns only its frame
 declaration, activation, evaluation, basis, relation, result, coverage,
 revision and qualification concepts. The context also holds the concepts
-imported below, each kept by its owner. A same-spelled profile, product,
+of [Imports into this context](#imports-into-this-context), each kept by its owner. A same-spelled profile, product,
 role or runtime carrier is not imported by proximity or nominal match (P3,
 P1).
 
@@ -78,12 +78,12 @@ registry, graph or frame engine is required (P2; RF-016).
 
 ### Imports into this context
 
-This member imports the concepts below into
+This member imports the concepts of the Referenced concept table into
 `urn:stdo:bounded-context:reference-frame-evaluation` under the import rule
 of [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members), which states
 what an import is, its direction and loss, and that it transfers no
 ownership and confers no authority. As that rule requires of a
-declaration: the direction is from each source member named below to
+declaration: the direction is from each source member the table names to
 this context, and the loss is none, for every concept in the table; the
 target context is `urn:stdo:bounded-context:reference-frame-evaluation`,
 owned by this member as Scope above declares. FOUNDATIONS, ACTIVATION and
@@ -142,7 +142,7 @@ commitments, and do not follow from finite capacity alone. Two of P0's
 premises are cited by name: its actor-change premise, that the actor of one
 step need not be the actor of the next and may re-acquire declared sources
 but not private memory; and its open-world premise, that the world is open.
-The standing of the consequences below is stated in
+The standing of the family table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -547,10 +547,10 @@ returned and reused under [ACTIVATION, Closed result and reuse](ACTIVATION.md#cl
 
 The outcomes of `activate`, `conjoin` and `translate` form a refinement of
 the core algebra, stated under the refinement rule of
-[FOUNDATIONS, Results](FOUNDATIONS.md#results): each outcome below maps
+[FOUNDATIONS, Results](FOUNDATIONS.md#results): each outcome of the Outcome column maps
 to exactly one core value for the predicate its function names, the value
 travels with that predicate and with the outcome, whose meaning stays here,
-and an outcome named in the signatures above that would map to more than
+and an outcome named in the method-function signatures that would map to more than
 one core value according to its cause carries the cause in its name, as in
 `activation_refusal(basis)` (P5, P6). Purpose and material relation: a consumer that combines these
 outcomes with other results reads them in the one core, so a refusal, a
@@ -580,7 +580,7 @@ Activation). Where the conjunction reports `out_of_frame` or
 `invalid_basis`, `conjoin` returns that value; the signatures name no
 outcome for either case, and a basis mismatch is this returned
 `invalid_basis`, as [EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method) names it for `conjoin`. Under a
-declared veto or deferral, `conjoin` returns the outcome above whose cause
+declared veto or deferral, `conjoin` returns the `conjoin` outcome whose cause
 holds for the value the conjunction reports
 ([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)), or that value
 itself where it is `out_of_frame` or `invalid_basis`. A planned
@@ -1046,8 +1046,8 @@ frame or coverage claim:
 
 ## Minimal declarations
 
-The three carrier-neutral shapes below are the least content that declares
-a frame, a frame set and an evaluation result. Each is sufficient as
+The three carrier-neutral shapes of this section are the least content that
+declares a frame, a frame set and an evaluation result. Each is sufficient as
 written in Markdown or any other consumer-selected carrier (P0, P2;
 RF-016).
 

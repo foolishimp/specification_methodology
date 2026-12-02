@@ -22,7 +22,7 @@ host boundary before relying on excluded information staying unavailable.
 
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before the general
-discovery, classification or subject reads below. After validation, use this
+discovery, classification or subject reads this skill makes. After validation, use this
 skill's ordinary procedure within that packet; return its closed work result
 through the named surface and consumer, then stop.
 
@@ -36,7 +36,8 @@ Executive and Executive evaluates the work result, and determines required revie
 into construction in its Executive frame. If the grant requires another
 actor, a same-actor role change is insufficient.
 
-Otherwise follow the direct path below. A sufficient direct Writer invocation
+Otherwise follow the direct path, from Select The Product Basis to Return.
+A sufficient direct Writer invocation
 needs no added coordinator, Worker, ticket or review. The accepted frame basis
 and actual authority decide; the requested mode alone grants nothing.
 
@@ -77,7 +78,8 @@ the owning sections that decide the task's questions, which a frame
 declaration's routes name. Acquire only from the exact
 selected basis; a candidate source, a version-line selector or another basis
 is no substitute. Acquisition is read-only and grants no role, operation or
-decision; effectful work still needs the admitted contract below. Before
+decision; effectful work still needs the admitted contract of
+Establish The Work Basis. Before
 dependent action, return a missing binding (no available frame declaring what
 the evaluation needs, or an absent or unverifiable basis) with the outcome
 that section names.

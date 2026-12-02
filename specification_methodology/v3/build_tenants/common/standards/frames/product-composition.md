@@ -34,10 +34,10 @@ Acquire when material:
 - [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 - [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -47,8 +47,8 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Invariants
 
-- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5257 bytes).
-- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Use the shared preservation and licensing contract for any replacement or refinement ([ACTIVATION, Refinement](../ACTIVATION.md#refinement); 5323 bytes).
+- Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 - Reassess material changed reliance while retaining original evidence and established applicability ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -63,7 +63,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 119843; read first 16213; bound outside the routes 30042.
+Bytes: routes 119833; read first 16213; bound outside the routes 30158.
 
 [Common lines](../README.md#capability-envelope).
 

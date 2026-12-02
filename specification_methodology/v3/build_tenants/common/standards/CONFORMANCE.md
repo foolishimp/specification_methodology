@@ -86,7 +86,7 @@ and kept while they redistribute work, how a realisation is judged against
 its kind of executor, and whether an actor trusts a retained account over
 the workspace. Each needs actual use, a fresh constructor applying this
 corpus to a declared subject with the result assessed, in addition to the
-logical review of [Discriminator coverage](#discriminator-coverage). The three cases below exercise them. A case here is
+logical review of [Discriminator coverage](#discriminator-coverage). Cases CD-01, CD-02 and CD-03 exercise them. A case here is
 named CD (construction discriminator); the numbers in brackets are those of the
 discriminators it exercises.
 
@@ -105,7 +105,7 @@ applicable positive, negative and unresolved cases of a weak assertion, an
 insufficient observation, shared error, and change selection that retains
 valid evidence or invalidates affected evidence
 ([FOUNDATIONS, Formal representation](FOUNDATIONS.md#formal-representation)).
-The four cases below carry them; a case here is named AR (assurance
+Cases AR-01, AR-02, AR-03 and AR-04 carry them; a case here is named AR (assurance
 relation). Each applicable case requires its own exact execution and assessment
 record; no run or result is asserted by this catalogue.
 
@@ -129,8 +129,8 @@ structural or mechanical check of the text does not establish it
 actual-use evidence ([EVALUATION, Frame qualification](EVALUATION.md#frame-qualification)).
 
 Each row states the situation, expected distinction, local owning sections
-and checks. Jn identifies a discriminator, here and in the integrated
-assessment below; an id is never renumbered or reused, and other text cites
+and checks. Jn identifies a discriminator, here and in this section's integrated
+assessment; an id is never renumbered or reused, and other text cites
 a discriminator by it. L-n identifies a logical-review check. Each applicable row is
 read against the material member and consumer scope; an actual-use case
 adds observed evidence and does not replace that reading. Required frame

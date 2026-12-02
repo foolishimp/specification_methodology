@@ -611,7 +611,7 @@ class Orientation(unittest.TestCase):
             text = (tree.root / 'standards/frames/boot.md').read_text()
             self.assertIn('\nOrientation:\n\nFirst paragraph, see [B](../M.md#b).\n\nSecond, see', text)
             self.assertLess(text.index('Orientation:'), text.index('Acquire when material, in bytes'))
-            self.assertIn('Read first: the orientation above.', text)
+            self.assertIn('Read first: the Orientation.', text)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
             self.assertEqual([(x['owner'], x['anchor']) for x in entry['orientation_links']],
                              [('standards/M.md', 'b'), ('standards/M.md', 'a')])
@@ -862,7 +862,7 @@ class TenantFrames(unittest.TestCase):
         self.assertIn('only an admitted contract activates it', text)
         self.assertIn(('standards/PRODUCT_DEFINITION.md', 'recursive-discovery-and-explicit-composition'), anchors)
         page = self.outputs[TENANT / boot['path']].decode()
-        self.assertIn('Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-'
+        self.assertIn('Read first: the Orientation and the [common parts](../README.md#common-parts-of-every-'
                       f'shipped-declaration) ({self.manifest["common_bytes"]} bytes).', page)
         # the result answers each question of the family: basis and definition, carrier, admission, sections
         self.assertEqual([x['anchor'] for x in boot['result']['links']],
@@ -907,7 +907,7 @@ class TenantFrames(unittest.TestCase):
             with self.subTest(frame=entry['id']):
                 data = self.outputs[TENANT / entry['path']]
                 self.assertEqual(cf.common_page_failures(entry, data, common), [])
-                self.assertIn('the orientation above and the [common parts]' if entry.get('orientation')
+                self.assertIn('the Orientation and the [common parts]' if entry.get('orientation')
                               else 'once, on first adopting any shipped frame: the [common parts]', data.decode())
 
     def test_route_labels_name_member_and_heading(self):

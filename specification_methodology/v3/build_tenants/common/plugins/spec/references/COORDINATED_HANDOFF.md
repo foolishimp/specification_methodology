@@ -91,8 +91,8 @@ admits. This reference adds no ticket, write authority or workflow gate.
    apply the relation the selected operation requires, not an automatic
    execution contract for every question.
 2. **Project the admitted unit.** The packet is a reference/verbatim projection
-   of that unit, not a rewritten operating procedure. Use the compact bindings
-   below or their equivalent in the existing carrier. Each binding points to
+   of that unit, not a rewritten operating procedure. Use the bindings of the Binding
+   table or their equivalent in the existing carrier. Each binding points to
    an exact admitted source clause; any inlined grant or condition is quoted
    verbatim with its origin. The recipient applies the same skill to those
    bindings. Do not rewrite the skill or derive a new decision algorithm.
@@ -236,7 +236,7 @@ selection. When it selects `standards/SDLC_DEFAULTS.md`, acquire that exact
 projection and its material deciding owners; check its identity and freshness.
 Keep incremental QA, a bounded repair verification and a named acceptance or
 release assessment as separate claims. If an older selected cut has no such
-projection, use its actual owning clauses below; the skill supplies no adoption
+projection, use its actual owning clauses, acquired as this section states; the skill supplies no adoption
 or amendment. A separately admitted projection still cannot change those laws.
 
 Acquire the selected basis's EVALUATION, Acceptance, TICKETS, Ticket rules and TICKETS, Authority, judgment, closure and state, and, where

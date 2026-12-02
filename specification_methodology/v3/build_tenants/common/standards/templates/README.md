@@ -66,7 +66,7 @@ references from the copied JSON file. Fill its bindings over the project's
 existing files and systems; do not restructure an existing project merely to
 match the default paths in the template.
 
-The template's `$schema` value is the schema identity above and names no
+The template's `$schema` value is that schema identity and names no
 release: the manager reads the schema from the exact release selected in
 `constitution.stdo.basis`, so the definition names its release once. It
 contains no machine-local store path. Install the cut once through the STDO

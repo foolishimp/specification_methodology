@@ -25,7 +25,8 @@ work, or release authorities that own its decisions.
 - source-acquisition and basis-verification route: `<exact route>`
 
 Availability does not establish adoption. Adoption does not activate a frame.
-The authorities above own this concrete basis; the selected methods and
+The authorities [Declaration And Authority](#declaration-and-authority) names own
+this concrete basis; the selected methods and
 profiles retain their own meaning.
 
 ## SDLC Default Selection
@@ -35,12 +36,12 @@ SDLC_DEFAULTS, Selected default flow, the existing-law
 projection from the current work reference through bounded context,
 incremental QA, causal triage, owner/carrier re-entry, bounded verification and
 durable continuation. Completing and admitting this declaration selects that
-default unless the adopting authority records an explicit alternative below;
+default unless the adopting authority records an explicit alternative in this section;
 an unadmitted template selects nothing. It requires no new Product-local
 workflow law and does not itself select the optional Executive configuration.
 
-- selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis
-  above, or `<separately admitted projection, by name; its digest in the
+- selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis of
+  [Exact Method And Optional Profile Basis](#exact-method-and-optional-profile-basis), or `<separately admitted projection, by name; its digest in the
   admitting record>`;
 - existing-law owners: the projection's exact linked owners in that basis;
 - alternative or refinement, if selected: `<identity, owner and affected scope,
@@ -202,7 +203,8 @@ selected by leaving these fields blank.
 
 ## Executive Attention, Evaluation, And Action
 
-This section, and the Executive steps of the topology below, bind the
+This section, and the Executive steps of
+[Activation And Return Topology](#activation-and-return-topology), bind the
 executive configuration of `EXECUTIVE_BASELINE.md`. They apply only when the
 Product adopts that profile. Under another configuration, replace them with the
 coordination the applicable configuration selects:
@@ -269,7 +271,8 @@ Coverage ledger. A `residual` row is
 `excluded_by_authority` where governing authority explicitly retains its
 residual consistently with the claim, and otherwise `conditionally_covered` or
 `uncovered`. A `non_material` row is no material evaluation and takes no
-coverage status; its non-material evidence stays in the inventory above.
+coverage status; its non-material evidence stays in
+[Evaluation Inventory](#evaluation-inventory).
 Available frame count and coordinator visibility are not coverage.
 
 Reuse a valid result after checking its question, subject/basis, evidence and

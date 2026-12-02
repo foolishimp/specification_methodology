@@ -22,7 +22,7 @@ host boundary before relying on excluded information staying unavailable.
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before general
 discovery or ticket reads, then perform only its authorized carrier operation
-using the procedure below. Ticket-state authority is distinct from admission
+using the Procedure steps. Ticket-state authority is distinct from admission
 of the implementation the ticket describes.
 
 A coordinating issuer uses [Issue](../../references/COORDINATED_HANDOFF.md#issue)
@@ -34,7 +34,7 @@ result; do not infer semantic closure from metadata. Unavailable sufficient
 evidence withholds the dependent operation. Evaluate
 [the return](../../references/COORDINATED_HANDOFF.md#evaluate-the-return)
 and stop at the declared boundary. A sufficient permitted direct Writer uses
-the ordinary procedure below.
+the ordinary Procedure steps.
 
 Before requesting admission or an owner choice, check the exact existing
 instruction, standing ruling or admitted grant and its applicability. If it

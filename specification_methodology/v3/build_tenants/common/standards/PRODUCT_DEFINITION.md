@@ -36,7 +36,7 @@ member's family table (F12) closes [Overlay and layout independence](#overlay-an
 This member owns the product-definition-routing bounded context,
 `urn:stdo:bounded-context:product-definition-routing`, under the selected
 complete STDO basis, and defines that context's overlay, definition,
-discovery, locator and composition concepts. The JSON schema named below
+discovery, locator and composition concepts. The Product Definition JSON schema
 realises the accepted interoperability shape of the overlay and is not a
 second semantic owner (P6).
 
@@ -850,7 +850,7 @@ Each kind reads in the owner's terms once (P1, P6):
 | Kind | In the terms of [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members) |
 |---|---|
 | Semantic Import | an import, applied for its declared target scope; its unchanged meaning, direction, loss and lack of authority are those [FOUNDATIONS, Ontology](FOUNDATIONS.md#ontology) states |
-| Semantic Translation | not an import, because it declares how meaning changes in one direction; its carrier states the coordinates an import declaration states (the concept, its owner, the source and target contexts and the direction) and declares the changed meaning and the loss. A specialisation (below) is a translation |
+| Semantic Translation | not an import, because it declares how meaning changes in one direction; its carrier states the coordinates an import declaration states (the concept, its owner, the source and target contexts and the direction) and declares the changed meaning and the loss. A specialisation is a translation |
 | Semantic Equivalence | not an import: each concept keeps its own owner and context, and neither adopts the other's meaning. It requires the governing authorities to establish the claimed equality; neither identical spelling nor two opposing translations proves it automatically |
 | Semantic Disambiguation | not an import: it selects one meaning for one scope and does not make competing concepts equal. Where the selected concept is owned in another bounded context, it enters that scope only by the import, translation or equivalence its carrier declares ([Local constitutional binding](#local-constitutional-binding)) |
 

@@ -55,7 +55,7 @@ outcome with its acceptance conditions; (b) work that may exceed one
 activation's capacity; (c) actors with declared capability envelopes; (d)
 an admitted grant. They are conditions of the work this family governs,
 not commitments, and do not follow from finite capacity alone. The
-standing of the consequences below is stated in
+standing of the family table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -1172,8 +1172,8 @@ absent record, or an actor's context that holds no trace of the effect is
 not that evidence, and the value stays `completion_unknown`.
 `completion_unknown` never maps to `completed` or to `not_effected`.
 
-Whether the effect has ended is a second question beside the predicate
-above, and it enters the value only as a conjunct of `completed`. An
+Whether the effect has ended is a second question beside whether the
+intended effect occurred, and it enters the value only as a conjunct of `completed`. An
 effect has ended where evidence about the subject establishes
 that it no longer acts on the subject or that it never began. Where an
 effect began and the evidence does not establish its end, the end is not
@@ -1278,7 +1278,7 @@ outside the selected context. Every seam crossing the affected set includes
 its far side or states why it cannot participate
 ([UP-017](DESIGN_MODULE.md#bounded-frame-conservation-up-017)).
 Admission of a material transition is one semantic commit of the complete
-transition within its enclosing relation, or none (the law below). The ODD [graph-function binding](ODD.md#graph-functions) refines one
+transition within its enclosing relation, or none ([Complete enclosing-relation admission](#complete-enclosing-relation-admission)). The ODD [graph-function binding](ODD.md#graph-functions) refines one
 outer vector into an inner workflow; this law also applies to other
 realisations. [PROFILES, Graph execution](PROFILES.md#graph-execution) locates the ODD binding.
 
@@ -1287,7 +1287,7 @@ into steps, as this section states. A rewrite step replaces a representation, a 
 a composite by another that is claimed to keep its meaning, for example
 by partitioning, regrouping, reordering, merging or substituting parts.
 Each refinement layer, the steps that refine one transformation, states
-what it preserves of the layer above, the transformation it refines, and
+what it preserves of the transformation it refines, and
 discharges that obligation (P4a, P6). A refinement or rewrite step is
 admissible only under the laws declared for its subject. Its licensing law is the declared
 law that permits it, such as an associativity, commutativity or
@@ -1311,8 +1311,8 @@ argued for that composite. Such a composite is not faithful; it is
 adequate within its end-to-end bound and establishes nothing beyond that
 bound. A fixed tolerance at each step does not compose into an
 end-to-end bound, because deviations that each stay within the tolerance
-can accumulate across steps, so the induction above applies to exact
-steps only. A step that is neither exact nor approximate with its
+can accumulate across steps, so the induction of faithful refinement applies to
+exact steps only. A step that is neither exact nor approximate with its
 adequacy relation and an end-to-end bound for its composite is
 inadmissible: a composite that relies on it is neither faithful nor
 adequate within a bound (P4a, P6).
@@ -1475,7 +1475,7 @@ persists across activations; (b) work that spans activations; (c) actors
 that may change between activations; (d) external effects in an open
 world. They are conditions of the work this family governs, not
 commitments, and do not follow from finite capacity alone. The standing of
-the consequences below is stated in
+the family table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -1629,8 +1629,8 @@ Cost is selected, not universal. Where a cost claim is the governed
 question, the activation declares its allowance and reports its spend,
 measured under the selected execution binding or recorded as unmeasured
 (P0; Resource limits below). The size of an activation's
-context is measured and fitted under the Fit step of [Construction steps](#construction-steps), which refines the
-resource-limit law below for the context dimension. Separate material startup, framework
+context is measured and fitted under the Fit step of [Construction steps](#construction-steps), which refines
+[Resource limits](#resource-limits) for the context dimension. Separate material startup, framework
 processing, external computation, transport and assurance costs so that
 one cannot conceal another; declare supported input dimensions and
 workloads before qualification
@@ -1649,7 +1649,7 @@ reasoning complexity; (c) where one is the governed question, a cost
 claim; (d) an activation that consumes bounded resources, such as
 context, attention, time or spend. They are conditions of the work this family governs, not
 commitments, and do not follow from finite capacity alone. The standing of
-the consequences below is stated in
+the family table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -1751,8 +1751,8 @@ role change alone requires no full-history scan or new representation.
 The selection of affected results after a change and the conditions for
 retaining evidence on a new subject are
 [FOUNDATIONS, Change impact and evidence reuse](FOUNDATIONS.md#change-impact-and-evidence-reuse);
-this section applies them to closed results and handoffs, and the three
-invalidators below are kinds of change Δ, and a closed result is affected
+this section applies them to closed results and handoffs, and its three
+invalidators are kinds of change Δ, and a closed result is affected
 when its dependencies `D*(t)` meet the impact cover `I(Δ)` (P3, P6).
 
 A closed result is reused by an unchanged consumer that checks exact

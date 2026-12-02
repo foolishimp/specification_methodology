@@ -15,8 +15,8 @@ item, and then records its adoption of SPEC_METHOD, Reference binding, in
 its Product Definition, at `constitution.stdo.adopted`. From another version
 line it first sets `constitution.stdo.selector` to this line by hand, since
 `adopt` resolves within the selector's line, and it rewrites each citation of
-a numbered anchor of its earlier release, which keeps no alias. The fixed bootstrap
-below is for a Product explicitly selecting this release.
+a numbered anchor of its earlier release, which keeps no alias. [New Project](#new-project) is
+the fixed bootstrap for a Product explicitly selecting this release.
 
 ## Contents
 
@@ -46,7 +46,7 @@ The [SDLC default](../../../standards/SDLC_DEFAULTS.md) projects existing law:
    Writer where the accepted frame basis permits it. Derive the smallest
    adequate falsifier from the requirement and accepted design.
 2. **Diagnose a discrepancy.** Use observations to distinguish the causes
-   below; preserve uncertainty when the evidence cannot decide.
+   the Supported cause table names; preserve uncertainty when the evidence cannot decide.
 3. **Re-enter its owner.** Admit any changed requirement, design, model, outcome
    or territory before dependent work. Reuse the existing carrier when it
    still covers the work; an unrelated finding does not enlarge the grant.
@@ -313,7 +313,7 @@ Existing historical installs keep their original receipts and owner tools.
 ### Use The Selected Native Skills
 
 Resolve the plugin from the **verified Product basis**, substituting its exact
-URI below. Preserve the complete release layout and the plugin's relative
+URI in this section's commands. Preserve the complete release layout and the plugin's relative
 references:
 
 ```sh
@@ -328,7 +328,8 @@ For explicit native use, load the resolved `skills/stdo-work/SKILL.md` or the
 other applicable skill and follow its relative references. This file-loading
 route does not require host registration. A selected Claude plugin can be
 loaded with `claude --plugin-dir "$STDO_PLUGIN_ROOT"`. Codex discovery bindings
-are supplied by the independent Skills installer above. A skill name or version
+are supplied by the independent Skills installer of
+[Install Current Host Bindings](#install-current-host-bindings). A skill name or version
 string alone does not establish which bytes the host loaded.
 
 | Outcome needed | Native skill | Claude plugin | Codex Skills binding |

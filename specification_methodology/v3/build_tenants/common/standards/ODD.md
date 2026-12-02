@@ -7,7 +7,7 @@ authoring over a declared asset graph. It imports the families that
 its bounded context it uses its own terms freely: graph, node, asset,
 vector, edge, graph function, traversal, graph language,
 runtime, F_P and F_H (P0, P1). It uses workspace in the sense of [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart).
-`F_D` is the exact-edition common import below.
+`F_D` is the exact-edition common import of [Probabilistic compute](#probabilistic-compute).
 
 Two definitions are used here and owned elsewhere. The a_c traversal record
 and the functor kinds are
@@ -520,7 +520,8 @@ App
 + Proof Surface
 ```
 
-The ownership split is read strictly. The two topology subsections below
+The ownership split is read strictly. [Product specification (software-development topology)](#product-specification-software-development-topology)
+and [Product realisation (software-development topology)](#product-realisation-software-development-topology)
 name the default topology of a software-development ODD product in this
 ecosystem; the product's `stdo_<label>.json` definition under
 [PRODUCT_DEFINITION](PRODUCT_DEFINITION.md) binds the actual locations. At
@@ -1044,7 +1045,8 @@ evaluation equation follows from invoking ODD.
 
 ## Cold-start reading order
 
-Starting cold in a concrete ODD product, read in the order below (P1, P2).
+Starting cold in a concrete ODD product, read in the order
+[General ODD product](#general-odd-product) or [World-model product](#world-model-product) gives for its kind (P1, P2).
 
 ### General ODD product
 

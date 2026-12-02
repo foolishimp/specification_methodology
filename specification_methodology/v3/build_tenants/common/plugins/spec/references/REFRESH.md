@@ -47,7 +47,7 @@ to the next heading at its own level or shallower.
 
 ## Owner And Task Entries
 
-The bundle names above remain available. `owner:<member>` selects one owning
+The bundle names of [Registry](#registry) remain available. `owner:<member>` selects one owning
 member, using its exact filename without `.md`, such as
 `owner:FOUNDATIONS`, `owner:ACTIVATION` or `owner:WORLD_MODEL`. Accept only a
 member listed in the verified standards inventory; the local

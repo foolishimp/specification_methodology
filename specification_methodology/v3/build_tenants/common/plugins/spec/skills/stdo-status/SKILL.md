@@ -23,7 +23,7 @@ host boundary before relying on excluded information staying unavailable.
 
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before general
-discovery or evidence reads. Execute the procedure below only inside that
+discovery or evidence reads. Execute the Procedure steps only inside that
 read-only frame and return the permitted status/evidence projection.
 
 When the coordinating frame cannot acquire required evidence itself, use
@@ -33,7 +33,7 @@ observation task to an actor allowed to acquire it. Evaluate
 without opening sources excluded from the issuer's own frame. If producing
 the evidence requires execution or mutation, route that operation through
 `stdo-work` under its existing grant; this status skill does not grant it.
-Otherwise report directly using the procedure below.
+Otherwise report directly using the Procedure steps.
 
 For work produced outside the admitted process, establish its identity,
 provenance, grants and retained obligations from permitted metadata and

@@ -36,17 +36,17 @@ Acquire when material:
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 - [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
 - [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
-- [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7732.
-- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
-- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
+- [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7731.
+- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
 - [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
 - [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R2, F13-R8, F13-R9 and F13-R11 of 11.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -57,7 +57,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -73,7 +73,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 235891; read first 17849; bound outside the routes 44891.
+Bytes: routes 235948; read first 17849; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

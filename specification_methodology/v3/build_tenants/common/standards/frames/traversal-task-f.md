@@ -32,25 +32,25 @@ Acquire when material:
 
 - [AXIOMATIC_CALCULUS, AC-003 Reference closure](../AXIOMATIC_CALCULUS.md#ac-003-reference-closure): 435.
 - [AXIOMATIC_CALCULUS, AC-004 Relation typing](../AXIOMATIC_CALCULUS.md#ac-004-relation-typing): 238.
-- [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
-- [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1537.
-- [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9050.
-- [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26377.
+- [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8287.
+- [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1557.
+- [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9063.
+- [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26428.
 - [TRAVERSAL_OCCURRENCE, Occurrence identity](../TRAVERSAL_OCCURRENCE.md#occurrence-identity): 2066.
 - [TRAVERSAL_OCCURRENCE, Mutable-subject effect relation](../TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation): 7482.
 - [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
-- [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1225.
-- [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
+- [TRAVERSAL_OCCURRENCE, Authority and adoption](../TRAVERSAL_OCCURRENCE.md#authority-and-adoption): 1229.
+- [ACTIVATION, Effects](../ACTIVATION.md#effects): 3696.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 - [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
 - [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13679; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -63,7 +63,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -77,7 +77,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 213021; read first 9254; bound outside the routes 44891.
+Bytes: routes 213142; read first 9254; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

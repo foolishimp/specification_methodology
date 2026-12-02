@@ -118,7 +118,7 @@ shorthand creates no concept-identity, import or equivalence relation (P3,
 P1).
 
 Issuance of an exact `AxiomaticCalculusBasis` ([Calculus identity](#calculus-identity)) resolves the local routes
-above to absolute semantic addresses inside the selected immutable package
+this section lists to absolute semantic addresses inside the selected immutable package
 and records them under `derivation_basis.principle_refs`. Each address
 identifies the actual clause it uses; a mutable authoring locator is not a
 digest-bound derivation reference (P3).
@@ -600,7 +600,7 @@ predicate that the refusal answers
 Predicates travel). A refusal that names only conditions of the basis is
 `refusal(basis)`. A violation inside an input that the operation acts on
 as its basis is a condition of the basis for that operation, not a
-violation by what it judges, as the projection below shows. Purpose and
+violation by what it judges, as a projection over a model that violates AC-001 shows. Purpose and
 material relation: a demonstrated violation is a known failure, which
 survives every join only as a `falsified` result, so a basis condition
 named beside it neither hides the failure nor discards its counterexample,

@@ -41,8 +41,8 @@ separately. Sources: [ACTIVATION, The step](ACTIVATION.md#the-step),
    conditions. Sources: [ASSURANCE](ASSURANCE.md),
    [EVALUATION, Claims](EVALUATION.md#claims) and
    [EVALUATION, Landing, closure and release](EVALUATION.md#landing-closure-and-release).
-3. **Triage a discrepancy before selecting a repair.** Use the causal routes
-   below and retain plausible unresolved causes. Repeated failure, escalating
+3. **Triage a discrepancy before selecting a repair.** Use [Causal triage](#causal-triage)
+   and retain plausible unresolved causes. Repeated failure, escalating
    repair cost or growing review context calls for bounded diagnosis of the
    frame and capability; it authorizes neither another code patch nor an
    upstream change. Source: [SPEC_METHOD intake](SPEC_METHOD.md#universal-intake-triage).
@@ -56,7 +56,7 @@ separately. Sources: [ACTIVATION, The step](ACTIVATION.md#the-step),
    [TICKETS carrier selection](TICKETS.md#carrier-selection).
 5. **Repair, verify and dispose the bounded result.** Reconcile the affected
    requirement, design, implementation, tests and displaced path; retain
-   unaffected valid support. Apply the verification and stopping rules below.
+   unaffected valid support. Apply [Verification and stopping](#verification-and-stopping).
    The authorized decision owner chooses `accept`, `local_repair`, `re_enter`
    or `reject` under [ACTIVATION, Disposition](ACTIVATION.md#disposition). Preserve the
    result and lawful next action through the named durable surface before

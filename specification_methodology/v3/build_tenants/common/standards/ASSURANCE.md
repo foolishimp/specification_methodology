@@ -387,7 +387,7 @@ property never substitutes for the claimed one).
 The frames may overlap, and one execution may supply evidence to several of
 them; every result stays bound to its own claim. A label such as `UAT`,
 `E2E`, `integration` or `unit` has no assurance value without the
-corresponding frame declaration (P1, P6). Each frame below is given in the
+corresponding frame declaration (P1, P6). Each frame of this section is given in the
 shape of a frame declaration ([REFERENCE_FRAME, Minimal declarations](REFERENCE_FRAME.md#minimal-declarations)); "core result", here
 and in [End-to-end interface integration frame](#end-to-end-interface-integration-frame), is a value of the core result algebra of
 [FOUNDATIONS, Results](FOUNDATIONS.md#results), recorded with the
@@ -757,14 +757,14 @@ universal activation gate (P2, P3).
 | subject and basis | one Product outcome and an independently stated oracle; the governing requirements and design basis, exact source or workspace checkpoint, contracts and finite case population; for design claims, the declared participant roles, functional path, dependencies, configuration and capabilities; for claims over their realisation, the actual participants, callable selection, supported entry and exit, and the exact runnable artifact or install |
 | material manifold | the producers, consumers, transformations and effect owners, as declared for design claims or actually selected for realised claims; at each material seam, the functional preconditions and postconditions, value and reference domains, lifecycle and time, supplied context, mutable subject, refusals, observations and user-visible result |
 | coordinates and equality | distinct Product, artifact or install, workspace, observation, invocation, candidate, admitted result and evidence identities; exact revisions, domain, units, cardinality, ordering, empty, null or default meaning and validity interval; equal shape or output implies no equal meaning, provenance or authority |
-| governing invariants | the selected Product, requirement, design and interface law; REFERENCE_FRAME declaration and translation law; the conjunction of results of [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra); the claim boundaries and obligations below; the existing testing and assurance owners keep their laws |
+| governing invariants | the selected Product, requirement, design and interface law; REFERENCE_FRAME declaration and translation law; the conjunction of results of [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra); [Claim boundaries](#claim-boundaries) and [Obligations](#obligations); the existing testing and assurance owners keep their laws |
 | authority | existing owners keep semantic, operation, admission and reserved decision authority; the activation grants bounded evaluation, with construction only under its existing exact operation grant; the declared decision consumer disposes the closed result |
 | evidence | source-linked contracts and both selected sides; for design claims, design relations and explicitly unresolved realisation facts; for claims over realised relations, the actual supplied request, context and response, callable and configuration identity, owner validation, effect and observation records and the ordinary caller's outcome; independently derived expected relations and disclosed substitution limits |
 | capability envelope | competence in the outcome, functional composition, domain and lifecycle semantics, participant capabilities and causal diagnosis; sufficient access to the exact subject and evidence without altering a reviewed subject; required independence stays claim-relative |
 | exclusions | hidden context or privilege, rival contract truth, inferred authority, undeclared substitutes, private or test-only paths for ordinary-path claims, candidate output treated as admission, fixture success treated as real user evidence, and unsupported whole-Product or all-future-case conclusions |
 | result and relations | each activated claim returns a core result with its exact evidence, coverage, causal findings and residuals; shared evidence is referenced once; mandatory claims compose only through a declared same-basis or lawful-translation conjunction ([FOUNDATIONS, Conjunction of results](FOUNDATIONS.md#conjunction-of-results)) to the named decision consumer |
 | invalidation | a material change of contract, domain, participant, prompt or context, capability, callable path, configuration, translation, relevant workspace observation, lifecycle, oracle or evidence population invalidates the affected conclusions; unchanged valid evidence and owner rulings stay reusable |
-| qualification | the representative sensitivity and refusal cases below, bound to actual subjects, actor envelopes and independently stated expected relations; mechanical source checks supply no semantic or live-user qualification |
+| qualification | representative sensitivity and refusal cases, bound to actual subjects, actor envelopes and independently stated expected relations; mechanical source checks supply no semantic or live-user qualification |
 
 ### Claim boundaries
 

@@ -139,7 +139,7 @@ The core rule, with the test that a design is too imperative and too
 coupled when a reader has to inspect orchestration to learn what the
 system means, is stated once in
 [SPEC_METHOD, Realisation shape](SPEC_METHOD.md#realisation-shape),
-scoped to boundaries this profile governs; every rule below refines it
+scoped to boundaries this profile governs; every other rule of this profile refines it
 (P1, P6).
 
 ### Foundation to law
@@ -211,7 +211,7 @@ It also imports F18, graph-native construction ([ODD, Position](ODD.md#position)
 | F17-R21 | P2 (independent), P3 (independent); F13 imported; I4 | similar computation recurs (I4), and each further local rebuild adds cost with no new route to the outcome (P2), while similar code does not establish one identity (P3), so a credible recurrence yields a commonisation review, never an automatic merge, as the generic ticket rule decides (F13) | [Recurrence extraction](#recurrence-extraction) | the rule of two, the third-rebuild threshold and the commonisation order: [TICKETS, Recurring realisation and library declaration](TICKETS.md#recurring-realisation-and-library-declaration), the generic owner; their refinement as design-method conformance: this profile; whether one implementation serves several instances: [FOUNDATIONS, Algebra](FOUNDATIONS.md#algebra) Shared machinery | PL-4 |
 | F17-R22 | P6 (independent), P2 (independent); F3, F4, F6 imported | a closure claim needs evidence for the exact claim, and implementation status is not that evidence (P6, F6), so a bounded check reconstructs the function of the exact claim before the claim is made, reusing accepted evidence only under the reuse law (F4); a falsified claim is never `satisfied` (F3), so an issue that falsifies the claim or an applicable hard stop blocks the design-method closure claim; a discovery outside the claim has no route to that claim (P2), so it is repricing input, not scope | [Post-ticket design review](#post-ticket-design-review) | the check's five determinations as domain triggers and the absorption conditions for boundary-local clean-up: this profile; when a finding blocks current promotion: [EVALUATION, When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion); reuse and its invalidators: [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse); ticket status and closure mechanics: [TICKETS](TICKETS.md) | PL-9, PL-1 |
 | F17-R23 | P6 (independent), P1 (independent), P3 (independent) | a meaning has one owner, declared and one (P3), with no rival authority (P6), and is read through a declared contract (P1), so each interface family has one authoritative source truth that downstream interfaces consume, and a proxy that keeps an old authority path behind a new surface leaves two owners for one meaning, which is bridge debt | [Interface bleed prohibition](#interface-bleed-prohibition); [Proxy interface prohibition](#proxy-interface-prohibition) | retained compatibility with its own authority and proof: the project's design; the bridge prohibition: [SPEC_METHOD, Bridge prohibition](SPEC_METHOD.md#bridge-prohibition) | PL-9, PL-6 |
-| F17-R24 | P6 (independent), P1 (independent), P2 (independent) | a design claim needs evidence (P6), so review checks the rules above for the boundary; an unanswered required relation withholds its conformance claim, and diagnosis follows evidence to the relation's actual owner under [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Feedback and diagnosis; missing authority or observation alone does not establish excessive coupling or imperative design; a prompt clause that enforces design law is justified only by its route to the behaviour it governs (P2), so it needs provenance and proof that it still causes or prevents that behaviour | [Review](#review) | the 56 questions, the 43 checks and the 14 hard-gate checks: this profile; prompt construction: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) | PL-9, PL-4 |
+| F17-R24 | P6 (independent), P1 (independent), P2 (independent) | a design claim needs evidence (P6), so review checks the other F17 rules for the boundary; an unanswered required relation withholds its conformance claim, and diagnosis follows evidence to the relation's actual owner under [ACTIVATION, Construction relation](ACTIVATION.md#construction-relation), Feedback and diagnosis; missing authority or observation alone does not establish excessive coupling or imperative design; a prompt clause that enforces design law is justified only by its route to the behaviour it governs (P2), so it needs provenance and proof that it still causes or prevents that behaviour | [Review](#review) | the 56 questions, the 43 checks and the 14 hard-gate checks: this profile; prompt construction: [ACTIVATION, Context construction under an envelope](ACTIVATION.md#context-construction-under-an-envelope) | PL-9, PL-4 |
 | F17-R25 | P6 (independent), P2 (independent); F12 imported; I1 | an optional profile governs a boundary only where the authority that may adopt it has adopted it (P6, F12), so the project applies it consistently across the named boundary; a completion claim needs its evidence (P6), and obligations follow the boundary's outcome (P2), so a design-method completion claim for a new or materially changed boundary needs its declared or cited Ontology and evidence, and partial adoption names the adopted boundary and rule family and claims no completion whose evidence it skipped | [Adoption](#adoption); [the head of this member](#design_module), which declares the profile optional | who adopts: Product authority, under [PRODUCT_DEFINITION, Collective reference-frame basis](PRODUCT_DEFINITION.md#collective-reference-frame-basis); the adopted boundary and rule family: that authority; the means of recording adoption, at "may" force: this profile | PL-1, PL-9 |
 | F17-R26 | P3 (independent), P6 (independent); F8 imported | identity is declared by its authority (P3, F8) and a default confers no authority (P6), so identity generators, validators and normalisers that a runtime realisation publishes are defaults, which the owner of the identity can override | [Identity defaults from a bound runtime realisation](#identity-defaults-from-a-bound-runtime-realisation) | the permission for a consumer-bound realisation of the runtime role to publish defaults for its own runtime surfaces and the default surface kinds, limited to that role: this profile; the defaults' standing and the override law: [IDENTITY, Default formats and overrides](IDENTITY.md#default-formats-and-overrides) | PL-2 |
 
@@ -441,8 +441,8 @@ Every new or materially changed active semantic boundary derives its
 semantic model from one accepted Ontology (P1, P6). Before a new or changed entity, function,
 authority, effect, Prime-conformant carrier, module boundary, public
 operation or schema is promoted, the affected boundary first produces a
-candidate Ontology slice and carries it through the acceptance sequence
-below.
+candidate Ontology slice and carries it through this section's acceptance
+sequence.
 
 The Ontology is the prior semantic-design authority for the boundary. It
 is subordinate to the constitutional WHAT: it derives from intent,
@@ -1337,7 +1337,7 @@ surface (P6, P3).
 
 ### Invariant reconstruction sufficiency (UP-018)
 
-The evidence above is not a documentation deliverable. It is the durable
+[Ontology evidence](#ontology-evidence) is not a documentation deliverable. It is the durable
 reasoning state a bounded actor needs, because the actor selecting a local
 action generally does not hold the reasoning that produced the governing
 frames. Dialogue, commentary, prior-agent memory and implementation
@@ -2003,7 +2003,7 @@ claim is then `falsified`, which never becomes `satisfied`
 waived ([ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement)). Whether
 a finding also blocks the boundary's current promotion is decided by
 [EVALUATION, When a finding blocks promotion](EVALUATION.md#when-a-finding-blocks-promotion).
-The check's determinations above are this profile's domain triggers for
+The post-ticket check's determinations are this profile's domain triggers for
 that section's four conditions: a discovered falsifying issue for the
 first; competing or ambiguous authority on the acceptance path for the
 second; a boundary that is not lawful under the current design and module
@@ -2013,7 +2013,7 @@ architectural foreclosure for the fourth. Applied to this check: ticket or
 review wording cannot narrow applicable active authority away;
 boundary-local clean-up or commonisation is absorbed only when required to
 make the current claim true, preserve singular authority, satisfy accepted
-design, or avoid the durable architectural foreclosure above; other
+design, or avoid that durable architectural foreclosure; other
 clean-up, recurrence, generality and cross-boundary opportunities are
 observations outside the exact claim, which [EVALUATION, Acceptance](EVALUATION.md#acceptance) returns as
 repricing inputs that do not automatically widen the subject, block its

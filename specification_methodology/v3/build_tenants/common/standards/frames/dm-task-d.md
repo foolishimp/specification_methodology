@@ -35,25 +35,25 @@ Read first, in bytes:
 
 Acquire when material:
 
-- [DESIGN_MODULE, Ontology-first design](../DESIGN_MODULE.md#ontology-first-design): 37435.
+- [DESIGN_MODULE, Ontology-first design](../DESIGN_MODULE.md#ontology-first-design): 37440.
 - [DESIGN_MODULE, Capability and foundation selection (UP-023)](../DESIGN_MODULE.md#capability-and-foundation-selection-up-023): 7515, within Ontology-first design.
 - [DESIGN_MODULE, Prime semantic atoms and admitted domain](../DESIGN_MODULE.md#prime-semantic-atoms-and-admitted-domain): 1587, within Ontology-first design.
 - [DESIGN_MODULE, Whole-family Prime contraction](../DESIGN_MODULE.md#whole-family-prime-contraction): 1427, within Ontology-first design.
 - [DESIGN_MODULE, Recursive Prime and root conservation (UP-003)](../DESIGN_MODULE.md#recursive-prime-and-root-conservation-up-003): 1248, within Ontology-first design.
-- [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24562.
+- [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24583.
 - [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 - [SPEC_METHOD, Change classes](../SPEC_METHOD.md#change-classes): 2448.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R17 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-- [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 44751; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
+- [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 44755; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
 - [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19911; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 - [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -64,7 +64,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -81,7 +81,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 241413; read first 15079; bound outside the routes 44891.
+Bytes: routes 241433; read first 15079; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

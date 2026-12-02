@@ -663,7 +663,7 @@ def read_first_line(first, orientation=False, common_bytes=None):
     routes = ', and the routes read first' if first else ''
     if orientation:
         common = f' and {common_clause(common_bytes)}' if common_bytes is not None else ''
-        return f'Read first: the orientation above{common}{routes}.'
+        return f'Read first: the Orientation{common}{routes}.'
     if common_bytes is None:
         return None
     return f'Read first also, once, on first adopting any shipped frame: {common_clause(common_bytes)}.'

@@ -34,7 +34,7 @@ Read first, in bytes:
 
 Acquire when material:
 
-- [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
+- [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23425.
 - [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
 - [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 - [REFERENCE_FRAME, RF-003 Material sufficiency](../REFERENCE_FRAME.md#rf-003-material-sufficiency): 453.
@@ -44,17 +44,17 @@ Acquire when material:
 - [REFERENCE_FRAME, RF-013 Reconstructable activation](../REFERENCE_FRAME.md#rf-013-reconstructable-activation): 323.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 - [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
-- [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6724.
+- [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6754.
 - [REFERENCE_FRAME, Frame relations](../REFERENCE_FRAME.md#frame-relations): 1092.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
-- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
-- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54383; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -65,7 +65,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -81,7 +81,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 253978; read first 11337; bound outside the routes 44891.
+Bytes: routes 254148; read first 11337; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

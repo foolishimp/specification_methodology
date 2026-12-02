@@ -179,7 +179,7 @@ profile; they are adopted with it and do not follow from the foundations
 No row cites the opening of [The Markov-object construct](#the-markov-object-construct); [Effective blanket](#effective-blanket); [The Markov-object construct](#the-markov-object-construct) Relation to
 the design profile; the units of [Units](#units) other than Entity Cut, Treatment
 Surface, Covariance Edge and Adjoint Mapping; the opening of [Entity cut construction](#entity-cut-construction); or [Output and companion surfaces](#output-and-companion-surfaces)
-Output. These sections apply the consequences above, and every clause
+Output. These sections apply the family table's consequences, and every clause
 names the principle that requires it
 ([FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)). Purpose and material relation: an actor started on
 this member sees which rules follow from the foundations and the imported
@@ -573,8 +573,8 @@ The profile's units (P3):
 | World Model Object | a generic shorthand for something treated as real in the institutional operating model; intentionally weaker than Markov Object; useful during observation, extraction, review and discussion; not the preferred name for the primary published semantic unit once the builder has constructed a governed identity-bearing cut | P3, P1 |
 | Assurance | the governed basis on which a traced source observation is accepted as a qualified semantic claim; it answers why a claim is lawful world-model truth rather than merely a raw observation | P6 |
 | Attribute Ledger | an append-only ordered record of qualified attribute claims over a stable object identity; entries may carry observed values, derived values, interpreted meanings, rule or constraint claims, topology or relation claims, provenance and authority claims, and effective, observed and publication coordinates | P4b, P3 |
-| Markov Object | below | P3 |
-| Entity Cut | below | P3, P6 |
+| Markov Object | the Markov Object definition of this section | P3 |
+| Entity Cut | the Entity Cut definition of this section | P3, P6 |
 | Markov-Object Overlay | an optional geometric overlay on an entity cut, admissible only where a declared representation space exists; it adds an identity direction, projection support and effective coordinate, constructed and verified under [Markov-object overlay construction](#markov-object-overlay-construction); the overlay strengthens an entity cut, and its absence does not weaken one | P3, P6 |
 | Treatment Surface | a semantic reinterpretation from one domain into another | P1 |
 | Covariance Edge | a declared relation showing how changes in one object correspond to changes in another | P1, P3 |
@@ -785,7 +785,7 @@ one. This keeps the predicate whole without adding evidence machinery
 
 Sparse first publication remains lawful. A unique, historical,
 single-context, inaccessible or regulated entity is publishable when the
-test above holds and its residual ambiguity is declared. Absence of a
+admissibility test holds and its residual ambiguity is declared. Absence of a
 comparison population, of repeated contexts, or of permission to
 intervene is a bound on evidence altitude to be stated, not a bar to
 publication (P5, P2).

@@ -32,26 +32,26 @@ Result: the exact basis and the one applicable product definition bound for the 
 
 ## Material Manifold
 
-The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.
+The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners among those acquired when material.
 
 Acquire when material, in bytes:
 
 - [SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement): 3360.
-- [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects): 4196.
+- [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects): 4220.
 - [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12812.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-- [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1316.
+- [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1323.
 - [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-- [ACTIVATION, The step](../ACTIVATION.md#the-step): 58659.
+- [ACTIVATION, The step](../ACTIVATION.md#the-step): 58668.
 - [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
-- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
+- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5365.
 - [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7646, within The step.
 - [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1863.
 - [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 936, within Context construction under an envelope.
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046.
 - [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 - [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 22319; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
-- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54383; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 - [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23552; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
 - [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
 - [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
@@ -60,7 +60,7 @@ Acquire when material, in bytes:
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 - [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 6984.
 
-Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first: the Orientation and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -71,8 +71,8 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20397 bytes).
-- Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse); 5552 bytes).
+- When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence ([ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart); 20406 bytes).
+- Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment ([ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse); 5546 bytes).
 - Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant ([TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity); 5923 bytes).
 
 [Common lines](../README.md#invariants).
@@ -87,7 +87,7 @@ Read first: the orientation above and the [common parts](../README.md#common-par
 
 ## Capability Envelope
 
-Bytes: routes 296039; read first 0; bound outside the routes 31872.
+Bytes: routes 296101; read first 0; bound outside the routes 31875.
 
 [Common lines](../README.md#capability-envelope).
 

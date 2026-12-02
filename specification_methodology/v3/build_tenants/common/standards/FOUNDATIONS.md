@@ -86,7 +86,7 @@ activates one.
 | Coordinate | the complete local position from which a value, event, decision, observation or action is interpreted: the basis, identity, lineage, input, evidence and authority information the evaluation requires; equal names, values, shapes, locations or apparent topology positions do not establish coordinate equality, which follows a declared relation | P1, P3 |
 | Topology | the relation structure among the material entities, capabilities, authorities, lifecycle state spaces, adjacencies and seams visible to a frame at one basis; a frame need not hold the workspace's complete topology; a state-value change preserves the frame topology only when it preserves every such entity, relation, lifecycle, authority, capability, adjacency and seam, and a transition that changes any of them is a topology mutation that may invalidate the frame's coordinates | P3 |
 | Capability envelope | the competence, context capacity, tools, access, applicable evaluation- or assurance-independence conditions and configuration required to activate a frame and perform its evaluations; the same frame may be usable by one actor and unusable by another; actor capability may justify a different frame size or activation sequence and can neither waive an invariant nor widen authority | P0, P6 |
-| Reference frame | a finite specification of the attention, coordinates, authority, evidence and result relations required to perform one declared evaluation family over a stated basis; its components are the frame tuple below | P0 |
+| Reference frame | a finite specification of the attention, coordinates, authority, evidence and result relations required to perform one declared evaluation family over a stated basis; its components are [the frame tuple](#the-frame-tuple) | P0 |
 | Activated frame | one frame declaration bound to an exact evaluation, workspace subject, basis, actor and evidence-acquisition boundary; a reusable declaration is not evidence that a particular activation was correct | P3, P6 |
 | Frame set | the human-declared family of frames available for a governed outcome or workspace; it may intentionally hold overlaps, alternatives, specialist frames, broad exploratory frames and separately activated assurance frames; it is not required to be a partition, tree, stack or exhaustive ontology | P6 |
 | Active frame configuration | the set of frame activations and declared result relations used for one evaluation or decision; one frame, or several disjoint, overlapping or composed frames; separately activated evaluations may be disjoint or overlapping | P4a |
@@ -189,7 +189,7 @@ carrier (P2). Operationally a frame is an evaluation contract that defines
 the finite attention scope one evaluation family requires. A prompt, a
 context packet, a symbolic program or any other representation is a
 projection of an activated frame, not the frame (P1). A frame is bound
-when every material coordinate above resolves to an exact source, subject,
+when every material coordinate of the tuple resolves to an exact source, subject,
 basis, authority, evidence route, actor envelope, result relation and
 invalidation condition; the binding may be expressed entirely in
 source-linked prose, and representation cannot create, widen or replace it
@@ -200,10 +200,10 @@ source-linked prose, and representation cannot create, widen or replace it
 Software is recursive and compositional: a released product may build the
 next released version of itself, a dependent product, or downstream project
 artifacts. Most taxonomy drift in recursive systems comes from collapsing
-the roles below into one overloaded word such as "product". Each role is an
+the roles of the Term table into one overloaded word such as "product". Each role is an
 object with its own identity (P3). This member owns the bounded context
 `urn:stdo:bounded-context:recursive-product-taxonomy` and the concept
-identities below under the selected complete basis.
+identities of the Term table under the selected complete basis.
 
 | Term | Definition | Requires |
 |---|---|---|
@@ -335,7 +335,7 @@ or indeterminate); a changed member or basis whose applicability is not
 yet re-established is the ground of `invalid_basis` ([Results](#results)).
 
 Purpose and material relation of the declaration's contents, its two
-forms, a member as source context and the two grounds above: a concept
+forms, a member as source context and the grounds of `out_of_frame` and `invalid_basis`: a concept
 used outside its owning section keeps one meaning and one owner, so two
 members cannot answer one question two ways, and using a concept grants
 no authority over it (P1, P6).
@@ -515,13 +515,13 @@ consequence, in six columns:
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|---|
 
-- Id: the row's stable id, the family's ID in the index below, `-R` and
+- Id: the row's stable id, the family's ID in the Index of families, `-R` and
   a number, such as F2-R5. A row keeps its id when other rows are added,
   moved or removed; a new row takes the next number its family has not
   used, and a removed row's id is not reused. Other text cites a row by
   its id, never by its position in the table.
 - Premises, with standing: the commitments the row rests on, each with its
-  standing from the table of commitments above, and the instance premises
+  standing from [Commitments](#commitments), and the instance premises
   it uses. A profile's table also names the families it imports, under
   [PROFILES, The boundary](PROFILES.md#the-boundary).
 - Consequence that follows: what those premises together require of the
@@ -568,7 +568,7 @@ of an optional profile, release procedures and the values of each
 refinement are added choices. They are not inferred from the foundational
 commitments. Each table leaves those choices at their owners and adds no
 record that its rules do not require. Tables over some members are not a
-derivation of every member: the index below accounts for every member, by
+derivation of every member: the Index of families accounts for every member, by
 the table that traces it, by a row marked table pending, or by the reason
 it has none. Each family table refers here for the standing of its
 consequences and does not restate it (P6, P2).
@@ -723,7 +723,7 @@ the intended use. A background lemma applies only after its source and
 target objects, arrows, equality and actual maps are bound to the subject.
 The [finite qualified-record example](examples/DETERMINISTIC_CONTRACTS.md#finite-maps-and-consumer-adequacy)
 shows the difference without establishing H1 or replacing the applicable
-a_c representation obligation above (P1, P6).
+a_c representation obligation (P1, P6).
 
 Formal fragment, hypothesis H1, categorical structure: with 𝒜 the free category on typed primitives, ℐ the selected
 carrier sets with total functions and 𝒞_H pairs of functions with additive
@@ -1081,7 +1081,7 @@ For a deciding rule, use [Preservation through construction](#preservation-throu
 [Change impact and evidence reuse](#change-impact-and-evidence-reuse).
 The family table explains those owners and adds no separate decision.
 
-The relations below connect construction to the assertions, observations
+The relations of this section connect construction to the assertions, observations
 and evidence that support claims about it. They are the shared owner for
 the preservation, assertion, provenance, quantified-assurance, reuse and
 formal-representation obligations in this corpus; [ACTIVATION, The step](ACTIVATION.md#the-step), [ACTIVATION, Totality and refinement](ACTIVATION.md#totality-and-refinement), [ACTIVATION, Work state and restart](ACTIVATION.md#work-state-and-restart) and [ACTIVATION, Closed result and reuse](ACTIVATION.md#closed-result-and-reuse), [EVALUATION, Claims](EVALUATION.md#claims) and [EVALUATION, Independent assessment](EVALUATION.md#independent-assessment),
@@ -1175,7 +1175,7 @@ binding how work and observations are realised
 across these accounts identifies its maps and preservation obligations;
 execution by a person, a machine or a mixed arrangement does not
 discharge them by itself. A commuting diagram, functor or equivalence
-claim requires the categorical demonstration above (P1, P6).
+claim requires the demonstration [Algebra](#algebra), Formal fragment, states (P1, P6).
 
 ### Assertions and observation
 
@@ -1498,7 +1498,7 @@ including weak assertions, insufficient observations, shared error, and change s
 that either retains valid evidence or invalidates affected evidence.
 Mathematical proof, exhaustive checks of a finite model, sampled tests and
 observed use retain their distinct scopes. Finite examples do not prove
-the universal implications above. An unproved universal claim can remain
+the universal implications of these relations. An unproved universal claim can remain
 unresolved while bounded construction and assurance proceed where their
 governing conditions permit them (P5, P6).
 

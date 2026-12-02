@@ -70,7 +70,7 @@ claim is relied on has a decision owner. They are conditions of the work
 this family governs, not commitments, and do not follow from finite
 capacity alone.
 P0's premise that a step's output is a candidate until evaluated is cited
-by name. The standing of the consequences below is stated in
+by name. The standing of the family table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -245,7 +245,7 @@ reporter gains no review authority from having found the defect. A person
 who authored an adopted repair cannot supply its required independent
 assessment by calling that authorship a finding (P6, P3).
 
-Independence rests on authorship and on the evidence conditions above, not
+Independence rests on authorship and on evidence independence, not
 on a new context. The assessor may read the same governing sources as the
 constructor. A fresh context alone establishes no independence, and it
 supplies no review authority the author lacks: an author that opens a
@@ -465,7 +465,7 @@ included. In this member semantic equivalence is always this equivalence
 of realisations, not the equivalence of concepts across bounded contexts
 that
 [PRODUCT_DEFINITION, Bounded-context semantic resolution](PRODUCT_DEFINITION.md#bounded-context-semantic-resolution)
-governs, and semantic conformance, in the comparison rule below, is
+governs, and semantic conformance, in this section's comparison rule, is
 conformance with the governing semantic basis as Σ. Computational
 equivalence claims that two realisations compute the same function at
 equal cost for declared workloads on a declared architecture H.
@@ -552,7 +552,7 @@ carrier to another without a change in meaning and without a traced
 change in any deciding path. Relocation reported as reduction, or
 conservation claimed from unchanged bytes, misreports the claim ([Claims](#claims), P1,
 P6). The three heads stay separate in the return as the rungs of the
-ladder do above; a frame for a reconstruction task binds this
+equivalence ladder do; a frame for a reconstruction task binds this
 distinction.
 
 ### Foundation to law: conformance, equivalence and qualification
@@ -570,8 +570,8 @@ of cases, run by actors inside declared envelopes. They are conditions of
 the work this family governs, not commitments, and do not follow from
 finite capacity alone. P0's actor-change premise, that the actor of one
 step need not be the actor of the next and may re-acquire declared sources
-but not private memory, is cited by name. The standing of the consequences
-below is stated in
+but not private memory, is cited by name. The standing of the family
+table's consequences is stated in
 [FOUNDATIONS, Foundation to law](FOUNDATIONS.md#foundation-to-law).
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
@@ -604,7 +604,7 @@ its own locus:
 - F7-R4, comparison after freeze: [Method self-qualification](#method-self-qualification), where the evaluator compares the frozen result under the comparison rule and prior exemplars are target answers only where the governing basis requires equivalence.
 - F7-R5, the frame qualification tests: [ASSURANCE, Qualification](ASSURANCE.md#qualification), which qualifies the interface integration frame under this section; [ACTIVATION, Applicability](ACTIVATION.md#applicability), whose applicability rule is qualified against distinct expected outcomes; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), which applies frame qualification and creates no other protocol; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminator J26.
 - F7-R6, fit and adequate attention: [ACTIVATION, Construction steps](ACTIVATION.md#construction-steps), Fit, where the size shows fit and nothing else; [REFERENCE_FRAME, RF-002 Finite attention](REFERENCE_FRAME.md#rf-002-finite-attention); [AXIOMATIC_CALCULUS, Constraint surfaces](AXIOMATIC_CALCULUS.md#constraint-surfaces), Separate claims; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), whose logical-review check supplies no actual-use evidence and whose coverage paragraph counts no unassessed run as actual-use evidence for this revision, discriminators J26 and J27.
-- F7-R7, method self-qualification: [Independent assessment](#independent-assessment), Protocol, where the subject is frozen by identity where method qualification applies; [EXECUTIVE_BASELINE, Exact candidate](EXECUTIVE_BASELINE.md#exact-candidate), [EXECUTIVE_BASELINE, Derived Reviewer frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame), [EXECUTIVE_BASELINE, Executive evaluates the work result](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result) and [step 5B](EXECUTIVE_BASELINE.md#candidate-requires-independent-review), [EXECUTIVE_BASELINE, Actor binding and independence](EXECUTIVE_BASELINE.md#actor-binding-and-independence), which adds this section's declared envelope, and [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), which creates no second qualification process; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, whose assessments are by an independent assessor under this section.
+- F7-R7, method self-qualification: [Independent assessment](#independent-assessment), Protocol, where the subject is frozen by identity where method qualification applies; [EXECUTIVE_BASELINE, Exact candidate](EXECUTIVE_BASELINE.md#exact-candidate), [EXECUTIVE_BASELINE, Derived Reviewer frame](EXECUTIVE_BASELINE.md#derived-reviewer-frame), [EXECUTIVE_BASELINE, Executive evaluates the work result](EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result) and [EXECUTIVE_BASELINE, Candidate requires independent review](EXECUTIVE_BASELINE.md#candidate-requires-independent-review), [EXECUTIVE_BASELINE, Actor binding and independence](EXECUTIVE_BASELINE.md#actor-binding-and-independence), which adds this section's declared envelope, and [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), which creates no second qualification process; [CONFORMANCE](CONFORMANCE.md#conformance), its preamble, whose assessments are by an independent assessor under this section.
 - F7-R8, the qualification population: [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions), each of whose relations this section qualifies and whose `conjoin` returns `invalid_basis` as this section names it; [EXECUTIVE_BASELINE, Profile qualification](EXECUTIVE_BASELINE.md#profile-qualification), whose profile trial establishes its declared obligations the same way; the relations themselves are [REFERENCE_FRAME, Method functions](REFERENCE_FRAME.md#method-functions)'s, as the choice column states.
 - F7-R9, derived guidance: [PRODUCT_DEFINITION, One constitutional surface and version boundary](PRODUCT_DEFINITION.md#one-constitutional-surface-and-version-boundary), where a matching digest establishes identity and structure and the raw owning members remain the deciding authority; [CONFORMANCE, Discriminator coverage](CONFORMANCE.md#discriminator-coverage), discriminators J18 and J40.
 - F7-R10, the recoverability benchmark: [CONFORMANCE, Recoverability](CONFORMANCE.md#recoverability), whose cases R-01 and R-02 measure current recoverability and any explicitly declared comparison; the reported measures are this section's, as the choice column states.
@@ -663,8 +663,8 @@ results are opened, by an assessor under [Independent assessment](#independent-a
 independent assessment. A size measurement, or any byte or token
 threshold, establishes fit and nothing about attention; a frame that fits
 is not thereby adequately attended. Actual-use evidence binds the frame
-revision, actor class, tasks and conditions evaluated, like the
-qualification above, and establishes no universal attention score ([Claims](#claims),
+revision, actor class, tasks and conditions evaluated, like frame
+qualification, and establishes no universal attention score ([Claims](#claims),
 the quantifier rule). Time, spend and other resource limits are those of
 the selected execution binding, under the resource-limit law of
 [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality), not of this

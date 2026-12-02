@@ -132,7 +132,7 @@ adopted with it and do not follow from the foundations (P1, P6):
 
 No row cites the adoption steps and scope at the opening of [Adoption](#adoption), the
 failure patterns ([Failure patterns](#failure-patterns)) or the review questions ([Review questions](#review-questions)); these sections
-apply the consequences above, and every clause names the principle that
+apply the family table's consequences, and every clause names the principle that
 requires it ([FOUNDATIONS, Vocabulary of standing](FOUNDATIONS.md#vocabulary-of-standing)).
 Purpose and material relation: an actor started on
 this member sees which rules follow from the foundations and the imported

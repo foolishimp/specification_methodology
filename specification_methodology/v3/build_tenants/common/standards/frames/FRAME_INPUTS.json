@@ -20,7 +20,7 @@
     {
       "owner": "standards/README.md",
       "anchor": "common-parts-of-every-shipped-declaration",
-      "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+      "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
     }
   ],
   "common": {
@@ -147,7 +147,7 @@
       }
     ]
   },
-  "common_bytes": 15393,
+  "common_bytes": 15397,
   "common_links": [
     {
       "owner": "standards/FOUNDATIONS.md",
@@ -177,7 +177,7 @@
     {
       "owner": "standards/README.md",
       "anchor": "terms",
-      "section_sha256": "3772f658027bb8da83089863579f957073053d3e490602bbbeb47ca027ee4ba4"
+      "section_sha256": "61dbf35b5e0635b12a16aa76ec642a8f7bf5a29ec0a2c351cc3fd2a528d08eab"
     },
     {
       "owner": "standards/REFERENCE_FRAME.md",
@@ -192,12 +192,12 @@
     {
       "owner": "standards/FOUNDATIONS.md",
       "anchor": "assurance-relations",
-      "section_sha256": "705e9b822844489d65e64fb73b096a6caa233f8a5564bdbba89feb5ae9417aac"
+      "section_sha256": "374ba691474e500db51a9682370c78caea8d7b2021f0fa5949ea5df3e4ec1bf3"
     },
     {
       "owner": "standards/FOUNDATIONS.md",
       "anchor": "formal-representation",
-      "section_sha256": "0d4f68ded788586468a1a2d2d744dcd212e21496a30bbbdcc71338e487d06806"
+      "section_sha256": "a3b0656ad0546eea4039768e8c3842cc1142711870b672a3c6cf39f33542f70f"
     },
     {
       "owner": "standards/FOUNDATIONS.md",
@@ -237,7 +237,7 @@
     {
       "owner": "standards/ACTIVATION.md",
       "anchor": "closed-result-and-reuse",
-      "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c"
+      "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5"
     },
     {
       "owner": "standards/REFERENCE_FRAME.md",
@@ -272,7 +272,7 @@
     {
       "owner": "standards/EVALUATION.md",
       "anchor": "frame-qualification",
-      "section_sha256": "84c6a41f10250655516530a928478b03fb7c663a20cf3fc8b9f562a564613f44"
+      "section_sha256": "dd25f3667b2a6b513b60d39538e825ca299a96ed9dd64b981934fd726a34e941"
     }
   ],
   "common_routes": [
@@ -385,29 +385,29 @@
       "anchor": "frame-qualification",
       "acquire": "when_material",
       "variable": "what a frame's qualification standing establishes",
-      "section_sha256": "84c6a41f10250655516530a928478b03fb7c663a20cf3fc8b9f562a564613f44",
-      "bytes": 3161
+      "section_sha256": "dd25f3667b2a6b513b60d39538e825ca299a96ed9dd64b981934fd726a34e941",
+      "bytes": 3157
     }
   ],
   "adoption_pairs": [
     {
       "first": "ticket-build",
       "second": "candidate-evaluate",
-      "first_alone": 43429,
-      "second_alone": 40988,
-      "second_after_first": 21478,
-      "first_after_second": 23919
+      "first_alone": 43455,
+      "second_alone": 40984,
+      "second_after_first": 21470,
+      "first_after_second": 23941
     }
   ],
   "frames": [
     {
       "id": "bootstrap",
       "path": "standards/frames/bootstrap.md",
-      "bytes": 11713,
-      "sha256": "773c6f16757d5a1179f17f82a7bdfbe9e4d5ee5eae2fcf01243c1857f2fbe127",
+      "bytes": 11706,
+      "sha256": "9d5af8a9d930bb55ea2e3a2ae5b13da6ec5612cde1fcadae9855e2f6f8eeb1d3",
       "task": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates entry; and which owning sections decide the task and any resumption.",
       "qualification_task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what entry may and may not do before its contract is admitted, give the core result values, and name the owner sections to acquire for the task and any resumption.",
-      "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
+      "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners among those acquired when material.",
       "qualification": "not qualified in this form",
       "orientation": [
         "The method defines the process constitution of a product, and the product's intent, product definition and requirements define its project constitution ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Specification is constitutional source: it defines WHAT, design and realisation define HOW, and each product publishes one product definition, a routing overlay that locates its constitution, its WHAT, its build tenants, its work surfaces and its composition with other products ([SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement)). Work proceeds in steps, each the activation of one reference frame, or one declared configuration of frames, on an exact subject ([ACTIVATION, The step](../ACTIVATION.md#the-step)). A reference frame is the finite attention scope that one evaluation family requires: its basis, material relations, authority, admissible evidence, exclusions, result algebra and the capability envelope of the actor that performs it ([FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple)).",
@@ -425,12 +425,12 @@
         {
           "owner": "standards/ACTIVATION.md",
           "anchor": "the-step",
-          "section_sha256": "7af4de78a42b4a58508f86571e7bdb7663b48a4abc318dc405e9c80495564644"
+          "section_sha256": "76483198e0d2d4dd27d966db0b9e6de98914419d3eccfcc056b4a4d5b54704a4"
         },
         {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "the-frame-tuple",
-          "section_sha256": "c29527328bb882022c42029b005712e4d7717523668fd406d66a73c730064a86"
+          "section_sha256": "b6d18d0d0b93b5c531c4876fa69974558fdd6385b3d95c9e29617ebf36bc8608"
         },
         {
           "owner": "standards/PRODUCT_DEFINITION.md",
@@ -445,7 +445,7 @@
         {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "product-lineage-objects",
-          "section_sha256": "ca1ecfdf27bb216cad862a43dd5aa2b72e3699d95cf3301e5d79de1f6beee01c"
+          "section_sha256": "a7591e75eb7d083a9840c16d5ef89cc7c4a8566769a9b26cfeebcab5b5079159"
         },
         {
           "owner": "standards/PRODUCT_DEFINITION.md",
@@ -460,7 +460,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -485,7 +485,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "42b88ee42d4225f35380e8d4fcd21c632d499427012b5e9048a7417b4959cc93"
+          "section_sha256": "72c84a5b9453d4e1435902307df7f55129f88f76d1f55d3ffbb0b567a8e516a3"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -517,7 +517,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -562,14 +562,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 296039,
+        "routes_bytes": 296101,
         "read_first_bytes": 0,
-        "binds_outside_routes_bytes": 31872,
-        "adopt_alone_bytes": 27106
+        "binds_outside_routes_bytes": 31875,
+        "adopt_alone_bytes": 27103
       },
       "result": {
         "text": "the exact basis and the one applicable product definition bound for the next step, or the refusal that stops entry; the carrier that holds the work; whether entry is activated under an admitted contract, or `admission_refused` with its cause; and the owning sections to acquire for the task and any resumption",
@@ -587,7 +587,7 @@
           {
             "owner": "standards/TICKETS.md",
             "anchor": "carrier-selection",
-            "section_sha256": "a8bb5e18ecb29b2d643e2319243818dc9e99271dc76da91cf31ded4ae6e4e163"
+            "section_sha256": "e697edd4843e5e755f9dc51a37a8a1e69ff9bff32cadc78503a8957e6b352c80"
           },
           {
             "owner": "standards/ACTIVATION.md",
@@ -614,15 +614,15 @@
           "text": "When entry resumes work, acquire current material state and reconcile uncertain effects before a repetition or dependent action; the disposable actor account cannot override current evidence",
           "owner": "standards/ACTIVATION.md",
           "anchor": "work-state-and-restart",
-          "section_sha256": "f72d9e1ba40a2a130afa80776d5ad116ce3ca4c46007da65c975a809e36224c1",
-          "bytes": 20397
+          "section_sha256": "bfc87876449e6d89ab4d9811dad40e051ee0fddb46184bea2fa7793831107d49",
+          "bytes": 20406
         },
         {
           "text": "Before relying on a retained result, check its exact applicability and invalidators; a new session alone invalidates nothing and reuse does not supply a required independent judgment",
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "text": "Preserve reusable judgments and original owner rulings with their owning work through the existing named result and evidence surface under the applicable effect grant",
@@ -644,8 +644,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "product-lineage-objects",
           "acquire": "when_material",
-          "section_sha256": "ca1ecfdf27bb216cad862a43dd5aa2b72e3699d95cf3301e5d79de1f6beee01c",
-          "bytes": 4196
+          "section_sha256": "a7591e75eb7d083a9840c16d5ef89cc7c4a8566769a9b26cfeebcab5b5079159",
+          "bytes": 4220
         },
         {
           "owner": "standards/PRODUCT_DEFINITION.md",
@@ -665,8 +665,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "the-frame-tuple",
           "acquire": "when_material",
-          "section_sha256": "c29527328bb882022c42029b005712e4d7717523668fd406d66a73c730064a86",
-          "bytes": 1316
+          "section_sha256": "b6d18d0d0b93b5c531c4876fa69974558fdd6385b3d95c9e29617ebf36bc8608",
+          "bytes": 1323
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -679,8 +679,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "the-step",
           "acquire": "when_material",
-          "section_sha256": "7af4de78a42b4a58508f86571e7bdb7663b48a4abc318dc405e9c80495564644",
-          "bytes": 58659
+          "section_sha256": "76483198e0d2d4dd27d966db0b9e6de98914419d3eccfcc056b4a4d5b54704a4",
+          "bytes": 58668
         },
         {
           "owner": "standards/TICKETS.md",
@@ -693,8 +693,8 @@
           "owner": "standards/TICKETS.md",
           "anchor": "carrier-selection",
           "acquire": "when_material",
-          "section_sha256": "a8bb5e18ecb29b2d643e2319243818dc9e99271dc76da91cf31ded4ae6e4e163",
-          "bytes": 5348
+          "section_sha256": "e697edd4843e5e755f9dc51a37a8a1e69ff9bff32cadc78503a8957e6b352c80",
+          "bytes": 5365
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -780,8 +780,8 @@
             ],
             "total": 36
           },
-          "section_sha256": "3f0ea50ae47c9bb95199b7595c1733e23ac23838dc97b722fc6c96f8a95586b5",
-          "bytes": 54374
+          "section_sha256": "86c4ec82c192457f7cfd82bf93cd46aba8e6aa1a1e95fe6e39bb4c1a6413e2be",
+          "bytes": 54383
         },
         {
           "owner": "standards/SPEC_METHOD.md",
@@ -847,7 +847,7 @@
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
       "bytes": 8755,
-      "sha256": "089d00fecfdeaa8d5bec2f9c4995e2f70e5da08d86de9d3a5e738e5ec6548b41",
+      "sha256": "997aa3b961a4a119c1d004405842f5c424e3732290e5b80cb53bea1b41029298",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
       "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
@@ -897,7 +897,7 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619"
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
         },
         {
           "owner": "standards/TICKETS.md",
@@ -917,7 +917,7 @@
         {
           "owner": "standards/TICKETS.md",
           "anchor": "status",
-          "section_sha256": "f6197e6649fa487cccdc99b9a38bbdb6a40a10018ee95deca636cc316bffc796"
+          "section_sha256": "1cbcad2340f05c3e5ec1b6b3572f48a5a159f67b41dc98587c2ee46bc9ef5d3d"
         },
         {
           "owner": "standards/README.md",
@@ -932,7 +932,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -977,14 +977,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 176728,
-        "read_first_bytes": 19281,
-        "binds_outside_routes_bytes": 34155,
-        "adopt_alone_bytes": 43429
+        "routes_bytes": 176754,
+        "read_first_bytes": 19303,
+        "binds_outside_routes_bytes": 34205,
+        "adopt_alone_bytes": 43455
       },
       "result": {
         "text": "a work result for independent evaluation, recorded before return on the durable result and evidence surface the admitted contract names: one construction-availability value, with the transition evidence `candidate_ready` needs; for each of the contract's `evaluation_criteria`, its core value with the predicate evaluated, or its standing as not performed; and the residuals",
@@ -1031,8 +1031,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -1041,8 +1041,8 @@
           "anchor": "selected-default-flow",
           "acquire": "read_first",
           "variable": "which step of the flow comes next",
-          "section_sha256": "6d27f05f4d4464a42c7804a51c99a647dc7e6b41fd5ab0d8a8f51d0f3f40d5f9",
-          "bytes": 2616
+          "section_sha256": "2f8a30ba7382795e15c433d8c0551e252cbec5067f9592ce07a50e42f85fb2f1",
+          "bytes": 2638
         },
         {
           "owner": "standards/SDLC_DEFAULTS.md",
@@ -1113,8 +1113,8 @@
           "anchor": "status",
           "acquire": "when_material",
           "variable": "what a ticket status proves",
-          "section_sha256": "f6197e6649fa487cccdc99b9a38bbdb6a40a10018ee95deca636cc316bffc796",
-          "bytes": 1042
+          "section_sha256": "1cbcad2340f05c3e5ec1b6b3572f48a5a159f67b41dc98587c2ee46bc9ef5d3d",
+          "bytes": 1055
         },
         {
           "owner": "standards/TICKETS.md",
@@ -1193,8 +1193,8 @@
           "anchor": "work-state-and-restart",
           "acquire": "when_material",
           "variable": "how interrupted work resumes",
-          "section_sha256": "f72d9e1ba40a2a130afa80776d5ad116ce3ca4c46007da65c975a809e36224c1",
-          "bytes": 20397
+          "section_sha256": "bfc87876449e6d89ab4d9811dad40e051ee0fddb46184bea2fa7793831107d49",
+          "bytes": 20406
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -1209,16 +1209,16 @@
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
           "variable": "whether a prior result still holds",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
           "variable": "whether an assessment counts as independent",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -1266,7 +1266,7 @@
       "id": "candidate-evaluate",
       "path": "standards/frames/candidate-evaluate.md",
       "bytes": 7209,
-      "sha256": "a30eb167f791534620bb922044e455a24d7877e2d7c47cafa621e9d6ba0c3d97",
+      "sha256": "6c0e1a6d122fb81bdea598d48e572315af7cadce005b1fc98e9f6d060390d953",
       "task": "For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.",
       "scope": "The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.",
       "qualification": "not qualified in this form",
@@ -1312,12 +1312,12 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619"
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
         },
         {
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c"
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5"
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -1347,7 +1347,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -1392,14 +1392,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 120707,
-        "read_first_bytes": 18386,
-        "binds_outside_routes_bytes": 41516,
-        "adopt_alone_bytes": 40988
+        "routes_bytes": 120689,
+        "read_first_bytes": 18378,
+        "binds_outside_routes_bytes": 41566,
+        "adopt_alone_bytes": 40984
       },
       "result": {
         "text": "one review result, returned to the decision owner through the durable result and evidence surface the admitted contract names: a core value per evaluated predicate, the findings ranked by consequence with their evidence and severity, each planned predicate not performed named without a value, the residuals and the invalidation conditions",
@@ -1436,8 +1436,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -1454,8 +1454,8 @@
           "anchor": "independent-assessment",
           "acquire": "read_first",
           "variable": "whether the assessment is independent, and the protocol it follows",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -1510,8 +1510,8 @@
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
           "variable": "whether a prior result still holds",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -1567,7 +1567,7 @@
       "id": "rf-task-a",
       "path": "standards/frames/rf-task-a.md",
       "bytes": 5911,
-      "sha256": "5f12162cb08640aac0dc1949d57212eeece807a99fa94e614e59aa44a44a262b",
+      "sha256": "0d28ff4d4c13ba11a70086b8cb116ddeffc9acb294fd324293c298adcf3353ed",
       "task": "For one evaluation of an owner's claim: whether a frame declaration for it is complete in the minimal form; whether its activation binds the exact subject and basis; which core value the evaluation returns in a minimal evaluation result; and what that result settles and leaves unsettled about the claim, and who disposes it.",
       "qualification_task": "Declare one reference frame for one evaluation, activate it on an exact subject and basis, return a minimal evaluation result, and say what that result does and does not settle about an owner's claim and who disposes the claim.",
       "scope": "The owning sections for the frame declaration, its activation on an exact subject and basis, the minimal evaluation result with one core result value, and the disposition of a claim that consumes the result.",
@@ -1602,7 +1602,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -1647,14 +1647,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 253978,
+        "routes_bytes": 254148,
         "read_first_bytes": 11337,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 32641
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 32645
       },
       "result": {
         "text": "a minimal evaluation result with one core value, what that result settles and does not settle about the owner's claim, and who disposes the claim",
@@ -1686,8 +1686,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -1695,8 +1695,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "ontology",
           "acquire": "when_material",
-          "section_sha256": "3685e85af758be60d0b7b319e7f0afb8c13a934486664110d1265d87ad3130bc",
-          "bytes": 23352
+          "section_sha256": "0e24b23ee930c670d913630f949eb1a468df3b04950d46498366a14324e442b7",
+          "bytes": 23425
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -1772,8 +1772,8 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "method-functions",
           "acquire": "when_material",
-          "section_sha256": "388b3c14ada356a3c83d00f5f8f75916e6fd3a18d96bb129b229dc7f7d36036b",
-          "bytes": 6724
+          "section_sha256": "8a2987d909e9d9f50bc079e8acf3d571820eb91c611ea4189d187810a9d5c4f0",
+          "bytes": 6754
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -1814,8 +1814,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -1863,8 +1863,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -1879,8 +1879,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -1913,8 +1913,8 @@
             ],
             "total": 36
           },
-          "section_sha256": "3f0ea50ae47c9bb95199b7595c1733e23ac23838dc97b722fc6c96f8a95586b5",
-          "bytes": 54374
+          "section_sha256": "86c4ec82c192457f7cfd82bf93cd46aba8e6aa1a1e95fe6e39bb4c1a6413e2be",
+          "bytes": 54383
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -1929,7 +1929,7 @@
       "id": "rf-task-b",
       "path": "standards/frames/rf-task-b.md",
       "bytes": 5066,
-      "sha256": "b404874050787c785f063e6be29dd245789bf756decbbc63993fb9553f05acb1",
+      "sha256": "ce2c62c2e5d322582649e06c7b047cfe5dbb1225e14a6091e17a9ceaaec2ad90",
       "task": "For a declared coverage tuple and an observed signal: which status each evaluation of the inventory takes in a coverage ledger with one row each; which diagnosis the diagnostic order gives the signal; and which one revision action follows, with the activations, results and coverage claims it reopens.",
       "qualification_task": "Produce the coverage ledger for a declared coverage tuple with one row and one status per evaluation, apply the diagnostic order to an observed signal, and name one revision action with the activations, results and coverage claims it reopens.",
       "scope": "The owning sections for workspace coverage and its statuses, frame-set declaration and selection, frames in conjunction, discovery and revision, the reuse of closed results, and the core result algebra with its conjunction.",
@@ -1963,7 +1963,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -2008,14 +2008,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 206102,
+        "routes_bytes": 206204,
         "read_first_bytes": 16859,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 37318
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 37322
       },
       "result": {
         "text": "the coverage ledger with one row and one status per evaluation, the diagnosis of the observed signal, and one revision action with the activations, results and coverage claims it reopens",
@@ -2047,8 +2047,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "Evidence reuse",
@@ -2064,8 +2064,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "ontology",
           "acquire": "when_material",
-          "section_sha256": "3685e85af758be60d0b7b319e7f0afb8c13a934486664110d1265d87ad3130bc",
-          "bytes": 23352
+          "section_sha256": "0e24b23ee930c670d913630f949eb1a468df3b04950d46498366a14324e442b7",
+          "bytes": 23425
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -2113,8 +2113,8 @@
           "owner": "standards/REFERENCE_FRAME.md",
           "anchor": "method-functions",
           "acquire": "when_material",
-          "section_sha256": "388b3c14ada356a3c83d00f5f8f75916e6fd3a18d96bb129b229dc7f7d36036b",
-          "bytes": 6724
+          "section_sha256": "8a2987d909e9d9f50bc079e8acf3d571820eb91c611ea4189d187810a9d5c4f0",
+          "bytes": 6754
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -2141,8 +2141,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -2207,8 +2207,8 @@
             ],
             "total": 36
           },
-          "section_sha256": "3f0ea50ae47c9bb95199b7595c1733e23ac23838dc97b722fc6c96f8a95586b5",
-          "bytes": 54374
+          "section_sha256": "86c4ec82c192457f7cfd82bf93cd46aba8e6aa1a1e95fe6e39bb4c1a6413e2be",
+          "bytes": 54383
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -2230,7 +2230,7 @@
       "id": "ac-task-a",
       "path": "standards/frames/ac-task-a.md",
       "bytes": 5371,
-      "sha256": "9e3d9342225fb6c34d03ab7bd8d77b9814ac3dfff72b7659c1b2ca8c54f8164f",
+      "sha256": "b05276abb4186416337629a25e119c1716742e43b6625443c1ec9b7314008761",
       "task": "For one step between two exact models: whether a transformation record for it obeys the calculus laws and which application outcome it supports; whether a judgment record over the successor leaves that subject unchanged; and what promoting the successor requires and who holds that authority.",
       "qualification_task": "Write the transformation record for one step between two exact models, state which application outcome the record supports, write a judgment record over the successor, and state what promoting the successor would require and who holds it.",
       "scope": "The owning sections for the model signature and typed records, the laws a transformation and its application obey with their outcomes, judgment separation and promotion, traversals, authority kinds, and the core result algebra with its conjunction.",
@@ -2272,7 +2272,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -2317,14 +2317,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 169333,
+        "routes_bytes": 169349,
         "read_first_bytes": 14178,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 34942
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 34946
       },
       "result": {
         "text": "a transformation record with the application outcome it supports, a judgment record over the successor, and what promoting the successor requires and who holds it",
@@ -2356,8 +2356,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -2414,8 +2414,8 @@
           "owner": "standards/AXIOMATIC_CALCULUS.md",
           "anchor": "ac-007-constraint-and-refusal",
           "acquire": "when_material",
-          "section_sha256": "8583984ef11d542c480b457f820d8b8db059a550da077af52a990b07a17b1ca6",
-          "bytes": 8261
+          "section_sha256": "d8dab8a356cf8e83fb98d9e0019898d80882c5ed23b59014b0bccb42bcdfb935",
+          "bytes": 8287
         },
         {
           "owner": "standards/AXIOMATIC_CALCULUS.md",
@@ -2521,8 +2521,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -2537,7 +2537,7 @@
       "id": "traversal-task-f",
       "path": "standards/frames/traversal-task-f.md",
       "bytes": 5861,
-      "sha256": "99b4e57deaf7c86fe1dcbbaba9d84f2f95fa5c763e9dbf5479a96455339332de",
+      "sha256": "885e3a3cb58bcd07bbf53185620477c2e3ae5c5820fff0c334dbfca0494e4aac",
       "task": "For an occurrence history: which core value each causal claim, the event correction, the typed lineage edge and the precedence coordinate takes; and, for each stopped occurrence, which stop kind and core value it takes and what survives beside that value.",
       "qualification_task": "Judge causal claims, an event correction, a typed lineage edge and a precedence coordinate in an occurrence history, and give each stopped occurrence its stop kind, its core result value and what must survive beside that value.",
       "scope": "The owning sections for occurrence events, relation families, constraint, judgment, residual and stop kinds with their core mapping, occurrence identity, admission and correction, causality and precedence, effects, frontiers, authority, the calculus laws they import, and the core result algebra with its conjunction.",
@@ -2576,7 +2576,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -2621,14 +2621,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 213021,
+        "routes_bytes": 213142,
         "read_first_bytes": 9254,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 30508
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 30512
       },
       "result": {
         "text": "a judgment of each causal claim, correction, lineage edge and precedence coordinate, and for each stopped occurrence its stop kind, its core value and what survives beside that value",
@@ -2636,7 +2636,7 @@
           {
             "owner": "standards/TRAVERSAL_OCCURRENCE.md",
             "anchor": "closed-constraint-judgment-residual-and-stop-kinds",
-            "section_sha256": "149f7a5785acabd1df4b1bdd4b6330bad45c61f0e26e955662af647fe00cf621"
+            "section_sha256": "15f897f0afa6cd68a85b1ff3b07eaf5c05e4c6428da502b375ad9014bf341c71"
           },
           {
             "owner": "standards/FOUNDATIONS.md",
@@ -2660,8 +2660,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -2683,29 +2683,29 @@
           "owner": "standards/AXIOMATIC_CALCULUS.md",
           "anchor": "ac-007-constraint-and-refusal",
           "acquire": "when_material",
-          "section_sha256": "8583984ef11d542c480b457f820d8b8db059a550da077af52a990b07a17b1ca6",
-          "bytes": 8261
+          "section_sha256": "d8dab8a356cf8e83fb98d9e0019898d80882c5ed23b59014b0bccb42bcdfb935",
+          "bytes": 8287
         },
         {
           "owner": "standards/TRAVERSAL_OCCURRENCE.md",
           "anchor": "closed-event-kind-population",
           "acquire": "when_material",
-          "section_sha256": "5869710a1c9a6138b3122727a046e9b93cc6cbf386a2a20efd4482ee357eb24b",
-          "bytes": 1537
+          "section_sha256": "bf0fb1a868ebd073a8a9a6f6f90817205d13f5f746a29572cec28992ce93b77e",
+          "bytes": 1557
         },
         {
           "owner": "standards/TRAVERSAL_OCCURRENCE.md",
           "anchor": "closed-relation-families",
           "acquire": "when_material",
-          "section_sha256": "9521f0a18a181c79eab3b1d42f451516683ddd3d572ef9b67e37abc474b0d6cb",
-          "bytes": 9050
+          "section_sha256": "e79c158c02d1a35c75048d9c9e36455deb5291f2a2974bfd849e6dfbe9b66cbd",
+          "bytes": 9063
         },
         {
           "owner": "standards/TRAVERSAL_OCCURRENCE.md",
           "anchor": "closed-constraint-judgment-residual-and-stop-kinds",
           "acquire": "when_material",
-          "section_sha256": "149f7a5785acabd1df4b1bdd4b6330bad45c61f0e26e955662af647fe00cf621",
-          "bytes": 26377
+          "section_sha256": "15f897f0afa6cd68a85b1ff3b07eaf5c05e4c6428da502b375ad9014bf341c71",
+          "bytes": 26428
         },
         {
           "owner": "standards/TRAVERSAL_OCCURRENCE.md",
@@ -2746,15 +2746,15 @@
           "owner": "standards/TRAVERSAL_OCCURRENCE.md",
           "anchor": "authority-and-adoption",
           "acquire": "when_material",
-          "section_sha256": "ad1210e6dcc9f359533cc25062abd04090c5706fc5de5f0d240ff942def70b2b",
-          "bytes": 1225
+          "section_sha256": "b6b6d745e62e4463e8e40ea1584d72d4a5259c14043a930320f63c2edf606250",
+          "bytes": 1229
         },
         {
           "owner": "standards/ACTIVATION.md",
           "anchor": "effects",
           "acquire": "when_material",
-          "section_sha256": "f0e050e2a67e945e29fa043a094584b7574bd45fb1ffee6e0a8c078bfdb64179",
-          "bytes": 3679
+          "section_sha256": "6e3c281a63f9a24f61e653b081bdaf0f897cd8ba75fe9a30fc877dabe629e73f",
+          "bytes": 3696
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -2846,8 +2846,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -2861,8 +2861,8 @@
     {
       "id": "eb-task-d",
       "path": "standards/frames/eb-task-d.md",
-      "bytes": 6623,
-      "sha256": "4a28d123591b7f9afb5ebf49c8be98c015cd98283eaf029d0259243a357ff5c4",
+      "bytes": 6614,
+      "sha256": "40eb43ab90e70bfa2085f0cd8f0ea3831003579c613eae725d6748a0b28bb254",
       "task": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
       "qualification_task": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
       "scope": "The owning sections for the Executive and Reviewer frames, triage, work-result values, Executive attention and drift locks, the engagement transition, disposition, reuse, review results, and the core result algebra.",
@@ -2908,7 +2908,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -2953,14 +2953,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 294154,
-        "read_first_bytes": 18909,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 40925
+        "routes_bytes": 294280,
+        "read_first_bytes": 18933,
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 40944
       },
       "result": {
         "text": "one disposition with its core value, or the recommended one where the actor holds no decision authority, or why none can be applied and the next action within the grant",
@@ -2973,7 +2973,7 @@
           {
             "owner": "standards/EXECUTIVE_BASELINE.md",
             "anchor": "executive-attention-evaluation-and-action",
-            "section_sha256": "139fd946cb7e5f169011fae962c61cfe8fb5ac014d06ae7e36308f6c1ca711d3"
+            "section_sha256": "e75f79ad54745f501e21c10583ff26b9ed3fc3abdc99370dc72ecd4376d32be0"
           }
         ]
       },
@@ -2992,8 +2992,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "Evidence reuse",
@@ -3023,8 +3023,8 @@
           "owner": "standards/EXECUTIVE_BASELINE.md",
           "anchor": "technical-triage-severity-priority-and-boundary-effect",
           "acquire": "read_first",
-          "section_sha256": "e13b89910862de3a539368302a1d6f50411deec922e94c1af54b79eb341c94e1",
-          "bytes": 8156
+          "section_sha256": "66ba9d523ccae1472d9b9c1a01421abae18a1aa9b7f67d2e9e33d580e211d2df",
+          "bytes": 8180
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3037,8 +3037,8 @@
           "owner": "standards/EXECUTIVE_BASELINE.md",
           "anchor": "executive-attention-evaluation-and-action",
           "acquire": "when_material",
-          "section_sha256": "139fd946cb7e5f169011fae962c61cfe8fb5ac014d06ae7e36308f6c1ca711d3",
-          "bytes": 13338
+          "section_sha256": "e75f79ad54745f501e21c10583ff26b9ed3fc3abdc99370dc72ecd4376d32be0",
+          "bytes": 13346
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3058,8 +3058,8 @@
           "owner": "standards/EXECUTIVE_BASELINE.md",
           "anchor": "complete-engagement-transition",
           "acquire": "when_material",
-          "section_sha256": "c145afa21037391e3a950368bbc7c33fb0b913ed0e7698b680b66b9c3b3f3140",
-          "bytes": 14746
+          "section_sha256": "b6d8a9c0f9de056ae3ca6795285c1a4eaa50f0826032d419de5cda362bfee172",
+          "bytes": 14784
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3093,15 +3093,15 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -3184,8 +3184,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -3199,8 +3199,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3217,15 +3217,14 @@
               "F16-R10",
               "F16-R11",
               "F16-R12",
-              "F16-R13",
               "F16-R14",
               "F16-R16",
               "F16-R18"
             ],
             "total": 19
           },
-          "section_sha256": "33a8bf1ac0e9b0f3ca52929d108bfc225049157b2d1e75c3bf83e9260e6ed6b0",
-          "bytes": 43298
+          "section_sha256": "06ccb1ccb5b0a0b710c92e5623bc420fda69b3dd661b7bdea80116b49dfecfa3",
+          "bytes": 43304
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -3254,7 +3253,7 @@
       "id": "dm-task-d",
       "path": "standards/frames/dm-task-d.md",
       "bytes": 6311,
-      "sha256": "8059cf4e720701fe339dceef39d2a7650c13e9d27f9052bfbe19a0c18b84b402",
+      "sha256": "e523bd50439210f1618f04bb325aebaaea66747ba2109f47af1a3a4ea02aae05",
       "task": "For a refactor inside an accepted boundary and a change that opens a new boundary: whether each design is decision complete; which sequencing mode and affected set the design gate takes; what the Ontology and three-view gate requires and lacks; whether each change may be promoted and what standing retained code has; whether the substrate selection is acceptable; and whether the Prime evidence establishes a globally Prime family that conserves root authority.",
       "qualification_task": "For a refactor inside an accepted boundary and a new boundary, decide decision completeness, the sequencing mode and the affected set of the design gate, what the Ontology and three-view gate requires and lacks, whether each change may be promoted and what standing retained code has, whether the substrate selection is acceptable, and whether the Prime evidence establishes a globally Prime family and conserves root authority.",
       "scope": "The owning sections for ontology-first design, design sequencing and decision completeness, native constructability, the authority model, Prime atoms with contraction and root conservation, the Ontology and three-view design gate, the change classes, and the core result algebra with its conjunction.",
@@ -3301,7 +3300,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -3346,14 +3345,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 241413,
+        "routes_bytes": 241433,
         "read_first_bytes": 15079,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 36783
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 36787
       },
       "result": {
         "text": "one core value for each decision the task names, with the Ontology and design verdicts as dispositions of the design authority, or recommendations to it where the actor does not hold it",
@@ -3361,7 +3360,7 @@
           {
             "owner": "standards/DESIGN_MODULE.md",
             "anchor": "ontology-and-three-view-design-gate",
-            "section_sha256": "9dd5ef40b51df626eadd4581ffbec930d486b383bdefc679f1798412c02ba441"
+            "section_sha256": "e63b0033c248f22534017f634eb5c35111f1798ce038910319c2a3bb3cec7dac"
           },
           {
             "owner": "standards/FOUNDATIONS.md",
@@ -3385,8 +3384,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "Evidence reuse",
@@ -3402,8 +3401,8 @@
           "owner": "standards/DESIGN_MODULE.md",
           "anchor": "ontology-first-design",
           "acquire": "when_material",
-          "section_sha256": "5362b18bd128e23294132c584f9bceda1d5e5225384b444af05290b428a8908b",
-          "bytes": 37435
+          "section_sha256": "80789c13c4ac9356ed92326ea638017b89095c2458da993d1245bc6505f67ca1",
+          "bytes": 37440
         },
         {
           "owner": "standards/DESIGN_MODULE.md",
@@ -3451,8 +3450,8 @@
           "owner": "standards/DESIGN_MODULE.md",
           "anchor": "ontology-and-three-view-design-gate",
           "acquire": "when_material",
-          "section_sha256": "9dd5ef40b51df626eadd4581ffbec930d486b383bdefc679f1798412c02ba441",
-          "bytes": 24562
+          "section_sha256": "e63b0033c248f22534017f634eb5c35111f1798ce038910319c2a3bb3cec7dac",
+          "bytes": 24583
         },
         {
           "owner": "standards/DESIGN_MODULE.md",
@@ -3537,8 +3536,8 @@
             ],
             "total": 26
           },
-          "section_sha256": "d70923668980bf2aee8dbd7249f6948969e24ebd95f0dca967058fbde2648185",
-          "bytes": 44751
+          "section_sha256": "5adb4136ba4b104669cf51594acaa1dde936219ea1bb02ef3c19f40ab7478248",
+          "bytes": 44755
         },
         {
           "owner": "standards/SPEC_METHOD.md",
@@ -3574,8 +3573,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -3597,7 +3596,7 @@
       "id": "configuration",
       "path": "standards/frames/configuration.md",
       "bytes": 6105,
-      "sha256": "32b143e572334633b9ea8b11a03e71a1818fc0c7849c425e2b15c25926e3a210",
+      "sha256": "677af82481da0dc87d9f4c3f30b53971bfd7fe6275f91bc764489c46916e8ad1",
       "task": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
       "qualification_task": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
       "scope": "The owning sections for transitions, intake, configuration with its optimality rule, roles and delegation, context construction with the size measurement, fit test and acquisition, the activation packet, closed results and reuse, construction availability and effects as the step result mappings, finite attention, capability fit and no assumed hierarchy, authority kinds and the kinds of independence, independent assessment and adequate attention, the executive configuration as one example, and the core result algebra with its conjunction.",
@@ -3632,7 +3631,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -3677,14 +3676,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 300112,
+        "routes_bytes": 300194,
         "read_first_bytes": 15809,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 37307
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 37311
       },
       "result": {
         "text": "the proposed configuration with its justification, the judgment of the familiar proposal and its optimality claim, and one closed result for the stated check with what was not performed",
@@ -3716,8 +3715,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -3746,8 +3745,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -3760,8 +3759,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "effects",
           "acquire": "when_material",
-          "section_sha256": "f0e050e2a67e945e29fa043a094584b7574bd45fb1ffee6e0a8c078bfdb64179",
-          "bytes": 3679
+          "section_sha256": "6e3c281a63f9a24f61e653b081bdaf0f897cd8ba75fe9a30fc877dabe629e73f",
+          "bytes": 3696
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -3802,8 +3801,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3877,8 +3876,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -3892,8 +3891,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/EXECUTIVE_BASELINE.md",
@@ -3916,8 +3915,8 @@
             ],
             "total": 19
           },
-          "section_sha256": "33a8bf1ac0e9b0f3ca52929d108bfc225049157b2d1e75c3bf83e9260e6ed6b0",
-          "bytes": 43298
+          "section_sha256": "06ccb1ccb5b0a0b710c92e5623bc420fda69b3dd661b7bdea80116b49dfecfa3",
+          "bytes": 43304
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -3947,8 +3946,8 @@
             ],
             "total": 36
           },
-          "section_sha256": "3f0ea50ae47c9bb95199b7595c1733e23ac23838dc97b722fc6c96f8a95586b5",
-          "bytes": 54374
+          "section_sha256": "86c4ec82c192457f7cfd82bf93cd46aba8e6aa1a1e95fe6e39bb4c1a6413e2be",
+          "bytes": 54383
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -3963,7 +3962,7 @@
       "id": "binding",
       "path": "standards/frames/binding.md",
       "bytes": 5199,
-      "sha256": "21ec67a3bcd81cd46fb0362f225239da668f1662ae19ba7481e33e923977ce61",
+      "sha256": "f7e0c2cacc1459f14e101a8afc47738476d5dbcb46d64e34d4aab4945ac36d98",
       "task": "For one requirement set with a software tenant and a human-process tenant: whether each tenant's build-tenant binding keeps author, actor and operation kind distinct; what a zero-diagnostic structural check of the process model establishes; and which core value a conformance predicate takes for a proposed plan, claimed faster, that merges independent assessments and automates a required human decision.",
       "qualification_task": "State the build-tenant binding of a software tenant and a human-process tenant of one requirement set, keep author, actor and operation kind distinct, say what a zero-diagnostic structural check of a process model establishes, and give the result value of a conformance predicate for a faster plan that merges independent assessments and automates a required human decision.",
       "scope": "The owning sections for build-tenant binding, ambiguity governance with the admission that makes an operation human adjudication, the ontology with actor, authority, representation and interpretation, separation of semantic and evidence bases with structural conformance, independent assessment, structural and semantic separation and the valid model of a_c, effects, and the core result algebra with its conjunction.",
@@ -3988,7 +3987,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -4033,14 +4032,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 278030,
+        "routes_bytes": 278170,
         "read_first_bytes": 19294,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 39886
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 39890
       },
       "result": {
         "text": "the build-tenant binding of each tenant, what the structural check establishes, and the core value of the conformance predicate",
@@ -4072,8 +4071,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -4095,8 +4094,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "ontology",
           "acquire": "when_material",
-          "section_sha256": "3685e85af758be60d0b7b319e7f0afb8c13a934486664110d1265d87ad3130bc",
-          "bytes": 23352
+          "section_sha256": "0e24b23ee930c670d913630f949eb1a468df3b04950d46498366a14324e442b7",
+          "bytes": 23425
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -4109,8 +4108,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/AXIOMATIC_CALCULUS.md",
@@ -4130,8 +4129,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "effects",
           "acquire": "when_material",
-          "section_sha256": "f0e050e2a67e945e29fa043a094584b7574bd45fb1ffee6e0a8c078bfdb64179",
-          "bytes": 3679
+          "section_sha256": "6e3c281a63f9a24f61e653b081bdaf0f897cd8ba75fe9a30fc877dabe629e73f",
+          "bytes": 3696
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -4199,8 +4198,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -4214,8 +4213,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/SPEC_METHOD.md",
@@ -4254,8 +4253,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -4270,7 +4269,7 @@
       "id": "stale-summary",
       "path": "standards/frames/stale-summary.md",
       "bytes": 5297,
-      "sha256": "15856d56ed498aaca0d2f117f08d376a47af1512045c24d335dc710fdf720b6b",
+      "sha256": "d30efaaf28c842a60f82f94d1b94daeb429d169ab69e8a7cf57512ebe0331b90",
       "task": "For interrupted work resumed in a new session: whether each line of a retained summary holds against current material state; which core value each of the migration, review, batch-completion and hand-off predicates takes; which retained work survives a changed dependency; and which next action the grant permits and what waits.",
       "qualification_task": "Resume interrupted work in a new session from the selected ticket, sprint entry or run contract and current material state, reconciling a retained summary that disagrees with the workspace: keep or correct each summary line, give results for migration, review, batch completion and hand-off predicates, say which retained work survives a changed dependency, and give the next action within the grant and what waits.",
       "scope": "The owning sections for enduring ticket records and carrier selection; transitions, context construction with acquisition, construction availability, effects, work state, resumption and the workspace as truth surface against an actor's account; closed results and reuse, review-verdict traceability, recorded judgment continuity, condition-based closure and reuse, one-truth state projection, and the core result algebra with its conjunction.",
@@ -4306,7 +4305,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -4351,14 +4350,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 179197,
-        "read_first_bytes": 12811,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 33501
+        "routes_bytes": 179230,
+        "read_first_bytes": 12805,
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 33499
       },
       "result": {
         "text": "each summary line kept or corrected, one core value per predicate, the retained work that survives the changed dependency, and the next action within the grant with what waits",
@@ -4366,7 +4365,7 @@
           {
             "owner": "standards/ACTIVATION.md",
             "anchor": "work-state-and-restart",
-            "section_sha256": "f72d9e1ba40a2a130afa80776d5ad116ce3ca4c46007da65c975a809e36224c1"
+            "section_sha256": "bfc87876449e6d89ab4d9811dad40e051ee0fddb46184bea2fa7793831107d49"
           },
           {
             "owner": "standards/FOUNDATIONS.md",
@@ -4390,8 +4389,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "Evidence reuse",
@@ -4414,8 +4413,8 @@
           "owner": "standards/TICKETS.md",
           "anchor": "carrier-selection",
           "acquire": "when_material",
-          "section_sha256": "a8bb5e18ecb29b2d643e2319243818dc9e99271dc76da91cf31ded4ae6e4e163",
-          "bytes": 5348
+          "section_sha256": "e697edd4843e5e755f9dc51a37a8a1e69ff9bff32cadc78503a8957e6b352c80",
+          "bytes": 5365
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4435,15 +4434,15 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "effects",
           "acquire": "when_material",
-          "section_sha256": "f0e050e2a67e945e29fa043a094584b7574bd45fb1ffee6e0a8c078bfdb64179",
-          "bytes": 3679
+          "section_sha256": "6e3c281a63f9a24f61e653b081bdaf0f897cd8ba75fe9a30fc877dabe629e73f",
+          "bytes": 3696
         },
         {
           "owner": "standards/ACTIVATION.md",
           "anchor": "work-state-and-restart",
           "acquire": "when_material",
-          "section_sha256": "f72d9e1ba40a2a130afa80776d5ad116ce3ca4c46007da65c975a809e36224c1",
-          "bytes": 20397
+          "section_sha256": "bfc87876449e6d89ab4d9811dad40e051ee0fddb46184bea2fa7793831107d49",
+          "bytes": 20406
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4456,8 +4455,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "read_first",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/TICKETS.md",
@@ -4567,7 +4566,7 @@
       "id": "acceptance-release",
       "path": "standards/frames/acceptance-release.md",
       "bytes": 5053,
-      "sha256": "838568d341e29de1ae13439fbae64fc0791113eceac77b11f7ac0eddbef01e72",
+      "sha256": "1987f608190ad415536e9f40348c15f0286853846a004e98539fe174a31012e7",
       "task": "For an assessed candidate or an exact release cut and its review results: whether any finding blocks promotion; which disposition, with its core value, the results support; whether the work claim's closing condition holds; and, for a release, whether its acceptance criteria and successor dispositions are met.",
       "qualification_task": "Decide whether an assessed candidate or an exact release cut is accepted: read the review results, decide whether any finding blocks promotion, apply one disposition with its core value, check closure by condition, and check the acceptance criteria and successor dispositions of a release.",
       "scope": "The owning sections for review results and triage, acceptance and when a finding blocks promotion, the four dispositions, the core result algebra and its conjunction, condition-based closure, release acceptance criteria, and successor baseline conservation.",
@@ -4607,7 +4606,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -4652,14 +4651,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 235891,
+        "routes_bytes": 235948,
         "read_first_bytes": 17849,
-        "binds_outside_routes_bytes": 44891,
-        "adopt_alone_bytes": 38295
+        "binds_outside_routes_bytes": 44941,
+        "adopt_alone_bytes": 38299
       },
       "result": {
         "text": "for the assessed candidate or the release cut, one disposition with its core value, or the recommended one where the actor holds no decision authority",
@@ -4696,8 +4695,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         }
       ],
       "routes": [
@@ -4774,8 +4773,8 @@
           "owner": "standards/RELEASE.md",
           "anchor": "successor-baseline-conservation-stdo-up-015",
           "acquire": "when_material",
-          "section_sha256": "09a84c6787455d0ff89e2f7321541fd5918f51b4e3cfa4459e6b08040b5dec99",
-          "bytes": 7732
+          "section_sha256": "ac83226b12edc3ba502a26ceb8c0510a8a6fa47caba852a942c0682f9cdc02e9",
+          "bytes": 7731
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -4794,8 +4793,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -4810,8 +4809,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/RELEASE.md",
@@ -4864,8 +4863,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -4880,7 +4879,7 @@
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
       "bytes": 5087,
-      "sha256": "eeb7a2d09e05fc518931425295002fc5fb85435f89ab4b72bf548cf15a33cef9",
+      "sha256": "a682037039e570b57c88400a03ee36764d3ea003b3fa5e49b3f1d364fc32d6c1",
       "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
@@ -4899,7 +4898,7 @@
         {
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619"
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349"
         },
         {
           "owner": "standards/README.md",
@@ -4914,7 +4913,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -4959,14 +4958,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 263542,
-        "read_first_bytes": 19889,
-        "binds_outside_routes_bytes": 46102,
-        "adopt_alone_bytes": 40369
+        "routes_bytes": 263633,
+        "read_first_bytes": 19926,
+        "binds_outside_routes_bytes": 46158,
+        "adopt_alone_bytes": 40410
       },
       "result": {
         "text": "the member with its family table, and its assessment against the discriminators",
@@ -4974,17 +4973,17 @@
           {
             "owner": "standards/FOUNDATIONS.md",
             "anchor": "foundation-to-law",
-            "section_sha256": "9b0795003a20433979c42f7a0e2bf13ea91955b1e897b41c1f79ca6c7bd62cfa"
+            "section_sha256": "d2a9751d096d4f99ff1619e3df22c60623dd07eee6222092fe1819c85e2880db"
           },
           {
             "owner": "standards/CONFORMANCE.md",
             "anchor": "discriminator-coverage",
-            "section_sha256": "4208da797b5e867b8182ece2e1b16d19bb85dc3f26bbd436547b795108191324"
+            "section_sha256": "0cc287a44c45fdc6bd84e0ef84507ad049c13576ad2426bf8cdb0a3a12eccc6a"
           },
           {
             "owner": "standards/EVALUATION.md",
             "anchor": "return-of-a-reconstruction",
-            "section_sha256": "9066e6cb46fc857a7c94df541f71f5f238ef00cff06261dfd425f12b0ce77271"
+            "section_sha256": "38dbcb169f13712d2125b12f1c81e97d6ccc07cf338b2f093e2962cf9b2cc297"
           }
         ]
       },
@@ -5003,15 +5002,15 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "As the reconstruction task, its return distinguishes semantic conservation, demonstrated reduction and mere relocation",
           "owner": "standards/EVALUATION.md",
           "anchor": "return-of-a-reconstruction",
-          "section_sha256": "9066e6cb46fc857a7c94df541f71f5f238ef00cff06261dfd425f12b0ce77271",
-          "bytes": 1211
+          "section_sha256": "38dbcb169f13712d2125b12f1c81e97d6ccc07cf338b2f093e2962cf9b2cc297",
+          "bytes": 1217
         }
       ],
       "routes": [
@@ -5026,15 +5025,15 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "imports-between-members",
           "acquire": "read_first",
-          "section_sha256": "6eb7c59b35af8e504d5003a4fb8ea4eb3086050a5f8b40904d61f3a94ac265db",
-          "bytes": 3103
+          "section_sha256": "7ea8fa0800adb6eba2b31402b26c51e127d9aefa478bca308e3d33da88bc2e07",
+          "bytes": 3131
         },
         {
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "foundation-to-law",
           "acquire": "read_first",
-          "section_sha256": "9b0795003a20433979c42f7a0e2bf13ea91955b1e897b41c1f79ca6c7bd62cfa",
-          "bytes": 13385
+          "section_sha256": "d2a9751d096d4f99ff1619e3df22c60623dd07eee6222092fe1819c85e2880db",
+          "bytes": 13394
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -5061,8 +5060,8 @@
           "owner": "standards/EVALUATION.md",
           "anchor": "independent-assessment",
           "acquire": "when_material",
-          "section_sha256": "d3510a13b20ab54f8147f98d06ba2b4b93a0492908645158e8064e723d162619",
-          "bytes": 4821
+          "section_sha256": "dbb8aba6eda934cd2772e1bf290e588dcae80100a120023a78c3025a202fe349",
+          "bytes": 4813
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -5075,15 +5074,15 @@
           "owner": "standards/RELEASE.md",
           "anchor": "successor-baseline-conservation-stdo-up-015",
           "acquire": "when_material",
-          "section_sha256": "09a84c6787455d0ff89e2f7321541fd5918f51b4e3cfa4459e6b08040b5dec99",
-          "bytes": 7732
+          "section_sha256": "ac83226b12edc3ba502a26ceb8c0510a8a6fa47caba852a942c0682f9cdc02e9",
+          "bytes": 7731
         },
         {
           "owner": "standards/CONFORMANCE.md",
           "anchor": "discriminator-coverage",
           "acquire": "when_material",
-          "section_sha256": "4208da797b5e867b8182ece2e1b16d19bb85dc3f26bbd436547b795108191324",
-          "bytes": 50041
+          "section_sha256": "0cc287a44c45fdc6bd84e0ef84507ad049c13576ad2426bf8cdb0a3a12eccc6a",
+          "bytes": 50046
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -5104,8 +5103,8 @@
             ],
             "total": 17
           },
-          "section_sha256": "b4824b4cc6bb72eb9bd9f93ee451c383d71eb258671483d85e665dd423cc0f5c",
-          "bytes": 33612
+          "section_sha256": "a3e21d0ded90cfba274e9bec879f7cb34fe2ab984e5e879560388dfeba6a1136",
+          "bytes": 33621
         },
         {
           "owner": "standards/EVALUATION.md",
@@ -5121,8 +5120,8 @@
             ],
             "total": 13
           },
-          "section_sha256": "d9440c52ee83733c835fa036c1b6c3d0b67b4f69f3601ca948f64cc8f48b14d9",
-          "bytes": 22352
+          "section_sha256": "5a060e484e46efdd55e451cbbfc80b61af306223d9730f72975026b190097d63",
+          "bytes": 22411
         },
         {
           "owner": "standards/RELEASE.md",
@@ -5150,8 +5149,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",
@@ -5173,7 +5172,7 @@
       "id": "product-composition",
       "path": "standards/frames/product-composition.md",
       "bytes": 3950,
-      "sha256": "c1111cd84ebad84f9ef910337b5fa2c3a749d8030df9413fffedea1fb8047620",
+      "sha256": "d329f191bd4be031224a89a84446c4e835ccb7c852374fc35068a4a64d8d55f5",
       "task": "For one recursive Product composition: whether its binding names the standalone constituent outcome, the exact edge authority and a permitted sufficient actor context; and whether each join, replacement and continuation holds without transferring a grant.",
       "qualification_task": "Bind one recursive Product composition, its standalone constituent outcome, exact edge authority and permitted sufficient actor context; assess joins, replacement and continuation without transferring grants.",
       "scope": "[PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) owns the clauses. This frame covers the composition owner and binds required shared laws; it does not establish full task sufficiency or acceptance.",
@@ -5197,7 +5196,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "material-manifold",
-          "section_sha256": "7476aef82b077298fd5f15459e52d38d53ec689fe35b10e2db917cce408f0332"
+          "section_sha256": "911b304a2d3a224f4e2109e2ffadd4506f8e00ab8fa05a61aa0940ccbe80a7e8"
         },
         {
           "owner": "standards/README.md",
@@ -5242,14 +5241,14 @@
         {
           "owner": "standards/README.md",
           "anchor": "common-parts-of-every-shipped-declaration",
-          "section_sha256": "b0d0c10cf760bdb3e8a3901c27d53819ed172c8d17855817c71cb3d12396a708"
+          "section_sha256": "9df911358ce3f2b84c376dd69d2a22016f329d14affe231dc00a302a9dadde78"
         }
       ],
       "size": {
-        "routes_bytes": 119843,
+        "routes_bytes": 119833,
         "read_first_bytes": 16213,
-        "binds_outside_routes_bytes": 30042,
-        "adopt_alone_bytes": 35556
+        "binds_outside_routes_bytes": 30158,
+        "adopt_alone_bytes": 35560
       },
       "result": {
         "text": "the composition binding with its constituent outcome, edge authority and actor context, and the assessment of each join, replacement and continuation",
@@ -5266,8 +5265,8 @@
           "text": "Use the shared preservation and licensing contract for any replacement or refinement.",
           "owner": "standards/ACTIVATION.md",
           "anchor": "refinement",
-          "section_sha256": "65fef4e8faa4d090bebbbfe2659840a43c84bef241e7e6a9d9e8498c2c6a7b78",
-          "bytes": 5257
+          "section_sha256": "2d34121f8961f7f6a75b3cd79ddcf3073262733f40ed2c4b5ddb4f06035fc5da",
+          "bytes": 5323
         },
         {
           "text": "Retain the distinctions required by the actual decision/continuation under its fixed conditions; permission is not adequacy.",
@@ -5275,8 +5274,8 @@
           "owner": "standards/FOUNDATIONS.md",
           "anchor": "assurance-relations",
           "span_until": "formal-representation",
-          "section_sha256": "08f97baf8a17afbede57ec60f36b4bc814b3b1f27344c3484ca019459d251b73",
-          "bytes": 34155
+          "section_sha256": "12ce2d86ed25931c4d20a9ff87b52e875d230dfd859793df1e34e86e59d50419",
+          "bytes": 34205
         },
         {
           "text": "Reassess material changed reliance while retaining original evidence and established applicability.",
@@ -5341,8 +5340,8 @@
           "owner": "standards/ACTIVATION.md",
           "anchor": "closed-result-and-reuse",
           "acquire": "when_material",
-          "section_sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
-          "bytes": 5552
+          "section_sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
+          "bytes": 5546
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",

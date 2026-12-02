@@ -615,7 +615,7 @@ Product subject without modifying embedded payload bytes. No asset must
 embed its own containing manifest's digest. Source drift invalidates affected
 derivations; generation may add only the declared auxiliary bytes. This
 source-freeze construction preserves the same exact-subject, complete-ref,
-atomic publication and public verification obligations below (P3, P4b, P5).
+atomic publication and public verification obligations as the two-commit construction (P3, P4b, P5).
 
 ### Two-commit construction and one publication transaction
 
@@ -623,8 +623,8 @@ Exact installed-manifest identity includes the annotated STDO tag object,
 so a same-commit carrier containing both that identity and derived child
 bytes would be self-referential. The original RC-profile cohort, whose
 derived assets are outside the native package, uses this bounded two-commit
-construction. A stable cohort with embedded derived assets uses the source
-freeze above and retains the same external final binding (P3, P5):
+construction. A stable cohort with embedded derived assets uses
+[Source freeze and stable cohort construction](#source-freeze-and-stable-cohort-construction) and retains the same external final binding (P3, P5):
 
 1. commit A freezes the exact STDO corpus, plugin, release record and
    their qualification bytes;
@@ -684,8 +684,8 @@ that exception. Every recovered asset still binds the exact historical cut
 and same cut name, and remote completeness remains mandatory. Recovery
 cannot move the historical tag, add bytes to its Product subject, or be
 represented as an atomic cohort that existed at the original publication.
-Normal successor publication uses the atomic cohort process above (P3,
-P6).
+Normal successor publication uses the atomic cohort process of
+[Two-commit construction and one publication transaction](#two-commit-construction-and-one-publication-transaction) (P3, P6).
 
 Adding or changing this cohort law changes qualifying bytes of this
 member. It governs only an immutable successor that contains those bytes
@@ -772,7 +772,7 @@ claim qualifies; until then its standing is `unresolved`.
 
 Each disposition is a claim the successor makes about one predecessor
 claim ([EVALUATION, Claims](EVALUATION.md#claims)), not a result value; its
-predicate is its value's wording above. It is distinct from the decision
+predicate is the wording of its value. It is distinct from the decision
 owner's disposition of an assessed candidate
 ([ACTIVATION, Disposition](ACTIVATION.md#disposition)), which is an
 acceptance result. Qualification evaluates each

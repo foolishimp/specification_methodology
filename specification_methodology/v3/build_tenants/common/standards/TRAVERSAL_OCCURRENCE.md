@@ -140,7 +140,7 @@ profile's own notation; the calculus defines neither.
 set unchanged and declares the complete finite sets of closed sorts,
 relation kinds, constraint kinds, judgment kinds, residual kinds, stop
 kinds, auxiliary value domains, field reference domains and exact
-inherited functor-kind refs given below. Instantiation is invalid when the
+inherited functor-kind refs. Instantiation is invalid when the
 calculus basis, an inherited field meaning, a record shape, a population, a
 value domain, a reference domain, a relation domain, an authority
 coordinate or a refusal law conflicts (P3, P5).
@@ -409,8 +409,8 @@ B_adopted   = exact Product-adoption basis relation named for that external kind
 | `J:*.decided_at` | 1 |  |  | `DecisionCoordinate` | `B_adopted` |
 
 The external-resolution coordinates of the inherited transformation are
-closed by this finite expansion and are not hidden inside the three
-local-delta rows above (P3, P4b):
+closed by this finite expansion and are not hidden inside the table's local
+`T:*.preserved/introduced/removed` row (P3, P4b):
 
 ```text
 D_ext = {
@@ -536,7 +536,7 @@ EventKind_occurrence = {
 | `effect-disposition` | exact `EffectDisposition` | `occurrence_scoped`; occurrence ref equals the invocation's occurrence; claim fields absent |
 | `external-fact-admission` | exact non-event `ProfileRecordRef` | `subject_scoped` or `authority_scoped`; occurrence and claim fields absent |
 
-The short labels in the table denote the exact identities above. The
+The short labels in the table denote the exact identities of `EventKind_occurrence`. The
 payload ref and digest bind the unchanged payload. An unknown event kind,
 a wrong payload sort, a mismatched payload digest, an incompatible scope,
 or a forbidden claim or occurrence field refuses `event_admission`. A
@@ -665,7 +665,7 @@ Every relation, and every `RelationClaim.value.relation_qualifiers`, has
 exactly those nine fields and satisfies the contract its exact relation
 kind selects. The five identity-bearing qualifier fields resolve through
 the finite reference-domain table; the four enum fields use only the
-values above. A missing or extra field, a duplicate ref, an unknown enum,
+values this section lists. A missing or extra field, a duplicate ref, an unknown enum,
 a kind and cardinality mismatch, an incompatible preservation, a declared
 loss, a non-null inverse, an unavailable refusal, an unresolved authority,
 evidence, provenance, invalidation or inverse-kind ref, or a qualifier
@@ -780,7 +780,7 @@ table of constraint kinds is evaluated only on the record kind its row names and
 scope its row declares, so AC-007's out-of-scope case, a predicate asked
 outside its `applies_to`, does not arise. An event whose declared scope
 conflicts with the admitting authority falsifies `event_scope_compatible`;
-the stop `out_of_scope` is that falsification, mapped below with the
+the stop `out_of_scope` is that falsification, mapped in the Value table with the
 difference from `out_of_frame` stated. `satisfied` maps to the
 judgment's positive decision, `valid`, `admitted`, `ready` or `satisfied`
 by its kind;
@@ -885,8 +885,8 @@ inside an input that the operation acts on as its basis included. AC-007
 gives each cause its core value and reports a basis condition named beside
 a violation as its own invalid_basis result. Where a relation qualifier
 records the cause, it records it and does not choose it, so this profile
-and AC-007 give one refusal one value. The closed populations above are
-unchanged; a refined value names a kind and its cause and adds no kind
+and AC-007 give one refusal one value. This section's closed populations
+are unchanged; a refined value names a kind and its cause and adds no kind
 (P5, P3). The causes are:
 
 - `refusal(basis)`: the refusal names one or more conditions of the basis
@@ -908,10 +908,10 @@ unchanged; a refined value names a kind and its cause and adds no kind
   invalid basis" allows, has this cause where it names no demonstrated
   violation, because that decision names a condition of the basis and its
   repair. Where the refusal also names a demonstrated violation by what is
-  under judgment, it has cause `constraint` below, as AC-007 rules, and
+  under judgment, it has cause `constraint`, as AC-007 rules, and
   the co-emitted `invalid_basis` decision is the basis condition's own
-  result: it keeps invalid_basis for its own predicate, because the
-  constraint rule above maps `invalid_basis` only to that core value and
+  result: it keeps invalid_basis for its own predicate, because this
+  section's mapping rule maps `invalid_basis` only to that core value and
   the judgment table keeps `refused` and `invalid_basis` distinct.
 - `refusal(constraint)`: every other refusal, that is, every refusal that
   names a demonstrated violation by what is under judgment, whatever
@@ -925,7 +925,7 @@ unchanged; a refined value names a kind and its cause and adds no kind
   cause, it carries `refuse_missing`, `refuse_duplicate`,
   `refuse_wrong_type` or `refuse_out_of_scope`. The falsified constraint
   is one of three: a row of the constraint table, which maps `falsified`
-  to `refused` plus `refusal`; a structural constraint, named below; or
+  to `refused` plus `refusal`; a structural constraint this section names; or
   the requirement that an admitted event carry a lawful declared scope. A
   refusal of admission under the `unresolved_scope` re-entry is a
   judgment-level refusal, which no relation qualifier records, and it takes
@@ -988,17 +988,17 @@ unchanged; a refined value names a kind and its cause and adds no kind
 | stop `hold` | indeterminate | the step stops with the deciding evidence not yet admitted (missing seed, unresolved cause or scope, stale frontier or currentness, unobserved state), so the admissible evidence cannot decide whether the application can reach its declared result ([FOUNDATIONS, Results](FOUNDATIONS.md#results); RF-012); its residual names the evidence that would decide |
 | stop `gap` | invalid_basis | a reference or lineage member the judgment requires is unresolved, its resolution still open as AC-007 defines for `gap`, so the closure it rests on is undefined on this basis (AC-003, AC-010) and the basis cannot support the judgment until repaired |
 | stop `refusal(constraint)` | falsified | the falsified constraint's defect is the counterexample, as construction availability maps `refused` to falsified (P5, P6) |
-| stop `refusal(basis)` | invalid_basis | the basis cannot support the judgment; the constraint rule above maps `invalid_basis` only to that core value |
-| stop `invalid_basis` | invalid_basis | the same core value; the constraint rule above maps `invalid_basis` only to it |
+| stop `refusal(basis)` | invalid_basis | the basis cannot support the judgment; this section's mapping rule maps `invalid_basis` only to that core value |
+| stop `invalid_basis` | invalid_basis | the same core value; this section's mapping rule maps `invalid_basis` only to it |
 | stop `out_of_scope` | falsified | it is emitted only with `refusal`, when `event_scope_compatible` is falsified by a declared scope that conflicts with the admitting authority; an event scope not yet declared is `hold` plus `unresolved_scope` while the signature declares the scope relation, so the ground of out_of_frame, a missing declaration in the frame, is absent, and the spelling is not the core's out_of_frame; a refusal of admission once that re-entry closes without the declaration is stop `refusal(constraint)`, its cause taken from AC-007's condition as for every refusal, not this stop (P5, P6) |
 | stop `partial_effect(not_attained)` | falsified | the unreached part of the intended outcome, which no later completion of the effect can reach, defeats the declared result; an end of the effect that the evidence does not establish takes no part in the value and is recorded in the `partial_effect` residual, which stays with the value with explicit re-entry before any further effect (P5, P6) |
 | stop `partial_effect(undecided)` | indeterminate | an effect that has begun and whose evidence cannot decide whether the intended outcome is or will be met supplies no counterexample ([Mutable-subject effect relation](#mutable-subject-effect-relation)), so the admissible evidence cannot decide; the `partial_effect` residual names the post-observation and explicit disposition that would decide (P5, P6) |
 | decision `partial(not_attained)` | falsified | the post-observation, read under the outcome contract, shows part of the intended outcome not reached and not reachable by any later completion of the effect, which defeats the transition's positive decision whether or not the effect has ended (P5, P6) |
 | decision `partial(undecided)` | indeterminate | the admissible evidence cannot decide whether the transition reaches the intended outcome; the decision's required evidence includes the post-observation, and a missing one is `indeterminate` plus `unobserved_subject_state` under `transition_subject_complete`; the `partial_effect` residual names the explicit disposition that would decide (P5, P6) |
-| decision `refused(constraint)` | falsified | the image of a falsified constraint under the constraint table, or of a falsified structural constraint named below (P5, P6) |
+| decision `refused(constraint)` | falsified | the image of a falsified constraint under the constraint table, or of a falsified structural constraint this section names (P5, P6) |
 | decision `refused(basis)` | invalid_basis | as stop `refusal(basis)` (P5) |
 
-The remaining judgment decisions follow the constraint rule above: the
+The remaining judgment decisions follow this section's mapping rule: the
 first decision each judgment lists maps to satisfied; `out_of_scope`,
 `unauthorized` and `stale`, which the constraint table makes the images
 of a falsified constraint, map to falsified; `hold`, the image of an
@@ -1018,7 +1018,7 @@ direction, preserved meaning, narrowed scope and invalidation. A refined
 value adds no kind and takes its core value under the parent-value rule
 of [AXIOMATIC_CALCULUS, Traversals and functor kinds](AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
 which this profile applies and does not restate. The other stops and
-every judgment decision keep the mapping above unrefined, and a record
+every judgment decision keep the Value table's mapping unrefined, and a record
 that declares no binding takes it unrefined (P5, P3, P1).
 
 A structural refusal is one whose source is this profile's closed
@@ -1046,7 +1046,7 @@ field, wrong type or mismatched edge is the counterexample that defeats
 it ([FOUNDATIONS, Results](FOUNDATIONS.md#results)). A basis mismatch at any of these sources
 is not among them: it is the mixed bases of AC-007, a condition of the
 basis, so a refusal that names only such a mismatch takes
-`refusal(basis)`, as stated for that value above. A stop `refusal` or
+`refusal(basis)`, as the Value table states for that value. A stop `refusal` or
 decision `refused` from such a source therefore takes
 `refusal(constraint)` or `refused(constraint)`, and takes
 `refusal(basis)` or `refused(basis)` only under the cause stated for
@@ -1454,7 +1454,7 @@ stay independent (P3).
 ## Authority and adoption
 
 This profile owns only the application-neutral record, relation, identity,
-causal, effect-boundary, frontier and refusal laws above. It grants no
+causal, effect-boundary, frontier and refusal laws it states. It grants no
 semantic, operation, evaluation, admission, decision, correction,
 continuation or closure authority. Every material operation and judgment
 resolves an existing owner-issued grant. Copying a profile record or
@@ -1618,7 +1618,7 @@ advances (P3, P6).
 
 The instantiated signature and basis records are issued after their
 member bytes are frozen. They are excluded from the member set whose
-manifest digest they name; their schemas above do not embed an instance
+manifest digest they name; their schemas do not embed an instance
 or its digest in those members. This keeps the identity preimages
 reconstructable without a digest depending on itself (P3).
 

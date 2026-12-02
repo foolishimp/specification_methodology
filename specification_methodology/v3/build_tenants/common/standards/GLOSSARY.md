@@ -369,7 +369,7 @@ imports ([Locator law](#locator-law); P1, P3).
 
 ## Labels with several senses
 
-Some labels name different things in different clauses. Each row below
+Some labels name different things in different clauses. Each row of this section's table
 locates one sense with the clause that owns it; the label's meaning at an
 occurrence is the sense its owning clause gives, and the occurrence
 qualifies the label or states its predicate where it is used. Equal

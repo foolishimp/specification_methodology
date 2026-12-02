@@ -28,8 +28,8 @@ graph-native context.
 
 Import rule. A profile imports the generic families of tiers 1 and 2 that
 its rules rest on, and owns only its own bindings: the terms and choices
-it adds for its domain or operation, among them the declared bindings
-above (P1, P6). It imports each concept it uses from a member of tiers 1
+it adds for its domain or operation, among them its declared bindings
+(P1, P6). It imports each concept it uses from a member of tiers 1
 and 2 under
 [FOUNDATIONS, Imports between members](FOUNDATIONS.md#imports-between-members),
 which states what an import is, and restates none of that member's rules.

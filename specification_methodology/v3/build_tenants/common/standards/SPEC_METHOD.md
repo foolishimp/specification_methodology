@@ -334,7 +334,7 @@ The work is not spec-driven if any of these holds (P2, P6):
 ### Reconstruction litmus
 
 The generic law, that a layered specification is sufficient when a competent
-actor can derive each layer from the one above, that sufficiency is not
+actor can derive each layer from its upstream layer, that sufficiency is not
 determinism, that a boundary crossed only by hiding a major ambiguity is not
 sufficient, and that an accepted relation may be reused on its exact basis
 after checking applicability and invalidation, is [EVALUATION, Conformance of realisations](EVALUATION.md#conformance-of-realisations). Applied to
@@ -509,7 +509,8 @@ belongs to design.
 
 Every live requirement family is classified on two independent axes (P3,
 P1): lifecycle status (Active,
-Deferred, Superseded, Orphaned) and requirement category (the four above).
+Deferred, Superseded, Orphaned) and requirement category (Capability, Constraint / Guarantee, Governance,
+Verification).
 The axes answer different questions: status says whether the requirement
 still belongs in the constitution and whether it is operative or explicitly
 deferred; category says what kind of truth it asserts. A live requirement
@@ -1428,7 +1429,7 @@ assurance implementation cannot enter the method merely because it
 accompanies a method lesson; it requires its own Product authorisation
 (P6). Other standards consume admitted law by reference (P3, P6), and a
 consumer selects a complete released version rather than mixing members from different cuts (P3;
-the release version boundary above,
+[Lineage and release](#lineage-and-release), the release version boundary,
 [PRODUCT_DEFINITION, Shared installed release basis and toolchain manager](PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager)).
 
 ## Migration
@@ -1446,7 +1447,7 @@ consumer of the impacted interface; migrate each producer and consumer to
 the new contract; chase every downstream effect until no superseded closure
 law remains; run complete migration-closure proof only after the migration
 wave is complete, bounded product-slice proof remaining governed by the
-path-relative promotion rule below.
+path-relative promotion rule of [Constitutional migration options](#constitutional-migration-options).
 
 The rule exists because partial interface migration creates recurring
 drift: one producer writes the new contract while another still writes the
@@ -1513,8 +1514,8 @@ blocks (P3).
 Product-slice promotion and complete migration closure are distinct claims.
 An intermediate product outcome may be promoted while its enclosing
 migration remains open only when the outcome's acceptance path has singular
-authority and the residual implementation satisfies the deferment rule
-above. That promotion neither closes the migration nor waives its final
+authority and the residual implementation satisfies this section's deferral
+rule. That promotion neither closes the migration nor waives its final
 retirement criteria. The slice's identity and acceptance criteria derive
 from the product plus every causally applicable live requirement, accepted
 design relation and retained predecessor claim; ticket or review wording
@@ -1628,7 +1629,7 @@ A core interface migration is complete across its declared affected scope
 only when every authoritative producer writes the new contract; every
 authoritative consumer reads the new contract; superseded authoritative
 paths are retired unless justified for a distinct supported responsibility
-under the retention relation below; projections are downstream of the same
+under this section's retention rule; projections are downstream of the same
 authoritative truth rather than competing truth surfaces; runtime,
 reporting, topology and proof share one closure law; and no temporary
 scaffolding remains in the acceptance path. Until those conditions hold the

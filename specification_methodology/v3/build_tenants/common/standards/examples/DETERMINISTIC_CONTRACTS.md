@@ -5,9 +5,9 @@ These self-contained finite examples apply
 [FOUNDATIONS observation sufficiency](../FOUNDATIONS.md#assertions-and-observation)
 and [ACTIVATION results](../ACTIVATION.md#step-results-and-disposition).
 They select no runtime or mandatory representation. Each fixture's finite
-domain, policy and oracle below are its basis Γ. The companion
+domain, policy and oracle, which its table states, are its basis Γ. The companion
 [Python program](deterministic_contracts.py) exhausts the computational
-domains identified below using
+domains this page identifies using
 only the standard library. Authority, witness-log permission and the
 unperformed-assessment case are source-first logical-review cases, not
 executable permission proofs. Run `python3 -I deterministic_contracts.py` in
@@ -19,8 +19,8 @@ independent review nor whole-method qualification.
 The examples' reads are their arguments, their model state is explicit, and
 their only returned effects are values. Their functions read no clock,
 filesystem or mutable global state. The executable harness prints a report;
-that reporting effect is outside the modeled functions. The finite bounds
-below prove termination independently of observing a successful run.
+that reporting effect is outside the modeled functions. The finite bounds of the
+Exact traversal table prove termination independently of observing a successful run.
 
 | Exact traversal | Domain, permission and termination | Complete oracle |
 |---|---|---|
@@ -103,8 +103,8 @@ assessment and follow its declared continuation.
 
 Define `alpha(U)=(subject,basis,null)` and
 `alpha(s)=(subject,basis,s)` for s in `{S,F,I}`, with those subject and basis
-fixed by Γ. Define `delta_hat` and `T_hat` by the complete rule above on
-these records. Every state/input satisfies
+fixed by Γ. Define `delta_hat` and `T_hat` by Γ's complete transition and decision rule
+on these records. Every state/input satisfies
 `delta=delta_hat o alpha` (with the unchanged input supplied) and
 `alpha(T(s,u))=T_hat(alpha(s),u)`. The readouts “satisfied exists”, exact
 standing, permitted first assessment and advance decision are preserved.
@@ -205,5 +205,5 @@ record, an equivalent qualified reference, and the insufficient candidate
 pointer. Vary retained, absent and stale counterexamples separately, hold
 substantive information/access fixed when claiming representation benefit,
 and count acquisition, rendering, reasoning, repair and assurance costs at
-declared boundaries. The finite examples above test correctness; they supply
+declared boundaries. This page's finite examples test correctness; they supply
 no measured architecture or retention benefit.

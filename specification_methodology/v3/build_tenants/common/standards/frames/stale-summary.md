@@ -27,17 +27,17 @@ The owning sections for enduring ticket records and carrier selection; transitio
 Read first, in bytes:
 
 - [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within Work state and restart.
-- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5546.
 - [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
 Acquire when material:
 
 - [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
-- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
+- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5365.
 - [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
 - [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
-- [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-- [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397.
+- [ACTIVATION, Effects](../ACTIVATION.md#effects): 3696.
+- [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20406.
 - [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534.
 - [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923.
 - [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
@@ -49,7 +49,7 @@ Acquire when material:
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 
-Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
 [Common lines](../README.md#material-manifold).
 
@@ -60,7 +60,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34205 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -77,7 +77,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 179197; read first 12811; bound outside the routes 44891.
+Bytes: routes 179230; read first 12805; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 

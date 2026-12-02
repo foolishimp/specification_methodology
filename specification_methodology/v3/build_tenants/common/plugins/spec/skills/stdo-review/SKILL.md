@@ -24,7 +24,7 @@ host boundary before relying on excluded information staying unavailable.
 
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before general
-discovery or candidate reads, then execute the review below within its grant.
+discovery or candidate reads, then execute the Evaluate steps within its grant.
 
 A coordinating issuer uses [Issue](../../references/COORDINATED_HANDOFF.md#issue)
 with EXECUTIVE_BASELINE, Candidate requires independent review and EXECUTIVE_BASELINE, Baseline-specific basis and activation additions's Reviewer additions. Bind the
@@ -43,7 +43,7 @@ retain Reviewer severity and assign priority/disposition only under the
 issuer's separate grant. The issuer does not perform a second review merely
 by issuing this one. Apply [the selected review flow](../../references/COORDINATED_HANDOFF.md#review-flow-from-the-selected-basis)
 for coverage, proportional sizing and any recheck; do not copy the optional
-candidate policy onto an older basis. Otherwise enter the Reviewer path below.
+candidate policy onto an older basis. Otherwise enter the Reviewer path, from Select The Product Basis to Return.
 
 ## Select The Product Basis
 

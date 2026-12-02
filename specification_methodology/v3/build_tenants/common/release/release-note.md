@@ -165,7 +165,8 @@ The method keeps the rule in its own payload:
   longer resolves, and it must be regenerated or explicitly re-accepted
   before an installation treats it as current."
 - [PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check)
-  is new: it states the manager's check of Reference binding, below.
+  is new: it states the manager's check of
+  [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding).
 - [FOUNDATIONS, Results](../standards/FOUNDATIONS.md#results) gains five
   subheadings, from [Core values](../standards/FOUNDATIONS.md#core-values)
   to the foundation-to-law table.

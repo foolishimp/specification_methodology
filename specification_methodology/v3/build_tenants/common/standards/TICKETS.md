@@ -170,8 +170,8 @@ it preserves the same ticket authority and refusal laws ([Sprint rules](#sprint-
 durable record). Growth the model admits includes a generated active board,
 ticket dependency checks, links from tickets to scenario, requirement or
 ADR surfaces, external sync with a real ticketing system, and message-board
-integration through a standard tool-protocol capability. Under the bindings
-above, a generated board is a projection, and a tracker that holds tickets
+integration through a standard tool-protocol capability. Under those laws,
+a generated board is a projection, and a tracker that holds tickets
 is lawful only as an explicit rebinding of the ticket authority by the
 product definition with no rival surface remaining, so neither growth
 changes the authority or refusal laws (P2, P6).
@@ -520,7 +520,7 @@ The minimum ticket status model is `backlog`, `active` and `completed`. A
 project may add `blocked`, `cancelled` or other explicit local states; the
 base method starts with the three (P5, P3).
 
-The ticket statuses, any local state a project adds, the lanes below, the
+The ticket statuses, any local state a project adds, the lanes of [Lanes](#lanes), the
 sprint statuses of Sprint rules and the `migration_strategy` and `library_usage`
 values of Implementation migration are declared states of their carriers, not results, and map
 to no core value; the recorded `change_class` is a declared state under
@@ -675,7 +675,7 @@ and repair decisions, [Authority, judgment, closure and state](#authority-judgme
 Every execution governed by this method uses one run-scoped execution
 contract. The required lifetime of the work or obligation selects the
 smallest lawful source carrier: first establish the applicable upstream
-work authority, then select the first matching row below. For work inside
+work authority, then select the first matching row of the Condition table. For work inside
 an admitted sprint the local carrier boundary is that sprint; otherwise it
 is the current run (P2, P4b, P6).
 
@@ -1352,7 +1352,7 @@ evidence remains history and cannot be projected as current acceptance
 ## Recommended shapes
 
 These shapes are the recommended carriers of the fields and sections the
-rules above require; a project may bind another shape that carries the
+ticket and sprint rules require; a project may bind another shape that carries the
 same fields ([Layout and authority](#layout-and-authority); P3, P4b). Each shape carries the `title` field in its
 level-one heading.
 
