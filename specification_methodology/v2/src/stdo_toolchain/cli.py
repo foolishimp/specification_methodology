@@ -14,7 +14,15 @@ from .composition import verify_fleet_composition
 from .errors import StdoError
 from .git_source import GitSnapshot
 from .manifest import build_manifest, manifest_sha256
-from .reference_binding import check_references, cited_by, exit_status, render_citations, render_text
+from .reference_binding import (
+    check_references,
+    cited_by,
+    exit_status,
+    record_names,
+    render_citations,
+    render_names,
+    render_text,
+)
 from .product_definition import (
     adopt_definition,
     basis_cut,
@@ -145,6 +153,27 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="Check only the authored pages under these paths",
     )
+
+    names = subparsers.add_parser(
+        "record-names",
+        help="Record the names a Product's pages hold, the history check-references judges renames by",
+        description=(
+            "Write the names record beside the Product Definition: every heading anchor, alias and id "
+            "attribute of the Product's pages and every id they declare. A name the record lists that the "
+            "pages no longer hold is kept, and check-references reports it, until an alias restores it or "
+            "--drop names it. Without --write it reports what it would write."
+        ),
+    )
+    names.add_argument("--definition", type=Path, required=True)
+    names.add_argument("--write", action="store_true", help="Write the record; without it, a dry run")
+    names.add_argument(
+        "--drop",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="Drop a name the pages no longer hold and nothing outside a record cites: <page>#<anchor>, <page> or an id",
+    )
+    names.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
     fleet = subparsers.add_parser(
         "fleet", help="Operate on discovered Product Definitions"
@@ -313,6 +342,9 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
             return listing, 2 if listing["invalid"] else 0
         report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)
+    if arguments.command == "record-names":
+        result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store))
+        return result, 1 if result["refused"] else 0
     store = Store(arguments.store)
     if arguments.command == "install":
         installed = store.install(
@@ -406,6 +438,8 @@ def main(argv: list[str] | None = None) -> None:
         result, exit_code = run(arguments)
         if arguments.command == "check-references" and not arguments.json:
             print(render_citations(result) if arguments.cited is not None else render_text(result))
+        elif arguments.command == "record-names" and not arguments.json:
+            print(render_names(result))
         else:
             _print(result)
     except StdoError as exc:

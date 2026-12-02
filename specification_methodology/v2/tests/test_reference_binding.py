@@ -25,15 +25,18 @@ from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
 from stdo_toolchain.errors import StdoError
 from stdo_toolchain import reference_binding
 from stdo_toolchain.product_definition import install_bootstrap
+from stdo_toolchain.errors import StdoError
 from stdo_toolchain.reference_binding import (
     KINDS,
-    check_references,
     cited_by,
     exit_status,
+    names_path,
+    record_names,
     render_citations,
     render_text,
     scan_page,
 )
+from stdo_toolchain.reference_binding import check_references as check_as_found
 from stdo_toolchain.store import Store
 from test_toolchain import ReleaseFixture, definition_document, run_git
 
@@ -163,6 +166,8 @@ def new_project(
         if name in resolved and not (project / page).exists():
             write(project / page, "").write_bytes(resolved[name].read_bytes())
     install_bootstrap(definition, store)
+    # Getting Started's last setup step: the names record the check judges renames by
+    record_names(definition, write=True, store=store)
     return project, definition, store
 
 
@@ -520,7 +525,23 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertEqual(definition.read_bytes(), before)
 
 
-def run_main(*arguments: str) -> tuple[int, str]:
+def keep_names_current(definition: Path | str) -> None:
+    """What a Product that records adoption does before each check: `stdo record-names
+    --write`, which adds the names its pages hold and keeps every name they no longer hold.
+    The class NamesRecord tests the record itself, with `check_as_found`."""
+    try:
+        document = json.loads(Path(definition).read_text(encoding="utf-8"))
+        adopted = RULE in document["constitution"]["stdo"]["adopted"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    if adopted:
+        try:
+            record_names(definition, write=True)
+        except StdoError:
+            pass
+
+
+def run_main_as_found(*arguments: str) -> tuple[int, str]:
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
         try:
@@ -528,6 +549,17 @@ def run_main(*arguments: str) -> tuple[int, str]:
         except SystemExit as stop:
             return stop.code, output.getvalue()
     raise AssertionError("the command did not exit")
+
+
+def check_references(definition: Path | str, *arguments: object, **options: object) -> dict:
+    keep_names_current(definition)
+    return check_as_found(definition, *arguments, **options)
+
+
+def run_main(*arguments: str) -> tuple[int, str]:
+    if "check-references" in arguments and "--definition" in arguments:
+        keep_names_current(arguments[arguments.index("--definition") + 1])
+    return run_main_as_found(*arguments)
 
 
 def product(root: Path, **overrides: object) -> Path:
@@ -1952,12 +1984,16 @@ class DeclaredPlacesHideNoPage(unittest.TestCase):
                 "build_tenants/main/tests, specification/GOALS.md",
             )
             self.assertTrue(lines[summary + 2].startswith("by kind: "))
-            # a typo in a declared surface is named there too: the report reads as a Product under construction
+            # a typo in a declared surface is named there too, and the pages it read before, which
+            # the names record lists, are reported as no longer read
             self.declare(definition, lambda d: d["what"].update(specification=["./specification/requirments/"]))
-            code, text = run_main("check-references", "--definition", str(definition))
-            self.assertEqual(code, 0, text)
+            code, text = run_main_as_found("check-references", "--definition", str(definition))
+            self.assertEqual(code, 1, text)
             self.assertIn("specification/requirments", next(
                 line for line in text.splitlines() if line.startswith(f"{NOT_YET}, so not read: ")))
+            self.assertTrue(text.startswith(
+                "stdo_default.names.json:19: dead-citation: specification/requirements/README.md: where the "
+                "definition's path to it is mistyped, correct it"), text)
             # a report with every surface written says nothing of the kind
             code, text = run_main("check-references", "--definition", str(product(root / "written")))
             self.assertNotIn(f"{NOT_YET}, so not read", text)
@@ -2127,12 +2163,22 @@ class Citations(unittest.TestCase):
             page.write_text(page.read_text().replace("## Product Terms", "## Product Vocabulary"))
             after = check_references(definition, store=store)
             dead = [(path, line) for path, line, kind, _ in lines_of(after) if kind == "dead-citation"]
+            # the names record lists the name the page no longer holds: one line more, at the record
+            record = [(path, text) for path, _, kind, text in lines_of(after) if path == "stdo_default.names.json"]
+            self.assertEqual(record, [("stdo_default.names.json", "specification/PRODUCT.md#product-terms")])
+            dead = [item for item in dead if item[0] != "stdo_default.names.json"]
             self.assertEqual(sorted(set(dead) - {("specification/requirements/README.md", 17)}), self.CITED)
             self.assertEqual(len(dead), len(self.CITED) + 1)
             self.assertFalse(after["valid"])
-            # a name the page no longer holds is no target; the check's dead citations are the repair list
-            with self.assertRaisesRegex(StdoError, "product-terms names no heading, alias or id"):
-                cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)
+            # a name the names record lists and the page no longer holds lists its citers, the repair list
+            self.assertEqual(
+                [(item["path"], item["line"]) for item in
+                 cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)["citations"]],
+                self.CITED,
+            )
+            # a name the page never held is no target
+            with self.assertRaisesRegex(StdoError, "product-words names no heading, alias or id"):
+                cited_by(definition, "specification/PRODUCT.md#product-words", store=store)
             # with the alias the rename leaves, the listing names the citers under either name
             page.write_text(page.read_text().replace(
                 "## Product Vocabulary\n", '## Product Vocabulary\n<a id="product-terms"></a>\n'))
@@ -2352,7 +2398,7 @@ class HeadingAliases(unittest.TestCase):
             self.assertEqual(
                 [(path, line) for path, line, _ in self.dead(report)],
                 [("specification/requirements/README.md", 5), ("specification/requirements/README.md", 5),
-                 ("stdo_default.json", 10)],
+                 ("stdo_default.json", 10), ("stdo_default.names.json", 20)],
             )
 
     def test_a_dead_heading_citation_leads_with_the_alias(self) -> None:
@@ -2367,7 +2413,8 @@ class HeadingAliases(unittest.TestCase):
                   self.CITERS.replace("SPEC_METHOD, Reference binding", "SPEC_METHOD, Reference rules"))
             dead = [item for item in check_references(definition, store=store)["breaches"]
                     if item["kind"] == "dead-citation"]
-            self.assertEqual(len(dead), 4)
+            # three citers and the names record's entry for the renamed heading
+            self.assertEqual(len(dead), 5)
             for item in dead:
                 if item["text"].startswith("SPEC_METHOD"):
                     self.assertTrue(item["instead"].startswith(
@@ -3024,10 +3071,7 @@ class Adoption(unittest.TestCase):
 
 class CommandLine(unittest.TestCase):
     def run_main(self, *arguments: str) -> tuple[int, str]:
-        output = io.StringIO()
-        with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as stop:
-            main(list(arguments))
-        return stop.exception.code, output.getvalue()
+        return run_main(*arguments)
 
     def test_text_by_default_json_by_flag_and_the_exit_states_the_verdict(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -3590,6 +3634,174 @@ class SmallMatters(unittest.TestCase):
         self.assertIn("GETTING_STARTED.md", output.getvalue())
 
 
+class NamesRecord(unittest.TestCase):
+    """The check's history: `stdo record-names` writes, beside the Product Definition, every
+    heading anchor, alias and id attribute of the Product's pages and every id they declare.
+    A name the record lists that the pages no longer hold is reported at the record, even
+    where no citation shows it, and a plain citation that carries it binds it rather than a
+    shorter heading. Writing again keeps it; only an alias or an explicit drop, refused while a
+    citer remains, removes the report. A predicate needs the record current."""
+
+    STOCK = (
+        "# Stock\n\n## Change record\n\nEach change is recorded.\n\n"
+        "## Change record owner\n\nThe owner signs it.\n\n"
+        "| Id | Rule |\n|----|------|\n| AK-1 | A lot carries a date. |\n| AK-2 | A lot carries a place. |\n"
+    )
+    CITERS = (
+        "# Shopping\n\n"
+        "The owner is named in the Change record owner section of the stock page.\n"  # 3: not a form the check reads
+        "A lot follows AK-2.\n"  # 4
+    )
+
+    def project(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / "specification/requirements/STOCK.md", self.STOCK)
+        write(root / "specification/requirements/SHOPPING.md", self.CITERS)
+        return definition
+
+    def test_a_predicate_needs_its_record_written_and_current(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            report = check_as_found(definition)
+            self.assertEqual([item["path"] for item in report["invalid"]], ["stdo_default.names.json"])
+            self.assertIn("stdo record-names --definition stdo_default.json --write", report["invalid"][0]["reason"])
+            dry = record_names(definition)
+            self.assertFalse(dry["written"])
+            self.assertIn("specification/requirements/STOCK.md#change-record-owner", dry["added"])
+            self.assertFalse(names_path(definition).exists())
+            self.assertTrue(record_names(definition, write=True)["written"])
+            self.assertTrue(check_as_found(definition)["valid"])
+            self.assertTrue(record_names(definition)["current"])
+            # a heading added is a name not yet recorded: the record is not current until written
+            page = root / "specification/requirements/STOCK.md"
+            page.write_text(page.read_text() + "\n## Lot dates\n\nDates.\n")
+            report = check_as_found(definition)
+            self.assertIn("not current: 1 names the pages hold are not recorded, such as "
+                          "specification/requirements/STOCK.md#lot-dates", report["invalid"][0]["reason"])
+            record_names(definition, write=True)
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_generated_region_names_nothing_the_record_keeps(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            write(root / "AGENTS.md", "# Agents\n\nOwned text.\n\n" + SECTION_SIGN_BLOCK.replace("§4 ", ""))
+            record_names(definition, write=True)
+            self.assertEqual(json.loads(names_path(definition).read_text())["pages"]["AGENTS.md"], ["agents"])
+            # the generator renames its heading: nothing to report
+            write(root / "AGENTS.md", "# Agents\n\nOwned text.\n\n" + SECTION_SIGN_BLOCK.replace(
+                "§4 ", "").replace("## STDO Bootstrap", "## STDO bootstrap block"))
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_measure_notes_a_missing_record(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            record_adoption(definition, [])
+            report = check_as_found(definition)
+            self.assertEqual((report["invalid"], report["names_record"]["read"]), ([], False))
+            self.assertIn("names: no names record", render_text(report))
+
+    def test_a_rename_without_its_alias_is_reported_though_no_citation_shows_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            record_names(definition, write=True)
+            page = root / "specification/requirements/STOCK.md"
+            page.write_text(page.read_text().replace("## Change record owner\n", "## Ownership of changes\n"))
+            report = check_as_found(definition)
+            self.assertEqual(
+                [(path, kind, text) for path, _, kind, text in lines_of(report)],
+                [("stdo_default.names.json", "dead-citation", "specification/requirements/STOCK.md#change-record-owner")],
+            )
+            self.assertTrue(report["breaches"][0]["instead"].startswith(
+                'where the heading was renamed, write its earlier anchor as an alias, <a id="change-record-owner"></a>'))
+            # writing again keeps the name, so the report stays until the alias restores it
+            result = record_names(definition, write=True)
+            self.assertEqual(result["kept"], ["specification/requirements/STOCK.md#change-record-owner"])
+            self.assertEqual(len(lines_of(check_as_found(definition))), 1)
+            page.write_text(page.read_text().replace(
+                "## Ownership of changes\n", '## Ownership of changes\n<a id="change-record-owner"></a>\n'))
+            record_names(definition, write=True)
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_the_last_id_of_a_shape_removed_is_reported_with_its_citer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            record_names(definition, write=True)
+            page = root / "specification/requirements/STOCK.md"
+            page.write_text(page.read_text().split("| Id |")[0])
+            found = sorted((path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition)))
+            self.assertEqual(found, [
+                ("specification/requirements/SHOPPING.md", "dead-citation", "AK-2"),
+                ("stdo_default.names.json", "dead-citation", "AK-1"),
+                ("stdo_default.names.json", "dead-citation", "AK-2"),
+            ])
+            # a drop is refused while a citer remains, and takes the name once none does
+            refused = record_names(definition, write=True, drop=["AK-1", "AK-2"])
+            self.assertEqual((refused["written"], [item.split(":")[0] for item in refused["refused"]]), (False, ["AK-2"]))
+            self.assertIn("specification/requirements/SHOPPING.md:4", refused["refused"][0])
+            write(root / "specification/requirements/SHOPPING.md", self.CITERS.replace("A lot follows AK-2.\n", ""))
+            self.assertEqual(record_names(definition, write=True, drop=["AK-1", "AK-2"])["dropped"], ["AK-1", "AK-2"])
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_plain_citation_of_a_removed_longer_heading_does_not_rebind(self) -> None:
+        """In the method's own source project a plain citation names the source tree's standard;
+        the shorter heading its words open with does not take it over."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            with_tenant(definition, implementation=["./build_tenants/main/src/#code", "./build_tenants/main/payload/"])
+            write(root / "build_tenants/main/payload/standards/SPEC_METHOD.md",
+                  "# SPEC_METHOD\n\n## Change record\n\nA.\n\n## Change record owner\n\nB.\n")
+            write(root / "specification/requirements/README.md", "# Requirements\n\nSee SPEC_METHOD, Change record owner.\n")
+            record_names(definition, write=True)
+            self.assertEqual(lines_of(check_as_found(definition)), [])
+            standard = root / "build_tenants/main/payload/standards/SPEC_METHOD.md"
+            standard.write_text(standard.read_text().replace("## Change record owner\n", "## Signing\n"))
+            found = sorted((path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition)))
+            self.assertEqual(found, [
+                ("specification/requirements/README.md", "dead-citation", "SPEC_METHOD, Change record owner"),
+                ("stdo_default.names.json", "dead-citation",
+                 "build_tenants/main/payload/standards/SPEC_METHOD.md#change-record-owner"),
+            ])
+            listing = cited_by(definition, "build_tenants/main/payload/standards/SPEC_METHOD.md#change-record-owner")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/README.md", 3)])
+
+    def test_the_command_from_the_command_line(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            code, text = run_main("record-names", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertIn("add: specification/requirements/STOCK.md#change-record-owner", text)
+            self.assertEqual(text.splitlines()[-1], "dry run: stdo_default.names.json not written; --write writes it")
+            code, text = run_main("record-names", "--definition", str(definition), "--write")
+            self.assertEqual((code, text.splitlines()[-1].split(":")[0]), (0, "stdo_default.names.json written"))
+            record = json.loads(names_path(definition).read_text())
+            self.assertEqual((record["kind"], record["definition"]), ("stdo.reference-names", "stdo_default.json"))
+            self.assertIn("never by hand", record["generated"])
+            code, text = run_main("record-names", "--definition", str(definition), "--write", "--drop", "AK-1")
+            self.assertEqual(code, 1, text)
+            self.assertIn("refused: AK-1: the names record lists no name of that kind the pages no longer hold", text)
+            code, text = run_main_as_found("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            # a hand-made record is not one the check reads
+            names_path(definition).write_text(json.dumps({"kind": "stdo.reference-names"}) + "\n")
+            code, text = run_main_as_found("check-references", "--definition", str(definition))
+            self.assertEqual(code, 2, text)
+            self.assertIn("not a names record that stdo record-names writes", text)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
+                main(["--help"])
+            self.assertIn("record-names", output.getvalue())
+
+
 class LawfulTexts(unittest.TestCase):
     """The guard against the opposite failure: text the rule allows, each a page of a Product
     that has adopted the rule, is never reported. The cold reviewers' lawful probes (rc.10's
@@ -3760,10 +3972,15 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("REQ-STOK-002", "--cited <id>", "`recipe step 1`", "write it in code",
+        for words in ("REQ-STOK-002", "`recipe step 1`", "write it in code",
                       "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
-                      "bound to that shorter heading", "Larder 2", "Release 2"):
+                      "Larder 2", "Release 2"):
             self.assertIn(words, limits)
+        # built since: the names record judges a rename without its alias and the last id of a shape
+        for words in ("bound to that shorter heading", "removing the last id"):
+            self.assertNotIn(words, limits)
+        check = self.words("standards/PRODUCT_DEFINITION.md")
+        self.assertIn("stdo record-names --definition <definition> --write", check)
         self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
 
     def test_the_heading_map_is_shipped_generated_and_current(self) -> None:

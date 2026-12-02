@@ -268,8 +268,15 @@ special entries without following them; every undeclared entry is damage.
   resolved `product.source_project`; every target is preflighted before writes.
 - `check-references` reports each breach of Reference binding in the authored
   pages of one definition, as text or with `--json` as data, and exits 1 on
-  any breach the rule binds; a measure exits 0, and `--adopted` makes the
-  report a predicate. Optional paths narrow it. It needs no store.
+  any breach the rule binds. The report is a predicate where the definition's
+  `constitution.stdo.adopted` names `reference-binding` and a measure, which
+  exits 0, otherwise; an invalid report exits 2. Optional paths narrow it, and
+  `--cited` lists the citers of a page, heading or id. It reads the basis's
+  standards from the store where it holds the basis.
+- `record-names` writes, with `--write`, the names record the check judges
+  renames and removals by, beside the definition; without it, a dry run. It
+  never drops a name the pages no longer hold unless `--drop` names it, and
+  refuses that drop while a citer remains.
 - `fleet` discovers `stdo_<label>.json` files recursively while excluding VCS,
   dependency, generated, and managed-store directories. Every fleet write
   requires `--all`; adoption also requires its aggregate accepted plan digest,

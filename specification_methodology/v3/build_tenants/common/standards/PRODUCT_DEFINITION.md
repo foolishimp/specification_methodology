@@ -776,7 +776,8 @@ standard's name, which names the method's standard as the plain form
 does; `--cited <id>` lists each line that holds the id as a whole token,
 but a line that declares it, which the check reads the same way.
 A page it cannot find, a heading, alias or id the page does not hold and
-an id no page declares or holds are errors, exit 2, never an empty list.
+an id no page declares or holds are errors, exit 2, never an empty list,
+unless the names record lists them.
 Where the cited page is invalid, the listing names why, says it is
 incomplete and exits 2. A rename is one edit: rename the
 heading and add its earlier anchor to the alias line directly after it.
@@ -784,13 +785,35 @@ Every citer still resolves and `--cited` lists it under each of its names; the
 citers may move to the new name at leisure. A rename that leaves no alias
 reports each citer as a dead citation (P3, P5).
 
+The check's history is the names record, a generated record beside the
+Product Definition, named as the definition with `.names.json` for
+`.json`, which `stdo record-names --definition <definition> --write`
+writes and no one edits: every heading anchor, alias and `id` or `name`
+attribute of each page a declared surface reads, and every id the pages
+declare. Without `--write` the command reports what it would write. A
+name the record lists that its page no longer holds under any name, a
+page no declared surface reads now and an id no page declares are each a
+dead citation at the record's line, though no citation shows it: a plain
+citation whose words carry such a name binds it and is dead, never a
+shorter heading its words open with; a removed id keeps its shape known,
+the last of its shape included; and `--cited` lists their citers.
+Writing the record again adds each name the pages hold and keeps each
+one they no longer hold, so the report stands until an alias restores the
+name or `--drop <page>#<anchor>`, `--drop <page>` or `--drop <id>` drops
+one that nothing outside a record cites; a drop of a name still cited is
+refused with its citers, and nothing is written. A predicate needs the
+record current: one that is absent, not one the command writes, or that
+lacks a name the pages hold makes the report invalid, naming the command;
+a measure notes it (P3, P5).
+
 An alias names a place in its own page, so a move to another page is not
 one edit. To move a section, or to split or rename a page: list the
 citers with `--cited <page>`; move the text; run the check, which reports
 each link left at the old place and, where another page of the Product
-now holds its heading or id, the link to write; rewrite those links. A
-citation by id needs no change, since an id resolves on whichever page of
-the Product declares it (P3, P5).
+now holds its heading or id, the link to write; rewrite those links, then
+drop the old names from the names record. A citation by id needs no
+change, since an id resolves on whichever page of the Product declares it
+(P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:
@@ -822,10 +845,7 @@ The check reads forms, not meaning, and these limits bind the author
 
 - An id is known by its declared shape. A token of no declared shape, such
   as a typo REQ-STOK-002 beside declared REQ-STOCK ids or REQ-FOO-001 of a
-  prefix no page declares, is not read as an id, and removing the last id of
-  a shape, such as every AK row of a table, leaves its citations unreported,
-  since no page then declares that shape. Before removing an id, list its
-  citers with `--cited <id>`.
+  prefix no page declares, is not read as an id.
 - Domain text that names its own thing with section, step, row, line or
   version and a number, such as `version 2 of the paper list`,
   `recipe step 1` or `lot log line 12`, or a freezer's section by its
@@ -837,12 +857,6 @@ The check reads forms, not meaning, and these limits bind the author
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
   Definition, are not listed by `--cited` and do not change on a rename.
-- A heading renamed without an alias, whose earlier words open with the
-  words of another heading of its member, leaves a plain citation of it
-  bound to that shorter heading: the check holds no earlier headings but
-  their aliases. Before renaming a heading, list its citers with
-  `--cited <member>#<heading words>`, and keep the earlier anchor as an
-  alias.
 - Other forms pass unreported: a bare version that no word places as one,
   such as SQLite 3.45, Larder 1.0 or Larder 2; a number after "release",
   which is also a verb, such as Release 2; an ordinal before a kind

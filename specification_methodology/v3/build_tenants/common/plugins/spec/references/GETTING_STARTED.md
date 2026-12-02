@@ -718,7 +718,11 @@ stdo sync --definition stdo_default.json
 stdo status --definition stdo_default.json --verify
 stdo bootstrap --definition stdo_default.json --dry-run
 stdo bootstrap --definition stdo_default.json
+stdo record-names --definition stdo_default.json --write
 ```
+
+`stdo record-names` writes the names record the check judges a renamed or
+removed heading, page or id by; run it again after editing pages.
 
 Read the Product Definition and frame-basis template guides from that same
 installed cut when completing this release-specific setup. The installed
