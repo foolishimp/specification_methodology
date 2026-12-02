@@ -32,6 +32,9 @@ from .product_definition import (
     load_binding,
     sync_definition,
 )
+from .retarget import exit_status as retarget_status
+from .retarget import render as render_retarget
+from .retarget import retarget
 from .store import Store, default_store_path
 from .util import canonical_json_bytes, sha256_bytes
 
@@ -174,6 +177,25 @@ def _parser() -> argparse.ArgumentParser:
         help="Drop a name the pages no longer hold and nothing outside a record cites: <page>#<anchor>, <page> or an id",
     )
     names.add_argument("--json", action="store_true", help="Print the machine-readable result")
+
+    move = subparsers.add_parser(
+        "retarget",
+        help="Rewrite every citation of a moved page, section or id's heading to where it is now",
+        description=(
+            "Rewrite, after a move, every citation check-references reads of the old place: links, "
+            "reference definitions, autolinks, the Product Definition's fields and the plain form's member "
+            "name, a moved page's own relative links included. OLD is a page or a page#heading, as a path "
+            "from the Product's root, or an id whose heading moved; NEW, the page or page#heading it moved "
+            "to, keeps a page's fragments, and without it each citation goes to the one other page that "
+            "holds its anchor now. Records, generated regions and other Products' trees are not written. "
+            "It lists what it could not change and exits 1 while any remains. Without --write, a dry run."
+        ),
+    )
+    move.add_argument("--definition", type=Path, required=True)
+    move.add_argument("old", metavar="OLD", help="The old place: <page>, <page>#<anchor or heading words> or an id")
+    move.add_argument("new", metavar="NEW", nargs="?", help="The new place: <page> or <page>#<anchor or heading words>")
+    move.add_argument("--write", action="store_true", help="Rewrite the citations; without it, a dry run")
+    move.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
     fleet = subparsers.add_parser(
         "fleet", help="Operate on discovered Product Definitions"
@@ -342,6 +364,9 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
             return listing, 2 if listing["invalid"] else 0
         report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)
+    if arguments.command == "retarget":
+        result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store))
+        return result, retarget_status(result)
     if arguments.command == "record-names":
         result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store))
         return result, 1 if result["refused"] else 0
@@ -440,6 +465,8 @@ def main(argv: list[str] | None = None) -> None:
             print(render_citations(result) if arguments.cited is not None else render_text(result))
         elif arguments.command == "record-names" and not arguments.json:
             print(render_names(result))
+        elif arguments.command == "retarget" and not arguments.json:
+            print(render_retarget(result))
         else:
             _print(result)
     except StdoError as exc:

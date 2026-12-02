@@ -277,6 +277,12 @@ special entries without following them; every undeclared entry is damage.
   renames and removals by, beside the definition; without it, a dry run. It
   never drops a name the pages no longer hold unless `--drop` names it, and
   refuses that drop while a citer remains.
+- `retarget OLD [NEW]` rewrites, after a move, every citation `check-references`
+  reads of a page, a page and heading, or the heading an id opens, from the
+  spans the check records as it reads; without `--write`, a dry run. It
+  writes no record, generated region or other Product's tree, lists what it
+  could not change and exits 1 while any remains, and drops the moved names
+  from the names record.
 - `fleet` discovers `stdo_<label>.json` files recursively while excluding VCS,
   dependency, generated, and managed-store directories. Every fleet write
   requires `--all`; adoption also requires its aggregate accepted plan digest,

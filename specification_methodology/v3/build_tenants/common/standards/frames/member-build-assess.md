@@ -42,7 +42,7 @@ Acquire when material:
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
-- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1201.
+- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1166.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
@@ -70,7 +70,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 263978; read first 19994; bound outside the routes 46237.
+Bytes: routes 263943; read first 19994; bound outside the routes 46237.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

@@ -1,0 +1,454 @@
+"""`stdo retarget`: the mechanical repair of a move.
+
+A page renamed, moved or split, a section moved to another page, or the heading an
+id opens moved: every citation the reference check itself reads of the old place is
+rewritten to the new one, from the spans the check records as it reads them, and
+nothing else is. What it cannot rewrite, it lists. It writes only with `write`, and
+never into a record, a generated region, another Product's tree or the basis.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from . import reference_binding as rb
+from .errors import StdoError
+
+RETARGET_KIND = "stdo.retarget"
+
+# A token that may name a page by its path, in prose or code.
+_PATH_TOKEN = r"[\w./%~-]*"
+
+
+@dataclass
+class _Move:
+    """What moved: a page (`anchor` None), a heading of a page, or the heading an id opens."""
+
+    kind: str  # "page", "heading" or "id"
+    old: Path | None = None
+    anchor: str | None = None
+    new: Path | None = None
+    new_anchor: str | None = None
+    ident: str = ""
+
+
+@dataclass
+class _Plan:
+    edits: dict[Path, list[tuple[int, int, str]]] = field(default_factory=dict)
+    changes: list[dict[str, Any]] = field(default_factory=list)
+    not_changed: list[dict[str, Any]] = field(default_factory=list)
+    kept: list[dict[str, Any]] = field(default_factory=list)
+    # the names the names record may drop once nothing cites them
+    drops: set[str] = field(default_factory=set)
+    # the pages citations were moved to
+    receivers: set[Path] = field(default_factory=set)
+
+    def edit(self, path: Path, span: tuple[int, int], value: str) -> None:
+        self.edits.setdefault(path, []).append((span[0], span[1], value))
+
+
+def _anchor(fragment: str) -> str:
+    return fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else rb._anchor_slug(fragment)
+
+
+def _page(bound: Any, pages: Any, value: str, what: str, exists: bool) -> Path:
+    page = Path(os.path.normpath(bound.root / value))
+    if not value or not rb._within(page, bound.root):
+        raise StdoError(f"retarget: {what} {value!r} is no path from the Product's root")
+    read = page in pages.texts and pages.place_of[page] not in rb.SKIPPED_PLACES
+    if exists and not read:
+        raise StdoError(
+            f"retarget: {what} {value} is no page a declared surface reads; move the text first, "
+            "then retarget its citers"
+        )
+    return page
+
+
+def _move(bound: Any, pages: Any, targets: Any, old: str, new: str | None) -> _Move:
+    if "#" not in old and not rb._CITED_PAGE.search(old):
+        # an id: it is never renamed, and resolves wherever it is declared; the links to the
+        # heading it opens are what a move leaves behind
+        if new is not None:
+            raise StdoError(
+                f"retarget: an id is never renamed; `stdo retarget {old}` rewrites the links to the heading "
+                "it opens, wherever that heading is now"
+            )
+        holder, line = pages.elements.get(old, (None, 0))
+        if holder is None or not line:
+            raise StdoError(f"retarget: {old} opens no heading of the Product, so no link names it by an anchor")
+        anchor = rb._section_anchors(pages.texts[holder].splitlines())[line - 1]
+        return _Move("id", new=holder, new_anchor=anchor, ident=old)
+    path, hashed, fragment = old.partition("#")
+    move = _Move("heading" if hashed else "page", old=_page(bound, pages, path.removeprefix("./"), "the old place", False))
+    if hashed:
+        move.anchor = _anchor(fragment)
+    if new is not None:
+        new_path, new_hashed, new_fragment = new.partition("#")
+        if bool(new_hashed) != bool(hashed):
+            raise StdoError("retarget: the old and the new place are both pages or both a page and a heading")
+        move.new = _page(bound, pages, new_path.removeprefix("./"), "the new place", True)
+        if new_hashed:
+            move.new_anchor = _anchor(new_fragment)
+            if move.new_anchor not in (targets.anchors(move.new) or ()):
+                raise StdoError(f"retarget: {new} names no heading, alias or id of {new_path}")
+        if move.new == move.old and move.new_anchor == move.anchor:
+            raise StdoError("retarget: the old and the new place are the same")
+    return move
+
+
+def _cited_anchor(citation: Any) -> str | None:
+    """The anchor a citation names: a link's or field's fragment, or a plain citation's bound
+    name, or the anchor of its words; None for a citation of a page alone."""
+    if citation.anchors and citation.anchors[0]:
+        return citation.anchors[0]
+    if citation.form == "plain":
+        return rb._anchor_slug(citation.text.split(", ", 1)[-1])
+    return None
+
+
+def _destination(citation: Any, written: str, page: Path, anchor: str | None) -> str | None:
+    """The destination a link or field writes for `page#anchor`, in the style it was written;
+    None where the path needs characters a destination cannot carry as written."""
+    bracketed = written.startswith("<") and written.endswith(">")
+    raw = written[1:-1] if bracketed else written
+    if page == citation.page and anchor:
+        relative = ""
+    else:
+        relative = os.path.relpath(page, citation.page.parent).replace(os.sep, "/")
+        if raw.startswith("./") and not relative.startswith("../"):
+            relative = "./" + relative
+        if citation.form == "field" and not relative.startswith((".", "/")):
+            relative = "./" + relative if raw.startswith("./") else relative
+    if re.search(r"[\s()<>]", relative):
+        return None
+    value = relative + (f"#{anchor}" if anchor else "")
+    return f"<{value}>" if bracketed else value
+
+
+def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
+    """Each page the check reads citations in, with why a rewrite there is not made: a record
+    keeps the history it cites; another Product's tree is that Product's."""
+    trees = rb._Trees(bound.root)
+    found = []
+    for path in sorted(pages.texts):
+        place = pages.place_of[path]
+        if place in rb.SKIPPED_PLACES:
+            continue
+        if "dead-citation" in rb.PLACE_EXEMPTIONS[place]:
+            found.append((path, "a record keeps the history it cites"))
+        elif trees(path) != trees.root:
+            found.append((path, "another Product's tree cites for that Product"))
+        else:
+            found.append((path, ""))
+    return found
+
+
+def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any) -> _Plan:
+    plan = _Plan()
+    moved = rb._Moved(pages, targets, bound.root)
+    old_alive = move.old is not None and move.old in pages.texts
+    root = bound.root
+
+    def shown(path: Path) -> str:
+        return rb._shown(path, root)
+
+    def destination_of(citation: Any, anchor: str | None) -> tuple[Path | None, str | None, str]:
+        """Where a citation of the old place goes, or why it cannot be said."""
+        if move.kind == "id":
+            return move.new, move.new_anchor, ""
+        if move.kind == "heading":
+            if move.new is not None:
+                return move.new, move.new_anchor, ""
+            holders = [path for path in moved.holders(move.anchor or "") if path != move.old]
+            if len(holders) == 1:
+                return holders[0], move.anchor, ""
+            return None, None, f"{len(holders)} other pages hold {move.anchor}; name the new place"
+        # a page: a fragment keeps its anchor
+        if old_alive and (anchor is None or anchor in (targets.anchors(move.old) or ())):
+            return None, None, ""  # it resolves where it is: no move
+        if move.new is not None:
+            if anchor is not None and anchor not in (targets.anchors(move.new) or ()):
+                if old_alive:
+                    return None, None, ""  # another section's move, not this one
+                return None, None, f"{shown(move.new)} holds no heading, alias or id {anchor}"
+            return move.new, anchor, ""
+        if anchor is None:
+            return None, None, f"name the page {shown(move.old)} became: stdo retarget {shown(move.old)} <new page>"
+        holders = [path for path in moved.holders(anchor) if path != move.old]
+        if len(holders) == 1:
+            return holders[0], anchor, ""
+        return None, None, f"{len(holders)} other pages hold {anchor}; name the new place"
+
+    targets_of_names: set[str] = set()
+    if move.kind == "heading" and move.old is not None and old_alive:
+        targets_of_names = set(targets.names(move.old, move.anchor or "")[1])
+    for path, withheld in _citing_pages(bound, pages):
+        text = pages.texts[path]
+        citations, _ = rb._citations(bound, pages, path, basis_root, member, targets)
+        for citation in citations:
+            if citation.form not in {"link", "field", "plain"}:
+                continue
+            if not rb._within(citation.target, root):
+                continue  # the basis's standards, which the Product does not edit
+            anchor = _cited_anchor(citation)
+            if move.kind == "id":
+                slug = rb._anchor_slug(move.ident)
+                if anchor is None or not (anchor == slug or anchor.startswith(slug + "-")):
+                    continue
+                if targets.bound(citation) is not None:
+                    continue  # it resolves: the heading it names is where it says
+            elif citation.target != move.old:
+                continue
+            elif move.kind == "heading" and anchor not in ({move.anchor} | targets_of_names):
+                continue
+            new_page, new_anchor, reason = destination_of(citation, anchor)
+            if new_page is None and not reason:
+                continue
+            item = {"path": shown(path), "line": citation.line, "form": citation.form, "text": citation.text}
+            if withheld:
+                plan.kept.append({**item, "reason": withheld})
+                continue
+            if new_page is None:
+                plan.not_changed.append({**item, "reason": reason})
+                continue
+            plan.receivers.add(new_page)
+            if citation.form == "plain":
+                # the plain form names a standard by its member's name and a heading by its words
+                same_tree = new_page.parent == citation.target.parent and new_page.suffix == ".md"
+                if not same_tree or not re.fullmatch(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*", new_page.stem):
+                    plan.not_changed.append({**item, "reason": (
+                        f"{shown(new_page)} is no standard of the method, which the plain form names; "
+                        "cite it by a relative link")})
+                    continue
+                if new_anchor != anchor:
+                    plan.not_changed.append({**item, "reason": (
+                        "the plain form names a heading by its words; write the words of the heading "
+                        f"{new_anchor} of {new_page.stem}")})
+                    continue
+                if citation.span is None:
+                    plan.not_changed.append({**item, "reason": "its text could not be placed"})
+                    continue
+                plan.edit(path, citation.span, new_page.stem)
+                plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}"})
+            else:
+                written = text[citation.span[0] : citation.span[1]] if citation.span else ""
+                value = _destination(citation, written, new_page, new_anchor) if written else None
+                if value is None:
+                    plan.not_changed.append({**item, "reason": (
+                        "its text could not be placed" if not written
+                        else "the new path holds a space, a parenthesis or an angle bracket")})
+                    continue
+                plan.edit(path, citation.span, value)
+                change = {**item, "to": value}
+                if citation.label_span is not None and citation.target != new_page:
+                    label = text[citation.label_span[0] : citation.label_span[1]]
+                    relabelled = rb._relabel(label, citation.target.stem, new_page.stem)
+                    if relabelled is not None:
+                        plan.edit(path, citation.label_span, relabelled)
+                        change["label"] = relabelled
+                plan.changes.append(change)
+            if move.kind == "id":
+                plan.drops.add(f"{shown(citation.target)}#{anchor}")
+            elif move.old is not None:
+                plan.drops.add(f"{shown(move.old)}#{anchor}" if anchor else shown(move.old))
+    if move.kind == "page" and move.old is not None and not old_alive:
+        plan.drops.add(shown(move.old))
+    _own_links(bound, pages, targets, move, plan, basis_root, member)
+    _mentions(bound, pages, move, plan)
+    return plan
+
+
+def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any) -> None:
+    """A moved page's or section's own relative links, which named their pages from the old
+    place: in each page the citations moved to, in another directory, each link that is dead
+    where it now stands and resolves from the old place is rewritten."""
+    if move.old is None:
+        return
+    withheld = dict(_citing_pages(bound, pages))
+    for page in sorted(plan.receivers):
+        if page.parent == move.old.parent or withheld.get(page, "not read"):
+            continue
+        text = pages.texts[page]
+        citations, _ = rb._citations(bound, pages, page, basis_root, member, targets)
+        for citation in citations:
+            if citation.form != "link" or citation.span is None or citation.target.exists() or citation.target == page:
+                continue
+            written = text[citation.span[0] : citation.span[1]]
+            path_part = written.strip("<>").partition("#")[0]
+            from_old = Path(os.path.normpath(move.old.parent / path_part))
+            target = move.new if from_old == move.old and move.new is not None else from_old
+            if not path_part or target is None or not target.exists():
+                continue
+            if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
+                continue
+            item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
+            value = _destination(citation, written, target, citation.anchors[0] if citation.anchors else None)
+            if value is None:
+                plan.not_changed.append({**item, "reason": "the new path holds a space, a parenthesis or an angle bracket"})
+                continue
+            plan.edit(page, citation.span, value)
+            plan.changes.append({**item, "to": value})
+
+
+def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
+    """Each place a page names the old place in a form the check does not read, such as a bare
+    path in prose or a link in code: listed, never changed."""
+    if move.old is None:
+        return
+    name = re.escape(move.old.name)
+    if move.kind == "heading":
+        pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name}|)#{re.escape(move.anchor or '')}(?![\w-])")
+    else:
+        pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name})(?:#([\w-]+))?(?![\w-])")
+    old_alive = move.old in pages.texts
+    for path, withheld in _citing_pages(bound, pages):
+        if withheld:
+            continue
+        text = pages.texts[path]
+        edited = plan.edits.get(path, [])
+        skip = rb._skip_lines(bound, path, text.splitlines())
+        for match in pattern.finditer(text):
+            if any(start <= match.start() < end or match.start() <= start < match.end() for start, end, _ in edited):
+                continue
+            line = rb._line_at(text, match.start())
+            if line in skip:
+                continue
+            written = match[1]
+            if move.kind == "heading" and not written:
+                if path != move.old:
+                    continue
+            else:
+                named = {Path(os.path.normpath(base / written)) for base in (path.parent, bound.root)}
+                if move.old not in named:
+                    continue
+            if move.kind == "page" and old_alive and (len(match.groups()) < 2 or not match[2]
+                                                       or match[2] in (rb._Targets().anchors(move.old) or ())):
+                continue  # it names a place the old page still holds
+            if any(item["path"] == rb._shown(path, bound.root) and item["line"] == line
+                   and match[0] in item["text"] for item in plan.changes):
+                continue
+            plan.not_changed.append({
+                "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
+                "reason": "a form the check does not read, so not changed; rewrite it by hand where it names the old place",
+            })
+
+
+def _apply(plan: _Plan, pages: Any) -> list[Path]:
+    """Write every planned edit, each file only if it is as it was read."""
+    for path in plan.edits:
+        if rb._read_text(path) != pages.texts[path]:
+            raise StdoError(f"retarget: {path} changed while it was read; run the command again")
+    written = []
+    for path, edits in sorted(plan.edits.items()):
+        text = pages.texts[path]
+        ordered = sorted(set(edits), reverse=True)
+        for (start, end, value), (next_start, _, _) in zip(ordered[1:], ordered):
+            if end > next_start:
+                raise StdoError(f"retarget: two rewrites overlap in {path}")
+        for start, end, value in ordered:
+            text = text[:start] + value + text[end:]
+        path.write_bytes(text.encode("utf-8"))
+        written.append(path)
+    return written
+
+
+def retarget(
+    definition: Path | str, old: str, new: str | None = None, write: bool = False, store: Any = None
+) -> dict[str, Any]:
+    """Rewrite every citation the check reads of a moved place: a page (`old` a path from the
+    Product's root), a page and heading (`page#anchor or words`) or the heading an id opens
+    (`old` the id). With `new`, the citations go there, each fragment kept for a page; without
+    it, to the one other page that holds each anchor now. A dry run unless `write`."""
+    bound = rb.definition_surfaces(definition)
+    pages = rb._read_pages(bound)
+    if pages.invalid:
+        raise StdoError(
+            "retarget: the check cannot read every page, so not every citer can be found: "
+            + "; ".join(f"{rb._shown(path, bound.root)}: {reason}" for path, reason in sorted(pages.invalid.items()))
+        )
+    basis_root, _ = rb._basis_root(bound, store)
+    member = rb._members(pages.labels, basis_root, bound.root, bound)
+    record = rb._read_names(bound)
+    targets = rb._Targets()
+    gone_keys: set[str] = set()
+    gone = rb._Gone()
+    if record is not None and not record.problem:
+        gone = rb._gone_names(bound, pages, targets, record)
+        for page, name in gone.names:
+            path = Path(os.path.normpath(bound.root / page))
+            targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+        gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
+    move = _move(bound, pages, targets, old, new)
+    plan = _plan(bound, pages, targets, move, basis_root, member)
+    if move.old is not None:
+        # a name the old page no longer holds and the new place holds now moved with the text,
+        # cited or not: the record drops it, as a removed name it would not
+        moved = rb._Moved(pages, targets, bound.root)
+        old_shown = rb._shown(move.old, bound.root)
+        for page, name in gone.names:
+            if page != old_shown or (move.kind == "heading" and name != move.anchor):
+                continue
+            holders = [path for path in moved.holders(name if move.kind == "page" else move.new_anchor or name)
+                       if path != move.old]
+            if (move.new in holders) if move.new is not None else len(holders) == 1:
+                plan.drops.add(f"{page}#{name}")
+    written: list[Path] = []
+    names: dict[str, Any] = {}
+    if write and plan.edits:
+        written = _apply(plan, pages)
+    # the names record drops a name the move left behind once nothing cites it
+    drops = sorted(plan.drops & gone_keys)
+    if drops:
+        if write:
+            result = rb.record_names(bound.definition, write=True, drop=drops, store=store)
+            names = {"dropped": result["dropped"], "refused": result["refused"]}
+        else:
+            names = {"would_drop": drops}
+    return {
+        "kind": RETARGET_KIND,
+        "definition": str(bound.definition),
+        "old": old,
+        "new": new,
+        "changes": sorted(plan.changes, key=lambda item: (item["path"], item["line"])),
+        "not_changed": sorted(plan.not_changed, key=lambda item: (item["path"], item["line"])),
+        "kept": sorted(plan.kept, key=lambda item: (item["path"], item["line"])),
+        "files": len(plan.edits),
+        "written": [rb._shown(path, bound.root) for path in written],
+        "names_record": names,
+    }
+
+
+def exit_status(result: dict[str, Any]) -> int:
+    """0 where every citation of the old place was rewritten, or would be; 1 where any was not."""
+    return 1 if result["not_changed"] or result["names_record"].get("refused") else 0
+
+
+def render(result: dict[str, Any]) -> str:
+    lines = [
+        f"change: {item['path']}:{item['line']}: {item['text']} -> {item['to']}"
+        + (f" [{item['label']}]" if item.get("label") else "")
+        for item in result["changes"]
+    ]
+    lines += [
+        f"not changed: {item['path']}:{item['line']}: {item['text']}: {item['reason']}"
+        for item in result["not_changed"]
+    ]
+    lines += [f"kept: {item['path']}:{item['line']}: {item['text']}: {item['reason']}" for item in result["kept"]]
+    names = result["names_record"]
+    if names.get("would_drop"):
+        lines.append("names record: would drop " + ", ".join(names["would_drop"]))
+    if names.get("dropped"):
+        lines.append("names record: dropped " + ", ".join(names["dropped"]))
+    lines += [f"names record: refused: {item}" for item in names.get("refused", [])]
+    count = len(result["changes"])
+    if result["written"]:
+        lines.append(f"{count} citations rewritten in {len(result['written'])} files")
+    elif count:
+        lines.append(f"dry run: {count} citations in {result['files']} files not rewritten; --write rewrites them")
+    else:
+        lines.append("nothing to rewrite")
+    return "\n".join(lines)

@@ -685,9 +685,9 @@ page, the page and heading, or the id. A renamed heading keeps each
 earlier name as an alias, an anchor on the one line directly after the
 heading, such as `<a id="units-of-measure"></a><a id="measurement-units"></a>`
 after `## Units and quantities`; each rename adds one. After editing pages
-and before closing the work, run `stdo record-names --write`, which records
-the names the pages hold so that a later rename or removal is reported, and
-`stdo check-references`, and repair each breach it reports (P3, P5).
+and before closing the work, run `stdo record-names --write` and `stdo
+check-references` and repair each breach; `stdo retarget` rewrites the
+citers of a moved page or section (P3, P5).
 
 #### What the rule binds
 

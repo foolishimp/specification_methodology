@@ -1851,6 +1851,10 @@ class Citation:
     label: str = ""
     # Why a citation cannot resolve, where that is known when it is read.
     advice: str = ""
+    # Where its text lies in the page, as offsets: a link's destination, a field's value
+    # or a plain citation's member name; and a link's label. `stdo retarget` rewrites them.
+    span: tuple[int, int] | None = None
+    label_span: tuple[int, int] | None = None
 
 
 @dataclass
@@ -2073,6 +2077,13 @@ def _page_citations(
             # a field cites a heading only in a Product Definition the check reads
             return citations, unresolved
         tokens = _json_strings(text) or []
+        starts = [0] + [offset + 1 for offset, character in enumerate(text) if character == "\n"]
+
+        def value_span(line: int, value: str) -> tuple[int, int] | None:
+            written = json.dumps(value, ensure_ascii=False)
+            found = text.find(written, starts[line - 1])
+            return (found + 1, found + len(written) - 1) if found >= 0 else None
+
         for line, path, value in tokens:
             if not isinstance(value, str) or "#" not in value or _PLACEHOLDER.search(value):
                 continue
@@ -2101,13 +2112,15 @@ def _page_citations(
             elif _FRAGMENT_REFERENCE.match(value):
                 citation = _link_citation(page, line, value, value)
                 if citation is not None:
-                    citations.append(Citation(page, line, "field", value, citation.target, citation.anchors))
+                    citations.append(Citation(
+                        page, line, "field", value, citation.target, citation.anchors, span=value_span(line, value)
+                    ))
         return citations, unresolved
     if suffix == ".html":
         for match in _HREF.finditer(text):
             citation = _link_citation(page, _line_at(text, match.start(1)), match[1], match[1])
             if citation is not None:
-                citations.append(citation)
+                citations.append(replace(citation, span=match.span(1)))
         return citations, unresolved
     if suffix not in {".md", ".markdown"}:
         return citations, unresolved
@@ -2117,13 +2130,13 @@ def _page_citations(
         # the label as written, its code spans included
         citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], text[match.start(1) : match.end(1)])
         if citation is not None:
-            citations.append(citation)
+            citations.append(replace(citation, span=match.span(2), label_span=match.span(1)))
             linked.append(match.span(1))
     for pattern in (_LINK_DEFINITION, _AUTOLINK):
         for match in pattern.finditer(shown):
             citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], match[1])
             if citation is not None:
-                citations.append(citation)
+                citations.append(replace(citation, span=match.span(1)))
     kept = _visible(text, spans=True)
     plain = [(match, match.start(), match.end()) for match in _MEMBER_CITATION.finditer(shown)]
     plain += [(match, match.start(), match.end()) for match in _CODE_MEMBER_CITATION.finditer(kept)]
@@ -2138,7 +2151,9 @@ def _page_citations(
             # the longest name the member holds whose words the citation carries in full
             run, anchor, end = named
             bound_spans.append((start, end))
-            citations.append(Citation(page, line, "plain", f"{match[1]}, {run}", target, (anchor,), label=reason))
+            citations.append(Citation(
+                page, line, "plain", f"{match[1]}, {run}", target, (anchor,), label=reason, span=match.span(1)
+            ))
             continue
         rest = shown[finish : finish + 240]
         if not re.match(r"[A-Z][a-z]", rest):
@@ -2163,7 +2178,9 @@ def _page_citations(
                 unresolved.append({"page": page, "line": line, "text": f"{match[1]}, {cited}", "reason": reason})
             continue
         # no name the member holds: a dead citation, whose anchor resolves to nothing
-        citations.append(Citation(page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, advice=advice))
+        citations.append(Citation(
+            page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, advice=advice, span=match.span(1)
+        ))
     # A letter written at an element is its id; its citation names the label.
     for line, cited, label in _lettered(text)[1]:
         citations.append(Citation(page, line, "label", cited, page, (label,)))
@@ -2858,9 +2875,9 @@ def _alias_first(anchor: str, place: str) -> str:
 
 def _relabel(label: str, old: str, new: str) -> str | None:
     """A link's label for the page a citation now names: where the label opens with the
-    page's name it cited, before a comma or alone, as `[allocation, Tide windows]`, the name of
-    the page it now cites; None where it names no page by its opening."""
-    opening = re.match(r"(`?)" + re.escape(old) + r"((?:\.md)?`?)(?=,\s|$)", label)
+    page's name it cited before a comma, as `[allocation, Tide windows]`, or is its file name,
+    the name of the page it now cites; None where it names no page so, as a word of prose."""
+    opening = re.match(r"(`?)" + re.escape(old) + r"(\.md`?(?=,\s|$)|`?(?=,\s))", label)
     if opening is None or old == new:
         return None
     return opening[1] + new + opening[2] + label[opening.end():]
@@ -2870,21 +2887,27 @@ class _Moved:
     """Where a heading or id a dead link names is now: the one other page of the
     Product that holds its anchor, or that declares the id its anchor opens with."""
 
-    def __init__(self, pages: "_Pages", targets: "_Targets", root: Path) -> None:
+    def __init__(self, pages: "_Pages", targets: "_Targets", root: Path, definition: str = "") -> None:
         self.pages, self.targets, self.root = pages, targets, root
         self.index: dict[str, list[Path]] | None = None
+        # the command line's `--definition`, as a message gives it
+        self.command = f"stdo retarget --definition {definition}" if definition else "stdo retarget"
 
-    def __call__(self, citation: Citation) -> str:
-        if citation.form not in {"link", "field"} or not citation.anchors:
-            return ""
-        anchor = citation.anchors[0]
+    def holders(self, anchor: str) -> list[Path]:
+        """Each page of the Product that holds an anchor."""
         if self.index is None:
             self.index = {}
             for path in sorted(self.pages.texts):
                 if path.suffix.lower() in _PAGE_TARGETS and self.pages.place_of[path] not in SKIPPED_PLACES:
                     for name in self.targets.anchors(path) or ():
                         self.index.setdefault(name, []).append(path)
-        holders = [path for path in self.index.get(anchor, []) if path != citation.target]
+        return self.index.get(anchor, [])
+
+    def __call__(self, citation: Citation) -> str:
+        if citation.form not in {"link", "field"} or not citation.anchors:
+            return ""
+        anchor = citation.anchors[0]
+        holders = [path for path in self.holders(anchor) if path != citation.target]
         now, written = (holders[0], anchor) if len(holders) == 1 else (None, "")
         if now is None:
             # a heading that opens with a declared id, moved and perhaps renamed
@@ -2906,7 +2929,8 @@ class _Moved:
         return (
             f"write {link}: {anchor} is now in {_shown(now, self.root)}"
             + (f" as {written}" if written != anchor else "")
-            + "; an alias names a place in its own page only"
+            + f"; an alias names a place in its own page only, and `{self.command} {_shown(citation.target, self.root)} "
+            "--write` rewrites every citer of what moved from it"
         )
 
 
@@ -3046,7 +3070,8 @@ def _dead_reason(
             return f"cite the standard of the method in plain words, such as {example}: " + advice
         if where:
             return where + "; " + advice
-        return advice + "; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers"
+        command = getattr(moved, "command", "stdo retarget")
+        return f"where the page moved, `{command} {place} <new page> --write` rewrites every citer of it: " + advice
     reason = f"resolved against {place}, the page the {form}'s path names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
         return where + "; " + reason
@@ -3196,17 +3221,18 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
         )
     if not name:
         return (
-            f"where the definition's path to it is mistyped, correct it; where the page moved, write the links "
-            f"its citers need to its new path, which `--cited {page}` lists, and where it was removed on "
-            f"purpose, repair them; then drop it here with `stdo record-names --definition {definition} --write "
-            f"--drop {page}`: the names record lists {page}, which no declared surface reads now"
+            f"where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
+            f"--definition {definition} {page} <new page> --write` rewrites its citers and drops it here; where "
+            f"it was removed on purpose, repair the citers `--cited {page}` lists and drop it with `stdo "
+            f"record-names --definition {definition} --write --drop {page}`: the names record lists {page}, "
+            "which no declared surface reads now"
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
     drop = f"`stdo record-names --definition {definition} --write --drop {page}#{name}`"
     if len(now) == 1:
         return (
-            f"write the links its citers need, to {now[0]}#{name}, which `--cited {page}#{name}` lists, then "
-            f"drop it here with {drop}: {name} is now in {now[0]}, and an alias names a place in its own page only"
+            f"`stdo retarget --definition {definition} {page}#{name} {now[0]}#{name} --write` rewrites its "
+            f"citers and drops it here: {name} is now in {now[0]}, and an alias names a place in its own page only"
         )
     return (
         f'where the heading was renamed, write its earlier anchor as an alias, <a id="{name}"></a>, on the '
@@ -3428,7 +3454,7 @@ def check_references(
             shapes.setdefault(_id_shape(ident), ident)
 
     anchors = _Anchors()
-    moved = _Moved(pages, targets, bound.root)
+    moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root))
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
@@ -3774,7 +3800,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
     # incomplete: it says so, and the command exits 2
     collisions = (
         _alias_collisions((_read_text(page) or "").splitlines())
-        if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES else []
+        if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES and page.is_file() else []
     )
     names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
     idents: set[str] = set()

@@ -731,7 +731,7 @@ citation's message names the page it was resolved against and how: the
 method's standard of the name, or the page a link's or field's path names,
 and whether that page exists; where one other page of the Product holds
 the link's anchor, or declares the id the anchor opens with, it says where
-the heading is now and gives the link to write. Every message of the check
+the heading is now, the link to write and the retarget command. Every message of the check
 leads with the remedy that costs least: for a heading that a page the
 Product owns no longer holds, the alias to write on the line after the
 renamed heading, which every citer then resolves through; for a standard
@@ -806,14 +806,29 @@ record current: one that is absent, not one the command writes, or that
 lacks a name the pages hold makes the report invalid, naming the command;
 a measure notes it (P3, P5).
 
-An alias names a place in its own page, so a move to another page is not
-one edit. To move a section, or to split or rename a page: list the
-citers with `--cited <page>`; move the text; run the check, which reports
-each link left at the old place and, where another page of the Product
-now holds its heading or id, the link to write; rewrite those links, then
-drop the old names from the names record. A citation by id needs no
-change, since an id resolves on whichever page of the Product declares it
-(P3, P5).
+An alias names a place in its own page, so a move to another page is
+repaired by one command. To move a section, or to split, move or rename a
+page, move the text, then run `stdo retarget --definition <definition>
+<old> [<new>] --write`. The old place is a page or a page and heading, as
+a path from the Product's root, or an id whose heading moved; the new
+place, a page, keeps each fragment, or a page and heading; without it,
+each citation goes to the one other page that holds its anchor now. It
+rewrites every citation of the old place the check reads, in the form
+written: a link's destination, and a label that opens with the old page's
+name before a comma or is its file name; a reference definition; an
+autolink; a field of the Product Definition; and the plain form's
+member's name, where the new page is a standard of the same tree. A moved
+page's own relative links, dead where it now stands and live from the old
+place, are rewritten too. It drops from the names record each name of the
+old place that the new place now holds, and the old page. It writes
+nothing in a record, a generated region, another Product's tree or the
+basis, lists those citations as kept, lists each citation and each
+mention of the old place in a form the check does not read, such as a
+bare path in prose or a link in code, as not changed, and exits 1 while
+any is listed; without `--write` it is a dry run. An old or new place it
+cannot read, and an id with a new name, since an id is never renamed,
+are errors, exit 2. A citation by id needs no change, since an id
+resolves on whichever page of the Product declares it (P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:

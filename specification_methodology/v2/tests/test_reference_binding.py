@@ -37,6 +37,7 @@ from stdo_toolchain.reference_binding import (
     scan_page,
 )
 from stdo_toolchain.reference_binding import check_references as check_as_found
+from stdo_toolchain.retarget import retarget
 from stdo_toolchain.store import Store
 from test_toolchain import ReleaseFixture, definition_document, run_git
 
@@ -3831,6 +3832,192 @@ class NamesRecord(unittest.TestCase):
             with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
                 main(["--help"])
             self.assertIn("record-names", output.getvalue())
+
+
+class Retarget(unittest.TestCase):
+    """A move costs one command: `stdo retarget` rewrites every citation the check reads of the
+    old place, from the spans the check records as it reads, and lists what it cannot change.
+    The check is the oracle: after `--write` it reports no dead citation of the old place, and
+    a second run changes nothing."""
+
+    BILLING = (
+        "# Billing\n\n## Fee bands\n\nBands.\n\n## Fee bands for visitors\n\n"
+        "Visitors; see [safety](safety.md#mooring-safety) and [the intent](../INTENT.md).\n"
+    )
+    SAFETY = (
+        "# Safety\n\n## Mooring safety\n\nSafe.\n\n"
+        "Fees follow [billing, Fee bands](billing.md#fee-bands).\n"  # 7
+        "All of [billing](billing.md) applies.\n"  # 8
+        "[bands]: billing.md#fee-bands\n"  # 9
+    )
+    DESIGN = (
+        "# Design\n\nThe [billing, Fee bands for visitors]"
+        "(../../../specification/requirements/billing.md#fee-bands-for-visitors) apply.\n"
+    )
+    EVIDENCE = "# Review\n\nJudged [billing](../../../../specification/requirements/billing.md).\n"
+
+    def project(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["product"]["bounded_context"] = {
+            "id": "urn:stdo:bounded-context:moor",
+            "definition": "./specification/requirements/billing.md#fee-bands",
+        }
+        write(definition, json.dumps(document, indent=2) + "\n")
+        requirements = root / "specification/requirements"
+        write(requirements / "billing.md", self.BILLING)
+        write(requirements / "safety.md", self.SAFETY)
+        write(root / "build_tenants/main/design/README.md", self.DESIGN)
+        write(root / "build_tenants/main/src/evidence/REVIEW.md", self.EVIDENCE)
+        write(root / ".gitattributes", "build_tenants/main/src/evidence/** stdo-evidence\n")
+        record_names(definition, write=True)
+        self.assertTrue(check_as_found(definition)["valid"])
+        return definition
+
+    def dead(self, definition: Path) -> list[tuple[str, int, str]]:
+        return [(path, line, text) for path, line, kind, text in lines_of(check_as_found(definition))
+                if kind == "dead-citation"]
+
+    def test_a_renamed_page_costs_one_command(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            (requirements / "billing.md").rename(requirements / "fees.md")
+            self.assertEqual(len(self.dead(definition)), 6)
+            before = {path: path.read_bytes() for path in root.rglob("*.md")}
+            dry = retarget(definition, "specification/requirements/billing.md", "specification/requirements/fees.md")
+            self.assertEqual(({path: path.read_bytes() for path in root.rglob("*.md")}, dry["written"]), (before, []))
+            self.assertEqual(
+                [(item["path"], item["line"], item["to"]) for item in dry["changes"]],
+                [
+                    ("build_tenants/main/design/README.md", 3,
+                     "../../../specification/requirements/fees.md#fee-bands-for-visitors"),
+                    ("specification/requirements/safety.md", 7, "fees.md#fee-bands"),
+                    ("specification/requirements/safety.md", 8, "fees.md"),
+                    ("specification/requirements/safety.md", 9, "fees.md#fee-bands"),
+                    ("stdo_default.json", 10, "./specification/requirements/fees.md#fee-bands"),
+                ],
+            )
+            self.assertEqual(dry["changes"][1]["label"], "fees, Fee bands")
+            self.assertEqual([item["path"] for item in dry["kept"]], ["build_tenants/main/src/evidence/REVIEW.md"])
+            self.assertEqual((dry["not_changed"], dry["names_record"]),
+                             ([], {"would_drop": ["specification/requirements/billing.md"]}))
+            done = retarget(definition, "specification/requirements/billing.md", "specification/requirements/fees.md",
+                            write=True)
+            self.assertEqual(len(done["written"]), 3)
+            self.assertEqual(done["names_record"], {"dropped": ["specification/requirements/billing.md"], "refused": []})
+            self.assertIn("Fees follow [fees, Fee bands](fees.md#fee-bands).",
+                          (requirements / "safety.md").read_text())
+            # the record keeps the history it cites; the check reads it as such
+            self.assertIn("billing.md", (root / "build_tenants/main/src/evidence/REVIEW.md").read_text())
+            report = check_as_found(definition)
+            self.assertEqual((report["valid"], report["invalid"]), (True, []))
+            again = retarget(definition, "specification/requirements/billing.md", "specification/requirements/fees.md")
+            self.assertEqual((again["changes"], again["not_changed"]), ([], []))
+
+    def test_what_it_cannot_change_it_lists_and_exits_one(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            write(requirements / "safety.md", self.SAFETY + "In prose, see billing.md for the bands.\n"
+                  "In code, `[x](billing.md#fee-bands)`.\n")
+            record_names(definition, write=True)
+            (requirements / "billing.md").rename(requirements / "fees.md")
+            code, text = run_main_as_found("retarget", "--definition", str(definition),
+                                           "specification/requirements/billing.md", "specification/requirements/fees.md")
+            self.assertEqual(code, 1, text)
+            self.assertIn("not changed: specification/requirements/safety.md:10: billing.md: a form the check does "
+                          "not read, so not changed; rewrite it by hand where it names the old place", text)
+            self.assertIn("not changed: specification/requirements/safety.md:11: billing.md#fee-bands:", text)
+            self.assertEqual(text.splitlines()[-1],
+                             "dry run: 5 citations in 3 files not rewritten; --write rewrites them")
+            code, text = run_main_as_found("retarget", "--definition", str(definition), "--write",
+                                           "specification/requirements/billing.md", "specification/requirements/fees.md")
+            self.assertEqual(code, 1, text)
+            self.assertEqual(text.splitlines()[-1], "5 citations rewritten in 3 files")
+            # the mentions it listed are the author's: one is no citation, the other is in code
+            self.assertEqual(self.dead(definition), [])
+
+    def test_a_split_page_costs_one_command_without_naming_the_new_page(self) -> None:
+        """The third cold review's change 3f: a section moved to a page in another directory;
+        each citation goes to the one other page that holds its anchor, and the moved section's
+        own links, which named their pages from the old place, are rewritten."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            write(requirements / "billing.md", self.BILLING.split("## Fee bands for visitors")[0])
+            write(requirements / "visitors/visiting.md", "# Visiting\n\n## Fee bands for visitors"
+                  + self.BILLING.split("## Fee bands for visitors")[1])
+            self.assertEqual(sorted((path, text) for path, _, text in self.dead(definition)), [
+                ("build_tenants/main/design/README.md",
+                 "../../../specification/requirements/billing.md#fee-bands-for-visitors"),
+                ("specification/requirements/visitors/visiting.md", "../INTENT.md"),
+                ("specification/requirements/visitors/visiting.md", "safety.md#mooring-safety"),
+                ("stdo_default.names.json", "specification/requirements/billing.md#fee-bands-for-visitors"),
+            ])
+            result = retarget(definition, "specification/requirements/billing.md", write=True)
+            self.assertEqual([(item["path"], item["to"]) for item in result["changes"]], [
+                ("build_tenants/main/design/README.md",
+                 "../../../specification/requirements/visitors/visiting.md#fee-bands-for-visitors"),
+                ("specification/requirements/visitors/visiting.md", "../safety.md#mooring-safety"),
+                ("specification/requirements/visitors/visiting.md", "../../INTENT.md"),
+            ])
+            self.assertEqual(result["changes"][0]["label"], "visiting, Fee bands for visitors")
+            self.assertEqual((result["not_changed"], self.dead(definition)), ([], []))
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_moved_heading_and_the_heading_an_id_opens(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            # a section moved and renamed: named old and new
+            write(requirements / "billing.md", self.BILLING.replace("## Fee bands\n\nBands.\n\n", ""))
+            write(requirements / "rates.md", "# Rates\n\n## Mooring rates\n\nBands.\n")
+            result = retarget(definition, "specification/requirements/billing.md#fee-bands",
+                              "specification/requirements/rates.md#mooring-rates", write=True)
+            self.assertEqual([(item["path"], item["line"], item["to"]) for item in result["changes"]], [
+                ("specification/requirements/safety.md", 7, "rates.md#mooring-rates"),
+                ("specification/requirements/safety.md", 9, "rates.md#mooring-rates"),
+                ("stdo_default.json", 10, "./specification/requirements/rates.md#mooring-rates"),
+            ])
+            self.assertEqual(self.dead(definition), [])
+            # an id never renamed: the links to the heading it opens follow the heading
+            write(requirements / "rates.md", "# Rates\n\n## Mooring rates\n\nBands.\n\n### RATE-001 Day rate\n\nA day.\n")
+            write(requirements / "README.md", "# Requirements\n\nSee [the day rate](rates.md#rate-001-day-rate).\n")
+            record_names(definition, write=True)
+            write(requirements / "rates.md", "# Rates\n\n## Mooring rates\n\nBands.\n")
+            write(requirements / "days.md", "# Days\n\n### RATE-001 Rate per day\n\nA day.\n")
+            result = retarget(definition, "RATE-001", write=True)
+            self.assertEqual([(item["path"], item["to"]) for item in result["changes"]],
+                             [("specification/requirements/README.md", "days.md#rate-001-rate-per-day")])
+            self.assertEqual(result["names_record"]["dropped"], ["specification/requirements/rates.md#rate-001-day-rate"])
+            self.assertEqual(self.dead(definition), [])
+
+    def test_it_refuses_what_it_cannot_do_soundly(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            for arguments, words in [
+                (("specification/requirements/billing.md", "specification/requirements/fees.md"),
+                 "is no page a declared surface reads; move the text first"),
+                (("specification/requirements/billing.md#fee-bands", "specification/requirements/safety.md"),
+                 "both pages or both a page and a heading"),
+                (("specification/requirements/billing.md#fee-bands", "specification/requirements/safety.md#tides"),
+                 "names no heading, alias or id"),
+                (("REQ-MOOR-001", "REQ-MOOR-002"), "an id is never renamed"),
+            ]:
+                code, text = run_main_as_found("retarget", "--definition", str(definition), *arguments)
+                self.assertEqual(code, 2, text)
+                self.assertIn(words, text)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
+                main(["--help"])
+            self.assertIn("retarget", output.getvalue())
 
 
 class LawfulTexts(unittest.TestCase):
