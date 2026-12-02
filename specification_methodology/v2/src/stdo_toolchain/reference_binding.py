@@ -209,6 +209,8 @@ _VERSION_CONTROL_STORES = frozenset({".git", ".hg", ".svn", ".bzr"})
 NOT_YET_WRITTEN = "declared, not yet written"
 NAMED_ABSENT = "named path does not exist"
 READ_NOTHING = "no authored page read"
+BASIS_UNREAD = "a predicate cannot resolve the citations into the basis's standards: "
+BASIS_WANTED = "the basis's standards are not read"
 
 # The Adoption clause of Reference binding: the rule is a predicate over a
 # Product's pages once the Product records, in its definition, that it has
@@ -300,7 +302,19 @@ _NAME_WITH_VERSION = re.compile(
 # A kebab-case identifier ending in a version, such as `policy-v1`. A
 # camelCase keyword of another language, such as `stateDiagram-v2`, is not
 # the Product's identifier.
-_KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d+(?![\w.])")
+_KEBAB_WITH_VERSION = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]+(?:-[a-z0-9]+)*-v\d+(?:\.\d+)?(?!\w|\.\w)")
+# A file name that carries a version of one or two parts, such as `loans-v2.md` or
+# `loans-v2.0.md`; three parts are `_NAME_WITH_VERSION`'s.
+_FILE_WITH_VERSION = re.compile(
+    r"(?<![\w/.-])[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*[-_][Vv]\d+(?:\.\d+)?"
+    r"\.(?:md|json|txt|py|ts|js|ya?ml|html|csv|toml)(?![\w])"
+)
+# A version of one part named by a word that says it is one: "version 2", "revision 3",
+# "rev. 2", and the method's line written "STDO V3" or "STDO 3".
+_SINGLE_VERSION = re.compile(
+    r"(?<![\w-])(?:[Vv]ersion|[Rr]evision|[Rr]ev\.)\s+v?\d+(?!\w|\\?\.\d|-\d)"
+    r"|\bSTDO\s+[Vv]?\d+(?!\w|\\?\.\d)"
+)
 # The rule: a protocol or scheme identifier that a schema fixes, as a field's
 # only value or one of its closed set of values, is an id, and the schema is
 # its binding place. The check reads a versioned identifier, such as the
@@ -405,11 +419,25 @@ _STRUCTURE = (
     r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|tables?|lists?|clauses?)"
 )
 _ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _STRUCTURE + r"\b", re.I)
+# An element that carries an id, such as a requirement, family or scenario, is cited
+# by its id, so an ordinal with its kind names it by its place ("the second requirement",
+# "the 2nd family"), as does a direction ("the requirement above", "the decisions below").
+# "Decision" alone also names a judgment's value, whose order in its declared list is
+# what the list means ("the first decision each judgment lists"), so only a direction
+# makes it a place.
+_ELEMENT_KINDS = (
+    r"requirements?|famil(?:y|ies)|scenarios?|ADRs?|acceptance\s+criteri(?:on|a)|criteri(?:on|a)"
+)
 _DIRECTION = re.compile(
     r"\b(?:the|this|that|these|those)\s+(?P<position>(?:(?!" + _ORDINAL_WORD
     + r"\b|next\b|previous\b|following\b|preceding\b)[\w-]+\s+)?(?:" + _STRUCTURE[3:-1]
-    + r"|items?|entries|entry|cells?|steps)\s+(?:above|below))\b",
+    + r"|items?|entries|entry|cells?|steps|decisions?|" + _ELEMENT_KINDS + r")\s+(?:above|below))\b",
     re.I,
+)
+_ORDINAL_ELEMENT = re.compile(
+    r"(?<![-\w])(?i:the|its|their)\s+(?P<position>(?i:" + _ORDINAL_WORD[3:-1] + r"|\d+(?:st|nd|rd|th))"
+    r"(?:\s+" + _NUMBER_WORD + r")?\s+(?i:" + _ELEMENT_KINDS + r"))\b"
+    r"(?!\s+(?:surfaces?|files?|pages?|sets?|kinds?|classes|class|waves?|templates?|records?|carriers?))"
 )
 # A direction that alone identifies what it cites: after "as" or "see", or a
 # pronoun or "is" with a word that says the text is there. A direction after
@@ -1048,7 +1076,7 @@ def _scan_segment(
         text = declared.sub(lambda match: _MASK * len(match.group(0)), text)
     found: list[tuple[str, str, int]] = []
     taken: list[tuple[int, int]] = []
-    for pattern in (_NAME_WITH_VERSION, _KEBAB_WITH_VERSION):
+    for pattern in (_NAME_WITH_VERSION, _FILE_WITH_VERSION, _KEBAB_WITH_VERSION):
         for match in pattern.finditer(text):
             if not any(start <= match.start() < end for start, end in taken):
                 if pattern is _KEBAB_WITH_VERSION and match.group(0) in protocol_ids:
@@ -1065,6 +1093,9 @@ def _scan_segment(
     line_names = [match.span() for match in _LINE_NAME.finditer(text)]
     for match in _LINE_NAME.finditer(text):
         found.append(("release-version", match.group(0), match.start()))
+    for match in _SINGLE_VERSION.finditer(text):
+        if not any(start <= match.start() < end for start, end in taken + line_names):
+            found.append(("release-version", match.group(0), match.start()))
     for match in _TWO_PART.finditer(text):
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
@@ -1095,8 +1126,13 @@ def _scan_segment(
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _DIRECTION, _BARE_DIRECTION):
+    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _DIRECTION, _BARE_DIRECTION):
         for match in pattern.finditer(text):
+            if pattern is _ORDINAL_ELEMENT and any(
+                start <= match.start("position") < start + len(value)
+                for kind, value, start in found if kind == "ordinal"
+            ):
+                continue
             found.append(("ordinal", match.group("position"), match.start("position")))
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
@@ -1183,6 +1219,9 @@ def scan_page(
             for value, at_basis in segments:
                 if place == "evidence-record" and value in quoted:
                     continue
+                if definition and _POSITIONAL_POINTER.match(value):
+                    # a JSON Pointer that names a list's member by its index names a place
+                    found.append(("ordinal", value, value, at_basis))
                 found.extend(
                     (kind, text_, value, at_basis)
                     for kind, text_ in _scan_segment(value, protocol_ids, held, declared)
@@ -1217,20 +1256,30 @@ def scan_page(
                 and _method_release(kind, value, segment, basis_values)
             )
             if not allowed:
-                breaches.append(Breach(shown, number, kind, value, in_code))
-    if not is_json and "ordinal" not in exempt:
+                breaches.append(
+                    Breach(shown, number, kind, value, in_code, _exact_advice(kind, value, segment, basis_values, held))
+                )
+    if not is_json:
         breaches.extend(
-            Breach(shown, number, "ordinal", value, False)
-            for number, value in _wrapped_positions(lines, skip)
+            Breach(shown, number, kind, value, False)
+            for number, kind, value in _wrapped_positions(lines, skip)
+            if kind not in exempt
         )
         breaches.sort(key=lambda breach: breach.line)
     return breaches
 
 
-_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _DIRECTION, _BARE_DIRECTION)
+_POSITIONS = (
+    *(("ordinal", pattern) for pattern in (
+        _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _ORDINAL_ELEMENT, _DIRECTION,
+        _BARE_DIRECTION,
+    )),
+    ("section-number", _SECTION_WORD),
+    ("line-range", _LINES),
+)
 
 
-def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str]]:
+def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str, str]]:
     """(line, text) for each positional citation that wraps across a line of a
     prose paragraph; a table row, a heading, a fenced block and a skipped line
     end a paragraph, so no phrase is read across them."""
@@ -1243,14 +1292,17 @@ def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str]
             for number, line in paragraph:
                 starts.append((len(joined), number))
                 joined += line.strip() + " "
-            for pattern in _POSITIONS:
+            for kind, pattern in _POSITIONS:
                 for match in pattern.finditer(joined):
+                    # A match that a line holds whole is the line's own; one that crosses
+                    # a line is reported at the line where its position starts.
                     group = "position" if "position" in pattern.groupindex else 0
-                    start, end = match.start(group), match.end(group)
+                    start, end = match.start(), match.end()
                     first = max(number for offset, number in starts if offset <= start)
                     last = max(number for offset, number in starts if offset < end)
                     if first != last:
-                        found.append((first, " ".join(match.group(group).split())))
+                        at = max(number for offset, number in starts if offset <= match.start(group))
+                        found.append((at, kind, " ".join(match.group(group).split())))
         paragraph.clear()
 
     fence = None
@@ -1680,7 +1732,7 @@ def _members(
         elif basis is not None:
             standards, where, owner = basis, "the basis's standards", "the basis"
         else:
-            return None, "", ""
+            return None, BASIS_WANTED, ""
         if (standards / f"{name}.md").is_file():
             return standards / f"{name}.md", f"{where}/{name}.md", ""
         own = index.get(name, [])
@@ -1717,6 +1769,36 @@ def _basis_root(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
 
 def _release_version(value: str) -> str:
     return re.sub(r"-?rc[._]?(\d+)$", r"-rc.\1", value.removeprefix("v").replace("_", "."))
+
+
+# The advice for an exact value, by whose value it is: the method's release, a value a
+# binding place of this Product holds, or a version of a third party or of this Product
+# that no binding place holds yet.
+_METHOD_ADVICE = (
+    "the method's release is named only at the basis, constitution.stdo of the Product Definition; "
+    "call it the basis, or cite its standard by name"
+)
+_VERSION_ADVICE = (
+    "a third party's version lives in its binding place, a package manifest or the page what.dependencies "
+    "locates, and this Product's own version in its package manifest; name the place, not the value"
+)
+_METHOD_VERSION_NAME = re.compile(r"(?i)^stdo\b")
+# A JSON Pointer in the Product Definition that names a member of a list by its index,
+# such as `#/constitution/entrypoints/0`: inserting a member ahead of it moves what it names.
+_POSITIONAL_POINTER = re.compile(r"^#(?:/[^/]*)*?/\d+(?:/|$)")
+
+
+def _exact_advice(
+    kind: str, value: str, segment: str, basis_values: frozenset[str], held: frozenset[str]
+) -> str:
+    """The advice that fits an exact value's case, or "" for the kind's own."""
+    if kind not in EXACT_VALUE_KINDS:
+        return ""
+    if _method_release(kind, value, segment, basis_values) or _METHOD_VERSION_NAME.match(value):
+        return _METHOD_ADVICE
+    if _copies_held(kind, value, held - basis_values):
+        return f"a binding place of this Product holds {value}; name that place, such as its package manifest, not the value"
+    return _VERSION_ADVICE if kind == "release-version" else ""
 
 
 def _method_release(kind: str, value: str, segment: str, basis_values: frozenset[str]) -> bool:
@@ -2295,6 +2377,8 @@ def check_references(
     member = _members(labels, basis_root, bound.root, bound)
     targets = _Targets()
     unresolved: list[dict[str, Any]] = []
+    # The citations in plain words that name a standard of the basis the store does not hold.
+    wanting = 0
     # An id citation is checked only where it has the shape of an id the Product declares;
     # it resolves to an id a page of the Product or a standard of the basis declares.
     elements = pages.elements
@@ -2358,7 +2442,9 @@ def check_references(
             unresolved.extend(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
                 for item in ambiguous
+                if item["reason"] != BASIS_WANTED
             )
+            wanting += sum(item["reason"] == BASIS_WANTED for item in ambiguous)
             if path.suffix.lower() in _MARKDOWN_SUFFIXES:
                 found.extend(
                     Breach(shown, line, "dead-citation", cited, False, advice)
@@ -2384,6 +2470,14 @@ def check_references(
     # narrowed one.
     for value in absent:
         invalid.setdefault(value, NAMED_ABSENT)
+    # A predicate whose pages cite the method's standards in plain words, run on a store
+    # that does not hold the basis or holds it failing verification, cannot resolve those
+    # citations, so it judges none of them: the report is invalid. A measure keeps the note.
+    if bound.adoption_recorded and store is not None and basis_root is None and wanting:
+        invalid.setdefault(
+            bound.definition, f"{BASIS_UNREAD}{wanting} cite them in plain words, and {basis_reason}"
+        )
+        problems.add(bound.definition)
     if not pages_checked:
         for value in [value for value in selected if value not in absent] if selected else [bound.root]:
             invalid.setdefault(value, READ_NOTHING)
@@ -2469,29 +2563,76 @@ def render_text(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _cited_target(bound: Surfaces, target: str, basis_root: Path | None) -> tuple[Path | None, str]:
-    """The page and anchor a `--cited` target names: `<path>#<anchor or heading
-    words>`, the path from product.source_project or, failing that, from the
-    basis; a bare id has no page."""
+def _cited_target(
+    bound: Surfaces, pages: "_Pages", target: str, basis_root: Path | None, member: Any
+) -> tuple[Path | None, str, str]:
+    """The page, anchor and shown name a `--cited` target names: `<page>#<anchor or
+    heading words>` or a bare id. The page is a path from the Product's root, the
+    name or end of a path of one page on a declared surface, or a standard's name as
+    the plain form gives it. A target that names no page, no heading, alias or id of
+    its page, or an id that no page declares or holds, is an error."""
     if "#" not in target:
-        return None, target
+        token = re.compile(r"(?<![\w-])" + re.escape(target) + r"(?![\w-])")
+        if target not in pages.elements and target not in pages.declared and not any(
+            token.search(text) for path, text in pages.texts.items() if pages.place_of[path] not in SKIPPED_PLACES
+        ):
+            raise StdoError(f"--cited {target}: no page declares or holds {target}")
+        return None, target, target
     path, _, fragment = target.partition("#")
     anchor = fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else _anchor_slug(fragment)
-    page = Path(os.path.normpath(bound.root / path))
-    if not page.exists() and basis_root is not None and (basis_root / path).exists():
+    page: Path | None = None
+    shown = ""
+    direct = Path(os.path.normpath(bound.root / path))
+    named = sorted(
+        candidate for candidate in pages.texts
+        if pages.place_of[candidate] not in SKIPPED_PLACES
+        and (candidate.name == path or _shown(candidate, bound.root).endswith("/" + path.lstrip("./"))
+             or (not Path(path).suffix and candidate.stem == path))
+    )
+    standard, where, advice = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", "")
+    if standard is not None and advice:
+        standard = None
+    if direct.is_file():
+        page, shown = direct, _shown(direct, bound.root)
+    elif Path(path).suffix and len(named) == 1:
+        page, shown = named[0], _shown(named[0], bound.root)
+    elif standard is not None:
+        page, shown = standard, where if where.endswith(".md") else f"{where}/{standard.name}"
+    elif len(named) == 1:
+        page, shown = named[0], _shown(named[0], bound.root)
+    elif basis_root is not None and (basis_root / path).is_file():
         page = Path(os.path.normpath(basis_root / path))
-    return page, anchor
+        shown = f"the basis's {path}"
+    if page is None:
+        if len(named) > 1:
+            raise StdoError(
+                f"--cited {target}: {path} names {len(named)} pages, "
+                + ", ".join(_shown(candidate, bound.root) for candidate in named)
+                + "; give its path from the Product's root"
+            )
+        raise StdoError(
+            f"--cited {target}: {path} names no page: it is neither a path from the Product's root, "
+            "a page on a declared surface nor a standard of the method"
+        )
+    anchors = _Targets().anchors(page)
+    if page.suffix in {".md", ".markdown", ".html", ".htm"} and anchors is not None and anchor not in anchors:
+        raise StdoError(
+            f"--cited {target}: {anchor} names no heading, alias or id of {shown}; a heading renamed without "
+            "an alias leaves its citers as dead citations, which check-references lists"
+        )
+    return page, anchor, shown
 
 
 def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str, Any]:
     """Every citation, on the Product's declared surfaces, of one heading or
-    declared id (`<path>#<anchor>`) or of one id (a bare token), whether or not
-    it resolves now: the cost of a rename before it, the repair list after."""
+    declared id (`<page>#<anchor>`) under any of its names, or of one id (a bare
+    token): the cost of a rename before it, and after a rename that left an alias,
+    the citers still to update. A target that names nothing is an error."""
     bound = definition_surfaces(definition)
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root, bound)
-    page, anchor = _cited_target(bound, target, basis_root)
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member)
     names = frozenset({anchor})
     if page is not None:
         # a heading is cited under any of its names: its anchor and each alias written at it
@@ -2519,6 +2660,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         "kind": CITATIONS_KIND,
         "definition": str(bound.definition),
         "cited": target,
+        "target": shown_target if page is None else f"{shown_target}#{anchor}",
         "page": None if page is None else _shown(page, bound.root),
         "anchor": anchor,
         "basis_standards": _basis_standing(basis_root, basis_reason),
@@ -2533,7 +2675,7 @@ def render_citations(listing: dict[str, Any]) -> str:
     basis = listing.get("basis_standards") or {}
     if basis and not basis.get("read"):
         lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
-    lines.append(f"{listing['count']} citations of {listing['cited']}")
+    lines.append(f"{listing['count']} citations of {listing.get('target', listing['cited'])}")
     return "\n".join(lines)
 
 

@@ -111,7 +111,12 @@ page. A Product governed on an earlier basis moves its basis to this
 release, is measured by the reference check, repairs its pages under its
 own admitted work item, and then records its adoption; until a Product
 records it, the reference check measures that Product's pages and is no
-predicate over them. The bootstrapping procedure, the routes
+predicate over them. A move from another version line first sets
+`constitution.stdo.selector` to this line by hand, since `adopt` resolves
+within the selector's line. A citation of a numbered anchor of the earlier
+release keeps no alias and is rewritten to the heading's present anchor. A
+predicate run on a store that does not hold its basis is invalid where its
+pages cite the method's standards in plain words. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap` and `ticket-build`
 frames and Getting Started's New Project route to the rule.
 

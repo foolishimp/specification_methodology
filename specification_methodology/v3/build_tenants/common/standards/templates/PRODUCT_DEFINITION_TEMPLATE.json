@@ -44,7 +44,7 @@
       }
     ],
     "agent_bootstrap": {
-      "entrypoint": "#/constitution/entrypoints/0",
+      "entrypoint": "standards/frames/bootstrap.md",
       "targets": [
         "./AGENTS.md",
         "./CLAUDE.md"

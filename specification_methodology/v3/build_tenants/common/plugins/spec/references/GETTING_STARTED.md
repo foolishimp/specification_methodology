@@ -12,7 +12,10 @@ Product retains its selected complete method and frame basis until its own
 authorized adoption. An existing Product that moves its basis to this release
 is measured by `stdo check-references`, repairs its pages under its own work
 item, and then records its adoption of SPEC_METHOD, Reference binding, in
-its Product Definition, at `constitution.stdo.adopted`. The fixed bootstrap
+its Product Definition, at `constitution.stdo.adopted`. From another version
+line it first sets `constitution.stdo.selector` to this line by hand, since
+`adopt` resolves within the selector's line, and it rewrites each citation of
+a numbered anchor of its earlier release, which keeps no alias. The fixed bootstrap
 below is for a Product explicitly selecting this release.
 
 ## Contents

@@ -328,7 +328,9 @@ schema or agent file may silently replace the basis selected in the
 Product Definition (P6, P3).
 
 `constitution.agent_bootstrap` embeds no other constitution. It names one
-basis-qualified bootstrap entrypoint and the local instruction files (such
+basis-qualified bootstrap entrypoint, by the `uri` of the
+`constitution.entrypoints` member it loads, never by that member's index,
+and the local instruction files (such
 as `AGENTS.md` or `CLAUDE.md` targets) whose small discovery block the
 manager owns between explicit markers. Each target is a portable relative
 path resolved against `product.source_project`; absolute paths, parent
@@ -491,7 +493,10 @@ as data. It exits 0 when it finds no breach or its report is a measure, 1
 when it finds a breach the rule binds, and 2 when the definition cannot be
 read or the report is invalid. It reads files only and writes nothing; it
 reads the basis's standards where the store holds the basis, and the report
-says when it does not (P5, P3).
+says when it does not. A predicate whose pages cite the method's standards
+in plain words cannot judge those citations without them, so its report on
+a store that does not hold the basis is invalid; a measure keeps the note
+(P5, P3).
 
 The command learns what to read from the Product Definition and from
 properties of the files, and keeps no list of waived files (P6, P3):
@@ -573,22 +578,30 @@ condition or other part; an ordinal, opening or closing word that names a
 part of a page or a part of a named element; an ordinal that names any
 thing by its place in a list a direction from the citing text points to; a
 part of a page named by its neighbour or by its direction from the citing
-text; a direction that alone stands for what it cites) and a line or line
+text; a direction that alone stands for what it cites; a JSON Pointer in
+the Product Definition that names a member of a list by its index, such as
+`#/constitution/entrypoints/0`) and a line or line
 range, also where the words wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
 A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,
 such as the byte total "routes 169318", counts and names no part.
-"Above" or "below" after what the thing is, such as a predicate or a named
-term, and the next step of a procedure name no place and are not
-positions. The check knows an id by its form, a token of letters and
+"Above" or "below" after a predicate or a named term, which a name
+cites, and the next step of a procedure name no place and are not
+positions. After the kind of a part of a page or of an element that
+carries an id, such as a table, a requirement, a family, a decision or an
+acceptance criterion, the direction alone cites it, so it names a place,
+as does an ordinal, in words or digits, before that kind. The check knows an id by its form, a token of letters and
 digits, such as a requirement's acceptance id, and a UUID as an id, not a
 digest. It reads a two-part number as a version only where a word places
 it as one: a leading `v`, a series, a release word, "or later" or "or
 earlier", a release it came or went with, or a code name whose words say
 version, needed or required and whose value it is, both in backticks, such
-as a constant `GIT_NEEDED`; a bare one is a decimal. It
+as a constant `GIT_NEEDED`; a bare one is a decimal. It reads a number of
+one part as a version where a word names it one: after the word version,
+revision or rev., after the method's name, and after `-v` in a name, as
+in a file name that carries a version of one or two parts. It
 reads a versioned identifier, such as the release profile `stable-v1`, as a
 schema-fixed id of the rule where a JSON Schema among the Product's
 authored surfaces fixes it with `const` or `enum` in a subschema.
@@ -611,7 +624,8 @@ check reports a release version wherever it stands.
 A third party's version that the Product depends on, such as the version
 of a tool it runs, is an exact identity like any other: its binding place
 is a package manifest or the page `what.dependencies` locates, and a copy
-elsewhere counts. A version, digest or versioned name that "such as", "for
+elsewhere counts. The check reports such a copy where a word places it as
+a version; a bare copy, which it reads as a decimal, binds the author. A version, digest or versioned name that "such as", "for
 example", "for instance" or "e.g." introduces is an example of a form and
 binds nothing; the check reports it only where it equals the basis or a
 value a binding place holds, which makes it a copy. Positional references
@@ -688,11 +702,14 @@ string in a JSON file other than a Product Definition are not resolved,
 and `--cited` does not list them: on a rename they stay the author's to
 change (P3, P5).
 
-`--cited <path>#<anchor or heading words>` lists, in text and as data,
+`--cited <page>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading under any of its names, or of a declared
-id, on the declared surfaces, whether it resolves or not, the path read
-from the source project or else from the basis; `--cited <id>` lists each
-line that holds the id as a whole token. A rename is one edit: rename the
+id, on the declared surfaces. The page is a path from the source project,
+the name or the end of the path of one page on a declared surface, or a
+standard's name, which names the method's standard as the plain form
+does; `--cited <id>` lists each line that holds the id as a whole token.
+A page it cannot find, a heading, alias or id the page does not hold and
+an id no page declares or holds are errors, exit 2, never an empty list. A rename is one edit: rename the
 heading and leave its earlier anchor as an alias on the line after it.
 Every citer still resolves and `--cited` lists it under either name; the
 citers may move to the new name at leisure. A rename that leaves no alias
@@ -708,7 +725,9 @@ reference rule" in its text and as `standing` and `standing_reason` in its
 data, and exits 0 for those breaches. The check reads no release version
 to decide this, and no caller states it. An existing Product moves its
 basis, is measured, repairs its pages under its own work item, and then
-records its adoption. A heading a release renames keeps its earlier anchor
+records its adoption. A move to another version line first sets
+`constitution.stdo.selector` to that line by hand, since `adopt` resolves
+within the selector's line. A heading a release renames keeps its earlier anchor
 as an alias, except a numbered anchor of a release whose headings carried
 numbers, such as `#9-evidence`: a citation of one is a dead citation, and
 the author rewrites it to the heading's present anchor (P5, P6).

@@ -29,6 +29,7 @@ from stdo_toolchain.reference_binding import (
     KINDS,
     check_references,
     cited_by,
+    exit_status,
     render_text,
     scan_page,
 )
@@ -366,7 +367,7 @@ class NewProjectSteelThread(unittest.TestCase):
             code, text = run_main("--store", str(store.root), "status", "--definition", str(definition), "--verify")
             self.assertEqual(code, 0, text)
             self.assertEqual(json.loads(text)["failures"], [])
-            code, text = run_main("check-references", "--definition", str(definition))
+            code, text = run_main("--store", str(store.root), "check-references", "--definition", str(definition))
             self.assertEqual(code, 0, text)
 
             # The next release of the selected line.
@@ -2036,11 +2037,16 @@ class Citations(unittest.TestCase):
             self.assertEqual(sorted(set(dead) - {("specification/requirements/README.md", 17)}), self.CITED)
             self.assertEqual(len(dead), len(self.CITED) + 1)
             self.assertFalse(after["valid"])
-            # after the rename the listing still names the citers, for the repair
+            # a name the page no longer holds is no target; the check's dead citations are the repair list
+            with self.assertRaisesRegex(StdoError, "product-terms names no heading, alias or id"):
+                cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)
+            # with the alias the rename leaves, the listing names the citers under either name
+            page.write_text(page.read_text().replace(
+                "## Product Vocabulary\n", '## Product Vocabulary\n<a id="product-terms"></a>\n'))
             self.assertEqual(
                 [(item["path"], item["line"]) for item in
-                 cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)["citations"]],
-                self.CITED,
+                 cited_by(definition, "specification/PRODUCT.md#product-vocabulary", store=store)["citations"]],
+                [(path, line + 1 if path == "specification/PRODUCT.md" else line) for path, line in self.CITED],
             )
 
     def test_a_citation_into_the_basis_resolves_only_where_the_store_holds_the_basis(self) -> None:
@@ -2408,6 +2414,146 @@ class DeadIds(unittest.TestCase):
             listing = cited_by(definition, "LP-RENEWALS")
             self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
                              [("specification/requirements/RENEWALS.md", 8)])
+
+
+class MissedForms(unittest.TestCase):
+    """The cold review's F4 probes: forms the rule names that the check missed, and the
+    single-part versions the rule now names."""
+
+    PAGE = (
+        "# Renewal Requirements\n\n"
+        "The second requirement in the loans file covers returns.\n"  # 3
+        "The 2nd requirement covers fines.\n"  # 4
+        "The last requirement covers holds.\n"  # 5
+        "The second family covers notices.\n"  # 6
+        "See the first acceptance criterion of REQ-LOAN-001.\n"  # 7
+        "The rules were agreed in loans-v2.0.md and loans-v2.md.\n"  # 8
+        "The draft loans-v2.0 was superseded.\n"  # 9
+        "This is version 2 of the policy and revision 3 of the form.\n"  # 10
+        "It follows STDO V3.\n"  # 11
+        "The renewal follows the requirement above.\n"  # 12
+        "The limit is set in section\n4.2 of the product page, as lines\n12-20 of loans.md say.\n"  # 13-15
+        "A second requirement surface and a decimal 4.2 are lawful.\n"  # 16
+        "The desk job runs Python 3.13.\n"  # 17
+        "It extends the\nsecond requirement of the loans page.\n"  # 18-19
+        "The license reads Version 2\\.0 in the pattern.\n"  # 20
+    )
+
+    def test_each_probe_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/RENEWALS.md", self.PAGE)
+            found = sorted((line, kind, text) for _, line, kind, text in lines_of(check_references(definition)))
+            self.assertEqual(found, sorted([
+                (3, "ordinal", "second requirement"),
+                (4, "ordinal", "2nd requirement"),
+                (5, "ordinal", "last requirement"),
+                (6, "ordinal", "second family"),
+                (7, "ordinal", "first acceptance criterion"),
+                (8, "version-in-name", "loans-v2.0.md"),
+                (8, "version-in-name", "loans-v2.md"),
+                (9, "version-in-name", "loans-v2.0"),
+                (10, "release-version", "version 2"),
+                (10, "release-version", "revision 3"),
+                (11, "release-version", "STDO V3"),
+                (12, "ordinal", "requirement above"),
+                (13, "section-number", "section 4.2"),
+                (14, "line-range", "lines 12-20"),
+                (19, "ordinal", "second requirement"),
+            ]))
+
+
+class Messages(unittest.TestCase):
+    """F11: each kind's message fits its case: a release address, a third party's version,
+    a value a binding place of the Product holds."""
+
+    def test_the_advice_fits_the_case(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "build_tenants/main/src/package.json", '{"name": "main", "version": "1.2.3"}\n')
+            write(root / "specification/GOALS.md", (
+                "# Goals\n\n"
+                "Built on [the release](stdo://releases/v1.0.0/).\n"  # 3
+                "The desk needs Python 3.12 or later.\n"  # 4
+                "This Product is at 1.2.3 now.\n"  # 5
+            ))
+            advice = {(item["line"], item["kind"]): item["instead"] for item in check_references(definition)["breaches"]}
+            self.assertIn("the method's release is named only at the basis", advice[(3, "version-in-name")])
+            self.assertIn("a third party's version lives in its binding place", advice[(4, "release-version")])
+            self.assertIn("a binding place of this Product holds 1.2.3", advice[(5, "release-version")])
+
+
+class CitedTargets(unittest.TestCase):
+    """F7: `--cited` takes a path from the Product's root, a page's name on a declared surface
+    or a member's name, and resolves it to one target; a target that names nothing is an
+    error, never "0 citations"."""
+
+    CITERS = Citations.CITERS
+    project = Citations.project
+
+    def test_each_way_of_naming_a_target_and_the_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            base = ("--store", str(store.root), "check-references", "--definition", str(definition), "--cited")
+            code, text = run_main(*base, "PRODUCT.md#product-terms")
+            self.assertEqual((code, text.splitlines()[-1]), (0, "7 citations of specification/PRODUCT.md#product-terms"))
+            code, text = run_main(*base, "SPEC_METHOD#Reference binding")
+            self.assertEqual(code, 0, text)
+            self.assertIn("specification/requirements/README.md:14", text)
+            self.assertTrue(text.splitlines()[-1].endswith("citations of the basis's standards/SPEC_METHOD.md#reference-binding"))
+            for target, reason in (
+                ("specification/NOPE.md#x", "names no page"),
+                ("specification/PRODUCT.md#no-such-heading", "names no heading, alias or id of specification/PRODUCT.md"),
+                ("NOPE-1", "no page declares or holds NOPE-1"),
+            ):
+                code, text = run_main(*base, target)
+                self.assertEqual(code, 2, target)
+                self.assertIn(reason, text, target)
+
+
+class JudgedWithoutBasis(unittest.TestCase):
+    """F8: a judged run that cannot resolve the citations into the basis, because the store
+    does not hold the basis, is invalid; a measured run keeps its note."""
+
+    def test_a_judged_run_needs_the_basis_and_a_measure_notes_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), BASIS_STANDARDS)
+            on_basis(definition, "stdo://releases/v9.9.9/")
+            report = check_references(definition, store=store)
+            self.assertEqual([item["path"] for item in report["invalid"]], ["stdo_default.json"])
+            self.assertIn("cite them in plain words, and the store does not hold the basis",
+                          report["invalid"][0]["reason"])
+            code, _ = run_main("--store", str(store.root), "check-references", "--definition", str(definition))
+            self.assertEqual(code, 2)
+            record_adoption(definition, [])
+            report = check_references(definition, store=store)
+            self.assertEqual((report["invalid"], exit_status(report)), ([], 0))
+            self.assertIn("citations into the basis's standards are not resolved", render_text(report))
+
+
+class PositionalPointer(unittest.TestCase):
+    """F5: the definition names its bootstrap entrypoint by name, and the check reports a JSON
+    Pointer that names an element of a list by its index in the definition's own references."""
+
+    def test_the_template_names_the_entrypoint_and_an_index_is_reported(self) -> None:
+        template = json.loads((SHIPPED_TEMPLATES / "PRODUCT_DEFINITION_TEMPLATE.json").read_text())
+        entrypoint = template["constitution"]["agent_bootstrap"]["entrypoint"]
+        self.assertIn(entrypoint, [entry["uri"] for entry in template["constitution"]["entrypoints"]])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            document = json.loads(definition.read_text())
+            document["constitution"]["agent_bootstrap"] = {
+                "entrypoint": "#/constitution/entrypoints/0", "targets": ["./AGENTS.md"]}
+            write(definition, json.dumps(document, indent=2) + "\n")
+            found = [(kind, text) for path, _, kind, text in lines_of(check_references(definition))
+                     if path == "stdo_default.json"]
+            self.assertEqual(found, [("ordinal", "#/constitution/entrypoints/0")])
 
 
 class SupersededRecords(unittest.TestCase):

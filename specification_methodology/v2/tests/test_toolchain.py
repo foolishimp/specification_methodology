@@ -286,7 +286,7 @@ def definition_document(repository: Path, basis_uri: str, digest: str) -> dict:
                 }
             ],
             "agent_bootstrap": {
-                "entrypoint": "#/constitution/entrypoints/0",
+                "entrypoint": "standards/SPEC_METHOD.md",
                 "targets": ["./AGENTS.md", "./CLAUDE.md"],
             },
         },

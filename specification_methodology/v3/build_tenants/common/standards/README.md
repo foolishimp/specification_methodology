@@ -1,4 +1,4 @@
-# STDO V3
+# README
 
 This specification methodology is for construction and evaluation by
 actors with finite context, attention, time and capability. Its core
