@@ -191,8 +191,11 @@ class NewProjectSteelThread(unittest.TestCase):
             # the frame basis the definition locates is checked as a binding place
             self.assertEqual(report["places"]["located-binding-place"], ["specification/REFERENCE_FRAME_BASIS.md"])
             checked.add("specification/REFERENCE_FRAME_BASIS.md")
+            # and the definition itself, wherever it lies, as a binding place
+            self.assertEqual(report["places"]["binding-place"], ["stdo_default.json"])
+            checked.add("stdo_default.json")
             self.assertEqual(report["files_checked"], len(checked))
-            self.assertIn("0 breaches in 0 of 7 checked files", render_text(report))
+            self.assertIn("0 breaches in 0 of 8 checked files", render_text(report))
 
     def test_a_new_project_from_the_shipped_templates_inherits_only_their_breaches(
         self,
@@ -658,6 +661,7 @@ class PlacesByKind(unittest.TestCase):
                 [
                     "build_tenants/main/src/.claude-plugin/plugin.json",
                     "build_tenants/main/src/package.json",
+                    "stdo_default.json",
                 ],
             )
             write(root / ".gitattributes", "build_tenants/main/src/pnpm-lock.yaml linguist-generated\n")
@@ -666,20 +670,25 @@ class PlacesByKind(unittest.TestCase):
             )
 
     def test_a_page_the_definition_locates_by_a_field_holds_exact_values_not_the_basis(self) -> None:
-        """A composition's contract and a frame basis hold the exact versions, release
-        URIs and digests of what they bind; never the basis's own, a line name, a
-        versioned name or a position. A frame basis named with a fragment is only
-        that section. The same text on a page nothing locates is all breaches."""
+        """A composition's contract and a frame basis hold the exact versions and digests
+        of what they bind; never the method's release identity (a release URI or
+        version name of the method, whichever cut it names, the basis's version or
+        digest, or a digest beside a method release's name), a line name, a versioned
+        name or a position. A frame basis named with a fragment is only that section.
+        The same text on a page nothing locates is all breaches."""
         pins = (
-            "Pinned `stdo://releases/v2.5.1-rc.2/`, release v2.5.1-rc.2, manifest " + "ab" * 32 + ".\n"
+            "Pinned release v2.5.1-rc.2, manifest " + "ab" * 32 + ".\n"
             "Commit 9bff233c3f0e7d80f63307fa3b12800dd3db681c, short 9bff233c3.\n"
             "Not STDO 2.5, nor `dep-v1`, nor §4.\n"
             "Nor the basis 1.0.0, `stdo://releases/v1.0.0/` or " + "0" * 64 + ".\n"
+            "Nor the method's former cut `stdo://releases/v0.9.0/`, STDO 0.9.0, manifest " + "ef" * 32 + ".\n"
         )
         kept = [
             ("release-version", "STDO 2.5"), ("version-in-name", "dep-v1"), ("section-number", "§4"),
             ("version-in-name", "stdo://releases/v1.0.0/"), ("release-version", "1.0.0"),
             ("content-digest", "0" * 64),
+            ("version-in-name", "stdo://releases/v0.9.0/"), ("release-version", "0.9.0"),
+            ("content-digest", "ef" * 32),
         ]
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -706,7 +715,7 @@ class PlacesByKind(unittest.TestCase):
             self.assertEqual(
                 found["specification/requirements/OTHER.md"],
                 sorted(kept + [
-                    ("version-in-name", "stdo://releases/v2.5.1-rc.2/"), ("release-version", "v2.5.1-rc.2"),
+                    ("release-version", "v2.5.1-rc.2"),
                     ("content-digest", "ab" * 32), ("content-digest", "9bff233c3f0e7d80f63307fa3b12800dd3db681c"),
                     ("content-digest", "9bff233c3"),
                 ]),
@@ -1326,7 +1335,7 @@ class NoSilencing(unittest.TestCase):
             self.assertEqual(sorted(self.kinds_in(report, "specification/INTENT.md")), sorted(SILENCED_KINDS))
             self.assertEqual(sorted(self.kinds_in(report, "build_tenants/main/design/README.md")), sorted(SILENCED_KINDS))
             self.assertEqual(sorted(self.kinds_in(report, "specification/requirements/rules.json")), sorted(SILENCED_KINDS))
-            self.assertNotIn("binding-place", report["places"])
+            self.assertEqual(report["places"]["binding-place"], ["stdo_default.json"])
             self.assertNotIn("generated-page", report["places"])
 
     def test_a_declared_id_that_names_the_method_release_or_the_basis_is_not_exempt(self) -> None:
@@ -1422,6 +1431,85 @@ class NoSilencing(unittest.TestCase):
             write(root / ".ai-workspace/sprints/S-1.md", SILENCED)
             report = check_references(definition)
             self.assertIn({"path": ".ai-workspace/sprints", "reason": "record root the definition declares"}, report["not_read"])
+
+
+class MethodReleaseAtTheBasis(unittest.TestCase):
+    """The method's release identity, its release URI, version name or manifest digest,
+    is lawful only at the basis, `constitution.stdo`: a copy anywhere else is a breach
+    whether or not it equals the current basis, in a located binding place, a
+    dependency page, a package manifest and the definition's other fields."""
+
+    def test_a_copy_in_a_dependency_page_stays_a_breach_after_the_basis_moves(self) -> None:
+        text = "# Dependencies\n\nThe method: stdo://releases/v3.3.0/ (STDO 3.3.0).\nGit 2.38 or later.\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text())
+            document["what"]["dependencies"] = ["./specification/requirements/DEPENDENCIES.md"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / "specification/requirements/DEPENDENCIES.md", text)
+            found = {}
+            for uri in ("stdo://releases/v3.3.0/", "stdo://releases/v3.3.1/"):
+                on_basis(definition, uri)
+                found[uri] = [(kind, value) for path, _, kind, value in lines_of(check_references(definition))
+                              if path == "specification/requirements/DEPENDENCIES.md"]
+            self.assertEqual(
+                found["stdo://releases/v3.3.0/"],
+                [("version-in-name", "stdo://releases/v3.3.0/"), ("release-version", "3.3.0")],
+            )
+            self.assertEqual(found["stdo://releases/v3.3.1/"], found["stdo://releases/v3.3.0/"])
+
+    def test_a_copy_in_the_definition_outside_the_basis_is_a_breach(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            on_basis(definition, "stdo://releases/v3.3.0/")
+            document = json.loads(definition.read_text())
+            document["$schema"] = "stdo://releases/v3.3.0/standards/schemas/product-definition.schema.json"
+            document["local_constitution"]["overrides"] = [{
+                "uri": "./specification/PRODUCT.md#frames",
+                "overrides": ["stdo://releases/v3.3.0-rc.7/standards/ODD.md"],
+                "authority": ["./specification/INTENT.md"],
+                "applies_to": ["urn:test:product-definition:one"],
+            }]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / "build_tenants/main/src/package.json",
+                  json.dumps({"name": "x", "version": "1.2.3", "basis_id": "stdo-v3.3.0"}) + "\n")
+            report = check_references(definition)
+            self.assertEqual(
+                [(path, kind, text) for path, _, kind, text in lines_of(report)],
+                [
+                    ("build_tenants/main/src/package.json", "release-version", "v3.3.0"),
+                    ("stdo_default.json", "version-in-name", "stdo://releases/v3.3.0/"),
+                    ("stdo_default.json", "version-in-name", "stdo://releases/v3.3.0-rc.7/"),
+                ],
+            )
+            # the basis, the selector and an override named relative to the basis are lawful
+            document["$schema"] = "urn:stdo:schema:product-definition:3"
+            document["local_constitution"]["overrides"][0]["basis"] = "#/constitution/stdo/basis"
+            document["local_constitution"]["overrides"][0]["overrides"] = ["standards/ODD.md"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            self.assertEqual(
+                [path for path, *_ in lines_of(check_references(definition))],
+                ["build_tenants/main/src/package.json"],
+            )
+
+    def test_an_override_named_relative_to_the_basis_verifies_against_the_shipped_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["local_constitution"]["overrides"] = [{
+                "uri": "./specification/PRODUCT.md#product-terms",
+                "basis": "#/constitution/stdo/basis",
+                "overrides": ["standards/SPEC_METHOD.md#reference-binding"],
+                "authority": ["./specification/PRODUCT.md"],
+                "applies_to": ["urn:stdo:product-definition:new-product"],
+            }]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertEqual(json.loads(text)["failures"], [])
+            self.assertTrue(check_references(definition)["valid"], lines_of(check_references(definition)))
 
 
 class Adoption(unittest.TestCase):

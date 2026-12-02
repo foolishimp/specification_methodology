@@ -295,10 +295,18 @@ _ID_FIELD = re.compile(r"^(?:id|[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_id)$")
 _MASK = "⁠"
 DECLARING_PLACES = frozenset({"binding-place", "located-binding-place", "generated-record"})
 # The method's release named in a name or text: `stdo-v3.3.0`, `stdo-3.3.0-rc.7`,
-# `STDO 3.3.0`, `stdo_3_3_0`, and a release URI `stdo://releases/<cut>/`.
+# `STDO 3.3.0`, `stdo_3_3_0`, a release URI `stdo://releases/<cut>/` and a
+# version-line selector `stdo://channels/<line>`.
 _METHOD_RELEASE_NAME = re.compile(
-    r"(?i)(?<![A-Za-z0-9])stdo[-_ ]?v?\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?(?![0-9])|stdo://releases/"
+    r"(?i)(?<![A-Za-z0-9])stdo[-_ ]?v?\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?(?![0-9])|stdo://(?:releases|channels)/"
 )
+# The version a method release name carries.
+_METHOD_RELEASE_VERSION = re.compile(
+    r"(?i)(?<![A-Za-z0-9])stdo(?:[-_ ]?|://(?:releases|channels)/)v?(\d+[._]\d+(?:[._]\d+)?(?:-?rc[._]?\d+)?)(?![0-9])"
+)
+# The place of the basis in a Product Definition: the only place the method's
+# release identity is lawful.
+BASIS_PATH = ("constitution", "stdo")
 # A name that is a release name alone: `release-3.3.0`, `basis-v3.3.0`, `v3.3.0`.
 _RELEASE_NAME_ONLY = re.compile(
     r"(?i)^(?:(?:release|basis|stdo|cut|version)[-_]?)?v?\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?$"
@@ -888,11 +896,14 @@ def scan_page(
     two_part_lines: set[int] = frozenset(),
     declared: re.Pattern[str] | None = None,
     quoted: frozenset[str] = frozenset(),
+    definition: bool = False,
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions.
 
     `declared` masks the declared ids; `quoted` holds the JSON strings an
-    evidence record binds by their digest, which are not checked.
+    evidence record binds by their digest, which are not checked. In a binding
+    place the method's release identity is a breach except at the basis, which
+    only a Product Definition (`definition`) holds.
     """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
@@ -901,6 +912,13 @@ def scan_page(
     lines = text.splitlines()
     is_json = page is not None and page.suffix == ".json"
     is_markdown = page is None or page.suffix in {".md", ".markdown"}
+    strings: dict[int, list[tuple[tuple[Any, ...], str]]] | None = None
+    if is_json:
+        tokens = _json_strings(text)
+        if tokens is not None:
+            strings = {}
+            for number, path, value in tokens:
+                strings.setdefault(number, []).append((path, value))
     breaches: list[Breach] = []
     fence = None
     for number, line in enumerate(lines, 1):
@@ -913,38 +931,56 @@ def scan_page(
             in_code = fence is not None
         if number in skip:
             continue
-        found: list[tuple[str, str]] = []
+        # (kind, value, the segment it stands in, whether it stands at the basis)
+        found: list[tuple[str, str, str, bool]] = []
         if is_json:
-            for token in _JSON_STRING.finditer(line):
-                try:
-                    value = json.loads('"' + token.group(1) + '"')
-                except ValueError:
-                    value = token.group(1)
+            if strings is not None:
+                segments = [
+                    (value, definition and path[: len(BASIS_PATH)] == BASIS_PATH)
+                    for path, value in strings.get(number, [])
+                ]
+            else:
+                segments = []
+                for token in _JSON_STRING.finditer(line):
+                    try:
+                        segments.append((json.loads('"' + token.group(1) + '"'), False))
+                    except ValueError:
+                        segments.append((token.group(1), False))
+            for value, at_basis in segments:
                 if place == "evidence-record" and value in quoted:
                     continue
-                found.extend(_scan_segment(value, protocol_ids, held, declared))
+                found.extend(
+                    (kind, text_, value, at_basis)
+                    for kind, text_ in _scan_segment(value, protocol_ids, held, declared)
+                )
         else:
-            found.extend(_scan_segment(line, protocol_ids, held, declared))
+            found.extend(
+                (kind, value, line, False) for kind, value in _scan_segment(line, protocol_ids, held, declared)
+            )
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
-                    found.append(("numbered-heading", line.strip()))
+                    found.append(("numbered-heading", line.strip(), line, False))
         links = [link.span() for link in _LINK_WHOLE.finditer(line)]
         for link in _LINK_FRAGMENT.finditer(line):
             if page is None or anchors.numbered(page, link.group(1), link.group(2)):
-                found.append(("numbered-anchor", link.group(0)[2:-1]))
+                found.append(("numbered-anchor", link.group(0)[2:-1], line, False))
         for bare in _BARE_ANCHOR.finditer(line):
             if any(start <= bare.start() < end for start, end in links):
                 continue
             if page is None or anchors.numbered(page, bare.group(1), bare.group(2)):
-                found.append(("numbered-anchor", bare.group(0)))
-        for kind, value in found:
+                found.append(("numbered-anchor", bare.group(0), line, False))
+        for kind, value, segment, at_basis in found:
             allowed = kind in exempt and (
                 place != "located-binding-place"
                 or (
                     (binding_lines is None or number in binding_lines)
                     and _exact_identity(kind, value, basis_values, number in two_part_lines)
                 )
+            ) and not (
+                place in {"binding-place", "located-binding-place"}
+                and not at_basis
+                and _method_release(kind, value, segment, basis_values)
             )
             if not allowed:
                 breaches.append(Breach(shown, number, kind, value, in_code))
@@ -992,6 +1028,69 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_par
         line = version.removeprefix("v") + "."
         return not any(known.startswith(line) for known in basis_values)
     return False
+
+
+def _release_version(value: str) -> str:
+    return re.sub(r"-?rc[._]?(\d+)$", r"-rc.\1", value.removeprefix("v").replace("_", "."))
+
+
+def _method_release(kind: str, value: str, segment: str, basis_values: frozenset[str]) -> bool:
+    """Whether a value found in `segment`, one line or one JSON string, is the
+    method's release identity: a method release URI or name, a version that
+    equals the basis's or a method release name's in the same segment, or a
+    digest that equals the basis's or stands in a segment naming a method release."""
+    if kind == "version-in-name":
+        return bool(_METHOD_RELEASE_NAME.search(value))
+    named = {_release_version(match[1]) for match in _METHOD_RELEASE_VERSION.finditer(segment)}
+    if kind == "release-version":
+        version = _release_version(value)
+        return version in basis_values or version in named
+    if kind == "content-digest":
+        head = value.split("…")[0]
+        return bool(named) or any(known.startswith(head) for known in basis_values if len(known) == 64)
+    return False
+
+
+def _json_strings(text: str) -> list[tuple[int, tuple[Any, ...], str]] | None:
+    """(line, path, value) for each key and string value of a JSON text, the path
+    being the keys and indexes that lead to it, a key's path ending in the key
+    itself; None where the text is not JSON."""
+    try:
+        json.loads(text)
+    except ValueError:
+        return None
+    found: list[tuple[int, tuple[Any, ...], str]] = []
+    stack: list[list[Any]] = []  # [container, key or index, expecting a key]
+    index, line = 0, 1
+    while index < len(text):
+        character = text[index]
+        if character == "\n":
+            line += 1
+        elif character == "," and stack:
+            if stack[-1][0] == "object":
+                stack[-1][2] = True
+            else:
+                stack[-1][1] += 1
+        elif character == "{":
+            stack.append(["object", None, True])
+        elif character == "[":
+            stack.append(["array", 0, False])
+        elif character in "}]":
+            stack.pop()
+        elif character == '"':
+            end = index + 1
+            while text[end] != '"':
+                end += 2 if text[end] == "\\" else 1
+            value = json.loads(text[index : end + 1])
+            top = stack[-1] if stack else None
+            if top is not None and top[0] == "object" and top[2]:
+                top[1], top[2] = value, False
+                found.append((line, tuple(entry[1] for entry in stack), value))
+            else:
+                found.append((line, tuple(entry[1] for entry in stack), value))
+            index = end
+        index += 1
+    return found
 
 
 # --- The check -----------------------------------------------------------
@@ -1234,6 +1333,8 @@ def check_references(
                 not_read.setdefault(path, reason)
             else:
                 invalid.setdefault(path, reason)
+    # The Product Definition is a binding place, read whether or not a surface holds it.
+    labels.setdefault(bound.definition, set()).add("definition")
 
     protocol_ids: set[str] = set()
     # The values the basis and the binding places hold: an example of a form
@@ -1327,6 +1428,7 @@ def check_references(
                 two_part_lines=two_part_lines,
                 declared=declared_pattern,
                 quoted=frozenset(_quoted_strings(documents[path])) if place == "evidence-record" else frozenset(),
+                definition=path in bound.definitions,
             )
         )
 

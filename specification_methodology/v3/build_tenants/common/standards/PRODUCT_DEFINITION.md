@@ -512,7 +512,8 @@ properties of the files, and keeps no list of waived files (P6, P3):
   manifest designates or a changelog, and an evidence record, a file the
   Product's attribute files mark `stdo-evidence`, such as a recorded
   assessment or disposition, may hold versions, digests and versioned
-  names; their positional references still count, except in a quotation
+  names, a binding place never the method's release identity outside the
+  basis; their positional references still count, except in a quotation
   that an evidence record binds by its digest, a JSON string whose sibling
   `<field>_sha256` is the SHA-256 of its text, alone or with a line end,
   which is text kept verbatim;
@@ -521,7 +522,7 @@ properties of the files, and keeps no list of waived files (P6, P3):
   reference-frame basis or a third-party dependency's page under
   `what.dependencies` (with a fragment, only that section), may hold the
   exact versions, release URIs and digests of what it binds, never the
-  basis's version or digest, and a dependency's page also a two-part
+  method's release identity, and a dependency's page also a two-part
   version, such as a tool's least version, other than the basis's line;
   its line names, versioned names and positional references still count;
 - a generated record (an installed-release manifest or a lock file, each a
@@ -588,6 +589,19 @@ binds nothing; the check reports it only where it equals the basis or a
 value a binding place holds, which makes it a copy. Positional references
 count wherever they stand. A test input that holds a breach on purpose,
 such as a simulated tool's output, is a check fixture (P3, P6).
+
+The method's release identity, a `stdo://releases/` or `stdo://channels/`
+URI, a version name of the method (`STDO` or `stdo-` followed by a
+version) and the basis's manifest digest, is lawful only at the basis,
+`constitution.stdo` of the Product Definition. Anywhere else, in another
+field of the definition, a package manifest, a page the definition locates
+or any authored page, it is a breach whether or not it equals the basis,
+since a copy that equals the basis goes stale when the basis moves. The
+check reads a version or digest in the same line or JSON string as a method
+release's name as that release's; a digest elsewhere is the method's only
+where it equals the basis's. The definition names its schema by the
+schema's identity, and an override names a clause of the method relative
+to the basis (P3, P6).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:
@@ -734,6 +748,11 @@ category or from being listed in the overlay. Every local entry names (P6):
   authority that owns it;
 - the clause or ambiguity it overrides or resolves, where applicable; and
 - the exact scope to which it applies.
+
+An override of a clause of the method names the basis in its `basis`,
+`#/constitution/stdo/basis`, and each overridden clause by its path
+relative to the basis, as an entrypoint does, never by a release's address
+(P3).
 
 Each `local_constitution.disambiguations` binding additionally names (P1,
 P3):

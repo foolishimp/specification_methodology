@@ -449,6 +449,10 @@
         "uri": {
           "$ref": "#/$defs/referenceUri"
         },
+        "basis": {
+          "$ref": "#/$defs/referenceUri",
+          "description": "Reference to the constitutional basis against which each overridden clause resolves, as an entrypoint's does: `#/constitution/stdo/basis` for a clause of the method, so the override names the clause relative to the basis and never the release's address."
+        },
         "overrides": {
           "$ref": "#/$defs/nonEmptyReferences"
         },
