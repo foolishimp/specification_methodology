@@ -45,6 +45,7 @@ import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdt
 import { tmpdir } from "node:os"
 import { basename, dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { bindingOf } from "./binding.mjs"
 import { ofBundle, pack, read, unpack } from "./download.mjs"
 import { runGuide } from "./guide.mjs"
 
@@ -221,7 +222,7 @@ function cutRelease() {
   }
   cpSync(join(tenant, "packaging", "LICENSE"), join(stage, "LICENSE"))
   // The example binding names the canonical provider's pin and its index as the product binds them, written in at the cut (D268, D271).
-  writeFileSync(join(stage, "CONTEXT_BINDING.example.json"), exampleBinding(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"), pkg.binding.context))
+  writeFileSync(join(stage, "CONTEXT_BINDING.example.json"), exampleBinding(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"), bindingOf(pkg).context))
   // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003).
   writeFileSync(join(stage, "GETTING_STARTED.md"), readFileSync(join(tenant, "packaging", "GETTING_STARTED.md"), "utf8").replaceAll("<version>", version))
   facts.licence = licenceOf(join(stage, "LICENSE"))

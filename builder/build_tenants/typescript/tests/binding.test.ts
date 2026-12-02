@@ -10,14 +10,17 @@
  * of the outside assessment (D266). So a move of the release the product
  * gives, or of the context's pins, changes one authored file; a move of the
  * method release the product also stands on changes the definition file too. Records (the ticket lanes, the comments),
- * dependencies and what a build or a cut writes are not read.
+ * dependencies and what a build or a cut writes are not read. Within the
+ * binding the release's version is written once: the names made from it are
+ * forms that `scripts/binding.mjs` fills in (D276).
  *
  * @uses C14
- * @is REQ-INTERFACE-004 REQ-ALG-007
+ * @is REQ-INTERFACE-004 REQ-ALG-007 REQ-PARAM-001
  */
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
 import { describe, expect, it } from "vitest"
+import { GIT_NEEDED } from "../src/flows/workspace.js"
 import { RELEASE } from "../src/library/library.js"
 import { productBinding, tenant } from "./scenario_driver.js"
 
@@ -63,10 +66,18 @@ describe("REQ-INTERFACE-004 each identity the product gives or tests on is bound
     }
   })
 
-  it("each value the binding gives for the context is stated only in the package manifest", () => {
+  it("within the package manifest the release's version is written once, in the release's URI; the names made from it are forms filled in from it (D276)", () => {
+    const version = /releases\/v?([^/]+)\/$/.exec(bound.method_release.uri)?.[1] ?? ""
+    const manifest = readFileSync(join(product, MANIFEST), "utf8")
+    expect(manifest.split(version).length - 1).toBe(1)
+    expect(manifest).toContain(bound.method_release.uri)
+  })
+
+  it("the archive's name and address and the index id, filled in from the release, stand in no file of the product; each other value the binding gives for the context is stated only in the package manifest", () => {
     const c = bound.context
+    for (const value of [c.archive.name, c.archive.url, c.index_id]) expect(stating(value, files), value).toEqual([])
     const trial = Object.values(c.trial).filter((s): s is string => s !== null)
-    for (const value of [c.archive.name, c.archive.url, c.archive.sha256, c.providers.canonical, c.providers.source, c.index_id, ...trial]) {
+    for (const value of [c.archive.sha256, c.providers.canonical, c.providers.source, ...trial]) {
       expect(stating(value, files), value).toEqual([MANIFEST])
     }
   })
@@ -76,5 +87,14 @@ describe("REQ-INTERFACE-004 each identity the product gives or tests on is bound
     for (const value of [t.other_release.uri, t.other_release.manifest, t.case_release.uri, t.case_release.manifest]) {
       expect(stating(value, files), value).toEqual([MANIFEST])
     }
+  })
+})
+
+describe("REQ-PARAM-001 the least version of git is bound in one place (D277)", () => {
+  it("GIT_NEEDED, the code's, is the version the row of the parameters page states, so a change of the row without the code fails here", () => {
+    const page = readFileSync(join(product, "specification", "requirements", "PARAMETERS.md"), "utf8")
+    const rows = page.split("\n").filter((l) => l.startsWith("| The version of git the product needs |"))
+    expect(rows).toHaveLength(1)
+    expect(/\| (\d+(?:\.\d+)+) or later \|/.exec(rows[0] ?? "")?.[1]).toBe(GIT_NEEDED)
   })
 })

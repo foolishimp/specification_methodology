@@ -26,10 +26,11 @@ import { pathsOf, reference, sequence } from "../src/graph/terms.js"
 import { vectorsOf } from "../src/graph/walk.js"
 import { writeTerm } from "../src/graph/written.js"
 import { refusals, strays, type InForce } from "./event_log_terms.js"
+import { bindingAt } from "../scripts/binding.mjs"
 
 export const tenant = join(dirname(fileURLToPath(import.meta.url)), "..")
 
-/** What the product binds, in its one place, the package manifest (D271): the method release the library gives, and the full check's context inputs. */
+/** What the product binds, in its one place, the package manifest (D271): the method release the library gives, and the full check's context inputs, each form filled in from the release's identity (D276). */
 export interface ProductBinding {
   readonly method_release: { readonly uri: string; readonly manifest: string }
   readonly context: {
@@ -49,9 +50,8 @@ export interface ProductBinding {
   }
 }
 
-/** The binding of the tenant at `at`, this one where none is given, read from its package manifest (D271). */
-export const productBinding = (at: string = tenant): ProductBinding =>
-  (JSON.parse(readFileSync(join(at, "package.json"), "utf8")) as { readonly binding: ProductBinding }).binding
+/** The binding of the tenant at `at`, this one where none is given, read from its package manifest with each form filled in (D271, D276). */
+export const productBinding = (at: string = tenant): ProductBinding => bindingAt(at) as ProductBinding
 
 export const S1_FIXTURES = join(tenant, "tests", "fixtures", "stand-in", "s1")
 

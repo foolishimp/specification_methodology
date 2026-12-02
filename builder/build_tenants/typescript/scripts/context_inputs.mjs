@@ -34,11 +34,12 @@ import { createHash } from "node:crypto"
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
+import { bindingAt } from "./binding.mjs"
 
 const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
 /** What the product binds for the full check's context (D271). */
-const BOUND = JSON.parse(readFileSync(join(tenant, "package.json"), "utf8")).binding.context
+const BOUND = bindingAt(tenant).context
 /** The Purpose Context archive the method release ships, one Product under its single root purpose_context/: its name, the place the release publishes it and its sha256. Until the release is published it is found only where it is named or kept in the cache (D266). */
 const PRODUCTS = BOUND.archive
 /** The sha256 of each provider's PUBLIC_MANIFEST.json the check accepts, and what it is. */
