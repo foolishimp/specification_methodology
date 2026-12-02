@@ -323,11 +323,23 @@ _ORDINAL_WORD = (
     r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|closing|opening|penultimate)"
 )
 _NUMBER_WORD = r"(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+_PAGE_PARTS = (
+    r"(?:rows?|items?|sections?|paragraphs?|bullets?|clauses?|sentences?|columns?|"
+    r"parts?|headings?|subsections?|cases?|claims?)"
+)
 _ORDINAL = re.compile(
     r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )" + _ORDINAL_WORD + r"(?:\s+" + _NUMBER_WORD + r")?\s+"
-    r"(?:rows?|items?|sections?|paragraphs?|bullets?|clauses?|sentences?|columns?|"
-    r"parts?|headings?|subsections?|cases?|claims?)\b",
+    + _PAGE_PARTS + r"\b",
     re.I,
+)
+# Any kind of thing named by its place in a list a direction points to: "the
+# first decision listed below", "the last two rules given above". "The decision
+# listed below" names its kind, not a place, and is not one.
+_ORDINAL_LISTED = re.compile(
+    r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?P<position>(?i:"
+    r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|penultimate)"
+    r"(?:\s+" + _NUMBER_WORD + r")?\s+(?!" + _PAGE_PARTS + r"\b)[\w-]+(?:\s+[\w-]+)?\s+"
+    r"(?:listed|given|shown|named|stated|written)\s+(?:above|below)))\b"
 )
 # A law, acceptance line, step or other part of a named element, by its place
 # among its kind: only where the element is named, by its id or member's name
@@ -966,7 +978,7 @@ def _scan_segment(
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _DIRECTION, _BARE_DIRECTION):
+    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _DIRECTION, _BARE_DIRECTION):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group("position"), match.start("position")))
     for match in _LINES.finditer(text):
@@ -1098,7 +1110,7 @@ def scan_page(
     return breaches
 
 
-_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _DIRECTION, _BARE_DIRECTION)
+_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _DIRECTION, _BARE_DIRECTION)
 
 
 def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str]]:

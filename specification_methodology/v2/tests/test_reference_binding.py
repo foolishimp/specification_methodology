@@ -540,6 +540,9 @@ BREACHES = [
     ("It holds, as above; see below.", [("ordinal", "as above"), ("ordinal", "see below")]),
     ("The case falsifies this law, as stated below, and those stated above hold.", [("ordinal", "as stated below"), ("ordinal", "those stated above")]),
     ("What a digest establishes is stated above, by the fail-closed list above.", [("ordinal", "fail-closed list above"), ("ordinal", "is stated above")]),
+    # any kind of thing named by its place in a list a direction points to (the recheck's R-4)
+    ("`satisfied` maps to the judgment's positive decision, the first decision listed below.", [("ordinal", "first decision listed below")]),
+    ("The last two rules given above and the second judgment kind shown below hold.", [("ordinal", "last two rules given above"), ("ordinal", "second judgment kind shown below")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -590,6 +593,9 @@ LAWFUL = [
     "One step of a fold: the running result and the next entry give the next result; the next item is queued.",
     "Faithful refinement, defined above, holds; resumption (above) starts and the drift locks (below) hold.",
     "Authority kinds above and the functor-kind refs given below hold; it is below the Product boundary.",
+    # each names the thing, not its place: the nearest lawful text to the recheck's R-4
+    "`satisfied` maps to the judgment's positive decision, `valid`, `admitted`, `ready` or `satisfied` by its kind.",
+    "The decisions listed below hold, and the rules given above; a first decision is a judgment, listed below.",
 ]
 
 
@@ -2076,7 +2082,8 @@ class WrappedPositions(unittest.TestCase):
             write(
                 root / "specification/requirements/README.md",
                 "# Requirements\n\nSee its closing\nparagraph, and the last two\nrows, and REQ-X-001's last\n"
-                "acceptance line.\n\n| a | the first |\n| paragraph | b |\n\n```\nthe closing\nparagraph\n```\n",
+                "acceptance line, and the first\ndecision listed below.\n\n"
+                "| a | the first |\n| paragraph | b |\n\n```\nthe closing\nparagraph\n```\n",
             )
             self.assertEqual(
                 lines_of(check_references(definition)),
@@ -2084,6 +2091,7 @@ class WrappedPositions(unittest.TestCase):
                     ("specification/requirements/README.md", 3, "ordinal", "closing paragraph"),
                     ("specification/requirements/README.md", 4, "ordinal", "last two rows"),
                     ("specification/requirements/README.md", 5, "ordinal", "last acceptance line"),
+                    ("specification/requirements/README.md", 6, "ordinal", "first decision listed below"),
                 ],
             )
 
