@@ -99,10 +99,13 @@ appear otherwise only in records a tool generates, in evidence and in a
 release's record. An id is never renumbered or reused, and a repetition a
 reader needs is generated from its binding place.
 
-Adoption: a Product that enters on this release keeps the rule from its
-first page. A Product governed on an earlier basis adopts it by its own
-admitted work item; until that item closes, the rule is not a predicate
-over that Product's existing pages. The bootstrapping procedure, the routes
+Adoption: a Product records that it has adopted the rule in its Product
+Definition, at `constitution.stdo.adopted`. The definition template records
+it, so a Product that enters on this release keeps the rule from its first
+page. A Product governed on an earlier basis moves its basis to this
+release, is measured by the reference check, repairs its pages under its
+own admitted work item, and then records its adoption; until it does, the
+rule is not a predicate over that Product's pages. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap` and `ticket-build`
 frames and Getting Started's New Project route to the rule.
 
@@ -223,7 +226,7 @@ The method keeps the rule in its own payload:
 - `references/PRODUCT_BASIS.md` verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not
-  the basis's member inventory. `references/[GETTING_STARTED, Get Ready To Work](../plugins/spec/references/GETTING_STARTED.md#get-ready-to-work)
+  the basis's member inventory. [GETTING_STARTED, Get Ready To Work](../plugins/spec/references/GETTING_STARTED.md#get-ready-to-work)
   gives the same command, before and after `stdo sync`, and its list of
   what to resolve before acting names the frame a packet names beside the
   entrypoint, with the same exception.
@@ -254,20 +257,32 @@ keep that rule in its own payload.
 
 ## Changes to the manager
 
-`stdo check-references --definition <definition> [--json] [--adopted] [<path> ...]`
-is new. It reports each breach of Reference binding in the authored pages
-of one Product, one line each with what the rule asks instead, then a
-summary by kind; `--json` gives the same report as data. It reads files
-only and needs no store. It learns what to read from the Product Definition
-and from properties of the files, and keeps no list of waived files: a
-build tenant's `fixtures` locate the test inputs that hold a breach on
-purpose; an installed-release manifest, a lock file and a file the
-Product's `.gitattributes` mark `linguist-generated` are generated records;
-and a value that "such as" or "for example" introduces is an example of a
-form unless it equals a value the basis or a binding place holds. On a
-basis earlier than this release, the report is a measure until the
-Product's adoption work item closes: it lists every breach, says it is a
-measure, and exits 0 for them; `--adopted` states that the item has closed.
+`stdo check-references --definition <definition> [--json] [--cited <target>] [<path> ...]`
+is new, stated at
+[PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check).
+It reports each breach of Reference binding in the authored pages of one
+Product, one line each with what the rule asks instead, then a summary by
+kind; `--json` gives the same report as data. It writes nothing, and reads
+the store only to find the basis's standards. It learns what to read from
+the Product Definition and from properties of the files, and keeps no list
+of waived files: a build tenant's `fixtures` locate the test inputs that
+hold a breach on purpose; an installed-release manifest and a lock file,
+each a JSON record by its kind, and a data record the Product's
+`.gitattributes` mark `linguist-generated` are generated records; no file
+name, folder name or attribute exempts a Markdown page on a declared
+specification, design or bootstrap surface; and a value that "such as" or
+"for example" introduces is an example of a form unless it equals a value
+the basis or a binding place holds. The method's release identity is
+lawful only at the basis. A declared surface that does not exist, a symlink
+on one and a page that is not text make the report invalid, with exit 2,
+and the report lists each file it did not read with the reason. It
+resolves each heading citation against the cited page's present headings
+and reports one that resolves to nothing as a dead citation; `--cited`
+lists what cites a heading or id, so an author sees a rename's citers
+before making it. The report is a predicate where the Product Definition
+records adoption of the rule, and a measure otherwise: it lists every
+breach, states "measure: this Product has not recorded adoption of the
+reference rule", and exits 0 for them.
 
 The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
 schema's own identity, which names no release. The manager resolves it to
@@ -279,8 +294,22 @@ locator must still name the basis's cut, and `stdo adopt` and cohort
 update still rewrite a locator and leave an identity alone, so adoption
 changes only the basis. `stdo adopt --dry-run` refuses a target whose
 definition schema has another identity than the one a definition names, as
-`stdo adopt` does, before anything is installed. The schema gains one
-optional field, a build tenant's `fixtures`.
+`stdo adopt` does, before anything is installed.
+
+The schema gains four optional fields: `what.dependencies`, which locates
+the pages that hold the exact versions of the Product's third-party
+dependencies; a build tenant's `fixtures`; `constitution.stdo.adopted`,
+which records the rules of the basis the Product has adopted; and an
+override's `basis`, against which its overridden clauses resolve, so an
+override names a clause of the method relative to the basis. Its identity,
+`urn:stdo:schema:product-definition:3`, is unchanged while its content
+gained these fields. That is lawful because no field is removed, narrowed
+or made required, so every definition valid under the schema of 3.1.0 is
+valid under this one, and because the identity names no cut: under
+[PRODUCT_DEFINITION, Shared installed release basis and toolchain manager](../standards/PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager)
+the manager reads the schema of the basis a definition binds, and no cache
+or registry entry may replace it. A validator outside the manager that
+keeps schemas by `$id` alone must also key them by the basis.
 
 `stdo bootstrap` takes the bootstrap block from the Product's own basis. It
 verifies the installed release that the Product Definition pins against the
