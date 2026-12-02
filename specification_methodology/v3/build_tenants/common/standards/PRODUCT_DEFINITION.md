@@ -583,6 +583,10 @@ the Product Definition that names a member of a list by its index, such as
 `#/constitution/entrypoints/0`) and a line or line
 range, also where the words wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
+Code is not prose: in a Markdown page a code span or a fenced block holds no
+position, as it holds no citation the check resolves, and the check reports
+only the exact values it holds, a release or version name, a digest and a
+versioned name.
 A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,

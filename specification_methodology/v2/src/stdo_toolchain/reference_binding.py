@@ -1274,13 +1274,26 @@ def scan_page(
                     for kind, text_ in _scan_segment(value, protocol_ids, held, declared)
                 )
         else:
+            # Code is not prose: in a Markdown page a fenced block and a code span hold no
+            # position, only exact values.
+            prose = _mask_code(line) if is_markdown and "`" in line else line
             found.extend(
                 (kind, value, line, False) for kind, value in _scan_segment(line, protocol_ids, held, declared)
+                if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and prose is line
             )
+            if prose is not line and not in_code:
+                found.extend(
+                    (kind, value, line, False) for kind, value in _scan_segment(prose, protocol_ids, held, declared)
+                    if kind not in EXACT_VALUE_KINDS
+                )
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
                     found.append(("numbered-heading", line.strip(), line, False))
+        if is_markdown and in_code:
+            line = ""
+        elif is_markdown and "`" in line:
+            line = _mask_code(line)
         links = [link.span() for link in _LINK_WHOLE.finditer(line)]
         for link in _LINK_FRAGMENT.finditer(line):
             if page is None or anchors.numbered(page, link.group(1), link.group(2)):
@@ -1309,7 +1322,7 @@ def scan_page(
     if not is_json:
         breaches.extend(
             Breach(shown, number, kind, value, False)
-            for number, kind, value in _wrapped_positions(lines, skip)
+            for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown)
             if kind not in exempt
         )
         breaches.sort(key=lambda breach: breach.line)
@@ -1326,10 +1339,20 @@ _POSITIONS = (
 )
 
 
-def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str, str]]:
+# A code span, masked so that no pattern reads into it or across it.
+_CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
+
+
+def _mask_code(text: str) -> str:
+    """The text with each code span replaced by as many mask characters."""
+    return _CODE_SPAN.sub(lambda match: _MASK * len(match[0]), text)
+
+
+def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> list[tuple[int, str, str]]:
     """(line, text) for each positional citation that wraps across a line of a
     prose paragraph; a table row, a heading, a fenced block and a skipped line
-    end a paragraph, so no phrase is read across them."""
+    end a paragraph, so no phrase is read across them. With `code`, a Markdown
+    page's code spans are masked: code holds no position."""
     found: list[tuple[int, str]] = []
     paragraph: list[tuple[int, str]] = []
 
@@ -1339,6 +1362,8 @@ def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str,
             for number, line in paragraph:
                 starts.append((len(joined), number))
                 joined += line.strip() + " "
+            if code and "`" in joined:
+                joined = _mask_code(joined)
             # a position two patterns read is reported once, by the first
             taken: list[tuple[int, int]] = []
             for kind, pattern in _POSITIONS:
