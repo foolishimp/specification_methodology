@@ -1467,6 +1467,18 @@ def _alias_collisions(lines: list[str]) -> list[str]:
     aliased: dict[str, int] = {}
     alias_lines: set[int] = set()
     for number, anchor, aliases in names:
+        if not aliases:
+            # an anchor line after a blank line under a heading is no alias: the alias line is
+            # the one directly after its heading
+            after = number
+            while after < len(lines) and not lines[after].strip():
+                after += 1
+            if after > number and after < len(lines) and _ALIAS_LINE.match(lines[after]):
+                found.append(
+                    f"the anchor line at line {after + 1} is not an alias: a blank line stands between it and "
+                    f"the heading at line {number}, and an alias is on the one line directly after its heading; "
+                    "move it up"
+                )
         if aliases:
             alias_lines.add(number + 1)
             after = lines[number + 1] if number + 1 < len(lines) else ""
@@ -2173,6 +2185,9 @@ class _Targets:
     # For each page, the names the names record lists that it no longer holds: a plain
     # citation that carries one binds it, and is dead, rather than a shorter name.
     gone: dict[Path, frozenset[str]] = field(default_factory=dict)
+    # For each page, each anchor that a heading has only by its place among the headings
+    # whose words it repeats, such as `notes-1` for the second Notes, with those words.
+    placed: dict[Path, dict[str, str]] = field(default_factory=dict)
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache:
@@ -2195,6 +2210,11 @@ class _Targets:
                     repeated = {
                         base: tuple(base if n == 0 else f"{base}-{n}" for n in range(count))
                         for base, count in seen.items() if count > 1
+                    }
+                    attributes = set(_ANCHOR_ATTRIBUTE.findall(shown))
+                    self.placed[page] = {
+                        f"{base}-{n}": base for base, count in seen.items() for n in range(1, count)
+                        if f"{base}-{n}" not in attributes and f"{base}-{n}" not in seen
                     }
             self.cache[page] = None if found is None else frozenset(found)
             self.repeated[page] = repeated
@@ -3901,6 +3921,18 @@ def check_references(
                 )
                 for citation in citations
                 if not targets.resolves(citation)
+            )
+            # a link to the anchor a repeated heading has by its place among its namesakes
+            found.extend(
+                Breach(
+                    shown, citation.line, "numbered-anchor", citation.text, False,
+                    f"give the heading words no other heading of its page holds, or an `id` on its alias line, "
+                    f"and link that: #{citation.anchors[0]} is the anchor of a heading named as "
+                    f"#{targets.placed[citation.target][citation.anchors[0]]} is, numbered by its place among them",
+                )
+                for citation in citations
+                if citation.form == "link" and citation.anchors and targets.resolves(citation)
+                and citation.anchors[0] in targets.placed.get(citation.target, {})
             )
             unresolved.extend(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}

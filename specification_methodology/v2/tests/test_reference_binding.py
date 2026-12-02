@@ -4443,6 +4443,47 @@ class PlacingWords(unittest.TestCase):
             ]))
 
 
+class AnchorsByPlace(unittest.TestCase):
+    """REPAIR11 A9: a link to the anchor a repeated heading has by its place among its
+    namesakes, `#notes-1`, is a numbered anchor; a heading whose own words end in a number and
+    an id are not. An anchor line after a blank line under a heading is no alias, and the
+    report says so; an alias line directly after its heading and an id line after text are
+    lawful."""
+
+    def test_a_place_numbered_anchor_is_reported_and_its_lawful_neighbours_are_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/fees.md", (
+                "# Fees\n\n## Night fees\n\n### Notes\n\nFirst notes.\n\n## Refunds\n\n### Notes\n\n"
+                "Second notes.\n\n## Size 1\n\nSmall.\n\n<a id=\"tide-1\"></a>\nTide text.\n\n"
+                "See [the refund notes](#notes-1) and [the fee notes](#notes).\n"  # 22
+                "See [size](#size-1) and [tide](#tide-1).\n"  # 23
+            ))
+            report = check_references(definition)
+            self.assertEqual([(line, kind, text) for _, line, kind, text in lines_of(report)],
+                             [(22, "numbered-anchor", "#notes-1")])
+            self.assertEqual(report["invalid"], [])
+            self.assertIn("numbered by its place among them", report["breaches"][0]["instead"])
+
+    def test_an_anchor_line_after_a_blank_line_under_a_heading_is_malformed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/fees.md", (
+                "# Fees\n\n## Renamed once\n\n<a id=\"old-name\"></a>\nText. See [old](#old-name).\n\n"
+                "## Renamed twice\n<a id=\"older-name\"></a>\n\nText. See [older](#older-name).\n"
+            ))
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [{
+                "path": "specification/requirements/fees.md",
+                "reason": "the anchor line at line 5 is not an alias: a blank line stands between it and the "
+                          "heading at line 3, and an alias is on the one line directly after its heading; move it up",
+            }])
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the

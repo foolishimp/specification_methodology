@@ -580,8 +580,9 @@ surface not yet written again beside its summary (P5, P6).
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
 number, also one alone after a word that cites it, such as
-`as described in 4.2` or `see 3.1`, a link to a numbered heading's anchor,
-a heading that carries a
+`as described in 4.2` or `see 3.1`, a link to a numbered heading's anchor
+or to the anchor a heading has by its place among the headings of its
+page with the same words, such as `#notes-1`, a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
 condition or other part; an ordinal, opening or closing word that names a
 part of a page or a part of a named element; an ordinal that names any
@@ -733,9 +734,10 @@ reason. Every
 earlier name of a heading is an anchor on its one alias line, the line
 directly after it that holds anchor elements only, and the check reads each
 as an alias. An alias that is another heading's anchor or alias in the same
-page, an anchor line directly after the alias line, which no reader takes
-as an alias, and an `id` or `name` attribute elsewhere outside code that is
-a heading's anchor or alias each make the report invalid, naming the line. A label
+page, an anchor line directly after the alias line, or after a blank line
+under a heading, which no reader takes as an alias, and an `id` or `name`
+attribute elsewhere outside code that is a heading's anchor or alias each
+make the report invalid, naming the line. A label
 is held by the section of the nearest heading above it, of any level, to
 the next heading. A lettered citation cites the label in the section that
 holds it: one whose section writes no such label at an element is a dead
