@@ -23,27 +23,30 @@ Result: for the assessed candidate or the release cut, one disposition with its 
 
 The owning sections for review results and triage, acceptance and when a finding blocks promotion, the four dispositions, the core result algebra and its conjunction, condition-based closure, release acceptance criteria, and successor baseline conservation.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
-2. [EVALUATION, Acceptance](../EVALUATION.md#acceptance): 6794.
-3. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R6, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 4.
-6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
-8. [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
-9. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7732.
-10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
-11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
-12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
-13. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R2, F13-R8, F13-R9 and F13-R11 of 11.
-14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-15. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-16. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-17. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
+- [EVALUATION, Acceptance](../EVALUATION.md#acceptance): 6794.
+- [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
-Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R6, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
+- [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
+- [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7732.
+- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
+- [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
+- [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R2, F13-R8, F13-R9 and F13-R11 of 11.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

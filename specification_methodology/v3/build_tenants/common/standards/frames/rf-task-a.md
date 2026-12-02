@@ -23,35 +23,38 @@ Result: a minimal evaluation result with one core value, what that result settle
 
 The owning sections for the frame declaration, its activation on an exact subject and basis, the minimal evaluation result with one core result value, and the disposition of a claim that consumes the result.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
-2. [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
-3. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
-4. [REFERENCE_FRAME, RF-003 Material sufficiency](../REFERENCE_FRAME.md#rf-003-material-sufficiency): 453.
-5. [REFERENCE_FRAME, RF-004 Irrelevance exclusion](../REFERENCE_FRAME.md#rf-004-irrelevance-exclusion): 245.
-6. [REFERENCE_FRAME, RF-006 Authority conservation](../REFERENCE_FRAME.md#rf-006-authority-conservation): 439.
-7. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520.
-8. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
-9. [REFERENCE_FRAME, RF-013 Reconstructable activation](../REFERENCE_FRAME.md#rf-013-reconstructable-activation): 323.
-10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
-11. [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
-12. [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6724.
-13. [REFERENCE_FRAME, Frame relations](../REFERENCE_FRAME.md#frame-relations): 1092.
-14. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-15. [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration): 1083.
-16. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683.
-17. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-18. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-19. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-20. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 19.
-21. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-22. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
-23. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
-24. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520.
+- [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
+- [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal-frame-declaration): 1083.
+- [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683.
+- [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
-Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
+- [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
+- [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
+- [REFERENCE_FRAME, RF-003 Material sufficiency](../REFERENCE_FRAME.md#rf-003-material-sufficiency): 453.
+- [REFERENCE_FRAME, RF-004 Irrelevance exclusion](../REFERENCE_FRAME.md#rf-004-irrelevance-exclusion): 245.
+- [REFERENCE_FRAME, RF-006 Authority conservation](../REFERENCE_FRAME.md#rf-006-authority-conservation): 439.
+- [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
+- [REFERENCE_FRAME, RF-013 Reconstructable activation](../REFERENCE_FRAME.md#rf-013-reconstructable-activation): 323.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
+- [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6724.
+- [REFERENCE_FRAME, Frame relations](../REFERENCE_FRAME.md#frame-relations): 1092.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6 and F6-R15 of 17.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R8 of 13.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R16, F1-R17, F1-R18, F1-R19, F1-R20, F1-R21, F1-R22, F1-R23, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

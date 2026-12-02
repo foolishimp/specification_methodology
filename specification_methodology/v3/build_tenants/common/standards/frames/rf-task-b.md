@@ -22,28 +22,31 @@ Result: the coverage ledger with one row and one status per evaluation, the diag
 
 The owning sections for workspace coverage and its statuses, frame-set declaration and selection, frames in conjunction, discovery and revision, the reuse of closed results, and the core result algebra with its conjunction.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
-2. [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
-3. [REFERENCE_FRAME, RF-008 Overlap without identity collapse](../REFERENCE_FRAME.md#rf-008-overlap-without-identity-collapse): 306.
-4. [REFERENCE_FRAME, RF-010 Composition on demand](../REFERENCE_FRAME.md#rf-010-composition-on-demand): 484.
-5. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
-6. [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
-7. [REFERENCE_FRAME, Frame-set declaration](../REFERENCE_FRAME.md#frame-set-declaration): 2783.
-8. [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6724.
-9. [REFERENCE_FRAME, Frames in conjunction](../REFERENCE_FRAME.md#frames-in-conjunction): 2282.
-10. [REFERENCE_FRAME, Workspace coverage](../REFERENCE_FRAME.md#workspace-coverage): 8395.
-11. [REFERENCE_FRAME, Discovery and revision](../REFERENCE_FRAME.md#discovery-and-revision): 5063.
-12. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 13.
-15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R12, F1-R13, F1-R16, F1-R17, F1-R18, F1-R20, F1-R21, F1-R22, F1-R23, F1-R24, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-17. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-18. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [REFERENCE_FRAME, Workspace coverage](../REFERENCE_FRAME.md#workspace-coverage): 8395.
+- [REFERENCE_FRAME, Discovery and revision](../REFERENCE_FRAME.md#discovery-and-revision): 5063.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
-Read first: routes 10, 11 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
+- [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
+- [REFERENCE_FRAME, RF-008 Overlap without identity collapse](../REFERENCE_FRAME.md#rf-008-overlap-without-identity-collapse): 306.
+- [REFERENCE_FRAME, RF-010 Composition on demand](../REFERENCE_FRAME.md#rf-010-composition-on-demand): 484.
+- [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
+- [REFERENCE_FRAME, RF-015 Residual uncertainty](../REFERENCE_FRAME.md#rf-015-residual-uncertainty): 304.
+- [REFERENCE_FRAME, Frame-set declaration](../REFERENCE_FRAME.md#frame-set-declaration): 2783.
+- [REFERENCE_FRAME, Method functions](../REFERENCE_FRAME.md#method-functions): 6724.
+- [REFERENCE_FRAME, Frames in conjunction](../REFERENCE_FRAME.md#frames-in-conjunction): 2282.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R6, F1-R7, F1-R8, F1-R9, F1-R10, F1-R12, F1-R13, F1-R16, F1-R17, F1-R18, F1-R20, F1-R21, F1-R22, F1-R23, F1-R24, F1-R26, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

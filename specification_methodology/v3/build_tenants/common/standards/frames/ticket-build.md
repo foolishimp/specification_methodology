@@ -25,37 +25,40 @@ Result: a work result for independent evaluation, recorded before return on the 
 
 The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, ticket status and lanes, work state, independent assessment and reuse.
 
-Routes, in bytes, each with what it decides:
+Read first, in bytes, each with what it decides:
 
-1. [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 2616; which step of the flow comes next.
-2. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716, within route 11; what to record before return, and where.
-3. [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1215; which criteria count, and what still counts as failure.
-4. [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2420; what a test may expect.
-5. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011; which availability value the work result returns.
-6. [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1257, within route 21; what the transition evidence must identify.
-7. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 23; which core value each criterion takes, and how it is recorded.
-8. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602; what the work result reports for each value.
-9. [TICKETS, Status](../TICKETS.md#status): 1042; what a ticket status proves.
-10. [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
-11. [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
-12. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the work claim closes, and where the step stops.
-13. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
-14. [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1504; where the admitted contract is recorded.
-15. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
-16. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923; how a judgment or owner ruling is recorded.
-17. [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 10736; what completion must show.
-18. [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4541; which role the actor holds, and when it may record a result without review.
-19. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397; how interrupted work resumes.
-20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 19; whether a retained summary still holds.
-21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
-22. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether an assessment counts as independent.
-23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
-24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
-25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
-26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
-27. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 4361; how a page names a release, a digest, a section or a requirement.
+- [SDLC_DEFAULTS, Selected default flow](../SDLC_DEFAULTS.md#selected-default-flow): 2616; which step of the flow comes next.
+- [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716, within Work reference, context and continuation; what to record before return, and where.
+- [TICKETS, Evaluation criteria and non-closure conditions](../TICKETS.md#evaluation-criteria-and-non-closure-conditions): 1215; which criteria count, and what still counts as failure.
+- [TICKETS, Test case authority](../TICKETS.md#test-case-authority): 2420; what a test may expect.
+- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011; which availability value the work result returns.
+- [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1257, within Closed result and reuse; what the transition evidence must identify.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results; which core value each criterion takes, and how it is recorded.
+- [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602; what the work result reports for each value.
+- [TICKETS, Status](../TICKETS.md#status): 1042; what a ticket status proves.
+- [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
 
-Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
+- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the work claim closes, and where the step stops.
+- [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
+- [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1504; where the admitted contract is recorded.
+- [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
+- [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923; how a judgment or owner ruling is recorded.
+- [ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation): 10736; what completion must show.
+- [ACTIVATION, Roles and delegation](../ACTIVATION.md#roles-and-delegation): 4541; which role the actor holds, and when it may record a result without review.
+- [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397; how interrupted work resumes.
+- [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within Work state and restart; whether a retained summary still holds.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether an assessment counts as independent.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
+- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 4361; how a page names a release, a digest, a section or a requirement.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

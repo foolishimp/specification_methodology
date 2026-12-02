@@ -157,6 +157,10 @@ def linked_parts(target):
             'boundary': {'stops': see}, 'invalidation': {'result': see}}
 
 
+# A route cited by its place in a list ("route 2", "routes 1 and 3"); a byte total ("routes 218") is no route.
+ROUTE_BY_NUMBER = r'\broute \d|\broutes \d+(?:,| and| or| to)'
+
+
 DOC = """# DOC
 
 ## Alpha
@@ -353,7 +357,8 @@ class Refusals(unittest.TestCase):
             self.assertEqual(entry['size']['routes_bytes'], alpha + beta)
             self.assertEqual(entry['size']['read_first_bytes'], sub)
             page = (tree.root / 'standards/frames/o.md').read_text()
-            self.assertIn(f'3. [M, Alpha sub](../M.md#alpha-sub): {sub}, within route 1.\n', page)
+            self.assertIn(f'Read first, in bytes:\n\n- [M, Alpha sub](../M.md#alpha-sub): {sub}, within Alpha.\n', page)
+            self.assertNotRegex(page, ROUTE_BY_NUMBER)
             self.assertEqual(tree.check(), [f for f in tree.check() if 'has no link' in f])
         finally:
             tree.close()
@@ -494,7 +499,8 @@ class Declarations(unittest.TestCase):
         headings = [line[3:] for line in text.splitlines() if line.startswith('## ')]
         self.assertEqual(headings, [h for _, h in gf.PARTS])
         order = [text.index(p) for p in ('\n## Evaluation Family\n', '\nResult: r (', '\n## Material Manifold\n\ns\n',
-                                         '\nRoutes, in bytes:', '\nRead first: route 2.',
+                                         '\nRead first, in bytes:\n\n- [M, A](../M.md#a): ',
+                                         '\nAcquire when material:\n\n- [DOC, Alpha](../DOC.md#alpha): ',
                                          '\n## Invariants\n\n- binds beta', '\n## Capability Envelope\n\nBytes: routes',
                                          '\n## Qualification\n\nNone declared.\n')]
         self.assertEqual(order, sorted(order))
@@ -535,15 +541,22 @@ class Declarations(unittest.TestCase):
             tree.close()
 
     def test_read_first_phrasing(self):
-        cases = [((), 'Read first: no route. Acquire each route when material.'),
-                 (('a', 'b'), 'Read first: every route.'),
-                 (('b',), 'Read first: route 2. Acquire the rest when material.')]
-        for first, want in cases:
-            tree = TempTree({'M.md': '## A\n\nx\n\n## B\n\ny\n'}, [frame('f', ('M.md', 'a'), ('M.md', 'b'), first=first)])
+        # The read-first routes and those acquired when material are two lists, each route named by its link.
+        text = '## A\n\nx\n\n## B\n\ny\n'
+        m = member(text, 'standards/M.md')
+        a, b = (f'- [M, {x.upper()}](../M.md#{x}): {len(m.section(x)[2])}.\n' for x in 'ab')
+        cases = [((), f'Acquire when material, in bytes:\n\n{a}{b}\n', 'Read first'),
+                 (('a', 'b'), f'Read first, in bytes:\n\n{a}{b}\n', 'Acquire when material'),
+                 (('b',), f'Read first, in bytes:\n\n{b}\nAcquire when material:\n\n{a}\n', 'route 1')]
+        for first, want, absent in cases:
+            tree = TempTree({'M.md': text}, [frame('f', ('M.md', 'a'), ('M.md', 'b'), first=first)])
             try:
                 with self.subTest(first=first):
                     self.assertEqual(tree.run(), 0)
-                    self.assertIn(want, (tree.root / 'standards/frames/f.md').read_text())
+                    page = (tree.root / 'standards/frames/f.md').read_text()
+                    self.assertIn(want, page)
+                    self.assertNotIn(absent, page)
+                    self.assertNotRegex(page, ROUTE_BY_NUMBER)
             finally:
                 tree.close()
 
@@ -560,8 +573,8 @@ class Orientation(unittest.TestCase):
             self.assertEqual(tree.run(), 0)
             text = (tree.root / 'standards/frames/boot.md').read_text()
             self.assertIn('\nOrientation:\n\nFirst paragraph, see [B](../M.md#b).\n\nSecond, see', text)
-            self.assertLess(text.index('Orientation:'), text.index('Routes, in bytes'))
-            self.assertIn('Read first: the orientation above, and no route.', text)
+            self.assertLess(text.index('Orientation:'), text.index('Acquire when material, in bytes'))
+            self.assertIn('Read first: the orientation above.', text)
             entry = json.loads(tree.inputs.read_text())['frames'][0]
             self.assertEqual([(x['owner'], x['anchor']) for x in entry['orientation_links']],
                              [('standards/M.md', 'b'), ('standards/M.md', 'a')])
@@ -701,10 +714,37 @@ class TenantFrames(unittest.TestCase):
         for entry in self.manifest['frames']:
             with self.subTest(frame=entry['id']):
                 data = self.outputs[TENANT / entry['path']].decode()
-                found = re.findall(r'^\d+\. \[[^\]]+\]\(\.\./([^)#]+)#([^)]+)\): (\d+)[.,;]', data, re.M)
-                self.assertEqual(found, [(Path(r['owner']).name, r['anchor'], str(r['bytes'])) for r in entry['routes']])
+                found = re.findall(r'^- \[[^\]]+\]\(\.\./([^)#]+)#([^)]+)\): (\d+)[.,;]', data, re.M)
+                # the read-first list, then the list acquired when material, each in the manifest's order
+                ordered = sorted(entry['routes'], key=lambda r: r['acquire'] != 'read_first')
+                self.assertEqual(found, [(Path(r['owner']).name, r['anchor'], str(r['bytes'])) for r in ordered])
                 self.assertNotIn('Source:', data)
                 self.assertIn(f'Bytes: routes {entry["size"]["routes_bytes"]};', data)
+
+    def test_no_route_is_cited_by_its_number(self):
+        readme = self.outputs[TENANT / gf.README_RELATIVE].decode()
+        regions = [readme[readme.index(start.decode()):readme.index(end.decode())]
+                   for start, end in ((gf.COMMON_START, gf.COMMON_END), (gf.INDEX_START, gf.INDEX_END))]
+        for name, text in [(e['id'], self.outputs[TENANT / e['path']].decode()) for e in self.manifest['frames']] + \
+                [('README', region) for region in regions]:
+            with self.subTest(page=name):
+                self.assertNotRegex(text, ROUTE_BY_NUMBER)
+                self.assertNotRegex(text, r'(?m)^\d+\. \[')
+
+    def test_within_names_one_route_of_the_same_member(self):
+        readme = self.outputs[TENANT / gf.README_RELATIVE].decode()
+        common = re.findall(r'^- \[([A-Z_]+), ([^\]]+)\]\(', readme[readme.index(gf.COMMON_ROUTES_HEAD):], re.M)
+        nested = 0
+        for entry in self.manifest['frames']:
+            data = self.outputs[TENANT / entry['path']].decode()
+            routes = re.findall(r'^- \[([A-Z_]+), ([^\]]+)\]\([^)]*\): \d+(?:, within ([^;.]+))?', data, re.M)
+            labels = [(m, h) for m, h, _ in routes] + common
+            for m, h, within in routes:
+                if within:
+                    nested += 1
+                    with self.subTest(frame=entry['id'], route=h):
+                        self.assertEqual([x for x in labels if x[1] == within], [(m, within)])
+        self.assertGreater(nested, 0)
 
     def test_result_frames_route_results(self):
         for entry in self.manifest['frames']:
@@ -786,7 +826,7 @@ class TenantFrames(unittest.TestCase):
         self.assertIn(('standards/PRODUCT_DEFINITION.md', 'recursive-discovery-and-explicit-composition'), anchors)
         page = self.outputs[TENANT / boot['path']].decode()
         self.assertIn('Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-'
-                      f'shipped-declaration) ({self.manifest["common_bytes"]} bytes), and no route.', page)
+                      f'shipped-declaration) ({self.manifest["common_bytes"]} bytes).', page)
         # the result answers each question of the family: basis and definition, carrier, admission, sections
         self.assertEqual([x['anchor'] for x in boot['result']['links']],
                          ['required-definition-relations', 'recursive-discovery-and-explicit-composition',
@@ -831,7 +871,7 @@ class TenantFrames(unittest.TestCase):
                 data = self.outputs[TENANT / entry['path']]
                 self.assertEqual(cf.common_page_failures(entry, data, common), [])
                 self.assertIn('the orientation above and the [common parts]' if entry.get('orientation')
-                              else 'once, on first adopting any shipped frame, the [common parts]', data.decode())
+                              else 'once, on first adopting any shipped frame: the [common parts]', data.decode())
 
     def test_route_labels_name_member_and_heading(self):
         eb = self.outputs[TENANT / 'standards/frames/eb-task-d.md'].decode()
@@ -1339,7 +1379,7 @@ class ZeroRowRoute(unittest.TestCase):
             page = out[tree.root / 'standards/frames/f.md'].decode()
             route = json.loads(out[tree.inputs].decode())['frames'][0]['routes'][1]
             self.assertEqual(route['rows'], {'mode': 'frame-anchors', 'rows': [], 'total': 4})
-            self.assertIn(f'2. [M, Foundation to law](../M.md#foundation-to-law): {route["bytes"]}.\n', page)
+            self.assertIn(f'- [M, Foundation to law](../M.md#foundation-to-law): {route["bytes"]}.\n', page)
             self.assertNotIn('family-table row', page)
         finally:
             tree.close()
@@ -1698,9 +1738,9 @@ class CommonRoutes(unittest.TestCase):
             m = gf.load_member(tree.root, 'standards/M.md')
             a, c, d = (len(m.section(x)[2]) for x in ('a', 'c', 'd'))
             readme = (tree.root / 'standards/README.md').read_text()
-            self.assertIn(gf.COMMON_ROUTES_HEAD + '\n\n1. [M, C](M.md#c): ' + str(c)
-                          + '; what the common section decides.\n2. [M, C1](M.md#c1): ', readme)
-            self.assertIn(', within route 1; what its subsection decides.\n', readme)
+            self.assertIn(gf.COMMON_ROUTES_HEAD + '\n\n- [M, C](M.md#c): ' + str(c)
+                          + '; what the common section decides.\n- [M, C1](M.md#c1): ', readme)
+            self.assertIn(', within C; what its subsection decides.\n', readme)
             self.assertEqual([(r['anchor'], r['acquire']) for r in manifest['common_routes']],
                              [('c', 'when_material'), ('c1', 'when_material')])
             f, g = manifest['frames']
@@ -1709,7 +1749,7 @@ class CommonRoutes(unittest.TestCase):
             self.assertEqual([r['anchor'] for r in gf.resolved_routes(f, manifest['common_routes'])], ['a', 'c', 'c1'])
             page = (tree.root / 'standards/frames/f.md').read_text()
             self.assertNotIn('M.md#c', page)
-            self.assertIn('1. [M, A](../M.md#a): ', page)
+            self.assertIn('Read first, in bytes:\n\n- [M, A](../M.md#a): ', page)
             self.assertEqual(tree.check(), [f for f in tree.check() if 'has no link' in f])
             self.assertEqual(tree.run('--check'), 0)
         finally:
@@ -1730,7 +1770,7 @@ class CommonRoutes(unittest.TestCase):
         try:
             self.assertEqual(tree.run(), 0)
             page = (tree.root / 'standards/frames/f.md').read_text()
-            self.assertRegex(page, r'2\. \[M, C1\]\(\.\./M\.md#c1\): \d+, within common route 1\.\n')
+            self.assertRegex(page, r'- \[M, C1\]\(\.\./M\.md#c1\): \d+, within C\.\n')
         finally:
             tree.close()
 
@@ -1762,8 +1802,8 @@ class CommonRoutes(unittest.TestCase):
         try:
             self.assertEqual(tree.run(), 0)
             page = (tree.root / 'standards/frames/f.md').read_text()
-            self.assertIn(gf.VARIABLE_ROUTES_HEAD + '\n\n1. [M, A](../M.md#a): ', page)
-            self.assertRegex(page, r'\(\.\./M\.md#a\): \d+; which a holds\.\n2\. ')
+            self.assertIn('Acquire when material, in bytes, each with what it decides:\n\n- [M, A](../M.md#a): ', page)
+            self.assertRegex(page, r'\(\.\./M\.md#a\): \d+; which a holds\.\n- ')
             self.assertRegex(page, r'\(\.\./M\.md#d\): \d+; whether d holds\.\n')
             self.assertEqual(json.loads(tree.inputs.read_text())['frames'][0]['routes'][0]['variable'], 'which a holds')
         finally:

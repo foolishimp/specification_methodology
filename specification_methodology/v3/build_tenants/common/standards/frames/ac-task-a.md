@@ -22,30 +22,33 @@ Result: a transformation record with the application outcome it supports, a judg
 
 The owning sections for the model signature and typed records, the laws a transformation and its application obey with their outcomes, judgment separation and promotion, traversals, authority kinds, and the core result algebra with its conjunction.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-2. [AXIOMATIC_CALCULUS, Signature](../AXIOMATIC_CALCULUS.md#signature): 4751.
-3. [AXIOMATIC_CALCULUS, Typed records](../AXIOMATIC_CALCULUS.md#typed-records): 3335.
-4. [AXIOMATIC_CALCULUS, AC-002 Scoped identity](../AXIOMATIC_CALCULUS.md#ac-002-scoped-identity): 885.
-5. [AXIOMATIC_CALCULUS, AC-003 Reference closure](../AXIOMATIC_CALCULUS.md#ac-003-reference-closure): 435.
-6. [AXIOMATIC_CALCULUS, AC-005 Authority conservation](../AXIOMATIC_CALCULUS.md#ac-005-authority-conservation): 487.
-7. [AXIOMATIC_CALCULUS, AC-006 Basis coherence](../AXIOMATIC_CALCULUS.md#ac-006-basis-coherence): 601.
-8. [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
-9. [AXIOMATIC_CALCULUS, AC-008 Explicit latitude](../AXIOMATIC_CALCULUS.md#ac-008-explicit-latitude): 368.
-10. [AXIOMATIC_CALCULUS, AC-009 Residual conservation](../AXIOMATIC_CALCULUS.md#ac-009-residual-conservation): 264.
-11. [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6882.
-12. [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 560.
-13. [AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds): 10689.
-14. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
-15. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 14.
-16. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-17. [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
-18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-19. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-20. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [AXIOMATIC_CALCULUS, Typed records](../AXIOMATIC_CALCULUS.md#typed-records): 3335.
+- [AXIOMATIC_CALCULUS, AC-013 Transformation](../AXIOMATIC_CALCULUS.md#ac-013-transformation): 6882.
+- [AXIOMATIC_CALCULUS, AC-014 Judgment separation](../AXIOMATIC_CALCULUS.md#ac-014-judgment-separation): 560.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
-Read first: routes 3, 11, 12 and 15; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+- [AXIOMATIC_CALCULUS, Signature](../AXIOMATIC_CALCULUS.md#signature): 4751.
+- [AXIOMATIC_CALCULUS, AC-002 Scoped identity](../AXIOMATIC_CALCULUS.md#ac-002-scoped-identity): 885.
+- [AXIOMATIC_CALCULUS, AC-003 Reference closure](../AXIOMATIC_CALCULUS.md#ac-003-reference-closure): 435.
+- [AXIOMATIC_CALCULUS, AC-005 Authority conservation](../AXIOMATIC_CALCULUS.md#ac-005-authority-conservation): 487.
+- [AXIOMATIC_CALCULUS, AC-006 Basis coherence](../AXIOMATIC_CALCULUS.md#ac-006-basis-coherence): 601.
+- [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
+- [AXIOMATIC_CALCULUS, AC-008 Explicit latitude](../AXIOMATIC_CALCULUS.md#ac-008-explicit-latitude): 368.
+- [AXIOMATIC_CALCULUS, AC-009 Residual conservation](../AXIOMATIC_CALCULUS.md#ac-009-residual-conservation): 264.
+- [AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds): 10689.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R14 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R5, F9-R6, F9-R7, F9-R8, F9-R9, F9-R11, F9-R12, F9-R13 and F9-R18 of 19.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

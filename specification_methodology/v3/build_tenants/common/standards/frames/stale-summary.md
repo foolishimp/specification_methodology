@@ -24,29 +24,32 @@ Result: each summary line kept or corrected, one core value per predicate, the r
 
 The owning sections for enduring ticket records and carrier selection; transitions, context construction with acquisition, construction availability, effects, work state, resumption and the workspace as truth surface against an actor's account; closed results and reuse, review-verdict traceability, recorded judgment continuity, condition-based closure and reuse, one-truth state projection, and the core result algebra with its conjunction.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
-2. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
-3. [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
-4. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
-5. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
-6. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397.
-7. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 6.
-8. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-9. [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534.
-10. [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923.
-11. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
-12. [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 686.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 13.
-15. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-16. [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R1, F13-R2, F13-R3, F13-R8, F13-R9 and F13-R11 of 11.
-17. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-18. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-19. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within Work state and restart.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
 
-Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
+- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
+- [ACTIVATION, Transitions](../ACTIVATION.md#transitions): 5068.
+- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
+- [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
+- [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397.
+- [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534.
+- [TICKETS, Recorded judgment and owner-ruling continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity): 5923.
+- [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
+- [TICKETS, One-truth state projection and drift refusal (UP-009)](../TICKETS.md#one-truth-state-projection-and-drift-refusal-up-009): 686.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R1, F13-R2, F13-R3, F13-R8, F13-R9 and F13-R11 of 11.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

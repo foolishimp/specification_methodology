@@ -46,9 +46,12 @@ names family-table rows counts its whole section.
 
 Routes. Each route names `owner`, `anchor` and `acquire`, which is
 `read_first` (read on adopting the frame) or `when_material` (acquired once
-the task makes it material). A route may name a subsection of another
-route's section; the page then says which route it lies within. Two routes
-to the same section are refused. A route may carry
+the task makes it material). A page lists the read-first routes, then those
+acquired when material, each as a list item, in the manifest's order within
+each list; a route is named by its link, never by its place in a list. A
+route may name a subsection of another route's section in the same member;
+the page then says, by that route's heading, which route it lies within.
+Two routes to the same section are refused. A route may carry
 `"rows": {"mode": "frame-anchors"}`: its section holds one family table
 (a table whose header has a `Consequence` column), and the declaration
 names, by the ids of the table's `Id` column (FOUNDATIONS, Foundation to
@@ -121,7 +124,7 @@ still records its `rows` (an empty list) and the table's row total.
 Common routes. The manifest's `"common_routes"` lists the routes every
 declaration carries: each names `owner`, `anchor` and `variable`, and each
 is acquired when material. They are written once, into the README common
-parts under the Material Manifold heading, numbered there, with their sizes
+parts under the Material Manifold heading, as list items, with their sizes
 and variables, and recorded once under the manifest's `common_routes` with
 their digests and sizes. A frame's route set is its own routes, in page
 order, followed by every common route (`resolved_routes`): its sizes, its
@@ -129,13 +132,16 @@ named rows, its nesting, the sections its links may name and its result
 links are all taken over that set. A page lists its own routes only. An own
 route to a common route's section is refused: the page would repeat a
 common route instead of pointing to it. An own route nested in a common
-route says `within common route N`. A common route may not name the README.
+route says `within` and that common route's heading. A common route may not
+name the README.
 
 Variables. A route may carry `"variable"`: one line naming the decision the
 route's owning section supplies, printed after its size. Within one frame
 either every own route carries one or none does; every common route carries
-one. A frame whose routes carry variables heads its list `Routes, in bytes,
-each with what it decides:`.
+one. The first list's head says what each line shows: `Read first, in
+bytes:` or, where the routes carry variables, `Read first, in bytes, each
+with what it decides:`, and likewise `Acquire when material` where no route
+is read first.
 
 Adoption. Each frame's `size` records `adopt_alone_bytes`: the bytes of the
 common parts, of the page and of the lines its read-first routes cover, each
@@ -465,11 +471,11 @@ def name_rows(rows, total) -> str:
     return f'family-table rows {", ".join(names[:-1])} and {names[-1]} of {total}'
 
 
-def name_routes(numbers) -> str:
-    names = [str(n) for n in numbers]
-    if len(names) == 1:
-        return f'route {names[0]}'
-    return f'routes {", ".join(names[:-1])} and {names[-1]}'
+def within_name(member: Member, anchor: str) -> str:
+    """The heading that names the route a nested route lies within. Nesting is by lines of one
+    member, and a route's heading is the one heading of its member with its anchor (`section`
+    refuses any other), so the heading alone names it."""
+    return member.title(anchor)
 
 
 def sentence(text: str, parenthetical: str) -> str:
@@ -505,8 +511,12 @@ def common_applies(record: dict, common: dict, part: str) -> bool:
     return True
 
 
-ROUTES_HEAD = 'Routes, in bytes:'
-VARIABLE_ROUTES_HEAD = 'Routes, in bytes, each with what it decides:'
+# The route lists: the read-first routes, then those acquired when material. The first list's
+# head says what each line shows; the second's says it too where it stands alone.
+IN_BYTES = ', in bytes'
+DECIDES = ', each with what it decides'
+READ_FIRST_HEAD = 'Read first'
+MATERIAL_HEAD = 'Acquire when material'
 COMMON_ROUTES_HEAD = ('Common routes of every declaration, in bytes, each acquired when material and shown with '
                       'what it decides:')
 
@@ -515,9 +525,9 @@ def variable_text(text) -> bool:
     return isinstance(text, str) and bool(text.strip()) and '\n' not in text
 
 
-def route_line(n: int, target: str, r: dict, within=None) -> str:
-    """One numbered route: its link, size, enclosing route, named rows and variable."""
-    line = f'{n}. {target}: {r["bytes"]}'
+def route_line(target: str, r: dict, within=None) -> str:
+    """One route: its link, size, the heading of the route it lies within, named rows and variable."""
+    line = f'- {target}: {r["bytes"]}'
     if within:
         line += f', within {within}'
     if r.get('rows', {}).get('rows'):
@@ -528,11 +538,18 @@ def route_line(n: int, target: str, r: dict, within=None) -> str:
 
 
 def route_lines(routes, members, within) -> list:
-    head = VARIABLE_ROUTES_HEAD if routes and all(r.get('variable') for r in routes) else ROUTES_HEAD
-    lines = [head, '']
-    for n, r in enumerate(routes, 1):
-        lines.append(route_line(n, link(members[r['owner']], r['anchor']), r, within.get(n)))
-    return lines + ['']
+    """The read-first list, then the list acquired when material; `within` maps a route's
+    place in `routes` to the heading of the route it lies within."""
+    shows = IN_BYTES + (DECIDES if routes and all(r.get('variable') for r in routes) else '')
+    lines = []
+    for head, acquire in ((READ_FIRST_HEAD, 'read_first'), (MATERIAL_HEAD, 'when_material')):
+        group = [(n, r) for n, r in enumerate(routes, 1) if r['acquire'] == acquire]
+        if not group:
+            continue
+        lines += [f'{head}{"" if lines else shows}:', '']
+        lines += [route_line(link(members[r['owner']], r['anchor']), r, within.get(n)) for n, r in group]
+        lines += ['']
+    return lines
 
 
 def resolved_routes(frame: dict, common_routes) -> list:
@@ -588,16 +605,18 @@ def common_route_records(inputs_path, items, member):
 
 
 def common_route_markdown(records, spans, members) -> list:
-    """The README lines of the common routes, numbered, each within the smallest common route enclosing it."""
+    """The README lines of the common routes, each with the heading of the smallest common route
+    enclosing it."""
     if not records:
         return []
     lines = [COMMON_ROUTES_HEAD, '']
     for k, r in enumerate(records, 1):
-        candidates = [(int(label.rsplit(' ', 1)[1]), label, other) for label, other, _ in spans[r['owner']]]
+        m = members[r['owner']]
+        candidates = [(int(label.rsplit(' ', 1)[1]), anchor, other) for label, other, anchor in spans[r['owner']]]
         own = next(other for order, _, other in candidates if order == k)
         within = enclosing(own, candidates)
-        target = f'[{link_text(members[r["owner"]], r["anchor"])}]({readme_path(r["owner"])}#{r["anchor"]})'
-        lines.append(route_line(k, target, r, within and within.replace('common route', 'route')))
+        target = f'[{link_text(m, r["anchor"])}]({readme_path(r["owner"])}#{r["anchor"]})'
+        lines.append(route_line(target, r, within and within_name(m, within)))
     return lines
 
 
@@ -623,20 +642,17 @@ def common_clause(common_bytes) -> str:
     return f'the [common parts](../README.md#{COMMON_ANCHOR}) ({common_bytes} bytes)'
 
 
-def read_first_line(first, count, orientation=False, common_bytes=None) -> str:
-    """The read-first line. With common parts, the entry frame reads them with its orientation;
-    any other frame reads them once, on first adopting any shipped frame."""
-    routes = 'every route' if len(first) == count else name_routes(first) if first else 'no route'
+def read_first_line(first, orientation=False, common_bytes=None):
+    """What is read first beside the read-first routes, or None. With common parts, the entry
+    frame reads them with its orientation; any other frame reads them once, on first adopting
+    any shipped frame. `first` is whether some route is read first."""
+    routes = ', and the routes read first' if first else ''
     if orientation:
         common = f' and {common_clause(common_bytes)}' if common_bytes is not None else ''
-        line = f'Read first: the orientation above{common}, and {routes}.'
-    else:
-        common = (f'; once, on first adopting any shipped frame, {common_clause(common_bytes)}'
-                  if common_bytes is not None else '')
-        line = f'Read first: {routes}{common}.'
-    if len(first) == count:
-        return line
-    return f'{line} Acquire the rest when material.' if first else f'{line} Acquire each route when material.'
+        return f'Read first: the orientation above{common}{routes}.'
+    if common_bytes is None:
+        return None
+    return f'Read first also, once, on first adopting any shipped frame: {common_clause(common_bytes)}.'
 
 
 def render(record: dict, members: dict, common: dict, within: dict, preamble=None, common_bytes=None) -> bytes:
@@ -667,9 +683,10 @@ def render(record: dict, members: dict, common: dict, within: dict, preamble=Non
             lines += [record['scope'], '']
             lines += body(own)
             lines += route_lines(routes, members, within)
-            first = [n for n, r in enumerate(routes, 1) if r['acquire'] == 'read_first']
-            lines += [read_first_line(first, len(routes), orientation=bool(record.get('orientation')),
-                                      common_bytes=common_bytes if common else None), '']
+            line = read_first_line(any(r['acquire'] == 'read_first' for r in routes),
+                                   orientation=bool(record.get('orientation')),
+                                   common_bytes=common_bytes if common else None)
+            lines += [line, ''] if line else []
         elif key == 'invariants':
             bind_lines = []
             for b in record.get('binds') or []:
@@ -1052,13 +1069,13 @@ def build_frames(root: Path, inputs_path: Path, overrides: dict):
             entry.update(fields)
             routes_out.append(entry)
         for owner, owner_spans in spans.items():
-            candidates = [(int(label.rsplit(' ', 1)[1]), label, other) for label, other, _ in owner_spans]
-            candidates += [(len(frame['routes']) + int(label.rsplit(' ', 1)[1]), label, other)
-                           for label, other, _ in common_spans.get(owner, [])]
+            candidates = [(int(label.rsplit(' ', 1)[1]), anchor, other) for label, other, anchor in owner_spans]
+            candidates += [(len(frame['routes']) + int(label.rsplit(' ', 1)[1]), anchor, other)
+                           for label, other, anchor in common_spans.get(owner, [])]
             for label, lines, _ in owner_spans:
                 found = enclosing(lines, candidates)
                 if found:
-                    within[int(label.rsplit(' ', 1)[1])] = found
+                    within[int(label.rsplit(' ', 1)[1])] = within_name(member(owner), found)
         routes_bytes = line_bytes(members, route_lines)
         read_first_bytes = line_bytes(members, first_lines)
         binds_out, bind_lines = None, {}

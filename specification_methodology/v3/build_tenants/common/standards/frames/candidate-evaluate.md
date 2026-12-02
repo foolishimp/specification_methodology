@@ -25,25 +25,28 @@ Result: one review result, returned to the decision owner through the durable re
 
 The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.
 
-Routes, in bytes, each with what it decides:
+Read first, in bytes, each with what it decides:
 
-1. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; which material is evidence, and which defines meaning.
-2. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether the assessment is independent, and the protocol it follows.
-3. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239; what the review must return.
-4. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520; whether the result keeps meaning, evidence and verdict apart.
-5. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683; which fields the result fills.
-6. [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716; who records the result before return, and where.
-7. [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the review stops.
-8. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415; which disposition the review may recommend, and who decides.
-9. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
-10. [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2228; which severity a finding takes.
-11. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375; what provenance the expected answer and the run each need.
-12. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
-13. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 12; which core value each predicate takes.
-14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
-15. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006; which material is evidence, and which defines meaning.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether the assessment is independent, and the protocol it follows.
+- [EVALUATION, Review results](../EVALUATION.md#review-results): 5239; what the review must return.
+- [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520; whether the result keeps meaning, evidence and verdict apart.
+- [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683; which fields the result fills.
+- [SDLC_DEFAULTS, Recording before return](../SDLC_DEFAULTS.md#recording-before-return): 716; who records the result before return, and where.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results; which core value each predicate takes.
 
-Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the review stops.
+- [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415; which disposition the review may recommend, and who decides.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
+- [EXECUTIVE_BASELINE, Selected 1–5 severity convention](../EXECUTIVE_BASELINE.md#selected-15-severity-convention): 2228; which severity a finding takes.
+- [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375; what provenance the expected answer and the run each need.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

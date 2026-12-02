@@ -34,33 +34,33 @@ Result: the exact basis and the one applicable product definition bound for the 
 
 The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.
 
-Routes, in bytes:
+Acquire when material, in bytes:
 
-1. [SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement): 3360.
-2. [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects): 4196.
-3. [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12812.
-4. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-5. [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1316.
-6. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-7. [ACTIVATION, The step](../ACTIVATION.md#the-step): 58659.
-8. [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
-9. [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
-10. [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7646, within route 7.
-11. [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1863.
-12. [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 936, within common route 3.
-13. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046.
-14. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 13.
-15. [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 22319; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
-16. [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-17. [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23552; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
-18. [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
-19. [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
-20. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-21. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
-22. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
-23. [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 4361.
+- [SPEC_METHOD, Canonical statement](../SPEC_METHOD.md#canonical-statement): 3360.
+- [FOUNDATIONS, Product lineage objects](../FOUNDATIONS.md#product-lineage-objects): 4196.
+- [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition): 12812.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+- [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1316.
+- [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
+- [ACTIVATION, The step](../ACTIVATION.md#the-step): 58659.
+- [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
+- [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5348.
+- [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7646, within The step.
+- [EXECUTIVE_BASELINE, Executive activates Worker](../EXECUTIVE_BASELINE.md#executive-activates-worker): 1863.
+- [ACTIVATION, Frame activation](../ACTIVATION.md#frame-activation): 936, within Context construction under an envelope.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
+- [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 22319; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54374; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23552; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
+- [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 5995.
+- [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 4361.
 
-Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes), and no route. Acquire each route when material.
+Read first: the orientation above and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 

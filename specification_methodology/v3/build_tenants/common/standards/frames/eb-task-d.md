@@ -23,36 +23,39 @@ Result: one disposition with its core value, or the recommended one where the ac
 
 The owning sections for the Executive and Reviewer frames, triage, work-result values, Executive attention and drift locks, the engagement transition, disposition, reuse, review results, and the core result algebra.
 
-Routes, in bytes:
+Read first, in bytes:
 
-1. [EXECUTIVE_BASELINE, Executive](../EXECUTIVE_BASELINE.md#executive): 770.
-2. [EXECUTIVE_BASELINE, Reviewer](../EXECUTIVE_BASELINE.md#reviewer): 755.
-3. [EXECUTIVE_BASELINE, Technical triage, severity, priority and boundary effect](../EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect): 8156.
-4. [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602.
-5. [EXECUTIVE_BASELINE, Executive attention, evaluation and action](../EXECUTIVE_BASELINE.md#executive-attention-evaluation-and-action): 13338.
-6. [EXECUTIVE_BASELINE, Drift locks](../EXECUTIVE_BASELINE.md#drift-locks): 2801, within route 5.
-7. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
-8. [EXECUTIVE_BASELINE, Complete engagement transition](../EXECUTIVE_BASELINE.md#complete-engagement-transition): 14746.
-9. [EXECUTIVE_BASELINE, Executive evaluates the work result](../EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result): 1935, within route 8.
-10. [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
-11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
-12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
-13. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
-15. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
-16. [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
-17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
-18. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 17.
-19. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
-20. [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23884; family-table row F14-R7 of 14.
-21. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
-22. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5 and F7-R6 of 13.
-23. [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43298; family-table rows F16-R1, F16-R4, F16-R5, F16-R6, F16-R7, F16-R10, F16-R11, F16-R12, F16-R13, F16-R14, F16-R16 and F16-R18 of 19.
-24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-26. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+- [EXECUTIVE_BASELINE, Technical triage, severity, priority and boundary effect](../EXECUTIVE_BASELINE.md#technical-triage-severity-priority-and-boundary-effect): 8156.
+- [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602.
+- [EXECUTIVE_BASELINE, Drift locks](../EXECUTIVE_BASELINE.md#drift-locks): 2801, within Executive attention, evaluation and action.
+- [EXECUTIVE_BASELINE, Executive evaluates the work result](../EXECUTIVE_BASELINE.md#executive-evaluates-the-work-result): 1935, within Complete engagement transition.
+- [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 
-Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame, the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15319 bytes). Acquire the rest when material.
+Acquire when material:
+
+- [EXECUTIVE_BASELINE, Executive](../EXECUTIVE_BASELINE.md#executive): 770.
+- [EXECUTIVE_BASELINE, Reviewer](../EXECUTIVE_BASELINE.md#reviewer): 755.
+- [EXECUTIVE_BASELINE, Executive attention, evaluation and action](../EXECUTIVE_BASELINE.md#executive-attention-evaluation-and-action): 13338.
+- [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
+- [EXECUTIVE_BASELINE, Complete engagement transition](../EXECUTIVE_BASELINE.md#complete-engagement-transition): 14746.
+- [EXECUTIVE_BASELINE, Actor binding and independence](../EXECUTIVE_BASELINE.md#actor-binding-and-independence): 1449.
+- [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
+- [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
+- [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
+- [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
+- [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
+- [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
+- [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results.
+- [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
+- [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23884; family-table row F14-R7 of 14.
+- [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5 and F7-R6 of 13.
+- [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43298; family-table rows F16-R1, F16-R4, F16-R5, F16-R6, F16-R7, F16-R10, F16-R11, F16-R12, F16-R13, F16-R14, F16-R16 and F16-R18 of 19.
+- [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
+- [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
+- [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
+
+Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
 [Common lines](../README.md#material-manifold).
 
