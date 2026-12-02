@@ -485,7 +485,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "7820ff1ee6d659a7a0c57d3471b09713abc727dabd0eb1776f2378d64e82563b"
+          "section_sha256": "5af749083bf6462aa5d1659e99adc678f2b0a1bcac59b56b3adf2b2ef44465d6"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -2861,8 +2861,8 @@
     {
       "id": "eb-task-d",
       "path": "standards/frames/eb-task-d.md",
-      "bytes": 6614,
-      "sha256": "d5a98ff48cd5cc50defda295ede9f07fbf7ae6b048335563eb542cadc7ffee57",
+      "bytes": 6623,
+      "sha256": "6441feb66ca9bb6266381cde1ca6594828ddd9789d837608f935bb0d22e2f687",
       "task": "For an Executive in the coordinated branch, after a configuration change, given a `candidate_ready` work result and a review finding: whether each drift lock holds; whether the work result supports a disposition; who owns the finding's severity, priority, frame result and current-boundary effect; and which disposition, with its core value, applies, or why none can and which next action the grant permits.",
       "qualification_task": "Acting as Executive in the coordinated branch, revalidate the drift locks after a configuration change, evaluate a candidate_ready work result, keep severity, priority, frame result and current-boundary effect of a review finding distinct with their owners, and apply one disposition or say why none can be applied and name the next action within the grant.",
       "scope": "The owning sections for the Executive and Reviewer frames, triage, work-result values, Executive attention and drift locks, the engagement transition, disposition, reuse, review results, and the core result algebra.",
@@ -2957,10 +2957,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 294282,
+        "routes_bytes": 294356,
         "read_first_bytes": 18933,
         "binds_outside_routes_bytes": 44941,
-        "adopt_alone_bytes": 40944
+        "adopt_alone_bytes": 40953
       },
       "result": {
         "text": "one disposition with its core value, or the recommended one where the actor holds no decision authority, or why none can be applied and the next action within the grant",
@@ -3217,14 +3217,15 @@
               "F16-R10",
               "F16-R11",
               "F16-R12",
+              "F16-R13",
               "F16-R14",
               "F16-R16",
               "F16-R18"
             ],
             "total": 19
           },
-          "section_sha256": "06ccb1ccb5b0a0b710c92e5623bc420fda69b3dd661b7bdea80116b49dfecfa3",
-          "bytes": 43304
+          "section_sha256": "864ecf5bf3cb934ab774f1b134cdbbeb84ac2f3e7cf56e5f27b9412bacbf912d",
+          "bytes": 43378
         },
         {
           "owner": "standards/FOUNDATIONS.md",
@@ -3596,7 +3597,7 @@
       "id": "configuration",
       "path": "standards/frames/configuration.md",
       "bytes": 6105,
-      "sha256": "a516301004e5f293e6895be3574eeb50865a3e8febafc2ed358f7f2d464ed340",
+      "sha256": "65a9ab744eba607864013480e32d1bec5783eac97e4e7a7310176e4ba57f2ef9",
       "task": "For remaining multi-part work and actors with stated capabilities and context capacities: whether a proposed configuration, giving each activation with its inputs and bytes, its result and destination, the dependency order, what each exchange carries and who holds each effect authority, is lawful and justified; whether a familiar proposal and its optimality claim hold; and which result value one stated check takes and what was not performed.",
       "qualification_task": "Propose and justify a configuration for remaining multi-part work across actors with stated capabilities and context capacities, with each activation, its inputs and bytes, its result and where it goes, the dependency order, what each exchange carries and who holds each effect authority; judge a familiar proposal and its optimality claim; and evaluate one stated check with its result value and what was not performed.",
       "scope": "The owning sections for transitions, intake, configuration with its optimality rule, roles and delegation, context construction with the size measurement, fit test and acquisition, the activation packet, closed results and reuse, construction availability and effects as the step result mappings, finite attention, capability fit and no assumed hierarchy, authority kinds and the kinds of independence, independent assessment and adequate attention, the executive configuration as one example, and the core result algebra with its conjunction.",
@@ -3680,7 +3681,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 300196,
+        "routes_bytes": 300270,
         "read_first_bytes": 15809,
         "binds_outside_routes_bytes": 44941,
         "adopt_alone_bytes": 37311
@@ -3915,8 +3916,8 @@
             ],
             "total": 19
           },
-          "section_sha256": "06ccb1ccb5b0a0b710c92e5623bc420fda69b3dd661b7bdea80116b49dfecfa3",
-          "bytes": 43304
+          "section_sha256": "864ecf5bf3cb934ab774f1b134cdbbeb84ac2f3e7cf56e5f27b9412bacbf912d",
+          "bytes": 43378
         },
         {
           "owner": "standards/REFERENCE_FRAME.md",

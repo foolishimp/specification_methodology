@@ -50,7 +50,7 @@ Acquire when material:
 - [ASSURANCE, Foundation to law: assurance and testing](../ASSURANCE.md#foundation-to-law-assurance-and-testing): 23884; family-table row F14-R7 of 14.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R12 and F6-R15 of 17.
 - [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5 and F7-R6 of 13.
-- [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43304; family-table rows F16-R1, F16-R4, F16-R5, F16-R6, F16-R7, F16-R10, F16-R11, F16-R12, F16-R14, F16-R16 and F16-R18 of 19.
+- [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43378; family-table rows F16-R1, F16-R4, F16-R5, F16-R6, F16-R7, F16-R10, F16-R11, F16-R12, F16-R13, F16-R14, F16-R16 and F16-R18 of 19.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
@@ -84,7 +84,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 294282; read first 18933; bound outside the routes 44941.
+Bytes: routes 294356; read first 18933; bound outside the routes 44941.
 
 [Common lines](../README.md#capability-envelope).
 
