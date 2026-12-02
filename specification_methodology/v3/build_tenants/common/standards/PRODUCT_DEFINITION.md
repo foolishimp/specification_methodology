@@ -954,9 +954,8 @@ standards, frame pages and plugin pages, to the page, heading and anchor
 that hold its section now, the check reads it. A dead citation of a numbered
 anchor is given the place the map holds for it, or told that the map holds
 none. A section number on a line that names a member is given the heading
-the line names in words after the number where the member holds it, such
-as `ACTIVATION section 1, Applicability`, and otherwise the heading the map
-gives for that number; a number below a mapped heading, such as `2.4` where
+the line names in words after the number where the member holds it, and
+otherwise the heading the map gives for that number; a number below a mapped heading, such as `2.4` where
 the earlier release numbered only `2`, is given that section's heading and
 told that no heading carried the number. A section number on a line that
 names no member is told so. A link into a release of the method, by its
