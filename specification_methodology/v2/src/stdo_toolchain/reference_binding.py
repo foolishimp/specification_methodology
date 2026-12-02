@@ -1606,10 +1606,14 @@ class _Targets:
     None for a page that does not exist."""
 
     cache: dict[Path, frozenset[str] | None] = field(default_factory=dict)
+    # For each page, each heading anchor whose words two or more headings hold,
+    # with the anchors of all of them.
+    repeated: dict[Path, dict[str, tuple[str, ...]]] = field(default_factory=dict)
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache:
             found: set[str] | None = None
+            repeated: dict[str, tuple[str, ...]] = {}
             text = _read_text(page) if page.is_file() else None
             if text is not None:
                 found = set(_ANCHOR_ATTRIBUTE.findall(text))
@@ -1621,15 +1625,34 @@ class _Targets:
                         count = seen.get(base, 0)
                         seen[base] = count + 1
                         found.add(base if count == 0 else f"{base}-{count}")
+                    repeated = {
+                        base: tuple(base if n == 0 else f"{base}-{n}" for n in range(count))
+                        for base, count in seen.items() if count > 1
+                    }
             self.cache[page] = None if found is None else frozenset(found)
+            self.repeated[page] = repeated
         return self.cache[page]
+
+    def bound(self, citation: Citation) -> str | None:
+        """The one anchor a citation binds in its page, None where it binds none. A plain
+        citation binds the longest heading whose words it carries in full, never a shorter
+        one its words also carry; a link, field or label binds the anchor it writes."""
+        anchors = self.anchors(citation.target) or frozenset()
+        candidates = citation.anchors if citation.form == "plain" else citation.anchors[:1]
+        return next((anchor for anchor in candidates if anchor in anchors), None)
+
+    def ambiguous(self, citation: Citation) -> tuple[str, ...]:
+        """For a plain citation whose words two or more headings of its page hold, the
+        anchors of those headings; the words cite no one of them. Otherwise empty."""
+        anchor = self.bound(citation) if citation.form == "plain" else None
+        return self.repeated.get(citation.target, {}).get(anchor, ()) if anchor is not None else ()
 
     def resolves(self, citation: Citation) -> bool:
         anchors = self.anchors(citation.target)
         if not citation.anchors:
             # a link without a fragment cites its page, which resolves where it exists
             return anchors is not None
-        return anchors is not None and any(anchor in anchors for anchor in citation.anchors)
+        return self.bound(citation) is not None and not self.ambiguous(citation)
 
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
         """The heading an anchor or alias names in `page`, and all of its names: its
@@ -2533,6 +2556,22 @@ def _dead_advice(
     return advice
 
 
+def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, basis_root: Path | None) -> str:
+    """Why a plain citation whose words two or more headings hold cites none of them."""
+    if not held:
+        return ""
+    target = citation.target
+    place = (
+        "the basis's " + target.relative_to(basis_root).as_posix()
+        if basis_root is not None and _within(target, basis_root) else _shown(target, root)
+    )
+    return (
+        f"resolved against {citation.label or place}, which holds {len(held)} headings with these words, "
+        + ", ".join(held[:-1]) + f" and {held[-1]}; the words cite no one of them: link the anchor of the "
+        "heading meant, or give it words no other heading holds"
+    )
+
+
 def _dead_reason(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
     heading_map: dict[tuple[str, str], str] | None = None,
@@ -2680,7 +2719,8 @@ def check_references(
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
-                    _dead_advice(citation, bound.root, basis_root, moved, heading_map),
+                    _ambiguous_advice(citation, targets.ambiguous(citation), bound.root, basis_root)
+                    or _dead_advice(citation, bound.root, basis_root, moved, heading_map),
                 )
                 for citation in citations
                 if not targets.resolves(citation)
@@ -2925,6 +2965,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         if idents else None
     )
     found: list[dict[str, Any]] = []
+    targets = _Targets()
     for path, text in sorted(pages.texts.items()):
         if pages.place_of[path] in SKIPPED_PLACES:
             continue
@@ -2932,10 +2973,15 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         listed: list[dict[str, Any]] = []
         if page is not None:
             citations, _ = _citations(bound, pages, path, basis_root, member)
+            # a citation is listed under the one heading it binds, or, where its words
+            # name several headings, under each of them
             listed.extend(
                 {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
                 for citation in citations
-                if citation.target == page and (anchor is None or names & set(citation.anchors))
+                if citation.target == page and (
+                    anchor is None
+                    or bool(names & ({targets.bound(citation)} | set(targets.ambiguous(citation))))
+                )
             )
         if token is not None:
             seen = {item["line"] for item in listed}

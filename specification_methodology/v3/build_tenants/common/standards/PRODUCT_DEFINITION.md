@@ -706,7 +706,12 @@ member's name and the heading's words as written, capitals included, which
 the check finds by the capital and small letter its words open with and
 matches to a heading whatever the case of the rest, also with the member's name in backticks, such
 as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
-address in a field of the Product Definition. A sub-part's label after a
+address in a field of the Product Definition. A plain citation binds one
+heading: the longest whose words it carries in full, never a shorter one its
+words also carry, and `--cited` lists it under that heading alone, so a
+citation of Change record owner is not a citation of Change record. Words
+that two headings of one member hold cite neither and are a dead citation;
+the author links the anchor of the one meant. A sub-part's label after a
 citation, such as ", Fit" after a link to a section whose list names the
 step Fit, heading words alone that name a section of the same page, such as
 "(Intake)", and a span from one cited heading through another are lawful:
@@ -789,6 +794,12 @@ The check reads forms, not meaning, and these limits bind the author
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
   Definition, are not listed by `--cited` and do not change on a rename.
+- A heading renamed without an alias, whose earlier words open with the
+  words of another heading of its member, leaves a plain citation of it
+  bound to that shorter heading: the check holds no earlier headings but
+  their aliases. Before renaming a heading, list its citers with
+  `--cited <member>#<heading words>`, and keep the earlier anchor as an
+  alias.
 - Other forms pass unreported: a bare version that no word places as one,
   such as SQLite 3.45 or Larder 1.0; an ordinal before a kind
   that is neither a part of a page nor an element kind, such as `the third

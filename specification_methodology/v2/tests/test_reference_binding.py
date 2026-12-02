@@ -3073,6 +3073,69 @@ class MissedVersionForms(unittest.TestCase):
             )
 
 
+class OneHeadingPerCitation(unittest.TestCase):
+    """The independent review's rename finding: with headings Change record and Change record
+    owner in one member, a plain citation binds to exactly one heading, the longest whose words
+    it carries in full; `--cited` lists it under that heading only; words that two headings of
+    one member hold are reported, not bound to the first; a renamed heading with its alias keeps
+    the citation."""
+
+    LEDGER = (
+        "# Ledger\n\n## Change record\n\nThe record.\n\n"
+        "## Change record owner\n\nThe owner.\n"
+    )
+
+    def project(self, root: Path, ledger: str) -> tuple[Path, Path, Store, Path]:
+        standards = dict(BASIS_STANDARDS)
+        standards["LEDGER.md"] = ledger.encode()
+        project, definition, store = new_project(root, lawful_templates(), standards)
+        page = write(
+            project / "specification/requirements/owners.md",
+            "# Owners\n\nLEDGER, Change record owner names who signs a change.\n\n"
+            "LEDGER, Change record holds each change.\n",
+        )
+        return project, definition, store, page
+
+    def listed(self, definition: Path, store: Store, target: str) -> list[int]:
+        return [item["line"] for item in cited_by(definition, target, store=store)["citations"]
+                if item["path"] == "specification/requirements/owners.md"]
+
+    def test_a_plain_citation_is_listed_under_the_longest_heading_it_carries(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            _, definition, store, _ = self.project(Path(temporary), self.LEDGER)
+            report = check_references(definition, store=store)
+            self.assertEqual([b for b in lines_of(report) if b[0].endswith("owners.md")], [])
+            self.assertEqual(self.listed(definition, store, "LEDGER#Change record owner"), [3])
+            self.assertEqual(self.listed(definition, store, "LEDGER#Change record"), [5])
+
+    def test_a_renamed_heading_keeps_its_citation_by_its_alias(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            renamed = self.LEDGER.replace(
+                "## Change record owner\n", '## Record owner\n<a id="change-record-owner"></a>\n')
+            _, definition, store, _ = self.project(Path(temporary), renamed)
+            report = check_references(definition, store=store)
+            self.assertEqual([b for b in lines_of(report) if b[0].endswith("owners.md")], [])
+            self.assertEqual(self.listed(definition, store, "LEDGER#Record owner"), [3])
+            self.assertEqual(self.listed(definition, store, "LEDGER#Change record"), [5])
+
+    def test_the_rule_is_stated(self) -> None:
+        words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
+        self.assertIn("A plain citation binds one heading: the longest whose words it carries in full", words)
+        self.assertIn("Words that two headings of one member hold cite neither", words)
+
+    def test_words_two_headings_hold_are_reported_not_bound_to_the_first(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            twice = self.LEDGER + "\n## Change record\n\nThe second record.\n"
+            _, definition, store, _ = self.project(Path(temporary), twice)
+            report = check_references(definition, store=store)
+            found = [item for item in report["breaches"] if item["path"].endswith("owners.md")]
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in found],
+                             [(5, "dead-citation", "LEDGER, Change record holds each change")])
+            self.assertIn("2 headings with these words, change-record and change-record-1", found[0]["instead"])
+            # the longer heading is held once and stays bound
+            self.assertEqual(self.listed(definition, store, "LEDGER#Change record owner"), [3])
+
+
 class LocatedOutsideSurfaces(unittest.TestCase):
     """The second cold review's finding 8: a page `what.dependencies` locates outside every
     declared surface is read as the binding place it is."""
@@ -3189,7 +3252,8 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
         for words in ("REQ-STOK-002", "--cited <id>", "`freezer section 2`", "write it in code",
-                      "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`"):
+                      "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
+                      "bound to that shorter heading"):
             self.assertIn(words, limits)
         self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
 
