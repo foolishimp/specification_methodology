@@ -713,7 +713,13 @@ or any authored page, it is a breach whether or not it equals the basis,
 since a copy that equals the basis goes stale when the basis moves. The
 check reads a version or digest in the same line or JSON string as a method
 release's name as that release's; a digest elsewhere is the method's only
-where it equals the basis's. The definition names its schema by the
+where it equals the basis's. An address of a file or folder in the
+repository `constitution.stdo.source` names, at a revision, bare or as a
+link, such as `<repository>/blob/main/standards/SPEC_METHOD.md`, names a
+revision of the method the basis does not bind: it is a versioned name,
+and its message gives the standard's plain form with the heading the basis
+holds; the repository's own address, its releases page and a release's
+download are not. The definition names its schema by the
 schema's identity, and an override names a clause of the method relative
 to the basis (P3, P6).
 

@@ -1664,6 +1664,21 @@ def _json_token(path: tuple[Any, ...], value: str) -> bool:
     return not words & _VERSION_NAME_WORDS
 
 
+def _method_paths(line: str, repository: str) -> list[str]:
+    """Each address in `line` of a file or folder of the method's repository at a revision:
+    `<repository>/blob/<ref>/<path>` and its kin, and the raw file address on GitHub. The
+    repository's own address, its releases page and a release's download are not."""
+    address = re.sub(r"^[A-Za-z][\w+.-]*://", "", repository).removesuffix(".git").rstrip("/")
+    if "/" not in address:
+        return []
+    host, _, path = address.partition("/")
+    tail = r"[^\s)>\]\"'`|]+"
+    pattern = re.escape(address) + r"/(?:blob|tree|raw|blame|commits?)/" + tail
+    if host == "github.com":
+        pattern += r"|raw\.githubusercontent\.com/" + re.escape(path) + r"/" + tail
+    return [match.group(0) for match in re.finditer(pattern, line)]
+
+
 def _method_package(page: Path) -> bool:
     """Whether a package manifest is a plugin's of the method's own payload,
     `plugins/<plugin>/.claude-plugin/plugin.json` or `.codex-plugin`, beside the `standards/`
@@ -1691,6 +1706,7 @@ def scan_page(
     quoted: frozenset[str] = frozenset(),
     definition: bool = False,
     domain: _Domain | None = None,
+    repository: str = "",
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions.
 
@@ -1777,6 +1793,11 @@ def scan_page(
             line = ""
         elif is_markdown:
             line = shown_lines[number - 1] if number <= len(shown_lines) else line
+        if repository and not is_json:
+            # a link or address into the method's repository at a revision names a revision the
+            # basis does not bind
+            source = lines[number - 1]
+            found.extend(("version-in-name", address, source, False) for address in _method_paths(source, repository))
         links = [link.span() for link in _LINK_WHOLE.finditer(line)]
         for link in _LINK_FRAGMENT.finditer(line):
             if page is None or anchors.numbered(page, link.group(1), link.group(2)):
@@ -3367,7 +3388,8 @@ def _mapped_number(heading_map: dict[tuple[str, str], str], member: str, number:
 
 
 def _located_advice(
-    breach: Breach, line: str, heading_map: dict[tuple[str, str], str] | None, repository: str
+    breach: Breach, line: str, heading_map: dict[tuple[str, str], str] | None, repository: str,
+    basis_root: Path | None = None,
 ) -> Breach:
     """A section number, a numbered anchor or a release version given the advice its place
     asks: a link into a release of the method is told to cite the standard in plain words,
@@ -3397,6 +3419,19 @@ def _located_advice(
             elif heading_map is not None:
                 advice += _MAP_NOTE
             return replace(breach, advice=advice)
+    if breach.kind == "version-in-name" and repository and _method_paths(breach.text, repository):
+        member = re.search(r"/standards/([A-Z][A-Z0-9_]*)\.md(?:#([\w-]+))?", breach.text)
+        heading = "<heading words>"
+        if member and member[2] and basis_root is not None:
+            page = basis_root / "standards" / f"{member[1]}.md"
+            text = _read_text(page) if page.is_file() else None
+            titles = {_anchor_slug(title): title for _, title in _headings(text.splitlines())} if text else {}
+            heading = titles.get(member[2], heading)
+        cite = f"{member[1]}, {heading}" if member else "<MEMBER>, <heading words>"
+        return replace(breach, advice=(
+            "a link into the method's repository names a revision of it that the basis does not bind, and "
+            f"its anchors move; cite the standard in plain words, {cite}"
+        ))
     if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
         for token in re.findall(r"\S+", line):
             if breach.text in token and _method_address(token, repository) and "/" in token:
@@ -3910,6 +3945,7 @@ def check_references(
                 quoted=frozenset(_quoted_strings(documents[path])) if place == "evidence-record" else frozenset(),
                 definition=path in bound.definitions,
                 domain=domain,
+                repository=bound.method_repository,
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
@@ -3948,7 +3984,7 @@ def check_references(
         found.extend(Breach(shown, *item) for item in doubles.get(path, ()))
         found = [
             _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
-                            heading_map, bound.method_repository)
+                            heading_map, bound.method_repository, basis_root)
             for breach in found
         ]
         found.sort(key=lambda breach: breach.line)

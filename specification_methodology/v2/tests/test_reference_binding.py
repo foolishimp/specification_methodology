@@ -4484,6 +4484,36 @@ class AnchorsByPlace(unittest.TestCase):
             }])
 
 
+class MethodAddresses(unittest.TestCase):
+    """REPAIR11 A9: an address of a file or folder in the method's repository at a revision,
+    bare or as a link, names a revision the basis does not bind; the message gives the plain
+    form with the heading the basis holds. The repository's own address, its releases page and
+    a release's download are lawful."""
+
+    def test_an_address_at_a_revision_is_reported_and_the_repository_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), {
+                "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n",
+            })
+            document = json.loads(definition.read_text())
+            document["constitution"]["stdo"]["source"] = {"repository": "https://github.com/example/method.git"}
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(project / "specification/requirements/README.md", (
+                "# Requirements\n\n"
+                "See https://github.com/example/method/blob/main/standards/SPEC_METHOD.md#reference-binding for it.\n"  # 3
+                "See [the rule](https://github.com/example/method/blob/main/standards/SPEC_METHOD.md#reference-binding).\n"  # 4
+                "See https://raw.githubusercontent.com/example/method/main/standards/SPEC_METHOD.md today.\n"  # 5
+                "Clone https://github.com/example/method.git; releases are at https://github.com/example/method/releases.\n"  # 6
+                "Download https://github.com/example/method/releases/download/method%2F$CUT/payload.zip.\n"  # 7
+                "See https://github.com/other/thing/blob/main/README.md for another project.\n"  # 8
+            ))
+            report = check_references(definition, store=store)
+            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/README.md"]
+            self.assertEqual(sorted((item["line"], item["kind"]) for item in mine),
+                             [(3, "version-in-name"), (4, "version-in-name"), (5, "version-in-name")])
+            self.assertIn("cite the standard in plain words, SPEC_METHOD, Reference binding", mine[0]["instead"])
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
