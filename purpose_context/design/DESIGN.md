@@ -283,10 +283,10 @@ and `check` take `--scoped-claim` beside `--assessment`; an assessment that
 binds `claim_sha256` is such a judgment and carries no index or corpus digest.
 The core recomputes the claim from the delivered index, the `GROUNDS.json`
 beside it (for a catalog index, read through the public manifest's pins) and
-the delivered corpus, refuses the judgment unless the claim is complete and
-every bound value is unchanged, naming each change, and otherwise reads its
-status as it reads a whole-index assessment's; `semantic_coverage` records the
-claim's digest and covered members. The runtime holds the owner, so the
+the delivered corpus, refuses the judgment unless every bound value is
+unchanged, naming each change, and otherwise reads its status as it reads a
+whole-index assessment's; `semantic_coverage` records the claim's digest, its
+covered members and whether it is complete. The runtime holds the owner, so the
 portable package needs nothing from `scripts/`; `scripts/grounds.py` takes a
 ground's name and a member's physical lines from the core.
 `scripts/test_scoped_claim.py` runs the controls of PC-G09 and PC-G10 on a copy of the

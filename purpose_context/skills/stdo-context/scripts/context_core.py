@@ -208,7 +208,7 @@ def evaluate_guard(guard: dict[str, Any], facts: dict[str, Any]) -> str:
 SCOPED_CLAIM_PROFILE = "purpose-context.scoped-claim/1"
 SCOPED_CLAIM_LIMITS = [
     "Complete only when the covered members are every closure member; text outside the grounds of an uncovered member is not bound.",
-    "A subject for an external judgment, not a judgment; delivery reads a judgment of it only while the claim is complete and stands, and it is never converted into a whole-index assessment.",
+    "A subject for an external judgment, not a judgment; delivery reads a judgment of it only while the claim stands on the delivered index, records whether it is complete, and never converts it into a whole-index assessment.",
     "Unselected rules' grounds are not bound: an edit there marks its own rule for the author's re-entry and leaves this claim standing once accepted.",
 ]
 SCOPED_JUDGMENT_FIELDS = {"claim_sha256", "query_sha256", "status", "evaluator", "evidence"}
@@ -318,9 +318,9 @@ def _judgment(assessment: dict[str, Any], where: str) -> None:
 def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, index: dict[str, Any],
                      corpus: dict[str, Any], purpose: dict[str, Any], query: dict[str, Any],
                      selected: list[str], gaps: list[dict[str, Any]]) -> dict[str, Any]:
-    """A judgment of a scoped claim, read only where the claim is complete and stands against the
-    delivered index, its grounds and the delivered corpus (PC-G10); the claim's values are
-    recomputed here, never read from the claim."""
+    """A judgment of a scoped claim, read only where the claim stands against the delivered index,
+    its grounds and the delivered corpus (PC-G10); the claim's values are recomputed here, never
+    read from the claim. Whether the claim is complete (PC-G08) is recorded with the judgment."""
     _object(assessment, SCOPED_JUDGMENT_FIELDS, "scoped judgment")
     need(scoped is not None, "a judgment of a scoped claim needs the claim and the delivered index's grounds and sources")
     claim, grounds, sources = scoped["claim"], scoped["grounds"], scoped["sources"]
@@ -328,7 +328,6 @@ def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, 
     need(assessment["claim_sha256"] == digest(claim), "judgment binds another scoped claim")
     need(assessment["query_sha256"] == digest(query) == claim["query_sha256"], "judgment or claim binds another query")
     _judgment(assessment, "scoped judgment")
-    need(claim["complete"], "a scoped claim that covers part of the closure makes no delivery covered (PC-G08)")
     closure = [{"id": row["id"], "path": row["path"]} for row in sources["files"]]
     texts = {row["id"]: row["text"] for row in corpus["members"]}
     need([row["id"] for row in closure] == list(texts), "the delivered index's sources differ from the corpus")
@@ -337,7 +336,7 @@ def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, 
     need(not changes, "scoped claim void on the delivered index: " + canonical(changes).decode())
     return {"status": assessment["status"], "assessment": copy.deepcopy(assessment),
             "scoped_claim": {"claim_sha256": assessment["claim_sha256"], "covered_members": list(claim["covered_members"]),
-                             "standing": "stands"}}
+                             "complete": claim["complete"], "standing": "stands"}}
 
 
 def validate_index(index: dict[str, Any], manifest: dict[str, Any] | str | Path,

@@ -325,8 +325,8 @@ class ScopedClaims(ClaimFixture):
 
 
 class ScopedDelivery(ClaimFixture):
-    """PC-G10: delivery reads a judgment of a scoped claim only while the claim is complete and
-    stands on the delivered index, its grounds and corpus, recomputed there. The claim is bound
+    """PC-G10: delivery reads a judgment of a scoped claim only while the claim stands on the
+    delivered index, its grounds and corpus, recomputed there, and records whether it is complete. The claim is bound
     on one build and delivered with a later build. Each judgment here is a control fixture of
     status `unknown`, made in the temporary directory: no semantic judgment is made, so these
     controls show the judgment read or refused, and `covered` keeps its one rule, a supported
@@ -372,7 +372,8 @@ class ScopedDelivery(ClaimFixture):
         payload = self.deliver(claim, self.judgment(claim), later)
         self.assertEqual(payload["semantic_coverage"]["status"], "unknown")
         self.assertEqual(payload["semantic_coverage"]["scoped_claim"],
-                         {"claim_sha256": core.digest(claim), "covered_members": claim["covered_members"], "standing": "stands"})
+                         {"claim_sha256": core.digest(claim), "covered_members": claim["covered_members"],
+                          "complete": True, "standing": "stands"})
         self.assertFalse(payload["covered"])
         index, purpose, sources = (core.read_json(later[0] / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
         manifest = catalog.source_binding({"sources": sources}, later[1], sources["method"])
@@ -400,11 +401,26 @@ class ScopedDelivery(ClaimFixture):
             self.deliver(claim, self.judgment(claim))
         self.assertIn(member, str(refused.exception))
 
-    def test_a_partial_claim_another_claim_or_another_query_is_refused(self):
+    def test_a_partial_claim_is_read_after_an_edit_to_a_member_it_does_not_cover(self):
+        """The default claim covers the members holding a selected ground; an edit to another
+        member leaves it standing, so its judgment is read, recorded as partial."""
         _, partial = self.bind()
         self.assertFalse(partial["complete"])
-        with self.assertRaisesRegex(core.Refusal, "covers part of the closure"):
-            self.deliver(partial, self.judgment(partial))
+        rules = self.grounds()
+        member = next(row["id"] for row in build.authored(INDEX)["rules"]["members"]
+                      if row["id"] not in partial["covered_members"])
+        number = self.insert_outside_grounds(member, rules)
+        self.accept_marked()
+        payload = self.deliver(partial, self.judgment(partial))
+        self.assertEqual(payload["semantic_coverage"]["status"], "unknown")
+        self.assertEqual(payload["semantic_coverage"]["scoped_claim"],
+                         {"claim_sha256": core.digest(partial), "covered_members": partial["covered_members"],
+                          "complete": False, "standing": "stands"})
+        sys.stderr.write(f"\n  delivery: paragraph at {member} line {number}, a member the claim does not cover; "
+                         "the partial claim's judgment is read\n")
+
+    def test_another_claim_another_query_or_a_missing_claim_is_refused(self):
+        _, partial = self.bind()
         _, claim = self.complete_claim()
         with self.assertRaisesRegex(core.Refusal, "another scoped claim"):
             self.deliver(claim, self.judgment(claim, claim_sha256=core.digest(partial)))

@@ -19,8 +19,8 @@ and `--all-members` covers every closure member. The claim is complete only
 when it covers every closure member; otherwise it shows nothing about text
 outside its grounds in a member it does not cover. It carries no judgment: an
 external judgment binds it by its digest, and delivery reads that judgment
-only while the claim is complete and stands against the delivered index
-(PC-G10). The claim's values are computed by the runtime core
+only while the claim stands against the delivered index, recording whether
+it is complete (PC-G10). The claim's values are computed by the runtime core
 (`context_core.scoped_subject`), the one owner delivery also uses.
 
 `bind` and `verify` run the build's check on the selected method source. A
