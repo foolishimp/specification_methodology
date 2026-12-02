@@ -2,7 +2,6 @@
 """Check current Product routing, exact public bindings, and the method's frame declarations and links;
 not release qualification."""
 from pathlib import Path
-import hashlib
 import importlib.util
 import json
 import subprocess
@@ -17,13 +16,12 @@ def main():
     if inventory.get('kind') != 'stdo.development-product-navigation/1' or len(inventory['products']) != 6:
         failures.append('Expected the explicit six-Product development navigation')
     for product in inventory['products']:
+        # A public manifest's identity is bound once, by the Skills dependency pin checked below;
+        # navigation names the manifest's path and never copies its digest.
         if 'public_manifest_sha256' in product:
-            try:
-                actual = hashlib.sha256((ROOT / product['public_manifest']).read_bytes()).hexdigest()
-                if actual != product['public_manifest_sha256']:
-                    failures.append('Stale navigation public manifest: ' + product['name'])
-            except (OSError, KeyError, TypeError):
-                failures.append('Missing navigation public manifest: ' + product['name'])
+            failures.append('Navigation copies a public manifest digest: ' + product['name'])
+        if 'public_manifest' in product and not (ROOT / product['public_manifest']).is_file():
+            failures.append('Missing navigation public manifest: ' + product['name'])
         for root in product['roots']:
             if not (ROOT / root / 'README.md').is_file():
                 failures.append('Missing Product source root: ' + root)
