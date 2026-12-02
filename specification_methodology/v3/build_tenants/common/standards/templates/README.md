@@ -123,6 +123,9 @@ Replace at least:
   expected target definition identity, relation authority, and at least one
   governing contract.
 
+Until replaced, each `#replace-` fragment names no place: the reference check
+lists it as not resolved, a template's placeholder.
+
 Keep `constitution.stdo.adopted`: it records that the Product has adopted
 SPEC_METHOD, Reference binding, from its first page, and the reference check
 holds the Product's pages to that rule. Write each page in the two ways to

@@ -220,6 +220,7 @@ NAMED_ABSENT = "named path does not exist"
 READ_NOTHING = "no authored page read"
 BASIS_UNREAD = "a predicate cannot resolve the citations into the basis's standards: "
 BASIS_WANTED = "the basis's standards are not read"
+PLACEHOLDER_NOTE = "a template's placeholder, which names no place until it is replaced, so not read"
 
 # The Adoption clause of Reference binding: the rule is a predicate over a
 # Product's pages once the Product records, in its definition, that it has
@@ -2032,6 +2033,16 @@ def _plain_run(
     return run, anchor, start + end - tail
 
 
+def _placeholder_link(destination: str) -> bool:
+    """A relative link to a page whose path or fragment is a template's placeholder."""
+    parsed = urlparse(html.unescape(destination.strip("<>")))
+    return (
+        not parsed.scheme and not parsed.netloc and bool(_PLACEHOLDER.search(destination))
+        and Path(unquote(parsed.path)).suffix.lower() in _PAGE_TARGETS | {""}
+        and bool(parsed.fragment or parsed.path)
+    )
+
+
 def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
     """A relative link to a page: with a fragment it cites that heading or id, and
     without one it cites the page, which must exist."""
@@ -2085,7 +2096,7 @@ def _page_citations(
             return (found + 1, found + len(written) - 1) if found >= 0 else None
 
         for line, path, value in tokens:
-            if not isinstance(value, str) or "#" not in value or _PLACEHOLDER.search(value):
+            if not isinstance(value, str):
                 continue
             parent: Any = document
             for key in path[:-1] if path and path[-1] == "uri" else path[:-2]:
@@ -2102,14 +2113,22 @@ def _page_citations(
                     or path[-2:-1] == ("overrides",)
                 )
             )
+            if "#" in value and _PLACEHOLDER.search(value) and (in_basis or _FRAGMENT_REFERENCE.match(value)):
+                # a template's placeholder names no place until it is replaced
+                unresolved.append({"page": page, "line": line, "text": value, "reason": PLACEHOLDER_NOTE})
+                continue
             if in_basis:
                 if basis_root is None:
                     continue
                 member_path, _, fragment = value.partition("#")
                 target = Path(os.path.normpath(basis_root / unquote(member_path)))
-                if target.suffix.lower() in _PAGE_TARGETS and fragment and not fragment.startswith("/"):
+                if not fragment:
+                    # a uri without a fragment cites its file, which must exist; a key is no uri
+                    if value != path[-1] and "/" in value:
+                        citations.append(Citation(page, line, "field", value, target, (), span=value_span(line, value)))
+                elif target.suffix.lower() in _PAGE_TARGETS and not fragment.startswith("/"):
                     citations.append(Citation(page, line, "field", value, target, (unquote(fragment),)))
-            elif _FRAGMENT_REFERENCE.match(value):
+            elif "#" in value and _FRAGMENT_REFERENCE.match(value):
                 citation = _link_citation(page, line, value, value)
                 if citation is not None:
                     citations.append(Citation(
@@ -2129,6 +2148,10 @@ def _page_citations(
     for match in _INLINE_LINK.finditer(shown):
         # the label as written, its code spans included
         citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], text[match.start(1) : match.end(1)])
+        if citation is None and _placeholder_link(match[2]):
+            unresolved.append({
+                "page": page, "line": _line_at(shown, match.start(2)), "text": match[2], "reason": PLACEHOLDER_NOTE
+            })
         if citation is not None:
             citations.append(replace(citation, span=match.span(2), label_span=match.span(1)))
             linked.append(match.span(1))
@@ -3061,6 +3084,8 @@ def _dead_reason(
     form = "link" if citation.form == "link" else "field"
     if not target.exists():
         advice = f"{place}, which the {form}'s path names, does not exist"
+        if citation.form == "field" and installed:
+            return "name a file the basis holds: " + advice
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
             mapped = (heading_map or {}).get((target.stem, citation.anchors[0] if citation.anchors else ""))
             example = (
@@ -3317,6 +3342,9 @@ def record_names(
         "refused": refused,
         "current": current,
         "written": written,
+        # a declared page not yet written holds no name the record can keep; a mistyped path
+        # in the definition shows here first
+        "unwritten": sorted(_shown(path, bound.root) for path in bound.unwritten),
     }
 
 
@@ -3330,6 +3358,8 @@ def render_names(result: dict[str, Any]) -> str:
         lines.append(f"add: and {len(result['added']) - 20} more")
     lines += [f"keep, no longer held and reported by the check: {item}" for item in result["kept"]]
     lines += [f"drop: {item}" for item in result["dropped"]]
+    if result.get("unwritten"):
+        lines.append("declared, not yet written, so no names recorded: " + ", ".join(result["unwritten"]))
     if result["refused"]:
         lines.append(f"{result['record']} not written: a name to drop is still held or cited")
     elif result["current"]:

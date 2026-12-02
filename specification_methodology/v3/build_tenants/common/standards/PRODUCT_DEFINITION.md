@@ -679,11 +679,15 @@ resolves where the page exists. A heading citation is a link with a
 fragment, the plain form "MEMBER, Heading words" outside code, or a
 fragment in a field of the Product Definition. The check resolves each against the cited page's present
 headings, by the frame generator's anchor rule, each heading's aliases and
-its declared ids, the `id` and `name` attributes: an entrypoint's `uri` and
-each clause an override names against the basis, and an override's own
-`uri`, which carries the local decision, against the Product's pages. One
-that resolves to nothing is a dead citation, a breach everywhere but a
-release's record, an evidence record and a superseded record. Every
+its declared ids, the `id` and `name` attributes: an entrypoint's `uri`,
+which without a fragment cites its file, and each clause an override names
+against the basis, and an override's own `uri`, which carries the local
+decision, against the Product's pages. One that resolves to nothing is a
+dead citation, a breach everywhere but a release's record, an evidence
+record and a superseded record. A link or field whose path or fragment is
+a template's placeholder, such as `#replace-with-term`, names no place
+until it is replaced: the report lists it as not resolved, with that
+reason. Every
 earlier name of a heading is an anchor on its one alias line, the line
 directly after it that holds anchor elements only, and the check reads each
 as an alias. An alias that is another heading's anchor or alias in the same
@@ -792,7 +796,8 @@ writes and no one edits: every heading anchor, alias and `id` or `name`
 attribute of each page a declared surface reads, and every id the pages
 declare. Without `--write` the command reports what it would write. A
 name the record lists that its page no longer holds under any name, a
-page no declared surface reads now and an id no page declares are each a
+page no declared surface reads now, such as one a mistyped path in the
+definition hides, and an id no page declares are each a
 dead citation at the record's line, though no citation shows it: a plain
 citation whose words carry such a name binds it and is dead, never a
 shorter heading its words open with; a removed id keeps its shape known,

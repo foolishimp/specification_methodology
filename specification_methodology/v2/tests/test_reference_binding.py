@@ -117,6 +117,13 @@ def new_project(
         write(directory / name, "").write_bytes(data)
     for name, data in (standards or {}).items():
         write(fixture.project_root / "specification" / "standards" / name, "").write_bytes(data)
+    # the files the template's entrypoints name, as a release ships them
+    template = json.loads(templates.get("PRODUCT_DEFINITION_TEMPLATE.json", b"{}") or b"{}")
+    for entry in template.get("constitution", {}).get("entrypoints", []):
+        member = entry["uri"].partition("#")[0]
+        shipped = fixture.project_root / "specification" / member
+        if not shipped.exists():
+            write(shipped, "").write_bytes((SOURCE / member).read_bytes())
     run_git(fixture.repository, "add", ".")
     run_git(fixture.repository, "commit", "-qm", "setup templates")
     run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
@@ -359,6 +366,8 @@ class NewProjectSteelThread(unittest.TestCase):
                 write(fixture.project_root / "specification/standards/templates" / name, "").write_bytes(data)
             for name, data in standards.items():
                 write(fixture.project_root / "specification/standards" / name, "").write_bytes(data)
+            for page in (SOURCE / "standards/frames").glob("*.md"):
+                write(fixture.project_root / "specification/standards/frames" / page.name, "").write_bytes(page.read_bytes())
             run_git(fixture.repository, "add", ".")
             run_git(fixture.repository, "commit", "-qm", "setup templates")
             run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
@@ -3832,6 +3841,73 @@ class NamesRecord(unittest.TestCase):
             with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
                 main(["--help"])
             self.assertIn("record-names", output.getvalue())
+
+
+class DefinitionGaps(unittest.TestCase):
+    """REPAIR11 A6: a template's placeholder is listed as not read, with its reason; a declared
+    page that a mistyped path hides is reported at the names record once the record holds it,
+    and listed by record-names before; a basis uri with no fragment cites its file."""
+
+    def test_a_placeholder_is_listed_as_not_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["product"]["bounded_context"] = {
+                "id": "urn:stdo:bounded-context:replace-me",
+                "definition": "./specification/PRODUCT.md#replace-with-term",
+            }
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / "specification/requirements/README.md",
+                  "# Requirements\n\nSee [the term](../PRODUCT.md#replace-with-term) and [the frames](../PRODUCT.md#frames).\n")
+            report = check_references(definition)
+            self.assertEqual(
+                [(item["path"], item["line"], item["text"]) for item in report["citations_unresolved"]],
+                [("specification/requirements/README.md", 3, "../PRODUCT.md#replace-with-term"),
+                 ("stdo_default.json", 10, "./specification/PRODUCT.md#replace-with-term")],
+            )
+            self.assertIn("unresolved: stdo_default.json:10: ./specification/PRODUCT.md#replace-with-term: a template's "
+                          "placeholder, which names no place until it is replaced, so not read", render_text(report))
+            # a urn that a template fills is no citation
+            self.assertNotIn("urn:stdo:bounded-context:replace-me", render_text(report))
+
+    def test_a_basis_uri_without_a_fragment_cites_its_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), BASIS_STANDARDS)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["constitution"]["entrypoints"] = [
+                {"basis": "#/constitution/stdo/basis", "uri": "standards/SPEC_METHOD.md"},
+                {"basis": "#/constitution/stdo/basis", "uri": "standards/NO_SUCH.md"},
+            ]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            report = check_references(definition, store=store)
+            dead = [(item["text"], item["instead"]) for item in report["breaches"] if item["kind"] == "dead-citation"]
+            self.assertEqual(dead, [("standards/NO_SUCH.md", "name a file the basis holds: the basis's "
+                                     "standards/NO_SUCH.md, which the field's path names, does not exist")])
+
+    def test_a_mistyped_path_is_listed_when_recording_and_reported_after(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["intent"] = "./specification/INTENTZ.md"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            result = record_names(definition)
+            self.assertEqual(result["unwritten"], ["specification/INTENTZ.md"])
+            code, text = run_main_as_found("record-names", "--definition", str(definition))
+            self.assertIn("declared, not yet written, so no names recorded: specification/INTENTZ.md", text)
+            # recorded with the path right, the page a later typo hides is reported
+            document["what"]["intent"] = "./specification/INTENT.md"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            record_names(definition, write=True)
+            document["what"]["intent"] = "./specification/INTENTZ.md"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            report = check_as_found(definition)
+            self.assertEqual([(item["path"], item["text"]) for item in report["breaches"]],
+                             [("stdo_default.names.json", "specification/INTENT.md")])
+            self.assertTrue(report["breaches"][0]["instead"].startswith(
+                "where the definition's path to it is mistyped, correct it"))
 
 
 class Retarget(unittest.TestCase):
