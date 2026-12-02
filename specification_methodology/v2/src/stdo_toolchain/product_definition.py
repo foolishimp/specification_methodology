@@ -358,8 +358,13 @@ def discover_definitions(root: Path | str) -> list[Path]:
 
 
 def definition_status(
-    path: Path | str, store: Store, *, verify: bool = False
+    path: Path | str, store: Store, *, verify: bool = False, members: bool = False
 ) -> dict[str, Any]:
+    """The basis a Product Definition selects and whether the store holds it valid.
+
+    With `verify`, the installed manifest's digest, its release block and a summary
+    of its standards: their count, member-set digest and roots; each member's path
+    and digest only with `members`, since that list grows with the payload."""
     binding = load_binding(path)
     failures: list[str] = []
     schema_path: Path | None = None
@@ -407,7 +412,10 @@ def definition_status(
     if verify and installed:
         result["manifest_sha256"] = report.get("manifest_sha256")
         result["release"] = report.get("manifest", {}).get("release")
-        result["standards"] = report.get("manifest", {}).get("standards")
+        standards = report.get("manifest", {}).get("standards")
+        if isinstance(standards, dict) and not members:
+            standards = {key: value for key, value in standards.items() if key != "members"}
+        result["standards"] = standards
     return result
 
 

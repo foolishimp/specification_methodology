@@ -80,6 +80,11 @@ def _parser() -> argparse.ArgumentParser:
     status = subparsers.add_parser("status", help="Report one Product Definition basis")
     status.add_argument("--definition", type=Path, required=True)
     status.add_argument("--verify", action="store_true")
+    status.add_argument(
+        "--members",
+        action="store_true",
+        help="with --verify, list each standards member's path and digest",
+    )
 
     sync = subparsers.add_parser(
         "sync",
@@ -344,7 +349,9 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
             "manifest": manifest,
         }, 0
     if arguments.command == "status":
-        report = definition_status(arguments.definition, store, verify=arguments.verify)
+        report = definition_status(
+            arguments.definition, store, verify=arguments.verify, members=arguments.members
+        )
         return report, 0 if report["valid"] else 1
     if arguments.command == "sync":
         return (

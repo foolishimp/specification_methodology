@@ -262,7 +262,14 @@ The method keeps the rule in its own payload:
   `sdlc-workflow/1` entry that binds the native source of the selected cut,
   where 3.1.0 named its own cut. Its visual route says that the
   `stdo-project` route comes from a Skills distribution only where that
-  distribution binds the selected cut.
+  distribution binds the selected cut. Its New Project recipe runs every
+  Python step with `python3.13`, and each step also runs on the system
+  Python; it works from the Product's own directory, `STDO_PRODUCT_DIR`, binds
+  the basis with its manifest digest and the version line's selector by a
+  stated step, and names `standards/README.md` as the installed cut's entry
+  page.
+- `stdo status --verify` prints the basis and a summary of the standards;
+  `--members` adds each standard's path and digest.
 
 Three requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame

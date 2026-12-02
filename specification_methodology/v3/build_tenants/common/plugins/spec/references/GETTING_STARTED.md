@@ -413,8 +413,9 @@ manager spells an RC in PEP 440 form, `<version>rc<n>`.
 The release ships seven assets: the native manifest, the manager wheel, its
 constraints, its offline runtime for macOS arm64 and CPython 3.13, one archive
 each for Purpose Context and STDO Skills, and the cohort record. The following
-manager recipe selects Git, macOS arm64 and CPython 3.13. It creates a new
-explicit environment, store and Product directory. Other platforms use the
+manager recipe selects Git, macOS arm64 and CPython 3.13, and runs every
+Python step with `python3.13`. It creates a new explicit environment, store
+and directory for the two companion Products. Other platforms use the
 exact constraints with their own compatible wheel acquisition and
 verification; the listed runtime does not qualify them.
 
@@ -484,22 +485,31 @@ method, manager/store and Purpose Context public pin. No Graphify or Lean
 setup is needed for context use. Installation does not adopt this method or
 default for an existing Product.
 
-Resolve and copy the Product Definition and Project Reference-Frame Basis
-templates from that same installed cut:
+In the installed cut, `standards/README.md` is the method's entry page: it
+names every standard and frame. `stdo resolve
+"stdo://releases/$STDO_CUT/standards/README.md"` prints where it is.
+
+The Product lives in its own source project directory, an existing
+repository or a new one; set `STDO_PRODUCT_DIR` to it. In the same shell,
+work from there, then resolve and copy the Product Definition and Project
+Reference-Frame Basis templates from the installed cut:
 
 ```sh
+: "${STDO_PRODUCT_DIR:?set STDO_PRODUCT_DIR to the source project directory of the Product}"
+mkdir -p "$STDO_PRODUCT_DIR"
+cd "$STDO_PRODUCT_DIR"
 STDO_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" |
-    python3 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
+    python3.13 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
 )"
 STDO_FRAME_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md" |
-    python3 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
+    python3.13 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
 )"
 
-python3 - \
+python3.13 - \
   "$STDO_TEMPLATE_PATH" ./stdo_default.json \
   "$STDO_FRAME_TEMPLATE_PATH" ./specification/REFERENCE_FRAME_BASIS.md <<'PY'
 import os
@@ -513,9 +523,7 @@ if not arguments or len(arguments) % 2:
 
 pairs = [
     (pathlib.Path(source_name), pathlib.Path(target_name))
-    for source_name, target_name in zip(
-        arguments[::2], arguments[1::2], strict=True
-    )
+    for source_name, target_name in zip(arguments[::2], arguments[1::2])
 ]
 if len({target.absolute() for _, target in pairs}) != len(pairs):
     raise SystemExit("refusing duplicate STDO setup targets")
@@ -601,7 +609,7 @@ try:
         remember_owned(target)
 
     # Each replacement is an atomic rename into a name reserved by this run.
-    for stage, (target, _, _) in zip(staged.copy(), prepared, strict=True):
+    for stage, (target, _, _) in zip(staged.copy(), prepared):
         stat = stage.stat()
         remember_owned(target, (stat.st_dev, stat.st_ino))
         os.replace(stage, target)
@@ -618,6 +626,27 @@ except BaseException:
             pass
     raise
 PY
+```
+
+Bind the basis the recipe installed: the cut, its manifest digest, and the
+version line's selector, which is `stdo://channels/<version>` for a
+candidate `<version>-rc.<n>` and for a release `<version>` alike:
+
+```sh
+python3.13 - ./stdo_default.json "$STDO_CUT" "${STDO_VERSION%%-rc.*}" "$STDO_MANIFEST" <<'PYBASIS'
+import json
+import sys
+
+path, cut, line, digest = sys.argv[1:]
+with open(path, encoding="utf-8") as handle:
+    document = json.load(handle)
+stdo = document["constitution"]["stdo"]
+stdo["selector"] = "stdo://channels/" + line
+stdo["basis"] = {"uri": "stdo://releases/" + cut + "/", "manifest_sha256": digest}
+with open(path, "w", encoding="utf-8") as handle:
+    json.dump(document, handle, indent=2, ensure_ascii=False)
+    handle.write("\n")
+PYBASIS
 ```
 
 Use the installed cut's `templates/README.md` to fill the definition over the
@@ -640,7 +669,9 @@ under PRODUCT_DEFINITION, Reference check.
 The template records the Product's adoption of that rule in
 `constitution.stdo.adopted`, so a breach fails the check from the first page.
 
-Then preview and install only the marker-owned agent bootstrap:
+Then verify the basis and preview and install only the marker-owned agent
+bootstrap; `status --verify` prints a summary, and `--members` adds each
+standard's path and digest:
 
 ```sh
 stdo sync --definition stdo_default.json
