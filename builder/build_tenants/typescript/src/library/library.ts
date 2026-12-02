@@ -171,6 +171,10 @@ const contextWords = (c: Bound): string =>
     ? `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is on this machine.`
     : `The provider it names, ${c.provider.name} (\`${c.provider.command.join(" ")}\`), is not on this machine. Set-up installs and fetches nothing for it: supply it apart, and until then each brief that would give the context names that gap and goes on by the method's own sections.`}`
 
+/** Set-up's words where the method release's address names no version (REQ-FLOW-002-A8, D275). */
+const unversionedWords = (uri: string): string =>
+  `Set-up is refused, and nothing is written: the method release ${uri} names no version in its address, so the definition file cannot name the line that selects it. Name a release by its address, stdo://releases/v<version>/, as stdo list gives it.`
+
 export interface SetupOptions {
   readonly name: string
   readonly release?: Release
@@ -186,6 +190,7 @@ export const setup = (workspace: string, options: SetupOptions): Promise<Said<Se
         const r = done.refused
         if ("olderGit" in r) return { exitCode: 2, words: gitWords(r.olderGit) }
         if ("inside" in r) return { exitCode: 2, words: insideWords(r.inside) }
+        if ("unversioned" in r) return { exitCode: 2, words: unversionedWords(r.unversioned) }
         if ("binding" in r) return { exitCode: 2, words: `Set-up is refused, and nothing is written: the context binding ${r.binding} is not there or does not read as a binding of the profile ${PROFILE}. Name a binding such as the release's ${BINDING_EXAMPLE}, or none.` }
         return {
           exitCode: 2,

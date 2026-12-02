@@ -35,7 +35,7 @@
  * @is REQ-FLOW-002 REQ-FLOW-010 REQ-FLOW-007 REQ-INTERFACE-001 REQ-ALG-007
  */
 import { decide, each, end, fault, repeat, sequence, using } from "../kit/calculus.js"
-import { write } from "../kit/lossless_encoding.js"
+import { anything, read, write } from "../kit/lossless_encoding.js"
 import { FileRefused, Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
 import type { Flow } from "../services/services.js"
@@ -43,7 +43,7 @@ import { committed } from "./commit.js"
 import { bindingAt, providerHere } from "./context.js"
 import { note } from "./events.js"
 import { writeTicket } from "./ticket.js"
-import { at, defaultSettings, DefinitionShape, gitTooOld, IGNORE, insideSession, PLACES, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
+import { at, defaultSettings, DefinitionShape, fieldOf, gitTooOld, IGNORE, insideSession, PLACES, REFERENCE_BINDING, running, SettingsShape, type Builder, type Fault, releaseWords } from "./workspace.js"
 
 /** A method release, by its exact identity. */
 export interface Release {
@@ -100,25 +100,72 @@ export const systemPlaces = (top: readonly string[]): SystemPlaces => {
 export const labelOf = (name: string): string =>
   name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w !== "").join("_") || "product"
 
+/** The line of a method release, read from its address, `stdo://releases/v<version>/`: the version the definition file's selector names; none where the address names no version (REQ-FLOW-002-S3, D275). */
+export const lineOf = (uri: string): string | undefined => /^stdo:\/\/releases\/v(\d+\.\d+\.\d+)/.exec(uri)?.[1]
+
+/** The form of the definition file a method release asks for, read from its own files (REQ-FLOW-002-S3, REQ-FLOW-002-A9, D275). */
+export interface Form {
+  /** The schema's own identity, where the release's definition template names the schema by it; otherwise the definition names the schema by its address in the release. */
+  readonly schema?: string
+  /** Whether the release's definition schema lets a definition record the product's adoption of the method's rule of reference binding. */
+  readonly adopts: boolean
+}
+
+/** Where a release keeps its definition schema and its definition template, from the release's folder (D275). */
+export const FORM_PLACES = { schema: "standards/schemas/product-definition.schema.json", template: "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" } as const
+
+/** The value a text reads as, where it reads as data. */
+const valueOf = (text: string | undefined): unknown => {
+  if (text === undefined) return undefined
+  const got = read(anything, text)
+  return "value" in got ? got.value : undefined
+}
+
+/**
+ * The form a release asks for, from the texts of its definition schema and its definition template, as the release gives them: the
+ * schema's identity, `$id`, where the template's `$schema` is that identity; and adoption, where the schema gives `constitution.stdo` a
+ * field `adopted` whose items admit the rule's name. A reference within the schema, `#/...`, is followed to what it names. A text that is
+ * not there or does not read as data gives neither. No version is read (D275).
+ */
+export const formOf = (schema: string | undefined, template: string | undefined): Form => {
+  const root = valueOf(schema)
+  const followed = (v: unknown, rounds: number): unknown => {
+    const ref = fieldOf(v, "$ref")
+    return rounds > 0 && typeof ref === "string" && ref.startsWith("#/") ? followed(ref.slice(2).split("/").reduce((at: unknown, key) => fieldOf(at, key), root), rounds - 1) : v
+  }
+  const of = (v: unknown, key: string): unknown => followed(fieldOf(v, key), 8)
+  const property = (v: unknown, name: string): unknown => of(fieldOf(followed(v, 8), "properties"), name)
+  const items = of(property(property(property(root, "constitution"), "stdo"), "adopted"), "items")
+  const admitted = fieldOf(items, "enum")
+  const adopts = fieldOf(items, "const") === REFERENCE_BINDING || (Array.isArray(admitted) && admitted.includes(REFERENCE_BINDING))
+  const id = fieldOf(root, "$id")
+  const named = fieldOf(valueOf(template), "$schema")
+  return { ...(typeof id === "string" && id !== "" && named === id ? { schema: id } : {}), adopts }
+}
+
 /**
  * `system`: over an existing system, the paths of its design, tests and code from the workspace's own folder; a
- * new product's are in its build tenant. Each path is given its name as the fragment of its reference.
+ * new product's are in its build tenant. Each path is given its name as the fragment of its reference. `form`: the form the release asks
+ * for (D275); without it, the schema is named by its address in the release, and no adoption is recorded, which any release accepts.
+ * The release's address names its version: set-up refuses one that names none before it writes anything.
  */
-export const definitionOf = (name: string, label: string, release: Release, system: SystemPlaces | undefined) => {
+export const definitionOf = (name: string, label: string, release: Release, system: SystemPlaces | undefined, form?: Form) => {
   const places = system ?? { design: ["build_tenants/main/design/"], tests: ["build_tenants/main/tests/"], code: ["build_tenants/main/code/"] }
   const named = (key: keyof SystemPlaces) => (places[key].length === 0 ? [`${key}/`] : places[key]).map((path) => `./${path}#${key}`)
   const id = `urn:stdo:product-definition:${label.replaceAll("_", "-")}`
   const urn = label.replaceAll("_", "-")
-  const line = /v(\d+\.\d+\.\d+)/.exec(release.uri)?.[1] ?? "0.0.0"
+  const line = lineOf(release.uri)
+  if (line === undefined) throw new Error(`the method release ${release.uri} names no version in its address, which set-up refuses first`)
   return write(DefinitionShape, {
-    $schema: `${release.uri}standards/schemas/product-definition.schema.json`,
+    $schema: form?.schema ?? `${release.uri}${FORM_PLACES.schema}`,
     kind: "stdo.product-definition",
     product: { definition_id: id, name, source_project: "./", bounded_context: { id: `urn:${urn}:bounded-context:main`, definition: "./specification/PRODUCT.md" } },
     constitution: {
       stdo: {
         source: { repository: "https://github.com/foolishimp/specification_methodology.git" },
         selector: `stdo://channels/${line}`,
-        basis: { uri: release.uri, manifest_sha256: release.manifest }
+        basis: { uri: release.uri, manifest_sha256: release.manifest },
+        ...(form?.adopts === true ? { adopted: [REFERENCE_BINDING] } : {})
       },
       additional_authorities: ["./specification/INTENT.md", "./specification/PRODUCT.md"],
       entrypoints: [
@@ -191,8 +238,8 @@ const FIRST_TICKET = "Write the intent and the product definition of the system 
 
 /** Set-up refused before it wrote anything: the folder lies inside the git repository whose top folder is `top`, above it, and that repository ignores it (D201). */
 export interface Refused {
-  /** The folder lies inside a repository that ignores it; or inside the workspace of the session this command was given from (D217); or git's version, as found, reads as older than the product needs (D248). */
-  readonly refused: { readonly folder: string; readonly top: string } | { readonly inside: string } | { readonly olderGit: string } | { readonly binding: string }
+  /** The folder lies inside a repository that ignores it; or inside the workspace of the session this command was given from (D217); or git's version, as found, reads as older than the product needs (D248); or the method release's address names no version (D275). */
+  readonly refused: { readonly folder: string; readonly top: string } | { readonly inside: string } | { readonly olderGit: string } | { readonly binding: string } | { readonly unversioned: string }
 }
 
 /** The folder a path lies in; the root of the file system lies in itself. */
@@ -224,6 +271,8 @@ type Put = { readonly wrote: string } | { readonly there: string }
  * there and set up in the larger repository, which set-up names (D201).
  */
 export const setUp = (folder: string, name: string, release: Release, method: Method, context?: string): Flow<SetUp | Refused, Fault> =>
+  // A release whose address names no version gives the definition file no line to select it by: set-up is refused before it reads or writes anything (REQ-FLOW-002-A8, D275).
+  lineOf(release.uri) === undefined ? end({ refused: { unversioned: release.uri } }) :
   // Git's version is read before anything else; where it reads as older than the product needs, set-up is refused and changes nothing (REQ-INTERFACE-001, D248).
   decide(gitTooOld, (found): Flow<SetUp | Refused, Fault> => found !== undefined ? end({ refused: { olderGit: found } }) :
     decide(insideSession(folder), (inside): Flow<SetUp | Refused, Fault> => inside !== undefined ? end({ refused: { inside } }) :
@@ -277,6 +326,26 @@ const setUpOutside = (folder: string, name: string, release: Release, method: Me
                   })))))
         }))))
 
+/** What the method's release manager said of the release set-up had it install. */
+type Installed = { readonly installed: string; readonly at?: string } | { readonly refused: string }
+
+/**
+ * The definition file in the form the release it selects asks for (D275). Where set-up wrote the definition in this run and the manager
+ * says where it keeps the release, set-up reads the release's definition schema and template there; where the form they give differs
+ * from the one it wrote, `written`, it writes the definition again in that form and has the manager install and verify it again. A
+ * definition that was there, or a release the manager does not say where it keeps, is left as it is.
+ */
+const inForm = (root: string, definition: string, defined: Put, first: Installed, written: string, inThat: (form: Form) => string): Flow<Installed, Fault> => {
+  const kept = "installed" in first ? first.at : undefined
+  if (!("wrote" in defined) || kept === undefined) return end(first)
+  return using(Files, (files) =>
+    decide(files.read(`${kept}/${FORM_PLACES.schema}`), (schema) =>
+      decide(files.read(`${kept}/${FORM_PLACES.template}`), (template): Flow<Installed, Fault> => {
+        const formed = inThat(formOf(schema, template))
+        return formed === written ? end(first) : sequence(files.write(at(root, definition), formed), files.installMethod(at(root, definition), root))
+      })))
+}
+
 /** `set-up'`: the files written where there are none, the method installed, the first ticket over an existing system, the commit and the log. */
 const setUpOn = (root: string, line: string, before: readonly string[], name: string, release: Release, graph: string, registry: string, builder: Builder, inside: string | undefined, bound: Bound | undefined): Flow<SetUp, Fault> =>
   using(Files, (files) =>
@@ -299,7 +368,7 @@ const setUpOn = (root: string, line: string, before: readonly string[], name: st
           return decide(existing ? decide(git.files(root), (paths) => end(new Set(paths.map((path) => path.split("/")[0])))) : end(undefined), (held) => {
             const system = held === undefined ? undefined : systemPlaces(before.filter((f) => held.has(f) && !(PLACES.agentFiles as readonly string[]).includes(f)))
             return decide(put(definition, definitionOf(name, label, release, system)), (defined) =>
-              decide(files.installMethod(at(root, definition), root), (method) =>
+              decide(decide(files.installMethod(at(root, definition), root), (first) => inForm(root, definition, defined, first, definitionOf(name, label, release, system), (form) => definitionOf(name, label, release, system, form))), (method) =>
                 decide(each(framework, ([path, written]) => put(path, written)), (written) =>
                   decide(each(PLACES.agentFiles, (file) =>
                     decide(files.read(at(root, file)), (now): Flow<Put, Fault> =>
