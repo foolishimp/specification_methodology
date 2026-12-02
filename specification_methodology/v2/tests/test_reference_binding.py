@@ -3590,6 +3590,104 @@ class SmallMatters(unittest.TestCase):
         self.assertIn("GETTING_STARTED.md", output.getvalue())
 
 
+class LawfulTexts(unittest.TestCase):
+    """The guard against the opposite failure: text the rule allows, each a page of a Product
+    that has adopted the rule, is never reported. The cold reviewers' lawful probes (rc.10's
+    L01 to L20, rc.9's r01, and r03's domain numbers in code) and the lines of Builder that name
+    their own things with numbers and directions."""
+
+    # rc.10's lawful probes, each page's text as the reviewer wrote it
+    PROBES = {
+        "L01": "Moorings Outer 12 and Pontoon C4 take vessels up to 14 m; berth 4 is reserved.",
+        "L02": "Exports go to the folder above the repository root; logs stay in the folder below it.",
+        "L03": "A draught above 2 m needs the outer basin; fees below the cutoff are waived; the level is below minimum.",
+        "L04": "Times are ISO 8601 in UTF-8; digests are SHA-256; the radio is VHF channel 16; the office uses IPv4.",
+        "L05": "Pontoons meet AS 3962-2020, the Australian standard for marina design.",
+        "L06": "Finger widths follow clause 4.2 of the marina design standard.",
+        "L07": "Closures follow section 34 of the Marine Safety Act.",
+        "L08": "The crew moors a vessel in two steps; in step 2 they double the stern line.",
+        "L09": "Each vessel holds insurance policy version 2 or a later policy.",
+        "L10": "The season runs from 2026-10-01 to 2027-04-30; high water at 04:30 is 1.8 m.",
+        "L11": "Requests are served first come, first served; the second vessel waits.",
+        "L12": "After checking the tide, the next step of the procedure allocates the mooring.",
+        "L13": "Vessels keep a look-out under Rule 5 of the collision regulations.",
+        "L14": "The surcharge is 12.5 percent; a draught of 2.4 m clears 3.1 m at high water.",
+        "L15": "Predictions come from tide station 60370 of the national tide service.",
+        "L16": "Release 2 moorings when the closure ends.",
+        "L17": "Call 07 3456 7890 between 8.30 and 17.00.",
+        "L18": "Vessels built after 1990 need a hull survey every 2 years.",
+        "L19": "The harbour bylaws of 2019, revision 3, set the speed limit at 4 knots.",
+        "L20": "The ledger stores amounts as decimal(10,2).",
+        # rc.9's r01: numbers that name the household's own things
+        "r01": (
+            "Store meat in freezer section 2.\n\nEggs go in the first row of the egg carton.\n\n"
+            "A recipe card lists step 1 as washing the rice.\n\nStore lots on shelf 2 of the pantry.\n\n"
+            "The household prints version 2 of its paper shopping list.\n\n"
+            "The first lot to expire is consumed first.\n\n"
+            "Dates follow ISO 8601, and files are UTF-8 text hashed with SHA-256.\n\n"
+            "The lot log line 12 records the consumption."
+        ),
+        # rc.9's r03 without its exact values, which code does not exempt: domain numbers in code
+        "r03": (
+            "Store meat in freezer `section 2`.\n\nA recipe card lists `step 1` as washing the rice.\n\n"
+            "```text\nsee step 3 and section 4.2, lines 10-20\n```"
+        ),
+    }
+    # Builder's five lines that the check reported before Builder reworded them, each in the
+    # file it stood in: an opaque token beside a1, c1 and f1, twice; files numbered below the
+    # next number, in a decision and a code comment; a place in the file system
+    FILES = {
+        "builder-token": ("build_tenants/main/src/cases/trespass.json", (
+            '{"files": {"specification/requirements/FUNCTIONS.md": "a1", "build_tenants/main/code/main.ts": "c1",\n'
+            ' "build_tenants/main/evaluations/build/findings.md": "f1",\n'
+            ' "build_tenants/main/evaluations/build/verdict.json": "v1"},\n'
+            ' "again": {"build_tenants/main/evaluations/build/verdict.json": "v1"}}\n'
+        )),
+        "builder-decision": ("build_tenants/main/design/DECISIONS.md", (
+            "# Decisions\n\n- D50. A taker makes the next number above a greatest whose process has ended; "
+            "release makes the next number `free` before it removes the files below, so the greatest never goes back.\n"
+        )),
+        "builder-hold": ("build_tenants/main/src/hold.ts", (
+            "/**\n * Release makes the next number `free` before it removes\n"
+            " * the files below, so the greatest number never goes back.\n */\nexport const hold = 1\n"
+        )),
+        "builder-driver": ("build_tenants/main/src/driver.ts", (
+            "/**\n * A copy of the source project: the tenant's source, its installed packages\n"
+            " * by a link, and the requirement files two folders above, changed by\n * `change`.\n */\n"
+            "export const copy = 1\n"
+        )),
+    }
+    # the texts the check reported before the domain-text repair (A8 of the repair list)
+    DOMAIN = ("L06", "L07", "L08", "L09", "L13", "L19", "r01", "builder-token", "builder-decision",
+              "builder-hold", "builder-driver")
+
+    def reported(self, names: Iterable[str]) -> dict[str, list[tuple[int, str, str]]]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            where: dict[str, str] = {}
+            for name in names:
+                if name in self.FILES:
+                    relative, text = self.FILES[name]
+                    write(root / relative, text)
+                else:
+                    relative = f"specification/requirements/probes/{name}.md"
+                    write(root / relative, f"# Probe {name}\n\n{self.PROBES[name]}\n")
+                where[relative] = name
+            found: dict[str, list[tuple[int, str, str]]] = {}
+            for path, line, kind, text in lines_of(check_references(definition)):
+                found.setdefault(where.get(path, path), []).append((line, kind, text))
+            return found
+
+    def test_no_lawful_text_is_reported(self) -> None:
+        self.assertEqual(self.reported(name for name in [*self.PROBES, *self.FILES] if name not in self.DOMAIN), {})
+
+    @unittest.expectedFailure
+    def test_no_domain_text_is_reported(self) -> None:
+        self.assertEqual(self.reported(self.DOMAIN), {})
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
