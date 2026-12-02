@@ -1564,6 +1564,8 @@ required.
 
 ## Cost and proportionality
 
+### Proportionality relation
+
 Proportionality is the relation between semantic ambiguity removed and
 effective reasoning complexity introduced. A method obligation is
 proportional when its contraction of the admissible interpretation space
@@ -1598,6 +1600,8 @@ creates no authority, and it weakens no invariant and waives no
 acceptance (P6). The owning law may justify one coherent constraint
 family once; no rationale field, receipt or repeated audit is required for
 every clause or consumer application.
+
+### Proportion in design, execution and cost
 
 For symbolic design, materially divergent implementation paths, runtime
 states, tests, reviews and reconciliation joins are counterfactual evidence
@@ -1636,8 +1640,9 @@ counts the context transferred to every delegated actor, not only to the
 coordinator. No universal quota, ticket count, actor count or accounting
 carrier follows.
 
-Foundation to law. This family, proportionality and cost, covers this
-section, with Resource limits below, and the delivery priority of
+Foundation to law. This family, proportionality and cost, covers
+[Cost and proportionality](#cost-and-proportionality), with Resource limits
+below, and the delivery priority of
 [SPEC_METHOD, Bounded execution in this method](SPEC_METHOD.md#bounded-execution-in-this-method). Its instance premises
 are: (a) a selected outcome; (b) method obligations that each add
 reasoning complexity; (c) where one is the governed question, a cost
@@ -1649,7 +1654,7 @@ the consequences below is stated in
 
 | Id | Premises, with standing | Consequence that follows | Rule in this member that states it | Added domain or policy choice, and its owner | Pillar |
 |---|---|---|---|---|---|
-| F5-R1 | P2 (independent), P0 (recovered); instance premise b | By P2 an obligation is justified only by its route to the outcome, and by P0 reasoning capacity is finite, so a method obligation is proportional only when the ambiguity it removes justifies the reasoning complexity it adds, and that complexity is not raw size | [Cost and proportionality](#cost-and-proportionality) | the justification of a constraint family: its owning law, once for the family | PL-6, PL-7 |
+| F5-R1 | P2 (independent), P0 (recovered); instance premise b | By P2 an obligation is justified only by its route to the outcome, and by P0 reasoning capacity is finite, so a method obligation is proportional only when the ambiguity it removes justifies the reasoning complexity it adds, and that complexity is not raw size | [Proportionality relation](#proportionality-relation) | the justification of a constraint family: its owning law, once for the family | PL-6, PL-7 |
 | F5-R2 | P2 (independent), P0 (recovered), P1 (independent); instance premise b | By P2 and P0 detail is justified where it resolves alternatives the actor can hold, and by P1 a duplicate of truth is a second representation, not more truth, so a detailed symbolic design that resolves material alternatives within reasoning capacity is proportional; an addition that duplicates truth or adds reconciliation paths without reducing ambiguity is not | [Cost and proportionality](#cost-and-proportionality), symbolic-design paragraph | none | PL-4, PL-6 |
 | F5-R3 | P2 (independent), P0 (recovered), P6 (independent); instance premise b | By P2 the method's own steps need an identified purpose, and by P6 and P0 repetition adds neither validity nor independence, so the method's own acquisition, hashing, review and evidence serve an identified need; repetition supplies neither validity nor independence | [Cost and proportionality](#cost-and-proportionality), method's own execution | none | PL-7, PL-9 |
 | F5-R4 | P0 (recovered), P2 (independent); instance premise c | By P0 and P2 spend is part of what a finite actor's work costs the outcome, so a cost claim declares its allowance and reports spend measured under the selected execution binding, or recorded as unmeasured; costs that could conceal one another are kept apart; no universal quota follows | [Cost and proportionality](#cost-and-proportionality), Cost is selected | the allowance: the activation that makes the claim; the measurement units and boundaries of the cost components: the selected execution binding, under [Resource limits](#resource-limits) | PL-8 |
