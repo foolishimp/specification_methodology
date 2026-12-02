@@ -143,7 +143,8 @@ rc.8's groups ran again with its command names, except as stated.
   (`749259850`), both pass with 70,069-byte responses.
 - `recipe-python` (4): the system Python is 3.9.6 and lacks
   `zip(..., strict=True)`; the guide's template-copy and basis blocks run
-  under it.
+  under it. `recipe-python-manager` (4), new and outside the check record:
+  the manager runtime's offline install refuses under it.
 - `compare` (2): against rc.8, 56 of the 97 manifest members are equal and
   41 differ, the same 41 as a byte comparison of the exported trees.
 - `index` (23), `pc-freeze` (10), `pc-commit-b` (9): Purpose Context.
@@ -216,7 +217,10 @@ step bound, where rc.8's bound it. Each home runs with `env -i`:
   Python step with `python3.13`; no page says how to obtain it. The release
   note's "each step also runs on the system Python" holds for the
   template-copy and basis blocks (`recipe-python/`), not for the manager
-  recipe, whose runtime holds CPython 3.13 wheels.
+  recipe: under `/usr/bin/python3` (3.9.6), offline, the runtime's
+  install by hash refuses, "No matching distribution found for
+  rpds-py==2026.9.1" (`recipe-python-manager/`, a diagnostic outside the
+  check record's groups). The manager needs CPython 3.13.
 - home 3, the tools of home 2 and only `python3.13` (a link to CPython
   3.13): passes as home 1 does. Supplying `python3.13` on `PATH` is enough.
 
@@ -227,8 +231,7 @@ step bound, where rc.8's bound it. Each home runs with `env -i`:
   cases are tied to release-named targets.
 - STDO Skills' host-binding install (`manage_skills`) and the payload
   promises check.
-- The manager recipe under the system Python; a machine other than this
-  Mac.
+- A machine other than this Mac; a clean home is not a clean machine.
 - `ref_transaction.py prepare`, which reads `git ls-remote origin`; the
   cohort record's final mode; the assessor handoff, any assessment and any
   network command.

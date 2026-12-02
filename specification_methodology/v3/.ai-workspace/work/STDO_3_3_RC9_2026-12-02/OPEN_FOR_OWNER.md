@@ -60,8 +60,11 @@ names the release target's cut by its contract (`6154f475f`).
   the recipe "selects Git, macOS arm64 and CPython 3.13" and gives no step
   that provides CPython 3.13; the release note says "each step also runs
   on the system Python", which holds for the template-copy and basis
-  blocks (`recipe-python/`) and not for the manager recipe, whose runtime
-  holds CPython 3.13 wheels. With only `python3.13` added to that `PATH`,
+  blocks (`recipe-python/`) and not for the manager recipe: under the
+  system Python 3.9.6 the runtime's offline install refuses, "No matching
+  distribution found for rpds-py==2026.9.1" (`recipe-python-manager/`).
+  The sentence is false for the recipe as written, a defect of this cut's
+  note. With only `python3.13` added to that `PATH`,
   the recipe completes (`recipe/23-recipe-home-3`). The owner decides
   whether the guide states how to obtain CPython 3.13 and whether the
   note's sentence is narrowed.
