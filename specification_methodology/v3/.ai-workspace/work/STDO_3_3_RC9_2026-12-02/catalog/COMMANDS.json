@@ -1,0 +1,82 @@
+[
+  {
+    "name": "export-rc8",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive a005c17e810676913741fcdce38ed40f628d27a3 -- purpose_context ':(exclude,glob)**/comments/codex/**' | tar -x -C /private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8 && find /private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9",
+    "exit": 0
+  },
+  {
+    "name": "catalog-default-rc8",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "aad6fbb883b5726b18044e01ba196c972b70bfee3460292dcafbe7f9161fd168"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8/purpose_context",
+    "exit": 2
+  },
+  {
+    "name": "catalog-stated-rc8",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "aad6fbb883b5726b18044e01ba196c972b70bfee3460292dcafbe7f9161fd168",
+      "--response-bytes",
+      "131072"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc8/purpose_context",
+    "exit": 0
+  },
+  {
+    "name": "export-rc9",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive d57d732c83b0bbe767911f27bc352801a849904d -- purpose_context ':(exclude,glob)**/comments/codex/**' | tar -x -C /private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9 && find /private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9",
+    "exit": 0
+  },
+  {
+    "name": "catalog-default-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "91937c40023a67182d1a69b1c68dddc6a17ab9af6256b78421758daaf65cbb3d"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9/purpose_context",
+    "exit": 2
+  },
+  {
+    "name": "catalog-stated-rc9",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "91937c40023a67182d1a69b1c68dddc6a17ab9af6256b78421758daaf65cbb3d",
+      "--response-bytes",
+      "131072"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jim-src-apps-specification-methodology/55bdcb69-3033-47d7-9a40-e660286de0f4/scratchpad/rc9/catalog-rc9/purpose_context",
+    "exit": 0
+  }
+]

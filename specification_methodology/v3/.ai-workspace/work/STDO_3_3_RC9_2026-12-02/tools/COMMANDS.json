@@ -118,5 +118,32 @@
         "TMPDIR"
       ]
     }
+  },
+  {
+    "name": "expected-assets-draft",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.9/tools/expected_assets.py",
+      "draft",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "--assets",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/assets",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC9_2026-12-02/EXPECTED_ASSETS.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
   }
 ]

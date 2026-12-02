@@ -1,0 +1,207 @@
+[
+  {
+    "name": "test-sdlc-index",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_sdlc_index.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-successor-boundaries-rc7",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--index-id",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-successor-boundaries-rc6",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_successor_boundaries.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--index-id",
+      "stdo-3.3.0-rc.6-sdlc-workflow-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "dev-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "rc7-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_release_indexes.py",
+      "--version",
+      "3.3.0-rc.7",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/store1/releases/v3.3.0-rc.7",
+      "--method-manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+      "--predecessor-source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.6/store1/releases/v3.3.0-rc.6",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-grounds",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_grounds.py",
+      "--development-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "test-scoped-claim",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/test_scoped_claim.py",
+      "--development-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "catalog",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "91937c40023a67182d1a69b1c68dddc6a17ab9af6256b78421758daaf65cbb3d",
+      "--response-bytes",
+      "131072"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "build-indexes-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store1/releases/v3.3.0-rc.9",
+      "--method-manifest-sha256",
+      "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "system-python3-version",
+    "argv": [
+      "/usr/bin/python3",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9",
+    "exit": 0
+  },
+  {
+    "name": "system-python3-zip-strict",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "print(list(zip([1], [2], strict=True)))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9",
+    "exit": 1
+  },
+  {
+    "name": "copy-and-basis-blocks-system-python",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cases/system-python-blocks.sh",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cases/system-python",
+      "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "copied-bytes-system-python",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "shasum -a 256 specification/REFERENCE_FRAME_BASIS.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store1/releases/v3.3.0-rc.9/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md; grep -A4 '\"selector\"' stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cases/system-python",
+    "exit": 0
+  }
+]

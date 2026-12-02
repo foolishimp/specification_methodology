@@ -1,0 +1,28 @@
+[
+  {
+    "name": "whole-suite",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/manager-tests/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-v",
+      "-s",
+      "tests",
+      "-t",
+      "tests"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]
