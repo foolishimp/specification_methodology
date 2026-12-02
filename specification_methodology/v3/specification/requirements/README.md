@@ -220,7 +220,7 @@ Purpose and material relation: this is the [single ownership requirement](#singl
 
 Source: this Product ([Categorical Construction](../PRODUCT.md#categorical-construction)).
 
-A categorical claim about the method, or a construction made with it, is established only when the applicable obligations in the items below before Worked join are met. Its author states the claim and needed premises; the Reviewer checks that applicability. The defining laws of a claimed category or functor cannot be excluded by declaring them inapplicable. Acceptance of the categorical capability, and any claim asserting the worked join itself, also require Worked join:
+A categorical claim about the method, or a construction made with it, is established only when the applicable obligations of Objects and arrows, Preservation per layer, Licensing laws, Categorical joins, and Representation and evidence are met. Its author states the claim and needed premises; the Reviewer checks that applicability. The defining laws of a claimed category or functor cannot be excluded by declaring them inapplicable. Acceptance of the categorical capability, and any claim asserting the worked join itself, also require Worked join:
 
 1. Objects and arrows. For each category claimed: its objects, its arrows, when two arrows are equal, its identities, and associative composition.
 2. Preservation per layer. Each refinement layer states what it preserves of the layer above and discharges that obligation. An exact step preserves meaning. An approximate step states its adequacy relation (how close is close enough) and an end-to-end bound. A fixed tolerance at each step does not compose into an end-to-end bound.
