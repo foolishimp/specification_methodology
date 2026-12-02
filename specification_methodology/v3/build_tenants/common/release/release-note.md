@@ -263,9 +263,9 @@ The method keeps the rule in its own payload:
   `sdlc-workflow/1` entry that binds the native source of the selected cut,
   where 3.1.0 named its own cut. Its visual route says that the
   `stdo-project` route comes from a Skills distribution only where that
-  distribution binds the selected cut. Its New Project recipe runs every
-  Python step with `python3.13`, and each step also runs on the system
-  Python; it works from the Product's own directory, `STDO_PRODUCT_DIR`, binds
+  distribution binds the selected cut. Its New Project recipe states
+  the interpreter it needs once, under Prerequisites, and runs every Python
+  step with `"$STDO_PYTHON"`; it works from the Product's own directory, `STDO_PRODUCT_DIR`, binds
   the basis with its manifest digest and the version line's selector by a
   stated step, and names `standards/README.md` as the installed cut's entry
   page.
@@ -436,6 +436,15 @@ archive `stdo-purpose-context-v<version>.zip`; the STDO Skills archive
 `cohort-release-v<version>.json`. The manager behaves as in 3.1.0 under its
 own version, the wheel version, except as Changes to the manager says; its
 third-party wheels and constraints are those of 3.1.0.
+
+The manager, its offline runtime and its constraints are for CPython 3.13,
+the `cp313` and `python313` of their names; the other pages cite this
+paragraph, and Getting Started's Prerequisites says how to get that
+interpreter. Three steps of the New Project recipe run on the system Python 3
+of macOS as well: the template copy, the reads of the paths `stdo resolve`
+prints, and the basis bind; so does the plugin's `scripts/read_basis.py`.
+Downloading and verifying the assets, the manager's environment and the
+manager itself need that CPython.
 
 Purpose Context and STDO Skills ship with this release, each in its own
 archive, where 3.1.0 shipped one archive of five Products; the cohort record

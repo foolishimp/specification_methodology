@@ -192,6 +192,26 @@ For example, a status request cannot silently run a proof or edit a ticket.
 
 ## Get Ready To Work
 
+### Prerequisites
+
+The manager and the New Project recipe need one CPython: the version that the
+[release note, Distribution](../../../release/release-note.md#distribution)
+names. Get it once:
+
+- on macOS, from the python.org installer of that version or with Homebrew,
+  `brew install python@<version>`; the system `/usr/bin/python3` is older and
+  does not run the manager;
+- on Linux, from the distribution's package of that version where it has one,
+  or with `uv python install <version>` or `pyenv install <version>`.
+
+Set `STDO_PYTHON` to that interpreter in the shell that runs the recipe, and
+check that it prints the version the release note names:
+
+```sh
+STDO_PYTHON="$(command -v python<version>)"
+"$STDO_PYTHON" --version
+```
+
 ### Existing STDO-Governed Project
 
 Locate the one Product Definition that applies to the requested Product scope.
@@ -369,7 +389,7 @@ Choose an index by **purpose and exact source**:
 | Decision | Purpose and selection |
 |---|---|
 | Work, incremental QA, causal triage, repair, named boundary or evidence reuse | `sdlc-workflow/1`, selecting the catalog entry that binds the exact native source of the selected cut. Read the returned skill's `references/sdlc-workflow.md`. |
-| Pure/local Python 3.12 realization refactoring under adopted DESIGN_MODULE | `python-pure-refactor/2`, selecting the entry matching the actual released basis and query. Historical entries retain their separate bindings. |
+| Pure/local Python realization refactoring under adopted DESIGN_MODULE | `python-pure-refactor/2`, selecting the entry matching the actual released basis and query. Historical entries retain their separate bindings. |
 
 The release-matched index records its actual native manifest and exact source
 members. Its semantic target is separate from the caller's operative
@@ -412,10 +432,11 @@ the note's title writes it, `<version>-rc.<n>` or `<version>`; the recipe
 derives every name from it. The assets carry that version, and the Python
 manager spells an RC in PEP 440 form, `<version>rc<n>`.
 The release ships seven assets: the native manifest, the manager wheel, its
-constraints, its offline runtime for macOS arm64 and CPython 3.13, one archive
-each for Purpose Context and STDO Skills, and the cohort record. The following
-manager recipe selects Git, macOS arm64 and CPython 3.13, and runs every
-Python step with `python3.13`. It creates a new explicit environment, store
+constraints, its offline runtime for macOS arm64 and the CPython of
+[Prerequisites](#prerequisites), one archive each for Purpose Context and STDO
+Skills, and the cohort record. The following manager recipe selects Git,
+macOS arm64 and that CPython, and runs every Python step with
+`"$STDO_PYTHON"`. It creates a new explicit environment, store
 and directory for the two companion Products. Other platforms use the
 exact constraints with their own compatible wheel acquisition and
 verification; the listed runtime does not qualify them.
@@ -423,6 +444,7 @@ verification; the listed runtime does not qualify them.
 ```sh
 set -eu
 : "${STDO_VERSION:?set STDO_VERSION to the cut version that the release note names}"
+: "${STDO_PYTHON:?set STDO_PYTHON to the CPython that Prerequisites names}"
 STDO_CUT="v$STDO_VERSION"
 STDO_WHEEL_VERSION="$(printf '%s\n' "$STDO_VERSION" | sed 's/-rc\./rc/')"
 STDO_ASSETS="https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2F$STDO_CUT"
@@ -438,7 +460,7 @@ set -- "stdo_toolchain-$STDO_WHEEL_VERSION-py3-none-any.whl" "stdo-$STDO_CUT-man
 for asset in "$@"; do
   curl --fail --location --output "$STDO_DOWNLOAD_DIR/$asset" "$STDO_ASSETS/$asset"
 done
-python3.13 - "$STDO_DOWNLOAD_DIR" "specification_methodology/$STDO_CUT" "$@" <<'PYVERIFY'
+"$STDO_PYTHON" - "$STDO_DOWNLOAD_DIR" "specification_methodology/$STDO_CUT" "$@" <<'PYVERIFY'
 from pathlib import Path
 import hashlib, json, sys
 root, tag, names = Path(sys.argv[1]), sys.argv[2], set(sys.argv[3:])
@@ -455,17 +477,17 @@ for asset in assets:
 PYVERIFY
 test ! -e "$STDO_MANAGER_ENV" && test ! -L "$STDO_MANAGER_ENV"
 test ! -e "$STDO_PRODUCTS_ROOT" && test ! -L "$STDO_PRODUCTS_ROOT"
-python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
-python3.13 -m venv "$STDO_MANAGER_ENV"
+"$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp313.zip" "$STDO_DOWNLOAD_DIR/runtime"
+"$STDO_PYTHON" -m venv "$STDO_MANAGER_ENV"
 "$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp313.txt"
 "$STDO_MANAGER_ENV/bin/python" -m pip check
 stdo() { "$STDO_MANAGER_ENV/bin/stdo" --store "$STDO_STORE_ROOT" "$@"; }
 stdo --version
-STDO_MANIFEST="$(python3.13 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-$STDO_CUT-manifest.json")"
+STDO_MANIFEST="$("$STDO_PYTHON" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-$STDO_CUT-manifest.json")"
 stdo install "$STDO_CUT" --repository https://github.com/foolishimp/specification_methodology.git --manifest-sha256 "$STDO_MANIFEST"
 stdo verify "$STDO_CUT" --manifest-sha256 "$STDO_MANIFEST"
-python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-purpose-context-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
-python3.13 -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-skills-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
+"$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-purpose-context-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
+"$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-skills-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
 ```
 
 A failed download, checksum, dependency installation or exact-cut verification
@@ -502,15 +524,15 @@ cd "$STDO_PRODUCT_DIR"
 STDO_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" |
-    python3.13 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
+    "$STDO_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["path"])'
 )"
 STDO_FRAME_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md" |
-    python3.13 -c 'import json, sys; print(json.load(sys.stdin)["path"])'
+    "$STDO_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["path"])'
 )"
 
-python3.13 - \
+"$STDO_PYTHON" - \
   "$STDO_TEMPLATE_PATH" ./stdo_default.json \
   "$STDO_FRAME_TEMPLATE_PATH" ./specification/REFERENCE_FRAME_BASIS.md <<'PY'
 import os
@@ -634,7 +656,7 @@ version line's selector, which is `stdo://channels/<version>` for a
 candidate `<version>-rc.<n>` and for a release `<version>` alike:
 
 ```sh
-python3.13 - ./stdo_default.json "$STDO_CUT" "${STDO_VERSION%%-rc.*}" "$STDO_MANIFEST" <<'PYBASIS'
+"$STDO_PYTHON" - ./stdo_default.json "$STDO_CUT" "${STDO_VERSION%%-rc.*}" "$STDO_MANIFEST" <<'PYBASIS'
 import json
 import sys
 

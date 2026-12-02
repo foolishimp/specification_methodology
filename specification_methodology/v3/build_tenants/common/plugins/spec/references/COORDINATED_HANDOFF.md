@@ -360,8 +360,11 @@ python3 -B <plugin-root>/scripts/read_basis.py read \
 
 Replace the placeholders with the named routes; do not discover a different
 manager/store when one fails. The default store may be used only when the
-control binding selects it explicitly. Python 3.11+ is the helper's runtime;
-its absence is an unavailable capability, not permission to install it.
+control binding selects it explicitly. The helper runs on the system Python 3
+of macOS or on the CPython that
+[Getting Started, Prerequisites](GETTING_STARTED.md#prerequisites) names;
+the absence of both is an unavailable capability, not permission to install
+one.
 `checked` verifies that source projection, not the work. `refused` and
 `incomplete` supply no positive verification; retain the reason and re-enter
 only the affected route. A missing or ambiguous heading has no guessed fallback.

@@ -3150,8 +3150,14 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         prerequisites = self.section("plugins/spec/references/GETTING_STARTED.md", "prerequisites")
         for word in ("macOS", "Linux", "--version", "STDO_PYTHON"):
             self.assertIn(word, prerequisites)
+        self.assertIn("release-note.md#distribution", prerequisites)
         self.assertNotRegex(self.words("plugins/spec/references/COORDINATED_HANDOFF.md"), r"Python 3\.\d+")
         self.assertNotIn("also runs on the system Python", self.words("release/release-note.md"))
+        # the one binding place: the release note's Distribution names the CPython and what else runs
+        distribution = self.section("release/release-note.md", "distribution")
+        self.assertEqual(len(re.findall(r"CPython 3\.\d+", self.words("release/release-note.md"))), 1)
+        self.assertRegex(distribution, r"CPython 3\.\d+")
+        self.assertRegex(distribution, r"template copy.*basis bind.*read_basis\.py")
 
     def test_the_rule_wording_is_true(self) -> None:
         for relative in ("standards/SPEC_METHOD.md", "plugins/spec/references/GETTING_STARTED.md",

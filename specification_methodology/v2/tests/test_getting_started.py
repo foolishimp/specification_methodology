@@ -49,16 +49,6 @@ def outside_heredocs(block: str) -> str:
     return "\n".join(kept)
 
 
-def interpreter_shim(directory: Path, python: str) -> Path:
-    """A directory whose `python3.13` runs `python`, so a block runs on that interpreter."""
-    directory.mkdir(parents=True, exist_ok=True)
-    # a script, not a link: the system's python3 is a stub that dispatches on the name it is called by
-    shim = directory / "python3.13"
-    shim.write_text(f'#!/bin/sh\nexec "{python}" "$@"\n', encoding="utf-8")
-    shim.chmod(0o755)
-    return directory
-
-
 def system_python() -> str | None:
     if not SYSTEM_PYTHON.is_file():
         return None
@@ -69,8 +59,9 @@ def system_python() -> str | None:
     return str(SYSTEM_PYTHON) if completed.returncode == 0 else None
 
 
-def run_block(block: str, cwd: Path, shim: Path, **variables: str) -> subprocess.CompletedProcess[str]:
-    environment = {"PATH": f"{shim}:/usr/bin:/bin", "HOME": str(cwd), **variables}
+def run_block(block: str, cwd: Path, python: str, **variables: str) -> subprocess.CompletedProcess[str]:
+    """Run a block with `STDO_PYTHON`, which Prerequisites sets, naming `python`."""
+    environment = {"PATH": "/usr/bin:/bin", "HOME": str(cwd), "STDO_PYTHON": python, **variables}
     return subprocess.run(
         ["/bin/bash", "-c", "set -eu\n" + block], cwd=cwd, env=environment,
         capture_output=True, text=True, timeout=120, check=False,
@@ -86,12 +77,12 @@ class NewProjectRecipe(unittest.TestCase):
         return found
 
     def test_the_recipe_names_one_interpreter_throughout(self) -> None:
-        named = {
-            token
-            for block in shell_blocks()
-            for token in re.findall(r"(?<![\w/$.-])python3(?:\.\d+)?\b", outside_heredocs(block))
-        }
-        self.assertEqual(named, {"python3.13"})
+        """Every Python step runs `"$STDO_PYTHON"`, which Prerequisites sets once; no step
+        names an interpreter or its version."""
+        shell = "\n".join(outside_heredocs(block) for block in shell_blocks())
+        self.assertEqual(re.findall(r"(?<![\w/$.-])python3(?:\.\d+)?\b", shell), [])
+        self.assertIn('"$STDO_PYTHON" -m venv', shell)
+        self.assertIn('"${STDO_PYTHON:?', shell)
 
     def test_the_product_directory_is_set_before_the_first_product_file(self) -> None:
         text = new_project_text()
@@ -115,17 +106,16 @@ class NewProjectRecipe(unittest.TestCase):
             for version, line in (("3.3.0-rc.9", "3.3.0"), ("3.3.0", "3.3.0")):
                 with self.subTest(python=python, version=version), tempfile.TemporaryDirectory() as temporary:
                     root = Path(temporary)
-                    shim = interpreter_shim(root / "shim", python)
                     product = root / "products" / "loans"
                     variables = {
                         "STDO_VERSION": version, "STDO_CUT": f"v{version}", "STDO_MANIFEST": "ab" * 32,
                         "STDO_PRODUCT_DIR": str(product), "DEFINITION_TEMPLATE": str(template),
                         "FRAME_TEMPLATE": str(frame),
                     }
-                    completed = run_block(stub + setup, root, shim, **variables)
+                    completed = run_block(stub + setup, root, python, **variables)
                     self.assertEqual(completed.returncode, 0, completed.stderr)
                     self.assertEqual((product / "specification/REFERENCE_FRAME_BASIS.md").read_bytes(), frame.read_bytes())
-                    completed = run_block(basis, product, shim, **variables)
+                    completed = run_block(basis, product, python, **variables)
                     self.assertEqual(completed.returncode, 0, completed.stderr)
                     stdo = json.loads((product / "stdo_default.json").read_text(encoding="utf-8"))["constitution"]["stdo"]
                     self.assertEqual(stdo["selector"], f"stdo://channels/{line}")
