@@ -4151,16 +4151,18 @@ class Retarget(unittest.TestCase):
             code, text = run_main_as_found("retarget", "--definition", str(definition),
                                            "specification/requirements/billing.md", "specification/requirements/fees.md")
             self.assertEqual(code, 1, text)
-            self.assertIn("not changed: specification/requirements/safety.md:10: billing.md: a form the check does "
-                          "not read, so not changed; rewrite it by hand where it names the old place", text)
-            self.assertIn("not changed: specification/requirements/safety.md:11: billing.md#fee-bands:", text)
+            # a bare path in prose is a citation the check reads (REPAIR11 A9), a link in code is not
+            self.assertIn("change: specification/requirements/safety.md:10: billing.md -> fees.md", text)
+            self.assertIn("not changed: specification/requirements/safety.md:11: billing.md#fee-bands: a form the "
+                          "check does not read, so not changed; rewrite it by hand where it names the old place", text)
             self.assertEqual(text.splitlines()[-1],
-                             "dry run: 5 citations in 3 files not rewritten; --write rewrites them")
+                             "dry run: 6 citations in 3 files not rewritten; --write rewrites them")
             code, text = run_main_as_found("retarget", "--definition", str(definition), "--write",
                                            "specification/requirements/billing.md", "specification/requirements/fees.md")
             self.assertEqual(code, 1, text)
-            self.assertEqual(text.splitlines()[-1], "5 citations rewritten in 3 files")
-            # the mentions it listed are the author's: one is no citation, the other is in code
+            self.assertEqual(text.splitlines()[-1], "6 citations rewritten in 3 files")
+            self.assertIn("In prose, see fees.md for the bands.", (requirements / "safety.md").read_text())
+            # the mention it listed is the author's: it is in code
             self.assertEqual(self.dead(definition), [])
 
     def test_a_split_page_costs_one_command_without_naming_the_new_page(self) -> None:
@@ -4578,6 +4580,44 @@ class NamedVersions(unittest.TestCase):
             ]))
 
 
+class PathsAnchorsAndSmallLetters(unittest.TestCase):
+    """REPAIR11 A9: an HTML anchor and a bare path in prose that name a page of the Product are
+    resolved, listed by --cited and dead where they name nothing; a path to no page of the
+    Product, an address and code are not read. The plain form with the heading's words in small
+    letters is not resolved where the words are a heading's of the member it names."""
+
+    PAGE = (
+        "# Requirements\n\n"
+        "See fees.md#night-fees and specification/requirements/fees.md#night-fees for the fees.\n"  # 3
+        "See fees.md#day-fees for the rest.\n"  # 4
+        'See <a href="fees.md#day-fees">day fees</a> and <a href="fees.md#night-fees">night fees</a>.\n'  # 5
+        "See missing.md#x and https://example.com/docs/fees.md#day-fees; in code `fees.md#day-fees`.\n"  # 6 lawful
+        "Follow SPEC_METHOD, reference binding when citing.\n"  # 7
+        "Follow SPEC_METHOD, Reference binding; SPEC_METHOD, which the basis holds, and SPEC_METHOD, "
+        "evidence shows it.\n"  # 8 lawful
+    )
+
+    def test_each_form_is_resolved_and_its_lawful_neighbours_are_not_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), {
+                "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Evidence\n\nE.\n",
+            })
+            write(project / "specification/requirements/fees.md", "# Fees\n\n## Night fees\n\nText.\n")
+            write(project / "specification/requirements/README.md", self.PAGE)
+            report = check_references(definition, store=store)
+            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/README.md"]
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in mine], [
+                (4, "dead-citation", "fees.md#day-fees"),
+                (5, "dead-citation", "fees.md#day-fees"),
+                (7, "dead-citation", "SPEC_METHOD, reference binding"),
+            ])
+            self.assertIn("the bare path names", mine[0]["instead"])
+            self.assertIn("capitals included, SPEC_METHOD, Reference binding", mine[2]["instead"])
+            listing = cited_by(definition, "specification/requirements/fees.md#night-fees", store=store)
+            self.assertEqual([(item["line"], item["form"]) for item in listing["citations"]],
+                             [(3, "path"), (3, "path"), (5, "link")])
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
@@ -4650,13 +4690,13 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("an HTML anchor", "do not change on a rename", "`the third alert kind`", "Release 2"):
+        for words in ("prose that names a section", "do not change on a rename", "`the third alert kind`", "Release 2"):
             self.assertIn(words, limits)
         # built since: the names record judges a rename without its alias and the last id of a
         # shape; domain text that names its own outside thing is not reported (REPAIR11 A8); an
         # id one letter from a declared form is reported with the nearest id (REPAIR11 A9)
         for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code",
-                      "REQ-STOK-002", "SQLite 3.45", "Larder 2"):
+                      "REQ-STOK-002", "SQLite 3.45", "Larder 2", "an HTML anchor", "a bare path", "lower case"):
             self.assertNotIn(words, limits)
         self.assertIn("`a recipe card lists step 1`", check := self.words("standards/PRODUCT_DEFINITION.md"))
         self.assertIn("stdo record-names --definition <definition> --write", check)

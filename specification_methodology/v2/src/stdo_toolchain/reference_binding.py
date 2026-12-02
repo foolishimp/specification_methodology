@@ -2179,6 +2179,14 @@ _BY_LABELS = re.compile(
 )
 _ANOTHER_SECTION = re.compile(r"\s+(?:of|in)\b")
 _PAGE_TARGETS = frozenset({".md", ".markdown", ".html"})
+# A bare path in prose to a page, with or without a fragment, such as
+# `specification/requirements/fees.md#night-fees`; a citation only where it names a page of
+# the Product, from the citing page's folder or else from the Product's root.
+_BARE_PATH = re.compile(
+    r"(?<![\w./%~=:@#\\-])((?:\.{1,2}/)*(?:[\w.-]+/)*[\w-][\w.-]*\.(?:md|markdown|html)(?:#[\w-]+)?)(?![\w/#-]|\.\w)"
+)
+# The plain form with the heading's words in small letters, "SPEC_METHOD, reference binding".
+_LOWER_MEMBER_CITATION = re.compile(r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[a-z])")
 BASIS_REFERENCE = "#/constitution/stdo/basis"
 
 
@@ -2295,6 +2303,11 @@ class _Targets:
     # For each page, each anchor that a heading has only by its place among the headings
     # whose words it repeats, such as `notes-1` for the second Notes, with those words.
     placed: dict[Path, dict[str, str]] = field(default_factory=dict)
+    # The Product's root and its pages, with each page the names record lists that is gone:
+    # a bare path in prose is a citation only where it names one of them.
+    root: Path | None = None
+    product_pages: frozenset[Path] = frozenset()
+    missing: frozenset[Path] = frozenset()
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache:
@@ -2582,11 +2595,36 @@ def _page_citations(
         if citation is not None:
             citations.append(replace(citation, span=match.span(2), label_span=match.span(1)))
             linked.append(match.span(1))
+    links = [match.span() for match in _INLINE_LINK.finditer(shown)]
     for pattern in (_LINK_DEFINITION, _AUTOLINK):
         for match in pattern.finditer(shown):
+            links.append(match.span())
             citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], match[1])
             if citation is not None:
                 citations.append(replace(citation, span=match.span(1)))
+    # an HTML anchor's href is a link
+    for match in _HREF.finditer(shown):
+        links.append(match.span())
+        citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], "")
+        if citation is not None:
+            citations.append(replace(citation, span=match.span(1)))
+    # a bare path in prose that names a page of the Product
+    for match in _BARE_PATH.finditer(shown):
+        if any(begin <= match.start() < end for begin, end in links):
+            continue
+        path, _, fragment = match[1].partition("#")
+        local = Path(os.path.normpath(page.parent / path))
+        rooted = Path(os.path.normpath(targets.root / path)) if targets.root is not None else None
+        if local in targets.product_pages:
+            target, base = local, ""
+        elif rooted is not None and rooted in targets.product_pages:
+            target, base = rooted, "root"
+        else:
+            continue
+        citations.append(Citation(
+            page, _line_at(shown, match.start(1)), "path", match[1], target, (fragment,) if fragment else (),
+            label=base, span=match.span(1),
+        ))
     kept = _visible(text, spans=True)
     plain = [(match, match.start(), match.end()) for match in _MEMBER_CITATION.finditer(shown)]
     plain += [(match, match.start(), match.end()) for match in _CODE_MEMBER_CITATION.finditer(kept)]
@@ -2630,6 +2668,30 @@ def _page_citations(
         # no name the member holds: a dead citation, whose anchor resolves to nothing
         citations.append(Citation(
             page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, advice=advice, span=match.span(1)
+        ))
+    # The plain form in small letters names no heading as written: not resolved, where the words
+    # are a heading's of the member it names.
+    for match in _LOWER_MEMBER_CITATION.finditer(shown):
+        start, finish = match.span()
+        if any(begin <= start < end for begin, end in links + bound_spans):
+            continue
+        target, reason, advice = member(match[1], page)
+        if target is None or advice:
+            continue
+        named = _plain_run(kept, finish, targets.plain(target))
+        if named is None:
+            continue
+        run, anchor, end = named
+        if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
+            continue  # one word that prose goes on from
+        lines = (_read_text(target) or "").splitlines()
+        titles = {_anchor_slug(title): title for _, title in _headings(lines)}
+        written = titles.get(anchor, run)
+        citations.append(Citation(
+            page, _line_at(shown, start), "plain", f"{match[1]}, {run}", target, ("",), label=reason,
+            advice=(f"write the heading's words as the heading writes them, capitals included, {match[1]}, "
+                    f"{written}: the plain form names a heading by its words as written"),
+            span=match.span(1),
         ))
     # A letter written at an element is its id; its citation names the label.
     for line, cited, label in _lettered(text)[1]:
@@ -3367,6 +3429,11 @@ def _citations(
     """The citations one read page makes outside its generated regions."""
     text = pages.texts[path]
     skip = _skip_lines(bound, path, text.splitlines())
+    if targets is not None and targets.root is None:
+        targets.root = bound.root
+        targets.product_pages = frozenset(
+            page for page in pages.texts if page.suffix.lower() in _PAGE_TARGETS
+        ) | targets.missing
     citations, unresolved = _page_citations(
         text, path, member, pages.documents[path], basis_root, path in bound.definitions, targets
     )
@@ -3421,7 +3488,7 @@ class _Moved:
         return self.index.get(anchor, [])
 
     def __call__(self, citation: Citation) -> str:
-        if citation.form not in {"link", "field"} or not citation.anchors:
+        if citation.form not in {"link", "field", "path"} or not citation.anchors:
             return ""
         anchor = citation.anchors[0]
         holders = [path for path in self.holders(anchor) if path != citation.target]
@@ -3440,6 +3507,8 @@ class _Moved:
         relative = os.path.relpath(now, citation.page.parent)
         if citation.form == "field":
             relative = "./" + _shown(now, self.root)
+        elif citation.form == "path" and citation.label == "root":
+            relative = _shown(now, self.root)
         label = citation.label if citation.form == "link" else ""
         label = _relabel(label, citation.target.stem, now.stem) or label
         link = f"[{label}]({relative}#{written})" if label else f"{relative}#{written}"
@@ -3625,9 +3694,9 @@ def _dead_reason(
             return f"cite a heading {place} holds now: " + reason
         words = citation.text.split(", ", 1)[1] if ", " in citation.text else citation.text
         return _alias_first(_anchor_slug(words), place) + ". " + reason[0].upper() + reason[1:]
-    form = "link" if citation.form == "link" else "field"
+    form = {"link": "the link's path", "path": "the bare path"}.get(citation.form, "the field's path")
     if not target.exists():
-        advice = f"{place}, which the {form}'s path names, does not exist"
+        advice = f"{place}, which {form} names, does not exist"
         if citation.form == "field" and installed:
             return "name a file the basis holds: " + advice
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
@@ -3641,7 +3710,7 @@ def _dead_reason(
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
         return f"where the page moved, `{command} {place} <new page> --write` rewrites every citer of it: " + advice
-    reason = f"resolved against {place}, the page the {form}'s path names, which holds no heading, alias or id {citation.anchors[0]}"
+    reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
         return where + "; " + reason
     if installed:
@@ -3763,6 +3832,16 @@ class _Gone:
     pages: list[str] = field(default_factory=list)
     names: list[tuple[str, str]] = field(default_factory=list)
     ids: list[str] = field(default_factory=list)
+
+
+def _note_gone(targets: "_Targets", root: Path, gone: "_Gone") -> None:
+    """Give `targets` what the names record lists that the pages no longer hold: each name a
+    page no longer holds, which binds a plain citation that carries it, and each page gone,
+    which a bare path still names."""
+    for page, name in gone.names:
+        path = Path(os.path.normpath(root / page))
+        targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+    targets.missing = frozenset(Path(os.path.normpath(root / page)) for page in gone.pages)
 
 
 def _gone_names(bound: Surfaces, pages: "_Pages", targets: "_Targets", record: _Names) -> _Gone:
@@ -4020,9 +4099,7 @@ def check_references(
     # keeps its id's shape known after the last id of that shape is removed.
     record = _read_names(bound)
     gone = _gone_names(bound, pages, targets, record) if record is not None and not record.problem else _Gone()
-    for page, name in gone.names:
-        path = Path(os.path.normpath(bound.root / page))
-        targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+    _note_gone(targets, bound.root, gone)
     if record is not None and not record.problem:
         for ident in record.ids:
             shapes.setdefault(_id_shape(ident), ident)
@@ -4425,9 +4502,7 @@ def cited_by(
     )
     found: list[dict[str, Any]] = []
     targets = _Targets()
-    for name_page, name in gone.names:
-        path = Path(os.path.normpath(bound.root / name_page))
-        targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+    _note_gone(targets, bound.root, gone)
     for path, text in sorted(pages.texts.items()):
         if pages.place_of[path] in SKIPPED_PLACES or (selected and not any(_within(path, value) for value in selected)):
             continue

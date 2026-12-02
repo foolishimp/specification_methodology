@@ -124,8 +124,8 @@ frames and Getting Started's New Project route to the rule.
 The check reads forms, not meaning, and
 [PRODUCT_DEFINITION, Known limits](../standards/PRODUCT_DEFINITION.md#known-limits)
 lists what binds the author: the forms the check does not resolve, such
-as an HTML anchor or a bare path, are not listed by `--cited` and do not
-change on a rename.
+as prose that names a section or a comment in a code file, are not listed
+by `--cited` and do not change on a rename.
 
 The method keeps the rule in its own payload:
 

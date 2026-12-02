@@ -46,6 +46,8 @@ class _Plan:
     drops: set[str] = field(default_factory=set)
     # the pages citations were moved to
     receivers: set[Path] = field(default_factory=set)
+    # where each page's citations stand, which a mention of the old place is not
+    cited: dict[Path, list[tuple[int, int]]] = field(default_factory=dict)
 
     def edit(self, path: Path, span: tuple[int, int], value: str) -> None:
         self.edits.setdefault(path, []).append((span[0], span[1], value))
@@ -110,12 +112,17 @@ def _cited_anchor(citation: Any) -> str | None:
     return None
 
 
-def _destination(citation: Any, written: str, page: Path, anchor: str | None) -> str | None:
-    """The destination a link or field writes for `page#anchor`, in the style it was written;
-    None where the path needs characters a destination cannot carry as written."""
+def _destination(
+    citation: Any, written: str, page: Path, anchor: str | None, root: Path | None = None
+) -> str | None:
+    """The destination a link, field or bare path writes for `page#anchor`, in the style it was
+    written, a bare path from the Product's root where it was written so; None where the path
+    needs characters a destination cannot carry as written."""
     bracketed = written.startswith("<") and written.endswith(">")
     raw = written[1:-1] if bracketed else written
-    if page == citation.page and anchor:
+    if citation.form == "path" and citation.label == "root" and root is not None:
+        relative = rb._shown(page, root)
+    elif page == citation.page and anchor and citation.form != "path":
         relative = ""
     else:
         relative = os.path.relpath(page, citation.page.parent).replace(os.sep, "/")
@@ -189,8 +196,9 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
     for path, withheld in _citing_pages(bound, pages):
         text = pages.texts[path]
         citations, _ = rb._citations(bound, pages, path, basis_root, member, targets)
+        plan.cited[path] = [citation.span for citation in citations if citation.span is not None]
         for citation in citations:
-            if citation.form not in {"link", "field", "plain"}:
+            if citation.form not in {"link", "field", "plain", "path"}:
                 continue
             if not rb._within(citation.target, root):
                 continue  # the basis's standards, which the Product does not edit
@@ -236,7 +244,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}"})
             else:
                 written = text[citation.span[0] : citation.span[1]] if citation.span else ""
-                value = _destination(citation, written, new_page, new_anchor) if written else None
+                value = _destination(citation, written, new_page, new_anchor, root) if written else None
                 if value is None:
                     plan.not_changed.append({**item, "reason": (
                         "its text could not be placed" if not written
@@ -295,8 +303,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
 
 
 def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
-    """Each place a page names the old place in a form the check does not read, such as a bare
-    path in prose or a link in code: listed, never changed."""
+    """Each place a page names the old place in a form the check does not read, such as a path
+    or a link in code: listed, never changed."""
     if move.old is None:
         return
     name = re.escape(move.old.name)
@@ -311,9 +319,12 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
         text = pages.texts[path]
         edited = plan.edits.get(path, [])
         skip = rb._skip_lines(bound, path, text.splitlines())
+        cited = plan.cited.get(path, [])
         for match in pattern.finditer(text):
             if any(start <= match.start() < end or match.start() <= start < match.end() for start, end, _ in edited):
                 continue
+            if any(start <= match.start() < end or match.start() <= start < match.end() for start, end in cited):
+                continue  # a citation the check reads, which the plan judged
             line = rb._line_at(text, match.start())
             if line in skip:
                 continue
@@ -378,9 +389,7 @@ def retarget(
     gone = rb._Gone()
     if record is not None and not record.problem:
         gone = rb._gone_names(bound, pages, targets, record)
-        for page, name in gone.names:
-            path = Path(os.path.normpath(bound.root / page))
-            targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+        rb._note_gone(targets, bound.root, gone)
         gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
     move = _move(bound, pages, targets, old, new)
     plan = _plan(bound, pages, targets, move, basis_root, member)

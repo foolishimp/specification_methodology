@@ -803,8 +803,8 @@ words that open otherwise, such as `QA cadence`, cite only a name the member
 holds; and words that spell out the member's name, such as an acronym's
 expansion, cite nothing. A dead
 citation's message names the page it was resolved against and how: the
-method's standard of the name, or the page a link's or field's path names,
-and whether that page exists; where one other page of the Product holds
+method's standard of the name, or the page a link's, a field's or a bare
+path names, and whether that page exists; where one other page of the Product holds
 the link's anchor, or declares the id the anchor opens with, it says where
 the heading is now, the link to write and the retarget command. Every message of the check
 leads with the remedy that costs least: for a heading that a page the
@@ -814,12 +814,22 @@ of the installed basis, which the Product does not edit, a heading it holds
 now; for a heading another page holds now, the link to write.
 
 The check resolves these citation forms and no other: a relative Markdown
-link to a page, with or without a fragment, inline or by a reference definition; the plain form, the
+link to a page, with or without a fragment, inline, by a reference
+definition or as an HTML anchor's `href`, such as
+`<a href="PRODUCT.md#product-terms">`; a bare path in prose to a page of
+the Product, with or without a fragment, such as `PRODUCT.md#product-terms`,
+read from the citing page's folder or else from the Product's root, a path
+that names no page of the Product, nor one the names record lists, being
+no citation; the plain form, the
 member's name and the heading's words as written, capitals included, which
 the check finds by the capital its words open with and matches to a name the
 member holds whatever the case of the rest, also with the member's name in backticks, such
 as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
-address in a field of the Product Definition. A plain citation binds one
+address in a field of the Product Definition. The plain form with the
+heading's words in small letters, such as `SPEC_METHOD, reference binding`,
+where the words are a heading's of the member it names, names no heading as
+written: it is a dead citation, and its message gives the words as the
+heading writes them. A plain citation binds one
 heading: the longest whose words it carries in full, never a shorter one its
 words also carry, and `--cited` lists it under that heading alone, so a
 citation of Change record owner is not a citation of Change record. Words
@@ -831,13 +841,10 @@ each names its thing by name, so an edit that moves it changes none of
 them, and the check reads the citations they hold. A heading of the same
 page named by its words alone in parentheses, such as `(Intake)`, is an
 unlinked citation, a breach: no rename keeps it, so the check reports it
-with the same-page link to write. An HTML anchor in a Markdown page, such as
-`<a href="PRODUCT.md#product-terms">`, a bare path in prose, such as
-`PRODUCT.md#product-terms`, prose such as `the Product Terms section of
-PRODUCT`, the plain form in lower case, a comment in a code file and a
-string in a JSON file other than a Product Definition are not resolved,
-and `--cited` does not list them: on a rename they stay the author's to
-change (P3, P5).
+with the same-page link to write. Prose such as `the Product Terms section
+of PRODUCT`, a comment in a code file and a string in a JSON file other
+than a Product Definition are not resolved, and `--cited` does not list
+them: on a rename they stay the author's to change (P3, P5).
 
 `--cited <page>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading under any of its names, or of a declared
@@ -895,7 +902,8 @@ each citation goes to the one other page that holds its anchor now. It
 rewrites every citation of the old place the check reads, in the form
 written: a link's destination, and a label that opens with the old page's
 name before a comma or is its file name; a reference definition; an
-autolink; a field of the Product Definition; and the plain form's
+autolink; an HTML anchor's `href`; a bare path in prose, from the folder
+or the root it was written from; a field of the Product Definition; and the plain form's
 member's name, where the new page is a standard of the same tree. A moved
 page's own relative links, dead where it now stands and live from the old
 place, are rewritten too. It drops from the names record each name of the
@@ -903,7 +911,7 @@ old place that the new place now holds, and the old page. It writes
 nothing in a record, a generated region, another Product's tree or the
 basis, lists those citations as kept, lists each citation and each
 mention of the old place in a form the check does not read, such as a
-bare path in prose or a link in code, as not changed, and exits 1 while
+path or a link in code, as not changed, and exits 1 while
 any is listed; without `--write` it is a dry run. An old or new place it
 cannot read, and an id with a new name, since an id is never renamed,
 are errors, exit 2. A citation by id needs no change, since an id
@@ -938,9 +946,8 @@ standard's plain form with the present heading (P5, P6).
 The check reads forms, not meaning, and these limits bind the author
 (P5, P6):
 
-- The forms the check does not resolve, an HTML anchor, a bare path in
-  prose, prose that names a section, the plain form in lower case, a comment
-  in a code file and a string in a JSON file other than a Product
+- The forms the check does not resolve, prose that names a section, a
+  comment in a code file and a string in a JSON file other than a Product
   Definition, are not listed by `--cited` and do not change on a rename.
 - Other forms pass unreported: a number after "release",
   which is also a verb, such as Release 2; an ordinal before a kind
