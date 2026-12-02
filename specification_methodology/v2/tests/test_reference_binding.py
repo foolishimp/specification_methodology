@@ -2355,6 +2355,28 @@ class HeadingAliases(unittest.TestCase):
                  ("stdo_default.json", 10)],
             )
 
+    def test_a_dead_heading_citation_leads_with_the_alias(self) -> None:
+        """The message leads with the remedy that costs least: one alias line at the renamed
+        heading of a page the Product owns; a standard of the installed basis, which the
+        Product does not edit, is cited by a heading it holds now."""
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            page = project / "specification/PRODUCT.md"
+            page.write_text(page.read_text().replace("## Product Terms\n", "## Product Vocabulary\n"))
+            write(project / "specification/requirements/README.md",
+                  self.CITERS.replace("SPEC_METHOD, Reference binding", "SPEC_METHOD, Reference rules"))
+            dead = [item for item in check_references(definition, store=store)["breaches"]
+                    if item["kind"] == "dead-citation"]
+            self.assertEqual(len(dead), 4)
+            for item in dead:
+                if item["text"].startswith("SPEC_METHOD"):
+                    self.assertTrue(item["instead"].startswith(
+                        "cite a heading the basis's standards/SPEC_METHOD.md holds now"), item["instead"])
+                else:
+                    self.assertTrue(item["instead"].startswith(
+                        'where the heading was renamed, write its earlier anchor as an alias, <a id="product-terms"></a>, '
+                        "on the line directly after it in specification/PRODUCT.md"), item["instead"])
+
     def test_an_alias_that_names_another_heading_makes_the_report_invalid(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project, definition, store = self.project(Path(temporary))
@@ -2433,7 +2455,7 @@ class CitationForms(unittest.TestCase):
             self.assertIn("GLOSARY is no standard of the basis; the nearest is GLOSSARY", dead[6]["instead"])
             self.assertIn("resolved against the basis's standards/SPEC_METHOD.md", dead[8]["instead"])
             self.assertIn("specification/standards/SPEC_METHOD.md, which the link's path names, does not exist", dead[9]["instead"])
-            self.assertIn("a standard of the method is cited in plain words, such as SPEC_METHOD, Procedures", dead[9]["instead"])
+            self.assertIn("cite the standard of the method in plain words, such as SPEC_METHOD, Procedures", dead[9]["instead"])
             listing = cited_by(definition, "standards/GLOSSARY.md#labels-with-several-senses", store=store)
             self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
                              [("specification/requirements/LOANS.md", 3)])

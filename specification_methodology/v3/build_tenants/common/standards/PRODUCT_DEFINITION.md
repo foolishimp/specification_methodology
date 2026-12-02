@@ -728,7 +728,12 @@ citation's message names the page it was resolved against and how: the
 method's standard of the name, or the page a link's or field's path names,
 and whether that page exists; where one other page of the Product holds
 the link's anchor, or declares the id the anchor opens with, it says where
-the heading is now and gives the link to write.
+the heading is now and gives the link to write. Every message of the check
+leads with the remedy that costs least: for a heading that a page the
+Product owns no longer holds, the alias to write on the line after the
+renamed heading, which every citer then resolves through; for a standard
+of the installed basis, which the Product does not edit, a heading it holds
+now; for a heading another page holds now, the link to write.
 
 The check resolves these citation forms and no other: a relative Markdown
 link to a page, with or without a fragment, inline or by a reference definition; the plain form, the

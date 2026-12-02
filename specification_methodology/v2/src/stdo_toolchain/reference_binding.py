@@ -2494,9 +2494,8 @@ def _dead_ids(
         if example is None:
             continue
         found.append((line, ident, (
-            f"no page of this Product declares {ident}, an id of the form of {example}; "
-            f"cite an id a page declares, at a heading, a list item or a table's Id column, "
-            f"or declare this one at its element")))
+            f"cite an id a page declares, or declare this one at its element, a heading, a list item "
+            f"or a table's Id column: no page of this Product declares {ident}, an id of the form of {example}")))
     found.sort()
     return found
 
@@ -2800,6 +2799,16 @@ _PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
 _RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
 
 
+def _alias_first(anchor: str, place: str) -> str:
+    """The remedy that costs least for a citation of a heading a page of the Product no longer
+    holds: one alias line at the renamed heading, which every citer then resolves through."""
+    return (
+        f'where the heading was renamed, write its earlier anchor as an alias, <a id="{anchor}"></a>, '
+        f"on the line directly after it in {place}, and every citer resolves; otherwise cite a heading "
+        f"or id it holds now"
+    )
+
+
 class _Moved:
     """Where a heading or id a dead link names is now: the one other page of the
     Product that holds its anchor, or that declares the id its anchor opens with."""
@@ -2837,9 +2846,9 @@ class _Moved:
         label = citation.label if citation.form == "link" else ""
         link = f"[{label}]({relative}#{written})" if label else f"{relative}#{written}"
         return (
-            f"; {anchor} is now in {_shown(now, self.root)}"
+            f"write {link}: {anchor} is now in {_shown(now, self.root)}"
             + (f" as {written}" if written != anchor else "")
-            + f": write {link}; an alias names a place in its own page only"
+            + "; an alias names a place in its own page only"
         )
 
 
@@ -2935,9 +2944,9 @@ def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, bas
         if basis_root is not None and _within(target, basis_root) else _shown(target, root)
     )
     return (
+        "link the anchor of the heading meant, or give it words no other heading holds: "
         f"resolved against {citation.label or place}, which holds {len(held)} headings with these words, "
-        + ", ".join(held[:-1]) + f" and {held[-1]}; the words cite no one of them: link the anchor of the "
-        "heading meant, or give it words no other heading holds"
+        + ", ".join(held[:-1]) + f" and {held[-1]}, and the words cite no one of them"
     )
 
 
@@ -2956,32 +2965,36 @@ def _dead_reason(
     if citation.form == "label":
         letter = citation.anchors[0].rpartition("(")[2].rstrip(")")
         return f"the section that holds it writes no label ({letter}) at an element; cite a label it writes or the element's id"
+    # the basis's standards are the installed release's, which the Product does not edit
+    installed = basis_root is not None and _within(target, basis_root)
     if citation.form == "plain":
-        return (
+        reason = (
             f"resolved against {citation.label or place}, the method's standard of that name, "
-            f"which holds no heading, alias or id with these words; cite a heading it holds now" + _RENAMED
+            f"which holds no heading, alias or id with these words"
         )
+        if installed:
+            return f"cite a heading {place} holds now: " + reason
+        words = citation.text.split(", ", 1)[1] if ", " in citation.text else citation.text
+        return _alias_first(_anchor_slug(words), place) + ". " + reason[0].upper() + reason[1:]
+    form = "link" if citation.form == "link" else "field"
     if not target.exists():
-        advice = f"{place}, which the {'link' if citation.form == 'link' else 'field'}'s path names, does not exist"
+        advice = f"{place}, which the {form}'s path names, does not exist"
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
             mapped = (heading_map or {}).get((target.stem, citation.anchors[0] if citation.anchors else ""))
             example = (
                 f"{target.stem}, {mapped}" if mapped
                 else citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
             )
-            return advice + f"; a standard of the method is cited in plain words, such as {example}"
+            return f"cite the standard of the method in plain words, such as {example}: " + advice
         if where:
-            return advice + where
+            return where + "; " + advice
         return advice + "; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers"
+    reason = f"resolved against {place}, the page the {form}'s path names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
-        return (
-            f"resolved against {place}, the page the {'link' if citation.form == 'link' else 'field'}'s path names, "
-            f"which holds no heading, alias or id {citation.anchors[0]}" + where
-        )
-    return (
-        f"resolved against {place}, the page the {'link' if citation.form == 'link' else 'field'}'s path names, "
-        f"which holds no heading, alias or id {citation.anchors[0]}; cite a heading or id it holds now" + _RENAMED
-    )
+        return where + "; " + reason
+    if installed:
+        return f"cite a heading or id {place} holds now: " + reason
+    return _alias_first(citation.anchors[0], place) + ". " + reason[0].upper() + reason[1:]
 
 
 def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:
@@ -3049,8 +3062,8 @@ def check_references(
         (first, at) = where[0]
         for holder, line in where[1:]:
             doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
-                f"{ident} is declared also at {_shown(first, bound.root)}:{at}; declare it once, "
-                f"at its element, and cite it here, in a list item as `- {ident},`")))
+                f"cite it here, in a list item as `- {ident},`, and declare it once, at its element: "
+                f"{ident} is declared also at {_shown(first, bound.root)}:{at}")))
 
     anchors = _Anchors()
     moved = _Moved(pages, targets, bound.root)
