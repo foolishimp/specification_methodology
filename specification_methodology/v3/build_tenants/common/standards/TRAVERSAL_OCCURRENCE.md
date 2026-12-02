@@ -782,7 +782,8 @@ outside its `applies_to`, does not arise. An event whose declared scope
 conflicts with the admitting authority falsifies `event_scope_compatible`;
 the stop `out_of_scope` is that falsification, mapped below with the
 difference from `out_of_frame` stated. `satisfied` maps to the
-judgment's positive decision, the first decision listed below;
+judgment's positive decision, `valid`, `admitted`, `ready` or `satisfied`
+by its kind;
 `invalid_basis` maps only to `invalid_basis`; the constraint table fixes
 every other mapping. An implementation cannot turn an omitted result, a
 residual or a stop into success (P5, P6).
