@@ -272,23 +272,20 @@ def build(args: argparse.Namespace) -> dict:
     collection["entries"] = sorted([e for e in collection["entries"] if e["id"] not in selected] + [py_entry, sd_entry],
                                    key=lambda entry: entry["id"])
     generated = {**py_files, **sd_files, INDEXES / "CATALOG.json": encoded(collection)}
-    public = core.read_json(PRODUCT / "PUBLIC_MANIFEST.json")
-    public["release"] = {"version": args.version, "native_method": method,
-                         "standing": "Release candidate; publication and qualification are externally recorded."}
-    all_files = {p.relative_to(PRODUCT): p.read_bytes() for p in PRODUCT.rglob("*")
-                 if p.is_file() and not p.is_symlink() and ".ai-workspace" not in p.parts
-                 and "__pycache__" not in p.parts and p.name != "PUBLIC_MANIFEST.json" and p.suffix != ".pyc"}
-    all_files.update(generated)
-    public["files"] = [{"path": str(p), "sha256": core.raw_digest(body), "bytes": len(body)}
-                       for p, body in sorted(all_files.items())]
-    generated[Path("PUBLIC_MANIFEST.json")] = encoded(public)
     changed = [str(p) for p, body in generated.items() if not (PRODUCT / p).exists() or (PRODUCT / p).read_bytes() != body]
-    if not args.check:
-        for p, body in generated.items():
-            development.write(PRODUCT / p, body)
-    return {"status": "stale" if args.check and changed else "current" if args.check else "rebuilt",
-            "method": method, "indexes": sorted(selected), "changed_files": changed,
-            "public_manifest_sha256": core.raw_digest(generated[Path("PUBLIC_MANIFEST.json")])}
+    if args.check:
+        # The entries this release's constructor built stay exact, and the current public
+        # manifest pins their bytes. The manifest belongs to the current release and its own
+        # generator (rebuild_sdlc_index.public_manifest), which this constructor never writes.
+        current = (PRODUCT / "PUBLIC_MANIFEST.json").read_bytes()
+        pins = {row["path"]: row["sha256"] for row in json.loads(current)["files"]}
+        unpinned = [str(p) for p, body in generated.items() if pins.get(str(p)) != core.raw_digest(body)]
+        return {"status": "stale" if changed or unpinned else "current", "method": method, "indexes": sorted(selected),
+                "changed_files": changed, "unpinned_files": unpinned, "public_manifest_sha256": core.raw_digest(current)}
+    for p, body in generated.items():
+        development.write(PRODUCT / p, body)
+    return {"status": "rebuilt", "method": method, "indexes": sorted(selected), "changed_files": changed,
+            "next": "regenerate the public manifest by its own generator, then check this release again"}
 
 
 def main() -> int:

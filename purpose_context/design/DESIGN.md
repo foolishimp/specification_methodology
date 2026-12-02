@@ -172,9 +172,13 @@ The explicit release authoring record retains source-role adjustments and the
 Python TICKETS carrier clarification. Every previous Python source is checked
 against its retained hash; source grounds are located by unique exact text before
 the declared amended ground is applied. SDLC grounds retain their section hashes.
-The constructor emits per-source and per-rule changes, validates both indexes,
-and updates the public inventory after final public files. Assessment and actual
-use stay outside that inventory. A changed source ground refuses for author
+The constructor emits per-source and per-rule changes, validates both indexes
+and writes them with their catalog entries. The public inventory belongs to the
+current release and its own generator, which runs after final public files;
+the constructor never writes it. Its `--check` confirms that the entries it
+built are exact and that the current inventory pins their bytes, so an earlier
+release stays checkable after later releases. Assessment and actual use stay
+outside that inventory. A changed source ground refuses for author
 re-entry; the constructor never creates a supported judgment.
 
 The release exporter `scripts/package_release.py` selects the two current entries
