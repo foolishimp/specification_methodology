@@ -680,8 +680,10 @@ A page depends on a stable name, never on a release version, a content
 digest or a position. It cites a member or page by its name, a section by
 its heading, and a requirement, decision, scenario or other element by
 its id. An id is one token assigned to one element, such as a requirement
-or decision id; a part cited by its number in a list or table, such as a
-step or row number, is an ordinal position. A protocol or scheme
+or decision id, or a letter written at the element itself, such as "(c)"
+at a premise; a part cited by its number in a list or table, such as a
+step or row number or the number a renderer gives a list item, is an
+ordinal position. A protocol or scheme
 identifier that a schema fixes, as a field's only value or one of its
 closed set of values, is an id, and the schema is its binding place. It
 cites nothing by section number, ordinal position or line range, and a

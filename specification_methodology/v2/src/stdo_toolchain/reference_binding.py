@@ -93,6 +93,11 @@ the files, never from a list of files:
   basis's standards where the store holds the basis; one that resolves to
   nothing is a dead citation. `cited_by` lists the citers of one heading or
   id, before a rename and after it.
+- A letter or numeral written at an element, such as "(c)" at a premise, is
+  the element's id: its citation ("instance premise c", "by (c)" in a table
+  row) is no position, and one whose label the section holding it does not
+  write is a dead citation. A part's plural name with one number, such as a
+  byte total "routes 169318", counts and names no part.
 
 The check reads files only and writes nothing; it reads the store only to
 find the basis's standards.
@@ -285,11 +290,18 @@ _LINK_FRAGMENT = re.compile(r"\]\(([^)\s#]*)#(\d[^)\s]*)\)")
 _LINK_WHOLE = re.compile(r"\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)\s]*\)")
 # A member's numbered anchor named outside a link, such as `PAGE.md#7-scope`.
 _BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
+# A part named with its number ("step 3"), or parts with a list or range of
+# numbers ("conditions 1 and 2", "steps 4–7"). A plural name with one number
+# counts or measures and names no part, such as a byte total "routes 169318".
+_PART_NAME = (
+    r"[Ss]tep|[Ii]tem|[Rr]ow|[Rr]oute|[Rr]ule|[Pp]aragraph|[Cc]lause|[Qq]uestion|[Pp]art|[Dd]iscriminator|"
+    r"[Ss]tage|[Pp]hase|[Oo]bligation|[Cc]ondition|[Pp]attern|[Cc]olumn|[Bb]ullet|[Ss]entence|[Cc]laim|"
+    r"[Cc]ase|[Aa]cceptance|[Ll]aw"
+)
 _NUMBERED_PART = re.compile(
-    r"\b(?:[Ss]teps?|[Ii]tems?|[Rr]ows?|[Rr]outes?|[Rr]ules?|[Pp]aragraphs?|[Cc]lauses?|[Qq]uestions?|"
-    r"[Cc]riteri(?:on|a)|[Pp]arts?|[Dd]iscriminators?|[Ss]tages?|[Pp]hases?|[Oo]bligations?|"
-    r"[Cc]onditions?|[Pp]atterns?|[Cc]olumns?|[Bb]ullets?|[Ss]entences?|[Cc]laims?|[Cc]ases?|"
-    r"[Aa]cceptances?|[Ll]aws?)\s+\d+\b"
+    r"\b(?:(?:" + _PART_NAME + r"|[Cc]riterion)\s+\d+\b"
+    r"|(?:(?:" + _PART_NAME + r")s|[Cc]riteria)\s+\d+\b"
+    r"(?=\s*(?:,|–|-|\band\b|\bor\b|\bto\b|\bthrough\b)\s*\d))"
 )
 # An ordinal word names a position only with a part of a page or table. With
 # a step, route or line it describes an order of work ("once its first step
@@ -1170,6 +1182,26 @@ _MEMBER_CITATION = re.compile(
 )
 _WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
 _FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?:md|html)#[^/\s#][^\s#]*$")
+# A letter or numeral written at an element, such as "(c)" or "(ii)" at a
+# premise, is the element's id. It is cited as "premise c", "premises a, b and
+# d" or "premise (c)", and, in a table row, as "by (a) and (b)" or "by P0 and
+# (c)". A bare letter is a citation only where a clause or cell ends after it:
+# "premise a frame" cites nothing. The cited label is one the section holding
+# the citation writes; one that names another section ("premise (c) of
+# [Foundation to law](#foundation-to-law)") is not resolved.
+_LABEL_TOKEN = r"\((?:[a-z]|[ivx]{2,4})\)"
+_LABEL_SEPARATOR = r"(?:\s*,\s*|\s*,?\s+(?:and|or)\s+)"
+_LABEL = re.compile(r"(?<![\w)])\(([a-z]|[ivx]{2,4})\)(?=\s|$)", re.M)
+_PREMISE_LABELS = re.compile(
+    r"(?<![\w-])[Pp]remises?\s+(?:"
+    + _LABEL_TOKEN + r"(?:" + _LABEL_SEPARATOR + _LABEL_TOKEN + r")*"
+    r"|[a-z]\b(?:" + _LABEL_SEPARATOR + r"[a-z]\b)*(?=[ \t]*(?:[|;.)]|\n[ \t]*\n|\n?\Z))"
+    r")"
+)
+_BY_LABELS = re.compile(
+    r"\b[Bb]y\s+(?:[A-Z][A-Za-z0-9]*\s+and\s+)?" + _LABEL_TOKEN + r"(?:\s+and\s+" + _LABEL_TOKEN + r")*"
+)
+_ANOTHER_SECTION = re.compile(r"\s+(?:of|in)\b")
 _PAGE_TARGETS = frozenset({".md", ".markdown", ".html"})
 BASIS_REFERENCE = "#/constitution/stdo/basis"
 
@@ -1202,10 +1234,63 @@ def _visible(text: str) -> str:
     return re.sub(r"(`+)[^`\n]*?\1", lambda match: " " * len(match[0]), shown)
 
 
+def _section_anchors(lines: list[str]) -> list[str]:
+    """For each line, the anchor of the section that holds it, from its heading to
+    the next heading of any level; "" before the first heading."""
+    heads = dict(_headings(lines))
+    seen: dict[str, int] = {}
+    current, anchors = "", []
+    for number in range(1, len(lines) + 1):
+        if number in heads:
+            base = _anchor_slug(heads[number])
+            count = seen.get(base, 0)
+            seen[base] = count + 1
+            current = base if count == 0 else f"{base}-{count}"
+        anchors.append(current)
+    return anchors
+
+
+def _lettered(text: str) -> tuple[set[str], list[tuple[int, str, str]]]:
+    """The labels a page writes at its elements, each as `<section anchor>(<letter>)`,
+    and its lettered citations, each as (line, text, the label it cites). A
+    citation cites the label in the section that holds it."""
+    shown = _visible(text)
+    sections = _section_anchors(text.split("\n"))
+
+    def section(line: int) -> str:
+        return sections[line - 1] if line <= len(sections) else ""
+
+    cited: list[tuple[int, str, list[str]]] = []
+    spans: list[tuple[int, int]] = []
+    for match in _PREMISE_LABELS.finditer(shown):
+        spans.append(match.span())
+        if not _ANOTHER_SECTION.match(shown, match.end()):
+            rest = match.group(0).split(None, 1)[1]
+            cited.append((match.start(), match.group(0), re.findall(r"\b(?:[a-z]|[ivx]{2,4})\b", rest)))
+    for match in _BY_LABELS.finditer(shown):
+        start = shown.rfind("\n", 0, match.start()) + 1
+        if shown[start:].lstrip().startswith("|"):
+            spans.append(match.span())
+            cited.append((match.start(), match.group(0), re.findall(r"\(([a-z]|[ivx]{2,4})\)", match.group(0))))
+    labels = {
+        f"{section(_line_at(shown, match.start()))}({match[1]})"
+        for match in _LABEL.finditer(shown)
+        if not any(start <= match.start() < end for start, end in spans)
+    }
+    citations = []
+    for offset, phrase, letters in sorted(cited):
+        line = _line_at(shown, offset)
+        phrase = " ".join(phrase.split())
+        for letter in letters:
+            label = f"{section(line)}({letter})"
+            citations.append((line, phrase if len(letters) == 1 else f"({letter}) in {phrase}", label))
+    return labels, citations
+
+
 @dataclass(frozen=True)
 class Citation:
     """One citation of a heading or declared id: the page and line that cite, its
-    form (`link`, `plain` or `field`), its text, the page cited and the anchors
+    form (`link`, `plain`, `field` or `label`), its text, the page cited and the anchors
     the citation may name (a plain citation's longer word runs first)."""
 
     page: Path
@@ -1218,8 +1303,9 @@ class Citation:
 
 @dataclass
 class _Targets:
-    """The anchors of cited pages: each heading's anchor and each declared id
-    (an `id` or `name` attribute); None for a page that does not exist."""
+    """The anchors of cited pages: each heading's anchor, each declared id (an
+    `id` or `name` attribute) and each label a section writes at an element;
+    None for a page that does not exist."""
 
     cache: dict[Path, frozenset[str] | None] = field(default_factory=dict)
 
@@ -1230,6 +1316,7 @@ class _Targets:
             if text is not None:
                 found = set(_ANCHOR_ATTRIBUTE.findall(text))
                 if page.suffix in {".md", ".markdown"}:
+                    found |= _lettered(text)[0]
                     seen: dict[str, int] = {}
                     for _, title in _headings(text.splitlines()):
                         base = _anchor_slug(title)
@@ -1362,6 +1449,9 @@ def _page_citations(
             if count > 1 or count == len(words) or words[0].endswith(",") or not words[1][:1].isupper()
         )
         citations.append(Citation(page, line, "plain", cited, target, anchors))
+    # A letter written at an element is its id; its citation names the label.
+    for line, cited, label in _lettered(text)[1]:
+        citations.append(Citation(page, line, "label", cited, page, (label,)))
     citations.sort(key=lambda citation: citation.line)
     return citations, unresolved
 

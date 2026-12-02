@@ -562,6 +562,10 @@ neighbour or by its direction from the citing text; a direction that alone
 stands for what it cites) and a line or line range, also where the words
 wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
+A letter or numeral written at an element, such as "(c)" at a premise, is
+the element's id, so its citation, such as "instance premise c" or "by
+(c)" in a table row, is no position; a part's plural name with one number,
+such as the byte total "routes 169318", counts and names no part.
 "Above" or "below" after what the thing is, such as a predicate or a named
 term, and the next step of a procedure name no place and are not
 positions. The check knows an id by its form, a token of letters and
@@ -619,7 +623,10 @@ Definition, a basis-qualified entrypoint's or override's among them. The
 check resolves each against the cited page's present headings, by the
 frame generator's anchor rule, and its declared ids, the `id` and `name`
 attributes; one that resolves to nothing is a dead citation, a breach
-everywhere but a release's record and an evidence record. A member's name
+everywhere but a release's record and an evidence record. A lettered
+citation cites the label in the section that holds it: one whose section
+writes no such label at an element is a dead citation, and one that names
+another section, such as "premise (c) of" a link, is not resolved. A member's name
 names the page of that name in the citing page's directory or the nearest
 one above it in the source project, else the one page of that name on the
 declared surfaces, else the basis's standard of that name; a name that

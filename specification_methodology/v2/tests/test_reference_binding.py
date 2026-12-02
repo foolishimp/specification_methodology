@@ -448,6 +448,8 @@ BREACHES = [
     ("It states claim 9 and the third case.", [("ordinal", "claim 9"), ("ordinal", "third case")]),
     ("Its tag page is releases/tag/stdo%2Fv3.3.0-rc.7 today.", [("release-version", "v3.3.0-rc.7")]),
     ("REQ-ALG-007 acceptance 3 and law 2 hold.", [("ordinal", "acceptance 3"), ("ordinal", "law 2")]),
+    # parts named with their numbers, a list or a range of them
+    ("It lies within route 14; steps 4–7 and routes 1 and 3 hold.", [("ordinal", "route 14"), ("ordinal", "steps 4"), ("ordinal", "routes 1")]),
     ("It needs git 2.38 or later, since merge-tree came with 2.38.", [("release-version", "2.38"), ("release-version", "2.38")]),
     ("The basis, for example 1.0.0-rc.2, is bound once.", [("release-version", "1.0.0-rc.2")]),
     ("`GIT_NEEDED` (`workspace.ts`) is `2.38`; `minNodeVersion` = `v24.1`.", [("release-version", "v24.1"), ("release-version", "2.38")]),
@@ -491,6 +493,8 @@ LAWFUL = [
     "The claim rests on the section Scope.",
     "The version of a record is not its identity; versioning is a word.",
     "It makes 3 retries over 10 lines, 2 steps and 4 rows in 1.5 seconds.",
+    # a plural part's name with one number counts or measures: a byte total
+    "Bytes: routes 169318; read first 19990; bound outside the routes 34155, or routes 0 and routes 716.",
     "Ruled on 2026-12-01 at 23:41, also written 1.12.2026.",
     "The run id is 550e8400-e29b-41d4-a716-446655440000.",
     "The host is 127.0.0.1 and the hex word deadbeef has no digit.",
@@ -1701,6 +1705,75 @@ class Citations(unittest.TestCase):
         self.assertEqual(
             [item for item in report["breaches"] if item["kind"] == "dead-citation"], []
         )
+
+
+class LetteredLabels(unittest.TestCase):
+    """A letter or numeral written at an element, such as "(c)" at a premise, is the
+    element's id: a citation of it is no position. One whose label the section
+    holding it does not write at an element is a dead citation."""
+
+    PAGE = (
+        "# Requirements\n\n## Family\n\n"
+        "Its instance premises are: (a) a selected outcome; (b) work that\n"
+        "spans activations; (c) actors with declared capability; (ii) a model.\n\n"
+        "| Id | Premises | Consequence |\n|---|---|---|\n"
+        "| F-R1 | P0 (recovered); instance premise c | By P0 and (c) the actor is bounded |\n"
+        "| F-R2 | P6 (independent); instance premises a, b | By (a) and (b) claims are relied on |\n"
+        "| F-R3 | P3 (independent); (ii) | by (ii) a model is finite |\n\n"
+        "As premises a and b. The premise (c) holds. By P0's actor-change premise a frame\n"
+        "must be replanned, under premise (b) of [Family](#family).\n\n"
+        "## Another section\n\nHere it rests on premise a.\n"
+    )
+
+    def report(self, text: str) -> list[tuple[str, int, str, str]]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/requirements/README.md", text)
+            return lines_of(check_references(definition))
+
+    def test_a_label_written_on_the_element_is_cited_as_an_id(self) -> None:
+        self.assertEqual(
+            self.report(self.PAGE),
+            # the one citation whose section writes no label (a)
+            [("specification/requirements/README.md", 19, "dead-citation", "premise a")],
+        )
+
+    def test_a_label_the_section_does_not_write_is_a_dead_citation(self) -> None:
+        page = (
+            self.PAGE.replace("instance premise c |", "instance premise e |")
+            .replace("By P0 and (c)", "By P0 and (d)")
+            .replace("instance premises a, b |", "instance premises a, f |")
+            .replace("by (ii) a model", "by (iii) a model")
+        )
+        self.assertEqual(
+            self.report(page),
+            [
+                ("specification/requirements/README.md", 10, "dead-citation", "premise e"),
+                ("specification/requirements/README.md", 10, "dead-citation", "By P0 and (d)"),
+                ("specification/requirements/README.md", 11, "dead-citation", "(f) in premises a, f"),
+                ("specification/requirements/README.md", 12, "dead-citation", "by (iii)"),
+                ("specification/requirements/README.md", 19, "dead-citation", "premise a"),
+            ],
+        )
+
+    def test_a_count_from_the_top_is_still_a_position(self) -> None:
+        self.assertEqual(
+            self.report("# Requirements\n\n## Family\n\nThe third premise of [Family](#family) and step 3 hold.\n"),
+            [
+                ("specification/requirements/README.md", 5, "ordinal", "step 3"),
+                ("specification/requirements/README.md", 5, "ordinal", "third premise"),
+            ],
+        )
+
+    def test_the_shipped_lettered_citations_resolve(self) -> None:
+        """Every lettered citation in the shipped standards names a label its section writes."""
+        found = 0
+        for page in sorted((SOURCE / "standards").glob("*.md")):
+            labels, citations = reference_binding._lettered(page.read_text(encoding="utf-8"))
+            found += len(citations)
+            self.assertEqual([item for item in citations if item[2] not in labels], [], page.name)
+        self.assertGreater(found, 0)
 
 
 class WrappedPositions(unittest.TestCase):
