@@ -2,10 +2,10 @@
 
 ## One preserved engine
 
-`skills/stdo-context/scripts/context_core.py` is copied byte-for-byte from the
-closed direct-source portable candidate. It owns source identity, typed
+`skills/stdo-context/scripts/context_core.py` began as a byte-for-byte copy of
+the closed direct-source portable candidate. It owns source identity, typed
 three-valued guards, index validation, closure selection, rendering and content
-checking. The authoring contract and JSON schema are preserved. No generated
+checking, and the values of a scoped claim ([Grounds by name](#grounds-by-name)). The authoring contract and JSON schema are preserved. No generated
 representation or provider runtime participates.
 
 `context.py` retains the existing CLI. Both `prepare` and catalog `bind` call
@@ -13,6 +13,12 @@ the same preparation function; both `build` and catalog `consume` call the same
 compiler and delivery function. `context_catalog.py` adds public pin checking,
 portable artifact lookup, actual installed-source binding and family selection.
 It does not interpret governing source or implement another rule selector.
+
+## Runtime dependency
+
+The runtime and the build scripts run on Python 3.11 or later and use only its
+standard library. This section binds that version; other pages cite it, not
+the version.
 
 ## Public identity and reuse
 
@@ -91,8 +97,9 @@ distinctions and the missing review obligations. Its source comparison records
 all 56 review questions, 43 functional checklist items and the diagnostic
 paragraph; that authored mapping is evidence for review, not its verdict.
 
-Current assessment standing and the preserved negative subject are bound by
-[the coverage record](../skills/stdo-context/indexes/stdo-3.0.4-python-pure-refactor-v2/COVERAGE-STANDING.json).
+Assessment standing and any preserved negative subject of an assessed earlier
+index are bound by the `COVERAGE-STANDING.json` beside it in the
+[catalog](../skills/stdo-context/indexes/CATALOG.json).
 
 ## Latest method source rebinding
 
@@ -141,7 +148,7 @@ query flags do not purport to prove future work or grant exception permission.
 A template omits unknown facts until observed, rather than giving false values.
 
 This pipeline and its recipe are preserved for the development index; current
-authoring names grounds by heading (see Grounds by name below).
+authoring names grounds by heading (see [Grounds by name](#grounds-by-name)).
 Rebuilding verifies the source recipe's exact section text hashes before using
 its semantic rules. A changed governing section requires author re-entry and a
 new ground hash; changing metadata alone cannot silently conserve meaning.

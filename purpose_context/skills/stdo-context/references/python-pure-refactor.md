@@ -5,7 +5,7 @@ and boundary decisions, use [SDLC workflow](sdlc-workflow.md).
 
 ## Bind and consume the matching Python index
 
-1. Run `python3 -B <cli> indexes --public-manifest-sha256 <public-sha>`; its default response budget, 131,072 bytes, holds the whole catalog. It verifies the manifest and actual public members and shows each index's exact method, ordered source members, purpose and family guard. Match those to the actual work. The `python-pure-refactor/2` successor supplies preconstruction method constraints for pure/local Python 3.12 realization refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law, over sixteen exact selected owners. The selected release-target entry binds the native cut that [the release contract](../../../RELEASE.md) names; its latest-method and coverage-successor predecessors and four-owner P1 entry remain exact for older consumers. The family retains its permitted branches. Match the actual caller basis rather than automatically selecting the newest entry. No entry covers all builds, SDLC purposes, Product-specific law or STDO releases.
+1. Run `python3 -B <cli> indexes --public-manifest-sha256 <public-sha>`; its default response budget, 131,072 bytes, holds the whole catalog. It verifies the manifest and actual public members and shows each index's exact method, ordered source members, purpose and family guard. Match those to the actual work. The `python-pure-refactor/2` successor supplies preconstruction method constraints for pure/local Python realization refactoring, at the language version its family guard names, under adopted DESIGN_MODULE, including conditional ODD/UX law, over sixteen exact selected owners. The selected release-target entry binds the native cut that [the release contract](../../../RELEASE.md) names; its latest-method and coverage-successor predecessors and four-owner P1 entry remain exact for older consumers. The family retains its permitted branches. Match the actual caller basis rather than automatically selecting the newest entry. No entry covers all builds, SDLC purposes, Product-specific law or STDO releases.
 
 2. Bind the caller's actual installation. The following example is for a caller that explicitly selected the release-target entry `stdo-python-pure-refactor`; obtain `<selected-method-uri>` and `<selected-manifest-sha256>` from that exact catalog entry's method binding as `indexes` shows it. A caller on an older basis uses its retained matching entry and the exact manifest `indexes` shows; do not change its basis to fit this example:
 
@@ -49,11 +49,10 @@ Use `public_semantics_change_authorized`, `authority_change_authorized` and `eff
 
 The three `*_requested` permission facts distinguish an ordinary-constraint request from a request to rely on a mutable semantic-carrier exception, a failure-carrier practicality departure or a typing escape. False grants no specific exception or conformance finding. A local name, temporary lifetime or scratch label supplies no exemption: classify the value's actual carrier/source-truth and authority role from accepted design and use. The source does not require eliminating all imperative operations, so assignment alone is not that classification either. If an exception is requested, supply all its exact source-required evidence premises; missing premises remain unknown. Reconstruct the context before later relying on a newly requested permission. Never use these facts to conceal a departure already planned or necessary for the task.
 
-The [historical coverage successor's gap dispositions](../indexes/stdo-3.0.4-python-pure-refactor-v2/GAP-DISPOSITIONS.json) account individually for the predecessor's 45 rule unknowns and six global entries. Those are authored source interpretations, not independent judgments. A separately selected assessment still binds the exact canonical index, corpus and query, including query ID. Reuse its exact query only when it actually describes the same subject; a changed query needs its own applicable assessment. Other Product-specific or separately adopted governing law remains an explicit task input and cannot be invented by this index.
+The `GAP-DISPOSITIONS.json` of the first assessed Python successor in the [catalog](../indexes/CATALOG.json) accounts individually for the predecessor's 45 rule unknowns and six global entries. Those are authored source interpretations, not independent judgments. A separately selected assessment still binds the exact canonical index, corpus and query, including query ID. Reuse its exact query only when it actually describes the same subject; a changed query needs its own applicable assessment. Other Product-specific or separately adopted governing law remains an explicit task input and cannot be invented by this index.
 
-The [coverage successor's record](../indexes/stdo-3.0.4-python-pure-refactor-v2/COVERAGE-STANDING.json)
-links the externally supported exact-query judgment and preserved failed
-predecessor. Its evidence references are retained source-work records, not
+That successor's `COVERAGE-STANDING.json` links the externally supported
+exact-query judgment and preserved failed predecessor. Its evidence references are retained source-work records, not
 portable runtime dependencies. The catalog's unchanged authoring provenance
 records its historical pending state; use the external judgment for current
 standing and supply its exact assessment separately when applicable.
@@ -62,16 +61,17 @@ standing and supply its exact assessment separately when applicable.
 For release-target authoring and final-cut packaging, follow the
 [method-target policy](method-targets.md). It separates the latest
 selected semantic source from this Product's construction basis and from an
-older consumer's actual basis. The historical latest-method entry's [provenance](../indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/PROVENANCE.json)
-and source delta preserve the coverage successor's evidence without inheriting its assessment.
+older consumer's actual basis. The provenance and source delta of the
+latest-method entry that followed it preserve the coverage successor's evidence
+without inheriting its assessment.
 Any supported new-subject assessment remains separately supplied; the mere
 presence of the new entry does not establish coverage.
 
-The [historical coverage record of the latest-method entry](../indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for that entry's exact index/corpus/new Q0 and retains its
-prior-evidence reuse limits and residuals. Author-stage candidate or pending
-wording above and in frozen provenance is historical; this separate record
-supplies current standing. New queries inherit no verdict, and task success
+That latest-method entry's `COVERAGE-STANDING.json` binds the admitted external
+assessment for its exact index/corpus/new Q0 and retains its prior-evidence
+reuse limits and residuals. Author-stage candidate or pending wording above
+and in frozen provenance is historical; that record supplies the entry's
+current standing. New queries inherit no verdict, and task success
 and final release qualification remain separate.
 
 The release-target entry's source delta records each rule's change from its

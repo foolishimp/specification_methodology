@@ -15,8 +15,9 @@ The coverage successor's finite author controls and independently selected
 assessment subjects are recorded under `.ai-workspace/work/COVERAGE_2026-11-13/`.
 Passing deterministic controls never supplies an independent semantic verdict.
 
-Current assessment standing and the preserved negative subject are bound by
-[the coverage record](../skills/stdo-context/indexes/stdo-3.0.4-python-pure-refactor-v2/COVERAGE-STANDING.json).
+Assessment standing and the preserved negative subject of the first assessed
+Python successor are bound by the `COVERAGE-STANDING.json` beside it in the
+[catalog](../skills/stdo-context/indexes/CATALOG.json).
 
 PC-06: Keep release-target indexes aligned with the selected latest releasable
 semantic source while preserving older exact consumers and applicable evidence.
@@ -24,9 +25,9 @@ The separate latest-method candidate, full source/rule delta and finite identity
 controls are retained under `.ai-workspace/work/LATEST_METHOD_INDEX_2026-11-13/`.
 Independent assessment and final-cut packaging reconciliation remain separate.
 
-The [historical coverage record of the latest-method entry](../skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for that entry's exact index/corpus/new Q0 and retains its
-prior-evidence reuse limits and residuals. Author-stage candidate or pending
+The `COVERAGE-STANDING.json` of the latest-method entry in the catalog binds the
+admitted external assessment for that entry's exact index/corpus/new Q0 and
+retains its prior-evidence reuse limits and residuals. Author-stage candidate or pending
 wording above and in frozen provenance is historical; this separate record
 supplies current standing. New queries inherit no verdict, and task success
 and final release qualification remain separate.

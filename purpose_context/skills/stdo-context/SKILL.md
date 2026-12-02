@@ -7,7 +7,7 @@ description: Use Purpose Context to reuse an exact purpose index for STDO code c
 
 Use an existing matching purpose index before constructing a new one. Purpose
 Context owns this skill, runtime and [catalog](indexes/CATALOG.json); STDO Skills
-supplies host bindings. The helper uses Python 3.11+ and the standard library.
+supplies host bindings. The helper needs the Python the [runtime dependency](../../design/DESIGN.md#runtime-dependency) names and its standard library only.
 It invokes no model and needs no representation or provider runtime.
 
 Resolve the actual Product/task, selected source and existing work grant. The
@@ -41,12 +41,12 @@ end sufficiently before repetition or dependent action.
 | Actual decision | Read this usage reference |
 |---|---|
 | SDLC work, ordinary QA, triage/re-entry, repair verification, named boundaries or evidence reuse | [SDLC workflow](references/sdlc-workflow.md), purpose `sdlc-workflow/1` |
-| Preconstruction constraints for pure/local Python 3.12 refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law | [Python refactoring](references/python-pure-refactor.md), purpose `python-pure-refactor/2` |
-| A different source or purpose with no eligible catalog entry | The construction path below, when authoring is within the work scope |
+| Preconstruction constraints for pure/local Python refactoring, at the language version the purpose's family guard names, under adopted DESIGN_MODULE, including conditional ODD/UX law | [Python refactoring](references/python-pure-refactor.md), purpose `python-pure-refactor/2` |
+| A different source or purpose with no eligible catalog entry | [Construct when no eligible index exists](#construct-when-no-eligible-index-exists), when authoring is within the work scope |
 
 Read the relevant recipe, not every purpose reference. Different claims in one
 task can need both purposes; keep their queries and coverage separate. No entry
-covers all builds, Product-specific law or STDO 3.* releases.
+covers all builds, Product-specific law or every release of the method.
 
 ## Reuse and apply
 

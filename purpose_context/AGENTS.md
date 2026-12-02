@@ -34,8 +34,9 @@ Existing global installations are outside that work. Separately scoped native as
 evidence; they are never runtime dependencies or calls made by this engine. Required review and acceptance
 come from the governing work contract, not from a universal extra gate here.
 
-The [current coverage record](skills/stdo-context/indexes/stdo-3.0.4-python-pure-refactor-v2/COVERAGE-STANDING.json)
-binds the supported external judgment and preserved failed predecessor.
+Each assessed earlier Python index in the [catalog](skills/stdo-context/indexes/CATALOG.json)
+keeps its external judgment in the `COVERAGE-STANDING.json` beside it, with any
+preserved failed predecessor judgment.
 
 For release-target index authoring, follow the [method-target policy](skills/stdo-context/references/method-targets.md).
 Select the latest releasable semantic source explicitly; the constructor's
@@ -43,12 +44,12 @@ basis pin does not select the index target. The release-target entries are separ
 complete basis, and final packaging must refresh bindings to its actual cut.
 Never fabricate a successor cut's identity or migrate an older consumer by index selection.
 
-The [historical coverage record of the latest-method entry](skills/stdo-context/indexes/stdo-3.0.5-rc.1-python-pure-refactor-v2/COVERAGE-STANDING.json) binds the admitted external
-assessment for that entry's exact index/corpus/new Q0 and retains its
-prior-evidence reuse limits and residuals. Author-stage candidate or pending
-wording above and in frozen provenance is historical; this separate record
-supplies current standing. New queries inherit no verdict, and task success
-and final release qualification remain separate.
+Each such record binds the admitted external assessment of its entry's exact
+index, corpus and query, and retains its prior-evidence reuse limits and
+residuals. Author-stage candidate or pending wording in frozen provenance is
+historical; the record supplies that entry's current standing. The current
+indexes are unassessed. New queries inherit no verdict, and task success and
+final release qualification remain separate.
 
 The preserved development projection and the native release-target entry both
 retain their exact source identities and query-assessment boundaries.

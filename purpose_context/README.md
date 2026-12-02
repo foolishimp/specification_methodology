@@ -22,7 +22,7 @@ the current work record and its linked evidence.
 | Actual purpose | Current index and source | Usage |
 |---|---|---|
 | Work and ticket continuity, bounded context, QA, causal triage/re-entry, repair, boundary decisions and evidence reuse | `stdo-sdlc-workflow`; 41 rules over 12 owners from the exact selected native cut | [SDLC workflow](skills/stdo-context/references/sdlc-workflow.md) |
-| Pure/local Python 3.12 refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law | `stdo-python-pure-refactor`; 113 rules over 16 owners from the exact selected native cut | [Python refactoring](skills/stdo-context/references/python-pure-refactor.md) |
+| Pure/local Python refactoring, at the language version the purpose's family guard names, under adopted DESIGN_MODULE, including conditional ODD/UX law | `stdo-python-pure-refactor`; 113 rules over 16 owners from the exact selected native cut | [Python refactoring](skills/stdo-context/references/python-pure-refactor.md) |
 
 Both entries are unassessed: a delivery reports `covered: false` until an
 applicable external assessment binds its exact index, corpus and query.
@@ -57,11 +57,12 @@ regeneration before reuse. Preserve evidence that still applies to its exact
 claim; refresh consumer pins after final public bytes are stable.
 
 [PUBLIC_MANIFEST.json](PUBLIC_MANIFEST.json) pins the portable public files.
-The implementation uses Python 3.11+ and the standard library, with no model,
-provider or representation runtime dependency. Release-target indexing follows the
+The implementation needs the Python its [runtime dependency](design/DESIGN.md#runtime-dependency)
+names and its standard library, with no model, provider or representation
+runtime dependency. Release-target indexing follows the
 [method-target policy](skills/stdo-context/references/method-targets.md). The selected
-3.3.0-rc.10 cut is bound to its actual native manifest before packaging. The
-Product construction basis remains STDO 3.0.4. Public release and qualification
+cut is bound to its actual native manifest before packaging; the Product's own
+construction basis is the basis of its [definition](stdo_purpose_context.json). Public release and qualification
 are recorded externally for the exact package; a catalog entry supplies neither.
 See [release packaging and migration](RELEASE.md).
 

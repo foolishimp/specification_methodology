@@ -50,8 +50,8 @@ assessment's canonical index, corpus and complete query identities, including
 query ID. A changed identity refuses predecessor support. New supported
 judgments are separately supplied under the governing assessment contract.
 
-The historical coverage records of `stdo-3.0.4-python-pure-refactor-v2` and
-`stdo-3.0.5-rc.1-python-pure-refactor-v2` retain their original judgments.
+The coverage records of the assessed earlier Python indexes in the
+[catalog](../indexes/CATALOG.json) retain their original judgments.
 The corrected development SDLC delivery retained unknown semantic standing.
 Neither establishes the standing of a query on a release-target entry. New assessment and actual-use
 records stay outside the public manifest to avoid circular identity. Independent
