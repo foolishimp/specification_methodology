@@ -19,7 +19,10 @@
       "basis": {
         "uri": "stdo://releases/REPLACE_WITH_IMMUTABLE_CUT/",
         "manifest_sha256": "REPLACE_WITH_64_LOWERCASE_HEX_SHA256"
-      }
+      },
+      "adopted": [
+        "reference-binding"
+      ]
     },
     "additional_authorities": [],
     "entrypoints": [

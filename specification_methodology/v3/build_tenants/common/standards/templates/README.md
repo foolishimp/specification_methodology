@@ -123,6 +123,10 @@ Replace at least:
   expected target definition identity, relation authority, and at least one
   governing contract.
 
+Keep `constitution.stdo.adopted`: it records that the Product has adopted
+[SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding) from its
+first page, and the reference check holds the Product's pages to that rule.
+
 Set `product.bounded_context` to `null` when the product does not claim a
 separate enclosing bounded context. The field is not an exhaustive registry;
 subordinate, peer, composed, tenant, user, and runtime contexts remain in their

@@ -125,11 +125,6 @@ def _parser() -> argparse.ArgumentParser:
         "--json", action="store_true", help="Print the machine-readable report"
     )
     check.add_argument(
-        "--adopted",
-        action="store_true",
-        help="State that the Product's work item adopting the rule has closed",
-    )
-    check.add_argument(
         "paths",
         nargs="*",
         type=Path,
@@ -297,7 +292,7 @@ def _run_fleet(arguments: argparse.Namespace, store: Store) -> tuple[Any, int]:
 
 def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "check-references":
-        report = check_references(arguments.definition, arguments.paths, arguments.adopted)
+        report = check_references(arguments.definition, arguments.paths)
         return report, exit_status(report)
     store = Store(arguments.store)
     if arguments.command == "install":

@@ -66,10 +66,10 @@ the files, never from a list of files:
   that "such as", "for example", "for instance" or "e.g." introduces is not
   reported, unless it equals the basis or a value a binding place among the
   checked files holds, which makes it a copy.
-- The Adoption clause of the rule: on a basis earlier than the first
-  release that carries the rule, the report is a measure, and its breaches
-  do not fail the check until the Product's adoption work item closes,
-  which the caller states with `adopted`.
+- The Adoption clause of the rule: the Product records its adoption of the
+  rule in its definition, as `reference-binding` in
+  `constitution.stdo.adopted`. Without that record the report is a measure:
+  it lists every breach, says so, and its breaches do not fail the check.
 
 The check reads files only; it needs no store and resolves no `stdo:` URI.
 """
@@ -92,8 +92,7 @@ from .constants import (
     PRODUCT_DEFINITION_KIND,
 )
 from .errors import StdoError
-from .git_source import cut_coordinates
-from .product_definition import _SKIP_DIRECTORIES, basis_cut
+from .product_definition import _SKIP_DIRECTORIES
 
 REPORT_KIND = "stdo.reference-binding-check"
 
@@ -121,11 +120,11 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
 }
 SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text", "check-fixture")
 
-# The Adoption clause of Reference binding: a Product governed on a basis
-# earlier than the rule adopts it by its own work item, and until that item
-# closes the rule is not a predicate over its pages. The rule entered the
-# method after this cut, the last one without it; every later cut carries it.
-LAST_CUT_WITHOUT_RULE = ("3.3.0", 7)
+# The Adoption clause of Reference binding: the rule is a predicate over a
+# Product's pages once the Product records, in its definition, that it has
+# adopted the rule; until then the report is a measure.
+RULE_NAME = "reference-binding"
+MEASURE = "measure: this Product has not recorded adoption of the reference rule"
 
 FRAME_MANIFEST_KIND = "reference_frame_declarations"
 GENERATED_REGION_MARKERS = (
@@ -308,6 +307,7 @@ class Surfaces:
     fixtures: tuple[Path, ...] = ()
     basis: str = ""
     dependencies: tuple[tuple[Path, str], ...] = ()
+    adoption_recorded: bool = False
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -449,30 +449,18 @@ def definition_surfaces(path: Path | str) -> Surfaces:
             resolved = _local_reference(value.get("root"), root, f"{carrier} root")
             if resolved is not None:
                 records.append(resolved)
+    adopted = ((document.get("constitution") or {}).get("stdo") or {}).get("adopted")
     return Surfaces(
         definition, root, tuple(surfaces), tuple(records), frozenset(targets),
         tuple(sorted(located)), frozenset(basis_values), tuple(sorted(fixtures)),
         str(stdo_basis.get("uri", "")), tuple(sorted(dependencies)),
+        isinstance(adopted, list) and RULE_NAME in adopted,
     )
 
 
-def standing(basis: str, adopted: bool = False) -> str:
-    """`predicate` where the rule binds the Product's pages, else `measure`.
-
-    The rule binds a Product whose basis carries it, and a Product on an
-    earlier basis once its adoption work item has closed (`adopted`). A basis
-    the check cannot place is held to the rule.
-    """
-    if adopted:
-        return "predicate"
-    try:
-        version, ordinal = cut_coordinates(basis_cut(basis))
-    except (StdoError, ValueError):
-        return "predicate"
-    last_version, last_ordinal = LAST_CUT_WITHOUT_RULE
-    key = (tuple(int(part) for part in version.split(".")), ordinal is None, ordinal or 0)
-    last = (tuple(int(part) for part in last_version.split(".")), False, last_ordinal)
-    return "measure" if key <= last else "predicate"
+def standing(adoption_recorded: bool) -> str:
+    """`predicate` where the Product has recorded its adoption of the rule, else `measure`."""
+    return "predicate" if adoption_recorded else "measure"
 
 
 # --- Walking -------------------------------------------------------------
@@ -1118,12 +1106,12 @@ def _two_part_lines(lines: list[str], page: Path, dependencies: tuple[tuple[Path
 
 
 def check_references(
-    definition: Path | str, paths: Iterable[Path | str] = (), adopted: bool = False
+    definition: Path | str, paths: Iterable[Path | str] = ()
 ) -> dict[str, Any]:
     """The reference-binding report for one Product Definition's authored pages.
 
-    `adopted` states that the Product's work item adopting the rule has
-    closed; on a basis earlier than the rule the report is otherwise a measure.
+    The report is a predicate where the definition records the Product's
+    adoption of the rule, and otherwise a measure.
     """
     bound = definition_surfaces(definition)
     selected = [Path(value).resolve() for value in paths]
@@ -1240,7 +1228,7 @@ def check_references(
     for breach in breaches:
         totals[breach.kind] += 1
         by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
-    return {
+    report: dict[str, Any] = {
         "kind": REPORT_KIND,
         "definition": str(bound.definition),
         "root": str(bound.root),
@@ -1252,8 +1240,8 @@ def check_references(
         "fixtures": [path.relative_to(bound.root).as_posix() for path in bound.fixtures],
         "declared_ids": sorted(declared),
         "basis": bound.basis,
-        "adopted": adopted,
-        "standing": standing(bound.basis, adopted),
+        "adoption_recorded": bound.adoption_recorded,
+        "standing": standing(bound.adoption_recorded),
         "valid": not breaches,
         "files_checked": sum(
             len(value) for key, value in places.items() if key not in SKIPPED_PLACES
@@ -1265,6 +1253,9 @@ def check_references(
         "by_file": dict(sorted(by_file.items())),
         "breaches": [breach.as_dict() for breach in breaches],
     }
+    if report["standing"] == "measure":
+        report["standing_reason"] = MEASURE
+    return report
 
 
 def render_text(report: dict[str, Any]) -> str:
@@ -1286,11 +1277,8 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )
-    if report.get("standing") == "measure" and report["breach_count"]:
-        lines.append(
-            "measure: the basis is earlier than the rule and no adoption work item is stated "
-            "closed; these breaches do not fail the check"
-        )
+    if report.get("standing") == "measure":
+        lines.append(MEASURE)
     return "\n".join(lines)
 
 

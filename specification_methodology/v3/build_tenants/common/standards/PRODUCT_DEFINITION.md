@@ -481,7 +481,7 @@ a refusal for missing acceptance as one for a defective basis (P5, P6).
 
 ### Reference check
 
-`check-references --definition <definition> [--json] [--adopted] [<path> ...]` checks
+`check-references --definition <definition> [--json] [<path> ...]` checks
 the authored pages of one Product against
 [SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding). It
 reports each breach as `<path>:<line>: <kind>: <text found>: <what the
@@ -572,13 +572,17 @@ value a binding place holds, which makes it a copy. Positional references
 count wherever they stand. A test input that holds a breach on purpose,
 such as a simulated tool's output, is a check fixture (P3, P6).
 
-The check reads the basis from `constitution.stdo.basis`. For a Product
-governed on a basis earlier than the first release that carries the rule,
-the report is a measure until that Product's adoption work item closes: it
-lists every breach, states that it is a measure, in its text and as
-`standing` in its data, and exits 0 for those breaches. `--adopted` states
-that the adoption work item has closed, and the report is then a predicate
-that fails on a breach (P5, P6).
+The report is a predicate, which fails on a breach, where the Product
+Definition records the Product's adoption of the rule:
+`constitution.stdo.adopted` names `reference-binding`. The shipped
+definition template records it, so a new Product is held to the rule from
+its first page. Without that record the report is a measure: it lists every
+breach, states "measure: this Product has not recorded adoption of the
+reference rule" in its text and as `standing` and `standing_reason` in its
+data, and exits 0 for those breaches. The check reads no release version
+to decide this, and no caller states it. An existing Product moves its
+basis, is measured, repairs its pages under its own work item, and then
+records its adoption (P5, P6).
 
 ## Bounded-context semantic resolution
 

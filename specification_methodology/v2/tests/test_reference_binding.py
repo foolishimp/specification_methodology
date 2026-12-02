@@ -11,6 +11,7 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,7 @@ from pathlib import Path
 from stdo_toolchain.cli import main
 from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
 from stdo_toolchain.errors import StdoError
+from stdo_toolchain import reference_binding
 from stdo_toolchain.product_definition import install_bootstrap
 from stdo_toolchain.reference_binding import (
     KINDS,
@@ -127,11 +129,12 @@ def new_project(
     document["product"]["definition_id"] = "urn:stdo:product-definition:new-product"
     document["product"]["name"] = "New Product"
     document["product"]["bounded_context"] = None
-    document["constitution"]["stdo"] = {
-        "source": {"repository": str(fixture.repository)},
-        "selector": "stdo://channels/1.0.0",
-        "basis": {"uri": installed.uri, "manifest_sha256": installed.manifest_sha256},
-    }
+    # The placeholders are filled; the template's other fields stay as copied.
+    document["constitution"]["stdo"].update(
+        source={"repository": str(fixture.repository)},
+        selector="stdo://channels/1.0.0",
+        basis={"uri": installed.uri, "manifest_sha256": installed.manifest_sha256},
+    )
     document["local_constitution"]["disambiguations"] = []
     document["reference_frame_bases"][0]["authority"] = ["./specification/PRODUCT.md"]
     document["reference_frame_bases"][0]["applies_to"] = [
@@ -172,6 +175,8 @@ class NewProjectSteelThread(unittest.TestCase):
             report = check_references(definition)
             self.assertEqual(report["breaches"], [])
             self.assertTrue(report["valid"])
+            # the shipped definition template records adoption: the rule binds from the first page
+            self.assertEqual((report["standing"], report["adoption_recorded"]), ("predicate", True))
             checked = {
                 "AGENTS.md",
                 "CLAUDE.md",
@@ -859,8 +864,15 @@ class PlacesByKind(unittest.TestCase):
                 check_references(definition, [root / ".ai-workspace"])
 
 
-# A basis that carries the rule: a cut after the last one without it.
-AFTER_RULE = "stdo://releases/v3.3.0/"
+RULE = "reference-binding"
+MEASURE = "measure: this Product has not recorded adoption of the reference rule"
+
+
+def record_adoption(definition: Path, rules: list[str] | None = None) -> None:
+    """The Product records in its definition that it has adopted Reference binding."""
+    document = json.loads(definition.read_text(encoding="utf-8"))
+    document["constitution"]["stdo"]["adopted"] = [RULE] if rules is None else rules
+    write(definition, json.dumps(document, indent=2) + "\n")
 
 
 def on_basis(definition: Path, uri: str) -> None:
@@ -1177,42 +1189,95 @@ class DeclaredIds(unittest.TestCase):
 
 
 class Adoption(unittest.TestCase):
-    def test_a_basis_earlier_than_the_rule_is_measured_and_its_breaches_do_not_fail(self) -> None:
-        """SPEC_METHOD, Reference binding, Adoption: on a basis earlier than the rule, the
-        rule is no predicate over the Product's pages until its adoption work item closes.
-        The check still reports every breach, says it measures, and exits 0 for them."""
+    """SPEC_METHOD, Reference binding, Adoption: the Product records its adoption of the
+    rule in its definition, at `constitution.stdo.adopted`; the check reads that fact and
+    no version of the basis, and no caller states it."""
+
+    def test_a_product_that_has_not_recorded_adoption_is_measured_on_any_basis(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
             write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
-            for uri, standing in (
-                ("stdo://releases/v1.0.0/", "measure"),
-                ("stdo://releases/v3.0.4/", "measure"),
-                ("stdo://releases/v3.3.0-rc.7/", "measure"),
-                ("stdo://releases/v3.3.0-rc.8/", "predicate"),
-                ("stdo://releases/v3.3.0/", "predicate"),
-                ("stdo://releases/v9.8.7/", "predicate"),
+            for uri in (
+                "stdo://releases/v1.0.0/",
+                "stdo://releases/v3.0.4/",
+                "stdo://releases/v3.3.0-rc.7/",
+                "stdo://releases/v3.3.0-rc.8/",
+                "stdo://releases/v3.3.0/",
+                "stdo://releases/v9.8.7/",
             ):
                 on_basis(definition, uri)
                 report = check_references(definition)
-                self.assertEqual((report["breach_count"], report["standing"]), (1, standing), uri)
-                self.assertEqual(report["basis"], uri)
+                self.assertEqual(
+                    (report["breach_count"], report["standing"], report["adoption_recorded"]),
+                    (1, "measure", False),
+                    uri,
+                )
+                self.assertEqual(report["standing_reason"], MEASURE)
                 self.assertFalse(report["valid"])
                 code, text = run_main("check-references", "--definition", str(definition))
-                self.assertEqual(code, 0 if standing == "measure" else 1, uri)
+                self.assertEqual(code, 0, uri)
                 self.assertEqual(text.splitlines()[0], "specification/GOALS.md:3: ordinal: step 3: " + KINDS["ordinal"])
-                self.assertEqual("measure: " in text, standing == "measure", text)
+                self.assertIn(MEASURE, text.splitlines())
                 code, text = run_main("check-references", "--definition", str(definition), "--json")
-                self.assertEqual(json.loads(text)["standing"], standing)
-            on_basis(definition, "stdo://releases/v3.0.4/")
-            # a Product whose adoption work item has closed says so; its breaches then fail
-            code, text = run_main("check-references", "--definition", str(definition), "--adopted")
-            self.assertEqual(code, 1, text)
-            self.assertEqual(check_references(definition, adopted=True)["standing"], "predicate")
-            # no breach: exit 0 on either side
+                self.assertEqual(code, 0, uri)
+                self.assertEqual(
+                    (json.loads(text)["standing"], json.loads(text)["standing_reason"]), ("measure", MEASURE)
+                )
+            # with no breach the measure still says what it is, and exits 0
             write(root / "specification/GOALS.md", "# Goals\n\nFinish the step Admission.\n")
             code, text = run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 0, text)
+            self.assertIn(MEASURE, text.splitlines())
+
+    def test_a_product_that_records_adoption_is_a_predicate_on_any_basis(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            for uri in ("stdo://releases/v3.0.4/", "stdo://releases/v3.3.0/", "stdo://releases/v9.8.7/"):
+                on_basis(definition, uri)
+                report = check_references(definition)
+                self.assertEqual(
+                    (report["breach_count"], report["standing"], report["adoption_recorded"]),
+                    (1, "predicate", True),
+                    uri,
+                )
+                self.assertNotIn("standing_reason", report)
+                code, text = run_main("check-references", "--definition", str(definition))
+                self.assertEqual(code, 1, uri)
+                self.assertNotIn(MEASURE, text)
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish the step Admission.\n")
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            # a name other than the rule's is not its adoption
+            record_adoption(definition, ["reference-bindings"])
+            self.assertEqual(check_references(definition)["standing"], "measure")
+
+    def test_the_caller_cannot_state_adoption_and_the_check_holds_no_version(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            with contextlib.redirect_stderr(io.StringIO()):
+                code, _ = run_main("check-references", "--definition", str(definition), "--adopted")
+            self.assertEqual(code, 2)
+            with self.assertRaises(TypeError):
+                check_references(definition, adopted=True)  # type: ignore[call-arg]
+        source = Path(reference_binding.__file__).read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"[\"'(]\s*\d+\.\d+\.\d+", source))
+        self.assertFalse(hasattr(reference_binding, "LAST_CUT_WITHOUT_RULE"))
+
+    def test_the_shipped_definition_template_records_adoption_and_the_schema_allows_only_the_rule(self) -> None:
+        template = json.loads((SHIPPED_TEMPLATES / "PRODUCT_DEFINITION_TEMPLATE.json").read_text())
+        self.assertEqual(template["constitution"]["stdo"]["adopted"], [RULE])
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates())
+            self.assertEqual(check_references(definition)["standing"], "predicate")
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            record_adoption(definition, ["reference-bindings"])
+            code, text = run_main("--store", str(store.root), "status", "--definition", str(definition))
+            self.assertEqual(code, 1, text)
 
 
 class CommandLine(unittest.TestCase):
@@ -1226,7 +1291,7 @@ class CommandLine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
-            on_basis(definition, AFTER_RULE)
+            record_adoption(definition)
             code, text = self.run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 0)
             self.assertTrue(text.startswith("0 breaches in 0 of "))

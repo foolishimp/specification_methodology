@@ -730,8 +730,9 @@ is stated in a release or evidence record (P3).
 
 Adoption. A Product that enters on a basis carrying this rule keeps it
 from its first page. A Product governed on an earlier basis adopts it by
-its own admitted work item; until that item closes, this rule is not a
-predicate over that Product's existing pages (P6, P2).
+its own admitted work item. A Product records its adoption in its Product
+Definition, at `constitution.stdo.adopted`; until it does, this rule is not
+a predicate over that Product's pages (P6, P2).
 
 Purpose and material relation: a copied identity is a second binding of
 one fact. Each change of release, file or order then breaks every copy,

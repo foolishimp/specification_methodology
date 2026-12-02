@@ -339,6 +339,16 @@
             }
           },
           "additionalProperties": false
+        },
+        "adopted": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reference-binding"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "The rules of the basis with an adoption clause that this Product has adopted, each by its name: reference-binding is the Spec Method's Reference binding. The reference check is a predicate over the Product's pages only where this names that rule, and a measure otherwise."
         }
       },
       "additionalProperties": false

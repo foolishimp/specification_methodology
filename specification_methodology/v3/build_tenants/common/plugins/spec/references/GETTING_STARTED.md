@@ -9,8 +9,12 @@ This guide belongs to the exact native cut that ships it, which the
 [release note](../../../release/release-note.md) names. It includes the
 adoptable SDLC default and separate Skills/Purpose Context setup. An existing
 Product retains its selected complete method and frame basis until its own
-authorized adoption. The fixed bootstrap below is for a Product explicitly
-selecting this release.
+authorized adoption. An existing Product that moves its basis to this release
+is measured by `stdo check-references`, repairs its pages under its own work
+item, and then records its adoption of
+[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding)
+in its Product Definition, at `constitution.stdo.adopted`. The fixed bootstrap
+below is for a Product explicitly selecting this release.
 
 ## Contents
 
@@ -630,6 +634,8 @@ from its first, under
 `stdo check-references --definition stdo_default.json` reports each breach
 under the
 [Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
+The template records the Product's adoption of that rule in
+`constitution.stdo.adopted`, so a breach fails the check from the first page.
 
 Then preview and install only the marker-owned agent bootstrap:
 
