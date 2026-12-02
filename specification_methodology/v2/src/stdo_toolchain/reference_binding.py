@@ -2503,6 +2503,23 @@ def _element_ids(text: str) -> dict[str, int]:
     return found
 
 
+def _sections_under(lines: list[str], heading: int) -> list[str]:
+    """The anchor of the section the heading at line `heading` opens, then the anchor of each
+    section under it, to the next heading of the same or a higher level."""
+    anchors = _section_anchors(lines)
+    opening = _HEADING.match(lines[heading - 1])
+    level = len(opening[1]) if opening else 6
+    under = [anchors[heading - 1]]
+    for number, _ in _headings(lines):
+        if number <= heading:
+            continue
+        found = _HEADING.match(lines[number - 1])
+        if found is None or len(found[1]) <= level:
+            break
+        under.append(anchors[number - 1])
+    return under
+
+
 def _dead_ids(
     text: str,
     page: Path,
@@ -2526,12 +2543,22 @@ def _dead_ids(
         if not heading:
             continue
         lines = (_read_text(holder) or "").splitlines()
-        anchor = _section_anchors(lines)[heading - 1] if heading <= len(lines) else ""
+        if heading > len(lines):
+            continue
+        # the label is looked for in the section ID's heading opens and in each section under
+        # that heading, to the next heading of the same or a higher level
+        under = _sections_under(lines, heading)
         anchors = targets.anchors(holder) or frozenset()
-        if f"{anchor}({letter})" not in anchors:
-            found.append((line, f"{ident} ({letter})", (
-                f"the section {ident} opens writes no label ({letter}) at an element; "
-                f"cite a label it writes or the element's own id")))
+        writing = [anchor for anchor in under if f"{anchor}({letter})" in anchors]
+        if len(writing) == 1:
+            continue
+        where = under[0] + (f" and the sections under its heading, {', '.join(under[1:])}," if under[1:] else "")
+        found.append((line, f"{ident} ({letter})", (
+            f"cite a label the section {ident} opens writes, or the element's own id: {where} "
+            f"{'write no' if len(under) > 1 else 'writes no'} label ({letter}) at an element"
+            if not writing else
+            f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
+            f"the sections {', '.join(writing)} each write ({letter})")))
     # An id inside a link is cited by the link, which the link check resolves.
     linked = [match.span() for match in _INLINE_LINK.finditer(shown)]
     for match in _ID_TOKEN.finditer(shown):
@@ -3069,7 +3096,12 @@ def _dead_reason(
         place = _shown(target, root)
     if citation.form == "label":
         letter = citation.anchors[0].rpartition("(")[2].rstrip(")")
-        return f"the section that holds it writes no label ({letter}) at an element; cite a label it writes or the element's id"
+        section = citation.anchors[0].rpartition("(")[0]
+        where = f"the section {section}" if section else "the page's opening, before its first heading,"
+        return (
+            f"cite a label {where} writes, or the element's id: {where}, from its heading to the next "
+            f"heading of any level, holds this citation and writes no label ({letter}) at an element"
+        )
     # the basis's standards are the installed release's, which the Product does not edit
     installed = basis_root is not None and _within(target, basis_root)
     if citation.form == "plain":

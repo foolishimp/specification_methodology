@@ -693,9 +693,11 @@ directly after it that holds anchor elements only, and the check reads each
 as an alias. An alias that is another heading's anchor or alias in the same
 page, an anchor line directly after the alias line, which no reader takes
 as an alias, and an `id` or `name` attribute elsewhere outside code that is
-a heading's anchor or alias each make the report invalid, naming the line. A lettered
-citation cites the label in the section that holds it: one whose section
-writes no such label at an element is a dead citation, and one that names
+a heading's anchor or alias each make the report invalid, naming the line. A label
+is held by the section of the nearest heading above it, of any level, to
+the next heading. A lettered citation cites the label in the section that
+holds it: one whose section writes no such label at an element is a dead
+citation, whose message names the section, and one that names
 another section, such as "premise (c) of" a link, is not resolved. An
 element's id is declared once, where a page writes it at the element:
 opening a heading, opening a list item as "- ID:", or in a table's Id
@@ -711,8 +713,10 @@ ending, digits or letters, that no page of the Product and no standard of
 the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared
 REQ-LOAN-001; a token of no declared shape, such as SHA-256, and an id in
 code or inside a link, which the link resolves, are not read as one. A
-label after an id, "ID (x)", cites the label (x) in the section that ID's
-heading opens. The
+label after an id, "ID (x)", cites the label (x) that the section ID's
+heading opens writes, or one section under that heading, to the next
+heading of the same or a higher level, such as its Acceptance; the message
+of one that none or two of them write names the sections looked in. The
 member's name in the plain form names the method's standard of that name:
 the basis's, or, in the method's own source project, where a tree on a
 declared surface holds `standards/SPEC_METHOD.md`, that tree's. A page of

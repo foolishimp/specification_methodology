@@ -2578,7 +2578,9 @@ class DeadIds(unittest.TestCase):
             self.assertEqual(dead, [(7, "REQ-LOAN-099"), (8, "LP-RENEWALS"), (10, "REQ-LOAN-001 (e)")])
             advice = {item["line"]: item["instead"] for item in report["breaches"]}
             self.assertIn("no page of this Product declares REQ-LOAN-099", advice[7])
-            self.assertIn("the section REQ-LOAN-001 opens writes no label (e)", advice[10])
+            self.assertTrue(advice[10].startswith(
+                "cite a label the section REQ-LOAN-001 opens writes, or the element's own id: "
+                "req-loan-001-check-out-a-tool writes no label (e) at an element"), advice[10])
             self.assertTrue(
                 {"LP-PERIOD", "LP-LIMIT", "REQ-LOAN-001", "REQ-LOAN-002", "REQ-REN-001"} <= set(report["declared_ids"])
             )
@@ -3841,6 +3843,49 @@ class NamesRecord(unittest.TestCase):
             with contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
                 main(["--help"])
             self.assertIn("record-names", output.getvalue())
+
+
+class LabelsUnderAHeading(unittest.TestCase):
+    """REPAIR11 A10, from the third cold review's label probe: "ID (x)" looks for the label in
+    the section ID's heading opens and in each section under that heading, so a criterion
+    under an Acceptance sub-heading is found; the message names where it looked. A label is
+    held by the section of the nearest heading above it, of any level."""
+
+    LABELS = (
+        "# Labels\n\n**Family**: REQ-LBL-*\n\n## Requirements\n\n"
+        "### REQ-LBL-001 Label in a subsection list\n\nText.\n\n#### Acceptance\n\n"
+        "- (a) First criterion.\n- (b) Second criterion.\n\n"
+        "### REQ-LBL-002 Label in the section's own list\n\nText.\n\n- (a) First criterion.\n- (b) Second criterion.\n\n"
+        "### REQ-LBL-004 Label in a subsection paragraph\n\nText.\n\n#### Acceptance\n\n(a) First criterion. (b) Second.\n\n"
+        "### REQ-LBL-005 Two lists\n\n- (a) One.\n\n#### Edge cases\n\n- (a) Two.\n\n"
+        "## Citations\n\n"
+        "- Cites REQ-LBL-001 (b).\n"  # 41
+        "- Cites REQ-LBL-002 (b).\n"  # 42
+        "- Cites REQ-LBL-004 (b).\n"  # 43
+        "- Cites REQ-LBL-002 (c).\n"  # 44: written nowhere under it
+        "- Cites REQ-LBL-001 (c).\n"  # 45: written nowhere under it, which has a sub-section
+        "- Cites REQ-LBL-005 (a).\n"  # 46: written twice under it
+        "- And premise (d) here.\n"  # 47: a lettered citation of its own section
+    )
+
+    def test_a_label_under_a_sub_heading_resolves_and_the_message_says_where_it_looked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/requirements/labels.md", self.LABELS)
+            report = check_references(definition)
+            advice = {item["line"]: item["instead"] for item in report["breaches"]}
+            self.assertEqual(sorted(advice), [44, 45, 46, 47], advice)
+            self.assertEqual(advice[44], "cite a label the section REQ-LBL-002 opens writes, or the element's own id: "
+                             "req-lbl-002-label-in-the-sections-own-list writes no label (c) at an element")
+            self.assertEqual(advice[45], "cite a label the section REQ-LBL-001 opens writes, or the element's own id: "
+                             "req-lbl-001-label-in-a-subsection-list and the sections under its heading, acceptance, "
+                             "write no label (c) at an element")
+            self.assertEqual(advice[46], "give each label under REQ-LBL-005's heading its own letter, or cite the "
+                             "element's own id: the sections req-lbl-005-two-lists, edge-cases each write (a)")
+            self.assertEqual(advice[47], "cite a label the section citations writes, or the element's id: the section "
+                             "citations, from its heading to the next heading of any level, holds this citation and "
+                             "writes no label (d) at an element")
 
 
 class Narrowing(unittest.TestCase):
