@@ -29,7 +29,7 @@
 import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, seenGraph, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
+import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, seenGraph, onMain, placesIn, revisionOf, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
 import { checksOf, declaredAt } from "../src/algorithms/well_formed.js"
 import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
@@ -62,7 +62,7 @@ const lineOf = (said: readonly string[], prefix: string): string => said.find((l
 
 /** The frame line on the release the framework verified in the run, and the end of the `write:` line: no capability envelope is declared (REQ-ALG-007, D267). */
 const adopted = (frame: string): string =>
-  `- frame: ${frame}, revision 1, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`
+  `- frame: ${frame}, revision ${revisionOf(frame) ?? 0}, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release named under Subject And Basis, which the framework verified in this run.`
 const NO_ENVELOPE = " No capability envelope, and so no context capacity, is declared for this session."
 
 describe("REQ-METHOD-006 S1, inducted with the specification and then the build: four sessions", () => {

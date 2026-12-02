@@ -50,7 +50,7 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
-import { clean, installed, productBinding, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
+import { clean, installed, productBinding, revisionOf, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
 
 /** The provider's program, the pin of its public manifest, the folder of the query and its assessment, and the method release's folder, as `scripts/context_inputs.mjs` provides and verifies them (D262). */
 interface Inputs {
@@ -144,7 +144,7 @@ function bindingOf(p: Prepared, name: string, ticket: string, entries: readonly 
     provider: { name: "Purpose Context", command: ["sh", `provider-${name}.sh`], public_manifest_sha256: inputs.pin, index_id: INDEX },
     contexts: entries.map((e) => ({
       frame: e.frame,
-      revision: e.revision ?? 1,
+      revision: e.revision ?? revisionOf(e.frame) ?? 0,
       kind: e.kind ?? "work",
       bundle: "context-work",
       query: e.query ?? "QUERY.json",
@@ -398,7 +398,7 @@ describe("with a real provider of the context and the trial, as the full check p
 
     it("REQ-ALG-007-A14: the evaluating session that follows, whose frame the binding names a working session's context under, is given none of it: no place, no leave to read it and no call of the provider; its start lies in its evidence", () => {
       expect(built.evaluation).toBeDefined()
-      expect(lineOf(built.evaluation, "- context:")).toBe("- context: the binding names, under this frame's name, a context for a working session of revision 1; it is not given to this session, its provider is not run, and it is no evidence.")
+      expect(lineOf(built.evaluation, "- context:")).toBe(`- context: the binding names, under this frame's name, a context for a working session of revision ${revisionOf("judge-build") ?? 0}; it is not given to this session, its provider is not run, and it is no evidence.`)
       expect(built.evaluation).not.toContain("CONTEXT.md")
       expect(lineOf(built.evaluation, "- do not read:")).not.toContain("the context named here may be read")
       expect(existsSync(built.p.ws.path(".stdo-builder", "local", "context", "write-build.evaluation.json"))).toBe(false)
@@ -408,7 +408,7 @@ describe("with a real provider of the context and the trial, as the full check p
     it("REQ-ALG-007: the evaluating session whose frame, revision and kind the binding names a context for, prepared and assessed for a working session, has the provider's select and check made and every check holding, the action differing; so it carries no coverage, and the brief names that gap with no place of the context, of its whole result or of the provider's results, and no leave to read it", () => {
       expect(purpose.brief).toBeDefined()
       expect(purpose.calls).toEqual(["select", "check"])
-      expect(lineOf(purpose.brief, "- context:")).toBe("- context: the binding names a context for this frame, of revision 1, for an evaluating session, and it carries no coverage for this session; so it is not given to this session, neither its place nor the place of its provider's results is named, and it is no evidence.")
+      expect(lineOf(purpose.brief, "- context:")).toBe(`- context: the binding names a context for this frame, of revision ${revisionOf("judge-build") ?? 0}, for an evaluating session, and it carries no coverage for this session; so it is not given to this session, neither its place nor the place of its provider's results is named, and it is no evidence.`)
       const standing = lineOf(purpose.brief, "- context standing:")
       expect(standing).toContain("- context standing: no coverage, whatever the standing of its bytes: its bytes are verified, and its answer does not stand for this work. Checks made for this brief: the provider's public select and check: selection,")
       expect(standing).toContain("the assessment accepted for the exact query: each holds; the framework's own: the product the query names against the definition file's, the frame, its revision, the kind of session, the binding against the identity the settings record, the context's place, where the session may read: each holds.")

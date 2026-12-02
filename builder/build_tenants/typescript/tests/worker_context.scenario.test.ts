@@ -9,7 +9,7 @@ import { chmodSync, cpSync, readFileSync, symlinkSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { fixtureAgent } from "./script_agent.js"
-import { build, clean, S1_FIXTURES, S1_TICKET, s1Whole, temporary, Workspace, write } from "./scenario_driver.js"
+import { build, clean, revisionOf, S1_FIXTURES, S1_TICKET, s1Whole, temporary, Workspace, write } from "./scenario_driver.js"
 
 afterAll(clean)
 const cli = build()
@@ -17,18 +17,22 @@ const part = (brief: string, prefix: string) => brief.split("\n").filter((line) 
 
 /** The frame line where the framework verified the release in the run, and where it did not (REQ-ALG-007, D267). */
 const verifiedFrame = (frame: string): string =>
-  `- frame: ${frame}, revision 1, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run.`
+  `- frame: ${frame}, revision ${revisionOf(frame) ?? 0}, declared in the graph for this session; this packet activates it as the frame this session adopts, on the method release named under Subject And Basis, which the framework verified in this run.`
 const unverifiedFrame = (frame: string): string =>
-  `- frame: ${frame}, revision 1, declared in the graph for this session; the framework did not verify the method release in this run, so judge by this packet alone.`
+  `- frame: ${frame}, revision ${revisionOf(frame) ?? 0}, declared in the graph for this session; the framework did not verify the method release in this run, so judge by this packet alone.`
 
-/** A stand-in for the method's manager, first on the path: it answers `verify` of the selected release with the response given (D89). */
-function manager(basis: { readonly uri: string; readonly manifest_sha256: string }, response: string): string {
+/**
+ * A stand-in for the method's manager, first on the path: it answers `verify` of the selected release with the response given (D89).
+ * Every other command goes to the manager `next` names, where it names one, such as the reference check of a product whose definition
+ * file records adoption of its rule; otherwise it is not known.
+ */
+function manager(basis: { readonly uri: string; readonly manifest_sha256: string }, response: string, next?: string): string {
   const bin = temporary("stdo-method-report-")
   write(join(bin, "stdo"), `#!/bin/sh
 case "$1" in
 verify) [ "$2" = "--manifest-sha256" ] && [ "$3" = "${basis.manifest_sha256}" ] && [ "$4" = "${basis.uri.split("/")[3]}" ] || exit 2 ;;
 resolve) ;;
-*) exit 2 ;;
+*) ${next === undefined || next === "" ? "exit 2" : `exec "${next}" "$@"`} ;;
 esac
 printf '%s\\n' '${response}'
 `)
@@ -103,7 +107,10 @@ describe("ordinary Worker dispatch", () => {
     const settings = JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8"))
     const basis = JSON.parse(readFileSync(ws.path(settings.definition), "utf8")).constitution.stdo.basis
     const report = { uri: basis.uri, manifest_sha256: basis.manifest_sha256, valid: true, failures: [], path: "/verified/fixture-method" }
-    ws.env.PATH = `${manager(basis, JSON.stringify(report))}:${ws.env.PATH}`
+    // The definition file set-up wrote records adoption of the rule of reference binding where the release allows it (D275), so the
+    // reference checks go to the manager that was first on the path.
+    const next = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env: ws.env, encoding: "utf8" }).stdout.trim()
+    ws.env.PATH = `${manager(basis, JSON.stringify(report), next)}:${ws.env.PATH}`
     const fixtures = temporary("stdo-frame-fixtures-")
     cpSync(S1_FIXTURES, fixtures, { recursive: true })
     cpSync(join(S1_FIXTURES, "..", "s1-name"), fixtures, { recursive: true })
@@ -117,9 +124,12 @@ describe("ordinary Worker dispatch", () => {
     }
     const work = agent.brief("write-build.work") ?? ""
     const judge = agent.brief("write-build.evaluation") ?? ""
-    // The number of lines each had before this ticket, which adds none: the frame line is rewritten.
+    // The number of lines each had before this ticket, which adds none: the frame line is rewritten. The line of each reference check
+    // is apart, since the graph keeps those checks only where the manager the run asks has the check (D272).
+    const reference = /^- check "the \w+ names? what (it|they) cites? by a stable name": /
     for (const [b, frame, before] of [[work, "write-build", 51], [judge, "judge-build", 57]] as const) {
-      expect(b.split("\n").length - 1, `${frame}: lines`).toBe(before)
+      expect(b.split("\n").filter((l) => !reference.test(l)).length - 1, `${frame}: lines`).toBe(before)
+      expect(b.split("\n").filter((l) => reference.test(l)), `${frame}: reference checks`).toHaveLength(3)
       expect(part(b, "- frame:"), frame).toBe(verifiedFrame(frame))
       expect(part(b, "- method release:"), frame).toBe(`- method release: ${basis.uri}, manifest sha256 ${basis.manifest_sha256}.`)
       expect(part(b, "- method term"), frame).toBe("")
@@ -139,6 +149,12 @@ describe("ordinary Worker dispatch", () => {
       "REQ-HELLO-912 and REQ-HELLO-9120",
       "REQ-HELLO-9130 and REQ-HELLO-9131",
       "REQ-HELLO-912",
+      // Each id the four lines cite is declared in a table's Id column after them, so the method's reference check, which judges a
+      // product whose definition file records adoption (D275), finds no dead citation; REQ-HELLO-913 lies only behind the link it does not read.
+      "",
+      "| Id | Declared for the lookup |",
+      "|---|---|",
+      ...["REQ-HELLO-911", "REQ-HELLO-9110", "REQ-HELLO-912", "REQ-HELLO-9120", "REQ-HELLO-9130", "REQ-HELLO-9131"].map((id) => `| ${id} | |`),
     ].join("\n"))
     write(ws.path("outside-fixtures/other.md"), "REQ-HELLO-913\n")
     symlinkSync(ws.path("outside-fixtures/other.md"), ws.path("specification/requirements/000-link.md"))

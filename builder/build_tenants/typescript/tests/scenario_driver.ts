@@ -448,6 +448,12 @@ export function methodGraph(definition?: string): WellFormed {
   return v.yes
 }
 
+/** The revision the method's graph declares of the frame of this name, which a packet names; a test names it from here, not by a copy (D280). */
+export function revisionOf(frame: string): number | undefined {
+  const g = methodGraph()
+  return vectorsOf(g.graph, g.registry).flatMap((v) => [v.frames?.work, v.frames?.evaluation]).find((f) => f?.name === frame)?.revision
+}
+
 /**
  * The method's graph as a run in this workspace sees it: without its reference checks where the manager first on the workspace's path
  * has none, as the run asks it (REQ-METHOD-007, D272).

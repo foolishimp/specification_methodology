@@ -127,7 +127,8 @@ const outcomesOf = (results: readonly string[]): Outcome[] =>
 interface Adapter {
   readonly prepare: (given: J) => J
   readonly call: (inputs: J) => J
-  readonly compare: (actual: J, expected: J) => void
+  /** Compares what the algorithm gave with the case's expectation; `inputs` are what `prepare` gave. */
+  readonly compare: (actual: J, expected: J, inputs: J) => void
 }
 
 const equal = (actual: J, expected: J): void => {
@@ -210,9 +211,12 @@ const adapters: Record<string, Adapter> = {
       const b = brief(graph, vector, kind, snapshot, basis)
       return { brief: b, lines: lines(b) }
     },
-    compare: (actual, expected) => {
-      if (expected.brief !== undefined) equal(actual.brief, expected.brief)
-      if (expected.lines !== undefined) equal(actual.lines, expected.lines)
+    compare: (actual, expected, { vector, kind }) => {
+      // A case names the revision of the session's frame as `<frame revision>`, which the graph the case is given declares (D280).
+      const frame = (vector as Vector).frames?.[kind === "work" ? "work" : "evaluation"]
+      const e = JSON.parse(JSON.stringify(expected).replaceAll("<frame revision>", String(frame?.revision ?? "<frame revision>"))) as J
+      if (e.brief !== undefined) equal(actual.brief, e.brief)
+      if (e.lines !== undefined) equal(actual.lines, e.lines)
     }
   },
   trespass: {
@@ -304,7 +308,7 @@ for (const { file, data } of files) {
         const second = adapter.call(inputs)
         expect(plain(second)).toBe(plain(first))
         expect(plain(inputs)).toBe(before)
-        adapter.compare(JSON.parse(plain(first)), c.expect)
+        adapter.compare(JSON.parse(plain(first)), c.expect, inputs)
       })
     }
     for (const s of (data.skips ?? []) as J[]) it.skip(`${s.covers.join("; ")}: ${s.why}`, () => {})

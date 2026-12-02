@@ -73,9 +73,12 @@ describe("REQ-INTERFACE-004 each identity the product gives or tests on is bound
     expect(manifest).toContain(bound.method_release.uri)
   })
 
-  it("the archive's name and address and the index id, filled in from the release, stand in no file of the product; each other value the binding gives for the context is stated only in the package manifest", () => {
+  it("the archive's name and address, and the index id where it is a form, filled in from the release, stand in no file of the product; each other value the binding gives for the context is stated only in the package manifest", () => {
     const c = bound.context
-    for (const value of [c.archive.name, c.archive.url, c.index_id]) expect(stating(value, files), value).toEqual([])
+    for (const value of [c.archive.name, c.archive.url]) expect(stating(value, files), value).toEqual([])
+    // An index id that names its purpose and no release is written as it is, once, in the package manifest (D280).
+    const form = (JSON.parse(readFileSync(join(product, MANIFEST), "utf8")) as { binding: { context: { index_id: string } } }).binding.context.index_id
+    expect(stating(c.index_id, files), c.index_id).toEqual(form === c.index_id ? [MANIFEST] : [])
     const trial = Object.values(c.trial).filter((s): s is string => s !== null)
     for (const value of [c.archive.sha256, c.providers.canonical, c.providers.source, ...trial]) {
       expect(stating(value, files), value).toEqual([MANIFEST])

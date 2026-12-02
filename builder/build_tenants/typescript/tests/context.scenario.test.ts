@@ -38,7 +38,7 @@ import { chmodSync, cpSync, existsSync, readFileSync, writeFileSync } from "node
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
-import { build, clean, S1_FIXTURES, S1_TICKET, temporary, Workspace, type Said } from "./scenario_driver.js"
+import { build, clean, revisionOf, S1_FIXTURES, S1_TICKET, temporary, Workspace, type Said } from "./scenario_driver.js"
 
 const NAME_TICKET = "Add an option --name to the existing hello command. Preserve its no-argument output and cover both invocations in the existing tests."
 /** The same ticket, naming a file of the code, a test file the workspace does not hold, a requirement S1 states and one none states. */
@@ -70,7 +70,7 @@ function bindingOf(folder: string, name: string, frames: readonly { readonly fra
     profile: "stdo-builder.context-binding/1",
     provider: { name: "Purpose Context", command, public_manifest_sha256: "0".repeat(64), index_id: "an-index" },
     contexts: frames.map((f) => ({
-      frame: f.frame, revision: 1, kind: f.kind ?? "work", bundle: "bundle", query: "QUERY.json", assessment: "ASSESSMENT.json",
+      frame: f.frame, revision: revisionOf(f.frame) ?? 0, kind: f.kind ?? "work", bundle: "bundle", query: "QUERY.json", assessment: "ASSESSMENT.json",
       byte_budget: 131072, context: "delivery/CONTEXT.json", markdown: "delivery/CONTEXT.md", facts: { grant: { left: true } }
     }))
   }, null, 2)}\n`)
@@ -249,7 +249,7 @@ describe("where no context is given (REQ-ALG-007, REQ-FLOW-002)", () => {
     const e = seen["evaluation"]
     expect(e?.brief).toBeDefined()
     expect(e?.calls).toEqual([])
-    expect(lineOf(e?.brief, "- context:")).toBe("- context: the binding names, under this frame's name, a context for a working session of revision 1; it is not given to this session, its provider is not run, and it is no evidence.")
+    expect(lineOf(e?.brief, "- context:")).toBe(`- context: the binding names, under this frame's name, a context for a working session of revision ${revisionOf("judge-build") ?? 0}; it is not given to this session, its provider is not run, and it is no evidence.`)
     expect(e?.brief).not.toContain("CONTEXT.md")
     expect(lineOf(e?.brief, "- context standing:")).toContain("the framework's own: the kind of session: fails. No earlier answer of this context stands for this work.")
     expect(lineOf(e?.brief, "- context owners:")).toContain("the assets it is judged against, at ")
@@ -261,7 +261,7 @@ describe("where no context is given (REQ-ALG-007, REQ-FLOW-002)", () => {
     const e = seen["evaluation own"]
     expect(e?.brief).toBeDefined()
     expect(e?.calls).toContain("select")
-    expect(lineOf(e?.brief, "- context:")).toBe("- context: the binding names a context for this frame, of revision 1, for an evaluating session, and it carries no coverage for this session; so it is not given to this session, neither its place nor the place of its provider's results is named, and it is no evidence.")
+    expect(lineOf(e?.brief, "- context:")).toBe(`- context: the binding names a context for this frame, of revision ${revisionOf("judge-build") ?? 0}, for an evaluating session, and it carries no coverage for this session; so it is not given to this session, neither its place nor the place of its provider's results is named, and it is no evidence.`)
     for (const place of ["CONTEXT", "delivery/", ".stdo-builder/local/context"]) expect(e?.brief).not.toContain(place)
     const standing = lineOf(e?.brief, "- context standing:")
     expect(standing).toContain("- context standing: no coverage, whatever the standing of its bytes: its bytes are not verified. Checks made for this brief: none of the provider: Purpose Context is not on this machine")

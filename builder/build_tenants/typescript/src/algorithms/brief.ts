@@ -466,7 +466,7 @@ export function lines(b: Brief): readonly string[] {
     ? "- frame: none declared in the graph for this session."
     : `- frame: ${b.frame.name}, revision ${b.frame.revision}, declared in the graph for this session; ${release?.path === undefined
       ? "the framework did not verify the method release in this run, so judge by this packet alone."
-      : "this packet activates it as the frame this session adopts, on the method release below, which the framework verified in this run."}`
+      : "this packet activates it as the frame this session adopts, on the method release named under Subject And Basis, which the framework verified in this run."}`
   // The ticket is the context the session starts from, and its rulings bind the session; the packet names them and copies no line of either (REQ-ALG-007).
   const ticket = b.ticket === undefined ? [] : [`- ticket: ${b.ticket.place}, the context this session starts from${b.ruled === true ? "; the rulings in it bind this session" : ""}.`]
   const stands = b.stands.map(stood)
@@ -486,8 +486,8 @@ export function lines(b: Brief): readonly string[] {
   // Where it names sections, the line that gives the verified release says how to read exactly them: by the method's reader where the
   // release holds it, called from the session's folder, and otherwise where a section ends (D269).
   const reads = release?.reader === undefined
-    ? "; each section named below runs from its heading to the next heading of its own level or a higher one, or to the end of its file, and a line inside a fenced code block is no heading."
-    : `; the method's reader gives each section named below and no more of its file, called from this folder with <file> and <section> as that section's line gives them: python3 -B "${release.reader}" read --stdo stdo --definition ${places.definition} --member <file> --heading '<section>'`
+    ? "; each section a method term line names runs from its heading to the next heading of its own level or a higher one, or to the end of its file, and a line inside a fenced code block is no heading."
+    : `; the method's reader gives each section a method term line names and no more of its file, called from this folder with <file> and <section> as that section's line gives them: python3 -B "${release.reader}" read --stdo stdo --definition ${places.definition} --member <file> --heading '<section>'`
   const basis = [
     `- definition: ${places.definition}`,
     release === undefined
@@ -513,13 +513,13 @@ export function lines(b: Brief): readonly string[] {
     ? `at most ${limits.minutes} minutes`
     : undefined
   // Anything else that differs when the session is over is named to the user, who rules on it before anything of the step is judged or committed (REQ-ALG-008, D226).
-  const fenced = `- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed${b.kind === "evaluation" ? "; the verdict is then not read" : ""}. Do not change ${places.definition}, ${places.settings}, ${places.graph}, ${places.registry} or a ticket${work?.ownTicket === true ? " but the triage and the term of the ticket above" : ""}.`
+  const fenced = `- what changed: anything else that differs when this session is over, in this folder or in the workspace's own folder, is named to the user, who rules on it before anything of the step is judged or committed${b.kind === "evaluation" ? "; the verdict is then not read" : ""}. Do not change ${places.definition}, ${places.settings}, ${places.graph}, ${places.registry} or a ticket${work?.ownTicket === true ? " but the triage and the term of this session's ticket" : ""}.`
   // Of the method, the packet admits the sections it names and nothing else (D103).
   const exclusions = `- do not read: the framework's installation, ${places.graph}, ${places.registry}, ${places.settings} and the event log; nor anything of the method${sections.length === 0 ? "" : " but the sections named in this packet"}${read}.`
   // The judge's evidence is the assets its vector names and those they were made from; the working session's own account is not (REQ-ALG-007, D229).
   const local = `${places.folder}/local`
   const evidence = b.kind === "evaluation"
-    ? `- evidence: the assets named above, to judge and to judge against. Not to be read: what a working session printed, at ${local}/printed; the working packets, ${local}/briefs/*.work.md; and what the checks found, at ${local}/found. The event log is no evidence.`
+    ? `- evidence: the assets this packet names to judge and to judge against. Not to be read: what a working session printed, at ${local}/printed; the working packets, ${local}/briefs/*.work.md; and what the checks found, at ${local}/found. The event log is no evidence.`
     : "- evidence: the files of this folder. The event log is no evidence."
   const run = limit === undefined ? "- run: the settings set no limit on a run." : `- run: ${limit}, as the settings set.`
   // Inside a larger repository, for each session, in one sentence: what lies outside the folder is the user's, and git acts on the whole repository (REQ-ALG-007, D256).
@@ -534,7 +534,7 @@ export function lines(b: Brief): readonly string[] {
       `- evaluation: judge ${named}${b.against.length === 0 ? "" : ` against ${listed(b.against.map((a) => a.name))}`}.`,
       // The verdict's values mapped into the method's core values (D267).
       `- verdict: write ${b.verdict} holding exactly {"verdict": "yes"}, {"verdict": "no"} or {"verdict": "cannot"}; yes, no and cannot are the method's core values satisfied, falsified and indeterminate.`,
-      `- yes means: ${named} ${own.length === 1 ? "is" : "are"} what the results below say ${own.length === 1 ? "it" : "they"} must be.`,
+      `- yes means: ${named} ${own.length === 1 ? "is" : "are"} what this packet's results say ${own.length === 1 ? "it" : "they"} must be.`,
       `- no means: ${named} ${own.length === 1 ? "goes" : "go"} back to be written again, with the findings as the reason.`,
       "- cannot means: this session could not judge, and the findings say why. It stops the run for the user.",
       `- findings: write why at ${b.findings}.`,
@@ -554,7 +554,7 @@ export function lines(b: Brief): readonly string[] {
   return [
     `# Reference-Frame Activation: ${b.vector}, working session`, "",
     "## Frame", frame,
-    `- evaluation: the checks below judge what this session leaves at ${named}. Each says yes, no, or cannot where it cannot be run.`,
+    `- evaluation: the checks this packet names judge what this session leaves at ${named}. Each says yes, no, or cannot where it cannot be run.`,
     "- return: the session ends, and the framework runs the checks on what it left.",
     // The session that inducts the ticket chooses what its work is (REQ-METHOD-006).
     ...(b.ownTicket ? [] : [PROPORTION, UNCHANGED.work]), GAP.work, "",
