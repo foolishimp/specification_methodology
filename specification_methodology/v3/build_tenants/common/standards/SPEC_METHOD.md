@@ -716,7 +716,7 @@ in evidence, and in a release's record for the releases it relates.
 Evidence binds exactly and names the subject and basis it rests on. The
 other rules of this section hold in those places too (P6, P4b).
 
-A cited element keeps its id while it is live. A renamed heading keeps
+A cited element keeps its id while it is live. A cited heading that is renamed keeps
 each name it had as an alias: an anchor element that carries the earlier
 name's anchor, alone on the line directly after the heading, such as
 `<a id="evidence"></a>` after `## Evidence of claims`. The alias renders
