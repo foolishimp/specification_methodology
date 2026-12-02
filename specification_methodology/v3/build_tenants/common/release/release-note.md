@@ -97,7 +97,10 @@ other exact identity the Product depends on has one binding place that the
 definition holds or locates, such as a package manifest. Exact values
 appear otherwise only in records a tool generates, in evidence and in a
 release's record. An id is never renumbered or reused, and a repetition a
-reader needs is generated from its binding place.
+reader needs is generated from its binding place. A renamed heading keeps
+its earlier anchor as an alias on the line after it, so a rename changes no
+citer, and a design record whose status is superseded keeps the identities
+and citations it was decided with.
 
 Adoption: a Product records that it has adopted the rule in its Product
 Definition, at `constitution.stdo.adopted`. The definition template records
@@ -114,7 +117,9 @@ The method keeps the rule in its own payload:
 
 - Headings lose their numbers, and every section reference of the
   standards, the plugin and the templates names the member and the heading.
-  SPEC_METHOD's section Evidence is retitled Evidence of claims.
+  SPEC_METHOD's section Evidence is retitled Evidence of claims and keeps
+  `evidence` as its alias, so a citation of the earlier heading still
+  resolves.
 - Each row of a family table carries an id in a first Id column, and its
   consumers cite the row by that id. CONFORMANCE's discriminators are cited
   by their ids, J1 to J52, and the ten pillar contributions take the ids
@@ -139,7 +144,8 @@ The method keeps the rule in its own payload:
 - A heading's anchor no longer starts with its number. A link or tool that
   named a section of 3.1.0 by a numbered anchor must name it by the anchor
   of its heading, and one that cited a family-table row, discriminator or
-  list item by its position must cite its id.
+  list item by its position must cite its id. A numbered anchor is kept as
+  no alias; the reference check reports each citation of one as dead.
 
 ## Changes to the standards
 

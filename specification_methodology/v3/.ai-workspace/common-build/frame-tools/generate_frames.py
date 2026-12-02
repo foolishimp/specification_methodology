@@ -246,6 +246,8 @@ def digest(data: bytes) -> str:
 
 
 HEADING = re.compile(r'^(#{1,6}) (.+)$')
+ALIAS_ELEMENT = re.compile(r'''<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>''', re.I)
+ALIAS_LINE = re.compile(r'''^[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+$''', re.I)
 FENCE_OPEN = re.compile(r'^( {0,3})(`{3,}|~{3,})')
 FENCE_LIKE = re.compile(r'^([ \t]*)(`{3,}|~{3,})')
 SETEXT_UNDERLINE = re.compile(r'^ {0,3}(=+|-+)[ \t]*$')
@@ -345,10 +347,22 @@ class Member:
                 continue
             previous_is_text = line.strip() != ''
         self.open_at_end = fence
+        # A heading's aliases: the anchor elements on the line directly after it, each the
+        # anchor of a name the heading had (SPEC_METHOD, Reference binding).
+        self.aliases = {}
+        for index, _, _, _ in self.headings:
+            following = bare(self.lines[index + 1]) if index + 1 < len(self.lines) else ''
+            if ALIAS_LINE.match(following):
+                self.aliases[index] = ALIAS_ELEMENT.findall(following)
+
+    def named(self, anchor: str):
+        """The headings outside fenced blocks that `anchor` names: by their anchor, or else by an alias."""
+        matches = [h for h in self.headings if h[3] == anchor]
+        return matches or [h for h in self.headings if anchor in self.aliases.get(h[0], ())]
 
     def section(self, anchor: str):
         """Return (start index, end index, extent bytes) for the one heading with `anchor`."""
-        matches = [h for h in self.headings if h[3] == anchor]
+        matches = self.named(anchor)
         if not matches:
             inside = [h for h in self.fenced_headings if h[3] == anchor]
             if inside:
@@ -380,7 +394,7 @@ class Member:
         return start, end, b''.join(self.lines[start:end])
 
     def title(self, anchor: str) -> str:
-        return next(h[2] for h in self.headings if h[3] == anchor)
+        return self.named(anchor)[0][2]
 
 
 def load_member(root: Path, owner: str) -> Member:

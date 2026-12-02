@@ -266,6 +266,34 @@ class FencedCode(unittest.TestCase):
         self.assertTrue(len(codex_extent(DOC, 'alpha')) < len(member(DOC).section('alpha')[2].decode()))
 
 
+class HeadingAliases(unittest.TestCase):
+    """SPEC_METHOD, Reference binding: a renamed heading keeps its earlier anchor as an alias,
+    an anchor element on the line directly after it. A route, a bind and a link that name the
+    alias resolve to the renamed heading's section, which holds the alias line."""
+
+    TEXT = '## Before\n\nb\n\n## Evidence of claims\n<a id="evidence"></a>\n\nThe claims.\n\n## After\n\na\n'
+
+    def test_a_route_through_an_alias_reads_the_renamed_section(self):
+        m = member(self.TEXT)
+        self.assertEqual(m.section('evidence'), m.section('evidence-of-claims'))
+        self.assertEqual(m.section('evidence')[2].decode(),
+                         '## Evidence of claims\n<a id="evidence"></a>\n\nThe claims.\n\n')
+        self.assertEqual(m.title('evidence'), 'Evidence of claims')
+        # the alias line stays inside the renamed section: the section before keeps its bytes
+        self.assertEqual(m.section('before')[2], b'## Before\n\nb\n\n')
+
+    def test_the_link_check_reads_an_alias_and_a_rename_without_one_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'standards').mkdir()
+            (root / 'standards/X.md').write_text(self.TEXT)
+            (root / 'standards/Y.md').write_text('# Y\n\nSee [Evidence](X.md#evidence).\n')
+            cl = load('check_links', HERE / 'check_links.py')
+            self.assertEqual(cl.Tree(root).run(), [])
+            (root / 'standards/X.md').write_text(self.TEXT.replace('<a id="evidence"></a>\n', ''))
+            self.assertEqual(len(cl.Tree(root).run()), 1)
+
+
 class Refusals(unittest.TestCase):
     """Requirement 3: refusal, never truncation; each refusal names member and line."""
 

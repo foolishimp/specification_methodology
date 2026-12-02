@@ -11,7 +11,9 @@ import tempfile
 
 PRODUCT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PRODUCT / "skills/stdo-context/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context_core as core
+import grounds as G
 
 AUTHORING = PRODUCT / "authoring/sdlc-workflow"
 INDEX_ID = "stdo-development-sdlc-workflow-v1"
@@ -30,8 +32,15 @@ def write(path, value):
 
 
 def section(body, heading):
+    """The section a heading line names; a heading renamed since keeps the earlier name's
+    anchor as an alias on the line directly after it, which names it too."""
     lines = body.decode("utf-8").splitlines(keepends=True)
     matches = [n for n, line in enumerate(lines) if line.rstrip("\r\n") == heading]
+    if not matches:
+        marks = heading[: len(heading) - len(heading.lstrip("#"))]
+        old = G.anchor(heading.lstrip("#").strip())
+        matches = [n for n, line in enumerate(lines)
+                   if re.match(re.escape(marks) + r" ", line) and old in G.aliases(lines, n)]
     core.need(len(matches) == 1, "source heading not unique: " + heading)
     start = matches[0]
     level = len(heading) - len(heading.lstrip("#"))

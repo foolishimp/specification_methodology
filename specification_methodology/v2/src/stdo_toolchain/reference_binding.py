@@ -160,7 +160,18 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "located-binding-place": EXACT_VALUE_KINDS,
     "release-record": EXACT_VALUE_KINDS | {"dead-citation"},
     "evidence-record": EXACT_VALUE_KINDS | {"dead-citation"},
+    # A design or decision record whose declared status is superseded is history kept in place.
+    "superseded-record": EXACT_VALUE_KINDS | {"dead-citation"},
 }
+# The surfaces on which a page that declares its status superseded is a superseded record.
+DESIGN_SURFACES = frozenset({"design", "how-common", "implementation"})
+# A declared status: `Status: superseded`, `**Status**: superseded` or a table row
+# `| Status: | superseded |`, near the top of the page.
+_DECLARED_STATUS = re.compile(
+    r"^\s*(?:\|\s*)?[`*_]*Status[`*_]*\s*:?[`*_]*\s*(?:\|\s*)?:?\s*[`*_]*([A-Za-z-]+)[`*_]*\s*\|?\s*$",
+    re.M,
+)
+_STATUS_LINES = 40
 SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
 # The surfaces whose pages, all but a JSON data record, no file name, attribute
 # or release-note name exempts: the definition declares them as goals, WHAT, design,
@@ -935,6 +946,54 @@ def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
                 yield number, heading[2]
 
 
+# A heading's alias: an anchor element on the line directly after the heading that keeps
+# the anchor of a name the heading had, such as `<a id="evidence"></a>` after
+# `## Evidence of claims`. The line holds anchor elements only; it lies inside the
+# heading's own section, so leaving an alias changes no other section's text.
+_ALIAS_ELEMENT = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>""", re.I)
+_ALIAS_LINE = re.compile(r"""^[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+$""", re.I)
+
+
+def _heading_names(lines: list[str]) -> list[tuple[int, str, list[str]]]:
+    """(line, anchor, aliases) for each heading outside fenced blocks: its anchor by the
+    frame generator's rule, with the `-N` suffix of a repeated heading, and the aliases
+    written on the line directly after it."""
+    found: list[tuple[int, str, list[str]]] = []
+    seen: dict[str, int] = {}
+    for number, title in _headings(lines):
+        base = _anchor_slug(title)
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        following = lines[number] if number < len(lines) else ""
+        aliases = _ALIAS_ELEMENT.findall(following) if _ALIAS_LINE.match(following) else []
+        found.append((number, base if count == 0 else f"{base}-{count}", aliases))
+    return found
+
+
+def _alias_collisions(lines: list[str]) -> list[str]:
+    """Each alias that is another heading's anchor or alias in the same page."""
+    anchors: dict[str, int] = {}
+    for number, anchor, _ in _heading_names(lines):
+        anchors.setdefault(anchor, number)
+    found: list[str] = []
+    aliased: dict[str, int] = {}
+    for number, anchor, aliases in _heading_names(lines):
+        for alias in aliases:
+            if alias in anchors and anchors[alias] != number:
+                found.append(f"alias {alias} at line {number + 1} is the anchor of the heading at line {anchors[alias]}")
+            elif alias in aliased and aliased[alias] != number:
+                found.append(f"alias {alias} at line {number + 1} is the alias of the heading at line {aliased[alias]}")
+            aliased.setdefault(alias, number)
+    return found
+
+
+def _declares_superseded(text: str) -> bool:
+    """Whether a page declares its status superseded near its top."""
+    head = "\n".join(text.splitlines()[:_STATUS_LINES])
+    match = _DECLARED_STATUS.search(head)
+    return bool(match) and match[1].lower() == "superseded"
+
+
 def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[int]:
     inside: set[int] = set()
     for start, end in markers:
@@ -1414,6 +1473,15 @@ class _Targets:
         anchors = self.anchors(citation.target)
         return anchors is not None and any(anchor in anchors for anchor in citation.anchors)
 
+    def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
+        """The heading an anchor or alias names in `page`, and all of its names: its
+        anchor and each alias written at it. A name no heading holds names itself."""
+        text = _read_text(page) if page.is_file() and page.suffix in {".md", ".markdown"} else None
+        for _, heading, aliases in _heading_names(text.splitlines()) if text is not None else []:
+            if anchor == heading or anchor in aliases:
+                return heading, frozenset({heading, *aliases})
+        return anchor, frozenset({anchor})
+
 
 def _line_at(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
@@ -1801,6 +1869,7 @@ def _place(
     attributes: _Attributes | None = None,
     protected: bool = False,
     definitions: frozenset[Path] = frozenset(),
+    superseded: bool = False,
 ) -> tuple[str, str]:
     """(place, reason) for one file: its place by kind, and, for a place that is
     not read as a page, the reason the report gives.
@@ -1808,6 +1877,8 @@ def _place(
     `protected` marks a page other than a JSON file on a surface the definition
     declares as goals, WHAT, design, common HOW, a reference-frame basis or a
     bootstrap target: no file name, attribute or release-note name exempts it.
+    `superseded` marks a design or decision record, a page on a design or HOW
+    surface, whose declared status is superseded: it is kept in place as history.
     """
     resolved = path.resolve()
     if any(_within(resolved, fixture) for fixture in fixtures):
@@ -1834,6 +1905,8 @@ def _place(
         return "evidence-record", ""
     if not protected and _RELEASE_NOTE.search(path.as_posix()):
         return "release-record", ""
+    if superseded:
+        return "superseded-record", ""
     return "authored", ""
 
 
@@ -1927,8 +2000,13 @@ def _read_pages(bound: Surfaces) -> _Pages:
             continue
         document = _json_document(path, text)
         protected = path.suffix.lower() not in _DATA_RECORD_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
+        superseded = (
+            path.suffix.lower() in _MARKDOWN_SUFFIXES
+            and bool(labels[path] & DESIGN_SURFACES)
+            and _declares_superseded(text)
+        )
         place, reason = _place(
-            path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions
+            path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions, superseded
         )
         if place in SKIPPED_PLACES:
             not_read[path] = reason
@@ -2037,6 +2115,11 @@ def check_references(
         if place in SKIPPED_PLACES:
             continue
         lines = text.splitlines()
+        if path.suffix.lower() in _MARKDOWN_SUFFIXES:
+            # an alias that is another heading's name leaves a citation of it two headings
+            collisions = _alias_collisions(lines)
+            if collisions:
+                invalid.setdefault(path, "; ".join(collisions))
         skip = _skip_lines(bound, path, lines)
         binding_lines = None
         two_part_lines: set[int] = set()
@@ -2199,6 +2282,10 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root)
     page, anchor = _cited_target(bound, target, basis_root)
+    names = frozenset({anchor})
+    if page is not None:
+        # a heading is cited under any of its names: its anchor and each alias written at it
+        anchor, names = _Targets().names(page, anchor)
     found: list[dict[str, Any]] = []
     token = None if page is not None else re.compile(r"(?<![\w-])" + re.escape(anchor) + r"(?![\w-])")
     for path, text in sorted(pages.texts.items()):
@@ -2216,7 +2303,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         found.extend(
             {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
             for citation in citations
-            if citation.target == page and anchor in citation.anchors
+            if citation.target == page and names & set(citation.anchors)
         )
     return {
         "kind": CITATIONS_KIND,

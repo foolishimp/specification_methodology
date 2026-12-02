@@ -2172,6 +2172,140 @@ class OverrideCitations(unittest.TestCase):
             self.assertEqual((self.dead(without), without["basis_standards"]["read"]), ([], False))
 
 
+class HeadingAliases(unittest.TestCase):
+    """SPEC_METHOD, Reference binding: a renamed heading keeps each earlier name as an alias,
+    an anchor element on the line directly after the heading, so nothing that cites it has to
+    change. The check resolves a link fragment, a plain citation and a definition field through
+    the alias; `--cited` lists the heading's citers under any of its names; an alias that is
+    another heading's anchor or alias in the same page makes the report invalid."""
+
+    CITERS = (
+        "# Requirements\n\n## REQ-NEW-001 First requirement\n\n"
+        "See [the terms](../PRODUCT.md#product-terms) and [PRODUCT, Product Terms](../PRODUCT.md#product-terms).\n"
+        "The rule is SPEC_METHOD, Reference binding.\n"
+    )
+
+    def project(self, root: Path) -> tuple[Path, Path, Store]:
+        project, definition, store = new_project(root, lawful_templates(), BASIS_STANDARDS)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["product"]["bounded_context"] = {
+            "id": "urn:stdo:bounded-context:new-product",
+            "definition": "./specification/PRODUCT.md#product-terms",
+        }
+        write(definition, json.dumps(document, indent=2) + "\n")
+        write(project / "specification/requirements/README.md", self.CITERS)
+        write(project / "specification/PRODUCT.md", "# Product\n\n## Product Terms\n\nThe terms.\n")
+        return project, definition, store
+
+    @staticmethod
+    def dead(report: dict) -> list[tuple[str, int, str]]:
+        return [(path, line, text) for path, line, kind, text in lines_of(report) if kind == "dead-citation"]
+
+    def test_a_rename_that_leaves_its_alias_changes_no_citer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            before = cited_by(definition, "specification/PRODUCT.md#product-terms", store=store)
+            self.assertEqual(before["count"], 3)
+            page = project / "specification/PRODUCT.md"
+            page.write_text(page.read_text().replace(
+                "## Product Terms\n", '## Product Vocabulary\n<a id="product-terms"></a>\n'
+            ))
+            report = check_references(definition, store=store)
+            self.assertEqual((self.dead(report), report["invalid"], report["valid"]), ([], [], True))
+            self.assertEqual(link_failures(project)[0], [])
+            # the heading's citers, listed by its new name, by its alias and by its new words
+            for target in (
+                "specification/PRODUCT.md#product-vocabulary",
+                "specification/PRODUCT.md#product-terms",
+                "specification/PRODUCT.md#Product Vocabulary",
+            ):
+                listing = cited_by(definition, target, store=store)
+                self.assertEqual(listing["citations"], before["citations"], target)
+                self.assertEqual(listing["anchor"], "product-vocabulary", target)
+            # a standard of the basis renamed with its alias keeps its plain citation
+            standards = {"SPEC_METHOD.md": b'# Spec Method\n\n## Reference rule\n<a id="reference-binding"></a>\n\nThe rule.\n'}
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), standards)
+            write(project / "specification/requirements/README.md", self.CITERS.replace("../PRODUCT.md#product-terms", "../PRODUCT.md#product"))
+            self.assertEqual(self.dead(check_references(definition, store=store)), [])
+
+    def test_a_rename_without_its_alias_reports_each_citer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            page = project / "specification/PRODUCT.md"
+            page.write_text(page.read_text().replace("## Product Terms\n", "## Product Vocabulary\n"))
+            report = check_references(definition, store=store)
+            self.assertEqual(
+                [(path, line) for path, line, _ in self.dead(report)],
+                [("specification/requirements/README.md", 5), ("specification/requirements/README.md", 5),
+                 ("stdo_default.json", 10)],
+            )
+
+    def test_an_alias_that_names_another_heading_makes_the_report_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            write(
+                project / "specification/PRODUCT.md",
+                "# Product\n\n## Product Terms\n\nThe terms.\n\n"
+                '## Product Vocabulary\n<a id="product-terms"></a>\n\nMore.\n\n'
+                '## Scope\n<a id="old-scope"></a>\n\n## Reach\n<a id="old-scope"></a>\n',
+            )
+            report = check_references(definition, store=store)
+            self.assertEqual(
+                report["invalid"],
+                [{"path": "specification/PRODUCT.md", "reason":
+                  "alias product-terms at line 8 is the anchor of the heading at line 3; "
+                  "alias old-scope at line 16 is the alias of the heading at line 12"}],
+            )
+            code, _ = run_main("--store", str(store.root), "check-references", "--definition", str(definition))
+            self.assertEqual(code, 2)
+
+    def test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name(self) -> None:
+        """ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section. An
+        alias line is neither a heading nor a refused HTML block, and the earlier heading words
+        name the renamed section."""
+        spec = importlib.util.spec_from_file_location("read_basis", SOURCE / "plugins/spec/scripts/read_basis.py")
+        reader = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader)
+        text = '# M\n\n## Evidence of claims\n<a id="evidence"></a>\n\nClaims.\n\n## Design records\n\nD.\n'
+        self.assertEqual([title for _, _, title in reader.headings(text)], ["M", "Evidence of claims", "Design records"])
+        by_old, by_new = reader.sections(text, ["Evidence"])[0], reader.sections(text, ["Evidence of claims"])[0]
+        self.assertEqual((by_old["first_line"], by_old["last_line"], by_old["sha256"]),
+                         (by_new["first_line"], by_new["last_line"], by_new["sha256"]))
+        with self.assertRaises(reader.Refusal):
+            reader.headings("# M\n\n<div>block</div>\n")
+
+
+class SupersededRecords(unittest.TestCase):
+    """A design or decision record whose declared status is superseded is a record: the check
+    reports no dead citation and no exact value in it, and its positions still count."""
+
+    ADR = (
+        "# ADR-001 Event ledger\n\n| Field | Value |\n|-------|-------|\n| `Status:` | `{status}` |\n"
+        "| `Superseded by:` | ADR-002 |\n\n## Decision\n\nBuilt on STDO 1.0 under [Scope](../README.md#scope);"
+        " see step 3.\n"
+    )
+
+    def test_a_superseded_record_keeps_its_history_and_an_active_one_is_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            adr = root / "build_tenants/main/design/adrs/ADR-001-event-ledger.md"
+            write(adr, self.ADR.format(status="superseded"))
+            report = check_references(definition)
+            self.assertEqual(lines_of(report), [("build_tenants/main/design/adrs/ADR-001-event-ledger.md", 10, "ordinal", "step 3")])
+            self.assertEqual(report["places"]["superseded-record"], ["build_tenants/main/design/adrs/ADR-001-event-ledger.md"])
+            write(adr, self.ADR.format(status="active"))
+            self.assertEqual(
+                [kind for _, _, kind, _ in lines_of(check_references(definition))],
+                ["release-version", "ordinal", "dead-citation"],
+            )
+            # a status on a requirement surface is not a design record's
+            write(root / "specification/requirements/README.md", self.ADR.format(status="superseded").replace("../README.md", "../INTENT.md"))
+            self.assertIn("release-version", [kind for _, _, kind, _ in lines_of(check_references(definition))])
+
+
 class LetteredLabels(unittest.TestCase):
     """A letter or numeral written at an element, such as "(c)" at a premise, is the
     element's id: a citation of it is no position. One whose label the section

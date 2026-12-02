@@ -537,7 +537,12 @@ properties of the files, and keeps no list of waived files (P6, P3):
   checked; the same block anywhere else, such as the setup template it is
   generated from, is authored;
 - text kept from a third party, a file named as a licence or notice, is not
-  an authored page.
+  an authored page;
+- a superseded record, a Markdown page on a design, common HOW or
+  implementation surface that declares `Status: superseded` near its top,
+  in a line or a table row, such as a superseded ADR, keeps the identities
+  and citations it was decided with: its exact values and dead citations are
+  not reported, and its positional references still count.
 
 No file name, folder name or attribute exempts the Product Definition, a
 definition its composition names, or a page other than a JSON file on a
@@ -629,12 +634,14 @@ to the basis (P3, P6).
 A heading citation is a link with a fragment, the plain form "MEMBER,
 Heading words" outside code, or a fragment in a field of the Product
 Definition. The check resolves each against the cited page's present
-headings, by the frame generator's anchor rule, and its declared ids, the
-`id` and `name` attributes: an entrypoint's `uri` and each clause an
-override names against the basis, and an override's own `uri`, which
-carries the local decision, against the Product's pages. One that resolves
-to nothing is a dead citation, a breach everywhere but a release's record
-and an evidence record. A lettered
+headings, by the frame generator's anchor rule, each heading's aliases and
+its declared ids, the `id` and `name` attributes: an entrypoint's `uri` and
+each clause an override names against the basis, and an override's own
+`uri`, which carries the local decision, against the Product's pages. One
+that resolves to nothing is a dead citation, a breach everywhere but a
+release's record, an evidence record and a superseded record. An alias
+that is another heading's anchor or alias in the same page makes the
+report invalid. A lettered
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
 another section, such as "premise (c) of" a link, is not resolved. A member's name
@@ -659,11 +666,14 @@ and `--cited` does not list them: on a rename they stay the author's to
 change (P3, P5).
 
 `--cited <path>#<anchor or heading words>` lists, in text and as data,
-every citation of that heading or declared id on the declared surfaces,
-whether it resolves or not, the path read from the source project or else
-from the basis; `--cited <id>` lists each line that holds the id as a whole
-token. A rename is mechanical: list the citers, rename the heading, change
-each citer, and check (P3, P5).
+every citation of that heading under any of its names, or of a declared
+id, on the declared surfaces, whether it resolves or not, the path read
+from the source project or else from the basis; `--cited <id>` lists each
+line that holds the id as a whole token. A rename is one edit: rename the
+heading and leave its earlier anchor as an alias on the line after it.
+Every citer still resolves and `--cited` lists it under either name; the
+citers may move to the new name at leisure. A rename that leaves no alias
+reports each citer as a dead citation (P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:
@@ -675,7 +685,10 @@ reference rule" in its text and as `standing` and `standing_reason` in its
 data, and exits 0 for those breaches. The check reads no release version
 to decide this, and no caller states it. An existing Product moves its
 basis, is measured, repairs its pages under its own work item, and then
-records its adoption (P5, P6).
+records its adoption. A heading a release renames keeps its earlier anchor
+as an alias, except a numbered anchor of a release whose headings carried
+numbers, such as `#9-evidence`: a citation of one is a dead citation, and
+the author rewrites it to the heading's present anchor (P5, P6).
 
 ## Bounded-context semantic resolution
 

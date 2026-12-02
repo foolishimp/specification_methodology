@@ -706,9 +706,17 @@ in evidence, and in a release's record for the releases it relates.
 Evidence binds exactly and names the subject and basis it rests on. The
 other rules of this section hold in those places too (P6, P4b).
 
-A cited element keeps its id while it is live, and its heading unless
-each citation of the heading changes with it: the Reference check lists
-what cites a heading or id, in the citation forms it names, and reports a
+A cited element keeps its id while it is live. A renamed heading keeps
+each name it had as an alias: an anchor element that carries the earlier
+name's anchor, alone on the line directly after the heading, such as
+`<a id="evidence"></a>` after `## Evidence of claims`. The alias renders
+as nothing and lies inside the renamed section, so no other section's text
+changes; link checks, the frame tools, a ground named by heading words and
+the Reference check read it, so no citation of the heading changes with
+the rename, and a citer may move to the new name later. An alias that is
+another heading's anchor or alias in the same page names two sections and
+is invalid. The Reference check lists what cites a heading, under any of
+its names, or an id, in the citation forms it names, and reports a
 citation that resolves to nothing.
 An id is never renumbered or reused for another element: a new element is appended or
 takes a new id, and a withdrawn one leaves its id retired, under
@@ -730,8 +738,11 @@ breach of this rule in a Product's authored pages (P5).
 
 For a Product that keeps this rule, it refines the version-label clause
 of the [Specification surface rule](#specification-surface-rule): the
-selector binding is the Product Definition, and an immutable release fact
-is stated in a release or evidence record (P3).
+selector binding is the Product Definition, an immutable release fact
+is stated in a release or evidence record, and historical or superseded
+material is such a record or a design record whose declared status is
+superseded, which keeps the identities and citations it was decided with
+([Design records](#design-records)) (P3).
 
 Adoption. A Product records its adoption of this rule in its Product
 Definition, at `constitution.stdo.adopted`. Once it records adoption, this
@@ -1773,6 +1784,7 @@ sequencing heuristic for any realisation, not law; the baseline's
 steel-thread delivery governs its profile unchanged (P2).
 
 ## Evidence of claims
+<a id="evidence"></a>
 
 The rules that govern how constitutional claims are proved in practice are
 tier-1 law: proof target identity and adequacy ([EVALUATION, Claims](EVALUATION.md#claims)); semantic,
@@ -1808,7 +1820,10 @@ into a second constitution.
 ADRs are append-only history. When a later ADR supersedes one, the earlier
 ADR stays in place with `Status: superseded` and `Superseded by:` naming
 its successor; a superseded ADR is deleted only when it is explicitly
-retired. When the scope of a shared or cross-tenant ADR narrows during
+retired. A superseded ADR is a record kept as it was decided: the
+identities it named and the citations it made are not revised, and the
+[Reference check](PRODUCT_DEFINITION.md#reference-check) reports neither an
+exact value nor a dead citation in it. When the scope of a shared or cross-tenant ADR narrows during
 implementation to one tenant, the ADR moves to that tenant's design
 surface and the move is recorded in the supersession chain (P4b, P3). This
 section owns ADR lifecycle and location; templates project its rules.

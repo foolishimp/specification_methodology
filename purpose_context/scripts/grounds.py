@@ -17,6 +17,11 @@ shallower; a line inside a fenced block or an HTML comment is never a
 heading. Trailing blank lines are not part of a ground. Resolution returns
 the extent and the SHA-256 of the ground's exact bytes; a missing or
 ambiguous name refuses.
+
+A renamed heading keeps each earlier name as an alias, an anchor element
+such as `<a id="evidence"></a>` on the line directly after it. Heading words
+that no heading holds name the heading whose alias is the anchor of those
+words, so a ground named before a rename still resolves.
 """
 from __future__ import annotations
 
@@ -28,6 +33,20 @@ FIELDS = {"source", "heading", "under", "part", "item"}
 PARTS = {"lead"}
 _FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)$")
 _HEADING = re.compile(r" {0,3}(#{1,6})(?:[ \t]+(.*))?$")
+_ALIAS_ELEMENT = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>""", re.I)
+_ALIAS_LINE = re.compile(r"""[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+""", re.I)
+
+
+def anchor(words: str) -> str:
+    """The anchor of heading words: GitHub's rule, which the method's frame generator uses."""
+    value = re.sub(r"<[^>]*>", "", words).replace("`", "").lower()
+    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
+
+
+def aliases(lines: list[str], index: int) -> list[str]:
+    """The aliases written on the line directly after the heading at `index`."""
+    following = lines[index + 1].rstrip("\r\n") if index + 1 < len(lines) else ""
+    return _ALIAS_ELEMENT.findall(following) if _ALIAS_LINE.fullmatch(following) else []
 
 
 class Refusal(ValueError):
@@ -134,6 +153,10 @@ def resolve(text: str, ground: dict[str, str]) -> dict[str, Any]:
     found = headings(text)
     matches = [n for n, (_, _, words) in enumerate(found) if words == ground["heading"]
                and ("under" not in ground or ground["under"] in _enclosing(found, n))]
+    if not matches:
+        # words no heading holds name the heading that keeps them as an alias
+        matches = [n for n, (index, _, _) in enumerate(found) if anchor(ground["heading"]) in aliases(lines, index)
+                   and ("under" not in ground or ground["under"] in _enclosing(found, n))]
     if len(matches) != 1:
         raise Refusal(("ground heading missing: " if not matches else "ground heading ambiguous: ")
                       + ground["source"] + ", " + ground["heading"]

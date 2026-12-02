@@ -177,6 +177,32 @@ class Grounds(unittest.TestCase):
         self.assertEqual((code, reports[0]["status"]), (2, "refused"))
         self.assertTrue(any(r["rule"] == rule["id"] and "ambiguous" in r["reason"] for r in reports[0]["refusals"]))
 
+    def test_a_renamed_heading_with_its_alias_still_resolves_and_without_it_refuses(self):
+        """SPEC_METHOD, Reference binding: a renamed heading keeps its earlier anchor as an alias on
+        the line after it. Each index's grounds named by the earlier words resolve to the renamed
+        section, whose changed heading line marks the rules resting on it for review; without the
+        alias the ground is missing and the build refuses."""
+        for ident in build.INDEX_IDS:
+            with self.subTest(index=ident):
+                rule = build.authored(ident)["rules"]["rules"][0]
+                ground = next(g for g in rule["grounds"] if "part" not in g)
+                path = self.member(ident, ground["source"])
+                text = path.read_text()
+                heading = next(line for line in text.splitlines()
+                               if line.startswith("#") and line.lstrip("#").strip() == ground["heading"])
+                renamed = heading + " renamed"
+                path.write_text(text.replace(heading + "\n", renamed + "\n", 1))
+                code, reports = self.run_tool("--check", "--index", ident)
+                self.assertEqual((code, reports[0]["status"]), (2, "refused"))
+                alias = '<a id="' + G.anchor(ground["heading"]) + '"></a>'
+                path.write_text(text.replace(heading + "\n", renamed + "\n" + alias + "\n", 1))
+                code, reports = self.run_tool("--check", "--index", ident)
+                self.assertEqual((code, reports[0]["status"], reports[0]["refusals"]), (1, "review", []))
+                self.assertIn(rule["id"], reports[0]["marked_for_review"])
+                resolved = self.resolved(ident)
+                self.assertTrue(any(name == G.name_of(ground) for _, _, _, name in resolved[rule["id"]]))
+                path.write_text(text)
+
     def test_quotation_is_checked_against_its_resolved_ground(self):
         ident = "stdo-sdlc-workflow"
         rule = next(r for r in build.authored(ident)["rules"]["rules"] if "quotes" in r)
@@ -245,6 +271,16 @@ class Resolution(unittest.TestCase):
             G.resolve(self.TEXT, {"source": "M", "heading": "Not a heading"})
         with self.assertRaises(G.Refusal):
             G.resolve(self.TEXT, {"source": "M", "heading": "Beta", "item": "BT-9"})
+
+    def test_an_alias_names_the_renamed_heading_in_both_index_builders(self):
+        renamed = self.TEXT.replace("## Gamma\n", '## Gamma rays\n<a id="gamma"></a>\n')
+        self.assertEqual(G.resolve(renamed, {"source": "M", "heading": "Gamma"})["text"],
+                         '## Gamma rays\n<a id="gamma"></a>\n\nGamma text.\n')
+        import rebuild_sdlc_index as development
+        start, _, body = development.section(renamed.encode(), "## Gamma")
+        self.assertEqual((start, body.decode().splitlines()[0]), (23, "## Gamma rays"))
+        with self.assertRaises(G.Refusal):
+            G.resolve(self.TEXT.replace("## Gamma\n", "## Gamma rays\n"), {"source": "M", "heading": "Gamma"})
 
 
 if __name__ == "__main__":

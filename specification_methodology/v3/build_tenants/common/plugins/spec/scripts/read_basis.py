@@ -20,6 +20,11 @@ class Refusal(ValueError):
     pass
 
 
+# A renamed heading's alias: anchor elements alone on the line directly after it.
+ALIAS_ELEMENT = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>""", re.I)
+ALIAS_LINE = re.compile(r"""[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+""", re.I)
+
+
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -149,6 +154,9 @@ def headings(text: str):
             continue
         if re.match(r"#{1,6}(?:[ \t]|\Z)", clean_container) and not visible.startswith("#"):
             raise Refusal("unsupported_container_heading")
+        if found and found[-1][0] == index - 1 and ALIAS_LINE.fullmatch(visible) and not commented_line:
+            # a renamed heading's alias line: anchor elements only, directly after the heading
+            continue
         if clean_container.startswith("<"):
             raise Refusal("unsupported_markdown_html_block")
         if commented_line and re.match(r"^ {0,3}#{1,6}(?:[ \t]|\Z)", visible):
@@ -166,12 +174,26 @@ def headings(text: str):
     return found
 
 
+def anchor(words: str) -> str:
+    """The anchor of heading words, by the rule the method's link and frame tools use."""
+    value = re.sub(r"<[^>]*>", "", words).replace("`", "").lower()
+    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
+
+
 def sections(text: str, requested):
+    """Each requested heading's section. Heading words that no heading holds name the
+    heading whose alias, on the line directly after it, is the anchor of those words."""
     parsed = headings(text)
     lines = physical_lines(text)
+    source_lines = [line.rstrip("\r\n") for line in lines]
+    aliases = {index: ALIAS_ELEMENT.findall(source_lines[index + 1])
+               for index, _, _ in parsed
+               if index + 1 < len(source_lines) and ALIAS_LINE.fullmatch(source_lines[index + 1])}
     result = []
     for name in requested:
         matches = [h for h in parsed if h[2] == name]
+        if not matches:
+            matches = [h for h in parsed if anchor(name) in aliases.get(h[0], [])]
         if len(matches) != 1:
             raise Refusal("section_missing_or_ambiguous:" + name)
         start, depth, _ = matches[0]
