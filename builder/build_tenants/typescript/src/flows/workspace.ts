@@ -210,7 +210,7 @@ const BuilderShape = oneOf([literal(UNRELEASED), record({ version: text, manifes
 export type BuilderRecord = { readonly none: true } | { readonly builder: Builder } | { readonly written: string }
 
 /** The field of a value read as any value, where it is an object that has it. */
-const fieldOf = (value: unknown, name: string): unknown =>
+export const fieldOf = (value: unknown, name: string): unknown =>
   typeof value === "object" && value !== null && !Array.isArray(value) ? new Map(Object.entries(value)).get(name) : undefined
 
 /** The record the settings' text holds, read as it stands: none where the text does not read as data or holds no record (D197). */
@@ -295,7 +295,7 @@ export const DefinitionShape = record({
   kind: literal("stdo.product-definition"),
   product: record({ definition_id: text, name: text, source_project: text, bounded_context: record({ id: text, definition: text }) }),
   constitution: record({
-    stdo: record({ source: record({ repository: text }), selector: text, basis: record({ uri: text, manifest_sha256: text }) }),
+    stdo: record({ source: record({ repository: text }), selector: text, basis: record({ uri: text, manifest_sha256: text }), adopted: optional(list(text)) }),
     additional_authorities: list(text),
     entrypoints: list(Ref),
     agent_bootstrap: record({ entrypoint: text, targets: list(text) })
@@ -390,6 +390,8 @@ export interface Workspace {
   readonly release?: Release
   /** The product the definition file selects, by its identity (D261). */
   readonly product?: string
+  /** The rules of the method the definition file records the product has adopted, each by its name, as it gives them (D274). */
+  readonly adopted?: readonly string[]
   /** The identities of main's graph, registry and definition file, by path, from their texts: a record under a commit where they are the same declares as `declared` gives (D203). */
   readonly basis: ReadonlyMap<string, string>
 }
@@ -469,13 +471,14 @@ export const openWorkspace = (root: string, main: string, within: string, on?: s
         const release = releaseNamedIn(definition ?? "")
         const parsed = read(anything, definition ?? "")
         const product = fieldOf(fieldOf("value" in parsed ? parsed.value : undefined, "product"), "definition_id")
+        const adopted = adoptedIn(definition ?? "")
         if ("no" in verdict) return end({ refused: verdict.no })
         const graph = verdict.yes
         return using(Git, (git) =>
           decide(each(declarationsOf(graph), ([key, written]) => decide(git.identityOfText(root, written), (id) => end([key, id] as const))), (declared) =>
             decide(each([[PLACES.graph, graphText], [PLACES.registry, registryText], [settings.value.definition, definition ?? ""]] as const, ([path, text]) => decide(git.identityOfText(root, text), (id) => end([path, id] as const))), (basis) =>
               decide(git.gitDirOf(root), (gitDir) =>
-                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }), ...(typeof product === "string" ? { product } : {}) })))))
+                end({ root, main, ...(on === undefined ? {} : { on }), within, notes: notesOf(gitDir, within), settings: settings.value, graph, declared: new Map(declared), basis: new Map(basis), ...(release === undefined ? {} : { release }), ...(typeof product === "string" ? { product } : {}), ...(adopted.length === 0 ? {} : { adopted }) })))))
       })
     }))
 
@@ -512,6 +515,16 @@ const releaseNamedIn = (definition: string): Release | undefined => {
   const uri = fieldOf(basis, "uri")
   const manifest = fieldOf(basis, "manifest_sha256")
   return typeof uri === "string" && typeof manifest === "string" ? { uri, manifest } : undefined
+}
+
+/** The method's rule of reference binding, by the name a definition file records its adoption under (REQ-METHOD-007, D274). */
+export const REFERENCE_BINDING = "reference-binding"
+
+/** The rules the definition file records the product has adopted, `constitution.stdo.adopted`, read as any value (D73, D274): each name it gives, none where it gives none. */
+export const adoptedIn = (definition: string): readonly string[] => {
+  const got = read(anything, definition)
+  const listed = fieldOf(fieldOf(fieldOf("value" in got ? got.value : undefined, "constitution"), "stdo"), "adopted")
+  return Array.isArray(listed) ? listed.filter((n): n is string => typeof n === "string") : []
 }
 
 /** The places `trespass` protects that are the framework's and the method's, not the graph's: those of its own files that git holds. */

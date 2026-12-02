@@ -1,29 +1,36 @@
 /**
  * A page names what it cites by a stable name, and the framework checks it
- * (REQ-METHOD-007, D272). The method's graph declares the reference check of
- * the intent, the product definition, the requirements and the design; the
- * framework runs it with the method's manager over the asset's pages, against
- * the definition file, and a page that cites a section by its number keeps
- * the vector that writes it open, with the line named. Whether the manager
- * has the check is asked of it once in a run; where it has none, the run says
- * so once, runs none and gives no packet a line of it.
+ * (REQ-METHOD-007, D272, D274). The method's graph declares the reference
+ * check of the intent, the product definition, the requirements, the design,
+ * the tests and the code; the framework runs it with the method's manager over
+ * the asset's pages, against the definition file. In a product whose
+ * definition file records adoption of the method's rule, a page that cites a
+ * section by its number keeps the vector that writes it open, with the line
+ * named; in one that records none, the method's check measures and judges
+ * nothing, and the run says once how many lines it found. Whether the manager
+ * has the check is asked of it once in a run; where it has none, a product
+ * that records adoption is stopped at the check, which says what to install,
+ * and any other is run without it, with one line that says so.
  *
  * The managers here are stand-ins first on the path, which pass every other
- * command to the manager that was first before them: one that has the check
- * and finds a breach on each line that cites a section by its number, and one that has
- * none, as a manager released before the check. Where
- * `STDO_REFERENCE_MANAGER` names the folder of a manager that has the
- * method's own check, the same case is run with it.
+ * command to the manager that was first before them: one whose check judges,
+ * finding a breach on each line that cites a section by its number; one whose
+ * check reports the same lines as a measure; and one that has none, as a
+ * manager released before the check. The product's adoption is the user's
+ * change by hand to the definition file set-up wrote, committed before the
+ * first run (D274). Where `STDO_REFERENCE_MANAGER` names the folder of a
+ * manager that has the method's own check, the case is run with it, on the
+ * definition as set-up wrote it.
  *
  * @uses C14
  * @is REQ-METHOD-007 REQ-ALG-007
  */
 import { spawnSync } from "node:child_process"
-import { chmodSync, existsSync, readFileSync } from "node:fs"
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { declarationsOf } from "../src/flows/workspace.js"
-import { declaredAt, declares, without } from "../src/algorithms/well_formed.js"
+import { checksOf, declaredAt, declares, without } from "../src/algorithms/well_formed.js"
 import { fixtureAgent } from "./script_agent.js"
 import { build, clean, tenant, methodGraph, S1_FIXTURES, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
 
@@ -31,8 +38,12 @@ afterAll(clean)
 const cli = build()
 const lines = (text: string, prefix: string): readonly string[] => text.split("\n").filter((l) => l.startsWith(prefix))
 
-/** The run's words where the manager has no reference check (D272). */
+/** The run's words where the manager has no reference check and the product records no adoption (D272). */
 const NONE = "The method's manager has no reference check, so this run checked no page for how it cites what it names."
+/** The run's words where a reference check of the run measured the product's pages (D274): their start, before the definition file's name. */
+const MEASURED = "The method's reference check measured this product's pages and judged none, since the definition file "
+/** What a check says where the product records adoption and the manager has no reference check (D274). */
+const INSTALL = "install the manager of the method release the definition file names, which has stdo check-references, first on your PATH"
 /** The packet's line of the requirements' reference check (REQ-ALG-007, D272). */
 const LINE = `- check "the requirements name what they cite by a stable name": yes where each page in specification/requirements names what it cites by a stable name`
 /** A line that cites a section of the method by its number, which the first session that writes the specification adds to the requirements: it breaks the rule on purpose, so it is kept among the fixtures (D273). */
@@ -40,14 +51,20 @@ const CITES = readFileSync(join(tenant, "tests", "fixtures", "references", "cite
 const PAGE = "specification/requirements/HELLO.md"
 /** The line the first session adds: the one after the fixture's last. */
 const AT = readFileSync(join(S1_FIXTURES, "write-specification", "work", "files", PAGE), "utf8").split("\n").length
+/** The method's rule of reference binding, by the name a definition file records its adoption under. */
+const RULE = "reference-binding"
+const USER = ["-c", "user.name=User", "-c", "user.email=user@example.com"]
+
+/** What the stand-in's check does: judges, as for a product that records adoption; reports a measure, as for one that records none; or is not there. */
+type Mode = "judges" | "measures" | "none"
 
 /**
  * A stand-in for the method's manager, first on the path. Every command but the reference check goes to the manager first on the path
- * before it. With `has`, the reference check answers its help, and reports, as the method's check does, a breach of the kind
- * `section-number` on each line of the pages given that cites a section by its number; without it, the command is not known, and it exits with 2.
- * Each call is kept, one per line.
+ * before it. Where it has the check, the check answers its help, and reports, as the method's check does, a breach of the kind
+ * `section-number` on each line of the pages given that cites a section by its number: judged, exit 1 where there is one, or as a measure,
+ * exit 0. Without it, the command is not known, and it exits with 2. Each call is kept, one per line.
  */
-function manager(env: NodeJS.ProcessEnv, has: boolean): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
+function manager(env: NodeJS.ProcessEnv, mode: Mode): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
   const bin = temporary("stdo-references-manager-")
   const calls = join(bin, "calls")
@@ -58,16 +75,50 @@ const child = process.getBuiltinModule("node:child_process")
 const args = process.argv.slice(2)
 fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n")
 if (args[0] !== "check-references") process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
-if (!${has}) { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
+if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] === "--help") { console.log("usage: stdo check-references --definition DEFINITION [--json] [paths ...]"); process.exit(0) }
 const pages = (p) => fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((n) => pages(path.join(p, n))) : [p]
 const breaches = args.slice(args.indexOf("--json") + 1).flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
   /section [0-9]/.test(l) ? [{ path: f, line: i + 1, kind: "section-number", text: /section [0-9]+/.exec(l)[0], in_code: false, instead: "cite the section by its heading" }] : []))
-console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, breaches }))
-process.exit(breaches.length === 0 ? 0 : 1)
+const measures = ${JSON.stringify(mode)} === "measures"
+console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, invalid: [], ...(measures ? { standing: "measure", standing_reason: "measure" } : { standing: "predicate" }), breaches }))
+process.exit(breaches.length === 0 || measures ? 0 : 1)
 `)
   chmodSync(join(bin, "stdo"), 0o700)
   return { bin, calls: () => (existsSync(calls) ? readFileSync(calls, "utf8").split("\n").filter((l) => l !== "").map((l) => JSON.parse(l) as string[]) : []) }
+}
+
+/** The definition file set-up wrote, by its name in the workspace's folder. */
+const definitionOf = (ws: Workspace): string => (JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }).definition
+
+/** Whether the definition file records the product's adoption of the rule. */
+const adopts = (ws: Workspace): boolean => {
+  const d = JSON.parse(readFileSync(ws.path(definitionOf(ws)), "utf8")) as { readonly constitution?: { readonly stdo?: { readonly adopted?: unknown } } }
+  const listed = d.constitution?.stdo?.adopted
+  return Array.isArray(listed) && listed.includes(RULE)
+}
+
+/** The user records, or removes, the product's adoption of the rule in the definition file, and commits it as a change by hand. */
+function adopt(ws: Workspace, yes: boolean): void {
+  if (adopts(ws) === yes) return
+  const place = ws.path(definitionOf(ws))
+  const d = JSON.parse(readFileSync(place, "utf8")) as { constitution: { stdo: Record<string, unknown> } }
+  if (yes) d.constitution.stdo["adopted"] = [RULE]
+  else delete d.constitution.stdo["adopted"]
+  writeFileSync(place, `${JSON.stringify(d, null, 2)}\n`)
+  ws.git([...USER, "commit", "-q", "-m", "the product's adoption of the rule, by hand", "--", definitionOf(ws)])
+}
+
+/**
+ * The user makes, by hand, each place the definition file set-up wrote declares and no session has written yet: the goals and the build
+ * tenant's design, tests and code, each with a page that cites nothing; and commits them. The method's check makes its report invalid where
+ * a declared place is not there (D274).
+ */
+function surfaces(ws: Workspace): void {
+  const pages = ["specification/GOALS.md", "build_tenants/main/design/README.md", "build_tenants/main/tests/README.md", "build_tenants/main/code/README.md"]
+  for (const page of pages) write(ws.path(page), "# Made by hand\n\nThis page cites nothing.\n")
+  ws.git(["add", "--", ...pages])
+  ws.git([...USER, "commit", "-q", "-m", "the declared places, by hand", "--", ...pages])
 }
 
 /** S1 to the user's answer on the specification: the induction, its answer, and the run that writes the specification. */
@@ -79,8 +130,8 @@ async function toSpecification(ws: Workspace) {
   return { first, second: await ws.run("") }
 }
 
-describe("REQ-METHOD-007 the method's graph declares the reference check of the specification and the design", () => {
-  it("the intent, the product definition, the requirements and the design each declare one, and the tests and the code none", () => {
+describe("REQ-METHOD-007 the method's graph declares the reference check of every asset", () => {
+  it("REQ-METHOD-007-A6: the intent, the product definition, the requirements, the design, the tests and the code each declare one", () => {
     const graph = methodGraph()
     expect(declares(graph, "references")).toBe(true)
     const of = (node: string) => declaredAt(graph, node).filter((c) => c.run.kind === "references").map((c) => c.name)
@@ -89,30 +140,38 @@ describe("REQ-METHOD-007 the method's graph declares the reference check of the 
       ["the product definition names what it cites by a stable name"],
       ["the requirements name what they cite by a stable name"],
       ["the design names what it cites by a stable name"],
-      [],
-      []
+      ["the tests name what they cite by a stable name"],
+      ["the code names what it cites by a stable name"]
+    ])
+    // The build runs the reference checks of the three assets it writes, beside their other checks.
+    const build = graph.graph.vectors.find((v) => v.name === "write-build")
+    expect(build === undefined ? [] : checksOf(graph, build).filter((c) => c.run.kind === "references").map((c) => c.name)).toEqual([
+      "the design names what it cites by a stable name",
+      "the tests name what they cite by a stable name",
+      "the code names what it cites by a stable name"
     ])
   })
 
   it("the graph as a run without the check sees it gives no node one, and what each node declares of itself is unchanged (D168, D272)", () => {
     const graph = methodGraph()
     const seen = without(graph, "references")
-    expect(["intent", "product", "requirements", "design"].flatMap((node) => declaredAt(seen, node)).filter((c) => c.run.kind === "references")).toEqual([])
+    expect(["intent", "product", "requirements", "design", "tests", "code"].flatMap((node) => declaredAt(seen, node)).filter((c) => c.run.kind === "references")).toEqual([])
     expect(declaredAt(seen, "design").map((c) => c.name)).toEqual(["the design names every requirement and no other"])
+    expect(declaredAt(seen, "tests").map((c) => c.name)).toEqual(["the tests name every requirement and no other"])
+    expect(declaredAt(seen, "code").map((c) => c.name)).toEqual(["the tests pass", "the code names every requirement and no other"])
     expect(declarationsOf(seen)).toEqual(declarationsOf(graph))
   })
 })
 
 describe("REQ-METHOD-007 the framework runs the reference check of what a session writes", () => {
   const real = process.env["STDO_REFERENCE_MANAGER"]
-  // The manager STDO_REFERENCE_MANAGER names is a case only where it is set; the case below says, as skipped, where it is not.
-  const cases: readonly (readonly [string, string | undefined])[] = [["a stand-in manager that has the check", undefined], ...(real === undefined ? [] : [["the manager STDO_REFERENCE_MANAGER names", real] as const])]
 
-  it.each(cases)("with %s: requirements that cite a section by its number keep the vector open and the check names the line; the next session's pages pass, and the packet names the check in one line", async (_, named) => {
+  it("REQ-METHOD-007-A1, REQ-METHOD-007-A2: with a manager whose check judges, in a product that records adoption, requirements that cite a section by its number keep the vector open and the check names the line; the next session's pages pass, and the packet names the check in one line", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
-    const stand = manager(ws.env, true)
-    ws.env.PATH = `${named ?? stand.bin}:${ws.env.PATH}`
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
     const agent = fixtureAgent(ws, S1_FIXTURES)
     // The first session that writes the specification cites a section of the method by its number; the next writes the fixture's pages again.
     agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
@@ -122,7 +181,10 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     const { first, second } = await toSpecification(ws)
     expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
     expect(second.out).toContain("waits for your answer on write-specification")
-    for (const ran of [first, second]) expect(ran.out).not.toContain(NONE)
+    for (const ran of [first, second]) {
+      expect(ran.out).not.toContain(NONE)
+      expect(ran.out).not.toContain(MEASURED)
+    }
     // The check named the line by its path, its line and its kind, with the method's advice, and copied nothing of the page (D272).
     const said = readFileSync(found, "utf8")
     expect(said).toContain("## the requirements name what they cite by a stable name: no")
@@ -133,23 +195,40 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(lines(brief, "- check \"the requirements name")).toHaveLength(1)
     expect(lines(brief, LINE)).toHaveLength(1)
     expect(brief).toContain("never by a copied release version, content digest or position such as a section number, an ordinal or a line, and the framework checks it with the method's manager")
-    if (named === undefined) {
-      // The manager was asked once in each run whether it has the check, and the check was run against the definition file on the asset's places.
-      const calls = stand.calls().filter((c) => c[0] === "check-references")
-      expect(calls.filter((c) => c[1] === "--help")).toHaveLength(2)
-      const settings = JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }
-      expect(calls).toContainEqual(["check-references", "--definition", settings.definition, "--json", "specification/requirements"])
-    }
+    // The manager was asked once in each run whether it has the check, and the check was run against the definition file on the asset's places.
+    const calls = stand.calls().filter((c) => c[0] === "check-references")
+    expect(calls.filter((c) => c[1] === "--help")).toHaveLength(2)
+    expect(calls).toContainEqual(["check-references", "--definition", definitionOf(ws), "--json", "specification/requirements"])
   }, 180_000)
 
-  it.skipIf(real === undefined)("STDO_REFERENCE_MANAGER names a manager that has the check (run where it is set)", () => {
-    expect(spawnSync(join(real ?? "", "stdo"), ["check-references", "--help"], { encoding: "utf8" }).status).toBe(0)
-  })
-
-  it("with a manager that has no reference check, a run says so once, runs none, gives no packet a line of it, and closes each step as it would without it", async () => {
+  it("REQ-METHOD-007-A4: with a manager whose check reports a measure, in a product that records no adoption, the vector closes as it would without the check, and the run says once how many lines the measure found", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
-    const none = manager(ws.env, false)
+    adopt(ws, false)
+    const stand = manager(ws.env, "measures")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const { first, second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    expect(first.out).not.toContain(MEASURED)
+    expect(lines(second.out, MEASURED)).toEqual([
+      `${MEASURED}${definitionOf(ws)} records no adoption of its rule: it found 1 line that cites by a copied value or a position; stdo check-references --definition ${definitionOf(ws)} lists them.`
+    ])
+    expect(second.out).not.toContain(NONE)
+    // The page the session wrote still holds the line the measure found: nothing was judged, and nothing was put right.
+    expect(ws.read(PAGE)).toContain(CITES)
+    // The packet still names the check in its one line.
+    expect(lines(agent.brief("write-specification.work") ?? "", LINE)).toHaveLength(1)
+    expect(stand.calls().filter((c) => c[0] === "check-references" && c[1] === "--help")).toHaveLength(2)
+  }, 180_000)
+
+  it("REQ-METHOD-007-A3: with a manager that has no reference check, in a product that records no adoption, a run says so once, runs none, gives no packet a line of it, and closes each step as it would without it", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, false)
+    const none = manager(ws.env, "none")
     ws.env.PATH = `${none.bin}:${ws.env.PATH}`
     const agent = fixtureAgent(ws, S1_FIXTURES)
     agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
@@ -160,5 +239,96 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(agent.brief("write-specification.work") ?? "").not.toContain("cites by a stable name")
     expect(agent.brief("write-specification.work") ?? "").not.toContain("cite by a stable name")
     expect(none.calls().filter((c) => c[0] === "check-references")).toEqual([["check-references", "--help"], ["check-references", "--help"]])
+  }, 180_000)
+
+  it("REQ-METHOD-007-A5: with a manager that has no reference check, in a product that records adoption, the check cannot be run and names what to install, and the run ends as stopped", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const none = manager(ws.env, "none")
+    ws.env.PATH = `${none.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    const { first, second } = await toSpecification(ws)
+    for (const ran of [first, second]) expect(ran.out).not.toContain(NONE)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    expect(second.out).not.toContain("waits for your answer on write-specification")
+    expect(second.out).toContain("a check of write-specification could not be run")
+    // What the check found, kept for the user and the next session, says what to install.
+    expect(ws.read(".stdo-builder", "local", "found", "write-specification.md") ?? "").toContain(INSTALL)
+    // The packet keeps the check's line: the graph declares the check, which cannot be run here.
+    expect(lines(agent.brief("write-specification.work") ?? "", LINE)).toHaveLength(1)
+    // The manager was asked once a run whether it has the check, and the check was never started.
+    expect(none.calls().filter((c) => c[0] === "check-references")).toEqual([["check-references", "--help"], ["check-references", "--help"]])
+  }, 180_000)
+
+  it.skipIf(real === undefined)("STDO_REFERENCE_MANAGER names a manager that has the check (run where it is set)", () => {
+    expect(spawnSync(join(real ?? "", "stdo"), ["check-references", "--help"], { encoding: "utf8" }).status).toBe(0)
+  })
+
+  // The method's own check, on a product whose declared places are each there, made by hand: a measure where the product records no
+  // adoption, judged where it records one (REQ-METHOD-007-A4, REQ-METHOD-007-A1).
+  it.skipIf(real === undefined)("REQ-METHOD-007-A4: with the manager STDO_REFERENCE_MANAGER names, in a product that records no adoption and whose declared places are there, the vector closes on one session and the run says once how many lines the measure found", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, false)
+    surfaces(ws)
+    ws.env.PATH = `${real ?? ""}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const { first, second } = await toSpecification(ws)
+    expect(second.out, ws.read(".stdo-builder", "local", "found", "write-specification.md")).toContain("waits for your answer on write-specification")
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    for (const ran of [first, second]) expect(ran.out).not.toContain(NONE)
+    const measured = lines(second.out, MEASURED)
+    expect(measured).toHaveLength(1)
+    // The measure found at least the line the session added.
+    expect(Number(/it found (\d+) line/.exec(measured[0] ?? "")?.[1] ?? "0")).toBeGreaterThan(0)
+    expect(ws.read(PAGE)).toContain(CITES)
+  }, 180_000)
+
+  it.skipIf(real === undefined)("REQ-METHOD-007-A1: with the manager STDO_REFERENCE_MANAGER names, in a product that records adoption and whose declared places are there, requirements that cite a section by its number keep the vector open and the check names the line; the next session's pages pass", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    surfaces(ws)
+    ws.env.PATH = `${real ?? ""}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const found = join(agent.state, "found")
+    agent.each("write-specification.work", `if [ -f "$ROOT/.stdo-builder/local/found/write-specification.md" ]; then cat "$ROOT/.stdo-builder/local/found/write-specification.md" >> "${found}"; fi\n`)
+    const { first, second } = await toSpecification(ws)
+    expect(second.out, existsSync(found) ? readFileSync(found, "utf8") : ws.read(".stdo-builder", "local", "found", "write-specification.md")).toContain("waits for your answer on write-specification")
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+    for (const ran of [first, second]) {
+      expect(ran.out).not.toContain(NONE)
+      expect(ran.out).not.toContain(MEASURED)
+    }
+    const said = readFileSync(found, "utf8")
+    expect(said).toContain("## the requirements name what they cite by a stable name: no")
+    expect(said).toContain(`${PAGE}:${AT}: section-number:`)
+    expect(said).not.toContain(CITES)
+  }, 180_000)
+
+  // The method's own check on the definition as set-up wrote it, whose declared goals and build tenant are not there before a session
+  // writes them: the check's report is invalid, so each reference check cannot be run and the run stops. Kept as it fails, for the ruling
+  // D274 names; it passes once set-up's product and the method's check agree on a place that is not there yet.
+  it.skipIf(real === undefined)("with the manager STDO_REFERENCE_MANAGER names, on the definition as set-up wrote it: judged where it records adoption, measured where it records none", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    ws.env.PATH = `${real ?? ""}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const judged = adopts(ws)
+    const { first, second } = await toSpecification(ws)
+    // Where the run stopped, what the checks found is given with the failure.
+    expect(second.out, ws.read(".stdo-builder", "local", "found", "write-specification.md")).toContain("waits for your answer on write-specification")
+    for (const ran of [first, second]) expect(ran.out).not.toContain(NONE)
+    if (judged) {
+      expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+      expect(second.out).not.toContain(MEASURED)
+    } else {
+      expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+      expect(lines(second.out, MEASURED)).toHaveLength(1)
+    }
   }, 180_000)
 })

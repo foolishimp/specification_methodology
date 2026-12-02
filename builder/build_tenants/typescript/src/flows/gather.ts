@@ -34,7 +34,7 @@ import { decide, each, end, repeat, using, type Round } from "../kit/calculus.js
 import { fieldsOf, withoutField } from "../kit/field_lines.js"
 import { read } from "../kit/lossless_encoding.js"
 import type { Identities } from "../kit/content_addressing.js"
-import { MINUTES, pathsOf } from "../graph/terms.js"
+import { MINUTES, pathsOf, type Check } from "../graph/terms.js"
 import { covers } from "../kit/place_containment.js"
 import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, type Given, type Recorded, type Refused, type Snapshot, type TicketLine } from "../algorithms/facts.js"
 import { identity } from "../algorithms/identity.js"
@@ -375,7 +375,12 @@ export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: t
                 const place = order[i]
                 if (place === undefined) return end({ leave: ran })
                 const doing = counts(ws.graph, place, { ...accepted, checks: new Map(ran) }, step) ? declaredAt(ws.graph, place) : []
-                return decide(each(doing, (c) => decide(checks.run(c, siteOf(place)), (r) => end([c.name, r] as const))), (more) => end({ again: { i: i + 1, ran: [...ran, ...more] } }))
+                // A check of a kind the framework cannot run here, and must not leave out, cannot be run, with what it found, and starts nothing (D274).
+                const ranOf = (c: Check): Flow<Ran> => {
+                  const cannot = ws.graph.unable?.get(c.run.kind)
+                  return cannot === undefined ? checks.run(c, siteOf(place)) : end({ result: "cannot", found: cannot })
+                }
+                return decide(each(doing, (c) => decide(ranOf(c), (r) => end([c.name, r] as const))), (more) => end({ again: { i: i + 1, ran: [...ran, ...more] } }))
               }, { rounds: order.length + 1, leave: (c) => c.ran })
               return decide(checked, (ran) =>
                 decide(each(taking, (v) => decide(files.exists(at(here.folder, foundPath(v.name))), (there) => end([v.name, there ? { found: foundPath(v.name) } : {}] as const))), (found): Flow<Snapshot, Fault> => {

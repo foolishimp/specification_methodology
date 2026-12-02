@@ -112,6 +112,12 @@
             "into": "tests",
             "deferred": "Deferred"
           }
+        },
+        {
+          "name": "the tests name what they cite by a stable name",
+          "run": {
+            "kind": "references"
+          }
         }
       ],
       "depends": [
@@ -147,6 +153,12 @@
             "from": "requirements",
             "into": "code",
             "deferred": "Deferred"
+          }
+        },
+        {
+          "name": "the code names what it cites by a stable name",
+          "run": {
+            "kind": "references"
           }
         }
       ],

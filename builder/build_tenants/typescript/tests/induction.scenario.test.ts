@@ -30,7 +30,7 @@ import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { build, clean, fixturesLike, inducted, inForceAt, methodGraph, ONE_BY_ONE, seenGraph, onMain, placesIn, S1_FIXTURES, S1_TICKET, s1ToRequirements, s1Whole, temporary, testsPass, ticketFields, until, Workspace, write, wroteAll, type LogEntry, type Said, resolvedOnMain } from "./scenario_driver.js"
-import { checksOf } from "../src/algorithms/well_formed.js"
+import { checksOf, declaredAt } from "../src/algorithms/well_formed.js"
 import { reference, sequence, type Term } from "../src/graph/terms.js"
 import { writeTerm } from "../src/graph/written.js"
 import { strays } from "./event_log_terms.js"
@@ -272,9 +272,10 @@ describe("CALCULUS L3, D188: where the build writes no code, the code's checks a
   }, 180_000)
 
   it("the design's and the tests' checks are logged as run, and the code's are not; each time the build is left open it names the code and none of the code's checks", () => {
-    const build = methodGraph().graph.vectors.find((v) => v.name === "write-build")
-    const ofCode = new Set((build === undefined ? [] : checksOf(methodGraph(), build)).map((c) => c.name).filter((n) => n.startsWith("the tests pass") || n.startsWith("the code ")))
-    expect(ofCode.size).toBe(2)
+    // The code's checks in the graph as the run saw it: with the code's reference check where the manager has one (D272, D274).
+    const graph = seenGraph(ws)
+    const ofCode = new Set(declaredAt(graph, "code").map((c) => c.name))
+    expect([...ofCode].sort()).toEqual(["the code names every requirement and no other", ...(graph.unrun?.has("references") === true ? [] : ["the code names what it cites by a stable name"]), "the tests pass"])
     const run = new Set(log.filter((e) => e.vector === "write-build" && e.check !== undefined).map((e) => e.check))
     expect([...run].sort()).toEqual(["the design names every requirement and no other", "the tests name every requirement and no other"])
     const open = log.filter((e) => e.event === "vector left open" && e.vector === "write-build")

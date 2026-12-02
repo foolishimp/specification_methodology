@@ -77,14 +77,27 @@ is and installs the release. Where a run says the release was not verified,
 put it right before the next run.
 
 Each run also has that manager check the pages its sessions write of the
-intent, the product definition, the requirements and the design: that each
-names what it cites by a stable name, such as a file and its heading or an
-id, and copies no release version, content digest or position such as a
-section number. This is the method's reference check, `stdo check-references`;
-a page that breaks it leaves the step open, and what the check found names
-the line. A run asks the manager once whether it has the check. A manager
-that has none, such as one released before the check, is still used for all
-else, and the run says once:
+intent, the product definition, the requirements, the design, the tests and
+the code: that each names what it cites by a stable name, such as a file and
+its heading or an id, and copies no release version, content digest or
+position such as a section number. This is the method's reference check,
+`stdo check-references`. Where the product's definition file records that the
+product has adopted the method's rule of reference binding, as set-up records
+on a release that lets it, a page that breaks the rule leaves the step open,
+and what the check found names the line. Where it records no adoption, the
+check measures the pages and judges none: the step goes on, and the run says
+once how many lines the check found:
+
+```
+The method's reference check measured this product's pages and judged none, since the definition file <file> records no adoption of its rule: it found <n> lines that cite by a copied value or a position; stdo check-references --definition <file> lists them.
+```
+
+A run asks the manager once whether it has the check. Where the definition
+file records adoption and the manager has none, such as one released before
+the check, each reference check cannot be run: the run stops and says to
+install the manager of the method release the definition file names. Where it
+records no adoption, a manager that has no check is still used for all else,
+and the run says once:
 
 ```
 The method's manager has no reference check, so this run checked no page for how it cites what it names.
@@ -418,8 +431,8 @@ session's commit on main can take in work you had not committed outside the
 folder; then that commit alone holds it. Take it out, `git show
 <commit>:<path>` with the path the run names, before you put main back. Where
 main moves again and a file there differs from what you said yes to, you are
-asked again. A move of main that changes no file is named, as below, and asks
-nothing. What main gains while no session's identities are kept, as between
+asked again. A move of main that changes no file is named among the branches that
+changed while a session worked, and asks nothing. What main gains while no session's identities are kept, as between
 two runs when no ruling is awaited, a commit of yours on main or an edit of a
 ticket there among it, the next run takes in with no question. A withdrawal or
 a putting back of the ticket asks nothing either, and main is taken into the
@@ -488,7 +501,8 @@ repository, what git lists as changed or untracked outside the workspace's
 folder. What differs it names as changed while the session worked, at most 20
 for each session, with how many there are. Main is named among them as any
 other branch. None of it holds the ticket, save main where it changed a file
-of the folder: each such file is put to you, as above, and the run's words
+of the folder: each such file is put to you in the question on what changed
+on main, and the run's words
 then say so of main. After a run cut off while its session worked, the next
 run says it cannot tell what changed among them.
 
@@ -620,7 +634,8 @@ read as it stands.
   stdo/<ticket>`, and start a run again.
 
 A file that changed while a session worked, outside what its step writes,
-does not stop a run: the run waits for your ruling on it, as above. One case
+does not stop a run: the run waits for your ruling on it, as "What changed
+while a session worked" says. One case
 does: a symbolic link to a folder, or one whose target is not there, that
 appears while a session works stops the run with git's own words, and each
 run and answer after it is refused until you remove the link or have git

@@ -321,10 +321,15 @@ describe("REQ-METHOD-006 induction chooses the graph functions", () => {
     ])
   })
 
-  it("the build rests on the requirements, runs the checks of the design, the tests and the code, as the vectors that write each alone do, and has one evaluation and the user's decision", () => {
+  it("the build rests on the requirements, runs the checks of the design, the tests and the code, as the vectors that write each alone do, the reference checks of the three among them (REQ-METHOD-007), and has one evaluation and the user's decision", () => {
     const build = vector("write-build")
     expect(arrow("write-build")).toEqual([["design", "tests", "code"], ["requirements"]])
     expect(checksOf(method, build)).toEqual(["write-design", "write-tests", "write-code"].flatMap((name) => checksOf(method, vector(name))))
+    expect(checksOf(method, build).filter((c) => c.run.kind === "references").map((c) => c.name)).toEqual([
+      "the design names what it cites by a stable name",
+      "the tests name what they cite by a stable name",
+      "the code names what it cites by a stable name"
+    ])
     expect(against(method, build)).toEqual(["requirements"])
     expect(build.decision).toEqual({})
     expect(build.frames).toEqual({ work: { name: "write-build", revision: 1 }, evaluation: { name: "judge-build", revision: 1 } })

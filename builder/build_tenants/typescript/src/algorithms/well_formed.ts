@@ -79,6 +79,11 @@ export interface WellFormed {
   readonly below: ReadonlyMap<string, ReadonlySet<string>>
   /** The kinds of check this framework cannot run where it is, which it leaves out wherever they are declared (`without`, D272). */
   readonly unrun?: ReadonlySet<Run["kind"]>
+  /**
+   * The kinds of check this framework cannot run where it is but keeps where they are declared, each with what it found: such a check
+   * cannot be run, and says so with those words (`unable`, D274).
+   */
+  readonly unable?: ReadonlyMap<Run["kind"], string>
 }
 
 export type Verdict = { readonly yes: WellFormed } | { readonly no: readonly Reason[] }
@@ -103,6 +108,12 @@ export const declaredAt = (graph: WellFormed, at: string): readonly Check[] =>
  * it and no packet names it. What a node declares of itself, and so its identity, is unchanged (D168, D272).
  */
 export const without = (graph: WellFormed, kind: Run["kind"]): WellFormed => ({ ...graph, unrun: new Set([...(graph.unrun ?? []), kind]) })
+
+/**
+ * The graph as a run sees it where the framework cannot run checks of `kind` and must not leave them out: each stays where it is
+ * declared, and cannot be run, with `found` as what it found. What a node declares of itself is unchanged (D168, D274).
+ */
+export const unable = (graph: WellFormed, kind: Run["kind"], found: string): WellFormed => ({ ...graph, unable: new Map([...(graph.unable ?? []), [kind, found]]) })
 
 /** Whether the graph declares, anywhere, a check of `kind`. */
 export const declares = (graph: WellFormed, kind: Run["kind"]): boolean =>

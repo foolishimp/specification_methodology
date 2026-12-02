@@ -76,7 +76,7 @@ import { AS_IT_WAS } from "../algorithms/stands.js"
 import type { Changed } from "../algorithms/trespass.js"
 import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
-import { declares, without } from "../algorithms/well_formed.js"
+import { declares, unable, without } from "../algorithms/well_formed.js"
 import { Checks } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused } from "../services/git.js"
@@ -91,7 +91,7 @@ import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stood
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
 import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
-import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
+import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, REFERENCE_BINDING, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
 /** The limit on active tickets while REQ-FLOW-009 is not in force (REQ-PARAM-001). */
 const LIMIT = 1
@@ -295,15 +295,36 @@ const runOn = (root: string, on: string | undefined, within: string, named: stri
 /** The run's words where its graph declares a reference check and the method's manager has none (REQ-METHOD-007, D272). */
 const NO_REFERENCES = `The method's manager has no reference check, so this run checked no page for how it cites what it names. ${MANAGER}`
 
+/** What a reference check finds where the manager has none and the definition file records the product's adoption of the rule: what to install (REQ-METHOD-007, D274). */
+const toInstall = (definition: string): string =>
+  `the definition file ${definition} records adoption of the method's rule of reference binding, and the method's manager first on your PATH has no reference check: install the manager of the method release the definition file names, which has stdo check-references, first on your PATH, and start a run again. ${MANAGER}`
+
 /**
  * The workspace as the run sees it: where its graph declares a reference check, the method's manager is asked once, before any check of the
- * run, whether it has one, and where it has none the checks of that kind are left out, with the run's words on it (REQ-METHOD-007, D272).
+ * run, whether it has one. Where it has none and the definition file records the product's adoption of the rule, each such check stays and
+ * cannot be run, saying what to install; where it has none and the definition records no adoption, the checks of that kind are left out,
+ * with the run's words on it (REQ-METHOD-007, D272, D274).
  */
 const checkable = (ws: Workspace): Flow<{ readonly ws: Workspace; readonly said: readonly string[] }> =>
   !declares(ws.graph, "references")
     ? end({ ws, said: [] })
     : using(Checks, (checks) => decide(checks.runs("references", ws.root), (has) =>
-      end(has ? { ws, said: [] } : { ws: { ...ws, graph: without(ws.graph, "references") }, said: [NO_REFERENCES] })))
+      end(has
+        ? { ws, said: [] }
+        : (ws.adopted ?? []).includes(REFERENCE_BINDING)
+        ? { ws: { ...ws, graph: unable(ws.graph, "references", toInstall(ws.settings.definition)) }, said: [] }
+        : { ws: { ...ws, graph: without(ws.graph, "references") }, said: [NO_REFERENCES] })))
+
+/** The run's words where a reference check of the run measured the product's pages: once, with how many lines the measures found (REQ-METHOD-007, D274). */
+export const measuredWords = (definition: string, lines: number): string =>
+  `The method's reference check measured this product's pages and judged none, since the definition file ${definition} records no adoption of its rule: it found ${lines} ${lines === 1 ? "line that cites" : "lines that cite"} by a copied value or a position; stdo check-references --definition ${definition} lists them.`
+
+/** The run's words once it has ended, with the line on what its reference checks measured where any measured (D274). */
+const withMeasured = (definition: string, f: Flow<Built, Fault>): Flow<Built, Fault> =>
+  decide(f, (b) => using(Checks, (checks) => decide(checks.measured(), (m) => {
+    const lines = [...m.values()].reduce((a, n) => a + n, 0)
+    return end(m.size === 0 ? b : { ...b, noted: [...(b.noted ?? []), measuredWords(definition, lines)] })
+  })))
 
 /** `run'` past the release check. */
 const runOnMain = (root: string, on: string | undefined, within: string, named: string | undefined, run: string): Flow<Built, Fault> =>
@@ -311,7 +332,7 @@ const runOnMain = (root: string, on: string | undefined, within: string, named: 
     if ("refused" in opened) {
       return end(built({ ending: "refused", why: opened.refused.some((r) => r.where === ".stdo-builder") ? "not set up" : "not well formed", reasons: opened.refused }))
     }
-    return decide(checkable(opened), (c) => withSaid(c.said, runOpened(root, on, within, named, run, c.ws)))
+    return decide(checkable(opened), (c) => withSaid(c.said, withMeasured(c.ws.settings.definition, runOpened(root, on, within, named, run, c.ws))))
   })
 
 /** `run'` on the workspace opened, as the run sees it. */
