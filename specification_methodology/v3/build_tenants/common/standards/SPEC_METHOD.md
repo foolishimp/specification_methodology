@@ -708,7 +708,8 @@ other rules of this section hold in those places too (P6, P4b).
 
 A cited element keeps its id while it is live, and its heading unless
 each citation of the heading changes with it: the Reference check lists
-what cites a heading or id and reports a citation that resolves to nothing.
+what cites a heading or id, in the citation forms it names, and reports a
+citation that resolves to nothing.
 An id is never renumbered or reused for another element: a new element is appended or
 takes a new id, and a withdrawn one leaves its id retired, under
 [IDENTITY, Stability](IDENTITY.md#stability) (P3).
@@ -732,11 +733,13 @@ of the [Specification surface rule](#specification-surface-rule): the
 selector binding is the Product Definition, and an immutable release fact
 is stated in a release or evidence record (P3).
 
-Adoption. A Product that enters on a basis carrying this rule keeps it
-from its first page. A Product governed on an earlier basis adopts it by
-its own admitted work item. A Product records its adoption in its Product
-Definition, at `constitution.stdo.adopted`; until it does, this rule is not
-a predicate over that Product's pages (P6, P2).
+Adoption. A Product records its adoption of this rule in its Product
+Definition, at `constitution.stdo.adopted`. Once it records adoption, this
+rule is a predicate over its pages; until then, the Reference check
+measures them. The definition template of a basis that carries this rule
+records adoption, so a Product made from that template keeps the rule from
+its first page. A Product governed on an earlier basis adopts it by its own
+admitted work item (P6, P2).
 
 Purpose and material relation: a copied identity is a second binding of
 one fact. Each change of release, file or order then breaks every copy,
