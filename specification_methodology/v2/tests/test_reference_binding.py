@@ -318,6 +318,65 @@ class NewProjectSteelThread(unittest.TestCase):
                 ],
             )
 
+    def test_the_guides_copy_and_basis_steps_alone_leave_no_dead_citation(self) -> None:
+        """A reader may run the check as soon as the guide names it, after its copy and basis steps.
+
+        The copied definition's bounded context cites
+        `./specification/PRODUCT.md#product-terms`, so the guide's copy step
+        writes every page that the copied templates cite. The template-copy
+        pairs and the basis step are read from the guide, not restated here.
+        """
+        guide = GUIDE.read_text(encoding="utf-8")
+        section = guide[guide.index("\n### New Project\n"):]
+        section = section[: section.index("\n## ", 1)]
+        resolved = dict(
+            re.findall(
+                r'(STDO_\w+_PATH)="\$\(\s*stdo resolve \\\s*'
+                r'"stdo://releases/\$\{STDO_CUT\}/standards/templates/([^"]+)"',
+                section,
+            )
+        )
+        call = re.search(r'"\$STDO_PYTHON" - \\\n(.*?)<<\'PY\'\n', section, flags=re.S).group(1)
+        pairs = re.findall(r'"\$(STDO_\w+_PATH)" (\./\S+)', call)
+        self.assertEqual(len(pairs), len(resolved))
+        basis = re.search(r"<<'PYBASIS'\n(.*?)\nPYBASIS\n", section, flags=re.S).group(1)
+        self.assertLess(section.index(basis), section.index("stdo check-references --definition"))
+        templates = {name: (SHIPPED_TEMPLATES / name).read_bytes() for name in SETUP_TEMPLATES}
+        standards = {page.name: page.read_bytes() for page in (SOURCE / "standards").glob("*.md")}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = ReleaseFixture(root)
+            write(fixture.project_root / "specification/standards/schemas/product-definition.schema.json", "").write_bytes(
+                (SOURCE / "standards/schemas/product-definition.schema.json").read_bytes()
+            )
+            for name, data in templates.items():
+                write(fixture.project_root / "specification/standards/templates" / name, "").write_bytes(data)
+            for name, data in standards.items():
+                write(fixture.project_root / "specification/standards" / name, "").write_bytes(data)
+            run_git(fixture.repository, "add", ".")
+            run_git(fixture.repository, "commit", "-qm", "setup templates")
+            run_git(fixture.repository, "tag", "-a", "v1.0.0-rc.2", "-m", "RC2")
+            store = Store(root / "store")
+            installed = store.install(str(fixture.repository), "v1.0.0-rc.2")
+            project = root / "product"
+            project.mkdir()
+            arguments = []
+            for variable, target in pairs:
+                arguments += [str(store.resolve(f"{installed.uri}standards/templates/{resolved[variable]}")), target]
+            copied = subprocess.run(
+                [sys.executable, "-c", setup_script(), *arguments],
+                cwd=project, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(copied.returncode, 0, copied.stderr)
+            bound = subprocess.run(
+                [sys.executable, "-c", basis, "./stdo_default.json", "v1.0.0-rc.2", "1.0.0", installed.manifest_sha256],
+                cwd=project, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(bound.returncode, 0, bound.stderr)
+            report = check_references(project / "stdo_default.json", store=store)
+            self.assertEqual(lines_of(report), [])
+            self.assertEqual((report["valid"], report["standing"]), (True, "predicate"))
+
     def test_a_new_project_names_its_release_in_one_authored_place(self) -> None:
         """The release, its cut and its manifest digest, is written once: the basis.
 

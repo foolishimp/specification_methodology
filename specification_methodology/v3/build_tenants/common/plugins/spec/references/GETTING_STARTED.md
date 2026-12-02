@@ -514,8 +514,10 @@ names every standard and frame. `stdo resolve
 
 The Product lives in its own source project directory, an existing
 repository or a new one; set `STDO_PRODUCT_DIR` to it. In the same shell,
-work from there, then resolve and copy the Product Definition and Project
-Reference-Frame Basis templates from the installed cut:
+work from there, then resolve and copy the Product Definition, Product and
+Project Reference-Frame Basis templates from the installed cut. The
+definition's bounded context cites the Product page's Product Terms heading,
+so that page exists before the first reference check:
 
 ```sh
 : "${STDO_PRODUCT_DIR:?set STDO_PRODUCT_DIR to the source project directory of the Product}"
@@ -526,6 +528,11 @@ STDO_TEMPLATE_PATH="$(
     "stdo://releases/${STDO_CUT}/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" |
     "$STDO_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["path"])'
 )"
+STDO_PRODUCT_TEMPLATE_PATH="$(
+  stdo resolve \
+    "stdo://releases/${STDO_CUT}/standards/templates/PRODUCT_TEMPLATE.md" |
+    "$STDO_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["path"])'
+)"
 STDO_FRAME_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md" |
@@ -534,6 +541,7 @@ STDO_FRAME_TEMPLATE_PATH="$(
 
 "$STDO_PYTHON" - \
   "$STDO_TEMPLATE_PATH" ./stdo_default.json \
+  "$STDO_PRODUCT_TEMPLATE_PATH" ./specification/PRODUCT.md \
   "$STDO_FRAME_TEMPLATE_PATH" ./specification/REFERENCE_FRAME_BASIS.md <<'PY'
 import os
 import pathlib
