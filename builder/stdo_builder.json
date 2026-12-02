@@ -1,5 +1,5 @@
 {
-  "$schema": "stdo://releases/v3.3.0-rc.7/standards/schemas/product-definition.schema.json",
+  "$schema": "stdo://releases/v3.3.0-rc.10/standards/schemas/product-definition.schema.json",
   "kind": "stdo.product-definition",
   "product": {
     "definition_id": "urn:stdo:product-definition:stdo-builder",
@@ -17,8 +17,8 @@
       },
       "selector": "stdo://channels/3.3.0",
       "basis": {
-        "uri": "stdo://releases/v3.3.0-rc.7/",
-        "manifest_sha256": "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+        "uri": "stdo://releases/v3.3.0-rc.10/",
+        "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
       }
     },
     "additional_authorities": [
@@ -63,7 +63,7 @@
       {
         "uri": "./specification/PRODUCT.md#how-this-product-reads-the-method",
         "overrides": [
-          "stdo://releases/v3.3.0-rc.7/standards/ODD.md"
+          "stdo://releases/v3.3.0-rc.10/standards/ODD.md"
         ],
         "authority": [
           "./specification/INTENT.md#guard-rails"
