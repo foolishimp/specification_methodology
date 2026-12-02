@@ -2,3 +2,6 @@
 # the frame pages, and the frame manifest, whose section digests and sizes it records.
 build_tenants/common/standards/frames/*.md linguist-generated
 build_tenants/common/standards/frames/FRAME_INPUTS.json linguist-generated
+# The file the heading-map generator (.ai-workspace/common-build/heading-map/generate_heading_map.py)
+# writes: the map from the predecessor release's numbered headings to the present ones.
+build_tenants/common/plugins/spec/references/HEADING_MAP.md linguist-generated
