@@ -47,6 +47,15 @@ def load(name, path):
 gf = load('generate_frames', HERE / 'generate_frames.py')
 cf = load('check_frames', HERE / 'check_frames.py')
 
+
+def writable_copy(source, target):
+    """A copy of a tree that a test may edit, whatever the source's modes: `--root` may name a
+    read-only installed tree, whose modes a plain copy would keep."""
+    shutil.copytree(source, target, symlinks=True, copy_function=shutil.copyfile)
+    for path in [Path(target), *Path(target).rglob('*')]:
+        if path.is_dir() and not path.is_symlink():
+            path.chmod(path.stat().st_mode | 0o700)
+
 # Frozen comparison only: the two parsing operations formerly imported from
 # bounded_step.py (SHA-256 f92ca26b3e4fda953d8732f0665861d54a9121df67451ea90f981555c6ffe81d).
 # The old actor runner is neither a dependency nor an invoked test capability.
@@ -932,7 +941,7 @@ class TenantFrames(unittest.TestCase):
         check derives applicability from the bound anchors and fails it."""
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch) / 'tenant'
-            shutil.copytree(TENANT, root, symlinks=True, copy_function=shutil.copyfile)
+            writable_copy(TENANT, root)
             inputs = root / gf.INPUTS_RELATIVE
             manifest = json.loads(inputs.read_text(encoding='utf-8'))
             entry = next(f for f in manifest['frames'] if f['id'] == 'product-composition')
@@ -1109,7 +1118,7 @@ class SectionPins(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.root = Path(self.dir.name)
-        shutil.copytree(TENANT / 'standards', self.root / 'standards')
+        writable_copy(TENANT / 'standards', self.root / 'standards')
         self.inputs = self.root / gf.INPUTS_RELATIVE
         self.manifest = json.loads(self.inputs.read_text())
         self.assertNotIn('owner_sha256', self.inputs.read_text())
