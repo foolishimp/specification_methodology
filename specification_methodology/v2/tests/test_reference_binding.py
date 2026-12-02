@@ -13,6 +13,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -159,8 +160,6 @@ def new_project(
     for name, page in NEW_PROJECT_PAGES.items():
         if name in resolved and not (project / page).exists():
             write(project / page, "").write_bytes(resolved[name].read_bytes())
-    # The layout the template's definition declares: its build tenant's design directory.
-    (project / "build_tenants/default/design").mkdir(parents=True, exist_ok=True)
     install_bootstrap(definition, store)
     return project, definition, store
 
@@ -215,6 +214,14 @@ class NewProjectSteelThread(unittest.TestCase):
             checked.add("stdo_default.json")
             self.assertEqual(report["files_checked"], len(checked))
             self.assertIn("0 breaches in 0 of 8 checked files", render_text(report))
+            # the build tenant the definition declares is not written yet: listed, and not a failure
+            self.assertEqual(
+                report["not_read"],
+                [
+                    {"path": "build_tenants/default", "reason": "declared, not yet written"},
+                    {"path": "build_tenants/default/design", "reason": "declared, not yet written"},
+                ],
+            )
 
     def test_a_new_project_from_the_shipped_templates_inherits_only_their_breaches(
         self,
@@ -1023,6 +1030,8 @@ class PlacesByKind(unittest.TestCase):
             )
             with self.assertRaises(StdoError):
                 check_references(definition, [root.parent])
+            # a path that holds no declared surface
+            write(root / ".ai-workspace/sprints/S-1.md", "# Sprint\n")
             with self.assertRaises(StdoError):
                 check_references(definition, [root / ".ai-workspace"])
 
@@ -1369,8 +1378,8 @@ SILENCED_KINDS = ["release-version", "content-digest", "section-number", "ordina
 class NoSilencing(unittest.TestCase):
     """The review's silencing cases: no file name, folder name, attribute on a page the
     definition declares as specification or design, or kind value alone exempts a page;
-    a missing surface, an unreadable page and a symlink make the report invalid; and
-    the report lists every file and directory it did not read, with the reason."""
+    an unreadable page and a symlink make the report invalid; and the report lists
+    every file and directory it did not read, with the reason."""
 
     def kinds_in(self, report: dict, path: str) -> list[str]:
         return [kind for p, _, kind, _ in lines_of(report) if p == path]
@@ -1473,10 +1482,8 @@ class NoSilencing(unittest.TestCase):
                 ],
             )
 
-    def test_a_missing_surface_an_unreadable_page_and_a_symlink_make_the_report_invalid(self) -> None:
+    def test_an_unreadable_page_and_a_symlink_make_the_report_invalid(self) -> None:
         cases = {
-            "missing surface": lambda root, definition: with_tenant(
-                definition, design=["./build_tenants/main/desing/"]),
             "NUL byte": lambda root, definition: (root / "build_tenants/main/design/nul.md").write_bytes(
                 b"# Nul\n\n" + SILENCED.encode() + b"\x00\n"),
             "Latin-1 byte": lambda root, definition: (root / "build_tenants/main/design/latin1.md").write_bytes(
@@ -1487,7 +1494,6 @@ class NoSilencing(unittest.TestCase):
                 root / "specification/INTENT.md"),
         }
         expected = {
-            "missing surface": ("build_tenants/main/desing", "declared surface does not exist"),
             "NUL byte": ("build_tenants/main/design/nul.md", "page is not UTF-8 text: it holds a NUL byte"),
             "Latin-1 byte": ("build_tenants/main/design/latin1.md", "page is not UTF-8 text"),
             "symlinked directory": ("specification/requirements/shared", "symlink"),
@@ -1543,6 +1549,104 @@ class NoSilencing(unittest.TestCase):
             write(root / ".ai-workspace/sprints/S-1.md", SILENCED)
             report = check_references(definition)
             self.assertIn({"path": ".ai-workspace/sprints", "reason": "record root the definition declares"}, report["not_read"])
+
+
+NOT_YET = "declared, not yet written"
+
+
+def set_up_product(root: Path) -> Path:
+    """A Product as a builder sets it up: its definition declares the goals page and a
+    build tenant's design, code and tests, none of them written yet."""
+    definition = product(root)
+    with_tenant(
+        definition,
+        design=["./build_tenants/main/design/#design"],
+        implementation=["./build_tenants/main/code/#code", "./build_tenants/main/tests/#tests"],
+    )
+    (root / "specification/GOALS.md").unlink()
+    shutil.rmtree(root / "build_tenants")
+    return definition
+
+
+class UnderConstruction(unittest.TestCase):
+    """A Product under construction declares surfaces it has not written yet, as a Product a
+    builder has just set up declares its goals and its build tenant's design, code and tests.
+    The report lists each among what it did not read and does not fail for it. A path the
+    caller names that does not exist, and a run that reads no file, make the report invalid."""
+
+    UNWRITTEN = [
+        {"path": "build_tenants/main/code", "reason": NOT_YET},
+        {"path": "build_tenants/main/design", "reason": NOT_YET},
+        {"path": "build_tenants/main/tests", "reason": NOT_YET},
+        {"path": "specification/GOALS.md", "reason": NOT_YET},
+    ]
+
+    def test_a_product_just_set_up_is_checked_and_lists_what_is_not_yet_written(self) -> None:
+        for adopted in (False, True):
+            with self.subTest(adopted=adopted), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = set_up_product(root)
+                if adopted:
+                    record_adoption(definition)
+                intent = str(root / "specification/INTENT.md")
+                report = check_references(definition)
+                self.assertEqual((report["valid"], report["invalid"]), (True, []))
+                self.assertEqual(report["not_read"], self.UNWRITTEN)
+                code, text = run_main("check-references", "--definition", str(definition))
+                self.assertEqual(code, 0, text)
+                self.assertIn(f"not read: specification/GOALS.md: {NOT_YET}", text.splitlines())
+                # as a builder calls it: on the page a session wrote, as data
+                code, text = run_main("check-references", "--definition", str(definition), "--json", intent)
+                self.assertEqual(code, 0, text)
+                narrowed = json.loads(text)
+                self.assertEqual((narrowed["valid"], narrowed["invalid"], narrowed["files_checked"]), (True, [], 1))
+
+                # the one page cites a section by its number
+                write(root / "specification/INTENT.md", "# Intent\n\nWhy, under §4.\n")
+                breach = [("specification/INTENT.md", 3, "section-number", "§4")]
+                report = check_references(definition)
+                self.assertEqual(lines_of(report), breach)
+                self.assertEqual((report["invalid"], report["not_read"]), ([], self.UNWRITTEN))
+                self.assertEqual(report["standing"], "predicate" if adopted else "measure")
+                code, text = run_main("check-references", "--definition", str(definition), "--json", intent)
+                self.assertEqual(code, 1 if adopted else 0, text)
+                narrowed = json.loads(text)
+                self.assertEqual((lines_of(narrowed), narrowed["invalid"]), (breach, []))
+
+    def test_a_named_path_that_does_not_exist_makes_the_report_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = set_up_product(root)
+            record_adoption(definition)
+            for named in ("specification/requirements/MISSING.md", "build_tenants/main/design"):
+                with self.subTest(named):
+                    report = check_references(definition, [root / named])
+                    self.assertEqual(report["invalid"], [{"path": named, "reason": "named path does not exist"}])
+                    self.assertFalse(report["valid"])
+                    code, text = run_main("check-references", "--definition", str(definition), str(root / named))
+                    self.assertEqual(code, 2, text)
+                    self.assertIn(f"invalid: {named}: named path does not exist", text.splitlines())
+
+    def test_a_run_that_reads_no_file_makes_the_report_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = set_up_product(root)
+            code_surface = root / "build_tenants/main/code"
+            code_surface.mkdir(parents=True)
+            (code_surface / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+            report = check_references(definition, [code_surface])
+            self.assertEqual(report["files_checked"], 0)
+            self.assertEqual(report["invalid"], [{"path": "build_tenants/main/code", "reason": "no file read"}])
+            self.assertEqual(
+                report["not_read"], [{"path": "build_tenants/main/code/logo.png", "reason": "binary file, not a page"}]
+            )
+            # a measure too: whatever the standing, a run that read nothing exits 2
+            code, text = run_main("check-references", "--definition", str(definition), str(code_surface))
+            self.assertEqual(code, 2, text)
+            self.assertIn("invalid: build_tenants/main/code: no file read", text.splitlines())
+            write(code_surface / "main.py", "print('hello')\n")
+            report = check_references(definition, [code_surface])
+            self.assertEqual((report["invalid"], report["files_checked"]), ([], 1))
 
 
 class MethodReleaseAtTheBasis(unittest.TestCase):

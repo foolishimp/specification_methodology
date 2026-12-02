@@ -16,11 +16,13 @@ the files, never from a list of files:
   sprints) are records, not pages, and are not walked; nor is a
   version-control store (`.git`, `.hg`, `.svn`, `.bzr`). No other folder is
   skipped by its name.
-- A declared surface that does not exist, a symlink on a declared surface and
-  a page (Markdown, text or JSON by its extension, or any file without a NUL
-  byte) that is not UTF-8 text make the report invalid; a binary file that is
-  not a page is not read. The report lists every file and directory on a
-  declared surface that it did not read, with the reason.
+- A symlink on a declared surface and a page (Markdown, text or JSON by its
+  extension, or any file without a NUL byte) that is not UTF-8 text make the
+  report invalid, as do a path the caller names that does not exist and a run
+  that reads no file. A declared surface not yet written, as in a Product
+  under construction, and a binary file that is not a page are not read. The
+  report lists every file and directory on a declared surface that it did not
+  read, with the reason.
 - Check fixtures a build tenant declares (`fixtures`) hold breaches on
   purpose, as test inputs; they are not authored pages and are not checked.
   Each lies inside the tenant's root and is not the root itself, or the
@@ -163,6 +165,12 @@ _MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
 _PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
 # A version-control store is the history of the files, not one of them.
 _VERSION_CONTROL_STORES = frozenset({".git", ".hg", ".svn", ".bzr"})
+# A Product under construction declares surfaces before it writes them: such a
+# surface is not read and does not make the report invalid. A path the caller
+# names that does not exist, and a run that reads no file, do.
+NOT_YET_WRITTEN = "declared, not yet written"
+NAMED_ABSENT = "named path does not exist"
+READ_NOTHING = "no file read"
 
 # The Adoption clause of Reference binding: the rule is a predicate over a
 # Product's pages once the Product records, in its definition, that it has
@@ -410,12 +418,15 @@ class Surfaces:
     basis: str = ""
     dependencies: tuple[tuple[Path, str], ...] = ()
     adoption_recorded: bool = False
-    # Each declared surface or located page that does not exist or is reached
-    # through a symlink, with the reason: such a report is invalid.
+    # Each declared surface or located page that is reached through a symlink,
+    # with the reason: such a report is invalid.
     problems: tuple[tuple[Path, str], ...] = ()
     # The Product Definitions the definition locates: itself and each one its
     # composition names inside product.source_project.
     definitions: frozenset[Path] = frozenset()
+    # Each declared surface or located page not yet written, as in a Product
+    # under construction: listed as not read.
+    unwritten: tuple[Path, ...] = ()
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -441,7 +452,7 @@ def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
 
 
 def _declared_problem(reference: Any, root: Path) -> tuple[Path, str] | None:
-    """A declared path that is reached through a symlink or does not exist."""
+    """A declared path that is reached through a symlink or is not yet written."""
     if not isinstance(reference, str) or not reference:
         return None
     parsed = urlparse(reference)
@@ -453,7 +464,7 @@ def _declared_problem(reference: Any, root: Path) -> tuple[Path, str] | None:
         if current.is_symlink():
             return current, "symlink"
     if not os.path.lexists(current):
-        return current, "declared surface does not exist"
+        return current, NOT_YET_WRITTEN
     return None
 
 
@@ -482,10 +493,16 @@ def definition_surfaces(path: Path | str) -> Surfaces:
 
     surfaces: list[tuple[str, Path]] = []
     problems: list[tuple[Path, str]] = []
+    unwritten: list[Path] = []
 
     def declared(reference: Any) -> None:
         problem = _declared_problem(reference, root)
-        if problem is not None and problem not in problems:
+        if problem is None:
+            return
+        if problem[1] == NOT_YET_WRITTEN:
+            if problem[0] not in unwritten:
+                unwritten.append(problem[0])
+        elif problem not in problems:
             problems.append(problem)
 
     def add(label: str, reference: Any) -> None:
@@ -597,7 +614,7 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         tuple(sorted(located)), frozenset(basis_values), tuple(sorted(fixtures)),
         str(stdo_basis.get("uri", "")), tuple(sorted(dependencies)),
         isinstance(adopted, list) and RULE_NAME in adopted,
-        tuple(problems), frozenset(definitions),
+        tuple(problems), frozenset(definitions), tuple(unwritten),
     )
 
 
@@ -628,7 +645,7 @@ def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path,
         yield "not-read", surface, RECORD_ROOT
         return
     if surface.is_symlink() or not os.path.lexists(surface):
-        return  # the definition's own problems name it
+        return  # the definition's problems or its unwritten surfaces name it
     if surface.is_file():
         yield "file", surface, ""
         return
@@ -1798,7 +1815,7 @@ class _Pages:
 def _read_pages(bound: Surfaces) -> _Pages:
     # Every entry on the declared surfaces, with the labels of the surfaces that hold it.
     labels: dict[Path, set[str]] = {}
-    not_read: dict[Path, str] = {}
+    not_read: dict[Path, str] = {path: NOT_YET_WRITTEN for path in bound.unwritten}
     invalid: dict[Path, str] = {path: reason for path, reason in bound.problems}
     for label, surface in bound.surfaces:
         for entry, path, reason in _walk(surface, bound.records):
@@ -1901,10 +1918,11 @@ def check_references(
     """The reference-binding report for one Product Definition's authored pages.
 
     The report is a predicate where the definition records the Product's
-    adoption of the rule, and otherwise a measure. A declared surface that does
-    not exist, a symlink on a declared surface and a page that is not UTF-8
-    text make it invalid. It lists every file and directory on a declared
-    surface that it did not read, with the reason. A heading citation that
+    adoption of the rule, and otherwise a measure. A symlink on a declared
+    surface, a page that is not UTF-8 text, a path in `paths` that does not
+    exist and a run that reads no file make it invalid. It lists every file and
+    directory on a declared surface that it did not read, with the reason,
+    among them a declared surface not yet written. A heading citation that
     resolves to no present heading or declared id is a dead citation; one into
     the basis's standards resolves where `store` holds the basis.
     """
@@ -1913,6 +1931,7 @@ def check_references(
     for value in selected:
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
+    absent = [value for value in selected if not os.path.lexists(value)]
 
     def chosen(path: Path) -> bool:
         return not selected or any(_within(path, value) for value in selected)
@@ -1922,7 +1941,7 @@ def check_references(
     protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
     texts = {path: text for path, text in pages.texts.items() if chosen(path)}
     documents, place_of = pages.documents, pages.place_of
-    if selected and not texts and not any(chosen(path) for path in labels):
+    if selected and not absent and not texts and not any(chosen(path) for path in labels):
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(labels, basis_root, bound.root)
@@ -1983,6 +2002,13 @@ def check_references(
         totals[breach.kind] += 1
         by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
     problems = {path for path, _ in bound.problems}
+    files_checked = sum(len(value) for key, value in places.items() if key not in SKIPPED_PLACES)
+    # A named path that does not exist, and a run that read no file, check nothing: the report is invalid.
+    for value in absent:
+        invalid.setdefault(value, NAMED_ABSENT)
+    if not files_checked:
+        for value in [value for value in selected if value not in absent] if selected else [bound.root]:
+            invalid.setdefault(value, READ_NOTHING)
     report: dict[str, Any] = {
         "kind": REPORT_KIND,
         "definition": str(bound.definition),
@@ -2005,9 +2031,7 @@ def check_references(
             for path, reason in sorted(invalid.items())
             if path in problems or chosen(path)
         ],
-        "files_checked": sum(
-            len(value) for key, value in places.items() if key not in SKIPPED_PLACES
-        ),
+        "files_checked": files_checked,
         "files_with_breaches": len(by_file),
         "places": {key: sorted(value) for key, value in sorted(places.items())},
         "not_read": [
