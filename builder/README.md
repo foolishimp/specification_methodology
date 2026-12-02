@@ -20,7 +20,8 @@ real work. The release notes on the releases page name it.
 2. Run `sh stdo-<version>/install.sh <folder>` and put `<folder>/bin` on your PATH.
 3. Follow [the getting-started guide](build_tenants/typescript/packaging/GETTING_STARTED.md).
 
-It needs Node.js 24 or later, git 2.38 or later, the program `ps`, python3,
+It needs Node.js 24 or later, git at the least version that the
+[parameters](specification/requirements/PARAMETERS.md) state, the program `ps`, python3,
 the method's release manager `stdo` first on the PATH and bound to the store
 that holds the product's method release, and an LLM agent command (Claude Code
 by default). The [install page](build_tenants/typescript/packaging/INSTALL.md)
