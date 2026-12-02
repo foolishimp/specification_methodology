@@ -597,11 +597,12 @@ A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,
 such as the byte total "routes 169318", counts and names no part.
-"Above" or "below" after a predicate or a named term, which a name
-cites, and the next step of a procedure name no place and are not
-positions; nor does "above" or "below" as a preposition before its object,
-such as `below the cutoff` or `the level below which`, or as a comparison
-after "or" or "and", such as `the minimum or above`. After the kind of a part of a page or of an element that
+"Above" or "below" after a named term, which a name cites, or after a
+predicate, such as `the level is below minimum`, and the next step of a
+procedure name no place and are not positions; nor does "above" or
+"below" as a preposition before its object, such as `below the cutoff` or
+`the level below which`, or as a comparison after "or" or "and", such as
+`the minimum or above`. After the kind of a part of a page or of an element that
 carries an id, such as a table, a requirement, a family, a decision or an
 acceptance criterion, the direction alone cites it, so it names a place,
 as does an ordinal, in words or digits, before that kind. The check knows an id by its form, a token of letters and

@@ -450,7 +450,8 @@ _ELEMENT_KINDS = (
 # ("the Upward propagation check above"), and above or below before an object, a
 # determiner, a pronoun, a relative pronoun, a number, a name or code, is a preposition
 # ("below the cutoff", "above every level", "below Goals", "the level below which"),
-# and after "or" or "and" a comparison ("the minimum or above"): none is one.
+# after "or" or "and" a comparison ("the minimum or above"), and after a predicate a
+# place of a quantity ("the level is below minimum"): none is one.
 _DETERMINER = r"(?:the|this|that|these|those|each|every|both|all)"
 _OBJECT = (
     r"(?:the|a|an|this|that|these|those|each|every|all|any|its|their|it|them|one|our|your"
@@ -458,8 +459,14 @@ _OBJECT = (
 )
 # A word of the noun phrase: in small letters, and no determiner, which opens the next phrase.
 _COMMON_WORD = r"(?!(?:" + _DETERMINER[3:-1] + r"|a|an)(?![-\w]))[a-z][\w-]*"
-# The word before the direction: no conjunction, after which the direction is a comparison.
-_LAST_WORD = r"(?!(?:or|and|nor)(?![-\w]))" + _COMMON_WORD
+# The word before the direction: no conjunction, after which the direction is a comparison,
+# and no predicate, after which it places a quantity ("the level is below minimum", "the
+# stock stays above zero").
+_PREDICATE = (
+    r"(?:or|and|nor|is|are|was|were|be|been|being|stays?|stayed|remains?|remained|falls?|fell"
+    r"|drops?|dropped|rises?|rose|goes|went|lies|sits?|sat|stands?|stood)"
+)
+_LAST_WORD = r"(?!" + _PREDICATE + r"(?![-\w]))" + _COMMON_WORD
 _DIRECTION = re.compile(
     r"(?<![-\w`])(?i:" + _DETERMINER + r")\s+(?P<position>(?:" + _COMMON_WORD + r"\s+){0,3}" + _LAST_WORD + r"\s+"
     r"(?:\((?:above|below)\)|(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`]))))"

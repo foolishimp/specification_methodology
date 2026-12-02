@@ -616,6 +616,8 @@ LAWFUL = [
     # the acceptance rerun's larder baseline: a threshold with "below which" and a range "or above"
     "Minimum: the stock level below which the household wants the item bought.",
     "A lot entry brings the level to the minimum or above, or the cutoff and below.",
+    # the reviewer's probe p04: a predicate before the direction, "is below minimum", places a quantity
+    "The alert kinds table is below minimum when the stock stays above zero or falls below cost.",
     "The layer of [the requirement](#req-new-001-first-requirement) above holds; it stays above it.",
     "The step Admission holds; B5 and 5B are values.",
     # the nearest lawful text to success by list order: the decision by its name, and an order of work
