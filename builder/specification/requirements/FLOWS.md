@@ -815,8 +815,8 @@ Acceptance:
   awaited.
 - REQ-FLOW-004-A15: The same, where the user answers no, removes what the session wrote and
   leaves the ticket's file as main then holds it: the next run asks again,
-  naming that file alone, and after the yes ends as above, with nothing of
-  the session on the ticket's branch.
+  naming that file alone, and after the yes ends as REQ-FLOW-004-A12 gives,
+  with nothing of the session on the ticket's branch.
 - REQ-FLOW-004-A16: A session moves its ticket's file to the done lane on main, or moves main
   back by one commit: the run waits for the user's ruling. After a no, and
   main put back to the commit it was on, the ticket is built to its end.

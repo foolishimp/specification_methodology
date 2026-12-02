@@ -288,7 +288,7 @@ describe("REQ-FLOW-004, REQ-FLOW-006: a no on a ticket whose file the user remov
     expect(named(no.again)).toEqual([`- ${activeFile(no.c)} (removed on main)`])
   })
 
-  it("REQ-FLOW-004 acceptance: after the yes it ends as above, with nothing of the session on the ticket's branch", async () => {
+  it("REQ-FLOW-004 acceptance: after the yes it ends as REQ-FLOW-004-A12 gives, with nothing of the session on the ticket's branch", async () => {
     const { c, yes, ended } = no
     expect(yes.code, yes.out).toBe(0)
     expect(ended.code, ended.out).toBe(2)

@@ -289,7 +289,7 @@ describe("REQ-FLOW-004, REQ-FLOW-001: a ticket withdrawn or put back while its s
     expect(put.done?.out).toContain(`The work on the ticket ${put.c.ticket} is done`)
   })
 
-  it("REQ-FLOW-004 acceptance: the same two, where the move is made while the ruling on a file outside the step is awaited: the next run waits for the ruling, names both, and after the yes ends as above", async () => {
+  it("REQ-FLOW-004 acceptance: the same two, where the move is made while the ruling on a file outside the step is awaited: the next run waits for the ruling, names both, and after the yes ends as REQ-FLOW-004-A12 and REQ-FLOW-004-A13 give", async () => {
     for (const [name, how] of [["removed, awaited", "removed"], ["backlog, awaited", "backlog"]] as const) {
       const o = theCase(name)
       expect(o.asked.code, o.asked.out).toBe(0)

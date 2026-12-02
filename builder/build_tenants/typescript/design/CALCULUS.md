@@ -207,7 +207,7 @@ run'     = read the record in main's settings >> read what is running (D197)
                         yes → put the folder on the branch it left >> end refused, naming the ticket, where main holds its file and that its branch holds the work, with what the user can do next; nothing of main taken in, no session started (D258) }
                    >> read main's board by git >> decide(take_up, with main taken as done, and the ticket whose record is still kept counted active, wherever main holds its file (D258)) {
                      none, no ticket active and none named → read snapshot of main
-                          >> decide(take_up, with done on main) { as below }
+                          >> decide(take_up, with done on main) { the branches of this decide }
                      none     → end refused
                      simplest → create(the simplest ticket) >> commit >> build(it)
                      ticket   → build(it) }}

@@ -69,7 +69,7 @@ provenance.
   archive, whose `PUBLIC_MANIFEST.json` has the sha256 `binding.context.providers.source` gives.
 - `STDO_CONTEXT_TRIAL`: a folder holding `hello/query.json` and `hello/assessment.json` with the sha256 of
   those in `fixtures/context`.
-- `STDO_CONTEXT_PRODUCTS`: a copy of the Purpose Context archive, as above. Named with
+- `STDO_CONTEXT_PRODUCTS`: a copy of the Purpose Context archive `binding.context.archive` names. Named with
   `STDO_CONTEXT_PROVIDER`, the provider named is used, and the archive is still verified and kept in the cache.
 
 An input named that is missing or not valid stops the check before any test, with a line beginning

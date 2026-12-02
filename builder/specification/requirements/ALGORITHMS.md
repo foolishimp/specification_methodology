@@ -104,7 +104,9 @@ and stand for the content as it is. A resolution of a done ticket closes none
 of them, so every step of the confirmed term is made. A node the term's
 vectors only rest on is accepted as now, by whichever ticket's resolution
 stands. Under a term that is not a confirmed one, as for the simplest ticket,
-resolutions are read as above.
+the last resolution of each kind at a node is read from the branch's ticket,
+and where it holds none of that kind there, from the done ticket merged last
+that holds one.
 
 Laws:
 
@@ -514,7 +516,7 @@ Acceptance:
   second. Two briefs that give equal results are no evidence of reuse. The
   brief each received and the place each first opens are inspected. The
   evaluating session that follows is given only the context the binding names
-  for its frame, or none, and its evidence as above.
+  for its frame, or none, and its evidence as REQ-ALG-007-A11 gives.
 - REQ-ALG-007-A15: The product's full check runs the cases of the acceptance above with the
   real provider on a clean copy of the product's source with the project's
   normal prerequisites. The provider and the other inputs those cases need are
