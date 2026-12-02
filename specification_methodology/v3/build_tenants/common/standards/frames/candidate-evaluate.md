@@ -78,7 +78,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 120379; read first 18386; bound outside the routes 41516.
+Bytes: routes 120394; read first 18386; bound outside the routes 41516.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

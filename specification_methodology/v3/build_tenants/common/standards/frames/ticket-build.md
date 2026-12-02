@@ -89,7 +89,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 175257; read first 19990; bound outside the routes 34155.
+Bytes: routes 175272; read first 19990; bound outside the routes 34155.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

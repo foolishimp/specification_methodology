@@ -843,9 +843,9 @@ python3 -B plugins/spec/scripts/read_basis.py read \
   --member standards/<MEMBER>.md --heading '<heading text>'
 ```
 
-The heading text is the heading as the member writes it, its number
-included; `--list-headings` in place of `--heading` lists the member's
-headings.
+The heading text is the heading as the member writes it, or an earlier
+name its alias keeps; `--list-headings` in place of `--heading` lists the
+member's headings.
 The actor reads the selected material and the actual subject, and follows
 the material source and coupled-obligation references the task needs
 (the Projection step; [RF-003](REFERENCE_FRAME.md#rf-003-material-sufficiency));

@@ -8,7 +8,8 @@ work, or release authorities that own its decisions.
 
 ## Declaration And Authority
 
-- declaration identity and revision: `<stable project identity>`
+- declaration identity, which carries no version: `<stable project identity>`
+- declaration revision coordinate, which this declaration alone holds: `<revision>`
 - Product Definition and governed scopes: `<exact identities>`
 - owning and admitting authorities: `<exact source references>`
 - governed workspace and outcome: `<exact scope and outcome>`
@@ -138,7 +139,8 @@ declared conjunction. Frame availability alone does not activate it.
 
 For each available project frame record:
 
-- frame identity and revision:
+- frame identity, which carries no version:
+- frame revision coordinate, which this declaration alone holds:
 - evaluation family:
 - material manifold, coordinates, equality, and invariants:
 - semantic, evaluation, operation where material, and decision authority:

@@ -81,7 +81,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 253963; read first 11337; bound outside the routes 44891.
+Bytes: routes 253978; read first 11337; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

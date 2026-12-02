@@ -610,8 +610,9 @@ surface is versioned constitutional history, not scratch space (P3). Engine code
 tooling may be refactored aggressively while they remain mutable
 implementation surfaces. Live domain artifacts, once published as live
 constitutional surfaces, are immutable in place; if one is wrong, the valid
-actions are to supersede it with a new version or to withdraw or delete it
-from the live surface. Transitional implementation paths, migration
+actions are to supersede it with a successor, named by its purpose like
+any artifact ([Reference binding](#reference-binding)), or to withdraw or
+delete it from the live surface. Transitional implementation paths, migration
 scaffolds and fallback behaviours have no permanent authority in the live
 surface: once superseded they are retired, and any retained responsibility
 satisfies the retention relation of [Migration](#migration) (closure criterion). The past is

@@ -77,7 +77,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 213006; read first 9254; bound outside the routes 44891.
+Bytes: routes 213021; read first 9254; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

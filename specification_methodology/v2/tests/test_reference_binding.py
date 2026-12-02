@@ -2416,6 +2416,24 @@ class DeadIds(unittest.TestCase):
                              [("specification/requirements/RENEWALS.md", 8)])
 
 
+class OneRuleOnEachPage(unittest.TestCase):
+    """F10: the shipped pages that contradicted the rule state it: a successor names its
+    purpose, a frame's identity carries no version and its revision has one place, a heading
+    is read without a number, a family that outgrows its file says how it continues, and the
+    standards README is titled by its member name."""
+
+    def test_the_shipped_pages_state_the_rule_they_ship(self) -> None:
+        def words(relative: str) -> str:
+            return " ".join((SOURCE / relative).read_text(encoding="utf-8").split())
+
+        self.assertNotIn("supersede it with a new version", words("standards/SPEC_METHOD.md"))
+        self.assertNotIn("identity and revision", words("standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md"))
+        self.assertNotIn("its number included", words("standards/ACTIVATION.md"))
+        self.assertIn("continues in another file", words("standards/templates/requirements/README_TEMPLATE.md"))
+        title = (SOURCE / "standards/README.md").read_text(encoding="utf-8").splitlines()[0]
+        self.assertEqual(title, "# README")
+
+
 class MissedForms(unittest.TestCase):
     """The cold review's F4 probes: forms the rule names that the check missed, and the
     single-part versions the rule now names."""

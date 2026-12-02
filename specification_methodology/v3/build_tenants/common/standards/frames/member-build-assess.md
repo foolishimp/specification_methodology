@@ -69,7 +69,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 262484; read first 19889; bound outside the routes 46102.
+Bytes: routes 262499; read first 19889; bound outside the routes 46102.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

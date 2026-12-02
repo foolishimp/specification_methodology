@@ -74,7 +74,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 206087; read first 16859; bound outside the routes 44891.
+Bytes: routes 206102; read first 16859; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 
