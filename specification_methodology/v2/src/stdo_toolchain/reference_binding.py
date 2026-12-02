@@ -13,17 +13,24 @@ the files, never from a list of files:
   implementation), reference-frame bases and agent bootstrap targets. A
   tenant's root is its territory, not a surface. URI fragments are dropped.
 - Record roots the definition declares (tickets, their lanes, comments,
-  sprints) are records, not pages, and are never walked; nor are the
-  directories the manager's discovery skips, nor symlinks.
+  sprints) are records, not pages, and are not walked; nor is a
+  version-control store (`.git`, `.hg`, `.svn`, `.bzr`). No other folder is
+  skipped by its name.
+- A declared surface that does not exist, a symlink on a declared surface and
+  a page (Markdown, text or JSON by its extension, or any file without a NUL
+  byte) that is not UTF-8 text make the report invalid; a binary file that is
+  not a page is not read. The report lists every file and directory on a
+  declared surface that it did not read, with the reason.
 - Check fixtures a build tenant declares (`fixtures`) hold breaches on
   purpose, as test inputs; they are not authored pages and are not checked.
   Each lies inside the tenant's root and is not the root itself, or the
   check refuses.
 - Places are exempt by kind:
-  - a binding place (a Product Definition, a package manifest), a release's
-    record (the release note the manager's manifest designates) and an
-    evidence record (a file the Product's attribute files mark
-    `stdo-evidence`) hold versions, digests and versioned names; their
+  - a binding place (the Product Definition and a definition its composition
+    locates, a package manifest), a release's record (the release note the
+    manager's manifest designates) and an evidence record (a file the
+    Product's attribute files mark `stdo-evidence`) hold versions, digests and
+    versioned names; their
     positional references still count, except in a quotation an evidence
     record binds by its digest (a JSON string whose sibling `<field>_sha256`
     is the SHA-256 of its text, alone or with a line end), which is text
@@ -35,15 +42,17 @@ the files, never from a list of files:
     digests of what it binds, never the basis's own, and a dependency's page
     also a two-part version, such as a tool's least version; its line names,
     versioned names and positional references still count;
-  - a generated record (the installed-release manifest, a lock file by its
-    name, a file the Product's attribute files mark `linguist-generated`), a
-    page a generator record lists as its output (a frame manifest's frames),
-    and a marker-bounded generated region (the bootstrap block in a declared
-    target, the frame generator's README regions) are exempt for every kind;
-  - the generator-written digest fields of a frame manifest are generated; its
-    other strings are authored;
-  - text kept verbatim from a third party, such as a licence, is not an
-    authored page.
+  - a generated record (the installed-release manifest and a lock file, each
+    a JSON record by its kind, and a file the Product's attribute files mark
+    `linguist-generated`) and a marker-bounded generated region (the
+    bootstrap block in a declared target, the frame generator's README
+    regions) are exempt for every kind;
+  - text kept verbatim from a third party, a file named as a licence or
+    notice, is not an authored page.
+  A file name, an attribute or a release-note name never exempts a Markdown
+  page on a surface the definition declares as goals, WHAT, design, common
+  HOW, a reference-frame basis or a bootstrap target; and a JSON file is a
+  binding place by its kind only where the definition locates it.
   The bootstrap block in any file that is not a declared target, such as the
   setup template it is generated from, is authored and checked.
 - A protocol or scheme identifier that a schema fixes is an id, as the rule
@@ -59,7 +68,9 @@ the files, never from a list of files:
   binding place or a page the definition locates holds) is masked wherever
   it is cited as a whole token. Only an id that would otherwise be reported
   as a version is declared; a bare version, a release URI and a path are
-  never ids, and an authored JSON file or a check fixture declares nothing.
+  never ids, nor is an id that names the method's release (`stdo-v3.3.0`),
+  is a release name alone (`release-3.3.0`) or carries the basis's version;
+  an authored JSON file or a check fixture declares nothing.
   The check cannot tell a new id from an old one: that a new id names its
   purpose and carries no version is the author's duty under the rule.
 - An example of a form binds nothing: a version, digest or versioned name
@@ -92,7 +103,6 @@ from .constants import (
     PRODUCT_DEFINITION_KIND,
 )
 from .errors import StdoError
-from .product_definition import _SKIP_DIRECTORIES
 
 REPORT_KIND = "stdo.reference-binding-check"
 
@@ -116,9 +126,20 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "located-binding-place": EXACT_VALUE_KINDS,
     "release-record": EXACT_VALUE_KINDS,
     "evidence-record": EXACT_VALUE_KINDS,
-    "generator-record": frozenset(),
 }
-SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text", "check-fixture")
+SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
+# The surfaces whose Markdown pages no file name, attribute or release-note
+# name exempts: the definition declares them as goals, WHAT or design.
+PROTECTED_SURFACES = frozenset(
+    {"goals", "intent", "product", "specification", "how-common", "design",
+     "reference-frame-basis", "agent-bootstrap"}
+)
+_MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
+# A page by its extension: a file of these kinds that is not UTF-8 text makes
+# the report invalid. Any other file is a page unless it holds a NUL byte.
+_PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
+# A version-control store is the history of the files, not one of them.
+_VERSION_CONTROL_STORES = frozenset({".git", ".hg", ".svn", ".bzr"})
 
 # The Adoption clause of Reference binding: the rule is a predicate over a
 # Product's pages once the Product records, in its definition, that it has
@@ -126,27 +147,11 @@ SKIPPED_PLACES = ("generated-record", "generated-page", "third-party-text", "che
 RULE_NAME = "reference-binding"
 MEASURE = "measure: this Product has not recorded adoption of the reference rule"
 
-FRAME_MANIFEST_KIND = "reference_frame_declarations"
 GENERATED_REGION_MARKERS = (
     ("<!-- frame-common:start -->", "<!-- frame-common:end -->"),
     ("<!-- frame-index:start -->", "<!-- frame-index:end -->"),
 )
 _THIRD_PARTY_NAME = re.compile(r"^(?:LICEN[CS]E|COPYING|NOTICE)(?:[.-][A-Za-z0-9.]+)?$")
-_LOCKFILES = frozenset(
-    {
-        "package-lock.json",
-        "npm-shrinkwrap.json",
-        "pnpm-lock.yaml",
-        "yarn.lock",
-        "poetry.lock",
-        "uv.lock",
-        "Cargo.lock",
-        "Gemfile.lock",
-        "go.sum",
-    }
-)
-# A lock file by its name: `yarn.lock`, `GROUNDS.lock.json`, `pnpm-lock.yaml`.
-_LOCK_NAME = re.compile(r"^[^.].*?(?:\.lock|[.-]lock\.[A-Za-z]+)$")
 # A file the Product's attribute files mark generated (`.gitattributes`).
 _ATTRIBUTES_FILE = ".gitattributes"
 _GENERATED_ATTRIBUTE = "linguist-generated"
@@ -282,7 +287,6 @@ _PATH_LINE = re.compile(
     r"\b[\w./-]+\.(?:md|py|ts|tsx|js|jsx|json|ya?ml|toml|txt|html|sh|rs|go):\d+(?:[-:]\d+)?\b"
 )
 _JSON_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
-_JSON_KEY = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*:')
 # A declared id: a `urn:` name, and the field names under which a declaring
 # JSON document holds an id. A masked id is replaced by a character that is
 # neither a word character nor white space, so no pattern reads into it.
@@ -290,6 +294,15 @@ _URN = re.compile(r"(?<![\w.:/-])urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:[^\s`'\"|<>()
 _ID_FIELD = re.compile(r"^(?:id|[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_id)$")
 _MASK = "⁠"
 DECLARING_PLACES = frozenset({"binding-place", "located-binding-place", "generated-record"})
+# The method's release named in a name or text: `stdo-v3.3.0`, `stdo-3.3.0-rc.7`,
+# `STDO 3.3.0`, `stdo_3_3_0`, and a release URI `stdo://releases/<cut>/`.
+_METHOD_RELEASE_NAME = re.compile(
+    r"(?i)(?<![A-Za-z0-9])stdo[-_ ]?v?\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?(?![0-9])|stdo://releases/"
+)
+# A name that is a release name alone: `release-3.3.0`, `basis-v3.3.0`, `v3.3.0`.
+_RELEASE_NAME_ONLY = re.compile(
+    r"(?i)^(?:(?:release|basis|stdo|cut|version)[-_]?)?v?\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?$"
+)
 
 
 # --- Definition ----------------------------------------------------------
@@ -308,6 +321,12 @@ class Surfaces:
     basis: str = ""
     dependencies: tuple[tuple[Path, str], ...] = ()
     adoption_recorded: bool = False
+    # Each declared surface or located page that does not exist or is reached
+    # through a symlink, with the reason: such a report is invalid.
+    problems: tuple[tuple[Path, str], ...] = ()
+    # The Product Definitions the definition locates: itself and each one its
+    # composition names inside product.source_project.
+    definitions: frozenset[Path] = frozenset()
 
 
 def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
@@ -330,6 +349,23 @@ def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
             f"Product Definition {where} escapes product.source_project: {reference!r}"
         ) from exc
     return resolved
+
+
+def _declared_problem(reference: Any, root: Path) -> tuple[Path, str] | None:
+    """A declared path that is reached through a symlink or does not exist."""
+    if not isinstance(reference, str) or not reference:
+        return None
+    parsed = urlparse(reference)
+    if parsed.scheme or parsed.netloc or not unquote(parsed.path):
+        return None
+    current = root
+    for part in Path(unquote(parsed.path)).parts:
+        current = current / part
+        if current.is_symlink():
+            return current, "symlink"
+    if not os.path.lexists(current):
+        return current, "declared surface does not exist"
+    return None
 
 
 def definition_surfaces(path: Path | str) -> Surfaces:
@@ -356,9 +392,16 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         raise StdoError(f"product.source_project is not an existing directory: {root}")
 
     surfaces: list[tuple[str, Path]] = []
+    problems: list[tuple[Path, str]] = []
+
+    def declared(reference: Any) -> None:
+        problem = _declared_problem(reference, root)
+        if problem is not None and problem not in problems:
+            problems.append(problem)
 
     def add(label: str, reference: Any) -> None:
         resolved = _local_reference(reference, root, label)
+        declared(reference)
         if resolved is not None and (label, resolved) not in surfaces:
             surfaces.append((label, resolved))
 
@@ -410,6 +453,7 @@ def definition_surfaces(path: Path | str) -> Surfaces:
     dependencies: set[tuple[Path, str]] = set()
     for reference in what.get("dependencies") or []:
         resolved = _local_reference(reference, root, "dependency binding place")
+        declared(reference)
         if resolved is not None:
             dependencies.add((resolved, unquote(urlparse(reference).fragment)))
     located |= dependencies
@@ -425,8 +469,17 @@ def definition_surfaces(path: Path | str) -> Surfaces:
     ]
     for reference, where in references:
         resolved = _local_reference(reference, root, where)
+        declared(reference)
         if resolved is not None:
             located.add((resolved, unquote(urlparse(reference).fragment)))
+    definitions = {definition}
+    for relation in document.get("composition") or []:
+        target = relation.get("product_definition") if isinstance(relation, dict) else None
+        parsed_target = urlparse(target) if isinstance(target, str) else None
+        if parsed_target is not None and not parsed_target.scheme and not parsed_target.netloc:
+            candidate = (root / unquote(parsed_target.path)).resolve()
+            if _within(candidate, root):
+                definitions.add(candidate)
     # The basis is bound once, at the definition: its version and digest are
     # exempt nowhere else.
     stdo_basis = ((document.get("constitution") or {}).get("stdo") or {}).get("basis") or {}
@@ -455,6 +508,7 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         tuple(sorted(located)), frozenset(basis_values), tuple(sorted(fixtures)),
         str(stdo_basis.get("uri", "")), tuple(sorted(dependencies)),
         isinstance(adopted, list) and RULE_NAME in adopted,
+        tuple(problems), frozenset(definitions),
     )
 
 
@@ -474,29 +528,48 @@ def _within(path: Path, ancestor: Path) -> bool:
     return True
 
 
-def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[Path]:
+RECORD_ROOT = "record root the definition declares"
+
+
+def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path, str]]:
+    """Each entry under one declared surface: (`file`, path, ""), or (`not-read`,
+    path, reason) for a record root or a version-control store, or (`invalid`,
+    path, reason) for a symlink or an entry that is neither file nor directory."""
     if any(_within(surface, record) for record in records):
+        yield "not-read", surface, RECORD_ROOT
         return
-    if surface.is_symlink():
-        return
+    if surface.is_symlink() or not os.path.lexists(surface):
+        return  # the definition's own problems name it
     if surface.is_file():
-        yield surface
+        yield "file", surface, ""
         return
     if not surface.is_dir():
+        yield "invalid", surface, "not a regular file or directory"
         return
     for directory, directories, files in os.walk(surface):
         here = Path(directory)
-        directories[:] = sorted(
-            name
-            for name in directories
-            if name not in _SKIP_DIRECTORIES
-            and not (here / name).is_symlink()
-            and not any(_within(here / name, record) for record in records)
-        )
+        kept = []
+        for name in sorted(directories):
+            candidate = here / name
+            if candidate.is_symlink():
+                yield "invalid", candidate, "symlink"
+            elif name in _VERSION_CONTROL_STORES:
+                yield "not-read", candidate, "version-control store"
+            elif any(_within(candidate, record) for record in records):
+                yield "not-read", candidate, RECORD_ROOT
+            else:
+                kept.append(name)
+        directories[:] = kept
         for name in sorted(files):
             candidate = here / name
-            if not candidate.is_symlink() and candidate.is_file():
-                yield candidate
+            if candidate.is_symlink():
+                yield "invalid", candidate, "symlink"
+            elif name in _VERSION_CONTROL_STORES:
+                yield "not-read", candidate, "version-control store"
+            elif candidate.is_file():
+                yield "file", candidate, ""
+            else:
+                yield "invalid", candidate, "not a regular file or directory"
 
 
 class _Attributes:
@@ -589,6 +662,23 @@ def _read_text(path: Path) -> str | None:
         return None
 
 
+def _read_page(path: Path) -> tuple[str | None, str, bool]:
+    """(text, reason, invalid) for one file: its UTF-8 text; or no text, with the
+    reason and whether that makes the report invalid. A page by its extension,
+    or any file without a NUL byte, that is not UTF-8 text is invalid; any other
+    file with a NUL byte is a binary file, not a page, and is not read."""
+    data = path.read_bytes()
+    page = path.suffix.lower() in _PAGE_SUFFIXES
+    if b"\x00" in data:
+        if page:
+            return None, "page is not UTF-8 text: it holds a NUL byte", True
+        return None, "binary file, not a page", False
+    try:
+        return data.decode("utf-8"), "", False
+    except UnicodeDecodeError:
+        return None, "page is not UTF-8 text", True
+
+
 def _json_document(path: Path, text: str) -> Any:
     if path.suffix != ".json":
         return None
@@ -596,25 +686,6 @@ def _json_document(path: Path, text: str) -> Any:
         return json.loads(text)
     except ValueError:
         return None
-
-
-def _frame_pages(manifest: Path, document: dict[str, Any], root: Path) -> set[Path]:
-    """The pages a frame manifest records as written by its generator."""
-    pages: set[Path] = set()
-    for frame in document.get("frames") or []:
-        if not isinstance(frame, dict) or not isinstance(frame.get("path"), str):
-            continue
-        relative = Path(frame["path"])
-        if relative.is_absolute() or ".." in relative.parts:
-            continue
-        for ancestor in manifest.parents:
-            candidate = ancestor / relative
-            if candidate.is_file():
-                pages.add(candidate.resolve())
-                break
-            if ancestor == root:
-                break
-    return pages
 
 
 # --- Scanning ------------------------------------------------------------
@@ -809,7 +880,6 @@ def scan_page(
     shown: str = "",
     place: str = "authored",
     skip_lines: set[int] | None = None,
-    generated_json_fields: bool = False,
     anchors: _Anchors | None = None,
     protocol_ids: frozenset[str] = frozenset(),
     basis_values: frozenset[str] = frozenset(),
@@ -845,9 +915,6 @@ def scan_page(
             continue
         found: list[tuple[str, str]] = []
         if is_json:
-            key = _JSON_KEY.match(line)
-            if generated_json_fields and key and key.group(1).endswith("sha256"):
-                continue
             for token in _JSON_STRING.finditer(line):
                 try:
                     value = json.loads('"' + token.group(1) + '"')
@@ -978,13 +1045,28 @@ def _urns(text: str) -> set[str]:
     return {match.group(0).rstrip(".,;:") for match in _URN.finditer(text)}
 
 
-def _declared_ids(document: Any, text: str, place: str) -> set[str]:
+def _names_method_release(value: str, basis_values: frozenset[str]) -> bool:
+    """Whether a candidate id names the method's release or the basis: it holds a
+    method release name, is a release name alone, or carries the basis's version."""
+    if _METHOD_RELEASE_NAME.search(value) or _RELEASE_NAME_ONLY.match(value):
+        return True
+    versions = (
+        re.sub(r"-?rc[._]?(\d+)$", r"-rc.\1", found.replace("_", "."))
+        for found in re.findall(r"\d+[._]\d+[._]\d+(?:-?rc[._]?\d+)?", value)
+    )
+    return any(version in basis_values for version in versions)
+
+
+def _declared_ids(
+    document: Any, text: str, place: str, basis_values: frozenset[str] = frozenset()
+) -> set[str]:
     """The version-bearing ids one declaring place holds.
 
     A Product Definition, a package manifest and a generated JSON record, such
     as an index catalog, declare the string values of their `id` and `*_id`
     fields; a binding place, and a page the definition locates, declare the
     `urn:` names it holds (the caller passes only the located section's text).
+    An id that names the method's release or the basis declares nothing.
     """
     if place not in DECLARING_PLACES:
         return set()
@@ -1002,7 +1084,11 @@ def _declared_ids(document: Any, text: str, place: str) -> set[str]:
                     pending.append(value)
         elif isinstance(node, list):
             pending.extend(node)
-    return {value for value in values if _carries_version(value)}
+    return {
+        value
+        for value in values
+        if _carries_version(value) and not _names_method_release(value, basis_values)
+    }
 
 
 def _declared_pattern(ids: Iterable[str]) -> re.Pattern[str] | None:
@@ -1045,40 +1131,44 @@ def _quoted_strings(document: Any) -> set[str]:
 
 def _place(
     path: Path,
-    text: str,
     document: Any,
-    frame_pages: set[Path],
     located: tuple[tuple[Path, str], ...] = (),
     fixtures: tuple[Path, ...] = (),
     attributes: _Attributes | None = None,
-) -> str:
-    if any(_within(path.resolve(), fixture) for fixture in fixtures):
-        return "check-fixture"
-    if _THIRD_PARTY_NAME.match(path.name):
-        return "third-party-text"
-    if path.name in _LOCKFILES or _LOCK_NAME.match(path.name):
-        return "generated-record"
-    if attributes is not None and attributes.generated(path.resolve()):
-        return "generated-record"
+    protected: bool = False,
+    definitions: frozenset[Path] = frozenset(),
+) -> tuple[str, str]:
+    """(place, reason) for one file: its place by kind, and, for a place that is
+    not read as a page, the reason the report gives.
+
+    `protected` marks a Markdown page on a surface the definition declares as
+    goals, WHAT, design, common HOW, a reference-frame basis or a bootstrap
+    target: no file name, attribute or release-note name exempts it.
+    """
+    resolved = path.resolve()
+    if any(_within(resolved, fixture) for fixture in fixtures):
+        return "check-fixture", "check fixture the definition declares"
+    if not protected and _THIRD_PARTY_NAME.match(path.name):
+        return "third-party-text", "third-party text: named as a licence or notice"
     if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
-        return "generated-record"
-    if path.resolve() in frame_pages:
-        return "generated-page"
-    if isinstance(document, dict) and document.get("kind") == PRODUCT_DEFINITION_KIND:
-        return "binding-place"
+        return "generated-record", "generated record: an installed-release manifest by its kind"
+    if isinstance(document, dict) and isinstance(document.get("lockfileVersion"), int):
+        return "generated-record", "generated record: a lock file by its kind"
+    if not protected and attributes is not None and attributes.generated(resolved):
+        return "generated-record", "generated record: marked linguist-generated"
+    if resolved in definitions:
+        return "binding-place", ""
     if path.name in _PACKAGE_MANIFESTS or (
         path.name == "plugin.json" and path.parent.name in _PLUGIN_DIRECTORIES
     ):
-        return "binding-place"
-    if any(path.resolve() == page for page, _ in located):
-        return "located-binding-place"
-    if attributes is not None and attributes.evidence(path.resolve()):
-        return "evidence-record"
-    if _RELEASE_NOTE.search(path.as_posix()):
-        return "release-record"
-    if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:
-        return "generator-record"
-    return "authored"
+        return "binding-place", ""
+    if any(resolved == page for page, _ in located):
+        return "located-binding-place", ""
+    if not protected and attributes is not None and attributes.evidence(resolved):
+        return "evidence-record", ""
+    if not protected and _RELEASE_NOTE.search(path.as_posix()):
+        return "release-record", ""
+    return "authored", ""
 
 
 def _held_values(text: str, two_part: bool = False) -> set[str]:
@@ -1105,13 +1195,23 @@ def _two_part_lines(lines: list[str], page: Path, dependencies: tuple[tuple[Path
     return _section_lines(lines, fragments)
 
 
+def _shown(path: Path, root: Path) -> str:
+    try:
+        return path.relative_to(root).as_posix() or "."
+    except ValueError:
+        return str(path)
+
+
 def check_references(
     definition: Path | str, paths: Iterable[Path | str] = ()
 ) -> dict[str, Any]:
     """The reference-binding report for one Product Definition's authored pages.
 
     The report is a predicate where the definition records the Product's
-    adoption of the rule, and otherwise a measure.
+    adoption of the rule, and otherwise a measure. A declared surface that does
+    not exist, a symlink on a declared surface and a page that is not UTF-8
+    text make it invalid. It lists every file and directory on a declared
+    surface that it did not read, with the reason.
     """
     bound = definition_surfaces(definition)
     selected = [Path(value).resolve() for value in paths]
@@ -1119,7 +1219,22 @@ def check_references(
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
 
-    files: dict[Path, str] = {}
+    def chosen(path: Path) -> bool:
+        return not selected or any(_within(path, value) for value in selected)
+
+    # Every entry on the declared surfaces, with the labels of the surfaces that hold it.
+    labels: dict[Path, set[str]] = {}
+    not_read: dict[Path, str] = {}
+    invalid: dict[Path, str] = {path: reason for path, reason in bound.problems}
+    for label, surface in bound.surfaces:
+        for entry, path, reason in _walk(surface, bound.records):
+            if entry == "file":
+                labels.setdefault(path, set()).add(label)
+            elif entry == "not-read":
+                not_read.setdefault(path, reason)
+            else:
+                invalid.setdefault(path, reason)
+
     protocol_ids: set[str] = set()
     # The values the basis and the binding places hold: an example of a form
     # that equals one of them is a copy of it.
@@ -1132,65 +1247,58 @@ def check_references(
         definition_document = json.loads(definition_text or "")
     except ValueError:
         definition_document = None
-    declared: set[str] = _declared_ids(definition_document, definition_text or "", "binding-place")
-    for label, surface in bound.surfaces:
-        for path in _walk(surface, bound.records):
-            resolved = path.resolve()
-            if any(_within(resolved, fixture) for fixture in bound.fixtures):
-                pass
-            elif path.suffix == ".json" or path.name in _PACKAGE_MANIFESTS or any(
-                resolved == page for page, _ in bound.located
-            ):
-                # every binding place, schema and declaring place of the Product binds, whichever paths are checked
-                text = _read_text(path)
-                if text is not None:
-                    document = _json_document(path, text)
-                    protocol_ids |= _schema_protocol_ids(document)
-                    place = _place(path, text, document, set(), bound.located)
-                    declaring = _place(path, text, document, set(), bound.located, (), attributes)
-                    if declaring in {"binding-place", "generated-record"}:
-                        declared |= _declared_ids(document, text, declaring)
-                    if place == "binding-place":
-                        held |= _held_values(text)
-                    elif place == "located-binding-place":
-                        fragments = {fragment for page, fragment in bound.located if page == resolved}
-                        lines = text.splitlines()
-                        inside = None if "" in fragments else _section_lines(lines, fragments)
-                        section = "\n".join(
-                            line for number, line in enumerate(lines, 1) if inside is None or number in inside
-                        )
-                        held |= _held_values(section)
-                        declared |= _declared_ids(document, section, place)
-                        depends = _two_part_lines(lines, resolved, bound.dependencies)
-                        held |= _held_values(
-                            "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
-                        )
-            if selected and not any(_within(resolved, value) for value in selected):
-                continue
-            files.setdefault(resolved, label)
-    if selected and not files:
-        raise StdoError("No authored surface of the Product Definition lies under the checked paths")
-
+    declared: set[str] = _declared_ids(
+        definition_document, definition_text or "", "binding-place", bound.basis_values
+    )
     texts: dict[Path, str] = {}
     documents: dict[Path, Any] = {}
-    frame_pages: set[Path] = set()
-    for path in sorted(files):
-        text = _read_text(path)
+    place_of: dict[Path, str] = {}
+    for path in sorted(labels):
+        text, reason, bad = _read_page(path)
         if text is None:
+            (invalid if bad else not_read)[path] = reason
             continue
-        texts[path] = text
-        documents[path] = _json_document(path, text)
-        document = documents[path]
-        if isinstance(document, dict) and document.get("kind") == FRAME_MANIFEST_KIND:
-            frame_pages |= _frame_pages(path, document, bound.root)
+        document = _json_document(path, text)
+        protected = path.suffix.lower() in _MARKDOWN_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
+        place, reason = _place(
+            path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions
+        )
+        if place in SKIPPED_PLACES:
+            not_read[path] = reason
+        if place != "check-fixture":
+            # every binding place, schema and declaring place of the Product binds, whichever paths are checked
+            protocol_ids |= _schema_protocol_ids(document)
+            if place in {"binding-place", "generated-record"}:
+                declared |= _declared_ids(document, text, place, bound.basis_values)
+            if place == "binding-place":
+                held |= _held_values(text)
+            elif place == "located-binding-place":
+                fragments = {fragment for page, fragment in bound.located if page == path}
+                lines = text.splitlines()
+                inside = None if "" in fragments else _section_lines(lines, fragments)
+                section = "\n".join(
+                    line for number, line in enumerate(lines, 1) if inside is None or number in inside
+                )
+                held |= _held_values(section)
+                declared |= _declared_ids(document, section, place, bound.basis_values)
+                depends = _two_part_lines(lines, path, bound.dependencies)
+                held |= _held_values(
+                    "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
+                )
+        if chosen(path):
+            texts[path] = text
+            documents[path] = document
+            place_of[path] = place
+    if selected and not texts and not any(chosen(path) for path in labels):
+        raise StdoError("No authored surface of the Product Definition lies under the checked paths")
 
     anchors = _Anchors()
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
     for path, text in texts.items():
-        shown = path.relative_to(bound.root).as_posix()
-        place = _place(path, text, documents[path], frame_pages, bound.located, bound.fixtures, attributes)
+        shown = _shown(path, bound.root)
+        place = place_of[path]
         places.setdefault(place, []).append(shown)
         if place in SKIPPED_PLACES:
             continue
@@ -1211,7 +1319,6 @@ def check_references(
                 shown=shown,
                 place=place,
                 skip_lines=skip,
-                generated_json_fields=place == "generator-record",
                 anchors=anchors,
                 protocol_ids=frozenset(protocol_ids),
                 basis_values=bound.basis_values,
@@ -1228,42 +1335,57 @@ def check_references(
     for breach in breaches:
         totals[breach.kind] += 1
         by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
+    problems = {path for path, _ in bound.problems}
     report: dict[str, Any] = {
         "kind": REPORT_KIND,
         "definition": str(bound.definition),
         "root": str(bound.root),
         "paths": [str(value) for value in selected],
         "surfaces": [
-            {"surface": label, "path": path.relative_to(bound.root).as_posix() or "."}
+            {"surface": label, "path": _shown(path, bound.root)}
             for label, path in bound.surfaces
         ],
-        "fixtures": [path.relative_to(bound.root).as_posix() for path in bound.fixtures],
+        "fixtures": [_shown(path, bound.root) for path in bound.fixtures],
         "declared_ids": sorted(declared),
         "basis": bound.basis,
         "adoption_recorded": bound.adoption_recorded,
         "standing": standing(bound.adoption_recorded),
-        "valid": not breaches,
+        "valid": not breaches and not invalid,
+        "invalid": [
+            {"path": _shown(path, bound.root), "reason": reason}
+            for path, reason in sorted(invalid.items())
+            if path in problems or chosen(path)
+        ],
         "files_checked": sum(
             len(value) for key, value in places.items() if key not in SKIPPED_PLACES
         ),
         "files_with_breaches": len(by_file),
         "places": {key: sorted(value) for key, value in sorted(places.items())},
+        "not_read": [
+            {"path": _shown(path, bound.root), "reason": reason}
+            for path, reason in sorted(not_read.items())
+            if chosen(path)
+        ],
         "totals": totals,
         "breach_count": len(breaches),
         "by_file": dict(sorted(by_file.items())),
         "breaches": [breach.as_dict() for breach in breaches],
     }
+    report["valid"] = not breaches and not report["invalid"]
     if report["standing"] == "measure":
         report["standing_reason"] = MEASURE
     return report
 
 
 def render_text(report: dict[str, Any]) -> str:
-    """One line per breach, then the summary by kind, then the standing of a measure."""
+    """One line per breach, each invalid entry and each entry not read, then the
+    summary by kind, then the standing of a measure."""
     lines = [
         f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
         for item in report["breaches"]
     ]
+    lines += [f"invalid: {item['path']}: {item['reason']}" for item in report.get("invalid", [])]
+    lines += [f"not read: {item['path']}: {item['reason']}" for item in report.get("not_read", [])]
     exempt = ", ".join(
         f"{key} {len(value)}"
         for key, value in report["places"].items()
@@ -1273,6 +1395,8 @@ def render_text(report: dict[str, Any]) -> str:
         f"{report['breach_count']} breaches in {report['files_with_breaches']} of "
         f"{report['files_checked']} checked files"
         + (f" (by place: {exempt})" if exempt else "")
+        + (f"; {len(report['invalid'])} invalid" if report.get("invalid") else "")
+        + (f"; {len(report['not_read'])} not read" if report.get("not_read") else "")
     )
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
@@ -1283,5 +1407,8 @@ def render_text(report: dict[str, Any]) -> str:
 
 
 def exit_status(report: dict[str, Any]) -> int:
-    """0 where the pages keep the rule or the report is a measure, else 1."""
+    """2 where the report is invalid; 0 where the pages keep the rule or the report
+    is a measure; else 1."""
+    if report.get("invalid"):
+        return 2
     return 0 if report["valid"] or report.get("standing") == "measure" else 1

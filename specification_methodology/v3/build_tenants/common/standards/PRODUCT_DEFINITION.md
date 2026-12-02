@@ -488,7 +488,7 @@ reports each breach as `<path>:<line>: <kind>: <text found>: <what the
 rule asks instead>`, then a summary by kind; `--json` gives the same report
 as data. It exits 0 when it finds no breach or its report is a measure, 1
 when it finds a breach the rule binds, and 2 when the definition cannot be
-read. It reads files only: it writes nothing, needs no store and resolves
+read or the report is invalid. It reads files only: it writes nothing, needs no store and resolves
 no `stdo:` URI (P5, P3).
 
 The command learns what to read from the Product Definition and from
@@ -504,9 +504,10 @@ properties of the files, and keeps no list of waived files (P6, P3):
   root itself, or the check refuses; the report lists them and does not
   check them, and a breach in a test input anywhere else counts;
 - the ticket, comment and sprint roots the definition declares are records
-  and are not read, nor are the directories that discovery prunes, nor a
-  symlink;
-- a binding place, which is a Product Definition or a package manifest, a
+  and are not read, nor is a version-control store (`.git`, `.hg`, `.svn`,
+  `.bzr`); no other folder is skipped by its name;
+- a binding place, which is the Product Definition, a definition its
+  composition names, or a package manifest, a
   release's record, which is the release note the installed-release
   manifest designates or a changelog, and an evidence record, a file the
   Product's attribute files mark `stdo-evidence`, such as a recorded
@@ -523,16 +524,29 @@ properties of the files, and keeps no list of waived files (P6, P3):
   basis's version or digest, and a dependency's page also a two-part
   version, such as a tool's least version, other than the basis's line;
   its line names, versioned names and positional references still count;
-- a generated record (an installed-release manifest, a lock file by its
-  name, or a file the Product's attribute files, `.gitattributes`, mark
-  `linguist-generated`), a page
-  a frame manifest records as generated, the frame generator's marked
-  regions and the bootstrap block in a declared target are not checked; the
-  same block anywhere else, such as the setup template it is generated
-  from, is authored, as are the frame manifest's text fields, whose digest
-  fields are generated;
+- a generated record (an installed-release manifest or a lock file, each a
+  JSON record by its kind, or a file the Product's attribute files,
+  `.gitattributes`, mark `linguist-generated`), the frame generator's
+  marked regions and the bootstrap block in a declared target are not
+  checked; the same block anywhere else, such as the setup template it is
+  generated from, is authored;
 - text kept from a third party, a file named as a licence or notice, is not
   an authored page.
+
+No file name, folder name or attribute exempts a Markdown page on a surface
+the definition declares as goals, WHAT, design, common HOW, a
+reference-frame basis or a bootstrap target: an attribute, a licence's name
+and a release note's name apply to data records and to pages on an
+implementation surface. A `kind` value makes a JSON file a binding place or
+a generated record only as stated above. A declared surface or located page
+that does not exist, a symlink on a declared surface, and a page that is not
+UTF-8 text make the report invalid; a page is a Markdown, text or JSON file
+by its extension, or any file without a NUL byte. The report names each
+such entry, and the command exits 2 whatever the report's standing. A
+binary file that is not a page is not read. The report lists, in its text
+and as `not_read` in its data, every file and directory on a declared
+surface that it did not read, with the reason, so a valid report shows what
+it read (P5, P6).
 
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
@@ -557,7 +571,10 @@ record, such as an index catalog, and a `urn:` name that a binding place
 or a page the definition locates holds. A citation of a declared id as a
 whole token is not reported. A longer name that contains one, an id that
 only an authored JSON file or a check fixture holds, a bare version, a
-release URI and a path are not declared ids. A new id names its purpose
+release URI and a path are not declared ids; nor is an id that names a
+release of the method (`stdo-` followed by a version), that is a release
+name alone (such as `release-` followed by a version) or that carries the
+basis's version. A new id names its purpose
 and carries no version; the check cannot tell a new id from an old one,
 so that part of the rule binds the author. Outside a declared id the
 check reports a release version wherever it stands.

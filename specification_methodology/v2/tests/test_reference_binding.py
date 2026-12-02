@@ -144,6 +144,8 @@ def new_project(
     for name, page in NEW_PROJECT_PAGES.items():
         if name in resolved and not (project / page).exists():
             write(project / page, "").write_bytes(resolved[name].read_bytes())
+    # The layout the template's definition declares: its build tenant's design directory.
+    (project / "build_tenants/default/design").mkdir(parents=True, exist_ok=True)
     install_bootstrap(definition, store)
     return project, definition, store
 
@@ -381,6 +383,7 @@ def run_main(*arguments: str) -> tuple[int, str]:
 def product(root: Path, **overrides: object) -> Path:
     """A minimal Product tree with one clean page on each surface."""
     document = definition_document(root / "repository", "stdo://releases/v1.0.0/", "0" * 64)
+    document["$schema"] = "urn:stdo:schema:product-definition:3"
     document["how"]["build_tenants"][0]["root"] = "./build_tenants/main/"
     document["how"]["build_tenants"][0]["design"] = ["./build_tenants/main/design/#design"]
     document["how"]["build_tenants"][0]["implementation"] = [
@@ -397,6 +400,9 @@ def product(root: Path, **overrides: object) -> Path:
     write(root / "specification/requirements/README.md", "# Requirements\n\nNone yet.\n")
     write(root / "build_tenants/main/design/README.md", "# Design\n\nThe design.\n")
     write(root / "build_tenants/main/src/main.py", "print('hello')\n")
+    write(root / "build_tenants/main/release/README.md", "# Release\n\nThe release.\n")
+    write(root / "AGENTS.md", "# Agents\n\nOwned text.\n")
+    write(root / "CLAUDE.md", "# Claude\n\nOwned text.\n")
     return root / "stdo_default.json"
 
 
@@ -553,7 +559,10 @@ class GeneratedPlaces(unittest.TestCase):
                 ],
             )
 
-    def test_a_page_a_frame_manifest_lists_passes_and_its_authored_strings_do_not(self) -> None:
+    def test_a_frame_manifest_exempts_nothing_by_its_kind_and_declared_frames_pass(self) -> None:
+        """A frame manifest's kind alone exempts no page it lists; the Product declares
+        its generated frames, and the manifest the generator writes, by attribute. The
+        frame generator's marked README regions stay generated."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
@@ -580,16 +589,36 @@ class GeneratedPlaces(unittest.TestCase):
             )
             report = check_references(definition)
             self.assertEqual(
+                [(path, line, kind) for path, line, kind, _ in lines_of(report)],
+                [
+                    ("build_tenants/main/src/standards/README.md", 6, "section-number"),
+                    ("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", 3, "section-number"),
+                    ("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", 8, "content-digest"),
+                    ("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", 12, "content-digest"),
+                    ("build_tenants/main/src/standards/frames/bootstrap.md", 3, "section-number"),
+                    ("build_tenants/main/src/standards/frames/bootstrap.md", 3, "ordinal"),
+                    ("build_tenants/main/src/standards/frames/hand.md", 3, "section-number"),
+                ],
+            )
+            write(
+                root / ".gitattributes",
+                "build_tenants/main/src/standards/frames/bootstrap.md linguist-generated\n"
+                "build_tenants/main/src/standards/frames/FRAME_INPUTS.json linguist-generated\n",
+            )
+            report = check_references(definition)
+            self.assertEqual(
                 lines_of(report),
                 [
                     ("build_tenants/main/src/standards/README.md", 6, "section-number", "§5"),
-                    ("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", 3, "section-number", "§13"),
                     ("build_tenants/main/src/standards/frames/hand.md", 3, "section-number", "§4"),
                 ],
             )
             self.assertEqual(
-                report["places"]["generated-page"],
-                ["build_tenants/main/src/standards/frames/bootstrap.md"],
+                report["places"]["generated-record"],
+                [
+                    "build_tenants/main/src/standards/frames/FRAME_INPUTS.json",
+                    "build_tenants/main/src/standards/frames/bootstrap.md",
+                ],
             )
 
 
@@ -615,17 +644,25 @@ class PlacesByKind(unittest.TestCase):
                 [
                     ("build_tenants/main/release/release-note.md", 3, "section-number", "§4"),
                     ("build_tenants/main/src/package.json", 1, "section-number", "§4"),
+                    ("build_tenants/main/src/pnpm-lock.yaml", 3, "release-version", "1.2.3"),
+                    ("build_tenants/main/src/stdo_copy.json", 15, "release-version", "1.0.0"),
+                    ("build_tenants/main/src/stdo_copy.json", 17, "version-in-name", "stdo://releases/v1.0.0/"),
+                    ("build_tenants/main/src/stdo_copy.json", 18, "content-digest", "0" * 64),
                 ],
             )
             self.assertEqual(report["places"]["third-party-text"], ["build_tenants/main/src/LICENSE"])
-            self.assertEqual(report["places"]["generated-record"], ["build_tenants/main/src/pnpm-lock.yaml"])
+            # a copy of the definition is a binding place only where the definition locates it,
+            # and a lock file is a generated record by its kind or by declaration, never by its name
             self.assertEqual(
                 report["places"]["binding-place"],
                 [
                     "build_tenants/main/src/.claude-plugin/plugin.json",
                     "build_tenants/main/src/package.json",
-                    "build_tenants/main/src/stdo_copy.json",
                 ],
+            )
+            write(root / ".gitattributes", "build_tenants/main/src/pnpm-lock.yaml linguist-generated\n")
+            self.assertEqual(
+                check_references(definition)["places"]["generated-record"], ["build_tenants/main/src/pnpm-lock.yaml"]
             )
 
     def test_a_page_the_definition_locates_by_a_field_holds_exact_values_not_the_basis(self) -> None:
@@ -823,13 +860,18 @@ class PlacesByKind(unittest.TestCase):
                 ".ai-workspace/comments/claude/post.md",
                 ".ai-workspace/sprints/S-1.md",
                 "build_tenants/main/NOTES.md",
-                "build_tenants/main/src/node_modules/x/README.md",
-                "build_tenants/main/src/dist/out.md",
                 "README.md",
             ):
                 write(root / page, "Stands on 3.3.0 under §4, lines 1-2.\n")
             report = check_references(definition)
             self.assertEqual(report["breaches"], [])
+            # a folder's name exempts nothing on a declared surface
+            for page in ("build_tenants/main/src/node_modules/x/README.md", "build_tenants/main/src/dist/out.md"):
+                write(root / page, "Stands on 3.3.0 under §4, lines 1-2.\n")
+            self.assertEqual(
+                sorted({path for path, *_ in lines_of(check_references(definition))}),
+                ["build_tenants/main/src/dist/out.md", "build_tenants/main/src/node_modules/x/README.md"],
+            )
             self.assertEqual(
                 [(entry["surface"], entry["path"]) for entry in report["surfaces"]],
                 [
@@ -1013,15 +1055,19 @@ class GeneratedByDeclaration(unittest.TestCase):
             )
             write(src / "indexes/.gitattributes", "kept.md -linguist-generated\n")
             report = check_references(definition)
+            # a name with "lock" in it is no lock file: a lock is a JSON record by its kind
             self.assertEqual(
                 sorted({path for path, *_ in lines_of(report)}),
-                ["build_tenants/main/src/indexes/kept.md", "build_tenants/main/src/notes.md"],
+                [
+                    "build_tenants/main/src/GROUNDS.lock.json",
+                    "build_tenants/main/src/grounds-lock.yaml",
+                    "build_tenants/main/src/indexes/kept.md",
+                    "build_tenants/main/src/notes.md",
+                ],
             )
             self.assertEqual(
                 report["places"]["generated-record"],
                 [
-                    "build_tenants/main/src/GROUNDS.lock.json",
-                    "build_tenants/main/src/grounds-lock.yaml",
                     "build_tenants/main/src/indexes/.gitattributes",
                     "build_tenants/main/src/indexes/CATALOG.json",
                     "build_tenants/main/src/indexes/one/INDEX.json",
@@ -1164,28 +1210,218 @@ class DeclaredIds(unittest.TestCase):
                 ],
             )
 
-    def test_a_urn_a_binding_place_holds_is_an_id_even_with_the_basis_version(self) -> None:
+    def test_a_urn_a_binding_place_holds_is_an_id_unless_it_carries_the_basis_version(self) -> None:
         """A frame basis the definition locates declares its own identity as a `urn:`
-        name; the name keeps the version it was given, here the basis's, while the
-        basis's version alone in the same section still counts."""
+        name, which keeps the version it was given; a name that carries the basis's
+        version names the basis and is no declared id."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
             write(
                 root / "specification/PRODUCT.md",
-                "# Product\n\n## Frames\n\n| Declaration | urn:test:frame-basis:builder-1.0.0 |\n\n"
-                "Not 1.0.0 alone.\n\n## Scope\n\nThe frames of urn:test:frame-basis:builder-1.0.0 apply;"
-                " urn:test:frame-basis:other-2.0.0 is not declared.\n",
+                "# Product\n\n## Frames\n\n| Declaration | urn:test:frame-basis:builder-1.4.0 |\n"
+                "| Former | urn:test:frame-basis:builder-1.0.0 |\n\n"
+                "Not 1.0.0 alone.\n\n## Scope\n\nThe frames of urn:test:frame-basis:builder-1.4.0 apply;"
+                " urn:test:frame-basis:other-2.0.0 is not declared, nor is urn:test:frame-basis:builder-1.0.0.\n",
             )
             report = check_references(definition)
-            self.assertEqual(report["declared_ids"], ["urn:test:frame-basis:builder-1.0.0"])
+            self.assertEqual(report["declared_ids"], ["urn:test:frame-basis:builder-1.4.0"])
             self.assertEqual(
                 lines_of(report),
                 [
-                    ("specification/PRODUCT.md", 7, "release-version", "1.0.0"),
-                    ("specification/PRODUCT.md", 11, "release-version", "2.0.0"),
+                    ("specification/PRODUCT.md", 6, "release-version", "1.0.0"),
+                    ("specification/PRODUCT.md", 8, "release-version", "1.0.0"),
+                    ("specification/PRODUCT.md", 12, "release-version", "2.0.0"),
+                    ("specification/PRODUCT.md", 12, "release-version", "1.0.0"),
                 ],
             )
+
+
+# A page with four breaches: a release version, a section number, an ordinal and a digest.
+SILENCED = (
+    "This page stands on STDO 3.3.0, cites SPEC_METHOD §4 and the second row of the table, "
+    "and digest " + "0123456789abcdef" * 4 + ".\n"
+)
+SILENCED_KINDS = ["release-version", "content-digest", "section-number", "ordinal"]
+
+
+class NoSilencing(unittest.TestCase):
+    """The review's silencing cases: no file name, folder name, attribute on a page the
+    definition declares as specification or design, or kind value alone exempts a page;
+    a missing surface, an unreadable page and a symlink make the report invalid; and
+    the report lists every file and directory it did not read, with the reason."""
+
+    def kinds_in(self, report: dict, path: str) -> list[str]:
+        return [kind for p, _, kind, _ in lines_of(report) if p == path]
+
+    def test_no_page_is_exempt_by_its_file_or_folder_name(self) -> None:
+        pages = (
+            "build_tenants/main/design/distributed-lock.md",
+            "build_tenants/main/design/session.lock.md",
+            "build_tenants/main/design/build/PIPELINE.md",
+            "build_tenants/main/design/target/T.md",
+            "build_tenants/main/src/vendor/VENDOR.md",
+            "build_tenants/main/src/node_modules/x/README.md",
+            "specification/requirements/vendor/VENDOR.md",
+            "specification/requirements/CHANGES.md",
+            "specification/requirements/release-notes.md",
+            "specification/requirements/LICENSE.md",
+            "build_tenants/main/src/grounds-lock.yaml",
+            "build_tenants/main/src/GROUNDS.lock.json",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            for page in pages:
+                write(root / page, json.dumps({"note": SILENCED}) + "\n" if page.endswith(".json") else SILENCED)
+            report = check_references(definition)
+            for page in pages:
+                self.assertEqual(sorted(self.kinds_in(report, page)), sorted(SILENCED_KINDS), page)
+            code, _ = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 1)
+
+    def test_an_attribute_never_exempts_a_page_on_a_specification_or_design_surface(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            for path in ("specification/INTENT.md", "build_tenants/main/design/README.md",
+                         "build_tenants/main/src/notes.md", "build_tenants/main/src/data.json"):
+                write(root / path, "") if not (root / path).exists() else None
+                (root / path).write_text(
+                    json.dumps({"note": SILENCED}) + "\n" if path.endswith(".json")
+                    else (root / path).read_text() + SILENCED
+                )
+            for attributes in ("specification/INTENT.md linguist-generated\n", "* linguist-generated\n",
+                               "*.md stdo-evidence\n", "* stdo-evidence\n"):
+                write(root / ".gitattributes", attributes)
+                report = check_references(definition)
+                for page in ("specification/INTENT.md", "build_tenants/main/design/README.md"):
+                    self.assertEqual(sorted(self.kinds_in(report, page)), sorted(SILENCED_KINDS), (attributes, page))
+            # on an implementation surface an attribute declares a data record or a generated page
+            write(root / ".gitattributes", "* linguist-generated\n")
+            report = check_references(definition)
+            self.assertEqual(self.kinds_in(report, "build_tenants/main/src/notes.md"), [])
+            self.assertEqual(self.kinds_in(report, "build_tenants/main/src/data.json"), [])
+            self.assertIn(
+                {"path": "build_tenants/main/src/notes.md", "reason": "generated record: marked linguist-generated"},
+                report["not_read"],
+            )
+
+    def test_a_kind_value_alone_makes_no_binding_place_and_no_frame_declaration(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / "specification/INTENT.md").write_text((root / "specification/INTENT.md").read_text() + SILENCED)
+            (root / "build_tenants/main/design/README.md").write_text(
+                (root / "build_tenants/main/design/README.md").read_text() + SILENCED
+            )
+            write(root / "specification/frames.json",
+                  json.dumps({"kind": "reference_frame_declarations", "frames": [{"path": "INTENT.md"}]}) + "\n")
+            write(root / "build_tenants/main/design/adrs/frames.json",
+                  json.dumps({"kind": "reference_frame_declarations", "frames": [{"path": "README.md"}]}) + "\n")
+            write(root / "specification/requirements/rules.json",
+                  json.dumps({"kind": "stdo.product-definition", "note": SILENCED}) + "\n")
+            report = check_references(definition)
+            self.assertEqual(sorted(self.kinds_in(report, "specification/INTENT.md")), sorted(SILENCED_KINDS))
+            self.assertEqual(sorted(self.kinds_in(report, "build_tenants/main/design/README.md")), sorted(SILENCED_KINDS))
+            self.assertEqual(sorted(self.kinds_in(report, "specification/requirements/rules.json")), sorted(SILENCED_KINDS))
+            self.assertNotIn("binding-place", report["places"])
+            self.assertNotIn("generated-page", report["places"])
+
+    def test_a_declared_id_that_names_the_method_release_or_the_basis_is_not_exempt(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            on_basis(definition, "stdo://releases/v3.3.0/")
+            write(root / "build_tenants/main/src/package.json",
+                  json.dumps({"name": "x", "basis_id": "stdo-v3.3.0", "release_id": "release-3.3.0",
+                              "index_id": "stdo-3.3.0-rc.7-sdlc-workflow-v1", "plain_id": "corpus-2.0.1-index"}) + "\n")
+            write(root / "specification/GOALS.md",
+                  "# Goals\n\nThe build is stdo-v3.3.0 as bound, release-3.3.0, stdo-3.3.0-rc.7-sdlc-workflow-v1"
+                  " and corpus-2.0.1-index.\n")
+            report = check_references(definition)
+            self.assertEqual(report["declared_ids"], ["corpus-2.0.1-index"])
+            self.assertEqual(
+                [(kind, text) for p, _, kind, text in lines_of(report) if p == "specification/GOALS.md"],
+                [
+                    ("version-in-name", "7-sdlc-workflow-v1"),
+                    ("release-version", "v3.3.0"),
+                    ("release-version", "3.3.0"),
+                    ("release-version", "3.3.0-rc.7"),
+                ],
+            )
+
+    def test_a_missing_surface_an_unreadable_page_and_a_symlink_make_the_report_invalid(self) -> None:
+        cases = {
+            "missing surface": lambda root, definition: with_tenant(
+                definition, design=["./build_tenants/main/desing/"]),
+            "NUL byte": lambda root, definition: (root / "build_tenants/main/design/nul.md").write_bytes(
+                b"# Nul\n\n" + SILENCED.encode() + b"\x00\n"),
+            "Latin-1 byte": lambda root, definition: (root / "build_tenants/main/design/latin1.md").write_bytes(
+                b"# Latin\n\ncaf\xe9. " + SILENCED.encode()),
+            "symlinked directory": lambda root, definition: (root / "specification/requirements/shared").symlink_to(
+                write(root.parent / "shared/SHARED.md", SILENCED).parent, target_is_directory=True),
+            "symlinked page": lambda root, definition: (root / "specification/requirements/LINK.md").symlink_to(
+                root / "specification/INTENT.md"),
+        }
+        expected = {
+            "missing surface": ("build_tenants/main/desing", "declared surface does not exist"),
+            "NUL byte": ("build_tenants/main/design/nul.md", "page is not UTF-8 text: it holds a NUL byte"),
+            "Latin-1 byte": ("build_tenants/main/design/latin1.md", "page is not UTF-8 text"),
+            "symlinked directory": ("specification/requirements/shared", "symlink"),
+            "symlinked page": ("specification/requirements/LINK.md", "symlink"),
+        }
+        for name, make in cases.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                definition = product(root)
+                make(root, definition)
+                report = check_references(definition)
+                self.assertEqual(report["invalid"], [{"path": expected[name][0], "reason": expected[name][1]}])
+                self.assertFalse(report["valid"])
+                code, text = run_main("check-references", "--definition", str(definition))
+                self.assertEqual(code, 2, text)
+                self.assertIn(f"invalid: {expected[name][0]}: {expected[name][1]}", text.splitlines())
+                self.assertEqual(code, 2)
+
+    def test_the_report_lists_what_it_did_not_read_and_why(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            with_tenant(definition, fixtures=["./build_tenants/main/src/fixtures/"])
+            src = root / "build_tenants/main/src"
+            write(src / "fixtures/git.txt", SILENCED)
+            (src / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+            write(src / "LICENSE", "Apache License\nVersion 2.0, January 2004\n")
+            write(src / "package-lock.json", json.dumps({"name": "x", "lockfileVersion": 3, "packages": {}}) + "\n")
+            write(src / "pnpm-lock.yaml", "lockfileVersion: '9.0'\n")
+            write(src / ".git/HEAD", "ref: refs/heads/main\n")
+            write(root / ".gitattributes", "build_tenants/main/src/pnpm-lock.yaml linguist-generated\n")
+            report = check_references(definition)
+            self.assertTrue(report["valid"], lines_of(report))
+            self.assertEqual(report["invalid"], [])
+            self.assertEqual(
+                report["not_read"],
+                [
+                    {"path": "build_tenants/main/src/.git", "reason": "version-control store"},
+                    {"path": "build_tenants/main/src/LICENSE", "reason": "third-party text: named as a licence or notice"},
+                    {"path": "build_tenants/main/src/fixtures/git.txt", "reason": "check fixture the definition declares"},
+                    {"path": "build_tenants/main/src/logo.png", "reason": "binary file, not a page"},
+                    {"path": "build_tenants/main/src/package-lock.json", "reason": "generated record: a lock file by its kind"},
+                    {"path": "build_tenants/main/src/pnpm-lock.yaml", "reason": "generated record: marked linguist-generated"},
+                ],
+            )
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertIn("not read: build_tenants/main/src/logo.png: binary file, not a page", text.splitlines())
+            # a record root on a declared surface is listed as a directory
+            document = json.loads(definition.read_text())
+            document["how"]["build_tenants"][0]["implementation"].append("./")
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / ".ai-workspace/sprints/S-1.md", SILENCED)
+            report = check_references(definition)
+            self.assertIn({"path": ".ai-workspace/sprints", "reason": "record root the definition declares"}, report["not_read"])
 
 
 class Adoption(unittest.TestCase):
