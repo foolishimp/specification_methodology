@@ -23,7 +23,8 @@ def package(out: Path, version: str, source_pin: str) -> dict:
     access = catalog.public_bundle(source_pin)
     public = copy.deepcopy(access["public"])
     core.need(public.get("release", {}).get("version") == version, "source release version differs")
-    ids = {"stdo-" + version + "-python-pure-refactor-v2", "stdo-" + version + "-sdlc-workflow-v1"}
+    # The release indexes are named by purpose; the release lives only in their method binding.
+    ids = {"stdo-python-pure-refactor", "stdo-sdlc-workflow"}
     entries = [item["entry"] for item in access["entries"] if item["entry"]["id"] in ids]
     core.need({entry["id"] for entry in entries} == ids, "both exact release indexes are required")
     core.need(all(entry["method"] == public["release"]["native_method"] for entry in entries), "release index native binding differs")
