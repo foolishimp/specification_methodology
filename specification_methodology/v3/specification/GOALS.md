@@ -24,19 +24,19 @@ remains the five-Product cut that its [release record](../.ai-workspace/work/STD
 residuals; historical acceptance/results do not silently transfer.
 
 The owner selects the [SDLC defaults requirements](requirements/SDLC_DEFAULTS.md)
-under the [2026-11-14 admission](../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md):
+under the owner's 2026-11-14 admission:
 an adopted default QA → causal triage → owner/carrier re-entry → verification
 route with drift control and bounded review termination. The work retains
 the basis as its exact builder and the preserved source predecessor that record names. Independent
 assessment and actual-use evidence determine the changed development subject's
-bounded standing. The later release grant above selects the successor; it
+bounded standing. The owner's selection of the initial release candidate on the public line selects the successor; it
 does not relabel those observations as new exact-cut evidence.
 
 The 2026-11-12 owner direction separates Purpose Context, Skills consumption and
 visual documentation. [Current development tools](../development/TOOLS.md) route
 to independently inventoried Products. The former common-tools distribution and
 proof constructors are archived intact. The current six-Product constructor
-and its qualification follow the separate release grant above. This routing change does not edit method law, common
+and its qualification follow the owner's separate selection of the initial release candidate on the public line. This routing change does not edit method law, common
 native payloads, released archives or installed components. The Product Definition's basis remains the
 selected construction basis.
 
@@ -51,7 +51,7 @@ The selected cohort is now released as normal GitHub Latest at the exact
 cut its release record names. [The release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 binds the completed local/public qualification, checked atomic publication,
 actual Latest readback and retained limits.
-The builder adoption below remains the current builder selection.
+The owner's selection of the release the adoption intake records as this source project's builder remains the current builder selection.
 
 The owner selects **the release the adoption intake records as this source project's builder and released tooling**
 for the next pieces of work. [The adoption intake](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
@@ -71,7 +71,7 @@ release 432270412. Exact remote publication, four public downloads, the fresh
 111-file public installation, 20 routes and 191-source materialization pass.
 Independent public review is closed and the Executive accepts that bounded
 distribution result under the owner's release authority. Existing native
-workflow limits remain. Publication itself changed no builder or consumer basis; the later source-project adoption is the current selection above.
+workflow limits remain. Publication itself changed no builder or consumer basis; the later source-project builder adoption in [Historical release selection](#historical-release-selection) is the current selection.
 
 ### Accepted review-flow source
 
@@ -85,7 +85,7 @@ the five native skills and frames. The review ratio, an additional capture
 landing hold and specific Product gates remain unselected. Source implementation
 and independent source assessment are complete. The Executive records
 `candidate_ready` for that assessment; the owner subsequently accepted the
-stated scope for release above. The
+stated scope for the release that [Published builder release](#published-builder-release) records. The
 [successor delta](../.ai-workspace/work/STDO304_SKILLS/review-flow-001/SOURCE_DELTA_02.json)
 binds the later 1 highest–5 lowest severity convention, severity-3 downstream
 assessment and narrow activation-readiness reminder. Material dependent impact
@@ -120,13 +120,13 @@ Current checks pass: 35 helper tests, 78 tester and 138 reviewer CLI checks,
 110 package members/6,091 references and five skill checks. All 33 retained
 replay objects match: 32 native helper calls plus one labeled mechanical
 reproduction. There were no new native sessions. Actual Claude execution still
-belongs to revision 4 with direct skill-file loading and declared harness
+belongs to the contract revision with direct skill-file loading and declared harness
 dispatch/recording. Earlier failures and other unqualified modes remain recorded.
 That bounded delivery remains selected for that release with its declared host,
 source-syntax and coverage limits. Release preparation/publication and consumer
 adoption remain separate; publication is complete above. That delivery changed no
 standard law, installed basis or independent Skills Product basis. Its review
-does not qualify the later review-flow amendment above.
+does not qualify the later review-flow amendment ([Accepted review-flow source](#accepted-review-flow-source)).
 
 ### Published documentation predecessor
 
@@ -178,7 +178,7 @@ manifest, six verified assets, fresh public installation and 32-record supplemen
 
 Whole-method representation and practical qualification, host-use obligations
 including Claude Q05, and efficiency evidence retain their recorded open standing.
-The bounded supplement does not close them. The old v2 matched cohort is unchanged.
+The bounded supplement does not close them. The predecessor line's matched cohort is unchanged.
 Skills and a_c construction remain on the bases that record names; no global manager
 or consumer basis was changed. Release publication does not adopt a successor
 for either Product.
@@ -238,7 +238,7 @@ Codex returns its completed I5 construction candidate under EC-CODEX-I5-01: pack
 | C3 successor construction | SELECTED under GOAL-002. Current candidates and evidence retain their ticket-bound subjects. I5 common input is ratified; Codex returns a frozen construction candidate under EC-CODEX-I5-01. Complete qualification and owner decisions remain open; each line retains its separate admission. | Each tenant's own synthesised candidate, the six member criteria and integrated closure evidence, then the owner's comparison and choice. |
 | Categorical direction (the Sequence step that states it, in [Categorical Construction](PRODUCT.md#categorical-construction)) | The prior repairs received bounded source reviews through the commit that the Selected Contract in T-001 names as its preimage. The configuration correction is checkpointed at the frozen source T-001 records for it; its [frozen source review](../.ai-workspace/comments/codex/20261013T173035Z_REVIEW_V3_DERIVED_WORK_CONFIGURATIONS.md) returned no further changes required. It explains the local Executive's long-term delivery responsibility while admitting other configurations. The common update through that checkpoint had that bounded review; subsequent workspace/context corrections are separately reviewed. The current direction is included in the selected I3 common closure above; the worked steel thread remains separately unselected. | Intent connects the current state and destination through bounded transitions, with categorical direction and axiomatic representation. Product defines [context management and derived configurations](PRODUCT.md#construction-and-context-management), [build-tenant binding](PRODUCT.md#build-tenant-binding), [categorical construction](PRODUCT.md#categorical-construction), the [single result algebra](PRODUCT.md#result-algebra), and the applicable demonstration standard. |
 | Categorical steel thread (the step of that name in the same Sequence) | NOT_SELECTED. It follows acceptance of the categorical direction. Its work carrier and limits are open. | The steel thread's minimum contract in [Categorical Construction](PRODUCT.md#categorical-construction), run under the installed release. |
-| RC1 delivery | SELECTED for continuation under the owner instruction above; candidate selection and prerequisite decisions remain explicit. External adoption remains unselected. | The exact accepted member set and dependencies, complete applicable qualification, RC1 materialization/publication and verified reacquisition under the release contract. |
+| RC1 delivery | SELECTED for continuation under the owner's [RC1 continuation](../.ai-workspace/tickets/active/T-002-c3-successor-construction.md#rc1-continuation) instruction; candidate selection and prerequisite decisions remain explicit. External adoption remains unselected. | The exact accepted member set and dependencies, complete applicable qualification, RC1 materialization/publication and verified reacquisition under the release contract. |
 
 [T-001](../.ai-workspace/tickets/active/T-001-common-definition-and-checkpoints.md) records common checkpoint decisions; this file projects their current standing. The tenant C1 tickets, [Codex C1](../.ai-workspace/tickets/active/T-001-CODEX-principles.md) and [Claude C1](../.ai-workspace/tickets/backlog/T-001-CLAUDE-principles.md), retain their own lifecycle and territory.
 
@@ -248,8 +248,8 @@ T-002 preserves the historical shared inputs and admissions, including the propo
 
 The open decisions are listed in [PRODUCT.md](PRODUCT.md#open-owner-decisions). Decided so far:
 
-- the initial audiences, tasks, assumed knowledge and per-member acceptance criteria on 2026-10-12; later amendments to the [C3 Construction Contract](PRODUCT.md#c3-construction-contract) retain the separate review standing above;
+- the initial audiences, tasks, assumed knowledge and per-member acceptance criteria on 2026-10-12; later amendments to the [C3 Construction Contract](PRODUCT.md#c3-construction-contract) retain the separate review standing that the C2 row of [Earlier construction selections](#earlier-construction-selections) records;
 - the release lineage: the product is the next major release of the existing Specification Methodology line ([PRODUCT.md](PRODUCT.md#product-identity-and-lineage));
-- the side-by-side `v2/` and `v3/` layout, as its own bounded change, which leaves identifiers unchanged.
+- the side-by-side layout of the two version lines' source roots, as its own bounded change, which leaves identifiers unchanged.
 
 No installed identity or current cohort is changed.

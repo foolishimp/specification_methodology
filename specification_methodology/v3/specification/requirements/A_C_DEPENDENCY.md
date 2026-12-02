@@ -11,11 +11,11 @@ Four concerns are kept distinct:
 
 This product uses the separately owned Axiom Indexer, a program that checks a_c, for later evaluation. Each candidate owns its required method interpretation. Its documents, interpretation and encoded carrier have distinct content identities and proof boundaries; that separation does not exclude the interpretation from the candidate.
 
-The Product Definition's composition field names `../../axiom_indexer/stdo_default.json`, resolved relative to the v3 source root containing `stdo_3.json`. It locates the neighbouring Axiom Indexer Product Definition. Its source path can change, and the definition found there does not replace the fixed dependency pin below. No installed copy of the pinned Axiom Indexer release is selected or verified for this source project. A fixed, tagged version is available. Nothing is acquired or run until an evaluation is separately selected.
+The Product Definition's composition field names `../../axiom_indexer/stdo_default.json`, resolved relative to the source root containing `stdo_3.json`. It locates the neighbouring Axiom Indexer Product Definition. Its source path can change, and the definition found there does not replace the [fixed dependency pin](#fixed-theory). No installed copy of the pinned Axiom Indexer release is selected or verified for this source project. A fixed, tagged version is available. Nothing is acquired or run until an evaluation is separately selected.
 
 ## Directed Mechanical Dependency Relation
 
-Relation identity: `urn:stdo-3:relation:a-c-mechanical-evaluation-dependency`. It runs from this product (`urn:stdo:product-definition:stdo-3`) to the separately owned Axiom Indexer (`urn:stdo:product-definition:axiom-indexer`). Its purpose is mechanical checking of an explicitly selected, frozen part of this product under this contract. The neighbouring definition says where the Axiom Indexer is; the fixed pins below identify the exact Axiom Indexer release used, the dependency's mechanical subject.
+Relation identity: `urn:stdo-3:relation:a-c-mechanical-evaluation-dependency`. It runs from this product (`urn:stdo:product-definition:stdo-3`) to the separately owned Axiom Indexer (`urn:stdo:product-definition:axiom-indexer`). Its purpose is mechanical checking of an explicitly selected, frozen part of this product under this contract. The neighbouring definition says where the Axiom Indexer is; the [fixed pins](#fixed-theory) identify the exact Axiom Indexer release used, the dependency's mechanical subject.
 
 The product owner selects and accepts this dependency's use within this product. The Axiom Indexer keeps its own Product meaning and its own repair and release authority. Before any mechanical use, an activation requires:
 

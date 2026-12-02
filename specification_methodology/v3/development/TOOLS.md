@@ -31,7 +31,7 @@ retain their own conditions. The guide introduces no numeric policy or new gate.
 Purpose Context exposes two distinct useful purposes: `sdlc-workflow/1` for
 workflow decisions and `python-pure-refactor/2` for its narrower construction
 constraints. The release cohort binds their applicable indexes to the actual
-final native cut and manifest that the root activation below names. Preserved development/earlier-release
+final native cut and manifest that the root [release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) names. Preserved development/earlier-release
 entries retain their original standing. Match the caller's actual source,
 purpose, scope and adoption; do not use a Product's construction basis as a
 substitute for the index's semantic target.
@@ -50,7 +50,7 @@ owns current cohort construction, qualification and publication. Current context
 use does not require a visual representation or Lean installation.
 
 The former `build_tenants/common-tools` family is preserved intact in the
-[historical constructor archive](../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/common-tools/README.md),
+historical constructor archive of the 2026-11-12 Purpose Context alignment work,
 with its [exact inventory](../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/COMMON-TOOLS.json).
 It constructs/checks the original five-Product distribution and proof bundles;
 it is no longer a current source implementation. Historical launchers and

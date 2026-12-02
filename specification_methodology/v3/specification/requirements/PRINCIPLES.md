@@ -1,6 +1,6 @@
 # Working Common Principles
 
-Status: common WHAT for the principles layer. Each tenant's C1 realisation of these questions is reviewed and accepted separately (see C1 Disposition); this file is not replaced by a merged tenant basis and is not STDO 3 law.
+Status: common WHAT for the principles layer. Each tenant's C1 realisation of these questions is reviewed and accepted separately (see C1 Disposition); this file is not replaced by a merged tenant basis and is not the method's law.
 
 These six commitments organise the independent deep attempts. The current [pillars](../PRODUCT.md#foundational-reduction) account for the substantive models recovered from the accumulated method; the [reduction requirement](README.md#foundational-reduction-requirement) determines how they govern the successor. A pillar is not automatically an independent axiom, a method member or a construction stage. Existing STDO source provides recovery inputs; a related clause does not prove that a proposed generalisation is equivalent or universally true. Tenants may challenge the formulation, dependency graph, independence or completeness.
 
@@ -24,7 +24,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** A selected purpose, observable completion condition and governing constraints; interpretation explains what an observation means.
 
-**Recovery.** In the reconstruction predecessor: SPEC_METHOD, Product Outcome Conservation (STDO-UP-013) and SPEC_METHOD, Reconstruction Litmus.
+**Recovery.** In the reconstruction predecessor: [SPEC_METHOD, Product Outcome Conservation](../../../v2/specification/standards/SPEC_METHOD.md#product-outcome-conservation-stdo-up-013) (STDO-UP-013) and [SPEC_METHOD, Reconstruction Litmus](../../../v2/specification/standards/SPEC_METHOD.md#reconstruction-litmus).
 
 **Review question/falsifier.** Does a proposed interface add an obligation without a material outcome or authority relation? Can local green checks substitute for the selected outcome?
 
@@ -36,7 +36,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** Declared type/context, scope, owner, basis and admissible change relation. A proposed derivation of identity from attention limits must expose its premises; any independence claim must be argued.
 
-**Recovery.** In the reconstruction predecessor: AXIOMATIC_CALCULUS, AC-002 Scoped Identity; SPEC_METHOD, Recursive Product Taxonomy; and WORLD_MODEL_METHOD, Markov Object.
+**Recovery.** In the reconstruction predecessor: [AXIOMATIC_CALCULUS, AC-002 Scoped Identity](../../../v2/specification/standards/AXIOMATIC_CALCULUS.md#ac-002-scoped-identity); [SPEC_METHOD, Recursive Product Taxonomy](../../../v2/specification/standards/SPEC_METHOD.md#recursive-product-taxonomy); and [WORLD_MODEL_METHOD, Markov Object](../../../v2/specification/standards/WORLD_MODEL_METHOD.md#markov-object).
 
 **Review question/falsifier.** Does equal content establish identity, or does an unchanged identity falsely establish current content? State sufficiency, conditional independence, temporal Markov properties and mathematical Markov-category structure are separate claims with separate assumptions.
 
@@ -72,7 +72,7 @@ These six commitments organise the independent deep attempts. The current [pilla
 
 **Premises/dependencies.** Exact subject, claim, evidence, evaluator, applicable independence and actual owner authority. Capability, evidence shape or a reviewer result cannot mint an operation or acceptance grant.
 
-**Recovery.** In the reconstruction predecessor: SPEC_METHOD, Proof Target Identity And Adequacy (STDO-UP-001); SPEC_METHOD, Semantic, Evidence, And Projection Separation (STDO-UP-008); REFERENCE_FRAME_METHOD, RF-006 Authority Conservation; REFERENCE_FRAME_METHOD, RF-007 Semantic, Evidence, And Verdict Separation; and AXIOMATIC_CALCULUS, AC-014 Judgment Separation.
+**Recovery.** In the reconstruction predecessor: [SPEC_METHOD, Proof Target Identity And Adequacy](../../../v2/specification/standards/SPEC_METHOD.md#proof-target-identity-and-adequacy-stdo-up-001) (STDO-UP-001); [SPEC_METHOD, Semantic, Evidence, And Projection Separation](../../../v2/specification/standards/SPEC_METHOD.md#semantic-evidence-and-projection-separation-stdo-up-008) (STDO-UP-008); [REFERENCE_FRAME_METHOD, RF-006 Authority Conservation](../../../v2/specification/standards/REFERENCE_FRAME_METHOD.md#rf-006-authority-conservation); [REFERENCE_FRAME_METHOD, RF-007 Semantic, Evidence, And Verdict Separation](../../../v2/specification/standards/REFERENCE_FRAME_METHOD.md#rf-007-semantic-evidence-and-verdict-separation); and [AXIOMATIC_CALCULUS, AC-014 Judgment Separation](../../../v2/specification/standards/AXIOMATIC_CALCULUS.md#ac-014-judgment-separation).
 
 **Review question/falsifier.** Does a successful parse, valid map or historical judgment acquire unsupported semantic acceptance or authority? Can an unchanged judgment rename its subject?
 

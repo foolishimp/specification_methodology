@@ -1,4 +1,4 @@
-# STDO 3 Source Instructions
+# Method Source Instructions
 
 Current source distribution navigation is [development/TOOLS.md](development/TOOLS.md).
 The former common-tools constructor family is historical and archived. It is not

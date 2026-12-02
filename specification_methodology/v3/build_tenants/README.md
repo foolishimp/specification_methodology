@@ -8,10 +8,10 @@ The product owner owns the common specification (the WHAT) and its decisions. Co
 
 ## Current Entry
 
-Future v3 work uses the [adopted builder and released tools](../development/BUILDER.md),
+Future work on this line uses the [adopted builder and released tools](../development/BUILDER.md),
 [current frame configuration](../specification/REFERENCE_FRAME_BASIS.md#activations-and-owners)
 and exact current grant in [Goals](../specification/GOALS.md). The historical
-tenant admissions below keep their subjects and original construction basis.
+tenant admissions in [Earlier admissions](#earlier-admissions) keep their subjects and original construction basis.
 They do not activate a new tenant task or select mutable candidate source as
 builder law. Common routing maintenance is carried by the common pen on
 `main`; tenant construction still requires its own admitted territory.

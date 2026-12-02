@@ -67,7 +67,7 @@ Apply each case to the member's owned determinations and affected consumer bindi
 
 ## Universal Construction Discriminators
 
-These cases test the candidate's deciding rules under the [construction requirement](../requirements/README.md#universal-construction-requirement). They apply to the member discriminator criterion within the member's declared responsibility; the integrated checks below evaluate their composition and actual use.
+These cases test the candidate's deciding rules under the [construction requirement](../requirements/README.md#universal-construction-requirement). They apply to the member discriminator criterion within the member's declared responsibility; the [integrated checks](#construction-and-integrated-closure) evaluate their composition and actual use.
 
 | Discriminator | Expected distinction |
 |---|---|
@@ -83,7 +83,7 @@ These cases test the candidate's deciding rules under the [construction requirem
 
 ## Assurance Discriminators
 
-These cases assess the member text under the discriminator criterion and the [assurance requirement](../requirements/ASSURANCE.md). Actual operation of the affected paths is assessed at the integrated boundary below. One bounded demonstration may cover several cases; table rows impose no separate-run quota.
+These cases assess the member text under the discriminator criterion and the [assurance requirement](../requirements/ASSURANCE.md). Actual operation of the affected paths is assessed at the [integrated boundary](#construction-and-integrated-closure). One bounded demonstration may cover several cases; table rows impose no separate-run quota.
 
 | Counterexample or adequate case | Required distinction |
 |---|---|

@@ -1,6 +1,6 @@
 # Capabilities And Evidence
 
-The current reconstruction must provide the capabilities required by the [pillars](../PRODUCT.md#foundational-reduction) and [common requirements](README.md). The questions below are review prompts for those obligations, not separately optional capability contracts. A trial binds explicit expectations, applicability and coverage in its work contract; its selection does not make an existing obligation optional. The categorical steel thread retains its separate selection.
+The current reconstruction must provide the capabilities required by the [pillars](../PRODUCT.md#foundational-reduction) and [common requirements](README.md). The questions on this page are review prompts for those obligations, not separately optional capability contracts. A trial binds explicit expectations, applicability and coverage in its work contract; its selection does not make an existing obligation optional. The categorical steel thread retains its separate selection.
 
 Which capabilities follow from the accepted principles, and with which assumptions?
 
@@ -21,7 +21,7 @@ Which capabilities follow from the accepted principles, and with which assumptio
 - Optional profiles: can a domain add the meaning it needs while generic rules and test subjects stay separate?
 - Self-improvement: can observations identify the right owner of a repair, then support a successor release that is evaluated independently?
 
-The previous release's [thirteen logical capabilities](../../../v2/specification/SCENARIOS.md#logical-functions), the logical functions its scenarios define, are inputs when deciding which capabilities the new release keeps. They are read under that release's rule for agent-performed construction, STDO-UP-020, SPEC_METHOD, Agentic Construction Execution. They are not thirteen mandatory stages, and they are not automatically accepted features.
+The previous release's [thirteen logical capabilities](../../../v2/specification/SCENARIOS.md#logical-functions), the logical functions its scenarios define, are inputs when deciding which capabilities the new release keeps. They are read under that release's rule for agent-performed construction, STDO-UP-020, [SPEC_METHOD, Agentic Construction Execution](../../../v2/specification/standards/SPEC_METHOD.md#agentic-construction-execution-stdo-up-020). They are not thirteen mandatory stages, and they are not automatically accepted features.
 
 Every selected capability identifies:
 

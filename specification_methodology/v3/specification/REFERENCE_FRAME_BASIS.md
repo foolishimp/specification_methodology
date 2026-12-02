@@ -4,7 +4,7 @@
 
 | Coordinate | Binding |
 |---|---|
-| Declaration | urn:stdo-3:reference-frame-basis:builder-3.0.4 |
+| Declaration | urn:stdo-3:reference-frame-basis:builder |
 | Product | urn:stdo:product-definition:stdo-3 |
 | Governing method | the basis, bound with its manifest SHA-256 at the [Product Definition](../stdo_3.json) |
 | Adopting authority | Owner's exact [builder-adoption instruction](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json), projected by [Product](PRODUCT.md#current-development-basis) |
@@ -47,8 +47,8 @@ blanket compatibility, renewed qualification or new method acceptance follows.
 
 ## Selected SDLC Default
 
-The [2026-11-14 owner admission](../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md)
-and its [ticket/context continuation](../../../.ai-workspace/work/TICKET_CONTEXT_CONSTITUTION_2026-11-14/ACTIVATION.md)
+The 2026-11-14 owner admission
+and its ticket/context continuation
 select the existing-law [SDLC default projection](../build_tenants/common/standards/SDLC_DEFAULTS.md#selected-default-flow)
 for current work in this Product. Its exact SHA-256 is recorded below. The
 projection's deciding owners are resolved in this Product's verified
@@ -112,7 +112,7 @@ acceptance standing are unchanged.
 | Construction authority | [Product](PRODUCT.md#construction-authority) |
 | Subject | This source project, and only tenant territory, or the territory of a test case, that is explicitly selected |
 
-The installed Reference Frame Method, REFERENCE_FRAME_METHOD, Reference Frame Laws, and its baseline, STDO_REFERENCE_FRAME_BASELINE, Canonical Compression, supply the roles and the rules for evaluation. This binding copies no profile and creates no runtime.
+The installed Reference Frame Method, [REFERENCE_FRAME_METHOD, Reference Frame Laws](../../v2/specification/standards/REFERENCE_FRAME_METHOD.md#reference-frame-laws), and its baseline, STDO_REFERENCE_FRAME_BASELINE, Canonical Compression, supply the roles and the rules for evaluation. This binding copies no profile and creates no runtime.
 
 ## Historical C3 Activations And Owners
 

@@ -78,7 +78,7 @@ reconciliation to the same truth surface.
 
 ## Standalone Successor Requirement
 
-Source: this Product. The successor stands alone. Every `conserved` claim is stated in the successor's own text, so that the successor is complete and usable without the predecessor in force. A link to the predecessor shows where a claim came from, not that it is conserved. Under this requirement a link alone satisfies no disposition. Construction establishes the axioms, meaning the candidate's declared foundational premises, then restates the predecessor corpus on them under the relationships below.
+Source: this Product. The successor stands alone. Every `conserved` claim is stated in the successor's own text, so that the successor is complete and usable without the predecessor in force. A link to the predecessor shows where a claim came from, not that it is conserved. Under this requirement a link alone satisfies no disposition. Construction establishes the axioms, meaning the candidate's declared foundational premises, then restates the predecessor corpus on them under the relationships this section states.
 
 Restated on the axioms. The successor is on its axioms when four relationships hold:
 
@@ -129,7 +129,7 @@ Purpose and material relation: actors need to recover the constraints governing 
 
 ## Bounded Transitions And Reference Frames
 
-Source: [Construction And Context Management](../PRODUCT.md#construction-and-context-management), [P4–P6](PRINCIPLES.md#p4-typed-composition-and-conservation), and the installed REFERENCE_FRAME_METHOD, Reference Frame Laws, including RF-009 No Assumed Hierarchy.
+Source: [Construction And Context Management](../PRODUCT.md#construction-and-context-management), [P4–P6](PRINCIPLES.md#p4-typed-composition-and-conservation), and the installed [REFERENCE_FRAME_METHOD, Reference Frame Laws](../../../v2/specification/standards/REFERENCE_FRAME_METHOD.md#reference-frame-laws), including RF-009 No Assumed Hierarchy.
 
 1. Each frame binds the construction problem and the applicable transition obligations under the [universal construction requirement](#universal-construction-requirement). Its subject, current state, destination constraints and permitted operation remain sufficient to decide its bounded task.
 2. Context management selects a frame that fits the actor's declared capability and contains the contract and material sufficient for its task. Known material relations appear in the frame or enter through declared authoritative inputs. Irrelevant material stays outside active attention unless needed to establish irrelevance. Capacity pressure never licenses omission of a material obligation; refine the task, select a capable actor or return the applicable stop.
@@ -223,7 +223,7 @@ Source: this Product ([Categorical Construction](../PRODUCT.md#categorical-const
 A categorical claim about the method, or a construction made with it, is established only when the applicable obligations of Objects and arrows, Preservation per layer, Licensing laws, Categorical joins, and Representation and evidence are met. Its author states the claim and needed premises; the Reviewer checks that applicability. The defining laws of a claimed category or functor cannot be excluded by declaring them inapplicable. Acceptance of the categorical capability, and any claim asserting the worked join itself, also require Worked join:
 
 1. Objects and arrows. For each category claimed: its objects, its arrows, when two arrows are equal, its identities, and associative composition.
-2. Preservation per layer. Each refinement layer states what it preserves of the layer above and discharges that obligation. An exact step preserves meaning. An approximate step states its adequacy relation (how close is close enough) and an end-to-end bound. A fixed tolerance at each step does not compose into an end-to-end bound.
+2. Preservation per layer. Each refinement layer states what it preserves of the layer it refines and discharges that obligation. An exact step preserves meaning. An approximate step states its adequacy relation (how close is close enough) and an end-to-end bound. A fixed tolerance at each step does not compose into an end-to-end bound.
 3. Licensing laws. A construction step is admissible under the laws declared for its subject. With no law declared, only universally valid steps, which hold whatever laws the subject has, are admissible.
 4. Categorical joins. A map between categories is defined on objects and arrows. Its functor laws, that it preserves identities and composition, are shown before it is claimed to be a functor. Conformance, equivalence and functorial preservation are distinct claims.
 5. Representation and evidence.
