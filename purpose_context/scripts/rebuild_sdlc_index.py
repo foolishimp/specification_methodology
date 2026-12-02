@@ -55,6 +55,16 @@ def section(body, heading):
     return start + 1, end, "".join(lines[start:end]).encode()
 
 
+def construction_basis(recorded):
+    """The basis of the Product Definition a build ran under, evidence of that build like its
+    input pins: a check, or a build that reproduces the recorded index, keeps the recorded
+    basis, so moving the definition to a later basis leaves an unchanged index current; any
+    other build writes the definition's present basis."""
+    if recorded and "construction_basis" in recorded:
+        return recorded["construction_basis"]
+    return core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"]
+
+
 def evidence_inputs(computed, recorded):
     """The input pins a provenance record carries.
 
@@ -126,7 +136,7 @@ def generate(source_root, output, recorded=None):
               "authoring/sdlc-workflow/RULES.json", "scripts/rebuild_sdlc_index.py"]
     provenance = {"profile": "purpose-context.sdlc-provenance/1", "index_id": INDEX_ID,
                   "standing": "authored development candidate; semantic coverage unassessed",
-                  "predecessor": PREDECESSOR, "construction_basis": core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"],
+                  "predecessor": PREDECESSOR, "construction_basis": construction_basis(recorded),
                   "coverage_predicate": purpose["description"], "source_closure": closure,
                   "inputs": evidence_inputs([{"path": name, "sha256": core.raw_digest((PRODUCT / name).read_bytes())}
                                              for name in inputs], recorded),
@@ -153,6 +163,9 @@ def generate(source_root, output, recorded=None):
 
 def public_manifest():
     value = core.read_json(PRODUCT / "PUBLIC_MANIFEST.json")
+    # The construction basis is generated from its one binding place, the Product Definition,
+    # which the catalog compares it with.
+    value["construction_basis"] = core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"]
     paths = sorted(path for path in PRODUCT.rglob("*") if path.is_file() and not path.is_symlink()
                    and ".ai-workspace" not in path.parts and "__pycache__" not in path.parts
                    and path.name != "PUBLIC_MANIFEST.json" and path.suffix != ".pyc")

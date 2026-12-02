@@ -224,7 +224,7 @@ def artifacts(ident: str, previous: dict, sources: dict, purpose: dict, index: d
              "authoring/sdlc-workflow/SOURCE-CLOSURE.json", "authoring/sdlc-workflow/PURPOSE.json",
              "authoring/sdlc-workflow/RULES.json"]
     provenance = {"profile": "purpose-context.release-provenance/1", "index_id": ident,
-                  "method": sources["method"], "construction_basis": core.read_json(PRODUCT / "stdo_purpose_context.json")["constitution"]["stdo"]["basis"],
+                  "method": sources["method"], "construction_basis": development.construction_basis(recorded),
                   "predecessor": previous, "inputs": development.evidence_inputs(inputs_pin(names), recorded),
                   "source_delta_sha256": core.raw_digest(encoded(delta)),
                   "mechanical_validation": checked, "semantic_coverage": "unassessed", "covered": False,
@@ -237,8 +237,9 @@ def artifacts(ident: str, previous: dict, sources: dict, purpose: dict, index: d
     generated = {relative / name: encoded(value) for name, value in values.items()}
     if not check and any(not (PRODUCT / path).is_file() or (PRODUCT / path).read_bytes() != body
                          for path, body in generated.items()):
-        # a build that changes the index pins the inputs it read (development.evidence_inputs)
+        # a build that changes the index pins the inputs it read and its basis (development.evidence_inputs)
         provenance["inputs"] = inputs_pin(names)
+        provenance["construction_basis"] = development.construction_basis(None)
         generated[relative / "PROVENANCE.json"] = encoded(provenance)
     entry = {**copy.deepcopy(previous), "id": ident, "description": purpose["description"],
              "subject_id": sources["subject_id"], "method": sources["method"], "purpose_id": purpose["id"],
