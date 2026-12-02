@@ -1,5 +1,5 @@
 {
-  "$schema": "stdo://releases/v3.0.4/standards/schemas/product-definition.schema.json",
+  "$schema": "urn:stdo:schema:product-definition:3",
   "kind": "stdo.product-definition",
   "product": {
     "definition_id": "urn:stdo:product-definition:stdo-3",
@@ -15,11 +15,14 @@
       "source": {
         "repository": "https://github.com/foolishimp/specification_methodology.git"
       },
-      "selector": "stdo://channels/3.0.4",
+      "selector": "stdo://channels/3.3.0",
       "basis": {
-        "uri": "stdo://releases/v3.0.4/",
-        "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b"
-      }
+        "uri": "stdo://releases/v3.3.0-rc.10/",
+        "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
+      },
+      "adopted": [
+        "reference-binding"
+      ]
     },
     "additional_authorities": [
       "./specification/INTENT.md",
@@ -59,16 +62,16 @@
         "uri": "standards/RELEASE.md"
       },
       {
-        "basis": "#/constitution/additional_authorities/0",
+        "basis": "./specification/INTENT.md",
         "uri": "INTENT.md"
       },
       {
-        "basis": "#/constitution/additional_authorities/1",
+        "basis": "./specification/PRODUCT.md",
         "uri": "PRODUCT.md"
       }
     ],
     "agent_bootstrap": {
-      "entrypoint": "#/constitution/entrypoints/0",
+      "entrypoint": "standards/frames/bootstrap.md",
       "targets": [
         "./AGENTS.md",
         "./CLAUDE.md"
