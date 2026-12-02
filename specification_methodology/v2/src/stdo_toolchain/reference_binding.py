@@ -271,14 +271,56 @@ _LINE_NAME = re.compile(
 # ("git 2.38 or later"), or after a word that a release came with or went
 # with ("came with 2.38", "introduced in 2.36"). A decimal ("1.5 seconds",
 # "3.5 times", "0.8 or higher"), a time and a dotted date are not versions;
-# nor is a language version ("Python 3.12"), nor a bare two-part number that
-# no such word places.
+# nor is a two-part number that no such word places and no name stands before
+# (`_NAMED_VERSION`).
 _TWO_PART = re.compile(
     r"\b(?:came|introduced|added|shipped|removed|dropped|deprecated) (?:with|in) (?P<after>\d+\.\d+)(?!\.?\w)"
     r"|(?<![\w.§%/-])(?P<version>v\d+\.\d+(?!\.?\w)|\d+\.\d+\.x\b|\d+\.\d+(?!\.?\w)(?="
     r"\s+(?:or|and) (?:later|newer|earlier|older)\b"
     r"|(?:\s+(?:corrective|stable|native|public|final|successor|minor|major|patch|development))*"
     r"\s+(?:cuts?|candidates?|releases?|lines?|series|bas(?:is|es)|constitutions?|distributions?|tags?|installs?)\b))"
+)
+# A two-part number directly after a name is that name's version: a word that opens with a
+# capital, or holds one after small letters, such as "Python 3.13", "SQLite 3.45",
+# "macOS 14.5" or "Larder 1.0" (`_named_version` sets the words that are no name). A name
+# in capitals with an underscore, or of five capitals or more, before a section's number,
+# such as "SPEC_METHOD 4.2" or "EVALUATION 4.2", is a member's section number.
+_NAMED_VERSION = re.compile(
+    r"(?<![\w.§%/$£€@#&'’-])(?P<name>[A-Z][A-Za-z0-9+#]*|[a-z]+[A-Z][A-Za-z0-9]*)"
+    r"[ \t]+v?(?P<version>\d+\.\d+)(?![\w%]|[.,]\d)"
+)
+_MEMBER_SECTION = re.compile(
+    r"(?<![\w./#-])(?P<name>[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+|[A-Z]{5,})"
+    r"[ \t]+(?P<number>\d+(?:\.\d+)*)(?![\w%]|[.,]\d)"
+)
+# A unit or a count after a number makes it a measure, not a version.
+_UNIT_AFTER = re.compile(
+    r"\s*(?:%|×|°|(?:percent|per|x|times|m|km|cm|mm|kg|g|mg|l|ml|s|ms|mins?|h|hrs?|kn|knots?|metres?|meters?"
+    r"|seconds?|minutes?|hours?|days?|weeks?|months?|years?|cups?|tbsp|tsp|oz|lbs?|ft|feet|miles?|mi|nm"
+    r"|degrees?|points?|pts?|stars?|kWh|kW|W|V|Hz|kHz|MHz|GHz|KB|MB|GB|TB)\b)"
+)
+# Words that, before a number, are no name: a word every sentence may open with, a part of a
+# page or of a count, a measure, and a licence, whose name holds its version.
+_NOT_A_NAME = frozenset(
+    """about around approximately roughly nearly almost over under above below exactly only just some
+    all any most least less more up down max min maximum minimum average mean median total sum score
+    rate ratio factor weight size width height length depth price cost fee fees amount value limit
+    threshold level grade step steps phase phases stage stages tier part parts chapter chapters appendix
+    figure fig article articles clause clauses rule rules note notes example examples annex exhibit
+    schedule volume vol issue no number numbers line lines lines table rows version versions revision
+    rev release releases figure section sections between from to vs versus and or nor but plus minus
+    times license licence licensed""".split()
+)
+# A currency's code (ISO 4217) before a number of two decimal places or more, such as
+# AUD 3.50, is an amount.
+_CURRENCIES = frozenset(
+    """AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN
+    BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP
+    GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD
+    KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK
+    NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD
+    SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD
+    XOF XPF YER ZAR ZMW ZWL""".split()
 )
 # A bare two-part number in backticks is a version where a code name beside it
 # marks it as one: a name whose words say version or what a tool needs, such
@@ -290,9 +332,13 @@ _NAMED_VALUE = re.compile(
 _VERSION_NAME_WORDS = frozenset({"version", "versions", "ver", "needed", "required", "release"})
 _IDENTIFIER_WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+")
 # An example of a form: the words that introduce one, then at most two words
-# ("such as `git version 2.50.1`") and an opening quote before the value.
+# ("such as `git version 2.50.1`") and an opening quote before the value; in a list
+# of examples in code spans, each one ("such as `Python 3.13`, `SQLite 3.45` or
+# `Larder 1.0`").
 _EXAMPLE_BEFORE = re.compile(
-    r"(?:\bsuch as|\bfor example,?|\bfor instance,?|\be\.g\.,?)\s+(?:[`'\"(]?[\w./:-]+\s+){0,2}[`'\"(]?$",
+    r"(?:\bsuch as|\bfor example,?|\bfor instance,?|\be\.g\.,?)\s+"
+    r"(?:`[^`\n]+`(?:,\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+))*"
+    r"(?:[`'\"(]?[\w./:-]+\s+){0,2}[`'\"(]?$",
     re.IGNORECASE,
 )
 # The exact values a binding place holds, for telling an example from a copy.
@@ -1588,6 +1634,24 @@ def _scan_segment(
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
             found.append(("release-version", match.group(group), match.start(group)))
+    for match in _MEMBER_SECTION.finditer(text):
+        if "_" in match["name"] or "." in match["number"]:
+            if not _UNIT_AFTER.match(text, match.end()):
+                taken.append(match.span())
+                found.append(("section-number", match.group(0), match.start()))
+    for match in _NAMED_VERSION.finditer(text):
+        if _named_version(text, match, taken + line_names, found):
+            found.append(("release-version", match["version"], match.start("version")))
+    if domain is not None and domain.product:
+        # the Product's own name before a number names its release: "Larder 2"
+        for match in re.finditer(
+            r"(?<![\w.-])(?i:" + re.escape(domain.product).replace(r"\ ", r"\s+") + r")[ \t]+v?(?P<version>\d+)(?![\w%]|[.,]\d)",
+            text,
+        ):
+            if match.group(0)[0].isupper() and not _UNIT_AFTER.match(text, match.end()) and not any(
+                start <= match.start("version") < end for start, end in taken + line_names
+            ) and not any(match.start() <= start < match.end() for _, _, start in found):
+                found.append(("release-version", match.group(0), match.start()))
     for match in _NAMED_VALUE.finditer(text):
         words = {word.lower() for word in _IDENTIFIER_WORD.findall(match.group("name"))}
         if words & _VERSION_NAME_WORDS and not any(
@@ -1652,6 +1716,28 @@ def _scan_segment(
             and not _copies_held(kind, value, held)
         )
     ]
+
+
+def _named_version(
+    text: str, match: re.Match[str], taken: list[tuple[int, int]], found: list[tuple[str, str, int]]
+) -> bool:
+    """Whether a name and a two-part number after it (`_NAMED_VERSION`) are a version: the
+    name is no word of `_NOT_A_NAME` or of a sentence's grammar, no currency's code before an
+    amount, and no unit follows the number."""
+    name, version = match["name"], match["version"]
+    lower = name.lower()
+    if lower in _NOT_A_NAME or lower in _DETERMINERS | _PREPOSITIONS | _PRONOUNS | _JOINING | _NUMBER_WORDS:
+        return False
+    if lower in _OWNER_WORDS or lower in _DOING:
+        return False
+    if name in _CURRENCIES and len(version.partition(".")[2]) >= 2:
+        return False
+    if _UNIT_AFTER.match(text, match.end()):
+        return False
+    start = match.start("version")
+    return not any(begin <= start < end or begin <= match.start() < end for begin, end in taken) and not any(
+        match.start() <= at < match.end() for _, _, at in found
+    )
 
 
 def _json_token(path: tuple[Any, ...], value: str) -> bool:

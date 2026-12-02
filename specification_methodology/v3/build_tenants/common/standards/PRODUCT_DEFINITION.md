@@ -667,7 +667,19 @@ digest. It reads a two-part number as a version only where a word places
 it as one: a leading `v`, a series, a release word, "or later" or "or
 earlier", a release it came or went with, or a code name whose words say
 version, needed or required and whose value it is, both in backticks, such
-as a constant `GIT_NEEDED`; a bare one is a decimal. It reads a number of
+as a constant `GIT_NEEDED`, or a name directly before it: a word that
+opens with a capital or holds one,
+such as `Python 3.13`, `SQLite 3.45`, `macOS 14.5` or `Larder 1.0`. A
+word a sentence opens with, such as "Over" or "Some", a part of a page or
+of a count, such as "Table" or "Step", a measure, such as "Width", a
+licence's name, such as `Apache License 2.0`, a currency's code before an
+amount of two decimal places, such as `AUD 3.50`, and a number a unit
+follows, such as `2.5 m`, place no version; any other two-part number is a
+decimal. A
+member's name in capitals with an underscore, or of five capitals or more,
+before a number, such as `SPEC_METHOD 9` or `EVALUATION 4.2`, is a section
+number, and the Product's own name before a number names its release, such
+as `Larder 2`. It reads a number of
 one part as a version where a word names it one: after the word version,
 revision or rev., after the method's name, after a `v` that stands alone,
 such as `SQLite v3`, before "or later" or "or earlier", and after `-v` in a
@@ -696,8 +708,8 @@ check reports a release version wherever it stands.
 A third party's version that the Product depends on, such as the version
 of a tool it runs, is an exact identity like any other: its binding place
 is a package manifest or the page `what.dependencies` locates, and a copy
-elsewhere counts. The check reports such a copy where a word places it as
-a version; a bare copy, which it reads as a decimal, binds the author. A version, digest or versioned name that "such as", "for
+elsewhere counts. The check reports such a copy where a word or a name
+places it as a version. A version, digest or versioned name that "such as", "for
 example", "for instance" or "e.g." introduces is an example of a form and
 binds nothing; the check reports it only where it equals the basis or a
 value a binding place holds, which makes it a copy. Positional references
@@ -930,8 +942,7 @@ The check reads forms, not meaning, and these limits bind the author
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
   Definition, are not listed by `--cited` and do not change on a rename.
-- Other forms pass unreported: a bare version that no word places as one,
-  such as SQLite 3.45, Larder 1.0 or Larder 2; a number after "release",
+- Other forms pass unreported: a number after "release",
   which is also a verb, such as Release 2; an ordinal before a kind
   that is neither a part of a page nor an element kind, such as `the third
   alert kind`; and a whole citation inside code.

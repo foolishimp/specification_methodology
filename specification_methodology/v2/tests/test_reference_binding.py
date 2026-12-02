@@ -694,7 +694,7 @@ LAWFUL = [
     "The `stateDiagram-v2` model is text-native.",
     "Its URI is stdo://releases/<cut>/ and its digest `<sha256>`.",
     "Python 3 and ES2022 targets, a line of work, a first-class step.",
-    "It took 3.5 times as long, 0.75 of a run at 2.25 per call, by 14:05; Python 3.12 runs it.",
+    "It took 3.5 times as long, 0.75 of a run at 2.25 per call, by 14:05; Python 3 runs it.",
     "The word deadbeefcafebabe has no digit; the cut the release record names follows.",
     "See [the ruling](#2026-12-01-owner-ruling) and [the frame](#rf-002-finite-attention).",
     "REQ-ALG-007-A3 and REQ-ALG-007-S2 hold, as L2 and law L5 of the calculus state.",
@@ -2770,6 +2770,7 @@ class MissedForms(unittest.TestCase):
                 (12, "ordinal", "requirement above"),
                 (13, "section-number", "section 4.2"),
                 (14, "line-range", "lines 12-20"),
+                (17, "release-version", "3.13"),
                 (19, "ordinal", "second requirement"),
             ]))
 
@@ -4538,6 +4539,45 @@ class IdsNearADeclaredForm(unittest.TestCase):
             self.assertTrue(mine[1]["instead"].endswith("the nearest declared id is REQ-STOCK-002"))
 
 
+class NamedVersions(unittest.TestCase):
+    """REPAIR11 A9: a two-part number directly after a name is that name's version, a copy
+    outside the dependency's binding place, and the Product's name before a number names its
+    release; a member's name before a section's number is a section number. A licence's name,
+    a currency's amount, a measure, a sentence's opening word, an example and the dependency
+    page are lawful."""
+
+    PAGE = (
+        "# Desk\n\n"
+        "The desk runs Python 3.13 with SQLite 3.45.\n"  # 3
+        "It needs macOS 14.5 and TLS 1.3.\n"  # 4
+        "Larder 1.0 ships holds; Larder 2 adds fees.\n"  # 5
+        "See EVALUATION 4.2 and SPEC_METHOD 9.\n"  # 6
+        "The licence is the Apache License 2.0; a fee of AUD 3.50 is due.\n"  # 7 lawful
+        "Over 2.5 hours pass; Mix 2.5 cups; the boat is 2.5 m wide; the larder 2 shelves hold.\n"  # 8 lawful
+        "Some 2.4 and 2.5 are listed; Python 3 runs it; a form such as SQLite 3.40 is an example.\n"  # 9 lawful
+    )
+
+    def test_a_named_version_is_reported_and_its_lawful_neighbours_are_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["product"]["name"] = "Larder"
+            document["what"]["dependencies"] = ["./DEPENDENCIES.md"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            record_adoption(definition)
+            write(root / "DEPENDENCIES.md", "# Dependencies\n\nPython 3.13 and SQLite 3.45 run the desk.\n")
+            write(root / "specification/requirements/desk.md", self.PAGE)
+            found = [(path, line, kind, text) for path, line, kind, text in lines_of(check_references(definition))]
+            page = "specification/requirements/desk.md"
+            self.assertEqual(sorted(found), sorted([
+                (page, 3, "release-version", "3.13"), (page, 3, "release-version", "3.45"),
+                (page, 4, "release-version", "14.5"), (page, 4, "release-version", "1.3"),
+                (page, 5, "release-version", "1.0"), (page, 5, "release-version", "Larder 2"),
+                (page, 6, "section-number", "EVALUATION 4.2"), (page, 6, "section-number", "SPEC_METHOD 9"),
+            ]))
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
@@ -4610,14 +4650,13 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
-                      "Larder 2", "Release 2"):
+        for words in ("an HTML anchor", "do not change on a rename", "`the third alert kind`", "Release 2"):
             self.assertIn(words, limits)
         # built since: the names record judges a rename without its alias and the last id of a
         # shape; domain text that names its own outside thing is not reported (REPAIR11 A8); an
         # id one letter from a declared form is reported with the nearest id (REPAIR11 A9)
         for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code",
-                      "REQ-STOK-002"):
+                      "REQ-STOK-002", "SQLite 3.45", "Larder 2"):
             self.assertNotIn(words, limits)
         self.assertIn("`a recipe card lists step 1`", check := self.words("standards/PRODUCT_DEFINITION.md"))
         self.assertIn("stdo record-names --definition <definition> --write", check)
