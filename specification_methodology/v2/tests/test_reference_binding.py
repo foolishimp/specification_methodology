@@ -465,6 +465,10 @@ BREACHES = [
     # a neighbour named by adjacency or by direction with its kind of part
     ("Under the preceding section, the next column and the table below.", [("ordinal", "preceding section"), ("ordinal", "next column"), ("ordinal", "table below")]),
     ("The following clauses apply (next paragraph).", [("ordinal", "following clauses"), ("ordinal", "next paragraph")]),
+    # a direction that alone identifies what it cites, and a part of a page by direction with one modifier
+    ("It holds, as above; see below.", [("ordinal", "as above"), ("ordinal", "see below")]),
+    ("The case falsifies this law, as stated below, and those stated above hold.", [("ordinal", "as stated below"), ("ordinal", "those stated above")]),
+    ("What a digest establishes is stated above, by the fail-closed list above.", [("ordinal", "fail-closed list above"), ("ordinal", "is stated above")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -511,6 +515,8 @@ LAWFUL = [
     "A section runs up to the next heading at its own level; a first Id column names the row.",
     "The closing condition of a work item holds, as [the requirement](#req-new-001-first-requirement) states.",
     "One step of a fold: the running result and the next entry give the next result; the next item is queued.",
+    "Faithful refinement, defined above, holds; resumption (above) starts and the drift locks (below) hold.",
+    "Authority kinds above and the functor-kind refs given below hold; it is below the Product boundary.",
 ]
 
 

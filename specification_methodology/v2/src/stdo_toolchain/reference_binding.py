@@ -336,8 +336,18 @@ _STRUCTURE = (
 )
 _ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _STRUCTURE + r"\b", re.I)
 _DIRECTION = re.compile(
-    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:" + _STRUCTURE[3:-1]
+    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:(?!" + _ORDINAL_WORD
+    + r"\b|next\b|previous\b|following\b|preceding\b)[\w-]+\s+)?(?:" + _STRUCTURE[3:-1]
     + r"|items?|entries|entry|cells?|steps)\s+(?:above|below))\b",
+    re.I,
+)
+# A direction that alone identifies what it cites: after "as" or "see", or a
+# pronoun or "is" with a word that says the text is there. A direction after
+# what the thing is ("Faithful refinement, defined above") is not one.
+_BARE_DIRECTION = re.compile(
+    r"(?<![-\w])(?P<position>(?:as|see)\s+(?:(?:stated|described|listed|given|shown|noted)\s+)?(?:above|below)"
+    r"|(?:those|these)\s+(?:stated|described|listed|given|shown|noted)\s+(?:above|below)"
+    r"|(?:is|are)\s+stated\s+(?:above|below))\b",
     re.I,
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
@@ -923,7 +933,7 @@ def _scan_segment(
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _DIRECTION):
+    for pattern in (*_ELEMENT_PARTS, _DIRECTION, _BARE_DIRECTION):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group("position"), match.start("position")))
     for match in _LINES.finditer(text):
@@ -1055,7 +1065,7 @@ def scan_page(
     return breaches
 
 
-_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _DIRECTION)
+_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _DIRECTION, _BARE_DIRECTION)
 
 
 def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str]]:
