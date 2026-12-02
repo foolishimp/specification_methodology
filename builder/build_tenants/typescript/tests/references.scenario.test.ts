@@ -378,6 +378,12 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
     const judged = adopts(ws)
     const { first, second } = await toSpecification(ws)
+    // The definition set-up wrote names each place by its name: the method's check, given it, reports no line of it (D281).
+    const def = definitionOf(ws)
+    const report = spawnSync("stdo", ["check-references", "--definition", def, "--json", def, "specification"], { cwd: ws.root, env: ws.env, encoding: "utf8" })
+    const breaches = (JSON.parse(report.stdout || "{}") as { readonly breaches?: readonly { readonly path: string }[] }).breaches ?? []
+    expect(report.stdout).toContain("stdo.reference-binding-check")
+    expect(breaches.filter((b) => b.path === def), report.stdout).toEqual([])
     // Where the run stopped, what the checks found is given with the failure.
     expect(second.out, ws.read(".stdo-builder", "local", "found", "write-specification.md")).toContain("waits for your answer on write-specification")
     for (const ran of [first, second]) expect(ran.out).not.toContain(NONE)

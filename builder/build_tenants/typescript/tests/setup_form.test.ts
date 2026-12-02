@@ -9,9 +9,10 @@
  *
  * The releases here are stand-ins, folders that hold a schema and a template,
  * and, where `STDO_METHOD_SOURCE` names the method's source standards, the
- * form of the release that has the rule. The release the library binds has
- * neither the identity in its template nor the field in its schema, so the
- * scenarios that set up on it write the first form.
+ * form of the release that has the rule. The agent bootstrap's entrypoint is
+ * named as the template names it, where that is one of the entrypoints set-up
+ * writes, by its place in the release, and otherwise by its position among them
+ * (D281).
  *
  * @uses C14
  * @is REQ-FLOW-002
@@ -37,9 +38,12 @@ const schema = (adopted: "none" | "direct" | "referenced"): string => {
     ? { $id: ID, properties: { constitution: { properties: { stdo: { $ref: "#/$defs/stdo" } } } }, $defs: { stdo: { type: "object", properties: { adopted: { $ref: "#/$defs/adopted" } } }, adopted: { type: "array", items: { enum: [RULE] } } } }
     : { $id: ID, properties: { constitution: { properties: { stdo } } } })
 }
-/** A stand-in definition template that names the schema by its identity or by its address in the release. */
-const template = (named: "identity" | "address"): string =>
-  JSON.stringify({ $schema: named === "identity" ? ID : "stdo://releases/REPLACE_WITH_IMMUTABLE_CUT/standards/schemas/product-definition.schema.json", kind: "stdo.product-definition" })
+/** A stand-in definition template that names the schema by its identity or by its address in the release, and the agent bootstrap's entrypoint as given, where one is. */
+const template = (named: "identity" | "address", bootstrap?: string): string =>
+  JSON.stringify({ $schema: named === "identity" ? ID : "stdo://releases/REPLACE_WITH_IMMUTABLE_CUT/standards/schemas/product-definition.schema.json", kind: "stdo.product-definition", ...(bootstrap === undefined ? {} : { constitution: { agent_bootstrap: { entrypoint: bootstrap, targets: ["./AGENTS.md"] } } }) })
+
+/** The entrypoint of the method's bootstrap frame, which set-up writes first among the definition's entrypoints. */
+const BOOTSTRAP = "standards/frames/bootstrap.md"
 
 const definition = (text: string) => JSON.parse(text) as { readonly $schema: string; readonly constitution: { readonly stdo: Record<string, unknown> } }
 
@@ -53,6 +57,12 @@ describe("REQ-FLOW-002-A9 the form of the definition file is read from the relea
     expect(formOf(schema("direct"), template("address"))).toEqual({ adopts: true })
     expect(formOf(schema("referenced"), template("address"))).toEqual({ adopts: true })
     expect(formOf(schema("direct"), template("identity"))).toEqual({ schema: ID, adopts: true })
+  })
+
+  it("a template that names the agent bootstrap's entrypoint by its place in the release, one set-up writes, gives it; one that names it by its position or names another gives none (D281)", () => {
+    expect(formOf(schema("direct"), template("identity", BOOTSTRAP))).toEqual({ schema: ID, adopts: true, bootstrap: BOOTSTRAP })
+    expect(formOf(schema("direct"), template("identity", "#/constitution/entrypoints/0"))).toEqual({ schema: ID, adopts: true })
+    expect(formOf(schema("direct"), template("identity", "standards/frames/another.md"))).toEqual({ schema: ID, adopts: true })
   })
 
   it("a release whose files are not there, or do not read as data, gives the first form", () => {
@@ -74,11 +84,23 @@ describe("REQ-FLOW-002-A9 the form of the definition file is read from the relea
     expect(bare(formed)).toEqual(bare(first))
   })
 
-  it.skipIf(process.env["STDO_METHOD_SOURCE"] === undefined)("the method's source, where STDO_METHOD_SOURCE names its standards, gives the release that has the rule: the schema's identity and adoption", () => {
+  it("the definition names the agent bootstrap's entrypoint as the form gives it, and otherwise by its position among the entrypoints, as before (D281)", () => {
+    const boot = (text: string) => (JSON.parse(text) as { readonly constitution: { readonly agent_bootstrap: { readonly entrypoint: string } } }).constitution.agent_bootstrap.entrypoint
+    expect(boot(definitionOf("Hello", "hello", RELEASE, undefined))).toBe("#/constitution/entrypoints/0")
+    const named = definitionOf("Hello", "hello", RELEASE, undefined, { schema: ID, adopts: true, bootstrap: BOOTSTRAP })
+    expect(boot(named)).toBe(BOOTSTRAP)
+    // The entrypoint it names is the first the definition gives.
+    expect((JSON.parse(named) as { readonly constitution: { readonly entrypoints: readonly { readonly uri: string }[] } }).constitution.entrypoints[0]?.uri).toBe(BOOTSTRAP)
+    expect(named.replace(`"entrypoint": "${BOOTSTRAP}"`, '"entrypoint": "#/constitution/entrypoints/0"')).toBe(definitionOf("Hello", "hello", RELEASE, undefined, { schema: ID, adopts: true }))
+  })
+
+  it.skipIf(process.env["STDO_METHOD_SOURCE"] === undefined)("the method's source, where STDO_METHOD_SOURCE names its standards, gives the release that has the rule: the schema's identity, adoption and the bootstrap's entrypoint by its place (D281)", () => {
     const at = process.env["STDO_METHOD_SOURCE"] ?? ""
     const read = (place: string) => readFileSync(join(at, place.replace(/^standards\//, "")), "utf8")
     const id = (JSON.parse(read(FORM_PLACES.schema)) as { readonly $id: string }).$id
-    expect(formOf(read(FORM_PLACES.schema), read(FORM_PLACES.template))).toEqual({ schema: id, adopts: true })
+    const boot = (JSON.parse(read(FORM_PLACES.template)) as { readonly constitution: { readonly agent_bootstrap: { readonly entrypoint: string } } }).constitution.agent_bootstrap.entrypoint
+    expect(formOf(read(FORM_PLACES.schema), read(FORM_PLACES.template))).toEqual({ schema: id, adopts: true, bootstrap: boot })
+    expect(boot).toBe(BOOTSTRAP)
   })
 })
 
