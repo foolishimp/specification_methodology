@@ -654,9 +654,13 @@ its declared ids, the `id` and `name` attributes: an entrypoint's `uri` and
 each clause an override names against the basis, and an override's own
 `uri`, which carries the local decision, against the Product's pages. One
 that resolves to nothing is a dead citation, a breach everywhere but a
-release's record, an evidence record and a superseded record. An alias
-that is another heading's anchor or alias in the same page makes the
-report invalid. A lettered
+release's record, an evidence record and a superseded record. Every
+earlier name of a heading is an anchor on its one alias line, the line
+directly after it that holds anchor elements only, and the check reads each
+as an alias. An alias that is another heading's anchor or alias in the same
+page, an anchor line directly after the alias line, which no reader takes
+as an alias, and an `id` or `name` attribute elsewhere outside code that is
+a heading's anchor or alias each make the report invalid, naming the line. A lettered
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
 another section, such as "premise (c) of" a link, is not resolved. An

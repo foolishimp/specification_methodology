@@ -1014,20 +1014,47 @@ def _heading_names(lines: list[str]) -> list[tuple[int, str, list[str]]]:
     return found
 
 
+# An id or name attribute of any element: outside an alias line it is an id of its own place.
+_ELEMENT_ID = re.compile(r"""<[A-Za-z][\w-]*\s[^<>]*?\b(?:id|name)\s*=\s*["']([^"']+)["']""")
+
+
 def _alias_collisions(lines: list[str]) -> list[str]:
-    """Each alias that is another heading's anchor or alias in the same page."""
+    """Each alias that is another heading's anchor or alias in the same page; each anchor line
+    directly after a heading's alias line, which no reader takes as an alias; and each id
+    outside code and alias lines that is a heading's anchor or alias."""
+    names = _heading_names(lines)
     anchors: dict[str, int] = {}
-    for number, anchor, _ in _heading_names(lines):
+    for number, anchor, _ in names:
         anchors.setdefault(anchor, number)
     found: list[str] = []
     aliased: dict[str, int] = {}
-    for number, anchor, aliases in _heading_names(lines):
+    alias_lines: set[int] = set()
+    for number, anchor, aliases in names:
+        if aliases:
+            alias_lines.add(number + 1)
+            after = lines[number + 1] if number + 1 < len(lines) else ""
+            if _ALIAS_LINE.match(after):
+                found.append(
+                    f"the anchor line at line {number + 2} is not an alias: the aliases of the heading at line "
+                    f"{number} are the anchors on line {number + 1}, the one line directly after it; "
+                    "put every earlier name there"
+                )
+                alias_lines.add(number + 2)
         for alias in aliases:
             if alias in anchors and anchors[alias] != number:
                 found.append(f"alias {alias} at line {number + 1} is the anchor of the heading at line {anchors[alias]}")
             elif alias in aliased and aliased[alias] != number:
                 found.append(f"alias {alias} at line {number + 1} is the alias of the heading at line {aliased[alias]}")
             aliased.setdefault(alias, number)
+    shown = _visible("\n".join(lines)).split("\n")
+    for index, line in enumerate(shown, 1):
+        if index in alias_lines:
+            continue
+        for ident in _ELEMENT_ID.findall(line):
+            if ident in anchors:
+                found.append(f"the anchor {ident} at line {index} is the anchor of the heading at line {anchors[ident]}")
+            elif ident in aliased:
+                found.append(f"the anchor {ident} at line {index} is an alias of the heading at line {aliased[ident]}")
     return found
 
 
