@@ -56,10 +56,10 @@ A portable copy retains every file selected by `PUBLIC_MANIFEST.json`. Obtain
 `<public-sha>` from the independently selected dependency binding; hashing an
 arbitrary replacement does not select it.
 
-1. Run `python3 -B <cli> indexes --public-manifest-sha256 <public-sha> --response-bytes 131072`;
-   the catalog lists every index with its ordered source members, more than the
-   default response of 16,384 bytes, and a response over its budget is refused,
-   never cut. Match the
+1. Run `python3 -B <cli> indexes --public-manifest-sha256 <public-sha>`;
+   the catalog lists every index with its ordered source members within the
+   command's default response budget of 131,072 bytes, and a response over its
+   budget is refused, never cut. Match the
    actual source/method, ordered members, purpose and family guard. An older
    consumer uses its exact matching entry. The release-target entries bind
    the caller's actual native cut. The retained SDLC development projection is

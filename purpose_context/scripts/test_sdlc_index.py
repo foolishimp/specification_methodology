@@ -261,6 +261,10 @@ class CatalogAsTheSkillStatesIt(unittest.TestCase):
             stated = re.search(r"`python3 -B <cli> (indexes --public-manifest-sha256 <public-sha>[^`]*)`", text)
             with self.subTest(page=page):
                 self.assertIsNotNone(stated, page)
+                # REPAIR11 B8: the catalog answers within the command's default budget, which the
+                # page states; the page names no larger budget
+                self.assertNotIn("--response-bytes", stated[1])
+                self.assertIn("131,072 bytes", text)
                 words = stated[1].replace("<public-sha>", pin).split()
                 run = subprocess.run([sys.executable, "-I", "-B", str(cli_path), *words],
                                      capture_output=True, text=True, timeout=300)

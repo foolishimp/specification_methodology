@@ -181,6 +181,10 @@ def deliver(context: dict[str, Any], output: Path, byte_budget: int) -> dict[str
             "covered": context["payload"]["covered"], "semantic_coverage": context["payload"]["semantic_coverage"]["status"]}
 
 
+# The catalog command's default response budget, which holds the whole catalog.
+CATALOG_RESPONSE_BYTES = 131072
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     commands = result.add_subparsers(dest="operation", required=True)
@@ -230,9 +234,11 @@ def parser() -> argparse.ArgumentParser:
         if name == "check":
             command.add_argument("--context", type=Path, required=True)
             command.add_argument("--markdown", type=Path, required=True)
-    # This limits a whole stdout response, not an authored context artifact.
-    for command in commands.choices.values():
-        command.add_argument("--response-bytes", type=int, default=16384)
+    # This limits a whole stdout response, not an authored context artifact. The catalog lists
+    # every index with its ordered source members, so its default holds the whole catalog.
+    for name, command in commands.choices.items():
+        command.add_argument("--response-bytes", type=int,
+                             default=CATALOG_RESPONSE_BYTES if name == "indexes" else 16384)
     return result
 
 
