@@ -34,7 +34,7 @@ Routes, in bytes:
 5. [DESIGN_MODULE, Prime semantic atoms and admitted domain](../DESIGN_MODULE.md#prime-semantic-atoms-and-admitted-domain): 1587, within route 1.
 6. [DESIGN_MODULE, Whole-family Prime contraction](../DESIGN_MODULE.md#whole-family-prime-contraction): 1427, within route 1.
 7. [DESIGN_MODULE, Recursive Prime and root conservation (UP-003)](../DESIGN_MODULE.md#recursive-prime-and-root-conservation-up-003): 1248, within route 1.
-8. [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24534.
+8. [DESIGN_MODULE, Ontology and three-view design gate](../DESIGN_MODULE.md#ontology-and-three-view-design-gate): 24562.
 9. [DESIGN_MODULE, Ontology evidence](../DESIGN_MODULE.md#ontology-evidence): 854, within route 8.
 10. [DESIGN_MODULE, Gate and retrospective work](../DESIGN_MODULE.md#gate-and-retrospective-work): 4485, within route 8.
 11. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
@@ -61,7 +61,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -78,7 +78,7 @@ Read first: routes 2, 3, 9, 10 and 14; once, on first adopting any shipped frame
 
 ## Capability Envelope
 
-Bytes: routes 241353; read first 15079; bound outside the routes 44897.
+Bytes: routes 241398; read first 15079; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

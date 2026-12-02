@@ -58,7 +58,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -74,7 +74,7 @@ An identity resolves one member under one type, context, owner, scope and basis,
 
 ## Capability Envelope
 
-Bytes: routes 169301; read first 14178; bound outside the routes 44897.
+Bytes: routes 169318; read first 14178; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

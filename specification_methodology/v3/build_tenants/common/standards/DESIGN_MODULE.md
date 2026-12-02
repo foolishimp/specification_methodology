@@ -1389,7 +1389,7 @@ evaluation that reaches none of the four decisions returns the core value
 its cause selects, `indeterminate` where the admissible evidence cannot
 decide, naming what would decide ([FOUNDATIONS, Results](FOUNDATIONS.md#results)); where the
 cause is that the selected method basis and the accepted design do not
-suffice, the case falsifies this law, as stated below. Purpose and material relation: a lawful change is
+suffice, the case falsifies this law, by this section's condition for its falsity. Purpose and material relation: a lawful change is
 never read as a violation or as an action the acting frame may accept, and
 a violation is never read as a re-entry (P4b, P6).
 

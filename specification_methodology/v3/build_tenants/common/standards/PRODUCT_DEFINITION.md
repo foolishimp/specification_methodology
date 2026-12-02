@@ -457,7 +457,8 @@ mapping adds no core value (P5, P6):
   (`out_of_frame`), naming the acceptance or authorisation needed and
   its owner. Every other refusal has a basis cause: drift of the Product
   Definition bytes or of a consumer preimage; a stale plan; each other
-  condition of the fail-closed list above, ambiguous discovery included
+  condition that fails closed under
+  [Shared installed release basis and toolchain manager](#shared-installed-release-basis-and-toolchain-manager), ambiguous discovery included
   because it leaves no exact subject; a path, locator or marker span that
   escapes or breaks its boundary; and missing, ambiguous, changed or
   unavailable derived-context evidence, which holds the complete update.
@@ -467,7 +468,7 @@ mapping adds no core value (P5, P6):
   source owner whose re-entry repairs it.
 - Command without an intended effect. A command without an intended
   external effect, such as `verify` or `adopt --dry-run`, has no value
-  under Effects, and its refusal maps by cause as above. A condition it
+  under Effects, and its refusal maps by cause as Refusal states. A condition it
   reports about the subject it evaluates, such as a member that `verify`
   finds missing, extra or changed, is a counterexample to that command's
   own predicate, `falsified`, not a refusal.
@@ -540,7 +541,7 @@ the definition declares as goals, WHAT, design, common HOW, a
 reference-frame basis or a bootstrap target: an attribute, a licence's name
 and a release note's name apply to data records and to pages on an
 implementation surface. A `kind` value makes a JSON file a binding place or
-a generated record only as stated above. A declared surface or located page
+a generated record only as this section's list states. A declared surface or located page
 that does not exist, a symlink on a declared surface, and a page that is not
 UTF-8 text make the report invalid; a page is a Markdown, text or JSON file
 by its extension, or any file without a NUL byte. The report names each
@@ -556,12 +557,13 @@ number, a link to a numbered heading's anchor, a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
 condition or other part; an ordinal, opening or closing word that names a
 part of a page or a part of a named element; a part of a page named by its
-neighbour or by its direction from the citing text) and a line or line
-range, also where the words wrap across a line of a paragraph. A position
-names a place that an edit moves, not the thing, so a citation names the
-section, row or id instead. "Above" or "below" after what the thing is,
-such as a predicate, and the next step of a procedure name no place and are
-not positions. The check knows an id by its form, a token of letters and
+neighbour or by its direction from the citing text; a direction that alone
+stands for what it cites) and a line or line range, also where the words
+wrap across a line of a paragraph. A position names a place that an edit
+moves, not the thing, so a citation names the section, row or id instead.
+"Above" or "below" after what the thing is, such as a predicate or a named
+term, and the next step of a procedure name no place and are not
+positions. The check knows an id by its form, a token of letters and
 digits, such as a requirement's acceptance id, and a UUID as an id, not a
 digest. It reads a two-part number as a version only where a word places
 it as one: a leading `v`, a series, a release word, "or later" or "or
@@ -1230,7 +1232,7 @@ it routes to or binds. A
 change to any of those digests is the source change that makes it stale
 under that law, as is a route or bind that no longer resolves, and it
 must be regenerated or explicitly re-accepted before an installation
-treats it as current. What a matching digest establishes is stated above
+treats it as current. What a matching digest establishes is stated in this section and in
 ([EVALUATION, Qualification of frames and of the method](EVALUATION.md#qualification-of-frames-and-of-the-method)). The raw owning members of the same
 selected cut remain the deciding authority: a question that a stale or
 insufficient carrier cannot decide is decided from them, as

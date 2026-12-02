@@ -947,7 +947,8 @@ unchanged; a refined value names a kind and its cause and adds no kind
   basis, as AC-007 rules (P5, P6).
 - `refused(basis)` and `refused(constraint)`: decision `refused` of any
   judgment, by the cause of the refusal it yields, which the conditions
-  that refusal names decide under AC-007 as above: `refused(basis)` when
+  that refusal names decide under AC-007 as the items for `refusal(basis)` and
+  `refusal(constraint)` state: `refused(basis)` when
   that refusal is `refusal(basis)`, otherwise `refused(constraint)`.
 - `partial_effect(not_attained)`: the admitted evidence establishes that
   the intended outcome is not met and that no later completion of the
@@ -1479,7 +1480,7 @@ inactive for that Product (P6).
 
 The stable concept identity does not identify one immutable profile
 edition. Once publication bytes exist, the signature preimage is issued as
-below (P3, P6).
+this section states (P3, P6).
 
 ### Closed profile signature
 

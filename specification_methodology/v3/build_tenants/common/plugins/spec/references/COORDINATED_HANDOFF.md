@@ -379,7 +379,7 @@ structures and unfinished comments/fences refuse the entire projection. This
 closed selector domain is not a general Markdown parser. Refusal supplies no
 partial section; an alternative exact verified route still needs its own grant.
 
-For a handoff, begin with the packet section above. Acquire the particular activation/return subsection of `EXECUTIVE_BASELINE`,
+For a handoff, begin with REFERENCE_FRAME, The activation packet. Acquire the particular activation/return subsection of `EXECUTIVE_BASELINE`,
 Complete engagement transition, only when its decision is needed.
 For recovery, select `ACTIVATION`'s applicable Effects or work-state subsection.
 Do not load whole owners or whole frames merely because their names appear in

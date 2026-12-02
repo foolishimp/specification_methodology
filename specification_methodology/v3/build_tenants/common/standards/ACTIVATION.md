@@ -1283,7 +1283,7 @@ outer vector into an inner workflow; this law also applies to other
 realisations. [PROFILES, Graph execution](PROFILES.md#graph-execution) locates the ODD binding.
 
 Preservation and licensing. A refinement step decomposes a transformation
-into steps, as above. A rewrite step replaces a representation, a step or
+into steps, as this section states. A rewrite step replaces a representation, a step or
 a composite by another that is claimed to keep its meaning, for example
 by partitioning, regrouping, reordering, merging or substituting parts.
 Each refinement layer, the steps that refine one transformation, states

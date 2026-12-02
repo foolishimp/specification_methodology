@@ -25,13 +25,13 @@ The owning sections for the foundation-to-law table format and family index, aut
 Routes, in bytes:
 
 1. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
-2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3101.
+2. [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3103.
 3. [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13385.
 4. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table row F3-R8 of 18.
 5. [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within route 4.
 6. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
 7. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
-8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7733.
+8. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7732.
 9. [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 50041.
 10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R15 and F6-R17 of 17.
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6, F7-R11 and F7-R13 of 13.
@@ -51,7 +51,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 - As the reconstruction task, its return distinguishes semantic conservation, demonstrated reduction and mere relocation ([EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction); 1211 bytes).
 
 [Common lines](../README.md#invariants).
@@ -66,7 +66,7 @@ Read first: routes 2, 3 and 5; once, on first adopting any shipped frame, the [c
 
 ## Capability Envelope
 
-Bytes: routes 262466; read first 19887; bound outside the routes 46108.
+Bytes: routes 262484; read first 19889; bound outside the routes 46102.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

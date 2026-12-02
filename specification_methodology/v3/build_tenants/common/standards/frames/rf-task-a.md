@@ -25,7 +25,7 @@ The owning sections for the frame declaration, its activation on an exact subjec
 
 Routes, in bytes:
 
-1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
+1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
 2. [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
 3. [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 4. [REFERENCE_FRAME, RF-003 Material sufficiency](../REFERENCE_FRAME.md#rf-003-material-sufficiency): 453.
@@ -62,7 +62,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -78,7 +78,7 @@ Read first: routes 7, 14, 15, 16, 17 and 20; once, on first adopting any shipped
 
 ## Capability Envelope
 
-Bytes: routes 253934; read first 11337; bound outside the routes 44897.
+Bytes: routes 253963; read first 11337; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

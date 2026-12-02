@@ -57,7 +57,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -74,7 +74,7 @@ Read first: routes 7, 8 and 14; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 179165; read first 12811; bound outside the routes 44897.
+Bytes: routes 179182; read first 12811; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

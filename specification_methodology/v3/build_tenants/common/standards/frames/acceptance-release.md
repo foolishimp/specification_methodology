@@ -33,7 +33,7 @@ Routes, in bytes:
 6. [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 6991.
 7. [TICKETS, Condition-based closure and reuse](../TICKETS.md#condition-based-closure-and-reuse): 2538.
 8. [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
-9. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7733.
+9. [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7732.
 10. [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33612; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
 11. [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22352; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
 12. [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
@@ -54,7 +54,7 @@ Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -70,7 +70,7 @@ Read first: routes 1, 2, 3 and 5; once, on first adopting any shipped frame, the
 
 ## Capability Envelope
 
-Bytes: routes 235860; read first 17849; bound outside the routes 44897.
+Bytes: routes 235876; read first 17849; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

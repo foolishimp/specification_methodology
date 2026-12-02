@@ -187,7 +187,7 @@ The method keeps the rule in its own payload:
   the assessor record its expectations on the durable result and evidence
   surface of its admitted contract before it opens the candidate.
 - [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
-  is new, as above.
+  is new, as [Pages bind by name](#pages-bind-by-name) states.
 - [RELEASE, Coordinated release-matched asset cohorts](../standards/RELEASE.md#coordinated-release-matched-asset-cohorts)
   says that generated frame declarations route to their exact owners and
   are not independent semantic authorities.
@@ -206,8 +206,10 @@ The method keeps the rule in its own payload:
   [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../standards/PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) and is a declaration, not automatic permission or
   semantic sufficiency.
 - The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
-  their bootstrap block's entrypoint item, as above. The Product Definition
-  template names its schema by identity, as below.
+  their bootstrap block's entrypoint item, as
+  [How an actor reads the method, since 3.1.0](#how-an-actor-reads-the-method-since-310) states. The Product Definition
+  template names its schema by identity, as
+  [Changes to the manager](#changes-to-the-manager) states.
 
 ## Changes to the plugin
 

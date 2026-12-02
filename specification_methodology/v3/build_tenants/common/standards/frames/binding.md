@@ -27,7 +27,7 @@ Routes, in bytes:
 
 1. [SPEC_METHOD, Build-tenant binding](../SPEC_METHOD.md#build-tenant-binding): 12887.
 2. [SPEC_METHOD, Ambiguity governance and lifecycle](../SPEC_METHOD.md#ambiguity-governance-and-lifecycle): 4105.
-3. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
+3. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
 4. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 5. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
@@ -55,7 +55,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 277986; read first 19294; bound outside the routes 44897.
+Bytes: routes 278015; read first 19294; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

@@ -271,7 +271,7 @@ distinct (P1, P0):
 
 - the algorithmic description: the steps;
 - the informational interpretation: what the data means, given under an
-  Interpretation (the ontology table above);
+  Interpretation (the table of [Ontology](#ontology));
 - the computational realisation: how people, machines or combinations of
   them carry it out in a declared execution environment; for a build
   tenant that environment is the one
@@ -315,7 +315,7 @@ it is the owner-authorised relation described here (P6). A reference at the
 point of use that names the owning section is also an import: it states what is
 imported and its owner; its source context is the one a declaration
 states, its target is the using member's context, and its direction, loss
-and lack of authority are those stated above. A concept another member
+and lack of authority are as for a declaration. A concept another member
 defines enters a bounded context only by one of these forms, never by
 proximity or equal spelling (P1, P3).
 
@@ -1079,7 +1079,7 @@ For a deciding rule, use [Preservation through construction](#preservation-throu
 [Parallel derivation and mutual assurance](#parallel-derivation-and-mutual-assurance),
 [Quantified assurance](#quantified-assurance), or
 [Change impact and evidence reuse](#change-impact-and-evidence-reuse).
-The family table below explains those owners and adds no separate decision.
+The family table explains those owners and adds no separate decision.
 
 The relations below connect construction to the assertions, observations
 and evidence that support claims about it. They are the shared owner for

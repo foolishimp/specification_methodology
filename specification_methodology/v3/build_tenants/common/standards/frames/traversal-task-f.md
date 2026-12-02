@@ -29,7 +29,7 @@ Routes, in bytes:
 3. [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
 4. [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1537.
 5. [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9050.
-6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26294.
+6. [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26353.
 7. [TRAVERSAL_OCCURRENCE, Occurrence identity](../TRAVERSAL_OCCURRENCE.md#occurrence-identity): 2066.
 8. [TRAVERSAL_OCCURRENCE, Candidate, judgment, event and relation separation](../TRAVERSAL_OCCURRENCE.md#candidate-judgment-event-and-relation-separation): 4775.
 9. [TRAVERSAL_OCCURRENCE, Causality and typed lineage](../TRAVERSAL_OCCURRENCE.md#causality-and-typed-lineage): 1078.
@@ -60,7 +60,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 
 [Common lines](../README.md#invariants).
 
@@ -74,7 +74,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 212906; read first 9254; bound outside the routes 44897.
+Bytes: routes 212982; read first 9254; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

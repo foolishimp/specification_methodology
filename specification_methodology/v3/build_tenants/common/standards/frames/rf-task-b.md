@@ -24,7 +24,7 @@ The owning sections for workspace coverage and its statuses, frame-set declarati
 
 Routes, in bytes:
 
-1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
+1. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23352.
 2. [REFERENCE_FRAME, RF-001 Evaluation relativity](../REFERENCE_FRAME.md#rf-001-evaluation-relativity): 177.
 3. [REFERENCE_FRAME, RF-008 Overlap without identity collapse](../REFERENCE_FRAME.md#rf-008-overlap-without-identity-collapse): 306.
 4. [REFERENCE_FRAME, RF-010 Composition on demand](../REFERENCE_FRAME.md#rf-010-composition-on-demand): 484.
@@ -56,7 +56,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 ## Invariants
 
 - Construction relation ([ACTIVATION, Construction relation](../ACTIVATION.md#construction-relation); 10736 bytes).
-- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34161 bytes).
+- Assurance relations ([FOUNDATIONS, Assurance relations](../FOUNDATIONS.md#assurance-relations) through [FOUNDATIONS, Formal representation](../FOUNDATIONS.md#formal-representation); 34155 bytes).
 - Evidence reuse ([FOUNDATIONS, Change impact and evidence reuse](../FOUNDATIONS.md#change-impact-and-evidence-reuse); 4754 bytes).
 
 [Common lines](../README.md#invariants).
@@ -71,7 +71,7 @@ Coverage is evaluated against Coverage(W, G, B, E, S, T), and a change to any ma
 
 ## Capability Envelope
 
-Bytes: routes 206058; read first 16859; bound outside the routes 44897.
+Bytes: routes 206087; read first 16859; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 

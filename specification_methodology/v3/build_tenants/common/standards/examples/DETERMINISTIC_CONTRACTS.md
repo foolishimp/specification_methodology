@@ -26,7 +26,7 @@ below prove termination independently of observing a successful run.
 |---|---|---|
 | `v_double` | `n∈{0,1,2}`; construction-only grant; one multiplication | Return respectively `{n:0,double:0}`, `{n:1,double:2}`, `{n:2,double:4}`. The value's availability grants no assessment, admission or closure. |
 | `v_sorted_full` | Lists of length at most three over `{0,1,2}`; unchanged-subject evaluation; at most two adjacent comparisons | Satisfied iff all adjacent pairs are nondecreasing. Otherwise falsified with the first inversion `{index,left,right}`. `[2,1]` gives `{index:0,left:2,right:1}`. Return a separate witness; an optional witness-log grant may persist it without changing the subject. |
-| `v_put_A` | Explicit modeled state `absent/A/B` and grant `allow/deny`; one table lookup | The six cells below specify the returned next state and request/refusal. No physical write is executed. |
+| `v_put_A` | Explicit modeled state `absent/A/B` and grant `allow/deny`; one table lookup | The input-state table specifies the returned next state and request/refusal. No physical write is executed. |
 
 | Input state | Allow: next state / decision | Deny: next state / decision |
 |---|---|---|

@@ -835,8 +835,8 @@ Immutable consumers keep their selected edition's meaning. New consumers
 explicitly select the complete successor and operation profiles. A stable
 concept URN is not its immutable calculus edition
 ([AXIOMATIC_CALCULUS, Calculus identity](AXIOMATIC_CALCULUS.md#calculus-identity)). Migration
-records the old release, manifest, member and clauses and the applicable row
-above. Current URN lookup never reinterprets history. A versioned import or
+records the old release, manifest, member and clauses and the DM row
+that applies. Current URN lookup never reinterprets history. A versioned import or
 alias records its justified supersession and grants no broader permission.
 Disposition and qualification retain the separate obligations of this
 section; unresolved mappings block the affected successor claim.

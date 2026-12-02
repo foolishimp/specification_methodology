@@ -108,7 +108,7 @@ downstream implementation to interpret the calculus (P1, P6).
 
 This member introduces the generic calculus identities `F_D`, `F_P` and
 `F_H` ([Traversals and functor kinds](#traversals-and-functor-kinds)). It does not import them from an equal-spelled shorthand owned
-by a runtime, profile, realisation or application. The local clauses above
+by a runtime, profile, realisation or application. The local clauses this section lists
 constrain substrate-neutral construction, evaluation, probabilistic
 processing, human adjudication, authority, evidence and refusal. Within
 those constraints [Traversals and functor kinds](#traversals-and-functor-kinds) declares the processing purposes of F_D, its total-domain
