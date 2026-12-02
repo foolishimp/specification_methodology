@@ -682,8 +682,10 @@ number, and the Product's own name before a number names its release, such
 as `Larder 2`. It reads a number of
 one part as a version where a word names it one: after the word version,
 revision or rev., after the word `Release` with a capital,
-such as `Release 2`, unless a measure follows the number, while the verb in
-small letters, such as `release 2 boats`, names none, after the method's name, after a `v` that stands alone,
+such as `Release 2`, unless a measure follows the number or the word opens a
+sentence and a word in small letters follows the number, as the verb with its
+count does, such as `Release 2 moorings when the closure ends`; the verb in
+small letters, such as `release 2 boats`, names none; after the method's name, after a `v` that stands alone,
 such as `SQLite v3`, before "or later" or "or earlier", and after `-v` in a
 name. A file name that carries a version of one or two parts, after `-v`
 or as a two-part number, such as `larder-1.2.md`, is a versioned name, and

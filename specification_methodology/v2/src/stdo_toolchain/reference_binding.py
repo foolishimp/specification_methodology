@@ -368,7 +368,11 @@ _FILE_WITH_VERSION = re.compile(
 # "rev. 2", the method's line written "STDO V3" or "STDO 3", a leading `v` standing
 # alone ("SQLite v3"), and one part before "or later" or its kin ("SQLite 3 or later").
 # "Release" with a capital before a one-part number names a release, as the Product's name
-# does ("Release 2"); the verb in small letters names none ("release 2 boats").
+# does ("Release 2"); the verb in small letters names none ("release 2 boats"), nor does the
+# verb that opens a sentence with its count and object ("Release 2 moorings when ...").
+# Where a sentence opens: the text's start, after a sentence's end or a colon, a list
+# marker, a heading's marks, a quote's mark or a table cell's bar.
+_SENTENCE_OPENING = re.compile(r"(?:^|[.!?:]\s|\|)\s*(?:(?:[-*+>]|#{1,6}|\d+[.)])\s+)?[*_(\"“]*$")
 _SINGLE_VERSION = re.compile(
     r"(?<![\w-])(?:[Vv]ersion|[Rr]evision|[Rr]ev\.|Release)\s+v?\d+(?!\w|\\?\.\d|-\d)"
     r"|\bSTDO\s+[Vv]?\d+(?!\w|\\?\.\d)"
@@ -1629,8 +1633,10 @@ def _scan_segment(
     for match in _LINE_NAME.finditer(text):
         found.append(("release-version", match.group(0), match.start()))
     for match in _SINGLE_VERSION.finditer(text):
-        if match.group(0).startswith("Release") and _UNIT_AFTER.match(text, match.end()):
-            continue  # a measure: "Release 2 m of line"
+        if match.group(0).startswith("Release") and (_UNIT_AFTER.match(text, match.end()) or (
+            _SENTENCE_OPENING.search(text, 0, match.start()) and re.match(r"[ \t]+[a-z]", text[match.end():])
+        )):
+            continue  # a measure, "Release 2 m of line", or the verb, "Release 2 moorings when ..."
         if not any(start <= match.start() < end for start, end in taken + line_names):
             if not _domain_text(_SINGLE_VERSION, text, match, domain):
                 found.append(("release-version", match.group(0), match.start()))
