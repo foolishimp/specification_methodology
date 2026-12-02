@@ -62,7 +62,7 @@
  * minutes, read before it goes again. Every entry the run adds names it by its
  * id.
  *
- * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17 H5
+ * @uses C3 C4 C5 C6 C8 C9 C11 C13 C14 C16 C17 H2 H5
  * @is REQ-FLOW-001 REQ-FLOW-003 REQ-FLOW-004 REQ-FLOW-005 REQ-FLOW-008 REQ-FLOW-010 REQ-METHOD-007
  */
 import type { Release } from "../algorithms/brief.js"
@@ -76,6 +76,7 @@ import { AS_IT_WAS } from "../algorithms/stands.js"
 import type { Changed } from "../algorithms/trespass.js"
 import { decide, each, end, fault, held, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now } from "../kit/clock.js"
+import { byName } from "../kit/order_by_name.js"
 import { declares, unable, without } from "../algorithms/well_formed.js"
 import { Checks } from "../services/checks.js"
 import { Files } from "../services/files.js"
@@ -327,7 +328,7 @@ export const unreadWords = (unread: readonly string[]): string =>
 const withMeasured = (definition: string, f: Flow<Built, Fault>): Flow<Built, Fault> =>
   decide(f, (b) => using(Checks, (checks) => decide(checks.measured(), (m) => decide(checks.unread(), (u) => {
     const lines = [...m.values()].reduce((a, n) => a + n, 0)
-    const unread = [...new Set([...u.values()].flat())].sort()
+    const unread = byName(new Set([...u.values()].flat()))
     return end({
       ...b,
       ...(m.size === 0 && unread.length === 0 ? {} : {
