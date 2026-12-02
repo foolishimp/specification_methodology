@@ -4272,6 +4272,8 @@ class LawfulTexts(unittest.TestCase):
         "L18": "Vessels built after 1990 need a hull survey every 2 years.",
         "L19": "The harbour bylaws of 2019, revision 3, set the speed limit at 4 knots.",
         "L20": "The ledger stores amounts as decimal(10,2).",
+        # the rule's own example of a numbered part a noun before it owns
+        "freezer-row": "Store fish in freezer row 2.",
         # rc.9's r01: numbers that name the household's own things
         "r01": (
             "Store meat in freezer section 2.\n\nEggs go in the first row of the egg carton.\n\n"
