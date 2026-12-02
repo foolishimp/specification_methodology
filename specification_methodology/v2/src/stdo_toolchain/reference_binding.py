@@ -2114,7 +2114,8 @@ def _page_citations(
     shown = _visible(text)
     linked: list[tuple[int, int]] = []
     for match in _INLINE_LINK.finditer(shown):
-        citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], match[1])
+        # the label as written, its code spans included
+        citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], text[match.start(1) : match.end(1)])
         if citation is not None:
             citations.append(citation)
             linked.append(match.span(1))
@@ -2855,6 +2856,16 @@ def _alias_first(anchor: str, place: str) -> str:
     )
 
 
+def _relabel(label: str, old: str, new: str) -> str | None:
+    """A link's label for the page a citation now names: where the label opens with the
+    page's name it cited, before a comma or alone, as `[allocation, Tide windows]`, the name of
+    the page it now cites; None where it names no page by its opening."""
+    opening = re.match(r"(`?)" + re.escape(old) + r"((?:\.md)?`?)(?=,\s|$)", label)
+    if opening is None or old == new:
+        return None
+    return opening[1] + new + opening[2] + label[opening.end():]
+
+
 class _Moved:
     """Where a heading or id a dead link names is now: the one other page of the
     Product that holds its anchor, or that declares the id its anchor opens with."""
@@ -2890,6 +2901,7 @@ class _Moved:
         if citation.form == "field":
             relative = "./" + _shown(now, self.root)
         label = citation.label if citation.form == "link" else ""
+        label = _relabel(label, citation.target.stem, now.stem) or label
         link = f"[{label}]({relative}#{written})" if label else f"{relative}#{written}"
         return (
             f"write {link}: {anchor} is now in {_shown(now, self.root)}"

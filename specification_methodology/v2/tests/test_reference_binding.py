@@ -3155,6 +3155,21 @@ class FilesThatMove(unittest.TestCase):
             self.assertIn("req-stock-002-lot-entry is now in specification/requirements/lots.md", advice[6])
             self.assertIn("[entry](lots.md#req-stock-002-lot-entry)", advice[6])
 
+    def test_the_advised_link_names_the_page_it_now_cites(self) -> None:
+        """The third cold review's change 3f: a label that opens with the old page's name, as
+        `[allocation, Tide windows]`, is advised with the new page's; any other label is kept."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            write(root / "specification/requirements/shopping.md", self.SHOPPING.replace(
+                "[entry](stock.md#req-stock-002-lot-entry)",
+                "[stock, Lot entry](stock.md#req-stock-002-lot-entry) and [`stock.md`, Lot entry](stock.md#req-stock-002-lot-entry)"))
+            advice = [item["instead"] for item in check_references(definition)["breaches"]
+                      if item["kind"] == "dead-citation" and item["line"] == 6]
+            self.assertEqual(len(advice), 2)
+            self.assertIn("write [lots, Lot entry](lots.md#req-stock-002-lot-entry)", advice[0])
+            self.assertIn("write [`lots.md`, Lot entry](lots.md#req-stock-002-lot-entry)", advice[1])
+
     def test_cited_lists_the_id_a_heading_declares_and_every_citer_of_a_page(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             definition = self.project(Path(temporary))
