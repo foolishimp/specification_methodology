@@ -152,6 +152,7 @@ KINDS: dict[str, str] = {
     "ordinal": "cite the element by its id or name, not by its position",
     "line-range": "cite the section by its heading or the element by its id; a reader computes lines",
     "dead-citation": "cite a heading or id the page holds now; before renaming a heading, list its citers with --cited",
+    "double-declaration": "declare an id once, at its element; cite it elsewhere, in a list item as `- ID,`",
 }
 EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
 
@@ -160,10 +161,10 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "authored": frozenset(),
     "binding-place": EXACT_VALUE_KINDS,
     "located-binding-place": EXACT_VALUE_KINDS,
-    "release-record": EXACT_VALUE_KINDS | {"dead-citation"},
-    "evidence-record": EXACT_VALUE_KINDS | {"dead-citation"},
+    "release-record": EXACT_VALUE_KINDS | {"dead-citation", "double-declaration"},
+    "evidence-record": EXACT_VALUE_KINDS | {"dead-citation", "double-declaration"},
     # A design or decision record whose declared status is superseded is history kept in place.
-    "superseded-record": EXACT_VALUE_KINDS | {"dead-citation"},
+    "superseded-record": EXACT_VALUE_KINDS | {"dead-citation", "double-declaration"},
 }
 # The surfaces on which a page that declares its status superseded is a superseded record.
 DESIGN_SURFACES = frozenset({"design", "how-common", "implementation"})
@@ -2286,9 +2287,9 @@ def _names_method_release(value: str, basis_values: frozenset[str]) -> bool:
 # such as REQ-LOAN-001, LP-PERIOD or F13-R9.
 _ID_TOKEN = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)(?![\w-]|\.\w)")
 # Where a page declares an element's id: opening a heading, opening a list item
-# ("- ID:" or "- ID,"), or in a table's Id column.
+# ("- ID:"), or in a table's Id column. A list item "- ID," cites the id.
 _ID_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*(?:[ \t:.,]|$)")
-_ID_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*[ \t]*[:,]")
+_ID_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*[ \t]*:")
 _ID_COLUMN = re.compile(r"^[ \t]*\|?[ \t]*[`*_]*(?:id|ids|identifier)[`*_]*[ \t]*\|", re.I)
 _TABLE_RULE = re.compile(r"^[ \t]*\|?[ \t]*:?-+")
 _ID_LABEL = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[ \t]+\(([a-z]|[ivx]{2,4})\)")
@@ -2562,6 +2563,9 @@ class _Pages:
     # The ids the Product's Markdown pages declare at elements, with the page and the
     # line of the heading each opens (0 where a row or an item declares it).
     elements: dict[str, tuple[Path, int]] = field(default_factory=dict)
+    # Every declaration of each id on a page whose place keeps the rule of one declaration,
+    # in the order of the pages' paths and lines.
+    declarations: dict[str, list[tuple[Path, int]]] = field(default_factory=dict)
 
 
 def _read_pages(bound: Surfaces) -> _Pages:
@@ -2645,12 +2649,20 @@ def _read_pages(bound: Surfaces) -> _Pages:
         documents[path] = document
         place_of[path] = place
     elements: dict[str, tuple[Path, int]] = {}
-    for path, text in texts.items():
+    declarations: dict[str, list[tuple[Path, int]]] = {}
+    for path, text in sorted(texts.items()):
         if path.suffix.lower() in _MARKDOWN_SUFFIXES and place_of[path] not in SKIPPED_PLACES:
             for ident, heading in _element_ids(text).items():
                 if ident not in elements or (heading and not elements[ident][1]):
                     elements[ident] = (path, heading)
-    return _Pages(labels, not_read, invalid, texts, documents, place_of, protocol_ids, held, declared, elements)
+            if "double-declaration" not in PLACE_EXEMPTIONS[place_of[path]]:
+                skip = _skip_lines(bound, path, text.splitlines())
+                for number, ident, _ in _declarations(text):
+                    if number not in skip:
+                        declarations.setdefault(ident, []).append((path, number))
+    return _Pages(
+        labels, not_read, invalid, texts, documents, place_of, protocol_ids, held, declared, elements, declarations
+    )
 
 
 def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
@@ -2923,6 +2935,15 @@ def check_references(
         for standard in sorted((basis_root / "standards").rglob("*.md")):
             known |= set(_element_ids(_read_text(standard) or ""))
 
+    # An id is declared once: each declaration after the first is reported where it stands.
+    doubles: dict[Path, list[tuple[int, str, str, bool, str]]] = {}
+    for ident, where in pages.declarations.items():
+        (first, at) = where[0]
+        for holder, line in where[1:]:
+            doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
+                f"{ident} is declared also at {_shown(first, bound.root)}:{at}; declare it once, "
+                f"at its element, and cite it here, in a list item as `- {ident},`")))
+
     anchors = _Anchors()
     moved = _Moved(pages, targets, bound.root)
     declared_pattern = _declared_pattern(declared)
@@ -2985,6 +3006,7 @@ def check_references(
                     Breach(shown, line, "dead-citation", cited, False, advice)
                     for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets)
                 )
+        found.extend(Breach(shown, *item) for item in doubles.get(path, ()))
         found = [
             _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
                             heading_map, bound.method_repository)
@@ -3240,10 +3262,10 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
             )
         if token is not None:
             seen = {item["line"] for item in listed}
-            # where a page or heading is cited, the lines that declare its ids are not citations
+            # a line that declares the id is not a citation of it, by the check's own reading
             declaring = (
                 {number for number, ident, _ in _declarations(text) if ident in idents}
-                if page is not None and path.suffix.lower() in _MARKDOWN_SUFFIXES else set()
+                if path.suffix.lower() in _MARKDOWN_SUFFIXES else set()
             )
             listed.extend(
                 {"path": shown, "line": number, "form": "id", "text": line.strip()}

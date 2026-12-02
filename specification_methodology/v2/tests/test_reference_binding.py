@@ -616,6 +616,8 @@ BREACHES = [
     # the independent review's finding: success defined by a value's place in its declared list
     ("The first decision each judgment lists maps to satisfied; the first decision the judgment kind lists holds.", [("ordinal", "first decision each judgment lists"), ("ordinal", "first decision the judgment kind lists")]),
     ("The value listed first is the default, and so is the first listed value and the first value of the enum.", [("ordinal", "value listed first"), ("ordinal", "first listed value"), ("ordinal", "first value of the enum")]),
+    # an id declared a second time, here by a list item after the heading that declares it
+    ("- REQ-NEW-001: it holds, declared again.", [("double-declaration", "REQ-NEW-001")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -685,6 +687,8 @@ LAWFUL = [
     # the nearest lawful text to success by list order: the decision by its name, and an order of work
     "The positive decision each judgment kind names, `admitted` for occurrence admission, maps to satisfied.",
     "The first step lists the inputs; the first decision of a run is recorded, not first in log order.",
+    # the nearest lawful text to a second declaration: a list item that cites the id
+    "- REQ-NEW-001, which the heading declares: it holds.",
 ]
 
 
@@ -2177,7 +2181,7 @@ class Citations(unittest.TestCase):
             self.assertEqual(listing["kind"], "stdo.reference-citations")
             self.assertEqual(
                 [(item["path"], item["line"]) for item in listing["citations"]],
-                [("specification/PRODUCT.md", 6), ("specification/requirements/README.md", 3)],
+                [("specification/PRODUCT.md", 6)],
             )
 
     def test_the_payload_citations_resolve(self) -> None:
@@ -2502,6 +2506,60 @@ class DeadIds(unittest.TestCase):
             listing = cited_by(definition, "LP-RENEWALS")
             self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
                              [("specification/requirements/RENEWALS.md", 8)])
+
+
+class OneDeclarationPerId(unittest.TestCase):
+    """An id is declared once: a heading that opens with it, a table's Id column or a list
+    item "- ID:". A list item "- ID," cites it, so a consumer list that names a family's
+    rows reports a removed row. A second declaration of one id in a Product is reported, and
+    `--cited` lists the citing lines and never a declaring one."""
+
+    FAMILY = (
+        "# Fee family\n\n| Id | Rule |\n|----|------|\n"
+        "| FE-R1 | A visit pays the band fee. |\n"  # 5
+        "| FE-R2 | A member pays nothing. |\n\n"  # 6
+        "Consumers, one entry for each row:\n\n"
+        "- FE-R1, the band fee: [Visits](VISITS.md#visits).\n"  # 10
+        "- FE-R2, the member's fee: [Visits](VISITS.md#visits).\n"  # 11
+        "- FE-R3, a row since removed: [Visits](VISITS.md#visits).\n"  # 12
+        "- FE-R2: the member's fee, declared again.\n"  # 13
+    )
+    VISITS = "# Visits\n\n### FE-R1 Band fee again\n\nA visit pays under FE-R2.\n"  # 3, 5
+
+    def test_a_consumer_list_cites_and_a_second_declaration_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/FAMILY.md", self.FAMILY)
+            write(root / "specification/requirements/VISITS.md", self.VISITS)
+            report = check_references(definition)
+            found = sorted((path.rsplit("/", 1)[-1], line, kind, text) for path, line, kind, text in lines_of(report))
+            self.assertEqual(found, [
+                ("FAMILY.md", 12, "dead-citation", "FE-R3"),
+                ("FAMILY.md", 13, "double-declaration", "FE-R2"),
+                ("VISITS.md", 3, "double-declaration", "FE-R1"),
+            ])
+            advice = {(item["path"].rsplit("/", 1)[-1], item["line"]): item["instead"] for item in report["breaches"]}
+            self.assertIn("FE-R2 is declared also at specification/requirements/FAMILY.md:6", advice[("FAMILY.md", 13)])
+            self.assertIn("`- FE-R2,`", advice[("FAMILY.md", 13)])
+            self.assertNotIn("FE-R3", report["declared_ids"])
+            # --cited reads the same lines: the consumer list's line cites, a declaring line does not
+            listing = cited_by(definition, "FE-R2")
+            self.assertEqual([(item["path"].rsplit("/", 1)[-1], item["line"]) for item in listing["citations"]],
+                             [("FAMILY.md", 11), ("VISITS.md", 5)])
+
+    def test_removing_a_row_reports_its_consumer_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            family = self.FAMILY.replace("| FE-R1 | A visit pays the band fee. |\n", "")
+            family = "".join(line for line in family.splitlines(True) if "FE-R3" not in line and "again" not in line)
+            write(root / "specification/requirements/FAMILY.md", family)
+            write(root / "specification/requirements/VISITS.md", "# Visits\n\nA visit pays under FE-R2.\n")
+            found = [(line, kind, text) for _, line, kind, text in lines_of(check_references(definition))]
+            self.assertEqual(found, [(9, "dead-citation", "FE-R1")])
 
 
 class OneRuleOnEachPage(unittest.TestCase):
@@ -2987,8 +3045,8 @@ class FilesThatMove(unittest.TestCase):
                     target,
                 )
                 self.assertEqual(page["page"], "specification/requirements/stock.md")
-            # a bare id is still an id
-            self.assertEqual(cited_by(definition, "REQ-STOCK-003")["count"], 2)
+            # a bare id is still an id, cited by each line but the one that declares it
+            self.assertEqual(cited_by(definition, "REQ-STOCK-003")["count"], 1)
             code, text = run_main("check-references", "--definition", str(definition), "--cited", "stock.md")
             self.assertEqual((code, text.splitlines()[-1]), (0, "4 citations of specification/requirements/stock.md"))
 

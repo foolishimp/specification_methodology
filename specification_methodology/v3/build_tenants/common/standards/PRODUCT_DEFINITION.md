@@ -689,9 +689,12 @@ a heading's anchor or alias each make the report invalid, naming the line. A let
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
 another section, such as "premise (c) of" a link, is not resolved. An
-element's id is declared where a page writes it at the element: opening a
-heading, opening a list item as "- ID:" or "- ID,", or in a table's Id
-column; the report lists the ids it learned as `declared_ids`. A token
+element's id is declared once, where a page writes it at the element:
+opening a heading, opening a list item as "- ID:", or in a table's Id
+column; a list item that opens "- ID,", as in a family's list of consumers,
+cites it. A second declaration of an id on a page of the Product, a record
+aside, is a double declaration, a breach where it stands; the report lists
+the ids it learned as `declared_ids`. A token
 shaped like a declared id, with the same prefix and the same kind of
 ending, digits or letters, that no page of the Product and no standard of
 the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared
@@ -756,7 +759,8 @@ page and of anything in it: each link to it or into it and each line that
 holds an id it declares, other than the lines that declare them. The page is a path from the source project,
 the name or the end of the path of one page on a declared surface, or a
 standard's name, which names the method's standard as the plain form
-does; `--cited <id>` lists each line that holds the id as a whole token.
+does; `--cited <id>` lists each line that holds the id as a whole token,
+but a line that declares it, which the check reads the same way.
 A page it cannot find, a heading, alias or id the page does not hold and
 an id no page declares or holds are errors, exit 2, never an empty list.
 Where the cited page is invalid, the listing names why, says it is
