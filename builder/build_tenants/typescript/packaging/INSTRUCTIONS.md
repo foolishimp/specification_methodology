@@ -13,7 +13,7 @@ gives the details.
 
 You need:
 
-- Node.js 24 or later on your PATH;
+- Node.js <the least Node.js version> or later on your PATH;
 - git <the least git version> or later on your PATH, for every product;
 - `ps` on your PATH, which reads the table of processes; on Debian and Ubuntu
   it comes with the package procps, which a clean machine may lack;
@@ -23,7 +23,7 @@ You need:
   method's manager", below);
 - python3 on your PATH, which the method's reader of a section needs;
 - an LLM agent that runs from the command line. By default this is `claude`
-  (Claude Code). Another is named in the settings file (below).
+  (Claude Code). Another is named in the settings file (see "The settings").
 
 ## Install
 
@@ -196,12 +196,12 @@ Where the folder lies below the top of a larger git repository, set-up says so
 and names that repository by its top folder. The workspace is still the one
 folder. Each file the framework writes, each commit it makes but a ticket's
 merges, and each identity it reads concern only files under it. A ticket's
-merges are the two below: main taken into the ticket's branch, and the
-ticket's branch merged into main. Each carries whatever was committed on its
-branch anywhere in the repository. It leaves every other file of the
-repository as it is, and what you have not committed or have staged elsewhere
-in it, save what you have staged when a run completes the one merge below, and
-changes none of the repository's other branches.
+merges are two: main taken into the ticket's branch, and the ticket's branch
+merged into main. Each carries whatever was committed on its branch anywhere
+in the repository. It leaves every other file of the repository as it is, and
+what you have not committed or have staged elsewhere in it, save what you
+have staged when a run completes the merge of main into the ticket's branch,
+and changes none of the repository's other branches.
 
 - A repository has one folder checked out on one branch. While a ticket is
   active, the repository is on the ticket's branch, so a commit of yours
@@ -364,7 +364,7 @@ run works on a ticket at a time.
 The cost of one folder: while a ticket is active, the folder is on its branch.
 What you change by hand there, and commit, is on the ticket's branch and
 reaches main when the ticket is merged. To change main itself, other than to
-withdraw or put back the ticket (below), put the folder on main (`git switch
+withdraw or put back the ticket (see "When a run stops"), put the folder on main (`git switch
 main`), commit, and put it back (`git switch stdo/<ticket>`): the next run
 takes main in. Done while a session works, or while your ruling on what
 changed is awaited, each file of the folder your commit changes is put to you

@@ -7,7 +7,7 @@ provided, the check stops; where a group of those cases is skipped or not found,
 
 ## What it needs
 
-- Node.js 24 or later, and pnpm;
+- Node.js at the version `engines` in `package.json` gives, or later, and pnpm;
 - git at the version the product needs, `GIT_NEEDED` in `src/flows/workspace.ts`, or later, and `ps`;
 - python3, which runs the provider and reads the Purpose Context archive;
 - the method's release manager, `stdo`, on the PATH, with the method release the library binds installed:
@@ -30,7 +30,7 @@ git clone <the product's repository> builder && cd builder
 sh build_tenants/typescript/tests/run.sh
 ```
 
-The first run installs the tenant's packages by its lockfile and fetches one file into the cache (below).
+The first run installs the tenant's packages by its lockfile and fetches one file into the cache (see "What is fetched, and from where").
 
 ## Offline
 

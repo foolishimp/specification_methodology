@@ -20,13 +20,15 @@ if [ "$#" -ne 1 ] || [ -z "$1" ]; then
   echo "Name the folder to install into: sh install.sh <folder>" >&2
   exit 2
 fi
+# The least major version of Node.js, which the release command writes in from the package manifest's engines.
+need="<the least Node.js version>"
 if ! command -v node >/dev/null 2>&1; then
-  echo "STDO Builder runs on Node.js 24 or later, and node is not on your PATH. Install Node.js, then run this again." >&2
+  echo "STDO Builder runs on Node.js $need or later, and node is not on your PATH. Install Node.js, then run this again." >&2
   exit 3
 fi
 major=$(node -p 'process.versions.node.split(".")[0]')
-if [ "$major" -lt 24 ]; then
-  echo "STDO Builder runs on Node.js 24 or later; the node on your PATH is $(node --version). Install a later one, then run this again." >&2
+if [ "$major" -lt "$need" ]; then
+  echo "STDO Builder runs on Node.js $need or later; the node on your PATH is $(node --version). Install a later one, then run this again." >&2
   exit 3
 fi
 

@@ -3,7 +3,7 @@
 This folder is one release of STDO Builder, `stdo-builder-<version>`. Its
 release note, `RELEASE_NOTE.md`, gives the version and what it ships.
 
-To install it you need Node.js 24 or later on your PATH. To use it you also
+To install it you need Node.js <the least Node.js version> or later on your PATH. To use it you also
 need, on your PATH:
 
 - git <the least git version> or later, for every product;
@@ -43,5 +43,5 @@ used the product before, read the getting-started guide, `GETTING_STARTED.md`,
 in this folder, first: it takes one small product from nothing to a change.
 
 The install exits with 0 once it has installed; 2 where no folder is named, or
-the folder named cannot be made or used; 3 where Node.js 24 or later is not on
+the folder named cannot be made or used; 3 where Node.js <the least Node.js version> or later is not on
 your PATH; 5 where the release is not as its manifest says.

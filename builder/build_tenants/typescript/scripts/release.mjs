@@ -35,7 +35,7 @@
 //   manifest.json         the public manifest: its profile, the product, the version, the entry points, the
 //                         runtime, and every other file of the release by path, bytes and sha256
 //
-// What the bundle holds: builder/ (the release above), standards/ (the release of the method's standards),
+// What the bundle holds: builder/ (the release of the product, as "What the release of the product holds" lists it), standards/ (the release of the method's standards),
 // install.sh (packaging/bundle/install.sh), INSTALL.md and RELEASE_NOTE.md (written by the cut), LICENSE,
 // history/<page> where one is given, and manifest.json, of the profile stdo-builder.release-bundle/1.
 
@@ -209,7 +209,13 @@ function cutRelease() {
     for (const next of Object.keys(meta.dependencies ?? {})) queue.push([folder, next])
   }
 
-  cpSync(join(tenant, "packaging", "install.sh"), join(stage, "install.sh"))
+  // The installation page, the instructions and the install name the least version of Node.js, which the package manifest's
+  // `engines` states once; the cut writes it in where each says <the least Node.js version>, and refuses each that does not (D280).
+  const nodeNeeded = /^>=\s*(\d+)$/.exec(pkg.engines?.node ?? "")?.[1]
+  if (nodeNeeded === undefined) throw new Error("package.json states no engines.node of the form >=<major>, so the pages cannot name the version of Node.js the product needs")
+  const install = readFileSync(join(tenant, "packaging", "install.sh"), "utf8")
+  if (!install.includes("<the least Node.js version>")) throw new Error("packaging/install.sh does not name the version of Node.js the product needs as <the least Node.js version>")
+  writeFileSync(join(stage, "install.sh"), install.replaceAll("<the least Node.js version>", nodeNeeded))
   chmodSync(join(stage, "install.sh"), 0o755)
   // The installation page and the instructions name the least version of git the product needs, which the code
   // states once, as `GIT_NEEDED` (REQ-PARAM-001, D248, D273); the cut writes it in where each says <the least git version>.
@@ -218,7 +224,8 @@ function cutRelease() {
   for (const f of ["INSTALL.md", "INSTRUCTIONS.md"]) {
     const page = readFileSync(join(tenant, "packaging", f), "utf8")
     if (!page.includes("<the least git version>")) throw new Error(`packaging/${f} does not name the version of git the product needs as <the least git version>`)
-    writeFileSync(join(stage, f), page.replaceAll("<the least git version>", gitNeeded))
+    if (!page.includes("<the least Node.js version>")) throw new Error(`packaging/${f} does not name the version of Node.js the product needs as <the least Node.js version>`)
+    writeFileSync(join(stage, f), page.replaceAll("<the least git version>", gitNeeded).replaceAll("<the least Node.js version>", nodeNeeded))
   }
   cpSync(join(tenant, "packaging", "LICENSE"), join(stage, "LICENSE"))
   // The example binding names the canonical provider's pin and its index as the product binds them, written in at the cut (D268, D271).

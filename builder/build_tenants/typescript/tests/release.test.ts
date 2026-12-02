@@ -33,6 +33,9 @@ interface Manifest {
   readonly files: readonly { readonly path: string; readonly bytes: number; readonly sha256: string }[]
 }
 
+/** The least version of Node.js the product needs, as the package manifest's `engines` states it once (D280). */
+const NODE_ENGINES = (JSON.parse(readFileSync(join(tenant, "package.json"), "utf8")) as { engines: { node: string } }).engines.node
+
 let made: Installed
 let instructions = ""
 let guide = ""
@@ -209,6 +212,18 @@ describe("REQ-INTERFACE-003 the product is installed from a release, with instru
       expect(text).toContain(`git ${GIT_NEEDED} or later`)
       expect(text).not.toContain("<the least git version>")
     }
+  })
+
+  it("the installation page, the instructions and the install name the least version of Node.js the product needs, as the package manifest's engines state it once (D280)", () => {
+    const least = /^>=\s*(\d+)$/.exec(NODE_ENGINES)?.[1] ?? ""
+    expect(least).not.toBe("")
+    for (const text of [readFileSync(join(made.release, "INSTALL.md"), "utf8"), instructions]) {
+      expect(text).toContain(`Node.js ${least} or later`)
+      expect(text).not.toContain("<the least Node.js version>")
+    }
+    const install = readFileSync(join(made.release, "install.sh"), "utf8")
+    expect(install).toContain(`need="${least}"`)
+    expect(install).not.toContain("<the least Node.js version>")
   })
 
   it("where the instructions say what a run commits as the user's own change, they say in the same place that the run's first words name those files, that the framework's commits run no hook and are not signed, and that the first run over a folder that was under no git commits every file git does not ignore, so a file not to be committed is named in .gitignore before it (ticket 261126-021425-37e0)", () => {
@@ -399,7 +414,7 @@ describe("REQ-INTERFACE-004 the product is released as its sibling products are"
     expect(manifest.profile).toBe("stdo-builder.release-package/1")
     expect(manifest.product).toBe("stdo-builder")
     expect(manifest.version).toBe(RELEASE_VERSION)
-    expect(manifest.runtime).toEqual({ node: ">=24" })
+    expect(manifest.runtime).toEqual({ node: NODE_ENGINES })
 
     // The entry points: the library an application imports by the product's name, and the one program.
     const pkg = JSON.parse(readFileSync(join(made.release, "lib", "package.json"), "utf8")) as { exports: { ".": string }; bin: Record<string, string> }
