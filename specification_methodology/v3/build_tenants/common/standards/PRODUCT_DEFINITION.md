@@ -507,7 +507,10 @@ properties of the files, and keeps no list of waived files (P6, P3):
   check them, and a breach in a test input anywhere else counts;
 - the ticket, comment and sprint roots the definition declares are records
   and are not read, nor is a version-control store (`.git`, `.hg`, `.svn`,
-  `.bzr`); no other folder is skipped by its name;
+  `.bzr`); no other folder is skipped by its name; a record root or check
+  fixtures that equal or contain a declared goals, WHAT, common HOW, design
+  or reference-frame-basis surface or a located page make the report
+  invalid, naming both;
 - a binding place, which is the Product Definition, a definition its
   composition names, or a package manifest, a
   release's record, which is the release note the installed-release
@@ -537,33 +540,36 @@ properties of the files, and keeps no list of waived files (P6, P3):
   an authored page.
 
 No file name, folder name or attribute exempts the Product Definition, a
-definition its composition names, or a Markdown page on a surface
+definition its composition names, or a Markdown or `.txt` page on a surface
 the definition declares as goals, WHAT, design, common HOW, a
-reference-frame basis or a bootstrap target: an attribute, a licence's name
-and a release note's name apply to data records and to pages on an
-implementation surface. A `kind` value makes a JSON file a binding place or
-a generated record only as this section's list states. A declared surface
-or located page that is a symlink and a page that is not UTF-8 text make
-the report invalid, as do a `<path>` that does not exist and a run that
-reads no file; a page is a Markdown, text or JSON file by its extension, or
-any file without a NUL byte. The report names each such entry, and the
-command exits 2 whatever the report's standing. A declared surface or
-located page not yet written, as in a Product under construction, a symlink
-inside a declared surface, which the check does not walk through, and a
-binary file that is not a page are not read. The report lists, in its text
-and as `not_read` in its data, every file and directory on a declared
-surface that it did not read, with the reason, so a valid report shows what
-it read (P5, P6).
+reference-frame basis or a bootstrap target: there an attribute, a
+licence's name and a release note's name apply only to a data record, such
+as a JSON file, and on an implementation surface to any page. A `kind`
+value makes a JSON file a binding place or a generated record only as this
+section's list states. A declared surface or located page that is a symlink
+and a page that is not UTF-8 text make the report invalid, as do a `<path>`
+that does not exist and a run, narrowed or not, that reads no authored
+page, only the Product Definition or nothing; a page is a Markdown, text or
+JSON file by its extension, or any file without a NUL byte. The report
+names each such entry, and the command exits 2 whatever the report's
+standing. A declared surface or located page not yet written, as in a
+Product under construction, a symlink inside a declared surface, which the
+check does not walk through, and a binary file that is not a page are not
+read. The report lists, in its text and as `not_read` in its data, every
+file and directory on a declared surface that it did not read, with the
+reason, so a valid report shows what it read; its text names each declared
+surface not yet written again beside its summary (P5, P6).
 
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
 number, a link to a numbered heading's anchor, a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
 condition or other part; an ordinal, opening or closing word that names a
-part of a page or a part of a named element; a part of a page named by its
-neighbour or by its direction from the citing text; a direction that alone
-stands for what it cites) and a line or line range, also where the words
-wrap across a line of a paragraph. A position names a place that an edit
+part of a page or a part of a named element; an ordinal that names any
+thing by its place in a list a direction from the citing text points to; a
+part of a page named by its neighbour or by its direction from the citing
+text; a direction that alone stands for what it cites) and a line or line
+range, also where the words wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
 A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
@@ -622,11 +628,13 @@ to the basis (P3, P6).
 
 A heading citation is a link with a fragment, the plain form "MEMBER,
 Heading words" outside code, or a fragment in a field of the Product
-Definition, a basis-qualified entrypoint's or override's among them. The
-check resolves each against the cited page's present headings, by the
-frame generator's anchor rule, and its declared ids, the `id` and `name`
-attributes; one that resolves to nothing is a dead citation, a breach
-everywhere but a release's record and an evidence record. A lettered
+Definition. The check resolves each against the cited page's present
+headings, by the frame generator's anchor rule, and its declared ids, the
+`id` and `name` attributes: an entrypoint's `uri` and each clause an
+override names against the basis, and an override's own `uri`, which
+carries the local decision, against the Product's pages. One that resolves
+to nothing is a dead citation, a breach everywhere but a release's record
+and an evidence record. A lettered
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
 another section, such as "premise (c) of" a link, is not resolved. A member's name
@@ -638,6 +646,17 @@ heading is the longest run of the words, up to a sentence mark, that the
 page holds; one word alone counts only where the words end, at a comma or
 before a word in small letters, and words that spell out the member's name,
 such as an acronym's expansion, cite nothing.
+
+The check resolves these citation forms and no other: a Markdown link with
+a fragment, inline or by a reference definition; the plain form with the
+heading's words capitalised; an id; a lettered label; and an address in a
+field of the Product Definition. An HTML anchor in a Markdown page, such as
+`<a href="PRODUCT.md#product-terms">`, a bare path in prose, such as
+`PRODUCT.md#product-terms`, prose such as `the Product Terms section of
+PRODUCT`, the plain form in lower case, a comment in a code file and a
+string in a JSON file other than a Product Definition are not resolved,
+and `--cited` does not list them: on a rename they stay the author's to
+change (P3, P5).
 
 `--cited <path>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading or declared id on the declared surfaces,
