@@ -332,7 +332,11 @@ does not exist, with or without a fragment; where another page of the
 Product now holds a heading a link names, the message gives the link to
 write. `--cited` lists what cites a page, a heading or an id, a heading's
 citers by the id it opens with too, so an author sees a rename's or a
-move's citers before making it. The report is a predicate where the Product Definition
+move's citers before making it. A plain citation binds the longest heading
+whose words it carries; words that two headings of one member hold cite
+neither and are reported. A heading, anchor, alias, id or row inside a
+fenced block, a code span or an HTML comment declares nothing. A page that
+`what.dependencies` locates is read wherever it lies. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
 reference rule", and exits 0 for them.
