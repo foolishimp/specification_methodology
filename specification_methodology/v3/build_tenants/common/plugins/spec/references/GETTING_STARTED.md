@@ -723,6 +723,7 @@ stdo status --definition stdo_default.json --verify
 stdo bootstrap --definition stdo_default.json --dry-run
 stdo bootstrap --definition stdo_default.json
 stdo record-names --definition stdo_default.json --write
+stdo check-references --definition stdo_default.json
 ```
 
 `stdo record-names` writes the names record the check judges a renamed or
