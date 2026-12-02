@@ -540,11 +540,11 @@ properties of the files, and keeps no list of waived files (P6, P3):
   an authored page.
 
 No file name, folder name or attribute exempts the Product Definition, a
-definition its composition names, or a Markdown or `.txt` page on a surface
-the definition declares as goals, WHAT, design, common HOW, a
-reference-frame basis or a bootstrap target: there an attribute, a
-licence's name and a release note's name apply only to a data record, such
-as a JSON file, and on an implementation surface to any page. A `kind`
+definition its composition names, or a page other than a JSON file on a
+surface the definition declares as goals, WHAT, design, common HOW, a
+reference-frame basis or a bootstrap target, whatever its extension or
+none: there an attribute, a licence's name and a release note's name apply
+only to a JSON data record, and on an implementation surface to any page. A `kind`
 value makes a JSON file a binding place or a generated record only as this
 section's list states. A declared surface or located page that is a symlink
 and a page that is not UTF-8 text make the report invalid, as do a `<path>`
@@ -668,8 +668,8 @@ each citer, and check (P3, P5).
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:
 `constitution.stdo.adopted` names `reference-binding`. The shipped
-definition template records it, so a new Product is held to the rule from
-its first page. Without that record the report is a measure: it lists every
+definition template records it, so a new Product made from that template
+is held to the rule from its first page. Without that record the report is a measure: it lists every
 breach, states "measure: this Product has not recorded adoption of the
 reference rule" in its text and as `standing` and `standing_reason` in its
 data, and exits 0 for those breaches. The check reads no release version
