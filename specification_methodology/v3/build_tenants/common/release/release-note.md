@@ -158,7 +158,10 @@ The method keeps the rule in its own payload:
   [ACTIVATION, Context construction under an envelope](../standards/ACTIVATION.md#context-construction-under-an-envelope)
   gains eight, from Qualified-reference guidance to Joined laws, and
   [ACTIVATION, Totality and refinement](../standards/ACTIVATION.md#totality-and-refinement) gains
-  [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration.
+  [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration, and
+  [ACTIVATION, Cost and proportionality](../standards/ACTIVATION.md#cost-and-proportionality)
+  gains [Proportionality relation](../standards/ACTIVATION.md#proportionality-relation)
+  and Proportion in design, execution and cost.
   [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
   [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
   and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work); a
@@ -269,21 +272,27 @@ the store only to find the basis's standards. It learns what to read from
 the Product Definition and from properties of the files, and keeps no list
 of waived files: a build tenant's `fixtures` locate the test inputs that
 hold a breach on purpose; an installed-release manifest and a lock file,
-each a JSON record by its kind, and a data record the Product's
-`.gitattributes` mark `linguist-generated` are generated records; no file
-name, folder name or attribute exempts a Markdown page on a declared
-specification, design or bootstrap surface; and a value that "such as" or
-"for example" introduces is an example of a form unless it equals a value
-the basis or a binding place holds. The method's release identity is
-lawful only at the basis. A declared surface or located page that is a
-symlink, a page that is not text, a named path that does not exist and a
-run that reads no file make the report invalid, with exit 2; the report
+each a JSON record by its kind, are generated records, and so is a file the
+Product's `.gitattributes` mark `linguist-generated`: a data record, such
+as a JSON file, anywhere, and any page on an implementation surface, where
+a licence's name and a release note's name apply to a page too. No file
+name, folder name or attribute exempts a Markdown or `.txt` page on a declared
+goals, WHAT, design, common HOW, frame-basis or bootstrap surface. A value
+that "such as" or "for example" introduces is an example of a form unless
+it equals a value the basis or a binding place holds. The method's release
+identity is lawful only at the basis. A declared surface or located page
+that is a symlink, a record root or check fixtures that equal or contain
+a declared goals, WHAT, common HOW, design or frame-basis surface or a
+located page, a page that is not text, a named path
+that does not exist and a run that reads no authored page, only the
+definition or nothing, make the report invalid, with exit 2; the report
 lists each file it did not read with the reason, a symlink inside a
-declared surface among them, and each declared surface not yet written. It
-resolves each heading citation against the cited page's present headings
-and reports one that resolves to nothing as a dead citation; `--cited`
-lists what cites a heading or id, so an author sees a rename's citers
-before making it. The report is a predicate where the Product Definition
+declared surface among them, and names each declared surface not yet
+written beside its summary. It resolves each heading citation, in the forms
+the Reference check names, against the cited page's present headings, an
+override's own `uri` against the Product's pages, and reports one that
+resolves to nothing as a dead citation; `--cited` lists what cites a
+heading or id, so an author sees a rename's citers before making it. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
 reference rule", and exits 0 for them.
