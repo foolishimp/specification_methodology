@@ -328,14 +328,16 @@ _ELEMENT_PARTS = (
 # A neighbour by adjacency ("the preceding section", "the next column") or by
 # direction with its kind of part ("the table below"): both name a place on the
 # page, not the thing. A direction with what the thing is ("the predicate
-# above") and the next step of a process name no place.
+# above") and the next step of a process name no place. An item, entry or cell
+# is as often data as a part of a page ("the next entry" of a log), so only a
+# direction makes it a place.
 _STRUCTURE = (
-    r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|items?|tables?|lists?|"
-    r"clauses?|entries|entry|cells?)"
+    r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|tables?|lists?|clauses?)"
 )
 _ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _STRUCTURE + r"\b", re.I)
 _DIRECTION = re.compile(
-    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:" + _STRUCTURE[3:-1] + r"|steps)\s+(?:above|below))\b",
+    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:" + _STRUCTURE[3:-1]
+    + r"|items?|entries|entry|cells?|steps)\s+(?:above|below))\b",
     re.I,
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")

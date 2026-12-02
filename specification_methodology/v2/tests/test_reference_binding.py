@@ -510,6 +510,7 @@ LAWFUL = [
     "The predicate above and the bindings below hold; each output meets the next step's declared domain.",
     "A section runs up to the next heading at its own level; a first Id column names the row.",
     "The closing condition of a work item holds, as [the requirement](#req-new-001-first-requirement) states.",
+    "One step of a fold: the running result and the next entry give the next result; the next item is queued.",
 ]
 
 
