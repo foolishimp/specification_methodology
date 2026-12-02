@@ -236,18 +236,20 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     const ws = new Workspace(cli)
     await ws.setup()
     adopt(ws, true)
-    const NOTICE = "specification/requirements/NOTICE.txt"
-    const REASON = "third-party text: named as a licence or notice"
-    const stand = manager(ws.env, "judges", [{ path: NOTICE, reason: REASON }, { path: "specification/GOALS.md", reason: "declared, not yet written" }])
+    // A data record under the requirements that the product's attributes mark generated, which the method's check does not read.
+    const RECORD = "specification/requirements/rules.json"
+    const REASON = "generated record: marked linguist-generated"
+    const stand = manager(ws.env, "judges", [{ path: RECORD, reason: REASON }, { path: "specification/GOALS.md", reason: "declared, not yet written" }])
     ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
     const agent = fixtureAgent(ws, S1_FIXTURES)
-    // The session that writes the specification also writes a notice, which cites a section by its number; the stand-in does not read it.
-    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' > ${NOTICE}\n`)
+    // The session that writes the specification also writes the record, which cites a section by its number, and the attribute that marks
+    // it generated; the stand-in does not read the record.
+    agent.does("write-specification.work", `printf '%s\\n' 'rules.json linguist-generated' > specification/requirements/.gitattributes\nprintf '{"see": "%s"}\\n' '${CITES}' > ${RECORD}\n`)
     const { first, second } = await toSpecification(ws)
     expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
     expect(second.out).toContain("waits for your answer on write-specification")
     // Once, with the place and the reason the check gives; GOALS.md lies under no place a check of this run was given, so it is not said.
-    expect(lines(second.out, UNREAD)).toEqual([`${UNREAD}this place of the product, for the reason it gives: ${NOTICE} (${REASON}).`])
+    expect(lines(second.out, UNREAD)).toEqual([`${UNREAD}this place of the product, for the reason it gives: ${RECORD} (${REASON}).`])
     expect(first.out).not.toContain(UNREAD)
     expect(second.out).not.toContain(CITES)
     expect(stand.calls()).toContainEqual(["check-references", "--definition", definitionOf(ws), "--json", "specification/requirements"])
