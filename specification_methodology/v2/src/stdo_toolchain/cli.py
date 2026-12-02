@@ -36,6 +36,11 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="stdo",
         description="Install, resolve, verify, and adopt immutable STDO releases",
+        epilog=(
+            "Documentation: an installed release's entry page is standards/README.md, and "
+            "plugins/spec/references/GETTING_STARTED.md is its guide to installing and using it; "
+            "`stdo resolve stdo://releases/<cut>/standards/README.md` prints where it is."
+        ),
     )
     parser.add_argument(
         "--store",

@@ -683,14 +683,17 @@ admit, or infer that acceptance itself. A copied or completed template is not
 accepted merely because it exists.
 
 The Product Definition binds the basis. Write every other page of the Product,
-from its first, under SPEC_METHOD, Reference binding, which gives two ways to
+from its first, under
+[SPEC_METHOD, Reference binding](../../../standards/SPEC_METHOD.md#reference-binding),
+which gives two ways to
 cite a place: a page of the Product by a relative Markdown link, such as
 `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`, and a standard of the
 method in plain words, the member's name and the heading's words as written,
 capitals included, such as SPEC_METHOD, Procedures; an element is cited by
 its id.
 `stdo check-references --definition stdo_default.json` reports each breach
-under PRODUCT_DEFINITION, Reference check.
+under
+[PRODUCT_DEFINITION, Reference check](../../../standards/PRODUCT_DEFINITION.md#reference-check).
 The template records the Product's adoption of that rule in
 `constitution.stdo.adopted`, so a breach fails the check from the first page.
 

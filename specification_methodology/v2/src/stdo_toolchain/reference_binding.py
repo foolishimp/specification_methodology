@@ -2779,15 +2779,17 @@ def render_text(report: dict[str, Any]) -> str:
     ]
     # The declared surfaces not yet written, also beside the summary, where a reader of it sees them.
     unwritten = [item["path"] for item in report.get("not_read", []) if item["reason"] == NOT_YET_WRITTEN]
-    exempt = ", ".join(
-        f"{key} {len(value)}"
-        for key, value in report["places"].items()
-        if key != "authored"
+    checked = ", ".join(
+        f"{key} {len(value)}" for key, value in report["places"].items() if key not in SKIPPED_PLACES
+    )
+    skipped = ", ".join(
+        f"{key} {len(value)}" for key, value in report["places"].items() if key in SKIPPED_PLACES
     )
     lines.append(
         f"{report['breach_count']} breaches in {report['files_with_breaches']} of "
         f"{report['files_checked']} checked files"
-        + (f" (by place: {exempt})" if exempt else "")
+        + (f"; checked files by place: {checked}" if checked else "")
+        + (f"; files not checked by place: {skipped}" if skipped else "")
         + (f"; {len(report['invalid'])} invalid" if report.get("invalid") else "")
         + (f"; {len(report['not_read'])} not read" if report.get("not_read") else "")
     )
