@@ -1378,8 +1378,9 @@ SILENCED_KINDS = ["release-version", "content-digest", "section-number", "ordina
 class NoSilencing(unittest.TestCase):
     """The review's silencing cases: no file name, folder name, attribute on a page the
     definition declares as specification or design, or kind value alone exempts a page;
-    an unreadable page and a symlink make the report invalid; and the report lists
-    every file and directory it did not read, with the reason."""
+    an unreadable page and a declared surface that is a symlink make the report invalid;
+    and the report lists every file and directory it did not read, with the reason,
+    among them a symlink inside a declared surface, which its walk does not follow."""
 
     def kinds_in(self, report: dict, path: str) -> list[str]:
         return [kind for p, _, kind, _ in lines_of(report) if p == path]
@@ -1482,22 +1483,37 @@ class NoSilencing(unittest.TestCase):
                 ],
             )
 
-    def test_an_unreadable_page_and_a_symlink_make_the_report_invalid(self) -> None:
+    def test_an_unreadable_page_and_a_symlinked_surface_make_the_report_invalid(self) -> None:
+        def surface_directory(root: Path, definition: Path) -> None:
+            shutil.rmtree(root / "build_tenants/main/design")
+            (root / "build_tenants/main/design").symlink_to(
+                write(root / "shared/design/README.md", "# Design\n\nThe design.\n").parent, target_is_directory=True)
+
+        def located_page(root: Path, definition: Path) -> None:
+            # the product page, which the definition also locates as the reference-frame basis
+            (root / "specification/PRODUCT.md").unlink()
+            (root / "specification/PRODUCT.md").symlink_to(
+                write(root / "shared/PRODUCT.md", "# Product\n\n## Frames\n\nThe frames.\n"))
+
+        def surface_inside_a_surface(root: Path, definition: Path) -> None:
+            with_tenant(definition, design=["./build_tenants/main/design/#design", "./build_tenants/main/design/LINK.md"])
+            (root / "build_tenants/main/design/LINK.md").symlink_to(root / "specification/INTENT.md")
+
         cases = {
             "NUL byte": lambda root, definition: (root / "build_tenants/main/design/nul.md").write_bytes(
                 b"# Nul\n\n" + SILENCED.encode() + b"\x00\n"),
             "Latin-1 byte": lambda root, definition: (root / "build_tenants/main/design/latin1.md").write_bytes(
                 b"# Latin\n\ncaf\xe9. " + SILENCED.encode()),
-            "symlinked directory": lambda root, definition: (root / "specification/requirements/shared").symlink_to(
-                write(root.parent / "shared/SHARED.md", SILENCED).parent, target_is_directory=True),
-            "symlinked page": lambda root, definition: (root / "specification/requirements/LINK.md").symlink_to(
-                root / "specification/INTENT.md"),
+            "symlinked surface": surface_directory,
+            "symlinked located page": located_page,
+            "symlinked surface inside a surface": surface_inside_a_surface,
         }
         expected = {
             "NUL byte": ("build_tenants/main/design/nul.md", "page is not UTF-8 text: it holds a NUL byte"),
             "Latin-1 byte": ("build_tenants/main/design/latin1.md", "page is not UTF-8 text"),
-            "symlinked directory": ("specification/requirements/shared", "symlink"),
-            "symlinked page": ("specification/requirements/LINK.md", "symlink"),
+            "symlinked surface": ("build_tenants/main/design", "symlink"),
+            "symlinked located page": ("specification/PRODUCT.md", "symlink"),
+            "symlinked surface inside a surface": ("build_tenants/main/design/LINK.md", "symlink"),
         }
         for name, make in cases.items():
             with self.subTest(name), tempfile.TemporaryDirectory() as temporary:
@@ -1506,11 +1522,40 @@ class NoSilencing(unittest.TestCase):
                 make(root, definition)
                 report = check_references(definition)
                 self.assertEqual(report["invalid"], [{"path": expected[name][0], "reason": expected[name][1]}])
+                self.assertNotIn(expected[name][0], [item["path"] for item in report["not_read"]])
                 self.assertFalse(report["valid"])
                 code, text = run_main("check-references", "--definition", str(definition))
                 self.assertEqual(code, 2, text)
                 self.assertIn(f"invalid: {expected[name][0]}: {expected[name][1]}", text.splitlines())
-                self.assertEqual(code, 2)
+
+    def test_a_symlink_inside_a_declared_surface_is_not_read_and_not_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "product"
+            definition = product(root)
+            record_adoption(definition)
+            checked = check_references(definition)["files_checked"]
+            # each link leads to a page with four breaches, outside the Product
+            (root / "specification/requirements/shared").symlink_to(
+                write(root.parent / "shared/SHARED.md", SILENCED).parent, target_is_directory=True)
+            (root / "specification/requirements/LINK.md").symlink_to(write(root.parent / "outside.md", SILENCED))
+            (root / "build_tenants/main/src/dangling.py").symlink_to(root.parent / "absent.py")
+            links = [
+                {"path": "build_tenants/main/src/dangling.py", "reason": "symlink"},
+                {"path": "specification/requirements/LINK.md", "reason": "symlink"},
+                {"path": "specification/requirements/shared", "reason": "symlink"},
+            ]
+            report = check_references(definition)
+            self.assertEqual((report["valid"], report["invalid"], lines_of(report)), (True, [], []))
+            self.assertEqual(report["not_read"], links)
+            self.assertEqual(report["files_checked"], checked)
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            for item in links:
+                self.assertIn(f"not read: {item['path']}: symlink", text.splitlines())
+            self.assertNotIn("SHARED.md", text)
+            code, text = run_main("check-references", "--definition", str(definition), "--json")
+            self.assertEqual(code, 0, text)
+            self.assertEqual(json.loads(text)["not_read"], links)
 
     def test_the_report_lists_what_it_did_not_read_and_why(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

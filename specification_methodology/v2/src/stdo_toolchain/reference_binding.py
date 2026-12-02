@@ -16,13 +16,14 @@ the files, never from a list of files:
   sprints) are records, not pages, and are not walked; nor is a
   version-control store (`.git`, `.hg`, `.svn`, `.bzr`). No other folder is
   skipped by its name.
-- A symlink on a declared surface and a page (Markdown, text or JSON by its
-  extension, or any file without a NUL byte) that is not UTF-8 text make the
-  report invalid, as do a path the caller names that does not exist and a run
-  that reads no file. A declared surface not yet written, as in a Product
-  under construction, and a binary file that is not a page are not read. The
-  report lists every file and directory on a declared surface that it did not
-  read, with the reason.
+- A declared surface or located page that is a symlink and a page (Markdown,
+  text or JSON by its extension, or any file without a NUL byte) that is not
+  UTF-8 text make the report invalid, as do a path the caller names that does
+  not exist and a run that reads no file. A declared surface not yet written,
+  as in a Product under construction, a symlink inside a declared surface,
+  which the walk does not follow, and a binary file that is not a page are not
+  read. The report lists every file and directory on a declared surface that
+  it did not read, with the reason.
 - Check fixtures a build tenant declares (`fixtures`) hold breaches on
   purpose, as test inputs; they are not authored pages and are not checked.
   Each lies inside the tenant's root and is not the root itself, or the
@@ -639,8 +640,9 @@ RECORD_ROOT = "record root the definition declares"
 
 def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path, str]]:
     """Each entry under one declared surface: (`file`, path, ""), or (`not-read`,
-    path, reason) for a record root or a version-control store, or (`invalid`,
-    path, reason) for a symlink or an entry that is neither file nor directory."""
+    path, reason) for a record root, a version-control store or a symlink, which
+    is not followed, or (`invalid`, path, reason) for an entry that is neither
+    file nor directory."""
     if any(_within(surface, record) for record in records):
         yield "not-read", surface, RECORD_ROOT
         return
@@ -658,7 +660,7 @@ def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path,
         for name in sorted(directories):
             candidate = here / name
             if candidate.is_symlink():
-                yield "invalid", candidate, "symlink"
+                yield "not-read", candidate, "symlink"
             elif name in _VERSION_CONTROL_STORES:
                 yield "not-read", candidate, "version-control store"
             elif any(_within(candidate, record) for record in records):
@@ -669,7 +671,7 @@ def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path,
         for name in sorted(files):
             candidate = here / name
             if candidate.is_symlink():
-                yield "invalid", candidate, "symlink"
+                yield "not-read", candidate, "symlink"
             elif name in _VERSION_CONTROL_STORES:
                 yield "not-read", candidate, "version-control store"
             elif candidate.is_file():
@@ -1822,7 +1824,8 @@ def _read_pages(bound: Surfaces) -> _Pages:
             if entry == "file":
                 labels.setdefault(path, set()).add(label)
             elif entry == "not-read":
-                not_read.setdefault(path, reason)
+                if path not in invalid:  # a symlinked declared surface inside another stays invalid
+                    not_read.setdefault(path, reason)
             else:
                 invalid.setdefault(path, reason)
     # The Product Definition is a binding place, read whether or not a surface holds it.
@@ -1918,11 +1921,12 @@ def check_references(
     """The reference-binding report for one Product Definition's authored pages.
 
     The report is a predicate where the definition records the Product's
-    adoption of the rule, and otherwise a measure. A symlink on a declared
-    surface, a page that is not UTF-8 text, a path in `paths` that does not
-    exist and a run that reads no file make it invalid. It lists every file and
-    directory on a declared surface that it did not read, with the reason,
-    among them a declared surface not yet written. A heading citation that
+    adoption of the rule, and otherwise a measure. A declared surface or
+    located page that is a symlink, a page that is not UTF-8 text, a path in
+    `paths` that does not exist and a run that reads no file make it invalid.
+    It lists every file and directory on a declared surface that it did not
+    read, with the reason, among them a declared surface not yet written and a
+    symlink inside a declared surface, which its walk does not follow. A heading citation that
     resolves to no present heading or declared id is a dead citation; one into
     the basis's standards resolves where `store` holds the basis.
     """
