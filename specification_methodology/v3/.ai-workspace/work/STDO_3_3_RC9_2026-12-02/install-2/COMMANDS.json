@@ -1,0 +1,205 @@
+[
+  {
+    "name": "extract-runtime",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-m",
+      "zipfile",
+      "-e",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/assets/stdo-manager-runtime-v3.3.0-rc.9-macos-arm64-cp313.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/runtime"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "offline-install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/runtime/wheels",
+      "--require-hashes",
+      "--no-deps",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/runtime/requirements-macos-arm64-cp313.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "pip-check",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/python",
+      "-m",
+      "pip",
+      "check",
+      "--disable-pip-version-check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "version",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/stdo",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "store-probe",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/python",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/bin/store_probe.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "manifest",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store2",
+      "manifest",
+      "v3.3.0-rc.9",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cut-only.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store2",
+      "install",
+      "v3.3.0-rc.9",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/cut-only.git",
+      "--manifest-sha256",
+      "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store2",
+      "verify",
+      "v3.3.0-rc.9",
+      "--manifest-sha256",
+      "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/install-2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]

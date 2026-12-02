@@ -1,0 +1,300 @@
+[changed member] plugins/spec/.claude-plugin/plugin.json
+[changed member] plugins/spec/.codex-plugin/plugin.json
+[changed section] plugins/spec/references/COORDINATED_HANDOFF.md, Coordinated Skill Handoff
+[changed section] plugins/spec/references/COORDINATED_HANDOFF.md, Work Carrier And Context Continuity
+[changed section] plugins/spec/references/COORDINATED_HANDOFF.md, Evaluate The Return
+[changed section] plugins/spec/references/COORDINATED_HANDOFF.md, Review Flow From The Selected Basis
+[changed section] plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition
+[changed section] plugins/spec/references/GETTING_STARTED.md, Using STDO
+[changed section] plugins/spec/references/GETTING_STARTED.md, The Operating Loop
+[changed section] plugins/spec/references/GETTING_STARTED.md, Keep The Ticket And Context In Step
+[changed section] plugins/spec/references/GETTING_STARTED.md, Existing STDO-Governed Project
+[changed section] plugins/spec/references/GETTING_STARTED.md, Install Current Host Bindings
+[changed section] plugins/spec/references/GETTING_STARTED.md, Use The Selected Native Skills
+[changed section] plugins/spec/references/GETTING_STARTED.md, Choose And Consume Task Context
+[changed section] plugins/spec/references/GETTING_STARTED.md, New Project
+[changed section] plugins/spec/references/GETTING_STARTED.md, Iterate Requirements
+[changed section] plugins/spec/references/GETTING_STARTED.md, Start Code Development And Testing
+[changed section] plugins/spec/references/GETTING_STARTED.md, Read The Installed Documentation
+[changed section] plugins/spec/references/GETTING_STARTED.md, Owning References
+[changed section] plugins/spec/references/HOST_BINDING.md, Claude: Explicit Session Tool Policy
+[changed section] plugins/spec/references/HOST_BINDING.md, Codex: Declare The Remaining Boundary
+[changed section] plugins/spec/references/PRODUCT_BASIS.md, Procedure
+[changed section] plugins/spec/references/REFRESH.md, Registry
+[changed section] plugins/spec/references/REFRESH.md, Owner And Task Entries
+[changed member] plugins/spec/scripts/read_basis.py
+[changed section] plugins/spec/skills/stdo-help/SKILL.md, Establish The Basis
+[changed section] plugins/spec/skills/stdo-help/SKILL.md, Return
+[changed section] plugins/spec/skills/stdo-review/SKILL.md, Activate The Review
+[changed section] plugins/spec/skills/stdo-review/SKILL.md, Evaluate
+[changed section] plugins/spec/skills/stdo-status/SKILL.md, Procedure
+[changed section] plugins/spec/skills/stdo-ticket/SKILL.md, Procedure
+[changed section] plugins/spec/skills/stdo-work/SKILL.md, Choose The Entry
+[changed section] plugins/spec/skills/stdo-work/SKILL.md, Acquire The Deciding Owners
+[changed section] plugins/spec/skills/stdo-work/SKILL.md, Classify From The Available Evidence
+[changed section] plugins/spec/skills/stdo-work/SKILL.md, Return
+[changed section] release/release-note.md, STDO 3.1.0-rc.3
+[changed section] release/release-note.md, Corrected method
+[changed section] release/release-note.md, Distribution
+[changed section] release/release-note.md, Evidence boundaries
+[changed section] standards/ACTIVATION.md, ACTIVATION
+[changed section] standards/ACTIVATION.md, The step
+[changed section] standards/ACTIVATION.md, Construction relation
+[changed section] standards/ACTIVATION.md, Intake
+[changed section] standards/ACTIVATION.md, Configuration
+[changed section] standards/ACTIVATION.md, Roles and delegation
+[changed section] standards/ACTIVATION.md, Context construction under an envelope
+[changed section] standards/ACTIVATION.md, Admission and activation
+[changed section] standards/ACTIVATION.md, Construction availability
+[changed section] standards/ACTIVATION.md, Totality and refinement
+[changed section] standards/ACTIVATION.md, Refinement
+[changed section] standards/ACTIVATION.md, Work state and restart
+[changed section] standards/ACTIVATION.md, The workspace and an actor's account
+[changed section] standards/ACTIVATION.md, Cost and proportionality
+[changed section] standards/ACTIVATION.md, Resource limits
+[changed section] standards/ACTIVATION.md, Closed result and reuse
+[changed section] standards/ACTIVATION.md, Transition evidence
+[changed section] standards/ASSURANCE.md, ASSURANCE
+[changed section] standards/ASSURANCE.md, Verification layers
+[changed section] standards/ASSURANCE.md, Foundation to law: assurance and testing
+[changed section] standards/ASSURANCE.md, The set
+[changed section] standards/ASSURANCE.md, User-acceptance frame
+[changed section] standards/ASSURANCE.md, Testing evidence composition
+[changed section] standards/ASSURANCE.md, Obligations
+[changed section] standards/ASSURANCE.md, Module-derived unit tests
+[changed section] standards/AXIOMATIC_CALCULUS.md, AXIOMATIC_CALCULUS
+[changed section] standards/AXIOMATIC_CALCULUS.md, Derivation provenance
+[changed section] standards/AXIOMATIC_CALCULUS.md, Foundation to law
+[changed section] standards/AXIOMATIC_CALCULUS.md, Typed records
+[changed section] standards/AXIOMATIC_CALCULUS.md, AC-011 Projection
+[changed section] standards/AXIOMATIC_CALCULUS.md, AC-019 Valid model
+[changed section] standards/CONFORMANCE.md, Cases for method discriminators
+[changed section] standards/CONFORMANCE.md, Discriminator coverage
+[changed section] standards/CONFORMANCE.md, Deterministic kind and continuation discriminators
+[changed section] standards/CONFORMANCE.md, Universal-construction and assurance discriminators
+[changed section] standards/DESIGN_MODULE.md, DESIGN_MODULE
+[changed section] standards/DESIGN_MODULE.md, Foundation to law
+[changed section] standards/DESIGN_MODULE.md, Proportional design sequencing
+[changed section] standards/DESIGN_MODULE.md, IACS revision
+[changed section] standards/DESIGN_MODULE.md, Invariant reconstruction sufficiency (UP-018)
+[changed section] standards/DESIGN_MODULE.md, Computational realisation projection (UP-019)
+[changed section] standards/DESIGN_MODULE.md, Post-ticket design review
+[changed section] standards/DESIGN_MODULE.md, Design review questions
+[changed section] standards/EVALUATION.md, Foundation to law: claims, evidence, assessment and acceptance
+[changed section] standards/EVALUATION.md, Independent assessment
+[changed section] standards/EVALUATION.md, Declared Product acceptance gates
+[changed section] standards/EVALUATION.md, Conformance of realisations
+[changed section] standards/EVALUATION.md, Foundation to law: conformance, equivalence and qualification
+[changed section] standards/EVALUATION.md, Frame qualification
+[changed section] standards/EVALUATION.md, Method self-qualification
+[changed section] standards/EXECUTIVE_BASELINE.md, EXECUTIVE_BASELINE
+[changed section] standards/EXECUTIVE_BASELINE.md, Canonical compression
+[changed section] standards/EXECUTIVE_BASELINE.md, Status and authority boundary
+[changed section] standards/EXECUTIVE_BASELINE.md, Foundation to law
+[changed section] standards/EXECUTIVE_BASELINE.md, Work result
+[changed section] standards/EXECUTIVE_BASELINE.md, No mutation while Executive
+[changed section] standards/EXECUTIVE_BASELINE.md, Product-chain basis
+[changed section] standards/EXECUTIVE_BASELINE.md, The executive configuration
+[changed section] standards/EXECUTIVE_BASELINE.md, Derived Executive frame
+[changed section] standards/EXECUTIVE_BASELINE.md, Steel-thread delivery
+[changed section] standards/EXECUTIVE_BASELINE.md, Derived Worker frame
+[changed section] standards/EXECUTIVE_BASELINE.md, Family dispositions
+[changed section] standards/EXECUTIVE_BASELINE.md, Refinement and conjunction
+[changed section] standards/EXECUTIVE_BASELINE.md, Complete engagement transition
+[changed section] standards/EXECUTIVE_BASELINE.md, Executive activates Worker
+[changed section] standards/EXECUTIVE_BASELINE.md, Worker returns to Executive
+[changed section] standards/EXECUTIVE_BASELINE.md, Promotion constraint projection
+[changed section] standards/EXECUTIVE_BASELINE.md, Missing-frame and re-entry application
+[changed section] standards/EXECUTIVE_BASELINE.md, Adopt this baseline
+[changed section] standards/EXECUTIVE_BASELINE.md, Failure classification
+[changed section] standards/FOUNDATIONS.md, Vocabulary of standing
+[changed section] standards/FOUNDATIONS.md, Accounts of a construction
+[changed section] standards/FOUNDATIONS.md, Imports between members
+[changed section] standards/FOUNDATIONS.md, Foundation to law
+[changed section] standards/FOUNDATIONS.md, Results
+[changed section] standards/FOUNDATIONS.md, Assurance relations
+[changed section] standards/FOUNDATIONS.md, Parallel derivation and mutual assurance
+[changed section] standards/FOUNDATIONS.md, Change impact and evidence reuse
+[changed section] standards/GLOSSARY.md, Method identity
+[changed section] standards/GLOSSARY.md, Axiomatic calculus
+[changed section] standards/GLOSSARY.md, Semantic resolution
+[changed section] standards/GLOSSARY.md, Product-definition routing
+[changed section] standards/GLOSSARY.md, Release publication
+[changed section] standards/GLOSSARY.md, Reference-frame evaluation
+[changed section] standards/GLOSSARY.md, Build tenancy
+[changed section] standards/GLOSSARY.md, Recursive product
+[changed section] standards/GLOSSARY.md, Product assurance
+[changed section] standards/GLOSSARY.md, Ambiguity governance
+[changed section] standards/GLOSSARY.md, World model
+[changed section] standards/GLOSSARY.md, Graph-native ODD
+[changed section] standards/GLOSSARY.md, Concepts of members without a declared context
+[changed section] standards/GLOSSARY.md, Labels with several senses
+[changed section] standards/IDENTITY.md, IDENTITY
+[changed section] standards/IDENTITY.md, Foundation to law
+[changed section] standards/IDENTITY.md, Boundaries and sufficiency claims
+[changed section] standards/IDENTITY.md, Identity hierarchy
+[changed section] standards/IDENTITY.md, Release version boundary
+[changed section] standards/ODD.md, Foundation to law
+[changed section] standards/ODD.md, Graph functions
+[changed section] standards/POSTING_GUIDE.md, POSTING_GUIDE
+[changed section] standards/PRODUCT_DEFINITION.md, PRODUCT_DEFINITION
+[changed section] standards/PRODUCT_DEFINITION.md, Foundation to law: binding a project to the method
+[changed section] standards/PRODUCT_DEFINITION.md, Required definition relations
+[changed section] standards/PRODUCT_DEFINITION.md, Shared installed release basis and toolchain manager
+[changed section] standards/PRODUCT_DEFINITION.md, Explicit complete consumer update
+[changed section] standards/PRODUCT_DEFINITION.md, Bounded-context semantic resolution
+[changed section] standards/PRODUCT_DEFINITION.md, Local constitutional binding
+[changed section] standards/PRODUCT_DEFINITION.md, Collective reference-frame basis
+[changed section] standards/PRODUCT_DEFINITION.md, WHAT, HOW and work carriers
+[changed section] standards/PRODUCT_DEFINITION.md, Product composition contract
+[changed section] standards/PRODUCT_DEFINITION.md, One constitutional surface and version boundary
+[changed section] standards/PROFILES.md, PROFILES
+[changed section] standards/PROFILES.md, Graph execution
+[changed section] standards/PROFILES.md, Software design
+[changed section] standards/README.md, STDO V3
+[changed section] standards/README.md, Routes
+[changed section] standards/README.md, Documents
+[changed section] standards/README.md, Library and installed basis
+[changed section] standards/REFERENCE_FRAME.md, Foundation to law
+[changed section] standards/REFERENCE_FRAME.md, RF-014 Capability fit
+[changed section] standards/REFERENCE_FRAME.md, Method functions
+[changed section] standards/REFERENCE_FRAME.md, Coverage ledger
+[changed section] standards/REFERENCE_FRAME.md, Diagnostic order
+[changed section] standards/REFERENCE_FRAME.md, Revision actions
+[changed section] standards/RELEASE.md, RELEASE
+[changed section] standards/RELEASE.md, Foundation to law: release and successor conservation
+[changed section] standards/RELEASE.md, Naming
+[changed section] standards/RELEASE.md, Source freeze and stable cohort construction
+[changed section] standards/RELEASE.md, Deterministic-kind migration
+[changed section] standards/SDLC_DEFAULTS.md, Work reference, context and continuation
+[changed section] standards/SPEC_METHOD.md, SPEC_METHOD
+[changed section] standards/SPEC_METHOD.md, Foundation to law: chain, outcome and build-tenant binding
+[changed section] standards/SPEC_METHOD.md, Constitutional chain
+[changed section] standards/SPEC_METHOD.md, Reconstruction litmus
+[changed section] standards/SPEC_METHOD.md, Specification surface rule
+[changed section] standards/SPEC_METHOD.md, Realisation shape
+[changed section] standards/SPEC_METHOD.md, Live surface immutability
+[changed section] standards/SPEC_METHOD.md, Outcome conservation
+[changed section] standards/SPEC_METHOD.md, Foundation to law: change management and ambiguity
+[changed section] standards/SPEC_METHOD.md, Universal intake triage
+[changed section] standards/SPEC_METHOD.md, Sprint execution boundary
+[changed section] standards/SPEC_METHOD.md, Procedures
+[changed section] standards/SPEC_METHOD.md, Ambiguity governance and lifecycle
+[changed section] standards/SPEC_METHOD.md, Lineage and release
+[changed section] standards/SPEC_METHOD.md, Fundamental migration
+[changed section] standards/SPEC_METHOD.md, Bounded execution in this method
+[changed section] standards/SPEC_METHOD.md, Evidence of claims
+[changed section] standards/SPEC_METHOD.md, Design records
+[changed section] standards/SPEC_METHOD.md, Build-tenant binding
+[changed section] standards/TICKETS.md, Upward propagation check
+[changed section] standards/TICKETS.md, Status
+[changed section] standards/TICKETS.md, Foundation to law: work carriers
+[changed section] standards/TICKETS.md, Execution contract admission
+[changed section] standards/TICKETS.md, Declaration and checklist
+[changed section] standards/TICKETS.md, Closure of a migration ticket
+[changed section] standards/TICKETS.md, Test case authority
+[changed section] standards/TICKETS.md, Recommended shapes
+[changed section] standards/TRAVERSAL_OCCURRENCE.md, Foundation to law
+[changed section] standards/TRAVERSAL_OCCURRENCE.md, Closed constraint, judgment, residual and stop kinds
+[changed section] standards/TRAVERSAL_OCCURRENCE.md, Mutable-subject effect relation
+[changed section] standards/TRAVERSAL_OCCURRENCE.md, Exact profile identity
+[changed section] standards/UX.md, UX
+[changed section] standards/UX.md, Authority
+[changed section] standards/UX.md, Foundation to law
+[changed section] standards/UX.md, Relationship to other members
+[changed section] standards/UX.md, Process model without stack mandate
+[changed section] standards/UX.md, Realisation discretion
+[changed section] standards/UX.md, Effect membrane
+[changed section] standards/UX.md, Continuation and replay
+[changed section] standards/UX.md, Review questions
+[changed section] standards/UX.md, Results of this profile
+[changed section] standards/WORLD_MODEL.md, WORLD_MODEL
+[changed section] standards/WORLD_MODEL.md, Foundation to law
+[changed section] standards/WORLD_MODEL.md, Relation to the design profile
+[changed section] standards/WORLD_MODEL.md, Markov-object overlay construction
+[changed section] standards/WORLD_MODEL.md, Results of this profile
+[changed section] standards/WRITING_GUIDE.md, WRITING_GUIDE
+[changed section] standards/WRITING_GUIDE.md, Current-surface writing
+[changed section] standards/documentation/README.md, Read and use STDO 3.1
+[changed section] standards/documentation/README.md, Work and context
+[changed section] standards/documentation/README.md, Optional visual documentation
+[changed section] standards/documentation/README.md, Historical material
+[changed member] standards/documentation/index.html
+[changed section] standards/examples/DETERMINISTIC_CONTRACTS.md, Operations and permissions
+[changed section] standards/examples/DETERMINISTIC_CONTRACTS.md, Qualified references
+[changed section] standards/examples/DETERMINISTIC_CONTRACTS.md, Migration and comparison
+[changed member] standards/examples/deterministic_contracts.py
+[changed member] standards/frames/FRAME_INPUTS.json
+[changed member] standards/schemas/product-definition.schema.json
+[changed section] standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap
+[changed section] standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap
+[changed section] standards/templates/PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md, Identity and capability
+[changed member] standards/templates/PRODUCT_DEFINITION_TEMPLATE.json
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Project Reference-Frame Basis
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Declaration And Authority
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Exact Method And Optional Profile Basis
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, SDLC Default Selection
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Work Reference And Continuation
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Current Inputs And Bounded Attention
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Frame Declarations And Actor Binding
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Technical Triage And Promotion Policy
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Coverage And Residuals
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Drift Locks, Invalidation, And Revision
+[changed section] standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Source Re-Entry
+[changed section] standards/templates/README.md, Product Definition Overlay
+[changed section] standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md, Notes
+[changed section] standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, When to write a cross-tenant ADR
+[changed section] standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md, Notes
+[changed section] standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, When to write a tenant-local ADR
+[changed section] standards/templates/requirements/README_TEMPLATE.md, Rules
+[frame excerpt] frame ac-task-a: copied section text
+[frame qualification] frame ac-task-a: prior qualification
+[frame excerpt] frame acceptance-release: copied section text
+[frame qualification] frame acceptance-release: prior qualification
+[frame excerpt] frame binding: copied section text
+[frame qualification] frame binding: prior qualification
+[frame excerpt] frame bootstrap: copied section text
+[frame qualification] frame bootstrap: prior qualification
+[frame excerpt] frame configuration: copied section text
+[frame qualification] frame configuration: prior qualification
+[frame excerpt] frame dm-task-d: copied section text
+[frame qualification] frame dm-task-d: prior qualification
+[frame excerpt] frame eb-task-d: copied section text
+[frame qualification] frame eb-task-d: prior qualification
+[frame excerpt] frame member-build-assess: copied section text
+[frame qualification] frame member-build-assess: prior qualification
+[frame excerpt] frame product-composition: copied section text
+[frame qualification] frame product-composition: prior qualification
+[frame excerpt] frame rf-task-a: copied section text
+[frame qualification] frame rf-task-a: prior qualification
+[frame excerpt] frame rf-task-b: copied section text
+[frame qualification] frame rf-task-b: prior qualification
+[frame excerpt] frame stale-summary: copied section text
+[frame qualification] frame stale-summary: prior qualification
+[frame excerpt] frame traversal-task-f: copied section text
+[frame qualification] frame traversal-task-f: prior qualification
+[cohort asset] predecessor cohort: Product archive
+[cohort member] predecessor cohort: companion Product purpose_context
+[cohort member] predecessor cohort: companion Product stdo_skills
+[cohort member] predecessor cohort: companion Product a_c
+[cohort member] predecessor cohort: companion Product stdo_representation
+[cohort member] predecessor cohort: companion Product axiom_indexer
+[cohort relation] predecessor cohort: dependency edges
+[byte-equal members] byte-equal members under LICENSE
+[byte-equal members] byte-equal members under plugins
+[byte-equal members] byte-equal members under standards
+[byte-equal members] byte-equal members under standards/templates
+[manager] manager stdo_toolchain
+[frame task] frame ac-task-a: task
+[frame task] frame acceptance-release: task
+[frame task] frame binding: task
+[frame task] frame bootstrap: task
+[frame task] frame configuration: task
+[frame task] frame dm-task-d: task
+[frame task] frame eb-task-d: task
+[frame task] frame member-build-assess: task
+[frame task] frame product-composition: task
+[frame task] frame rf-task-a: task
+[frame task] frame rf-task-b: task
+[frame task] frame stale-summary: task
+[frame task] frame traversal-task-f: task

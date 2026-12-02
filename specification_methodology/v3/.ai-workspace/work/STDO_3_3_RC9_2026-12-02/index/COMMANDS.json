@@ -1,0 +1,26 @@
+[
+  {
+    "name": "01-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.9/store1/releases/v3.3.0-rc.9",
+      "--method-manifest-sha256",
+      "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]
