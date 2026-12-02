@@ -156,11 +156,14 @@ until the author re-enters affected meaning and records a new ground pin.
 Full owner bytes still bind the corpus, so other owner changes invalidate old
 identity even if their rule meaning can be conserved with evidence.
 
-The preserved development subject remains reproducible from the repository root:
+The preserved development subject is reproducible from the repository root
+from its own frozen source only. The authoring standards that its provenance
+names as the rebuild source have since changed a rule ground, so the
+generator refuses them until that rule is re-entered:
 
 ```sh
-python3 -B purpose_context/scripts/rebuild_sdlc_index.py --source-root specification_methodology/v3/build_tenants/common/standards
-python3 -B purpose_context/scripts/rebuild_sdlc_index.py --source-root specification_methodology/v3/build_tenants/common/standards --check
+python3 -B purpose_context/scripts/rebuild_sdlc_index.py --source-root purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards
+python3 -B purpose_context/scripts/rebuild_sdlc_index.py --source-root purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards --check
 python3 -B purpose_context/scripts/test_sdlc_index.py
 ```
 
