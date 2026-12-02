@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -36,6 +37,7 @@ from test_toolchain import ReleaseFixture, definition_document, run_git
 SOURCE = Path(__file__).resolve().parents[2] / "v3/build_tenants/common"
 SHIPPED_TEMPLATES = SOURCE / "standards/templates"
 GUIDE = SOURCE / "plugins/spec/references/GETTING_STARTED.md"
+LINK_CHECK = Path(__file__).resolve().parents[2] / "v3/.ai-workspace/common-build/frame-tools/check_links.py"
 
 # Shipped template -> the page a new Product writes from it.
 NEW_PROJECT_PAGES = {
@@ -63,6 +65,16 @@ def setup_script() -> str:
     start = guide.index(marker) + len(marker)
     end = guide.index("\nPY\n```", start)
     return guide[start:end]
+
+
+def link_failures(root: Path) -> tuple[list[str], dict[str, int]]:
+    """The release tree's link check over `root`: each relative link or anchor that
+    does not resolve inside it, and the counts of what was read."""
+    spec = importlib.util.spec_from_file_location("check_links", LINK_CHECK)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tree = module.Tree(root)
+    return tree.run(), tree.counts
 
 
 def lines_of(report: dict) -> list[tuple[str, int, str, str]]:
@@ -243,6 +255,56 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertEqual(
                 {path for path, *_ in lines_of(report)} - set(NEW_PROJECT_PAGES.values()),
                 set(),
+            )
+
+    def test_a_new_project_by_the_recipe_has_no_broken_link_and_no_dead_citation(self) -> None:
+        """A Product made by the New Project recipe from the shipped templates.
+
+        The recipe copies the definition and the frame basis, writes the other
+        pages from their templates and `stdo bootstrap` writes the agent files.
+        Every relative link of the Product resolves inside it, to a file and an
+        anchor, and no citation is dead or unresolved. A link to no file, a
+        link to no heading and a plain citation of no heading, added to one
+        page, are each found.
+        """
+        templates = {name: (SHIPPED_TEMPLATES / name).read_bytes() for name in SETUP_TEMPLATES}
+        standards = {page.name: page.read_bytes() for page in (SOURCE / "standards").glob("*.md")}
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), templates, standards)
+            pages = sorted(path.relative_to(project).as_posix() for path in project.rglob("*.md"))
+            self.assertEqual(pages, sorted(["AGENTS.md", "CLAUDE.md", *NEW_PROJECT_PAGES.values()]))
+            failures, counts = link_failures(project)
+            self.assertEqual(failures, [])
+            self.assertEqual(counts["files"], len(pages))
+            report = check_references(definition, store=store)
+            self.assertTrue(report["basis_standards"]["read"])
+            self.assertEqual([item for item in lines_of(report) if item[2] == "dead-citation"], [])
+            self.assertEqual(report["citations_unresolved"], [])
+
+            goals = project / "specification/GOALS.md"
+            text = goals.read_text(encoding="utf-8")
+            added = len(text.splitlines()) + 2
+            goals.write_text(
+                text + "\nSee [the plan](PLAN.md), [Intent](INTENT.md#no-such-heading) and"
+                " SPEC_METHOD, No such section.\n",
+                encoding="utf-8",
+            )
+            failures, _ = link_failures(project)
+            self.assertEqual(
+                failures,
+                [
+                    f"fail: specification/GOALS.md:{added}: link INTENT.md#no-such-heading names no anchor "
+                    "of specification/INTENT.md",
+                    f"fail: specification/GOALS.md:{added}: link PLAN.md names nothing in the tree",
+                ],
+            )
+            report = check_references(definition, store=store)
+            self.assertEqual(
+                [item for item in lines_of(report) if item[2] == "dead-citation"],
+                [
+                    ("specification/GOALS.md", added, "dead-citation", "INTENT.md#no-such-heading"),
+                    ("specification/GOALS.md", added, "dead-citation", "SPEC_METHOD, No such section"),
+                ],
             )
 
     def test_a_new_project_names_its_release_in_one_authored_place(self) -> None:
