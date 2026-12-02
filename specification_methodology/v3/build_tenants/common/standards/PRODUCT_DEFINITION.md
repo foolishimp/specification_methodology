@@ -579,7 +579,9 @@ surface not yet written again beside its summary (P5, P6).
 
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
-number, a link to a numbered heading's anchor, a heading that carries a
+number, also one alone after a word that cites it, such as
+`as described in 4.2` or `see 3.1`, a link to a numbered heading's anchor,
+a heading that carries a
 number, an ordinal position (a numbered step, row, item, acceptance, law,
 condition or other part; an ordinal, opening or closing word that names a
 part of a page or a part of a named element; an ordinal that names any
@@ -587,9 +589,16 @@ thing by its place in a list a direction from the citing text points to,
 or by its place in a declared list, such as `the value listed first`, which
 gives the order of a list a meaning that only a name holds; a
 part of a page named by its neighbour or by its direction from the citing
-text; a direction that alone stands for what it cites; a JSON Pointer in
-the Product Definition that names a member of a list by its index, such as
-`#/constitution/entrypoints/0`) and a line or line
+text; a direction that alone stands for what it cites; "the former" or
+"the latter" before a mark or a verb; a part of a page placed by another
+place, such as `the paragraph before`, `the paragraph after its table` or
+`the table above the requirements`, where "before" or "after" is followed
+by no object, a pronoun, a part of a page, a name, a link or code, which
+"the table before anything else" is not; an element or a part of a page
+placed by what follows or precedes it, such as `the requirement that follows`;
+a place by its distance in the page, such as `earlier in this page`, or
+after its noun, such as `the waiver later on`; a JSON Pointer that names a
+member of a list by its index, such as `#/constitution/entrypoints/0`) and a line or line
 range, also where the words wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
 Code is not prose: in a Markdown page a code span or a code block holds no

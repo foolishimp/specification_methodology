@@ -47,9 +47,9 @@ Acquire when material:
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10 and F6-R15 of 17.
-- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5 and F7-R6 of 13.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22376; family-table rows F7-R5 and F7-R6 of 13.
 - [EXECUTIVE_BASELINE, Foundation to law](../EXECUTIVE_BASELINE.md#foundation-to-law): 43378; family-table rows F16-R1, F16-R2, F16-R4, F16-R5, F16-R6, F16-R7, F16-R8, F16-R10, F16-R11, F16-R12 and F16-R18 of 19.
-- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54383; family-table rows F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R15, F1-R16, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54355; family-table rows F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R14, F1-R15, F1-R16, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
@@ -79,7 +79,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 300701; read first 15976; bound outside the routes 45020.
+Bytes: routes 300638; read first 15976; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

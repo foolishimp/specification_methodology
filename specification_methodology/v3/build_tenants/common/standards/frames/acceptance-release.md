@@ -38,7 +38,7 @@ Acquire when material:
 - [RELEASE, Acceptance](../RELEASE.md#acceptance): 2026.
 - [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7731.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R11, F6-R14, F6-R15, F6-R16 and F6-R17 of 17.
-- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22376; family-table rows F7-R5, F7-R6 and F7-R13 of 13.
 - [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R7, F15-R11 and F15-R12 of 12.
 - [TICKETS, Foundation to law: work carriers](../TICKETS.md#foundation-to-law-work-carriers): 23978; family-table rows F13-R2, F13-R8, F13-R9 and F13-R11 of 11.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
@@ -73,7 +73,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 236159; read first 17903; bound outside the routes 45020.
+Bytes: routes 236124; read first 17903; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

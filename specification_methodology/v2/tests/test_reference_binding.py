@@ -4401,6 +4401,48 @@ class DomainTextBesideBreaches(unittest.TestCase):
             ]))
 
 
+class PlacingWords(unittest.TestCase):
+    """REPAIR11 A9, the positions the third cold review found missed, each one pattern beside
+    the lawful text nearest to it."""
+
+    PAGE = (
+        "# Fee rules\n\n"
+        "As described in 4.2, a refund names each night.\n"  # 3
+        "See 3.1 for refunds.\n"  # 4
+        "The limit is set at 4.2 m; a decimal 4.2 is a value; see 4.2 m of draught.\n"  # 5 lawful
+        "Of the fee and the surcharge, the latter applies to visitors.\n"  # 6
+        "The former harbour master set the latter half of the season; the former Z holds.\n"  # 7 lawful
+        "The table above the requirements lists every band.\n"  # 8
+        "The paragraph below this one explains refunds.\n"  # 9
+        "As the paragraph before says, refunds name nights.\n"  # 10
+        "The rule is the paragraph after the trial table.\n"  # 11
+        "The level below the cutoff holds; the day before, the step after the tide check ran.\n"  # 12 lawful
+        "A paragraph after the table names the sections of other members.\n"  # 13 lawful
+        "The requirement that follows governs refunds.\n"  # 14
+        "The step that follows checks the tide; the requirement that follows from the rule holds.\n"  # 15 lawful
+        "The band defined earlier in this page applies.\n"  # 16
+        "The waiver later on overrides it.\n"  # 17
+        "Earlier in the season the vessel leaves; it needs git or later on your PATH.\n"  # 18 lawful
+        "The entry frame is #/constitution/entrypoints/0 of the Product Definition.\n"  # 19
+        "The name is at #/product/name and the list at #/constitution/entrypoints.\n"  # 20 lawful
+    )
+
+    def test_each_form_is_reported_and_its_nearest_lawful_text_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/fees.md", self.PAGE)
+            found = sorted((line, kind, text) for _, line, kind, text in lines_of(check_references(definition)))
+            self.assertEqual(found, sorted([
+                (3, "section-number", "described in 4.2"), (4, "section-number", "See 3.1"),
+                (6, "ordinal", "latter"), (8, "ordinal", "table above"), (9, "ordinal", "paragraph below"),
+                (10, "ordinal", "paragraph before"), (11, "ordinal", "paragraph after"),
+                (14, "ordinal", "requirement that follows"), (16, "ordinal", "earlier in this page"),
+                (17, "ordinal", "waiver later on"), (19, "ordinal", "#/constitution/entrypoints/0"),
+            ]))
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the

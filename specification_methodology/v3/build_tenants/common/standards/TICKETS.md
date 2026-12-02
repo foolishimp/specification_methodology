@@ -486,7 +486,7 @@ The re-entry rule is [SPEC_METHOD, Change management](SPEC_METHOD.md#change-mana
 [change classes](SPEC_METHOD.md#change-classes) with their re-entry
 points, and the smallest lawful re-entry that the Rule-determined treatment step of
 [Computed classification and treatment](SPEC_METHOD.md#computed-classification-and-treatment)
-exposes, with the paragraph after the four steps: a candidate's public
+exposes, with its rule: a candidate's public
 violation does not select a new contract, and the governing owner is
 re-entered only for an explicitly changed desired outcome or an
 established governing insufficiency. For a bug, this check

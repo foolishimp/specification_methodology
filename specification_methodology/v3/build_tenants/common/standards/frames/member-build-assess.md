@@ -37,7 +37,7 @@ Acquire when material:
 - [RELEASE, Successor baseline conservation (STDO-UP-015)](../RELEASE.md#successor-baseline-conservation-stdo-up-015): 7731.
 - [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage): 50046.
 - [EVALUATION, Foundation to law: claims, evidence, assessment and acceptance](../EVALUATION.md#foundation-to-law-claims-evidence-assessment-and-acceptance): 33621; family-table rows F6-R5, F6-R6, F6-R7, F6-R8, F6-R9, F6-R10, F6-R11, F6-R15 and F6-R17 of 17.
-- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22411; family-table rows F7-R5, F7-R6, F7-R11 and F7-R13 of 13.
+- [EVALUATION, Foundation to law: conformance, equivalence and qualification](../EVALUATION.md#foundation-to-law-conformance-equivalence-and-qualification): 22376; family-table rows F7-R5, F7-R6, F7-R11 and F7-R13 of 13.
 - [RELEASE, Foundation to law: release and successor conservation](../RELEASE.md#foundation-to-law-release-and-successor-conservation): 24553; family-table rows F15-R11 and F15-R12 of 12.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
@@ -70,7 +70,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 263943; read first 19994; bound outside the routes 46237.
+Bytes: routes 263908; read first 19994; bound outside the routes 46237.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

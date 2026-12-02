@@ -495,7 +495,61 @@ _BARE_DIRECTION = re.compile(
     r"|(?:is|are)\s+stated\s+(?:above|below))\b",
     re.I,
 )
+# REPAIR11 A9's positions, each one pattern. A section named by its number alone after a
+# word that cites it, "as described in 4.2" or "see 3.1"; a decimal no such word places, or
+# one a unit follows, is a value.
+_BARE_SECTION = re.compile(
+    r"(?<![-\w])(?P<position>(?i:(?:described|stated|defined|given|set\s+out|explained|specified|noted|listed|shown)"
+    r"\s+(?:in|at|under|by)|see|per)\s+\d+(?:\.\d+)+)(?![\w.]|\s*(?:%|percent\b|(?:m|km|cm|mm|kg|g|s|ms|min|h|kn"
+    r"|knots|metres|meters|seconds|hours|days|times|MB|GB|KB)\b))"
+)
+# "The former" and "the latter" standing for a thing named before it: before a mark or a
+# verb. Before a noun they are adjectives ("the former harbour master", "the latter half"),
+# and a line's end is no mark, since the noun may open the next line.
+_FORMER_LATTER = re.compile(
+    r"(?<![-\w])(?i:the)\s+(?P<position>(?i:former|latter))\b(?=\s*[.,;:)!?]|\s+(?:is|are|was|were|applies"
+    r"|apply|holds|hold|governs|govern|wins|win|takes|take|names|name|means|mean|requires|require|needs|need|has"
+    r"|have|can|may|must|will|would|should|does|do|covers|cover|sets|set|stays|remains|follows)\b)"
+)
+# A part of a page placed by another place: "the paragraph before", "the paragraph after the
+# trial table", "the table above the requirements", "the paragraph below this one". With no
+# object, "above" and "below" are _DIRECTION's. An item is as often data as a part of a page.
+_PAGE_PART = r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|tables?|lists?|clauses?|examples?|figures?)"
+_PLACE_VERBS = (
+    r"(?:is|are|was|were|says|states|holds|lists|names|gives|shows|sets|explains|describes|defines|requires"
+    r"|covers|governs|applies|notes|reads)"
+)
+_PART_PLACED = re.compile(
+    r"(?<![-\w`])(?i:the|this|that|these|those|its|whose)\s+(?P<position>(?i:" + _PAGE_PART + r")\s+(?:"
+    # "before" and "after" place a part only by a place: none, a pronoun for a part, a part of a
+    # page, a name, a link or code; "the table before anything else" and "the rows after the
+    # run" are times
+    r"(?i:before|after)(?=\s*(?:[.,;:)!?]|$)|\s+" + _PLACE_VERBS + r"\b|\s+(?:it|them|these|those|this\s+one)\b"
+    r"|\s+(?i:the|this|that|its|their)\s+(?:[\w-]+\s+){0,2}?(?i:" + _PAGE_PART + r"|steps?|items?|" + _ELEMENT_KINDS
+    + r")(?![-\w])|\s+[A-Z`\[\u2060])"
+    r"|(?i:above|below)(?=\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`\[\u2060]))))"
+)
+# An element or a part of a page placed by what follows or precedes it: "the requirement that
+# follows". "Follows from" is logic, and "the step that follows" an order of work.
+_PART_FOLLOWING = re.compile(
+    r"(?<![-\w])(?i:the|this)\s+(?P<position>(?i:" + _ELEMENT_KINDS + "|" + _PAGE_PART
+    + r")\s+(?:that|which)\s+(?i:follows?|precedes?))\b(?!\s+from\b)"
+)
+# A place in the page by its distance: "earlier in this page", "later in the section".
+_PAGE_DISTANCE = re.compile(
+    r"(?<![-\w])(?P<position>(?i:earlier|later|further\s+(?:up|down))\s+(?:in|on)\s+(?i:this|the)\s+"
+    r"(?i:page|section|document|member|file|table|list|chapter|paragraph))\b"
+)
+# A thing placed by "later on" or "earlier on" after its noun, "the waiver later on": no
+# object follows, as it does in "later on your PATH".
+_LATER_ON = re.compile(
+    r"(?<![-\w])(?i:the)\s+(?P<position>[a-z][\w-]*\s+(?:later|earlier)\s+on)\b"
+    r"(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`\[\u2060]))"
+)
+# A JSON Pointer in prose that names a member of a list by its index.
+_POINTER_INDEX = re.compile(r"(?<![\w/#])(?P<position>#/(?:[\w.~-]+/)*\d+(?:/[\w.~-]+)*)(?![\w/])")
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
+_PLACING = (_FORMER_LATTER, _PART_PLACED, _PART_FOLLOWING, _PAGE_DISTANCE, _LATER_ON, _POINTER_INDEX)
 _LINE_ANCHOR = re.compile(r"#L\d+(?:-L?\d+)?\b")
 # A line range written as an anchor's lines without the anchor, "L10-L20".
 _LINE_PAIR = re.compile(r"(?<![\w#/-])L\d+-L\d+\b")
@@ -1546,11 +1600,16 @@ def _scan_segment(
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
                 found.append(("section-number", match.group(0), match.start()))
+    for match in _BARE_SECTION.finditer(text):
+        found.append(("section-number", match.group("position"), match.start("position")))
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
                 found.append(("ordinal", match.group(0), match.start()))
-    for pattern in (*_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION):
+    for pattern in (
+        *_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION,
+        *_PLACING,
+    ):
         for match in pattern.finditer(text):
             if pattern is _ORDINAL_ELEMENT and any(
                 start <= match.start("position") < start + len(value)
@@ -1673,12 +1732,14 @@ def scan_page(
             for value, at_basis in segments:
                 if place == "evidence-record" and value in quoted:
                     continue
-                if definition and _POSITIONAL_POINTER.match(value):
+                pointer = definition and _POSITIONAL_POINTER.match(value) is not None
+                if pointer:
                     # a JSON Pointer that names a list's member by its index names a place
                     found.append(("ordinal", value, value, at_basis))
                 found.extend(
                     (kind, text_, value, at_basis)
                     for kind, text_ in _scan_segment(value, protocol_ids, held, declared, domain)
+                    if not (pointer and kind == "ordinal" and text_ == value)
                 )
         else:
             # Code is not prose: in a Markdown page a code block and a code span hold no
@@ -1756,8 +1817,10 @@ _POSITIONS = (
         _NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT,
         _BARE_DIRECTION,
         _DIRECTION,
+        *_PLACING,
     )),
     ("section-number", _SECTION_WORD),
+    ("section-number", _BARE_SECTION),
     ("line-range", _LINES),
 )
 

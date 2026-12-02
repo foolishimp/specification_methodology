@@ -42,7 +42,7 @@ Acquire when material, in bytes:
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [FOUNDATIONS, The frame tuple](../FOUNDATIONS.md#the-frame-tuple): 1323.
 - [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-- [ACTIVATION, The step](../ACTIVATION.md#the-step): 58858.
+- [ACTIVATION, The step](../ACTIVATION.md#the-step): 58841.
 - [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383.
 - [TICKETS, Carrier selection](../TICKETS.md#carrier-selection): 5365.
 - [ACTIVATION, Configuration](../ACTIVATION.md#configuration): 7759, within The step.
@@ -51,8 +51,8 @@ Acquire when material, in bytes:
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100.
 - [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3455, within Results.
 - [PRODUCT_DEFINITION, Foundation to law: binding a project to the method](../PRODUCT_DEFINITION.md#foundation-to-law-binding-a-project-to-the-method): 22319; family-table rows F12-R1, F12-R2, F12-R4, F12-R7 and F12-R9 of 10.
-- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54383; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
-- [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23552; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
+- [REFERENCE_FRAME, Foundation to law](../REFERENCE_FRAME.md#foundation-to-law): 54355; family-table rows F1-R5, F1-R7, F1-R8, F1-R9, F1-R10, F1-R11, F1-R12, F1-R18, F1-R19, F1-R20, F1-R21, F1-R24, F1-R33, F1-R34, F1-R35 and F1-R36 of 36.
+- [SPEC_METHOD, Foundation to law: chain, outcome and build-tenant binding](../SPEC_METHOD.md#foundation-to-law-chain-outcome-and-build-tenant-binding): 23526; family-table rows F10-R4, F10-R7 and F10-R8 of 13.
 - [FOUNDATIONS, Assertions and observation](../FOUNDATIONS.md#assertions-and-observation): 6044.
 - [FOUNDATIONS, Parallel derivation and mutual assurance](../FOUNDATIONS.md#parallel-derivation-and-mutual-assurance): 3375.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
@@ -87,7 +87,7 @@ Read first: the Orientation and the [common parts](../README.md#common-parts-of-
 
 ## Capability Envelope
 
-Bytes: routes 296572; read first 0; bound outside the routes 31937.
+Bytes: routes 296501; read first 0; bound outside the routes 31937.
 
 [Common lines](../README.md#capability-envelope).
 

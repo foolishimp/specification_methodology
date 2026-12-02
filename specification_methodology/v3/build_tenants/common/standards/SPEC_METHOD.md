@@ -179,7 +179,7 @@ The table accounts for [Position and identity](#position-and-identity), [The cha
 decides nothing of its own: each clause names its owning section. [Bounded execution in this method](#bounded-execution-in-this-method)
 binds the step of ACTIVATION to this method's terms; its delivery
 priority is accounted for by family F5 at [ACTIVATION, Cost and proportionality](ACTIVATION.md#cost-and-proportionality), and the rest of
-it by family F2 at [ACTIVATION, The step](ACTIVATION.md#the-step), whose paragraph after its table names
+it by family F2 at [ACTIVATION, The step](ACTIVATION.md#the-step), which names
 the rows [Bounded execution in this method](#bounded-execution-in-this-method) applies and the families that trace its statement of the
 step's results and its use of the tenant's binding.
 
@@ -1871,8 +1871,8 @@ ADRs to the applicable common surface, by default
 `<governing-design-surface>/adrs/`. In the default scaffold `<tenant-path>`
 is one or more path segments beneath `build_tenants/`; both
 capability-oriented `<product-family>/<realization-variant>` paths and
-single-label `<realization-variant>` paths are lawful, the former is the
-recommended default, existing or alternative layouts remain conformant and
+single-label `<realization-variant>` paths are lawful, the capability-oriented
+paths are the recommended default, existing or alternative layouts remain conformant and
 need no migration, and in every layout the product's tenant registry entry
 records the tenant identity and locations used ([PRODUCT_DEFINITION, Overlay and layout independence](PRODUCT_DEFINITION.md#overlay-and-layout-independence)).
 The governing design surface is the closest design surface whose authority
