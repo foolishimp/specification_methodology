@@ -1,0 +1,445 @@
+[
+  {
+    "name": "01-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "02-build-stdo-sdlc-workflow-scratch-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-sdlc-workflow",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "02-build-stdo-sdlc-workflow-scratch-2",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-sdlc-workflow",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "03-build-stdo-python-pure-refactor-scratch-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-python-pure-refactor",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-python-pure-refactor-v2",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "03-build-stdo-python-pure-refactor-scratch-2",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-python-pure-refactor",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-python-pure-refactor-v2",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "04-scratch-builds-equal",
+    "argv": [
+      "/usr/bin/diff",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b1",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "05-build-stdo-sdlc-workflow",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-sdlc-workflow",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-sdlc-workflow-v1",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "05-build-stdo-python-pure-refactor",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/build_indexes.py",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--index",
+      "stdo-python-pure-refactor",
+      "--predecessor-index",
+      "stdo-3.3.0-rc.7-python-pure-refactor-v2",
+      "--output",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "06-product-build-equals-scratch",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "for i in stdo-sdlc-workflow stdo-python-pure-refactor; do /usr/bin/diff -r /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/pc-build/b1/$i /Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/$i || exit 1; done; echo equal"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "07-install-entries",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC8_2026-12-02/install_catalog_entries.py",
+      "--product",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+      "--version",
+      "3.3.0-rc.8",
+      "--method-uri",
+      "stdo://releases/v3.3.0-rc.8/",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "08-install-entries-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC8_2026-12-02/install_catalog_entries.py",
+      "--product",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context",
+      "--version",
+      "3.3.0-rc.8",
+      "--method-uri",
+      "stdo://releases/v3.3.0-rc.8/",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "09-public-manifest-check-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "10-public-manifest-regenerate",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "11-public-manifest-check-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "12-catalog",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "9d2ac4249f6923b8d001476a860898af7e968cde1a58a3d4afb2e788c3edef3b",
+      "--response-bytes",
+      "1048576"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "13-public-manifest-check-after-pages",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "14-public-manifest-regenerate-after-pages",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "15-public-manifest-check-final",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/scripts/rebuild_sdlc_index.py",
+      "--source-root",
+      "/Users/jim/src/apps/specification_methodology-3.3/purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "16-skills-pin",
+    "argv": [
+      "/usr/bin/sed",
+      "-i",
+      "",
+      "-e",
+      "s#31867d22c0ba2ecb130651cbe82336b06fa6aa17a4be7f0e7d4ed5cb60637e76#aad6fbb883b5726b18044e01ba196c972b70bfee3460292dcafbe7f9161fd168#",
+      "/Users/jim/src/apps/specification_methodology-3.3/stdo_skills/specification/composition/DEPENDENCIES.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  }
+]

@@ -1,0 +1,313 @@
+[
+  {
+    "name": "run1-00-export-commit-b",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive a005c17e810676913741fcdce38ed40f628d27a3 purpose_context stdo_skills | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "run1-00-codex-paths",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "run1-01-package-purpose-context",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src/purpose_context/scripts/package_release.py",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist/purpose_context",
+      "--version",
+      "3.3.0-rc.8",
+      "--public-manifest-sha256",
+      "aad6fbb883b5726b18044e01ba196c972b70bfee3460292dcafbe7f9161fd168"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run1-02-package-skills",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src/stdo_skills/scripts/package.py",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist/stdo_skills",
+      "--version",
+      "3.3.0-rc.8",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/src",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run1-03-archive-purpose_context",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/tools/companion_archive.py",
+      "--inputs",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/COHORT_INPUTS.json",
+      "--namespace",
+      "purpose_context",
+      "--distribution",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist/purpose_context",
+      "--native-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-purpose-context-v3.3.0-rc.8.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run1-03-archive-stdo_skills",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/tools/companion_archive.py",
+      "--inputs",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/COHORT_INPUTS.json",
+      "--namespace",
+      "stdo_skills",
+      "--distribution",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist/stdo_skills",
+      "--native-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-skills-v3.3.0-rc.8.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run2-00-export-commit-b",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive a005c17e810676913741fcdce38ed40f628d27a3 purpose_context stdo_skills | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "run2-00-codex-paths",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "run2-01-package-purpose-context",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src/purpose_context/scripts/package_release.py",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist/purpose_context",
+      "--version",
+      "3.3.0-rc.8",
+      "--public-manifest-sha256",
+      "aad6fbb883b5726b18044e01ba196c972b70bfee3460292dcafbe7f9161fd168"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run2-02-package-skills",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src/stdo_skills/scripts/package.py",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist/stdo_skills",
+      "--version",
+      "3.3.0-rc.8",
+      "--method-root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/store1/releases/v3.3.0-rc.8",
+      "--method-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--purpose-context",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist/purpose_context"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/src",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run2-03-archive-purpose_context",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/tools/companion_archive.py",
+      "--inputs",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/COHORT_INPUTS.json",
+      "--namespace",
+      "purpose_context",
+      "--distribution",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist/purpose_context",
+      "--native-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-2/stdo-purpose-context-v3.3.0-rc.8.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "run2-03-archive-stdo_skills",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/tools/companion_archive.py",
+      "--inputs",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.8/COHORT_INPUTS.json",
+      "--namespace",
+      "stdo_skills",
+      "--distribution",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist/stdo_skills",
+      "--native-manifest-sha256",
+      "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-2/stdo-skills-v3.3.0-rc.8.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "compare-distributions",
+    "argv": [
+      "/usr/bin/diff",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-1/x1/dist",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/pkg-2/x2/dist"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0
+  },
+  {
+    "name": "compare-archives",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "cmp /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-purpose-context-v3.3.0-rc.8.zip /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-2/stdo-purpose-context-v3.3.0-rc.8.zip && cmp /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-skills-v3.3.0-rc.8.zip /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-2/stdo-skills-v3.3.0-rc.8.zip && echo archives byte-equal"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions",
+    "exit": 0
+  },
+  {
+    "name": "copy-to-assets",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-purpose-context-v3.3.0-rc.8.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/companions/zips-1/stdo-skills-v3.3.0-rc.8.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/assets/"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "asset-digests",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "shasum -a 256 stdo-purpose-context-v3.3.0-rc.8.zip stdo-skills-v3.3.0-rc.8.zip; ls -l stdo-purpose-context-v3.3.0-rc.8.zip stdo-skills-v3.3.0-rc.8.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/assets",
+    "exit": 0
+  }
+]

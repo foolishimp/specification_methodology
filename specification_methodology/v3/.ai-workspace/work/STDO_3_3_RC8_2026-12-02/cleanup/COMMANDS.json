@@ -1,0 +1,42 @@
+[
+  {
+    "name": "codex-paths-in-manager-export-before",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/manager-build/source -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "remove-swept-directory",
+    "argv": [
+      "/bin/rm",
+      "-rf",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/manager-build/source/specification_methodology/v2/.ai-workspace/comments/codex"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-manager-export-after",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8/manager-build/source -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-output-dir",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.8",
+    "exit": 0
+  }
+]
