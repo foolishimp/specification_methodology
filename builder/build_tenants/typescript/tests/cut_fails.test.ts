@@ -2,7 +2,8 @@
  * A cut in which one step is made to fail fails, names that step and leaves
  * no download (REQ-INTERFACE-004). Each step is made to fail by what it
  * reads, not by a switch of the release command's: the source does not
- * build; the method's release manager does not verify the standards, in a
+ * build; the getting-started guide does not say `<version>`, where the cut
+ * writes the release's version in (D278); the method's release manager does not verify the standards, in a
  * store of the test's own (STDO_STORE); a history page has a name the
  * download cannot hold; the getting-started guide gives as printed a line the
  * release does not print, the version in the form an earlier release's guide
@@ -40,6 +41,19 @@ describe("REQ-INTERFACE-004 a cut in which any one step is made to fail fails, n
     const copy = tenantCopy((c) => writeFileSync(join(c, "src", "library", "broken.ts"), "export const broken: number = \"not a number\"\n"))
     const out = temporary("stdo-builder-fail1-")
     failedAt(cut([`${CUT.version}-fail.1`, out], { from: copy }), out, "the release of the product")
+  }, 240_000)
+
+  it("the release of the product: the guide does not say <version>, where the cut writes the release's version in, and the cut names the page (D278)", () => {
+    const copy = tenantCopy((c) => {
+      const guide = join(c, "packaging", "GETTING_STARTED.md")
+      const text = readFileSync(guide, "utf8")
+      expect(text).toContain("<version>")
+      writeFileSync(guide, text.replaceAll("<version>", "the version"))
+    })
+    const out = temporary("stdo-builder-fail6-")
+    const r = cut([`${CUT.version}-fail.6`, out], { from: copy })
+    failedAt(r, out, "the release of the product")
+    expect(r.said).toContain("packaging/GETTING_STARTED.md does not name the release's version as <version>")
   }, 240_000)
 
   it("the bundle: the method's release manager does not verify the standards, in a store of the test's own", () => {

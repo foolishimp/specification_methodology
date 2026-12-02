@@ -223,8 +223,11 @@ function cutRelease() {
   cpSync(join(tenant, "packaging", "LICENSE"), join(stage, "LICENSE"))
   // The example binding names the canonical provider's pin and its index as the product binds them, written in at the cut (D268, D271).
   writeFileSync(join(stage, "CONTEXT_BINDING.example.json"), exampleBinding(readFileSync(join(tenant, "packaging", "CONTEXT_BINDING.example.json"), "utf8"), bindingOf(pkg).context))
-  // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003).
-  writeFileSync(join(stage, "GETTING_STARTED.md"), readFileSync(join(tenant, "packaging", "GETTING_STARTED.md"), "utf8").replaceAll("<version>", version))
+  // The guide names the release it ships in wherever it names a version (REQ-INTERFACE-003): the cut writes it in where the
+  // guide says <version>, and refuses a guide that does not, as it refuses a page that does not say the git version (D278).
+  const guidePage = readFileSync(join(tenant, "packaging", "GETTING_STARTED.md"), "utf8")
+  if (!guidePage.includes("<version>")) throw new Error("packaging/GETTING_STARTED.md does not name the release's version as <version>")
+  writeFileSync(join(stage, "GETTING_STARTED.md"), guidePage.replaceAll("<version>", version))
   facts.licence = licenceOf(join(stage, "LICENSE"))
   facts.shipped = [...shipped].sort(([a], [b]) => (a < b ? -1 : 1))
   writeFileSync(join(stage, "RELEASE_NOTE.md"), releaseNote())
