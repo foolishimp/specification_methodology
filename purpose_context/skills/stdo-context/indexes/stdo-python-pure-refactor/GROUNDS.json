@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
-    "uri": "stdo://releases/v3.3.0-rc.8/"
+    "manifest_sha256": "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
+    "uri": "stdo://releases/v3.3.0-rc.9/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -368,18 +368,18 @@
         "start_line": 1245
       },
       {
-        "end_line": 952,
+        "end_line": 973,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 904
+        "start_line": 925
       },
       {
-        "end_line": 986,
+        "end_line": 1007,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 954
+        "start_line": 975
       }
     ],
     "C10": [
@@ -493,26 +493,26 @@
     ],
     "C11": [
       {
-        "end_line": 353,
+        "end_line": 355,
         "heading": "Shared installed release basis and toolchain manager",
         "part": "lead",
-        "sha256": "bf6c0b67b9d3cae80f3b28f74dcf19e1677080d3018eb215373887122aa59c9d",
+        "sha256": "52d46a64df693b9cb7b43c98db7f2fd7f392bfe764f9313c7f2b149dda50a31d",
         "source": "standards/PRODUCT_DEFINITION.md",
         "start_line": 225
       },
       {
-        "end_line": 801,
+        "end_line": 856,
         "heading": "Bounded-context semantic resolution",
         "sha256": "601e97a75405cd02262d0a675f3372aa8f9d9e1ab2579979e9d25a9c36d8de01",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 680
+        "start_line": 735
       },
       {
-        "end_line": 936,
+        "end_line": 991,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 843
+        "start_line": 898
       },
       {
         "end_line": 7,
@@ -624,10 +624,10 @@
         "start_line": 736
       },
       {
-        "end_line": 353,
+        "end_line": 355,
         "heading": "Shared installed release basis and toolchain manager",
         "part": "lead",
-        "sha256": "bf6c0b67b9d3cae80f3b28f74dcf19e1677080d3018eb215373887122aa59c9d",
+        "sha256": "52d46a64df693b9cb7b43c98db7f2fd7f392bfe764f9313c7f2b149dda50a31d",
         "source": "standards/PRODUCT_DEFINITION.md",
         "start_line": 225
       }
@@ -776,11 +776,11 @@
         "start_line": 129
       },
       {
-        "end_line": 936,
+        "end_line": 991,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 843
+        "start_line": 898
       }
     ],
     "C20": [
@@ -1583,11 +1583,11 @@
         "start_line": 716
       },
       {
-        "end_line": 837,
+        "end_line": 858,
         "heading": "Outcome conservation",
         "sha256": "52362032880bde17fc001474ce009ecf0009fb351e817a38d2676390a9826a24",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 750
+        "start_line": 771
       }
     ],
     "O05": [
@@ -1781,45 +1781,45 @@
     ],
     "S02": [
       {
-        "end_line": 952,
+        "end_line": 973,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 904
+        "start_line": 925
       },
       {
-        "end_line": 986,
+        "end_line": 1007,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 954
+        "start_line": 975
       }
     ],
     "S03": [
       {
-        "end_line": 986,
+        "end_line": 1007,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 954
+        "start_line": 975
       }
     ],
     "S04": [
       {
-        "end_line": 1093,
+        "end_line": 1114,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 988
+        "start_line": 1009
       }
     ],
     "S05": [
       {
-        "end_line": 1093,
+        "end_line": 1114,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 988
+        "start_line": 1009
       }
     ],
     "S06": [
@@ -1831,38 +1831,38 @@
         "start_line": 565
       },
       {
-        "end_line": 1124,
+        "end_line": 1145,
         "heading": "Consistency gate",
         "sha256": "d925e8c3c1172788786c6262628364d820b6117e39dfe0b6b60cee98e38fefe3",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1095
+        "start_line": 1116
       }
     ],
     "S07": [
       {
-        "end_line": 621,
+        "end_line": 622,
         "heading": "Live surface immutability",
-        "sha256": "b3ed91cf4d4ba35977219b937dcf562b490ce32731ad19baa4e8b362e5ad313d",
+        "sha256": "42c6f078b1bbb4fb2a24c509915a1e5ce9fc93d4135af2cd964918e83e4fec59",
         "source": "standards/SPEC_METHOD.md",
         "start_line": 606
       }
     ],
     "S08": [
       {
-        "end_line": 666,
+        "end_line": 667,
         "heading": "Operational lifecycle sufficiency",
         "sha256": "350f9ddb39825e569b0ac96b43689f89cbb8fb7ec3e3f5717cf50b3717c8ea0e",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 623
+        "start_line": 624
       }
     ],
     "S09": [
       {
-        "end_line": 1323,
+        "end_line": 1344,
         "heading": "Ambiguity governance and lifecycle",
         "sha256": "91aecfef21a44df8257933bdc319eb11a7a8db4f556447c2c55618fd8fbb0e99",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1257
+        "start_line": 1278
       }
     ],
     "S10": [
@@ -1876,29 +1876,29 @@
     ],
     "S14": [
       {
-        "end_line": 1704,
+        "end_line": 1725,
         "heading": "Transformation wave",
         "sha256": "80dc38bcaaf913275be28b29d3d7fb7f14b542af5817e16b975efec49db10e04",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1681
+        "start_line": 1702
       }
     ],
     "S15": [
       {
-        "end_line": 1607,
+        "end_line": 1628,
         "heading": "Closure criterion",
         "sha256": "fd7b36316c45554e1e521a615e5980982f0bf9e13d784141028a1c8f401ab3a9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1582
+        "start_line": 1603
       }
     ],
     "S16": [
       {
-        "end_line": 1773,
+        "end_line": 1794,
         "heading": "Bounded execution in this method",
         "sha256": "38ec73a0de66fad6b0afbb185d72debc958b9e07474b61152214e6e22fe12529",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1706
+        "start_line": 1727
       }
     ],
     "U01": [

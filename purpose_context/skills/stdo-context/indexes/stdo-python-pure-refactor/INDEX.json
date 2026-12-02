@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "b92ea85268080bbb0af7e02c26771ccbaf737d9aef563ae1d80fadffdec4a57a",
-  "input_view_sha256": "8a744dc76f36eafc4734862d11d2f5a8ab992d08a359d0a95a7e35bad25b4e61",
+  "corpus_sha256": "6a133228255a6841ff5753c3f7a6814085a1558797b49134598b4640e15a1462",
+  "input_view_sha256": "530f7a47315725e56f607a90fbb5be0874a74ffc273cb8edb5fb1a01f9993e76",
   "profile": "stdo.context-index/1",
   "purpose_id": "python-pure-refactor/2",
   "purpose_sha256": "a810fea5426f909d6482b0ed2ba8191358a9c1e4fe5c39c1020969ebfb6ef5e2",
@@ -45,14 +45,14 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 952,
+          "end_line": 973,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 904
+          "start_line": 925
         },
         {
-          "end_line": 986,
+          "end_line": 1007,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 954
+          "start_line": 975
         }
       ],
       "text": "Every substantive change enters intake triage, regardless of its label. Record intent, affected Product and scope, lawful class, re-entry point and triage time, downstream surfaces and evidence requiring re-evaluation, and release-scope impact. Diagnose realisation defect, governing insufficiency, inaccurate prediction or insufficient observation from evidence; a diagnosis grants no repair effects.",
@@ -73,9 +73,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 986,
+          "end_line": 1007,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 954
+          "start_line": 975
         }
       ],
       "text": "A realization_refactor is local code, configuration or attribute change with no intended constitutional or structural change: it re-enters only the realised surface and must prove no upstream drift. A design_reframe changes realisation structure while intent and requirement truth remain stable and re-enters Design, then Code and Evidence. Smaller changes explicitly assert unchanged upstream constitution. A class label is not a successful no-drift evaluation.",
@@ -96,9 +96,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1093,
+          "end_line": 1114,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 988
+          "start_line": 1009
         }
       ],
       "text": "Computed classification keeps reproducible facts/rule application (C), residual semantic/materiality judgment (J) and owner-reserved ruling (O) distinct. Bind producer/procedure, exact inputs, scope, source/reproduction routes, unknowns and invalidators. Traverse declared authority, ownership, dependency and projection relations including root/grant changes even with equal public bytes; retain the unresolved frontier. Enumerate the complete relevant public member universe and exact typed/byte deltas; joins to current accepted design distinguish covered, missing, stale, ambiguous and outside-scope. Apply only rules with sufficient premises; a missing candidate, edge, projection or evidence does not prove unchanged meaning.",
@@ -121,9 +121,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1093,
+          "end_line": 1114,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 988
+          "start_line": 1009
         }
       ],
       "text": "Repair or reject a nonconformant candidate locally within its grant when the contract remains sufficient; re-enter the actual governing owner only when the authorised desired outcome requires changed meaning or assessment establishes insufficiency. Unknown treatment withholds dependent reliance or promotion, not unrelated authorised work. Valid classification may be reused after applicability checks; changed request, candidate, owner/root, projection, design trace/acceptance, rule, configuration or material evidence, changed basis or a declared revising observation invalidates affected claims before reliance.",
@@ -149,9 +149,9 @@
           "start_line": 565
         },
         {
-          "end_line": 1124,
+          "end_line": 1145,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 1095
+          "start_line": 1116
         }
       ],
       "text": "Maintain trace closure: each live requirement has owning design decisions; design records explicitly ground themselves via Implements. Live requirements are realised through design, code and tests or explicitly deferred. Shipping code and tests trace to live requirement and design authority. Tests must not lock in implementation habit. No gate closes while affected surfaces contradict upstream truth, required judgment/ruling lacks a closed result, a material counterexample survives, or an obligation lacks evidence; aggregate green and status changes do not substitute.",
@@ -172,7 +172,7 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 621,
+          "end_line": 622,
           "source_id": "standards/SPEC_METHOD.md",
           "start_line": 606
         }
@@ -193,9 +193,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 666,
+          "end_line": 667,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 623
+          "start_line": 624
         }
       ],
       "text": "For material designed things, preserve lifecycle signal across intent, requirement, build, assurance, release, deployment, live usage, observed telemetry and retirement. Each phase is answered by its governing surface, explicitly not applicable with reason, or a named Gap/Unanswered item. Silent absence is invalid. Missing truth is repriced at its owner or carried as governed debt, never supplied by code precedent, prompt prose or fixtures. These are record states, not successful evaluation results.",
@@ -216,9 +216,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1323,
+          "end_line": 1344,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 1257
+          "start_line": 1278
         }
       ],
       "text": "Distinguish major ambiguity affecting architecture, stack, Product boundary, execution/deployment admissibility or public contracts from micro choices inside governed design. Detect and record major ambiguity, affected relations, decisions and resolved/carried/escalated/blocked state. Only resolved supports dependent claims as resolved. Declared policy and risk appetite determine lawful probabilistic decisions or human adjudication; ambiguity detection is mandatory and hard stops are not waived.",
@@ -2096,9 +2096,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1704,
+          "end_line": 1725,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 1681
+          "start_line": 1702
         }
       ],
       "text": "During refactor/migration, temporary mixed implementation is allowed only below the current break boundary as explicitly non-authoritative plumbing; adapters/scaffolds are named, bounded and outside acceptance. Never keep rival authority for the same scope. On landing the affected scope, prior operative paths are erased rather than passively preserved; historical traces remain in version/event/superseded records. Conditional qualifications to apply only when their stated premises are established (no permission is asserted by this context): Explicitly specified, deterministically routed non-overlapping Product/compatibility scopes may coexist while the enclosing migration remains visibly open. An explicit compatibility feature may remain when named as current Product behaviour, specification-justified, scope-bounded and intentionally tested.",
@@ -2121,9 +2121,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1607,
+          "end_line": 1628,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 1582
+          "start_line": 1603
         }
       ],
       "text": "Core-interface migration closure requires all authoritative producers/consumers on the new contract, downstream projections on the same truth, one runtime/reporting/topology/proof closure law, retired superseded authority and no acceptance-path scaffolding. Retention bears proof: current supported obligation, owner, purpose, execution scope and material cost; temporary compatibility/comparison has expiry/removal trigger. Existing tests, oracle labels or nominal demotion do not justify duplicate production responsibility. Intermediate slice acceptance keeps enclosing migration open. Conditional qualifications to apply only when their stated premises are established (no permission is asserted by this context): A required cold reconstruction route or independent oracle may fulfil an enduring distinct obligation without invented expiry; retain it with explicit obligation/owner/scope/cost. If an obligation has no governing basis, no replacement guard is required; closed-cone retirement need not await unrelated Product closure.",
@@ -2148,9 +2148,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1773,
+          "end_line": 1794,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 1706
+          "start_line": 1727
         }
       ],
       "text": "Agentic construction follows the delegated bounded execution relation from accepted basis/affected set through construction/self-review, required independent assessment, owner disposition, exact accepted checkpoint and next already-authorised action. Candidate availability, assessment and acceptance are separate; none creates the next grant. This source does not mandate an Executive configuration or actor inventory merely because a worker exists.",
@@ -2459,14 +2459,14 @@
           "start_line": 1245
         },
         {
-          "end_line": 952,
+          "end_line": 973,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 904
+          "start_line": 925
         },
         {
-          "end_line": 986,
+          "end_line": 1007,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 954
+          "start_line": 975
         }
       ],
       "text": "Handle every material failure, unknown, refusal and unavailable capability with a known lawful next move under the actual contract; this is not a proof of external termination. Hard stops remain violated invariant, missing authority/capability, undeclared irreversible effect or an explicit approval gate regardless of risk appetite. Diagnose whether to repair implementation, re-enter insufficient law, revise an inaccurate prediction or obtain missing observation. Difficulty, a slow provider or test count alone does not authorize new scope or governing change.",
@@ -2576,19 +2576,19 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 353,
+          "end_line": 355,
           "source_id": "standards/PRODUCT_DEFINITION.md",
           "start_line": 225
         },
         {
-          "end_line": 801,
+          "end_line": 856,
           "source_id": "standards/PRODUCT_DEFINITION.md",
-          "start_line": 680
+          "start_line": 735
         },
         {
-          "end_line": 936,
+          "end_line": 991,
           "source_id": "standards/PRODUCT_DEFINITION.md",
-          "start_line": 843
+          "start_line": 898
         },
         {
           "end_line": 7,
@@ -2727,7 +2727,7 @@
           "start_line": 736
         },
         {
-          "end_line": 353,
+          "end_line": 355,
           "source_id": "standards/PRODUCT_DEFINITION.md",
           "start_line": 225
         }
@@ -2897,9 +2897,9 @@
           "start_line": 129
         },
         {
-          "end_line": 936,
+          "end_line": 991,
           "source_id": "standards/PRODUCT_DEFINITION.md",
-          "start_line": 843
+          "start_line": 898
         }
       ],
       "text": "Optional profile law is selected by actual adopted scope, not language, pure/local status or available documents. DESIGN_MODULE governs module realization; adopted ODD additionally owns graph-native operative carriers and traversal authority; a realized UX surface additionally needs its applicable UX law, default-trigger/exemption determination and actual product carrier. ODD, TRAVERSAL_OCCURRENCE and WORLD_MODEL are distinct optional profiles: ODD does not imply the latter two, and world-model/metaphysical framing is not a prerequisite to engineering Ontology. If task-specific adopted law outside this exact method-constraint closure materially decides the task, acquire it through the named Product authority packet before that action; this index does not claim to replace it.",
@@ -3106,9 +3106,9 @@
           "start_line": 716
         },
         {
-          "end_line": 837,
+          "end_line": 858,
           "source_id": "standards/SPEC_METHOD.md",
-          "start_line": 750
+          "start_line": 771
         }
       ],
       "text": "The selected outcome comes from SPEC_METHOD, never traversal activity, a model, gap or projection. Each invoked step binds graph contract, inputs, target, obligations, grant and lawful stop conditions. Changed commitments re-enter their owning surface; re-entry requests do not select replacement outcomes or grant effects. Work remains within the admitted outcome or bounded basis and stops under its governing terminal/exhaustion conditions. Missing lawful graph authority is not repaired by an unpublished fallback or local controller.",
