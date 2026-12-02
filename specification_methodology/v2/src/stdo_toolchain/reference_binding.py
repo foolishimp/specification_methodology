@@ -367,8 +367,10 @@ _FILE_WITH_VERSION = re.compile(
 # A version of one part named by a word that says it is one: "version 2", "revision 3",
 # "rev. 2", the method's line written "STDO V3" or "STDO 3", a leading `v` standing
 # alone ("SQLite v3"), and one part before "or later" or its kin ("SQLite 3 or later").
+# "Release" with a capital before a one-part number names a release, as the Product's name
+# does ("Release 2"); the verb in small letters names none ("release 2 boats").
 _SINGLE_VERSION = re.compile(
-    r"(?<![\w-])(?:[Vv]ersion|[Rr]evision|[Rr]ev\.)\s+v?\d+(?!\w|\\?\.\d|-\d)"
+    r"(?<![\w-])(?:[Vv]ersion|[Rr]evision|[Rr]ev\.|Release)\s+v?\d+(?!\w|\\?\.\d|-\d)"
     r"|\bSTDO\s+[Vv]?\d+(?!\w|\\?\.\d)"
     r"|(?<![\w./:-])v\d+(?![\w-]|\.\d)"
     r"|(?<![\w.§%/-])\d+(?=\s+(?:or|and) (?:later|newer|earlier|older)\b)"
@@ -693,7 +695,7 @@ _WORD_TOKEN = re.compile(r"[A-Za-z][\w'’-]*|\S")
 _OWNER_END = re.compile(r"[,;:!?()`]|\.(?:\s|$)")
 _AFTER_PART = re.compile(r"^(?:\.\d+)*[A-Z]?\s+of\s+")
 _FILE_PLACE = re.compile(r"(?i)\b(?:files?|folders?|director(?:y|ies))\s+\(?(?:above|below)\)?$")
-_VERSION_WORD = re.compile(r"(?i)^(?:version|revision|rev\.)\s")
+_VERSION_WORD = re.compile(r"(?i)^(?:version|revision|rev\.|release)\s")
 _LATER = re.compile(r"^\s+(?:or|and)\s+(?:later|newer|earlier|older)\b")
 
 
@@ -1627,6 +1629,8 @@ def _scan_segment(
     for match in _LINE_NAME.finditer(text):
         found.append(("release-version", match.group(0), match.start()))
     for match in _SINGLE_VERSION.finditer(text):
+        if match.group(0).startswith("Release") and _UNIT_AFTER.match(text, match.end()):
+            continue  # a measure: "Release 2 m of line"
         if not any(start <= match.start() < end for start, end in taken + line_names):
             if not _domain_text(_SINGLE_VERSION, text, match, domain):
                 found.append(("release-version", match.group(0), match.start()))

@@ -624,8 +624,8 @@ the element's id, so its citation, such as "instance premise c" or "by
 such as the byte total "routes 169318", counts and names no part.
 Domain text, a number that names a thing outside the Product and the
 method, is no position. A numbered part, a section or line named by the
-word, an ordinal part, and a version named by the word version, revision
-or rev., are domain text where the sentence names whose they are and that
+word, an ordinal part, and a version named by the word version, revision,
+rev. or Release, are domain text where the sentence names whose they are and that
 owner is an outside thing: after them, "of" and a noun of two words or
 more, such as `clause 4.2 of the marina design standard` or
 `version 2 of its paper shopping list`; before them, the noun they qualify
@@ -681,7 +681,9 @@ before a number, such as `SPEC_METHOD 9` or `EVALUATION 4.2`, is a section
 number, and the Product's own name before a number names its release, such
 as `Larder 2`. It reads a number of
 one part as a version where a word names it one: after the word version,
-revision or rev., after the method's name, after a `v` that stands alone,
+revision or rev., after the word `Release` with a capital,
+such as `Release 2`, unless a measure follows the number, while the verb in
+small letters, such as `release 2 boats`, names none, after the method's name, after a `v` that stands alone,
 such as `SQLite v3`, before "or later" or "or earlier", and after `-v` in a
 name. A file name that carries a version of one or two parts, after `-v`
 or as a two-part number, such as `larder-1.2.md`, is a versioned name, and

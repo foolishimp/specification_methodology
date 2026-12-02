@@ -4653,6 +4653,29 @@ class NamedVersions(unittest.TestCase):
                 (page, 6, "section-number", "EVALUATION 4.2"), (page, 6, "section-number", "SPEC_METHOD 9"),
             ]))
 
+    def test_a_release_word_with_a_one_part_number_names_a_release(self) -> None:
+        """REPAIR11 R-B2: "Release" with a capital before a one-part number names a release, as
+        the Product's name does; the verb in small letters, a measure after the number and a
+        release that names its outside owner are lawful."""
+        page_text = (
+            "# Desk\n\n"
+            "Release 2 adds fees.\n"  # 3
+            "Holds stay as Release 3 states, and as in Release v4.\n"  # 4
+            "Staff release 2 boats at noon; the Release notes list holds.\n"  # 5 lawful
+            "Release 2 m of line from the bollard.\n"  # 6 lawful: a measure
+            "The harbour keeps Release 4 of the mooring bylaws.\n"  # 7 lawful: its outside owner
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/desk.md", page_text)
+            found = [(line, kind, text) for _, line, kind, text in lines_of(check_references(definition))]
+            self.assertEqual(sorted(found), [
+                (3, "release-version", "Release 2"), (4, "release-version", "Release 3"),
+                (4, "release-version", "Release v4"),
+            ])
+
 
 class PathsAnchorsAndSmallLetters(unittest.TestCase):
     """REPAIR11 A9: an HTML anchor and a bare path in prose that name a page of the Product are
