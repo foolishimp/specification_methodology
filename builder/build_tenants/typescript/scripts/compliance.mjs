@@ -114,7 +114,7 @@ const BOUND = {
 }
 
 // The named helpers' work done by hand elsewhere, as far as a reader can see it
-// in a line: each kind of code below is the helper's alone.
+// in a line: each kind of code HELPER_WORK names is the helper's alone.
 const HELPER_WORK = [
   { helper: "H1", rule: "tests place containment by hand; that is H1's", raw: (line) => /\.startsWith\(\s*`[^`]*\/`\s*\)/.test(line) },
   { helper: "H2", rule: "orders names by hand; order by name is H2's", code: (line) => /\.(sort|toSorted)\(\s*\)/.test(line) },

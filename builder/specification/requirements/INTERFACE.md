@@ -220,7 +220,8 @@ Acceptance:
   261123-054924-2092. Wherever it names a version of the product, it names
   the release it ships in.
 - REQ-INTERFACE-003-A4: A person who has never used the product reads the guide in ten minutes. It
-  takes the parts above in their order, gives each command and what the
+  takes the parts ticket 261123-054924-2092 gives in their order, gives each
+  command and what the
   product printed, and leaves every detail to the instructions.
 - REQ-INTERFACE-003-A5: Each line the guide gives as printed is printed when its commands are run
   on the installed release. A guide that gives a line the release does not
@@ -319,7 +320,7 @@ attributes, and no name of the person who cut it. The release command reads
 the download back member by member to establish this, and does not rest on
 the tool that wrote it.
 
-Apart from the words of the person who cuts (below), each statement of fact
+Apart from the words of the person who cuts, each statement of fact
 in the bundle's installation page and release note, such as a version, the
 release of the standards, a licence, what is put off and what a command
 prints, is written by the cut from what it has just read or checked. What is

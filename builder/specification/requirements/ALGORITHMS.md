@@ -129,7 +129,7 @@ Laws:
 - REQ-ALG-004-L4: Who or what wrote an asset makes no difference: a resolution at a node
   accepts it, whichever vector or ticket wrote it. Which ticket holds the
   resolution makes a difference only at a node a vector of the confirmed term
-  writes (above).
+  writes.
 - REQ-ALG-004-L5: A node's checks are run only where their answer can change what the
   framework does next: where the node is there, its records stand or the step
   is on a vector that writes it, and every node it depends on is accepted or
@@ -463,7 +463,7 @@ Acceptance:
   commit the brief names as the user's.
 - REQ-ALG-007-A4: The brief for the code step of scenario S1 holds no line of any asset. After
   ten more tickets are done, the brief for the same step is no longer.
-- REQ-ALG-007-A5: Every brief of scenario S1 holds each part listed above. Every working
+- REQ-ALG-007-A5: Every brief of scenario S1 holds each part REQ-ALG-007 lists. Every working
   brief holds each check of the assets its vector writes in its exact form.
 - REQ-ALG-007-A6: The brief for inducting a ticket names, for the ticket's kind, its class and
   the triage, the file and the section of the method release that state them.
@@ -511,13 +511,13 @@ Acceptance:
   given the context as reused, and each its own subject, authority and the
   place where its work starts. The second brief names the prepared result the
   first was given, by the same place and content identity, and names just the
-  checks made again for it; the trace kept with the measure below shows the
+  checks made again for it; the trace kept with the measure REQ-ALG-007-A24 names shows the
   context prepared once, before the first, and only those checks made for the
   second. Two briefs that give equal results are no evidence of reuse. The
   brief each received and the place each first opens are inspected. The
   evaluating session that follows is given only the context the binding names
   for its frame, or none, and its evidence as REQ-ALG-007-A11 gives.
-- REQ-ALG-007-A15: The product's full check runs the cases of the acceptance above with the
+- REQ-ALG-007-A15: The product's full check runs the cases of REQ-ALG-007-A14 with the
   real provider on a clean copy of the product's source with the project's
   normal prerequisites. The provider and the other inputs those cases need are
   held with the tests or fetched by the check, not by the product, each pinned

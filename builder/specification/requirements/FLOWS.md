@@ -107,7 +107,8 @@ packets and the note of a ticket the user wrote with the product's command
 among them. The comparison (REQ-ALG-008) needs none of them: where a session
 removes any of them, their loss may lead to a question to the user, never
 to a commit with none. That holds for the comparison and for nothing else:
-what a cleaning of the folder costs the user is said below.
+what a cleaning of the folder costs the user is said with the user's own files
+that git ignores, among which a session works.
 
 A ticket is built in the workspace's own folder, the folder the user named,
 on a branch of its own: there is no second folder. The branch the folder is
@@ -465,7 +466,8 @@ works on one ticket, and goes on without the user until it ends.
    is still not committed in the folder is the user's change by hand, and is
    committed as that.
    The run's first words then say so, before anything else it says: the
-   words above on a run cut off while its session worked come after them.
+   words this step gives on a run cut off while its session worked come after
+   them.
    They name the branch the commit is on, say how many files it holds, and
    name each by its path in the workspace's folder, as added, changed or
    removed: each file that differs between the commit the folder was on and
@@ -723,14 +725,15 @@ after a no, the user puts back what is not to stand, and the framework puts
 nothing back (REQ-FLOW-006). Of an edit, main is then taken in, and what this
 flow and REQ-FLOW-008 say of the edit holds. Of a move, once the ruling is
 settled and the ticket's file does not lie in main's active lane, what this
-flow says above of the move holds: nothing of main is taken in, the framework
+flow says of putting a ticket back and withdrawing it holds: nothing of main is taken in, the framework
 judges nothing on the ticket and starts no session on it, and the run puts
 the folder on the branch the ticket left and says so (REQ-FLOW-003-S1).
 So a yes on a withdrawn ticket keeps the session's work on its branch and
 nowhere else. The same holds where a session moves the ticket's file on main,
 or moves main so that the file leaves its active lane. Done while no
 session's identities are kept, no question is asked: an edit is taken in when
-main next is, and of a move, what this flow says above holds.
+main next is, and of a move, what this flow says of putting a ticket back and
+withdrawing it holds.
 
 To induct a ticket again is to hold the whole ticket, as it now is, to the
 checks of its first induction, and to ask the user to confirm it as it then
@@ -867,7 +870,7 @@ One attempt at one vector.
    It is a new session, of the agent the settings file names for this vector.
    Where the vector's graph function is not a single session, its inner terms
    are run in its place: `next` is asked among them until none is open.
-3. REQ-FLOW-005-S3: When the session is over (below), however it ended, the framework looks
+3. REQ-FLOW-005-S3: When the session is over (REQ-FLOW-005-L1), however it ended, the framework looks
    at the branch the folder is on: where it is not the ticket's, the run
    names both branches and ends as stopped, and goes no further on the ticket
    until the user has put the folder back on it. Then `trespass` is
@@ -886,8 +889,8 @@ One attempt at one vector.
    Only delivered work is judged. Where a working session returns, `trespass`
    returns no file, and the session has left every node the vector writes as
    it was when the session started:
-   - where a node is not there, or a check says no, the step goes on as this
-     flow says below;
+   - where a node is not there, or a check says no, the step goes on as
+     REQ-FLOW-005-S4 to REQ-FLOW-005-S7 say;
    - otherwise, where the step started on a no (REQ-FLOW-005-S1), the no still holds:
      no evaluation is made and the user is not asked again. The run ends as
      stopped. It says that the session left what was refused as it was, and

@@ -14,11 +14,11 @@
 //                  where it is named, else the archive kept in the cache, else the archive fetched from its public
 //                  release and kept there. The cache is STDO_CONTEXT_CACHE, by default .cache/context of this tenant,
 //                  which git ignores. An archive named is kept in the cache too, where a provider is also named.
-//                  A provider is taken only where the sha256 of its PUBLIC_MANIFEST.json is a pin below and every
+//                  A provider is taken only where the sha256 of its PUBLIC_MANIFEST.json is a pin PINS holds and every
 //                  file that manifest lists has the sha256 it gives.
 //   the trial      STDO_CONTEXT_TRIAL, a folder whose hello/query.json and hello/assessment.json are the query and its
 //                  independent assessment, where it is named; else tests/fixtures/context. Each file is taken only
-//                  with the sha256 below. While no assessment of the query is accepted, no sha256 is given for it,
+//                  with the sha256 TRIAL gives. While no assessment of the query is accepted, no sha256 is given for it,
 //                  and the check stops (D265).
 //   the method     the release the provider's verified manifest names as its own (release.native_method), which its
 //                  index is bound to, as the method's release manager, stdo, verifies and resolves it.

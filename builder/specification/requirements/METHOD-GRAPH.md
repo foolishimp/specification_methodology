@@ -254,8 +254,8 @@ Acceptance:
   does not close, and the ticket is not merged.
 - REQ-METHOD-006-A10: Both packets of the build name the design, the tests and the code and every
   check of them. The working one lets its session write all three,
-  and the evaluating one names, among the results, the ground on the tests
-  above.
+  and the evaluating one names, among the results, the ground on whether the
+  tests exercise the product as a user would and were not bent to fit the code.
 - REQ-METHOD-006-A11: A term of the intent and the product definition one by one, and then an
   induction entry from the requirements to the code, is built to the merge.
   When the run reaches the entry, its session chooses the requirements and

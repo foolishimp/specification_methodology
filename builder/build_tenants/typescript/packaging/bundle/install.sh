@@ -19,7 +19,7 @@
 #   5  the bundle is not as its manifest says
 #   6  the install could not finish
 #
-# The codes above are the only ones it ends with: the release command writes
+# The codes under "It exits with:" are the only ones it ends with: the release command writes
 # the installation page's list of them from these lines.
 
 bundle=$(cd "$(dirname "$0")" && pwd -P) || exit 5

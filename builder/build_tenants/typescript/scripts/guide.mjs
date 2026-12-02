@@ -63,7 +63,7 @@ const ticketLines = (workspace) => {
 
 /**
  * Runs the guide in `folder`, a new folder, with the installed command in `bin` and the stand-in's `fixtures`, one
- * folder for each ticket the guide writes (above). Gives `{ commands }` where every line it gives as printed was
+ * folder for each ticket the guide writes. Gives `{ commands }` where every line it gives as printed was
  * printed and the release refused no command but as the guide gives it; `{ line, printed }` for the first line given as
  * printed that was not; and `{ refused, at, status, printed }` for the first command, at line `at` of the guide, that
  * the release refused with `status` where the guide does not give its refusal.

@@ -31,7 +31,7 @@ const HELLO_TEST = join("write-build", "work", "files", "build_tenants", "main",
 const requirements = (deferred: boolean): string =>
   `${readFileSync(join(S1_FIXTURES, REQUIREMENTS), "utf8")}\n### REQ-HELLO-002 Say goodbye\n\n${deferred ? "**Status**: Deferred.\n\n" : ""}Run with the argument bye, the program prints the line \`goodbye\`.\n`
 
-/** S1's fixtures, with the requirements above and a test that names the second. */
+/** S1's fixtures, with the requirements `requirements` gives and a test that names REQ-HELLO-002. */
 const fixtures = (deferred: boolean): string =>
   fixturesLike((f) => {
     write(join(f, REQUIREMENTS), requirements(deferred))

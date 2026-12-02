@@ -203,7 +203,7 @@ Tests REQ-FLOW-009, which is deferred.
 ## S14 A session is over when the framework has ended it
 
 - Before: a governed product set up and a ticket written, as in S1, in a new
-  folder for each case below. The agent the settings name is a stand-in: a
+  folder for each case of S14. The agent the settings name is a stand-in: a
   script, started as a process of its own, that starts a further process in
   a session of processes of its own. That process writes into the
   workspace's folder again and again until it is ended. It is a program whose

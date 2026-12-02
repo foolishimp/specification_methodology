@@ -99,7 +99,8 @@ table.
 
 ## The parts of Effect that are used
 
-Effect is pinned to one exact release of version 4.
+Effect is pinned to one exact release, the one the package manifest's
+`dependencies` name.
 
 | Part | Used for |
 |---|---|
@@ -167,5 +168,5 @@ evaluation of the code, by a session that did not write it.
 - The method's graph written out as data.
 - Where files are kept, when commits are made, and the format of a ticket's
   name.
-- The exact module names of Effect version 4. They are fixed when the release
-  is pinned, from its documentation.
+- The exact module names of the release of Effect the package manifest pins.
+  They are fixed when the release is pinned, from its documentation.

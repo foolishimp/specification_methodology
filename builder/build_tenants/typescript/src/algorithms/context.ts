@@ -35,7 +35,7 @@ import { formOf, namesIn } from "../kit/pattern_search.js"
 /** What names a path as where the work may start. */
 export type By = "ticket" | "findings" | "check" | "asset"
 
-/** What the step's inputs name, before the workspace is read: paths, each with every input that names it, in the order below, and requirement names, each with the places where the check that matches it reads them from. */
+/** What the step's inputs name, before the workspace is read: paths, each with every input that names it, in the order `By` gives, and requirement names, each with the places where the check that matches it reads them from. */
 export interface Wanted {
   readonly paths: readonly { readonly path: string; readonly by: readonly By[] }[]
   readonly names: readonly { readonly name: string; readonly in: readonly string[] }[]

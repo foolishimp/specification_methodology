@@ -26,7 +26,8 @@ how fast and for how many. Every number is stated here and nowhere else.
 
 Acceptance:
 
-- REQ-PARAM-001-A1: Every figure below holds at every size in this table.
+- REQ-PARAM-001-A1: Every figure of REQ-PARAM-002 and REQ-PARAM-003 holds at every
+  size in this table.
 
 From: product definition, "The framework runs within a single address space",
 "Several tickets may be active at once" and "One session works on a ticket at
