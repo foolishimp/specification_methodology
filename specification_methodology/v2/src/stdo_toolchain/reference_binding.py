@@ -3240,7 +3240,10 @@ def record_names(
         if target not in gone_keys:
             refused.append(f"{target}: the names record lists no name of that kind the pages no longer hold")
             continue
-        listing = _citers_outside_records(bound, pages, target, store)
+        listing, problem = _citers_outside_records(bound, pages, target, store)
+        if problem:
+            refused.append(f"{target}: {problem}")
+            continue
         if listing:
             refused.append(f"{target}: still cited at " + ", ".join(listing[:5]) + ("…" if len(listing) > 5 else ""))
             continue
@@ -3300,18 +3303,29 @@ def render_names(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _citers_outside_records(bound: Surfaces, pages: "_Pages", target: str, store: Any) -> list[str]:
-    """Each citation of a name, outside the records where history may cite it, as `path:line`."""
+def _citers_outside_records(
+    bound: Surfaces, pages: "_Pages", target: str, store: Any
+) -> tuple[list[str], str]:
+    """Each citation of a name, outside the records where history may cite it, as `path:line`,
+    or why they cannot all be listed: a page the check cannot read may cite it."""
+    if pages.invalid:
+        return [], "its citers cannot all be listed: " + "; ".join(
+            f"{_shown(path, bound.root)}: {reason}" for path, reason in sorted(pages.invalid.items())
+        )
     try:
         listing = cited_by(bound.definition, target, store=store)
-    except StdoError:
-        return []
+    except StdoError as exc:
+        return [], f"its citers cannot be listed: {exc}"
+    if listing["invalid"]:
+        return [], "its citers cannot all be listed: " + "; ".join(
+            f"{item['path']}: {item['reason']}" for item in listing["invalid"]
+        )
     exempt = {
         _shown(path, bound.root)
         for path, place in pages.place_of.items()
         if "dead-citation" in PLACE_EXEMPTIONS.get(place, frozenset())
     }
-    return [f"{item['path']}:{item['line']}" for item in listing["citations"] if item["path"] not in exempt]
+    return [f"{item['path']}:{item['line']}" for item in listing["citations"] if item["path"] not in exempt], ""
 
 
 def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:

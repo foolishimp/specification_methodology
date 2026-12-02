@@ -2398,7 +2398,7 @@ class HeadingAliases(unittest.TestCase):
             self.assertEqual(
                 [(path, line) for path, line, _ in self.dead(report)],
                 [("specification/requirements/README.md", 5), ("specification/requirements/README.md", 5),
-                 ("stdo_default.json", 10), ("stdo_default.names.json", 20)],
+                 ("stdo_default.json", 10), ("stdo_default.names.json", 16)],
             )
 
     def test_a_dead_heading_citation_leads_with_the_alias(self) -> None:
@@ -3747,6 +3747,22 @@ class NamesRecord(unittest.TestCase):
             write(root / "specification/requirements/SHOPPING.md", self.CITERS.replace("A lot follows AK-2.\n", ""))
             self.assertEqual(record_names(definition, write=True, drop=["AK-1", "AK-2"])["dropped"], ["AK-1", "AK-2"])
             self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_drop_is_refused_where_the_citers_cannot_all_be_listed(self) -> None:
+        """A page the check cannot read may cite the name: the drop fails closed."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            record_names(definition, write=True)
+            page = root / "specification/requirements/STOCK.md"
+            page.write_text(page.read_text().split("| Id |")[0])
+            write(root / "specification/requirements/SHOPPING.md", self.CITERS.replace("A lot follows AK-2.\n", ""))
+            (root / "specification/requirements/LEGACY.md").write_bytes(b"# Legacy\n\nAK-1 \xff\n")
+            before = names_path(definition).read_bytes()
+            result = record_names(definition, write=True, drop=["AK-1"])
+            self.assertEqual((result["written"], result["dropped"]), (False, []))
+            self.assertIn("AK-1: its citers cannot all be listed: specification/requirements/LEGACY.md", result["refused"][0])
+            self.assertEqual(names_path(definition).read_bytes(), before)
 
     def test_a_plain_citation_of_a_removed_longer_heading_does_not_rebind(self) -> None:
         """In the method's own source project a plain citation names the source tree's standard;
