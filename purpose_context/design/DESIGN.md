@@ -210,8 +210,13 @@ section runs to the next heading at its level or shallower, and no line in a
 fenced block or HTML comment is a heading; it yields the same headings as the
 method's installed section reader on every standards member. A lead ends at the
 next heading of any level; an item is one `| ID |` row or one `ID:` list item
-with its continuation lines. Trailing blank lines belong to no ground. A name
-resolves to exactly one extent or refuses.
+with its continuation lines, and a row or item in a fenced block or HTML
+comment is none, as no heading there is one: an example declares nothing.
+`rebuild_sdlc_index.py`'s section reader likewise takes no heading in a fenced
+block or comment as the heading a ground names; it still ends a section at any
+line that opens with `#`, the extent rule its released indexes were built
+with. Trailing blank lines belong to no ground. A name resolves to exactly one
+extent or refuses.
 
 `build_indexes.py` selects the method source once: an installed cut with its
 independently selected manifest digest, or a development tree with its

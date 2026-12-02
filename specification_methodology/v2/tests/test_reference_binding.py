@@ -3136,6 +3136,52 @@ class OneHeadingPerCitation(unittest.TestCase):
             self.assertEqual(self.listed(definition, store, "LEDGER#Change record owner"), [3])
 
 
+class InvisibleTargets(unittest.TestCase):
+    """The independent review's finding: a target declared inside a fenced block, a code span
+    or an HTML comment declares nothing. A link whose only target is such a heading, anchor,
+    alias or id is a dead citation, and a row declared only in an example is no row."""
+
+    STOCK = (
+        "# Stock\n\n"  # 1
+        "## Shelves\n\n"  # 3
+        "<!--\n## Hidden shelf\n-->\n\n"  # 5-7
+        "```markdown\n## Fenced shelf\n<a id=\"fenced-anchor\"></a>\n\n## Renamed shelf\n<a id=\"old-shelf\"></a>\n"
+        "| Id | Item |\n|---|---|\n| SH-002 | Jar |\n```\n\n"  # 9-18
+        "Write `<a id=\"spanned-anchor\"></a>` to keep a name.\n\n"  # 20
+        "| Id | Item |\n|---|---|\n| SH-001 | Tin |\n\n"  # 22-24
+        "- `SH-003`: a jar, its id written in code.\n"  # 26
+    )
+    CITERS = (
+        "# Shopping\n\n"
+        "See [hidden](stock.md#hidden-shelf).\n"  # 3
+        "See [fenced](stock.md#fenced-shelf).\n"  # 4
+        "See [anchor](stock.md#fenced-anchor).\n"  # 5
+        "See [alias](stock.md#old-shelf).\n"  # 6
+        "See [span](stock.md#spanned-anchor).\n"  # 7
+        "See SH-002 and SH-001.\n"  # 8
+        "See [shelves](stock.md#shelves).\n"  # 9
+        "See SH-003.\n"  # 10
+    )
+
+    def test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            requirements = root / "specification/requirements"
+            write(requirements / "stock.md", self.STOCK)
+            write(requirements / "shopping.md", self.CITERS)
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [])
+            dead = [(item["line"], item["text"]) for item in report["breaches"]
+                    if item["path"].endswith("shopping.md") and item["kind"] == "dead-citation"]
+            self.assertEqual(dead, [
+                (3, "stock.md#hidden-shelf"), (4, "stock.md#fenced-shelf"), (5, "stock.md#fenced-anchor"),
+                (6, "stock.md#old-shelf"), (7, "stock.md#spanned-anchor"), (8, "SH-002"), (10, "SH-003"),
+            ])
+            with self.assertRaises(StdoError):
+                cited_by(definition, "specification/requirements/stock.md#hidden-shelf")
+
+
 class LocatedOutsideSurfaces(unittest.TestCase):
     """The second cold review's finding 8: a page `what.dependencies` locates outside every
     declared surface is read as the binding place it is."""

@@ -988,8 +988,15 @@ class _Anchors:
 
 
 def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
+    """(line, words) of each heading outside fenced blocks and HTML comments: a heading
+    written inside either declares nothing."""
     fence = None
+    comment = False
     for number, line in enumerate(lines, 1):
+        if fence is None and comment:
+            if "-->" in line:
+                comment = "<!--" in re.sub(r"<!--.*?-->", "", line.split("-->", 1)[1])
+            continue
         match = _FENCE.match(line)
         if match:
             mark = match[1][:1]
@@ -999,6 +1006,7 @@ def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
             heading = _HEADING.match(line)
             if heading:
                 yield number, heading[2]
+            comment = "<!--" in re.sub(r"<!--.*?-->", "", line)
 
 
 # A heading's alias: an anchor element on the line directly after the heading that keeps
@@ -1616,8 +1624,11 @@ class _Targets:
             repeated: dict[str, tuple[str, ...]] = {}
             text = _read_text(page) if page.is_file() else None
             if text is not None:
-                found = set(_ANCHOR_ATTRIBUTE.findall(text))
-                if page.suffix in {".md", ".markdown"}:
+                # an id inside a fenced block, a code span or an HTML comment declares nothing
+                markdown = page.suffix in {".md", ".markdown"}
+                shown = _visible(text) if markdown else re.sub(r"<!--[\s\S]*?-->", "", text)
+                found = set(_ANCHOR_ATTRIBUTE.findall(shown))
+                if markdown:
                     found |= _lettered(text)[0]
                     seen: dict[str, int] = {}
                     for _, title in _headings(text.splitlines()):
@@ -2057,7 +2068,7 @@ def _declarations(text: str) -> list[tuple[int, str, bool]]:
     """(line, id, whether a heading opens with it) for each id a Markdown page
     declares at an element: a heading, a list item or a row of an Id column."""
     found: list[tuple[int, str, bool]] = []
-    shown = _visible(text, spans=True).split("\n")
+    shown = _visible(text).split("\n")
     in_column = False
     for number, line in enumerate(shown, 1):
         heading = _ID_HEADING.match(line)

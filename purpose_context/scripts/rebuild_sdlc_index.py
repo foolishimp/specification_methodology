@@ -35,12 +35,14 @@ def section(body, heading):
     """The section a heading line names; a heading renamed since keeps the earlier name's
     anchor as an alias on the line directly after it, which names it too."""
     lines = body.decode("utf-8").splitlines(keepends=True)
-    matches = [n for n, line in enumerate(lines) if line.rstrip("\r\n") == heading]
+    # a heading inside a fenced block or an HTML comment declares nothing
+    visible = G.shown(lines)
+    matches = [n for n, line in enumerate(lines) if visible[n] and line.rstrip("\r\n") == heading]
     if not matches:
         marks = heading[: len(heading) - len(heading.lstrip("#"))]
         old = G.anchor(heading.lstrip("#").strip())
         matches = [n for n, line in enumerate(lines)
-                   if re.match(re.escape(marks) + r" ", line) and old in G.aliases(lines, n)]
+                   if visible[n] and re.match(re.escape(marks) + r" ", line) and old in G.aliases(lines, n)]
     core.need(len(matches) == 1, "source heading not unique: " + heading)
     start = matches[0]
     level = len(heading) - len(heading.lstrip("#"))

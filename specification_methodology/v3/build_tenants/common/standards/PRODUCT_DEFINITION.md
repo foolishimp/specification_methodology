@@ -587,7 +587,10 @@ moves, not the thing, so a citation names the section, row or id instead.
 Code is not prose: in a Markdown page a code span or a fenced block holds no
 position, as it holds no citation the check resolves, and the check reports
 only the exact values it holds, a release or version name, a digest and a
-versioned name.
+versioned name. Nor does code declare: a heading, anchor, alias, id or row
+written inside a fenced block, a code span or an HTML comment, such as an
+example table or `<a id="old-name"></a>` shown in a sentence, declares
+nothing, and a citation whose only target is one is a dead citation.
 A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,

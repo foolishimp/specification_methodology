@@ -272,6 +272,22 @@ class Resolution(unittest.TestCase):
         with self.assertRaises(G.Refusal):
             G.resolve(self.TEXT, {"source": "M", "heading": "Beta", "item": "BT-9"})
 
+    def test_a_row_item_or_heading_inside_an_example_or_a_comment_is_no_target(self):
+        """A row, list item or heading declared in a fenced block or an HTML comment declares nothing."""
+        hidden = self.TEXT.replace(
+            "```\n## Not a heading\n```\n",
+            "```\n## Not a heading\n| R-9 | example |\n| R-1 | example |\n- BT-8: example\n```\n\n"
+            "<!--\n| R-7 | commented |\n- BT-7: commented\n## Commented heading\n-->\n")
+        for item in ("R-9", "R-7", "BT-8", "BT-7"):
+            with self.subTest(item=item), self.assertRaises(G.Refusal):
+                G.resolve(hidden, {"source": "M", "heading": "Alpha", "item": item})
+        # the row outside the example is the one row of its ID
+        self.assertEqual(G.resolve(hidden, {"source": "M", "heading": "Beta", "item": "R-1"})["text"], "| R-1 | one |\n")
+        import rebuild_sdlc_index as development
+        for heading in ("## Not a heading", "## Commented heading"):
+            with self.subTest(heading=heading), self.assertRaises(core.Refusal):
+                development.section(hidden.encode(), heading)
+
     def test_an_alias_names_the_renamed_heading_in_both_index_builders(self):
         renamed = self.TEXT.replace("## Gamma\n", '## Gamma rays\n<a id="gamma"></a>\n')
         self.assertEqual(G.resolve(renamed, {"source": "M", "heading": "Gamma"})["text"],

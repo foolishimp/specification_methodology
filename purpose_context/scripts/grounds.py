@@ -13,8 +13,8 @@ An authored ground is a name, never a position or a digest:
   (`- ID:`, `3. ID:`) inside the section.
 
 A section runs from its heading to the next heading at its level or
-shallower; a line inside a fenced block or an HTML comment is never a
-heading. Trailing blank lines are not part of a ground. Resolution returns
+shallower. A line inside a fenced block or an HTML comment declares nothing:
+it is never a heading, a row or a list item a ground names. Trailing blank lines are not part of a ground. Resolution returns
 the extent and the SHA-256 of the ground's exact bytes; a missing or
 ambiguous name refuses.
 
@@ -58,30 +58,44 @@ def lines_of(text: str) -> list[str]:
     return re.findall(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+\Z", text)
 
 
-def headings(text: str) -> list[tuple[int, int, str]]:
-    """(zero-based line, level, words) of every ATX heading outside fences and comments."""
+def shown(lines: list[str]) -> list[bool]:
+    """For each physical line, whether it lies outside every fenced block and HTML
+    comment; a fence's own markers and a comment's lines are not shown."""
     found = []
     fence = None
     comment = False
-    for index, raw in enumerate(lines_of(text)):
+    for raw in lines:
         line = raw.rstrip("\r\n")
         if fence:
             closing = _FENCE.match(line)
             if closing and closing[1][0] == fence[0] and len(closing[1]) >= len(fence) and not closing[2].strip():
                 fence = None
+            found.append(False)
             continue
         if comment:
             if "-->" in line:
                 comment = False
+            found.append(False)
             continue
         if line.lstrip(" ").startswith("<!--"):
             comment = "-->" not in line[line.find("<!--") + 4:]
+            found.append(False)
             continue
         opening = _FENCE.match(line)
         if opening:
             fence = opening[1]
+            found.append(False)
             continue
-        match = _HEADING.fullmatch(line)
+        found.append(True)
+    return found
+
+
+def headings(text: str) -> list[tuple[int, int, str]]:
+    """(zero-based line, level, words) of every ATX heading outside fences and comments."""
+    found = []
+    lines = lines_of(text)
+    for index, (raw, visible) in enumerate(zip(lines, shown(lines))):
+        match = _HEADING.fullmatch(raw.rstrip("\r\n")) if visible else None
         if match:
             words = re.sub(r"(?:\A|[ \t]+)#+\Z", "", (match[2] or "").strip(" \t")).rstrip(" \t")
             found.append((index, len(match[1]), words))
@@ -117,8 +131,11 @@ def _item(lines: list[str], first: int, last: int, ident: str) -> tuple[int, int
     row = re.compile(r" {0,3}\|[ \t]*" + re.escape(ident) + r"[ \t]*\|")
     entry = re.compile(r"( *)(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?" + re.escape(ident) + r":")
     hits = []
+    visible = shown(lines)
     for n in range(first, last):
         line = lines[n].rstrip("\r\n")
+        if not visible[n]:
+            continue  # a row or item inside a fenced block or a comment declares nothing
         if row.match(line):
             hits.append((n, n + 1))
             continue
