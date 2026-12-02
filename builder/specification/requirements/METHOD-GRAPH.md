@@ -301,6 +301,11 @@ report is a measure. A measure is not a no and does not stop the run: the
 check says yes, and the run says once, in plain words, that the product's
 pages were measured and not judged, and how many lines the measure found.
 
+The method's check lists, each with its reason, the places under the pages it
+is given that it did not read, such as a declared place not yet written, a
+generated record or a symbolic link. The run says once, in plain words, each
+place the checks of the run listed so and why, and copies no text of a page.
+
 Whether the manager has that check is read from the manager itself, once in a
 run, before any check, and no version is read. Where it has none and the
 definition file records the product's adoption of the rule, each such check
@@ -335,6 +340,9 @@ Acceptance:
   and the run ends as stopped.
 - REQ-METHOD-007-A6: The method's graph declares the check of each of the
   six assets, the tests and the code among them.
+- REQ-METHOD-007-A7: With a manager whose check lists a place under the
+  requirements as not read, with its reason, a run says once, after its
+  ending, that place and that reason, and copies no text of the page.
 
 From: product definition, the term "Check"; intent, the guard rails "The
 framework is deterministic" and "Everything the agent does is in the
