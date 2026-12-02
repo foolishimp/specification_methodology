@@ -123,10 +123,7 @@ frames and Getting Started's New Project route to the rule.
 
 The check reads forms, not meaning, and
 [PRODUCT_DEFINITION, Known limits](../standards/PRODUCT_DEFINITION.md#known-limits)
-lists what binds the author. A mistyped id of no declared shape and the
-citations of an id whose last declaration is removed are not reported;
-domain text that names its own section, step, line or version with a number
-is reported and is reworded; and the forms the check does not resolve, such
+lists what binds the author: the forms the check does not resolve, such
 as an HTML anchor or a bare path, are not listed by `--cited` and do not
 change on a rename.
 

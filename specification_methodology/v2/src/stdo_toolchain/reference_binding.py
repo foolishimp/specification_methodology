@@ -2861,6 +2861,38 @@ def _sections_under(lines: list[str], heading: int) -> list[str]:
     return under
 
 
+def _one_edit(first: str, second: str) -> bool:
+    """Whether two words differ by one letter added, removed, changed or two letters swapped."""
+    if first == second or abs(len(first) - len(second)) > 1:
+        return False
+    if len(first) == len(second):
+        diffs = [index for index in range(len(first)) if first[index] != second[index]]
+        return len(diffs) == 1 or (
+            len(diffs) == 2 and diffs[1] == diffs[0] + 1
+            and first[diffs[0]] == second[diffs[1]] and first[diffs[1]] == second[diffs[0]]
+        )
+    shorter, longer = sorted((first, second), key=len)
+    return any(longer[:index] + longer[index + 1:] == shorter for index in range(len(longer)))
+
+
+def _near_shape(ident: str, shapes: dict[tuple[str, str], str], known: set[str]) -> str | None:
+    """For a token of no declared form, the nearest declared id where its form is one letter from
+    a declared form in one part of three letters or more, such as REQ-STOK-002 beside REQ-STOCK
+    ids; None otherwise, as for SHA-256 or a two-letter form such as AB-12 beside FB-01."""
+    prefix, kind = _id_shape(ident)
+    parts = prefix.rstrip("-").split("-")
+    last = ident.rpartition("-")[2]
+    for (other, other_kind), example in sorted(shapes.items()):
+        others = other.rstrip("-").split("-")
+        if other_kind != kind or len(others) != len(parts):
+            continue
+        differing = [(mine, theirs) for mine, theirs in zip(parts, others) if mine != theirs]
+        if len(differing) == 1 and min(map(len, differing[0])) >= 3 and _one_edit(*differing[0]):
+            corrected = f"{other}{last}"
+            return corrected if corrected in known else example
+    return None
+
+
 def _dead_ids(
     text: str,
     page: Path,
@@ -2911,6 +2943,11 @@ def _dead_ids(
             continue
         example = shapes.get(_id_shape(ident))
         if example is None:
+            near = _near_shape(ident, shapes, known)
+            if near is not None:
+                found.append((line, ident, (
+                    f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
+                    f"letter from a declared form; the nearest declared id is {near}")))
             continue
         found.append((line, ident, (
             f"cite an id a page declares, or declare this one at its element, a heading, a list item "

@@ -4514,6 +4514,30 @@ class MethodAddresses(unittest.TestCase):
             self.assertIn("cite the standard in plain words, SPEC_METHOD, Reference binding", mine[0]["instead"])
 
 
+class IdsNearADeclaredForm(unittest.TestCase):
+    """REPAIR11 A9: a token one letter from a declared form, in a part of three letters or
+    more, is a dead citation whose message names the nearest declared id; a token of no
+    declared form and near none, and a two-letter form, are not read as ids."""
+
+    def test_a_near_form_is_reported_with_the_nearest_id(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/stock.md", (
+                "# Stock\n\n### REQ-STOCK-001 Item record\n\nText.\n\n### REQ-STOCK-002 Lot entry\n\nText.\n\n"
+                "### REQ-SHOP-001 Shopping list\n\nText.\n\n| Id | Band |\n|---|---|\n| FB-01 | small |\n\n"
+                "Lots follow REQ-STOK-002 and REQ-SHPO-001.\n"  # 19
+                "Files are hashed with SHA-256 as UTF-8 under ISO-8601; AB-12, REQ-FOO-001 and REQ-ALERT-001 pass.\n"  # 20
+            ))
+            report = check_references(definition)
+            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/stock.md"]
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in mine],
+                             [(19, "dead-citation", "REQ-SHPO-001"), (19, "dead-citation", "REQ-STOK-002")])
+            self.assertTrue(mine[0]["instead"].endswith("the nearest declared id is REQ-SHOP-001"))
+            self.assertTrue(mine[1]["instead"].endswith("the nearest declared id is REQ-STOCK-002"))
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
@@ -4586,13 +4610,14 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("REQ-STOK-002",
-                      "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
+        for words in ("an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
                       "Larder 2", "Release 2"):
             self.assertIn(words, limits)
         # built since: the names record judges a rename without its alias and the last id of a
-        # shape; domain text that names its own outside thing is not reported (REPAIR11 A8)
-        for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code"):
+        # shape; domain text that names its own outside thing is not reported (REPAIR11 A8); an
+        # id one letter from a declared form is reported with the nearest id (REPAIR11 A9)
+        for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code",
+                      "REQ-STOK-002"):
             self.assertNotIn(words, limits)
         self.assertIn("`a recipe card lists step 1`", check := self.words("standards/PRODUCT_DEFINITION.md"))
         self.assertIn("stdo record-names --definition <definition> --write", check)

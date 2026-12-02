@@ -761,8 +761,13 @@ The report lists the ids it learned as `declared_ids`. A token
 shaped like a declared id, with the same prefix and the same kind of
 ending, digits or letters, that no page of the Product and no standard of
 the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared
-REQ-LOAN-001; a token of no declared shape, such as SHA-256, and an id in
-code or inside a link, which the link resolves, are not read as one. A
+REQ-LOAN-001. A token whose prefix is one letter added, removed, changed
+or swapped from a declared prefix, in a part of three letters or more, is
+also a dead citation, and its message names the nearest declared id, such
+as REQ-STOK-002 beside a declared REQ-STOCK-002; a token of no declared
+shape and near none, such as SHA-256 or REQ-FOO-001 where no page declares
+a REQ-FOO form, and an id in code or inside a link, which the link
+resolves, are not read as one. A
 label after an id, "ID (x)", cites the label (x) that the section ID's
 heading opens writes, or one section under that heading, to the next
 heading of the same or a higher level, such as its Acceptance; the message
@@ -921,9 +926,6 @@ standard's plain form with the present heading (P5, P6).
 The check reads forms, not meaning, and these limits bind the author
 (P5, P6):
 
-- An id is known by its declared shape. A token of no declared shape, such
-  as a typo REQ-STOK-002 beside declared REQ-STOCK ids or REQ-FOO-001 of a
-  prefix no page declares, is not read as an id.
 - The forms the check does not resolve, an HTML anchor, a bare path in
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
