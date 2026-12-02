@@ -7,16 +7,17 @@ asks you where the decision is yours, and merges the work when it is done. It
 keeps one event log of what it did. Each ticket is built in the product's own
 folder, on a branch of its own.
 
-It is released as part of STDO 3.3.0, together with the STDO standards of that
-release, which it is governed by and gives to the products it builds. Release
-3.2.0 was reviewed in full and the verdict was no: do not use it on real work.
+It is released as part of STDO, together with the STDO standards of the same
+release, which it is governed by and gives to the products it builds. An
+earlier release was reviewed in full and the verdict was no: do not use it on
+real work. The release notes on the releases page name it.
 
 ## Get it
 
-1. Download `stdo-3.3.0.tar.gz` from the STDO 3.3.0 release on the
-   [releases page](https://github.com/foolishimp/specification_methodology/releases)
+1. Download `stdo-<version>.tar.gz` from the STDO release of that version on
+   the [releases page](https://github.com/foolishimp/specification_methodology/releases)
    and unpack it.
-2. Run `sh stdo-3.3.0/install.sh <folder>` and put `<folder>/bin` on your PATH.
+2. Run `sh stdo-<version>/install.sh <folder>` and put `<folder>/bin` on your PATH.
 3. Follow [the getting-started guide](build_tenants/typescript/packaging/GETTING_STARTED.md).
 
 It needs Node.js 24 or later, git 2.38 or later, the program `ps`, python3,
