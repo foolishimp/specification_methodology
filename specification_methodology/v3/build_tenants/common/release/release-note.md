@@ -275,9 +275,10 @@ name, folder name or attribute exempts a Markdown page on a declared
 specification, design or bootstrap surface; and a value that "such as" or
 "for example" introduces is an example of a form unless it equals a value
 the basis or a binding place holds. The method's release identity is
-lawful only at the basis. A declared surface that does not exist, a symlink
-on one and a page that is not text make the report invalid, with exit 2,
-and the report lists each file it did not read with the reason. It
+lawful only at the basis. A symlink on a declared surface, a page that is
+not text, a named path that does not exist and a run that reads no file
+make the report invalid, with exit 2; the report lists each file it did not
+read with the reason, and each declared surface not yet written. It
 resolves each heading citation against the cited page's present headings
 and reports one that resolves to nothing as a dead citation; `--cited`
 lists what cites a heading or id, so an author sees a rename's citers
