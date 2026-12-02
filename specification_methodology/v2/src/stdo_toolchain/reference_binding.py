@@ -1608,14 +1608,16 @@ _HREF = re.compile(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", re.I)
 _ANCHOR_ATTRIBUTE = re.compile(r"\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
 _HEADING_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
-# The plain form "MEMBER, Heading words": a member's name in capitals, a comma,
-# then words that open with a capital and a small letter.
+# The plain form "MEMBER, Heading words": a member's name in capitals, a comma, then
+# words that open with a capital. Words that open with a capital and a small letter are a
+# citation; others, such as "QA cadence", are one only where they carry a name the member
+# holds.
 _MEMBER_CITATION = re.compile(
-    r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[A-Z][a-z])"
+    r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[A-Z])"
 )
 # The same form with the member's name in backticks, "`SPEC_METHOD.md`, Procedures".
 _CODE_MEMBER_CITATION = re.compile(
-    r"(?<![\w`])`([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?`,[ \t]*\n?[ \t]*(?=[A-Z][a-z])"
+    r"(?<![\w`])`([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?`,[ \t]*\n?[ \t]*(?=[A-Z])"
 )
 # The member that marks a tree as the method's payload: its `standards/` holds it.
 METHOD_MEMBER = "SPEC_METHOD.md"
@@ -1746,6 +1748,8 @@ class _Targets:
     # For each page, each heading anchor whose words two or more headings hold,
     # with the anchors of all of them.
     repeated: dict[Path, dict[str, tuple[str, ...]]] = field(default_factory=dict)
+    # For each page, the names a plain citation of it may bind (see `plain`).
+    headings: dict[Path, tuple[tuple[tuple[str, ...], str], ...]] = field(default_factory=dict)
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache:
@@ -1794,6 +1798,26 @@ class _Targets:
             return anchors is not None
         return self.bound(citation) is not None and not self.ambiguous(citation)
 
+    def plain(self, page: Path) -> tuple[tuple[tuple[str, ...], str], ...]:
+        """What a plain citation of `page` may name: each heading's words, as a plain citation
+        compares them, with its anchor, longest first, then each other name the page holds, an
+        alias or an `id` or `name` attribute, as its anchor alone."""
+        if page not in self.headings:
+            names: list[tuple[tuple[str, ...], str]] = []
+            text = _read_text(page) if page.is_file() and page.suffix in {".md", ".markdown"} else None
+            if text is not None:
+                seen: dict[str, int] = {}
+                for _, title in _headings(text.splitlines()):
+                    base = _anchor_slug(title)
+                    count = seen.get(base, 0)
+                    seen[base] = count + 1
+                    names.append((tuple(_plain_words(title)), base if count == 0 else f"{base}-{count}"))
+                names.sort(key=lambda name: -len(name[0]))
+                held = {anchor for _, anchor in names}
+                names += [((), anchor) for anchor in sorted((self.anchors(page) or frozenset()) - held)]
+            self.headings[page] = tuple(names)
+        return self.headings[page]
+
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
         """The heading an anchor or alias names in `page`, and all of its names: its
         anchor and each alias written at it. A name no heading holds names itself."""
@@ -1806,6 +1830,83 @@ class _Targets:
 
 def _line_at(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
+
+
+# A plain citation's words run to the end of its paragraph: a blank line, or a line that
+# opens a list item, a quotation, a table row or a heading.
+_PARAGRAPH_END = re.compile(r"\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
+_RUN_WORD = re.compile(r"\S+")
+# What may follow a name's last word in the citation's word: a possessive ending and marks.
+_NAME_TAIL = re.compile(r"(?:['’]s)?[^\w]*")
+_RUN_TAIL = re.compile(r"(?:['’]s)?[^\w`]*$")
+
+
+def _fold(text: str) -> str:
+    """Words as a plain citation and a heading are compared: link syntax, entities, tags,
+    backticks and emphasis read as their text, a curly apostrophe as a straight one, case
+    folded."""
+    value = _HEADING_LINK.sub(r"\1", html.unescape(text))
+    value = re.sub(r"<[^>]*>", "", value).replace("`", "").replace("*", "").replace("’", "'")
+    value = re.sub(r"(?<!\w)_+|_+(?!\w)", "", value)
+    return unicodedata.normalize("NFC", value).casefold()
+
+
+def _plain_words(title: str) -> list[str]:
+    return _fold(title).split()
+
+
+def _plain_run(
+    text: str, start: int, names: tuple[tuple[tuple[str, ...], str], ...]
+) -> tuple[str, str, int] | None:
+    """The name of its member a plain citation binds, from the words after its comma at
+    `start`: the longest name the member holds whose words the citation carries in full,
+    the heading's own punctuation included, never a shorter one they also carry. A heading
+    is matched by its words, whatever their case; an alias or an `id` or `name` attribute,
+    which holds an anchor only, by the anchor of the citation's words. One word alone binds
+    only where the citation's words end after it, at a mark, or go on in small letters.
+    Gives (the words as written, the anchor, the offset where they end), or None."""
+    rest = text[start : start + 480]
+    stop = _PARAGRAPH_END.search(rest)
+    if stop:
+        rest = rest[: stop.start()]
+    words = [(match.group(0), match.start(), match.end()) for match in _RUN_WORD.finditer(rest)][:24]
+    folded = [_fold(word) for word, _, _ in words]
+    if not words:
+        return None
+
+    def alone(count: int, tail: str) -> bool:
+        # one word alone binds only where the words end there or go on in small letters
+        return count > 1 or bool(tail) or len(words) == 1 or not words[1][0][:1].isupper()
+
+    best: tuple[int, str, int] | None = None  # (words, anchor, characters of the tail)
+    for title, anchor in names:
+        count = len(title)
+        if not count:
+            continue
+        if best is not None and count <= best[0]:
+            break
+        if count > len(folded) or folded[: count - 1] != list(title[:-1]):
+            continue
+        last = folded[count - 1]
+        if not last.startswith(title[-1]):
+            continue
+        tail = last[len(title[-1]):]
+        if _NAME_TAIL.fullmatch(tail) and alone(count, tail):
+            best = (count, anchor, len(tail))
+    others = {anchor for title, anchor in names if not title}
+    for count in range(min(len(words), 16), best[0] if best else 0, -1):
+        run = " ".join(word for word, _, _ in words[:count])
+        bare = _RUN_TAIL.sub("", run)
+        if bare and _anchor_slug(bare) in others and alone(count, run[len(bare):]):
+            best = (count, _anchor_slug(bare), len(run) - len(bare))
+            break
+    if best is None:
+        return None
+    count, anchor, tail = best
+    end = words[count - 1][2]
+    run = " ".join(word for word, _, _ in words[:count])
+    run = run[: len(run) - tail] if tail else run
+    return run, anchor, start + end - tail
 
 
 def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
@@ -1835,13 +1936,16 @@ def _page_citations(
     document: Any = None,
     basis_root: Path | None = None,
     definition: bool = False,
+    targets: "_Targets | None" = None,
 ) -> tuple[list[Citation], list[dict[str, Any]]]:
     """The citations of headings and declared ids in one page, and each plain
     citation whose member's name names several pages, which is not resolved.
 
     `member(name, page)` gives the page a member's name names, or a reason it
-    names none that the report should list.
+    names none that the report should list; `targets` reads the headings a plain
+    citation is resolved against.
     """
+    targets = targets if targets is not None else _Targets()
     citations: list[Citation] = []
     unresolved: list[dict[str, Any]] = []
     suffix = page.suffix.lower()
@@ -1903,39 +2007,43 @@ def _page_citations(
     kept = _visible(text, spans=True)
     plain = [(match, match.start(), match.end()) for match in _MEMBER_CITATION.finditer(shown)]
     plain += [(match, match.start(), match.end()) for match in _CODE_MEMBER_CITATION.finditer(kept)]
+    bound_spans: list[tuple[int, int]] = []
     for match, start, finish in sorted(plain, key=lambda item: item[1]):
-        if any(begin <= start < end for begin, end in linked):
+        if any(begin <= start < end for begin, end in linked + bound_spans):
+            continue
+        target, reason, advice = member(match[1], page)
+        line = _line_at(shown, start)
+        named = _plain_run(kept, finish, targets.plain(target)) if target is not None and not advice else None
+        if named is not None:
+            # the longest name the member holds whose words the citation carries in full
+            run, anchor, end = named
+            bound_spans.append((start, end))
+            citations.append(Citation(page, line, "plain", f"{match[1]}, {run}", target, (anchor,), label=reason))
             continue
         rest = shown[finish : finish + 240]
-        end = _WORDS_END.search(rest)
-        words = (rest[: end.start()] if end else rest).split()[:12]
+        if not re.match(r"[A-Z][a-z]", rest):
+            # words that open with no capital and small letter cite only a name the member holds;
+            # where the basis is not read, that cannot be judged
+            if target is None and reason == BASIS_WANTED and re.match(r"[A-Z]", rest):
+                unresolved.append({"page": page, "line": line, "text": f"{match[1]}, {rest.split(None, 1)[0]}", "reason": reason})
+            continue
+        end_mark = _WORDS_END.search(rest)
+        words = (rest[: end_mark.start()] if end_mark else rest).split()[:12]
         if not words:
             continue
         # Up to the first comma: the words a reader takes as the heading.
         head = next((count for count, word in enumerate(words, 1) if word.endswith(",")), len(words))
-        named = " ".join(words[:head]).rstrip(",")
-        initials = "".join(part[0] for part in re.split(r"[\s-]+", named) if part).upper()
+        cited = " ".join(words[:head]).rstrip(",")
+        initials = "".join(part[0] for part in re.split(r"[\s-]+", cited) if part).upper()
         if len(match[1]) > 1 and initials == match[1]:
             # the member's name spelled out, such as an acronym's expansion, cites nothing
             continue
-        line = _line_at(shown, start)
-        cited = f"{match[1]}, {named}"
-        target, reason, advice = member(match[1], page)
         if target is None:
             if reason:
-                unresolved.append({"page": page, "line": line, "text": cited, "reason": reason})
+                unresolved.append({"page": page, "line": line, "text": f"{match[1]}, {cited}", "reason": reason})
             continue
-        # The heading is the longest run of these words that the page holds; one
-        # word alone is a heading only where the words end there, at a comma, or
-        # before a word in small letters.
-        # A possessive ending, as in "Independent assessment's conditions", is no part of the heading.
-        anchors = tuple(
-            _anchor_slug(re.sub(r"['\u2019]s$", "", " ".join(words[:count]).rstrip(",")))
-            for count in range(len(words), 0, -1)
-            if count > 1 or count == len(words) or words[0].endswith(",") or not words[1][:1].isupper()
-            or re.search(r"['\u2019]s$", words[0])
-        )
-        citations.append(Citation(page, line, "plain", cited, target, anchors, label=reason, advice=advice))
+        # no name the member holds: a dead citation, whose anchor resolves to nothing
+        citations.append(Citation(page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, advice=advice))
     # A letter written at an element is its id; its citation names the label.
     for line, cited, label in _lettered(text)[1]:
         citations.append(Citation(page, line, "label", cited, page, (label,)))
@@ -2553,13 +2661,14 @@ def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
 
 
 def _citations(
-    bound: Surfaces, pages: _Pages, path: Path, basis_root: Path | None, member: Any
+    bound: Surfaces, pages: _Pages, path: Path, basis_root: Path | None, member: Any,
+    targets: "_Targets | None" = None,
 ) -> tuple[list[Citation], list[dict[str, Any]]]:
     """The citations one read page makes outside its generated regions."""
     text = pages.texts[path]
     skip = _skip_lines(bound, path, text.splitlines())
     citations, unresolved = _page_citations(
-        text, path, member, pages.documents[path], basis_root, path in bound.definitions
+        text, path, member, pages.documents[path], basis_root, path in bound.definitions, targets
     )
     return (
         [citation for citation in citations if citation.line not in skip],
@@ -2855,7 +2964,7 @@ def check_references(
                 definition=path in bound.definitions,
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
-            citations, ambiguous = _citations(bound, pages, path, basis_root, member)
+            citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
@@ -3118,7 +3227,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         shown = _shown(path, bound.root)
         listed: list[dict[str, Any]] = []
         if page is not None:
-            citations, _ = _citations(bound, pages, path, basis_root, member)
+            citations, _ = _citations(bound, pages, path, basis_root, member, targets)
             # a citation is listed under the one heading it binds, or, where its words
             # name several headings, under each of them
             listed.extend(

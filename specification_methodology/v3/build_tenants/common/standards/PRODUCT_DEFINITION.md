@@ -706,11 +706,17 @@ the Product with the same name changes nothing. A name that is no standard
 is a dead citation where a page of the Product has that name, since that
 page is cited by a relative link, or where it is a near spelling of a
 standard's name, such as GLOSARY; other capitals before a comma, such as
-"JSON, Markdown", cite nothing. In the plain form the heading is the longest
-run of the words, up to a sentence mark, that the page holds, without a
-possessive ending; one word alone counts only where the words end, at a
-comma or before a word in small letters, and words that spell out the
-member's name, such as an acronym's expansion, cite nothing. A dead
+"JSON, Markdown", cite nothing. A plain citation is resolved against the
+names its member really holds, never by a guess at where a heading ends: it
+binds the longest heading whose words the citation carries in full, the
+heading's own punctuation included and whatever their case, a possessive
+ending or a mark after its last word aside, or the longest run of its words
+whose anchor is an alias or an `id` attribute of the member; one word alone
+binds only where the words end after it or go on in small letters. Words that
+open with a capital and a small letter and bind no name are a dead citation;
+words that open otherwise, such as `QA cadence`, cite only a name the member
+holds; and words that spell out the member's name, such as an acronym's
+expansion, cite nothing. A dead
 citation's message names the page it was resolved against and how: the
 method's standard of the name, or the page a link's or field's path names,
 and whether that page exists; where one other page of the Product holds
@@ -720,8 +726,8 @@ the heading is now and gives the link to write.
 The check resolves these citation forms and no other: a relative Markdown
 link to a page, with or without a fragment, inline or by a reference definition; the plain form, the
 member's name and the heading's words as written, capitals included, which
-the check finds by the capital and small letter its words open with and
-matches to a heading whatever the case of the rest, also with the member's name in backticks, such
+the check finds by the capital its words open with and matches to a name the
+member holds whatever the case of the rest, also with the member's name in backticks, such
 as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
 address in a field of the Product Definition. A plain citation binds one
 heading: the longest whose words it carries in full, never a shorter one its

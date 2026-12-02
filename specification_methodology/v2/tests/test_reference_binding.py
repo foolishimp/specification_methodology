@@ -3218,10 +3218,90 @@ class OneHeadingPerCitation(unittest.TestCase):
             report = check_references(definition, store=store)
             found = [item for item in report["breaches"] if item["path"].endswith("owners.md")]
             self.assertEqual([(item["line"], item["kind"], item["text"]) for item in found],
-                             [(5, "dead-citation", "LEDGER, Change record holds each change")])
+                             [(5, "dead-citation", "LEDGER, Change record")])
             self.assertIn("2 headings with these words, change-record and change-record-1", found[0]["instead"])
             # the longer heading is held once and stays bound
             self.assertEqual(self.listed(definition, store, "LEDGER#Change record owner"), [3])
+
+
+class EveryHeadingOfTheStandards(unittest.TestCase):
+    """The owner's independent review of rc.10, finding 1: a plain citation is resolved against
+    the headings its member really holds, longest first, the heading's own punctuation included,
+    never by a pattern that guesses where a heading ends. Every heading of every standard the
+    payload ships, cited as written, binds that heading, and `--cited` lists it there."""
+
+    def project(self, root: Path) -> tuple[Path, Path, list[tuple[str, int, str, str]]]:
+        definition = product(root)
+        with_tenant(definition, implementation=["./build_tenants/main/src/#code", "./build_tenants/main/payload/"])
+        standards = root / "build_tenants/main/payload/standards"
+        expected: list[tuple[str, int, str, str]] = []
+        lines = ["# Citations", ""]
+        for page in sorted((SOURCE / "standards").glob("*.md")):
+            text = page.read_text(encoding="utf-8")
+            write(standards / page.name, text)
+            seen: dict[str, int] = {}
+            for _, title in reference_binding._headings(text.splitlines()):
+                base = reference_binding._anchor_slug(title)
+                seen[base] = seen.get(base, 0) + 1
+                lines.append(f"See {page.stem}, {title}.")
+                expected.append((page.stem, len(lines), title, base))
+        page = write(root / "specification/requirements/CITES.md", "\n".join(lines) + "\n")
+        repeated = {(member, base) for member, _, _, base in expected
+                    if sum(1 for other, _, _, b in expected if (other, b) == (member, base)) > 1}
+        return definition, page, [item for item in expected if (item[0], item[3]) not in repeated]
+
+    def test_every_heading_cited_as_written_binds_that_heading(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition, page, expected = self.project(Path(temporary))
+            self.assertGreater(len(expected), 700)
+            report = check_references(definition)
+            self.assertEqual([item for item in report["breaches"] if item["path"].endswith("CITES.md")], [])
+            bound = reference_binding.definition_surfaces(definition)
+            pages = reference_binding._read_pages(bound)
+            member = reference_binding._members(pages.labels, None, bound.root, bound)
+            targets = reference_binding._Targets()
+            citations, _ = reference_binding._citations(bound, pages, page.resolve(), None, member, targets)
+            found = {(citation.target.stem, citation.line): targets.bound(citation) for citation in citations}
+            self.assertEqual({(stem, line): base for stem, line, _, base in expected},
+                             {key: found.get(key) for stem, line, _, _ in expected for key in [(stem, line)]})
+
+    def test_a_heading_with_a_colon_or_a_parenthesis_is_listed_by_cited(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            definition, _, expected = self.project(Path(temporary))
+            marked = [item for item in expected if re.search(r"[:(]", item[2])]
+            self.assertEqual(len(marked), 25)
+            for stem, line, title, _ in marked + [item for item in expected if item[2] in {
+                    "QA cadence and repair rechecks", "WHAT, HOW and work carriers", "UX", "Procedures"}]:
+                with self.subTest(f"{stem}, {title}"):
+                    code, output = run_main("check-references", "--definition", str(definition),
+                                            "--cited", f"{stem}#{title}")
+                    self.assertEqual(code, 0, output)
+                    self.assertIn(f"specification/requirements/CITES.md:{line}: plain: {stem}, {title}\n", output)
+
+    def test_text_after_a_member_that_opens_with_no_small_letter_binds_a_heading_or_cites_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            with_tenant(definition, implementation=["./build_tenants/main/src/#code", "./build_tenants/main/payload/"])
+            write(root / "build_tenants/main/payload/standards/SPEC_METHOD.md",
+                  "# Spec Method\n\n## Foundation to law: change management and ambiguity\n\n"
+                  "## Foundation to law: chain, outcome and build-tenant binding\n\n## QA cadence\n\n## Procedures\n")
+            write(root / "specification/requirements/CITES.md", (
+                "# Cites\n\n"
+                "See SPEC_METHOD, Foundation to law: change management and ambiguity.\n"  # 3
+                "See SPEC_METHOD, QA cadence, and JSON, Markdown and text.\n"  # 4
+                "See SPEC_METHOD, P3 and P5; SPEC_METHOD, Procedures Before Work.\n"  # 5
+                "See SPEC_METHOD, Foundation to law for its premises.\n"  # 6
+            ))
+            report = check_references(definition)
+            dead = [(item["line"], item["text"]) for item in report["breaches"] if item["path"].endswith("CITES.md")]
+            self.assertEqual(dead, [(5, "SPEC_METHOD, Procedures Before Work"), (6, "SPEC_METHOD, Foundation to law for its premises")])
+            listing = cited_by(definition, "SPEC_METHOD#Foundation to law: change management and ambiguity")
+            self.assertEqual([item["line"] for item in listing["citations"]], [3])
+            listing = cited_by(definition, "SPEC_METHOD#Foundation to law: chain, outcome and build-tenant binding")
+            self.assertEqual(listing["citations"], [])
+            listing = cited_by(definition, "SPEC_METHOD#QA cadence")
+            self.assertEqual([(item["line"], item["text"]) for item in listing["citations"]], [(4, "SPEC_METHOD, QA cadence")])
 
 
 class InvisibleTargets(unittest.TestCase):
