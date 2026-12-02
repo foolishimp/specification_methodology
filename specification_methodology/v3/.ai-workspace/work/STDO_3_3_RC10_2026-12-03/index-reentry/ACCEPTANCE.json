@@ -1,0 +1,166 @@
+{
+ "kind": "purpose-context.index-reentry-record",
+ "index_id": "stdo-sdlc-workflow",
+ "standing": "Author re-entry under PC-G02: each marked rule read against its present grounds at the development source, then accepted in one pass. No assessment or verdict; the index stays unassessed and every delivery reports covered: false.",
+ "source": "specification_methodology/v3/build_tenants/common/standards at the branch head after 7f8189c91",
+ "ground_diff": "rc.9-work/last-repair/runs/marked-diff.txt (the lock's ground text against the head's, per marked rule)",
+ "runs": {
+  "check_before": {
+   "path": "rc.10-work/runs/bi-check-pre.json",
+   "sha256": "f68ba72251ea17552924c2b325af57a421077b1c1a8fa0dacb1a71babbc5d78d",
+   "status": "review, 15 rules marked"
+  },
+  "check_with_w41": {
+   "path": "rc.10-work/runs/bi-check-w41.json",
+   "sha256": "da5d2cb4977932687cf2810fbb107e9aa2ee04f58fa28b4c075c736d506487dd",
+   "status": "review, 16 rules marked"
+  },
+  "accept": {
+   "path": "rc.10-work/runs/bi-accept.json",
+   "sha256": "105856cc2227dd98ca46e36485b46c0be1b207f0ec266905193a67bf92d6c0da",
+   "status": "built, 16 accepted"
+  },
+  "check_after": {
+   "path": "rc.10-work/runs/bi-check-post.json",
+   "sha256": "1d62530ae708468e5ca66f3a7c8a1a00a5384859d55c6a2dfc2b8d2e8b77687c",
+   "status": "both indexes current"
+  }
+ },
+ "rules": [
+  {
+   "id": "W03",
+   "grounds_read": [
+    "TICKETS, Carrier selection"
+   ],
+   "reading": "a direction word (\"the first matching row below\") became a name (\"of the Condition table\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W07",
+   "grounds_read": [
+    "SDLC_DEFAULTS, Selected default flow"
+   ],
+   "reading": "a direction word (\"the causal routes below\", \"the verification and stopping rules below\") became a name (links to Causal triage and Verification and stopping); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W11",
+   "grounds_read": [
+    "SDLC_DEFAULTS, Selected default flow"
+   ],
+   "reading": "a direction word (\"the causal routes below\", \"the verification and stopping rules below\") became a name (links to Causal triage and Verification and stopping); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W12",
+   "grounds_read": [
+    "ACTIVATION, Totality and refinement"
+   ],
+   "reading": "a direction word (\"the law below\", \"the layer above\", \"the induction above\") became a name (Complete enclosing-relation admission, \"the transformation it refines\", \"the induction of faithful refinement\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W14",
+   "grounds_read": [
+    "EVALUATION, Independent assessment",
+    "SDLC_DEFAULTS, Verification and stopping"
+   ],
+   "reading": "EVALUATION: \"the evidence conditions above\" became \"the evidence conditions\". SDLC_DEFAULTS: a new paragraph (list citers with `stdo check-references --cited` before renaming, moving or removing something a page cites; run `stdo check-references` after editing pages and before closing the work; source SPEC_METHOD, Citing and checking). W14 claims the review protocol and the independence of the assessor; the new paragraph is about citations and makes nothing W14 states untrue or incomplete for that claim. W41 carries the new obligation.",
+   "decision": "accepted as stated, not restated"
+  },
+  {
+   "id": "W17",
+   "grounds_read": [
+    "EXECUTIVE_BASELINE, Technical triage, severity, priority and boundary effect"
+   ],
+   "reading": "a direction word (\"the selected review-flow severity convention below\") became a name (a link to Selected 1-5 severity convention); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W18",
+   "grounds_read": [
+    "ACTIVATION, Totality and refinement"
+   ],
+   "reading": "a direction word (\"the law below\", \"the layer above\", \"the induction above\") became a name (Complete enclosing-relation admission, \"the transformation it refines\", \"the induction of faithful refinement\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W20",
+   "grounds_read": [
+    "EXECUTIVE_BASELINE, QA cadence and repair rechecks"
+   ],
+   "reading": "a direction word (\"the independent recheck below\") became a name (\"independent recheck\", whose conditions the same paragraph lists); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W21",
+   "grounds_read": [
+    "EXECUTIVE_BASELINE, QA cadence and repair rechecks"
+   ],
+   "reading": "a direction word (\"the independent recheck below\") became a name (\"independent recheck\", whose conditions the same paragraph lists); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W29",
+   "grounds_read": [
+    "ACTIVATION, Closed result and reuse"
+   ],
+   "reading": "a direction word (\"the three invalidators below\") became a name (\"its three invalidators\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W33",
+   "grounds_read": [
+    "ACTIVATION, Totality and refinement",
+    "SDLC_DEFAULTS, Verification and stopping"
+   ],
+   "reading": "ACTIVATION: the three direction words of W12 and W18 became names. SDLC_DEFAULTS: the new paragraph of W14. W33 claims continuation, the stop routes and the return at the activation boundary; the closure conjunction is W23, on which W33 depends. The new paragraph makes nothing W33 states untrue or incomplete for that claim. W41 carries the new obligation.",
+   "decision": "accepted as stated, not restated"
+  },
+  {
+   "id": "W35",
+   "grounds_read": [
+    "RELEASE, Successor baseline conservation (STDO-UP-015)"
+   ],
+   "reading": "a direction word (\"its value's wording above\") became a name (\"the wording of its value\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W36",
+   "grounds_read": [
+    "TICKETS, Carrier selection"
+   ],
+   "reading": "a direction word (\"the first matching row below\") became a name (\"of the Condition table\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W39",
+   "grounds_read": [
+    "TICKETS, Carrier selection"
+   ],
+   "reading": "a direction word (\"the first matching row below\") became a name (\"of the Condition table\"); the sentence keeps its meaning and the rule states nothing that rests on the word; its quotation still lies in its grounds (the build checks it)",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W40",
+   "grounds_read": [
+    "ACTIVATION, Work state and restart",
+    "ACTIVATION, Effects",
+    "ACTIVATION, Closed result and reuse",
+    "TICKETS, Carrier selection"
+   ],
+   "reading": "a direction word (\"the consequences below\", \"the predicate above\", \"the three invalidators below\", \"the first matching row below\") became a name (\"the family table's consequences\", \"whether the intended effect occurred\", \"its three invalidators\", \"of the Condition table\"); the sentence keeps its meaning and the rule states nothing that rests on the word",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W41",
+   "grounds_read": [
+    "SDLC_DEFAULTS, Verification and stopping",
+    "SPEC_METHOD, Citing and checking"
+   ],
+   "reading": "New rule (commit 6a6f6f35e): obligation, empty selector (no purpose fact denotes renaming or editing pages, so none is manufactured; the text carries its triggers), depends on W23 (the closure the check precedes). Its two quotations are the SPEC_METHOD sentences on listing citers and on running the check; the alias sentence is carried in shorter words. Read: both grounds in full at head.",
+   "decision": "accepted (new: no earlier lock entry)"
+  }
+ ],
+ "restated": []
+}
