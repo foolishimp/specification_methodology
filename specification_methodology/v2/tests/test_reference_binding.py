@@ -3303,7 +3303,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_the_known_limits_are_stated(self) -> None:
         """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
         limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("REQ-STOK-002", "--cited <id>", "`freezer section 2`", "write it in code",
+        for words in ("REQ-STOK-002", "--cited <id>", "`recipe step 1`", "write it in code",
                       "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`",
                       "bound to that shorter heading"):
             self.assertIn(words, limits)

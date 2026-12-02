@@ -790,11 +790,11 @@ The check reads forms, not meaning, and these limits bind the author
   citers with `--cited <id>`.
 - Domain text that names its own thing with section, step, row, line or
   version and a number, such as `version 2 of the paper list`,
-  `freezer section 2`, `recipe step 1` or `lot log line 12`, is reported as a position
-  or a version outside code, and no waiver exists. Reword it to name the
-  thing by its own name or id, such as the freezer's shelf F2 or the step
-  Brown the onions, or, where the number is a literal value, write it in
-  code, which holds no position.
+  `recipe step 1` or `lot log line 12`, or a freezer's section by its
+  number, is reported as a position or a version outside code, and no
+  waiver exists. Reword it to name the thing by its own name or id, such as
+  the freezer's shelf F2 or the step Brown the onions, or, where the number
+  is a literal value, write it in code, which holds no position.
 - The forms the check does not resolve, an HTML anchor, a bare path in
   prose, prose that names a section, the plain form in lower case, a comment
   in a code file and a string in a JSON file other than a Product
