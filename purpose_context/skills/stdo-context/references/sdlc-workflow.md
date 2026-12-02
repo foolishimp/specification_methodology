@@ -6,7 +6,8 @@ diagnosis, lawful re-entry, bounded repair/rechecks, exact review, boundary
 decisions, staleness and evidence reuse. Five additive continuity rules retain
 ticket/carrier authority, bounded qualified context, declared capacity handling,
 before-return facts/results and current-state resumption. W41 lists citers
-before a rename and runs the reference check before close. The purpose, fact meanings and rule lineages remain. Rules whose
+before a rename, keeps a renamed heading's alias, retargets a moved page and
+writes the names record, then runs the reference check, before close. The purpose, fact meanings and rule lineages remain. Rules whose
 source grounds changed are re-entered against the released text; W11
 distinguishes Product end state from current Goals epics, and W35's selector
 includes successor `product_acceptance`, so the predecessor-disposition

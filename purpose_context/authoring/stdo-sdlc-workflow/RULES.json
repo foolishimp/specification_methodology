@@ -1327,9 +1327,10 @@
       "precedence": [],
       "quotes": [
         "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id.",
-        "After editing pages and before closing the work, run `stdo check-references` and repair each breach it reports"
+        "A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page.",
+        "After editing pages and before closing the work, run `stdo record-names --write`, then `stdo check-references`, and repair each breach."
       ],
-      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps each earlier name as an alias, an anchor on the one line directly after the heading; each rename adds one. After editing pages and before closing the work, run `stdo check-references` and repair each breach it reports.",
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --write`, then `stdo check-references`, and repair each breach; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
       "unknowns": [],
       "when": {
         "all": [],
