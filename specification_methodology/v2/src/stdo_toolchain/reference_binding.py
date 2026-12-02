@@ -1430,6 +1430,8 @@ def _lettered(text: str) -> tuple[set[str], list[tuple[int, str, str]]]:
         if shown[start:].lstrip().startswith("|"):
             spans.append(match.span())
             cited.append((match.start(), match.group(0), re.findall(r"\(([a-z]|[ivx]{2,4})\)", match.group(0))))
+    # "ID (x)" cites the label in the section ID opens; it writes no label here.
+    spans.extend(match.span() for match in _ID_LABEL.finditer(shown))
     labels = {
         f"{section(_line_at(shown, match.start()))}({match[1]})"
         for match in _LABEL.finditer(shown)
@@ -1839,6 +1841,104 @@ def _names_method_release(value: str, basis_values: frozenset[str]) -> bool:
     return any(version in basis_values for version in versions)
 
 
+# An element's id as a page writes it: capitals and digits in parts joined by hyphens,
+# such as REQ-LOAN-001, LP-PERIOD or F13-R9.
+_ID_TOKEN = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)(?![\w-]|\.\w)")
+# Where a page declares an element's id: opening a heading, opening a list item
+# ("- ID:" or "- ID,"), or in a table's Id column.
+_ID_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*(?:[ \t:.,]|$)")
+_ID_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*[ \t]*[:,]")
+_ID_COLUMN = re.compile(r"^[ \t]*\|?[ \t]*[`*_]*(?:id|ids|identifier)[`*_]*[ \t]*\|", re.I)
+_TABLE_RULE = re.compile(r"^[ \t]*\|?[ \t]*:?-+")
+_ID_LABEL = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[ \t]+\(([a-z]|[ivx]{2,4})\)")
+
+
+def _id_shape(ident: str) -> tuple[str, str]:
+    """A declared id's shape: its prefix up to its last hyphen and the kind of its last part."""
+    prefix, _, last = ident.rpartition("-")
+    kind = "digits" if last.isdigit() else "letters" if last.isalpha() else "mixed"
+    return prefix + "-", kind
+
+
+def _element_ids(text: str) -> dict[str, int]:
+    """The ids a Markdown page declares at its elements, each with the line of its
+    heading where a heading opens with it (0 for a row or an item)."""
+    found: dict[str, int] = {}
+    shown = _visible(text, spans=True).split("\n")
+    in_column = False
+    for number, line in enumerate(shown, 1):
+        heading = _ID_HEADING.match(line)
+        if heading:
+            found[heading[1]] = number
+            in_column = False
+            continue
+        item = _ID_ITEM.match(line)
+        if item:
+            found.setdefault(item[1], 0)
+        if _ID_COLUMN.match(line):
+            in_column = True
+            continue
+        if in_column:
+            if not line.strip().startswith("|") and "|" not in line:
+                in_column = False
+                continue
+            if _TABLE_RULE.match(line):
+                continue
+            cell = line.strip().lstrip("|").split("|", 1)[0].strip().strip("`*_ ")
+            if _ID_TOKEN.fullmatch(cell):
+                found.setdefault(cell, 0)
+    return found
+
+
+def _dead_ids(
+    text: str,
+    page: Path,
+    skip: set[int],
+    elements: dict[str, tuple[Path, int]],
+    known: set[str],
+    shapes: dict[tuple[str, str], str],
+    targets: "_Targets",
+) -> list[tuple[int, str, str]]:
+    """Each id citation in a page that resolves to nothing: (line, text, advice)."""
+    shown = _visible(text)
+    found: list[tuple[int, str, str]] = []
+    labelled: set[int] = set()
+    for match in _ID_LABEL.finditer(shown):
+        line = _line_at(shown, match.start())
+        ident, letter = match[1], match[2]
+        labelled.add(match.start(1))
+        if line in skip or ident not in elements:
+            continue
+        holder, heading = elements[ident]
+        if not heading:
+            continue
+        lines = (_read_text(holder) or "").splitlines()
+        anchor = _section_anchors(lines)[heading - 1] if heading <= len(lines) else ""
+        anchors = targets.anchors(holder) or frozenset()
+        if f"{anchor}({letter})" not in anchors:
+            found.append((line, f"{ident} ({letter})", (
+                f"the section {ident} opens writes no label ({letter}) at an element; "
+                f"cite a label it writes or the element's own id")))
+    # An id inside a link is cited by the link, which the link check resolves.
+    linked = [match.span() for match in _INLINE_LINK.finditer(shown)]
+    for match in _ID_TOKEN.finditer(shown):
+        ident = match[1]
+        line = _line_at(shown, match.start())
+        if line in skip or ident in known or match.start(1) in labelled:
+            continue
+        if any(start <= match.start(1) < end for start, end in linked):
+            continue
+        example = shapes.get(_id_shape(ident))
+        if example is None:
+            continue
+        found.append((line, ident, (
+            f"no page of this Product declares {ident}, an id of the form of {example}; "
+            f"cite an id a page declares, at a heading, a list item or a table's Id column, "
+            f"or declare this one at its element")))
+    found.sort()
+    return found
+
+
 def _declared_ids(
     document: Any, text: str, place: str, basis_values: frozenset[str] = frozenset()
 ) -> set[str]:
@@ -2006,6 +2106,9 @@ class _Pages:
     protocol_ids: set[str]
     held: set[str]
     declared: set[str]
+    # The ids the Product's Markdown pages declare at elements, with the page and the
+    # line of the heading each opens (0 where a row or an item declares it).
+    elements: dict[str, tuple[Path, int]] = field(default_factory=dict)
 
 
 def _read_pages(bound: Surfaces) -> _Pages:
@@ -2083,7 +2186,13 @@ def _read_pages(bound: Surfaces) -> _Pages:
         texts[path] = text
         documents[path] = document
         place_of[path] = place
-    return _Pages(labels, not_read, invalid, texts, documents, place_of, protocol_ids, held, declared)
+    elements: dict[str, tuple[Path, int]] = {}
+    for path, text in texts.items():
+        if path.suffix.lower() in _MARKDOWN_SUFFIXES and place_of[path] not in SKIPPED_PLACES:
+            for ident, heading in _element_ids(text).items():
+                if ident not in elements or (heading and not elements[ident][1]):
+                    elements[ident] = (path, heading)
+    return _Pages(labels, not_read, invalid, texts, documents, place_of, protocol_ids, held, declared, elements)
 
 
 def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
@@ -2186,6 +2295,16 @@ def check_references(
     member = _members(labels, basis_root, bound.root, bound)
     targets = _Targets()
     unresolved: list[dict[str, Any]] = []
+    # An id citation is checked only where it has the shape of an id the Product declares;
+    # it resolves to an id a page of the Product or a standard of the basis declares.
+    elements = pages.elements
+    shapes: dict[tuple[str, str], str] = {}
+    for ident in sorted(elements):
+        shapes.setdefault(_id_shape(ident), ident)
+    known = set(elements) | set(declared)
+    if basis_root is not None:
+        for standard in sorted((basis_root / "standards").rglob("*.md")):
+            known |= set(_element_ids(_read_text(standard) or ""))
 
     anchors = _Anchors()
     declared_pattern = _declared_pattern(declared)
@@ -2240,6 +2359,11 @@ def check_references(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
                 for item in ambiguous
             )
+            if path.suffix.lower() in _MARKDOWN_SUFFIXES:
+                found.extend(
+                    Breach(shown, line, "dead-citation", cited, False, advice)
+                    for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets)
+                )
         found.sort(key=lambda breach: breach.line)
         breaches.extend(found)
 
@@ -2273,7 +2397,7 @@ def check_references(
             for label, path in bound.surfaces
         ],
         "fixtures": [_shown(path, bound.root) for path in bound.fixtures],
-        "declared_ids": sorted(declared),
+        "declared_ids": sorted(set(declared) | set(elements)),
         "basis": bound.basis,
         "adoption_recorded": bound.adoption_recorded,
         "standing": standing(bound.adoption_recorded),

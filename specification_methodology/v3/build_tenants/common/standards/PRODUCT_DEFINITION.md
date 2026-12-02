@@ -644,7 +644,17 @@ that is another heading's anchor or alias in the same page makes the
 report invalid. A lettered
 citation cites the label in the section that holds it: one whose section
 writes no such label at an element is a dead citation, and one that names
-another section, such as "premise (c) of" a link, is not resolved. The
+another section, such as "premise (c) of" a link, is not resolved. An
+element's id is declared where a page writes it at the element: opening a
+heading, opening a list item as "- ID:" or "- ID,", or in a table's Id
+column; the report lists the ids it learned as `declared_ids`. A token
+shaped like a declared id, with the same prefix and the same kind of
+ending, digits or letters, that no page of the Product and no standard of
+the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared
+REQ-LOAN-001; a token of no declared shape, such as SHA-256, and an id in
+code or inside a link, which the link resolves, are not read as one. A
+label after an id, "ID (x)", cites the label (x) in the section that ID's
+heading opens. The
 member's name in the plain form names the method's standard of that name:
 the basis's, or, in the method's own source project, where a tree on a
 declared surface holds `standards/SPEC_METHOD.md`, that tree's. A page of

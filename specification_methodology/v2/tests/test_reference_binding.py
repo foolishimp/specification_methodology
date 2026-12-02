@@ -2363,6 +2363,53 @@ class CitationForms(unittest.TestCase):
                              [("build_tenants/main/payload/plugins/references/GUIDE.md", 3)])
 
 
+class DeadIds(unittest.TestCase):
+    """SPEC_METHOD, Reference binding: an element is cited by its id, and the check reports
+    a citation that resolves to nothing. The check learns the ids the Product declares from
+    its pages: an id that opens a heading, a table's Id column, a list item "- ID:" or
+    "- ID,". A token of the shape of a declared id (its prefix up to its last hyphen and the
+    kind of its last part) that no page declares is a dead citation, as is a label "ID (x)"
+    that the section ID opens writes at no element."""
+
+    LOANS = (
+        "# Loan Requirements\n\n| Id | Rule |\n|----|------|\n"
+        "| LP-PERIOD | A loan runs one period. |\n| LP-LIMIT | Three loans at once. |\n\n"
+        "### REQ-LOAN-001 Check out a tool\n\nAcceptance:\n\n"
+        "- (a) The member holds a card.\n- (b) The tool is free.\n- (c) The desk records it.\n\n"
+        "### REQ-LOAN-002 Return a tool\n\nReturns close the loan under LP-PERIOD and REQ-LOAN-001 (c).\n"
+    )
+    RENEWALS = (
+        "# Renewal Requirements\n\n**Family**: REQ-REN-*\n\n### REQ-REN-001 Renew a loan\n\n"
+        "Renewal is refused under REQ-LOAN-099.\n"  # 7: never declared
+        "A renewal keeps LP-RENEWALS.\n"  # 8: a removed row
+        "A renewal follows REQ-LOAN-002 and LP-LIMIT.\n"  # 9: declared
+        "The desk refuses by REQ-LOAN-001 (e).\n"  # 10: a label the section does not write
+        "Encoded as UTF-8 with SHA-256 digests.\n"  # 11: no declared shape
+        "In code, `REQ-LOAN-777` is not read; see [the rule](LOANS.md#req-loan-002-return-a-tool).\n"
+    )
+
+    def test_an_id_that_no_page_declares_is_a_dead_citation(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/LOANS.md", self.LOANS)
+            write(root / "specification/requirements/RENEWALS.md", self.RENEWALS)
+            report = check_references(definition)
+            dead = [(line, text) for path, line, kind, text in lines_of(report) if kind == "dead-citation"]
+            self.assertEqual(dead, [(7, "REQ-LOAN-099"), (8, "LP-RENEWALS"), (10, "REQ-LOAN-001 (e)")])
+            advice = {item["line"]: item["instead"] for item in report["breaches"]}
+            self.assertIn("no page of this Product declares REQ-LOAN-099", advice[7])
+            self.assertIn("the section REQ-LOAN-001 opens writes no label (e)", advice[10])
+            self.assertTrue(
+                {"LP-PERIOD", "LP-LIMIT", "REQ-LOAN-001", "REQ-LOAN-002", "REQ-REN-001"} <= set(report["declared_ids"])
+            )
+            # the removed row's citers are listed by its id
+            listing = cited_by(definition, "LP-RENEWALS")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/RENEWALS.md", 8)])
+
+
 class SupersededRecords(unittest.TestCase):
     """A design or decision record whose declared status is superseded is a record: the check
     reports no dead citation and no exact value in it, and its positions still count."""
@@ -2384,9 +2431,10 @@ class SupersededRecords(unittest.TestCase):
             self.assertEqual(lines_of(report), [("build_tenants/main/design/adrs/ADR-001-event-ledger.md", 10, "ordinal", "step 3")])
             self.assertEqual(report["places"]["superseded-record"], ["build_tenants/main/design/adrs/ADR-001-event-ledger.md"])
             write(adr, self.ADR.format(status="active"))
+            # an active record is checked: ADR-002, which no record declares, is a dead id
             self.assertEqual(
-                [kind for _, _, kind, _ in lines_of(check_references(definition))],
-                ["release-version", "ordinal", "dead-citation"],
+                [(line, kind) for _, line, kind, _ in lines_of(check_references(definition))],
+                [(6, "dead-citation"), (10, "release-version"), (10, "ordinal"), (10, "dead-citation")],
             )
             # a status on a requirement surface is not a design record's
             write(root / "specification/requirements/README.md", self.ADR.format(status="superseded").replace("../README.md", "../INTENT.md"))
