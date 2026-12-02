@@ -7,281 +7,350 @@ from the tag the generator names, and the retitles that the
 reference-binding work recorded in `RETITLES.json`. Its `--check` mode
 refuses a page that differs from what it would write.
 
-The predecessor's headings carried numbers, and a link to a numbered anchor,
-such as `#9-evidence`, resolves to nothing in this release. Each row gives a
-numbered heading of the predecessor and its anchor, and the heading and
-anchor that hold the same section now. The frame pages have no rows: this
-release generates each as a declaration, which copies no section. A Product
-cites a standard in plain words, the member's name and the present heading,
-such as SPEC_METHOD, Evidence of claims. The reference check names this page
-in its messages where the basis ships it.
+The predecessor's headings carried numbers, at every level of its standards,
+its frame pages and its plugin pages, and a link to a numbered anchor, such
+as `#9-evidence`, resolves to nothing in this release. Each row gives a
+numbered heading of the predecessor, its page and its anchor, and the page,
+heading and anchor that hold the same section now. A standard is named by
+its member's name, a frame page by `frames/` and its name, and another page
+by its path in the release, each without `.md`. A frame page of the
+predecessor copied its members' sections; this release generates each frame
+as a declaration that copies none, so the row of a frame's heading gives the
+member's heading that holds the section now. A number below a numbered
+heading, such as 2.4 where the predecessor numbered only 2, names no
+heading, and the map has no row for it. A Product cites a standard in plain
+words, the member's name and the present heading, such as SPEC_METHOD,
+Evidence of claims. The reference check names this page in its messages
+where the basis ships it and its row places the citation.
 
-| Member | Earlier heading | Earlier anchor | Present heading | Present anchor |
-|---|---|---|---|---|
-| ACTIVATION | 1. The step | `1-the-step` | The step | `the-step` |
-| ACTIVATION | 2. Context construction under an envelope | `2-context-construction-under-an-envelope` | Context construction under an envelope | `context-construction-under-an-envelope` |
-| ACTIVATION | 3. Step results and disposition | `3-step-results-and-disposition` | Step results and disposition | `step-results-and-disposition` |
-| ACTIVATION | 4. Totality and refinement | `4-totality-and-refinement` | Totality and refinement | `totality-and-refinement` |
-| ACTIVATION | 5. Work state and restart | `5-work-state-and-restart` | Work state and restart | `work-state-and-restart` |
-| ACTIVATION | 6. Cost and proportionality | `6-cost-and-proportionality` | Cost and proportionality | `cost-and-proportionality` |
-| ACTIVATION | 7. Closed result and reuse | `7-closed-result-and-reuse` | Closed result and reuse | `closed-result-and-reuse` |
-| ASSURANCE | 1. Verification layers | `1-verification-layers` | Verification layers | `verification-layers` |
-| ASSURANCE | 2. Testing strategy taxonomy | `2-testing-strategy-taxonomy` | Testing strategy taxonomy | `testing-strategy-taxonomy` |
-| ASSURANCE | 3. Test authority | `3-test-authority` | Test authority | `test-authority` |
-| ASSURANCE | 4. Scenario bundle | `4-scenario-bundle` | Scenario bundle | `scenario-bundle` |
-| ASSURANCE | 5. Installed dev proof | `5-installed-dev-proof` | Installed dev proof | `installed-dev-proof` |
-| ASSURANCE | 6. Significant path coverage | `6-significant-path-coverage` | Significant path coverage | `significant-path-coverage` |
-| ASSURANCE | 7. Product testing frame set | `7-product-testing-frame-set` | Product testing frame set | `product-testing-frame-set` |
-| ASSURANCE | 8. Combinatorial coverage and testing value | `8-combinatorial-coverage-and-testing-value` | Combinatorial coverage and testing value | `combinatorial-coverage-and-testing-value` |
-| ASSURANCE | 9. Legitimate path and technical-debt erasure | `9-legitimate-path-and-technical-debt-erasure` | Legitimate path and technical-debt erasure | `legitimate-path-and-technical-debt-erasure` |
-| ASSURANCE | 10. Testing evidence composition | `10-testing-evidence-composition` | Testing evidence composition | `testing-evidence-composition` |
-| ASSURANCE | 11. Assurance subject acquisition and evaluation | `11-assurance-subject-acquisition-and-evaluation` | Assurance subject acquisition and evaluation | `assurance-subject-acquisition-and-evaluation` |
-| ASSURANCE | 12. Counterexample localisation | `12-counterexample-localisation` | Counterexample localisation | `counterexample-localisation` |
-| ASSURANCE | 13. End-to-end interface integration frame | `13-end-to-end-interface-integration-frame` | End-to-end interface integration frame | `end-to-end-interface-integration-frame` |
-| ASSURANCE | 14. Design-to-module evidence route | `14-design-to-module-evidence-route` | Design-to-module evidence route | `design-to-module-evidence-route` |
-| ASSURANCE | 15. Module-derived unit tests | `15-module-derived-unit-tests` | Module-derived unit tests | `module-derived-unit-tests` |
-| ASSURANCE | 16. Module lifecycle confirmation | `16-module-lifecycle-confirmation` | Module lifecycle confirmation | `module-lifecycle-confirmation` |
-| AXIOMATIC_CALCULUS | 1. Position | `1-position` | Position | `position` |
-| AXIOMATIC_CALCULUS | 2. Signature | `2-signature` | Signature | `signature` |
-| AXIOMATIC_CALCULUS | 3. Typed records | `3-typed-records` | Typed records | `typed-records` |
-| AXIOMATIC_CALCULUS | 4. Fundamental laws | `4-fundamental-laws` | Fundamental laws | `fundamental-laws` |
-| AXIOMATIC_CALCULUS | 5. Traversals and functor kinds | `5-traversals-and-functor-kinds` | Traversals and functor kinds | `traversals-and-functor-kinds` |
-| AXIOMATIC_CALCULUS | 6. Interpretation and models | `6-interpretation-and-models` | Interpretation and models | `interpretation-and-models` |
-| AXIOMATIC_CALCULUS | 7. Layers | `7-layers` | Layers | `layers` |
-| AXIOMATIC_CALCULUS | 8. Calculus identity | `8-calculus-identity` | Calculus identity | `calculus-identity` |
-| AXIOMATIC_CALCULUS | 9. Application boundary, imports and exclusions | `9-application-boundary-imports-and-exclusions` | Application boundary, imports and exclusions | `application-boundary-imports-and-exclusions` |
-| AXIOMATIC_CALCULUS | 10. Conformance obligations | `10-conformance-obligations` | Conformance obligations | `conformance-obligations` |
-| CONFORMANCE | 1. Counterexample cases | `1-counterexample-cases` | Counterexample cases | `counterexample-cases` |
-| CONFORMANCE | 2. Construction trials | `2-construction-trials` | Construction trials | `construction-trials` |
-| CONFORMANCE | 3. Recoverability | `3-recoverability` | Recoverability | `recoverability` |
-| CONFORMANCE | 4. Cases for method discriminators | `4-cases-for-method-discriminators` | Cases for method discriminators | `cases-for-method-discriminators` |
-| CONFORMANCE | 5. Discriminator coverage | `5-discriminator-coverage` | Discriminator coverage | `discriminator-coverage` |
-| DESIGN_MODULE | 1. Purpose and position | `1-purpose-and-position` | Purpose and position | `purpose-and-position` |
-| DESIGN_MODULE | 2. Graph-execution alignment and escalation | `2-graph-execution-alignment-and-escalation` | Graph-execution alignment and escalation | `graph-execution-alignment-and-escalation` |
-| DESIGN_MODULE | 3. Boundary closure evaluators | `3-boundary-closure-evaluators` | Boundary closure evaluators | `boundary-closure-evaluators` |
-| DESIGN_MODULE | 4. Functional bias and typing | `4-functional-bias-and-typing` | Functional bias and typing | `functional-bias-and-typing` |
-| DESIGN_MODULE | 5. Ontology-first design | `5-ontology-first-design` | Ontology-first design | `ontology-first-design` |
-| DESIGN_MODULE | 6. Prime law | `6-prime-law` | Prime law | `prime-law` |
-| DESIGN_MODULE | 7. Ontology and three-view design gate | `7-ontology-and-three-view-design-gate` | Ontology and three-view design gate | `ontology-and-three-view-design-gate` |
-| DESIGN_MODULE | 8. Theoretical framing | `8-theoretical-framing` | Theoretical framing | `theoretical-framing` |
-| DESIGN_MODULE | 9. Module taxonomy | `9-module-taxonomy` | Module taxonomy | `module-taxonomy` |
-| DESIGN_MODULE | 10. Realisation rules | `10-realisation-rules` | Realisation rules | `realisation-rules` |
-| DESIGN_MODULE | 11. Review | `11-review` | Review | `review` |
-| DESIGN_MODULE | 12. Adoption and relations | `12-adoption-and-relations` | Adoption and relations | `adoption-and-relations` |
-| EVALUATION | 1. Claims | `1-claims` | Claims | `claims` |
-| EVALUATION | 2. Separation | `2-separation` | Separation | `separation` |
-| EVALUATION | 3. Independent assessment | `3-independent-assessment` | Independent assessment | `independent-assessment` |
-| EVALUATION | 4. Review results | `4-review-results` | Review results | `review-results` |
-| EVALUATION | 5. Acceptance | `5-acceptance` | Acceptance | `acceptance` |
-| EVALUATION | 6. Conformance of realisations | `6-conformance-of-realisations` | Conformance of realisations | `conformance-of-realisations` |
-| EVALUATION | 7. Qualification of frames and of the method | `7-qualification-of-frames-and-of-the-method` | Qualification of frames and of the method | `qualification-of-frames-and-of-the-method` |
-| EXECUTIVE_BASELINE | 1. Canonical compression | `1-canonical-compression` | Canonical compression | `canonical-compression` |
-| EXECUTIVE_BASELINE | 2. Status and authority boundary | `2-status-and-authority-boundary` | Status and authority boundary | `status-and-authority-boundary` |
-| EXECUTIVE_BASELINE | 3. Engagement applicability | `3-engagement-applicability` | Engagement applicability | `engagement-applicability` |
-| EXECUTIVE_BASELINE | 4. Empirical revision boundary | `4-empirical-revision-boundary` | Empirical revision boundary | `empirical-revision-boundary` |
-| EXECUTIVE_BASELINE | 5. Profile terms | `5-profile-terms` | Profile terms | `profile-terms` |
-| EXECUTIVE_BASELINE | 6. Executive attention, evaluation and action | `6-executive-attention-evaluation-and-action` | Executive attention, evaluation and action | `executive-attention-evaluation-and-action` |
-| EXECUTIVE_BASELINE | 7. Non-hierarchical frame configuration | `7-non-hierarchical-frame-configuration` | Non-hierarchical frame configuration | `non-hierarchical-frame-configuration` |
-| EXECUTIVE_BASELINE | 8. Derived Executive frame | `8-derived-executive-frame` | Derived Executive frame | `derived-executive-frame` |
-| EXECUTIVE_BASELINE | 9. Derived Worker frame | `9-derived-worker-frame` | Derived Worker frame | `derived-worker-frame` |
-| EXECUTIVE_BASELINE | 10. Derived Reviewer frame | `10-derived-reviewer-frame` | Derived Reviewer frame | `derived-reviewer-frame` |
-| EXECUTIVE_BASELINE | 11. Derived generic specialist frame set | `11-derived-generic-specialist-frame-set` | Derived generic specialist frame set | `derived-generic-specialist-frame-set` |
-| EXECUTIVE_BASELINE | 12. Complete engagement transition | `12-complete-engagement-transition` | Complete engagement transition | `complete-engagement-transition` |
-| EXECUTIVE_BASELINE | 1. Existing authority selects the basis | `1-existing-authority-selects-the-basis` | Existing authority selects the basis | `existing-authority-selects-the-basis` |
-| EXECUTIVE_BASELINE | 2. Executive activates Worker | `2-executive-activates-worker` | Executive activates Worker | `executive-activates-worker` |
-| EXECUTIVE_BASELINE | 3. Worker returns to Executive | `3-worker-returns-to-executive` | Worker returns to Executive | `worker-returns-to-executive` |
-| EXECUTIVE_BASELINE | 4. Executive evaluates the work result | `4-executive-evaluates-the-work-result` | Executive evaluates the work result | `executive-evaluates-the-work-result` |
-| EXECUTIVE_BASELINE | 5A. Candidate does not require independent review | `5a-candidate-does-not-require-independent-review` | Candidate does not require independent review | `candidate-does-not-require-independent-review` |
-| EXECUTIVE_BASELINE | 5B. Candidate requires independent review | `5b-candidate-requires-independent-review` | Candidate requires independent review | `candidate-requires-independent-review` |
-| EXECUTIVE_BASELINE | 6. Reviewer returns to Executive | `6-reviewer-returns-to-executive` | Reviewer returns to Executive | `reviewer-returns-to-executive` |
-| EXECUTIVE_BASELINE | 7. Executive disposes and checkpoints | `7-executive-disposes-and-checkpoints` | Executive disposes and checkpoints | `executive-disposes-and-checkpoints` |
-| EXECUTIVE_BASELINE | 13. Handoff projection | `13-handoff-projection` | Handoff projection | `handoff-projection` |
-| EXECUTIVE_BASELINE | 14. Coverage application | `14-coverage-application` | Coverage application | `coverage-application` |
-| EXECUTIVE_BASELINE | 15. Missing-frame and re-entry application | `15-missing-frame-and-re-entry-application` | Missing-frame and re-entry application | `missing-frame-and-re-entry-application` |
-| EXECUTIVE_BASELINE | 16. Adoption or project-defined configuration | `16-adoption-or-project-defined-configuration` | Adoption or project-defined configuration | `adoption-or-project-defined-configuration` |
-| EXECUTIVE_BASELINE | 17. Actor binding and independence | `17-actor-binding-and-independence` | Actor binding and independence | `actor-binding-and-independence` |
-| EXECUTIVE_BASELINE | 18. Profile qualification | `18-profile-qualification` | Profile qualification | `profile-qualification` |
-| EXECUTIVE_BASELINE | 19. Baseline-specific basis and activation additions | `19-baseline-specific-basis-and-activation-additions` | Baseline-specific basis and activation additions | `baseline-specific-basis-and-activation-additions` |
-| EXECUTIVE_BASELINE | 20. Failure classification | `20-failure-classification` | Failure classification | `failure-classification` |
-| EXECUTIVE_BASELINE | 21. Anti-patterns | `21-anti-patterns` | Anti-patterns | `anti-patterns` |
-| EXECUTIVE_BASELINE | 22. Closure | `22-closure` | Closure | `closure` |
-| FOUNDATIONS | 1. Vocabulary of standing | `1-vocabulary-of-standing` | Vocabulary of standing | `vocabulary-of-standing` |
-| FOUNDATIONS | 2. Ontology | `2-ontology` | Ontology | `ontology` |
-| FOUNDATIONS | 3. Commitments | `3-commitments` | Commitments | `commitments` |
-| FOUNDATIONS | 4. Algebra | `4-algebra` | Algebra | `algebra` |
-| FOUNDATIONS | 5. Hypotheses | `5-hypotheses` | Hypotheses | `hypotheses` |
-| GLOSSARY | 1. Index contract | `1-index-contract` | Index contract | `index-contract` |
-| GLOSSARY | 2. Locator law | `2-locator-law` | Locator law | `locator-law` |
-| GLOSSARY | 3. Method identity | `3-method-identity` | Method identity | `method-identity` |
-| GLOSSARY | 4. Axiomatic calculus | `4-axiomatic-calculus` | Axiomatic calculus | `axiomatic-calculus` |
-| GLOSSARY | 5. Semantic resolution | `5-semantic-resolution` | Semantic resolution | `semantic-resolution` |
-| GLOSSARY | 6. Product-definition routing | `6-product-definition-routing` | Product-definition routing | `product-definition-routing` |
-| GLOSSARY | 7. Release publication | `7-release-publication` | Release publication | `release-publication` |
-| GLOSSARY | 8. Reference-frame evaluation | `8-reference-frame-evaluation` | Reference-frame evaluation | `reference-frame-evaluation` |
-| GLOSSARY | 9. Build tenancy | `9-build-tenancy` | Build tenancy | `build-tenancy` |
-| GLOSSARY | 10. Recursive product | `10-recursive-product` | Recursive product | `recursive-product` |
-| GLOSSARY | 11. Product assurance | `11-product-assurance` | Product assurance | `product-assurance` |
-| GLOSSARY | 12. Ambiguity governance | `12-ambiguity-governance` | Ambiguity governance | `ambiguity-governance` |
-| GLOSSARY | 13. World model | `13-world-model` | World model | `world-model` |
-| GLOSSARY | 14. Graph-native ODD | `14-graph-native-odd` | Graph-native ODD | `graph-native-odd` |
-| GLOSSARY | 15. Traversal occurrence | `15-traversal-occurrence` | Traversal occurrence | `traversal-occurrence` |
-| GLOSSARY | 16. Concepts of members without a declared context | `16-concepts-of-members-without-a-declared-context` | Concepts of members without a declared context | `concepts-of-members-without-a-declared-context` |
-| GLOSSARY | 17. Labels with several senses | `17-labels-with-several-senses` | Labels with several senses | `labels-with-several-senses` |
-| IDENTITY | 1. Position | `1-position` | Position | `position` |
-| IDENTITY | 2. Core law | `2-core-law` | Core law | `core-law` |
-| IDENTITY | 3. Readable and opaque identity | `3-readable-and-opaque-identity` | Readable and opaque identity | `readable-and-opaque-identity` |
-| IDENTITY | 4. Identity hierarchy | `4-identity-hierarchy` | Identity hierarchy | `identity-hierarchy` |
-| IDENTITY | 5. Authority split | `5-authority-split` | Authority split | `authority-split` |
-| IDENTITY | 6. Authority identity and conservation (STDO-UP-004) | `6-authority-identity-and-conservation-stdo-up-004` | Authority identity and conservation (STDO-UP-004) | `authority-identity-and-conservation-stdo-up-004` |
-| IDENTITY | 7. Default formats and overrides | `7-default-formats-and-overrides` | Default formats and overrides | `default-formats-and-overrides` |
-| IDENTITY | 8. Parsing | `8-parsing` | Parsing | `parsing` |
-| IDENTITY | 9. Release version boundary | `9-release-version-boundary` | Release version boundary | `release-version-boundary` |
-| IDENTITY | 10. Minimum questions | `10-minimum-questions` | Minimum questions | `minimum-questions` |
-| IDENTITY | 11. Examples | `11-examples` | Examples | `examples` |
-| IDENTITY | 12. Consequence for implementations | `12-consequence-for-implementations` | Consequence for implementations | `consequence-for-implementations` |
-| ODD | 1. Position | `1-position` | Position | `position` |
-| ODD | 2. Method role | `2-method-role` | Method role | `method-role` |
-| ODD | 3. Method composition | `3-method-composition` | Method composition | `method-composition` |
-| ODD | 4. Method library classes | `4-method-library-classes` | Method library classes | `method-library-classes` |
-| ODD | 5. Graph model | `5-graph-model` | Graph model | `graph-model` |
-| ODD | 6. Product boundary | `6-product-boundary` | Product boundary | `product-boundary` |
-| ODD | 7. Self-host boundary | `7-self-host-boundary` | Self-host boundary | `self-host-boundary` |
-| ODD | 8. Responsibility layers and local binding | `8-responsibility-layers-and-local-binding` | Responsibility layers and local binding | `responsibility-layers-and-local-binding` |
-| ODD | 9. Method governance and audit | `9-method-governance-and-audit` | Method governance and audit | `method-governance-and-audit` |
-| ODD | 10. What an ODD product is | `10-what-an-odd-product-is` | What an ODD product is | `what-an-odd-product-is` |
-| ODD | 11. Core law | `11-core-law` | Core law | `core-law` |
-| ODD | 11.1 Typed assets and nodes are explicit | `111-typed-assets-and-nodes-are-explicit` | Typed assets and nodes are explicit | `typed-assets-and-nodes-are-explicit` |
-| ODD | 11.2 Graph functions are the primary constructive carrier | `112-graph-functions-are-the-primary-constructive-carrier` | Graph functions are the primary constructive carrier | `graph-functions-are-the-primary-constructive-carrier` |
-| ODD | 11.2A Outcome-first realisation order | `112a-outcome-first-realisation-order` | Outcome-first realisation order | `outcome-first-realisation-order` |
-| ODD | 11.3 The function catalogue is published | `113-the-function-catalogue-is-published` | The function catalogue is published | `the-function-catalogue-is-published` |
-| ODD | 11.4 The graph module is the operative publication surface | `114-the-graph-module-is-the-operative-publication-surface` | The graph module is the operative publication surface | `the-graph-module-is-the-operative-publication-surface` |
-| ODD | 11.5 Workspace truth and runtime projections | `115-workspace-truth-and-runtime-projections` | Workspace truth and runtime projections | `workspace-truth-and-runtime-projections` |
-| ODD | 11.5A The runtime owns continuation and re-entry | `115a-the-runtime-owns-continuation-and-re-entry` | The runtime owns continuation and re-entry | `the-runtime-owns-continuation-and-re-entry` |
-| ODD | 11.5B Execution authority audit | `115b-execution-authority-audit` | Execution authority audit | `execution-authority-audit` |
-| ODD | 11.5C Projection-source coherence | `115c-projection-source-coherence` | Projection-source coherence | `projection-source-coherence` |
-| ODD | 11.5D Evidence and bounded decisions | `115d-evidence-and-bounded-decisions` | Evidence and bounded decisions | `evidence-and-bounded-decisions` |
-| ODD | 11.6 Product-specific semantics sit above the shared carrier | `116-product-specific-semantics-sit-above-the-shared-carrier` | Product-specific semantics sit above the shared carrier | `product-specific-semantics-sit-above-the-shared-carrier` |
-| ODD | 11.7 Manual walkthrough must still be lawful | `117-manual-walkthrough-must-still-be-lawful` | Manual walkthrough must still be lawful | `manual-walkthrough-must-still-be-lawful` |
-| ODD | 11.7A Conforming agentic development | `117a-conforming-agentic-development` | Conforming agentic development | `conforming-agentic-development` |
-| ODD | 11.7B Real authority-path negative proof (STDO-UP-010) | `117b-real-authority-path-negative-proof-stdo-up-010` | Real authority-path negative proof (STDO-UP-010) | `real-authority-path-negative-proof-stdo-up-010` |
-| ODD | 11.8 Cumulative environment law is mandatory | `118-cumulative-environment-law-is-mandatory` | Cumulative environment law is mandatory | `cumulative-environment-law-is-mandatory` |
-| ODD | 11.9 Global convergence must be stable under zoom | `119-global-convergence-must-be-stable-under-zoom` | Global convergence must be stable under zoom | `global-convergence-must-be-stable-under-zoom` |
-| ODD | 12. Scenario rule | `12-scenario-rule` | Scenario rule | `scenario-rule` |
-| ODD | 13. Installed-dev rule | `13-installed-dev-rule` | Installed-dev rule | `installed-dev-rule` |
-| ODD | 14. Dogfooding rule | `14-dogfooding-rule` | Dogfooding rule | `dogfooding-rule` |
-| ODD | 15. Release boundary | `15-release-boundary` | Release boundary | `release-boundary` |
-| ODD | 16. Failure pattern | `16-failure-pattern` | Failure pattern | `failure-pattern` |
-| ODD | 17. Invocation rule | `17-invocation-rule` | Invocation rule | `invocation-rule` |
-| ODD | 18. Cold-start reading order | `18-cold-start-reading-order` | Cold-start reading order | `cold-start-reading-order` |
-| ODD | 19. Ramp-up checklist | `19-ramp-up-checklist` | Ramp-up checklist | `ramp-up-checklist` |
-| ODD | 20. Canonical compression | `20-canonical-compression` | Canonical compression | `canonical-compression` |
-| POSTING_GUIDE | 1. Position | `1-position` | Position | `position` |
-| POSTING_GUIDE | 2. Boundary | `2-boundary` | Boundary | `boundary` |
-| POSTING_GUIDE | 3. Location | `3-location` | Location | `location` |
-| POSTING_GUIDE | 4. Carrier identity | `4-carrier-identity` | Carrier identity | `carrier-identity` |
-| POSTING_GUIDE | 5. Categories | `5-categories` | Categories | `categories` |
-| POSTING_GUIDE | 6. Structure | `6-structure` | Structure | `structure` |
-| POSTING_GUIDE | 7. Discussion state and mutability | `7-discussion-state-and-mutability` | Discussion state and mutability | `discussion-state-and-mutability` |
-| POSTING_GUIDE | 8. Posting rules | `8-posting-rules` | Posting rules | `posting-rules` |
-| POSTING_GUIDE | 9. Ratification | `9-ratification` | Ratification | `ratification` |
-| POSTING_GUIDE | 10. Shared method adoption | `10-shared-method-adoption` | Shared method adoption | `shared-method-adoption` |
-| PRODUCT_DEFINITION | 1. Overlay and layout independence | `1-overlay-and-layout-independence` | Overlay and layout independence | `overlay-and-layout-independence` |
-| PRODUCT_DEFINITION | 2. Required definition relations | `2-required-definition-relations` | Required definition relations | `required-definition-relations` |
-| PRODUCT_DEFINITION | 3. Constitutional-set sufficiency | `3-constitutional-set-sufficiency` | Constitutional-set sufficiency | `constitutional-set-sufficiency` |
-| PRODUCT_DEFINITION | 4. Shared installed release basis and toolchain manager | `4-shared-installed-release-basis-and-toolchain-manager` | Shared installed release basis and toolchain manager | `shared-installed-release-basis-and-toolchain-manager` |
-| PRODUCT_DEFINITION | 5. Bounded-context semantic resolution | `5-bounded-context-semantic-resolution` | Bounded-context semantic resolution | `bounded-context-semantic-resolution` |
-| PRODUCT_DEFINITION | 6. Local constitutional binding | `6-local-constitutional-binding` | Local constitutional binding | `local-constitutional-binding` |
-| PRODUCT_DEFINITION | 7. Collective reference-frame basis | `7-collective-reference-frame-basis` | Collective reference-frame basis | `collective-reference-frame-basis` |
-| PRODUCT_DEFINITION | 8. WHAT, HOW and work carriers | `8-what-how-and-work-carriers` | WHAT, HOW and work carriers | `what-how-and-work-carriers` |
-| PRODUCT_DEFINITION | 9. Recursive discovery and explicit composition | `9-recursive-discovery-and-explicit-composition` | Recursive discovery and explicit composition | `recursive-discovery-and-explicit-composition` |
-| PRODUCT_DEFINITION | 10. Semantic-resolution conformance cases | `10-semantic-resolution-conformance-cases` | Semantic-resolution conformance cases | `semantic-resolution-conformance-cases` |
-| PRODUCT_DEFINITION | 11. One constitutional surface and version boundary | `11-one-constitutional-surface-and-version-boundary` | One constitutional surface and version boundary | `one-constitutional-surface-and-version-boundary` |
-| PRODUCT_DEFINITION | 12. Bootstrap | `12-bootstrap` | Bootstrap | `bootstrap` |
-| PROFILES | 1. The boundary | `1-the-boundary` | The boundary | `the-boundary` |
-| PROFILES | 2. Graph execution | `2-graph-execution` | Graph execution | `graph-execution` |
-| PROFILES | 3. Software design | `3-software-design` | Software design | `software-design` |
-| PROFILES | 4. UX | `4-ux` | UX | `ux` |
-| PROFILES | 5. World model | `5-world-model` | World model | `world-model` |
-| PROFILES | 6. Engagement baseline | `6-engagement-baseline` | Engagement baseline | `engagement-baseline` |
-| REFERENCE_FRAME | 1. The frame as the engagement unit | `1-the-frame-as-the-engagement-unit` | The frame as the engagement unit | `the-frame-as-the-engagement-unit` |
-| REFERENCE_FRAME | 2. Core claims | `2-core-claims` | Core claims | `core-claims` |
-| REFERENCE_FRAME | 3. Laws | `3-laws` | Laws | `laws` |
-| REFERENCE_FRAME | 4. Frame-set declaration | `4-frame-set-declaration` | Frame-set declaration | `frame-set-declaration` |
-| REFERENCE_FRAME | 5. Method functions | `5-method-functions` | Method functions | `method-functions` |
-| REFERENCE_FRAME | 6. Frames in conjunction | `6-frames-in-conjunction` | Frames in conjunction | `frames-in-conjunction` |
-| REFERENCE_FRAME | 7. Frame relations | `7-frame-relations` | Frame relations | `frame-relations` |
-| REFERENCE_FRAME | 8. Workspace coverage | `8-workspace-coverage` | Workspace coverage | `workspace-coverage` |
-| REFERENCE_FRAME | 9. Completeness boundary | `9-completeness-boundary` | Completeness boundary | `completeness-boundary` |
-| REFERENCE_FRAME | 10. Discovery and revision | `10-discovery-and-revision` | Discovery and revision | `discovery-and-revision` |
-| REFERENCE_FRAME | 11. The activation packet | `11-the-activation-packet` | The activation packet | `the-activation-packet` |
-| REFERENCE_FRAME | 12. Violations | `12-violations` | Violations | `violations` |
-| REFERENCE_FRAME | 13. Minimal declarations | `13-minimal-declarations` | Minimal declarations | `minimal-declarations` |
-| REFERENCE_FRAME | 14. Closure | `14-closure` | Closure | `closure` |
-| RELEASE | 1. Context and position | `1-context-and-position` | Context and position | `context-and-position` |
-| RELEASE | 2. Release identities | `2-release-identities` | Release identities | `release-identities` |
-| RELEASE | 3. Phases | `3-phases` | Phases | `phases` |
-| RELEASE | 4. Selector and consumer adoption | `4-selector-and-consumer-adoption` | Selector and consumer adoption | `selector-and-consumer-adoption` |
-| RELEASE | 5. Naming | `5-naming` | Naming | `naming` |
-| RELEASE | 6. Release-scoped assets and the Product subject | `6-release-scoped-assets-and-the-product-subject` | Release-scoped assets and the Product subject | `release-scoped-assets-and-the-product-subject` |
-| RELEASE | 7. Coordinated release-matched asset cohorts | `7-coordinated-release-matched-asset-cohorts` | Coordinated release-matched asset cohorts | `coordinated-release-matched-asset-cohorts` |
-| RELEASE | 8. Acceptance | `8-acceptance` | Acceptance | `acceptance` |
-| RELEASE | 9. Successor baseline conservation (STDO-UP-015) | `9-successor-baseline-conservation-stdo-up-015` | Successor baseline conservation (STDO-UP-015) | `successor-baseline-conservation-stdo-up-015` |
-| RELEASE | 10. Open questions | `10-open-questions` | Open questions | `open-questions` |
-| SPEC_METHOD | 1. Position and identity | `1-position-and-identity` | Position and identity | `position-and-identity` |
-| SPEC_METHOD | 2. The chain | `2-the-chain` | The chain | `the-chain` |
-| SPEC_METHOD | 3. Outcome conservation | `3-outcome-conservation` | Outcome conservation | `outcome-conservation` |
-| SPEC_METHOD | 4. Change management | `4-change-management` | Change management | `change-management` |
-| SPEC_METHOD | 5. Ambiguity governance and lifecycle | `5-ambiguity-governance-and-lifecycle` | Ambiguity governance and lifecycle | `ambiguity-governance-and-lifecycle` |
-| SPEC_METHOD | 6. Lineage and release | `6-lineage-and-release` | Lineage and release | `lineage-and-release` |
-| SPEC_METHOD | 7. Migration | `7-migration` | Migration | `migration` |
-| SPEC_METHOD | 8. Bounded execution in this method | `8-bounded-execution-in-this-method` | Bounded execution in this method | `bounded-execution-in-this-method` |
-| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |
-| SPEC_METHOD | 10. Design records | `10-design-records` | Design records | `design-records` |
-| SPEC_METHOD | 11. Build-tenant binding | `11-build-tenant-binding` | Build-tenant binding | `build-tenant-binding` |
-| TICKETS | 1. Work carriers | `1-work-carriers` | Work carriers | `work-carriers` |
-| TICKETS | 2. Layout and authority | `2-layout-and-authority` | Layout and authority | `layout-and-authority` |
-| TICKETS | 3. Sprint rules | `3-sprint-rules` | Sprint rules | `sprint-rules` |
-| TICKETS | 4. Ticket rules | `4-ticket-rules` | Ticket rules | `ticket-rules` |
-| TICKETS | 5. From carrier to execution | `5-from-carrier-to-execution` | From carrier to execution | `from-carrier-to-execution` |
-| TICKETS | 6. Implementation migration | `6-implementation-migration` | Implementation migration | `implementation-migration` |
-| TICKETS | 7. Authority, judgment, closure and state | `7-authority-judgment-closure-and-state` | Authority, judgment, closure and state | `authority-judgment-closure-and-state` |
-| TICKETS | 8. Recommended shapes | `8-recommended-shapes` | Recommended shapes | `recommended-shapes` |
-| TICKETS | 9. Operating mode and relationships | `9-operating-mode-and-relationships` | Operating mode and relationships | `operating-mode-and-relationships` |
-| UX | 1. Position | `1-position` | Position | `position` |
-| UX | 2. Role and composition | `2-role-and-composition` | Role and composition | `role-and-composition` |
-| UX | 3. Product truth and admitted carriers | `3-product-truth-and-admitted-carriers` | Product truth and admitted carriers | `product-truth-and-admitted-carriers` |
-| UX | 4. Process model | `4-process-model` | Process model | `process-model` |
-| UX | 5. State transitions | `5-state-transitions` | State transitions | `state-transitions` |
-| UX | 6. Effect membrane | `6-effect-membrane` | Effect membrane | `effect-membrane` |
-| UX | 7. Carrier binding | `7-carrier-binding` | Carrier binding | `carrier-binding` |
-| UX | 8. Continuation and replay | `8-continuation-and-replay` | Continuation and replay | `continuation-and-replay` |
-| UX | 9. View shape | `9-view-shape` | View shape | `view-shape` |
-| UX | 10. Type sharing | `10-type-sharing` | Type sharing | `type-sharing` |
-| UX | 11. Accessibility minimum | `11-accessibility-minimum` | Accessibility minimum | `accessibility-minimum` |
-| UX | 12. Adoption | `12-adoption` | Adoption | `adoption` |
-| UX | 13. Failure patterns | `13-failure-patterns` | Failure patterns | `failure-patterns` |
-| UX | 14. Review questions | `14-review-questions` | Review questions | `review-questions` |
-| UX | 15. Results of this profile | `15-results-of-this-profile` | Results of this profile | `results-of-this-profile` |
-| WORLD_MODEL | 1. Position | `1-position` | Position | `position` |
-| WORLD_MODEL | 2. Role and imports | `2-role-and-imports` | Role and imports | `role-and-imports` |
-| WORLD_MODEL | 3. What a world model is | `3-what-a-world-model-is` | What a world model is | `what-a-world-model-is` |
-| WORLD_MODEL | 4. The Markov-object construct | `4-the-markov-object-construct` | The Markov-object construct | `the-markov-object-construct` |
-| WORLD_MODEL | 5. Core claims | `5-core-claims` | Core claims | `core-claims` |
-| WORLD_MODEL | 6. Units | `6-units` | Units | `units` |
-| WORLD_MODEL | 7. Flow | `7-flow` | Flow | `flow` |
-| WORLD_MODEL | 8. Representation and publication | `8-representation-and-publication` | Representation and publication | `representation-and-publication` |
-| WORLD_MODEL | 9. Entity cut construction | `9-entity-cut-construction` | Entity cut construction | `entity-cut-construction` |
-| WORLD_MODEL | 10. Markov-object overlay construction | `10-markov-object-overlay-construction` | Markov-object overlay construction | `markov-object-overlay-construction` |
-| WORLD_MODEL | 11. Saturation, composition and projection | `11-saturation-composition-and-projection` | Saturation, composition and projection | `saturation-composition-and-projection` |
-| WORLD_MODEL | 12. Planes, proof and development | `12-planes-proof-and-development` | Planes, proof and development | `planes-proof-and-development` |
-| WORLD_MODEL | 13. Output and companion surfaces | `13-output-and-companion-surfaces` | Output and companion surfaces | `output-and-companion-surfaces` |
-| WORLD_MODEL | 14. Results of this profile | `14-results-of-this-profile` | Results of this profile | `results-of-this-profile` |
-| WRITING_GUIDE | 1. Core rule | `1-core-rule` | Core rule | `core-rule` |
-| WRITING_GUIDE | 2. Style rules | `2-style-rules` | Style rules | `style-rules` |
-| WRITING_GUIDE | 3. Habits to remove | `3-habits-to-remove` | Habits to remove | `habits-to-remove` |
-| WRITING_GUIDE | 4. Good prose | `4-good-prose` | Good prose | `good-prose` |
-| WRITING_GUIDE | 5. Bad prose | `5-bad-prose` | Bad prose | `bad-prose` |
-| WRITING_GUIDE | 6. Tone and authority layer | `6-tone-and-authority-layer` | Tone and authority layer | `tone-and-authority-layer` |
-| WRITING_GUIDE | 7. Specification artifact practice | `7-specification-artifact-practice` | Specification artifact practice | `specification-artifact-practice` |
-| WRITING_GUIDE | 8. Layer checks | `8-layer-checks` | Layer checks | `layer-checks` |
-| WRITING_GUIDE | 9. Current-surface writing | `9-current-surface-writing` | Current-surface writing | `current-surface-writing` |
+| Page | Earlier heading | Earlier anchor | Present page | Present heading | Present anchor |
+|---|---|---|---|---|---|
+| ACTIVATION | 1. The step | `1-the-step` | ACTIVATION | The step | `the-step` |
+| ACTIVATION | 2. Context construction under an envelope | `2-context-construction-under-an-envelope` | ACTIVATION | Context construction under an envelope | `context-construction-under-an-envelope` |
+| ACTIVATION | 3. Step results and disposition | `3-step-results-and-disposition` | ACTIVATION | Step results and disposition | `step-results-and-disposition` |
+| ACTIVATION | 4. Totality and refinement | `4-totality-and-refinement` | ACTIVATION | Totality and refinement | `totality-and-refinement` |
+| ACTIVATION | 5. Work state and restart | `5-work-state-and-restart` | ACTIVATION | Work state and restart | `work-state-and-restart` |
+| ACTIVATION | 6. Cost and proportionality | `6-cost-and-proportionality` | ACTIVATION | Cost and proportionality | `cost-and-proportionality` |
+| ACTIVATION | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |
+| ASSURANCE | 1. Verification layers | `1-verification-layers` | ASSURANCE | Verification layers | `verification-layers` |
+| ASSURANCE | 2. Testing strategy taxonomy | `2-testing-strategy-taxonomy` | ASSURANCE | Testing strategy taxonomy | `testing-strategy-taxonomy` |
+| ASSURANCE | 3. Test authority | `3-test-authority` | ASSURANCE | Test authority | `test-authority` |
+| ASSURANCE | 4. Scenario bundle | `4-scenario-bundle` | ASSURANCE | Scenario bundle | `scenario-bundle` |
+| ASSURANCE | 5. Installed dev proof | `5-installed-dev-proof` | ASSURANCE | Installed dev proof | `installed-dev-proof` |
+| ASSURANCE | 6. Significant path coverage | `6-significant-path-coverage` | ASSURANCE | Significant path coverage | `significant-path-coverage` |
+| ASSURANCE | 7. Product testing frame set | `7-product-testing-frame-set` | ASSURANCE | Product testing frame set | `product-testing-frame-set` |
+| ASSURANCE | 8. Combinatorial coverage and testing value | `8-combinatorial-coverage-and-testing-value` | ASSURANCE | Combinatorial coverage and testing value | `combinatorial-coverage-and-testing-value` |
+| ASSURANCE | 9. Legitimate path and technical-debt erasure | `9-legitimate-path-and-technical-debt-erasure` | ASSURANCE | Legitimate path and technical-debt erasure | `legitimate-path-and-technical-debt-erasure` |
+| ASSURANCE | 10. Testing evidence composition | `10-testing-evidence-composition` | ASSURANCE | Testing evidence composition | `testing-evidence-composition` |
+| ASSURANCE | 11. Assurance subject acquisition and evaluation | `11-assurance-subject-acquisition-and-evaluation` | ASSURANCE | Assurance subject acquisition and evaluation | `assurance-subject-acquisition-and-evaluation` |
+| ASSURANCE | 12. Counterexample localisation | `12-counterexample-localisation` | ASSURANCE | Counterexample localisation | `counterexample-localisation` |
+| ASSURANCE | 13. End-to-end interface integration frame | `13-end-to-end-interface-integration-frame` | ASSURANCE | End-to-end interface integration frame | `end-to-end-interface-integration-frame` |
+| ASSURANCE | 14. Design-to-module evidence route | `14-design-to-module-evidence-route` | ASSURANCE | Design-to-module evidence route | `design-to-module-evidence-route` |
+| ASSURANCE | 15. Module-derived unit tests | `15-module-derived-unit-tests` | ASSURANCE | Module-derived unit tests | `module-derived-unit-tests` |
+| ASSURANCE | 16. Module lifecycle confirmation | `16-module-lifecycle-confirmation` | ASSURANCE | Module lifecycle confirmation | `module-lifecycle-confirmation` |
+| AXIOMATIC_CALCULUS | 1. Position | `1-position` | AXIOMATIC_CALCULUS | Position | `position` |
+| AXIOMATIC_CALCULUS | 2. Signature | `2-signature` | AXIOMATIC_CALCULUS | Signature | `signature` |
+| AXIOMATIC_CALCULUS | 3. Typed records | `3-typed-records` | AXIOMATIC_CALCULUS | Typed records | `typed-records` |
+| AXIOMATIC_CALCULUS | 4. Fundamental laws | `4-fundamental-laws` | AXIOMATIC_CALCULUS | Fundamental laws | `fundamental-laws` |
+| AXIOMATIC_CALCULUS | 5. Traversals and functor kinds | `5-traversals-and-functor-kinds` | AXIOMATIC_CALCULUS | Traversals and functor kinds | `traversals-and-functor-kinds` |
+| AXIOMATIC_CALCULUS | 6. Interpretation and models | `6-interpretation-and-models` | AXIOMATIC_CALCULUS | Interpretation and models | `interpretation-and-models` |
+| AXIOMATIC_CALCULUS | 7. Layers | `7-layers` | AXIOMATIC_CALCULUS | Layers | `layers` |
+| AXIOMATIC_CALCULUS | 8. Calculus identity | `8-calculus-identity` | AXIOMATIC_CALCULUS | Calculus identity | `calculus-identity` |
+| AXIOMATIC_CALCULUS | 9. Application boundary, imports and exclusions | `9-application-boundary-imports-and-exclusions` | AXIOMATIC_CALCULUS | Application boundary, imports and exclusions | `application-boundary-imports-and-exclusions` |
+| AXIOMATIC_CALCULUS | 10. Conformance obligations | `10-conformance-obligations` | AXIOMATIC_CALCULUS | Conformance obligations | `conformance-obligations` |
+| CONFORMANCE | 1. Counterexample cases | `1-counterexample-cases` | CONFORMANCE | Counterexample cases | `counterexample-cases` |
+| CONFORMANCE | 2. Construction trials | `2-construction-trials` | CONFORMANCE | Construction trials | `construction-trials` |
+| CONFORMANCE | 3. Recoverability | `3-recoverability` | CONFORMANCE | Recoverability | `recoverability` |
+| CONFORMANCE | 4. Cases for method discriminators | `4-cases-for-method-discriminators` | CONFORMANCE | Cases for method discriminators | `cases-for-method-discriminators` |
+| CONFORMANCE | 5. Discriminator coverage | `5-discriminator-coverage` | CONFORMANCE | Discriminator coverage | `discriminator-coverage` |
+| DESIGN_MODULE | 1. Purpose and position | `1-purpose-and-position` | DESIGN_MODULE | Purpose and position | `purpose-and-position` |
+| DESIGN_MODULE | 2. Graph-execution alignment and escalation | `2-graph-execution-alignment-and-escalation` | DESIGN_MODULE | Graph-execution alignment and escalation | `graph-execution-alignment-and-escalation` |
+| DESIGN_MODULE | 3. Boundary closure evaluators | `3-boundary-closure-evaluators` | DESIGN_MODULE | Boundary closure evaluators | `boundary-closure-evaluators` |
+| DESIGN_MODULE | 4. Functional bias and typing | `4-functional-bias-and-typing` | DESIGN_MODULE | Functional bias and typing | `functional-bias-and-typing` |
+| DESIGN_MODULE | 5. Ontology-first design | `5-ontology-first-design` | DESIGN_MODULE | Ontology-first design | `ontology-first-design` |
+| DESIGN_MODULE | 6. Prime law | `6-prime-law` | DESIGN_MODULE | Prime law | `prime-law` |
+| DESIGN_MODULE | 7. Ontology and three-view design gate | `7-ontology-and-three-view-design-gate` | DESIGN_MODULE | Ontology and three-view design gate | `ontology-and-three-view-design-gate` |
+| DESIGN_MODULE | 8. Theoretical framing | `8-theoretical-framing` | DESIGN_MODULE | Theoretical framing | `theoretical-framing` |
+| DESIGN_MODULE | 9. Module taxonomy | `9-module-taxonomy` | DESIGN_MODULE | Module taxonomy | `module-taxonomy` |
+| DESIGN_MODULE | 10. Realisation rules | `10-realisation-rules` | DESIGN_MODULE | Realisation rules | `realisation-rules` |
+| DESIGN_MODULE | 11. Review | `11-review` | DESIGN_MODULE | Review | `review` |
+| DESIGN_MODULE | 12. Adoption and relations | `12-adoption-and-relations` | DESIGN_MODULE | Adoption and relations | `adoption-and-relations` |
+| EVALUATION | 1. Claims | `1-claims` | EVALUATION | Claims | `claims` |
+| EVALUATION | 2. Separation | `2-separation` | EVALUATION | Separation | `separation` |
+| EVALUATION | 3. Independent assessment | `3-independent-assessment` | EVALUATION | Independent assessment | `independent-assessment` |
+| EVALUATION | 4. Review results | `4-review-results` | EVALUATION | Review results | `review-results` |
+| EVALUATION | 5. Acceptance | `5-acceptance` | EVALUATION | Acceptance | `acceptance` |
+| EVALUATION | 6. Conformance of realisations | `6-conformance-of-realisations` | EVALUATION | Conformance of realisations | `conformance-of-realisations` |
+| EVALUATION | 7. Qualification of frames and of the method | `7-qualification-of-frames-and-of-the-method` | EVALUATION | Qualification of frames and of the method | `qualification-of-frames-and-of-the-method` |
+| EXECUTIVE_BASELINE | 1. Canonical compression | `1-canonical-compression` | EXECUTIVE_BASELINE | Canonical compression | `canonical-compression` |
+| EXECUTIVE_BASELINE | 2. Status and authority boundary | `2-status-and-authority-boundary` | EXECUTIVE_BASELINE | Status and authority boundary | `status-and-authority-boundary` |
+| EXECUTIVE_BASELINE | 3. Engagement applicability | `3-engagement-applicability` | EXECUTIVE_BASELINE | Engagement applicability | `engagement-applicability` |
+| EXECUTIVE_BASELINE | 4. Empirical revision boundary | `4-empirical-revision-boundary` | EXECUTIVE_BASELINE | Empirical revision boundary | `empirical-revision-boundary` |
+| EXECUTIVE_BASELINE | 5. Profile terms | `5-profile-terms` | EXECUTIVE_BASELINE | Profile terms | `profile-terms` |
+| EXECUTIVE_BASELINE | 6. Executive attention, evaluation and action | `6-executive-attention-evaluation-and-action` | EXECUTIVE_BASELINE | Executive attention, evaluation and action | `executive-attention-evaluation-and-action` |
+| EXECUTIVE_BASELINE | 7. Non-hierarchical frame configuration | `7-non-hierarchical-frame-configuration` | EXECUTIVE_BASELINE | Non-hierarchical frame configuration | `non-hierarchical-frame-configuration` |
+| EXECUTIVE_BASELINE | 8. Derived Executive frame | `8-derived-executive-frame` | EXECUTIVE_BASELINE | Derived Executive frame | `derived-executive-frame` |
+| EXECUTIVE_BASELINE | 9. Derived Worker frame | `9-derived-worker-frame` | EXECUTIVE_BASELINE | Derived Worker frame | `derived-worker-frame` |
+| EXECUTIVE_BASELINE | 10. Derived Reviewer frame | `10-derived-reviewer-frame` | EXECUTIVE_BASELINE | Derived Reviewer frame | `derived-reviewer-frame` |
+| EXECUTIVE_BASELINE | 11. Derived generic specialist frame set | `11-derived-generic-specialist-frame-set` | EXECUTIVE_BASELINE | Derived generic specialist frame set | `derived-generic-specialist-frame-set` |
+| EXECUTIVE_BASELINE | 12. Complete engagement transition | `12-complete-engagement-transition` | EXECUTIVE_BASELINE | Complete engagement transition | `complete-engagement-transition` |
+| EXECUTIVE_BASELINE | 1. Existing authority selects the basis | `1-existing-authority-selects-the-basis` | EXECUTIVE_BASELINE | Existing authority selects the basis | `existing-authority-selects-the-basis` |
+| EXECUTIVE_BASELINE | 2. Executive activates Worker | `2-executive-activates-worker` | EXECUTIVE_BASELINE | Executive activates Worker | `executive-activates-worker` |
+| EXECUTIVE_BASELINE | 3. Worker returns to Executive | `3-worker-returns-to-executive` | EXECUTIVE_BASELINE | Worker returns to Executive | `worker-returns-to-executive` |
+| EXECUTIVE_BASELINE | 4. Executive evaluates the work result | `4-executive-evaluates-the-work-result` | EXECUTIVE_BASELINE | Executive evaluates the work result | `executive-evaluates-the-work-result` |
+| EXECUTIVE_BASELINE | 5A. Candidate does not require independent review | `5a-candidate-does-not-require-independent-review` | EXECUTIVE_BASELINE | Candidate does not require independent review | `candidate-does-not-require-independent-review` |
+| EXECUTIVE_BASELINE | 5B. Candidate requires independent review | `5b-candidate-requires-independent-review` | EXECUTIVE_BASELINE | Candidate requires independent review | `candidate-requires-independent-review` |
+| EXECUTIVE_BASELINE | 6. Reviewer returns to Executive | `6-reviewer-returns-to-executive` | EXECUTIVE_BASELINE | Reviewer returns to Executive | `reviewer-returns-to-executive` |
+| EXECUTIVE_BASELINE | 7. Executive disposes and checkpoints | `7-executive-disposes-and-checkpoints` | EXECUTIVE_BASELINE | Executive disposes and checkpoints | `executive-disposes-and-checkpoints` |
+| EXECUTIVE_BASELINE | 13. Handoff projection | `13-handoff-projection` | EXECUTIVE_BASELINE | Handoff projection | `handoff-projection` |
+| EXECUTIVE_BASELINE | 14. Coverage application | `14-coverage-application` | EXECUTIVE_BASELINE | Coverage application | `coverage-application` |
+| EXECUTIVE_BASELINE | 15. Missing-frame and re-entry application | `15-missing-frame-and-re-entry-application` | EXECUTIVE_BASELINE | Missing-frame and re-entry application | `missing-frame-and-re-entry-application` |
+| EXECUTIVE_BASELINE | 16. Adoption or project-defined configuration | `16-adoption-or-project-defined-configuration` | EXECUTIVE_BASELINE | Adoption or project-defined configuration | `adoption-or-project-defined-configuration` |
+| EXECUTIVE_BASELINE | 17. Actor binding and independence | `17-actor-binding-and-independence` | EXECUTIVE_BASELINE | Actor binding and independence | `actor-binding-and-independence` |
+| EXECUTIVE_BASELINE | 18. Profile qualification | `18-profile-qualification` | EXECUTIVE_BASELINE | Profile qualification | `profile-qualification` |
+| EXECUTIVE_BASELINE | 19. Baseline-specific basis and activation additions | `19-baseline-specific-basis-and-activation-additions` | EXECUTIVE_BASELINE | Baseline-specific basis and activation additions | `baseline-specific-basis-and-activation-additions` |
+| EXECUTIVE_BASELINE | 20. Failure classification | `20-failure-classification` | EXECUTIVE_BASELINE | Failure classification | `failure-classification` |
+| EXECUTIVE_BASELINE | 21. Anti-patterns | `21-anti-patterns` | EXECUTIVE_BASELINE | Anti-patterns | `anti-patterns` |
+| EXECUTIVE_BASELINE | 22. Closure | `22-closure` | EXECUTIVE_BASELINE | Closure | `closure` |
+| FOUNDATIONS | 1. Vocabulary of standing | `1-vocabulary-of-standing` | FOUNDATIONS | Vocabulary of standing | `vocabulary-of-standing` |
+| FOUNDATIONS | 2. Ontology | `2-ontology` | FOUNDATIONS | Ontology | `ontology` |
+| FOUNDATIONS | 3. Commitments | `3-commitments` | FOUNDATIONS | Commitments | `commitments` |
+| FOUNDATIONS | 4. Algebra | `4-algebra` | FOUNDATIONS | Algebra | `algebra` |
+| FOUNDATIONS | 5. Hypotheses | `5-hypotheses` | FOUNDATIONS | Hypotheses | `hypotheses` |
+| GLOSSARY | 1. Index contract | `1-index-contract` | GLOSSARY | Index contract | `index-contract` |
+| GLOSSARY | 2. Locator law | `2-locator-law` | GLOSSARY | Locator law | `locator-law` |
+| GLOSSARY | 3. Method identity | `3-method-identity` | GLOSSARY | Method identity | `method-identity` |
+| GLOSSARY | 4. Axiomatic calculus | `4-axiomatic-calculus` | GLOSSARY | Axiomatic calculus | `axiomatic-calculus` |
+| GLOSSARY | 5. Semantic resolution | `5-semantic-resolution` | GLOSSARY | Semantic resolution | `semantic-resolution` |
+| GLOSSARY | 6. Product-definition routing | `6-product-definition-routing` | GLOSSARY | Product-definition routing | `product-definition-routing` |
+| GLOSSARY | 7. Release publication | `7-release-publication` | GLOSSARY | Release publication | `release-publication` |
+| GLOSSARY | 8. Reference-frame evaluation | `8-reference-frame-evaluation` | GLOSSARY | Reference-frame evaluation | `reference-frame-evaluation` |
+| GLOSSARY | 9. Build tenancy | `9-build-tenancy` | GLOSSARY | Build tenancy | `build-tenancy` |
+| GLOSSARY | 10. Recursive product | `10-recursive-product` | GLOSSARY | Recursive product | `recursive-product` |
+| GLOSSARY | 11. Product assurance | `11-product-assurance` | GLOSSARY | Product assurance | `product-assurance` |
+| GLOSSARY | 12. Ambiguity governance | `12-ambiguity-governance` | GLOSSARY | Ambiguity governance | `ambiguity-governance` |
+| GLOSSARY | 13. World model | `13-world-model` | GLOSSARY | World model | `world-model` |
+| GLOSSARY | 14. Graph-native ODD | `14-graph-native-odd` | GLOSSARY | Graph-native ODD | `graph-native-odd` |
+| GLOSSARY | 15. Traversal occurrence | `15-traversal-occurrence` | GLOSSARY | Traversal occurrence | `traversal-occurrence` |
+| GLOSSARY | 16. Concepts of members without a declared context | `16-concepts-of-members-without-a-declared-context` | GLOSSARY | Concepts of members without a declared context | `concepts-of-members-without-a-declared-context` |
+| GLOSSARY | 17. Labels with several senses | `17-labels-with-several-senses` | GLOSSARY | Labels with several senses | `labels-with-several-senses` |
+| IDENTITY | 1. Position | `1-position` | IDENTITY | Position | `position` |
+| IDENTITY | 2. Core law | `2-core-law` | IDENTITY | Core law | `core-law` |
+| IDENTITY | 3. Readable and opaque identity | `3-readable-and-opaque-identity` | IDENTITY | Readable and opaque identity | `readable-and-opaque-identity` |
+| IDENTITY | 4. Identity hierarchy | `4-identity-hierarchy` | IDENTITY | Identity hierarchy | `identity-hierarchy` |
+| IDENTITY | 5. Authority split | `5-authority-split` | IDENTITY | Authority split | `authority-split` |
+| IDENTITY | 6. Authority identity and conservation (STDO-UP-004) | `6-authority-identity-and-conservation-stdo-up-004` | IDENTITY | Authority identity and conservation (STDO-UP-004) | `authority-identity-and-conservation-stdo-up-004` |
+| IDENTITY | 7. Default formats and overrides | `7-default-formats-and-overrides` | IDENTITY | Default formats and overrides | `default-formats-and-overrides` |
+| IDENTITY | 8. Parsing | `8-parsing` | IDENTITY | Parsing | `parsing` |
+| IDENTITY | 9. Release version boundary | `9-release-version-boundary` | IDENTITY | Release version boundary | `release-version-boundary` |
+| IDENTITY | 10. Minimum questions | `10-minimum-questions` | IDENTITY | Minimum questions | `minimum-questions` |
+| IDENTITY | 11. Examples | `11-examples` | IDENTITY | Examples | `examples` |
+| IDENTITY | 12. Consequence for implementations | `12-consequence-for-implementations` | IDENTITY | Consequence for implementations | `consequence-for-implementations` |
+| ODD | 1. Position | `1-position` | ODD | Position | `position` |
+| ODD | 2. Method role | `2-method-role` | ODD | Method role | `method-role` |
+| ODD | 3. Method composition | `3-method-composition` | ODD | Method composition | `method-composition` |
+| ODD | 4. Method library classes | `4-method-library-classes` | ODD | Method library classes | `method-library-classes` |
+| ODD | 5. Graph model | `5-graph-model` | ODD | Graph model | `graph-model` |
+| ODD | 6. Product boundary | `6-product-boundary` | ODD | Product boundary | `product-boundary` |
+| ODD | 7. Self-host boundary | `7-self-host-boundary` | ODD | Self-host boundary | `self-host-boundary` |
+| ODD | 8. Responsibility layers and local binding | `8-responsibility-layers-and-local-binding` | ODD | Responsibility layers and local binding | `responsibility-layers-and-local-binding` |
+| ODD | 9. Method governance and audit | `9-method-governance-and-audit` | ODD | Method governance and audit | `method-governance-and-audit` |
+| ODD | 10. What an ODD product is | `10-what-an-odd-product-is` | ODD | What an ODD product is | `what-an-odd-product-is` |
+| ODD | 11. Core law | `11-core-law` | ODD | Core law | `core-law` |
+| ODD | 11.1 Typed assets and nodes are explicit | `111-typed-assets-and-nodes-are-explicit` | ODD | Typed assets and nodes are explicit | `typed-assets-and-nodes-are-explicit` |
+| ODD | 11.2 Graph functions are the primary constructive carrier | `112-graph-functions-are-the-primary-constructive-carrier` | ODD | Graph functions are the primary constructive carrier | `graph-functions-are-the-primary-constructive-carrier` |
+| ODD | 11.2A Outcome-first realisation order | `112a-outcome-first-realisation-order` | ODD | Outcome-first realisation order | `outcome-first-realisation-order` |
+| ODD | 11.3 The function catalogue is published | `113-the-function-catalogue-is-published` | ODD | The function catalogue is published | `the-function-catalogue-is-published` |
+| ODD | 11.4 The graph module is the operative publication surface | `114-the-graph-module-is-the-operative-publication-surface` | ODD | The graph module is the operative publication surface | `the-graph-module-is-the-operative-publication-surface` |
+| ODD | 11.5 Workspace truth and runtime projections | `115-workspace-truth-and-runtime-projections` | ODD | Workspace truth and runtime projections | `workspace-truth-and-runtime-projections` |
+| ODD | 11.5A The runtime owns continuation and re-entry | `115a-the-runtime-owns-continuation-and-re-entry` | ODD | The runtime owns continuation and re-entry | `the-runtime-owns-continuation-and-re-entry` |
+| ODD | 11.5B Execution authority audit | `115b-execution-authority-audit` | ODD | Execution authority audit | `execution-authority-audit` |
+| ODD | 11.5C Projection-source coherence | `115c-projection-source-coherence` | ODD | Projection-source coherence | `projection-source-coherence` |
+| ODD | 11.5D Evidence and bounded decisions | `115d-evidence-and-bounded-decisions` | ODD | Evidence and bounded decisions | `evidence-and-bounded-decisions` |
+| ODD | 11.6 Product-specific semantics sit above the shared carrier | `116-product-specific-semantics-sit-above-the-shared-carrier` | ODD | Product-specific semantics sit above the shared carrier | `product-specific-semantics-sit-above-the-shared-carrier` |
+| ODD | 11.7 Manual walkthrough must still be lawful | `117-manual-walkthrough-must-still-be-lawful` | ODD | Manual walkthrough must still be lawful | `manual-walkthrough-must-still-be-lawful` |
+| ODD | 11.7A Conforming agentic development | `117a-conforming-agentic-development` | ODD | Conforming agentic development | `conforming-agentic-development` |
+| ODD | 11.7B Real authority-path negative proof (STDO-UP-010) | `117b-real-authority-path-negative-proof-stdo-up-010` | ODD | Real authority-path negative proof (STDO-UP-010) | `real-authority-path-negative-proof-stdo-up-010` |
+| ODD | 11.8 Cumulative environment law is mandatory | `118-cumulative-environment-law-is-mandatory` | ODD | Cumulative environment law is mandatory | `cumulative-environment-law-is-mandatory` |
+| ODD | 11.9 Global convergence must be stable under zoom | `119-global-convergence-must-be-stable-under-zoom` | ODD | Global convergence must be stable under zoom | `global-convergence-must-be-stable-under-zoom` |
+| ODD | 12. Scenario rule | `12-scenario-rule` | ODD | Scenario rule | `scenario-rule` |
+| ODD | 13. Installed-dev rule | `13-installed-dev-rule` | ODD | Installed-dev rule | `installed-dev-rule` |
+| ODD | 14. Dogfooding rule | `14-dogfooding-rule` | ODD | Dogfooding rule | `dogfooding-rule` |
+| ODD | 15. Release boundary | `15-release-boundary` | ODD | Release boundary | `release-boundary` |
+| ODD | 16. Failure pattern | `16-failure-pattern` | ODD | Failure pattern | `failure-pattern` |
+| ODD | 17. Invocation rule | `17-invocation-rule` | ODD | Invocation rule | `invocation-rule` |
+| ODD | 18. Cold-start reading order | `18-cold-start-reading-order` | ODD | Cold-start reading order | `cold-start-reading-order` |
+| ODD | 19. Ramp-up checklist | `19-ramp-up-checklist` | ODD | Ramp-up checklist | `ramp-up-checklist` |
+| ODD | 20. Canonical compression | `20-canonical-compression` | ODD | Canonical compression | `canonical-compression` |
+| POSTING_GUIDE | 1. Position | `1-position` | POSTING_GUIDE | Position | `position` |
+| POSTING_GUIDE | 2. Boundary | `2-boundary` | POSTING_GUIDE | Boundary | `boundary` |
+| POSTING_GUIDE | 3. Location | `3-location` | POSTING_GUIDE | Location | `location` |
+| POSTING_GUIDE | 4. Carrier identity | `4-carrier-identity` | POSTING_GUIDE | Carrier identity | `carrier-identity` |
+| POSTING_GUIDE | 5. Categories | `5-categories` | POSTING_GUIDE | Categories | `categories` |
+| POSTING_GUIDE | 6. Structure | `6-structure` | POSTING_GUIDE | Structure | `structure` |
+| POSTING_GUIDE | 7. Discussion state and mutability | `7-discussion-state-and-mutability` | POSTING_GUIDE | Discussion state and mutability | `discussion-state-and-mutability` |
+| POSTING_GUIDE | 8. Posting rules | `8-posting-rules` | POSTING_GUIDE | Posting rules | `posting-rules` |
+| POSTING_GUIDE | 9. Ratification | `9-ratification` | POSTING_GUIDE | Ratification | `ratification` |
+| POSTING_GUIDE | 10. Shared method adoption | `10-shared-method-adoption` | POSTING_GUIDE | Shared method adoption | `shared-method-adoption` |
+| PRODUCT_DEFINITION | 1. Overlay and layout independence | `1-overlay-and-layout-independence` | PRODUCT_DEFINITION | Overlay and layout independence | `overlay-and-layout-independence` |
+| PRODUCT_DEFINITION | 2. Required definition relations | `2-required-definition-relations` | PRODUCT_DEFINITION | Required definition relations | `required-definition-relations` |
+| PRODUCT_DEFINITION | 3. Constitutional-set sufficiency | `3-constitutional-set-sufficiency` | PRODUCT_DEFINITION | Constitutional-set sufficiency | `constitutional-set-sufficiency` |
+| PRODUCT_DEFINITION | 4. Shared installed release basis and toolchain manager | `4-shared-installed-release-basis-and-toolchain-manager` | PRODUCT_DEFINITION | Shared installed release basis and toolchain manager | `shared-installed-release-basis-and-toolchain-manager` |
+| PRODUCT_DEFINITION | 5. Bounded-context semantic resolution | `5-bounded-context-semantic-resolution` | PRODUCT_DEFINITION | Bounded-context semantic resolution | `bounded-context-semantic-resolution` |
+| PRODUCT_DEFINITION | 6. Local constitutional binding | `6-local-constitutional-binding` | PRODUCT_DEFINITION | Local constitutional binding | `local-constitutional-binding` |
+| PRODUCT_DEFINITION | 7. Collective reference-frame basis | `7-collective-reference-frame-basis` | PRODUCT_DEFINITION | Collective reference-frame basis | `collective-reference-frame-basis` |
+| PRODUCT_DEFINITION | 8. WHAT, HOW and work carriers | `8-what-how-and-work-carriers` | PRODUCT_DEFINITION | WHAT, HOW and work carriers | `what-how-and-work-carriers` |
+| PRODUCT_DEFINITION | 9. Recursive discovery and explicit composition | `9-recursive-discovery-and-explicit-composition` | PRODUCT_DEFINITION | Recursive discovery and explicit composition | `recursive-discovery-and-explicit-composition` |
+| PRODUCT_DEFINITION | 10. Semantic-resolution conformance cases | `10-semantic-resolution-conformance-cases` | PRODUCT_DEFINITION | Semantic-resolution conformance cases | `semantic-resolution-conformance-cases` |
+| PRODUCT_DEFINITION | 11. One constitutional surface and version boundary | `11-one-constitutional-surface-and-version-boundary` | PRODUCT_DEFINITION | One constitutional surface and version boundary | `one-constitutional-surface-and-version-boundary` |
+| PRODUCT_DEFINITION | 12. Bootstrap | `12-bootstrap` | PRODUCT_DEFINITION | Bootstrap | `bootstrap` |
+| PROFILES | 1. The boundary | `1-the-boundary` | PROFILES | The boundary | `the-boundary` |
+| PROFILES | 2. Graph execution | `2-graph-execution` | PROFILES | Graph execution | `graph-execution` |
+| PROFILES | 3. Software design | `3-software-design` | PROFILES | Software design | `software-design` |
+| PROFILES | 4. UX | `4-ux` | PROFILES | UX | `ux` |
+| PROFILES | 5. World model | `5-world-model` | PROFILES | World model | `world-model` |
+| PROFILES | 6. Engagement baseline | `6-engagement-baseline` | PROFILES | Engagement baseline | `engagement-baseline` |
+| REFERENCE_FRAME | 1. The frame as the engagement unit | `1-the-frame-as-the-engagement-unit` | REFERENCE_FRAME | The frame as the engagement unit | `the-frame-as-the-engagement-unit` |
+| REFERENCE_FRAME | 2. Core claims | `2-core-claims` | REFERENCE_FRAME | Core claims | `core-claims` |
+| REFERENCE_FRAME | 3. Laws | `3-laws` | REFERENCE_FRAME | Laws | `laws` |
+| REFERENCE_FRAME | 4. Frame-set declaration | `4-frame-set-declaration` | REFERENCE_FRAME | Frame-set declaration | `frame-set-declaration` |
+| REFERENCE_FRAME | 5. Method functions | `5-method-functions` | REFERENCE_FRAME | Method functions | `method-functions` |
+| REFERENCE_FRAME | 6. Frames in conjunction | `6-frames-in-conjunction` | REFERENCE_FRAME | Frames in conjunction | `frames-in-conjunction` |
+| REFERENCE_FRAME | 7. Frame relations | `7-frame-relations` | REFERENCE_FRAME | Frame relations | `frame-relations` |
+| REFERENCE_FRAME | 8. Workspace coverage | `8-workspace-coverage` | REFERENCE_FRAME | Workspace coverage | `workspace-coverage` |
+| REFERENCE_FRAME | 9. Completeness boundary | `9-completeness-boundary` | REFERENCE_FRAME | Completeness boundary | `completeness-boundary` |
+| REFERENCE_FRAME | 10. Discovery and revision | `10-discovery-and-revision` | REFERENCE_FRAME | Discovery and revision | `discovery-and-revision` |
+| REFERENCE_FRAME | 11. The activation packet | `11-the-activation-packet` | REFERENCE_FRAME | The activation packet | `the-activation-packet` |
+| REFERENCE_FRAME | 12. Violations | `12-violations` | REFERENCE_FRAME | Violations | `violations` |
+| REFERENCE_FRAME | 13. Minimal declarations | `13-minimal-declarations` | REFERENCE_FRAME | Minimal declarations | `minimal-declarations` |
+| REFERENCE_FRAME | 14. Closure | `14-closure` | REFERENCE_FRAME | Closure | `closure` |
+| RELEASE | 1. Context and position | `1-context-and-position` | RELEASE | Context and position | `context-and-position` |
+| RELEASE | 2. Release identities | `2-release-identities` | RELEASE | Release identities | `release-identities` |
+| RELEASE | 3. Phases | `3-phases` | RELEASE | Phases | `phases` |
+| RELEASE | 4. Selector and consumer adoption | `4-selector-and-consumer-adoption` | RELEASE | Selector and consumer adoption | `selector-and-consumer-adoption` |
+| RELEASE | 5. Naming | `5-naming` | RELEASE | Naming | `naming` |
+| RELEASE | 6. Release-scoped assets and the Product subject | `6-release-scoped-assets-and-the-product-subject` | RELEASE | Release-scoped assets and the Product subject | `release-scoped-assets-and-the-product-subject` |
+| RELEASE | 7. Coordinated release-matched asset cohorts | `7-coordinated-release-matched-asset-cohorts` | RELEASE | Coordinated release-matched asset cohorts | `coordinated-release-matched-asset-cohorts` |
+| RELEASE | 8. Acceptance | `8-acceptance` | RELEASE | Acceptance | `acceptance` |
+| RELEASE | 9. Successor baseline conservation (STDO-UP-015) | `9-successor-baseline-conservation-stdo-up-015` | RELEASE | Successor baseline conservation (STDO-UP-015) | `successor-baseline-conservation-stdo-up-015` |
+| RELEASE | 10. Open questions | `10-open-questions` | RELEASE | Open questions | `open-questions` |
+| SPEC_METHOD | 1. Position and identity | `1-position-and-identity` | SPEC_METHOD | Position and identity | `position-and-identity` |
+| SPEC_METHOD | 2. The chain | `2-the-chain` | SPEC_METHOD | The chain | `the-chain` |
+| SPEC_METHOD | 3. Outcome conservation | `3-outcome-conservation` | SPEC_METHOD | Outcome conservation | `outcome-conservation` |
+| SPEC_METHOD | 4. Change management | `4-change-management` | SPEC_METHOD | Change management | `change-management` |
+| SPEC_METHOD | 5. Ambiguity governance and lifecycle | `5-ambiguity-governance-and-lifecycle` | SPEC_METHOD | Ambiguity governance and lifecycle | `ambiguity-governance-and-lifecycle` |
+| SPEC_METHOD | 6. Lineage and release | `6-lineage-and-release` | SPEC_METHOD | Lineage and release | `lineage-and-release` |
+| SPEC_METHOD | 7. Migration | `7-migration` | SPEC_METHOD | Migration | `migration` |
+| SPEC_METHOD | 8. Bounded execution in this method | `8-bounded-execution-in-this-method` | SPEC_METHOD | Bounded execution in this method | `bounded-execution-in-this-method` |
+| SPEC_METHOD | 9. Evidence | `9-evidence` | SPEC_METHOD | Evidence of claims | `evidence-of-claims` |
+| SPEC_METHOD | 10. Design records | `10-design-records` | SPEC_METHOD | Design records | `design-records` |
+| SPEC_METHOD | 11. Build-tenant binding | `11-build-tenant-binding` | SPEC_METHOD | Build-tenant binding | `build-tenant-binding` |
+| TICKETS | 1. Work carriers | `1-work-carriers` | TICKETS | Work carriers | `work-carriers` |
+| TICKETS | 2. Layout and authority | `2-layout-and-authority` | TICKETS | Layout and authority | `layout-and-authority` |
+| TICKETS | 3. Sprint rules | `3-sprint-rules` | TICKETS | Sprint rules | `sprint-rules` |
+| TICKETS | 4. Ticket rules | `4-ticket-rules` | TICKETS | Ticket rules | `ticket-rules` |
+| TICKETS | 5. From carrier to execution | `5-from-carrier-to-execution` | TICKETS | From carrier to execution | `from-carrier-to-execution` |
+| TICKETS | 6. Implementation migration | `6-implementation-migration` | TICKETS | Implementation migration | `implementation-migration` |
+| TICKETS | 7. Authority, judgment, closure and state | `7-authority-judgment-closure-and-state` | TICKETS | Authority, judgment, closure and state | `authority-judgment-closure-and-state` |
+| TICKETS | 8. Recommended shapes | `8-recommended-shapes` | TICKETS | Recommended shapes | `recommended-shapes` |
+| TICKETS | 9. Operating mode and relationships | `9-operating-mode-and-relationships` | TICKETS | Operating mode and relationships | `operating-mode-and-relationships` |
+| UX | 1. Position | `1-position` | UX | Position | `position` |
+| UX | 2. Role and composition | `2-role-and-composition` | UX | Role and composition | `role-and-composition` |
+| UX | 3. Product truth and admitted carriers | `3-product-truth-and-admitted-carriers` | UX | Product truth and admitted carriers | `product-truth-and-admitted-carriers` |
+| UX | 4. Process model | `4-process-model` | UX | Process model | `process-model` |
+| UX | 5. State transitions | `5-state-transitions` | UX | State transitions | `state-transitions` |
+| UX | 6. Effect membrane | `6-effect-membrane` | UX | Effect membrane | `effect-membrane` |
+| UX | 7. Carrier binding | `7-carrier-binding` | UX | Carrier binding | `carrier-binding` |
+| UX | 8. Continuation and replay | `8-continuation-and-replay` | UX | Continuation and replay | `continuation-and-replay` |
+| UX | 9. View shape | `9-view-shape` | UX | View shape | `view-shape` |
+| UX | 10. Type sharing | `10-type-sharing` | UX | Type sharing | `type-sharing` |
+| UX | 11. Accessibility minimum | `11-accessibility-minimum` | UX | Accessibility minimum | `accessibility-minimum` |
+| UX | 12. Adoption | `12-adoption` | UX | Adoption | `adoption` |
+| UX | 13. Failure patterns | `13-failure-patterns` | UX | Failure patterns | `failure-patterns` |
+| UX | 14. Review questions | `14-review-questions` | UX | Review questions | `review-questions` |
+| UX | 15. Results of this profile | `15-results-of-this-profile` | UX | Results of this profile | `results-of-this-profile` |
+| WORLD_MODEL | 1. Position | `1-position` | WORLD_MODEL | Position | `position` |
+| WORLD_MODEL | 2. Role and imports | `2-role-and-imports` | WORLD_MODEL | Role and imports | `role-and-imports` |
+| WORLD_MODEL | 3. What a world model is | `3-what-a-world-model-is` | WORLD_MODEL | What a world model is | `what-a-world-model-is` |
+| WORLD_MODEL | 4. The Markov-object construct | `4-the-markov-object-construct` | WORLD_MODEL | The Markov-object construct | `the-markov-object-construct` |
+| WORLD_MODEL | 5. Core claims | `5-core-claims` | WORLD_MODEL | Core claims | `core-claims` |
+| WORLD_MODEL | 6. Units | `6-units` | WORLD_MODEL | Units | `units` |
+| WORLD_MODEL | 7. Flow | `7-flow` | WORLD_MODEL | Flow | `flow` |
+| WORLD_MODEL | 8. Representation and publication | `8-representation-and-publication` | WORLD_MODEL | Representation and publication | `representation-and-publication` |
+| WORLD_MODEL | 9. Entity cut construction | `9-entity-cut-construction` | WORLD_MODEL | Entity cut construction | `entity-cut-construction` |
+| WORLD_MODEL | 10. Markov-object overlay construction | `10-markov-object-overlay-construction` | WORLD_MODEL | Markov-object overlay construction | `markov-object-overlay-construction` |
+| WORLD_MODEL | 11. Saturation, composition and projection | `11-saturation-composition-and-projection` | WORLD_MODEL | Saturation, composition and projection | `saturation-composition-and-projection` |
+| WORLD_MODEL | 12. Planes, proof and development | `12-planes-proof-and-development` | WORLD_MODEL | Planes, proof and development | `planes-proof-and-development` |
+| WORLD_MODEL | 13. Output and companion surfaces | `13-output-and-companion-surfaces` | WORLD_MODEL | Output and companion surfaces | `output-and-companion-surfaces` |
+| WORLD_MODEL | 14. Results of this profile | `14-results-of-this-profile` | WORLD_MODEL | Results of this profile | `results-of-this-profile` |
+| WRITING_GUIDE | 1. Core rule | `1-core-rule` | WRITING_GUIDE | Core rule | `core-rule` |
+| WRITING_GUIDE | 2. Style rules | `2-style-rules` | WRITING_GUIDE | Style rules | `style-rules` |
+| WRITING_GUIDE | 3. Habits to remove | `3-habits-to-remove` | WRITING_GUIDE | Habits to remove | `habits-to-remove` |
+| WRITING_GUIDE | 4. Good prose | `4-good-prose` | WRITING_GUIDE | Good prose | `good-prose` |
+| WRITING_GUIDE | 5. Bad prose | `5-bad-prose` | WRITING_GUIDE | Bad prose | `bad-prose` |
+| WRITING_GUIDE | 6. Tone and authority layer | `6-tone-and-authority-layer` | WRITING_GUIDE | Tone and authority layer | `tone-and-authority-layer` |
+| WRITING_GUIDE | 7. Specification artifact practice | `7-specification-artifact-practice` | WRITING_GUIDE | Specification artifact practice | `specification-artifact-practice` |
+| WRITING_GUIDE | 8. Layer checks | `8-layer-checks` | WRITING_GUIDE | Layer checks | `layer-checks` |
+| WRITING_GUIDE | 9. Current-surface writing | `9-current-surface-writing` | WRITING_GUIDE | Current-surface writing | `current-surface-writing` |
+| plugins/spec/references/GETTING_STARTED | 1. Get Ready To Work | `1-get-ready-to-work` | plugins/spec/references/GETTING_STARTED | Get Ready To Work | `get-ready-to-work` |
+| plugins/spec/references/GETTING_STARTED | 2. Iterate Requirements | `2-iterate-requirements` | plugins/spec/references/GETTING_STARTED | Iterate Requirements | `iterate-requirements` |
+| plugins/spec/references/GETTING_STARTED | 3. Start Code Development And Testing | `3-start-code-development-and-testing` | plugins/spec/references/GETTING_STARTED | Start Code Development And Testing | `start-code-development-and-testing` |
+| plugins/spec/references/GETTING_STARTED | 4. Monitor And Help Triage | `4-monitor-and-help-triage` | plugins/spec/references/GETTING_STARTED | Monitor And Help Triage | `monitor-and-help-triage` |
+| frames/ac-task-a | 2. Signature | `2-signature` | AXIOMATIC_CALCULUS | Signature | `signature` |
+| frames/ac-task-a | 3. Typed records | `3-typed-records` | AXIOMATIC_CALCULUS | Typed records | `typed-records` |
+| frames/ac-task-a | 5. Traversals and functor kinds | `5-traversals-and-functor-kinds` | AXIOMATIC_CALCULUS | Traversals and functor kinds | `traversals-and-functor-kinds` |
+| frames/acceptance-release | 4. Review results | `4-review-results` | EVALUATION | Review results | `review-results` |
+| frames/acceptance-release | 5. Acceptance | `5-acceptance` | EVALUATION | Acceptance | `acceptance` |
+| frames/acceptance-release | 8. Acceptance | `8-acceptance` | RELEASE | Acceptance | `acceptance` |
+| frames/acceptance-release | 9. Successor baseline conservation (STDO-UP-015) | `9-successor-baseline-conservation-stdo-up-015` | RELEASE | Successor baseline conservation (STDO-UP-015) | `successor-baseline-conservation-stdo-up-015` |
+| frames/binding | 11. Build-tenant binding | `11-build-tenant-binding` | SPEC_METHOD | Build-tenant binding | `build-tenant-binding` |
+| frames/binding | 5. Ambiguity governance and lifecycle | `5-ambiguity-governance-and-lifecycle` | SPEC_METHOD | Ambiguity governance and lifecycle | `ambiguity-governance-and-lifecycle` |
+| frames/binding | 2. Ontology | `2-ontology` | FOUNDATIONS | Ontology | `ontology` |
+| frames/binding | 2. Separation | `2-separation` | EVALUATION | Separation | `separation` |
+| frames/binding | 3. Independent assessment | `3-independent-assessment` | EVALUATION | Independent assessment | `independent-assessment` |
+| frames/bootstrap | 2. Required definition relations | `2-required-definition-relations` | PRODUCT_DEFINITION | Required definition relations | `required-definition-relations` |
+| frames/bootstrap | 9. Recursive discovery and explicit composition | `9-recursive-discovery-and-explicit-composition` | PRODUCT_DEFINITION | Recursive discovery and explicit composition | `recursive-discovery-and-explicit-composition` |
+| frames/bootstrap | 11. One constitutional surface and version boundary | `11-one-constitutional-surface-and-version-boundary` | PRODUCT_DEFINITION | One constitutional surface and version boundary | `one-constitutional-surface-and-version-boundary` |
+| frames/bootstrap | 11. The activation packet | `11-the-activation-packet` | REFERENCE_FRAME | The activation packet | `the-activation-packet` |
+| frames/bootstrap | 2. Context construction under an envelope | `2-context-construction-under-an-envelope` | ACTIVATION | Context construction under an envelope | `context-construction-under-an-envelope` |
+| frames/configuration | 2. Context construction under an envelope | `2-context-construction-under-an-envelope` | ACTIVATION | Context construction under an envelope | `context-construction-under-an-envelope` |
+| frames/configuration | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |
+| frames/configuration | 11. The activation packet | `11-the-activation-packet` | REFERENCE_FRAME | The activation packet | `the-activation-packet` |
+| frames/configuration | 3. Independent assessment | `3-independent-assessment` | EVALUATION | Independent assessment | `independent-assessment` |
+| frames/dm-task-d | 5. Ontology-first design | `5-ontology-first-design` | DESIGN_MODULE | Ontology-first design | `ontology-first-design` |
+| frames/dm-task-d | 7. Ontology and three-view design gate | `7-ontology-and-three-view-design-gate` | DESIGN_MODULE | Ontology and three-view design gate | `ontology-and-three-view-design-gate` |
+| frames/eb-task-d | 6. Executive attention, evaluation and action | `6-executive-attention-evaluation-and-action` | EXECUTIVE_BASELINE | Executive attention, evaluation and action | `executive-attention-evaluation-and-action` |
+| frames/eb-task-d | 12. Complete engagement transition | `12-complete-engagement-transition` | EXECUTIVE_BASELINE | Complete engagement transition | `complete-engagement-transition` |
+| frames/eb-task-d | 1. Existing authority selects the basis | `1-existing-authority-selects-the-basis` | EXECUTIVE_BASELINE | Existing authority selects the basis | `existing-authority-selects-the-basis` |
+| frames/eb-task-d | 2. Executive activates Worker | `2-executive-activates-worker` | EXECUTIVE_BASELINE | Executive activates Worker | `executive-activates-worker` |
+| frames/eb-task-d | 3. Worker returns to Executive | `3-worker-returns-to-executive` | EXECUTIVE_BASELINE | Worker returns to Executive | `worker-returns-to-executive` |
+| frames/eb-task-d | 4. Executive evaluates the work result | `4-executive-evaluates-the-work-result` | EXECUTIVE_BASELINE | Executive evaluates the work result | `executive-evaluates-the-work-result` |
+| frames/eb-task-d | 5A. Candidate does not require independent review | `5a-candidate-does-not-require-independent-review` | EXECUTIVE_BASELINE | Candidate does not require independent review | `candidate-does-not-require-independent-review` |
+| frames/eb-task-d | 5B. Candidate requires independent review | `5b-candidate-requires-independent-review` | EXECUTIVE_BASELINE | Candidate requires independent review | `candidate-requires-independent-review` |
+| frames/eb-task-d | 6. Reviewer returns to Executive | `6-reviewer-returns-to-executive` | EXECUTIVE_BASELINE | Reviewer returns to Executive | `reviewer-returns-to-executive` |
+| frames/eb-task-d | 7. Executive disposes and checkpoints | `7-executive-disposes-and-checkpoints` | EXECUTIVE_BASELINE | Executive disposes and checkpoints | `executive-disposes-and-checkpoints` |
+| frames/eb-task-d | 17. Actor binding and independence | `17-actor-binding-and-independence` | EXECUTIVE_BASELINE | Actor binding and independence | `actor-binding-and-independence` |
+| frames/eb-task-d | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |
+| frames/eb-task-d | 3. Independent assessment | `3-independent-assessment` | EVALUATION | Independent assessment | `independent-assessment` |
+| frames/eb-task-d | 4. Review results | `4-review-results` | EVALUATION | Review results | `review-results` |
+| frames/eb-task-d | 10. Testing evidence composition | `10-testing-evidence-composition` | ASSURANCE | Testing evidence composition | `testing-evidence-composition` |
+| frames/member-build-assess | 3. Independent assessment | `3-independent-assessment` | EVALUATION | Independent assessment | `independent-assessment` |
+| frames/member-build-assess | 4. Review results | `4-review-results` | EVALUATION | Review results | `review-results` |
+| frames/member-build-assess | 9. Successor baseline conservation (STDO-UP-015) | `9-successor-baseline-conservation-stdo-up-015` | RELEASE | Successor baseline conservation (STDO-UP-015) | `successor-baseline-conservation-stdo-up-015` |
+| frames/member-build-assess | 5. Discriminator coverage | `5-discriminator-coverage` | CONFORMANCE | Discriminator coverage | `discriminator-coverage` |
+| frames/product-composition | 9. Recursive discovery and explicit composition | `9-recursive-discovery-and-explicit-composition` | PRODUCT_DEFINITION | Recursive discovery and explicit composition | `recursive-discovery-and-explicit-composition` |
+| frames/rf-task-a | 2. Ontology | `2-ontology` | FOUNDATIONS | Ontology | `ontology` |
+| frames/rf-task-a | 5. Method functions | `5-method-functions` | REFERENCE_FRAME | Method functions | `method-functions` |
+| frames/rf-task-a | 7. Frame relations | `7-frame-relations` | REFERENCE_FRAME | Frame relations | `frame-relations` |
+| frames/rf-task-a | 11. The activation packet | `11-the-activation-packet` | REFERENCE_FRAME | The activation packet | `the-activation-packet` |
+| frames/rf-task-a | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |
+| frames/rf-task-b | 2. Ontology | `2-ontology` | FOUNDATIONS | Ontology | `ontology` |
+| frames/rf-task-b | 4. Frame-set declaration | `4-frame-set-declaration` | REFERENCE_FRAME | Frame-set declaration | `frame-set-declaration` |
+| frames/rf-task-b | 5. Method functions | `5-method-functions` | REFERENCE_FRAME | Method functions | `method-functions` |
+| frames/rf-task-b | 6. Frames in conjunction | `6-frames-in-conjunction` | REFERENCE_FRAME | Frames in conjunction | `frames-in-conjunction` |
+| frames/rf-task-b | 8. Workspace coverage | `8-workspace-coverage` | REFERENCE_FRAME | Workspace coverage | `workspace-coverage` |
+| frames/rf-task-b | 10. Discovery and revision | `10-discovery-and-revision` | REFERENCE_FRAME | Discovery and revision | `discovery-and-revision` |
+| frames/rf-task-b | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |
+| frames/stale-summary | 2. Context construction under an envelope | `2-context-construction-under-an-envelope` | ACTIVATION | Context construction under an envelope | `context-construction-under-an-envelope` |
+| frames/stale-summary | 5. Work state and restart | `5-work-state-and-restart` | ACTIVATION | Work state and restart | `work-state-and-restart` |
+| frames/stale-summary | 7. Closed result and reuse | `7-closed-result-and-reuse` | ACTIVATION | Closed result and reuse | `closed-result-and-reuse` |

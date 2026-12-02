@@ -3293,12 +3293,16 @@ class EarlierHeadingMap(unittest.TestCase):
     standard in plain words, by the heading the map gives."""
 
     MAP = (
-        "# Earlier headings\n\n| Member | Earlier heading | Earlier anchor | Present heading | Present anchor |\n"
-        "|---|---|---|---|---|\n"
-        "| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |\n"
+        "# Earlier headings\n\n| Page | Earlier heading | Earlier anchor | Present page | Present heading | Present anchor |\n"
+        "|---|---|---|---|---|---|\n"
+        "| SPEC_METHOD | 9. Evidence | `9-evidence` | SPEC_METHOD | Evidence of claims | `evidence-of-claims` |\n"
+        "| ACTIVATION | 1. The step | `1-the-step` | ACTIVATION | The step | `the-step` |\n"
+        "| frames/bootstrap | 2. Required definition relations | `2-required-definition-relations` "
+        "| PRODUCT_DEFINITION | Required definition relations | `required-definition-relations` |\n"
     )
     STANDARDS = {
         "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Evidence of claims\n<a id=\"evidence\"></a>\n\nE.\n",
+        "ACTIVATION.md": b"# Activation\n\n## The step\n\nS.\n\n### Applicability\n\nA.\n",
     }
     LEGACY = (
         "# Legacy\n\n"
@@ -3307,6 +3311,11 @@ class EarlierHeadingMap(unittest.TestCase):
         "See https://github.com/example/method/blob/v3.1.0/standards/SPEC_METHOD.md#9-evidence today.\n"  # 5
         "As section 9 of SPEC_METHOD says.\n"  # 6
         "As section 4 of SPEC_METHOD says.\n"  # 7
+        "As §3.2 says.\n"  # 8
+        "As section 9.2 of SPEC_METHOD says.\n"  # 9
+        "See [relations](stdo://releases/v3.1.0/standards/frames/bootstrap.md#2-required-definition-relations).\n"  # 10
+        "As ACTIVATION section 1, Applicability, says.\n"  # 11
+        "As SPEC_METHOD, Proof Of Things, says.\n"  # 12
     )
 
     def advice(self, with_map: bool) -> dict[tuple[int, str], str]:
@@ -3322,6 +3331,16 @@ class EarlierHeadingMap(unittest.TestCase):
             report = check_references(definition, store=store)
             return {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
 
+    def test_a_map_of_five_columns_still_reads(self) -> None:
+        """A basis whose map has no present-page column, as a release before this one shipped."""
+        five = ("| Member | Earlier heading | Earlier anchor | Present heading | Present anchor |\n|---|---|---|---|---|\n"
+                "| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |\n")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write(root / reference_binding.HEADING_MAP, five)
+            self.assertEqual(reference_binding._heading_map(root),
+                             {("SPEC_METHOD", "9-evidence"): ("SPEC_METHOD, Evidence of claims", "9")})
+
     def test_the_messages_name_the_map_the_basis_ships(self) -> None:
         advice = self.advice(True)
         # REPAIR11 A8: the map is named only where a member is named and the map has the number
@@ -3329,6 +3348,20 @@ class EarlierHeadingMap(unittest.TestCase):
         self.assertIn("SPEC_METHOD, Evidence of claims, as the basis's plugins/spec/references/HEADING_MAP.md",
                       advice[(6, "section-number")])
         self.assertNotIn("HEADING_MAP", advice[(7, "section-number")])
+        # REPAIR11 B5: a bare number that names no member is told so; a number below a mapped
+        # heading is given that heading, and the map is not said to hold the number itself
+        self.assertIn("the line names no member", advice[(8, "section-number")])
+        self.assertNotIn("HEADING_MAP", advice[(8, "section-number")])
+        self.assertIn("SPEC_METHOD's earlier numbered heading 9 is now SPEC_METHOD, Evidence of claims", advice[(9, "section-number")])
+        self.assertIn("no heading numbered 9.2", advice[(9, "section-number")])
+        # a frame's numbered heading maps to the member's heading that holds the section now
+        self.assertIn("cite the standard in plain words, PRODUCT_DEFINITION, Required definition relations",
+                      advice[(10, "numbered-anchor")])
+        # the line's own words after the number name a heading the member holds: that is the target
+        self.assertIn("ACTIVATION, Applicability, the heading the line names after the number",
+                      advice[(11, "section-number")])
+        # a dead citation that names no numbered heading is not sent to the map
+        self.assertNotIn("HEADING_MAP", advice[(12, "dead-citation")])
         self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(4, "numbered-anchor")])
         self.assertIn("the method's release is named only at the basis", advice[(5, "release-version")])
         self.assertIn("cite the standard in plain words, SPEC_METHOD, Evidence of claims", advice[(5, "numbered-anchor")])
@@ -4876,7 +4909,32 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         v3 = SOURCE.parents[1]
         shipped = SOURCE / "plugins/spec/references/HEADING_MAP.md"
         text = shipped.read_text(encoding="utf-8")
-        self.assertIn("| SPEC_METHOD | 9. Evidence | `9-evidence` | Evidence of claims | `evidence-of-claims` |", text)
+        self.assertIn("| SPEC_METHOD | 9. Evidence | `9-evidence` | SPEC_METHOD | Evidence of claims | `evidence-of-claims` |",
+                      text)
+        # REPAIR11 B5: every numbered heading of the predecessor, at every level, of its standards,
+        # its frame pages and its plugin pages, has a row
+        self.assertIn("| frames/bootstrap | 2. Required definition relations | `2-required-definition-relations` "
+                      "| PRODUCT_DEFINITION | Required definition relations | `required-definition-relations` |", text)
+        self.assertIn("| EXECUTIVE_BASELINE | 5A. Candidate does not require independent review |", text)
+        self.assertIn("| plugins/spec/references/GETTING_STARTED | 1. Get Ready To Work | `1-get-ready-to-work` |", text)
+        numbered = re.compile(r"^#{1,6}[ \t]+(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s")
+        tag, repository = "specification_methodology/v3.1.0-rc.3", v3.parents[1]
+        tree = subprocess.run(["git", "-C", str(repository), "ls-tree", "-r", "--name-only", tag, "--",
+                               "specification_methodology/v3/standards", "specification_methodology/v3/plugins"],
+                              capture_output=True, text=True, check=True).stdout.split()
+        expected = 0
+        for name in tree:
+            if name.endswith(".md"):
+                shown = subprocess.run(["git", "-C", str(repository), "show", f"{tag}:{name}"],
+                                       capture_output=True, text=True, check=True).stdout
+                fence = None
+                for line in shown.splitlines():
+                    mark = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+                    if mark:
+                        fence = mark[1][0] if fence is None else (None if fence == mark[1][0] else fence)
+                    elif fence is None and numbered.match(line):
+                        expected += 1
+        self.assertEqual(text.count("\n| ") - 1, expected)
         self.assertIn("generate_heading_map.py", text)
         attributes = (v3 / ".gitattributes").read_text(encoding="utf-8")
         self.assertIn("build_tenants/common/plugins/spec/references/HEADING_MAP.md linguist-generated", attributes)

@@ -168,11 +168,13 @@ admitted work item, in this order:
 3. Rewrite each citation of a numbered heading or anchor of the earlier
    release to the heading that
    [the heading map](../plugins/spec/references/HEADING_MAP.md) gives: a
-   generated table from each numbered heading of 3.1.0, at every level, to
-   the heading and anchor that hold its section in this release. A numbered
-   anchor keeps no alias, so its citation is reported as dead; where the
-   line names the member and the map holds its number, the message gives
-   the present heading.
+   generated table from each numbered heading of 3.1.0, at every level of
+   its standards, frame pages and plugin pages, to the page, heading and
+   anchor that hold its section in this release. A numbered anchor keeps no
+   alias, so its citation is reported as dead, with the place the map gives;
+   a section number on a line that names the member is given the heading
+   the line names after it, or the one the map gives; a number on a line
+   that names no member is told to name one.
 4. Repair every other breach by name: the basis is called the basis, an
    exact identity moves to its one binding place, and a position becomes
    the heading, row or id it stands for.
@@ -283,9 +285,10 @@ admitted work item, in this order:
 - `references/REFRESH.md` lists all 15 frames in its registry and says how
   to adopt a loaded declaration.
 - `references/HEADING_MAP.md` is new and generated: a table from each
-  numbered heading of the predecessor's standards to the heading and anchor
-  that hold its section now, which the reference check names in its
-  messages. The page states how it is generated.
+  numbered heading of the predecessor's standards, frame pages and plugin
+  pages, at every level, to the page, heading and anchor that hold its
+  section now, which the reference check reads for its messages. The page
+  states how it is generated.
 - `references/PRODUCT_BASIS.md` verifies the selected definition with
   the compact source reader, `scripts/read_basis.py check`, and requires its
   `"status": "checked"`; the reader prints the verified identities and not

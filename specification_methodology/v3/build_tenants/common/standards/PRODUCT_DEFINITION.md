@@ -949,12 +949,19 @@ as an alias, except a numbered anchor of a release whose headings carried
 numbers, such as `#9-evidence`: a citation of one is a dead citation, and
 the author rewrites it to the heading's present anchor. Where the basis
 ships `plugins/spec/references/HEADING_MAP.md`, a generated table from each
-numbered heading of the method's earlier release to the heading and anchor
-that hold its section now, the dead-citation messages name it, a
-section-number message gives the present heading it maps where the line
-names a member and the map holds that member's number, and a link into a release of the method, by its release address or
-an address in the repository `constitution.stdo.source` names, is told the
-standard's plain form with the present heading (P5, P6).
+numbered heading of the method's earlier release, at every level of its
+standards, frame pages and plugin pages, to the page, heading and anchor
+that hold its section now, the check reads it. A dead citation of a numbered
+anchor is given the place the map holds for it, or told that the map holds
+none. A section number on a line that names a member is given the heading
+the line names in words after the number where the member holds it, such
+as `ACTIVATION section 1, Applicability`, and otherwise the heading the map
+gives for that number; a number below a mapped heading, such as `2.4` where
+the earlier release numbered only `2`, is given that section's heading and
+told that no heading carried the number. A section number on a line that
+names no member is told so. A link into a release of the method, by its
+release address or an address in the repository `constitution.stdo.source`
+names, is told the standard's plain form with the present heading (P5, P6).
 
 ## Bounded-context semantic resolution
 

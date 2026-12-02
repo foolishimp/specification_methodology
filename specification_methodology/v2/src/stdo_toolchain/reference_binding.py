@@ -3531,12 +3531,16 @@ class _Moved:
 
 
 # The adopter's map a release may ship beside its standards: a generated table from each
-# numbered heading of the method's earlier release to the heading that holds its section now.
+# numbered heading of the method's earlier release, at every level of its standards, frame
+# pages and plugin pages, to the page and heading that hold its section now.
 HEADING_MAP = "plugins/spec/references/HEADING_MAP.md"
 _MAP_NOTE = (
     "; the basis's " + HEADING_MAP + " gives the present heading of each numbered heading "
     "of the method's earlier release"
 )
+_MAP_NUMBER = re.compile(r"^(\d+(?:\.\d+)*[A-Z]?)[.)]?\s")
+# The anchor of a numbered heading, such as `9-evidence` or `115a-the-runtime-owns`.
+_MAP_ANCHOR = re.compile(r"^\d+[a-z]?-")
 # A link into a standard of the method: `standards/<member>.md#<anchor>` at its end.
 _METHOD_STANDARD_LINK = re.compile(r"(?:^|/)standards/((?:[\w-]+/)*[\w-]+)\.md#([\w.-]+)$")
 
@@ -3554,21 +3558,41 @@ def _product_domain(bound: Surfaces, pages: Any) -> _Domain:
     return _Domain(frozenset(names), name)
 
 
-def _heading_map(basis_root: Path | None) -> dict[tuple[str, str], str] | None:
-    """(member, earlier anchor) to present heading, from the map that the installed basis
-    release at `basis_root` ships, or None."""
+def _heading_map(basis_root: Path | None) -> dict[tuple[str, str], tuple[str, str]] | None:
+    """(page, earlier anchor) to (present place, earlier number), from the map that the
+    installed basis release at `basis_root` ships, or None. A page is a standard's member
+    name, `frames/<name>` or a path in the release without `.md`; the present place is a
+    standard's plain citation, `<MEMBER>, <heading>`, or another page's path and anchor. A
+    map of five columns names no present page: its section stays on the earlier page."""
     if basis_root is None:
         return None
     path = basis_root / HEADING_MAP
     text = _read_text(path) if path.is_file() else None
     if text is None:
         return None
-    rows: dict[tuple[str, str], str] = {}
+    rows: dict[tuple[str, str], tuple[str, str]] = {}
     for line in text.splitlines():
-        cells = [cell.strip().strip("`").strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-        if len(cells) == 5 and line.lstrip().startswith("|") and cells[0] != "Member" and not _TABLE_RULE.match(line):
-            rows[(cells[0], cells[2])] = cells[3].replace("\\|", "|")
+        cells = [cell.strip().strip("`").strip().replace("\\|", "|")
+                 for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if (len(cells) not in (5, 6) or not line.lstrip().startswith("|") or cells[0] in ("Member", "Page")
+                or _TABLE_RULE.match(line)):
+            continue
+        page, heading, anchor = (cells[0], cells[3], cells[4]) if len(cells) == 5 else cells[3:6]
+        place = f"{page}, {heading}" if "/" not in page else f"{page}.md#{anchor}"
+        number = _MAP_NUMBER.match(cells[1] + " ")
+        rows[(cells[0], cells[2])] = (place, number[1] if number else "")
     return rows
+
+
+def _map_page(target: Path) -> str:
+    """The page a citation's target names, as the map names pages: a standard by its member
+    name, a frame page by `frames/<name>`, another page of the release by its path."""
+    path = target.with_suffix("").as_posix()
+    standard = re.search(r"(?:^|/)standards/((?:[\w-]+/)*[\w-]+)$", path)
+    if standard:
+        return standard[1]
+    plugin = re.search(r"(?:^|/)(plugins/(?:[\w.-]+/)*[\w.-]+)$", path)
+    return plugin[1] if plugin else ""
 
 
 def _method_address(value: str, repository: str) -> bool:
@@ -3580,45 +3604,85 @@ def _method_address(value: str, repository: str) -> bool:
     return bool(address) and address in value
 
 
-def _mapped_number(heading_map: dict[tuple[str, str], str], member: str, number: str) -> str | None:
-    """The present heading of a member's earlier heading numbered `number`, from the map."""
-    key = number.replace(".", "")
-    for (name, anchor), heading in heading_map.items():
-        if name == member and anchor.split("-")[0] == key:
-            return heading
+def _mapped_number(heading_map: dict[tuple[str, str], tuple[str, str]], member: str, number: str) -> str | None:
+    """The present place of a member's earlier heading numbered `number`, from the map."""
+    for (name, _), (place, earlier) in heading_map.items():
+        if name == member and earlier.upper() == number.upper():
+            return place
     return None
 
 
+def _named_subsection(line: str, after: int, member: str, basis_root: Path | None) -> str:
+    """A heading of the basis's member that the line names in words directly after a section
+    number, such as "section 1, Applicability": the line's own words, longest heading first."""
+    page = basis_root / "standards" / f"{member}.md" if basis_root is not None else None
+    text = _read_text(page) if page is not None and page.is_file() else None
+    if not text:
+        return ""
+    rest = line[after:]
+    for title in sorted({title for _, title in _headings(text.splitlines())}, key=len, reverse=True):
+        if re.match(r"[\s,:;.)\]]*(?:the\s+)?" + re.escape(title) + r"(?![\w-])", rest, re.IGNORECASE):
+            return title
+    return ""
+
+
 def _located_advice(
-    breach: Breach, line: str, heading_map: dict[tuple[str, str], str] | None, repository: str,
+    breach: Breach, line: str, heading_map: dict[tuple[str, str], tuple[str, str]] | None, repository: str,
     basis_root: Path | None = None,
 ) -> Breach:
     """A section number, a numbered anchor or a release version given the advice its place
     asks: a link into a release of the method is told to cite the standard in plain words,
     by the heading the basis's map gives; a release version inside such a link is the
-    method's; a section number names the map where the basis ships it."""
+    method's; a section number is given the heading the line names after it, or the one the
+    map gives, and a number on a line that names no member is told so."""
     if breach.kind == "section-number" and heading_map is not None and not breach.advice:
-        # the map is named only where the line names a member and the map holds its number
-        number = re.search(r"\d+(?:\.\d+)*", breach.text)
-        for name in re.findall(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
-            heading = _mapped_number(heading_map, name, number[0]) if number else None
-            if heading:
+        number = re.search(r"\d+(?:\.\d+)*[A-Z]?", breach.text)
+        if not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
+            return replace(breach, advice=(
+                f"{KINDS['section-number']}, with the member's name: the line names no member, so its number "
+                "names no section a reader can find"
+            ))
+        named = [name for name in re.findall(r"\b[A-Z][A-Z0-9_]{2,}\b", line)
+                 if any(member == name for member, _ in heading_map)]
+        if not number or not named:
+            return breach
+        at = line.find(breach.text)
+        after = at + len(breach.text) if at >= 0 else len(line)
+        top = number[0].split(".")[0]
+        for name in named:
+            place = _mapped_number(heading_map, name, number[0])
+            words = _named_subsection(line, after, name, basis_root)
+            if words and f"{name}, {words}" != place:
+                # the line's own words name a heading the member holds now: the better target
                 return replace(breach, advice=(
-                    f"{KINDS['section-number']}: {name}, {heading}, as the basis's {HEADING_MAP} gives "
-                    f"the present heading of {name}'s earlier numbered heading {number[0]}"
+                    f"{KINDS['section-number']}: {name}, {words}, the heading the line names after the number"
+                ))
+            if place:
+                return replace(breach, advice=(
+                    f"{KINDS['section-number']}: {place}, as the basis's {HEADING_MAP} gives the present "
+                    f"heading of {name}'s earlier numbered heading {number[0]}"
+                ))
+            # a number below a mapped heading, such as 2.4 where the earlier release numbered only
+            # 2: the map gives the section and holds no row for the part
+            place = _mapped_number(heading_map, name, top) if "." in number[0] else None
+            if place:
+                return replace(breach, advice=(
+                    f"{KINDS['section-number']}: {name}'s earlier numbered heading {top} is now {place}, as "
+                    f"the basis's {HEADING_MAP} gives; the earlier release has no heading numbered "
+                    f"{number[0]}, so cite the part by its own heading's words within that section"
                 ))
         return breach
     if breach.kind == "numbered-anchor":
         link = _METHOD_STANDARD_LINK.search(breach.text)
         if link and _method_address(breach.text, repository):
-            heading = (heading_map or {}).get((link[1], link[2]))
+            mapped = (heading_map or {}).get((link[1], link[2]))
             advice = (
                 "a link into a release of the method names that release, and the release's anchor moves; "
-                f"cite the standard in plain words, {link[1]}, {heading or '<heading words>'}"
+                f"cite the standard in plain words, {mapped[0] if mapped else link[1] + ', <heading words>'}"
             )
-            if heading:
+            if mapped:
                 advice += ", as the basis's " + HEADING_MAP + " gives it"
-            elif heading_map is not None:
+            elif heading_map is not None and _MAP_ANCHOR.match(link[2]):
                 advice += _MAP_NOTE
             return replace(breach, advice=advice)
     if breach.kind == "version-in-name" and repository and _method_paths(breach.text, repository):
@@ -3643,18 +3707,28 @@ def _located_advice(
 
 def _dead_advice(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
-    heading_map: dict[tuple[str, str], str] | None = None,
+    heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
 ) -> str:
     """What a dead citation was resolved against, and why it resolves to nothing; where it
-    cites the method's standards and the basis ships the map, the message names the map."""
+    cites a page of the method by a numbered anchor and the basis ships the map, the message
+    gives the place the map holds for it, or names the map where it holds none."""
     advice = _dead_reason(citation, root, basis_root, moved, heading_map)
+    if heading_map is None or HEADING_MAP in advice:
+        return advice
     target = citation.target
-    method = citation.form == "plain" or (
-        target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem) is not None
-    ) or (basis_root is not None and _within(target, basis_root))
-    if heading_map is not None and method and HEADING_MAP not in advice:
-        advice += _MAP_NOTE
-    return advice
+    method = citation.form == "plain" or bool(_map_page(target)) or (
+        basis_root is not None and _within(target, basis_root))
+    numbered = [anchor for anchor in citation.anchors if _MAP_ANCHOR.match(anchor)]
+    if not method or not numbered:
+        return advice
+    page = _map_page(target) or target.stem
+    for anchor in numbered:
+        mapped = heading_map.get((page, anchor))
+        if mapped and mapped[0] in advice:
+            return advice + f", as the basis's {HEADING_MAP} gives it"
+        if mapped:
+            return advice + f"; the basis's {HEADING_MAP} places that earlier heading's section at {mapped[0]}"
+    return advice + _MAP_NOTE + ", and holds no heading with this anchor"
 
 
 def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, basis_root: Path | None) -> str:
@@ -3675,7 +3749,7 @@ def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, bas
 
 def _dead_reason(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
-    heading_map: dict[tuple[str, str], str] | None = None,
+    heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
 ) -> str:
     where = moved(citation) if moved is not None else ""
     if citation.advice:
@@ -3712,7 +3786,7 @@ def _dead_reason(
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
             mapped = (heading_map or {}).get((target.stem, citation.anchors[0] if citation.anchors else ""))
             example = (
-                f"{target.stem}, {mapped}" if mapped
+                mapped[0] if mapped
                 else citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
             )
             return f"cite the standard of the method in plain words, such as {example}: " + advice
