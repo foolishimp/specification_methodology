@@ -50,7 +50,10 @@ def _parser() -> argparse.ArgumentParser:
         epilog=(
             "Documentation: an installed release's entry page is standards/README.md, and "
             "plugins/spec/references/GETTING_STARTED.md is its guide to installing and using it; "
-            "`stdo resolve stdo://releases/<cut>/standards/README.md` prints where it is."
+            "`stdo resolve stdo://releases/<cut>/standards/README.md` prints where it is. A Product's "
+            "pages cite places as standards/SPEC_METHOD.md, Citing and checking states: before a rename "
+            "or move, `stdo check-references --cited` lists the citers; after editing pages, "
+            "`stdo record-names --write`, then `stdo check-references`."
         ),
     )
     parser.add_argument(
@@ -85,6 +88,11 @@ def _parser() -> argparse.ArgumentParser:
         help="the cut, such as v3.3.0, or its release URI stdo://releases/<cut>/",
     )
     verify.add_argument("--manifest-sha256")
+    verify.add_argument(
+        "--manifest",
+        action="store_true",
+        help="also print the installed manifest, each standards member's path and digest included",
+    )
 
     manifest = subparsers.add_parser(
         "manifest",
@@ -140,6 +148,12 @@ def _parser() -> argparse.ArgumentParser:
     check = subparsers.add_parser(
         "check-references",
         help="Report each copied release, digest or position in a Product's authored pages",
+        description=(
+            "Report each breach of the reference rule in a Product's authored pages: a copied release, "
+            "digest or position, and each citation that resolves to nothing. How a page cites, and what "
+            "to run before a rename and before close: standards/SPEC_METHOD.md, Citing and checking, in "
+            "the basis the Product Definition binds."
+        ),
     )
     check.add_argument("--definition", type=Path, required=True)
     check.add_argument(
@@ -403,7 +417,20 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
             cut,
             expected_manifest_sha256=arguments.manifest_sha256,
         )
-        return report, 0 if report["valid"] else 1
+        valid = report["valid"]
+        if not arguments.manifest:
+            # the summary: the cut's identity and validity, as install prints it
+            manifest = report.pop("manifest", None) or {}
+            standards = manifest.get("standards", {}) if isinstance(manifest, dict) else {}
+            report["release"] = manifest.get("release") if isinstance(manifest, dict) else None
+            report["standards"] = {
+                "member_count": standards.get("member_count"),
+                "member_set_sha256": standards.get("member_set_sha256"),
+            }
+        else:
+            manifest = report.get("manifest") or {}
+            report["release"] = manifest.get("release") if isinstance(manifest, dict) else None
+        return report, 0 if valid else 1
     if arguments.command == "manifest":
         with GitSnapshot(arguments.repository, arguments.cut) as snapshot:
             manifest = build_manifest(snapshot)

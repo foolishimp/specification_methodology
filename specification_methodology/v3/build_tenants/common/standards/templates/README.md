@@ -15,6 +15,26 @@ Use these templates as source material for project-local files such as:
 - a Product-owned Project Reference-Frame Basis copied from
   `PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md`
 
+## Every template and where it goes
+
+Each template is copied to the place the table gives, in the Product's
+source project, or, where the table says so, is read where it lies:
+
+| Template | In the Product |
+|---|---|
+| [PRODUCT_DEFINITION_TEMPLATE.json](PRODUCT_DEFINITION_TEMPLATE.json) | `stdo_default.json` or `stdo_<label>.json`, as [Product Definition Overlay](#product-definition-overlay) gives |
+| [GOALS_TEMPLATE.md](GOALS_TEMPLATE.md), [INTENT_TEMPLATE.md](INTENT_TEMPLATE.md), [PRODUCT_TEMPLATE.md](PRODUCT_TEMPLATE.md) | `specification/GOALS.md`, `specification/INTENT.md`, `specification/PRODUCT.md`, as [Goals, Intent and Product](#goals-intent-and-product) gives |
+| [PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md](PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md) | `specification/REFERENCE_FRAME_BASIS.md`, the Product's frame basis |
+| [requirements/README_TEMPLATE.md](requirements/README_TEMPLATE.md) | `specification/requirements/README.md`: the rules every requirement family follows |
+| [requirements/STARTER_REQUIREMENTS_TEMPLATE.md](requirements/STARTER_REQUIREMENTS_TEMPLATE.md) | a first family in `specification/requirements/`, deferred until a real family replaces it |
+| [build_tenants/TENANT_REGISTRY_TEMPLATE.md](build_tenants/TENANT_REGISTRY_TEMPLATE.md) | `build_tenants/README.md`, a readable companion to `how.build_tenants` |
+| [build_tenants/common/README_TEMPLATE.md](build_tenants/common/README_TEMPLATE.md), [build_tenants/common/design/README_TEMPLATE.md](build_tenants/common/design/README_TEMPLATE.md), [build_tenants/common/design/adrs/README_TEMPLATE.md](build_tenants/common/design/adrs/README_TEMPLATE.md), [build_tenants/common/design/adrs/ADR_TEMPLATE.md](build_tenants/common/design/adrs/ADR_TEMPLATE.md) | `build_tenants/common/`, its `design/` and `design/adrs/`: the realization surfaces several tenants share, each design record from the ADR template |
+| [build_tenants/variant/README_TEMPLATE.md](build_tenants/variant/README_TEMPLATE.md), [build_tenants/variant/design/README_TEMPLATE.md](build_tenants/variant/design/README_TEMPLATE.md), [build_tenants/variant/design/adrs/README_TEMPLATE.md](build_tenants/variant/design/adrs/README_TEMPLATE.md), [build_tenants/variant/design/adrs/ADR_TEMPLATE.md](build_tenants/variant/design/adrs/ADR_TEMPLATE.md) | `build_tenants/<tenant>/`, its `design/` and `design/adrs/`: one tenant's own realization |
+| [build_tenants/variant/design/fp/README_TEMPLATE.md](build_tenants/variant/design/fp/README_TEMPLATE.md), [build_tenants/variant/design/fp/INTENT_TEMPLATE.md](build_tenants/variant/design/fp/INTENT_TEMPLATE.md), [build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md](build_tenants/variant/design/fp/edge-overrides/README_TEMPLATE.md), [build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json](build_tenants/variant/design/fp/edge-overrides/EDGE_OVERRIDE_TEMPLATE.json) | `build_tenants/<tenant>/design/fp/`, where a tenant tunes its bounded constructive turns |
+| [docs/README_TEMPLATE.md](docs/README_TEMPLATE.md) | `docs/README.md`, for supporting material that is not requirement truth |
+| [PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md](PRODUCT_COMPOSITION_CONTRACT_TEMPLATE.md) | the contract a composition edge of the Product Definition names |
+| [AGENTS_TEMPLATE.md](AGENTS_TEMPLATE.md), [CLAUDE_TEMPLATE.md](CLAUDE_TEMPLATE.md) | read where they lie: `stdo bootstrap` writes their block between its markers in the Product's `AGENTS.md` and `CLAUDE.md` |
+
 ## Goals, Intent and Product
 
 The starters project the ownership in SPEC_METHOD, The chain:

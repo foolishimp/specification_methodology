@@ -428,7 +428,14 @@ names the block's source and digest.
 `stdo resolve` does, beside the cut name, and reports the same result for
 both. It refuses a URI that names a member below the release root or
 carries a query or fragment; a Product Definition whose basis URI carries a
-query or fragment is refused too.
+query or fragment is refused too. It prints the cut's identity, validity,
+release and a summary of its standards, their count and the digest of their
+member set, as `stdo install` does; `--manifest` adds the installed
+manifest.
+
+`stdo --help` and `stdo check-references --help` name SPEC_METHOD, Citing
+and checking, and the commands to run before a rename and after editing
+pages.
 
 `stdo status --verify` prints the basis and a summary of its standards:
 their count, the digest of their member set and their roots;

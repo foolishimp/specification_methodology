@@ -30,7 +30,7 @@ bootstrap for a Product explicitly selecting this release.
 - [Get Ready To Work](#get-ready-to-work)
 - [Install Current Host Bindings](#install-current-host-bindings)
 - [Choose And Consume Task Context](#choose-and-consume-task-context)
-- [New Project: Fixed Release Bootstrap](#new-project)
+- [New Project](#new-project)
 - [Iterate Requirements](#iterate-requirements)
 - [Start Code Development And Testing](#start-code-development-and-testing)
 - [Monitor And Help Triage](#monitor-and-help-triage)
@@ -431,12 +431,19 @@ manager and acquires the separate Purpose Context and STDO Skills
 distributions. Existing Products use their actual basis and an explicit
 migration plan.
 
-The [release note](../../../release/release-note.md) names the public release
-and the immutable cut it selects. Set `STDO_VERSION` to that cut's version as
-the note's title writes it, `<version>-rc.<n>` or `<version>`; the recipe
-derives every name from it. The assets carry that version, and the Python
-manager spells an RC in PEP 440 form, `<version>rc<n>`.
-The release ships seven assets: the native manifest, the manager wheel, its
+The plugin that holds this guide carries the cut's version in its manifest,
+the `version` of `<plugin-root>/.claude-plugin/plugin.json`, written
+`<version>-rc.<n>` or `<version>` as the release's tag writes it after `v`;
+the [release note](../../../release/release-note.md) names the same cut in
+its title. Set `STDO_VERSION` from the manifest; the recipe derives every
+name from it:
+
+```sh
+STDO_VERSION="$("$STDO_PYTHON" -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' <plugin-root>/.claude-plugin/plugin.json)"
+```
+
+The assets carry that version, and the Python manager spells an RC in PEP 440
+form, `<version>rc<n>`. The release ships seven assets: the native manifest, the manager wheel, its
 constraints, its offline runtime for macOS arm64 and the CPython of
 [Prerequisites](#prerequisites), one archive each for Purpose Context and STDO
 Skills, and the cohort record. The following manager recipe selects Git,
@@ -450,7 +457,7 @@ verification; the listed runtime does not qualify them.
 
 ```sh
 set -eu
-: "${STDO_VERSION:?set STDO_VERSION to the cut version that the release note names}"
+: "${STDO_VERSION:?set STDO_VERSION to the cut version the plugin manifest holds}"
 : "${STDO_PYTHON:?set STDO_PYTHON to the CPython that Prerequisites names}"
 STDO_CUT="v$STDO_VERSION"
 STDO_WHEEL_VERSION="$(printf '%s\n' "$STDO_VERSION" | sed 's/-rc\./rc/')"

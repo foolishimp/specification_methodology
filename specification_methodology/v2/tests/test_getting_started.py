@@ -166,6 +166,76 @@ class StatusSummary(unittest.TestCase):
             self.assertEqual(len(members), report["standards"]["member_count"])
             self.assertLess(len(text), len(full))
 
+    def test_stdo_verify_prints_a_summary_and_the_manifest_on_request(self) -> None:
+        """REPAIR11 B6: `stdo verify` prints the cut's identity and validity, not the manifest
+        (17,998 bytes in the cold review); `--manifest` adds it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            _, definition, store = new_project(Path(temporary), lawful_templates())
+            uri = json.loads(definition.read_text(encoding="utf-8"))["constitution"]["stdo"]["basis"]["uri"]
+            code, text = run_main("--store", str(store.root), "verify", uri)
+            self.assertEqual(code, 0, text)
+            report = json.loads(text)
+            for field in ("cut", "uri", "path", "manifest_sha256", "valid", "failures", "release", "standards"):
+                self.assertIn(field, report)
+            self.assertNotIn("manifest", report)
+            self.assertGreater(report["standards"]["member_count"], 0)
+            code, full = run_main("--store", str(store.root), "verify", uri, "--manifest")
+            self.assertEqual(code, 0, full)
+            self.assertEqual(json.loads(full)["manifest"]["release"], report["release"])
+            self.assertLess(len(text), len(full))
+
+
+class EntryCost(unittest.TestCase):
+    """REPAIR11 B6: the cold review's entry cost (C9): what a new reader reads before the first page."""
+
+    def test_the_manager_help_routes_to_citing_and_checking(self) -> None:
+        code, text = run_main_help("--help")
+        self.assertEqual(code, 0)
+        self.assertIn("SPEC_METHOD.md, Citing and checking", " ".join(text.split()))
+        code, text = run_main_help("check-references", "--help")
+        self.assertIn("SPEC_METHOD.md, Citing and checking", " ".join(text.split()))
+
+    def test_the_version_is_found_without_the_release_note(self) -> None:
+        """New Project reads the cut's version from the plugin's manifest, which the cut sets."""
+        text = new_project_text()
+        self.assertIn(".claude-plugin/plugin.json", text)
+        version = re.search(r'^STDO_VERSION="\$\(.*plugin\.json"?\)"$', text, re.M)
+        self.assertIsNotNone(version, "no line sets STDO_VERSION from the plugin's manifest")
+        plugin = GUIDE.parents[1] / ".claude-plugin/plugin.json"
+        with tempfile.TemporaryDirectory() as temporary:
+            line = version[0].replace("<plugin-root>", str(GUIDE.parents[1]))
+            completed = run_block(line + '\nprintf "%s" "$STDO_VERSION"', Path(temporary), sys.executable)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual(completed.stdout, json.loads(plugin.read_text(encoding="utf-8"))["version"])
+
+    def test_the_contents_label_matches_the_heading(self) -> None:
+        guide = GUIDE.read_text(encoding="utf-8")
+        contents = guide[guide.index("## Contents"):guide.index("## The Operating Loop")]
+        headings = {line.split(" ", 1)[1].strip() for line in guide.splitlines() if re.match(r"#{2,3} ", line)}
+        for label, _ in re.findall(r"- \[([^\]]+)\]\(#([^)]+)\)", contents):
+            self.assertIn(label, headings)
+
+    def test_the_templates_readme_routes_every_template(self) -> None:
+        readme = SHIPPED_TEMPLATES / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        for template in sorted(SHIPPED_TEMPLATES.rglob("*")):
+            if template.is_file() and template != readme:
+                with self.subTest(template=template.relative_to(SHIPPED_TEMPLATES).as_posix()):
+                    self.assertIn(template.relative_to(SHIPPED_TEMPLATES).as_posix(), text)
+
+
+def run_main_help(*arguments: str) -> tuple[int, str]:
+    import contextlib
+    import io
+    from stdo_toolchain.cli import main
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        try:
+            main(list(arguments))
+        except SystemExit as stop:
+            return stop.code or 0, output.getvalue()
+    return 0, output.getvalue()
+
 
 if __name__ == "__main__":
     unittest.main()
