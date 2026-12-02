@@ -154,7 +154,7 @@ def _parser() -> argparse.ArgumentParser:
         "paths",
         nargs="*",
         type=Path,
-        help="Check only the authored pages under these paths",
+        help="Check, or with --cited list the citers in, only the pages under these paths",
     )
 
     names = subparsers.add_parser(
@@ -360,7 +360,7 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "check-references":
         reader = Store(arguments.store)
         if arguments.cited is not None:
-            listing = cited_by(arguments.definition, arguments.cited, store=reader)
+            listing = cited_by(arguments.definition, arguments.cited, store=reader, paths=arguments.paths)
             return listing, 2 if listing["invalid"] else 0
         report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)

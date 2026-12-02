@@ -778,7 +778,10 @@ holds an id it declares, other than the lines that declare them. The page is a p
 the name or the end of the path of one page on a declared surface, or a
 standard's name, which names the method's standard as the plain form
 does; `--cited <id>` lists each line that holds the id as a whole token,
-but a line that declares it, which the check reads the same way.
+but a line that declares it, which the check reads the same way. Paths
+after it narrow the listing to the citers under them, as they narrow the
+check, which reads a page under them in any place, a located binding place
+included.
 A page it cannot find, a heading, alias or id the page does not hold and
 an id no page declares or holds are errors, exit 2, never an empty list,
 unless the names record lists them.

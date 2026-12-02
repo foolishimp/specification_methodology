@@ -3843,6 +3843,44 @@ class NamesRecord(unittest.TestCase):
             self.assertIn("record-names", output.getvalue())
 
 
+class Narrowing(unittest.TestCase):
+    """REPAIR11 A12: `--cited` honours path narrowing, and narrowing to a located page, a
+    binding place the definition locates, checks that page."""
+
+    def test_cited_lists_only_the_citers_under_the_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/README.md", "# Requirements\n\nSee [frames](../PRODUCT.md#frames).\n")
+            write(root / "build_tenants/main/design/README.md",
+                  "# Design\n\nSee [frames](../../../specification/PRODUCT.md#frames).\n")
+            whole = cited_by(definition, "specification/PRODUCT.md#frames")
+            self.assertEqual(len(whole["citations"]), 3)
+            narrowed = cited_by(definition, "specification/PRODUCT.md#frames", paths=[root / "build_tenants"])
+            self.assertEqual([item["path"] for item in narrowed["citations"]], ["build_tenants/main/design/README.md"])
+            code, text = run_main("check-references", "--definition", str(definition), "--cited",
+                                  "specification/PRODUCT.md#frames", str(root / "build_tenants"))
+            self.assertEqual(code, 0, text)
+            self.assertEqual(text.splitlines()[-1], "1 citations of specification/PRODUCT.md#frames under build_tenants")
+            code, text = run_main("check-references", "--definition", str(definition), "--cited",
+                                  "specification/PRODUCT.md#frames", str(root / "absent"))
+            self.assertEqual(code, 2, text)
+
+    def test_narrowing_to_a_located_page_checks_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            report = check_references(definition, [root / "specification/PRODUCT.md"])
+            self.assertEqual((report["invalid"], report["places"], exit_status(report)),
+                             ([], {"located-binding-place": ["specification/PRODUCT.md"]}, 0))
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nSee step 2.\n")
+            report = check_references(definition, [root / "specification/PRODUCT.md"])
+            self.assertEqual((lines_of(report), exit_status(report)),
+                             ([("specification/PRODUCT.md", 5, "ordinal", "step 2")], 1))
+
+
 class DefinitionGaps(unittest.TestCase):
     """REPAIR11 A6: a template's placeholder is listed as not read, with its reason; a declared
     page that a mistyped path hides is reported at the names record once the record holds it,

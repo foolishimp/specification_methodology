@@ -3810,13 +3810,22 @@ def _cited_page(
     return page, shown
 
 
-def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str, Any]:
+def cited_by(
+    definition: Path | str, target: str, store: Any = None, paths: Iterable[Path | str] = ()
+) -> dict[str, Any]:
     """Every citation, on the Product's declared surfaces, of one heading or
     declared id (`<page>#<anchor>`) under any of its names and by the id the heading
     opens with, of one page and everything in it (`<page>`), or of one id (a bare
     token): the cost of a rename, move or removal before it, and after a rename that
-    left an alias, the citers still to update. A target that names nothing is an error."""
+    left an alias, the citers still to update. A target that names nothing is an error.
+    `paths` narrows the listing to the citers under them, as it narrows the check."""
     bound = definition_surfaces(definition)
+    selected = [Path(value).resolve() for value in paths]
+    for value in selected:
+        if not _within(value, bound.root):
+            raise StdoError(f"Checked path is outside product.source_project: {value}")
+        if not os.path.lexists(value):
+            raise StdoError(f"--cited: {NAMED_ABSENT}: {value}")
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root, bound)
@@ -3861,7 +3870,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         path = Path(os.path.normpath(bound.root / name_page))
         targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
     for path, text in sorted(pages.texts.items()):
-        if pages.place_of[path] in SKIPPED_PLACES:
+        if pages.place_of[path] in SKIPPED_PLACES or (selected and not any(_within(path, value) for value in selected)):
             continue
         shown = _shown(path, bound.root)
         listed: list[dict[str, Any]] = []
@@ -3895,6 +3904,7 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         "kind": CITATIONS_KIND,
         "definition": str(bound.definition),
         "cited": target,
+        "paths": [_shown(value, bound.root) for value in selected],
         "target": shown_target if page is None or anchor is None else f"{shown_target}#{anchor}",
         "page": None if page is None else _shown(page, bound.root),
         "anchor": anchor,
@@ -3915,6 +3925,7 @@ def render_citations(listing: dict[str, Any]) -> str:
     lines += [f"invalid: {item['path']}: {item['reason']}" for item in listing.get("invalid", [])]
     lines.append(
         f"{listing['count']} citations of {listing.get('target', listing['cited'])}"
+        + (f" under {', '.join(listing['paths'])}" if listing.get("paths") else "")
         + ("; the listing is incomplete while the page is invalid" if listing.get("invalid") else "")
     )
     return "\n".join(lines)
