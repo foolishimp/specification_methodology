@@ -1028,6 +1028,16 @@ By a Worker under the Executive of the method's ticket T-009, 3 December 2026, o
   - **The guard rails.** None is touched: no behaviour of the framework, record or packet changes but the words of the packet's lines.
   - **Tests.** `tests/algorithms.test.ts` (the cases of `brief.json`), `tests/induction.scenario.test.ts`, `tests/worker_context.scenario.test.ts`, `tests/s1.scenario.test.ts`, `tests/context.test.ts`, `tests/context.scenario.test.ts`, `tests/context_provider.scenario.test.ts`, `tests/binding.test.ts` and `tests/release.test.ts`.
 
+## The definition names the bootstrap's entrypoint by its place
+
+By the same Worker, 3 December 2026, on the same ticket. The method's reference check on the candidate reports the definition set-up wrote, which pointed to the agent bootstrap's entrypoint by its position among the entrypoints. The decision meets REQ-FLOW-002 (REQ-FLOW-002-S3) and REQ-METHOD-007. It amends D275.
+
+- D281. Set-up names the agent bootstrap's entrypoint as the release's own definition template does, where that is the bootstrap frame's place in the release, the first entrypoint set-up writes; otherwise it names it by its position among them, as before (REQ-FLOW-002, REQ-METHOD-007). Amends D275.
+  - **Read from the release.** `formOf` (`setup.ts`) gives the template's `constitution.agent_bootstrap.entrypoint` as `bootstrap` where it is `standards/frames/bootstrap.md`, the first of `ENTRYPOINTS`, which the definition gives in that order; `definitionOf` writes it, and otherwise the pointer `#/constitution/entrypoints/0`, which every release accepts. Set-up writes the definition again in the release's form where it differs from the one it wrote first, as D275 gives.
+  - **Why.** The candidate's template names the entrypoint by its place, and its check reports a pointer by position as a line that cites by a position. A product set up on it, whose definition records adoption, so complies in its definition file as in its pages.
+  - **The guard rails.** None is touched: set-up writes what the release asks for, and no run reads the field.
+  - **Tests.** `tests/setup_form.test.ts`: a template that names the entrypoint by the frame's place gives it, one that names it by its position or names another page gives none, the definition names it as the form gives it and is otherwise unchanged, and the method's source gives it. `tests/references.scenario.test.ts`: with the manager `STDO_REFERENCE_MANAGER` names, the method's check, given the definition set-up wrote, reports no line of it.
+
 ## Ruled by the product owner (ticket `261119-4e03-first-build-library-and-command-line`)
 
 - D44: accepted.

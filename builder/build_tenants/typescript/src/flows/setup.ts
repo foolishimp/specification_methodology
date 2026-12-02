@@ -109,10 +109,18 @@ export interface Form {
   readonly schema?: string
   /** Whether the release's definition schema lets a definition record the product's adoption of the method's rule of reference binding. */
   readonly adopts: boolean
+  /**
+   * The agent bootstrap's entrypoint by its place in the release, where the release's definition template names it so and it is one of
+   * the entrypoints set-up writes; otherwise the definition names it by its position among them (D281).
+   */
+  readonly bootstrap?: string
 }
 
 /** Where a release keeps its definition schema and its definition template, from the release's folder (D275). */
 export const FORM_PLACES = { schema: "standards/schemas/product-definition.schema.json", template: "standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" } as const
+
+/** The method's pages the definition names as its entrypoints, each in the release its basis names; the agent bootstrap's is the first. */
+const ENTRYPOINTS = ["standards/frames/bootstrap.md", "standards/SPEC_METHOD.md", "standards/REFERENCE_FRAME.md"] as const
 
 /** The value a text reads as, where it reads as data. */
 const valueOf = (text: string | undefined): unknown => {
@@ -124,8 +132,9 @@ const valueOf = (text: string | undefined): unknown => {
 /**
  * The form a release asks for, from the texts of its definition schema and its definition template, as the release gives them: the
  * schema's identity, `$id`, where the template's `$schema` is that identity; and adoption, where the schema gives `constitution.stdo` a
- * field `adopted` whose items admit the rule's name. A reference within the schema, `#/...`, is followed to what it names. A text that is
- * not there or does not read as data gives neither. No version is read (D275).
+ * field `adopted` whose items admit the rule's name; and the agent bootstrap's entrypoint, where the template names it by the place of the
+ * bootstrap frame in the release (D281). A reference within the schema, `#/...`, is followed to what it names. A text that is not there
+ * or does not read as data gives none of them. No version is read (D275).
  */
 export const formOf = (schema: string | undefined, template: string | undefined): Form => {
   const root = valueOf(schema)
@@ -139,8 +148,14 @@ export const formOf = (schema: string | undefined, template: string | undefined)
   const admitted = fieldOf(items, "enum")
   const adopts = fieldOf(items, "const") === REFERENCE_BINDING || (Array.isArray(admitted) && admitted.includes(REFERENCE_BINDING))
   const id = fieldOf(root, "$id")
-  const named = fieldOf(valueOf(template), "$schema")
-  return { ...(typeof id === "string" && id !== "" && named === id ? { schema: id } : {}), adopts }
+  const given = valueOf(template)
+  const named = fieldOf(given, "$schema")
+  const boot = fieldOf(fieldOf(fieldOf(given, "constitution"), "agent_bootstrap"), "entrypoint")
+  return {
+    ...(typeof id === "string" && id !== "" && named === id ? { schema: id } : {}),
+    adopts,
+    ...(typeof boot === "string" && boot === ENTRYPOINTS[0] ? { bootstrap: boot } : {})
+  }
 }
 
 /**
@@ -168,12 +183,8 @@ export const definitionOf = (name: string, label: string, release: Release, syst
         ...(form?.adopts === true ? { adopted: [REFERENCE_BINDING] } : {})
       },
       additional_authorities: ["./specification/INTENT.md", "./specification/PRODUCT.md"],
-      entrypoints: [
-        { basis: "#/constitution/stdo/basis", uri: "standards/frames/bootstrap.md" },
-        { basis: "#/constitution/stdo/basis", uri: "standards/SPEC_METHOD.md" },
-        { basis: "#/constitution/stdo/basis", uri: "standards/REFERENCE_FRAME.md" }
-      ],
-      agent_bootstrap: { entrypoint: "#/constitution/entrypoints/0", targets: PLACES.agentFiles.map((f) => `./${f}`) }
+      entrypoints: ENTRYPOINTS.map((uri) => ({ basis: "#/constitution/stdo/basis", uri })),
+      agent_bootstrap: { entrypoint: form?.bootstrap ?? "#/constitution/entrypoints/0", targets: PLACES.agentFiles.map((f) => `./${f}`) }
     },
     local_constitution: { axioms: [], overrides: [], disambiguations: [] },
     reference_frame_bases: [{ uri: `./${PLACES.frame}`, authority: ["./specification/PRODUCT.md"], applies_to: [id] }],
