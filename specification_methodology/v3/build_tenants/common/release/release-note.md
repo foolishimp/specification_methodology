@@ -101,11 +101,12 @@ reader needs is generated from its binding place.
 
 Adoption: a Product records that it has adopted the rule in its Product
 Definition, at `constitution.stdo.adopted`. The definition template records
-it, so a Product that enters on this release keeps the rule from its first
+it, so a Product made from that template keeps the rule from its first
 page. A Product governed on an earlier basis moves its basis to this
 release, is measured by the reference check, repairs its pages under its
-own admitted work item, and then records its adoption; until it does, the
-rule is not a predicate over that Product's pages. The bootstrapping procedure, the routes
+own admitted work item, and then records its adoption; until a Product
+records it, the reference check measures that Product's pages and is no
+predicate over them. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap` and `ticket-build`
 frames and Getting Started's New Project route to the rule.
 
@@ -273,11 +274,11 @@ the Product Definition and from properties of the files, and keeps no list
 of waived files: a build tenant's `fixtures` locate the test inputs that
 hold a breach on purpose; an installed-release manifest and a lock file,
 each a JSON record by its kind, are generated records, and so is a file the
-Product's `.gitattributes` mark `linguist-generated`: a data record, such
-as a JSON file, anywhere, and any page on an implementation surface, where
-a licence's name and a release note's name apply to a page too. No file
-name, folder name or attribute exempts a Markdown or `.txt` page on a declared
-goals, WHAT, design, common HOW, frame-basis or bootstrap surface. A value
+Product's `.gitattributes` mark `linguist-generated`: a JSON data record
+anywhere, and any page on an implementation surface, where a licence's name
+and a release note's name apply to a page too. No file name, folder name or
+attribute exempts any other page on a declared goals, WHAT, design, common
+HOW, frame-basis or bootstrap surface. A value
 that "such as" or "for example" introduces is an example of a form unless
 it equals a value the basis or a binding place holds. The method's release
 identity is lawful only at the basis. A declared surface or located page
