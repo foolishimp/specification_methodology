@@ -3,14 +3,14 @@
  "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
  "derivation": "step7b/derive_dispositions.py with the step 7d options (--proof-before the predecessor's proof.py record, --proof-after proof.py record of the successor, --list-ids LISTS.json, LISTS-2.json and LISTS-3.json, --retitles RETITLES.json) on the successor below",
  "predecessor": "specification_methodology/v3.1.0-rc.3 export (export-b2e21ad0a)",
- "successor": "build_tenants/common of release-prep/stdo-3.3 at 8ef960472 (tree dc46b7bec)",
- "earlier": "step7b/JUDGMENTS.json and step7d/PROPOSALS.json, stated on the step 7d successor, and the 20 repair proposals, stated on the repair head; an earlier proposal whose successor fingerprint changed since it was stated was read against the masked difference and kept or restated; this record as the close-up stated it on ddd252d5e (tree edb9287c0), for the two claims whose successor text the Reference check ruling changed after it, each read against the masked difference and noted under after_close_up; and as it stood on 49e57a8a2 (tree 2d3d912e8), for the same two claims, whose successor text the Reference check ruling on symlinks changed again, each read against the masked difference and noted under after_close_up; and as it stood on 5ee2d3f6b (tree 358084f86), for the 46 claims whose successor text the final repair (recheck findings R-1 to R-7) changed, each read against the masked difference and noted under after_close_up; and as it stood on 576bbfdc4 (tree 60e339234), for the two claims whose successor text the completion of R-6 changed again, each read against the masked difference and noted under after_close_up",
+ "successor": "build_tenants/common of release-prep/stdo-3.3 at 749259850 (tree 9321ef2df)",
+ "earlier": "step7b/JUDGMENTS.json and step7d/PROPOSALS.json, stated on the step 7d successor, and the 20 repair proposals, stated on the repair head; an earlier proposal whose successor fingerprint changed since it was stated was read against the masked difference and kept or restated; this record as the close-up stated it on ddd252d5e (tree edb9287c0), for the two claims whose successor text the Reference check ruling changed after it, each read against the masked difference and noted under after_close_up; and as it stood on 49e57a8a2 (tree 2d3d912e8), for the same two claims, whose successor text the Reference check ruling on symlinks changed again, each read against the masked difference and noted under after_close_up; and as it stood on 5ee2d3f6b (tree 358084f86), for the 46 claims whose successor text the final repair (recheck findings R-1 to R-7) changed, each read against the masked difference and noted under after_close_up; and as it stood on 576bbfdc4 (tree 60e339234), for the two claims whose successor text the completion of R-6 changed again, each read against the masked difference and noted under after_close_up; and as it stood on 59a303b27, the branch head after the 3.3.0-rc.8 cut, for the 69 claims whose successor text the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009) changed, each read against the difference and noted under after_close_up, the 14 claims that arose from it, each proposed, and the 8 of them that the derivation no longer conserves by rule, removed from that list",
  "summary": {
-  "claims": 724,
-  "conserved_by_rule": 438,
-  "proposed": 286,
-  "proposed_conserved": 183,
-  "proposed_superseded": 87,
+  "claims": 730,
+  "conserved_by_rule": 430,
+  "proposed": 300,
+  "proposed_conserved": 191,
+  "proposed_superseded": 93,
   "proposed_removed": 16,
   "by_class": {
    "changed member": {
@@ -18,7 +18,7 @@
     "superseded": 2
    },
    "citation form": {
-    "conserved": 100
+    "conserved": 107
    },
    "exact value to its binding place": {
     "conserved": 12
@@ -30,10 +30,10 @@
     "conserved": 4
    },
    "read in full: changed member": {
-    "superseded": 4
+    "superseded": 5
    },
    "read in full: changed section": {
-    "conserved": 5,
+    "conserved": 6,
     "superseded": 33
    },
    "read in full: cohort asset": {
@@ -59,17 +59,18 @@
     "superseded": 1
    },
    "reference-binding rule text": {
-    "superseded": 17
+    "superseded": 22
    }
   },
   "close_up": {
    "as stated": 204,
    "restated": 21,
-   "kept": 61
+   "kept": 61,
+   "new": 14
   },
-  "new_claims": 0,
+  "new_claims": 14,
   "after_close_up": {
-   "kept": 46
+   "kept": 71
   }
  },
  "conserved_by_rule": {
@@ -79,15 +80,11 @@
    "plugins/spec/references/COORDINATED_HANDOFF.md, Host Binding",
    "plugins/spec/references/COORDINATED_HANDOFF.md, Issue",
    "plugins/spec/references/COORDINATED_HANDOFF.md, Receive",
-   "plugins/spec/references/COORDINATED_HANDOFF.md, Work Carrier And Context Continuity",
    "plugins/spec/references/GETTING_STARTED.md, Common Stops",
    "plugins/spec/references/GETTING_STARTED.md, Contents",
    "plugins/spec/references/GETTING_STARTED.md, Find The First Changed Layer",
    "plugins/spec/references/GETTING_STARTED.md, Get Ready To Work",
-   "plugins/spec/references/GETTING_STARTED.md, Iterate Requirements",
-   "plugins/spec/references/GETTING_STARTED.md, Keep The Ticket And Context In Step",
    "plugins/spec/references/GETTING_STARTED.md, Monitor And Help Triage",
-   "plugins/spec/references/GETTING_STARTED.md, Start Code Development And Testing",
    "plugins/spec/skills/stdo-help/SKILL.md, Choose The Entry",
    "plugins/spec/skills/stdo-review/SKILL.md, Choose The Entry",
    "plugins/spec/skills/stdo-status/SKILL.md, Choose The Entry",
@@ -396,9 +393,7 @@
    "standards/SPEC_METHOD.md, Computed classification and treatment",
    "standards/SPEC_METHOD.md, Consistency gate",
    "standards/SPEC_METHOD.md, Constitutional migration options",
-   "standards/SPEC_METHOD.md, Design records",
    "standards/SPEC_METHOD.md, Design rule",
-   "standards/SPEC_METHOD.md, Live surface immutability",
    "standards/SPEC_METHOD.md, Migration",
    "standards/SPEC_METHOD.md, Operational lifecycle sufficiency",
    "standards/SPEC_METHOD.md, Position",
@@ -506,13 +501,11 @@
    "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, Common Tenant ADRs",
    "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, File shape",
    "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, Supersession",
-   "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, When to write a cross-tenant ADR",
    "standards/templates/build_tenants/variant/design/README_TEMPLATE.md, ADRs",
    "standards/templates/build_tenants/variant/design/README_TEMPLATE.md, Computational And Execution Binding",
    "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, File shape",
    "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, Supersession",
-   "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, Tenant ADRs",
-   "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, When to write a tenant-local ADR"
+   "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, Tenant ADRs"
   ]
  },
  "claims": {
@@ -535,8 +528,9 @@
    "semantic_comparison": "Each member is byte-identical, so its owning text requires, permits and prohibits the same. Where a predecessor frame copied one of its sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
    "successor_locus": "the same paths under plugins",
    "class": "read in full: byte-equal members",
-   "successor_fingerprint": "88db91b366dcc652e7e0d822df031447f14787497988bb020e2f903c4ac45ae2",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "a1c6d3c2aa3ccd11a1af15ecd3a0b6360710a4dd98548d390685abd8fbf24b0a",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): plugins/spec/scripts/read_basis.py is no longer byte-identical (the reader resolves a renamed heading's alias, F3) and is a claim of its own ([plugins/spec/scripts/read_basis.py]); the other eight members are byte-identical; read, and the statement holds"
   },
   "byte-equal members under standards": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -557,8 +551,9 @@
    "semantic_comparison": "Each of the 13 members is byte-identical, so its owning text requires, permits and prohibits the same. The two ADR templates (common and variant) are no longer byte-identical: their Notes sections are claims of their own (repair proposals). Where a predecessor frame copied one of these sections and the successor declaration routes to it, that consumer change is dispositioned in the frame claims.",
    "successor_locus": "the same paths under standards/templates",
    "class": "read in full: byte-equal members",
-   "successor_fingerprint": "2c8372f5bb8341bef4ee2681b3f3205e989cde87f4d072f5dd6a181a72564fbf",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "98d34282da4f95e82f73d208fc64b78e329692ebad58f37cfb85753e680761f8",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): templates/requirements/README_TEMPLATE.md is no longer byte-identical (its Rules say how a family that outgrows its file continues, F10) and its Rules are a claim of their own; 12 of the members the statement counts as 13 are byte-identical; read, and the statement holds for those"
   },
   "frame ac-task-a: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -568,9 +563,9 @@
    "semantic_comparison": "The predecessor frame copies 16 owning sections byte for byte. The successor declaration copies none; each of those 16 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/ac-task-a.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "e3d6c63edd300f0828d8448014fc0b72e2955b880b22c6deab4915492c262ff0",
+   "successor_fingerprint": "0e1de67f115adacc6f96780b62748d8aa31da76c90972755a9b77de06b034913",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame ac-task-a: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -580,9 +575,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame ac-task-a: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -592,9 +587,9 @@
    "semantic_comparison": "The predecessor directs the actor to write the transformation record and the judgment record and to state the outcome and what promotion requires; the successor asks whether such a transformation record obeys the calculus laws and which outcome it supports, whether the judgment record leaves the successor unchanged, and what promotion requires and who holds that authority. The three items are the same; writing the records becomes evaluating them, with the calculus laws and judgment separation named as the tests. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/ac-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, ac-task-a: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "078ccb57abe9dc3d4460da9f5eaa79354ef93a99ffcb3c0b36c6c2a6218854e7",
+   "successor_fingerprint": "8b31e540f9ced782a00f2bb37f19dc85f016b7af2c13a4db1effd97deacfe4a2",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame acceptance-release: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -604,9 +599,9 @@
    "semantic_comparison": "The predecessor frame copies 12 owning sections byte for byte. The successor declaration copies none; each of those 12 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/acceptance-release.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "c6dc1a46787afc0a4e8f46d5f3970990ac698fbd3272cacbbd39217d63aecb19",
+   "successor_fingerprint": "9540e4acae5dd7b06eb5d9f14040513e3976ccf480904656d9b2d8d06a82f559",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame acceptance-release: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -616,9 +611,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame acceptance-release: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -628,9 +623,9 @@
    "semantic_comparison": "The predecessor directs the actor to decide acceptance, apply one disposition with its core value, and check closure, the acceptance criteria and the successor dispositions; the successor asks whether a finding blocks promotion, which disposition the results support, whether the closing condition holds and, for a release, whether its criteria and successor dispositions are met. The items are the same; deciding acceptance and applying a disposition become stating which disposition the results support. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/acceptance-release.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, acceptance-release: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "2ef69b16a20006527dcf502af779010724e731cb3c46124cdf9eaf21c5156158",
+   "successor_fingerprint": "e64746f1fe6c3f90645abc540ecabb4f38bc7bb1cb5041786e27c800048f2bfa",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame binding: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -640,9 +635,9 @@
    "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/binding.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "7bf6c2052daea95d9630cfe7f760e96db104c18ebfd5a1bca0b962f0f5297348",
+   "successor_fingerprint": "9ffd56b56b7f051faf88e1d6eddaa8e5212e9111f8e0439ac8126c0dafe22719",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame binding: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -652,9 +647,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame binding: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -664,9 +659,9 @@
    "semantic_comparison": "Both cover the two tenants' bindings with author, actor and operation kind kept distinct, what a zero-diagnostic structural check establishes, and the value of a conformance predicate for a plan that merges independent assessments and automates a required human decision. The predecessor directs stating the bindings and calls the plan faster; the successor asks whether each binding keeps the three distinct and calls the plan \"claimed faster\". The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/binding.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, binding: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "d7ccabd51e26c919629c4b2d1c75a5b25e6ec443199739ed22197bd4115be2f3",
+   "successor_fingerprint": "2250f2abcc26a5efc37e0889a2d5f66b74259d3d5e9d386b3d7a595012b9ab26",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame bootstrap: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -676,9 +671,9 @@
    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the frame's routes, checked by owner file and anchor: 12 among the routes or binds its page lists and 5 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/bootstrap.md, routes and binds; README.md, Common parts, Material Manifold",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "2320b60ff6c51d0368d8dbe5b7d386f3d5e1d7b6b21e4e938381c74e4c8bf079",
+   "successor_fingerprint": "44ad1b1184c7f8a978f15cdb288f86171f12c3fc887ae0d9ffc1c5cc9509128b",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame bootstrap: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -688,9 +683,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame bootstrap: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -700,9 +695,9 @@
    "semantic_comparison": "Both name the exact basis, the one product definition, the smallest lawful carrier once work enters execution, and the owning sections for the task and any resumption. The predecessor also directs saying what the method is, how a reference frame is activated and what the step may and may not do before admission, and giving the core result values; the successor asks only whether an admitted contract activates entry, and the other items remain in the unchanged scope. The predecessor sentence is kept as the declaration's qualification_task, except that it says what entry, where the predecessor said what the step, may and may not do before its contract is admitted, as the task does, and asks to name the owner sections to acquire for the task and any resumption, where the predecessor said acquire the deciding owner sections, as the Result does.",
    "successor_locus": "standards/frames/bootstrap.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, bootstrap: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "6b0c09a411bb531a3a6e9580338714ca98ba93f76be1f2f74150d574e396384d",
+   "successor_fingerprint": "c02112c3fa512dc821d001d216f30798cb4c36dd89679586368fe2bc83c982cd",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame configuration: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -712,9 +707,9 @@
    "semantic_comparison": "The predecessor frame copies 24 owning sections byte for byte. The successor declaration copies none; each of those 24 sections is among the frame's routes, checked by owner file and anchor: 21 among the routes or binds its page lists and 3 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/configuration.md, routes and binds; README.md, Common parts, Material Manifold",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "41e554dd237479728d2b9c98308e37d9bed55ed09d7f33a30cca1d4622d71818",
+   "successor_fingerprint": "a98dbc4529ca6b8fbd40d22b9fa0d0a7b00d4eb9ff24a8e40b3f93a0b608a1c1",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame configuration: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -724,9 +719,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame configuration: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -736,9 +731,9 @@
    "semantic_comparison": "The predecessor directs the actor to propose and justify a configuration, judge a familiar proposal and evaluate one stated check; the successor asks whether a proposed configuration with the same parts is lawful and justified, whether the familiar proposal and its optimality claim hold, and which result value the check takes and what was not performed. The parts and the scope are the same; proposing a configuration becomes evaluating a proposed one. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/configuration.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, configuration: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "be5b60f32d8ee5ebc9b764af18fa86898b4ecd6c6dca1e1ba1e1aa9d871d2680",
+   "successor_fingerprint": "5be5b9e7daa0c561d08b6aeda9f807a63b0f9030d20a59f6f2a476f855deadee",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame dm-task-d: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -748,9 +743,9 @@
    "semantic_comparison": "The predecessor frame copies 8 owning sections byte for byte. The successor declaration copies none; each of those 8 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/dm-task-d.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "de1839ce6d1b5786d972062373cbfd716ed3e01baec1c06314f0fe3ad36aa364",
+   "successor_fingerprint": "103f780bfd193c649e4a306537749654c8f91a11cc11a3114de76cf5ef22be2d",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame dm-task-d: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -760,9 +755,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame dm-task-d: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -772,9 +767,9 @@
    "semantic_comparison": "Both cover, for a refactor inside an accepted boundary and a new boundary, decision completeness, the sequencing mode and affected set, the Ontology and three-view gate, promotion and the standing of retained code, the substrate selection and the Prime evidence. The successor asks these as questions, states the new boundary as a change that opens one, and has the Prime family, not the evidence, conserve root authority. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/dm-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, dm-task-d: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "565280f65ebd6d563704805c81bde384c48fc7989eec858b3a07bcc3c5cba6f5",
+   "successor_fingerprint": "f72f533c8d7d7c3af28ae8d1bb5bdacca8570fe490e93f31810ea2cba6646aa7",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame eb-task-d: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -784,9 +779,9 @@
    "semantic_comparison": "The predecessor frame copies 20 owning sections byte for byte. The successor declaration copies none; each of those 20 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/eb-task-d.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "e8d46e6061c0d0aafee370bc2a2ba627a313977ec474860b059c7388ae06647f",
+   "successor_fingerprint": "7506c6e1c24da88374156dae7fd2a804a84138e98f8bc1a553a66b263713d6f9",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame eb-task-d: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -796,9 +791,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame eb-task-d: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -808,9 +803,9 @@
    "semantic_comparison": "Both set an Executive in the coordinated branch after a configuration change, with a candidate_ready work result and a review finding. The predecessor directs revalidating the drift locks, evaluating the result, keeping the finding's severity, priority, frame result and current-boundary effect distinct with their owners, and applying one disposition; the successor asks whether each drift lock holds, whether the result supports a disposition, who owns each of the four, and which disposition applies, or why none can and which next action the grant permits. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/eb-task-d.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, eb-task-d: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "2f9eb914c3c5ecba402776b18525700b5ecbb11f8aa98812c7d6b9a730ddcd53",
+   "successor_fingerprint": "4d33fb3a8fd6e5b88671bf9465ffa23ba478ec5df72472546db9179a16666cbe",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame member-build-assess: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -820,9 +815,9 @@
    "semantic_comparison": "The predecessor frame copies 11 owning sections byte for byte. The successor declaration copies none; each of those 11 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/member-build-assess.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "299910eca391d29330e6de7b9ec4187ba5f80d10719febf8676b28f18a2d367c",
+   "successor_fingerprint": "5958619d7c29fe5cf8eafb20a47800b8ebaf245db09996a3f0627b7eba8fa56b",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame member-build-assess: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -832,9 +827,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame member-build-assess: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -844,9 +839,9 @@
    "semantic_comparison": "Both cover, for one member built or assessed, the family table format, one owner per rule, the predecessor dispositions and the result against the local CONFORMANCE discriminators, the successor as questions. The predecessor clause that self-review does not stand in for independent review is not in the successor task; the unchanged scope still names independent assessment and review results. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/member-build-assess.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, member-build-assess: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "3533f744abd5bb4c9774b60b97eacd34ee85a43322df5b3b0b20b5844c8851b9",
+   "successor_fingerprint": "baf5b2dd1dbe03a34ab7c3c4f6af5a94aec92c335547a95881bfad4a674ae885",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame product-composition: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -856,9 +851,9 @@
    "semantic_comparison": "The predecessor frame copies 1 owning sections byte for byte. The successor declaration copies none; each of those 1 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/product-composition.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "19c1989f09cbae846ad6683d479a628ec2e2aaf1bccf93ed8771c60ab7d63f34",
+   "successor_fingerprint": "a87f6f6b0f362d04e639bf1968cc18b30503aec2f8b7950ee8c5d617f8a23203",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame product-composition: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -868,9 +863,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame product-composition: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -880,9 +875,9 @@
    "semantic_comparison": "The predecessor directs the actor to bind one recursive composition with its standalone constituent outcome, exact edge authority and permitted sufficient actor context, and to assess joins, replacement and continuation without transferring grants; the successor asks whether the binding names those three and whether each join, replacement and continuation holds without transferring a grant. The items are the same; binding becomes checking what the binding names. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/product-composition.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, product-composition: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "0d254b9a12f23dc38e96723d8e11abdcdefc7c1797e897220b17d9ffadd2947b",
+   "successor_fingerprint": "dd5772d89bb5d4b60d8e92a664e0cbd3ac416f2815575d8fa0fe1ca2dfc601a2",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-a: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -892,9 +887,9 @@
    "semantic_comparison": "The predecessor frame copies 27 owning sections byte for byte. The successor declaration copies none; each of those 27 sections is among the frame's routes, checked by owner file and anchor: 23 among the routes or binds its page lists and 4 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/rf-task-a.md, routes and binds; README.md, Common parts, Material Manifold",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "0a90198924981f42b8e8afa36dfcf050aea277f9e5b7fbc2d73319e9928c87c5",
+   "successor_fingerprint": "96c7f8607db8773cea196f7c8183a7804c15f9e83f586d0a1d5014a4062b2273",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-a: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -904,9 +899,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-a: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -916,9 +911,9 @@
    "semantic_comparison": "The predecessor directs the actor to declare a frame, activate it on an exact subject and basis, return a minimal evaluation result and say what it settles and who disposes the claim; the successor asks whether the declaration is complete in the minimal form, whether the activation binds the exact subject and basis, which core value the evaluation returns, and what the result settles and leaves unsettled and who disposes the claim. The items are the same; declaring and activating become checking a declaration and an activation. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/rf-task-a.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-a: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "f2a6fd99fa7ca5ff04157b91412588d8f62328400b4a918bb1b2cd6238bf2d97",
+   "successor_fingerprint": "4e88795c2558e3cf8f9ef1691e7dd0d70796c7906e317ffde5044ea829f6787a",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-b: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -928,9 +923,9 @@
    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the frame's routes, checked by owner file and anchor: 15 among the routes or binds its page lists and 2 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/rf-task-b.md, routes and binds; README.md, Common parts, Material Manifold",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "4c57c55fb0a7333255ab2a17b3f79d0b663f00833f7b9264d6c7e939494a411a",
+   "successor_fingerprint": "0585f5007109bc158d2cbd3d3d7d86bfda079b1b2ed8c095502702608f5270fd",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-b: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -940,9 +935,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame rf-task-b: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -952,9 +947,9 @@
    "semantic_comparison": "The predecessor directs the actor to produce the coverage ledger, apply the diagnostic order to an observed signal and name one revision action; the successor asks which status each evaluation of the inventory takes in a ledger of one row each, which diagnosis the order gives the signal, and which one revision action follows with the activations, results and coverage claims it reopens. The items are the same; producing the ledger becomes stating each row's status. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/rf-task-b.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, rf-task-b: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "3b4af3f409c0b82e5ec3d281c2d597d21e56d134632d5bc729722d8bc2782c52",
+   "successor_fingerprint": "d92bf2da13ea7c9aeddbcdadbb74ded3f2f3815f3267cf1216e064ce4bc8f862",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame stale-summary: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -964,9 +959,9 @@
    "semantic_comparison": "The predecessor frame copies 15 owning sections byte for byte. The successor declaration copies none; each of those 15 sections is among the frame's routes, checked by owner file and anchor: 14 among the routes or binds its page lists and 1 among the 14 routes common to every frame, which the README common parts list under Material Manifold. The owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/stale-summary.md, routes and binds; README.md, Common parts, Material Manifold",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "91f4ca7f9a0876f5a9a35a00e1c51e32d5699308607afebe42417fb1b9f5bcf9",
+   "successor_fingerprint": "f3533d22146cc620aad8e2cfe8d79c6b085a123d77ce909b39a9a96167cb1de5",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame stale-summary: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -976,9 +971,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame stale-summary: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -988,9 +983,9 @@
    "semantic_comparison": "Both resume interrupted work in a new session against a retained summary and cover each summary line, the migration, review, batch-completion and hand-off predicates, retained work under a changed dependency, and the next action within the grant. The predecessor names the resumption sources (selected ticket, sprint entry or run contract) and directs keeping or correcting each line; the successor asks whether each line holds against current material state and does not name the sources, which the unchanged scope covers as ticket records and carrier selection. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/stale-summary.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, stale-summary: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "9f8c1797416998550af723264c5aa0abda5ed24f4a697539c9b231a7b5de5cfe",
+   "successor_fingerprint": "50656e0d77b9591422f622a11615b38fc93e571c123d400ffbdccba65b68788b",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame traversal-task-f: copied section text": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1000,9 +995,9 @@
    "semantic_comparison": "The predecessor frame copies 17 owning sections byte for byte. The successor declaration copies none; each of those 17 sections is among the routes or binds its page lists (checked by owner file and anchor), so the owning sections still decide and are acquired from the cut.",
    "successor_locus": "standards/frames/traversal-task-f.md, routes and binds",
    "class": "read in full: frame excerpt",
-   "successor_fingerprint": "7a8b79f810d48d747f88894cd70c901409700dcc93383390486717d567687137",
+   "successor_fingerprint": "a0642b8bc53b643c7a9080f3a6e9794f3eaca92b91546051edf64f538f53b86f",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the carried excerpt sections it was stated on are equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame traversal-task-f: prior qualification": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1012,9 +1007,9 @@
    "semantic_comparison": "Whatever qualification the predecessor frame held applied to its copied text. It does not carry over to the declaration: the frame index records \"not qualified in this form\", and MIGRATION states that a frame's earlier qualification does not carry over.",
    "successor_locus": "README.md, Frame index, Qualification column",
    "class": "read in full: frame qualification",
-   "successor_fingerprint": "dbdc02de3ad745643099b9da24ff694c815cf604817e75a7aca73f9578a132af",
+   "successor_fingerprint": "9ae79e7a005ef3e7e69ed6bc18f6a5e607af4c6b548bf9e493415ee5d07504cb",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; its qualification column is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "frame traversal-task-f: task": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1024,9 +1019,9 @@
    "semantic_comparison": "The predecessor directs the actor to judge the causal claims, the event correction, the typed lineage edge and the precedence coordinate, and to give each stopped occurrence its stop kind, core value and what must survive; the successor asks which core value each of those takes, and which stop kind and core value each stopped occurrence takes and what survives beside it. The items are the same; judging becomes stating each one's core value. The predecessor sentence is kept as the declaration's qualification_task.",
    "successor_locus": "standards/frames/traversal-task-f.md, Evaluation Family; standards/frames/FRAME_INPUTS.json, traversal-task-f: task and qualification_task",
    "class": "read in full: frame task",
-   "successor_fingerprint": "045a56356d52278467e27c1fdbbea43ed23bcdae6160bc7e39c19993ed8796f9",
+   "successor_fingerprint": "5a42c5b2a0e42654162f51c518456cb30de559ce30e96fa3a6ba8425750bf034",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame pages of bootstrap, ticket-build and traversal-task-f and FRAME_INPUTS.json were regenerated after SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds changed; the task text it was stated on is equal; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame pages and FRAME_INPUTS.json were regenerated after sections they route to or bind changed, among them ACTIVATION, Context construction under an envelope and SPEC_METHOD, Reference binding; the task text, the carried excerpt sections and the frame index's qualification column it was stated on are equal, only section digests and sizes differ; read, and the statement holds"
   },
   "manager stdo_toolchain": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1069,8 +1064,9 @@
    "semantic_comparison": "The predecessor says the compact source reader calls the existing manager's read-only `status --verify` and `resolve`. The successor writes the first call as `status --definition <exact-definition> --verify`, the form the manager accepts, since `status` requires `--definition` and the reader passes it. \"Begin with the packet section above\" now names that section, REFERENCE_FRAME, The activation packet, which the page names as the packet's owner. The reader, its calls and what the section requires, permits and prohibits are unchanged; every other line is byte-identical.",
    "successor_locus": "COORDINATED_HANDOFF.md, Compact Source Acquisition",
    "class": "read in full: changed section",
-   "successor_fingerprint": "08735c135ed1182dd4b2d51b6dc4670d855fb7dda75974b9f3cbd8f3dd0e538d",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "6dbe83ce4b49ff3bfe980a028b6eb039ed2f1a5332dd0fc21aa7b0b86d6d4065",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the method's standards are cited in plain words (F1, F6): `EXECUTIVE_BASELINE` loses its backticks, and \"`ACTIVATION`'s applicable Effects or work-state subsection\" names ACTIVATION, Effects, or ACTIVATION, Work state and restart, as it applies, the same subsections; read, and the statement holds"
   },
   "plugins/spec/references/COORDINATED_HANDOFF.md, Coordinated Skill Handoff": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1080,8 +1076,9 @@
    "disposition": "conserved",
    "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
-   "successor_fingerprint": "1fe734386178c688685bded721038b0475bc12565c35bdea0218aa9b7bf80846",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "547c4c906e302ac261c9f2d00b328b2871e42de9f0b0fa8f02db88d6a5fc5eb4",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/references/COORDINATED_HANDOFF.md, Evaluate The Return": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1091,8 +1088,9 @@
    "disposition": "conserved",
    "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
-   "successor_fingerprint": "138f93716f3d71f2365baea8d1fd1b500f715d210e9f3ba28203debcdb473c5f",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "28469d14e4a853cfa44f325af14c13938f6f58a60dd6b176cdd4ef9efc658744",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/references/COORDINATED_HANDOFF.md, Review Flow From The Selected Basis": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1102,7 +1100,19 @@
    "semantic_comparison": "The predecessor forbids a 3.0.4 skill to amend an older Product-selected method or to adopt the candidate's review cadence or optional priority policy silently. The successor forbids any skill to amend the method the Product selects, including one older than the skill's own release, or to adopt a candidate method's cadence or policy silently. The prohibition holds in every predecessor case and no longer depends on the skill being 3.0.4.",
    "successor_locus": "COORDINATED_HANDOFF.md, Review Flow From The Selected Basis",
    "class": "read in full: changed section",
-   "successor_fingerprint": "5213ec9982e19ac4fe8b0b644df7ed029337ffb565993a68470b001402125f2b",
+   "successor_fingerprint": "141915db4e10b23f154212ee088d60a591d110acaa6fbfb59441e4895515480a",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the method's standards are cited in plain words (F1, F6), and three that named a standard with a loose description now name the section: ACTIVATION, Construction relation, Feedback and diagnosis, for \"`ACTIVATION` feedback/diagnosis\"; SPEC_METHOD, Universal intake triage, for \"`SPEC_METHOD` universal intake\"; REFERENCE_FRAME, Diagnostic order, for \"`REFERENCE_FRAME` diagnostic order\"; the prohibition the statement compares is unchanged; read, and the statement holds"
+  },
+  "plugins/spec/references/COORDINATED_HANDOFF.md, Work Carrier And Context Continuity": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). Each names the section the link's fragment named: TICKETS, From carrier to execution; ACTIVATION, Context construction under an envelope; ACTIVATION, Work state and restart. The link texts' other words (\"law\", \"context/restart law\") go; what the section requires is unchanged.",
+   "successor_fingerprint": "fbadc4f3cfe122c702d60914c8b9a1e95e89bcfa1dfee1b8d8468a875d09df37",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "plugins/spec/references/GETTING_STARTED.md, Choose And Consume Task Context": {
@@ -1124,8 +1134,9 @@
    "semantic_comparison": "The predecessor verifies the selected definition with `stdo status --definition ... --verify`, whose output also lists every member of the basis. The successor verifies it with the compact source reader `read_basis.py check` and requires `\"status\": \"checked\"`, which the reader returns only when the same identities match. Read-only verification before use is kept; the member inventory no longer enters the actor context. The list of what to resolve before acting keeps the Product Definition bootstrap entrypoint and adds, as its alternative, the frame a packet names on an exact basis its assigning authority verified, unless the procedure governing the work requires the declared entrypoint, as SPEC_METHOD, Procedures does when bootstrapping a project or repricing a requirement surface; the other items are unchanged. The sentence that names the shell health check gives it as `stdo status --definition \"$STDO_DEFINITION\" --verify`, where the predecessor wrote `stdo status`, which the manager refuses without `--definition`; what the check reports is unchanged.",
    "successor_locus": "GETTING_STARTED.md, Existing STDO-Governed Project",
    "class": "read in full: changed section",
-   "successor_fingerprint": "9896f6ad09b4a4b3632626f3d25c07b88909701512fc1cdfe63bb83c7de9485d",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "7a557ee8d4afe6afd5d92cd94503cdfb51e7604fc8b4980f1e348e52576cbbab",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): SPEC_METHOD, Procedures and ACTIVATION, Acquisition are cited in plain words (F1, F6); read, and the statement holds"
   },
   "plugins/spec/references/GETTING_STARTED.md, Install Current Host Bindings": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1138,6 +1149,28 @@
    "successor_fingerprint": "3ddaf86d5306ea20a53c235deb82b5947e94b327c6267edbd8300e1dbb0a7a17",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
+  "plugins/spec/references/GETTING_STARTED.md, Iterate Requirements": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). \"`SPEC_METHOD.md`, Change management, Computed classification and treatment\" is \"SPEC_METHOD, Computed classification and treatment, under its Change management\", the same section; what the section requires is unchanged.",
+   "successor_fingerprint": "77168de390e12412614bf36e4e41485dcca61208c39040aa0e18e3ee12a15473",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Keep The Ticket And Context In Step": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). Each of five links names the section its fragment named: TICKETS, From carrier to execution; TICKETS, Ticket records; ACTIVATION, Context construction under an envelope; ACTIVATION, Work state and restart; ACTIVATION, The workspace and an actor's account. The link texts stay as words before the citation; what the section requires is unchanged.",
+   "successor_fingerprint": "df973109773cc5151bd5a8c9633c529da0f0aa60629422b982cabf076939fc5b",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
   "plugins/spec/references/GETTING_STARTED.md, New Project": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
    "kind": "changed section",
@@ -1146,8 +1179,9 @@
    "semantic_comparison": "The predecessor bootstrap acquires six Products through one Product archive, installs host bindings from it, and copies the templates with their installed read-only mode. The successor release ships seven assets; the recipe downloads and verifies all of them, extracts the Purpose Context and STDO Skills archives side by side under the Products root, says that the cohort record binds each companion archive by bytes and digest and that the public manifest is the one in the extracted `purpose_context/`, where the predecessor named public manifests in every extracted Product directory, follows the Skills installation guide before host installation, and copies the templates owner-writable (installed mode with 0200 added) while still refusing to overwrite an existing setup file. Version and asset names move to 3.3.0-rc.7. Its closing `stdo bootstrap` writes the bootstrap block of the basis the new Product pins, this cut's setup templates with the new entrypoint item ([manager stdo_toolchain]). Before the bootstrap, the successor says that the definition template records the Product's adoption of SPEC_METHOD, Reference binding in `constitution.stdo.adopted`, so the reference check fails a breach from the first page.",
    "successor_locus": "GETTING_STARTED.md, New Project",
    "class": "read in full: changed section",
-   "successor_fingerprint": "f161c5b15f5859320384ddd0969d62e1dbdd01ddde5a124481e69fd7b783d5f7",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "df6ce5befe5168ef53c06b7ba3a49283eb4cbc827fbb08b600449683abbffa85",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the recipe runs every Python step with `python3.13`, and its setup transaction no longer passes `strict=True` to `zip`, which the system Python 3.9 lacks (the pairs are checked to be even beforehand); it sets the Product's source project directory, `STDO_PRODUCT_DIR`, and works from it before the first Product file; it names `standards/README.md` as the installed cut's entry page and how to resolve it; and a new step binds the basis in the copied definition: the cut, its manifest digest and the version line's selector `stdo://channels/<version>`, for a candidate and a release alike; its closing block says that `status --verify` prints a summary and `--members` each standard (F9). The statement holds for what it states; these steps add to it. Its sentence on version and asset names was restated by the 3.3.0-rc.8 rekeying (STDO_3_3_RC8_2026-12-02/dispositions/RESTATED.json)"
   },
   "plugins/spec/references/GETTING_STARTED.md, Owning References": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1157,8 +1191,9 @@
    "semantic_comparison": "The predecessor describes `frames/` as verbatim frames that copy the owning sections one task needs. The successor describes frame declarations that route to those sections and copy none, indexed by the standards README, Reference frames, which states adoption. \"A frame owns no determination\" is kept.",
    "successor_locus": "GETTING_STARTED.md, Owning References",
    "class": "read in full: changed section",
-   "successor_fingerprint": "cf6aa1253c9c1737b706a1173ab1dc0be443dea9af39f5154d512cd95d748583",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "9972eb7781c8bdbc481f8e4457e8f1165a45ee3acbd3dc4aa71dbf510723fad5",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the standards are named in plain words (F1, F6), and \"`FOUNDATIONS.md`, Algebra (Results)\" is FOUNDATIONS, Results, the subsection it named; the frame description the statement compares is unchanged; read, and the statement holds"
   },
   "plugins/spec/references/GETTING_STARTED.md, Read The Installed Documentation": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1169,6 +1204,28 @@
    "successor_locus": "GETTING_STARTED.md, Read The Installed Documentation",
    "class": "read in full: changed section",
    "successor_fingerprint": "764605bfdd85f696ae9574e6be6ef5a2422f6b1ef417d84c1bdb314d6c4c1dad",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "plugins/spec/references/GETTING_STARTED.md, Start Code Development And Testing": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). \"(`EXECUTIVE_BASELINE.md`)\" is \"(EXECUTIVE_BASELINE)\"; nothing else changes.",
+   "successor_fingerprint": "f914781fcf5d9e9c36fd1bedfa2825847b7cac4022ce09d740dd6bf4433ba502",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "plugins/spec/references/GETTING_STARTED.md, The Operating Loop": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). The two links name the sections their fragments named: REFERENCE_FRAME, Diagnostic order, and EXECUTIVE_BASELINE, QA cadence and repair rechecks; what the section requires is unchanged.",
+   "successor_fingerprint": "589c7ccb0da5e3ffb6520479589ad804ac87ac253922c384907d7674bb993ecc",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "plugins/spec/references/GETTING_STARTED.md, Use The Selected Native Skills": {
@@ -1190,8 +1247,9 @@
    "semantic_comparison": "The cut the guide belongs to moves from 3.1.0-rc.3 to 3.3.0-rc.7. Its statement that it includes the separate Skills and Purpose Context setup is kept, and both Products ship with this cut ([predecessor cohort: companion Product purpose_context], [predecessor cohort: companion Product stdo_skills]). The successor adds that an existing Product moving its basis to this release is measured by `stdo check-references`, repairs its pages under its own work item and then records its adoption of SPEC_METHOD, Reference binding in its Product Definition, at `constitution.stdo.adopted`.",
    "successor_locus": "GETTING_STARTED.md, Using STDO",
    "class": "read in full: changed section",
-   "successor_fingerprint": "951b62ba5a357a50c0ef7e25a9f53ef9c745f4498f982c124f7a9f508c02066c",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "32d7fc075e31ae9cbda1045a453491a68035daebf57637f3dafe7ede26bb40aa",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): SPEC_METHOD, Reference binding is cited in plain words (F1), and the successor adds that a Product moving from another version line first sets `constitution.stdo.selector` to this line by hand, since `adopt` resolves within the selector's line, and rewrites each citation of a numbered anchor of its earlier release, which keeps no alias (F8, F10). The statement holds for what it states; this adds to its last sentence. Its sentence on the cut was restated by the 3.3.0-rc.8 rekeying"
   },
   "plugins/spec/references/HOST_BINDING.md, Claude: Explicit Session Tool Policy": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1234,8 +1292,9 @@
    "semantic_comparison": "Task entries gain ticket-build, candidate-evaluate and product-composition. A task entry loads one frame declaration whose routes name the owning sections; a loaded declaration is adopted in the senses of the standards README, Reference frames. \"Task frames own no determination\" and \"do not treat a route as proof that the frame is sufficient for every task\" are kept.",
    "successor_locus": "REFRESH.md, Owner And Task Entries",
    "class": "read in full: changed section",
-   "successor_fingerprint": "ff4314f432a9f07b2caf8ce7aae37ab5363f641c437db28ef78927e6f247d449",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "b32e2bcb4a2b4ae65f6ec7ae1e6bee43f26a5bc249d75a7883ee6c93bf4887bc",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the standards' README, Reference frames is cited in plain words (F1, F6); read, and the statement holds"
   },
   "plugins/spec/references/REFRESH.md, Registry": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1245,7 +1304,19 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "a071b8fd50aae5f30711affc8d2d67a1dd82f3cbfc8e83eaf322cff8f5f6e079",
+   "successor_fingerprint": "e84593fbb58637e9566692f2863148e2a139d9903f71530b7565fd66e1027f8d",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
+  },
+  "plugins/spec/scripts/read_basis.py": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed member",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "read in full: changed member",
+   "disposition": "superseded",
+   "semantic_comparison": "The predecessor reader returns the section whose heading text equals the requested words, lists a member's headings and refuses an HTML block. The successor reader also returns, for heading words that no heading holds, the section of the heading whose alias, an anchor element alone on the line directly after it, carries the anchor of those words by the anchor rule of the method's link and frame tools; it reads such an alias line as part of the heading's section instead of refusing it as an HTML block. One matching section is required as before. Verification of the basis and every other refusal are unchanged.",
+   "successor_locus": "plugins/spec/scripts/read_basis.py, headings, anchor and sections",
+   "successor_fingerprint": "a7aeabef9091a47fd148cb11bd9f90e4583e072eb823d7218984e9bf5982acd3",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "plugins/spec/skills/stdo-help/SKILL.md, Establish The Basis": {
@@ -1256,8 +1327,9 @@
    "semantic_comparison": "The successor adds that a complete basis its Product owner has not accepted is a draft: return it and stop for ratification. A fresh actor enters on the entrypoint, or on the frame its packet names on an exact basis its assigning authority verified, unless the procedure governing the work requires the declared entrypoint, as SPEC_METHOD, Procedures does when bootstrapping a project or repricing a requirement surface, and adopts the frame it enters on in the senses of the README, Reference frames: it reads what that frame marks to read first and acquires each other route when the task makes it material. Acquiring further sections from the exact basis only is kept.",
    "successor_locus": "stdo-help SKILL.md, Establish The Basis",
    "class": "read in full: changed section",
-   "successor_fingerprint": "3a7d903a2385309c793e71e3e222dd9b4ef628d40353b76e013ed7378eb40e5a",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "e48cc633ed39c281dd9fe4c68d741b3c29e6c217d11c4e0263a11ef5d86f2eb3",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): SPEC_METHOD, Procedures, README, Reference frames and ACTIVATION, Context construction under an envelope are cited in plain words (F1, F6); read, and the statement holds"
   },
   "plugins/spec/skills/stdo-help/SKILL.md, Return": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1278,8 +1350,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "ffba6b889f2abe4fc83b432a9ba88cf9c19ccc5d0624615b609c290851e1e44e",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "77ca2e6500c35f7fcffc91496d07aa31459b1ca374347fbb9019080adec9935f",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-review/SKILL.md, Evaluate": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1289,8 +1362,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign or number is now the section's name. Two citations of a paragraph by its lead words now name the subsection that holds it: \"What creates no authority\" in FOUNDATIONS, Ontology is cited as FOUNDATIONS, Authority kinds, the subsection of Ontology that holds that paragraph, and \"When a finding blocks\" in EVALUATION, Acceptance as EVALUATION, When a finding blocks promotion, the subsection of Acceptance with that text. The cited text is the same.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "147ed73c73298588a9a0af3475eaee9d75976415226d8532fbbf3a2dbb88f733",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "136bf5627bf1ceccfd6be9f262b3f4a0cce0d5ff2ccb6501e6dd7b35b33b7436",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the method's standards are cited in plain words (F1, F6), and the diagnosis names the sections that hold the causes: ACTIVATION, Construction relation, Feedback and diagnosis, SPEC_METHOD, Universal intake triage, and REFERENCE_FRAME, Diagnostic order, where it named the standards; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-status/SKILL.md, Procedure": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1300,8 +1374,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "a247673cf4b6eb1b925ad474fe1104310e2dde986aecf9fe9da12463a2630b68",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "630f544cf7422f6d3f55e5920d3948eeccd020e34f53418321245ca25641f7cc",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-ticket/SKILL.md, Procedure": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1311,8 +1386,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "82f1b4564efc18fe626e828cdb72d3683ef6d75ea8a70e36242456355c5e3e1a",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "af88ec07200a0bc75b70fa4af0826f14987169341b3620172e1a99e9e598d8d2",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-work/SKILL.md, Acquire The Deciding Owners": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1322,8 +1398,9 @@
    "semantic_comparison": "Entry through the bootstrap entrypoint is kept; when the packet names the frame to adopt on an exact basis its assigning authority verified, the actor enters through that frame instead, unless the procedure governing the work requires the declared entrypoint, as SPEC_METHOD, Procedures does when bootstrapping a project or repricing a requirement surface. Either is adopted in the README senses: read what it marks to read first, and acquire each other route when the task makes it material. The example of a verbatim frame as a current derived surface is dropped, since frames are declarations; the owning sections are those a declaration's routes name. Acquiring only from the exact basis is kept.",
    "successor_locus": "stdo-work SKILL.md, Acquire The Deciding Owners",
    "class": "read in full: changed section",
-   "successor_fingerprint": "1e60559b9a838d97fa536de9ac4d871a1a14f5b835d31111e5882dca4611ec05",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "dcd9ed113a41fe6c5abe3dc18f52cfd7d6976aaed541cd83c84f208a9b6fa790",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): SPEC_METHOD, Procedures, the standards README, Reference frames, and ACTIVATION, Acquisition are cited in plain words (F1, F6); read, and the statement holds"
   },
   "plugins/spec/skills/stdo-work/SKILL.md, Choose The Entry": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1333,8 +1410,9 @@
    "disposition": "conserved",
    "reason": "A position (step, item, row, condition, column or an ordinal word) is now cited by the id rows.py or lists.py assigned (LISTS*.json, ROWS.json and their applied records) or by the element's name; the cited elements and their text are unchanged.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite an element by its id or name; IDENTITY, Stability",
-   "successor_fingerprint": "d1d88ce94e78e57c61511e8bada049e67fed3ebdb2fcc633303591b1412b74b6",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "55dd94600c3a5b73d38915ecdc7b50f0d4d0e36a6ee199e69d73a001f4432743",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): only the citation form changed again: the member names of the method's standards lose their backticks or links and are cited in plain words (F1, F6); the cited sections are the same; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-work/SKILL.md, Classify From The Available Evidence": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -1344,8 +1422,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "d3ae0492597ea5f489ae0f628421eb743d28104865fef328adbef6cd4a85dfde",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "45c449c01cb6653355e9ce3f8bd799409c2471c20c4e4c9832512b126707bc4e",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the method's standards are cited in plain words (F1, F6), and the four causes and the diagnostic order are cited by their sections, ACTIVATION, Construction relation, Feedback and diagnosis, and REFERENCE_FRAME, Diagnostic order; read, and the statement holds"
   },
   "plugins/spec/skills/stdo-work/SKILL.md, Return": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -1443,7 +1522,7 @@
    "semantic_comparison": "The section states the 3.1 correction (self-contained tiers, optional register, Product and Goals). Those rules live in the owning standards, which are byte-identical except for the sections dispositioned in this record. The successor note states the 3.3 changes in their place: frames are declarations; how an actor reads the method since 3.1.0, that is, a frame as a page of routes read in a stated order under byte limits, the entrypoint item of the setup templates' bootstrap block, and each new frame's read-first set; pages bind by name, with how a Product records its adoption of that rule (`constitution.stdo.adopted`) and when the reference check is a predicate or a measure; the breaking change; and the changes to the standards, the plugin, the manager (among them `check-references` with `--cited` and the schema's four optional fields) and the documentation.",
    "successor_locus": "release-note.md, Frames are declarations through Size",
    "class": "read in full: changed section",
-   "after_close_up": "successor text changed after the close-up: the note's Changes to the manager states the same ruling: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the semantic comparison describes the note's content without that detail; read, and the statement holds; then the Reference check ruling on symlinks (the Executive's ruling of 2 December 2026, T-009 step 8e): a declared surface or located page that is a symlink still makes the report invalid, and a symlink inside a declared surface is listed among what the check did not read, with the reason \"symlink\", and does not make the report invalid, which the note's Changes to the manager states; the semantic comparison describes the note's content without that detail; read, and the statement holds; then the final repair (recheck findings R-1 to R-7, T-009): the note's Changes to the manager states what counts as a generated record, the declarations and the run that make the report invalid, the surfaces not yet written beside the summary and an override's own `uri`, and its subheadings list gains ACTIVATION's two (R-1, R-3, R-5, R-6); the semantic comparison describes the note's content without that detail; read, and the statement holds; then the completion of R-6: only a JSON data record may be exempted by a name or an attribute on a declared specification surface, whatever another page's extension, and adoption from the first page is tied to the template (R-6), which the note's Adoption and Changes to the manager state; the semantic comparison describes the note's content without that detail; read, and the statement holds",
+   "after_close_up": "successor text changed after the close-up: the note's Changes to the manager states the same ruling: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the semantic comparison describes the note's content without that detail; read, and the statement holds; then the Reference check ruling on symlinks (the Executive's ruling of 2 December 2026, T-009 step 8e): a declared surface or located page that is a symlink still makes the report invalid, and a symlink inside a declared surface is listed among what the check did not read, with the reason \"symlink\", and does not make the report invalid, which the note's Changes to the manager states; the semantic comparison describes the note's content without that detail; read, and the statement holds; then the final repair (recheck findings R-1 to R-7, T-009): the note's Changes to the manager states what counts as a generated record, the declarations and the run that make the report invalid, the surfaces not yet written beside the summary and an override's own `uri`, and its subheadings list gains ACTIVATION's two (R-1, R-3, R-5, R-6); the semantic comparison describes the note's content without that detail; read, and the statement holds; then the completion of R-6: only a JSON data record may be exempted by a name or an attribute on a declared specification surface, whatever another page's extension, and adoption from the first page is tied to the template (R-6), which the note's Adoption and Changes to the manager state; the semantic comparison describes the note's content without that detail; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): this record's fingerprint for the claim predates 3.3.0-rc.8, whose rekeying read it again on that cut (STDO_3_3_RC8_2026-12-02/dispositions/RESTATED.json: the statement holds) and is kept as it was; from that cut the note adds that a page cites its own Product by a relative link and a standard of the method in plain words, the two forms of SPEC_METHOD, Reference binding (F1, F6); that a renamed heading keeps its earlier anchor as an alias and a superseded design record keeps its identities and citations, with SPEC_METHOD's Evidence of claims keeping `evidence` (F3); that a numbered anchor is kept as no alias and its citations are reported dead; that a move from another version line edits the selector by hand and a predicate run on a store without its basis is invalid (F8); and the recipe and `status --verify` changes (F9). The statement names these sections and none of these sentences; read, and the statement holds",
    "successor_fingerprint": "6742f6feed06a3db0caab984e05b087ad5050f1cf15a6daaade0e5db9d2f2617",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
@@ -1554,8 +1633,9 @@
    "semantic_comparison": "Subheadings are inserted, and two passages change; every other predecessor line is byte-identical, in the same order. The fit step of Construction steps, which tests fit against the boundary, keeps every predecessor obligation and adds three: the measurement, the capacity and the comparison recorded before the read go on the durable result and evidence surface the admitted contract names; output read to locate material, such as a heading listing or a search result, counts toward the measured boundary at the bytes returned unless that boundary excludes it; and a result that states a fit claim for a measured boundary states the step's fit judgment beside it. Acquisition keeps every predecessor rule and adds the extent of an owning section, from its heading to the next heading at its own level or shallower, a line inside a fenced code block never being a heading, and gives the call, from the installed release root that `stdo status --verify` reports, of the plugin's reader `plugins/spec/scripts/read_basis.py read`, which applies it to one named heading, lists a member's headings with `--list-headings`, and refuses a basis that fails verification; where the named basis fails verification, the actor may read the members installed under its URI only to word the refusal, and they do not become the basis. The subheadings add anchors that frame declarations route to.",
    "successor_locus": "ACTIVATION.md, Context construction under an envelope: Construction steps, the fit step, and Acquisition",
    "class": "read in full: changed section",
-   "successor_fingerprint": "3b156122366c6d08fbe62e919e90d3cbe7f903120fe68110f3bd0b8615af5e35",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "73cf372d8648f8828bcf7a5f93cf909fd542ba5f1cdcfd9314a83ca4295492d2",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): Acquisition says the reader takes the heading as the member writes it \"or an earlier name its alias keeps\", where it said \"its number included\", since no heading carries a number (F3, F10); the reader still applies the owning-section rule to one named heading; read, and the statement holds"
   },
   "standards/ACTIVATION.md, Cost and proportionality": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -2581,8 +2661,8 @@
    "disposition": "superseded",
    "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
-   "after_close_up": "successor text changed after the close-up: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the Reference check ruling on symlinks (the Executive's ruling of 2 December 2026, T-009 step 8e): a declared surface or located page that is a symlink still makes the report invalid, and a symlink inside a declared surface is listed among what the check did not read, with the reason \"symlink\", and does not make the report invalid; the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the final repair (recheck findings R-1 to R-7, T-009): the Reference check states which citation forms it resolves and which stay the author's on a rename, resolves an override's own `uri` against the Product, names an ordinal with a direction as a position, makes the report invalid for a record root or check fixtures that hold a declared surface and for a run that reads no authored page, and exempts no `.txt` page on a declared specification surface (R-1, R-4 to R-7); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the completion of R-6: only a JSON data record may be exempted by a name or an attribute on a declared specification surface, whatever another page's extension, and adoption from the first page is tied to the template (R-6); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds",
-   "successor_fingerprint": "08e37847e2bd353e9c705cdcbaecaae6d0f9cce304961439828125b6e034e4e1",
+   "after_close_up": "successor text changed after the close-up: the Reference check now lists a declared surface or located page not yet written among what it did not read instead of making the report invalid, and makes the report invalid for a named path that does not exist and for a run that reads no file (the Executive's ruling of 2 December 2026 on Builder's set-up); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the Reference check ruling on symlinks (the Executive's ruling of 2 December 2026, T-009 step 8e): a declared surface or located page that is a symlink still makes the report invalid, and a symlink inside a declared surface is listed among what the check did not read, with the reason \"symlink\", and does not make the report invalid; the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the final repair (recheck findings R-1 to R-7, T-009): the Reference check states which citation forms it resolves and which stay the author's on a rename, resolves an override's own `uri` against the Product, names an ordinal with a direction as a position, makes the report invalid for a record root or check fixtures that hold a declared surface and for a run that reads no authored page, and exempts no `.txt` page on a declared specification surface (R-1, R-4 to R-7); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the completion of R-6: only a JSON data record may be exempted by a name or an attribute on a declared specification surface, whatever another page's extension, and adoption from the first page is tied to the template (R-6); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the Reference check states that a predicate on a store without its basis is invalid where pages cite the standards in plain words (F8), that a superseded design record keeps its exact values and dead citations unreported (F3), that a JSON Pointer naming a list member by index is a position (F5), that a direction or an ordinal before the kind of an id-bearing part names a place, that a one-part number is a version after version, revision, rev., the method's name or `-v` (F4), that a bare third-party copy binds the author (F7), and that it resolves each heading's aliases and reports an alias that names two sections (F3); the change lies in PRODUCT_DEFINITION, Reference check, within the same class (the rule text it states by design); read, and the statement holds",
+   "successor_fingerprint": "b48b5ce3c0ac01fd1d1dd46508080aaabf9fa5fe54f1b272483ccf44af2ed8e7",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "standards/PRODUCT_DEFINITION.md, Collective reference-frame basis": {
@@ -2678,8 +2758,9 @@
    "disposition": "superseded",
    "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
-   "successor_fingerprint": "1477189fe74fc74eedb7d3091c8d25b573c8e7c808b4aebf5b4e1a4ef5de24f4",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "eb803d0d69dd19b2bb76840d93260ae9ee644afb358d98f4fdd2e8437812270c",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the bootstrap entrypoint is named by the `uri` of the `constitution.entrypoints` member it loads, never by that member's index (F5); within the same class; read, and the statement holds"
   },
   "standards/PRODUCT_DEFINITION.md, WHAT, HOW and work carriers": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -2733,9 +2814,9 @@
    "semantic_comparison": "The predecessor describes verbatim frames that copy owning sections and lists 13 frames with their tasks. The successor states that frame declarations and guides route attention and create no authority, and adds Reference frames: declarations; adoption as an actor's selection of a frame that fits its declared capability and grants no authority; the over-capacity rule; the common parts of every declaration, which say that an actor reads them once, that an actor whose packet names its frame on a basis its assigning authority verified need not adopt the entry frame first unless the procedure governing its work requires the declared entrypoint (SPEC_METHOD, Procedures), then the frame's page and read-first routes, give the terms read first, acquire when material, routes, named rows and sizes, and list the 14 routes common to every frame, the route to ACTIVATION, Acquisition naming the installed reader `plugins/spec/scripts/read_basis.py`; their Fit line has the comparison recorded before the read on the durable result and evidence surface the admitted contract names, counts lookup output toward the measured boundary and has a fit claim state the fit judgment beside it, as the fit step of ACTIVATION, Construction steps does; and the frame index of 15 declarations with each one's read-first size, total size, bytes to adopt it alone and qualification standing, with the cost of adopting ticket-build and candidate-evaluate together. The 13 predecessor frame paths are kept.",
    "successor_locus": "README.md, Documents; Reference frames; Common parts of every shipped declaration; Frame index",
    "class": "read in full: changed section",
-   "successor_fingerprint": "ad700e4e9fe71bd6afcd8313ef87d14d202dc853c967e665a150d39c1d4aaf86",
+   "successor_fingerprint": "2d76a762da8bd70fb09995c2afadefc070850f27414204a2cabee134f995a8ad",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; only its byte totals differ; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the frame index was regenerated, with new total sizes for bootstrap, ticket-build and traversal-task-f; only its byte totals differ; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the frame index's common routes give new byte sizes for ACTIVATION, Context construction under an envelope and ACTIVATION, Acquisition (17,819 and 3,905); the statement names neither figure; read, and the statement holds"
   },
   "standards/README.md, Library and installed basis": {
    "origin": "step 7b judgment (step7b/JUDGMENTS.json)",
@@ -2757,6 +2838,17 @@
    "successor_locus": "README.md, Routes",
    "class": "read in full: changed section",
    "successor_fingerprint": "87356f6306a8d78e0e509ebc5c594a3f829731e098d756b8b9524aefb1ead258",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "standards/README.md, STDO V3": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "read in full: changed section",
+   "disposition": "conserved",
+   "semantic_comparison": "The predecessor page is titled STDO V3, the method's name with its major version. The successor page is titled README, its member's name, which carries no version (F10 of the cold review of 3.3.0-rc.8), so the title's anchor changes from `stdo-v3` to `readme`; no page of the payload, Purpose Context, STDO Skills or Builder links to `#stdo-v3`, and an alias would carry the version. The lead paragraph, the method's core statement, is byte-identical.",
+   "successor_locus": "standards/README.md, README",
+   "successor_fingerprint": "2426218e0ba92219e1c8d1c9bec5eb13d12c670e515beb26f9d6458c0cba0666",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "standards/REFERENCE_FRAME.md, Coverage ledger": {
@@ -2934,6 +3026,17 @@
    "successor_fingerprint": "2cc592ac19232078bc78cbfbfe022043bf91c03900ed3ce007291dbfa63cb423",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
+  "standards/SPEC_METHOD.md, Design records": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "successor_fingerprint": "edcae2ec34483d1de99886fddc323b46947111c32f2fe42fc15c286e370fcf99",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
   "standards/SPEC_METHOD.md, Evidence of claims": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
    "kind": "changed section",
@@ -2942,8 +3045,9 @@
    "disposition": "conserved",
    "reason": "Only the form of a citation differs: a section sign, section number or range is now the section's name, or a part's name follows the link. Where proof.py resolves the predecessor citation the cited section is the same. Where it does not (a range, a member named earlier in the sentence, a possessive), the step 4 rewrite listed the citation for reading (REWRITE.json, reading) and this record does not show that each was read; the named sections are proposed as the ones the range or sign denoted.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
-   "successor_fingerprint": "25127aaea59d5aa3c21a22d726146b823a33c152df3a1358e1429ad9de7eb1f5",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "31a59e44e460d78392fe1fa765b129e5f0e8bb383887f70d1682c4155435671e",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the heading keeps its earlier anchor, `evidence`, as an alias on the line after it (F3); the alias renders as nothing and the section's text is unchanged; read, and the statement holds"
   },
   "standards/SPEC_METHOD.md, Foundation to law: chain, outcome and build-tenant binding": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -2988,6 +3092,17 @@
    "successor_fingerprint": "0a187e52f786dd5979e1a0bbb9604ba86e3c3c1ae427e5f4c4acc9609f132f77",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
+  "standards/SPEC_METHOD.md, Live surface immutability": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "successor_fingerprint": "5c1b544f02e73986d24d82cf5bc1907cee5d5bd4582df523c7b3f0125cf70932",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
   "standards/SPEC_METHOD.md, Outcome conservation": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
    "kind": "changed section",
@@ -2996,9 +3111,9 @@
    "disposition": "superseded",
    "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
-   "successor_fingerprint": "616149e177f6148d8da8c41082dcb334df6b1a1cd9c1502999519269719f4f05",
+   "successor_fingerprint": "5b6b764ff9ab047deeb9f96fcb1e8cf6aa40d6c05d72c77220c9455b7026ab4b",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): Reference binding's Adoption states that a Product's record of adoption makes the rule a predicate over its pages and that a basis's template records adoption, and the Reference check lists citers in the forms it names (R-6, R-7); the change lies in SPEC_METHOD, Reference binding, within the same class (the rule text it states by design); read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): Reference binding's Adoption states that a Product's record of adoption makes the rule a predicate over its pages and that a basis's template records adoption, and the Reference check lists citers in the forms it names (R-6, R-7); the change lies in SPEC_METHOD, Reference binding, within the same class (the rule text it states by design); read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): Reference binding gives the two citation forms, a page of the Product by a relative link and a standard of the method in plain words (F1, F6), keeps a renamed heading's earlier names as aliases that every checker reads (F3), and counts a superseded design record as a record that keeps its identities and citations (F3); the change lies in SPEC_METHOD, Reference binding, within the same class (the rule text it states by design); read, and the statement holds"
   },
   "standards/SPEC_METHOD.md, Procedures": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -3500,9 +3615,9 @@
    "semantic_comparison": "The predecessor manifest records, per frame, the copied excerpts with their source digests. The successor manifest records, per declaration, its task, routes, binds, result, orientation and parts with each section's digest and size; the common block with its size and the 14 routes common to every frame; the adoption pairs; and the limits, among them 20000 bytes for a read-first set and 44000 bytes to adopt a declaration alone. It records no copied text.",
    "successor_locus": "standards/frames/FRAME_INPUTS.json",
    "class": "read in full: changed member",
-   "successor_fingerprint": "fefd5c2fd34da35d18e1b7a5a979036bca94d04d0697a45ff80f98b1261af1f8",
+   "successor_fingerprint": "64c1926d82142c2c185cb60c9641d13fed73765af0614546f0de397ef1502c45",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
-   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the manifest was regenerated with new section digests and sizes for SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds; it still records per declaration its task, routes, binds, result, orientation and parts with digests and sizes, the common block, the adoption pairs and the limits, and no copied text; read, and the statement holds"
+   "after_close_up": "successor text changed after the close-up, in the final repair (recheck findings R-1 to R-7, T-009): the manifest was regenerated with new section digests and sizes for SPEC_METHOD, Reference binding and TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds; it still records per declaration its task, routes, binds, result, orientation and parts with digests and sizes, the common block, the adoption pairs and the limits, and no copied text; read, and the statement holds; then the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the manifest was regenerated with new section digests and sizes for ACTIVATION, Context construction under an envelope and Acquisition, SPEC_METHOD, Reference binding and the other changed sections it names; it still records per declaration its task, routes, binds, result, orientation and parts with digests and sizes, the common block, the adoption pairs and the limits, and no copied text; read, and the statement holds"
   },
   "standards/schemas/product-definition.schema.json": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
@@ -3556,8 +3671,9 @@
    "disposition": "superseded",
    "reason": "`$schema` is the schema's identity (`urn:stdo:schema:product-definition:3`), which the manager resolves in the basis, instead of a release URI to replace; the template names no release. It records `constitution.stdo.adopted: [\"reference-binding\"]`, so a Product made from it has adopted SPEC_METHOD, Reference binding from its first page.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Required definition relations",
-   "successor_fingerprint": "b3b94356ef02aebb4b4329b732c47b42bb622e764c975b8d38a904f978532efc",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "d718fa699da98584d6dd315469bdf4db4c88d106bccd3b29069ae2279b1e7f99",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): the agent bootstrap entrypoint is `standards/frames/bootstrap.md`, the `uri` of the entrypoints member it loads, where it was the JSON Pointer `#/constitution/entrypoints/0` (F5); `$schema` and `adopted` are unchanged; the statement holds for what it states, and this adds to it"
   },
   "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Coverage And Residuals": {
    "origin": "repair proposal",
@@ -3580,6 +3696,17 @@
    "successor_fingerprint": "69566c185d368c4c4d6b7d9bb1468910d4a338aad55d87a03f38aa56de9dc5bd",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Declaration And Authority": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "successor_fingerprint": "61d724313c94a72211b70c5df66caa3db1881e894516ebee208b938740224a83",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
   "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Drift Locks, Invalidation, And Revision": {
    "origin": "step 7d proposal (step7d/PROPOSALS.json)",
    "kind": "changed section",
@@ -3600,6 +3727,17 @@
    "reason": "An exact version, digest or versioned name is replaced by the binding place that holds it or by a name without the version; what is bound is unchanged. In a template the placeholder now asks for the binding, not a copied value.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): the basis is bound once; exact values only in binding places",
    "successor_fingerprint": "c1ba5f62f4ad65f6592d56ae5361f8f87074216faa3c53c7207963c7e2a3989c",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Frame Declarations And Actor Binding": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "successor_fingerprint": "3050ce9c9ca507ff2ec6cdcc1c217e1f4774dff739cbe6536bc273fa3868a832",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
   "standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Project Reference-Frame Basis": {
@@ -3665,8 +3803,9 @@
    "disposition": "superseded",
    "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
    "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
-   "successor_fingerprint": "712959b20db820ab26cf6b074efc624bf8d7c007216d78cafbf381fad7f88651",
-   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+   "successor_fingerprint": "996f6dc4d0f8c6d65b8918ed9adba87f3aed8967a927b649dcb19f8bafc99b7a",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted",
+   "after_close_up": "successor text changed after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009): PRODUCT_DEFINITION's sections and SPEC_METHOD, Reference binding are cited in plain words, and the overlay asks each page to be written in the two citation forms the rule gives (F1, F6); within the same class (the rule text it states by design); read, and the statement holds"
   },
   "standards/templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md, Notes": {
    "origin": "repair proposal",
@@ -3678,6 +3817,17 @@
    "successor_fingerprint": "61fa9b2faa3ba7c3942b84d5a874632b9bba6b4134a71b70f2562ea3c967c448",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   },
+  "standards/templates/build_tenants/common/design/adrs/README_TEMPLATE.md, When to write a cross-tenant ADR": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). \"`SPEC_METHOD.md`, Design records\" is \"SPEC_METHOD, Design records\", and \"re-enter through `SPEC_METHOD.md`, Change management intake triage\" is \"re-enter through the intake triage of SPEC_METHOD, Change management\", the same sections; the guidance is unchanged.",
+   "successor_fingerprint": "a4c9e867c5b26eedc3e23c08f8111aee9bec3001ca907eb57cf91cfc17979637",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
   "standards/templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md, Notes": {
    "origin": "repair proposal",
    "kind": "changed section",
@@ -3686,6 +3836,28 @@
    "disposition": "conserved",
    "reason": "\"the constitutional sections above\" is now \"this record's constitutional sections\": the same sections of the record.",
    "successor_fingerprint": "33a88225510fd34dc64140e99eb3c27ca14b382ec530a76ab9e6277eb5aeb674",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "standards/templates/build_tenants/variant/design/adrs/README_TEMPLATE.md, When to write a tenant-local ADR": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "citation form",
+   "disposition": "conserved",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name): cite a section by its heading",
+   "reason": "Only the form of a citation differs: a link to a standard of the method, or its member name in backticks, is now the plain form, the member's name and the heading's words, which SPEC_METHOD, Reference binding gives for a standard of the method (F1, F6 of the cold review of 3.3.0-rc.8). \"re-enter through `SPEC_METHOD.md`, Change management intake triage\" is \"re-enter through the intake triage of SPEC_METHOD, Change management\", the same section; the guidance is unchanged.",
+   "successor_fingerprint": "1e096a89d1f8061152ee6676bc23b7939956e09583cbe6b88b21688277d230a7",
+   "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
+  },
+  "standards/templates/requirements/README_TEMPLATE.md, Rules": {
+   "origin": "new claim of the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009)",
+   "kind": "changed section",
+   "close_up": "new: the claim arose after the close-up, in the next-cut repair (cold review findings F1 to F11 of 3.3.0-rc.8, T-009); read against the difference",
+   "class": "reference-binding rule text",
+   "disposition": "superseded",
+   "reason": "The section states T-009's new law or its realisation: Reference binding, the Reference check, ids for rows, lists and discriminators, the schema identity, `fixtures` and `what.dependencies`. The meaning changes by design.",
+   "rule": "SPEC_METHOD, Reference binding (T-009; owner ruling of 1 December 2026: identity bound once, refer by name); PRODUCT_DEFINITION, Reference check",
+   "successor_fingerprint": "f441e3576bdf2ad9e3bc60523e5a0a905e8f4fcf2009ec12acb30725355984ff",
    "standing": "proposed by the build; awaiting Product-owner acceptance; nothing here is accepted"
   }
  }
