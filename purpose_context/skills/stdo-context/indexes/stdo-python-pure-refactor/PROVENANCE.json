@@ -1,0 +1,57 @@
+{
+  "construction_basis": {
+    "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b",
+    "uri": "stdo://releases/v3.0.4/"
+  },
+  "covered": false,
+  "generated": {
+    "GROUNDS.json": "a4a83f63f79b59865576399d970cfa1cd14636634c257b5b6a773530c966c4b4",
+    "INDEX.json": "ac8efd932e3f1a9f1cbafa4fca4212112fe123a68380f7b532f026fe543eae42",
+    "PURPOSE.json": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6",
+    "SOURCE-DELTA.json": "013d9f7d5c2317608436e2ab448a432d854ca78340a5a72c4d370c66ee564860",
+    "SOURCES.json": "432f025f6a06b67a92a00945e69fe5d1f5c630b42c32e5514bc8eefe1eacab56"
+  },
+  "index_id": "stdo-python-pure-refactor",
+  "inputs": [
+    {
+      "path": "authoring/stdo-python-pure-refactor/RULES.json",
+      "sha256": "4f292532293b510667d2e6b3b80b3bd52ff2fe33d3df5e6801792f7e17da776d"
+    },
+    {
+      "path": "authoring/stdo-python-pure-refactor/PURPOSE.json",
+      "sha256": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6"
+    },
+    {
+      "path": "authoring/stdo-python-pure-refactor/GROUNDS.lock.json",
+      "sha256": "61bcc0c1f1a6d9f82c492f3fea7f54e499a9bde97bd495c31e41a36aee4583f7"
+    },
+    {
+      "path": "scripts/build_indexes.py",
+      "sha256": "74a27f0c758192ae4864e3b883e2090b21ad04b8aec80304fd0e0c62c48c921d"
+    },
+    {
+      "path": "scripts/grounds.py",
+      "sha256": "b85c7490fc06d927f20b15ab1d44503007b98be1f6c27eed57b56afe20d32e6c"
+    }
+  ],
+  "limits": [
+    "Ground digests decide a rule's standing for its author; any member edit still changes the corpus and index identity an exact assessment binds.",
+    "Constraint coverage does not prove task admission, implementation correctness or acceptance.",
+    "No implicit adoption, global installation or all-method compatibility is supplied."
+  ],
+  "mechanical_validation": {
+    "corpus_sha256": "b92ea85268080bbb0af7e02c26771ccbaf737d9aef563ae1d80fadffdec4a57a",
+    "index_sha256": "255f5f1cd6566ad01e39e4d67fbb2e15b90efe30f05d9ffa3f57680dea1ee48b",
+    "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
+    "rules": 113,
+    "semantic_coverage": "unassessed",
+    "source_members": 16,
+    "status": "mechanically_valid"
+  },
+  "method": {
+    "manifest_sha256": "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+    "uri": "stdo://releases/v3.3.0-rc.8/"
+  },
+  "profile": "purpose-context.grounded-provenance/1",
+  "semantic_coverage": "unassessed"
+}

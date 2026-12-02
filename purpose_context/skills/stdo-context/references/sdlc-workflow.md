@@ -1,6 +1,6 @@
 # SDLC workflow: actual use and rebuilding
 
-Use `stdo-3.3.0-rc.7-sdlc-workflow-v1` for the declared `sdlc-workflow/1`
+Use `stdo-sdlc-workflow` for the declared `sdlc-workflow/1`
 workflow constraint purpose. Its 40 rules retain ordinary QA, four-cause
 diagnosis, lawful re-entry, bounded repair/rechecks, exact review, boundary
 decisions, staleness and evidence reuse. Five additive continuity rules retain
@@ -41,7 +41,7 @@ replace `python3 -B <cli>` with the selected interpreter and
 Use fresh `context-work` and `delivery` output directories.
 
 ```sh
-python3 -B <cli> bind --index-id stdo-3.3.0-rc.7-sdlc-workflow-v1 --source-root <selected-native-root> --method-uri <selected-method-uri> --method-manifest-sha256 <selected-manifest-sha256> --public-manifest-sha256 <selected-public-pin> --out context-work
+python3 -B <cli> bind --index-id stdo-sdlc-workflow --source-root <selected-native-root> --method-uri <selected-method-uri> --method-manifest-sha256 <selected-manifest-sha256> --public-manifest-sha256 <selected-public-pin> --out context-work
 ```
 
 Before selection, write the actual `QUERY.json` using
@@ -49,8 +49,8 @@ Before selection, write the actual `QUERY.json` using
 read the declared fact meanings and supply only observed values. Then run:
 
 ```sh
-python3 -B <cli> select --bundle context-work --query QUERY.json --index-id stdo-3.3.0-rc.7-sdlc-workflow-v1 --public-manifest-sha256 <selected-public-pin>
-python3 -B <cli> consume --bundle context-work --query QUERY.json --index-id stdo-3.3.0-rc.7-sdlc-workflow-v1 --public-manifest-sha256 <selected-public-pin> --trial-binding <existing-admitted-trial> --byte-budget 131072 --out delivery
+python3 -B <cli> select --bundle context-work --query QUERY.json --index-id stdo-sdlc-workflow --public-manifest-sha256 <selected-public-pin>
+python3 -B <cli> consume --bundle context-work --query QUERY.json --index-id stdo-sdlc-workflow --public-manifest-sha256 <selected-public-pin> --trial-binding <existing-admitted-trial> --byte-budget 131072 --out delivery
 python3 -B <cli> check --bundle context-work --index <selected-index-path> --query QUERY.json --trial-binding <existing-admitted-trial> --byte-budget 131072 --context delivery/CONTEXT.json --markdown delivery/CONTEXT.md
 ```
 
@@ -73,7 +73,7 @@ facts merely to obtain a delivery.
 ## Actual query facts
 
 Start from the empty [query template](../../../authoring/sdlc-workflow/QUERY-TEMPLATE.json)
-and the meanings in [PURPOSE.json](../indexes/stdo-3.3.0-rc.7-sdlc-workflow-v1/PURPOSE.json).
+and the meanings in [PURPOSE.json](../indexes/stdo-sdlc-workflow/PURPOSE.json).
 Supply `sdlc_workflow`, actual `adopted_defaults` and `action` from the request
 and adoption/trial record. Without a true matching family the selector refuses
 or reports incomplete. `action` is work, qa, triage, repair, boundary or reuse.
@@ -181,7 +181,7 @@ a claim-specific applicability argument; do not copy old index/corpus/query
 assessment bindings. Before release, rebind to the actual final immutable cut
 and its selected source closure. No future release identity is implied here.
 
-The entries already installed were built by the separate per-release
+The earlier release-target entries were built by the separate per-release
 constructor after their native cut existed. Its predecessor source root contains
 the retained Python index's exact `standards/` members; their hashes must match
 its historical pins. Its latest declaration under `authoring/release-targets/`
@@ -194,8 +194,10 @@ corrected current release inputs on their own.
 python3 -B purpose_context/scripts/rebuild_release_indexes.py --version <selected-target-version> --method-root <selected-native-root> --method-manifest-sha256 <selected-manifest-sha256> --predecessor-source-root <exact-predecessor-source-root>
 ```
 
-The next release-target build uses the [authored rules by name](../../../authoring/stdo-sdlc-workflow/RULES.json)
-and `scripts/build_indexes.py`: a ground is a member and heading, resolved at build;
+The current entries are built after their native cut exists from the
+[authored rules by name](../../../authoring/stdo-sdlc-workflow/RULES.json)
+by `scripts/build_indexes.py`, one run per index with its predecessor index named
+by `--predecessor-index`: a ground is a member and heading, resolved at build;
 a rule is marked for re-entry only when the text of one of its own grounds changed,
 and the build refuses until the author accepts it with `--accept`.
 

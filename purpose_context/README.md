@@ -21,8 +21,8 @@ the current work record and its linked evidence.
 
 | Actual purpose | Current index and source | Usage |
 |---|---|---|
-| Work and ticket continuity, bounded context, QA, causal triage/re-entry, repair, boundary decisions and evidence reuse | `stdo-3.3.0-rc.7-sdlc-workflow-v1`; 40 rules over 12 owners from the exact selected native cut | [SDLC workflow](skills/stdo-context/references/sdlc-workflow.md) |
-| Pure/local Python 3.12 refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law | `stdo-3.3.0-rc.7-python-pure-refactor-v2`; 113 rules over 16 owners from exact STDO 3.3.0-rc.7 | [Python refactoring](skills/stdo-context/references/python-pure-refactor.md) |
+| Work and ticket continuity, bounded context, QA, causal triage/re-entry, repair, boundary decisions and evidence reuse | `stdo-sdlc-workflow`; 40 rules over 12 owners from the exact selected native cut | [SDLC workflow](skills/stdo-context/references/sdlc-workflow.md) |
+| Pure/local Python 3.12 refactoring under adopted DESIGN_MODULE, including conditional ODD/UX law | `stdo-python-pure-refactor`; 113 rules over 16 owners from the exact selected native cut | [Python refactoring](skills/stdo-context/references/python-pure-refactor.md) |
 
 Both entries are unassessed: a delivery reports `covered: false` until an
 applicable external assessment binds its exact index, corpus and query.
@@ -45,10 +45,11 @@ come from the governing work contract.
 
 The [SDLC rebuilding guide](skills/stdo-context/references/sdlc-workflow.md#source-led-rebuilding)
 connects Product requirements, source closure, authored rules and public bindings.
-The [current authoring declaration](authoring/README.md) selects the 3.3.0-rc.7
-target. Each rule whose source ground changed is re-entered against the released
-text and its decision recorded; every other rule keeps its meaning. The
-source-grounded corrections it carries remain: tracking and reconciliation are
+The [current authored rules](authoring/README.md) name their grounds by
+member and heading; the build resolves them in the selected cut. A rule whose
+ground text changed is re-entered against the released text and accepted
+before the build; every other rule keeps its meaning. The
+source-grounded corrections they carry remain: tracking and reconciliation are
 required, runtime design is Product-owned, Product end state is distinct from
 current Goals epics, and W35 retains successor acceptance.
 Affected source, purpose or requirement changes require impact review and
@@ -59,7 +60,7 @@ claim; refresh consumer pins after final public bytes are stable.
 The implementation uses Python 3.11+ and the standard library, with no model,
 provider or representation runtime dependency. Release-target indexing follows the
 [method-target policy](skills/stdo-context/references/method-targets.md). The selected
-3.3.0-rc.7 target is bound to its actual native manifest before packaging. The
+3.3.0-rc.8 cut is bound to its actual native manifest before packaging. The
 Product construction basis remains STDO 3.0.4. Public release and qualification
 are recorded externally for the exact package; a catalog entry supplies neither.
 See [release packaging and migration](RELEASE.md).

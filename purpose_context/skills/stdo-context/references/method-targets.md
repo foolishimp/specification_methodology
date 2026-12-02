@@ -5,8 +5,9 @@ construction basis. The release target is the exact native cut that the
 [release contract](../../../RELEASE.md) names. The actual annotated cut and installed manifest are required before
 its release-target indexes are generated. A version label cannot select bytes.
 
-The release contains separate `stdo-3.3.0-rc.7-python-pure-refactor-v2` and
-`stdo-3.3.0-rc.7-sdlc-workflow-v1` entries. Both are unassessed: a delivery
+The release contains separate `stdo-python-pure-refactor` and
+`stdo-sdlc-workflow` entries; the cut they bind is named only in
+their catalog entries and generated records. Both are unassessed: a delivery
 reports `covered: false` until an applicable external assessment binds its exact
 index, corpus and query. Read their exact method URI/digest, source
 membership/order, purpose and family from the pinned catalog. The native
@@ -21,18 +22,21 @@ installation or matching purpose ID adopts a method or migrates a consumer.
 
 ## Construction and final binding
 
-The [release constructor](../../../scripts/rebuild_release_indexes.py) requires
-the real native release root and independently selected manifest digest. It
-uses the existing core and catalog, preserves the original development generator
-and all old index assets, and records source/rule impact. Cited sections that
-change require source re-entry. The explicit release authoring record accounts
-for released-source wording and the TICKETS carrier/context application; it
-cannot supply an independent semantic verdict. The [current authoring selection](../../../authoring/README.md)
-also declares the source-grounded W35 acceptance-selector repair, with its
-preimage checked before application. Historical recipes and indexes remain exact.
+The [index constructor](../../../scripts/build_indexes.py) requires the real
+native release root and independently selected manifest digest. It resolves
+each rule's named grounds in that root, uses the existing core and catalog,
+preserves the original development generator and all old index assets, and
+records each rule's change from a named predecessor index. A rule whose ground
+text changed requires source re-entry and its author's acceptance before the
+build. The [current authored rules](../../../authoring/README.md) carry the
+released-source wording, the TICKETS carrier/context application and the W35
+acceptance-selector repair; they cannot supply an independent semantic verdict.
+The [release constructor](../../../scripts/rebuild_release_indexes.py), its
+declarations and the entries it built remain exact.
 
 Generate the two entries only after native commit/tag A and its verified local
-installation. Final public files precede public-manifest generation. Skills then
+installation. Final public files, the catalog entries the build wrote among
+them, precede public-manifest generation. Skills then
 pins that manifest and its actual native wrappers. The derived child/source
 carrier B and complete cohort are governed by the release contract; no asset
 hashes a future manifest or claims its own public publication.

@@ -1,0 +1,57 @@
+{
+  "construction_basis": {
+    "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b",
+    "uri": "stdo://releases/v3.0.4/"
+  },
+  "covered": false,
+  "generated": {
+    "GROUNDS.json": "1e9f5ce45b23cb60ba1dd10c44296acf2182100650b1072b5ac057c6294717ba",
+    "INDEX.json": "d8b5f4ebd91ffd822ea694385f1842b9407b847b2deda296dd0ca6fa623315cd",
+    "PURPOSE.json": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e",
+    "SOURCE-DELTA.json": "b26e589d183f43ceb57d4931c9f640be2acf87a0c346ba171ded06cef0826de6",
+    "SOURCES.json": "2d5542b1157cd7d222078d21c6ce59765e3d20f736d5bd274f274b046c5f3334"
+  },
+  "index_id": "stdo-sdlc-workflow",
+  "inputs": [
+    {
+      "path": "authoring/stdo-sdlc-workflow/RULES.json",
+      "sha256": "807d414e23cf541c753853d0bfc3678e41f34fa1b0d88b27d26a33f65cd5d9e7"
+    },
+    {
+      "path": "authoring/stdo-sdlc-workflow/PURPOSE.json",
+      "sha256": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e"
+    },
+    {
+      "path": "authoring/stdo-sdlc-workflow/GROUNDS.lock.json",
+      "sha256": "96cb06dbec1d56848704c8739b998df3386e5a6c35128efb261e9512f70859a9"
+    },
+    {
+      "path": "scripts/build_indexes.py",
+      "sha256": "74a27f0c758192ae4864e3b883e2090b21ad04b8aec80304fd0e0c62c48c921d"
+    },
+    {
+      "path": "scripts/grounds.py",
+      "sha256": "b85c7490fc06d927f20b15ab1d44503007b98be1f6c27eed57b56afe20d32e6c"
+    }
+  ],
+  "limits": [
+    "Ground digests decide a rule's standing for its author; any member edit still changes the corpus and index identity an exact assessment binds.",
+    "Constraint coverage does not prove task admission, implementation correctness or acceptance.",
+    "No implicit adoption, global installation or all-method compatibility is supplied."
+  ],
+  "mechanical_validation": {
+    "corpus_sha256": "d328b99a55e708408d85d2bd0e935716ec8364b642f976b64d35d5c26644b85c",
+    "index_sha256": "eec07a18b3951c4f6a265ef29320d41f96a7f903e66d1f6014ffd78232176cab",
+    "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
+    "rules": 40,
+    "semantic_coverage": "unassessed",
+    "source_members": 12,
+    "status": "mechanically_valid"
+  },
+  "method": {
+    "manifest_sha256": "af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8",
+    "uri": "stdo://releases/v3.3.0-rc.8/"
+  },
+  "profile": "purpose-context.grounded-provenance/1",
+  "semantic_coverage": "unassessed"
+}

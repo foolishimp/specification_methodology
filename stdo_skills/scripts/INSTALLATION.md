@@ -2,7 +2,7 @@
 
 This installs current Codex or Claude bindings, Purpose Context access and the
 current first-use guides into a selected workspace. The native method and Purpose
-Context remain separately selected Products. Release mode binds the exact 3.3.0-rc.7 native cut and separate Product pins.
+Context remain separately selected Products. Release mode binds the exact 3.3.0-rc.8 native cut and separate Product pins.
 The explicit development mode remains unversioned. Neither mode upgrades an
 existing installation or adopts a method on the consumer's behalf.
 
@@ -20,8 +20,8 @@ Use Python 3.11+ and absolute paths. Before installation, obtain:
   package's `specification/composition/DEPENDENCIES.json`. Verification checks
   its pinned public manifest and every listed member; no visual runtime is needed.
 
-For the selected release, obtain `stdo-skills-v3.3.0-rc.7.zip`,
-`stdo-purpose-context-v3.3.0-rc.7.zip` and `cohort-release-v3.3.0-rc.7.json`
+For the selected release, obtain `stdo-skills-v3.3.0-rc.8.zip`,
+`stdo-purpose-context-v3.3.0-rc.8.zip` and `cohort-release-v3.3.0-rc.8.json`
 from the same immutable release and verify their published identities. The
 cohort record binds each archive by its bytes and digest. Extract the two
 archives side by side: `stdo_skills/` is this package, inventoried by its
@@ -157,8 +157,8 @@ the package constructor only after the actual native tag/install exists:
 
 ```sh
 "$stdo_python" -B stdo_skills/scripts/package.py --out /absolute/fresh/skills-package \
-  --version 3.3.0-rc.7 --method-root "$stdo_method_root" \
-  --method-manifest-sha256 dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9 \
+  --version 3.3.0-rc.8 --method-root "$stdo_method_root" \
+  --method-manifest-sha256 af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8 \
   --purpose-context "$stdo_context_root"
 ```
 

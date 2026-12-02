@@ -1,11 +1,11 @@
-# Purpose Context 3.3.0-rc.7 package
+# Purpose Context 3.3.0-rc.8 package
 
-The release target is Purpose Context 3.3.0-rc.7 in the three-Product cohort of
+The release target is Purpose Context 3.3.0-rc.8 in the three-Product cohort of
 STDO 3.3: the native method, Purpose Context and STDO Skills. Its Product
 identity remains `urn:stdo:product-definition:purpose-context`. The complete
 native method is acquired through its manager. This Product is delivered in its
-own archive, `stdo-purpose-context-v3.3.0-rc.7.zip`, whose single root is
-`purpose_context/`. The external `cohort-release-v3.3.0-rc.7.json` binds the
+own archive, `stdo-purpose-context-v3.3.0-rc.8.zip`, whose single root is
+`purpose_context/`. The external `cohort-release-v3.3.0-rc.8.json` binds the
 exact Products, each companion archive by its bytes and digest, and their
 dependencies.
 
@@ -13,14 +13,15 @@ Select the archive and cohort record from the same immutable release. Verify
 their published digests before extraction, then this distribution's public
 manifest. Use the native method's Getting Started, New Project, for the actual
 native manager and cut. The native manifest asset is
-`stdo-v3.3.0-rc.7-manifest.json`, SHA-256
-`dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9`; that
+`stdo-v3.3.0-rc.8-manifest.json`, SHA-256
+`af2dd8af3aaf8248205407369ba1166f525f0f7f2795b084ed3005c63eb82ac8`; that
 digest must match both the installed method and the two release-target entries
 in the pinned catalog. Publication and qualification are external exact-subject
 records, never claims created by the generator or the public manifest alone.
 
-Both `python-pure-refactor/2` and `sdlc-workflow/1` have separate 3.3.0-rc.7
-entries over the actual native cut. Follow the [canonical skill](skills/stdo-context/SKILL.md)
+Both `python-pure-refactor/2` and `sdlc-workflow/1` have separate entries over
+the actual native cut, `stdo-python-pure-refactor` and `stdo-sdlc-workflow`; the cut is named only in
+their catalog entries and generated records. Follow the [canonical skill](skills/stdo-context/SKILL.md)
 and its purpose-specific recipe. The installed method root contains the complete
 native manifest and standards; it is not a selected-owner development snapshot.
 Both entries are unassessed: every delivery reports `covered: false` until an
@@ -44,7 +45,7 @@ registration is changed by release publication.
 
 The source catalog and source public manifest retain the historical entries.
 The portable 3.3 distribution has its own public manifest and contains only the
-two 3.3.0-rc.7 entries. `SOURCE_RELATION.json` records the selected source
+two 3.3.0-rc.8 entries. `SOURCE_RELATION.json` records the selected source
 manifest, member equality, catalog filtering and excluded history. Skills
 release packaging binds that distribution manifest explicitly. Runtime, rule and
 purpose bytes remain equal to their selected source files.
