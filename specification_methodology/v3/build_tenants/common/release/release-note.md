@@ -272,7 +272,9 @@ The method keeps the rule in its own payload:
   Project bootstrap installs the assets listed under Distribution, extracting
   the Purpose Context and STDO Skills archives side by side where 3.1.0
   extracted one archive of five Products, and its template copy writes
-  owner-writable copies. Its host-binding section asks for a Skills
+  owner-writable copies and copies the Product page with the definition and
+  the frame basis, since the definition's bounded context cites that page's
+  Product Terms heading. Its host-binding section asks for a Skills
   distribution that binds the selected cut. Its context section selects the
   `sdlc-workflow/1` entry that binds the native source of the selected cut,
   where 3.1.0 named its own cut. Its visual route says that the
@@ -433,7 +435,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 317,635 words, 80 files |
+| whole payload | 456,324 words, 77 files | 317,695 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 289,759 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
