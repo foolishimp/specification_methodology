@@ -542,14 +542,15 @@ the definition declares as goals, WHAT, design, common HOW, a
 reference-frame basis or a bootstrap target: an attribute, a licence's name
 and a release note's name apply to data records and to pages on an
 implementation surface. A `kind` value makes a JSON file a binding place or
-a generated record only as this section's list states. A symlink on a
-declared surface and a page that is not UTF-8 text make the report invalid,
-as do a `<path>` that does not exist and a run that reads no file; a page
-is a Markdown, text or JSON file by its extension, or any file without a
-NUL byte. The report names each such entry, and the command exits 2
-whatever the report's standing. A declared surface or located page not yet
-written, as in a Product under construction, and a binary file that is not
-a page are not read. The report lists, in its text
+a generated record only as this section's list states. A declared surface
+or located page that is a symlink and a page that is not UTF-8 text make
+the report invalid, as do a `<path>` that does not exist and a run that
+reads no file; a page is a Markdown, text or JSON file by its extension, or
+any file without a NUL byte. The report names each such entry, and the
+command exits 2 whatever the report's standing. A declared surface or
+located page not yet written, as in a Product under construction, a symlink
+inside a declared surface, which the check does not walk through, and a
+binary file that is not a page are not read. The report lists, in its text
 and as `not_read` in its data, every file and directory on a declared
 surface that it did not read, with the reason, so a valid report shows what
 it read (P5, P6).
