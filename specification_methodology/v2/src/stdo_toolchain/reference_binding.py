@@ -1632,6 +1632,10 @@ def _place(
     resolved = path.resolve()
     if any(_within(resolved, fixture) for fixture in fixtures):
         return "check-fixture", "check fixture the definition declares"
+    # A Product Definition is the binding place of the basis: no name or
+    # attribute makes it a generated record or third-party text.
+    if resolved in definitions:
+        return "binding-place", ""
     if not protected and _THIRD_PARTY_NAME.match(path.name):
         return "third-party-text", "third-party text: named as a licence or notice"
     if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
@@ -1640,8 +1644,6 @@ def _place(
         return "generated-record", "generated record: a lock file by its kind"
     if not protected and attributes is not None and attributes.generated(resolved):
         return "generated-record", "generated record: marked linguist-generated"
-    if resolved in definitions:
-        return "binding-place", ""
     if path.name in _PACKAGE_MANIFESTS or (
         path.name == "plugin.json" and path.parent.name in _PLUGIN_DIRECTORIES
     ):

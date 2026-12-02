@@ -536,7 +536,8 @@ properties of the files, and keeps no list of waived files (P6, P3):
 - text kept from a third party, a file named as a licence or notice, is not
   an authored page.
 
-No file name, folder name or attribute exempts a Markdown page on a surface
+No file name, folder name or attribute exempts the Product Definition, a
+definition its composition names, or a Markdown page on a surface
 the definition declares as goals, WHAT, design, common HOW, a
 reference-frame basis or a bootstrap target: an attribute, a licence's name
 and a release note's name apply to data records and to pages on an

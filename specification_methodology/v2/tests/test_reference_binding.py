@@ -1540,6 +1540,25 @@ class MethodReleaseAtTheBasis(unittest.TestCase):
                 ["build_tenants/main/src/package.json"],
             )
 
+    def test_an_attribute_never_makes_the_definition_a_generated_record(self) -> None:
+        """`* linguist-generated` would otherwise exempt the Product Definition, the binding
+        place of the basis, and with it a copy of the method's release outside the basis."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            on_basis(definition, "stdo://releases/v3.3.0/")
+            document = json.loads(definition.read_text())
+            document["$schema"] = "stdo://releases/v3.3.0/standards/schemas/product-definition.schema.json"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / ".gitattributes", "* linguist-generated\n")
+            report = check_references(definition)
+            self.assertEqual(
+                [(path, kind, text) for path, _, kind, text in lines_of(report)],
+                [("stdo_default.json", "version-in-name", "stdo://releases/v3.3.0/")],
+            )
+            self.assertEqual(report["places"]["binding-place"], ["stdo_default.json"])
+            self.assertNotIn("stdo_default.json", [entry["path"] for entry in report["not_read"]])
+
     def test_an_override_named_relative_to_the_basis_verifies_against_the_shipped_schema(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project, definition, store = new_project(Path(temporary), lawful_templates())
