@@ -57,10 +57,10 @@ the files, never from a list of files:
     regions) are exempt for every kind;
   - text kept verbatim from a third party, a file named as a licence or
     notice, is not an authored page.
-  A file name, an attribute or a release-note name never exempts a Markdown
-  or text page on a surface the definition declares as goals, WHAT, design,
-  common HOW, a reference-frame basis or a bootstrap target; there they
-  apply to a data record, such as a JSON file. A JSON file is a binding place
+  A file name, an attribute or a release-note name never exempts a page
+  other than a JSON file on a surface the definition declares as goals, WHAT,
+  design, common HOW, a reference-frame basis or a bootstrap target; there they
+  apply only to a JSON data record. A JSON file is a binding place
   by its kind only where the definition locates it.
   The bootstrap block in any file that is not a declared target, such as the
   setup template it is generated from, is authored and checked.
@@ -162,8 +162,8 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "evidence-record": EXACT_VALUE_KINDS | {"dead-citation"},
 }
 SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
-# The surfaces whose Markdown and text pages no file name, attribute or
-# release-note name exempts: the definition declares them as goals, WHAT, design,
+# The surfaces whose pages, all but a JSON data record, no file name, attribute
+# or release-note name exempts: the definition declares them as goals, WHAT, design,
 # common HOW, a reference-frame basis or a bootstrap target.
 PROTECTED_SURFACES = frozenset(
     {"goals", "intent", "product", "specification", "how-common", "design",
@@ -182,9 +182,9 @@ NEVER_EXEMPT: dict[str, str] = {
     "located page": "located page",
 }
 _MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
-# A page no name or attribute exempts on such a surface: Markdown or text by its
-# extension. A JSON file there is a data record.
-_PROTECTED_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt"}
+# On such a surface a JSON file is a data record, which a name or an attribute
+# may exempt; every other page is protected.
+_DATA_RECORD_SUFFIXES = frozenset({".json"})
 # A page by its extension: a file of these kinds that is not UTF-8 text makes
 # the report invalid. Any other file is a page unless it holds a NUL byte.
 _PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
@@ -1805,7 +1805,7 @@ def _place(
     """(place, reason) for one file: its place by kind, and, for a place that is
     not read as a page, the reason the report gives.
 
-    `protected` marks a Markdown or text page on a surface the definition
+    `protected` marks a page other than a JSON file on a surface the definition
     declares as goals, WHAT, design, common HOW, a reference-frame basis or a
     bootstrap target: no file name, attribute or release-note name exempts it.
     """
@@ -1926,7 +1926,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
             (invalid if bad else not_read)[path] = reason
             continue
         document = _json_document(path, text)
-        protected = path.suffix.lower() in _PROTECTED_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
+        protected = path.suffix.lower() not in _DATA_RECORD_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
         place, reason = _place(
             path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions
         )

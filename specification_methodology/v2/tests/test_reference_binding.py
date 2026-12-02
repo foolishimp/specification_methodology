@@ -1446,22 +1446,24 @@ class NoSilencing(unittest.TestCase):
             )
 
     def test_a_text_page_on_a_specification_or_design_surface_is_never_exempt(self) -> None:
-        """The recheck's R-6: a name or an attribute exempts a data record, and a page on an
-        implementation surface, never a Markdown or text page on a declared specification or
-        design surface."""
+        """The recheck's R-6: a name or an attribute exempts a JSON data record, and a page on
+        an implementation surface, never another page on a declared specification or design
+        surface, whatever its extension or none."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
             record_adoption(definition)
-            for page in ("specification/requirements/NOTICE.txt", "specification/requirements/REQS.txt",
-                         "build_tenants/main/design/CHANGES.txt", "build_tenants/main/src/NOTICE.txt"):
+            read = ("specification/requirements/NOTICE.txt", "specification/requirements/REQS.txt",
+                    "specification/requirements/NOTICE", "specification/requirements/REQS.rst",
+                    "build_tenants/main/design/CHANGES.txt", "build_tenants/main/design/LICENSE")
+            for page in (*read, "build_tenants/main/src/NOTICE.txt"):
                 write(root / page, SILENCED)
             write(root / "specification/requirements/rules.json", json.dumps({"note": SILENCED}) + "\n")
             write(root / ".gitattributes",
-                  "specification/requirements/REQS.txt linguist-generated\nspecification/requirements/rules.json linguist-generated\n")
+                  "specification/requirements/REQS.txt linguist-generated\nspecification/requirements/REQS.rst linguist-generated\n"
+                  "specification/requirements/rules.json linguist-generated\n")
             report = check_references(definition)
-            for page in ("specification/requirements/NOTICE.txt", "specification/requirements/REQS.txt",
-                         "build_tenants/main/design/CHANGES.txt"):
+            for page in read:
                 self.assertEqual(sorted(self.kinds_in(report, page)), sorted(SILENCED_KINDS), page)
             # a data record marked generated, and a notice on an implementation surface, are not pages of the rule
             self.assertIn({"path": "specification/requirements/rules.json", "reason": "generated record: marked linguist-generated"},
