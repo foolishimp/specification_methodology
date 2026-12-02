@@ -1,0 +1,94 @@
+{
+ "kind": "purpose-context.index-reentry-record",
+ "index_id": "stdo-python-pure-refactor",
+ "standing": "Author re-entry under PC-G02: each marked rule read against its present grounds at the development source, then accepted in one pass. No assessment or verdict; the index stays unassessed and every delivery reports covered: false.",
+ "source": "specification_methodology/v3/build_tenants/common/standards at the release-prep/stdo-3.3 head after d1facbcec",
+ "ground_diff": "rc.11-work/part-b/runs/index-reentry-close.txt (the lock's ground text against the head's, per marked rule; written by part-b/scripts/index_reentry.py)",
+ "runs": {
+  "check_before": {
+   "path": "rc.11-work/part-b/runs/bi-check-close.json",
+   "sha256": "65e70d79de2601b4114b6e1a650faef8a117f3ea0033cdfe12ce66d6b26e8b86",
+   "status": "review, 8 rules marked"
+  },
+  "accept": {
+   "path": "rc.11-work/part-b/runs/bi-accept-py.json",
+   "sha256": "ce39e09159c549a3e245fbe67c8741307536f906047796888e297823334d5be0",
+   "status": "built, 8 accepted"
+  },
+  "check_after": {
+   "path": "rc.11-work/part-b/runs/bi-check-after.json",
+   "sha256": "5bdd99c0a9c713e7d61532f26abf81c30af4eba8a6ebcdfda8f0df4589f6dce7",
+   "status": "both indexes current"
+  }
+ },
+ "rules": [
+  {
+   "id": "C01",
+   "grounds_read": [
+    "standards/FOUNDATIONS.md, Core values"
+   ],
+   "reading": "standards/FOUNDATIONS.md, Core values: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Conjunction of results)\", \"(Vocabulary of standing)\", in Results, which the section encloses); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C02",
+   "grounds_read": [
+    "standards/ACTIVATION.md, Roles and delegation"
+   ],
+   "reading": "standards/ACTIVATION.md, Roles and delegation: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Configuration above)\" three times, \"(Admission above)\" twice); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C06",
+   "grounds_read": [
+    "standards/FOUNDATIONS.md, Core values",
+    "standards/FOUNDATIONS.md, Conjunction of results"
+   ],
+   "reading": "standards/FOUNDATIONS.md, Core values: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Conjunction of results)\", \"(Vocabulary of standing)\", in Results, which the section encloses); standards/FOUNDATIONS.md, Conjunction of results: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Reported value below)\"); a paragraph lead-in it cites gained an id anchor (Reported value); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C12",
+   "grounds_read": [
+    "standards/FOUNDATIONS.md, Preservation through construction",
+    "standards/FOUNDATIONS.md, Assertions and observation",
+    "standards/ACTIVATION.md, Refinement"
+   ],
+   "reading": "standards/FOUNDATIONS.md, Preservation through construction: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"Results above\"); the per-step owner it cites is now linked by its own anchor, [ACTIVATION, Exact and approximate steps], where it was [ACTIVATION, Refinement] followed by the words Exact and approximate steps: the same paragraph; standards/FOUNDATIONS.md, Assertions and observation: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"Results above\", \"(Results)\" twice, \"Quantified assurance below\"); standards/ACTIVATION.md, Refinement: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Exact and approximate steps below)\"); a paragraph lead-in it cites gained an id anchor (Exact and approximate steps); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C14",
+   "grounds_read": [
+    "standards/ACTIVATION.md, Roles and delegation"
+   ],
+   "reading": "standards/ACTIVATION.md, Roles and delegation: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Configuration above)\" three times, \"(Admission above)\" twice); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C16",
+   "grounds_read": [
+    "standards/ACTIVATION.md, Proportion in design, execution and cost"
+   ],
+   "reading": "standards/ACTIVATION.md, Proportion in design, execution and cost: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"Resource limits below\" twice); a paragraph lead-in it cites gained an id anchor (Cost is selected); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C22",
+   "grounds_read": [
+    "standards/ACTIVATION.md, Transitions",
+    "standards/ACTIVATION.md, Construction availability"
+   ],
+   "reading": "standards/ACTIVATION.md, Transitions: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"(Intake below; ...)\"); standards/ACTIVATION.md, Construction availability: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"Admission and activation above\", \"(Work state and restart)\"); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "C24",
+   "grounds_read": [
+    "standards/ACTIVATION.md, Construction availability"
+   ],
+   "reading": "standards/ACTIVATION.md, Construction availability: a direction word or a plain same-page heading name became a same-page link to the heading meant (\"Admission and activation above\", \"(Work state and restart)\"); the rule states nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  }
+ ]
+}
