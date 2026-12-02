@@ -1,4 +1,4 @@
-# STDO 3.3.0-rc.8
+# STDO 3.3.0-rc.9
 
 This release belongs to public line **STDO 3.3.0**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
@@ -99,7 +99,7 @@ other exact identity the Product depends on has one binding place that the
 definition holds or locates, such as a package manifest. Exact values
 appear otherwise only in records a tool generates, in evidence and in a
 release's record. An id is never renumbered or reused, and a repetition a
-reader needs is generated from its binding place. A renamed heading keeps
+reader needs is generated from its binding place. A cited heading that is renamed keeps
 its earlier anchor as an alias on the line after it, so a rename changes no
 citer, and a design record whose status is superseded keeps the identities
 and citations it was decided with.
@@ -268,8 +268,6 @@ The method keeps the rule in its own payload:
   the basis with its manifest digest and the version line's selector by a
   stated step, and names `standards/README.md` as the installed cut's entry
   page.
-- `stdo status --verify` prints the basis and a summary of the standards;
-  `--members` adds each standard's path and digest.
 
 Three requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame
@@ -312,7 +310,9 @@ declared surface among them, and names each declared surface not yet
 written beside its summary. It resolves each heading citation, in the forms
 the Reference check names, against the cited page's present headings, an
 override's own `uri` against the Product's pages, and reports one that
-resolves to nothing as a dead citation; `--cited` lists what cites a
+resolves to nothing as a dead citation, as it reports a cited id that no
+page of the Product and no standard of the basis declares, such as
+REQ-LOAN-099 beside a declared REQ-LOAN-001; `--cited` lists what cites a
 heading or id, so an author sees a rename's citers before making it. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
@@ -373,6 +373,10 @@ both. It refuses a URI that names a member below the release root or
 carries a query or fragment; a Product Definition whose basis URI carries a
 query or fragment is refused too.
 
+`stdo status --verify` prints the basis and a summary of its standards:
+their count, the digest of their member set and their roots;
+`--members` adds each standard's path and digest.
+
 ## Purpose Context indexes ground by heading
 
 Purpose Context's indexes of this release name each rule's grounds by
@@ -406,8 +410,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 309,396 words, 79 files |
-| `standards/` | 438,528 words, 65 files | 287,133 words, 67 files |
+| whole payload | 456,324 words, 77 files | 311,099 words, 79 files |
+| `standards/` | 438,528 words, 65 files | 288,254 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,871 words, 15 frames |
 
 ## Distribution
