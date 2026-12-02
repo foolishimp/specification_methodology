@@ -35,7 +35,7 @@ Acquire when material:
 - [AXIOMATIC_CALCULUS, AC-007 Constraint and refusal](../AXIOMATIC_CALCULUS.md#ac-007-constraint-and-refusal): 8261.
 - [TRAVERSAL_OCCURRENCE, Closed event-kind population](../TRAVERSAL_OCCURRENCE.md#closed-event-kind-population): 1537.
 - [TRAVERSAL_OCCURRENCE, Closed relation families](../TRAVERSAL_OCCURRENCE.md#closed-relation-families): 9050.
-- [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26353.
+- [TRAVERSAL_OCCURRENCE, Closed constraint, judgment, residual and stop kinds](../TRAVERSAL_OCCURRENCE.md#closed-constraint-judgment-residual-and-stop-kinds): 26377.
 - [TRAVERSAL_OCCURRENCE, Occurrence identity](../TRAVERSAL_OCCURRENCE.md#occurrence-identity): 2066.
 - [TRAVERSAL_OCCURRENCE, Mutable-subject effect relation](../TRAVERSAL_OCCURRENCE.md#mutable-subject-effect-relation): 7482.
 - [TRAVERSAL_OCCURRENCE, Event frontier and projection](../TRAVERSAL_OCCURRENCE.md#event-frontier-and-projection): 1324.
@@ -77,7 +77,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 212982; read first 9254; bound outside the routes 44891.
+Bytes: routes 213006; read first 9254; bound outside the routes 44891.
 
 [Common lines](../README.md#capability-envelope).
 
