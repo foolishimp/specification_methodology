@@ -92,10 +92,12 @@ the files, never from a list of files:
   not it equals the basis.
 - A heading citation (a link with a fragment, the plain form "MEMBER,
   Heading words", a fragment in a field of the Product Definition) resolves
-  against the cited page's present headings and declared ids, into the
-  basis's standards where the store holds the basis; one that resolves to
-  nothing is a dead citation. `cited_by` lists the citers of one heading or
-  id, before a rename and after it.
+  against the cited page's present headings and declared ids; an
+  entrypoint's `uri` and an overridden clause resolve into the basis's
+  standards where the store holds the basis, and an override's own `uri`
+  against the Product's pages. One that resolves to nothing is a dead
+  citation. `cited_by` lists the citers of one heading or id, before a
+  rename and after it.
 - A letter or numeral written at an element, such as "(c)" at a premise, is
   the element's id: its citation ("instance premise c", "by (c)" in a table
   row) is no position, and one whose label the section holding it does not
@@ -1399,11 +1401,17 @@ def _page_citations(
             parent: Any = document
             for key in path[:-1] if path and path[-1] == "uri" else path[:-2]:
                 parent = parent[key] if isinstance(parent, (dict, list)) else None
+            # An entrypoint's `uri` and each clause an override names resolve against the
+            # basis they name; an override's own `uri`, which carries the local decision,
+            # is the Product's and resolves against the Product's pages.
             in_basis = (
                 definition
                 and isinstance(parent, dict)
                 and parent.get("basis") == BASIS_REFERENCE
-                and (path[-1:] == ("uri",) or path[-2:-1] == ("overrides",))
+                and (
+                    (path[-1:] == ("uri",) and path[:2] == ("constitution", "entrypoints"))
+                    or path[-2:-1] == ("overrides",)
+                )
             )
             if in_basis:
                 if basis_root is None:

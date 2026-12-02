@@ -1918,6 +1918,85 @@ class Citations(unittest.TestCase):
         )
 
 
+class OverrideCitations(unittest.TestCase):
+    """The recheck's R-1: in a local override, the `uri` carrying the local decision is the
+    Product's and resolves against the Product's pages, with or without the basis in the
+    store; only the overridden clauses, and an entrypoint's `uri`, resolve against the basis.
+    The listing names the override as a citer of the heading its `uri` cites."""
+
+    def project(self, root: Path, overrides: list[str]) -> tuple[Path, Path, Store, int]:
+        standards = dict(BASIS_STANDARDS)
+        standards["ODD.md"] = b"# ODD\n\n## What an ODD product is\n\nA product.\n"
+        project, definition, store = new_project(root, lawful_templates(), standards)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["local_constitution"]["overrides"] = [{
+            "uri": "./specification/PRODUCT.md#product-terms",
+            "basis": "#/constitution/stdo/basis",
+            "overrides": overrides,
+            "authority": ["./specification/PRODUCT.md"],
+            "applies_to": ["urn:stdo:product-definition:new-product"],
+        }]
+        document["constitution"]["entrypoints"][1]["uri"] = "standards/SPEC_METHOD.md#reference-binding"
+        write(definition, json.dumps(document, indent=2) + "\n")
+        line = next(
+            number for number, text in enumerate(definition.read_text().splitlines(), 1)
+            if '"./specification/PRODUCT.md#product-terms"' in text
+        )
+        return project, definition, store, line
+
+    def dead(self, report: dict) -> list[tuple[str, int, str]]:
+        return [(path, line, text) for path, line, kind, text in lines_of(report) if kind == "dead-citation"]
+
+    def test_the_overrides_own_uri_resolves_against_the_product_with_or_without_the_basis(self) -> None:
+        # the recheck's scratch Product: an override of a method clause, and one shaped as
+        # STDO Builder's moved definition, which overrides a whole member of the basis
+        for clauses in (["standards/SPEC_METHOD.md#reference-binding"], ["standards/ODD.md"]):
+            with self.subTest(clauses), tempfile.TemporaryDirectory() as temporary:
+                project, definition, store, line = self.project(Path(temporary), clauses)
+                with_basis = check_references(definition, store=store)
+                self.assertEqual(with_basis["basis_standards"]["read"], True)
+                self.assertEqual((self.dead(with_basis), with_basis["valid"]), ([], True))
+                without = check_references(definition)
+                self.assertEqual((self.dead(without), without["valid"]), ([], True))
+                code, text = run_main("--store", str(store.root), "check-references", "--definition", str(definition))
+                self.assertEqual(code, 0, text)
+                # the listing names the override among the heading's citers, with the store and without it
+                for listing in (
+                    cited_by(definition, "specification/PRODUCT.md#product-terms", store=store),
+                    cited_by(definition, "specification/PRODUCT.md#product-terms"),
+                ):
+                    self.assertIn(
+                        {"path": "stdo_default.json", "line": line, "form": "field",
+                         "text": "./specification/PRODUCT.md#product-terms"},
+                        listing["citations"],
+                    )
+                # a rename of the heading is reported at the override, with the store and without it
+                page = project / "specification/PRODUCT.md"
+                page.write_text(page.read_text().replace("## Product Terms", "## Product Vocabulary"))
+                expected = ("stdo_default.json", line, "./specification/PRODUCT.md#product-terms")
+                self.assertIn(expected, self.dead(check_references(definition, store=store)))
+                self.assertIn(expected, self.dead(check_references(definition)))
+
+    def test_an_overridden_clause_and_an_entrypoint_resolve_into_the_basis(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store, line = self.project(
+                Path(temporary), ["standards/SPEC_METHOD.md#reference-binding"]
+            )
+            text = definition.read_text()
+            definition.write_text(text.replace("SPEC_METHOD.md#reference-binding", "SPEC_METHOD.md#reference-rule"))
+            lines = definition.read_text().splitlines()
+            renamed = [number for number, value in enumerate(lines, 1) if "#reference-rule" in value]
+            self.assertEqual(len(renamed), 2)
+            # the clause and the entrypoint name the basis's sections: dead where the store holds the basis
+            self.assertEqual(
+                self.dead(check_references(definition, store=store)),
+                [("stdo_default.json", number, "standards/SPEC_METHOD.md#reference-rule") for number in renamed],
+            )
+            # without the basis they are not resolved, and the override's own uri still resolves
+            without = check_references(definition)
+            self.assertEqual((self.dead(without), without["basis_standards"]["read"]), ([], False))
+
+
 class LetteredLabels(unittest.TestCase):
     """A letter or numeral written at an element, such as "(c)" at a premise, is the
     element's id: a citation of it is no position. One whose label the section
