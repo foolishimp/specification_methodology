@@ -9,6 +9,8 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from tests.installed_rc3 import installed_rc3
+
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDARD = ROOT / "specification/standards/AXIOMATIC_CALCULUS.md"
@@ -167,7 +169,6 @@ RECORD_KIND_TO_POPULATION = {
     record_kind: population
     for population, record_kind in RECORD_KIND_BY_POPULATION.items()
 }
-INSTALLED_RC3 = Path.home() / "Library/Application Support/STDO/releases/v2.4.3-rc.3"
 INSTALLED_RC3_MANIFEST_SHA256 = (
     "312c84609866a4b8ea665bbbc87eb16ef3a3bb28acc234da6d081065af40d551"
 )
@@ -875,14 +876,14 @@ def calculus_basis_fixture() -> (
     derivation_paths = sorted(
         {target.split("#", 1)[0] for target in EXPECTED_DERIVATION_TARGETS}
     )
-    derivation_manifest_path = INSTALLED_RC3 / "manifest.json"
+    derivation_manifest_path = installed_rc3() / "manifest.json"
     if not derivation_manifest_path.is_file():
         raise AssertionError(
             f"missing installed RC3 manifest: {derivation_manifest_path}"
         )
     derivation_manifest_bytes = derivation_manifest_path.read_bytes()
     derivation_member_bytes = {
-        path: (INSTALLED_RC3 / "standards" / path).read_bytes()
+        path: (installed_rc3() / "standards" / path).read_bytes()
         for path in derivation_paths
     }
     publication_manifest = {
