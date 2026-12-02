@@ -393,10 +393,10 @@
     {
       "first": "ticket-build",
       "second": "candidate-evaluate",
-      "first_alone": 43934,
+      "first_alone": 43429,
       "second_alone": 40988,
       "second_after_first": 21478,
-      "first_after_second": 24424
+      "first_after_second": 23919
     }
   ],
   "frames": [
@@ -404,7 +404,7 @@
       "id": "bootstrap",
       "path": "standards/frames/bootstrap.md",
       "bytes": 11713,
-      "sha256": "8a49ef54365f5a55e3f45761aa8023e857760e70e8c6dbc0f8df967a4f698f96",
+      "sha256": "773c6f16757d5a1179f17f82a7bdfbe9e4d5ee5eae2fcf01243c1857f2fbe127",
       "task": "For an actor entering this method on a task not yet specified: which exact basis and which one product definition govern the next step; which smallest lawful carrier holds the work once it enters execution; whether an admitted contract activates entry; and which owning sections decide the task and any resumption.",
       "qualification_task": "Enter this method for a task not yet specified: say what the method is, bind the exact basis and the one applicable product definition, identify the smallest lawful work carrier when entering execution, say how a reference frame is activated and what entry may and may not do before its contract is admitted, give the core result values, and name the owner sections to acquire for the task and any resumption.",
       "scope": "The owning sections for the method's canonical statement; the product lineage objects; the product definition's required relations, recursive discovery and the one constitutional surface with its staleness binding; the authority kinds, frame tuple and activation packet; ticket records and carrier selection; the step's intake and admission; context construction with size measurement, acquisition, activation and evaluation; and the core result algebra. Resumption and continuity bind their owners below for acquisition when material.",
@@ -485,7 +485,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "daa37622001af9540c2b00ab613bfa4fee13574b5d027ec07bb06c0eec12928a"
+          "section_sha256": "42b88ee42d4225f35380e8d4fcd21c632d499427012b5e9048a7417b4959cc93"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -566,7 +566,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 294910,
+        "routes_bytes": 296039,
         "read_first_bytes": 0,
         "binds_outside_routes_bytes": 31872,
         "adopt_alone_bytes": 27106
@@ -838,18 +838,18 @@
           "owner": "standards/SPEC_METHOD.md",
           "anchor": "reference-binding",
           "acquire": "when_material",
-          "section_sha256": "cfdfe3011aae33ecad53dc9356d58ec58d3d3f79c8105c057f4e281016b3f7cb",
-          "bytes": 5855
+          "section_sha256": "b96cd4a05b6606b61cade32337f2fd596c6d17bd6f5707519a8cda56fa6df16f",
+          "bytes": 6984
         }
       ]
     },
     {
       "id": "ticket-build",
       "path": "standards/frames/ticket-build.md",
-      "bytes": 8551,
-      "sha256": "f2b58a436b2aef31c5220c82fc8afecb1f83d7598f0fadb2844a028f6d623e11",
+      "bytes": 8755,
+      "sha256": "089d00fecfdeaa8d5bec2f9c4995e2f70e5da08d86de9d3a5e738e5ec6548b41",
       "task": "For one admitted ticket: whether the change built under its contract meets each evaluation criterion on the exact basis, and which construction-availability value the work result returns.",
-      "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, ticket status and lanes, work state, independent assessment and reuse.",
+      "scope": "The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.",
       "qualification": "not qualified in this form",
       "inputs": [
         "the ticket, by identity",
@@ -981,10 +981,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 175286,
-        "read_first_bytes": 19990,
+        "routes_bytes": 176728,
+        "read_first_bytes": 19281,
         "binds_outside_routes_bytes": 34155,
-        "adopt_alone_bytes": 43934
+        "adopt_alone_bytes": 43429
       },
       "result": {
         "text": "a work result for independent evaluation, recorded before return on the durable result and evidence surface the admitted contract names: one construction-availability value, with the transition evidence `candidate_ready` needs; for each of the contract's `evaluation_criteria`, its core value with the predicate evaluated, or its standing as not performed; and the residuals",
@@ -1101,9 +1101,17 @@
           "bytes": 3602
         },
         {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "citing-and-checking",
+          "acquire": "read_first",
+          "variable": "how a page cites, and what to run before a rename and before close",
+          "section_sha256": "c82a98a3520f7b8a84175158b7953bcb491ebea0cfa6632be3ceb00c412fa276",
+          "bytes": 1043
+        },
+        {
           "owner": "standards/TICKETS.md",
           "anchor": "status",
-          "acquire": "read_first",
+          "acquire": "when_material",
           "variable": "what a ticket status proves",
           "section_sha256": "f6197e6649fa487cccdc99b9a38bbdb6a40a10018ee95deca636cc316bffc796",
           "bytes": 1042
@@ -1111,7 +1119,7 @@
         {
           "owner": "standards/TICKETS.md",
           "anchor": "lanes",
-          "acquire": "read_first",
+          "acquire": "when_material",
           "variable": "which lane holds the ticket, and what each lane means",
           "section_sha256": "819bb27fb8c4b1cad486fa81d5135f872e1b49e8b48d2dfee7001009d2bf4e22",
           "bytes": 710
@@ -1129,8 +1137,8 @@
           "anchor": "verification-and-stopping",
           "acquire": "when_material",
           "variable": "when the work claim closes, and where the step stops",
-          "section_sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
-          "bytes": 2736
+          "section_sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743",
+          "bytes": 3049
         },
         {
           "owner": "standards/TICKETS.md",
@@ -1249,8 +1257,8 @@
           "anchor": "reference-binding",
           "acquire": "when_material",
           "variable": "how a page names a release, a digest, a section or a requirement",
-          "section_sha256": "cfdfe3011aae33ecad53dc9356d58ec58d3d3f79c8105c057f4e281016b3f7cb",
-          "bytes": 5855
+          "section_sha256": "b96cd4a05b6606b61cade32337f2fd596c6d17bd6f5707519a8cda56fa6df16f",
+          "bytes": 6984
         }
       ]
     },
@@ -1258,7 +1266,7 @@
       "id": "candidate-evaluate",
       "path": "standards/frames/candidate-evaluate.md",
       "bytes": 7209,
-      "sha256": "d77f3c7b707465976a60fda8712b0dfc869a33a25ccf8e1ed24d39aaed09cb93",
+      "sha256": "a30eb167f791534620bb922044e455a24d7877e2d7c47cafa621e9d6ba0c3d97",
       "task": "For one claim about one exact candidate: the core value each declared predicate takes at the candidate's identity, the findings that support those values with the smallest bounded correction of each, and the planned predicates not performed.",
       "scope": "The owning sections for assessment, review results, recording before return, stopping, disposition, reuse, severity and the core result algebra.",
       "qualification": "not qualified in this form",
@@ -1324,7 +1332,7 @@
         {
           "owner": "standards/SDLC_DEFAULTS.md",
           "anchor": "verification-and-stopping",
-          "section_sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0"
+          "section_sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743"
         },
         {
           "owner": "standards/README.md",
@@ -1388,7 +1396,7 @@
         }
       ],
       "size": {
-        "routes_bytes": 120394,
+        "routes_bytes": 120707,
         "read_first_bytes": 18386,
         "binds_outside_routes_bytes": 41516,
         "adopt_alone_bytes": 40988
@@ -1486,8 +1494,8 @@
           "anchor": "verification-and-stopping",
           "acquire": "when_material",
           "variable": "when the review stops",
-          "section_sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
-          "bytes": 2736
+          "section_sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743",
+          "bytes": 3049
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4871,8 +4879,8 @@
     {
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
-      "bytes": 5004,
-      "sha256": "0316b36dd37fdb08d784857fbe8df6a6e518917374e944ac9d272709b0734b1f",
+      "bytes": 5087,
+      "sha256": "eeb7a2d09e05fc518931425295002fc5fb85435f89ab4b72bf548cf15a33cef9",
       "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
@@ -4955,10 +4963,10 @@
         }
       ],
       "size": {
-        "routes_bytes": 262499,
+        "routes_bytes": 263542,
         "read_first_bytes": 19889,
         "binds_outside_routes_bytes": 46102,
-        "adopt_alone_bytes": 40286
+        "adopt_alone_bytes": 40369
       },
       "result": {
         "text": "the member with its family table, and its assessment against the discriminators",
@@ -5151,6 +5159,13 @@
           "acquire": "when_material",
           "section_sha256": "fcca1421774a558bdb037a5adfe5728a99cec1fb973dcddce1cf69cb3c09edf6",
           "bytes": 790
+        },
+        {
+          "owner": "standards/SPEC_METHOD.md",
+          "anchor": "citing-and-checking",
+          "acquire": "when_material",
+          "section_sha256": "c82a98a3520f7b8a84175158b7953bcb491ebea0cfa6632be3ceb00c412fa276",
+          "bytes": 1043
         }
       ]
     },

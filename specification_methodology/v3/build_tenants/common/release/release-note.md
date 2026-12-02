@@ -76,8 +76,8 @@ adopt it alone and its qualification standing, and states what adopting
 - Each frame names its own read-first set. `ticket-build` reads first the
   default flow, recording before return, evaluation criteria and
   non-closure conditions, test case authority, construction availability,
-  transition evidence, core values, the work result, ticket status and
-  lanes; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
+  transition evidence, core values, the work result, and citing and
+  checking pages; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
   minimal evaluation result, recording before return and core values.
 - A page cites a section of its own Product by a relative Markdown link,
   such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`, a

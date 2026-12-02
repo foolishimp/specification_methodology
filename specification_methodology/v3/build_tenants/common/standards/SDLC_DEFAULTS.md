@@ -161,6 +161,11 @@ coverage incomplete. Required independence follows
 or a fresh context does not establish it. Other adopted configurations retain
 their own recheck conditions. Tests never impersonate required assessment.
 
+Before renaming, moving or removing a page, heading or id that a page cites,
+list its citers with `stdo check-references --cited`. After editing pages and
+before closing the work, run `stdo check-references` and repair each breach.
+Source: [SPEC_METHOD, Citing and checking](SPEC_METHOD.md#citing-and-checking).
+
 Close the repair/work claim when its applicable conjunction is satisfied and
 no active non-closure condition remains; otherwise return the precise missing
 condition, owner and re-entry. Stop at the activation's return boundary.

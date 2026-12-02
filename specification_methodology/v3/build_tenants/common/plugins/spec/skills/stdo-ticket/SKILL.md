@@ -96,7 +96,11 @@ uncertainty; a generated context or summary cannot silently change that state.
    `superseded_truth`, `closure_law`, `evaluation_criteria`,
    `non_closure_conditions`, and `proof_surface`. Record the affected boundary,
    governing authority, dependencies, source ticket, or build tenant where
-   applicable.
+   applicable. Where the work edits pages, its criteria include that
+   `stdo check-references` reports no breach and that each citer
+   `stdo check-references --cited` listed before a page, heading or id was
+   renamed, moved or removed still resolves (SPEC_METHOD, Citing and
+   checking).
 
 8. Treat the ticket as an execution-contract source candidate, never as its own
    admission evidence. Report the derived execution-contract state as `drafted`

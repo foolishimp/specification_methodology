@@ -193,7 +193,11 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    access grant; narrow write territory is not a narrower reasoning boundary.
    Return cross-territory repairs to their owner.
    Preserve solution space where variation cannot change a governed property.
-2. Implement and self-review the bounded change.
+2. Implement and self-review the bounded change. Before renaming, moving or
+   removing a page, heading or id that a page cites, list its citers with
+   `stdo check-references --cited`; after editing pages, run
+   `stdo check-references` and repair each breach (SPEC_METHOD, Citing and
+   checking).
 3. Derive tests through:
 
    ```text

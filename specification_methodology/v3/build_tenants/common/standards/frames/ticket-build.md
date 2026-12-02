@@ -23,7 +23,7 @@ Result: a work result for independent evaluation, recorded before return on the 
 
 ## Material Manifold
 
-The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, ticket status and lanes, work state, independent assessment and reuse.
+The owning sections for the default flow, recording before return, criteria and test authority, construction availability, transition evidence, the work result, citing and checking pages, ticket status and lanes, work state, independent assessment and reuse.
 
 Read first, in bytes, each with what it decides:
 
@@ -35,13 +35,14 @@ Read first, in bytes, each with what it decides:
 - [ACTIVATION, Transition evidence](../ACTIVATION.md#transition-evidence): 1257, within Closed result and reuse; what the transition evidence must identify.
 - [FOUNDATIONS, Core values](../FOUNDATIONS.md#core-values): 3401, within Results; which core value each criterion takes, and how it is recorded.
 - [EXECUTIVE_BASELINE, Work result](../EXECUTIVE_BASELINE.md#work-result): 3602; what the work result reports for each value.
-- [TICKETS, Status](../TICKETS.md#status): 1042; what a ticket status proves.
-- [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
+- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1043, within Reference binding; how a page cites, and what to run before a rename and before close.
 
 Acquire when material:
 
+- [TICKETS, Status](../TICKETS.md#status): 1042; what a ticket status proves.
+- [TICKETS, Lanes](../TICKETS.md#lanes): 710; which lane holds the ticket, and what each lane means.
 - [SDLC_DEFAULTS, Work reference, context and continuation](../SDLC_DEFAULTS.md#work-reference-context-and-continuation): 2579; which reference and context the work rests on.
-- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 2736; when the work claim closes, and where the step stops.
+- [SDLC_DEFAULTS, Verification and stopping](../SDLC_DEFAULTS.md#verification-and-stopping): 3049; when the work claim closes, and where the step stops.
 - [TICKETS, Ticket records](../TICKETS.md#ticket-records): 383; which record governs the work.
 - [TICKETS, Execution contract admission](../TICKETS.md#execution-contract-admission): 1504; where the admitted contract is recorded.
 - [TICKETS, Execution and verification authority separation (UP-007)](../TICKETS.md#execution-and-verification-authority-separation-up-007): 3534; whether the result needs independent review.
@@ -56,7 +57,7 @@ Acquire when material:
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790; who may choose a remedy when the context does not fit.
-- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 5855; how a page names a release, a digest, a section or a requirement.
+- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 6984; how a page names a release, a digest, a section or a requirement.
 
 Read first also, once, on first adopting any shipped frame: the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15393 bytes).
 
@@ -89,7 +90,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 175286; read first 19990; bound outside the routes 34155.
+Bytes: routes 176728; read first 19281; bound outside the routes 34155.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

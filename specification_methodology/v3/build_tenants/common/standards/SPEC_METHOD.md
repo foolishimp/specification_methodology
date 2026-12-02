@@ -668,14 +668,30 @@ a phase marked answered or not applicable cannot stand in for a
 
 ### Reference binding
 
-A page cites in one of two forms. A page of its own Product is cited by a
-relative Markdown link, with the heading's anchor as the fragment, such as
-`[PRODUCT, Product terms](../PRODUCT.md#product-terms)` from a requirements
-page. A standard of the method is cited in plain words, the member's name
-and the heading's words, such as SPEC_METHOD, Procedures: the plain form
-names the method's standard of that name from every page of every Product,
-where a relative path reaches the standards only from inside the method's
-own payload (P3).
+#### Citing and checking
+
+There are two ways to cite a place. A page of the Product is cited by a
+relative Markdown link to the page, with the heading's anchor as the
+fragment, such as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`
+from a requirements page. A standard of the method is cited in plain
+words, the member's name and the heading's words as written, capitals
+included, such as SPEC_METHOD, Procedures. An element, such as a
+requirement, a decision or a table row, is cited by its id.
+
+Before renaming, moving or removing a page, heading or id that a page
+cites, list its citers with `stdo check-references --cited`, naming the
+page, the page and heading, or the id. A renamed heading keeps each
+earlier name as an alias, an anchor on the one line directly after the
+heading, such as `<a id="units-of-measure"></a><a id="measurement-units"></a>`
+after `## Units and quantities`; each rename adds one. After editing pages
+and before closing the work, run `stdo check-references` and repair each
+breach it reports (P3, P5).
+
+#### What the rule binds
+
+The plain form names the method's standard of that name from every page
+of every Product, where a relative path reaches the standards only from
+inside the method's own payload (P3).
 
 An authored page is a page that a person or agent writes and keeps by
 hand on a surface the Product Definition binds as goals, WHAT, HOW or a
@@ -718,14 +734,20 @@ other rules of this section hold in those places too (P6, P4b).
 
 A cited element keeps its id while it is live. A cited heading that is renamed keeps
 each name it had as an alias: an anchor element that carries the earlier
-name's anchor, alone on the line directly after the heading, such as
-`<a id="evidence"></a>` after `## Evidence of claims`. The alias renders
-as nothing and lies inside the renamed section, so no other section's text
+name's anchor. Every alias of a heading stands on the one line directly
+after it, which holds only those anchor elements, one for each earlier
+name, such as `<a id="evidence"></a>` after `## Evidence of claims`; a
+further rename adds its anchor to that line. The aliases render
+as nothing and lie inside the renamed section, so no other section's text
 changes; link checks, the frame tools, a ground named by heading words and
-the Reference check read it, so no citation of the heading changes with
-the rename, and a citer may move to the new name later. An alias that is
+the Reference check read them, so no citation of the heading changes with
+the rename, and a citer may move to the new name later. An anchor element
+elsewhere on the page is an id of its own place, and an anchor line
+directly after the alias line is no alias and is invalid. An anchor that is
 another heading's anchor or alias in the same page names two sections and
-is invalid. The Reference check lists what cites a heading, under any of
+is invalid. An alias names a place in its own page: a heading or id that
+moves to another page leaves each citation of it to be rewritten. The
+Reference check lists what cites a page, a heading, under any of
 its names, or an id, in the citation forms it names, and reports a
 citation that resolves to nothing.
 An id is never renumbered or reused for another element: a new element is appended or
