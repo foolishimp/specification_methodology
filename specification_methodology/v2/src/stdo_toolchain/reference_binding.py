@@ -2772,6 +2772,40 @@ def _read_pages(bound: Surfaces) -> _Pages:
     )
 
 
+class _Trees:
+    """The tree of the Product an id declared on a page belongs to: a directory below the
+    Product's root that holds its own `specification` directory, or a Product Definition,
+    holds another Product's tree, such as a test input that copies a workspace; every
+    other page is the Product's own."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root.resolve()
+        self.known: dict[Path, Path] = {}
+
+    def __call__(self, page: Path) -> Path:
+        directory = page.resolve().parent
+        seen: list[Path] = []
+        tree = self.root
+        while directory != self.root and _within(directory, self.root):
+            if directory in self.known:
+                tree = self.known[directory]
+                break
+            seen.append(directory)
+            if (directory / "specification").is_dir() or any(
+                _DEFINITION_FILE.fullmatch(entry.name) for entry in directory.glob("stdo_*.json")
+            ):
+                tree = directory
+                break
+            directory = directory.parent
+        for each in seen:
+            # a directory below a tree's root is that tree's
+            self.known[each] = tree if _within(each, tree) else self.root
+        return tree
+
+
+_DEFINITION_FILE = re.compile(r"stdo_[a-z0-9][a-z0-9_-]*\.json")
+
+
 def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
     skip = _region_lines(lines, GENERATED_REGION_MARKERS)
     if path in bound.bootstrap_targets:
@@ -3056,11 +3090,18 @@ def check_references(
         for standard in sorted((basis_root / "standards").rglob("*.md")):
             known |= set(_element_ids(_read_text(standard) or ""))
 
-    # An id is declared once: each declaration after the first is reported where it stands.
+    # An id is declared once in its Product's tree: each declaration after the first is
+    # reported where it stands.
     doubles: dict[Path, list[tuple[int, str, str, bool, str]]] = {}
+    trees = _Trees(bound.root)
     for ident, where in pages.declarations.items():
-        (first, at) = where[0]
-        for holder, line in where[1:]:
+        firsts: dict[Path, tuple[Path, int]] = {}
+        for holder, line in where:
+            tree = trees(holder)
+            if tree not in firsts:
+                firsts[tree] = (holder, line)
+                continue
+            first, at = firsts[tree]
             doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
                 f"cite it here, in a list item as `- {ident},`, and declare it once, at its element: "
                 f"{ident} is declared also at {_shown(first, bound.root)}:{at}")))

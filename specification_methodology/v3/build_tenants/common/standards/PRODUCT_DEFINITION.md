@@ -697,8 +697,11 @@ element's id is declared once, where a page writes it at the element:
 opening a heading, opening a list item as "- ID:", or in a table's Id
 column; a list item that opens "- ID,", as in a family's list of consumers,
 cites it. A second declaration of an id on a page of the Product, a record
-aside, is a double declaration, a breach where it stands; the report lists
-the ids it learned as `declared_ids`. A token
+aside, is a double declaration, a breach where it stands. A directory below
+the Product's root that holds its own `specification` directory or a
+Product Definition holds another Product's tree, such as a test input that
+copies a workspace, and the ids declared in it count for that tree alone.
+The report lists the ids it learned as `declared_ids`. A token
 shaped like a declared id, with the same prefix and the same kind of
 ending, digits or letters, that no page of the Product and no standard of
 the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared

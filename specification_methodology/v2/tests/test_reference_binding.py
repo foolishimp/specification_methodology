@@ -2572,6 +2572,26 @@ class OneDeclarationPerId(unittest.TestCase):
             self.assertEqual([(item["path"].rsplit("/", 1)[-1], item["line"]) for item in listing["citations"]],
                              [("FAMILY.md", 11), ("VISITS.md", 5)])
 
+    def test_a_copy_of_another_products_tree_declares_for_that_tree(self) -> None:
+        """A directory below the Product's root that holds its own `specification` directory
+        holds another Product's tree, such as a test input that copies a workspace: an id it
+        declares is that tree's, so the same id in the Product or in a second such tree is no
+        second declaration."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/HELLO.md", "# Hello\n\n### REQ-HELLO-001 Say hello\n")
+            for step in ("one", "two"):
+                write(root / f"build_tenants/main/src/fixtures/{step}/files/specification/requirements/HELLO.md",
+                      "# Requirements\n\n### REQ-HELLO-001 Say hello\n")
+            self.assertEqual(lines_of(check_references(definition)), [])
+            # two declarations inside one such tree are still two
+            write(root / "build_tenants/main/src/fixtures/one/files/specification/requirements/MORE.md",
+                  "# More\n\n- REQ-HELLO-001: said again.\n")
+            self.assertEqual([(kind, text) for _, _, kind, text in lines_of(check_references(definition))],
+                             [("double-declaration", "REQ-HELLO-001")])
+
     def test_removing_a_row_reports_its_consumer_entry(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
