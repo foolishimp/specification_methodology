@@ -111,8 +111,8 @@ function adopt(ws: Workspace, yes: boolean): void {
 
 /**
  * The user makes, by hand, each place the definition file set-up wrote declares and no session has written yet: the goals and the build
- * tenant's design, tests and code, each with a page that cites nothing; and commits them. The method's check makes its report invalid where
- * a declared place is not there (D274).
+ * tenant's design, tests and code, each with a page that cites nothing; and commits them, so the method's check reads a page at each declared
+ * place, as on a product whose build is written.
  */
 function surfaces(ws: Workspace): void {
   const pages = ["specification/GOALS.md", "build_tenants/main/design/README.md", "build_tenants/main/tests/README.md", "build_tenants/main/code/README.md"]
@@ -309,9 +309,8 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(said).not.toContain(CITES)
   }, 180_000)
 
-  // The method's own check on the definition as set-up wrote it, whose declared goals and build tenant are not there before a session
-  // writes them: the check's report is invalid, so each reference check cannot be run and the run stops. Kept as it fails, for the ruling
-  // D274 names; it passes once set-up's product and the method's check agree on a place that is not there yet.
+  // The method's own check on the definition as set-up wrote it, whose declared goals and build tenant no session has written yet: the
+  // check lists them as not read and judges, or measures, the pages written (D274, "Places not yet written").
   it.skipIf(real === undefined)("with the manager STDO_REFERENCE_MANAGER names, on the definition as set-up wrote it: judged where it records adoption, measured where it records none", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
