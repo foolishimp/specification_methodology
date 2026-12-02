@@ -49,7 +49,9 @@ def quiet(function, argv):
     return code, (json.loads(out.getvalue()) if out.getvalue() else None)
 
 
-class ScopedClaims(unittest.TestCase):
+class ClaimFixture(unittest.TestCase):
+    """A copy of the selected method source and authored sources, and the helpers on it."""
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="scoped-claim-control-")
         self.addCleanup(self.temporary.cleanup)
@@ -136,6 +138,9 @@ class ScopedClaims(unittest.TestCase):
         self.assertEqual((code, reports[0]["status"]), (0, "built"))
         return marked
 
+
+
+class ScopedClaims(ClaimFixture):
     # what a claim binds
 
     def test_a_claim_binds_query_selection_grounds_and_remainders_and_carries_no_judgment(self):
@@ -317,6 +322,131 @@ class ScopedClaims(unittest.TestCase):
         self.assertEqual((code, result["status"]), (1, "void"))
         self.assertIn(outsider["id"], [c for c in result["changes"] if c["what"] == "selection"][0]["added"])
         self.assertFalse([c for c in result["changes"] if c["what"] in {"ground", "remainder"}])
+
+
+class ScopedDelivery(ClaimFixture):
+    """PC-G10: delivery reads a judgment of a scoped claim only while the claim is complete and
+    stands on the delivered index, its grounds and corpus, recomputed there. The claim is bound
+    on one build and delivered with a later build. Each judgment here is a control fixture of
+    status `unknown`, made in the temporary directory: no semantic judgment is made, so these
+    controls show the judgment read or refused, and `covered` keeps its one rule, a supported
+    status with no gap, which no fixture here supplies."""
+
+    def complete_claim(self):
+        out = self.root / "complete-claim.json"
+        code, result = quiet(scoped.main, ["bind", *self.method, "--index", INDEX, "--query", str(QUERY),
+                                           "--out", str(out), "--all-members"])
+        self.assertEqual((code, result["status"], result["complete"]), (0, "bound", True))
+        return out, core.read_json(out)
+
+    def judgment(self, claim, **change):
+        return {"claim_sha256": core.digest(claim), "query_sha256": claim["query_sha256"], "status": "unknown",
+                "evaluator": FIXTURE, "evidence": [FIXTURE], **change}
+
+    def deliver(self, claim, judgment, built=None):
+        directory, root = built or self.built()
+        index, purpose, sources, grounds = (core.read_json(directory / name)
+                                            for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json", "GROUNDS.json"))
+        manifest = catalog.source_binding({"sources": sources}, root, sources["method"])
+        scoped_inputs = {"claim": claim, "grounds": grounds, "sources": sources}
+        return core.compile_context(index, core.read_json(QUERY), manifest, purpose, judgment, scoped=scoped_inputs)["payload"]
+
+    def test_a_judgment_of_a_complete_claim_is_read_on_a_later_build_where_the_whole_index_assessment_is_refused(self):
+        path, claim = self.complete_claim()
+        first_dir, first_root = self.built()
+        index, purpose, sources = (core.read_json(first_dir / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+        manifest = catalog.source_binding({"sources": sources}, first_root, sources["method"])
+        checked = core.validate_index(index, manifest, purpose)
+        whole = {"index_sha256": checked["index_sha256"], "corpus_sha256": checked["corpus_sha256"],
+                 "query_sha256": claim["query_sha256"], "status": "unknown", "evaluator": FIXTURE, "evidence": [FIXTURE]}
+        # an edit inside an unselected rule's ground, outside every selected ground, accepted by the author
+        rules = self.grounds()
+        selected = set(claim["selection"]["selected"])
+        member, number = next((row["source"], number) for ident in rules if ident not in selected for row in rules[ident]
+                              for number in [self.prose_line(row["source"], [(row["start_line"], row["end_line"])],
+                                                             self.extents({r: rules[r] for r in selected}, row["source"]))]
+                              if number)
+        self.edit_line(member, number)
+        self.accept_marked()
+        later = self.built()
+        payload = self.deliver(claim, self.judgment(claim), later)
+        self.assertEqual(payload["semantic_coverage"]["status"], "unknown")
+        self.assertEqual(payload["semantic_coverage"]["scoped_claim"],
+                         {"claim_sha256": core.digest(claim), "covered_members": claim["covered_members"], "standing": "stands"})
+        self.assertFalse(payload["covered"])
+        index, purpose, sources = (core.read_json(later[0] / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+        manifest = catalog.source_binding({"sources": sources}, later[1], sources["method"])
+        with self.assertRaisesRegex(core.Refusal, "assessment exact subject differs"):
+            core.compile_context(index, core.read_json(QUERY), manifest, purpose, whole)
+        sys.stderr.write(f"\n  delivery: {member} line {number} in an unselected ground; the scoped judgment is read, "
+                         "the whole-index assessment refused\n")
+
+    def test_an_edit_to_a_selected_ground_or_a_remainder_refuses_the_judgment_and_names_it(self):
+        path, claim = self.complete_claim()
+        rules = self.grounds()
+        ident, row, number = next((ident, row, number) for ident in claim["selection"]["selected"] for row in rules[ident]
+                                  for number in [self.prose_line(row["source"], [(row["start_line"], row["end_line"])], [])]
+                                  if number)
+        self.edit_line(row["source"], number)
+        self.accept_marked()
+        with self.assertRaisesRegex(core.Refusal, "scoped claim void on the delivered index") as refused:
+            self.deliver(claim, self.judgment(claim))
+        self.assertIn(core.ground_name(row), str(refused.exception))
+        self.edit_line(row["source"], number)  # a second edit leaves the ground changed; a remainder edit follows
+        member = next(m for m in claim["covered_members"] if self.member_path(m).read_text().count("\n\n") > 2)
+        self.insert_outside_grounds(member, self.grounds())
+        self.accept_marked()
+        with self.assertRaisesRegex(core.Refusal, "remainder") as refused:
+            self.deliver(claim, self.judgment(claim))
+        self.assertIn(member, str(refused.exception))
+
+    def test_a_partial_claim_another_claim_or_another_query_is_refused(self):
+        _, partial = self.bind()
+        self.assertFalse(partial["complete"])
+        with self.assertRaisesRegex(core.Refusal, "covers part of the closure"):
+            self.deliver(partial, self.judgment(partial))
+        _, claim = self.complete_claim()
+        with self.assertRaisesRegex(core.Refusal, "another scoped claim"):
+            self.deliver(claim, self.judgment(claim, claim_sha256=core.digest(partial)))
+        with self.assertRaisesRegex(core.Refusal, "another query"):
+            self.deliver(claim, self.judgment(claim, query_sha256="0" * 64))
+        with self.assertRaisesRegex(core.Refusal, "needs the claim"):
+            directory, root = self.built()
+            index, purpose, sources = (core.read_json(directory / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+            manifest = catalog.source_binding({"sources": sources}, root, sources["method"])
+            core.compile_context(index, core.read_json(QUERY), manifest, purpose, self.judgment(claim))
+        # a judgment of a scoped claim cannot pass as a whole-index assessment, nor the reverse
+        with self.assertRaises(core.Refusal):
+            self.deliver(claim, {**self.judgment(claim), "index_sha256": "0" * 64})
+
+    def test_the_command_line_threads_the_claim_through_build_and_check(self):
+        import subprocess
+        path, claim = self.complete_claim()
+        directory, root = self.built()
+        index, purpose, sources = (core.read_json(directory / name) for name in ("INDEX.json", "PURPOSE.json", "SOURCES.json"))
+        manifest = catalog.source_binding({"sources": sources}, root, sources["method"])
+        bundle = self.root / "bundle"
+        cli_dir = build.PRODUCT / "skills/stdo-context/scripts"
+        sys.path.insert(0, str(cli_dir))
+        import context as cli
+        cli.prepare_manifest(manifest, purpose, bundle)
+        judgment = self.root / "judgment.json"
+        judgment.write_bytes(build.encoded(self.judgment(claim)))
+        common = ["--bundle", str(bundle), "--index", str(directory / "INDEX.json"), "--query", str(QUERY),
+                  "--assessment", str(judgment), "--scoped-claim", str(path), "--byte-budget", "2000000"]
+        run = subprocess.run([sys.executable, "-B", str(cli_dir / "context.py"), "build", *common, "--out", str(self.root / "out")],
+                             capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr[:400])
+        run = subprocess.run([sys.executable, "-B", str(cli_dir / "context.py"), "check", *common,
+                              "--context", str(self.root / "out/CONTEXT.json"), "--markdown", str(self.root / "out/CONTEXT.md")],
+                             capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr[:400])
+        self.assertEqual(json.loads(run.stdout)["status"], "content_verified")
+        without = [word for word in common if word not in ("--scoped-claim", str(path))]
+        run = subprocess.run([sys.executable, "-B", str(cli_dir / "context.py"), "build", *without, "--out", str(self.root / "out2")],
+                             capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("needs the claim", run.stderr)
 
 
 if __name__ == "__main__":

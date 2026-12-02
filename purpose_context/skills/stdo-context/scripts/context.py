@@ -110,6 +110,22 @@ def read_source(view: dict[str, Any], source_id: str, start: int, count: int) ->
             "start_char": start, "end_char": end, "next_char": end if end < len(body) else None, "content": body[start:end]}
 
 
+def scoped_inputs(claim: Path | None, index_dir: Path, sources: dict[str, Any] | None = None,
+                  pins: dict[str, Any] | None = None, relative: str | None = None) -> dict[str, Any] | None:
+    """A scoped claim and the grounds and sources of the index it is delivered with (GROUNDS
+    PC-G10); for a catalog index the grounds are read through the public manifest's pins."""
+    if claim is None:
+        return None
+    grounds_path = index_dir / "GROUNDS.json"
+    core.need(grounds_path.is_file(), "the delivered index has no GROUNDS.json; a scoped claim needs a grounded index")
+    if pins is not None:
+        name = str(Path(relative or "").parent / "GROUNDS.json")
+        core.need(name in pins and pins[name]["sha256"] == core.raw_digest(grounds_path.read_bytes()),
+                  "the index's grounds are not pinned by the public manifest")
+    return {"claim": core.read_json(claim), "grounds": core.read_json(grounds_path),
+            "sources": sources if sources is not None else core.read_json(index_dir / "SOURCES.json")}
+
+
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     if args.operation == "prepare":
         return prepare(args.sources, args.purpose, args.out)
@@ -137,8 +153,11 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
             return selection
         assessment = core.read_json(args.assessment) if args.assessment else None
         core.need(args.byte_budget >= 0, "context byte budget must be nonnegative")
+        relative = item["entry"]["artifacts"]["index"]["path"]
+        scoped = scoped_inputs(args.scoped_claim, reusable.local_file(reusable.PRODUCT, relative).parent, item["sources"],
+                               {row["path"]: row for row in access["public"]["files"]}, relative)
         context = core.compile_context(item["index"], query, manifest, purpose, assessment,
-                                       trial_binding=args.trial_binding, byte_budget=args.byte_budget)
+                                       trial_binding=args.trial_binding, byte_budget=args.byte_budget, scoped=scoped)
         built = deliver(context, args.out, args.byte_budget)
         write_new(args.out / "SELECTION.json", selection)
         return {**built, "selection": selection}
@@ -155,14 +174,16 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     query = core.read_json(args.query)
     assessment = core.read_json(args.assessment) if args.assessment else None
     core.need(args.byte_budget >= 0, "context byte budget must be nonnegative")
+    scoped = scoped_inputs(args.scoped_claim, args.index.parent)
     if args.operation == "build":
         context = core.compile_context(index, query, manifest, purpose, assessment,
-                                       trial_binding=args.trial_binding, byte_budget=args.byte_budget)
+                                       trial_binding=args.trial_binding, byte_budget=args.byte_budget, scoped=scoped)
         return deliver(context, args.out, args.byte_budget)
     core.need(args.context.stat().st_size <= args.byte_budget, "received context exceeds selected byte budget")
     actual = core.read_json(args.context)
     core.need(args.markdown.read_bytes() == actual["markdown"].encode(), "actual Markdown differs from supplied context")
-    result = core.check_context(actual, index, query, manifest, purpose, assessment, trial_binding=args.trial_binding)
+    result = core.check_context(actual, index, query, manifest, purpose, assessment, trial_binding=args.trial_binding,
+                                scoped=scoped)
     return {**result, "context_bytes": args.context.stat().st_size, "byte_budget": args.byte_budget,
             "context_file_sha256": core.raw_digest(args.context.read_bytes()),
             "markdown_file_sha256": core.raw_digest(args.markdown.read_bytes())}
@@ -207,6 +228,8 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument("--query", type=Path, required=True)
         if name == "consume":
             command.add_argument("--assessment", type=Path)
+            command.add_argument("--scoped-claim", type=Path,
+                                 help="the scoped claim an --assessment judgment binds by its digest")
             command.add_argument("--trial-binding")
             command.add_argument("--byte-budget", type=int, required=True)
             command.add_argument("--out", type=Path, required=True)
@@ -227,6 +250,8 @@ def parser() -> argparse.ArgumentParser:
         if name in ("build", "check"):
             command.add_argument("--query", type=Path, required=True)
             command.add_argument("--assessment", type=Path)
+            command.add_argument("--scoped-claim", type=Path,
+                                 help="the scoped claim an --assessment judgment binds by its digest")
             command.add_argument("--trial-binding")
             command.add_argument("--byte-budget", type=int, required=True)
         if name == "build":

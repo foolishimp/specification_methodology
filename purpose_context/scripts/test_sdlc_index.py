@@ -246,6 +246,26 @@ class SDLCControls(unittest.TestCase):
         with self.assertRaisesRegex(core.Refusal, "source ground changed"):
             rebuild.generate(root / "standards", self.root / "rebuild")
 
+    def test_a_scoped_claim_is_delivered_with_the_catalog_index_grounds_the_public_manifest_pins(self):
+        """GROUNDS PC-G10 on the catalog path: `consume` reads a catalog index's GROUNDS.json only
+        through the public manifest's pins, and an index without grounds takes no scoped claim."""
+        pins = {row["path"]: row for row in self.access["public"]["files"]}
+        claim = self.root / "claim.json"
+        claim.write_text("{}")
+        grounded = catalog.find_entry(self.access, "stdo-sdlc-workflow")
+        relative = grounded["entry"]["artifacts"]["index"]["path"]
+        directory = catalog.local_file(PRODUCT, relative).parent
+        inputs = cli.scoped_inputs(claim, directory, grounded["sources"], pins, relative)
+        self.assertEqual(inputs["grounds"], core.read_json(directory / "GROUNDS.json"))
+        self.assertIs(inputs["sources"], grounded["sources"])
+        altered = {**pins, str(Path(relative).parent / "GROUNDS.json"): {"sha256": "0" * 64}}
+        with self.assertRaisesRegex(core.Refusal, "not pinned by the public manifest"):
+            cli.scoped_inputs(claim, directory, grounded["sources"], altered, relative)
+        relative = self.item["entry"]["artifacts"]["index"]["path"]
+        with self.assertRaisesRegex(core.Refusal, "has no GROUNDS.json"):
+            cli.scoped_inputs(claim, catalog.local_file(PRODUCT, relative).parent, self.item["sources"], pins, relative)
+        self.assertIsNone(cli.scoped_inputs(None, directory))
+
 
 class CatalogAsTheSkillStatesIt(unittest.TestCase):
     """The skill's first step lists the catalog; run as the skill and its reference state it on

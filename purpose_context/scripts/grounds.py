@@ -26,8 +26,15 @@ words, so a ground named before a rename still resolves.
 from __future__ import annotations
 
 import hashlib
+from pathlib import Path
 import re
+import sys
 from typing import Any
+
+# A ground's name and a member's physical lines have one owner, the runtime core, which
+# delivery uses to recompute a scoped claim (GROUNDS PC-G10).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/stdo-context/scripts"))
+from context_core import ground_name, physical_lines  # noqa: E402
 
 FIELDS = {"source", "heading", "under", "part", "item"}
 PARTS = {"lead"}
@@ -53,9 +60,7 @@ class Refusal(ValueError):
     """A named ground is malformed, missing or ambiguous."""
 
 
-def lines_of(text: str) -> list[str]:
-    """Physical lines with their original endings."""
-    return re.findall(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+\Z", text)
+lines_of = physical_lines
 
 
 def shown(lines: list[str]) -> list[bool]:
@@ -193,13 +198,4 @@ def resolve(text: str, ground: dict[str, str]) -> dict[str, Any]:
             "bytes": len(body), "text": body.decode("utf-8")}
 
 
-def name_of(ground: dict[str, str]) -> str:
-    """The ground's name as a reader writes it: member, heading words, then part or item."""
-    words = ground["source"] + ", " + ground["heading"]
-    if "under" in ground:
-        words += " (under " + ground["under"] + ")"
-    if ground.get("part") == "lead":
-        words += ", its lead"
-    if "item" in ground:
-        words += ", " + ground["item"]
-    return words
+name_of = ground_name

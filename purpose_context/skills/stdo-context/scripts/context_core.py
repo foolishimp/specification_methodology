@@ -201,6 +201,145 @@ def evaluate_guard(guard: dict[str, Any], facts: dict[str, Any]) -> str:
     return "false" if "false" in (all_result, any_result) else "unknown" if "unknown" in (all_result, any_result) else "true"
 
 
+# A scoped claim (GROUNDS PC-G06 to PC-G10): what one exact query's answer rests on in one
+# grounded index. This module owns its values, so the build's tool and delivery compute them
+# one way: the build's `scoped_claim.py` binds and verifies a claim, delivery reads a judgment
+# of one.
+SCOPED_CLAIM_PROFILE = "purpose-context.scoped-claim/1"
+SCOPED_CLAIM_LIMITS = [
+    "Complete only when the covered members are every closure member; text outside the grounds of an uncovered member is not bound.",
+    "A subject for an external judgment, not a judgment; delivery reads a judgment of it only while the claim is complete and stands, and it is never converted into a whole-index assessment.",
+    "Unselected rules' grounds are not bound: an edit there marks its own rule for the author's re-entry and leaves this claim standing once accepted.",
+]
+SCOPED_JUDGMENT_FIELDS = {"claim_sha256", "query_sha256", "status", "evaluator", "evidence"}
+
+
+def physical_lines(text: str) -> list[str]:
+    """Physical lines with their original endings."""
+    return re.findall(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+\Z", text)
+
+
+def ground_name(ground: dict[str, Any]) -> str:
+    """A ground's name as a reader writes it: member, heading words, then part or item."""
+    words = ground["source"] + ", " + ground["heading"]
+    if "under" in ground:
+        words += " (under " + ground["under"] + ")"
+    if ground.get("part") == "lead":
+        words += ", its lead"
+    if "item" in ground:
+        words += ", " + ground["item"]
+    return words
+
+
+def ungrounded_remainder(text: str, extents: list[tuple[int, int]]) -> list[str]:
+    """A member's non-blank lines, in order, outside every ground extent (lines from 1, inclusive)."""
+    inside = {n for start, end in extents for n in range(start, end + 1)}
+    return [line.rstrip("\r\n") for n, line in enumerate(physical_lines(text), 1) if n not in inside and line.strip()]
+
+
+def scoped_subject(index: dict[str, Any], grounds: dict[str, Any], closure: list[dict[str, Any]], texts: dict[str, str],
+                   purpose: dict[str, Any], query: dict[str, Any], selected: list[str], gaps: list[dict[str, Any]],
+                   members: list[str] | None = None) -> dict[str, Any]:
+    """The scoped claim one built index gives for one query: `closure` is its members' IDs and
+    paths, `texts` their text by ID, `selected` and `gaps` what the core selects for the query,
+    and `members` the covered members, by default each holding a selected rule's ground."""
+    rules = {rule["id"]: rule for rule in index["rules"]}
+    ids = [row["id"] for row in closure]
+    need(all(ident in grounds["rules"] for ident in selected), "the index's grounds omit a selected rule")
+    held = {row["source"] for ident in selected for row in grounds["rules"][ident]}
+    covered = [ident for ident in ids if ident in held] if members is None else list(members)
+    need(bool(covered) and len(set(covered)) == len(covered) and set(covered) <= set(ids),
+         "covered members must be distinct closure members: " + ", ".join(sorted(set(covered) - set(ids))))
+    extents: dict[str, list[tuple[int, int]]] = {}
+    for rows in grounds["rules"].values():
+        for row in rows:
+            extents.setdefault(row["source"], []).append((row["start_line"], row["end_line"]))
+    return {"profile": SCOPED_CLAIM_PROFILE, "index_id": grounds["index_id"],
+            "closure": [{"id": row["id"], "path": row["path"]} for row in closure],
+            "purpose_sha256": digest(purpose), "query": copy.deepcopy(query), "query_sha256": digest(query),
+            "selection": {"selected": list(selected), "gaps": copy.deepcopy(gaps)},
+            "rules": {ident: {"content_sha256": digest({k: v for k, v in rules[ident].items() if k != "source_refs"}),
+                              "grounds": {ground_name(row): row["sha256"] for row in grounds["rules"][ident]}}
+                      for ident in selected},
+            "covered_members": covered,
+            "remainders": {ident: digest(ungrounded_remainder(texts[ident], extents.get(ident, []))) for ident in covered},
+            "complete": set(covered) == set(ids), "limits": list(SCOPED_CLAIM_LIMITS)}
+
+
+def scoped_changes(claim: dict[str, Any], now: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every bound value of a scoped claim that differs in the current subject, named."""
+    changes: list[dict[str, Any]] = [{"what": field} for field in ("index_id", "closure", "purpose_sha256")
+                                     if claim[field] != now[field]]
+    if claim["selection"] != now["selection"]:
+        changes.append({"what": "selection",
+                        "added": [r for r in now["selection"]["selected"] if r not in claim["selection"]["selected"]],
+                        "removed": [r for r in claim["selection"]["selected"] if r not in now["selection"]["selected"]],
+                        "gaps_changed": claim["selection"]["gaps"] != now["selection"]["gaps"]})
+    for ident, before in claim["rules"].items():
+        after = now["rules"].get(ident)
+        if after is None:
+            continue
+        if before["content_sha256"] != after["content_sha256"]:
+            changes.append({"what": "rule", "rule": ident})
+        for name in sorted(set(before["grounds"]) | set(after["grounds"])):
+            if before["grounds"].get(name) != after["grounds"].get(name):
+                changes.append({"what": "ground", "rule": ident, "ground": name})
+    for ident in claim["covered_members"]:
+        if claim["remainders"][ident] != now["remainders"].get(ident):
+            changes.append({"what": "remainder", "member": ident})
+    return changes
+
+
+def checked_scoped_claim(claim: Any) -> dict[str, Any]:
+    """A record that is a scoped claim (PC-G06), or a refusal naming why not."""
+    _object(claim, {"profile", "index_id", "closure", "purpose_sha256", "query", "query_sha256", "selection",
+                    "rules", "covered_members", "remainders", "complete", "limits"}, "scoped claim")
+    need(claim["profile"] == SCOPED_CLAIM_PROFILE, "not a scoped claim")
+    need(digest(claim["query"]) == claim["query_sha256"], "scoped claim query differs from its digest")
+    need(set(claim["remainders"]) == set(claim["covered_members"]), "scoped claim remainders differ from its covered members")
+    # Every rule the claim selects has its evidence in the record, and no other rule does (PC-G06).
+    need(isinstance(claim["selection"], dict) and isinstance(claim["selection"].get("selected"), list)
+         and isinstance(claim["rules"], dict), "scoped claim selection or rules are malformed")
+    selected = claim["selection"]["selected"]
+    missing = [ident for ident in selected if ident not in claim["rules"]]
+    need(not missing, "scoped claim lacks the evidence of rules it selects: " + ", ".join(missing))
+    extra = [ident for ident in claim["rules"] if ident not in selected]
+    need(not extra, "scoped claim holds the evidence of rules it does not select: " + ", ".join(extra))
+    return claim
+
+
+def _judgment(assessment: dict[str, Any], where: str) -> None:
+    need(assessment["status"] in {"supported", "falsified", "unknown"}, "unsupported semantic assessment")
+    _text(assessment["evaluator"], where + ".evaluator")
+    _strings(assessment["evidence"], where + ".evidence")
+    need(bool(assessment["evidence"]), where + " evidence missing")
+
+
+def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, index: dict[str, Any],
+                     corpus: dict[str, Any], purpose: dict[str, Any], query: dict[str, Any],
+                     selected: list[str], gaps: list[dict[str, Any]]) -> dict[str, Any]:
+    """A judgment of a scoped claim, read only where the claim is complete and stands against the
+    delivered index, its grounds and the delivered corpus (PC-G10); the claim's values are
+    recomputed here, never read from the claim."""
+    _object(assessment, SCOPED_JUDGMENT_FIELDS, "scoped judgment")
+    need(scoped is not None, "a judgment of a scoped claim needs the claim and the delivered index's grounds and sources")
+    claim, grounds, sources = scoped["claim"], scoped["grounds"], scoped["sources"]
+    checked_scoped_claim(claim)
+    need(assessment["claim_sha256"] == digest(claim), "judgment binds another scoped claim")
+    need(assessment["query_sha256"] == digest(query) == claim["query_sha256"], "judgment or claim binds another query")
+    _judgment(assessment, "scoped judgment")
+    need(claim["complete"], "a scoped claim that covers part of the closure makes no delivery covered (PC-G08)")
+    closure = [{"id": row["id"], "path": row["path"]} for row in sources["files"]]
+    texts = {row["id"]: row["text"] for row in corpus["members"]}
+    need([row["id"] for row in closure] == list(texts), "the delivered index's sources differ from the corpus")
+    now = scoped_subject(index, grounds, closure, texts, purpose, query, selected, gaps, claim["covered_members"])
+    changes = scoped_changes(claim, now)
+    need(not changes, "scoped claim void on the delivered index: " + canonical(changes).decode())
+    return {"status": assessment["status"], "assessment": copy.deepcopy(assessment),
+            "scoped_claim": {"claim_sha256": assessment["claim_sha256"], "covered_members": list(claim["covered_members"]),
+                             "standing": "stands"}}
+
+
 def validate_index(index: dict[str, Any], manifest: dict[str, Any] | str | Path,
                    purpose: dict[str, Any], view: dict[str, Any] | None = None) -> dict[str, Any]:
     corpus = load_corpus(manifest)
@@ -283,8 +422,11 @@ def validate_index(index: dict[str, Any], manifest: dict[str, Any] | str | Path,
 
 def compile_context(index: dict[str, Any], query: dict[str, Any], manifest: dict[str, Any] | str | Path,
                     purpose: dict[str, Any], assessment: dict[str, Any] | None = None, *, trial_binding: str | None = None,
-                    byte_budget: int | None = None) -> dict[str, Any]:
-    """Apply shared guards/closure and render retained rules with honest standing."""
+                    byte_budget: int | None = None, scoped: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Apply shared guards/closure and render retained rules with honest standing. An
+    assessment binds the whole index, corpus and query, or, as a judgment of a scoped claim,
+    the claim's digest and the query; `scoped` then holds the claim and the delivered index's
+    grounds and sources."""
     checked = validate_index(index, manifest, purpose)
     _object(query, {"id", "purpose_id", "facts"}, "query")
     _text(query["id"], "query.id")
@@ -323,15 +465,15 @@ def compile_context(index: dict[str, Any], query: dict[str, Any], manifest: dict
         gaps.extend({"rule": ident, "reason": value} for value in rule["unknowns"])
     gaps.extend({"rule": "corpus", "reason": item["text"]} for item in index["unresolved"] if item["material"])
     gaps.extend({"rule": "source:" + item["source_id"], "reason": item["reason"]} for item in index["source_coverage"] if item["status"] == "unresolved")
-    semantic = {"status": "unassessed", "assessment": None}
-    if assessment is not None:
+    semantic: dict[str, Any] = {"status": "unassessed", "assessment": None}
+    if assessment is not None and isinstance(assessment, dict) and "claim_sha256" in assessment:
+        semantic = _scoped_judgment(assessment, scoped, index, load_corpus(manifest), purpose, query,
+                                    [item["rule"]["id"] for item in selected], gaps)
+    elif assessment is not None:
         _object(assessment, {"index_sha256", "corpus_sha256", "query_sha256", "status", "evaluator", "evidence"}, "assessment")
         need(assessment["index_sha256"] == checked["index_sha256"] and assessment["corpus_sha256"] == checked["corpus_sha256"] and
              assessment["query_sha256"] == digest(query), "assessment exact subject differs")
-        need(assessment["status"] in {"supported", "falsified", "unknown"}, "unsupported semantic assessment")
-        _text(assessment["evaluator"], "assessment.evaluator")
-        _strings(assessment["evidence"], "assessment.evidence")
-        need(bool(assessment["evidence"]), "assessment evidence missing")
+        _judgment(assessment, "assessment")
         semantic = {"status": assessment["status"], "assessment": copy.deepcopy(assessment)}
     covered = not gaps and semantic["status"] == "supported"
     if trial_binding is not None:
@@ -374,13 +516,13 @@ def render_context(payload: dict[str, Any]) -> str:
 
 def check_context(actual: dict[str, Any], index: dict[str, Any], query: dict[str, Any],
                   manifest: dict[str, Any] | str | Path, purpose: dict[str, Any], assessment: dict[str, Any] | None = None,
-                  *, trial_binding: str | None = None) -> dict[str, Any]:
+                  *, trial_binding: str | None = None, scoped: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compare supplied content to expected content; never replace supplied bytes."""
     _object(actual, {"payload", "markdown", "payload_sha256", "markdown_sha256"}, "context")
     need(actual["payload_sha256"] == digest(actual["payload"]), "payload hash mismatch")
     need(actual["markdown_sha256"] == raw_digest(actual["markdown"].encode()), "Markdown hash mismatch")
     supplied = actual["payload"]
-    expected = compile_context(index, query, manifest, purpose, assessment, trial_binding=trial_binding)
+    expected = compile_context(index, query, manifest, purpose, assessment, trial_binding=trial_binding, scoped=scoped)
     need(actual == expected, "supplied context differs from declared selection/rendering")
     return {"status": "content_verified", "payload_sha256": actual["payload_sha256"], "markdown_sha256": actual["markdown_sha256"],
             "semantic_coverage": supplied["semantic_coverage"]["status"], "covered": supplied["covered"],

@@ -246,8 +246,9 @@ whole index and corpus: digests decide the author's re-entry only.
 
 ### Scoped claims
 
-`scripts/scoped_claim.py` realises PC-G06 to PC-G09 beside the build and leaves
-the core, catalog and delivery unchanged. It takes the build's method source.
+`scripts/scoped_claim.py` realises PC-G06 to PC-G09 beside the build; the
+claim's values have one owner, the runtime core's `scoped_subject`, which
+delivery also uses under PC-G10. It takes the build's method source.
 `bind` and `verify` first run the build's check: a marked rule makes the claim
 pending re-entry and nothing is built. Otherwise the index is built into a
 temporary directory and the claim is computed from that build: the core's
@@ -270,8 +271,19 @@ evidence of a rule it does not select, naming each such rule, since PC-G06
 makes such a record no scoped claim. The claim is the subject of
 an external judgment, which binds it by digest outside this Product; the tool
 writes and simulates no judgment, and its controls mark their fixtures as
-fixtures. A delivery's `covered` reads the whole-index assessment alone; a
-delivery that reads a judgment of a scoped claim needs a change to the core and
-to the Product's assessment binding, which is not made here.
-`scripts/test_scoped_claim.py` runs the controls of PC-G09 on a copy of the
+fixtures. `bind --all-members` covers every closure member, which makes the
+claim complete.
+
+Delivery reads a judgment of a scoped claim under PC-G10. `consume`, `build`
+and `check` take `--scoped-claim` beside `--assessment`; an assessment that
+binds `claim_sha256` is such a judgment and carries no index or corpus digest.
+The core recomputes the claim from the delivered index, the `GROUNDS.json`
+beside it (for a catalog index, read through the public manifest's pins) and
+the delivered corpus, refuses the judgment unless the claim is complete and
+every bound value is unchanged, naming each change, and otherwise reads its
+status as it reads a whole-index assessment's; `semantic_coverage` records the
+claim's digest and covered members. The runtime holds the owner, so the
+portable package needs nothing from `scripts/`; `scripts/grounds.py` takes a
+ground's name and a member's physical lines from the core.
+`scripts/test_scoped_claim.py` runs the controls of PC-G09 and PC-G10 on a copy of the
 selected method source and authored sources.
