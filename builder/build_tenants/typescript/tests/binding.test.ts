@@ -26,8 +26,8 @@ import { productBinding, tenant } from "./scenario_driver.js"
 
 /** The product's folder, two above the tenant. */
 const product = join(tenant, "..", "..")
-/** Folders that hold records, dependencies, or what a build, a cut or the check's cache writes. */
-const NOT_READ = new Set([".ai-workspace", ".git", "node_modules", "dist", "release", ".cache"])
+/** Folders that hold records (the ticket lanes and comments, the tenant's records, D277), dependencies, or what a build, a cut or the check's cache writes. */
+const NOT_READ = new Set([".ai-workspace", "records", ".git", "node_modules", "dist", "release", ".cache"])
 
 /** Every file of the product that is read, by its path from the product's folder. */
 function filesOf(dir: string): string[] {
