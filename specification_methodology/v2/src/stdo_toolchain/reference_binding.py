@@ -294,10 +294,49 @@ _NUMBERED_PART = re.compile(
 # An ordinal word names a position only with a part of a page or table. With
 # a step, route or line it describes an order of work ("once its first step
 # is done", "say so in your first line"), and after "a" or "an" it counts.
+# A number word may stand between ("the last two rows"), and the opening,
+# closing and final part of a section is a position too.
+_ORDINAL_WORD = (
+    r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|closing|opening|penultimate)"
+)
+_NUMBER_WORD = r"(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
 _ORDINAL = re.compile(
-    r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+"
+    r"(?<![-\w])(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bAn )" + _ORDINAL_WORD + r"(?:\s+" + _NUMBER_WORD + r")?\s+"
     r"(?:rows?|items?|sections?|paragraphs?|bullets?|clauses?|sentences?|columns?|"
-    r"parts?|headings?|subsections?|cases?|claims?)\b"
+    r"parts?|headings?|subsections?|cases?|claims?)\b",
+    re.I,
+)
+# A law, acceptance line, step or other part of a named element, by its place
+# among its kind: only where the element is named, by its id or member's name
+# and "'s", by a link and "its" or "whose", or after it with "of"; "the first
+# step for a ticket" and "a second requirement surface" name no element.
+# "closing" and "opening" here are no positions: a closing condition is the
+# condition on which work closes.
+_PART_OF_ELEMENT = (
+    r"(?P<position>(?i:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|penultimate)"
+    r"(?:\s+" + _NUMBER_WORD + r")?\s+"
+    r"(?:acceptance\s+lines?|acceptances?|laws?|conditions?|steps?|criteri(?:on|a)|obligations?|"
+    r"requirements?|checks?|rules?|premises?|questions?|stages?|phases?)))\b"
+)
+_ELEMENT_PARTS = (
+    re.compile(r"(?:\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|\b[A-Z][A-Z0-9_]{2,})['’]s\s+" + _PART_OF_ELEMENT),
+    re.compile(r"\]\([^)\s]*\)(?:['’]s|,?\s+(?i:its|whose))\s+" + _PART_OF_ELEMENT),
+    re.compile(
+        r"(?<![-\w])" + _PART_OF_ELEMENT + r"\s+of\s+(?=\[|[A-Z][A-Z0-9_]{2,},|[A-Z][A-Z0-9]*-[A-Z0-9])"
+    ),
+)
+# A neighbour by adjacency ("the preceding section", "the next column") or by
+# direction with its kind of part ("the table below"): both name a place on the
+# page, not the thing. A direction with what the thing is ("the predicate
+# above") and the next step of a process name no place.
+_STRUCTURE = (
+    r"(?:paragraphs?|rows?|sentences?|columns?|bullets?|sections?|subsections?|items?|tables?|lists?|"
+    r"clauses?|entries|entry|cells?)"
+)
+_ADJACENT = re.compile(r"(?<![-\w])(?:preceding|following|next|previous)\s+" + _STRUCTURE + r"\b", re.I)
+_DIRECTION = re.compile(
+    r"\b(?:the|this|that|these|those)\s+(?P<position>(?:" + _STRUCTURE[3:-1] + r"|steps)\s+(?:above|below))\b",
+    re.I,
 )
 _LINES = re.compile(r"\blines?\s+\d+(?:\s*(?:-|–|to)\s*\d+)?\b(?!\.\d)")
 _LINE_ANCHOR = re.compile(r"#L\d+(?:-L?\d+)?\b")
@@ -879,9 +918,12 @@ def _scan_segment(
     for pattern in (_SECTION_SIGN, _SECTION_WORD):
         for match in pattern.finditer(text):
             found.append(("section-number", match.group(0), match.start()))
-    for pattern in (_NUMBERED_PART, _ORDINAL):
+    for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
         for match in pattern.finditer(text):
             found.append(("ordinal", match.group(0), match.start()))
+    for pattern in (*_ELEMENT_PARTS, _DIRECTION):
+        for match in pattern.finditer(text):
+            found.append(("ordinal", match.group("position"), match.start("position")))
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
             found.append(("line-range", match.group(0), match.start()))
@@ -1002,7 +1044,56 @@ def scan_page(
             )
             if not allowed:
                 breaches.append(Breach(shown, number, kind, value, in_code))
+    if not is_json and "ordinal" not in exempt:
+        breaches.extend(
+            Breach(shown, number, "ordinal", value, False)
+            for number, value in _wrapped_positions(lines, skip)
+        )
+        breaches.sort(key=lambda breach: breach.line)
     return breaches
+
+
+_POSITIONS = (_NUMBERED_PART, _ORDINAL, _ADJACENT, *_ELEMENT_PARTS, _DIRECTION)
+
+
+def _wrapped_positions(lines: list[str], skip: set[int]) -> list[tuple[int, str]]:
+    """(line, text) for each positional citation that wraps across a line of a
+    prose paragraph; a table row, a heading, a fenced block and a skipped line
+    end a paragraph, so no phrase is read across them."""
+    found: list[tuple[int, str]] = []
+    paragraph: list[tuple[int, str]] = []
+
+    def close() -> None:
+        if len(paragraph) > 1:
+            joined, starts = "", []
+            for number, line in paragraph:
+                starts.append((len(joined), number))
+                joined += line.strip() + " "
+            for pattern in _POSITIONS:
+                for match in pattern.finditer(joined):
+                    group = "position" if "position" in pattern.groupindex else 0
+                    start, end = match.start(group), match.end(group)
+                    first = max(number for offset, number in starts if offset <= start)
+                    last = max(number for offset, number in starts if offset < end)
+                    if first != last:
+                        found.append((first, " ".join(match.group(group).split())))
+        paragraph.clear()
+
+    fence = None
+    for number, line in enumerate(lines, 1):
+        match = _FENCE.match(line)
+        if match:
+            mark = match[1][:1]
+            fence = mark if fence is None else (None if fence == mark else fence)
+            close()
+            continue
+        stripped = line.strip()
+        if fence is not None or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
+            close()
+            continue
+        paragraph.append((number, line))
+    close()
+    return found
 
 
 def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:

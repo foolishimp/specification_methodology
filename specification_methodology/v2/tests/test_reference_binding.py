@@ -455,6 +455,16 @@ BREACHES = [
     ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
     ("It was built on STDO 2.5.", [("release-version", "STDO 2.5")]),
     ("It was built on STDO 2.5.1 and moved on.", [("release-version", "2.5.1")]),
+    # a paragraph, row or sentence named by its place among its kind
+    ("Its closing paragraph holds.", [("ordinal", "closing paragraph")]),
+    ("The first two paragraphs and the last two rows decide.", [("ordinal", "first two paragraphs"), ("ordinal", "last two rows")]),
+    ("Whose closing sentence, and the opening paragraph of this section, hold.", [("ordinal", "closing sentence"), ("ordinal", "opening paragraph")]),
+    # a law, acceptance line or step of a named element, by its place
+    ("REQ-ALG-012's last acceptance line and REQ-FLOW-003's second law hold.", [("ordinal", "last acceptance line"), ("ordinal", "second law")]),
+    ("As [the requirement](#req-new-001-first-requirement), its first acceptance line holds.", [("ordinal", "first acceptance line")]),
+    # a neighbour named by adjacency or by direction with its kind of part
+    ("Under the preceding section, the next column and the table below.", [("ordinal", "preceding section"), ("ordinal", "next column"), ("ordinal", "table below")]),
+    ("The following clauses apply (next paragraph).", [("ordinal", "following clauses"), ("ordinal", "next paragraph")]),
 ]
 
 # The nearest lawful text to each breach; none is a breach.
@@ -495,6 +505,11 @@ LAWFUL = [
     "Git gives its version, such as `2.50.1`, on its first line; a digest such as `" + "ab12" * 16 + "` is long.",
     "A name such as `stdo-v2.0.0-manifest.json` puts a version in a name, e.g. `policy-v1`.",
     "`TIMEOUT` is `1.5` and `ratio` = `0.75`; `GIT_NEEDED` (`workspace.ts`) names the least version.",
+    "The first step for a ticket settles its node; a second requirement surface is not lawful.",
+    "The final closure law holds; select the first matching row below.",
+    "The predicate above and the bindings below hold; each output meets the next step's declared domain.",
+    "A section runs up to the next heading at its own level; a first Id column names the row.",
+    "The closing condition of a work item holds, as [the requirement](#req-new-001-first-requirement) states.",
 ]
 
 
@@ -1660,6 +1675,28 @@ class Citations(unittest.TestCase):
         self.assertEqual(
             [item for item in report["breaches"] if item["kind"] == "dead-citation"], []
         )
+
+
+class WrappedPositions(unittest.TestCase):
+    def test_a_position_wrapped_across_a_line_is_found_and_table_rows_are_not_joined(self) -> None:
+        """Prose is read as its paragraph, so a citation that wraps is found at the line
+        it starts on; the cells of two table rows are never read as one phrase."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(
+                root / "specification/requirements/README.md",
+                "# Requirements\n\nSee its closing\nparagraph, and the last two\nrows, and REQ-X-001's last\n"
+                "acceptance line.\n\n| a | the first |\n| paragraph | b |\n\n```\nthe closing\nparagraph\n```\n",
+            )
+            self.assertEqual(
+                lines_of(check_references(definition)),
+                [
+                    ("specification/requirements/README.md", 3, "ordinal", "closing paragraph"),
+                    ("specification/requirements/README.md", 4, "ordinal", "last two rows"),
+                    ("specification/requirements/README.md", 5, "ordinal", "last acceptance line"),
+                ],
+            )
 
 
 class Adoption(unittest.TestCase):
