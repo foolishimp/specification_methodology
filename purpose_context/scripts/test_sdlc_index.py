@@ -247,5 +247,26 @@ class SDLCControls(unittest.TestCase):
             rebuild.generate(root / "standards", self.root / "rebuild")
 
 
+class CatalogAsTheSkillStatesIt(unittest.TestCase):
+    """The skill's first step lists the catalog; run as the skill and its reference state it on
+    this Product's own public manifest, it returns the whole catalog, never a refusal."""
+
+    def test_the_stated_catalog_command_returns_the_shipped_catalog(self):
+        import re
+        import subprocess
+        pin = core.raw_digest((PRODUCT / "PUBLIC_MANIFEST.json").read_bytes())
+        cli_path = PRODUCT / "skills/stdo-context/scripts/context.py"
+        for page in ("skills/stdo-context/SKILL.md", "skills/stdo-context/references/python-pure-refactor.md"):
+            text = " ".join((PRODUCT / page).read_text(encoding="utf-8").split())
+            stated = re.search(r"`python3 -B <cli> (indexes --public-manifest-sha256 <public-sha>[^`]*)`", text)
+            with self.subTest(page=page):
+                self.assertIsNotNone(stated, page)
+                words = stated[1].replace("<public-sha>", pin).split()
+                run = subprocess.run([sys.executable, "-I", "-B", str(cli_path), *words],
+                                     capture_output=True, text=True, timeout=300)
+                self.assertEqual(run.returncode, 0, run.stdout[:300] + run.stderr[:300])
+                self.assertEqual(json.loads(run.stdout)["status"], "catalog_verified")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
