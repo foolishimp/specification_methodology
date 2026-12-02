@@ -448,7 +448,7 @@ _ELEMENT_KINDS = (
 # drift locks (below)"), stands for what it cites and names it by its place. A
 # capitalised name, an id, a link or code before the direction names the thing
 # ("the Upward propagation check above"), and above or below before an object, a
-# determiner, a pronoun, a relative pronoun, a number, a name or code, is a preposition
+# determiner, a pronoun, a relative pronoun, a number, a name, a link or code, is a preposition
 # ("below the cutoff", "above every level", "below Goals", "the level below which"),
 # after "or" or "and" a comparison ("the minimum or above"), and after a predicate a
 # place of a quantity ("the level is below minimum"): none is one.
@@ -469,7 +469,8 @@ _PREDICATE = (
 _LAST_WORD = r"(?!" + _PREDICATE + r"(?![-\w]))" + _COMMON_WORD
 _DIRECTION = re.compile(
     r"(?<![-\w`])(?i:" + _DETERMINER + r")\s+(?P<position>(?:" + _COMMON_WORD + r"\s+){0,3}" + _LAST_WORD + r"\s+"
-    r"(?:\((?:above|below)\)|(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`]))))"
+    # its object may be code, masked as _MASK (a word joiner), or a link, which names its object
+    r"(?:\((?:above|below)\)|(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`\[\u2060]))))"
 )
 _ORDINAL_ELEMENT = re.compile(
     r"(?<![-\w])(?i:the|its|their)\s+(?P<position>(?i:" + _ORDINAL_WORD[3:-1] + r"|\d+(?:st|nd|rd|th))"
