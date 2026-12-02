@@ -606,7 +606,7 @@ version, needed or required and whose value it is, both in backticks, such
 as a constant `GIT_NEEDED`; a bare one is a decimal. It reads a number of
 one part as a version where a word names it one: after the word version,
 revision or rev., after the method's name, after a `v` that stands alone,
-as in SQLite v3, before "or later" or "or earlier", and after `-v` in a
+such as `SQLite v3`, before "or later" or "or earlier", and after `-v` in a
 name. A file name that carries a version of one or two parts, after `-v`
 or as a two-part number, such as `larder-1.2.md`, is a versioned name, and
 a line range written `L10-L20` is a line range. It
@@ -766,6 +766,33 @@ that hold its section now, the dead-citation and section-number messages
 name it, and a link into a release of the method, by its release address or
 an address in the repository `constitution.stdo.source` names, is told the
 standard's plain form with the present heading (P5, P6).
+
+#### Known limits
+
+The check reads forms, not meaning, and these limits bind the author
+(P5, P6):
+
+- An id is known by its declared shape. A token of no declared shape, such
+  as a typo REQ-STOK-002 beside declared REQ-STOCK ids or REQ-FOO-001 of a
+  prefix no page declares, is not read as an id, and removing the last id of
+  a shape, such as every AK row of a table, leaves its citations unreported,
+  since no page then declares that shape. Before removing an id, list its
+  citers with `--cited <id>`.
+- Domain text that names its own thing with section, step, row, line or
+  version and a number, such as `version 2 of the paper list`,
+  `freezer section 2`, `recipe step 1` or `lot log line 12`, is reported as a position
+  or a version outside code, and no waiver exists. Reword it to name the
+  thing by its own name or id, such as the freezer's shelf F2 or the step
+  Brown the onions, or, where the number is a literal value, write it in
+  code, which holds no position.
+- The forms the check does not resolve, an HTML anchor, a bare path in
+  prose, prose that names a section, the plain form in lower case, a comment
+  in a code file and a string in a JSON file other than a Product
+  Definition, are not listed by `--cited` and do not change on a rename.
+- Other forms pass unreported: a bare version that no word places as one,
+  such as SQLite 3.45 or Larder 1.0; an ordinal before a kind
+  that is neither a part of a page nor an element kind, such as `the third
+  alert kind`; and a whole citation inside code.
 
 ## Bounded-context semantic resolution
 

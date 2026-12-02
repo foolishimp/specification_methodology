@@ -3185,6 +3185,14 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertNotIn("`SPEC_METHOD.md`", template)
         self.assertIn("SPEC_METHOD, Requirement categories and classification", template)
 
+    def test_the_known_limits_are_stated(self) -> None:
+        """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
+        limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
+        for words in ("REQ-STOK-002", "--cited <id>", "`freezer section 2`", "write it in code",
+                      "an HTML anchor", "do not change on a rename", "SQLite 3.45", "`the third alert kind`"):
+            self.assertIn(words, limits)
+        self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
+
     def test_the_heading_map_is_shipped_generated_and_current(self) -> None:
         """Finding 9: the payload ships the map from the predecessor's numbered headings,
         marked generated, with how it is generated stated, and its generator finds it current."""
