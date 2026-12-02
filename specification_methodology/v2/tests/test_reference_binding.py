@@ -310,6 +310,8 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertEqual(
                 [item for item in lines_of(report) if item[2] == "dead-citation"],
                 [
+                    # a link to a missing page is dead without a fragment too, as the link check finds
+                    ("specification/GOALS.md", added, "dead-citation", "PLAN.md"),
                     ("specification/GOALS.md", added, "dead-citation", "INTENT.md#no-such-heading"),
                     ("specification/GOALS.md", added, "dead-citation", "SPEC_METHOD, No such section"),
                 ],

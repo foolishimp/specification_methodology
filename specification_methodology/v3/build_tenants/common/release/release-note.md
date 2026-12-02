@@ -312,8 +312,12 @@ the Reference check names, against the cited page's present headings, an
 override's own `uri` against the Product's pages, and reports one that
 resolves to nothing as a dead citation, as it reports a cited id that no
 page of the Product and no standard of the basis declares, such as
-REQ-LOAN-099 beside a declared REQ-LOAN-001; `--cited` lists what cites a
-heading or id, so an author sees a rename's citers before making it. The report is a predicate where the Product Definition
+REQ-LOAN-099 beside a declared REQ-LOAN-001, and a link to a page that
+does not exist, with or without a fragment; where another page of the
+Product now holds a heading a link names, the message gives the link to
+write. `--cited` lists what cites a page, a heading or an id, a heading's
+citers by the id it opens with too, so an author sees a rename's or a
+move's citers before making it. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
 reference rule", and exits 0 for them.

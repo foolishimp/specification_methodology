@@ -645,9 +645,10 @@ where it equals the basis's. The definition names its schema by the
 schema's identity, and an override names a clause of the method relative
 to the basis (P3, P6).
 
-A heading citation is a link with a fragment, the plain form "MEMBER,
-Heading words" outside code, or a fragment in a field of the Product
-Definition. The check resolves each against the cited page's present
+A citation of a page is a relative link to it without a fragment, which
+resolves where the page exists. A heading citation is a link with a
+fragment, the plain form "MEMBER, Heading words" outside code, or a
+fragment in a field of the Product Definition. The check resolves each against the cited page's present
 headings, by the frame generator's anchor rule, each heading's aliases and
 its declared ids, the `id` and `name` attributes: an entrypoint's `uri` and
 each clause an override names against the basis, and an override's own
@@ -683,10 +684,12 @@ comma or before a word in small letters, and words that spell out the
 member's name, such as an acronym's expansion, cite nothing. A dead
 citation's message names the page it was resolved against and how: the
 method's standard of the name, or the page a link's or field's path names,
-and whether that page exists.
+and whether that page exists; where one other page of the Product holds
+the link's anchor, or declares the id the anchor opens with, it says where
+the heading is now and gives the link to write.
 
-The check resolves these citation forms and no other: a Markdown link with
-a fragment, inline or by a reference definition; the plain form with the
+The check resolves these citation forms and no other: a relative Markdown
+link to a page, with or without a fragment, inline or by a reference definition; the plain form with the
 heading's words capitalised, also with the member's name in backticks, such
 as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
 address in a field of the Product Definition. A sub-part's label after a
@@ -704,16 +707,28 @@ change (P3, P5).
 
 `--cited <page>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading under any of its names, or of a declared
-id, on the declared surfaces. The page is a path from the source project,
+id, on the declared surfaces, and each line that holds, as a whole token,
+the id the heading opens with. `--cited <page>`, a target with a path
+separator or a page's suffix and no fragment, lists every citation of the
+page and of anything in it: each link to it or into it and each line that
+holds an id it declares, other than the lines that declare them. The page is a path from the source project,
 the name or the end of the path of one page on a declared surface, or a
 standard's name, which names the method's standard as the plain form
 does; `--cited <id>` lists each line that holds the id as a whole token.
 A page it cannot find, a heading, alias or id the page does not hold and
 an id no page declares or holds are errors, exit 2, never an empty list. A rename is one edit: rename the
-heading and leave its earlier anchor as an alias on the line after it.
-Every citer still resolves and `--cited` lists it under either name; the
+heading and add its earlier anchor to the alias line directly after it.
+Every citer still resolves and `--cited` lists it under each of its names; the
 citers may move to the new name at leisure. A rename that leaves no alias
 reports each citer as a dead citation (P3, P5).
+
+An alias names a place in its own page, so a move to another page is not
+one edit. To move a section, or to split or rename a page: list the
+citers with `--cited <page>`; move the text; run the check, which reports
+each link left at the old place and, where another page of the Product
+now holds its heading or id, the link to write; rewrite those links. A
+citation by id needs no change, since an id resolves on whichever page of
+the Product declares it (P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
 Definition records the Product's adoption of the rule:

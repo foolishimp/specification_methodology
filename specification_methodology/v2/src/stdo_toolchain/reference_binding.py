@@ -1544,6 +1544,9 @@ class _Targets:
 
     def resolves(self, citation: Citation) -> bool:
         anchors = self.anchors(citation.target)
+        if not citation.anchors:
+            # a link without a fragment cites its page, which resolves where it exists
+            return anchors is not None
         return anchors is not None and any(anchor in anchors for anchor in citation.anchors)
 
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
@@ -1561,20 +1564,23 @@ def _line_at(text: str, offset: int) -> int:
 
 
 def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
+    """A relative link to a page: with a fragment it cites that heading or id, and
+    without one it cites the page, which must exist."""
     destination = html.unescape(destination.strip("<>"))
     parsed = urlparse(destination)
-    if parsed.scheme or parsed.netloc or not parsed.fragment or _PLACEHOLDER.search(destination):
+    if parsed.scheme or parsed.netloc or _PLACEHOLDER.search(destination):
         return None
     fragment = unquote(parsed.fragment)
     if fragment.startswith("/"):
         return None
     path = unquote(parsed.path)
-    if path.startswith("/"):
+    if path.startswith("/") or not (path or fragment):
         return None
     target = page if not path else Path(os.path.normpath(page.parent / path))
     if target.suffix.lower() not in _PAGE_TARGETS:
         return None
-    return Citation(page, line, "link", destination, target, (fragment,), label=" ".join(text.split()))
+    anchors = (fragment,) if fragment else ()
+    return Citation(page, line, "link", destination, target, anchors, label=" ".join(text.split()))
 
 
 def _page_citations(
@@ -1942,21 +1948,21 @@ def _id_shape(ident: str) -> tuple[str, str]:
     return prefix + "-", kind
 
 
-def _element_ids(text: str) -> dict[str, int]:
-    """The ids a Markdown page declares at its elements, each with the line of its
-    heading where a heading opens with it (0 for a row or an item)."""
-    found: dict[str, int] = {}
+def _declarations(text: str) -> list[tuple[int, str, bool]]:
+    """(line, id, whether a heading opens with it) for each id a Markdown page
+    declares at an element: a heading, a list item or a row of an Id column."""
+    found: list[tuple[int, str, bool]] = []
     shown = _visible(text, spans=True).split("\n")
     in_column = False
     for number, line in enumerate(shown, 1):
         heading = _ID_HEADING.match(line)
         if heading:
-            found[heading[1]] = number
+            found.append((number, heading[1], True))
             in_column = False
             continue
         item = _ID_ITEM.match(line)
         if item:
-            found.setdefault(item[1], 0)
+            found.append((number, item[1], False))
         if _ID_COLUMN.match(line):
             in_column = True
             continue
@@ -1968,7 +1974,19 @@ def _element_ids(text: str) -> dict[str, int]:
                 continue
             cell = line.strip().lstrip("|").split("|", 1)[0].strip().strip("`*_ ")
             if _ID_TOKEN.fullmatch(cell):
-                found.setdefault(cell, 0)
+                found.append((number, cell, False))
+    return found
+
+
+def _element_ids(text: str) -> dict[str, int]:
+    """The ids a Markdown page declares at its elements, each with the line of its
+    heading where a heading opens with it (0 for a row or an item)."""
+    found: dict[str, int] = {}
+    for number, ident, heading in _declarations(text):
+        if heading:
+            found[ident] = number
+        else:
+            found.setdefault(ident, 0)
     return found
 
 
@@ -2303,8 +2321,54 @@ _PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
 _RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
 
 
-def _dead_advice(citation: Citation, root: Path, basis_root: Path | None) -> str:
+class _Moved:
+    """Where a heading or id a dead link names is now: the one other page of the
+    Product that holds its anchor, or that declares the id its anchor opens with."""
+
+    def __init__(self, pages: "_Pages", targets: "_Targets", root: Path) -> None:
+        self.pages, self.targets, self.root = pages, targets, root
+        self.index: dict[str, list[Path]] | None = None
+
+    def __call__(self, citation: Citation) -> str:
+        if citation.form not in {"link", "field"} or not citation.anchors:
+            return ""
+        anchor = citation.anchors[0]
+        if self.index is None:
+            self.index = {}
+            for path in sorted(self.pages.texts):
+                if path.suffix.lower() in _PAGE_TARGETS and self.pages.place_of[path] not in SKIPPED_PLACES:
+                    for name in self.targets.anchors(path) or ():
+                        self.index.setdefault(name, []).append(path)
+        holders = [path for path in self.index.get(anchor, []) if path != citation.target]
+        now, written = (holders[0], anchor) if len(holders) == 1 else (None, "")
+        if now is None:
+            # a heading that opens with a declared id, moved and perhaps renamed
+            for ident, (holder, heading) in sorted(self.pages.elements.items()):
+                slug = _anchor_slug(ident)
+                if heading and holder != citation.target and (anchor == slug or anchor.startswith(slug + "-")):
+                    lines = (self.pages.texts.get(holder) or "").splitlines()
+                    if heading <= len(lines):
+                        now, written = holder, _section_anchors(lines)[heading - 1]
+                        break
+        if now is None:
+            return ""
+        relative = os.path.relpath(now, citation.page.parent)
+        if citation.form == "field":
+            relative = "./" + _shown(now, self.root)
+        label = citation.label if citation.form == "link" else ""
+        link = f"[{label}]({relative}#{written})" if label else f"{relative}#{written}"
+        return (
+            f"; {anchor} is now in {_shown(now, self.root)}"
+            + (f" as {written}" if written != anchor else "")
+            + f": write {link}; an alias names a place in its own page only"
+        )
+
+
+def _dead_advice(
+    citation: Citation, root: Path, basis_root: Path | None, moved: Any = None
+) -> str:
     """What a dead citation was resolved against, and why it resolves to nothing."""
+    where = moved(citation) if moved is not None else ""
     if citation.advice:
         return citation.advice
     target = citation.target
@@ -2325,7 +2389,14 @@ def _dead_advice(citation: Citation, root: Path, basis_root: Path | None) -> str
         if target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
             example = citation.label if _PLAIN_LABEL.fullmatch(citation.label) else f"{target.stem}, <heading words>"
             return advice + f"; a standard of the method is cited in plain words, such as {example}"
-        return advice + "; a page of this Product is cited by its path from the citing page"
+        if where:
+            return advice + where
+        return advice + "; a page of this Product is cited by its path from the citing page, and --cited <page> lists its citers"
+    if where:
+        return (
+            f"resolved against {place}, the page the {'link' if citation.form == 'link' else 'field'}'s path names, "
+            f"which holds no heading, alias or id {citation.anchors[0]}" + where
+        )
     return (
         f"resolved against {place}, the page the {'link' if citation.form == 'link' else 'field'}'s path names, "
         f"which holds no heading, alias or id {citation.anchors[0]}; cite a heading or id it holds now" + _RENAMED
@@ -2391,6 +2462,7 @@ def check_references(
             known |= set(_element_ids(_read_text(standard) or ""))
 
     anchors = _Anchors()
+    moved = _Moved(pages, targets, bound.root)
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
@@ -2434,7 +2506,7 @@ def check_references(
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
-                    _dead_advice(citation, bound.root, basis_root),
+                    _dead_advice(citation, bound.root, basis_root, moved),
                 )
                 for citation in citations
                 if not targets.resolves(citation)
@@ -2563,14 +2635,23 @@ def render_text(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+# A `--cited` target with no fragment names a page where it holds a path separator or
+# ends in a page's suffix, and otherwise an id.
+_CITED_PAGE = re.compile(r"[/\\]|\.(?:md|markdown|html?|json)$", re.I)
+
+
 def _cited_target(
     bound: Surfaces, pages: "_Pages", target: str, basis_root: Path | None, member: Any
-) -> tuple[Path | None, str, str]:
+) -> tuple[Path | None, str | None, str]:
     """The page, anchor and shown name a `--cited` target names: `<page>#<anchor or
-    heading words>` or a bare id. The page is a path from the Product's root, the
-    name or end of a path of one page on a declared surface, or a standard's name as
-    the plain form gives it. A target that names no page, no heading, alias or id of
-    its page, or an id that no page declares or holds, is an error."""
+    heading words>`, a page alone, whose anchor is None, or a bare id. The page is a
+    path from the Product's root, the name or end of a path of one page on a declared
+    surface, or a standard's name as the plain form gives it. A target that names no
+    page, no heading, alias or id of its page, or an id that no page declares or
+    holds, is an error."""
+    if "#" not in target and _CITED_PAGE.search(target):
+        page, shown = _cited_page(bound, pages, target, target, basis_root, member)
+        return page, None, shown
     if "#" not in target:
         token = re.compile(r"(?<![\w-])" + re.escape(target) + r"(?![\w-])")
         if target not in pages.elements and target not in pages.declared and not any(
@@ -2580,6 +2661,20 @@ def _cited_target(
         return None, target, target
     path, _, fragment = target.partition("#")
     anchor = fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else _anchor_slug(fragment)
+    page, shown = _cited_page(bound, pages, target, path, basis_root, member)
+    anchors = _Targets().anchors(page)
+    if page.suffix in {".md", ".markdown", ".html", ".htm"} and anchors is not None and anchor not in anchors:
+        raise StdoError(
+            f"--cited {target}: {anchor} names no heading, alias or id of {shown}; a heading renamed without "
+            "an alias leaves its citers as dead citations, which check-references lists"
+        )
+    return page, anchor, shown
+
+
+def _cited_page(
+    bound: Surfaces, pages: "_Pages", target: str, path: str, basis_root: Path | None, member: Any
+) -> tuple[Path, str]:
+    """The page and its shown name that the page part of a `--cited` target names."""
     page: Path | None = None
     shown = ""
     direct = Path(os.path.normpath(bound.root / path))
@@ -2614,53 +2709,71 @@ def _cited_target(
             f"--cited {target}: {path} names no page: it is neither a path from the Product's root, "
             "a page on a declared surface nor a standard of the method"
         )
-    anchors = _Targets().anchors(page)
-    if page.suffix in {".md", ".markdown", ".html", ".htm"} and anchors is not None and anchor not in anchors:
-        raise StdoError(
-            f"--cited {target}: {anchor} names no heading, alias or id of {shown}; a heading renamed without "
-            "an alias leaves its citers as dead citations, which check-references lists"
-        )
-    return page, anchor, shown
+    return page, shown
 
 
 def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str, Any]:
     """Every citation, on the Product's declared surfaces, of one heading or
-    declared id (`<page>#<anchor>`) under any of its names, or of one id (a bare
-    token): the cost of a rename before it, and after a rename that left an alias,
-    the citers still to update. A target that names nothing is an error."""
+    declared id (`<page>#<anchor>`) under any of its names and by the id the heading
+    opens with, of one page and everything in it (`<page>`), or of one id (a bare
+    token): the cost of a rename, move or removal before it, and after a rename that
+    left an alias, the citers still to update. A target that names nothing is an error."""
     bound = definition_surfaces(definition)
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root, bound)
     page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member)
-    names = frozenset({anchor})
-    if page is not None:
-        # a heading is cited under any of its names: its anchor and each alias written at it
+    names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
+    idents: set[str] = set()
+    if page is not None and anchor is not None:
+        # a heading is cited under any of its names: its anchor and each alias written at
+        # it, and by the id it opens with
         anchor, names = _Targets().names(page, anchor)
+        lines = (_read_text(page) or "").splitlines() if page.suffix in {".md", ".markdown"} else []
+        for number, heading, _ in _heading_names(lines):
+            opens = _ID_HEADING.match(lines[number - 1]) if heading == anchor else None
+            if opens:
+                idents.add(opens[1])
+    elif page is not None:
+        # a page is cited by a link to it or into it, and by each id it declares
+        idents = {ident for ident, (holder, _) in pages.elements.items() if holder == page}
+    else:
+        idents = {anchor}
+    token = (
+        re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(ident) for ident in sorted(idents)) + r")(?![\w-])")
+        if idents else None
+    )
     found: list[dict[str, Any]] = []
-    token = None if page is not None else re.compile(r"(?<![\w-])" + re.escape(anchor) + r"(?![\w-])")
     for path, text in sorted(pages.texts.items()):
         if pages.place_of[path] in SKIPPED_PLACES:
             continue
         shown = _shown(path, bound.root)
+        listed: list[dict[str, Any]] = []
+        if page is not None:
+            citations, _ = _citations(bound, pages, path, basis_root, member)
+            listed.extend(
+                {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
+                for citation in citations
+                if citation.target == page and (anchor is None or names & set(citation.anchors))
+            )
         if token is not None:
-            found.extend(
+            seen = {item["line"] for item in listed}
+            # where a page or heading is cited, the lines that declare its ids are not citations
+            declaring = (
+                {number for number, ident, _ in _declarations(text) if ident in idents}
+                if page is not None and path.suffix.lower() in _MARKDOWN_SUFFIXES else set()
+            )
+            listed.extend(
                 {"path": shown, "line": number, "form": "id", "text": line.strip()}
                 for number, line in enumerate(text.splitlines(), 1)
-                if token.search(line)
+                if token.search(line) and number not in seen and number not in declaring
             )
-            continue
-        citations, _ = _citations(bound, pages, path, basis_root, member)
-        found.extend(
-            {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
-            for citation in citations
-            if citation.target == page and names & set(citation.anchors)
-        )
+        found.extend(sorted(listed, key=lambda item: item["line"]))
     return {
         "kind": CITATIONS_KIND,
         "definition": str(bound.definition),
         "cited": target,
-        "target": shown_target if page is None else f"{shown_target}#{anchor}",
+        "target": shown_target if page is None or anchor is None else f"{shown_target}#{anchor}",
         "page": None if page is None else _shown(page, bound.root),
         "anchor": anchor,
         "basis_standards": _basis_standing(basis_root, basis_reason),
