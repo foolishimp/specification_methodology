@@ -13,7 +13,7 @@
  * the same next number, and only one can. A taker whose view was old makes a
  * number below the greatest; it reads again after making it, sees a greater
  * one and lets go. Release makes the next number `free` before it removes
- * the files below, so the greatest number never goes back; `keeping` makes it
+ * the files numbered below it, so the greatest number never goes back; `keeping` makes it
  * say what the file it took over said, so a hold left by a process that has
  * ended is left so (D232). This reading of
  * C11 is recorded in DECISIONS.md (D32, D50): the operating system does not

@@ -238,7 +238,7 @@ export function cut(args: readonly string[], options: { readonly from?: string; 
 /**
  * A copy of the source project as the release command reads it: the tenant's
  * source, scripts, pages, fixtures and package files, its installed packages
- * by a link, and the requirement files two folders above, changed by
+ * by a link, and the product's requirement files, changed by
  * `change`. Gives the copy's tenant.
  */
 export function tenantCopy(change: (copy: string) => void): string {
