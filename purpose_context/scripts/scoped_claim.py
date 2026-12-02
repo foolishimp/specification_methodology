@@ -25,7 +25,9 @@ rule marked for review makes the claim pending re-entry. Otherwise the index
 is built into a temporary directory; `verify` recomputes the claim with its
 own query and covered members and reports `stands` when every bound value is
 unchanged, or `void` with each changed rule, ground, covered member or the
-selection named.
+selection named. A claim whose rules differ from its selection, a selected
+rule without its evidence or evidence of a rule it does not select, is not a
+scoped claim: `verify` refuses it, naming each such rule.
 
 usage:
   scoped_claim.py bind METHOD-SOURCE --index ID --query FILE [--member ID ...] --out FILE
@@ -122,6 +124,14 @@ def checked_claim(claim: dict) -> dict:
     core.need(claim["profile"] == PROFILE, "not a scoped claim")
     core.need(core.digest(claim["query"]) == claim["query_sha256"], "scoped claim query differs from its digest")
     core.need(set(claim["remainders"]) == set(claim["covered_members"]), "scoped claim remainders differ from its covered members")
+    # Every rule the claim selects has its evidence in the record, and no other rule does (PC-G06).
+    core.need(isinstance(claim["selection"], dict) and isinstance(claim["selection"].get("selected"), list)
+              and isinstance(claim["rules"], dict), "scoped claim selection or rules are malformed")
+    selected = claim["selection"]["selected"]
+    missing = [ident for ident in selected if ident not in claim["rules"]]
+    core.need(not missing, "scoped claim lacks the evidence of rules it selects: " + ", ".join(missing))
+    extra = [ident for ident in claim["rules"] if ident not in selected]
+    core.need(not extra, "scoped claim holds the evidence of rules it does not select: " + ", ".join(extra))
     return claim
 
 

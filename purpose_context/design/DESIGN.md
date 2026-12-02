@@ -259,7 +259,10 @@ index, corpus or method digest, so a new cut whose grounds and covered
 remainders are unchanged keeps it standing.
 
 `verify` recomputes the claim with its own query and covered members and
-compares every bound value, naming each difference. The claim is the subject of
+compares every bound value, naming each difference. It first refuses a claim
+whose rules differ from its selection, a selected rule without its evidence or
+evidence of a rule it does not select, naming each such rule, since PC-G06
+makes such a record no scoped claim. The claim is the subject of
 an external judgment, which binds it by digest outside this Product; the tool
 writes and simulates no judgment, and its controls mark their fixtures as
 fixtures. A delivery's `covered` reads the whole-index assessment alone; a

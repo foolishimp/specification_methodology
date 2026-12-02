@@ -185,6 +185,22 @@ class ScopedClaims(unittest.TestCase):
         code, _ = self.verify(path)
         self.assertEqual(code, 2)
 
+    def test_a_claim_without_the_evidence_of_a_rule_it_selects_does_not_stand_and_names_the_rule(self):
+        """Every rule the claim selects has its evidence in the record, and no other rule does."""
+        path, claim = self.bind()
+        selected = claim["selection"]["selected"]
+        self.assertGreater(len(selected), 1)
+        cases = {"missing": dict(claim, rules={k: v for k, v in claim["rules"].items() if k != selected[-1]}),
+                 "extra": dict(claim, selection={**claim["selection"], "selected": selected[:-1]})}
+        for case, altered in cases.items():
+            with self.subTest(case=case):
+                path.write_bytes(build.encoded(altered))
+                errors = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
+                    code = scoped.main(["verify", *self.method, "--claim", str(path)])
+                self.assertEqual(code, 2)
+                self.assertIn(selected[-1], json.loads(errors.getvalue())["reason"])
+
     def test_unchanged_source_stands(self):
         path, _ = self.bind()
         code, result = self.verify(path)
