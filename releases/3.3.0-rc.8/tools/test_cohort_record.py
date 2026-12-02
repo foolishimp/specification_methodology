@@ -110,8 +110,11 @@ class Final(unittest.TestCase):
             'products': [{'namespace': 'specification_methodology', 'commit_role': 'native', 'commit': COMMIT}]}
         self.remote = {'kind': 'stdo.expected-remote-refs/1', 'fetched_at': 'test',
                        'refs': {r['destination']: r['expected_remote'] for r in self.plan['refs']}}
-        self.dispositions = {'kind': 'stdo.successor-dispositions/1', 'standing': AWAITING, 'claims': [
-            {'claim': 'C1', 'disposition': 'conserved', 'predecessor_sources': [{'sha256': 'e' * 64}]}]}
+        self.dispositions = {'kind': 'stdo.successor-dispositions/2', 'standing': AWAITING, 'claims': [
+            {'claim': 'C1', 'disposition': 'conserved', 'predecessor_sources': [{'sha256': 'e' * 64}]}],
+            'conserved_by_rule': [{'key': 'K1', 'kind': 'changed section', 'disposition': 'conserved',
+                                   'predecessor_sources': [{'sha256': 'd' * 64}],
+                                   'successor_sources': [{'sha256': 'c' * 64}]}]}
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.evidence = Path(scratch.name) / 'evidence.json'
@@ -235,6 +238,28 @@ class Final(unittest.TestCase):
     def test_dispositions_need_lawful_values(self):
         self.dispositions['claims'][0]['disposition'] = 'proposed'
         self.refused(self.decide(), 'no lawful disposition')
+
+    def test_dispositions_are_read_in_the_kind_the_derivation_writes(self):
+        """The derivation writes stdo.successor-dispositions/2, which adds the claims conserved by rule; the
+        record counts them, and each names its evidence by digest under a key no judged claim uses."""
+        got = self.run_final(self.decide())['successor_dispositions']
+        self.assertEqual((got['claims'], got['conserved_by_rule']), (1, 1))
+        cases = [({'kind': 'stdo.successor-dispositions/1'}, 'wrong kind'),
+                 ({'conserved_by_rule': [{'key': 'K1', 'disposition': 'conserved',
+                                          'predecessor_sources': [{'sha256': 'short'}]}]}, 'without a digest'),
+                 ({'conserved_by_rule': [{'key': 'C1', 'disposition': 'conserved', 'predecessor_sources': []}]},
+                  'repeats a claim'),
+                 ({'conserved_by_rule': [{'key': 'K1', 'disposition': 'superseded', 'predecessor_sources': []}]},
+                  'not conserved'),
+                 ({'conserved_by_rule': 'all'}, 'conserved by rule')]
+        for change, words in cases:
+            with self.subTest(words=words):
+                saved = copy.deepcopy(self.dispositions)
+                self.dispositions.update(change)
+                self.qualify()
+                self.refused(self.decide(), words)
+                self.dispositions = saved
+                self.qualify()
 
     def test_acceptance_is_recorded_under_the_dispositions(self):
         decision = self.decide()

@@ -126,7 +126,7 @@ def main(argv=None):
         native, tag_object, carrier, remote_main = subjects(args)
         scope, _ = bound_file(args.scope_record, 'scope record')
         dispositions, raw = bound_file(args.dispositions, 'disposition record')
-        require(json.loads(raw).get('kind') == 'stdo.successor-dispositions/1', 'disposition record has the wrong kind')
+        require(json.loads(raw).get('kind') == 'stdo.successor-dispositions/2', 'disposition record has the wrong kind')
         evidence = [bound_file(p, 'evidence file')[0] for p in args.evidence]
         require(len({e['path'] for e in evidence}) == len(evidence), 'an evidence file is given twice')
         status, decision = decided_status(args.decision, native, carrier, remote_main, evidence, dispositions)

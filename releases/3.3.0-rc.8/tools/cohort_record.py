@@ -90,17 +90,26 @@ def record_ref(path, raw):
     return {'path': str(Path(path).resolve()), 'sha256': sha(raw)}
 
 
+DISPOSITIONS_KIND = 'stdo.successor-dispositions/2'
+
+
 def check_dispositions(value):
-    require(value.get('kind') == 'stdo.successor-dispositions/1', 'disposition record has the wrong kind')
+    """The kind the derivation writes: its judged claims and, apart, the claims it conserves by rule."""
+    require(value.get('kind') == DISPOSITIONS_KIND, 'disposition record has the wrong kind')
     claims = value.get('claims')
     require(isinstance(claims, list) and claims, 'disposition record holds no claims')
-    ids = [c.get('claim') for c in claims]
+    by_rule = value.get('conserved_by_rule', [])
+    require(isinstance(by_rule, list), 'disposition record lists no claims conserved by rule')
+    ids = [c.get('claim') for c in claims] + [c.get('key') for c in by_rule]
     require(len(set(ids)) == len(ids), 'disposition record repeats a claim')
     for c in claims:
         require(c.get('disposition') in DISPOSITIONS, f'claim {c.get("claim")} has no lawful disposition')
+    for c in by_rule:
+        require(c.get('disposition') == 'conserved', f'claim {c.get("key")} conserved by rule is not conserved')
+    for c in claims + by_rule:
         for row in c.get('predecessor_sources', []) + c.get('successor_sources', []):
             require(isinstance(row.get('sha256'), str) and len(row['sha256']) == 64,
-                    f'claim {c.get("claim")} names evidence without a digest')
+                    f'claim {c.get("claim") or c.get("key")} names evidence without a digest')
 
 
 NATIVE_NAMESPACE = 'specification_methodology'
@@ -249,6 +258,7 @@ def accepted_dispositions(dispositions, dispositions_path, dispositions_raw, dec
     require(accepts, 'the publication decision does not accept this disposition record')
     decided = {'path': str(Path(decision_path).resolve()), 'sha256': sha(decision_raw)}
     return {**record_ref(dispositions_path, dispositions_raw), 'claims': len(dispositions['claims']),
+            'conserved_by_rule': len(dispositions.get('conserved_by_rule', [])),
             'standing': f'accepted by the publication decision of {decision["decided_by"]}, {decided["path"]}, '
                         f'SHA-256 {decided["sha256"]}, which accepts this record by its digest; each disposition '
                         f'was proposed by the build',

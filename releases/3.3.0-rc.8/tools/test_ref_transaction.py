@@ -109,7 +109,7 @@ class Transaction(unittest.TestCase):
         """The qualification record as qualification_record.py writes it, from a fixture owner decision."""
         scope, dispositions = self.base / 'scope.md', self.base / 'dispositions.json'
         scope.write_text('fixture scope\n')
-        dispositions.write_text(json.dumps({'kind': 'stdo.successor-dispositions/1', 'claims': []}))
+        dispositions.write_text(json.dumps({'kind': 'stdo.successor-dispositions/2', 'claims': []}))
         argv = [sys.executable, '-I', '-B', str(HERE / 'qualification_record.py'), '--repository', str(self.repo),
                 '--native', self.native, '--carrier', self.carrier, '--expected-remote-main', self.old,
                 '--scope-record', str(scope), '--dispositions', str(dispositions), '--evidence', str(self.evidence),

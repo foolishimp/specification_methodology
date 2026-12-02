@@ -3,11 +3,11 @@
   "version": "3.3.0-rc.8",
   "predecessor_source": "c9419bb55c31c5854c1e4d4c764d696ed4a4530f",
   "predecessor_tools": "releases/3.3.0-rc.7/tools",
-  "relation": "The 3.3.0-rc.7 tools with the version set to 3.3.0-rc.8 and the manager to 3.3.0rc8. ref_transaction.py refuses a published RC8 or higher of the line; its test publishes rc.9 as the future RC. No other change; no historical gate is activated.",
+  "relation": "The 3.3.0-rc.7 tools with the version set to 3.3.0-rc.8 and the manager to 3.3.0rc8. ref_transaction.py refuses a published RC8 or higher of the line; its test publishes rc.9 as the future RC. cohort_record.py and qualification_record.py read the disposition record in the kind the derivation writes, stdo.successor-dispositions/2. No other change; no historical gate is activated.",
   "tools": [
     {
       "path": "cohort_record.py",
-      "sha256": "e80d861cc17195c2b38f7c3552799019bbfc5b369663f9160cbaa6a51a7c53c7",
+      "sha256": "29ccba721532c4fd1e8d7181c322b1b518f78df1443bb0cba6504b1e95cd18c2",
       "predecessor": "3.3.0-rc.7/tools/cohort_record.py",
       "predecessor_sha256": "397d0913c6fb5ede108e6b080dcccdc120bf0b69135404eb4323a7ae9ed349d5",
       "byte_equal": false
@@ -49,7 +49,7 @@
     },
     {
       "path": "qualification_record.py",
-      "sha256": "cac234daf8d9ac74fdee0096362402436e14bb6bd7e3daf5b13a3151601be6d1",
+      "sha256": "79ea199f21a404bb63bd581e537bb9090be6fdb42e0aceb079ed4b2ea543039d",
       "predecessor": "3.3.0-rc.7/tools/qualification_record.py",
       "predecessor_sha256": "7d8889f743fdfc4861e9525fc4f5e70e519a537e68b5eb9460d0c202335240dc",
       "byte_equal": false
@@ -70,7 +70,7 @@
     },
     {
       "path": "test_cohort_record.py",
-      "sha256": "5e67c7b01188d6be6be8c878ef2b8474a1a5c9f1bc8246398c974dc052c04203",
+      "sha256": "084b1a45c73a0f3f26bda784c1db48d7219e4581bd0b35a522b7c33b762f4b1f",
       "predecessor": "3.3.0-rc.7/tools/test_cohort_record.py",
       "predecessor_sha256": "6e1f56526217f14abfa514b72bf7a951800fbbd4bc00a4206fb5862075ad9910",
       "byte_equal": false
@@ -98,14 +98,14 @@
     },
     {
       "path": "test_qualification_record.py",
-      "sha256": "0968ab6969d8d1a04eebc048fc9025bfafc0cd6d8130d4b2f50e9d4286fd3746",
+      "sha256": "cf57e82380e6ae5b7769971d1a6f4e5301b62acf22bc92596f36fb5701eecb30",
       "predecessor": "3.3.0-rc.7/tools/test_qualification_record.py",
       "predecessor_sha256": "c1d318817c93cfaac32c99bb699be4a5d18a79a719d608dd7a2953ce2f2c94bd",
       "byte_equal": false
     },
     {
       "path": "test_ref_transaction.py",
-      "sha256": "73c214981b0c772617f75030918f00fa657b81eda0f15143c51af323f0695c1f",
+      "sha256": "baab68a6489028d86eaee0694262d8990342e9c34d6df1d4cc028c205feb8095",
       "predecessor": "3.3.0-rc.7/tools/test_ref_transaction.py",
       "predecessor_sha256": "935e0d7b014a34a060b88ac75f85bbb3ce35989378ed8b22b3bc64ecbcbb5c94",
       "byte_equal": false
@@ -116,6 +116,7 @@
     "Every tool and test: the version string 3.3.0-rc.7 is 3.3.0-rc.8 and 3.3.0rc7 is 3.3.0rc8.",
     "ref_transaction.py: ORDINAL is 8.",
     "test_ref_transaction.py: the future RC it publishes to provoke the refusal is rc.9, and the refusal it expects names RC8.",
-    "package_tools.py is byte-equal to 3.3.0-rc.7."
+    "package_tools.py is byte-equal to 3.3.0-rc.7.",
+    "cohort_record.py, qualification_record.py: the disposition record they read is of kind stdo.successor-dispositions/2, which adds conserved_by_rule; cohort_record.py checks each claim conserved by rule (conserved, a key no other claim uses, evidence by digest) and counts them in the final record. Their tests and test_ref_transaction.py use that kind."
   ]
 }

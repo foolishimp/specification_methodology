@@ -56,7 +56,7 @@ class QualificationRecord(unittest.TestCase):
         self.side = self.commit('side')
         self.scope = self.write('scope.md', 'fixture scope\n')
         self.dispositions = self.write('dispositions.json',
-                                       json.dumps({'kind': 'stdo.successor-dispositions/1', 'claims': []}))
+                                       json.dumps({'kind': 'stdo.successor-dispositions/2', 'claims': []}))
         self.evidence = [self.write('evidence-1.json', '{"checks": 1}\n'), self.write('evidence-2.txt', 'two\n')]
 
     def git(self, *argv):
@@ -152,6 +152,8 @@ class QualificationRecord(unittest.TestCase):
             ('peels to', {'--native': self.carrier}),
             ('not a full object name', {'--carrier': self.carrier[:12]}),
             ('wrong kind', {'--dispositions': self.write('other.json', '{"kind": "other"}')}),
+            ('wrong kind', {'--dispositions': self.write(
+                'first.json', '{"kind": "stdo.successor-dispositions/1", "claims": []}')}),
         ]
         for reason, change in cases:
             with self.subTest(reason=reason):
