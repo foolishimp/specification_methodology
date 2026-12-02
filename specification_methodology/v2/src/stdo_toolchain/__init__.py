@@ -3,4 +3,4 @@
 from .errors import StdoError
 
 __all__ = ["StdoError"]
-__version__ = "3.3.0rc8"
+__version__ = "3.3.0rc9"
