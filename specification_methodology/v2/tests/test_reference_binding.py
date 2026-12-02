@@ -3270,6 +3270,59 @@ class InvisibleTargets(unittest.TestCase):
                 cited_by(definition, "specification/requirements/stock.md#hidden-shelf")
 
 
+class CommonMarkCode(unittest.TestCase):
+    """The owner's independent review of rc.10, finding 2: code is read by CommonMark's rules,
+    by every reader of the check and by --cited alike. A fence closes only on its own character,
+    at least as long, with no info string; a tilde fence is a fence; an indented code block, not
+    a list item's continuation, is code; an HTML comment over several lines is no text; a code
+    span closes on a run of as many backticks as opened it. Each case both ways: a target
+    written only inside the code declares nothing, and a real target after it resolves and is
+    listed."""
+
+    CASES = {
+        "nested-backticks": "````markdown\n```\n## Hidden\n- REQ-HID-001: an example.\n```\n````\n\n## Real\n",
+        "backticks-in-tildes": "~~~\n```\n## Hidden\n~~~\n\n## Real\n",
+        "tildes-in-backticks": "```\n~~~\n## Hidden\n```\n\n## Real\n",
+        "longer-close": "```\n## Hidden\n`````\n\n## Real\n",
+        "info-string-is-no-close": "```text\n```text\n## Hidden\n```\n\n## Real\n",
+        "indented-code": (
+            "Text.\n\n    <a id=\"hidden\"></a>\n    - REQ-HID-001: an example, the table below.\n\n"
+            "- An item.\n\n    A line that goes on with it, <a id=\"real\"></a>, under the item.\n"
+        ),
+        "comment-over-lines": "<!-- a note\n## Hidden\nends here --> and <a id=\"real\"></a> after it.\n",
+        "code-span-of-two": "Write `` <a id=\"hidden\"></a> ` `` here, and <a id=\"real\"></a> there.\n",
+    }
+    CITER = "# Control\n\nSee [hidden](policy.md#hidden) and REQ-HID-001.\nSee [real](policy.md#real) and REQ-HID-002.\n"
+
+    def test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            requirements = root / "specification/requirements"
+            write(requirements / "control.md", self.CITER)
+            for name, body in self.CASES.items():
+                with self.subTest(name):
+                    write(requirements / "policy.md", "# Policy\n\n" + body + "\n- REQ-HID-002: a real one.\n")
+                    report = check_references(definition)
+                    self.assertEqual(report["invalid"], [])
+                    found = [(item["path"].rpartition("/")[2], item["line"], item["kind"], item["text"])
+                             for item in report["breaches"]]
+                    self.assertEqual(found, [
+                        ("control.md", 3, "dead-citation", "policy.md#hidden"),
+                        ("control.md", 3, "dead-citation", "REQ-HID-001"),
+                    ])
+                    listing = cited_by(definition, "specification/requirements/policy.md#real")
+                    self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                                     [("specification/requirements/control.md", 4)])
+                    with self.assertRaises(StdoError):
+                        cited_by(definition, "specification/requirements/policy.md#hidden")
+
+    def test_a_position_in_code_is_not_reported_and_one_after_it_is(self) -> None:
+        text = "# Page\n\n````\n```\nthe table below\n````\nthe table below\n\nText.\n\n    the row above\n"
+        found = [(breach.line, breach.text) for breach in scan_page(text)]
+        self.assertEqual(found, [(7, "table below")])
+
+
 class LocatedOutsideSurfaces(unittest.TestCase):
     """The second cold review's finding 8: a page `what.dependencies` locates outside every
     declared surface is read as the binding place it is."""

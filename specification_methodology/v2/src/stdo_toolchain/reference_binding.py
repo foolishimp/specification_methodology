@@ -117,6 +117,7 @@ find the basis's standards.
 from __future__ import annotations
 
 import difflib
+import functools
 import hashlib
 import html
 import json
@@ -239,7 +240,6 @@ _RELEASE_NOTE = re.compile(
 
 # --- Patterns -------------------------------------------------------------
 
-_FENCE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
 _HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 # A heading that carries a section number: "4. Name", "4 Name", "11.2 Name",
 # "11.5D Name" or "5B. Name"; "3D model" and "2026-12-01 ruling" do not.
@@ -978,6 +978,149 @@ class Breach:
         return f"{self.path}:{self.line}: {self.kind}: {self.text}: {self.instead}"
 
 
+# --- Code in Markdown ------------------------------------------------------
+#
+# Code is read once per text by CommonMark's rules, and every reader of the check and of
+# --cited takes it from here. A fenced block opens at a line of three or more backticks or
+# tildes indented by at most three spaces past the list item that holds it, a backtick
+# fence's info string holding no backtick, and closes only at a line of the same character
+# at least as long with nothing after it but spaces, or at the end of the page. An indented
+# code block is a line indented by four or more spaces past the list item that holds it,
+# after a blank line, a heading or other code: a list item's continuation is no code. An
+# HTML comment runs from `<!--` to `-->`, over lines. A code span opens at a run of backticks
+# and closes at the next run of exactly as many, within its paragraph; an unmatched run is
+# text.
+
+_FENCE_OPEN = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
+_LIST_ITEM = re.compile(r"^([-*+]|\d{1,9}[.)])( {1,4}|$)")
+_INLINE_CODE = re.compile(r"\\`|`+|<!--")
+_BLANK_LINE = re.compile(r"\n[ \t]*\n")
+
+
+@functools.lru_cache(maxsize=128)
+def _code_map(
+    text: str, indented: bool = True
+) -> tuple[frozenset[int], tuple[tuple[int, int], ...], tuple[tuple[int, int], ...]]:
+    """(code lines, code spans, comments) of one Markdown text: the 1-based lines a fenced
+    block, its delimiters included, or an indented code block holds, and the offsets of each
+    code span and each HTML comment outside them. Without `indented`, as for a page that is no
+    Markdown, only fences are code lines."""
+    lines = text.split("\n")
+    code: set[int] = set()
+    fence: tuple[str, int] | None = None
+    items: list[int] = []  # the content column of each open list item
+    previous = "blank"
+    for number, raw in enumerate(lines, 1):
+        line = raw.expandtabs(4) if "\t" in raw else raw
+        if fence is not None:
+            code.add(number)
+            char, length = fence
+            if re.fullmatch(r"[ ]*" + re.escape(char) + "{" + str(length) + r",}[ \t]*", line) and (
+                len(line) - len(line.lstrip(" ")) - (items[-1] if items else 0) <= 3
+            ):
+                fence, previous = None, "code"
+            continue
+        if not line.strip():
+            previous = "blank" if previous != "code" else "code-blank"
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if previous in {"blank", "code-blank"}:
+            while items and indent < items[-1]:
+                items.pop()
+        column = items[-1] if items and indent >= items[-1] else 0
+        body = line[column:]
+        relative = indent - column
+        opened = _FENCE_OPEN.match(body)
+        if opened and not (opened[2][0] == "`" and "`" in opened[3]):
+            fence, previous = (opened[2][0], len(opened[2])), "code"
+            code.add(number)
+            continue
+        if indented and relative >= 4 and previous in {"blank", "code", "code-blank", "heading"}:
+            code.add(number)
+            previous = "code"
+            continue
+        item = _LIST_ITEM.match(body.lstrip(" "))
+        if item and relative <= 3:
+            while items and items[-1] > indent:
+                items.pop()
+            items.append(indent + len(item[1]) + max(len(item[2]), 1))
+            previous = "text"
+            continue
+        previous = "heading" if _HEADING.match(raw) else "text"
+    shown = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
+    spans: list[tuple[int, int]] = []
+    comments: list[tuple[int, int]] = []
+    at = 0
+    while True:
+        match = _INLINE_CODE.search(shown, at)
+        if match is None:
+            break
+        token = match.group(0)
+        if token == "\\`":
+            at = match.end()
+        elif token == "<!--":
+            end = shown.find("-->", match.end())
+            if end >= 0:
+                comments.append((match.start(), end + 3))
+                at = end + 3
+            elif not shown[shown.rfind("\n", 0, match.start()) + 1 : match.start()].strip():
+                # an HTML block that opens a line runs on to the end of the page
+                comments.append((match.start(), len(shown)))
+                break
+            else:
+                at = match.end()
+        else:
+            blank = _BLANK_LINE.search(shown, match.end())
+            limit = blank.start() if blank else len(shown)
+            close = re.compile(r"(?<!`)`{" + str(len(token)) + r"}(?!`)").search(shown, match.end(), limit)
+            if close is not None:
+                spans.append((match.start(), close.end()))
+                at = close.end()
+            else:
+                at = match.end()
+    return frozenset(code), tuple(spans), tuple(comments)
+
+
+def _blank(text: str, ranges: Iterable[tuple[int, int]], mark: str = " ") -> str:
+    """The text with each range's characters replaced by `mark`, line ends kept."""
+    parts: list[str] = []
+    at = 0
+    for start, end in ranges:
+        parts.append(text[at:start])
+        parts.append(re.sub(r"[^\n]", mark, text[start:end]))
+        at = end
+    parts.append(text[at:])
+    return "".join(parts)
+
+
+def _code_lines(lines: list[str], markdown: bool = True) -> frozenset[int]:
+    """The 1-based lines a fenced or, in Markdown, an indented code block holds."""
+    return _code_map("\n".join(lines), markdown)[0]
+
+
+def _in_comment(lines: list[str]) -> set[int]:
+    """The 1-based lines that open inside an HTML comment."""
+    text = "\n".join(lines)
+    comments = _code_map(text)[2]
+    if not comments:
+        return set()
+    inside: set[int] = set()
+    offset = 0
+    for number, line in enumerate(lines, 1):
+        start = offset + len(line) - len(line.lstrip())
+        if any(begin <= start < end for begin, end in comments):
+            inside.add(number)
+        offset += len(line) + 1
+    return inside
+
+
+def _prose_lines(lines: list[str]) -> list[str]:
+    """Each line of a Markdown page with its code spans masked: code holds no position."""
+    text = "\n".join(lines)
+    spans = _code_map(text)[1]
+    return _blank(text, spans, _MASK).split("\n") if spans else list(lines)
+
+
 def _slug(title: str) -> str:
     """The heading-slug rule of the frame generator, which GitHub also uses."""
     value = re.sub(r"<[^>]*>", "", title).replace("`", "").lower()
@@ -1014,25 +1157,16 @@ class _Anchors:
 
 
 def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
-    """(line, words) of each heading outside fenced blocks and HTML comments: a heading
-    written inside either declares nothing."""
-    fence = None
-    comment = False
+    """(line, words) of each heading outside code and HTML comments: a heading written
+    inside either declares nothing."""
+    code = _code_lines(lines)
+    hidden = _in_comment(lines)
     for number, line in enumerate(lines, 1):
-        if fence is None and comment:
-            if "-->" in line:
-                comment = "<!--" in re.sub(r"<!--.*?-->", "", line.split("-->", 1)[1])
+        if number in code or number in hidden:
             continue
-        match = _FENCE.match(line)
-        if match:
-            mark = match[1][:1]
-            fence = mark if fence is None else (None if fence == mark else fence)
-            continue
-        if fence is None:
-            heading = _HEADING.match(line)
-            if heading:
-                yield number, heading[2]
-            comment = "<!--" in re.sub(r"<!--.*?-->", "", line)
+        heading = _HEADING.match(line)
+        if heading:
+            yield number, heading[2]
 
 
 # A heading's alias: an anchor element on the line directly after the heading that keeps
@@ -1276,15 +1410,10 @@ def scan_page(
             for number, path, value in tokens:
                 strings.setdefault(number, []).append((path, value))
     breaches: list[Breach] = []
-    fence = None
+    code = _code_lines(lines, is_markdown)
+    shown_lines = _prose_lines(lines) if is_markdown else lines
     for number, line in enumerate(lines, 1):
-        match = _FENCE.match(line)
-        if match:
-            mark = match[1][:1]
-            fence = mark if fence is None else (None if fence == mark else fence)
-            in_code = True
-        else:
-            in_code = fence is not None
+        in_code = number in code
         if number in skip:
             continue
         # (kind, value, the segment it stands in, whether it stands at the basis)
@@ -1313,14 +1442,15 @@ def scan_page(
                     for kind, text_ in _scan_segment(value, protocol_ids, held, declared)
                 )
         else:
-            # Code is not prose: in a Markdown page a fenced block and a code span hold no
+            # Code is not prose: in a Markdown page a code block and a code span hold no
             # position, only exact values.
-            prose = _mask_code(line) if is_markdown and "`" in line else line
+            prose = shown_lines[number - 1] if number <= len(shown_lines) else line
+            spanned = prose != line
             found.extend(
                 (kind, value, line, False) for kind, value in _scan_segment(line, protocol_ids, held, declared)
-                if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and prose is line
+                if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned
             )
-            if prose is not line and not in_code:
+            if spanned and not in_code:
                 found.extend(
                     (kind, value, line, False) for kind, value in _scan_segment(prose, protocol_ids, held, declared)
                     if kind not in EXACT_VALUE_KINDS
@@ -1331,8 +1461,8 @@ def scan_page(
                     found.append(("numbered-heading", line.strip(), line, False))
         if is_markdown and in_code:
             line = ""
-        elif is_markdown and "`" in line:
-            line = _mask_code(line)
+        elif is_markdown:
+            line = shown_lines[number - 1] if number <= len(shown_lines) else line
         links = [link.span() for link in _LINK_WHOLE.finditer(line)]
         for link in _LINK_FRAGMENT.finditer(line):
             if page is None or anchors.numbered(page, link.group(1), link.group(2)):
@@ -1379,31 +1509,22 @@ _POSITIONS = (
 )
 
 
-# A code span, masked so that no pattern reads into it or across it.
-_CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
-
-
-def _mask_code(text: str) -> str:
-    """The text with each code span replaced by as many mask characters."""
-    return _CODE_SPAN.sub(lambda match: _MASK * len(match[0]), text)
-
-
 def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> list[tuple[int, str, str]]:
     """(line, text) for each positional citation that wraps across a line of a
-    prose paragraph; a table row, a heading, a fenced block and a skipped line
+    prose paragraph; a table row, a heading, a code block and a skipped line
     end a paragraph, so no phrase is read across them. With `code`, a Markdown
-    page's code spans are masked: code holds no position."""
+    page's code blocks and code spans are code, which holds no position."""
     found: list[tuple[int, str]] = []
     paragraph: list[tuple[int, str]] = []
+    blocks = _code_lines(lines, code)
+    prose = _prose_lines(lines) if code else lines
 
     def close() -> None:
         if len(paragraph) > 1:
             joined, starts = "", []
             for number, line in paragraph:
                 starts.append((len(joined), number))
-                joined += line.strip() + " "
-            if code and "`" in joined:
-                joined = _mask_code(joined)
+                joined += prose[number - 1].strip() + " "
             # a position two patterns read is reported once, by the first
             taken: list[tuple[int, int]] = []
             for kind, pattern in _POSITIONS:
@@ -1422,16 +1543,9 @@ def _wrapped_positions(lines: list[str], skip: set[int], code: bool = True) -> l
                         taken.append(match.span(group))
         paragraph.clear()
 
-    fence = None
     for number, line in enumerate(lines, 1):
-        match = _FENCE.match(line)
-        if match:
-            mark = match[1][:1]
-            fence = mark if fence is None else (None if fence == mark else fence)
-            close()
-            continue
         stripped = line.strip()
-        if fence is not None or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
+        if number in blocks or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
             close()
             continue
         paragraph.append((number, line))
@@ -1541,24 +1655,12 @@ def _anchor_slug(title: str) -> str:
 
 
 def _visible(text: str, spans: bool = False) -> str:
-    """The text with fenced blocks, HTML comments and code spans blanked, every
+    """The text with code blocks, HTML comments and code spans blanked, every
     offset and line kept; with `spans`, code spans are kept."""
+    code, code_spans, comments = _code_map(text)
     lines = text.split("\n")
-    fence = None
-    for index, line in enumerate(lines):
-        match = _FENCE.match(line)
-        if fence is not None:
-            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and line.strip() == match[1]:
-                fence = None
-            lines[index] = " " * len(line)
-        elif match:
-            fence = match[1]
-            lines[index] = " " * len(line)
-    shown = "\n".join(lines)
-    shown = re.sub(r"<!--[\s\S]*?-->", lambda match: re.sub(r"[^\n]", " ", match[0]), shown)
-    if spans:
-        return shown
-    return re.sub(r"(`+)[^`\n]*?\1", lambda match: " " * len(match[0]), shown)
+    shown = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
+    return _blank(shown, sorted(comments + (() if spans else code_spans)))
 
 
 def _section_anchors(lines: list[str]) -> list[str]:

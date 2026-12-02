@@ -586,13 +586,22 @@ the Product Definition that names a member of a list by its index, such as
 `#/constitution/entrypoints/0`) and a line or line
 range, also where the words wrap across a line of a paragraph. A position names a place that an edit
 moves, not the thing, so a citation names the section, row or id instead.
-Code is not prose: in a Markdown page a code span or a fenced block holds no
+Code is not prose: in a Markdown page a code span or a code block holds no
 position, as it holds no citation the check resolves, and the check reports
 only the exact values it holds, a release or version name, a digest and a
 versioned name. Nor does code declare: a heading, anchor, alias, id or row
-written inside a fenced block, a code span or an HTML comment, such as an
+written inside a code block, a code span or an HTML comment, such as an
 example table or `<a id="old-name"></a>` shown in a sentence, declares
-nothing, and a citation whose only target is one is a dead citation.
+nothing, and a citation whose only target is one is a dead citation. Every
+reader of the check and of `--cited` takes code from one reading by
+CommonMark's rules: a fenced block, of backticks or tildes, closes only at a
+line of its own character, at least as long, with nothing after it but
+spaces, or at the end of the page; a line indented four spaces past the list
+item that holds it, after a blank line, a heading or other code, is an
+indented code block, and a list item's continuation is not; an HTML comment
+runs from its opening to its closing mark across lines; and a code span
+closes at the next run of exactly as many backticks as opened it, within its
+paragraph.
 A letter or numeral written at an element, such as "(c)" at a premise, is
 the element's id, so its citation, such as "instance premise c" or "by
 (c)" in a table row, is no position; a part's plural name with one number,
