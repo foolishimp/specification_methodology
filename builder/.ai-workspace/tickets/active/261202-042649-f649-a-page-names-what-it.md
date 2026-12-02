@@ -46,3 +46,19 @@ It enters at the requirements. Item 2 changes what the graph language, the metho
 ## How it is worked
 
 By hand, by a Worker under the Executive of the method's ticket T-009 (step 7), on the branch `release-prep/builder-3.3`, with Builder built from source; not by the installed framework. So the ticket holds no line the framework writes, and no term.
+
+## Progress, 3 December 2026
+
+By a Worker under the Executive of the method's ticket T-009, by hand, on `release-prep/builder-3.3` from `728321d6f`, on the method's private candidate 3.3.0-rc.10. The ticket stays active: the rule is not adopted.
+
+- The move. The scripted move onto the candidate (`4236bf45e`) touched 3 authored files and 12 lines: the package manifest's binding 7, the trial's query 1, the definition file 4, two of them the schema's address and the override's address of ODD, which named the release. The definition then declares what the candidate's schema allows (`3dac32efa`): the schema by its identity, the override's `basis`, `what.dependencies` for the row of the least git version, the build tenant's `fixtures`, and the bootstrap's entrypoint by its place. The same move run again from there touches the binding places alone: 3 files, 9 lines.
+- The measure, `stdo check-references --definition stdo_builder.json --json`: 149 at `728321d6f` (ordinal 102, release version 38, version in a name 3, content digest 3, line range 2, section number 1), 149 after the move, 138 after the declarations (ordinal 101, release version 37), 5 at `af5343c6a` and at `3e57605f5` (ordinal 3, release version 2). The intent and the product definition carry none.
+- The repairs: D280, each place named by its name (`5769bdd13`, `4ca0603c6`, `db81261a7`, `2984f9b3b`, `3e57605f5`); D281, set-up names the bootstrap's entrypoint by its place, as the release's template does (`4a3db53f5`, `af5343c6a`); D279 amended, a run says every place the check did not read on any attempt (`ae27b563f`, `ddf70f563`).
+- The check of the tenant, in the stages `tests/run.sh` orders, with the candidate's manager, on `af5343c6a`: the type check passes; the tests but the cuts and the scale test, 1,110: 1,100 passed, 8 skipped, 2 failed, the binding test on an index id D280 stated, repaired at `3e57605f5`, and a test of a process that changes its command, which failed under the stage's load and passes alone, 7 of 7; the cuts, 143: 126 passed, 17 skipped; the scale test, 2 of 2; the compliance checks, no break in 163 modules. On `3e57605f5` the first stage again: 1,110, 1,102 passed, 8 skipped, none failed. In each, the cases with a real provider, and the test of the inputs named for them, stop for want of their inputs.
+- The full entry, `tests/run.sh`, stops before the type check and any test, at the context inputs: "context inputs: the trial of the tests is a folder with no hello/assessment.json, at build_tenants/typescript/tests/fixtures/context/hello/assessment.json".
+- A run on the candidate's manager whose check listed a place it did not read, a symlink under the requirements, said it once, after the run's ending (D279).
+
+What remains:
+
+- Five lines the check reports are lawful and stay as they are (D280, "What stays, though the check reports it"): `build_tenants/typescript/tests/cases/trespass.json` lines 182 and 206, a case's content token; D50 of the decisions and `build_tenants/typescript/src/kit/exclusive_hold.ts` line 16, a comparison of the hold's file numbers; `build_tenants/typescript/tests/scenario_driver.ts` line 241, a place in the file system. The method's check reads each by its form, and its known limits give no waiver. Whose: the Executive's ruling, on the check or on these lines. Until then the definition records no adoption, and the judged check is not shown.
+- The outside assessment of the trial's query (D265): the full entry and the cases with a real provider wait on it.
