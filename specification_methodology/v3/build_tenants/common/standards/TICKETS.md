@@ -170,8 +170,8 @@ it preserves the same ticket authority and refusal laws ([Sprint rules](#sprint-
 durable record). Growth the model admits includes a generated active board,
 ticket dependency checks, links from tickets to scenario, requirement or
 ADR surfaces, external sync with a real ticketing system, and message-board
-integration through a standard tool-protocol capability. Under those laws,
-a generated board is a projection, and a tracker that holds tickets
+integration through a standard tool-protocol capability. Under
+[Bindings and projections](#bindings-and-projections), a generated board is a projection, and a tracker that holds tickets
 is lawful only as an explicit rebinding of the ticket authority by the
 product definition with no rival surface remaining, so neither growth
 changes the authority or refusal laws (P2, P6).
