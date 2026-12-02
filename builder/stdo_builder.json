@@ -1,5 +1,5 @@
 {
-  "$schema": "stdo://releases/v3.3.0-rc.10/standards/schemas/product-definition.schema.json",
+  "$schema": "urn:stdo:schema:product-definition:3",
   "kind": "stdo.product-definition",
   "product": {
     "definition_id": "urn:stdo:product-definition:stdo-builder",
@@ -40,7 +40,7 @@
       }
     ],
     "agent_bootstrap": {
-      "entrypoint": "#/constitution/entrypoints/0",
+      "entrypoint": "standards/frames/bootstrap.md",
       "targets": [
         "./AGENTS.md",
         "./CLAUDE.md"
@@ -62,8 +62,9 @@
     "overrides": [
       {
         "uri": "./specification/PRODUCT.md#how-this-product-reads-the-method",
+        "basis": "#/constitution/stdo/basis",
         "overrides": [
-          "stdo://releases/v3.3.0-rc.10/standards/ODD.md"
+          "standards/ODD.md"
         ],
         "authority": [
           "./specification/INTENT.md#guard-rails"
@@ -91,6 +92,9 @@
     "product": "./specification/PRODUCT.md",
     "specification": [
       "./specification/requirements/"
+    ],
+    "dependencies": [
+      "./specification/requirements/PARAMETERS.md#req-param-001-the-scale-the-product-is-built-for"
     ]
   },
   "how": {
@@ -107,6 +111,12 @@
           "./build_tenants/typescript/scripts/#code",
           "./build_tenants/typescript/packaging/#code",
           "./build_tenants/typescript/tests/#tests"
+        ],
+        "fixtures": [
+          "./build_tenants/typescript/tests/fixtures/references/cites.txt",
+          "./build_tenants/typescript/tests/fixtures/digests/sha256.json",
+          "./build_tenants/typescript/tests/fixtures/context/wanted.json",
+          "./build_tenants/typescript/tests/fixtures/context/hello/query.json"
         ]
       }
     ]
