@@ -114,9 +114,14 @@ rc.7's groups ran again with its command names, except as stated.
 - `tools` (7): 26, 4, 5, 3, 3 and 4 tests pass;
   `expected-assets-draft`.
 - `cohort` (2): `cohort-draft` refuses: the cohort tool, carried from rc.7,
-  reads only `stdo.successor-dispositions/1`. A diagnostic run on a scratch
-  copy with only the kind rewritten passes (3 Products, 6 assets bound, 286
-  dispositions). Its output stays in scratch.
+  reads only `stdo.successor-dispositions/1`, and T-009's derivation writes
+  /2, which no release tool reads. A diagnostic draft on a scratch copy of
+  the disposition record with only the kind rewritten passes (3 Products, 6
+  assets bound, 286 dispositions); its output was not kept.
+- `catalog` (6): the catalog at its default budget refuses on rc.7's commit
+  B and on this one; the responses are 61,836 and 70,069 bytes.
+- `recipe-python` (3): the recipe's `python3` was Homebrew's 3.13.7;
+  `/usr/bin/python3` is 3.9.6 and refuses `zip(..., strict=True)`.
 - `compare` (2): against rc.7, 25 of the 97 manifest members are equal and
   72 differ, the same 72 as a byte comparison of the exported trees.
 - `index` (19), `pc-freeze` (9), `pc-commit-b` (9): Purpose Context.
@@ -139,7 +144,8 @@ statements.
 `pc-commit-b/` on commit B: 29, 9, 9, 9 and 13 tests pass;
 `rebuild_sdlc_index.py --check` and `build_indexes.py --check` report
 current; the catalog passes with `--response-bytes 1048576` (at the
-default it refused for budget, `pc-freeze/catalog`). `rc7-check`, rc.7's
+default it refused for budget, `pc-freeze/catalog`, as it does on rc.7's
+commit B, `catalog/`). `rc7-check`, rc.7's
 `rebuild_release_indexes.py --check` for the rc.7 indexes, exits 1 with
 only `PUBLIC_MANIFEST.json` stale: the manifest now lists the rc.8 indexes.
 The rc.7 index directories are unchanged.

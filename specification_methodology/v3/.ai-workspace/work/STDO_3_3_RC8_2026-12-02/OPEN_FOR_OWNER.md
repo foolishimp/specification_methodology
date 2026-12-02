@@ -16,16 +16,21 @@ the cut's `standards/`.
   Successor baseline conservation (STDO-UP-015), and EVALUATION,
   Acceptance ("An intentionally removed disposition is a decision of the
   current Product authority").
-- **The cohort tool refuses this disposition record's kind.**
-  `releases/3.3.0-rc.8/tools/cohort_record.py`, carried from rc.7, reads
-  only `stdo.successor-dispositions/1`. T-009's keyed derivation writes
-  `stdo.successor-dispositions/2`, so the cohort draft refuses
-  (`cohort/cohort-draft`), and the final mode would refuse it too. With
-  only the kind rewritten in a scratch copy, the draft passes: 3 Products,
-  6 assets bound, no companion pending, 286 dispositions
-  (`cohort/diagnostic-cohort-draft-kind-rewritten-in-scratch`). Which of the
-  two changes, the tool or the record, is a contract decision. No
-  `COHORT_DRAFT.json` is written.
+- **No release tool reads this disposition record's kind: a T-009
+  defect.** T-009's keyed derivation
+  (`T009_REFERENCE_BINDING_2026-12-01/step7b/derive_dispositions.py`) writes
+  `stdo.successor-dispositions/2`, and nothing reads that kind. The release
+  tools carried from rc.7 accept only `stdo.successor-dispositions/1`:
+  `cohort_record.py` in draft and final mode, and `qualification_record.py`,
+  which writes the record `prepare` reads. The cohort draft refuses
+  (`cohort/cohort-draft`); no `COHORT_DRAFT.json` is written. A diagnostic
+  draft on a scratch copy of the disposition record, with only its kind
+  rewritten to /1, passes (3 Products, 6 assets bound, 286 dispositions;
+  its output was not kept). That shows only that draft mode's structural
+  checks accept the record; final mode's acceptance logic and
+  `qualification_record.py` were not run on it. Publication needs a
+  bounded repair first; whether the tools read /2 or the derivation writes
+  /1 is a contract decision.
 - **Exact-cut acceptance.** After the independent exact-cut review, the
   owner accepts the exact immutable cut identity: native commit, tag
   object, manifest digest and cohort record. Rule: RELEASE, Acceptance
@@ -48,17 +53,45 @@ the cut's `standards/`.
   exact cut. Rule: RELEASE, Two-commit construction and one publication
   transaction, and `releases/3.3.0-rc.8/RELEASE.md`, Construction of the
   cohort.
+- **The catalog refuses at its default response budget.** `context.py
+  indexes` passes on commit B only with `--response-bytes 1048576`; at the
+  default, 16,384 bytes, it refuses for budget. It refuses the same way on
+  rc.7's commit B (`fb4325038`): the catalog response is 61,836 bytes there
+  and 70,069 here (`catalog/`). The refusal predates this cut; an agent
+  using `stdo-context` at the default is refused at both.
+- **Adopting from 3.1.0-rc.3 leaves 36 judged breaches.** In the adopt
+  case, after the Product records its adoption without repairing its
+  pages, `check-references` refuses with 36 breaches: 33 in the frame
+  basis copied from the 3.1.0-rc.3 template, which a real adopter carries
+  too; 2 in the fixture's `PRODUCT.md` text; and 1 for the release-named
+  `$schema` that the case's re-pin script, carried from rc.7
+  (`D/cases/repin.py`), writes where this cut's template has
+  `urn:stdo:schema:product-definition:3`.
+- **Getting Started's template copy needs Python 3.10 or later under the
+  bare name `python3`.** New Project's copy block runs `python3 -` with
+  `zip(..., strict=True)`. The recipe homes put `/opt/homebrew/bin` first
+  on `PATH`, so `python3` was CPython 3.13.7; this Mac's `/usr/bin/python3`
+  is 3.9.6, where that call raises `TypeError` (`recipe-python/`). On a
+  machine where Apple's `python3` comes first, the block fails. The guide
+  names CPython 3.13 for the manager recipe but calls bare `python3` here.
+- **Two frame tests cannot run on a read-only install.** The SectionPins
+  tests, new with T-009, edit a copy of `--root`; a copy of the read-only
+  installed release is read-only, so both error there. All 132 pass on a
+  writable copy with the same bytes. A test defect.
 - **STDO Skills' Product definition still names 3.3.0-rc.7.**
   `stdo_skills/specification/PRODUCT.md` names "exact 3.3.0-rc.7" as the
   release target and "the STDO 3.3 release contract for 3.3.0-rc.7". This
   build edits no PRODUCT.md; rc.7's commit B did edit it. The owner
   decides the wording.
 - **Done-when 1.8 item 2 is not met as written.** The item says the diff
-  of ACTIVATION, Context construction under an envelope, against
-  `b2e21ad0a` "shows only the edited example". The diff shows the
-  subheadings, step 3's fit measurement and Acquisition, as at rc.7, and
-  T-009's name-binding of its references. The disposition record carries
-  the section as superseded.
+  of ACTIVATION, Context construction under an envelope (section 2 at
+  `b2e21ad0a`), against `b2e21ad0a` "shows only the edited example". Rerun
+  on this cut, the section's diff has 36 hunks, 90 lines added and 48
+  removed: the heading loses its number, eight subheadings are inserted
+  (rc.7 had them), 33 removed lines held section numbers that T-009 binds
+  by name, and added lines carry the fit measurement and the installed
+  reader as at rc.7. The passages were classified by pattern, not read line
+  by line. The disposition record carries the section as superseded.
 - **Done-when 1.8 item 8 is not met at this cut.** "The context cache
   serves, refuses and recovers" needs trials on an index of the exact
   installed candidate. This cut's indexes exist and pass their mechanical
