@@ -309,7 +309,8 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     if arguments.command == "check-references":
         reader = Store(arguments.store)
         if arguments.cited is not None:
-            return cited_by(arguments.definition, arguments.cited, store=reader), 0
+            listing = cited_by(arguments.definition, arguments.cited, store=reader)
+            return listing, 2 if listing["invalid"] else 0
         report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)
     store = Store(arguments.store)

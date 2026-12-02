@@ -30,6 +30,7 @@ from stdo_toolchain.reference_binding import (
     check_references,
     cited_by,
     exit_status,
+    render_citations,
     render_text,
     scan_page,
 )
@@ -2986,6 +2987,21 @@ class SeveralRenames(unittest.TestCase):
                 "reason": "the anchor line at line 9 is not an alias: the aliases of the heading at line 7 "
                           "are the anchors on line 8, the one line directly after it; put every earlier name there",
             }])
+            # the listing a rename is planned from says it is incomplete there and exits 2, rather
+            # than listing the citers of the first alias line only (the acceptance rerun's 3h, form A)
+            write(root / "specification/requirements/shopping.md", self.CITERS)
+            target = "specification/requirements/stock.md#units-and-quantities"
+            listing = cited_by(definition, target)
+            self.assertEqual(listing["invalid"], report["invalid"])
+            self.assertEqual(
+                render_citations(listing).splitlines()[-2:],
+                [
+                    "invalid: specification/requirements/stock.md: " + report["invalid"][0]["reason"],
+                    f"{listing['count']} citations of {target}; the listing is incomplete while the page is invalid",
+                ],
+            )
+            code, _ = run_main("check-references", "--definition", str(definition), "--cited", target)
+            self.assertEqual(code, 2)
             # an anchor elsewhere that is another heading's anchor names two places
             page.write_text('# Stock\n\n## Storage\n\nShelves.\n\n## Units\n\n<a id="storage"></a>Units.\n')
             report = check_references(definition)

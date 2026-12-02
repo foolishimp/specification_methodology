@@ -743,7 +743,9 @@ the name or the end of the path of one page on a declared surface, or a
 standard's name, which names the method's standard as the plain form
 does; `--cited <id>` lists each line that holds the id as a whole token.
 A page it cannot find, a heading, alias or id the page does not hold and
-an id no page declares or holds are errors, exit 2, never an empty list. A rename is one edit: rename the
+an id no page declares or holds are errors, exit 2, never an empty list.
+Where the cited page is invalid, the listing names why, says it is
+incomplete and exits 2. A rename is one edit: rename the
 heading and add its earlier anchor to the alias line directly after it.
 Every citer still resolves and `--cited` lists it under each of its names; the
 citers may move to the new name at leisure. A rename that leaves no alias

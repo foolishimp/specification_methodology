@@ -2982,6 +2982,12 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root, bound)
     page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member)
+    # where the cited page's names collide or an alias line is misplaced, the listing is
+    # incomplete: it says so, and the command exits 2
+    collisions = (
+        _alias_collisions((_read_text(page) or "").splitlines())
+        if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES else []
+    )
     names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
     idents: set[str] = set()
     if page is not None and anchor is not None:
@@ -3042,18 +3048,24 @@ def cited_by(definition: Path | str, target: str, store: Any = None) -> dict[str
         "page": None if page is None else _shown(page, bound.root),
         "anchor": anchor,
         "basis_standards": _basis_standing(basis_root, basis_reason),
+        "invalid": [{"path": _shown(page, bound.root), "reason": "; ".join(collisions)}] if collisions else [],
         "count": len(found),
         "citations": found,
     }
 
 
 def render_citations(listing: dict[str, Any]) -> str:
-    """One line per citation, then whether the basis was read, then the count."""
+    """One line per citation, then whether the basis was read, then whether the cited page
+    is invalid, then the count."""
     lines = [f"{item['path']}:{item['line']}: {item['form']}: {item['text']}" for item in listing["citations"]]
     basis = listing.get("basis_standards") or {}
     if basis and not basis.get("read"):
         lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
-    lines.append(f"{listing['count']} citations of {listing.get('target', listing['cited'])}")
+    lines += [f"invalid: {item['path']}: {item['reason']}" for item in listing.get("invalid", [])]
+    lines.append(
+        f"{listing['count']} citations of {listing.get('target', listing['cited'])}"
+        + ("; the listing is incomplete while the page is invalid" if listing.get("invalid") else "")
+    )
     return "\n".join(lines)
 
 
