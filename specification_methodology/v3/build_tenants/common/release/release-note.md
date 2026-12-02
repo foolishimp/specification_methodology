@@ -101,9 +101,10 @@ definition holds or locates, such as a package manifest. Exact values
 appear otherwise only in records a tool generates, in evidence and in a
 release's record. An id is never renumbered or reused, and a repetition a
 reader needs is generated from its binding place. A cited heading that is renamed keeps
-its earlier anchor as an alias on the line after it, so a rename changes no
-citer, and a design record whose status is superseded keeps the identities
-and citations it was decided with.
+its earlier anchor as an alias on the line directly after it, so a rename
+changes no citation, and the names record makes the check report a rename
+that leaves no alias; a design record whose status is superseded keeps the
+identities and citations it was decided with.
 
 Adoption: a Product records that it has adopted the rule in its Product
 Definition, at `constitution.stdo.adopted`. The definition template records
@@ -123,23 +124,26 @@ pages cite the method's standards in plain words. The bootstrapping procedure, t
 for writing a specification artifact, the `bootstrap` and `ticket-build`
 frames and Getting Started's New Project route to the rule.
 
-The check reads forms, not meaning, and
-[PRODUCT_DEFINITION, Known limits](../standards/PRODUCT_DEFINITION.md#known-limits)
-lists what binds the author: the forms the check does not resolve, such
-as prose that names a section or a comment in a code file, are not listed
-by `--cited` and do not change on a rename.
+The check does not decide two things that only meaning tells apart from
+domain prose, an ordinal before a noun that names neither a part of a page
+nor an element kind and prose that names a section's subject without a
+citation form; an author cites such a thing by its id or by a link, as
+[PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check)
+states.
 
 The method keeps the rule in its own payload:
 
 - Headings lose their numbers, and every section reference of the
-  standards, the plugin and the templates names the member and the heading.
+  standards, the plugin and the templates names the heading: by a link
+  within its own page, and with the member's name where it cites
+  another.
   SPEC_METHOD's section Evidence is retitled Evidence of claims and keeps
   `evidence` as its alias, so a citation of the earlier heading still
   resolves.
 - Each row of a family table carries an id in a first Id column, and its
   consumers cite the row by that id. CONFORMANCE's discriminators are cited
-  by their ids, J1 to J52, and the ten pillar contributions take the ids
-  PL-1 to PL-10.
+  by their ids, and the pillar contributions take ids of their own, which
+  FOUNDATIONS, Foundation to law lists.
 - The templates ask for the binding, not a copied value: the frame-basis
   template names the basis the Product Definition binds and the member's
   entry in the installed release's manifest, and the composition contract
@@ -354,7 +358,7 @@ the Reference check names, against the cited page's present headings, an
 override's own `uri` against the Product's pages, and reports one that
 resolves to nothing as a dead citation, as it reports a cited id that no
 page of the Product and no standard of the basis declares, such as
-REQ-LOAN-099 beside a declared REQ-LOAN-001, and a link to a page that
+`REQ-LOAN-099` beside a declared `REQ-LOAN-001`, and a link to a page that
 does not exist, with or without a fragment; where another page of the
 Product now holds a heading a link names, the message gives the link to
 write. `--cited` lists what cites a page, a heading or an id, a heading's

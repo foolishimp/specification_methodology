@@ -4813,20 +4813,58 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertNotIn("`SPEC_METHOD.md`", template)
         self.assertIn("SPEC_METHOD, Requirement categories and classification", template)
 
-    def test_the_known_limits_are_stated(self) -> None:
-        """Findings 4, 6 and 7 and the forms not resolved on a rename: stated, not built."""
-        limits = self.section("standards/PRODUCT_DEFINITION.md", "known-limits")
-        for words in ("prose that names a section", "do not change on a rename", "`the third alert kind`", "Release 2"):
-            self.assertIn(words, limits)
-        # built since: the names record judges a rename without its alias and the last id of a
-        # shape; domain text that names its own outside thing is not reported (REPAIR11 A8); an
-        # id one letter from a declared form is reported with the nearest id (REPAIR11 A9)
-        for words in ("bound to that shorter heading", "removing the last id", "`recipe step 1`", "write it in code",
-                      "REQ-STOK-002", "SQLite 3.45", "Larder 2", "an HTML anchor", "a bare path", "lower case"):
-            self.assertNotIn(words, limits)
-        self.assertIn("`a recipe card lists step 1`", check := self.words("standards/PRODUCT_DEFINITION.md"))
+    # The forms the rule forbids that the Reference check shows as examples, from the third cold
+    # review's list of examples a model could copy (rc.10-cold, selfcheck-bad-examples.txt) and the
+    # forms the section names since.
+    FORBIDDEN_EXAMPLES = (
+        "REQ-LOAN-099", "REQ-LOAN-001", "REQ-STOK-002", "REQ-STOCK-002", "REQ-FOO-001", "GLOSARY",
+        "the former", "the latter", "Release 2", "#9-evidence", "#notes-1", "SPEC_METHOD 9", "EVALUATION 4.2",
+        "as described in 4.2", "see 3.1", "Larder 2", "SQLite v3", "larder-1.2.md", "L10-L20",
+        "#/constitution/entrypoints/0", "the paragraph before", "the table above the requirements",
+        "the requirement that follows", "earlier in this page", "the waiver later on", "the value listed first",
+        "Python 3.13", "SQLite 3.45", "macOS 14.5", "Larder 1.0", "the third alert kind",
+        "step 3 of the allocation procedure", "the files below", "stable-v1",
+    )
+
+    def test_the_reference_check_shows_each_forbidden_form_in_code(self) -> None:
+        """REPAIR11 B2: in PRODUCT_DEFINITION, Reference check, every forbidden form shown as an
+        example sits in a code span, never in running prose a model could copy."""
+        text = self.section("standards/PRODUCT_DEFINITION.md", "reference-check")
+        spans = [match.span(2) for match in re.finditer(r"(`+)(.+?)\1", text)]
+        prose = []
+        for example in self.FORBIDDEN_EXAMPLES:
+            for match in re.finditer(re.escape(example), text):
+                if not any(start <= match.start() and match.end() <= end for start, end in spans):
+                    prose.append(text[max(0, match.start() - 40): match.end() + 20])
+        self.assertEqual(prose, [])
+
+    def test_no_known_limit_remains_but_the_two_the_executive_accepted(self) -> None:
+        """REPAIR11 B4 and R-B2: what was stated as a known limit is built; the check's scope,
+        code and data that are not prose, is stated once in present tense; the two things the
+        check does not decide are stated in two sentences with what an author does instead, and
+        in the release note in one; "Release 2" is reported."""
+        guide = SOURCE / "standards/PRODUCT_DEFINITION.md"
+        self.assertNotIn("known-limits", {
+            reference_binding._anchor_slug(title) for _, title in reference_binding._headings(guide.read_text().splitlines())
+        })
+        check = self.section("standards/PRODUCT_DEFINITION.md", "reference-check")
+        note = self.words("release/release-note.md")
+        for text in (check, note):
+            self.assertNotRegex(text.lower(), r"known limit|these limits|pass unreported|stay the author's")
+        self.assertIn("a citation written whole inside code, a comment in a code file and a string in a JSON file "
+                      "other than a Product Definition are code or data", check)
+        accepted = re.search(r"Two things only meaning tells apart from domain prose, and the check does not decide "
+                             r"them: ([^.]*)\. (An author cites such a thing by its id or by a link to its heading[^.]*)\.",
+                             check)
+        self.assertIsNotNone(accepted)
+        self.assertIn("`the third alert kind`", accepted[1])
+        self.assertIn("prose that names a section's subject without a citation form", accepted[1])
+        self.assertRegex(note, r"The check does not decide two things that only meaning tells apart from domain prose, "
+                               r"[^.]*; an author cites such a thing by its id or by a link")
+        self.assertIn("`Release 2`", check)
+        self.assertIn("`a recipe card lists step 1`", check)
         self.assertIn("stdo record-names --definition <definition> --write", check)
-        self.assertIn("PRODUCT_DEFINITION.md#known-limits", self.words("release/release-note.md"))
+        self.assertNotIn("#known-limits", note)
 
     def test_the_heading_map_is_shipped_generated_and_current(self) -> None:
         """Finding 9: the payload ships the map from the predecessor's numbered headings,

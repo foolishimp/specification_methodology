@@ -590,8 +590,8 @@ thing by its place in a list a direction from the citing text points to,
 or by its place in a declared list, such as `the value listed first`, which
 gives the order of a list a meaning that only a name holds; a
 part of a page named by its neighbour or by its direction from the citing
-text; a direction that alone stands for what it cites; "the former" or
-"the latter" before a mark or a verb; a part of a page placed by another
+text; a direction that alone stands for what it cites; `the former` or
+`the latter` before a mark or a verb; a part of a page placed by another
 place, such as `the paragraph before`, `the paragraph after its table` or
 `the table above the requirements`, where "before" or "after" is followed
 by no object, a pronoun, a part of a page, a name, a link or code, which
@@ -774,13 +774,13 @@ copies a workspace, and the ids declared in it count for that tree alone.
 The report lists the ids it learned as `declared_ids`. A token
 shaped like a declared id, with the same prefix and the same kind of
 ending, digits or letters, that no page of the Product and no standard of
-the basis declares is a dead citation, such as REQ-LOAN-099 beside a declared
-REQ-LOAN-001. A token whose prefix is one letter added, removed, changed
+the basis declares is a dead citation, such as `REQ-LOAN-099` beside a declared
+`REQ-LOAN-001`. A token whose prefix is one letter added, removed, changed
 or swapped from a declared prefix, in a part of three letters or more, is
 also a dead citation, and its message names the nearest declared id, such
-as REQ-STOK-002 beside a declared REQ-STOCK-002; a token of no declared
-shape and near none, such as SHA-256 or REQ-FOO-001 where no page declares
-a REQ-FOO form, and an id in code or inside a link, which the link
+as `REQ-STOK-002` beside a declared `REQ-STOCK-002`; a token of no declared
+shape and near none, such as SHA-256 or `REQ-FOO-001` where no page declares
+a `REQ-FOO` form, and an id in code or inside a link, which the link
 resolves, are not read as one. A
 label after an id, "ID (x)", cites the label (x) that the section ID's
 heading opens writes, or one section under that heading, to the next
@@ -792,7 +792,7 @@ declared surface holds `standards/SPEC_METHOD.md`, that tree's. A page of
 the Product with the same name changes nothing. A name that is no standard
 is a dead citation where a page of the Product has that name, since that
 page is cited by a relative link, or where it is a near spelling of a
-standard's name, such as GLOSARY; other capitals before a comma, such as
+standard's name, such as `GLOSARY`; other capitals before a comma, such as
 "JSON, Markdown", cite nothing. A plain citation is resolved against the
 names its member really holds, never by a guess at where a heading ends: it
 binds the longest heading whose words the citation carries in full, the
@@ -843,10 +843,18 @@ each names its thing by name, so an edit that moves it changes none of
 them, and the check reads the citations they hold. A heading of the same
 page named by its words alone in parentheses, such as `(Intake)`, is an
 unlinked citation, a breach: no rename keeps it, so the check reports it
-with the same-page link to write. Prose such as `the Product Terms section
-of PRODUCT`, a comment in a code file and a string in a JSON file other
-than a Product Definition are not resolved, and `--cited` does not list
-them: on a rename they stay the author's to change (P3, P5).
+with the same-page link to write. The check reads the prose of the
+surfaces the definition declares: a citation written whole inside code, a
+comment in a code file and a string in a JSON file other than a Product
+Definition are code or data, cite nothing the check resolves and are not
+listed by `--cited` (P3, P5).
+
+Two things only meaning tells apart from domain prose, and the check does
+not decide them: an ordinal before a noun that names neither a part of a
+page nor an element kind, such as `the third alert kind`, and prose that
+names a section's subject without a citation form, such as `the Product
+Terms section of PRODUCT`. An author cites such a thing by its id or by a
+link to its heading, which the check resolves and a rename keeps (P3, P5).
 
 `--cited <page>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading under any of its names, or of a declared
@@ -945,19 +953,6 @@ section-number message gives the present heading it maps where the line
 names a member and the map holds that member's number, and a link into a release of the method, by its release address or
 an address in the repository `constitution.stdo.source` names, is told the
 standard's plain form with the present heading (P5, P6).
-
-#### Known limits
-
-The check reads forms, not meaning, and these limits bind the author
-(P5, P6):
-
-- The forms the check does not resolve, prose that names a section, a
-  comment in a code file and a string in a JSON file other than a Product
-  Definition, are not listed by `--cited` and do not change on a rename.
-- Other forms pass unreported: a number after "release",
-  which is also a verb, such as Release 2; an ordinal before a kind
-  that is neither a part of a page nor an element kind, such as `the third
-  alert kind`; and a whole citation inside code.
 
 ## Bounded-context semantic resolution
 
