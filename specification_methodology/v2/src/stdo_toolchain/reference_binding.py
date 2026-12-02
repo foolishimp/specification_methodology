@@ -19,11 +19,16 @@ the files, never from a list of files:
 - A declared surface or located page that is a symlink and a page (Markdown,
   text or JSON by its extension, or any file without a NUL byte) that is not
   UTF-8 text make the report invalid, as do a path the caller names that does
-  not exist and a run that reads no file. A declared surface not yet written,
+  not exist and a run that reads no authored page, only the definition or
+  nothing, whether it is narrowed or not. A record root or check fixtures the
+  definition declares that equal or contain a declared goals, WHAT, common
+  HOW, design or reference-frame-basis surface or a located page make it
+  invalid too, naming both. A declared surface not yet written,
   as in a Product under construction, a symlink inside a declared surface,
   which the walk does not follow, and a binary file that is not a page are not
   read. The report lists every file and directory on a declared surface that
-  it did not read, with the reason.
+  it did not read, with the reason, and its text names each declared surface
+  not yet written beside its summary.
 - Check fixtures a build tenant declares (`fixtures`) hold breaches on
   purpose, as test inputs; they are not authored pages and are not checked.
   Each lies inside the tenant's root and is not the root itself, or the
@@ -53,9 +58,10 @@ the files, never from a list of files:
   - text kept verbatim from a third party, a file named as a licence or
     notice, is not an authored page.
   A file name, an attribute or a release-note name never exempts a Markdown
-  page on a surface the definition declares as goals, WHAT, design, common
-  HOW, a reference-frame basis or a bootstrap target; and a JSON file is a
-  binding place by its kind only where the definition locates it.
+  or text page on a surface the definition declares as goals, WHAT, design,
+  common HOW, a reference-frame basis or a bootstrap target; there they
+  apply to a data record, such as a JSON file. A JSON file is a binding place
+  by its kind only where the definition locates it.
   The bootstrap block in any file that is not a declared target, such as the
   setup template it is generated from, is authored and checked.
 - A protocol or scheme identifier that a schema fixes is an id, as the rule
@@ -156,13 +162,29 @@ PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
     "evidence-record": EXACT_VALUE_KINDS | {"dead-citation"},
 }
 SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
-# The surfaces whose Markdown pages no file name, attribute or release-note
-# name exempts: the definition declares them as goals, WHAT or design.
+# The surfaces whose Markdown and text pages no file name, attribute or
+# release-note name exempts: the definition declares them as goals, WHAT, design,
+# common HOW, a reference-frame basis or a bootstrap target.
 PROTECTED_SURFACES = frozenset(
     {"goals", "intent", "product", "specification", "how-common", "design",
      "reference-frame-basis", "agent-bootstrap"}
 )
+# The surfaces and pages a place the definition declares as records or as check
+# fixtures may not equal or contain, each with the words the report names it by.
+NEVER_EXEMPT: dict[str, str] = {
+    "goals": "goals surface",
+    "intent": "intent surface",
+    "product": "product surface",
+    "specification": "specification surface",
+    "how-common": "common HOW surface",
+    "design": "design surface",
+    "reference-frame-basis": "reference-frame basis",
+    "located page": "located page",
+}
 _MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
+# A page no name or attribute exempts on such a surface: Markdown or text by its
+# extension. A JSON file there is a data record.
+_PROTECTED_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt"}
 # A page by its extension: a file of these kinds that is not UTF-8 text makes
 # the report invalid. Any other file is a page unless it holds a NUL byte.
 _PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
@@ -170,10 +192,11 @@ _PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
 _VERSION_CONTROL_STORES = frozenset({".git", ".hg", ".svn", ".bzr"})
 # A Product under construction declares surfaces before it writes them: such a
 # surface is not read and does not make the report invalid. A path the caller
-# names that does not exist, and a run that reads no file, do.
+# names that does not exist, and a run that reads no authored page, only the
+# Product Definition or nothing, do.
 NOT_YET_WRITTEN = "declared, not yet written"
 NAMED_ABSENT = "named path does not exist"
-READ_NOTHING = "no file read"
+READ_NOTHING = "no authored page read"
 
 # The Adoption clause of Reference binding: the rule is a predicate over a
 # Product's pages once the Product records, in its definition, that it has
@@ -612,17 +635,45 @@ def definition_surfaces(path: Path | str) -> Surfaces:
         basis_values.add(stdo_basis["manifest_sha256"])
 
     records: list[Path] = []
+    # Each place the definition declares that the check does not read, with what it is.
+    exempting: list[tuple[Path, str]] = [(path, "check fixtures the definition declares") for path in fixtures]
     tickets = ticketing.get("tickets") or {}
-    for reference in [tickets.get("root"), *((tickets.get("lanes") or {}).values())]:
+    lanes = tickets.get("lanes") or {}
+    for reference, what in [
+        (tickets.get("root"), "the ticket root"),
+        *((value, f"the ticket lane {name}") for name, value in (lanes.items() if isinstance(lanes, dict) else [])),
+    ]:
         resolved = _local_reference(reference, root, "ticket root")
         if resolved is not None:
             records.append(resolved)
+            exempting.append((resolved, f"{what}, a record root the definition declares,"))
     for carrier in ("comments", "sprints"):
         value = ticketing.get(carrier)
         if isinstance(value, dict):
             resolved = _local_reference(value.get("root"), root, f"{carrier} root")
             if resolved is not None:
                 records.append(resolved)
+                exempting.append((resolved, f"the {carrier} root, a record root the definition declares,"))
+    # A place that is not read may not equal or contain a declared surface or a located
+    # page the check reads: it would take that page out of the check unseen. Such a
+    # definition makes the report invalid, naming both.
+    must_read = [(label, path) for label, path in surfaces if label in NEVER_EXEMPT] + [
+        ("located page", page) for page, _ in located
+    ]
+    held_by: dict[Path, list[str]] = {}
+    for place, what in exempting:
+        held = [
+            f"{NEVER_EXEMPT.get(label, label)} {_shown(path, root)}"
+            for label, path in must_read
+            if path == place or _within(path, place)
+        ]
+        if held:
+            reasons = held_by.setdefault(place, [])
+            reason = f"{what} contains the declared {', '.join(dict.fromkeys(held))}"
+            if reason not in reasons:
+                reasons.append(reason)
+    for place, reasons in held_by.items():
+        problems.append((place, "; ".join(reasons)))
     adopted = ((document.get("constitution") or {}).get("stdo") or {}).get("adopted")
     return Surfaces(
         definition, root, tuple(surfaces), tuple(records), frozenset(targets),
@@ -1754,9 +1805,9 @@ def _place(
     """(place, reason) for one file: its place by kind, and, for a place that is
     not read as a page, the reason the report gives.
 
-    `protected` marks a Markdown page on a surface the definition declares as
-    goals, WHAT, design, common HOW, a reference-frame basis or a bootstrap
-    target: no file name, attribute or release-note name exempts it.
+    `protected` marks a Markdown or text page on a surface the definition
+    declares as goals, WHAT, design, common HOW, a reference-frame basis or a
+    bootstrap target: no file name, attribute or release-note name exempts it.
     """
     resolved = path.resolve()
     if any(_within(resolved, fixture) for fixture in fixtures):
@@ -1875,7 +1926,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
             (invalid if bad else not_read)[path] = reason
             continue
         document = _json_document(path, text)
-        protected = path.suffix.lower() in _MARKDOWN_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
+        protected = path.suffix.lower() in _PROTECTED_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
         place, reason = _place(
             path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions
         )
@@ -1942,8 +1993,10 @@ def check_references(
 
     The report is a predicate where the definition records the Product's
     adoption of the rule, and otherwise a measure. A declared surface or
-    located page that is a symlink, a page that is not UTF-8 text, a path in
-    `paths` that does not exist and a run that reads no file make it invalid.
+    located page that is a symlink, a record root or check fixtures that equal
+    or contain a declared surface or located page the check reads, a page that
+    is not UTF-8 text, a path in `paths` that does not exist and a run that
+    reads no authored page, only the definition or nothing, make it invalid.
     It lists every file and directory on a declared surface that it did not
     read, with the reason, among them a declared surface not yet written and a
     symlink inside a declared surface, which its walk does not follow. A heading citation that
@@ -1965,7 +2018,8 @@ def check_references(
     protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
     texts = {path: text for path, text in pages.texts.items() if chosen(path)}
     documents, place_of = pages.documents, pages.place_of
-    if selected and not absent and not texts and not any(chosen(path) for path in labels):
+    if selected and not absent and not texts and not any(chosen(path) for path in labels) and not bound.problems:
+        # a definition whose declarations make the report invalid is reported as such
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(labels, basis_root, bound.root)
@@ -2027,10 +2081,17 @@ def check_references(
         by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
     problems = {path for path, _ in bound.problems}
     files_checked = sum(len(value) for key, value in places.items() if key not in SKIPPED_PLACES)
-    # A named path that does not exist, and a run that read no file, check nothing: the report is invalid.
+    # The authored pages read: every file checked but the Product Definitions.
+    definitions = {_shown(path, bound.root) for path in bound.definitions}
+    pages_checked = sum(
+        1 for key, value in places.items() if key not in SKIPPED_PLACES for shown in value if shown not in definitions
+    )
+    # A named path that does not exist, and a run that read no authored page, only the
+    # definition or nothing, check nothing: the report is invalid, on a full run as on a
+    # narrowed one.
     for value in absent:
         invalid.setdefault(value, NAMED_ABSENT)
-    if not files_checked:
+    if not pages_checked:
         for value in [value for value in selected if value not in absent] if selected else [bound.root]:
             invalid.setdefault(value, READ_NOTHING)
     report: dict[str, Any] = {
@@ -2076,7 +2137,8 @@ def check_references(
 
 def render_text(report: dict[str, Any]) -> str:
     """One line per breach, each invalid entry and each entry not read, then the
-    summary by kind, then the standing of a measure."""
+    summary, the declared surfaces not yet written, the summary by kind, and the
+    standing of a measure."""
     lines = [
         f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
         for item in report["breaches"]
@@ -2087,6 +2149,8 @@ def render_text(report: dict[str, Any]) -> str:
         f"unresolved: {item['path']}:{item['line']}: {item['text']}: {item['reason']}"
         for item in report.get("citations_unresolved", [])
     ]
+    # The declared surfaces not yet written, also beside the summary, where a reader of it sees them.
+    unwritten = [item["path"] for item in report.get("not_read", []) if item["reason"] == NOT_YET_WRITTEN]
     exempt = ", ".join(
         f"{key} {len(value)}"
         for key, value in report["places"].items()
@@ -2099,6 +2163,8 @@ def render_text(report: dict[str, Any]) -> str:
         + (f"; {len(report['invalid'])} invalid" if report.get("invalid") else "")
         + (f"; {len(report['not_read'])} not read" if report.get("not_read") else "")
     )
+    if unwritten:
+        lines.append(f"{NOT_YET_WRITTEN}, so not read: " + ", ".join(unwritten))
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )

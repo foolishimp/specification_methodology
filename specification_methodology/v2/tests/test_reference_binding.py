@@ -1445,6 +1445,30 @@ class NoSilencing(unittest.TestCase):
                 report["not_read"],
             )
 
+    def test_a_text_page_on_a_specification_or_design_surface_is_never_exempt(self) -> None:
+        """The recheck's R-6: a name or an attribute exempts a data record, and a page on an
+        implementation surface, never a Markdown or text page on a declared specification or
+        design surface."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            for page in ("specification/requirements/NOTICE.txt", "specification/requirements/REQS.txt",
+                         "build_tenants/main/design/CHANGES.txt", "build_tenants/main/src/NOTICE.txt"):
+                write(root / page, SILENCED)
+            write(root / "specification/requirements/rules.json", json.dumps({"note": SILENCED}) + "\n")
+            write(root / ".gitattributes",
+                  "specification/requirements/REQS.txt linguist-generated\nspecification/requirements/rules.json linguist-generated\n")
+            report = check_references(definition)
+            for page in ("specification/requirements/NOTICE.txt", "specification/requirements/REQS.txt",
+                         "build_tenants/main/design/CHANGES.txt"):
+                self.assertEqual(sorted(self.kinds_in(report, page)), sorted(SILENCED_KINDS), page)
+            # a data record marked generated, and a notice on an implementation surface, are not pages of the rule
+            self.assertIn({"path": "specification/requirements/rules.json", "reason": "generated record: marked linguist-generated"},
+                          report["not_read"])
+            self.assertIn({"path": "build_tenants/main/src/NOTICE.txt", "reason": "third-party text: named as a licence or notice"},
+                          report["not_read"])
+
     def test_a_kind_value_alone_makes_no_binding_place_and_no_frame_declaration(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -1603,6 +1627,7 @@ class NoSilencing(unittest.TestCase):
 
 
 NOT_YET = "declared, not yet written"
+READ_NOTHING = "no authored page read"
 
 
 def set_up_product(root: Path) -> Path:
@@ -1687,17 +1712,159 @@ class UnderConstruction(unittest.TestCase):
             (code_surface / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
             report = check_references(definition, [code_surface])
             self.assertEqual(report["files_checked"], 0)
-            self.assertEqual(report["invalid"], [{"path": "build_tenants/main/code", "reason": "no file read"}])
+            self.assertEqual(report["invalid"], [{"path": "build_tenants/main/code", "reason": READ_NOTHING}])
             self.assertEqual(
                 report["not_read"], [{"path": "build_tenants/main/code/logo.png", "reason": "binary file, not a page"}]
             )
             # a measure too: whatever the standing, a run that read nothing exits 2
             code, text = run_main("check-references", "--definition", str(definition), str(code_surface))
             self.assertEqual(code, 2, text)
-            self.assertIn("invalid: build_tenants/main/code: no file read", text.splitlines())
+            self.assertIn(f"invalid: build_tenants/main/code: {READ_NOTHING}", text.splitlines())
             write(code_surface / "main.py", "print('hello')\n")
             report = check_references(definition, [code_surface])
             self.assertEqual((report["invalid"], report["files_checked"]), ([], 1))
+
+
+class DeclaredPlacesHideNoPage(unittest.TestCase):
+    """The recheck's R-5: the definition's own declarations take no authored page out of the
+    check unseen. A record root or check fixtures that equal or contain a declared goals,
+    WHAT, common HOW, design or reference-frame-basis surface or a located page make the
+    report invalid, naming both; a run that reads no authored page, only the definition or
+    nothing, is invalid on a full run as on a narrowed one; and the text names each declared
+    surface not yet written beside its summary."""
+
+    def declare(self, definition: Path, change) -> None:
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        change(document)
+        write(definition, json.dumps(document, indent=2) + "\n")
+
+    def test_a_record_root_or_check_fixtures_that_hold_a_declared_surface_make_the_report_invalid(self) -> None:
+        cases = {
+            "comments root declared as the whole Product": (
+                lambda d: d["ticketing"]["comments"].update(root="./"),
+                ".", "the comments root, a record root the definition declares, contains the declared ",
+                ["goals surface specification/GOALS.md", "specification surface specification/requirements",
+                 "design surface build_tenants/main/design", "located page specification/PRODUCT.md"],
+            ),
+            "a ticket lane declared as the specification folder": (
+                lambda d: d["ticketing"]["tickets"]["lanes"].update(completed="./specification/"),
+                "specification", "the ticket lane completed, a record root the definition declares, contains the declared ",
+                ["intent surface specification/INTENT.md", "product surface specification/PRODUCT.md",
+                 "specification surface specification/requirements"],
+            ),
+            "a sprints root declared as the goals page": (
+                lambda d: d["ticketing"]["sprints"].update(root="./specification/GOALS.md"),
+                "specification/GOALS.md", "the sprints root, a record root the definition declares, contains the declared ",
+                ["goals surface specification/GOALS.md"],
+            ),
+            "a tenant's design declared as its check fixtures": (
+                lambda d: d["how"]["build_tenants"][0].update(fixtures=["./build_tenants/main/design/"]),
+                "build_tenants/main/design", "check fixtures the definition declares contains the declared ",
+                ["design surface build_tenants/main/design"],
+            ),
+        }
+        for name, (change, place, opening, named) in cases.items():
+            for adopted in (True, False):
+                with self.subTest(name, adopted=adopted), tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    definition = product(root)
+                    if adopted:
+                        record_adoption(definition)
+                    (root / "specification/INTENT.md").write_text((root / "specification/INTENT.md").read_text() + SILENCED)
+                    self.declare(definition, change)
+                    report = check_references(definition)
+                    self.assertEqual([item["path"] for item in report["invalid"]], [place])
+                    reason = report["invalid"][0]["reason"]
+                    self.assertTrue(reason.startswith(opening), reason)
+                    for surface in named:
+                        self.assertIn(surface, reason)
+                    self.assertFalse(report["valid"])
+                    code, text = run_main("check-references", "--definition", str(definition))
+                    self.assertEqual(code, 2, text)
+                    self.assertIn(f"invalid: {place}: {reason}", text.splitlines())
+                    # narrowed to a page elsewhere, the report is still invalid: the definition is
+                    code, text = run_main("check-references", "--definition", str(definition), "--json",
+                                          str(root / "build_tenants/main/src"))
+                    self.assertEqual(code, 2, text)
+                    self.assertIn(report["invalid"][0], json.loads(text)["invalid"])
+
+    def test_a_record_root_inside_a_surface_and_fixtures_inside_a_tenant_keep_the_report_valid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            self.declare(definition, lambda d: (
+                d["what"].update(specification=["./specification/"]),
+                d["ticketing"]["tickets"]["lanes"].update(completed="./specification/tickets/"),
+                d["how"]["build_tenants"][0].update(fixtures=["./build_tenants/main/src/fixtures/"]),
+            ))
+            write(root / "specification/tickets/T-1.md", SILENCED)
+            write(root / "build_tenants/main/src/fixtures/git.txt", SILENCED)
+            report = check_references(definition)
+            self.assertEqual((report["valid"], report["invalid"], lines_of(report)), (True, [], []))
+            self.assertIn({"path": "specification/tickets", "reason": "record root the definition declares"}, report["not_read"])
+
+    def test_a_run_that_reads_only_the_definition_is_invalid_full_or_narrowed(self) -> None:
+        def mistyped(d: dict) -> None:
+            for key in ("intent", "product"):
+                d["what"][key] = f"./specification/X{key}.md"
+            d["what"]["specification"] = ["./specification/Xreq/"]
+            d["ticketing"]["goals"] = "./specification/XGOALS.md"
+            d["reference_frame_bases"][0]["uri"] = "./specification/XRFB.md"
+            d["constitution"]["agent_bootstrap"]["targets"] = ["./XAGENTS.md"]
+            d["how"]["build_tenants"][0].update(design=["./Xbt/design/"], implementation=["./Xbt/"])
+
+        for adopted in (True, False):
+            with self.subTest(adopted=adopted), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                if adopted:
+                    record_adoption(definition)
+                (root / "specification/PRODUCT.md").write_text((root / "specification/PRODUCT.md").read_text() + SILENCED)
+                self.declare(definition, mistyped)
+                report = check_references(definition)
+                # the one file read is the definition: no authored page was read
+                self.assertEqual((report["files_checked"], report["breaches"]), (1, []))
+                self.assertEqual(report["invalid"], [{"path": ".", "reason": READ_NOTHING}])
+                self.assertFalse(report["valid"])
+                code, text = run_main("check-references", "--definition", str(definition))
+                self.assertEqual(code, 2, text)
+                self.assertIn(f"invalid: .: {READ_NOTHING}", text.splitlines())
+                # narrowed to the definition alone, the same
+                narrowed = check_references(definition, [definition])
+                self.assertEqual(narrowed["invalid"], [{"path": "stdo_default.json", "reason": READ_NOTHING}])
+        # a Product just set up, its first pages written and other surfaces not yet, stays valid
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = set_up_product(Path(temporary))
+            record_adoption(definition)
+            report = check_references(definition)
+            self.assertEqual((report["valid"], report["invalid"]), (True, []))
+            self.assertGreater(report["files_checked"], 1)
+
+    def test_the_text_names_each_declared_surface_not_yet_written_beside_its_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = set_up_product(root)
+            record_adoption(definition)
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            lines = text.splitlines()
+            summary = next(index for index, line in enumerate(lines) if line.startswith("0 breaches in "))
+            self.assertEqual(
+                lines[summary + 1],
+                f"{NOT_YET}, so not read: build_tenants/main/code, build_tenants/main/design, "
+                "build_tenants/main/tests, specification/GOALS.md",
+            )
+            self.assertTrue(lines[summary + 2].startswith("by kind: "))
+            # a typo in a declared surface is named there too: the report reads as a Product under construction
+            self.declare(definition, lambda d: d["what"].update(specification=["./specification/requirments/"]))
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            self.assertIn("specification/requirments", next(
+                line for line in text.splitlines() if line.startswith(f"{NOT_YET}, so not read: ")))
+            # a report with every surface written says nothing of the kind
+            code, text = run_main("check-references", "--definition", str(product(root / "written")))
+            self.assertNotIn(f"{NOT_YET}, so not read", text)
 
 
 class MethodReleaseAtTheBasis(unittest.TestCase):
