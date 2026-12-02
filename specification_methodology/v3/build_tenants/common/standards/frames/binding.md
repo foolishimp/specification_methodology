@@ -29,7 +29,7 @@ Routes, in bytes:
 2. [SPEC_METHOD, Ambiguity governance and lifecycle](../SPEC_METHOD.md#ambiguity-governance-and-lifecycle): 4105.
 3. [FOUNDATIONS, Ontology](../FOUNDATIONS.md#ontology): 23340.
 4. [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
-5. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794.
+5. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
 6. [AXIOMATIC_CALCULUS, AC-018 Structural and semantic separation](../AXIOMATIC_CALCULUS.md#ac-018-structural-and-semantic-separation): 562.
 7. [AXIOMATIC_CALCULUS, AC-019 Valid model](../AXIOMATIC_CALCULUS.md#ac-019-valid-model): 993.
 8. [ACTIVATION, Effects](../ACTIVATION.md#effects): 3679.
@@ -69,7 +69,7 @@ Read first: routes 1, 4 and 10; once, on first adopting any shipped frame, the [
 
 ## Capability Envelope
 
-Bytes: routes 277959; read first 19294; bound outside the routes 44897.
+Bytes: routes 277986; read first 19294; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

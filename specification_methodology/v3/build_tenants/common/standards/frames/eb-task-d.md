@@ -38,7 +38,7 @@ Routes, in bytes:
 11. [ACTIVATION, Construction availability](../ACTIVATION.md#construction-availability): 3011.
 12. [ACTIVATION, Disposition](../ACTIVATION.md#disposition): 2415.
 13. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552.
-14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794.
+14. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
 15. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239.
 16. [ASSURANCE, Testing evidence composition](../ASSURANCE.md#testing-evidence-composition): 1926.
 17. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; family-table rows F3-R2, F3-R7, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
@@ -81,7 +81,7 @@ Read first: routes 3, 4, 6, 9 and 12; once, on first adopting any shipped frame,
 
 ## Capability Envelope
 
-Bytes: routes 294095; read first 18909; bound outside the routes 44897.
+Bytes: routes 294122; read first 18909; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 

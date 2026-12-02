@@ -193,7 +193,7 @@ A constructor's self-review is construction output, not assessment. Where
 promotion needs independent assessment, the assessor evaluates the exact
 live subject, authority paths, proof and installed state, not the
 constructor's summary (P6, and P0 with its premise that a step's output is
-a candidate until evaluated; and the instance premise of [Foundation to law: claims, evidence, assessment and acceptance](#foundation-to-law-claims-evidence-assessment-and-acceptance) that a constructing actor may be fallible).
+a candidate until evaluated; and the instance premise of [Foundation to law: claims, evidence, assessment and acceptance](#foundation-to-law-claims-evidence-assessment-and-acceptance) that a constructing actor may be probabilistic or otherwise fallible).
 This section decides what counts as independent assessment. Which
 boundaries require it is a policy choice of the Spec Method, owned by
 [TICKETS, Execution and verification authority separation (UP-007)](TICKETS.md#execution-and-verification-authority-separation-up-007);

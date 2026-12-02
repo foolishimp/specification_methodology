@@ -48,7 +48,7 @@ Routes, in bytes, each with what it decides:
 19. [ACTIVATION, Work state and restart](../ACTIVATION.md#work-state-and-restart): 20397; how interrupted work resumes.
 20. [ACTIVATION, The workspace and an actor's account](../ACTIVATION.md#the-workspace-and-an-actors-account): 3858, within route 19; whether a retained summary still holds.
 21. [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5552; whether a prior result still holds.
-22. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794; whether an assessment counts as independent.
+22. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether an assessment counts as independent.
 23. [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42046; how a result is refined, and what it establishes.
 24. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611; which authority each decision needs, and what creates none.
 25. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; what counts as evidence.
@@ -86,7 +86,7 @@ Read first: routes 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10; once, on first adopting any
 
 ## Capability Envelope
 
-Bytes: routes 173619; read first 19990; bound outside the routes 34161.
+Bytes: routes 173646; read first 19990; bound outside the routes 34161.
 
 Independence: none claimed; where the boundary requires it, the work result goes to an evaluation independent of its author ([TICKETS UP-007](../TICKETS.md#execution-and-verification-authority-separation-up-007)).
 

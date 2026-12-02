@@ -28,7 +28,7 @@ The owning sections for assessment, review results, recording before return, sto
 Routes, in bytes, each with what it decides:
 
 1. [EVALUATION, Separation](../EVALUATION.md#separation): 3006; which material is evidence, and which defines meaning.
-2. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794; whether the assessment is independent, and the protocol it follows.
+2. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821; whether the assessment is independent, and the protocol it follows.
 3. [EVALUATION, Review results](../EVALUATION.md#review-results): 5239; what the review must return.
 4. [REFERENCE_FRAME, RF-007 Semantic, evidence and verdict separation](../REFERENCE_FRAME.md#rf-007-semantic-evidence-and-verdict-separation): 520; whether the result keeps meaning, evidence and verdict apart.
 5. [REFERENCE_FRAME, Minimal evaluation result](../REFERENCE_FRAME.md#minimal-evaluation-result): 683; which fields the result fills.
@@ -75,7 +75,7 @@ Read first: routes 1, 2, 3, 4, 5, 6 and 13; once, on first adopting any shipped 
 
 ## Capability Envelope
 
-Bytes: routes 120335; read first 18359; bound outside the routes 41522.
+Bytes: routes 120362; read first 18386; bound outside the routes 41522.
 
 Independence: the assessor is not the candidate's author; a fresh context establishes none, and two activations of one model family are not independent for a semantic judgment unless the governing basis says so ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

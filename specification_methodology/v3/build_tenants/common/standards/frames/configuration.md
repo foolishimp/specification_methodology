@@ -36,7 +36,7 @@ Routes, in bytes:
 9. [REFERENCE_FRAME, RF-012 Closed results](../REFERENCE_FRAME.md#rf-012-closed-results): 817.
 10. [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
 11. [REFERENCE_FRAME, The activation packet](../REFERENCE_FRAME.md#the-activation-packet): 3235.
-12. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4794.
+12. [EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment): 4821.
 13. [EXECUTIVE_BASELINE, The executive configuration](../EXECUTIVE_BASELINE.md#the-executive-configuration): 6128.
 14. [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 15. [FOUNDATIONS, Disjointness and independence](../FOUNDATIONS.md#disjointness-and-independence): 969.
@@ -76,7 +76,7 @@ Read first: routes 2, 7, 10, 11 and 17; once, on first adopting any shipped fram
 
 ## Capability Envelope
 
-Bytes: routes 300053; read first 15809; bound outside the routes 44897.
+Bytes: routes 300080; read first 15809; bound outside the routes 44897.
 
 [Common lines](../README.md#capability-envelope).
 
