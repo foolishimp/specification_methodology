@@ -693,8 +693,10 @@ the link's anchor, or declares the id the anchor opens with, it says where
 the heading is now and gives the link to write.
 
 The check resolves these citation forms and no other: a relative Markdown
-link to a page, with or without a fragment, inline or by a reference definition; the plain form with the
-heading's words capitalised, also with the member's name in backticks, such
+link to a page, with or without a fragment, inline or by a reference definition; the plain form, the
+member's name and the heading's words as written, capitals included, which
+the check finds by the capital and small letter its words open with and
+matches to a heading whatever the case of the rest, also with the member's name in backticks, such
 as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
 address in a field of the Product Definition. A sub-part's label after a
 citation, such as ", Fit" after a link to a section whose list names the

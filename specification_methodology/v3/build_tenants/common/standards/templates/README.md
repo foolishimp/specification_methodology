@@ -125,11 +125,12 @@ Replace at least:
 
 Keep `constitution.stdo.adopted`: it records that the Product has adopted
 SPEC_METHOD, Reference binding, from its first page, and the reference check
-holds the Product's pages to that rule. Write each page in the two citation
-forms that the rule gives: a page of the Product by a
-relative Markdown link, such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`,
-and a standard of the method in plain words, such as SPEC_METHOD, Procedures.
-These templates cite in those forms.
+holds the Product's pages to that rule. Write each page in the two ways to
+cite a place that the rule gives: a page of the Product by a relative
+Markdown link, such as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`,
+and a standard of the method in plain words, the member's name and the
+heading's words as written, capitals included, such as SPEC_METHOD,
+Procedures; an element is cited by its id. These templates cite in those ways.
 
 Set `product.bounded_context` to `null` when the product does not claim a
 separate enclosing bounded context. The field is not an exhaustive registry;

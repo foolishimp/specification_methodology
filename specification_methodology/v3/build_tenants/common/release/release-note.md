@@ -79,11 +79,12 @@ adopt it alone and its qualification standing, and states what adopting
   transition evidence, core values, the work result, and citing and
   checking pages; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
   minimal evaluation result, recording before return and core values.
-- A page cites a section of its own Product by a relative Markdown link,
-  such as `[PRODUCT, Product terms](../PRODUCT.md#product-terms)`, a
-  standard of the method in plain words, such as SPEC_METHOD, Procedures,
-  and an element by its id; SPEC_METHOD, Reference binding, gives the two
-  forms. Headings carry no numbers, and no page of the release
+- There are two ways to cite a place, and an element is cited by its id: a
+  page cites a section of its own Product by a relative Markdown link, such
+  as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`, and a standard
+  of the method in plain words, the member's name and the heading's words
+  as written, capitals included, such as SPEC_METHOD, Procedures;
+  SPEC_METHOD, Citing and checking, states them. Headings carry no numbers, and no page of the release
   cites a section by number, a part by its position or a line by its
   number.
 
