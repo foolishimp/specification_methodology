@@ -629,7 +629,7 @@ or rev., are domain text where the sentence names whose they are and that
 owner is an outside thing: after them, "of" and a noun of two words or
 more, such as `clause 4.2 of the marina design standard` or
 `version 2 of its paper shopping list`; before them, the noun they qualify
-after an article or a preposition, such as `freezer section 2` or
+after an article or a preposition, such as `freezer row 2` or
 `the lot log line 12`, or the subject of a verb of having, such as
 `a recipe card lists step 1`; for a version also a noun after a verb, such
 as `holds insurance policy version 2`, or one set off by commas, such as

@@ -13,7 +13,8 @@ no code with the rewrite:
 
 - a Markdown link (or a bare `PAGE.md#anchor`) resolves by its destination:
   the path from the page's directory and the anchor as the heading slug of that
-  tree (GitHub's rule, a repeated slug taking `-1`, `-2`);
+  tree (GitHub's rule, a repeated slug taking `-1`, `-2`), or as an `<a id>` or
+  `<a name>` the page writes, which resolves to the section that holds it;
 - a section sign (`MEMBER §N`, `§N`, `§12 step 2`, `section N`) resolves by
   the member's number-to-heading map, which exists only while headings carry
   numbers; the member is the one named before the sign, the one a list of signs
@@ -55,6 +56,7 @@ from pathlib import Path, PurePosixPath
 TEXT_SUFFIXES = {'.md', '.json', '.py', '.html', '.yaml', '.yml', '.txt', '.sh', '.toml'}
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 HEADING = re.compile(r'^(#{1,6}) (.+?)\s*$')
+ANCHOR_ID = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']""")
 NUMBER = re.compile(r'^(\d+(?:\.\d+)*[A-Z]?)[.)]?\s+(.*)$')
 REGIONS = (('<!-- frame-common:start -->', '<!-- frame-common:end -->'),
            ('<!-- frame-index:start -->', '<!-- frame-index:end -->'))
@@ -94,6 +96,7 @@ class Member:
         self.rel = rel
         self.lines = text.split('\n')
         self.headings = []  # (line index, level, raw title, number, title)
+        ids = {}  # an `id` or `name` attribute's anchor: the section that holds it
         fence = None
         for i, line in enumerate(self.lines):
             f = FENCE.match(line)
@@ -106,6 +109,9 @@ class Member:
             if h:
                 number, title = strip_number(h[2])
                 self.headings.append((i, len(h[1]), h[2], number, title))
+            elif self.headings:
+                for anchor in ANCHOR_ID.findall(line):
+                    ids.setdefault(anchor, len(self.headings) - 1)
         self.slugs = {}
         seen = {}
         for k, (_, _, raw, _, _) in enumerate(self.headings):
@@ -113,6 +119,9 @@ class Member:
             n = seen.get(base, 0)
             seen[base] = n + 1
             self.slugs.setdefault(base if n == 0 else f'{base}-{n}', k)
+        # a link to an alias or a labelled paragraph's id resolves to the section that holds it
+        for anchor, k in ids.items():
+            self.slugs.setdefault(anchor, k)
         self.numbers = {}
         parents = {}
         for k, (_, level, _, number, _) in enumerate(self.headings):
