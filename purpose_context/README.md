@@ -60,7 +60,7 @@ claim; refresh consumer pins after final public bytes are stable.
 The implementation uses Python 3.11+ and the standard library, with no model,
 provider or representation runtime dependency. Release-target indexing follows the
 [method-target policy](skills/stdo-context/references/method-targets.md). The selected
-3.3.0-rc.9 cut is bound to its actual native manifest before packaging. The
+3.3.0-rc.10 cut is bound to its actual native manifest before packaging. The
 Product construction basis remains STDO 3.0.4. Public release and qualification
 are recorded externally for the exact package; a catalog entry supplies neither.
 See [release packaging and migration](RELEASE.md).

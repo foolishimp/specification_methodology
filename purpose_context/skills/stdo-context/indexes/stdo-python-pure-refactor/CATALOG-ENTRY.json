@@ -2,11 +2,11 @@
   "artifacts": {
     "index": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/INDEX.json",
-      "sha256": "84807173f574482bbd18db0ace1878120f44a397259932b005e64431f3087c3f"
+      "sha256": "1f0b0ec19ad60ec7413eb9e10b4b549edebed179c5340adb1ba0822522ed8409"
     },
     "provenance": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PROVENANCE.json",
-      "sha256": "bceb7a085f331da45166ce68f5b0a89524d7d242fb7e34e20ff09232cad8e927"
+      "sha256": "7f7e347dc20e2dbea9a3ed89a41d3fe5d21cb6c7ba82d57df62437ba86f94d0b"
     },
     "purpose": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PURPOSE.json",
@@ -14,10 +14,10 @@
     },
     "sources": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/SOURCES.json",
-      "sha256": "dd65264253c1a36382e29f0ee7eeaa429c13fc25dd447a3b3a85263f4995677d"
+      "sha256": "23c8078f44174ed8ce9114e926ff8156eceb6a8add61c0ee2dee61a825066e57"
     }
   },
-  "corpus_sha256": "6a133228255a6841ff5753c3f7a6814085a1558797b49134598b4640e15a1462",
+  "corpus_sha256": "dab6f24f3fc78690bb18ef1642271651b54dbf0ef87c580300ef0327c1141ffd",
   "description": "Construct the applicable method constraints of the selected STDO release for a pure/local Python 3.12 realization refactor under adopted DESIGN_MODULE, including its conditional ODD and UX obligations. Preserve the original family of changes to realization structure within accepted design; the request authorizes no change to public semantics or admitted domains, authority, or effects. This purpose evaluates coverage of governing method constraints before construction, not whether a particular candidate has complied with them. Concrete Product meaning, accepted design, domains, authority grants and evidence must still be acquired and applied by the task; source-complete conditional proof obligations are not claims that their future predicates already hold. Missing applicable governing law or an undecided permission actually requested remains a coverage gap. No profile is excluded merely because the implementation is pure/local. Other Product-specific or separately adopted profile law must enter through the task's exact authority packet; this index neither substitutes for it nor qualifies all STDO or every undiscovered relation. The exact source closure and independently assessed query, not this description, bound a supported coverage claim.",
   "family_guard": {
     "all": [
@@ -86,78 +86,78 @@
   },
   "id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
-    "uri": "stdo://releases/v3.3.0-rc.9/"
+    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
+    "uri": "stdo://releases/v3.3.0-rc.10/"
   },
   "purpose_id": "python-pure-refactor/2",
   "purpose_sha256": "a810fea5426f909d6482b0ed2ba8191358a9c1e4fe5c39c1020969ebfb6ef5e2",
   "source_members": [
     {
       "id": "standards/DESIGN_MODULE.md",
-      "sha256": "e79188e571deacaab16b83a98e25d8d6a1426df69b5e6d55d77b06c169008740"
+      "sha256": "402ab959f6528e364194997d3f8ea038edec1abb45927ef4a66a8cbd3328360a"
     },
     {
       "id": "standards/SPEC_METHOD.md",
-      "sha256": "34fd19cde2ab61cb60242e65065872ea3aeaf5b70cd5a239a4f72767e0591bfb"
+      "sha256": "8c19bc43d42bd38073b0077125576a5f0b4388bc1f2a08f183dd465f713ada6c"
     },
     {
       "id": "standards/ASSURANCE.md",
-      "sha256": "4d071fe42df24e78aabd7086678d15b025d692acd233e479268fdfb8addd36e2"
+      "sha256": "4ccb7b112f1e8f0fee3d2007c6bab8434b5698d4778b2d8755babcc2010d0aa9"
     },
     {
       "id": "standards/EVALUATION.md",
-      "sha256": "6b439dbff5a494e31189ea438bfd0a6916a1244043c85961345909d3322bf341"
+      "sha256": "57c4cce68461de47aa1d5da6517888251b07d50885d3545b888d0a5a1d7283b5"
     },
     {
       "id": "standards/ACTIVATION.md",
-      "sha256": "a08712fcb3088050e3601427ff76de4f916588f98757e018aeb73abdd34c2eb0"
+      "sha256": "3811d5a93b1cb400926e34a2ff6ae44af153fad48bc74bcd630d113105ed018b"
     },
     {
       "id": "standards/FOUNDATIONS.md",
-      "sha256": "b7d06ff2f4c0f654775d0ab0fc64e1e5196e9394adaeb994b2bcfe4c34cf6e52"
+      "sha256": "37ba63d9bb8645a472a6f2baccd63f3d0c174b7ccce06eea53e9bc5baca1870e"
     },
     {
       "id": "standards/TICKETS.md",
-      "sha256": "9ed70ccefb9cea1b9295a70d8f8b472eb21c4ce46f5b7c11e52f51c92da0e67f"
+      "sha256": "4168503518cdb5abd3486265b46892fddbb9823427fbcd8f2adf7e5b0a1d4500"
     },
     {
       "id": "standards/IDENTITY.md",
-      "sha256": "062d5d957efb7e629ca64a7cf4504a8aac4d2abb4cd4526d24a5d3da0f9a6855"
+      "sha256": "532b1979b6015c3c4a6b3914a26af14098060955a065f2d4de171280d1735d82"
     },
     {
       "id": "standards/RELEASE.md",
-      "sha256": "a11dad54f681aee2f35b735d85f8e0e327ee8df27ec69d5857b0bc40de8459cc"
+      "sha256": "7193d631e92e13268cba766ba1672610e7e0e2b1a15c8347b146c14fb778938b"
     },
     {
       "id": "standards/PRODUCT_DEFINITION.md",
-      "sha256": "f4a3a090621341ed03fb1aaeeb7dbf4f5b6ab0e0cfa402659a206ed76f46831f"
+      "sha256": "c58304ceb887864a2004001f3216ba3b1ca772e9cbb9bcd4a14a17f1fc318304"
     },
     {
       "id": "standards/REFERENCE_FRAME.md",
-      "sha256": "66382424abd77e8c1a775a1e0c8a8f16296461f10b53baa56dcbf437f72425f9"
+      "sha256": "26677b778b1f1e613d722bb7ec3cc83cc4a105cef4a852898c92eb0bc0bb298d"
     },
     {
       "id": "standards/AXIOMATIC_CALCULUS.md",
-      "sha256": "0c4e3886a0985a7fbeaef43c061bd908815492e2d9f91e4ae016d7dd395cdac4"
+      "sha256": "809ae3938b1c87c402465697392bb35ab040dedb866211a5937bc22484c26736"
     },
     {
       "id": "standards/PROFILES.md",
-      "sha256": "e4653faa8e2120fc9a60776eb9c8d7dcc17e2c147d9de12bdb041dd31e345643"
+      "sha256": "a50600cf060ce2136884ce1990495d4d39f1acd108cb27889be9f102dc717726"
     },
     {
       "id": "standards/ODD.md",
-      "sha256": "2e8915879d19a76c7ebc13abdb6d85801282f7577911b57460d32b628fc804a0"
+      "sha256": "234cc39df2d69c8ed3332ba5f5b78b97886c02b9d4ba05e472886725a7b8fdfe"
     },
     {
       "id": "standards/UX.md",
-      "sha256": "51e2c57adbb2afcd078ed17f0d2da22e605873b2f5bedec658d1f82d0afe611c"
+      "sha256": "ea59abb59e6d69c6f3f48f45b1589768fa7a081bf0c3aa7ade9805e64fee3b4f"
     },
     {
       "id": "standards/EXECUTIVE_BASELINE.md",
-      "sha256": "30e84f5637fa2109ae43ddca97218203390f651f901ba2ec0638d8df2d988921"
+      "sha256": "3ebc4fbe354852576a8994c2adb0795e4b2d776ccaba0fa6cb0c9f8c33c79b44"
     }
   ],
   "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
   "subject_id": "urn:purpose-context:corpus:stdo:python-refactoring-closure",
-  "view_sha256": "530f7a47315725e56f607a90fbb5be0874a74ffc273cb8edb5fb1a01f9993e76"
+  "view_sha256": "aebd52cbea2c5b3dfd4e6580c138bf6e6797555c4d42699154e97052750ef437"
 }

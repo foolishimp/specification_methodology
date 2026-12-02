@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
-    "uri": "stdo://releases/v3.3.0-rc.9/"
+    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
+    "uri": "stdo://releases/v3.3.0-rc.10/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -248,7 +248,7 @@
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "standards/TICKETS.md",
         "start_line": 673
       }
@@ -257,7 +257,7 @@
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "standards/TICKETS.md",
         "start_line": 673
       }
@@ -315,7 +315,7 @@
         "end_line": 1799,
         "heading": "Closed result and reuse",
         "part": "lead",
-        "sha256": "14a61e1e4df6a7b7ee4d5b65ba6082cdd42fb609e45a094566e2f990624646fa",
+        "sha256": "be6a28a5949a7c5a6b8fc489033f2cf549d606a19645a6b966fcb421c28582c2",
         "source": "standards/ACTIVATION.md",
         "start_line": 1732
       },
@@ -331,7 +331,7 @@
       {
         "end_line": 1204,
         "heading": "Effects",
-        "sha256": "98db1e3e5c86fad312aa94306e69e0796932c0454610c4f3a1eaa9fb09e4c02d",
+        "sha256": "ec8a61379175aaf9f2811268a1a3eb8b2ef8f7624629e8a5cfc2c2dd5d480cad",
         "source": "standards/ACTIVATION.md",
         "start_line": 1156
       },
@@ -339,7 +339,7 @@
         "end_line": 1502,
         "heading": "Work state and restart",
         "part": "lead",
-        "sha256": "1cab6b0b209bc2fd0771ba236cc7c46d895b73997705057ce9bb782e518bf885",
+        "sha256": "6f3c46aab411cb700ec87057bd27fc6a1e195f8a9dd2b04636a81e8ac65342a8",
         "source": "standards/ACTIVATION.md",
         "start_line": 1416
       }
@@ -368,18 +368,18 @@
         "start_line": 1245
       },
       {
-        "end_line": 973,
+        "end_line": 996,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 925
+        "start_line": 948
       },
       {
-        "end_line": 1007,
+        "end_line": 1030,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 975
+        "start_line": 998
       }
     ],
     "C10": [
@@ -501,18 +501,18 @@
         "start_line": 225
       },
       {
-        "end_line": 856,
+        "end_line": 940,
         "heading": "Bounded-context semantic resolution",
-        "sha256": "601e97a75405cd02262d0a675f3372aa8f9d9e1ab2579979e9d25a9c36d8de01",
+        "sha256": "cfad7a9c69061aa732e8621178a4df0b776f81acb0b25d9bf312de63acc01a02",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 735
+        "start_line": 819
       },
       {
-        "end_line": 991,
+        "end_line": 1075,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 898
+        "start_line": 982
       },
       {
         "end_line": 7,
@@ -525,7 +525,7 @@
       {
         "end_line": 59,
         "heading": "The boundary",
-        "sha256": "af138974d114047cff7918cb04842965ad0d93b60a269055785b56c44276c0fd",
+        "sha256": "d43dd92602fde0ffaae73dd531f88ef8a39e10a7bc5b6b0dc74dd71eecfa7512",
         "source": "standards/PROFILES.md",
         "start_line": 9
       }
@@ -534,7 +534,7 @@
       {
         "end_line": 1178,
         "heading": "Preservation through construction",
-        "sha256": "dccfecd92e33064072a97c09039f5e288ba2e2833be2c945d86bb1edfe00b6a1",
+        "sha256": "7ec94bd9adc24462206b36c39e7ee44472327cf9f0ad4daf8585269230e83e05",
         "source": "standards/FOUNDATIONS.md",
         "start_line": 1127
       },
@@ -555,7 +555,7 @@
       {
         "end_line": 1330,
         "heading": "Refinement",
-        "sha256": "df9586192577d134c48945716ddde50e664482839e9f57526247e93a7ba7fdc8",
+        "sha256": "e029cd040676fbf46ccb992a69aded572f52856f0dec1644d6e5e563f4c12fc9",
         "source": "standards/ACTIVATION.md",
         "start_line": 1256
       }
@@ -579,7 +579,7 @@
       {
         "end_line": 849,
         "heading": "Successor baseline conservation (STDO-UP-015)",
-        "sha256": "fd45091dbf24be775f123697c99256d3dc6b8cd39cfc55448a7fc5561a0d9dc0",
+        "sha256": "fcc2be59442fb24908596c24cf041c12b939f6c0bd5a15fc7875a0f38850d605",
         "source": "standards/RELEASE.md",
         "start_line": 736
       }
@@ -609,7 +609,7 @@
       {
         "end_line": 262,
         "heading": "Independent assessment",
-        "sha256": "c20b5119815cbdd9be261532e28a1402ca526e9d793e3f346d8bb961993fbf9b",
+        "sha256": "6dc98b0582a9bfa7448f44f20bb984ad61ac9b1b16255e13cd438907c2612c50",
         "source": "standards/EVALUATION.md",
         "start_line": 190
       }
@@ -619,7 +619,7 @@
         "end_line": 798,
         "heading": "Successor baseline conservation (STDO-UP-015)",
         "part": "lead",
-        "sha256": "0784703503c5a0e2d3c3cc4330f4364e119907a19c2db86375699d5e5f4f7444",
+        "sha256": "f4da3b7bf0f6127d3606e5b680cba254a6e2695b4d9dd515f0d6abd6a0029257",
         "source": "standards/RELEASE.md",
         "start_line": 736
       },
@@ -643,7 +643,7 @@
       {
         "end_line": 1676,
         "heading": "Proportion in design, execution and cost",
-        "sha256": "04a846e6ce6d5bc547bb1962a9385010aec3e0d40b48e9d1d1a88640a47dbdb3",
+        "sha256": "97a8183acc23663e0be7ba375f388527e74c5a8304a369c02fd2f96362b8502c",
         "source": "standards/ACTIVATION.md",
         "start_line": 1604
       },
@@ -651,7 +651,7 @@
         "end_line": 1502,
         "heading": "Work state and restart",
         "part": "lead",
-        "sha256": "1cab6b0b209bc2fd0771ba236cc7c46d895b73997705057ce9bb782e518bf885",
+        "sha256": "6f3c46aab411cb700ec87057bd27fc6a1e195f8a9dd2b04636a81e8ac65342a8",
         "source": "standards/ACTIVATION.md",
         "start_line": 1416
       }
@@ -776,11 +776,11 @@
         "start_line": 129
       },
       {
-        "end_line": 991,
+        "end_line": 1075,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 898
+        "start_line": 982
       }
     ],
     "C20": [
@@ -851,7 +851,7 @@
       {
         "end_line": 595,
         "heading": "Method functions",
-        "sha256": "7fa5823f038d2745eb452f20432d09ebbefe4692bae47f177f3fea47fe97896a",
+        "sha256": "9d728e855a80819c079b695fddc2c6e455019b31787e489612388bb79068e952",
         "source": "standards/REFERENCE_FRAME.md",
         "start_line": 513
       }
@@ -1183,7 +1183,7 @@
         "end_line": 494,
         "heading": "Ontology-first design",
         "part": "lead",
-        "sha256": "2126a71941d214b9380e3de68f07a681a431f927056e88fc2d0dbb5c6bc9d94a",
+        "sha256": "3ffb1a59f884d00f57b1efe4375f8bb082b81822a3e1239c40dd7d9d1dbcf713",
         "source": "standards/DESIGN_MODULE.md",
         "start_line": 438
       }
@@ -1226,7 +1226,7 @@
       {
         "end_line": 1408,
         "heading": "Invariant reconstruction sufficiency (UP-018)",
-        "sha256": "080973e18ff7d73906c44425fb80787ba1ffb0857d7862316bf2b91bdea01159",
+        "sha256": "737bdd7b936d6edeacc7623896335d665004f3cc4b3e9a764c2613c4ebad1767",
         "source": "standards/DESIGN_MODULE.md",
         "start_line": 1338
       }
@@ -1242,7 +1242,7 @@
       {
         "end_line": 2027,
         "heading": "Post-ticket design review",
-        "sha256": "9aefe8eab2e334d2cbcdb13b9f74e87cfd1d69687a22231bc67006a747a9a400",
+        "sha256": "2c3d755e859d73e3afc003d8806ea98cacd4d772f3f7c25309cd1ee15402b70f",
         "source": "standards/DESIGN_MODULE.md",
         "start_line": 1943
       }
@@ -1372,7 +1372,7 @@
       {
         "end_line": 2027,
         "heading": "Post-ticket design review",
-        "sha256": "9aefe8eab2e334d2cbcdb13b9f74e87cfd1d69687a22231bc67006a747a9a400",
+        "sha256": "2c3d755e859d73e3afc003d8806ea98cacd4d772f3f7c25309cd1ee15402b70f",
         "source": "standards/DESIGN_MODULE.md",
         "start_line": 1943
       }
@@ -1432,7 +1432,7 @@
       {
         "end_line": 262,
         "heading": "Independent assessment",
-        "sha256": "c20b5119815cbdd9be261532e28a1402ca526e9d793e3f346d8bb961993fbf9b",
+        "sha256": "6dc98b0582a9bfa7448f44f20bb984ad61ac9b1b16255e13cd438907c2612c50",
         "source": "standards/EVALUATION.md",
         "start_line": 190
       }
@@ -1476,7 +1476,7 @@
         "end_line": 536,
         "heading": "Conformance of realisations",
         "part": "lead",
-        "sha256": "4e3135c8b1d32e7349e0a04c4e8c288bc3b90bb3aaeb1d3103377f025869d2dc",
+        "sha256": "17beda6adf1d8e78159a8ab075ebb87e02ac7815ccdbb5e21f2d809a8180e820",
         "source": "standards/EVALUATION.md",
         "start_line": 447
       }
@@ -1486,179 +1486,179 @@
         "end_line": 536,
         "heading": "Conformance of realisations",
         "part": "lead",
-        "sha256": "4e3135c8b1d32e7349e0a04c4e8c288bc3b90bb3aaeb1d3103377f025869d2dc",
+        "sha256": "17beda6adf1d8e78159a8ab075ebb87e02ac7815ccdbb5e21f2d809a8180e820",
         "source": "standards/EVALUATION.md",
         "start_line": 447
       }
     ],
     "O01": [
       {
-        "end_line": 593,
+        "end_line": 594,
         "heading": "Typed assets and nodes are explicit",
         "sha256": "c1d598c3d728f761795ad8d13e532da3616f7e45c4b00abac809cac3145b7c11",
         "source": "standards/ODD.md",
-        "start_line": 587
+        "start_line": 588
       },
       {
-        "end_line": 601,
+        "end_line": 602,
         "heading": "Graph functions are the primary constructive carrier",
         "sha256": "336e03abcea0b424a70ab804ba0fa47a1236d2bbd877b1b660a2a97febe15fea",
         "source": "standards/ODD.md",
-        "start_line": 595
+        "start_line": 596
       },
       {
-        "end_line": 628,
+        "end_line": 629,
         "heading": "Outcome-first realisation order",
         "sha256": "7e3b0320d946a496818491d481ccf763639947e250ead21ffed0b8107abb0356",
         "source": "standards/ODD.md",
-        "start_line": 603
+        "start_line": 604
       },
       {
-        "end_line": 635,
+        "end_line": 636,
         "heading": "The function catalogue is published",
         "sha256": "664044c1e5722e5db40c89effae34658c05e8e784acf37b190e7cba264d37930",
         "source": "standards/ODD.md",
-        "start_line": 630
+        "start_line": 631
       },
       {
-        "end_line": 648,
+        "end_line": 649,
         "heading": "The graph module is the operative publication surface",
         "sha256": "30f78de5da151d899ed1e9243a687a94a918fc67ed6c0cd5d43c686c0ad57ded",
         "source": "standards/ODD.md",
-        "start_line": 637
+        "start_line": 638
       },
       {
-        "end_line": 714,
+        "end_line": 715,
         "heading": "Projection-source coherence",
         "sha256": "34a9ad66948bf2be22483b8018f6183037434a6e2a925e820f89d17b4c59d922",
         "source": "standards/ODD.md",
-        "start_line": 703
+        "start_line": 704
       }
     ],
     "O02": [
       {
-        "end_line": 679,
+        "end_line": 680,
         "heading": "The runtime owns continuation and re-entry",
         "sha256": "ae4d7294ffc41aa17b4348be667dae805d7110c56dd06d9da67dd1d891a147c9",
         "source": "standards/ODD.md",
-        "start_line": 669
+        "start_line": 670
       },
       {
-        "end_line": 701,
+        "end_line": 702,
         "heading": "Execution authority audit",
         "sha256": "b18c58dba4e3d39dfa4a731ba6b3359ef13ccfbec0c9d50c35abed536eed63d1",
         "source": "standards/ODD.md",
-        "start_line": 681
+        "start_line": 682
       }
     ],
     "O03": [
       {
-        "end_line": 567,
+        "end_line": 568,
         "heading": "Runtime",
         "sha256": "e6dc14920a098067dc989bf95ec016c33657135fd85a1784f3309e53ef78d931",
         "source": "standards/ODD.md",
-        "start_line": 552
+        "start_line": 553
       },
       {
-        "end_line": 701,
+        "end_line": 702,
         "heading": "Execution authority audit",
         "sha256": "b18c58dba4e3d39dfa4a731ba6b3359ef13ccfbec0c9d50c35abed536eed63d1",
         "source": "standards/ODD.md",
-        "start_line": 681
+        "start_line": 682
       },
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       }
     ],
     "O04": [
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       },
       {
-        "end_line": 858,
+        "end_line": 881,
         "heading": "Outcome conservation",
         "sha256": "52362032880bde17fc001474ce009ecf0009fb351e817a38d2676390a9826a24",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 771
+        "start_line": 794
       }
     ],
     "O05": [
       {
-        "end_line": 667,
+        "end_line": 668,
         "heading": "Workspace truth and runtime projections",
         "sha256": "2a27ae4a3d868daf3dd154239a7275e00470e4944e8b1291f265b96cf0cf622e",
         "source": "standards/ODD.md",
-        "start_line": 650
+        "start_line": 651
       },
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       }
     ],
     "O06": [
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       }
     ],
     "O07": [
       {
-        "end_line": 679,
+        "end_line": 680,
         "heading": "The runtime owns continuation and re-entry",
         "sha256": "ae4d7294ffc41aa17b4348be667dae805d7110c56dd06d9da67dd1d891a147c9",
         "source": "standards/ODD.md",
-        "start_line": 669
+        "start_line": 670
       },
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       }
     ],
     "O08": [
       {
-        "end_line": 648,
+        "end_line": 649,
         "heading": "The graph module is the operative publication surface",
         "sha256": "30f78de5da151d899ed1e9243a687a94a918fc67ed6c0cd5d43c686c0ad57ded",
         "source": "standards/ODD.md",
-        "start_line": 637
+        "start_line": 638
       },
       {
-        "end_line": 714,
+        "end_line": 715,
         "heading": "Projection-source coherence",
         "sha256": "34a9ad66948bf2be22483b8018f6183037434a6e2a925e820f89d17b4c59d922",
         "source": "standards/ODD.md",
-        "start_line": 703
+        "start_line": 704
       },
       {
-        "end_line": 781,
+        "end_line": 782,
         "heading": "Evidence and bounded decisions",
         "sha256": "71e55194acd166f90c79e89f588ea54680d81cac5087271a4f87425c6725f46e",
         "source": "standards/ODD.md",
-        "start_line": 716
+        "start_line": 717
       },
       {
-        "end_line": 969,
+        "end_line": 970,
         "heading": "Global convergence must be stable under zoom",
         "sha256": "5273f7ccba53d809c73810e04c4fa52a2f7ae567b34a3fd4afb0cdba2877bfcc",
         "source": "standards/ODD.md",
-        "start_line": 955
+        "start_line": 956
       }
     ],
     "O09": [
@@ -1677,90 +1677,90 @@
         "start_line": 370
       },
       {
-        "end_line": 789,
+        "end_line": 790,
         "heading": "Product-specific semantics sit above the shared carrier",
         "sha256": "d5bafd656b8e7d5f02ce94adb3c51ce702eb0ce7800db40287c115989658c710",
         "source": "standards/ODD.md",
-        "start_line": 783
+        "start_line": 784
       },
       {
-        "end_line": 819,
+        "end_line": 820,
         "heading": "Manual walkthrough must still be lawful",
         "sha256": "b1405d3afb7849e03ab846f71cf0224de4dcfc773d222153d0f1163864a4636f",
         "source": "standards/ODD.md",
-        "start_line": 791
+        "start_line": 792
       },
       {
-        "end_line": 939,
+        "end_line": 940,
         "heading": "Real authority-path negative proof (STDO-UP-010)",
         "sha256": "d2dd00c9866c8d1cf4219e69228bd0aa168ac7d62f4e29a5b4de782b9a3be27c",
         "source": "standards/ODD.md",
-        "start_line": 911
+        "start_line": 912
       },
       {
-        "end_line": 953,
+        "end_line": 954,
         "heading": "Cumulative environment law is mandatory",
         "sha256": "248df1e0f6c9d89b67a033bb520dc5164837a3900dcc570480bcddc0a0493879",
         "source": "standards/ODD.md",
-        "start_line": 941
+        "start_line": 942
       },
       {
-        "end_line": 969,
+        "end_line": 970,
         "heading": "Global convergence must be stable under zoom",
         "sha256": "5273f7ccba53d809c73810e04c4fa52a2f7ae567b34a3fd4afb0cdba2877bfcc",
         "source": "standards/ODD.md",
-        "start_line": 955
+        "start_line": 956
       },
       {
-        "end_line": 983,
+        "end_line": 984,
         "heading": "Scenario rule",
         "sha256": "01e2cad89ed5705983bbe91a654d3dcb9903605d73db904972f8ef94d121dd26",
         "source": "standards/ODD.md",
-        "start_line": 971
+        "start_line": 972
       },
       {
-        "end_line": 994,
+        "end_line": 995,
         "heading": "Installed-dev rule",
         "sha256": "c52472a8b3cec554cd6101a2c4af7b848aac1f2c4550fc4741a7441bd2c13b3e",
         "source": "standards/ODD.md",
-        "start_line": 985
+        "start_line": 986
       },
       {
-        "end_line": 1005,
+        "end_line": 1006,
         "heading": "Dogfooding rule",
         "sha256": "39a8a621ef4f4cf58c8a996c03d452a102a52eb4d67fa7f9da496618fc75eecb",
         "source": "standards/ODD.md",
-        "start_line": 996
+        "start_line": 997
       },
       {
-        "end_line": 1014,
+        "end_line": 1015,
         "heading": "Release boundary",
         "sha256": "066553137974529ea1b1f261d1ea5db50999e77a081ee75a015727c8c1978e0c",
         "source": "standards/ODD.md",
-        "start_line": 1007
+        "start_line": 1008
       }
     ],
     "O10": [
       {
-        "end_line": 819,
+        "end_line": 820,
         "heading": "Manual walkthrough must still be lawful",
         "sha256": "b1405d3afb7849e03ab846f71cf0224de4dcfc773d222153d0f1163864a4636f",
         "source": "standards/ODD.md",
-        "start_line": 791
+        "start_line": 792
       },
       {
-        "end_line": 909,
+        "end_line": 910,
         "heading": "Conforming agentic development",
         "sha256": "b7ffc46522697f5664e6df1209bf3e7d7753124de279e5716b91aa96865f099b",
         "source": "standards/ODD.md",
-        "start_line": 821
+        "start_line": 822
       },
       {
-        "end_line": 939,
+        "end_line": 940,
         "heading": "Real authority-path negative proof (STDO-UP-010)",
         "sha256": "d2dd00c9866c8d1cf4219e69228bd0aa168ac7d62f4e29a5b4de782b9a3be27c",
         "source": "standards/ODD.md",
-        "start_line": 911
+        "start_line": 912
       }
     ],
     "S01": [
@@ -1781,88 +1781,88 @@
     ],
     "S02": [
       {
-        "end_line": 973,
+        "end_line": 996,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 925
+        "start_line": 948
       },
       {
-        "end_line": 1007,
+        "end_line": 1030,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 975
+        "start_line": 998
       }
     ],
     "S03": [
       {
-        "end_line": 1007,
+        "end_line": 1030,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 975
+        "start_line": 998
       }
     ],
     "S04": [
       {
-        "end_line": 1114,
+        "end_line": 1137,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1009
+        "start_line": 1032
       }
     ],
     "S05": [
       {
-        "end_line": 1114,
+        "end_line": 1137,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1009
+        "start_line": 1032
       }
     ],
     "S06": [
       {
-        "end_line": 604,
+        "end_line": 605,
         "heading": "Trace closure and anti-drift",
         "sha256": "6510a159c32d15ee73573ac1d92d8500c36e4ba5264135c077976d63d4ee8043",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 565
+        "start_line": 566
       },
       {
-        "end_line": 1145,
+        "end_line": 1168,
         "heading": "Consistency gate",
         "sha256": "d925e8c3c1172788786c6262628364d820b6117e39dfe0b6b60cee98e38fefe3",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1116
+        "start_line": 1139
       }
     ],
     "S07": [
       {
-        "end_line": 622,
+        "end_line": 623,
         "heading": "Live surface immutability",
         "sha256": "42c6f078b1bbb4fb2a24c509915a1e5ce9fc93d4135af2cd964918e83e4fec59",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 606
+        "start_line": 607
       }
     ],
     "S08": [
       {
-        "end_line": 667,
+        "end_line": 668,
         "heading": "Operational lifecycle sufficiency",
         "sha256": "350f9ddb39825e569b0ac96b43689f89cbb8fb7ec3e3f5717cf50b3717c8ea0e",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 624
+        "start_line": 625
       }
     ],
     "S09": [
       {
-        "end_line": 1344,
+        "end_line": 1367,
         "heading": "Ambiguity governance and lifecycle",
         "sha256": "91aecfef21a44df8257933bdc319eb11a7a8db4f556447c2c55618fd8fbb0e99",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1278
+        "start_line": 1301
       }
     ],
     "S10": [
@@ -1876,29 +1876,29 @@
     ],
     "S14": [
       {
-        "end_line": 1725,
+        "end_line": 1748,
         "heading": "Transformation wave",
         "sha256": "80dc38bcaaf913275be28b29d3d7fb7f14b542af5817e16b975efec49db10e04",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1702
+        "start_line": 1725
       }
     ],
     "S15": [
       {
-        "end_line": 1628,
+        "end_line": 1651,
         "heading": "Closure criterion",
-        "sha256": "fd7b36316c45554e1e521a615e5980982f0bf9e13d784141028a1c8f401ab3a9",
+        "sha256": "a49c1b8397824ecd08813b76e85cdb652d956d5e51e0445c633f0cd3fab5d5d7",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1603
+        "start_line": 1626
       }
     ],
     "S16": [
       {
-        "end_line": 1794,
+        "end_line": 1817,
         "heading": "Bounded execution in this method",
         "sha256": "38ec73a0de66fad6b0afbb185d72debc958b9e07474b61152214e6e22fe12529",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1727
+        "start_line": 1750
       }
     ],
     "U01": [

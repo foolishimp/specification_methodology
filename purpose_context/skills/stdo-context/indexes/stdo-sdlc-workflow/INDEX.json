@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "41f8b0114a9e7a79bfdc2e0f909abfd56ecb6c1fb349eea698fe060938409ac3",
-  "input_view_sha256": "b4a61c1b7c6b7784d87783b1f66a573e19fbf8336253e500b9343f36a876fd08",
+  "corpus_sha256": "a1f1e8a68acfff4847dd8285e4e7c7f59f5b4c0d5420f354522aedeafdfa0118",
+  "input_view_sha256": "68d4c2005adf0455092b9946bb7f46ea8b93c17608f809a95278ec5901c4c218",
   "profile": "stdo.context-index/1",
   "purpose_id": "sdlc-workflow/1",
   "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -19,14 +19,14 @@
           "start_line": 9
         },
         {
-          "end_line": 991,
+          "end_line": 1075,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 898
+          "start_line": 982
         },
         {
-          "end_line": 1344,
+          "end_line": 1428,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1283
+          "start_line": 1367
         }
       ],
       "text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. A source projection or purpose index cannot substitute for the complete operative constitution or implicitly migrate a consumer.",
@@ -233,9 +233,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 973,
+          "end_line": 996,
           "source_id": "SPEC_METHOD",
-          "start_line": 925
+          "start_line": 948
         }
       ],
       "text": "Triage every substantive discrepancy through the same intake: determine whether it is change, affected Product/scope, lawful change class and re-entry point, downstream surfaces/evidence needing repricing and release-scope impact. A bug, feature, regression or release-blocker label does not license going straight to code, tests or upstream edits. Diagnose across the smallest sufficient applicable frames over the same exact subject/basis; repeating the same analysis under another name adds no causal evidence.",
@@ -297,9 +297,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1007,
+          "end_line": 1030,
           "source_id": "SPEC_METHOD",
-          "start_line": 975
+          "start_line": 998
         },
         {
           "end_line": 64,
@@ -400,7 +400,7 @@
           "start_line": 190
         },
         {
-          "end_line": 185,
+          "end_line": 190,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 143
         }
@@ -910,9 +910,9 @@
           "start_line": 944
         },
         {
-          "end_line": 1344,
+          "end_line": 1428,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1283
+          "start_line": 1367
         }
       ],
       "text": "A derived context/index/default surface names every deciding source identity and source whose change can alter it. Any mismatch makes it stale, as does a route or bind that no longer resolves in a frame declaration that a released cut or installation carries; do not use it as current. Regenerate from selected sources or explicitly re-accept with new identities and a supported fidelity finding; until then acquire deciding owner sections. Matching digests establish derivation identity, never semantic fidelity/sufficiency. Rebuild affected source, purpose, rule grounds, index and consumer bindings; exact-subject assessments cannot be relabeled.",
@@ -1015,7 +1015,7 @@
           "start_line": 1206
         },
         {
-          "end_line": 185,
+          "end_line": 190,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 143
         }
@@ -1044,9 +1044,9 @@
           "start_line": 933
         },
         {
-          "end_line": 991,
+          "end_line": 1075,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 898
+          "start_line": 982
         },
         {
           "end_line": 26,
@@ -1282,6 +1282,34 @@
         "all": [],
         "any": []
       }
+    },
+    {
+      "conditions": [],
+      "depends_on": [
+        "W23"
+      ],
+      "exceptions": [],
+      "id": "W41",
+      "kind": "obligation",
+      "precedence": [],
+      "source_refs": [
+        {
+          "end_line": 190,
+          "source_id": "SDLC_DEFAULTS",
+          "start_line": 143
+        },
+        {
+          "end_line": 689,
+          "source_id": "SPEC_METHOD",
+          "start_line": 672
+        }
+      ],
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps each earlier name as an alias, an anchor on the one line directly after the heading; each rename adds one. After editing pages and before closing the work, run `stdo check-references` and repair each breach it reports.",
+      "unknowns": [],
+      "when": {
+        "all": [],
+        "any": []
+      }
     }
   ],
   "source_coverage": [
@@ -1295,16 +1323,18 @@
         "W12",
         "W14",
         "W33",
-        "W34"
+        "W34",
+        "W41"
       ],
       "source_id": "SDLC_DEFAULTS",
       "status": "represented"
     },
     {
-      "reason": "Universal intake, change classes and lawful first changed layer for this workflow.",
+      "reason": "Universal intake, change classes, lawful first changed layer, and citing and checking references for this workflow.",
       "rule_ids": [
         "W09",
-        "W11"
+        "W11",
+        "W41"
       ],
       "source_id": "SPEC_METHOD",
       "status": "represented"

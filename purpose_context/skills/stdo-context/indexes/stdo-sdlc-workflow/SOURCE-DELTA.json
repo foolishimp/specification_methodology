@@ -3,7 +3,7 @@
   "profile": "purpose-context.grounded-source-delta/1",
   "rule_changes": [
     {
-      "after_sha256": "7a4678fcc8ffc0a444237615937043fc98681b6fa75f7c206a6713869ca0270f",
+      "after_sha256": "90a9184c1108effe64bce77e53cbad7f65c2f8f3679e72d086385814458889f8",
       "before_sha256": "110f7c95dff8a7ce7c4f438641d60e2d2b89d6aa40231189e4273479c5faf3a8",
       "changed_fields": [
         "source_refs"
@@ -67,7 +67,7 @@
       "id": "W08"
     },
     {
-      "after_sha256": "2383835aa28d3212b9342231e9eeff7f34be7425edf62201d682cb2f5344ec76",
+      "after_sha256": "88b71136bf0b53a98c5440ae813128f13142b14626aa3c57a81cc917742446f0",
       "before_sha256": "6101785489952fe664ee4248438bb8f26b228c93cd7055fe5d127647744293f2",
       "changed_fields": [
         "source_refs"
@@ -83,7 +83,7 @@
       "id": "W10"
     },
     {
-      "after_sha256": "aa83642328d8a6a41d2d52ebdb30874444240b38ea2a34b270a3e6624aa60655",
+      "after_sha256": "b1e2ed3727990342e9a055181b9f17da2561e5c1468d26154688bfd14e186cdd",
       "before_sha256": "527fb75dc4d2606b086538ae6d103d3ebf05ab7a2168f05d8dddbce2f8d9cdf2",
       "changed_fields": [
         "source_refs"
@@ -107,7 +107,7 @@
       "id": "W13"
     },
     {
-      "after_sha256": "d0a85cef5e445d11e3bbd9d070d7dba438d52e4b6ece30e4260e82e6a75546e9",
+      "after_sha256": "b4a6155105cb1556cb5903c9a608427365e6ab2142c7bbc14aa1ca6c9aa88706",
       "before_sha256": "12a46d794088a75bba57327d21aa9b6b0328dda3b9a154d899355e0e18aaebb4",
       "changed_fields": [
         "source_refs"
@@ -235,7 +235,7 @@
       "id": "W29"
     },
     {
-      "after_sha256": "3c230eac0625c36383228e00397011512804a9fc50b92e50603a063678f7eb83",
+      "after_sha256": "00c166c4501a1ad731df5e432af30b049a3d91125501376d9d198778fe1abb43",
       "before_sha256": "65dfe2ddce02b742b8ccdea6fdb10d151c9c2d0579fb7af026fe181b84bcf362",
       "changed_fields": [
         "source_refs"
@@ -259,7 +259,7 @@
       "id": "W32"
     },
     {
-      "after_sha256": "19ebf13816494bd8d876b88c649f514500aa08f8d0eb6f0a39448e22a6d22893",
+      "after_sha256": "792edd2685bbf138b4191dab7eb3c100d9f8299410bb5d5df1964583017efa95",
       "before_sha256": "9afe82b6592cff01a87b0831bedefcf141991fac86a0ce94a637359ab2ad95cf",
       "changed_fields": [
         "source_refs"
@@ -267,7 +267,7 @@
       "id": "W33"
     },
     {
-      "after_sha256": "2162918d80589e0bba849ae74a2fc64a04f364762419efd2e2f44c6b1ace463b",
+      "after_sha256": "1512c2d5185a3285a0000d85d304329b9827d2e656caf0c87c113dbdd5f193a4",
       "before_sha256": "bf595383600bc8cf7f63d9937074f308aa14819c3cfe06ad23688ddf92426aee",
       "changed_fields": [
         "source_refs"
@@ -322,9 +322,28 @@
         "source_refs"
       ],
       "id": "W40"
+    },
+    {
+      "after_sha256": "2ae35f634be7c2fe1aba40cf9f7a7485eac42720283bc6f24932fcb22beaddb5",
+      "before_sha256": null,
+      "changed_fields": [
+        "conditions",
+        "depends_on",
+        "exceptions",
+        "id",
+        "kind",
+        "precedence",
+        "source_refs",
+        "text",
+        "unknowns",
+        "when"
+      ],
+      "id": "W41"
     }
   ],
-  "rules_added": [],
+  "rules_added": [
+    "W41"
+  ],
   "rules_removed": [],
   "standing": "Generated impact record; no semantic judgment or transferred assessment."
 }

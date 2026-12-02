@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-sdlc-workflow",
   "method": {
-    "manifest_sha256": "fd9c01e23c8181c840c84604b85c246204487e6fb7160d4fbb6ae969e897e535",
-    "uri": "stdo://releases/v3.3.0-rc.9/"
+    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
+    "uri": "stdo://releases/v3.3.0-rc.10/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -15,18 +15,18 @@
         "start_line": 9
       },
       {
-        "end_line": 991,
+        "end_line": 1075,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 898
+        "start_line": 982
       },
       {
-        "end_line": 1344,
+        "end_line": 1428,
         "heading": "One constitutional surface and version boundary",
         "sha256": "c43273d8627974ad4b67fd93cd1f9693c9c73ab48453d18f7f2d280499694a42",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1283
+        "start_line": 1367
       }
     ],
     "W02": [
@@ -56,7 +56,7 @@
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "TICKETS",
         "start_line": 673
       }
@@ -92,7 +92,7 @@
       {
         "end_line": 64,
         "heading": "Selected default flow",
-        "sha256": "5bfdea8255136b5fa57fedafd19f61f2ef13d0f981cbf679d913a3d8a2e1af3b",
+        "sha256": "9ebf6ff4251628ad49b3cfdae09fafcb2bb234c750356a58e27a492e057692b3",
         "source": "SDLC_DEFAULTS",
         "start_line": 28
       },
@@ -129,11 +129,11 @@
     ],
     "W09": [
       {
-        "end_line": 973,
+        "end_line": 996,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "SPEC_METHOD",
-        "start_line": 925
+        "start_line": 948
       }
     ],
     "W10": [
@@ -154,16 +154,16 @@
     ],
     "W11": [
       {
-        "end_line": 1007,
+        "end_line": 1030,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "SPEC_METHOD",
-        "start_line": 975
+        "start_line": 998
       },
       {
         "end_line": 64,
         "heading": "Selected default flow",
-        "sha256": "5bfdea8255136b5fa57fedafd19f61f2ef13d0f981cbf679d913a3d8a2e1af3b",
+        "sha256": "9ebf6ff4251628ad49b3cfdae09fafcb2bb234c750356a58e27a492e057692b3",
         "source": "SDLC_DEFAULTS",
         "start_line": 28
       }
@@ -179,7 +179,7 @@
       {
         "end_line": 1414,
         "heading": "Totality and refinement",
-        "sha256": "47301a714f0e23a6355b64c4bb6fb9a6935a972c74af09b4524b8f1a025a5572",
+        "sha256": "83b9b7d3c996a038af19ddd64ad74c00d542c4ef402eabc0ccf78202421471e6",
         "source": "ACTIVATION",
         "start_line": 1206
       },
@@ -204,14 +204,14 @@
       {
         "end_line": 262,
         "heading": "Independent assessment",
-        "sha256": "c20b5119815cbdd9be261532e28a1402ca526e9d793e3f346d8bb961993fbf9b",
+        "sha256": "6dc98b0582a9bfa7448f44f20bb984ad61ac9b1b16255e13cd438907c2612c50",
         "source": "EVALUATION",
         "start_line": 190
       },
       {
-        "end_line": 185,
+        "end_line": 190,
         "heading": "Verification and stopping",
-        "sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
+        "sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743",
         "source": "SDLC_DEFAULTS",
         "start_line": 143
       }
@@ -245,7 +245,7 @@
       {
         "end_line": 532,
         "heading": "Technical triage, severity, priority and boundary effect",
-        "sha256": "35b7a241e248d499a93b86c85e8b0e2d49d7b0a3ea50d202ccee914b86824882",
+        "sha256": "7c033e5fe88236d4fd0edb1edc04a91fff47eafaa1aca40f16ad31fef03ccb0b",
         "source": "EXECUTIVE_BASELINE",
         "start_line": 407
       }
@@ -261,7 +261,7 @@
       {
         "end_line": 1414,
         "heading": "Totality and refinement",
-        "sha256": "47301a714f0e23a6355b64c4bb6fb9a6935a972c74af09b4524b8f1a025a5572",
+        "sha256": "83b9b7d3c996a038af19ddd64ad74c00d542c4ef402eabc0ccf78202421471e6",
         "source": "ACTIVATION",
         "start_line": 1206
       }
@@ -293,7 +293,7 @@
       {
         "end_line": 1431,
         "heading": "QA cadence and repair rechecks",
-        "sha256": "ab66947b9f3133f1df1a60431d0879a2f9e2766d3adddd3f2bae17dd197a3ba6",
+        "sha256": "6371dbc4e81b1b0bf075f45b6c3d4fa603c4fed15e6374349877af6f7658488b",
         "source": "EXECUTIVE_BASELINE",
         "start_line": 1384
       }
@@ -302,7 +302,7 @@
       {
         "end_line": 1431,
         "heading": "QA cadence and repair rechecks",
-        "sha256": "ab66947b9f3133f1df1a60431d0879a2f9e2766d3adddd3f2bae17dd197a3ba6",
+        "sha256": "6371dbc4e81b1b0bf075f45b6c3d4fa603c4fed15e6374349877af6f7658488b",
         "source": "EXECUTIVE_BASELINE",
         "start_line": 1384
       }
@@ -374,7 +374,7 @@
       {
         "end_line": 1820,
         "heading": "Closed result and reuse",
-        "sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
+        "sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
         "source": "ACTIVATION",
         "start_line": 1732
       }
@@ -388,11 +388,11 @@
         "start_line": 944
       },
       {
-        "end_line": 1344,
+        "end_line": 1428,
         "heading": "One constitutional surface and version boundary",
         "sha256": "c43273d8627974ad4b67fd93cd1f9693c9c73ab48453d18f7f2d280499694a42",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1283
+        "start_line": 1367
       }
     ],
     "W31": [
@@ -431,14 +431,14 @@
       {
         "end_line": 1414,
         "heading": "Totality and refinement",
-        "sha256": "47301a714f0e23a6355b64c4bb6fb9a6935a972c74af09b4524b8f1a025a5572",
+        "sha256": "83b9b7d3c996a038af19ddd64ad74c00d542c4ef402eabc0ccf78202421471e6",
         "source": "ACTIVATION",
         "start_line": 1206
       },
       {
-        "end_line": 185,
+        "end_line": 190,
         "heading": "Verification and stopping",
-        "sha256": "cef749cdf1bec0b6ec807bf17da3c8413a4e61cf4243df020788471b1328a2b0",
+        "sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743",
         "source": "SDLC_DEFAULTS",
         "start_line": 143
       }
@@ -452,11 +452,11 @@
         "start_line": 933
       },
       {
-        "end_line": 991,
+        "end_line": 1075,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 898
+        "start_line": 982
       },
       {
         "end_line": 26,
@@ -470,7 +470,7 @@
       {
         "end_line": 849,
         "heading": "Successor baseline conservation (STDO-UP-015)",
-        "sha256": "fd45091dbf24be775f123697c99256d3dc6b8cd39cfc55448a7fc5561a0d9dc0",
+        "sha256": "fcc2be59442fb24908596c24cf041c12b939f6c0bd5a15fc7875a0f38850d605",
         "source": "RELEASE",
         "start_line": 736
       }
@@ -493,7 +493,7 @@
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "TICKETS",
         "start_line": 673
       },
@@ -562,7 +562,7 @@
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "TICKETS",
         "start_line": 673
       },
@@ -578,30 +578,46 @@
       {
         "end_line": 1563,
         "heading": "Work state and restart",
-        "sha256": "5085da258dcf51400cfd9cc8cc6ef24b8606cf6c76c1c9c9628071f3e18c999d",
+        "sha256": "01debfc9acaf1e360d7a49859967662749a5f490cd698ea79b1df8923522b6d7",
         "source": "ACTIVATION",
         "start_line": 1416
       },
       {
         "end_line": 1204,
         "heading": "Effects",
-        "sha256": "98db1e3e5c86fad312aa94306e69e0796932c0454610c4f3a1eaa9fb09e4c02d",
+        "sha256": "ec8a61379175aaf9f2811268a1a3eb8b2ef8f7624629e8a5cfc2c2dd5d480cad",
         "source": "ACTIVATION",
         "start_line": 1156
       },
       {
         "end_line": 1820,
         "heading": "Closed result and reuse",
-        "sha256": "07848a127af5f4bc4eeec662d56f3b45d80b3b0595dc2171d392fa2197ee185c",
+        "sha256": "fab98a5a96c2c2aaca7d4a60560eedfa2a42132744ba1ca69c03146133f3dfe5",
         "source": "ACTIVATION",
         "start_line": 1732
       },
       {
         "end_line": 745,
         "heading": "Carrier selection",
-        "sha256": "c1c91a34c52797854c8687994d844b9eb295d1075e13023725d5045ee198c324",
+        "sha256": "05d3ab38a53b689b90bc662718d00b8e84af2e757a5479253864b6a955883468",
         "source": "TICKETS",
         "start_line": 673
+      }
+    ],
+    "W41": [
+      {
+        "end_line": 190,
+        "heading": "Verification and stopping",
+        "sha256": "8e0a9dac64ba6ca4bfa82be241cb8c9d0335892e2d5cd831048a41a3e07f3743",
+        "source": "SDLC_DEFAULTS",
+        "start_line": 143
+      },
+      {
+        "end_line": 689,
+        "heading": "Citing and checking",
+        "sha256": "e94748687520c4d9c66df5a4a0bcfbb9b6ed3dc9be27f51bc7f44f33393b6280",
+        "source": "SPEC_METHOD",
+        "start_line": 672
       }
     ]
   },
