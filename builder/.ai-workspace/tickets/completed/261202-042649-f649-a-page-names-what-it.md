@@ -62,3 +62,17 @@ What remains:
 
 - Five lines the check reports are lawful and stay as they are (D280, "What stays, though the check reports it"): `build_tenants/typescript/tests/cases/trespass.json` lines 182 and 206, a case's content token; D50 of the decisions and `build_tenants/typescript/src/kit/exclusive_hold.ts` line 16, a comparison of the hold's file numbers; `build_tenants/typescript/tests/scenario_driver.ts` line 241, a place in the file system. The method's check reads each by its form, and its known limits give no waiver. Whose: the Executive's ruling, on the check or on these lines. Until then the definition records no adoption, and the judged check is not shown.
 - The outside assessment of the trial's query (D265): the full entry and the cases with a real provider wait on it.
+
+## Result, 3 December 2026
+
+Closed by hand by a Worker under the Executive of the method's ticket T-009, on `release-prep/builder-3.3` at `c3f271212`, on the method's private candidate 3.3.0-rc.10. That commit names the five lines "What remains" listed (D280), so none is left with a reason, and the definition records that the product adopted reference binding.
+
+Done when, as built and checked on `c3f271212`:
+
+- The one binding place: `tests/binding.test.ts`, 6 of 6. The release set-up names, the archive, the provider pins, the index id and the trial's pins are read from the package manifest's binding, and stand elsewhere only in the definition file and the trial's query.
+- `tests/cut_changed.test.ts`, 4 of 4: a copy with only the binding changed is cut, and its bundle and note follow.
+- `tests/references.scenario.test.ts`, 12 of 12: with stand-in managers that have the command and that have not (REQ-METHOD-007-A1 to A7), and with the candidate's manager through `STDO_REFERENCE_MANAGER`.
+- Builder's definition, `stdo check-references --definition stdo_builder.json` on the candidate's manager: a predicate, adoption recorded, 0 breaches in 254 files.
+- Every other acceptance as before, compared test by test with the runs on `3e57605f5` and `af5343c6a`: the type check passes; the tests but the cuts and the scale test, 1,110: 1,101 passed, 8 skipped, 1 failed, the process test of `tests/marks.test.ts` under the stage's load, which passes alone, 7 of 7, as before; the cuts, 143: 126 passed, 17 skipped; the scale test, 2 of 2; the compliance checks, no break in 163 modules. No other test changed status.
+
+The cases with a real provider, and the test of the inputs named for them, still stop for want of the outside assessment of the trial's query (D265). That assessment is not in this ticket and stays the owner's to start.
