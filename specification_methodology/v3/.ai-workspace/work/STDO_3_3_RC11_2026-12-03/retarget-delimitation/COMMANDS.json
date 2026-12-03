@@ -1,0 +1,254 @@
+[
+  {
+    "name": "00-copy-cited",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "rm -rf /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r3/product /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited && echo copied"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "00-copy-product-page",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "rm -rf /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-product-page && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r3/product /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-product-page && echo copied"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "00-copy-frame-basis",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "rm -rf /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-frame-basis && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r3/product /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-frame-basis && echo copied"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "00-copy-requirements",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "rm -rf /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r3/product /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements && echo copied"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "10-definition-locators",
+    "argv": [
+      "/usr/bin/grep",
+      "-n",
+      "specification/PRODUCT.md\\|specification/REFERENCE_FRAME_BASIS.md",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited",
+    "exit": 0
+  },
+  {
+    "name": "11-cited-product-page",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited specification/PRODUCT.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "12-cited-frame-basis",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited specification/REFERENCE_FRAME_BASIS.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "13-cited-product-terms",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited specification/PRODUCT.md#product-terms"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-cited",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "20-move-product-page",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "mkdir specification/product && mv specification/PRODUCT.md specification/product/PRODUCT.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-product-page",
+    "exit": 0
+  },
+  {
+    "name": "21-check-after-move",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-product-page",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "22-retarget-product-page",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/PRODUCT.md specification/product/PRODUCT.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-product-page",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "30-rename-frame-basis",
+    "argv": [
+      "/bin/mv",
+      "specification/REFERENCE_FRAME_BASIS.md",
+      "specification/FRAME_BASIS.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-frame-basis",
+    "exit": 0
+  },
+  {
+    "name": "31-retarget-frame-basis",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/REFERENCE_FRAME_BASIS.md specification/FRAME_BASIS.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-frame-basis",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "40-rename-requirements-page",
+    "argv": [
+      "/bin/mv",
+      "specification/requirements/README.md",
+      "specification/requirements/INDEX.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements",
+    "exit": 0
+  },
+  {
+    "name": "41-retarget-requirements-page",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/requirements/README.md specification/requirements/INDEX.md --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "42-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "43-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.11/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.11\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/retarget-requirements",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]
