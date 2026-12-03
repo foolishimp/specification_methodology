@@ -2020,8 +2020,12 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
     prose = _prose_lines(lines)
     titles = list(_headings(lines))
     names: dict[tuple[str, ...], tuple[str, bool]] = {}
-    for (_, title), (_, anchor, _) in zip(titles, _heading_names(lines)):
+    # An earlier name a heading's alias keeps cites that heading, as it is now.
+    earlier: dict[str, tuple[str, str]] = {}
+    for (_, title), (_, anchor, aliases) in zip(titles, _heading_names(lines)):
         names.setdefault(tuple(_plain_words(title)), (anchor, True))
+        for alias in aliases:
+            earlier.setdefault(alias, (title, anchor))
     # The words a paragraph or list item opens with, up to its first mark, are its lead-in.
     opening = True
     for number, line in enumerate(prose, 1):
@@ -2039,6 +2043,14 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
         opening = False
     if not names:
         return []
+
+    def named_by(written: str) -> tuple[str, tuple[str, bool] | None]:
+        """The words the advice links and the name the written words cite, or None."""
+        named = names.get(tuple(_plain_words(written)))
+        if named is not None:
+            return written, named
+        title, anchor = earlier.get(_anchor_slug(written), ("", ""))
+        return (title, (anchor, True)) if anchor else (written, None)
 
     def advice(written: str, anchor: str, heading: bool, position: bool) -> str:
         link = f"[{written}](#{anchor})"
@@ -2073,20 +2085,20 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
                 if not first[:1].isupper():
                     continue
                 written = " ".join([first] + [word.group(0) for word in run[1:]])
-                named = names.get(tuple(_plain_words(written)))
+                shown, named = named_by(written)
                 if named is None:
                     continue
                 start = run[0].start() + len(run[0].group(0)) - len(first)
                 found.append((line_at(start), "ordinal", f"{written} {match.group(0)}",
-                              advice(written, named[0], named[1], True)))
+                              advice(shown, named[0], named[1], True)))
                 break
         for match in _OWN_PARENTHESES.finditer(joined):
             inner = match[1].split(";")[0].strip()
-            named = names.get(tuple(_plain_words(inner)))
+            shown, named = named_by(inner)
             if named is None or not named[1] or not inner[:1].isupper() or "](" in inner or "`" in inner:
                 continue
             found.append((line_at(match.start()), "unlinked-citation", f"({inner})",
-                          advice(inner, named[0], True, False)))
+                          advice(shown, named[0], True, False)))
 
     for number, line in enumerate(prose, 1):
         stripped = line.strip()

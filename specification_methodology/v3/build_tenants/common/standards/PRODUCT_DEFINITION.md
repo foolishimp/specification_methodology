@@ -652,8 +652,9 @@ its key's words name a version.
 "Above" or "below" after a named term, which a name cites, or after a
 predicate, such as `the level is below minimum`, and the next step of a
 procedure name no place and are not positions, but after a heading of the
-same page, or the words one of its paragraphs or list items opens with up
-to the first mark, the direction names a place: the page cites its own
+same page, or an earlier name its alias keeps, or the words one of its
+paragraphs or list items opens with up to the first mark, the direction
+names a place: the page cites its own
 heading by a same-page link, such as `[Intake](#intake)`, and gives a
 lead-in it cites an id at its opening, such as `<a id="scope"></a>`; nor does "above" or
 "below" as a preposition before its object, such as `below the cutoff` or
@@ -843,9 +844,10 @@ citation, such as ", Fit" after a link to a section whose list names the
 step Fit, and a span from one cited heading through another are lawful:
 each names its thing by name, so an edit that moves it changes none of
 them, and the check reads the citations they hold. A heading of the same
-page named by its words alone in parentheses, such as `(Intake)`, is an
-unlinked citation, a breach: no rename keeps it, so the check reports it
-with the same-page link to write. The check reads the prose of the
+page named by its words alone in parentheses, such as `(Intake)`, or by
+an earlier name its alias keeps, is an unlinked citation, a breach: no
+rename keeps it, so the check reports it with the same-page link to the
+heading as it is now. The check reads the prose of the
 surfaces the definition declares: a citation written whole inside code, a
 comment in a code file and a string in a JSON file other than a Product
 Definition are code or data, cite nothing the check resolves and are not

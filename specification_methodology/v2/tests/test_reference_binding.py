@@ -2706,6 +2706,26 @@ class SamePageCitations(unittest.TestCase):
         page = self.PAGE.split("A visit pays")[0] + self.LAWFUL
         self.assertEqual([(breach.line, breach.kind, breach.text) for breach in scan_page(page)], [])
 
+    def test_a_heading_named_by_the_earlier_name_its_alias_keeps_is_reported(self) -> None:
+        """The third cold review's 3i: after a rename that keeps the alias, the earlier words in
+        parentheses or before a direction still cite the heading, and the link to write is the
+        heading as it is now."""
+        page = self.PAGE.replace(
+            "## Fee bands for visitors\n", '## Visitor surcharge\n<a id="fee-bands-for-visitors"></a>\n')
+        breaches = scan_page(page)
+        self.assertEqual([(breach.line, breach.kind, breach.text) for breach in breaches], [
+            (12, "unlinked-citation", "(Fee bands for visitors)"),
+            (13, "ordinal", "Intake above"),
+            (14, "ordinal", "Exact fees above"),
+            (15, "ordinal", "Fee bands for visitors below"),
+        ])
+        advice = {breach.line: breach.instead for breach in breaches}
+        self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[12])
+        self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[15])
+        words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
+        self.assertIn("such as `(Intake)`, or by an earlier name its alias keeps, is an unlinked citation", words)
+        self.assertIn("or an earlier name its alias keeps, or the words one of its paragraphs", words)
+
 
 class OneRuleOnEachPage(unittest.TestCase):
     """F10: the shipped pages that contradicted the rule state it: a successor names its
