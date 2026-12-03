@@ -35,8 +35,8 @@ Places searched and left unchanged:
 
 ## Item 2: breaches and notes
 
-Commit `beaa1130c` changes the check and its tests. The pages follow in the
-commit that carries this record.
+Commit `beaa1130c` changes the check and its tests. The pages follow in
+`1933044eb`.
 
 A breach is decided from the form of the text alone and fails a predicate.
 A note rests on what prose means. It is listed and counted apart, as
@@ -162,6 +162,9 @@ three things:
 the bounded part.
 
 ## Frames, indexes and records
+
+- The method's own names record, `stdo_3.names.json`, adds the six new
+  subsection anchors. `record-names --write` reported "6 added, 0 dropped".
 
 - Frames regenerated. ticket-build's read-first set is 19,766 bytes and its
   adopt-alone set 43,918, within 20,000 and 44,000. No limit was raised.
