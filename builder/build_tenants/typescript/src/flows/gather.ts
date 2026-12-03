@@ -46,7 +46,7 @@ import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import type { Flow, Services } from "../services/services.js"
-import { at, boardOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, linesRead, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
+import { at, boardOf, declarationsOf, foundPath, frameworkPlaces, laneOfTicket, LINES, linesRead, LOCAL, lineOf, nodes, PLACES, placesNamedIn, placesOf, REFERENCE_BINDING, ticketPath, userPart, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** The workspace's folder, on main or on a ticket's branch with its ticket. */
 export interface Here {
@@ -364,7 +364,8 @@ export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: t
                 apart: asideOf(ws, here),
                 minutes: Math.max(0, ...vectors(ws).filter((v) => v.name === place || placedOf(ws.graph, v).writes.includes(place)).map((v) => v.minutes ?? MINUTES)) || MINUTES,
                 at: place,
-                definition: ws.settings.definition
+                definition: ws.settings.definition,
+                adopts: (ws.adopted ?? []).includes(REFERENCE_BINDING)
               })
               const top = new Set(ws.graph.graph.vectors)
               const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))

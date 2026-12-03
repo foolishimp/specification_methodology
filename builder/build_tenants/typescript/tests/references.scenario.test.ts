@@ -17,6 +17,9 @@
  * finding a breach on each line that cites a section by its number; one whose
  * check reports the same lines as a measure; and one that has none, as a
  * manager released before the check. A stand-in that has the check may also
+ * have no command for the method's names record, as a manager released with
+ * the check and before the record; one that has it passes the command on as
+ * any other (D282). A stand-in that has the check may also
  * list places under those it is given as not read, each with a reason, as the
  * method's check does; the run says them once (D279). The product's adoption is the user's
  * change by hand to the definition file set-up wrote, committed before the
@@ -32,6 +35,7 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { declarationsOf } from "../src/flows/workspace.js"
+import { namesRecordOf } from "../src/algorithms/trespass.js"
 import { checksOf, declaredAt, declares, without } from "../src/algorithms/well_formed.js"
 import { fixtureAgent } from "./script_agent.js"
 import { build, clean, tenant, methodGraph, S1_FIXTURES, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
@@ -68,9 +72,11 @@ type Mode = "judges" | "measures" | "none"
  * `section-number` on each line of the pages given that cites a section by its number: judged, exit 1 where there is one, or as a measure,
  * exit 0. Without it, the command is not known, and it exits with 2. The places `unread` gives, each with its reason, are listed in its
  * report as not read and are not read, where they lie under the places given, as the method's check lists them; one marked `present` is
- * listed only while a file is there, as the method's check lists a generated record. Each call is kept, one per line.
+ * listed only while a file is there, as the method's check lists a generated record. With `names` false, the command that writes the
+ * method's names record is not known, and it exits with 2, as a manager released with the check and before the record. Each call is kept,
+ * one per line.
  */
-function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = []): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
+function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = [], names = true): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
   const bin = temporary("stdo-references-manager-")
   const calls = join(bin, "calls")
@@ -80,6 +86,7 @@ const path = process.getBuiltinModule("node:path")
 const child = process.getBuiltinModule("node:child_process")
 const args = process.argv.slice(2)
 fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n")
+if (args[0] === "record-names" && !${JSON.stringify(names)}) { process.stderr.write("stdo: argument command: invalid choice: 'record-names'\\n"); process.exit(2) }
 if (args[0] !== "check-references") process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] === "--help") { console.log("usage: stdo check-references --definition DEFINITION [--json] [paths ...]"); process.exit(0) }
@@ -208,6 +215,22 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     const calls = stand.calls().filter((c) => c[0] === "check-references")
     expect(calls.filter((c) => c[1] === "--help")).toHaveLength(2)
     expect(calls).toContainEqual(["check-references", "--definition", definitionOf(ws), "--json", "specification/requirements"])
+  }, 180_000)
+
+  it("REQ-METHOD-007-A1: with a manager whose check judges and that has no command for the names record, in a product that records adoption, the check runs as before and no record is written (D282)", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges", [], false)
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const { second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    // The manager was asked once in each run whether it has the command, and the command was never started.
+    expect(stand.calls().filter((c) => c[0] === "record-names")).toEqual([["record-names", "--help"], ["record-names", "--help"]])
+    expect(ws.read(namesRecordOf(definitionOf(ws)))).toBeUndefined()
   }, 180_000)
 
   it("REQ-METHOD-007-A4: with a manager whose check reports a measure, in a product that records no adoption, the vector closes as it would without the check, and the run says once how many lines the measure found", async () => {
@@ -366,6 +389,14 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(said).toContain("## the requirements name what they cite by a stable name: no")
     expect(said).toContain(`${PAGE}:${AT}: section-number:`)
     expect(said).not.toContain(CITES)
+    // The framework had the manager write the names record before its checks, and the step committed it: the ticket's branch holds it,
+    // naming the requirements' page, and the folder holds it as committed (D282).
+    const record = namesRecordOf(definitionOf(ws))
+    const branch = ws.git(["for-each-ref", "--format=%(refname:short)", "refs/heads/stdo/"]).trim()
+    const kept = JSON.parse(ws.git(["show", `${branch}:${record}`])) as { readonly kind?: string; readonly pages?: Readonly<Record<string, unknown>> }
+    expect(kept.kind).toBe("stdo.reference-names")
+    expect(Object.keys(kept.pages ?? {})).toContain(PAGE)
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
   }, 180_000)
 
   // The method's own check on the definition as set-up wrote it, whose declared goals and build tenant no session has written yet: the

@@ -92,6 +92,12 @@ once how many lines the check found:
 The method's reference check measured this product's pages and judged none, since the definition file <file> records no adoption of its rule: it found <n> lines that cite by a copied value or a position; stdo check-references --definition <file> lists them.
 ```
 
+Where the definition file records adoption and the manager has the method's
+command for the names record, `stdo record-names`, the run has it write the
+record before each reference check, as the method orders them: the file beside
+the definition file whose name ends in `.names.json` in place of `.json`. The
+step commits it with what the session wrote, so you need not write it.
+
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run
 says them once:

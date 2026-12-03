@@ -103,9 +103,15 @@ export function writes(graph: WellFormed, vector: Vector, kind: "work" | "evalua
   return [...assets, TOP_IGNORE, ...(vector.first === true && ticket !== undefined ? [`${ticket}${TRIAGE}`] : [])]
 }
 
-/** What the framework and an evaluating session write between two readings: its own folder, and the findings and verdict of each evaluation (CALCULUS L2). */
+/** The method's names record of the definition file at `definition`: beside it, by the file's name without its last extension, and `.names.json` (D282). */
+export function namesRecordOf(definition: string): string {
+  const dot = definition.lastIndexOf(".")
+  return `${dot > definition.lastIndexOf("/") + 1 ? definition.slice(0, dot) : definition}.names.json`
+}
+
+/** What the framework and an evaluating session write between two readings: its own folder, the method's names record, which the framework writes before the method's reference check (D282), and the findings and verdict of each evaluation (CALCULUS L2). */
 export function apart(graph: WellFormed, places: FrameworkPlaces): readonly string[] {
-  return [places.folder, ...vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.findings, v.evaluation.verdict]))]
+  return [places.folder, namesRecordOf(places.definition), ...vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.findings, v.evaluation.verdict]))]
 }
 
 /** The files whose identity differs, as added, changed or removed (C2). */

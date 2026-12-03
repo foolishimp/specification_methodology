@@ -20,6 +20,9 @@
  * and no version is read (REQ-METHOD-007, D272). A report the method gives as
  * a measure, for a product that has not recorded adoption of its rule, is
  * yes, and the count of its lines is kept for the run to say once (D274).
+ * For a product that has recorded it, where the manager has the method's
+ * names record, the record is written with the manager's command before the
+ * check is run, as the method orders them (D282).
  *
  * @uses C1 C2 C3 C4 C5 C12 C14 C16 H1 H4 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005 REQ-METHOD-007
@@ -64,6 +67,8 @@ export interface Site {
   readonly at: string
   /** The definition file, by its path from the folder, which a `references` check is run against (D272). */
   readonly definition: string
+  /** Whether the definition file records the product's adoption of the method's rule of reference binding (D274, D282). */
+  readonly adopts: boolean
 }
 
 export interface Ran {
@@ -93,6 +98,8 @@ export class Checks extends Context.Service<Checks, {
 /** The method's manager, the program the framework runs for the method (D270), and its reference check (D272). */
 const MANAGER = "stdo"
 const REFERENCES = "check-references"
+/** The manager's command that writes the method's names record beside the definition file, which the method's check judges by (D282). */
+const NAMES = "record-names"
 
 /** A line of the reference check's report, as the framework names it: where, and of what kind, with the method's advice; the text found is the page's, and is not copied (D272). */
 const breachOf = (b: unknown): string | undefined => {
@@ -152,6 +159,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     // The places any report of each asset listed as not read in this run, by the asset, each once: a later report that lists none
     // takes none away (D279).
     const unreads = new Map<string, Set<string>>()
+    // Whether the manager has the command that writes the names record, asked once with whether it has the check (D282).
+    let names = false
 
     const textsUnder = (site: Site, places: readonly string[]) =>
       Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.folder}/${f}`)).pipe(
@@ -233,6 +242,14 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             // The places of the asset that hold a page now; where none does, there is no page to check.
             const there = (site.places.get(site.at) ?? []).filter((p) => covered([p], site.tree.files).length > 0)
             if (there.length === 0) return { result: "yes", found: `no page of ${site.at} is there to check` } satisfies Ran
+            // A product that records adoption keeps the method's names record, written by the manager before its check: the method orders
+            // them so, and judges a page by the record (SPEC_METHOD, Citing and checking; D282). Where writing it fails, the check cannot be run.
+            if (site.adopts && names) {
+              const write = [NAMES, "--definition", site.definition, "--write"]
+              const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
+              if (w.outcome !== "returned") return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` } satisfies Ran
+              if (w.code !== 0) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
+            }
             const args = [REFERENCES, "--definition", site.definition, "--json", ...there]
             const said = [MANAGER, ...args].join(" ")
             const o = yield* supervise({ command: MANAGER, args, cwd: site.folder, deadline: site.minutes * 60_000 }).pipe(Effect.provideContext(context))
@@ -308,14 +325,23 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       },
       measured: () => Effect.sync(() => new Map(measures)),
       unread: () => Effect.sync(() => new Map([...unreads].map(([at, places]) => [at, [...places]]))),
-      // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272).
-      runs: (kind, folder) =>
-        kind !== "references"
-          ? Effect.succeed(true)
-          : supervise({ command: MANAGER, args: [REFERENCES, "--help"], cwd: folder, deadline: 60_000 }).pipe(
+      // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272). Where it
+      // has, it is asked the same way, once, whether it has the command that writes the names record (D282).
+      runs: (kind, folder) => {
+        const has = (command: string) =>
+          supervise({ command: MANAGER, args: [command, "--help"], cwd: folder, deadline: 60_000 }).pipe(
             Effect.provideContext(context),
             Effect.map((o) => o.outcome === "returned" && o.code === 0)
           )
+        return kind !== "references"
+          ? Effect.succeed(true)
+          : has(REFERENCES).pipe(
+            Effect.flatMap((check) => (check ? has(NAMES) : Effect.succeed(false)).pipe(Effect.map((record) => {
+              names = record
+              return check
+            })))
+          )
+      }
     })
   })
 )
