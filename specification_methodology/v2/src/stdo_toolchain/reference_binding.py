@@ -129,6 +129,7 @@ import html
 import json
 import os
 import re
+import shlex
 import unicodedata
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -3281,7 +3282,7 @@ def _basis_root(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
         # A basis the store has no record of is installed by sync, which reads the definition.
         install = ""
         if cut is not None and isinstance(exc, StdoError) and not store.is_installed(cut):
-            install = f"; `stdo sync --definition {_shown(bound.definition, bound.root)}` installs it"
+            install = f"; `stdo sync --definition {_word(_shown(bound.definition, bound.root))}` installs it"
         return None, f"the store does not hold the basis: {exc}{install}"
     if not report["valid"]:
         return None, "the basis in the store fails verification: " + "; ".join(report["failures"])
@@ -4076,7 +4077,7 @@ class _Moved:
         # whether a names record is read, which tells a page that was read from one never read
         self.recorded_names = recorded_names
         # the command line's `--definition`, as a message gives it
-        self.command = f"stdo retarget --definition {definition}" if definition else "stdo retarget"
+        self.command = f"stdo retarget --definition {_word(definition)}" if definition else "stdo retarget"
 
     def holders(self, anchor: str) -> list[Path]:
         """Each page of the Product that holds an anchor."""
@@ -4130,11 +4131,11 @@ class _Moved:
             places = {holder for name in self.recorded[citation.target] for holder in self.holders(name)
                       if holder != citation.target}
             if places == {now}:
-                new_page = f" {_shown(now, self.root)}"
+                new_page = f" {_word(_shown(now, self.root))}"
         return (
             f"write {link}: {anchor} is now in {_shown(now, self.root)}"
             + (f" as {written}" if written != anchor else "")
-            + f"; an alias names a place in its own page only, and `{self.command} {_shown(citation.target, self.root)}"
+            + f"; an alias names a place in its own page only, and `{self.command} {_word(_shown(citation.target, self.root))}"
             f"{new_page} --write` rewrites every citer of what moved from it"
         )
 
@@ -4495,14 +4496,14 @@ def _dead_reason(
             # the names record never listed the page: say what is known, and that a move is not
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
-                    f"written, `{command} {place} <new page> --write` rewrites every citer of it: " + advice)
+                    f"written, `{command} {_word(place)} <new page> --write` rewrites every citer of it: " + advice)
         if citation.form == "field" and not citation.anchors:
             return (
-                f"where the page moved, `{command} {place} <new page> --write` rewrites this field and every "
+                f"where the page moved, `{command} {_word(place)} <new page> --write` rewrites this field and every "
                 f"other citer of it; where it was removed on purpose, remove this field or name another page: "
                 + advice
             )
-        return f"where the page moved, `{command} {place} <new page> --write` rewrites every citer of it: " + advice
+        return f"where the page moved, `{command} {_word(place)} <new page> --write` rewrites every citer of it: " + advice
     reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
         return where + "; " + reason
@@ -4809,52 +4810,59 @@ def _gone_names(
     return gone
 
 
+def _word(value: str) -> str:
+    """A path or name as one word of a command a message writes: quoted for a shell where it
+    holds a space or another character a shell reads, so the command runs as written."""
+    return value if re.fullmatch(r"[\w@%+=:,./#~-]+", value) else shlex.quote(value)
+
+
 def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "") -> str:
     """The remedy that costs least for a name the record lists and the pages no longer hold."""
-    definition = _shown(bound.definition, bound.root)
+    definition = _word(_shown(bound.definition, bound.root))
     if page.startswith(_BASIS_KEY):
         standard = page[len(_BASIS_KEY):]
         return (
-            f"cite the heading of {standard} that now holds what its citers rely on, `--cited {standard}#{name}` "
+            f"cite the heading of {standard} that now holds what its citers rely on, `--cited {_word(standard + '#' + name)}` "
             f"lists them, and drop it here with `stdo record-names --definition {definition} --write --drop "
-            f"{standard}#{name}`: the names record lists {name}, which the basis's {standard} holds under no "
+            f"{_word(standard + '#' + name)}`: the names record lists {name}, which the basis's {standard} holds under no "
             "name, and its citers' words bind no shorter heading of it"
         )
     if ident:
         return (
             f"where its declaration was deleted by mistake, restore that line as the page's history holds it, at "
             f"the element it declared, since an id is never renamed or reused and so is never declared at another "
-            f"element; where it was removed on purpose, repair the citers `--cited {ident}` lists and drop it here "
-            f"with `stdo record-names --definition {definition} --write --drop {ident}`: the names record lists "
+            f"element; where it was removed on purpose, repair the citers `--cited {_word(ident)}` lists and drop it here "
+            f"with `stdo record-names --definition {definition} --write --drop {_word(ident)}`: the names record lists "
             f"{ident} and no page declares it"
         )
     if not name:
         return (
             f"where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
-            f"--definition {definition} {page} <new page> --write` rewrites its citers, the definition's fields "
+            f"--definition {definition} {_word(page)} <new page> --write` rewrites its citers, the definition's fields "
             f"among them, and drops it here; where "
-            f"it was removed on purpose, repair the citers `--cited {page}` lists and drop it with `stdo "
-            f"record-names --definition {definition} --write --drop {page}`: the names record lists {page}, "
+            f"it was removed on purpose, repair the citers `--cited {_word(page)}` lists and drop it with `stdo "
+            f"record-names --definition {definition} --write --drop {_word(page)}`: the names record lists {page}, "
             "which no declared surface reads now"
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
-    drop = f"`stdo record-names --definition {definition} --write --drop {page}#{name}`"
+    drop = f"`stdo record-names --definition {definition} --write --drop {_word(page + '#' + name)}`"
     if _numbered_anchor(name, [held for held, pages in holders.items() if page in pages]):
         # a numbered anchor is kept as no alias: its citers cite the heading by its present anchor
         return (
-            f"repair the citers `--cited {page}#{name}` lists, each by the present anchor of the heading it means, "
+            f"repair the citers `--cited {_word(page + '#' + name)}` lists, each by the present anchor of the heading it means, "
             f"and drop it here with {drop}: the names record lists {name}, a numbered anchor, which {page} holds "
             "under no name and which is kept as no alias"
         )
     if len(now) == 1:
         return (
-            f"`stdo retarget --definition {definition} {page}#{name} {now[0]}#{name} --write` rewrites its "
+            f"`stdo retarget --definition {definition} {_word(page + '#' + name)} {_word(now[0] + '#' + name)} --write` "
+            "rewrites its "
             f"citers and drops it here: {name} is now in {now[0]}, and an alias names a place in its own page only"
         )
     return (
         f'where the heading was renamed, write its earlier anchor as an alias, <a id="{name}"></a>, on the '
         f"line directly after it in {page}, and every citer resolves; where it was removed on purpose, repair "
-        f"the citers `--cited {page}#{name}` lists and drop it here with {drop}: the names record lists "
+        f"the citers `--cited {_word(page + '#' + name)}` lists and drop it here with {drop}: the names record lists "
         f"{name}, which {page} holds under no name"
     )
 
@@ -5278,18 +5286,18 @@ def check_references(
                 f"the names record is not current: {len(unrecorded) + len(uncited)} names the pages "
                 + ("hold are" if not uncited else "hold or cite in the basis are" if unrecorded else "cite in the basis are")
                 + f" not recorded, such as {(unrecorded or uncited)[0]}; `stdo record-names --definition "
-                f"{_shown(bound.definition, bound.root)} --write` records them"
+                f"{_word(_shown(bound.definition, bound.root))} --write` records them"
             )
     elif record is not None:
         names_standing.update(read=False, reason=(
             f"the names record is not one the check reads: {record.problem}; `stdo record-names --definition "
-            f"{_shown(bound.definition, bound.root)} --write` writes it again"
+            f"{_word(_shown(bound.definition, bound.root))} --write` writes it again"
         ))
     else:
         names_standing.update(read=False, reason=(
             "no names record, so no heading renamed without an alias, page removed or id removed that a "
             "citation does not show is judged; `stdo record-names --definition "
-            f"{_shown(bound.definition, bound.root)} --write` writes it"
+            f"{_word(_shown(bound.definition, bound.root))} --write` writes it"
         ))
 
     # The two classes: a note rests on reading prose and never fails the check.
@@ -5567,12 +5575,14 @@ def cited_by(
     )
     names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
     idents: set[str] = set()
+    shown_anchor: str | None = None
     if gone_name:
         # a name the record lists and its page no longer holds is cited under that name alone
         names = frozenset({anchor})
     elif page is not None and anchor is not None:
         # a heading is cited under any of its names: its anchor and each alias written at
         # it, and by the id it opens with
+        asked = anchor
         anchor, names = _Targets().names(page, anchor)
         lines = (_read_text(page) or "").splitlines() if page.suffix in {".md", ".markdown"} else []
         titles = {found.line: found.title for found in _md.parse("\n".join(lines)).headings}
@@ -5580,6 +5590,10 @@ def cited_by(
             opens = _ID_HEADING.match(titles.get(number, "")) if heading == anchor else None
             if opens:
                 idents.add(opens[1])
+            if heading == anchor and asked != anchor and len(_namesakes(page, _anchor_slug(titles.get(number, "")))) > 1:
+                # the heading's anchor is a place among same-word headings, which the check
+                # never offers: the listing names it by the alias asked
+                shown_anchor = asked
     elif page is not None:
         # a page is cited by a link to it or into it, and by each id it declares
         idents = {ident for ident, (holder, _) in pages.elements.items() if holder == page}
@@ -5628,7 +5642,7 @@ def cited_by(
         "definition": str(bound.definition),
         "cited": target,
         "paths": [_shown(value, bound.root) for value in selected],
-        "target": shown_target if page is None or anchor is None else f"{shown_target}#{anchor}",
+        "target": shown_target if page is None or anchor is None else f"{shown_target}#{shown_anchor or anchor}",
         "page": None if page is None else _shown(page, bound.root),
         "anchor": anchor,
         "basis_standards": _basis_standing(basis_root, basis_reason),

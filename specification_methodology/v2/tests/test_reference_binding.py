@@ -13,6 +13,7 @@ import importlib.util
 import io
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -4945,6 +4946,48 @@ class RepairsTheMessagesName(unittest.TestCase):
                 self.perform(definition, repair_from(messages[key], new_page="specification/requirements/fees.md"))
                 self.passes(definition)
 
+    def test_the_commands_retarget_names_run_as_written(self) -> None:
+        """The rc.12 rehearsal: the commands `stdo retarget` names in its own reasons and errors
+        lacked the `--definition` the command requires, so none ran as written. Each now names the
+        definition and quotes a path a shell would split."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            (requirements / "billing.md").rename(requirements / "fee rules.md")
+            result = retarget(definition, "specification/requirements/billing.md")
+            [reason] = [item["reason"] for item in result["not_changed"]]
+            self.assertIn("`stdo retarget --definition stdo_default.json specification/requirements/billing.md "
+                          "<new page> --write`", reason)
+            self.perform(definition, repair_from(reason, new_page="specification/requirements/fee rules.md"))
+            keep_names_current(definition)
+            self.passes(definition)
+            # a page no names record listed
+            write(requirements / "probe.md", "# Probe\n\nSee [ponds](../ponds.md#pond-water).\n")
+            keep_names_current(definition)
+            [reason] = [item["reason"] for item in retarget(definition, "specification/ponds.md")["not_changed"]]
+            self.assertIn("`stdo retarget --definition stdo_default.json specification/ponds.md <new page> --write`",
+                          reason)
+            # an id given a new place
+            code, text = run_main_as_found("retarget", "--definition", str(definition), "REQ-MOOR-001", "REQ-MOOR-002")
+            self.assertEqual(code, 2, text)
+            self.assertIn("`stdo retarget --definition stdo_default.json REQ-MOOR-001`", text)
+
+    def test_a_move_into_a_path_with_a_space_by_the_command_the_message_writes(self) -> None:
+        """The rc.12 rehearsal's defect: a command a message writes names a path with a space as one
+        shell word, so the command runs as the message writes it, with no word for the author to add."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            requirements = root / "specification/requirements"
+            (requirements / "fee rules").mkdir()
+            (requirements / "billing.md").rename(requirements / "fee rules/billing.md")
+            messages = self.messages(definition)
+            advice = messages[("specification/requirements/safety.md", 3)]
+            self.assertIn("'specification/requirements/fee rules/billing.md' --write`", advice)
+            self.perform(definition, repair_from(advice))
+            self.passes(definition)
+
     def test_a_page_split_among_pages_by_the_messages_in_turn(self) -> None:
         """Each heading of the gone page now in another page: a heading link's message names no
         new page, so its retarget sends each heading to the page that holds it and lists the link
@@ -5249,9 +5292,10 @@ def repair_from(advice: str, **substitutions: str) -> list[str]:
     assert commands, advice
     command = commands[0]
     for placeholder, value in substitutions.items():
-        command = command.replace(f"<{placeholder.replace('_', ' ')}>", value)
+        command = command.replace(f"<{placeholder.replace('_', ' ')}>", shlex.quote(value))
     assert "<" not in command, command
-    return command.split()[1:]
+    # as a shell reads the command the message writes: a quoted path is one word
+    return shlex.split(command)[1:]
 
 
 class DeclaredPageMoves(unittest.TestCase):
@@ -7162,6 +7206,48 @@ class SameWordHeadingsAreTheAuthorsChoice(unittest.TestCase):
             for anchor in ("acceptance", "acceptance-1", "acceptance-2"):
                 result = retarget(definition, f"specification/requirements/storage.md#{anchor}", write=False)
                 self.assertEqual(result["changes"], [], result)
+
+    def test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor(self) -> None:
+        """The rc.12 rehearsal's defect: another page holding a heading with the same words made
+        `stdo retarget storage.md#acceptance` move the link there, though storage.md still holds
+        #acceptance. A heading the old page still holds has not moved: retarget proposes nothing
+        and says why."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/storage.md", self.STORAGE)
+            write(root / "specification/requirements/plots.md", "# Plots\n\n## Acceptance\n\nLet.\n")
+            write(root / "specification/requirements/probe.md", self.PROBE)
+            record_names(definition, write=True)
+            for anchor in ("acceptance", "acceptance-1"):
+                result = retarget(definition, f"specification/requirements/storage.md#{anchor}", write=True)
+                self.assertEqual((result["changes"], result["written"]), ([], []), result)
+                [item] = result["not_changed"]
+                self.assertIn(f"specification/requirements/storage.md still holds {anchor}", item["reason"])
+                self.assertIn(f"`stdo retarget --definition stdo_default.json specification/requirements/storage.md#"
+                              f"{anchor} <new page>#<anchor> --write`", item["reason"])
+            self.assertEqual((root / "specification/requirements/probe.md").read_text(), self.PROBE)
+
+    def test_the_listing_names_the_alias_chosen_not_a_position(self) -> None:
+        """The rc.12 rehearsal: after the author's alias and an insert above, `--cited` of the alias
+        summed up its citations under the heading's anchor, #acceptance-1, a position among the
+        same-word headings, which the check never offers. The listing names the alias asked."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            storage = root / "specification/requirements/storage.md"
+            write(storage, storage.read_text().replace(
+                "### Acceptance\n\nCold.", '### Acceptance\n<a id="cold-store-acceptance"></a>\n\nCold.').replace(
+                *self.INSERT))
+            write(root / "specification/requirements/probe.md",
+                  "# Probe\n\nCold goods meet [acceptance](storage.md#cold-store-acceptance).\n")
+            keep_names_current(definition)
+            self.assertEqual(check_as_found(definition)["breaches"], [])
+            listing = cited_by(definition, "specification/requirements/storage.md#cold-store-acceptance")
+            self.assertEqual(listing["target"], "specification/requirements/storage.md#cold-store-acceptance")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/probe.md", 3)])
 
     def test_a_namesake_at_the_top_of_the_page(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

@@ -104,14 +104,20 @@ def _declared_move(bound: Any, old: str, new: str | None) -> tuple[Path, Path] |
     return (old_page, new_page) if old_page in declared else None
 
 
+def _command(bound: Any) -> str:
+    """The command as a reason names it: with the definition it requires, each path one word for
+    a shell."""
+    return f"stdo retarget --definition {rb._word(rb._shown(bound.definition, bound.root))}"
+
+
 def _move(bound: Any, pages: Any, targets: Any, old: str, new: str | None) -> _Move:
     if "#" not in old and not rb._CITED_PAGE.search(old):
         # an id: it is never renamed, and resolves wherever it is declared; the links to the
         # heading it opens are what a move leaves behind
         if new is not None:
             raise StdoError(
-                f"retarget: an id is never renamed; `stdo retarget {old}` rewrites the links to the heading "
-                "it opens, wherever that heading is now"
+                f"retarget: an id is never renamed; `{_command(bound)} {rb._word(old)}` rewrites the links to the "
+                "heading it opens, wherever that heading is now"
             )
         holder, line = pages.elements.get(old, (None, 0))
         if holder is None or not line:
@@ -222,11 +228,19 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         if move.new is None and not move.known:
             return None, None, (
                 f"{move.unread}, so no move of it is known; correct the path, "
-                f"or name the page it became: stdo retarget {shown(move.old)} <new page>"
+                f"or name the page it became: `{_command(bound)} {rb._word(shown(move.old))} <new page> --write`"
             )
         if move.kind == "heading":
             if move.new is not None:
                 return move.new, move.new_anchor, ""
+            if old_alive and move.anchor in (targets.anchors(move.old) or ()):
+                # the old page still holds the anchor, so nothing shows the heading moved: another
+                # page's heading with the same words is never taken for it
+                return None, None, (
+                    f"{shown(move.old)} still holds {move.anchor}, so the citation resolves where it is and no "
+                    f"move of it is known; where the heading meant moved, name its new place: `{_command(bound)} "
+                    f"{rb._word(shown(move.old) + '#' + (move.anchor or ''))} <new page>#<anchor> --write`"
+                )
             holders = [path for path in moved.holders(move.anchor or "") if path != move.old]
             if len(holders) == 1:
                 return holders[0], move.anchor, ""
@@ -241,7 +255,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 return None, None, f"{shown(move.new)} holds no heading, alias or id {anchor}"
             return move.new, anchor, ""
         if anchor is None:
-            return None, None, f"name the page {shown(move.old)} became: stdo retarget {shown(move.old)} <new page>"
+            return None, None, (
+                f"name the page {shown(move.old)} became: `{_command(bound)} {rb._word(shown(move.old))} <new page> "
+                "--write`"
+            )
         holders = [path for path in moved.holders(anchor) if path != move.old]
         if len(holders) == 1:
             return holders[0], anchor, ""
