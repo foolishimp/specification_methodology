@@ -765,7 +765,13 @@ is held by the section of the nearest heading above it, of any level, to
 the next heading. A lettered citation cites the label in the section that
 holds it: one whose section writes no such label at an element is a dead
 citation, whose message names the section, and one that names
-another section, such as "premise (c) of" a link, is not resolved. An
+another section, such as "premise (c) of" a link, is not resolved. A label
+after point, item, clause or criterion that "of" places by a page or section
+of the Product or by a member, in words, such as `point (iii) of the safety
+page`, is a position, also where it wraps, and its message says to give the
+element an id where it is written and cite that id; a label of an outside
+thing, such as `clause (b) of the Harbours Act`, is domain text, and a lone
+noun after "of" that names no part of a page or element kind places none. An
 element's id is declared once, where a page writes it at the element:
 opening a heading, opening a list item as "- ID:", or in a table's Id
 column; a list item that opens "- ID,", as in a family's list of consumers,
@@ -834,7 +840,11 @@ address in a field of the Product Definition. The plain form with the
 heading's words in small letters, such as `SPEC_METHOD, reference binding`,
 where the words are a heading's of the member it names, names no heading as
 written: it is a dead citation, and its message gives the words as the
-heading writes them. A plain citation binds one
+heading writes them. So is the member's name not in capitals, a standard's
+name with its underscore before words a heading of it holds, such as
+`spec_method, design records`, whose message gives the member and the
+heading as written; a one-word standard's name in small letters, such as
+`release`, is an ordinary word. A plain citation binds one
 heading: the longest whose words it carries in full, never a shorter one its
 words also carry, and `--cited` lists it under that heading alone, so a
 citation of Change record owner is not a citation of Change record. Words

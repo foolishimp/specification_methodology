@@ -4595,6 +4595,41 @@ class LawfulTexts(unittest.TestCase):
     def test_no_domain_text_is_reported(self) -> None:
         self.assertEqual(self.reported(self.DOMAIN), {})
 
+    # The nearest lawful text to the rc.11 cut's four repairs, on a Product whose basis the
+    # store holds, so a plain citation is judged, not left unresolved: a standard's one-word
+    # name in small letters is an ordinary word; words after a small-letter member's name that
+    # no heading of it holds; a label of an outside thing; a lone noun after a label; a label
+    # placed by a link, which is not resolved; the verb "Release" with its count and object.
+    NEAREST = (
+        "# Nearest\n\n"
+        "Before the release, acceptance criteria are read.\n"  # 3
+        "In the glossary, terms are defined.\n"  # 4
+        "The edge names product_definition, target_definition_id and relation.\n"  # 5
+        "Records follow spec_method, which the basis holds.\n"  # 6
+        "As clause (b) of the Harbours Act states, boats wait.\n"  # 7
+        "Under clause (b) of the lease the fee is due.\n"  # 8
+        "Item (b) of [Nearest](#nearest) holds.\n"  # 9
+        "Release 2 moorings when the closure ends.\n"  # 10
+    )
+
+    def test_the_nearest_lawful_text_of_the_rc11_repairs_is_not_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), {
+                "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Design records\n\nD.\n",
+                "RELEASE.md": b"# Release\n\n## Acceptance criteria\n\nA.\n",
+                "GLOSSARY.md": b"# Glossary\n\n## Terms\n\nT.\n",
+                "PRODUCT_DEFINITION.md": b"# Product Definition\n\n## Target definition id\n\nT.\n",
+            })
+            page = project / "specification/requirements/nearest.md"
+            write(page, self.NEAREST)
+            report = check_references(definition, store=store)
+            self.assertEqual((report["invalid"], report["basis_standards"]["read"]), ([], True))
+            self.assertEqual([item for item in lines_of(report) if item[0].endswith("nearest.md")], [])
+            # the harness scans: one breach beside them is reported
+            write(page, self.NEAREST + "Records follow spec_method, design records.\n")
+            self.assertEqual([item[1:3] for item in lines_of(check_references(definition, store=store))
+                              if item[0].endswith("nearest.md")], [(11, "dead-citation")])
+
 
 class DomainTextBesideBreaches(unittest.TestCase):
     """REPAIR11 A8: the narrowest test that separates domain text from a position or version
@@ -4900,6 +4935,77 @@ class PathsAnchorsAndSmallLetters(unittest.TestCase):
                              [(3, "path"), (3, "path"), (5, "link")])
 
 
+class MemberNamesInSmallLetters(unittest.TestCase):
+    """The rc.11 cut, item 1: the plain form with the member's name not in capitals, such as
+    `spec_method, design records`, names no member as written: a dead citation whose message
+    gives the member and the heading as written. Only a standard's name of the basis with its
+    underscore, in any case, before words a heading of it holds is read so; a one-word
+    standard's name in small letters is an ordinary word, and the words after a name that no
+    heading holds cite nothing."""
+
+    PAGE = (
+        "# Requirements\n\n"
+        "Records follow spec_method, design records.\n"  # 3
+        "Pages follow Spec_Method, Reference binding; see `spec_method`, design records in code.\n"  # 4
+        "Before the release, acceptance criteria are read; in the glossary, terms are defined.\n"  # 5 lawful
+        "Records follow spec_method, which the basis holds, and SPEC_METHOD, Design records.\n"  # 6 lawful
+    )
+
+    def test_a_small_letter_member_name_is_dead_and_an_ordinary_word_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), {
+                "SPEC_METHOD.md": b"# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Design records\n\nD.\n",
+                "RELEASE.md": b"# Release\n\n## Acceptance criteria\n\nA.\n",
+                "GLOSSARY.md": b"# Glossary\n\n## Terms\n\nT.\n",
+            })
+            write(project / "specification/requirements/README.md", self.PAGE)
+            report = check_references(definition, store=store)
+            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/README.md"]
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in mine], [
+                (3, "dead-citation", "spec_method, design records"),
+                (4, "dead-citation", "Spec_Method, Reference binding"),
+            ])
+            self.assertIn("SPEC_METHOD, Design records", mine[0]["instead"])
+            self.assertIn("SPEC_METHOD, Reference binding", mine[1]["instead"])
+
+
+class LabelsPlacedByAnotherPlace(unittest.TestCase):
+    """The rc.11 cut, item 2: a lettered or roman label after point, item, clause or criterion,
+    placed by "of" and a page or section of the Product or a member, such as `point (iii) of the
+    safety page`, is a position, also where it wraps: the label is the element's id only in the
+    section that writes it. Its message says to give the element an id and cite it. A label of
+    an outside thing, a lone noun that names no part of a page, and a label placed by a link,
+    which is not resolved, are lawful; the citing section writes none of these labels."""
+
+    PAGE = (
+        "# Fees\n\n"
+        "As point (iii) of the safety page states, boats wait.\n"  # 3
+        "Item (b) of SPEC_METHOD holds; criterion (a) of the fees section holds.\n"  # 4
+        "As clause (b) of the Harbours Act states, boats wait.\n"  # 5 lawful
+        "Under clause (b) of the lease the fee is due.\n"  # 6 lawful
+        "Item (b) of [Rules](safety.md#rules) holds.\n"  # 7 lawful: placed by a link, not resolved
+        "As point (ii) of the safety\npage states, boats wait.\n"  # 8, wrapped
+    )
+
+    def test_a_label_placed_by_a_page_is_a_position_and_one_of_an_outside_thing_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/safety.md",
+                  "# Safety\n\n## Rules\n\n- (i) Wear a vest.\n- (ii) Stay clear.\n- (iii) Wait.\n")
+            write(root / "specification/requirements/fees.md", self.PAGE)
+            report = check_references(definition)
+            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/fees.md"]
+            self.assertEqual(sorted((item["line"], item["kind"], item["text"]) for item in mine), [
+                (3, "ordinal", "point (iii)"), (4, "ordinal", "Item (b)"), (4, "ordinal", "criterion (a)"),
+                (8, "ordinal", "point (ii)"),
+            ])
+            for item in mine:
+                self.assertTrue(item["instead"].startswith("give the element an id"), item)
+            self.assertEqual(reference_binding._lettered(self.PAGE)[0], set())
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
@@ -5028,6 +5134,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         "the requirement that follows", "earlier in this page", "the waiver later on", "the value listed first",
         "Python 3.13", "SQLite 3.45", "macOS 14.5", "Larder 1.0", "the third alert kind",
         "step 3 of the allocation procedure", "the files below", "stable-v1",
+        "spec_method, design records", "point (iii) of the safety page",
     )
 
     def test_the_reference_check_shows_each_forbidden_form_in_code(self) -> None:

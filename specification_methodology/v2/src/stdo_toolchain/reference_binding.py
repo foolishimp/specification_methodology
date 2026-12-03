@@ -805,8 +805,60 @@ def _counted(text: str, start: int, part: str) -> bool:
     ) is not None
 
 
+# A lettered or roman label after point, item, clause or criterion, placed by "of" and what
+# follows it, such as "point (iii) of the safety page": a label is the element's id only in the
+# section that writes it, so one placed by a page or section of the Product or by a member names
+# a place. A label of an outside thing ("clause (b) of the Harbours Act") is domain text, and
+# one placed by a link, like "premise (c) of" a link, is not resolved.
+_LABEL_PART = re.compile(r"(?:[Pp]oints?|[Ii]tems?|[Cc]lauses?|[Cc]riteri(?:on|a))\s+\((?:[a-z]|[ivx]{2,4})\)")
+_LABEL_OF = re.compile(r"(?<![\w-])" + _LABEL_PART.pattern + r"(?=\s+of\s)")
+_LABEL_ADVICE = (
+    "give the element an id where it is written, such as a list item opening `- ID:` or "
+    "`<a id=\"…\"></a>`, and cite that id: a label is the element's id only in the section that "
+    "writes it, so one placed by another page, section or member names a place"
+)
+
+
+def _label_owner(text: str, end: int) -> tuple[str, int]:
+    """The owner "of" names after a label that ends at `end`, and the offset where its words
+    end; ("", end) where a link places it or no words follow."""
+    after = re.match(r"\s+of\s+", text[end:])
+    if after is None:
+        return "", end
+    begin = end + after.end()
+    rest = text[begin:]
+    if re.match(r"\[|<a\s", rest):
+        return "", end
+    stop = _OWNER_END.search(rest)
+    words: list[str] = []
+    finish = begin
+    for word in re.finditer(r"\S+", rest[: stop.start() if stop else len(rest)]):
+        if len(words) == 6 or word.group(0).lower() in (_JOINING - {"of"}) | _SAYING:
+            break
+        words.append(word.group(0))
+        finish = begin + word.end()
+    words = _strip_determiners(words)
+    return (" ".join(words), finish) if words else ("", end)
+
+
+def _label_place(text: str, end: int, domain: _Domain | None) -> bool:
+    """Whether a label placed by "of" names a place of the Product or the method: its owner is
+    a page or section, a member or another place of the Product (see Domain text)."""
+    owner, _ = _label_owner(text, end)
+    return bool(owner) and _owner_place(owner, domain or _Domain(), version=False)
+
+
+def _position_advice(kind: str, value: str) -> str:
+    """The advice that fits a position's case, or "" for the kind's own."""
+    if kind == "ordinal" and _LABEL_PART.fullmatch(" ".join(value.split())):
+        return _LABEL_ADVICE
+    return ""
+
+
 def _domain_text(pattern: re.Pattern[str], text: str, match: re.Match[str], domain: _Domain | None) -> bool:
     """Whether one match of a position or version pattern is domain text (see Domain text)."""
+    if pattern is _LABEL_OF:
+        return not _label_place(text, match.end(), domain)
     if domain is None:
         return False
     if pattern is _DIRECTION:
@@ -1688,7 +1740,7 @@ def _scan_segment(
                 found.append(("section-number", match.group(0), match.start()))
     for match in _BARE_SECTION.finditer(text):
         found.append(("section-number", match.group("position"), match.start("position")))
-    for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT):
+    for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT, _LABEL_OF):
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
                 found.append(("ordinal", match.group(0), match.start()))
@@ -1917,12 +1969,13 @@ def scan_page(
                 and _method_release(kind, value, segment, basis_values)
             )
             if not allowed:
-                breaches.append(
-                    Breach(shown, number, kind, value, in_code, _exact_advice(kind, value, segment, basis_values, held))
-                )
+                breaches.append(Breach(
+                    shown, number, kind, value, in_code,
+                    _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
+                ))
     if not is_json:
         breaches.extend(
-            Breach(shown, number, kind, value, False)
+            Breach(shown, number, kind, value, False, _position_advice(kind, value))
             for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
@@ -1947,6 +2000,7 @@ _POSITIONS = (
         _BARE_DIRECTION,
         _DIRECTION,
         *_PLACING,
+        _LABEL_OF,
     )),
     ("section-number", _SECTION_WORD),
     ("section-number", _BARE_SECTION),
@@ -1984,6 +2038,13 @@ def _wrapped_positions(
                     last = max(number for offset, number in starts if offset < end)
                     if any(begin < match.end(group) and match.start(group) < stop for begin, stop in taken):
                         continue
+                    if pattern is _LABEL_OF:
+                        # a label whose owner's words wrap: reported where the line alone does not
+                        # already name a place by them
+                        last = max(number for offset, number in starts if offset < _label_owner(joined, end)[1])
+                        following = [offset for offset, number in starts if number > first]
+                        if first == last or (following and _label_place(joined[: following[0]], end, domain)):
+                            continue
                     if pattern is not _SECTION_SIGN and _domain_text(pattern, joined, match, domain):
                         continue
                     if first != last:
@@ -2209,6 +2270,12 @@ _BARE_PATH = re.compile(
 )
 # The plain form with the heading's words in small letters, "SPEC_METHOD, reference binding".
 _LOWER_MEMBER_CITATION = re.compile(r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[a-z])")
+# The plain form with the member's name not in capitals, "spec_method, design records": a name
+# with its underscore, which no ordinary word carries; a one-word name in small letters, such as
+# "release", is an ordinary word.
+_SMALL_MEMBER_CITATION = re.compile(
+    r"(?<![\w/.#-])([A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+)(?:\.md)?,[ \t]*\n?[ \t]*(?=[A-Za-z])"
+)
 BASIS_REFERENCE = "#/constitution/stdo/basis"
 
 
@@ -2268,8 +2335,10 @@ def _lettered(text: str) -> tuple[set[str], list[tuple[int, str, str]]]:
         if shown[start:].lstrip().startswith("|"):
             spans.append(match.span())
             cited.append((match.start(), match.group(0), re.findall(r"\(([a-z]|[ivx]{2,4})\)", match.group(0))))
-    # "ID (x)" cites the label in the section ID opens; it writes no label here.
+    # "ID (x)" cites the label in the section ID opens; it writes no label here, nor does a label
+    # placed by "of", such as "point (iii) of the safety page".
     spans.extend(match.span() for match in _ID_LABEL.finditer(shown))
+    spans.extend(match.span() for match in _LABEL_OF.finditer(shown))
     labels = {
         f"{section(_line_at(shown, match.start()))}({match[1]})"
         for match in _LABEL.finditer(shown)
@@ -2416,6 +2485,15 @@ class _Targets:
 
 def _line_at(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
+
+
+def _listing(directory: Path) -> frozenset[str]:
+    """The names a directory holds as written, which a case-insensitive file system does not
+    compare."""
+    try:
+        return frozenset(os.listdir(directory))
+    except OSError:
+        return frozenset()
 
 
 # A plain citation's words run to the end of its paragraph: a blank line, or a line that
@@ -2713,6 +2791,32 @@ def _page_citations(
             page, _line_at(shown, start), "plain", f"{match[1]}, {run}", target, ("",), label=reason,
             advice=(f"write the heading's words as the heading writes them, capitals included, {match[1]}, "
                     f"{written}: the plain form names a heading by its words as written"),
+            span=match.span(1),
+        ))
+    # The member's name not in capitals names no member as written: not resolved, where the name
+    # is a standard's, underscore included, and the words after it are a heading's of it.
+    for match in _SMALL_MEMBER_CITATION.finditer(shown):
+        start, finish = match.span()
+        name = match[1]
+        if name == name.upper() or any(begin <= start < end for begin, end in links + bound_spans):
+            continue
+        target, reason, advice = member(name.upper(), page)
+        # the standard's own file name, compared as written, whatever the file system's case
+        if target is None or advice or target.name not in _listing(target.parent):
+            continue
+        named = _plain_run(kept, finish, targets.plain(target))
+        if named is None:
+            continue
+        run, anchor, end = named
+        if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
+            continue  # one word that prose goes on from
+        lines = (_read_text(target) or "").splitlines()
+        titles = {_anchor_slug(title): title for _, title in _headings(lines)}
+        written = titles.get(anchor, run)
+        citations.append(Citation(
+            page, _line_at(shown, start), "plain", f"{name}, {run}", target, ("",), label=reason,
+            advice=(f"write the member's name in capitals and the heading's words as the heading writes them, "
+                    f"{target.stem}, {written}: the plain form names a member by its name as written"),
             span=match.span(1),
         ))
     # A letter written at an element is its id; its citation names the label.
