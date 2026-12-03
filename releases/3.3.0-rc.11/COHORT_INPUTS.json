@@ -1,0 +1,95 @@
+{
+  "profile": "stdo.release-cohort-inputs/1",
+  "version": "3.3.0-rc.11",
+  "public_version": "3.3.0",
+  "release_profile": "rc-native-manager-companions-v1",
+  "repository": "https://github.com/foolishimp/specification_methodology.git",
+  "native_predecessor": "b2e21ad0a2bab04e59afd5246b990da992417047",
+  "native_predecessor_cut": "specification_methodology/v3.1.0-rc.3",
+  "native_predecessor_tag_object": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+  "native_predecessor_selector": "specification_methodology/v3.1.0",
+  "native_predecessor_selector_standing": "mutable version-line selector that names the immutable cut; discovery only, not the predecessor identity",
+  "native_source": "specification_methodology/v3/build_tenants/common",
+  "native_subtree": "specification_methodology/v3",
+  "manager_source": "specification_methodology/v2",
+  "manager_distribution_version": "3.3.0rc11",
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A"
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "commit_role": "source-B",
+      "asset": "stdo-purpose-context-v3.3.0-rc.11.zip",
+      "archive_root": "purpose_context/",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged"
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "commit_role": "source-B",
+      "asset": "stdo-skills-v3.3.0-rc.11.zip",
+      "archive_root": "stdo_skills/",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "consumer": "purpose_context",
+      "provider": "specification_methodology",
+      "relation": "Exact native-source purpose indexes; no implicit method adoption"
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "specification_methodology",
+      "relation": "Exact native workflow host bindings"
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "purpose_context",
+      "relation": "Required single context runtime and catalog"
+    }
+  ],
+  "assets": [
+    "stdo-v3.3.0-rc.11-manifest.json",
+    "stdo_toolchain-3.3.0rc11-py3-none-any.whl",
+    "stdo-manager-constraints-v3.3.0-rc.11-python313.txt",
+    "stdo-manager-runtime-v3.3.0-rc.11-macos-arm64-cp313.zip",
+    "stdo-purpose-context-v3.3.0-rc.11.zip",
+    "stdo-skills-v3.3.0-rc.11.zip",
+    "cohort-release-v3.3.0-rc.11.json"
+  ],
+  "runtime_predecessor": {
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001",
+    "inventory": "WHEELS.json",
+    "policy": "Every third-party wheel is byte-identical to the inventoried predecessor wheel; only the owned manager is rebuilt"
+  },
+  "build_dependencies": {
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+    "wheels": [
+      {
+        "name": "setuptools-75.8.0-py3-none-any.whl",
+        "sha256": "e3982f444617239225d675215d51f6ba05f845d4eec313da4418fdbb56fb27e3"
+      },
+      {
+        "name": "wheel-0.45.1-py3-none-any.whl",
+        "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248"
+      }
+    ]
+  },
+  "limits": [
+    "This input is not a publication, qualification or installed inventory",
+    "This selection is the native cut with its manager assets, one archive for each of the two companions of decision P4, Purpose Context and STDO Skills, each packaged on the exact cut, and the cohort record",
+    "Exact tag, manifest, subtree, dependency and asset identities are bound after their actual construction",
+    "Published source and evidence remain immutable; existing consumers are not adopted automatically",
+    "The successor disposition record and the prepublication qualification record are bound by path and digest; each disposition is proposed by the build and awaits Product-owner acceptance"
+  ],
+  "predecessor_cohort": "3.1.0-rc.3",
+  "source_predecessor": "be3d42211130b960d325b0415529405dcc76a375"
+}
