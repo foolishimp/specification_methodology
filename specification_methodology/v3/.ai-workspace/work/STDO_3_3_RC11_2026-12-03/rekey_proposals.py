@@ -27,6 +27,13 @@ stopped at the plugin reader (149d034eb to 5a9a1d8ac): the reader reads a headin
 text after them and a `<` line that continues a paragraph, and refuses a lone tag wherever it stands; Coordinated
 Handoff's Compact Source Acquisition states each form it reads and refuses; those two claims are read again and
 restated, and the note's Corrected method claim names the plugin bullet and the Size table's recount. RESTATED
+The second recut, after the cut on 3272432be stopped at install check 1 (35042a612 to the freeze): the Reference
+check reads a locator field of the Product Definition as a citation of its page, tells a declared page that is gone
+from one not yet written, and gives the plain form for a link to a standard from the method's own tree; retarget
+moves a declared or located page with its fields; adopt and cohort update write the identity of the target's
+definition schema; Getting Started stops first at the interpreter. Getting Started's Get Ready To Work and New
+Project, PRODUCT_DEFINITION's Bounded-context semantic resolution (whose successor sources hold the Reference check),
+the manager and the note's Corrected method are read again for it. RESTATED
 below holds each one: its new statement, or None where the statement holds and only a note is added. Its disposition
 is unchanged. Every judgment stays proposed by the build and awaits the Product owner's acceptance; nothing here
 accepts one.
@@ -64,8 +71,10 @@ RESTATED = {
                                 '`specification_methodology/v3.1.0` that names it.',
          'successor_locus': 'release-note.md, STDO 3.3.0-rc.11'}),
     'release/release-note.md, Corrected method': (
-        'the Size table is measured on this cut\'s payload (322,782 words in 80 files; standards/ 292,258 in 67; '
-        'frames 8,903 in 15); the repairs since 3.3.0-rc.10 (REPAIR11 Parts A and B and the cut job\'s repairs) are '
+        'the Size table is measured on this cut\'s payload (323,090 words in 80 files; standards/ 292,441 in 67; '
+        'frames 8,903 in 15); the second recut changes the note\'s paragraph on `$schema` (adopt and cohort update '
+        'write the identity of the schema the target ships) and its sentence on `--cited`, which names a page\'s '
+        'locating fields and `stdo retarget`; the repairs since 3.3.0-rc.10 (REPAIR11 Parts A and B and the cut job\'s repairs) are '
         'read in this claim\'s after_close_up note; the reader repair of the recut adds one bullet to Changes to the '
         'plugin, which says what the plugin\'s reader reads and refuses and cites Coordinated Handoff, Compact Source '
         'Acquisition, and changes the whole-payload count; the title section\'s lines are among its successor sources by the '
@@ -124,7 +133,8 @@ RESTATED = {
         'the runtime\'s and constraints\' names carry; the pairing without strict; STDO_PRODUCT_DIR; the entry page; '
         'the basis step; the two ways to cite a place, the alias of a renamed heading and `stdo retarget`; the place '
         'of a third-party version; the status summary; the Product page copied with the definition and the frame '
-        'basis; and the names record the closing block writes before the reference check',
+        'basis; and the names record the closing block writes before the reference check; the second recut\'s guards '
+        'stop first at the interpreter, with a message that names it and where to get it',
         {'semantic_comparison': 'The predecessor bootstrap acquires six Products through one Product archive, '
                                 'installs host bindings from it, and copies the templates with their installed '
                                 'read-only mode. The successor release ships seven assets; the recipe takes the '
@@ -133,7 +143,8 @@ RESTATED = {
                                 'derives the tag, the asset names and the directories from it; it runs every Python '
                                 'step with `"$STDO_PYTHON"`, the CPython that Getting Started, Prerequisites says how '
                                 'to get and whose version the release note\'s Distribution names, and first checks '
-                                'that it is set; the runtime\'s and the constraints\' names carry that CPython\'s tag, '
+                                'that it is set, stopping with a message that names that CPython and where to get '
+                                'it; the runtime\'s and the constraints\' names carry that CPython\'s tag, '
                                 'which the recipe derives from it; it downloads and verifies all seven assets, '
                                 'extracts the Purpose Context and STDO Skills archives side by side under the '
                                 'Products root, says that the cohort record binds each companion archive by bytes '
@@ -233,6 +244,24 @@ RESTATED = {
     'predecessor cohort: dependency edges': (
         'the selection is releases/3.3.0-rc.11/COHORT_INPUTS.json, whose three edges equal 3.3.0-rc.10\'s',
         {'successor_locus': COHORT + ', dependency_edges'}),
+    'plugins/spec/references/GETTING_STARTED.md, Get Ready To Work': (
+        'the second recut guards Prerequisites\' block: where no interpreter of the version named is on the path, it '
+        'stops first with a message naming it and where to get it, which the statement did not say',
+        {'edits': [
+            ('and to set `STDO_PYTHON` to it and check its version.',
+             'and to set `STDO_PYTHON` to it and check its version; where no such interpreter is on the path, the '
+             'block stops before anything else runs, with a message that names the interpreter and where to get '
+             'it.'),
+        ]}),
+    'standards/PRODUCT_DEFINITION.md, Bounded-context semantic resolution': (
+        'the second recut\'s repairs lie in PRODUCT_DEFINITION, Reference check, within the same class (the rule text '
+        'it states by design): a field of the Product Definition that locates a page cites it and `--cited` lists '
+        'it; a declared page the names record lists and the disk no longer holds is reported as gone, not as not yet '
+        'written; `stdo retarget` moves a page the definition declares or locates with the fields that name it; a '
+        'link to a standard of the method written from the method\'s own tree is told the plain form; a section '
+        'number is given the heading its words name where they wrap onto the next line, and the member that ends '
+        'the line before; read, and the statement holds',
+        None),
     'manager stdo_toolchain': (
         'the statement described the manager of 3.3.0-rc.7 (version 3.3.0rc7, 13 package files) and none of the '
         'T-009 manager changes; read against `git diff be3d42211 <freeze> -- specification_methodology/v2` (since '
@@ -242,7 +271,9 @@ RESTATED = {
         'store the calculus and traversal tests build from the v2.4.3-rc.3 tag, installed_rc3.py); the bootstrap and '
         'verify statements hold on this cut (bootstrap/older-* unchanged, bootstrap/adopt-* updated, '
         'repairs/verify-*); the version, the package-file count, the conserved remainder and the locus are corrected '
-        'and the T-009 changes added',
+        'and the T-009 changes added; the second recut (to the freeze of this cut): retarget moves a page the '
+        'definition declares or locates with the fields that name it, and adopt and cohort update write the identity '
+        'of the definition schema the target ships, so the cohort-update sentence is restated',
         {'edits': [
             ('in the two version lines (3.1.0rc3 to 3.3.0rc7), in what `stdo verify` accepts, and in where',
              'in the two version lines (3.1.0rc3 to 3.3.0rc11), in what `stdo verify` accepts and prints, in the new '
@@ -278,11 +309,13 @@ RESTATED = {
              'record lists that no page holds any more is reported until an alias restores it or `--drop` names it, '
              'and the check names that command where the record is missing or stale. `stdo retarget --definition '
              '<definition> OLD [NEW] [--write]` (src/stdo_toolchain/retarget.py) rewrites every citation the check '
-             'reads of a moved page, heading or id, a moved page\'s own relative links included, and lists what it '
+             'reads of a moved page, heading or id, a moved page\'s own relative links included, moves a page the '
+             'definition declares or locates with the fields that name it, and lists what it '
              'could not change. A `urn:` `$schema` is the schema\'s identity: the manager resolves it to the '
              'definition schema of the basis the definition binds (schema_locator) when it validates a definition, '
              'composes definitions and plans a cohort update, and refuses a basis whose schema carries another '
-             '`$id`; cohort update rewrites a `stdo:` locator and leaves a `urn:` identity as it is. `stdo status '
+             '`$id`; `stdo adopt` and cohort update replace a `stdo:` locator with the `urn:` identity of the '
+             'definition schema the target ships, where it has one, and leave a `urn:` identity as it is. `stdo status '
              '--verify` prints the basis and a summary of its standards, their count, member-set digest and roots, '
              'and `--members` adds each standard\'s path and digest (definition_status); `stdo verify` prints the '
              'cut\'s identity, validity and standards summary, and `--manifest` the whole installed manifest. The '
