@@ -6,7 +6,9 @@
  * step writes, is returned with whether it was added, changed or removed. Of the branch's ticket each part is compared
  * apart: the user's words, the triage and the term, and the framework's part.
  * What the framework itself wrote in that time is not returned, a ticket the
- * user writes with the product's command among it; nor a file the user said
+ * user writes with the product's command among it, and the method's names
+ * record, which the framework has the method's manager write, among it
+ * whoever wrote it, since the manager writes it from the pages (D283); nor a file the user said
  * yes to, where its identity is the one it had at the yes. Where the
  * identities from the start are missing, cannot be read, name a step the graph
  * does not hold or name what git no longer holds, the identities of the
@@ -140,12 +142,15 @@ export interface Trespassed {
  */
 export function trespass(s: Session): Trespassed {
   const free = s.stood === true ? [] : writes(s.graph, s.vector, s.kind, s.ticket)
+  // The method's names record is what the framework itself writes, by the method's manager, whoever ran the command (D283).
+  const record = namesRecordOf(s.places.definition)
   const left = (path: string, now: string | undefined): boolean =>
     (now !== undefined && s.framework?.get(path) === now) || s.yes?.get(path) === (now ?? "")
   const inFolder = differing(s.start, s.end).filter((c) => {
     // The ticket's whole file is compared by its parts (D202, D226).
     if (s.ticket !== undefined && c.path === s.ticket && s.start.has(`${s.ticket}${PART}`)) return false
     if (free.some((place) => covers(place, c.path) || place === c.path)) return false
+    if (c.path === record) return false
     return !left(c.path, s.end.get(c.path))
   })
   const ticketPart = s.ticket === undefined ? [] : inFolder.filter((c) => c.path.startsWith(`${s.ticket}#`))

@@ -81,6 +81,7 @@ import { next } from "../algorithms/next.js"
 import { asksUser, cannotRun, gapAt, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Gap, type Outcome } from "../algorithms/passes.js"
 import { progress } from "../algorithms/progress.js"
 import { AS_IT_WAS } from "../algorithms/stands.js"
+import { namesRecordOf } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
@@ -97,7 +98,7 @@ import { gather, type Here } from "./gather.js"
 import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
 import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -294,6 +295,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       return sequence(
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
+        // What the step's readings wrote of the method's names record is committed before the session starts, so it finds none changed (D283).
+        namesCommitted(ws, here.folder, here.line, run, ticket, v.name),
         // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007), which the run carries to the comparison after the session, where it stands in for identities that cannot serve (REQ-ALG-008, D255).
         using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) => sequence(
           note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }),
@@ -353,6 +356,24 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       )
     }))
   }))))
+}
+
+/** Why the framework commits the method's names record alone (D283). */
+export const NAMES_RECORD = "the method's names record"
+
+/**
+ * The method's names record, committed alone on a ticket's branch where it is changed and not committed, and noted, naming the vector where
+ * a step commits it: a reading of a product that records adoption has the manager write it (D282), and no session finds it so, nor does a
+ * run count it the user's change by hand (D283). Nothing is done on main, where the framework has it written by no reading.
+ */
+export const namesCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string, vector?: string): Flow<void, Fault> => {
+  const record = namesRecordOf(ws.settings.definition)
+  return !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main
+    ? end(undefined)
+    // A record no reading has written yet is not there, and there is nothing to commit.
+    : using(Files, (files) => decide(files.exists(at(folder, record)), (there) => !there ? end(undefined) :
+      decide(committed({ folder, line }, vector === undefined ? NAMES_RECORD : `step ${vector}: ${NAMES_RECORD}`, [record]), (commit) =>
+        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, ...(vector === undefined ? {} : { vector }), commit, why: NAMES_RECORD }))))
 }
 
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>

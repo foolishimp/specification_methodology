@@ -90,7 +90,7 @@ import { gather, hereOf } from "./gather.js"
 import { leave, pull, placedOf, takeUp } from "./branch.js"
 import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
-import { faultEnding, minutesReached, steps, type Ending, type RunState } from "./step.js"
+import { faultEnding, minutesReached, namesCommitted, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
 import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, REFERENCE_BINDING, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
@@ -212,7 +212,8 @@ const takeIn = (b: Building, stepped: boolean): Flow<Ending | undefined, Fault> 
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
     if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed, after.noted) })
-    const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) =>
+    // What the last reading wrote of the method's names record is committed before main is taken in or the ticket merged (D283).
+    const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) => sequence(namesCommitted(b.ws, here.folder, here.line, b.run, b.ticket),
       decide(git.holdsAll(b.ws.root, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>
         !holds
           ? decide(takeIn(b, after.sessions > 0), (stopped) => end(stopped === undefined ? { again: after } : { leave: built(stopped, after.failed, after.noted) }))
@@ -225,7 +226,7 @@ const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state
                 after.failed,
                 after.noted
               )
-            }))))
+            })))))
     return decide(outcome(merging), (o) => end("fault" in o ? { leave: built(faultEnding(b.ws.root, o.fault, b.ticket, after.vector), after.failed) } : o.value))
   })
 
@@ -316,9 +317,9 @@ const checkable = (ws: Workspace): Flow<{ readonly ws: Workspace; readonly said:
         ? { ws: { ...ws, graph: unable(ws.graph, "references", toInstall(ws.settings.definition)) }, said: [] }
         : { ws: { ...ws, graph: without(ws.graph, "references") }, said: [NO_REFERENCES] })))
 
-/** The run's words where a reference check of the run measured the product's pages: once, with how many lines the measures found (REQ-METHOD-007, D274). */
-export const measuredWords = (definition: string, lines: number): string =>
-  `The method's reference check measured this product's pages and judged none, since the definition file ${definition} records no adoption of its rule: it found ${lines} ${lines === 1 ? "line that cites" : "lines that cite"} by a copied value or a position; stdo check-references --definition ${definition} lists them.`
+/** The run's words where a reference check of the run measured the product's pages: once, with how many lines the measures found, and how many notes apart where they listed any (REQ-METHOD-007, D274, D283). */
+export const measuredWords = (definition: string, lines: number, notes = 0): string =>
+  `The method's reference check measured this product's pages and judged none, since the definition file ${definition} records no adoption of its rule: it found ${lines} ${lines === 1 ? "line that cites" : "lines that cite"} by a copied value or a position${notes === 0 ? "" : `, and ${notes} ${notes === 1 ? "note" : "notes"}, read once and never a failure`}; stdo check-references --definition ${definition} lists them.`
 
 /** The run's words where a reference check of the run listed places of the product it did not read: once, each place with the method's reason (REQ-METHOD-007, D279). */
 export const unreadWords = (unread: readonly string[]): string =>
@@ -327,12 +328,13 @@ export const unreadWords = (unread: readonly string[]): string =>
 /** The run's words once it has ended, with the line on what its reference checks measured where any measured (D274), and the line on what they did not read where they listed any (D279). */
 const withMeasured = (definition: string, f: Flow<Built, Fault>): Flow<Built, Fault> =>
   decide(f, (b) => using(Checks, (checks) => decide(checks.measured(), (m) => decide(checks.unread(), (u) => {
-    const lines = [...m.values()].reduce((a, n) => a + n, 0)
+    const lines = [...m.values()].reduce((a, n) => a + n.lines, 0)
+    const notes = [...m.values()].reduce((a, n) => a + n.notes, 0)
     const unread = byName(new Set([...u.values()].flat()))
     return end({
       ...b,
       ...(m.size === 0 && unread.length === 0 ? {} : {
-        noted: [...(b.noted ?? []), ...(m.size === 0 ? [] : [measuredWords(definition, lines)]), ...(unread.length === 0 ? [] : [unreadWords(unread)])]
+        noted: [...(b.noted ?? []), ...(m.size === 0 ? [] : [measuredWords(definition, lines, notes)]), ...(unread.length === 0 ? [] : [unreadWords(unread)])]
       })
     })
   }))))
@@ -469,7 +471,11 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
     if (heldAtStart.length > 0) return end({ said: [] })
     // Below the top of a larger repository, the merge in progress this commit completes is the take-in's alone, of main into the active ticket's branch; a merge of the user's own is left as it is (D201, D240).
     const line = ws.on ?? ws.main
-    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(commitOf({ folder: ws.root, line }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main), (c): Flow<Told, Fault> =>
+    // On a ticket's branch, the method's names record a run left changed is committed apart first, and never as the user's change by hand;
+    // within a merge in progress, it is the merge's (REQ-FLOW-003-S1, D283).
+    const record: Flow<void, Fault> = ticket === undefined || line === ws.main ? end(undefined) : using(Git, (git) =>
+      decide(git.tipOf(ws.root, "MERGE_HEAD"), (merging) => (merging === undefined ? namesCommitted(ws, ws.root, line, run, ticket) : end(undefined))))
+    const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(sequence(record, commitOf({ folder: ws.root, line }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main)), (c): Flow<Told, Fault> =>
       "unresolved" in c
         // A merge git could not make, left in the folder while a ticket is active, keeps the run on it stopped until the user resolves it (REQ-FLOW-008); each file is named as the take-in named it, from the repository's top and said so where it lies outside the folder (D240).
         ? end({ ending: ticket === undefined ? { ending: "refused", why: "unresolved", files: fromTop(ws, c.unresolved), fault: resolveWhere(ws, c.unresolved) } : { ending: "stopped", ticket, why: `git could not merge ${fromTop(ws, c.unresolved).join(", ")}, and the merge is not resolved. ${resolveWhere(ws, c.unresolved)}`, files: fromTop(ws, c.unresolved) }, said })

@@ -22,7 +22,10 @@
  * yes, and the count of its lines is kept for the run to say once (D274).
  * For a product that has recorded it, where the manager has the method's
  * names record, the record is written with the manager's command before the
- * check is run, as the method orders them (D282).
+ * check is run, as the method orders them, once a reading: before the first
+ * reference check that the reading runs (D282, D283). The notes a report
+ * lists apart from its lines are counted and given apart, never as a
+ * failure (D283).
  *
  * @uses C1 C2 C3 C4 C5 C12 C14 C16 H1 H4 H5 H6
  * @is REQ-FLOW-001 REQ-FLOW-005 REQ-ALG-004 REQ-METHOD-005 REQ-METHOD-007
@@ -69,6 +72,8 @@ export interface Site {
   readonly definition: string
   /** Whether the definition file records the product's adoption of the method's rule of reference binding (D274, D282). */
   readonly adopts: boolean
+  /** Whether the reading may have the manager write the method's names record: on a ticket's branch, and never on main (D283). */
+  readonly records: boolean
 }
 
 export interface Ran {
@@ -81,6 +86,8 @@ export interface Ran {
   readonly seconds?: number
   /** For a reference check whose report was a measure, how many lines it found (D274). */
   readonly measured?: number
+  /** For a reference check whose report was a measure, how many notes it listed apart from those lines (D283). */
+  readonly noted?: number
   /** For a reference check, each place under the asset's places that the method's check listed as not read, with its reason (D279). */
   readonly unread?: readonly string[]
 }
@@ -89,8 +96,8 @@ export class Checks extends Context.Service<Checks, {
   readonly run: (check: Check, site: Site) => Effect.Effect<Ran>
   /** Whether the framework can run checks of this kind here: for `references`, whether the method's manager has its reference check, asked of it once (D272). */
   readonly runs: (kind: Run["kind"], folder: string) => Effect.Effect<boolean>
-  /** The reference checks whose report was a measure in this run: for each asset checked, the lines the last such report found (D274). */
-  readonly measured: () => Effect.Effect<ReadonlyMap<string, number>>
+  /** The reference checks whose report was a measure in this run: for each asset checked, the lines and the notes the last such report found (D274, D283). */
+  readonly measured: () => Effect.Effect<ReadonlyMap<string, { readonly lines: number; readonly notes: number }>>
   /** The places the reference checks of this run listed as not read: for each asset checked, every place any of its reports in the run listed, each once, with its reason (D279). */
   readonly unread: () => Effect.Effect<ReadonlyMap<string, readonly string[]>>
 }>()("stdo-builder/Checks") {}
@@ -108,6 +115,12 @@ const breachOf = (b: unknown): string | undefined => {
   return typeof r["path"] === "string" && typeof r["line"] === "number" && typeof r["kind"] === "string"
     ? `${r["path"]}:${r["line"]}: ${r["kind"]}${typeof r["instead"] === "string" ? `: ${r["instead"]}` : ""}`
     : undefined
+}
+
+/** A note of the reference check's report, as the framework names it: where, that it is a note, and of what kind, with the method's advice; the text found is not copied (D283). */
+const noteOf = (n: unknown): string | undefined => {
+  const line = breachOf(n)
+  return line === undefined ? undefined : line.replace(/^([^:]*:[0-9]+): /, "$1: note: ")
 }
 
 /** A place the reference check's report lists as not read, as the framework names it: the place, and the method's reason in brackets (D279). */
@@ -154,13 +167,16 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
     const files = yield* Files
     const context = yield* Effect.context<ChildProcessSpawner.ChildProcessSpawner>()
     const kept = memo<Ran>()
-    // The lines each asset's last measured report found in this run, by the asset (D274).
-    const measures = new Map<string, number>()
+    // The lines and the notes each asset's last measured report found in this run, by the asset (D274, D283).
+    const measures = new Map<string, { readonly lines: number; readonly notes: number }>()
     // The places any report of each asset listed as not read in this run, by the asset, each once: a later report that lists none
     // takes none away (D279).
     const unreads = new Map<string, Set<string>>()
     // Whether the manager has the command that writes the names record, asked once with whether it has the check (D282).
     let names = false
+    // The reading the names record was last written for, by the workspace's folder and the identity of the folder beside what lies apart,
+    // which every reference check of that reading reads (D283).
+    let recordedFor: string | undefined
 
     const textsUnder = (site: Site, places: readonly string[]) =>
       Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.folder}/${f}`)).pipe(
@@ -243,12 +259,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const there = (site.places.get(site.at) ?? []).filter((p) => covered([p], site.tree.files).length > 0)
             if (there.length === 0) return { result: "yes", found: `no page of ${site.at} is there to check` } satisfies Ran
             // A product that records adoption keeps the method's names record, written by the manager before its check: the method orders
-            // them so, and judges a page by the record (SPEC_METHOD, Citing and checking; D282). Where writing it fails, the check cannot be run.
-            if (site.adopts && names) {
+            // them so, and judges a page by the record (SPEC_METHOD, Citing and checking; D282). One record covers every page, so it is written
+            // once a reading, before the first reference check the reading runs (D283). Where writing it fails, the check cannot be run.
+            const reading = `${site.folder}\n${site.tree.beside ?? site.tree.root}`
+            if (site.adopts && site.records && names && recordedFor !== reading) {
               const write = [NAMES, "--definition", site.definition, "--write"]
               const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
               if (w.outcome !== "returned") return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` } satisfies Ran
               if (w.code !== 0) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
+              recordedFor = reading
             }
             const args = [REFERENCES, "--definition", site.definition, "--json", ...there]
             const said = [MANAGER, ...args].join(" ")
@@ -258,6 +277,10 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             const report = "value" in got && typeof got.value === "object" && got.value !== null && !Array.isArray(got.value) ? (got.value as Record<string, unknown>) : undefined
             const listed = report?.["breaches"]
             const lines = Array.isArray(listed) ? listed.map(breachOf) : undefined
+            // The notes, listed apart: each to be read once, and never a failure (SPEC_METHOD, Citing and checking; D283).
+            const noted = report?.["notes"]
+            const notes = Array.isArray(noted) ? noted.flatMap((n) => { const l = noteOf(n); return l === undefined ? [] : [l] }) : []
+            const notesSaid = notes.length === 0 ? "" : `; it lists ${notes.length} ${notes.length === 1 ? "note" : "notes"}, each read once and never a failure`
             // What the report lists as not read under the places given, by place and reason, for the run's words; no text of a page (D279).
             const notRead = report?.["not_read"]
             const unread = Array.isArray(notRead) ? notRead.flatMap((e) => { const u = unreadOf(e); return u === undefined ? [] : [u] }) : []
@@ -266,13 +289,13 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
             // found is counted, and no line of it is given (D274). A report that names anything invalid is no measure.
             const invalid = report?.["invalid"]
             if (o.code === 0 && report?.["standing"] === "measure" && (invalid === undefined || (Array.isArray(invalid) && invalid.length === 0)) && lines !== undefined && lines.every((l) => l !== undefined)) {
-              return { result: "yes", found: `the method's reference check measured the pages under ${there.join(", ")} and judged none, since the definition file records no adoption of its rule: it found ${lines.length} ${lines.length === 1 ? "line that cites" : "lines that cite"} by a copied value or a position`, measured: lines.length, ...listing } satisfies Ran
+              return { result: "yes", found: `the method's reference check measured the pages under ${there.join(", ")} and judged none, since the definition file records no adoption of its rule: it found ${lines.length} ${lines.length === 1 ? "line that cites" : "lines that cite"} by a copied value or a position${notesSaid}`, measured: lines.length, noted: notes.length, ...listing } satisfies Ran
             }
             if (o.code === 0 && report?.["valid"] === true && lines?.length === 0) {
-              return { result: "yes", found: `the method's reference check finds no page under ${there.join(", ")} that cites by a copied value or a position`, ...listing } satisfies Ran
+              return { result: "yes", found: `the method's reference check finds no page under ${there.join(", ")} that cites by a copied value or a position${notesSaid}`, ...(notes.length === 0 ? {} : { detail: tail(notes.join("\n")) }), ...listing } satisfies Ran
             }
             if (o.code === 1 && report?.["valid"] === false && lines !== undefined && lines.length > 0 && lines.every((l) => l !== undefined)) {
-              return { result: "no", found: `the method's reference check finds ${lines.length} ${lines.length === 1 ? "line" : "lines"} under ${there.join(", ")} that cite by a copied value or a position`, detail: tail(lines.join("\n")), ...listing } satisfies Ran
+              return { result: "no", found: `the method's reference check finds ${lines.length} ${lines.length === 1 ? "line" : "lines"} under ${there.join(", ")} that cite by a copied value or a position${notesSaid}`, detail: tail([...notes, ...lines].join("\n")), ...listing } satisfies Ran
             }
             const error = report?.["error"]
             // Where the manager gives the report as invalid, each entry by its place and the manager's reason; no text of a page is copied.
@@ -293,7 +316,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
       if (run.kind === "ticket_field") return [run.kind, run.field, run.is ?? "", run.is_not ?? "", ...read(site.ticket === undefined ? [] : [site.ticket])]
       if (run.kind === "traced") return [run.kind, run.pattern, run.deferred, ...(run.others ?? []), ...read(site.places.get(run.from) ?? []), "", ...read(site.places.get(run.into) ?? [])]
       // The reference check reads the definition file and every schema under the product's surfaces beside the asset: all of the folder but what lies apart (D272).
-      if (run.kind === "references") return [run.kind, site.at, site.definition, "", site.tree.beside ?? site.tree.root]
+      // A reading that may not write the names record is kept apart from one that may (D283).
+      if (run.kind === "references") return [run.kind, site.at, site.definition, site.records ? "" : "no record written", site.tree.beside ?? site.tree.root]
       // A command may read any file of the folder: all of it but what lies apart, or all of it where it names a place apart.
       const argv = run.kind === "command" ? withPaths(run.argv, site.places) : []
       return [run.kind, ...argv, "", site.apart.some((p) => argv.some((a) => covers(a, p) || covers(p, a))) ? site.tree.root : site.tree.beside ?? site.tree.root]
@@ -313,7 +337,7 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
         const tally = (ran: Ran): Ran => {
           if (check.run.kind === "references") {
             if (ran.measured === undefined) measures.delete(site.at)
-            else measures.set(site.at, ran.measured)
+            else measures.set(site.at, { lines: ran.measured, notes: ran.noted ?? 0 })
             if (ran.unread !== undefined) unreads.set(site.at, new Set([...(unreads.get(site.at) ?? []), ...ran.unread]))
           }
           return ran

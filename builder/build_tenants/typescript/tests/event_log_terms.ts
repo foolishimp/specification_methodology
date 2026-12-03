@@ -88,11 +88,11 @@ const setUp = either(seq("set-up", maybe(COMMIT)), "ticket written", "release re
 // answer  = "answer written" { "answer written" } [ "commit made" ] [ "vector closed" ]
 const answer = seq("answer written", any("answer written"), maybe(COMMIT), maybe("vector closed"))
 
-// merge   = [ "commit made" ] "ticket merged"
-const merge = seq(maybe(COMMIT), "ticket merged")
-// last    = "commit made" | merge
-const last = either(COMMIT, merge)
-// take-in = [ "commit made" ] "main taken in"
+// merge   = [ "commit made" ] [ "commit made" ] "ticket merged"
+const merge = seq(maybe(COMMIT), maybe(COMMIT), "ticket merged")
+// last    = "commit made" [ "commit made" ] | merge
+const last = either(seq(COMMIT, maybe(COMMIT)), merge)
+// take-in = [ "commit made" ] [ "commit made" ] "main taken in"
 const takeIn = seq(any(COMMIT), "main taken in")
 // build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
 const build = seq(maybe(COMMIT), either(seq(takeIn, any(takeIn), maybe(last)), maybe(COMMIT)))

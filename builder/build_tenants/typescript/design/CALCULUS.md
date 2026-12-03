@@ -517,9 +517,9 @@ run     = "run started" { "session processes ended" } [ "run cut off" ] [ "commi
           [ "commit made" ] [ "commit made" ] [ "commit made" ] [ "run cut off" ] [ pull ] [ build ] "run ended"
 pull    = [ "commit made" ] "ticket pulled"
 build   = [ "commit made" ] ( take-in { take-in } [ last ] | [ "commit made" ] )
-take-in = [ "commit made" ] "main taken in"
-last    = "commit made" | merge
-merge   = [ "commit made" ] "ticket merged"
+take-in = [ "commit made" ] [ "commit made" ] "main taken in"
+last    = "commit made" [ "commit made" ] | merge
+merge   = [ "commit made" ] [ "commit made" ] "ticket merged"
 
 step    = { session [ "verdict not written" | "verdict read" ] | "commit made" } [ judged ]
 session = "session started" [ "session processes ended" ] ( "session returned" | "session failed" )
@@ -533,7 +533,10 @@ otherwise (D240). In `take-in`, git would not take main in after the
 branch took the user's edit of the ticket: as the run's first take-in, that
 is the lone commit of `build`'s second branch, and later it is `last`. In
 `round`, git would not merge the branch into main, after the ticket moved to
-done: that is `last`.
+done: that is `last`. Before a take-in or a merge in `round`, the method's
+names record the last reading had the manager write is committed where it
+changed: the first `commit made` of `take-in`, of `last` and of `merge` where
+there are two (D283).
 
 Where the log a run was adding to is gone when the run next adds to it, the
 run starts a new one whose first entry is that run's `new log started`, with

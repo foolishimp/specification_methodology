@@ -84,19 +84,27 @@ position such as a section number. This is the method's reference check,
 `stdo check-references`. Where the product's definition file records that the
 product has adopted the method's rule of reference binding, as set-up records
 on a release that lets it, a page that breaks the rule leaves the step open,
-and what the check found names the line. Where it records no adoption, the
-check measures the pages and judges none: the step goes on, and the run says
-once how many lines the check found:
+and what the check found names the line. A line the check gives as a note,
+whose standing rests on what the prose means, never leaves a step open: what
+the check found lists each note apart, to be read once. Where the definition
+file records no adoption, the check measures the pages and judges none: the
+step goes on, and the run says once how many lines the check found, and how
+many notes where it listed any:
 
 ```
-The method's reference check measured this product's pages and judged none, since the definition file <file> records no adoption of its rule: it found <n> lines that cite by a copied value or a position; stdo check-references --definition <file> lists them.
+The method's reference check measured this product's pages and judged none, since the definition file <file> records no adoption of its rule: it found <n> lines that cite by a copied value or a position, and <m> notes, read once and never a failure; stdo check-references --definition <file> lists them.
 ```
 
 Where the definition file records adoption and the manager has the method's
 command for the names record, `stdo record-names`, the run has it write the
-record before each reference check, as the method orders them: the file beside
-the definition file whose name ends in `.names.json` in place of `.json`. The
-step commits it with what the session wrote, so you need not write it.
+record on the ticket's branch each time it reads the folder, once, before the
+first reference check of that reading, as the method orders them: the file
+beside the definition file whose name ends in `.names.json` in place of
+`.json`. Where the record changed, the run commits it alone before the next
+session starts, so you need not write it, and a session that writes it with
+that command is not named to you. A record a stopped run left changed is
+committed apart when the next run starts, never as your change by hand. On
+main the run writes no record.
 
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run

@@ -365,7 +365,9 @@ export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: t
                 minutes: Math.max(0, ...vectors(ws).filter((v) => v.name === place || placedOf(ws.graph, v).writes.includes(place)).map((v) => v.minutes ?? MINUTES)) || MINUTES,
                 at: place,
                 definition: ws.settings.definition,
-                adopts: (ws.adopted ?? []).includes(REFERENCE_BINDING)
+                adopts: (ws.adopted ?? []).includes(REFERENCE_BINDING),
+                // The framework writes nothing on main but the move of a ticket to the active lane (the Commit row of REQ-FLOW-001; D283).
+                records: here.line !== ws.main
               })
               const top = new Set(ws.graph.graph.vectors)
               const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))
