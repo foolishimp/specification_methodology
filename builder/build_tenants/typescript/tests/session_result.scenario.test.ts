@@ -21,8 +21,10 @@
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-ALG-008 REQ-FLOW-003 REQ-FLOW-006
  */
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
+import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { namesRecordOf } from "../src/algorithms/trespass.js"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
 import { build, clean, S1_FIXTURES, S1_TICKET, Workspace, type Said } from "./scenario_driver.js"
 
@@ -51,6 +53,8 @@ async function begun(cli: string): Promise<Case> {
 }
 
 const branch = (c: Case): string => `stdo/${c.ticket}`
+/** The method's names record of the workspace's definition file, by the manager's naming rule (D282). */
+const recordOf = (c: Case): string => namesRecordOf((JSON.parse(readFileSync(c.ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }).definition)
 const tipOf = (c: Case, rev: string): string => c.ws.git(["rev-parse", rev]).trim()
 
 /** A script that commits one file of the folder, `name`, on main, and puts the folder back on the branch it was on. */
@@ -146,7 +150,8 @@ beforeAll(async () => {
     (async () => {
       const c = await begun(cli)
       await toBuild(c)
-      c.agent.first("write-build.evaluation", oneOnMain("evaluated.md"))
+      // The evaluating session first keeps, outside the workspace, what git says of the method's names record as it starts (D283).
+      c.agent.first("write-build.evaluation", `git -C "$ROOT" status --porcelain -- ${recordOf(c)} >> "${join(c.agent.state, "record-status")}"\n${oneOnMain("evaluated.md")}`)
       const asked = await c.ws.run("")
       const yes = await c.ws.answer("yes")
       evaluated = { c, asked, yes, next: await ran(c) }
@@ -193,6 +198,12 @@ describe("an evaluating session's step: its result holds what the working sessio
     expect(asked.out).toContain("waits for your ruling")
     expect(asked.out).toContain("evaluated.md (added on main)")
     expect(evaluated.yes.code, evaluated.yes.out).toBe(0)
+  })
+
+  it("REQ-ALG-008, D283: the evaluating session finds the method's names record its step's reading wrote committed on the ticket's branch", () => {
+    const status = join(evaluated.c.agent.state, "record-status")
+    expect(existsSync(status)).toBe(true)
+    expect(readFileSync(status, "utf8").trim()).toBe("")
   })
 
   it("REQ-FLOW-003 acceptance, REQ-ALG-008: after the yes, the next run commits the files the working session wrote, and the evaluation's findings and verdict, as the step's result", () => {

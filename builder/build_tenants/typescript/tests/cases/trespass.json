@@ -593,6 +593,58 @@
         ],
         "missing": false
       }
+    },
+    {
+      "covers": [
+        "REQ-ALG-008"
+      ],
+      "says": "A working session writes the method's names record beside the definition file, as the method's bootstrap block tells an agent after an edit of the pages, and a scratch file: the record is what the framework itself writes, by the method's manager, and is not returned (D283); the scratch file is.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "work",
+        "ticket": "tickets/active/261121-a.md",
+        "start": {
+          "stdo_product.names.json": "n1"
+        },
+        "end": {
+          "stdo_product.names.json": "n2",
+          "scratch/notes.txt": "z1"
+        }
+      },
+      "expect": [
+        {
+          "path": "scratch/notes.txt",
+          "how": "added"
+        }
+      ]
+    },
+    {
+      "covers": [
+        "REQ-ALG-008"
+      ],
+      "says": "An evaluating session adds the method's names record, and the commit's identities stand in for the session's: the record is still not returned, being what the framework itself writes (D283); the other file not committed is.",
+      "given": {
+        "fixture": "method",
+        "vector": "write-build",
+        "kind": "evaluation",
+        "ticket": "tickets/active/261121-a.md",
+        "stood": true,
+        "start": {},
+        "end": {
+          "stdo_product.names.json": "n1",
+          "AGENTS.md": "g1"
+        }
+      },
+      "expect": {
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "how": "added"
+          }
+        ],
+        "missing": true
+      }
     }
   ],
   "elsewhere": [

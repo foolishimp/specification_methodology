@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { namesRecordOf } from "../src/algorithms/trespass.js"
 import { answersOf, resolvedOnMain, build, clean, inducted, methodVerifies, onMain, temporary, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 const AGENTS = "# Agents\n\nThis is Hello. Run its tests with `sh tests/run.sh`.\n"
@@ -176,10 +177,13 @@ describe("S8 An existing system", () => {
   })
 
   it("every file the change does not concern is byte-identical, and what the system did before, other than the one thing, it still does", () => {
-    // Every file there before the change, the system's and those the first ticket and set-up wrote, but the two it concerns.
+    // Every file there before the change, the system's and those the first ticket and set-up wrote, but the two it concerns and the method's
+    // names record, which the manager writes from the pages and the change's pages change (D283): it is known by the definition file's name.
+    const definition = (JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }).definition
+    const generated = namesRecordOf(definition)
     const now = identities(ws.root)
     for (const [path, id] of afterFirst) {
-      if (!CONCERNED.includes(path)) expect(now.get(path), path).toBe(id)
+      if (!CONCERNED.includes(path) && path !== generated) expect(now.get(path), path).toBe(id)
     }
     for (const path of Object.keys(SYSTEM)) expect(afterFirst.get(path) === afterSetUp.get(path), path).toBe(true)
     for (const path of CONCERNED) expect(now.get(path), path).not.toBe(before.get(path))

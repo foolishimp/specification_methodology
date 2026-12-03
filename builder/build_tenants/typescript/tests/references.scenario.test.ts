@@ -19,7 +19,9 @@
  * manager released before the check. A stand-in that has the check may also
  * have no command for the method's names record, as a manager released with
  * the check and before the record; one that has it passes the command on as
- * any other (D282). A stand-in that has the check may also
+ * any other (D282). A stand-in that has the check gives a line that holds
+ * `NOTED` as a note, which never changes its exit, as the method's check
+ * gives a form whose standing rests on what the prose means (D283). A stand-in that has the check may also
  * list places under those it is given as not read, each with a reason, as the
  * method's check does; the run says them once (D279). The product's adoption is the user's
  * change by hand to the definition file set-up wrote, committed before the
@@ -38,7 +40,7 @@ import { declarationsOf } from "../src/flows/workspace.js"
 import { namesRecordOf } from "../src/algorithms/trespass.js"
 import { checksOf, declaredAt, declares, without } from "../src/algorithms/well_formed.js"
 import { fixtureAgent } from "./script_agent.js"
-import { build, clean, tenant, methodGraph, S1_FIXTURES, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
+import { build, clean, tenant, methodGraph, S1_FIXTURES, S1_TICKET, s1Whole, temporary, Workspace, write } from "./scenario_driver.js"
 
 afterAll(clean)
 const cli = build()
@@ -62,6 +64,10 @@ const UNREAD = "The method's reference check did not read "
 /** The method's rule of reference binding, by the name a definition file records its adoption under. */
 const RULE = "reference-binding"
 const USER = ["-c", "user.name=User", "-c", "user.email=user@example.com"]
+/** A line the stand-ins' checks give as a note, never as a breach (D283). */
+const NOTED = "Hello greets whoever runs it, as the stand-in marks for a note."
+/** The message of a commit of the user's change by hand (D259). */
+const BY_HAND = "what the user changed by hand"
 
 /** What the stand-in's check does: judges, as for a product that records adoption; reports a measure, as for one that records none; or is not there. */
 type Mode = "judges" | "measures" | "none"
@@ -73,8 +79,8 @@ type Mode = "judges" | "measures" | "none"
  * exit 0. Without it, the command is not known, and it exits with 2. The places `unread` gives, each with its reason, are listed in its
  * report as not read and are not read, where they lie under the places given, as the method's check lists them; one marked `present` is
  * listed only while a file is there, as the method's check lists a generated record. With `names` false, the command that writes the
- * method's names record is not known, and it exits with 2, as a manager released with the check and before the record. Each call is kept,
- * one per line.
+ * method's names record is not known, and it exits with 2, as a manager released with the check and before the record. Each line that holds
+ * `NOTED` is listed as a note, apart from the breaches, and changes no exit. Each call is kept, one per line.
  */
 function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = [], names = true): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
@@ -96,13 +102,19 @@ const not_read = ${JSON.stringify(unread)}.filter((u) => given.some((g) => under
 const pages = (p) => not_read.some((u) => u.path === p) ? [] : fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((n) => pages(path.join(p, n))) : [p]
 const breaches = given.flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
   /section [0-9]/.test(l) ? [{ path: f, line: i + 1, kind: "section-number", text: /section [0-9]+/.exec(l)[0], in_code: false, instead: "cite the section by its heading" }] : []))
+const notes = given.flatMap(pages).flatMap((f) => fs.readFileSync(f, "utf8").split("\\n").flatMap((l, i) =>
+  l.includes(${JSON.stringify(NOTED)}) ? [{ path: f, line: i + 1, kind: "ordinal", text: l, in_code: false, instead: "a note, not a breach: if it cites a place, cite it by its name" }] : []))
 const measures = ${JSON.stringify(mode)} === "measures"
-console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, invalid: [], ...(measures ? { standing: "measure", standing_reason: "measure" } : { standing: "predicate" }), not_read, breaches }))
+console.log(JSON.stringify({ kind: "stdo.reference-binding-check", valid: breaches.length === 0, invalid: [], ...(measures ? { standing: "measure", standing_reason: "measure" } : { standing: "predicate" }), not_read, breaches, notes }))
 process.exit(breaches.length === 0 || measures ? 0 : 1)
 `)
   chmodSync(join(bin, "stdo"), 0o700)
   return { bin, calls: () => (existsSync(calls) ? readFileSync(calls, "utf8").split("\n").filter((l) => l !== "").map((l) => JSON.parse(l) as string[]) : []) }
 }
+
+/** The calls that write the names record or run the reference check, in their order, help left out. */
+const recordAndCheck = (calls: readonly (readonly string[])[]): readonly (readonly string[])[] =>
+  calls.filter((c) => (c[0] === "record-names" || c[0] === "check-references") && c[1] !== "--help")
 
 /** The definition file set-up wrote, by its name in the workspace's folder. */
 const definitionOf = (ws: Workspace): string => (JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }).definition
@@ -233,20 +245,119 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(ws.read(namesRecordOf(definitionOf(ws)))).toBeUndefined()
   }, 180_000)
 
-  it("REQ-METHOD-007-A4: with a manager whose check reports a measure, in a product that records no adoption, the vector closes as it would without the check, and the run says once how many lines the measure found", async () => {
+  it("REQ-METHOD-007, D283: with a manager whose check judges, in a product that records adoption, the framework has the manager write the names record once a reading, before the reading's first reference check, and commits it before the next session starts", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    // Each session of the specification keeps, outside the workspace, what git says of the record as it starts.
+    const record = namesRecordOf(definitionOf(ws))
+    const status = join(agent.state, "record-status")
+    agent.each("write-specification.work", `git -C "$ROOT" status --porcelain -- ${record} >> "${status}"\n`)
+    const { second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    const ran = recordAndCheck(stand.calls())
+    const writes = ran.flatMap((c, i) => (c[0] === "record-names" ? [i] : []))
+    // Each write comes before a reference check, and a reading that runs the checks of the intent, the product definition and the requirements
+    // writes the record once, before the first of them.
+    expect(writes.length).toBeGreaterThan(0)
+    for (const i of writes) expect(ran[i + 1]?.[0], JSON.stringify(ran)).toBe("check-references")
+    expect(writes.length, JSON.stringify(ran)).toBeLessThan(ran.length - writes.length)
+    // The second session found the record its step's reading wrote committed on the ticket's branch.
+    expect(readFileSync(status, "utf8").trim()).toBe("")
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
+  }, 180_000)
+
+  it("REQ-ALG-008, D283: a working session that writes the names record with the manager's command, as the method's bootstrap block tells an agent, is not named to the user, and the step goes on", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.each("write-specification.work", `stdo record-names --definition ${definitionOf(ws)} --write\n`)
+    const { second } = await toSpecification(ws)
+    expect(stand.calls()).toContainEqual(["record-names", "--definition", definitionOf(ws), "--write"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    expect(second.out).not.toContain("waits for your ruling")
+    expect(ws.git(["status", "--porcelain", "--", namesRecordOf(definitionOf(ws))]).trim()).toBe("")
+  }, 180_000)
+
+  it("REQ-FLOW-003-S1, D283: a names record left changed on the ticket's branch, as a run stopped between its write and its commit leaves it, is committed apart and never as the user's change by hand", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    const { second } = await toSpecification(ws)
+    expect(second.out).toContain("waits for your answer on write-specification")
+    // The record, written again in another form, and not committed.
+    const record = namesRecordOf(definitionOf(ws))
+    writeFileSync(ws.path(record), `${JSON.stringify(JSON.parse(ws.read(record) ?? "{}"))}\n`)
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).not.toBe("")
+    await ws.answer("yes")
+    const branch = ws.git(["for-each-ref", "--format=%(refname:short)", "refs/heads/stdo/"]).trim()
+    const before = ws.git(["rev-parse", branch]).trim()
+    const third = await ws.run("")
+    expect(third.out.split("\n")[0] ?? "", third.out).not.toMatch(/^This run first committed/)
+    expect(third.out).not.toContain("as your change by hand")
+    expect(ws.git(["log", "--format=%s", `${before}..${branch}`]).split("\n")).not.toContain(BY_HAND)
+  }, 240_000)
+
+  it("D283: a run that reads main to ask whether it is done has the manager write no names record there, and leaves main as it was", async () => {
+    const ws = new Workspace(cli)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    await s1Whole(ws, S1_FIXTURES)
+    expect(adopts(ws)).toBe(true)
+    const before = stand.calls().length
+    const head = ws.git(["rev-parse", "HEAD"]).trim()
+    await ws.run(S1_FIXTURES)
+    const calls = stand.calls().slice(before)
+    // Main's pages were checked, against the record main holds, and no record was written there.
+    expect(calls.some((c) => c[0] === "check-references" && c[1] !== "--help"), JSON.stringify(calls)).toBe(true)
+    expect(calls.filter((c) => c[0] === "record-names" && c.includes("--write"))).toEqual([])
+    expect(ws.git(["rev-parse", "HEAD"]).trim()).toBe(head)
+    expect(ws.git(["status", "--porcelain"]).trim()).toBe("")
+  }, 300_000)
+
+  it("REQ-METHOD-007, D283: with a manager whose check judges, in a product that records adoption, a line the check gives as a note never keeps the vector open, and what the checks found lists it as a note", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    agent.does("write-specification.work", `printf '%s\\n' '${NOTED}' >> ${PAGE}\n`)
+    const { second } = await toSpecification(ws)
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    const found = ws.read(".stdo-builder", "local", "found", "write-specification.md") ?? ""
+    expect(found).toContain("## the requirements name what they cite by a stable name: yes")
+    expect(found).toContain("1 note")
+    expect(found).toContain(`${PAGE}:${AT}: note: ordinal:`)
+    expect(found).not.toContain(NOTED)
+  }, 180_000)
+
+  it("REQ-METHOD-007-A4: with a manager whose check reports a measure, in a product that records no adoption, the vector closes as it would without the check, and the run says once how many lines the measure found, and how many notes apart (D283)", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
     adopt(ws, false)
     const stand = manager(ws.env, "measures")
     ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
     const agent = fixtureAgent(ws, S1_FIXTURES)
-    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' '${NOTED}' >> ${PAGE}\n`)
     const { first, second } = await toSpecification(ws)
     expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
     expect(second.out).toContain("waits for your answer on write-specification")
     expect(first.out).not.toContain(MEASURED)
     expect(lines(second.out, MEASURED)).toEqual([
-      `${MEASURED}${definitionOf(ws)} records no adoption of its rule: it found 1 line that cites by a copied value or a position; stdo check-references --definition ${definitionOf(ws)} lists them.`
+      `${MEASURED}${definitionOf(ws)} records no adoption of its rule: it found 1 line that cites by a copied value or a position, and 1 note, read once and never a failure; stdo check-references --definition ${definitionOf(ws)} lists them.`
     ])
     expect(second.out).not.toContain(NONE)
     // The page the session wrote still holds the line the measure found: nothing was judged, and nothing was put right.
