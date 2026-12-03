@@ -147,6 +147,56 @@ class NewProjectRecipe(unittest.TestCase):
         self.assertIn(system_python(), self.interpreters())
 
 
+class InterpreterFirst(unittest.TestCase):
+    """The rc.11 cut's system-Python home: the version block ran `"$STDO_PYTHON"` before any
+    guard, so a home without the CPython the release names printed ": command not found" twice
+    and stopped at a guard naming the plugin manifest. The first stop names the interpreter and
+    how to get it, before anything else runs, whether the reader starts at Prerequisites or at
+    New Project."""
+
+    def prerequisites_block(self) -> str:
+        guide = GUIDE.read_text(encoding="utf-8")
+        section = guide[guide.index("\n### Prerequisites\n"):]
+        section = section[: section.index("\n### ", 1)]
+        blocks = re.findall(r"```sh\n(.*?)```", section, re.S)
+        self.assertEqual(len(blocks), 1)
+        return blocks[0]
+
+    def run_stops(self, script: str) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory() as temporary:
+            # a home with the system's tools only, and no interpreter of the version named
+            return subprocess.run(["/bin/bash", "-c", script], cwd=temporary, capture_output=True, text=True,
+                                  env={"PATH": "/usr/bin:/bin", "HOME": temporary}, timeout=60, check=False)
+
+    def test_a_home_without_the_interpreter_stops_first_at_the_interpreter(self) -> None:
+        missing = "3.99"
+        version, manager = shell_blocks()[0], shell_blocks()[1]
+        version = version.replace("<plugin-root>", str(GUIDE.parents[1]))
+        completed = self.run_stops(self.prerequisites_block().replace("<version>", missing) + "\n" + version
+                                   + "\n" + manager)
+        self.assertNotEqual(completed.returncode, 0)
+        self.assertNotIn("command not found", completed.stderr)
+        first = completed.stderr.splitlines()[0]
+        self.assertIn(f"python{missing}", first)
+        self.assertIn(f"brew install python@{missing}", first)
+        self.assertIn("Prerequisites", first)
+
+    def test_a_reader_who_starts_at_new_project_is_sent_to_prerequisites(self) -> None:
+        version, manager = shell_blocks()[0], shell_blocks()[1]
+        version = version.replace("<plugin-root>", str(GUIDE.parents[1]))
+        for script in (version + "\n" + manager, manager):
+            with self.subTest(script=script[:40]):
+                completed = self.run_stops(script)
+                self.assertNotEqual(completed.returncode, 0)
+                self.assertNotIn("command not found", completed.stderr)
+                first = completed.stderr.splitlines()[0]
+                self.assertIn("STDO_PYTHON", first)
+                # the interpreter, named by the one place that holds its version, and how to get it
+                self.assertIn("the CPython the release note names under Distribution", first)
+                self.assertIn("Prerequisites", first)
+                self.assertIn("Homebrew", first)
+
+
 class StatusSummary(unittest.TestCase):
     def test_verify_prints_a_summary_and_the_members_on_request(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

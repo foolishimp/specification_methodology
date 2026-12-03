@@ -210,11 +210,12 @@ names. Get it once:
   or with `uv python install <version>` or `pyenv install <version>`.
 
 Set `STDO_PYTHON` to that interpreter in the shell that runs the recipe, and
-check that it prints the version the release note names:
+check that it prints the version the release note names; where no such
+interpreter is on the path, the block stops first and names it:
 
 ```sh
 STDO_PYTHON="$(command -v python<version>)"
-"$STDO_PYTHON" --version
+"${STDO_PYTHON:?python<version> is not on PATH; get CPython <version> as Prerequisites says, from the python.org installer, Homebrew (brew install python@<version>), uv or pyenv}" --version
 ```
 
 ### Existing STDO-Governed Project
@@ -439,7 +440,7 @@ its title. Set `STDO_VERSION` from the manifest; the recipe derives every
 name from it:
 
 ```sh
-STDO_VERSION="$("$STDO_PYTHON" -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' <plugin-root>/.claude-plugin/plugin.json)"
+STDO_VERSION="$("${STDO_PYTHON:?set STDO_PYTHON to the CPython the release note names under Distribution, as Prerequisites says; get it from the python.org installer, Homebrew, uv or pyenv}" -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' <plugin-root>/.claude-plugin/plugin.json)"
 ```
 
 The assets carry that version, and the Python manager spells an RC in PEP 440
@@ -457,8 +458,8 @@ verification; the listed runtime does not qualify them.
 
 ```sh
 set -eu
+: "${STDO_PYTHON:?set STDO_PYTHON to the CPython the release note names under Distribution, as Prerequisites says; get it from the python.org installer, Homebrew, uv or pyenv}"
 : "${STDO_VERSION:?set STDO_VERSION to the cut version the plugin manifest holds}"
-: "${STDO_PYTHON:?set STDO_PYTHON to the CPython that Prerequisites names}"
 STDO_CUT="v$STDO_VERSION"
 STDO_WHEEL_VERSION="$(printf '%s\n' "$STDO_VERSION" | sed 's/-rc\./rc/')"
 STDO_PYTHON_TAG="$("$STDO_PYTHON" -c 'import sys; print(*sys.version_info[:2], sep="")')"
