@@ -377,8 +377,13 @@ permitted. The policy binding should expose its actual approved catalog/read
 commands and source routes to the actor, so it need not invent commands.
 
 The reader supports column-zero ATX headings, comment openers and fenced examples.
-Quoted/list/indented heading or fence containers, unsupported HTML/setext
-structures and unfinished comments/fences refuse the entire projection. This
+A line that opens with `<` is paragraph text in two forms: anchor elements with
+text after them, such as a lead-in's id, and a line that continues a paragraph,
+such as a wrapped code span, unless it opens an HTML block that interrupts a
+paragraph, such as `<div>` or `<script>`. Quoted/list/indented heading or fence
+containers, setext headings, any other HTML block, an autolink that opens a
+paragraph, anchor elements alone on any line but the alias line directly after
+a heading, and unfinished comments/fences refuse the entire projection. This
 closed selector domain is not a general Markdown parser. Refusal supplies no
 partial section; an alternative exact verified route still needs its own grant.
 
