@@ -1,0 +1,58 @@
+{
+ "kind": "purpose-context.index-reentry-record",
+ "index_id": "stdo-sdlc-workflow",
+ "standing": "Author re-entry under PC-G02: each marked rule read against its present grounds at the development source, then accepted in one pass. No assessment or verdict; the index stays unassessed and every delivery reports covered: false.",
+ "source": "specification_methodology/v3/build_tenants/common/standards at the release-prep/stdo-3.3 head after beaa1130c, with the rc.12 page changes",
+ "ground_diff": {
+  "path": "rc.12-work/runs/index-reentry.txt",
+  "sha256": "c2cf98dab666d6a9c6c03b1477a7fa9429c22024dbb9c3e0e63533f54dd50767",
+  "written_by": "rc.12-work/scripts/index_reentry.py (rc.11 part-b's, unchanged)"
+ },
+ "runs": {
+  "check_before": {
+   "path": "rc.12-work/runs/bi-check-before.json",
+   "sha256": "4db8431e03e43c66807994ac79d878c3f2fe9e9c18331fa73357fdf649be90b4",
+   "status": "review, 3 rules marked"
+  },
+  "accept": {
+   "path": "rc.12-work/runs/bi-accept-sdlc.json",
+   "sha256": "e80ae674bdf9722b572cb076f8b74d207cc4290852cb34ac9e3d97c82c951caf",
+   "status": "built, 3 accepted"
+  },
+  "check_after": {
+   "path": "rc.12-work/runs/bi-check-after.json",
+   "sha256": "212160abbfe5df1207392f9922f69c1ca03af97c2a5e8275a7a2aecc715422d9",
+   "status": "both indexes current"
+  }
+ },
+ "rules": [
+  {
+   "id": "W14",
+   "grounds_read": [
+    "EVALUATION, Independent assessment",
+    "SDLC_DEFAULTS, Verification and stopping"
+   ],
+   "reading": "SDLC_DEFAULTS, Verification and stopping: the route sentence after editing pages now reads \"repair each breach and read each note once\" for \"and repair each breach\"; the rule states the review candidate and the assessor's independence, nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W33",
+   "grounds_read": [
+    "ACTIVATION, Construction relation",
+    "ACTIVATION, Totality and refinement",
+    "SDLC_DEFAULTS, Verification and stopping"
+   ],
+   "reading": "SDLC_DEFAULTS, Verification and stopping: the route sentence after editing pages now reads \"repair each breach and read each note once\" for \"and repair each breach\"; the rule states continuation and stopping, nothing that rests on the changed words",
+   "decision": "accepted as stated"
+  },
+  {
+   "id": "W41",
+   "grounds_read": [
+    "SDLC_DEFAULTS, Verification and stopping",
+    "SPEC_METHOD, Citing and checking"
+   ],
+   "reading": "SDLC_DEFAULTS, Verification and stopping: the route sentence after editing pages now reads \"repair each breach and read each note once\" for \"and repair each breach\"; SPEC_METHOD, Citing and checking changed the same way. The rule carries that sentence: its third quotation and its text are restated to the new words, so the rule tells an author to repair each breach and read each note once, as both grounds now do",
+   "decision": "restated, then accepted"
+  }
+ ]
+}
