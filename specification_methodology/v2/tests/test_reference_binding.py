@@ -5200,6 +5200,40 @@ class RepairsTheMessagesName(unittest.TestCase):
             keep_names_current(definition, store=store)
             self.passes(definition, store=store)
 
+    def test_a_same_word_heading_by_the_authors_choice(self) -> None:
+        """The fifth review's second defect: the message lists the headings with these words and
+        names none. The author chooses the one meant, here not the one the link's anchor has
+        now, gives it an alias of its own in the form the message writes, and links that; an
+        insert of a same-word section above leaves the link on the heading chosen."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            page = root / "specification/requirements/billing.md"
+            write(page, page.read_text() + "\n## Refunds\n\n### Notes\n\nRefund notes.\n\n## Waivers\n\n### Notes\n\n"
+                                           "Waiver notes.\n")
+            safety = root / "specification/requirements/safety.md"
+            write(safety, safety.read_text() + "Waivers keep [the notes](billing.md#notes).\n")
+            keep_names_current(definition)
+            advice = self.messages(definition)[("specification/requirements/safety.md", 5)]
+            candidates = SameWordHeadingsAreTheAuthorsChoice.CANDIDATE.findall(advice)
+            self.assertEqual([parent for _, _, parent in candidates], ["Refunds", "Waivers"], advice)
+            # the author's choice: the waiver notes, which the link's anchor does not name now
+            line = next(int(number) for _, number, parent in candidates if parent == "Waivers")
+            form = re.search(r'(<a id="<alias>"></a>) on the line directly after it', advice)
+            self.assertIsNotNone(form, advice)
+            lines = page.read_text().splitlines()
+            lines.insert(line, form[1].replace("<alias>", "waiver-notes"))
+            write(page, "\n".join(lines) + "\n")
+            write(safety, safety.read_text().replace("billing.md#notes", "billing.md#waiver-notes"))
+            keep_names_current(definition)
+            self.passes(definition)
+            write(page, page.read_text().replace("## Refunds", "## Credits\n\n### Notes\n\nCredit notes.\n\n## Refunds"))
+            keep_names_current(definition)
+            self.passes(definition)
+            lines = page.read_text().splitlines()
+            at = lines.index('<a id="waiver-notes"></a>')
+            self.assertEqual(lines[at - 3 : at], ["## Waivers", "", "### Notes"])
+
 def field_line(definition: Path, value: str) -> int:
     """The line of the Product Definition that holds a field's value."""
     lines = definition.read_text(encoding="utf-8").splitlines()
@@ -6559,8 +6593,9 @@ class FourthColdReview(unittest.TestCase):
 
     def test_a_link_to_the_first_of_same_word_headings_is_a_position(self) -> None:
         """2a: a link to the anchor the first of two same-word headings has is reported, since an
-        insert above gives it to another; the alias the message writes passes and keeps the link
-        on its heading through an insert above."""
+        insert above gives it to another. The message names none of them (the fifth review); the
+        alias the author gives the heading chosen, in the form the message writes, passes and
+        keeps the link on its heading through an insert above."""
         storage = "# Storage\n\n## Cold store\n\n### Acceptance\n\nCold.\n\n## Dry store\n\n### Acceptance\n\nDry.\n"
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -6574,14 +6609,16 @@ class FourthColdReview(unittest.TestCase):
             self.assertEqual([(item["line"], item["kind"], item["text"]) for item in found], [
                 (3, "numbered-anchor", "storage.md#acceptance"), (3, "numbered-anchor", "storage.md#acceptance-1")])
             advice = found[0]["instead"]
-            alias = re.match(r'give the heading an alias no other name of its page holds, (<a id="([^"]+)"></a>), on '
-                             r"the line directly after it in specification/requirements/storage\.md, and link #(\S+);",
-                             advice)
-            self.assertIsNotNone(alias, advice)
-            self.assertEqual(alias[2], "cold-store-acceptance")
+            self.assertEqual(SameWordHeadingsAreTheAuthorsChoice.CANDIDATE.findall(advice),
+                             [("Acceptance", "5", "Cold store"), ("Acceptance", "11", "Dry store")], advice)
+            form = re.match(r'choose the heading meant and give it an alias of its own, (<a id="<alias>"></a>) on '
+                            r"the line directly after it", advice)
+            self.assertIsNotNone(form, advice)
+            # the author's choice: the cold store's acceptance, by an alias the author names
+            alias = [form[1].replace("<alias>", "cold-store-acceptance"), "", "cold-store-acceptance"]
             write(root / "specification/requirements/storage.md",
-                  storage.replace("### Acceptance\n\nCold.", f"### Acceptance\n{alias[1]}\n\nCold."))
-            write(root / page, f"# Probe\n\nCold goods meet [acceptance](storage.md#{alias[3]}).\n")
+                  storage.replace("### Acceptance\n\nCold.", f"### Acceptance\n{alias[0]}\n\nCold."))
+            write(root / page, f"# Probe\n\nCold goods meet [acceptance](storage.md#{alias[2]}).\n")
             keep_names_current(definition)
             self.passes(definition)
             # an insert above leaves the link on its heading
@@ -6591,8 +6628,8 @@ class FourthColdReview(unittest.TestCase):
             keep_names_current(definition)
             self.passes(definition)
             lines = (root / "specification/requirements/storage.md").read_text().splitlines()
-            self.assertEqual(lines[lines.index(alias[1]) - 1:lines.index(alias[1]) + 3],
-                             ["### Acceptance", alias[1], "", "Cold."])
+            self.assertEqual(lines[lines.index(alias[0]) - 1:lines.index(alias[0]) + 3],
+                             ["### Acceptance", alias[0], "", "Cold."])
 
 
     # Each field of the schema typed as a reference that resolves against a constitutional basis or
@@ -7063,6 +7100,79 @@ class AnchorsWhereAPageRendersOne(unittest.TestCase):
                     "specification/requirements/samples.md"])
                 self.assertEqual(check_as_found(definition)["breaches"], [])
 
+
+class SameWordHeadingsAreTheAuthorsChoice(unittest.TestCase):
+    """The fifth review's second defect: a link to the anchor one of a page's same-word headings
+    has is reported, and the repair is the author's: the message lists every heading with these
+    words by its line and its parent heading's words, tells the author to choose the one meant
+    and give it an alias of its own, and names none; `stdo retarget` proposes nothing."""
+
+    STORAGE = "# Storage\n\n## Cold store\n\n### Acceptance\n\nCold.\n\n## Dry store\n\n### Acceptance\n\nDry.\n"
+    PROBE = ("# Probe\n\nCold goods meet [acceptance](storage.md#acceptance); dry goods "
+             "[acceptance](storage.md#acceptance-1).\n")
+    INSERT = ("## Cold store", "## Intake\n\n### Acceptance\n\nIn.\n\n## Cold store")
+    CANDIDATE = re.compile(r'"([^"]+)" at line (\d+), (?:under "([^"]+)"|at the top of the page)')
+
+    def project(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / "specification/requirements/storage.md", self.STORAGE)
+        write(root / "specification/requirements/probe.md", self.PROBE)
+        record_names(definition, write=True)
+        return definition
+
+    def messages(self, definition: Path) -> list[str]:
+        report = check_as_found(definition)
+        return [item["instead"] for item in report["breaches"] if item["path"] == "specification/requirements/probe.md"]
+
+    def assert_chooses_none(self, advice: str, candidates: list[tuple[str, str, str]]) -> None:
+        self.assertEqual(self.CANDIDATE.findall(advice), candidates, advice)
+        self.assertIn("choose the heading meant", advice)
+        self.assertIn("give it an alias of its own", advice)
+        # the alias's form, with no name written for one of them
+        self.assertEqual(re.findall(r'<a id="([^"]*)"></a>', advice), ["<alias>"], advice)
+        self.assertNotIn("stdo retarget", advice)
+
+    def test_each_message_lists_every_namesake_and_names_none(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            messages = self.messages(definition)
+            self.assertEqual(len(messages), 2)
+            for advice in messages:
+                self.assert_chooses_none(advice, [("Acceptance", "5", "Cold store"), ("Acceptance", "11", "Dry store")])
+            for anchor in ("acceptance", "acceptance-1"):
+                result = retarget(definition, f"specification/requirements/storage.md#{anchor}", write=True)
+                self.assertEqual((result["changes"], result["written"]), ([], []), result)
+            self.assertEqual((root / "specification/requirements/probe.md").read_text(), self.PROBE)
+
+    def test_an_insert_above_never_turns_a_message_into_a_recommendation(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root)
+            before = self.messages(definition)
+            storage = root / "specification/requirements/storage.md"
+            write(storage, storage.read_text().replace(*self.INSERT))
+            keep_names_current(definition)
+            after = self.messages(definition)
+            self.assertEqual(len(after), len(before))
+            for advice in after:
+                self.assert_chooses_none(advice, [("Acceptance", "5", "Intake"), ("Acceptance", "11", "Cold store"),
+                                                  ("Acceptance", "17", "Dry store")])
+            for anchor in ("acceptance", "acceptance-1", "acceptance-2"):
+                result = retarget(definition, f"specification/requirements/storage.md#{anchor}", write=False)
+                self.assertEqual(result["changes"], [], result)
+
+    def test_a_namesake_at_the_top_of_the_page(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/notes.md", "# Notes\n\nOne.\n\n# Notes\n\nTwo.\n")
+            write(root / "specification/requirements/probe.md", "# Probe\n\nSee [the notes](notes.md#notes).\n")
+            record_names(definition, write=True)
+            [advice] = self.messages(definition)
+            self.assertEqual(self.CANDIDATE.findall(advice), [("Notes", "1", ""), ("Notes", "5", "")], advice)
 
 class PlacesTheParserReads(unittest.TestCase):
     """Every reader takes a page's structure at the offsets the parser read, and the reading

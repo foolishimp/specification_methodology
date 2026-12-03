@@ -4513,32 +4513,58 @@ def _dead_reason(
     return _alias_first(citation.anchors[0], place, held) + ". " + reason[0].upper() + reason[1:]
 
 
-def _first_namesake_advice(citation: Citation, root: Path, targets: "_Targets") -> str:
-    """The remedy for a link to the first of a page's headings with the same words: an alias no
-    other name of the page holds, on the line after it, named by its section and its words, and
-    a link to that alias; or the id of the element meant."""
-    anchor = citation.anchors[0]
-    page = citation.target
-    lines = (_read_text(page) or "").splitlines()
-    held = targets.anchors(page) or frozenset()
-    count = len(targets.repeated.get(page, {}).get(anchor, ()))
-    alias = ""
+def _namesakes(page: Path, base: str) -> list[tuple[int, str, str]]:
+    """(line, words, parent's words) of each heading of a page whose anchor, before a place
+    number, is `base`, in page order; a heading's parent is the nearest heading above it of a
+    higher level, and one at the top of the page has none."""
+    found: list[tuple[int, str, str]] = []
     above: list[tuple[int, str]] = []
-    for heading in _md.parse("\n".join(lines)).headings:
-        level, title = heading.level, heading.title
-        if _anchor_slug(title) == anchor:
-            outer = next((words for depth, words in reversed(above) if depth < level), "")
-            alias = f"{_anchor_slug(outer)}-{anchor}" if outer else ""
-            break
-        above.append((level, title))
-    shown = _shown(page, root)
-    where = f"#{anchor} is the anchor of the first of the {count} headings of {shown} with these words, and an " \
-            f"insert or a reorder above it gives the anchor to another of them"
-    if alias and alias not in held:
-        return (f'give the heading an alias no other name of its page holds, <a id="{alias}"></a>, on the line '
-                f"directly after it in {shown}, and link #{alias}; or link the id of the element meant: {where}")
-    return (f"give the heading an alias no other name of its page holds, on the line directly after it in {shown}, "
-            f"and link that; or link the id of the element meant: {where}")
+    for heading in _md.parse("\n".join((_read_text(page) or "").splitlines())).headings:
+        if _anchor_slug(heading.title) == base:
+            parent = next((words for depth, words in reversed(above) if depth < heading.level), "")
+            found.append((heading.line, heading.words, parent))
+        above.append((heading.level, heading.words))
+    return found
+
+
+def _namesake_advice(citation: Citation, root: Path, base: str, why: str) -> str:
+    """The remedy for a link to the anchor one of a page's same-word headings has: the author
+    chooses the heading meant and gives it an alias of its own. The words do not say which
+    heading is meant, so the message lists each, by its line and its parent heading's words,
+    and names none."""
+    shown = _shown(citation.target, root)
+    namesakes = _namesakes(citation.target, base)
+    listed = "; ".join(
+        f'"{words}" at line {line}, ' + (f'under "{parent}"' if parent else "at the top of the page")
+        for line, words, parent in namesakes
+    )
+    return (
+        'choose the heading meant and give it an alias of its own, <a id="<alias>"></a> on the line directly after '
+        f"it with a name no other name of {shown} holds, and link that alias; or link the id of the element meant. "
+        f"The check chooses none of the {len(namesakes)} headings of {shown} with these words: {listed}. {why}"
+    )
+
+
+def _first_namesake_advice(citation: Citation, root: Path, targets: "_Targets") -> str:
+    """The remedy for a link to the anchor the first of a page's same-word headings has."""
+    anchor = citation.anchors[0]
+    count = len(targets.repeated.get(citation.target, {}).get(anchor, ()))
+    return _namesake_advice(
+        citation, root, anchor,
+        f"#{anchor} is the anchor of the first of the {count} headings of {_shown(citation.target, root)} with these "
+        "words, and an insert or a reorder above it gives the anchor to another of them",
+    )
+
+
+def _placed_namesake_advice(citation: Citation, root: Path, targets: "_Targets") -> str:
+    """The remedy for a link to the anchor a same-word heading has by its place among them."""
+    anchor = citation.anchors[0]
+    base = targets.placed[citation.target][anchor]
+    return _namesake_advice(
+        citation, root, base,
+        f"#{anchor} is the anchor of a heading named as #{base} is, numbered by its place among them, and an insert "
+        "or a reorder above it gives the anchor to another of them",
+    )
 
 
 def names_path(definition: Path) -> Path:
@@ -5173,12 +5199,8 @@ def check_references(
             )
             # a link to the anchor a repeated heading has by its place among its namesakes
             found.extend(
-                Breach(
-                    shown, citation.line, "numbered-anchor", citation.text, False,
-                    f"give the heading words no other heading of its page holds, or an `id` on its alias line, "
-                    f"and link that: #{citation.anchors[0]} is the anchor of a heading named as "
-                    f"#{targets.placed[citation.target][citation.anchors[0]]} is, numbered by its place among them",
-                )
+                Breach(shown, citation.line, "numbered-anchor", citation.text, False,
+                       _placed_namesake_advice(citation, bound.root, targets))
                 for citation in citations
                 if citation.form == "link" and citation.anchors and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
