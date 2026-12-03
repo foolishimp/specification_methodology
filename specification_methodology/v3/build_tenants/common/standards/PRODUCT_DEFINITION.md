@@ -495,8 +495,8 @@ read or the report is invalid. It reads files only and writes nothing; it
 reads the basis's standards where the store holds the basis, and the report
 says when it does not. A predicate whose pages cite the method's standards
 in plain words cannot judge those citations without them, so its report on
-a store that does not hold the basis is invalid; a measure keeps the note
-(P5, P3).
+a store that does not hold the basis is invalid and names `stdo sync`,
+which installs it; a measure keeps the note (P5, P3).
 
 The command learns what to read from the Product Definition and from
 properties of the files, and keeps no list of waived files (P6, P3):

@@ -2786,12 +2786,17 @@ def _basis_root(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
     if store is None:
         return None, "no store was given"
     definition = _read_text(bound.definition)
+    cut = None
     try:
         basis = json.loads(definition or "")["constitution"]["stdo"]["basis"]
         cut = basis_cut(basis["uri"])
         report = store.verify(cut, expected_manifest_sha256=basis.get("manifest_sha256"))
     except (KeyError, TypeError, ValueError, StdoError) as exc:
-        return None, f"the store does not hold the basis: {exc}"
+        # A basis the store has no record of is installed by sync, which reads the definition.
+        install = ""
+        if cut is not None and isinstance(exc, StdoError) and not store.is_installed(cut):
+            install = f"; `stdo sync --definition {_shown(bound.definition, bound.root)}` installs it"
+        return None, f"the store does not hold the basis: {exc}{install}"
     if not report["valid"]:
         return None, "the basis in the store fails verification: " + "; ".join(report["failures"])
     return Path(report["path"]), ""

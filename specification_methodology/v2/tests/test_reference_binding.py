@@ -2857,6 +2857,9 @@ class JudgedWithoutBasis(unittest.TestCase):
             self.assertEqual([item["path"] for item in report["invalid"]], ["stdo_default.json"])
             self.assertIn("cite them in plain words, and the store does not hold the basis",
                           report["invalid"][0]["reason"])
+            self.assertIn("`stdo sync --definition stdo_default.json` installs it", report["invalid"][0]["reason"])
+            self.assertIn("does not hold the basis is invalid and names `stdo sync`, which installs it",
+                          ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md"))
             code, _ = run_main("--store", str(store.root), "check-references", "--definition", str(definition))
             self.assertEqual(code, 2)
             record_adoption(definition, [])

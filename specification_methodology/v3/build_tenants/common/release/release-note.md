@@ -120,7 +120,8 @@ removed heading, page or id by: after editing pages, it runs
 `stdo record-names --write`, then `stdo check-references`, and until it
 writes the record the check's report is invalid and names that command. A
 predicate run on a store that does not hold its basis is invalid where its
-pages cite the method's standards in plain words. The bootstrapping procedure, the routes
+pages cite the method's standards in plain words, and names `stdo sync`,
+which installs it. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap`, `ticket-build` and `member-build-assess` frames
 and Getting Started's New Project route to the rule.
 
