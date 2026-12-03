@@ -1,18 +1,18 @@
-"""The one link reader, against CommonMark's rules for links.
+"""The links the check reads, by the CommonMark parser it reads every page with.
 
 The cases follow the Links, Link reference definitions and Images sections of the CommonMark
 specification: each is written here from the rule it tests, in the spirit of the specification's
 own examples, and not copied from it, since the test runs without a network. Each gives the
 Markdown and the links CommonMark reads in it, as (text, destination, title), in the order
-they open; an image is marked with a leading `!` on its text.
+they open; an image is marked with a leading `!` on its text. They held for the hand-written
+reader the parser replaced, and hold for the parser unchanged.
 """
 
 from __future__ import annotations
 
 import unittest
 
-from stdo_toolchain import links
-from stdo_toolchain.reference_binding import _visible
+from stdo_toolchain import commonmark
 
 # (markdown, [(text, destination, title)])
 INLINE = [
@@ -114,7 +114,7 @@ DEFINITIONS = [
     ("[foo]: </my url>", [("foo", "/my url", None)]),
     ("[foo]: /url\\bar\\*baz \"foo\\\"bar\\baz\"", [("foo", "/url\\bar*baz", 'foo"bar\\baz')]),
     ('[foo]: /url "title" ok', []),
-    # four spaces make code, which the caller blanks; a definition does not interrupt a paragraph
+    # four spaces make code; a definition does not interrupt a paragraph
     ("Foo\n[bar]: /baz", []),
     ("# Heading\n[bar]: /baz", [("bar", "/baz", None)]),
     ("[foo]: /foo-url \"foo\"\n[bar]: /bar-url\n  \"bar\"", [("foo", "/foo-url", "foo"), ("bar", "/bar-url", "bar")]),
@@ -122,10 +122,8 @@ DEFINITIONS = [
 
 
 def found(markdown: str, form: str | None = None) -> list[tuple]:
-    text = _visible(markdown)
-    read, _ = links.read(text)
     shown = []
-    for link in read:
+    for link in commonmark.parse(markdown).links:
         if form is not None and link.form != form:
             continue
         if form is None and link.form == "definition":
@@ -153,8 +151,7 @@ class CommonMarkLinks(unittest.TestCase):
 
     def test_spans_name_the_text_as_written(self) -> None:
         markdown = "See [a [b]](<c d.md#e> 'f') and [g][h].\n\n[h]: i.md#j\n"
-        read, _ = links.read(markdown)
-        inline, reference, definition = read
+        inline, reference, definition = commonmark.parse(markdown).links
         self.assertEqual(markdown[inline.span[0] : inline.span[1]], "<c d.md#e>")
         self.assertEqual(markdown[inline.text[0] : inline.text[1]], "a [b]")
         self.assertTrue(inline.bracketed)
@@ -163,14 +160,17 @@ class CommonMarkLinks(unittest.TestCase):
         self.assertEqual(markdown[definition.span[0] : definition.span[1]], "i.md#j")
 
     def test_text_written_as_a_link_that_is_none(self) -> None:
+        from stdo_toolchain.reference_binding import _WRITTEN_AS_LINK, _visible
+        from stdo_toolchain.commonmark import blanked
+
         markdown = "See [the fees](fee rules.md#bands), [x](<fee rules.md#bands>) and (aside).\n"
-        read, broken = links.read(markdown)
+        read = commonmark.parse(markdown).links
         self.assertEqual([link.destination for link in read], ["fee rules.md#bands"])
-        self.assertEqual([(markdown[item.text[0] : item.text[1]], item.written) for item in broken],
-                         [("the fees", "fee rules.md#bands")])
+        written = _WRITTEN_AS_LINK.finditer(blanked(_visible(markdown), [(link.start, link.end) for link in read]))
+        self.assertEqual([(item["text"], item["written"]) for item in written], [("the fees", "fee rules.md#bands")])
 
     def test_plain_text_reads_each_link_as_its_text(self) -> None:
-        self.assertEqual(links.plain_text("The [Owner [draft]](#x) and ![logo](l.png) of [A](<b c>)"),
+        self.assertEqual(commonmark.plain("The [Owner [draft]](#x) and ![logo](l.png) of [A](<b c>)"),
                          "The Owner [draft] and logo of A")
 
 

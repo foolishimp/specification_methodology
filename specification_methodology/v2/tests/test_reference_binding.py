@@ -6965,5 +6965,49 @@ class BreachesAndNotes(unittest.TestCase):
             self.assertIn("note: specification/PRODUCT.md:5: ordinal: table below: a note, not a breach: ", output)
 
 
+class PlacesTheParserReads(unittest.TestCase):
+    """Every reader takes a page's structure at the offsets the parser read, and the reading
+    verifies each link's place against the page. Where the two disagree, the page is reported and
+    no part of it is read: the check is invalid and `stdo retarget` refuses, so no citation is
+    skipped and none is rewritten at a wrong place."""
+
+    def test_a_place_that_does_not_agree_is_reported_never_skipped(self) -> None:
+        from stdo_toolchain import commonmark
+
+        placer = commonmark._Placer
+
+        class Shifted(placer):  # type: ignore[misc, valid-type]
+            def __call__(self, offset: int) -> int:
+                return super().__call__(offset) + 1
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/requirements/water.md", "# Water\n\n## Pond water\n\nClear.\n")
+            probe = write(root / "specification/requirements/probe.md", "# Probe\n\nSee [the pond](water.md#pond-water).\n")
+            record_names(definition, write=True)
+            before = probe.read_text()
+            commonmark.parse.cache_clear()
+            commonmark._Placer = Shifted
+            try:
+                code, output = run_main_as_found("check-references", "--definition", str(definition), "--json")
+                report = json.loads(output)
+                reasons = {item["path"]: item["reason"] for item in report["invalid"]}
+                self.assertEqual(code, 2, output)
+                self.assertIn("could not place what it read (markdown: the link at line 3 could not be placed)",
+                              reasons["specification/requirements/probe.md"])
+                code, output = run_main_as_found(
+                    "retarget", "--definition", str(definition), "specification/requirements/water.md",
+                    "specification/requirements/ponds.md", "--write")
+                self.assertEqual(code, 2, output)
+                self.assertIn("specification/requirements/probe.md: the check reads the page as CommonMark",
+                              json.loads(output)["error"])
+            finally:
+                commonmark._Placer = placer
+                commonmark.parse.cache_clear()
+            self.assertEqual(probe.read_text(), before)
+            self.assertEqual(check_as_found(definition)["invalid"], [])
+
 if __name__ == "__main__":
     unittest.main()

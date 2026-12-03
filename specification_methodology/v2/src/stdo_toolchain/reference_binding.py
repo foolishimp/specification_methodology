@@ -141,7 +141,7 @@ from .constants import (
     MANIFEST_KIND,
     PRODUCT_DEFINITION_KIND,
 )
-from . import links as _links
+from . import commonmark as _md
 from .errors import StdoError
 from .product_definition import basis_cut
 
@@ -301,7 +301,6 @@ _RELEASE_NOTE = re.compile(
 
 # --- Patterns -------------------------------------------------------------
 
-_HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 # A heading that carries a section number: "4. Name", "4 Name", "11.2 Name",
 # "11.5D Name" or "5B. Name"; "3D model" and "2026-12-01 ruling" do not.
 _NUMBERED_TITLE = re.compile(r"^(?:\d+(?:\.\d+)+[A-Z]?[.)]?|\d+[A-Z]?[.)]|\d+)\s")
@@ -1443,164 +1442,68 @@ class Breach:
         return f"{self.path}:{self.line}: {self.kind}: {self.text}: {self.instead}"
 
 
-# --- Code in Markdown ------------------------------------------------------
+# --- Markdown structure ----------------------------------------------------
 #
-# Code is read once per text by CommonMark's rules, and every reader of the check and of
-# --cited takes it from here. A fenced block opens at a line of three or more backticks or
-# tildes indented by at most three spaces past the list item that holds it, a backtick
-# fence's info string holding no backtick, and closes only at a line of the same character
-# at least as long with nothing after it but spaces, or at the end of the page. An indented
-# code block is a line indented by four or more spaces past the list item that holds it,
-# after a blank line, a heading or other code: a list item's continuation is no code. An
-# HTML comment runs from `<!--` to `-->`, over lines. A code span opens at a run of backticks
-# and closes at the next run of exactly as many, within its paragraph; an unmatched run is
-# text.
-
-_FENCE_OPEN = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
-_LIST_ITEM = re.compile(r"^([-*+]|\d{1,9}[.)])( {1,4}|$)")
-_INLINE_CODE = re.compile(r"\\`|`+|<!--")
-_BLANK_LINE = re.compile(r"\n[ \t]*\n")
-
-
-@functools.lru_cache(maxsize=128)
-def _code_map(
-    text: str, indented: bool = True
-) -> tuple[frozenset[int], tuple[tuple[int, int], ...], tuple[tuple[int, int], ...]]:
-    """(code lines, code spans, comments) of one Markdown text: the 1-based lines a fenced
-    block, its delimiters included, or an indented code block holds, and the offsets of each
-    code span and each HTML comment outside them. Without `indented`, as for a page that is no
-    Markdown, only fences are code lines."""
-    lines = text.split("\n")
-    code: set[int] = set()
-    fence: tuple[str, int] | None = None
-    items: list[int] = []  # the content column of each open list item
-    previous = "blank"
-    for number, raw in enumerate(lines, 1):
-        line = raw.expandtabs(4) if "\t" in raw else raw
-        if fence is not None:
-            code.add(number)
-            char, length = fence
-            if re.fullmatch(r"[ ]*" + re.escape(char) + "{" + str(length) + r",}[ \t]*", line) and (
-                len(line) - len(line.lstrip(" ")) - (items[-1] if items else 0) <= 3
-            ):
-                fence, previous = None, "code"
-            continue
-        if not line.strip():
-            previous = "blank" if previous != "code" else "code-blank"
-            continue
-        indent = len(line) - len(line.lstrip(" "))
-        if previous in {"blank", "code-blank"}:
-            while items and indent < items[-1]:
-                items.pop()
-        column = items[-1] if items and indent >= items[-1] else 0
-        body = line[column:]
-        relative = indent - column
-        opened = _FENCE_OPEN.match(body)
-        if opened and not (opened[2][0] == "`" and "`" in opened[3]):
-            fence, previous = (opened[2][0], len(opened[2])), "code"
-            code.add(number)
-            continue
-        if indented and relative >= 4 and previous in {"blank", "code", "code-blank", "heading"}:
-            code.add(number)
-            previous = "code"
-            continue
-        item = _LIST_ITEM.match(body.lstrip(" "))
-        if item and relative <= 3:
-            while items and items[-1] > indent:
-                items.pop()
-            items.append(indent + len(item[1]) + max(len(item[2]), 1))
-            previous = "text"
-            continue
-        previous = "heading" if _HEADING.match(raw) else "text"
-    shown = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
-    spans: list[tuple[int, int]] = []
-    comments: list[tuple[int, int]] = []
-    at = 0
-    while True:
-        match = _INLINE_CODE.search(shown, at)
-        if match is None:
-            break
-        token = match.group(0)
-        if token == "\\`":
-            at = match.end()
-        elif token == "<!--":
-            end = shown.find("-->", match.end())
-            if end >= 0:
-                comments.append((match.start(), end + 3))
-                at = end + 3
-            elif not shown[shown.rfind("\n", 0, match.start()) + 1 : match.start()].strip():
-                # an HTML block that opens a line runs on to the end of the page
-                comments.append((match.start(), len(shown)))
-                break
-            else:
-                at = match.end()
-        else:
-            blank = _BLANK_LINE.search(shown, match.end())
-            limit = blank.start() if blank else len(shown)
-            close = re.compile(r"(?<!`)`{" + str(len(token)) + r"}(?!`)").search(shown, match.end(), limit)
-            if close is not None:
-                spans.append((match.start(), close.end()))
-                at = close.end()
-            else:
-                at = match.end()
-    return frozenset(code), tuple(spans), tuple(comments)
-
-
-def _merged(ranges: Iterable[tuple[int, int]]) -> list[tuple[int, int]]:
-    """Ranges in order with those that overlap joined, as `_blank` takes them."""
-    merged: list[tuple[int, int]] = []
-    for start, end in sorted(ranges):
-        if merged and start < merged[-1][1]:
-            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
-        else:
-            merged.append((start, end))
-    return merged
-
-
-def _blank(text: str, ranges: Iterable[tuple[int, int]], mark: str = " ") -> str:
-    """The text with each range's characters replaced by `mark`, line ends kept."""
-    parts: list[str] = []
-    at = 0
-    for start, end in ranges:
-        parts.append(text[at:start])
-        parts.append(re.sub(r"[^\n]", mark, text[start:end]))
-        at = end
-    parts.append(text[at:])
-    return "".join(parts)
+# A Markdown page's structure is read once per text by a conformant CommonMark parser
+# (`commonmark.parse`), and every reader of the check, of --cited, of `stdo retarget` and of
+# `stdo record-names` takes it from there: code blocks and code spans, HTML blocks, inline HTML
+# and HTML comments, headings, links, definitions and the anchors HTML elements declare. The
+# prose readers' patterns run on the page's text with what the parser read as code or HTML
+# blanked, every offset and line kept, so a place a pattern finds is a place of the page.
 
 
 def _code_lines(lines: list[str], markdown: bool = True) -> frozenset[int]:
     """The 1-based lines a fenced or, in Markdown, an indented code block holds."""
-    return _code_map("\n".join(lines), markdown)[0]
+    page = _md.parse("\n".join(lines))
+    return page.code_lines if markdown else page.fence_lines
 
 
-def _in_comment(lines: list[str]) -> set[int]:
-    """The 1-based lines that open inside an HTML comment."""
-    text = "\n".join(lines)
-    comments = _code_map(text)[2]
-    if not comments:
-        return set()
-    inside: set[int] = set()
-    offset = 0
-    for number, line in enumerate(lines, 1):
-        start = offset + len(line) - len(line.lstrip())
-        if any(begin <= start < end for begin, end in comments):
-            inside.add(number)
-        offset += len(line) + 1
-    return inside
+def _html_ranges(text: str, page: "_md.Page") -> list[tuple[int, int]]:
+    """The offsets of what the parser read as HTML: each HTML block's lines and each piece of
+    inline HTML, an HTML comment included."""
+    ranges = list(page.html_spans)
+    if page.html_lines:
+        offset = 0
+        for number, line in enumerate(text.split("\n"), 1):
+            if number in page.html_lines:
+                ranges.append((offset, offset + len(line)))
+            offset += len(line) + 1
+    return ranges
 
 
 def _prose_lines(lines: list[str]) -> list[str]:
-    """Each line of a Markdown page with its code spans masked: code holds no position."""
+    """Each line of a Markdown page with its code spans masked and its HTML blanked: code and
+    HTML hold no position."""
     text = "\n".join(lines)
-    spans = _code_map(text)[1]
-    return _blank(text, spans, _MASK).split("\n") if spans else list(lines)
+    page = _md.parse(text)
+    if not page.code_spans and not page.html_spans and not page.html_lines:
+        return list(lines)
+    shown = _md.blanked(text, _html_ranges(text, page))
+    return _md.blanked(shown, page.code_spans, _MASK).split("\n")
 
 
-def _slug(title: str) -> str:
-    """The heading-slug rule of the frame generator, which GitHub also uses."""
-    value = re.sub(r"<[^>]*>", "", title).replace("`", "").lower()
-    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
+def _visible(text: str, spans: bool = False) -> str:
+    """The text with code blocks, HTML and code spans blanked, every offset and line kept;
+    with `spans`, code spans are kept."""
+    page = _md.parse(text)
+    ranges = _html_ranges(text, page) + ([] if spans else list(page.code_spans))
+    if page.code_lines:
+        offset = 0
+        for number, line in enumerate(text.split("\n"), 1):
+            if number in page.code_lines:
+                ranges.append((offset, offset + len(line)))
+            offset += len(line) + 1
+    return _md.blanked(text, ranges)
+
+
+def _heading_lines(lines: list[str]) -> dict[int, "_md.Heading"]:
+    """Each heading by every line it holds: an ATX heading's one line, a setext heading's words
+    and underline."""
+    return {
+        number: heading
+        for heading in _md.parse("\n".join(lines)).headings
+        for number in range(heading.line, heading.last + 1)
+    }
 
 
 @dataclass
@@ -1616,7 +1519,7 @@ class _Anchors:
                     titles = {}
                     seen: dict[str, int] = {}
                     for _, title in _headings(text.splitlines()):
-                        base = _slug(title)
+                        base = _anchor_slug(title)
                         count = seen.get(base, 0)
                         seen[base] = count + 1
                         titles.setdefault(base if count == 0 else f"{base}-{count}", title)
@@ -1633,44 +1536,42 @@ class _Anchors:
 
 
 def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
-    """(line, words) of each heading outside code and HTML comments: a heading written
-    inside either declares nothing."""
-    code = _code_lines(lines)
-    hidden = _in_comment(lines)
-    for number, line in enumerate(lines, 1):
-        if number in code or number in hidden:
-            continue
-        heading = _HEADING.match(line)
-        if heading:
-            yield number, heading[2]
+    """(line, words as written) of each heading the parser reads: a heading written inside
+    code, an HTML block or an HTML comment is none."""
+    return [(heading.line, heading.title) for heading in _md.parse("\n".join(lines)).headings]
 
 
 # A heading's alias: an anchor element on the line directly after the heading that keeps
 # the anchor of a name the heading had, such as `<a id="evidence"></a>` after
 # `## Evidence of claims`. The line holds anchor elements only; it lies inside the
-# heading's own section, so leaving an alias changes no other section's text.
-_ALIAS_ELEMENT = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>""", re.I)
+# heading's own section, so leaving an alias changes no other section's text. The pattern
+# states the line's form, which the rule names; the anchors are the parser's.
 _ALIAS_LINE = re.compile(r"""^[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+$""", re.I)
 
 
-def _heading_names(lines: list[str]) -> list[tuple[int, str, list[str]]]:
-    """(line, anchor, aliases) for each heading outside fenced blocks: its anchor by the
-    frame generator's rule, with the `-N` suffix of a repeated heading, and the aliases
-    written on the line directly after it."""
-    found: list[tuple[int, str, list[str]]] = []
-    seen: dict[str, int] = {}
-    for number, title in _headings(lines):
-        base = _anchor_slug(title)
-        count = seen.get(base, 0)
-        seen[base] = count + 1
-        following = lines[number] if number < len(lines) else ""
-        aliases = _ALIAS_ELEMENT.findall(following) if _ALIAS_LINE.match(following) else []
-        found.append((number, base if count == 0 else f"{base}-{count}", aliases))
+def _anchors_by_line(lines: list[str]) -> dict[int, list[str]]:
+    """The anchors HTML elements outside code declare, by line."""
+    found: dict[int, list[str]] = {}
+    for anchor in _md.parse("\n".join(lines)).anchors:
+        found.setdefault(anchor.line, []).append(anchor.name)
     return found
 
 
-# An id or name attribute of any element: outside an alias line it is an id of its own place.
-_ELEMENT_ID = re.compile(r"""<[A-Za-z][\w-]*\s[^<>]*?\b(?:id|name)\s*=\s*["']([^"']+)["']""")
+def _heading_names(lines: list[str]) -> list[tuple[int, str, list[str]]]:
+    """(line, anchor, aliases) for each heading: its anchor by the frame generator's rule, with
+    the `-N` suffix of a repeated heading, and the aliases written on the line directly after
+    it."""
+    found: list[tuple[int, str, list[str]]] = []
+    seen: dict[str, int] = {}
+    anchors = _anchors_by_line(lines)
+    for heading in _md.parse("\n".join(lines)).headings:
+        base = _anchor_slug(heading.title)
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        following = lines[heading.last] if heading.last < len(lines) else ""
+        aliases = list(anchors.get(heading.last + 1, [])) if _ALIAS_LINE.match(following) else []
+        found.append((heading.line, base if count == 0 else f"{base}-{count}", aliases))
+    return found
 
 
 def _alias_collisions(lines: list[str]) -> list[str]:
@@ -1678,6 +1579,7 @@ def _alias_collisions(lines: list[str]) -> list[str]:
     directly after a heading's alias line, which no reader takes as an alias; and each id
     outside code and alias lines that is a heading's anchor or alias."""
     names = _heading_names(lines)
+    last = {heading.line: heading.last for heading in _md.parse("\n".join(lines)).headings}
     anchors: dict[str, int] = {}
     for number, anchor, _ in names:
         anchors.setdefault(anchor, number)
@@ -1685,39 +1587,39 @@ def _alias_collisions(lines: list[str]) -> list[str]:
     aliased: dict[str, int] = {}
     alias_lines: set[int] = set()
     for number, anchor, aliases in names:
+        end = last.get(number, number)
         if not aliases:
             # an anchor line after a blank line under a heading is no alias: the alias line is
             # the one directly after its heading
-            after = number
+            after = end
             while after < len(lines) and not lines[after].strip():
                 after += 1
-            if after > number and after < len(lines) and _ALIAS_LINE.match(lines[after]):
+            if after > end and after < len(lines) and _ALIAS_LINE.match(lines[after]):
                 found.append(
                     f"the anchor line at line {after + 1} is not an alias: a blank line stands between it and "
                     f"the heading at line {number}, and an alias is on the one line directly after its heading; "
                     "move it up"
                 )
         if aliases:
-            alias_lines.add(number + 1)
-            after = lines[number + 1] if number + 1 < len(lines) else ""
+            alias_lines.add(end + 1)
+            after = lines[end + 1] if end + 1 < len(lines) else ""
             if _ALIAS_LINE.match(after):
                 found.append(
-                    f"the anchor line at line {number + 2} is not an alias: the aliases of the heading at line "
-                    f"{number} are the anchors on line {number + 1}, the one line directly after it; "
+                    f"the anchor line at line {end + 2} is not an alias: the aliases of the heading at line "
+                    f"{number} are the anchors on line {end + 1}, the one line directly after it; "
                     "put every earlier name there"
                 )
-                alias_lines.add(number + 2)
+                alias_lines.add(end + 2)
         for alias in aliases:
             if alias in anchors and anchors[alias] != number:
-                found.append(f"alias {alias} at line {number + 1} is the anchor of the heading at line {anchors[alias]}")
+                found.append(f"alias {alias} at line {end + 1} is the anchor of the heading at line {anchors[alias]}")
             elif alias in aliased and aliased[alias] != number:
-                found.append(f"alias {alias} at line {number + 1} is the alias of the heading at line {aliased[alias]}")
+                found.append(f"alias {alias} at line {end + 1} is the alias of the heading at line {aliased[alias]}")
             aliased.setdefault(alias, number)
-    shown = _visible("\n".join(lines)).split("\n")
-    for index, line in enumerate(shown, 1):
+    for index, idents in sorted(_anchors_by_line(lines).items()):
         if index in alias_lines:
             continue
-        for ident in _ELEMENT_ID.findall(line):
+        for ident in idents:
             if ident in anchors:
                 found.append(f"the anchor {ident} at line {index} is the anchor of the heading at line {anchors[ident]}")
             elif ident in aliased:
@@ -2118,8 +2020,9 @@ def scan_page(
     breaches: list[Breach] = []
     code = _code_lines(lines, is_markdown)
     shown_lines = _prose_lines(lines) if is_markdown else lines
+    titles = {heading.line: heading.title for heading in _md.parse("\n".join(lines)).headings} if is_markdown else {}
     numbered = {} if is_code else _numbered_anchors(
-        shown_lines, code if is_markdown else frozenset(), page, anchors, is_markdown
+        lines, shown_lines, code if is_markdown else frozenset(), page, anchors, is_markdown
     )
     for number, line in enumerate(lines, 1):
         in_code = number in code
@@ -2170,10 +2073,8 @@ def scan_page(
                     for kind, value, note in _scan_found(prose, protocol_ids, held, declared, domain, line)
                     if kind not in EXACT_VALUE_KINDS
                 )
-            if is_markdown and not in_code:
-                heading = _HEADING.match(line)
-                if heading and _NUMBERED_TITLE.match(heading[2]):
-                    found.append(("numbered-heading", line.strip(), line, False, False))
+            if is_markdown and not in_code and number in titles and _NUMBERED_TITLE.match(titles[number]):
+                found.append(("numbered-heading", line.strip(), line, False, False))
         if is_markdown and in_code:
             line = ""
         elif is_markdown:
@@ -2237,13 +2138,14 @@ def scan_page(
 
 
 def _numbered_anchors(
-    lines: list[str], code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False
+    lines: list[str], prose: list[str], code: frozenset[int], page: Path | None, anchors: _Anchors,
+    markdown: bool = False,
 ) -> dict[int, list[str]]:
-    """For each line, each numbered anchor it names: in a link's destination, read by the one
-    link reader, outside a link a page's anchor written bare, such as `PAGE.md#7-scope`, and in
-    a Markdown page an alias that is one, which a heading never keeps."""
-    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
-    read, _ = _links.read(reading)
+    """For each line, each numbered anchor it names: in a link's destination, as the parser reads
+    it, outside a link a page's anchor written bare in prose, such as `PAGE.md#7-scope`, and in a
+    Markdown page an alias that is one, which a heading never keeps."""
+    text = "\n".join(lines)
+    read = _md.parse(text).links
     found: dict[int, list[str]] = {}
     for link in read:
         if link.span is None:
@@ -2252,8 +2154,9 @@ def _numbered_anchors(
         if hashed and re.match(r"\d", fragment) and (
             page is None or anchors.numbered(page, target, fragment)
         ):
-            found.setdefault(_line_at(reading, link.span[0]), []).append(link.destination)
-    bare = _blank(reading, _merged((link.start, link.end) for link in read))
+            found.setdefault(_line_at(text, link.span[0]), []).append(link.destination)
+    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(prose, 1))
+    bare = _md.blanked(reading, [(link.start, link.end) for link in read])
     for match in _BARE_ANCHOR.finditer(bare):
         if page is None or anchors.numbered(page, match.group(1), match.group(2)):
             found.setdefault(_line_at(bare, match.start()), []).append(match.group(0))
@@ -2261,7 +2164,7 @@ def _numbered_anchors(
         for number, own, aliases in _heading_names(lines):
             for alias in aliases:
                 if _numbered_anchor(alias, (own,)):
-                    found.setdefault(number + 1, []).append(f'<a id="{alias}"></a>')
+                    found.setdefault(_heading_lines(lines)[number].last + 1, []).append(f'<a id="{alias}"></a>')
     return found
 
 
@@ -2294,6 +2197,7 @@ def _wrapped_positions(
     paragraph: list[tuple[int, str]] = []
     blocks = _code_lines(lines, code)
     prose = _prose_lines(lines) if code else lines
+    headings = _heading_lines(lines) if code else {}
 
     def close() -> None:
         if len(paragraph) > 1:
@@ -2351,8 +2255,8 @@ def _wrapped_positions(
         paragraph.clear()
 
     for number, line in enumerate(lines, 1):
-        stripped = line.strip()
-        if number in blocks or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
+        stripped = prose[number - 1].strip()
+        if number in blocks or number in skip or not stripped or stripped.startswith("|") or number in headings:
             close()
             continue
         paragraph.append((number, line))
@@ -2360,17 +2264,16 @@ def _wrapped_positions(
     return found
 
 
-def _destinations_masked(lines: list[str], code: frozenset[int]) -> list[str]:
-    """The lines with what stands between each inline link's parentheses, read by the one link
-    reader, masked: a destination's words, a space in angle brackets or a parenthesis included,
-    are no prose, and a link stays one word that holds `](`."""
-    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
-    ranges = [(link.text[1] + 2, link.end - 1) for link in _links.read(reading)[0]
+def _destinations_masked(lines: list[str], prose: list[str], code: frozenset[int]) -> list[str]:
+    """The prose lines with what stands between each inline link's parentheses, as the parser
+    reads the page's links, masked: a destination's words, a space in angle brackets or a
+    parenthesis included, are no prose, and a link stays one word that holds `](`."""
+    ranges = [(link.text[1] + 2, link.end - 1) for link in _md.parse("\n".join(lines)).links
               if link.form == "inline" and link.end - 1 > link.text[1] + 2]
     if not ranges:
-        return lines
-    masked = _blank(reading, _merged(ranges), "x").split("\n")
-    return [line if number in code else masked[number - 1] for number, line in enumerate(lines, 1)]
+        return prose
+    masked = _md.blanked("\n".join(prose), ranges, "x").split("\n")
+    return [line if number in code else masked[number - 1] for number, line in enumerate(prose, 1)]
 
 
 # A direction after a name, unless an object follows it, which makes it a preposition.
@@ -2388,8 +2291,17 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
     words followed by above or below are a position, and a heading's words alone in parentheses
     are a citation that no rename keeps; each is cited by a same-page link instead."""
     blocks = _code_lines(lines)
-    prose = _destinations_masked(_prose_lines(lines), blocks)
+    prose = _destinations_masked(lines, _prose_lines(lines), blocks)
     titles = list(_headings(lines))
+    headings = _heading_lines(lines)
+    # where each paragraph's or list item's text opens, as the parser reads its blocks
+    openings = {}
+    offsets = [0]
+    for line in lines:
+        offsets.append(offsets[-1] + len(line) + 1)
+    for block in _md.parse("\n".join(lines)).blocks:
+        if not block.heading:
+            openings.setdefault(block.line, block.start - offsets[block.line - 1])
     names: dict[tuple[str, ...], tuple[str, bool]] = {}
     # An earlier name a heading's alias keeps cites that heading, as it is now.
     earlier: dict[str, tuple[str, str]] = {}
@@ -2398,20 +2310,16 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
         for alias in aliases:
             earlier.setdefault(alias, (title, anchor))
     # The words a paragraph or list item opens with, up to its first mark, are its lead-in.
-    opening = True
-    for number, line in enumerate(prose, 1):
-        stripped = line.strip()
-        if number in blocks or not stripped or stripped.startswith("|") or _HEADING.match(line):
-            opening = True
+    for number, column in sorted(openings.items()):
+        if number in blocks or number > len(prose):
             continue
-        item = _LIST_ITEM.match(stripped)
-        body = stripped[item.end():] if item else stripped
-        if (opening or item) and body[:1].isupper():
+        body = prose[number - 1][column:].strip()
+        # one that opens with HTML, such as an id's anchor element, has a name of its own
+        if body[:1].isupper() and not lines[number - 1][column:].lstrip().startswith("<"):
             end = _LEAD_IN_END.search(body)
             words = _plain_words(body[: end.start()] if end else body)
             if words and len(words) <= 8:
                 names.setdefault(tuple(words), (_anchor_slug(" ".join(words)), False))
-        opening = False
     if not names:
         return []
 
@@ -2473,7 +2381,7 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
 
     for number, line in enumerate(prose, 1):
         stripped = line.strip()
-        if number in blocks or number in skip or not stripped or stripped.startswith("|") or _HEADING.match(line):
+        if number in blocks or number in skip or not stripped or stripped.startswith("|") or number in headings:
             close()
             continue
         paragraph.append(number)
@@ -2485,9 +2393,9 @@ def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
     """The lines of the sections whose heading anchors are `fragments`."""
     heads: list[tuple[int, int, str]] = []
     seen: dict[str, int] = {}
-    for number, title in _headings(lines):
-        level = len(_HEADING.match(lines[number - 1])[1])
-        base = _slug(title)
+    for heading in _md.parse("\n".join(lines)).headings:
+        number, level = heading.line, heading.level
+        base = _anchor_slug(heading.title)
         count = seen.get(base, 0)
         seen[base] = count + 1
         heads.append((number, level, base if count == 0 else f"{base}-{count}"))
@@ -2538,8 +2446,13 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_par
 # in angle brackets outside a link, `<PRODUCT.md#product-terms>`, which CommonMark renders as
 # text, is read as a citation of that page too, as the rule names it.
 _AUTOLINK = re.compile(r"<([^<>\s:]+\.(?:md|html)(?:#[^<>\s]*)?)>")
-_HREF = re.compile(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", re.I)
-_ANCHOR_ATTRIBUTE = re.compile(r"\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+# Text written as an inline link that CommonMark reads as plain text, such as `[x](my page.md)`:
+# a label in brackets, then what stands in parentheses on its line. The parser reads it as no
+# link; the pattern runs on text with code, HTML and every link the parser read blanked, and
+# finds where the author meant one.
+_WRITTEN_AS_LINK = re.compile(
+    r"\[(?P<text>(?:[^\[\]\n\\]|\\.|\[[^\[\]\n]*\])*)\]\((?P<written>[^)\n]*)\)?"
+)
 _PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
 # What stands between the parentheses of text written as an inline link that CommonMark reads
 # as plain text, where it names a page: a relative path with a page's suffix, perhaps a
@@ -2684,21 +2597,10 @@ BASIS_REFERENCE = "#/constitution/stdo/basis"
 
 
 def _anchor_slug(title: str) -> str:
-    """A heading's anchor by the source tree's link check: entities and link
-    syntax read as text, then the frame generator's slug rule."""
-    value = _links.plain_text(html.unescape(title))
-    value = re.sub(r"<[^>]*>", "", value).replace("`", "").lower()
-    value = unicodedata.normalize("NFC", value)
-    return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
-
-
-def _visible(text: str, spans: bool = False) -> str:
-    """The text with code blocks, HTML comments and code spans blanked, every
-    offset and line kept; with `spans`, code spans are kept."""
-    code, code_spans, comments = _code_map(text)
-    lines = text.split("\n")
-    shown = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
-    return _blank(shown, sorted(comments + (() if spans else code_spans)))
+    """A heading's anchor: its words as the parser renders them (links and images as their text,
+    code as its content, entities and escapes decoded, tags and emphasis marks dropped), then the
+    frame generator's slug rule."""
+    return _md.slug(_md.plain(title))
 
 
 def _section_anchors(lines: list[str]) -> list[str]:
@@ -2817,10 +2719,15 @@ class _Targets:
             repeated: dict[str, tuple[str, ...]] = {}
             text = _read_text(page) if page.is_file() else None
             if text is not None:
-                # an id inside a fenced block, a code span or an HTML comment declares nothing
+                # an anchor exists where a rendered page has one: an `id`, or an `a` element's
+                # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
+                # comment, and any other attribute declare nothing
                 markdown = page.suffix in {".md", ".markdown"}
-                shown = _visible(text) if markdown else re.sub(r"<!--[\s\S]*?-->", "", text)
-                found = set(_ANCHOR_ATTRIBUTE.findall(shown))
+                attributes = (
+                    {anchor.name for anchor in _md.parse("\n".join(text.splitlines())).anchors} if markdown
+                    else {anchor.name for anchor in _md.html_page(text)[0]}
+                )
+                found = set(attributes)
                 if markdown:
                     found |= _lettered(text)[0]
                     seen: dict[str, int] = {}
@@ -2833,7 +2740,6 @@ class _Targets:
                         base: tuple(base if n == 0 else f"{base}-{n}" for n in range(count))
                         for base, count in seen.items() if count > 1
                     }
-                    attributes = set(_ANCHOR_ATTRIBUTE.findall(shown))
                     self.placed[page] = {
                         f"{base}-{n}": base for base, count in seen.items() for n in range(1, count)
                         if f"{base}-{n}" not in attributes and f"{base}-{n}" not in seen
@@ -2924,8 +2830,8 @@ def _fold(text: str) -> str:
     """Words as a plain citation and a heading are compared: link syntax, entities, tags,
     backticks and emphasis read as their text, a curly apostrophe as a straight one, case
     folded."""
-    value = _links.plain_text(html.unescape(text))
-    value = re.sub(r"<[^>]*>", "", value).replace("`", "").replace("*", "").replace("’", "'")
+    value = _md.plain(text)
+    value = value.replace("`", "").replace("*", "").replace("’", "'")
     value = re.sub(r"(?<!\w)_+|_+(?!\w)", "", value)
     return unicodedata.normalize("NFC", value).casefold()
 
@@ -3101,25 +3007,27 @@ def _page_citations(
                     citations.append(Citation(page, line, "field", value, located, (), span=value_span(line, value)))
         return citations, unresolved
     if suffix == ".html":
-        for match in _HREF.finditer(text):
-            citation = _link_citation(page, _line_at(text, match.start(1)), html.unescape(match[1]), match[1])
+        for href in _md.html_page(text)[1]:
+            citation = _link_citation(page, href.line, href.value, text[href.span[0] : href.span[1]])
             if citation is not None:
-                citations.append(replace(citation, span=match.span(1)))
+                citations.append(replace(citation, span=href.span))
         return citations, unresolved
     if suffix not in {".md", ".markdown"}:
         return citations, unresolved
     shown = _visible(text)
-    # Each link, by the one link reader: an inline link cites at its destination, a reference
-    # link at its definition, which holds the destination; a link's label is its own.
-    read, broken = _links.read(shown)
+    parsed = _md.parse(text)
+    # Each link, as the parser reads it: an inline link cites at its destination, a reference
+    # link at its definition, wherever CommonMark lets the definition stand, which holds the
+    # destination; a link's label is its own.
+    read = parsed.links
     linked: list[tuple[int, int]] = []
-    links = [(link.start, link.end) for link in read]
+    links = [(link.start, link.end) for link in read] + list(parsed.autolinks)
     for link in read:
         if link.form == "reference":
             if _link_citation(page, 1, link.destination, "") is not None:
                 linked.append(link.text)
             continue
-        line = _line_at(shown, link.span[0])
+        line = _line_at(text, link.span[0])
         # the label as written, its code spans included
         label = text[link.text[0] : link.text[1]] if link.form == "inline" else link.destination
         citation = _link_citation(page, line, link.destination, label)
@@ -3133,18 +3041,22 @@ def _page_citations(
                 linked.append(link.text)
     # Text written as a link to a page that CommonMark reads as plain text, such as a path with
     # a space outside angle brackets: no link, so it cites nothing, and it is reported.
-    for item in broken:
-        written = _BROKEN_PAGE.fullmatch(item.written)
-        if written is None:
+    for item in list(_WRITTEN_AS_LINK.finditer(_md.blanked(shown, links))):
+        written = _BROKEN_PAGE.fullmatch(item["written"])
+        escapes = item.start() - len(shown[max(0, item.start() - 64) : item.start()].rstrip("\\")) \
+            - max(0, item.start() - 64)
+        if written is None or escapes % 2:
+            # an escaped bracket is text, written as no link
             continue
-        links.append((item.start, item.end))
+        links.append(item.span())
         target = _link_citation(page, 1, unquote(written["path"]), "")
-        label = text[item.text[0] : item.text[1]]
+        label = text[item.start("text") : item.end("text")]
+        at = item.start("written")
         citations.append(Citation(
-            page, _line_at(shown, item.span[0]), "link", written["path"], target.target if target else page,
+            page, _line_at(shown, at), "link", written["path"], target.target if target else page,
             ("",), label=" ".join(label.split()), syntax="markdown",
             # the path as written, which `stdo retarget` rewrites where the page moves
-            span=(item.span[0] + written.start("path"), item.span[0] + written.end("path")),
+            span=(at + written.start("path"), at + written.end("path")),
             advice=(
                 f"write the destination in angle brackets, [{label}]({markdown_destination(written['path'])}): as "
                 "written it is no link, "
@@ -3160,12 +3072,12 @@ def _page_citations(
         citation = _link_citation(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1])
         if citation is not None:
             citations.append(replace(citation, span=match.span(1)))
-    # an HTML anchor's href is a link
-    for match in _HREF.finditer(shown):
-        links.append(match.span())
-        citation = _link_citation(page, _line_at(shown, match.start(1)), html.unescape(match[1]), "")
+    # an HTML element's href is a link
+    for href in parsed.hrefs:
+        links.append(href.span)
+        citation = _link_citation(page, href.line, href.value, "")
         if citation is not None:
-            citations.append(replace(citation, span=match.span(1)))
+            citations.append(replace(citation, span=href.span))
     # a bare path in prose that names a page of the Product
     for match in _BARE_PATH.finditer(shown):
         if any(begin <= match.start() < end for begin, end in links):
@@ -3537,8 +3449,10 @@ def _names_method_release(value: str, basis_values: frozenset[str]) -> bool:
 _ID_TOKEN = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)(?![\w-]|\.\w)")
 # Where a page declares an element's id: opening a heading, opening a list item
 # ("- ID:"), or in a table's Id column. A list item "- ID," cites the id.
-_ID_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*(?:[ \t:.,]|$)")
-_ID_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*[ \t]*:")
+# An id at the opening of a heading's words, and at the opening of a list item's text, which the
+# parser reads.
+_ID_HEADING = re.compile(r"[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*(?:[ \t:.,]|$)")
+_ID_ITEM = re.compile(r"[`*_]*((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[`*_]*[ \t]*:")
 _ID_COLUMN = re.compile(r"^[ \t]*\|?[ \t]*[`*_]*(?:id|ids|identifier)[`*_]*[ \t]*\|", re.I)
 _TABLE_RULE = re.compile(r"^[ \t]*\|?[ \t]*:?-+")
 _ID_LABEL = re.compile(r"(?<![\w./#-])((?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+)[ \t]+\(([a-z]|[ivx]{2,4})\)")
@@ -3555,15 +3469,21 @@ def _declarations(text: str) -> list[tuple[int, str, bool]]:
     """(line, id, whether a heading opens with it) for each id a Markdown page
     declares at an element: a heading, a list item or a row of an Id column."""
     found: list[tuple[int, str, bool]] = []
-    shown = _visible(text).split("\n")
+    visible = _visible(text)
+    shown = visible.split("\n")
+    # each heading's and list item's text as the parser reads it, its code spans blanked: an id
+    # written in code declares nothing
+    blocks = _md.parse(text).blocks
+    headings = {block.line: visible[block.start : block.end] for block in blocks if block.heading}
+    items = {block.line: visible[block.start : block.end] for block in blocks if block.item}
     in_column = False
     for number, line in enumerate(shown, 1):
-        heading = _ID_HEADING.match(line)
+        heading = _ID_HEADING.match(headings[number]) if number in headings else None
         if heading:
             found.append((number, heading[1], True))
             in_column = False
             continue
-        item = _ID_ITEM.match(line)
+        item = _ID_ITEM.match(items[number]) if number in items else None
         if item:
             found.append((number, item[1], False))
         if _ID_COLUMN.match(line):
@@ -3597,16 +3517,15 @@ def _sections_under(lines: list[str], heading: int) -> list[str]:
     """The anchor of the section the heading at line `heading` opens, then the anchor of each
     section under it, to the next heading of the same or a higher level."""
     anchors = _section_anchors(lines)
-    opening = _HEADING.match(lines[heading - 1])
-    level = len(opening[1]) if opening else 6
+    headings = _md.parse("\n".join(lines)).headings
+    level = next((found.level for found in headings if found.line == heading), 6)
     under = [anchors[heading - 1]]
-    for number, _ in _headings(lines):
-        if number <= heading:
+    for found in headings:
+        if found.line <= heading:
             continue
-        found = _HEADING.match(lines[number - 1])
-        if found is None or len(found[1]) <= level:
+        if found.level <= level:
             break
-        under.append(anchors[number - 1])
+        under.append(anchors[found.line - 1])
     return under
 
 
@@ -3682,7 +3601,9 @@ def _dead_ids(
             f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
             f"the sections {', '.join(writing)} each write ({letter})")))
     # An id inside a link is cited by the link, which the link check resolves.
-    linked = [(link.start, link.end) for link in _links.read(shown)[0]]
+    parsed = _md.parse(text)
+    linked = [(link.start, link.end) for link in parsed.links]
+    items = {block.line: block for block in parsed.blocks if block.item}
     for match in _ID_TOKEN.finditer(shown):
         ident = match[1]
         line = _line_at(shown, match.start())
@@ -3698,13 +3619,13 @@ def _dead_ids(
                     f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
                     f"letter from a declared form; the nearest declared id is {near}")))
             continue
-        written = text.splitlines()[line - 1] if line <= text.count("\n") + 1 else ""
-        item = re.match(
-            r"^([ \t]*(?:[-*+]|\d+[.)])[ \t]+)[`*_]*" + re.escape(ident) + r"[`*_]*[ \t]*(?:[-–—][ \t]*)?(.*)$", written
-        )
+        block = items.get(line)
+        opening = text[block.start : text.find("\n", block.start) % (len(text) + 1)] if block else ""
+        item = re.match(r"[`*_]*" + re.escape(ident) + r"[`*_]*[ \t]*(?:[-–—][ \t]*)?(.*)$", opening) if block else None
         if item:
             # a list item that opens with the id declares it only as `- ID: words`
-            form = f"{item[1]}{ident}: {item[2].strip()}".rstrip()
+            marker = text[text.rfind("\n", 0, block.start) + 1 : block.start]
+            form = f"{marker}{ident}: {item[1].strip()}".rstrip()
             found.append((line, ident, (
                 f"write the list item as `{form.strip()}`, the form that declares an id at a list item, its id "
                 f"followed by a colon; or cite an id a page declares: no page of this Product declares {ident}, "
@@ -3954,6 +3875,19 @@ def _read_pages(bound: Surfaces) -> _Pages:
         if text is None:
             (invalid if bad else not_read)[path] = reason
             continue
+        if path.suffix.lower() in _MARKDOWN_SUFFIXES:
+            # Every reader takes the page's structure from the parser, at offsets the parser read
+            # and the reading verified against the page. Where a place does not agree, the page is
+            # reported and none of it is read: no citation is skipped and none is rewritten.
+            try:
+                _md.parse(text)
+                _md.parse("\n".join(text.splitlines()))
+            except StdoError as error:
+                invalid[path] = (
+                    f"the check reads the page as CommonMark and could not place what it read ({error}), so it "
+                    "reads none of the page; this is a defect of the check, not of the page: report it with the page"
+                )
+                continue
         document = _json_document(path, text)
         protected = path.suffix.lower() not in _DATA_RECORD_SUFFIXES and bool(labels[path] & PROTECTED_SURFACES)
         superseded = (
@@ -4292,7 +4226,7 @@ def _paragraph_before(lines: list[str], number: int) -> str:
     if number < 2 or number > len(lines):
         return ""
     line, before = lines[number - 1], lines[number - 2]
-    if not before.strip() or not line.strip() or _PARAGRAPH_END.match("\n" + line) or _HEADING.match(before):
+    if not before.strip() or not line.strip() or _PARAGRAPH_END.match("\n" + line) or number - 1 in _heading_lines(lines):
         return ""
     return before
 
@@ -4590,8 +4524,8 @@ def _first_namesake_advice(citation: Citation, root: Path, targets: "_Targets") 
     count = len(targets.repeated.get(page, {}).get(anchor, ()))
     alias = ""
     above: list[tuple[int, str]] = []
-    for number, title in _headings(lines):
-        level = len(_HEADING.match(lines[number - 1])[1])
+    for heading in _md.parse("\n".join(lines)).headings:
+        level, title = heading.level, heading.title
         if _anchor_slug(title) == anchor:
             outer = next((words for depth, words in reversed(above) if depth < level), "")
             alias = f"{_anchor_slug(outer)}-{anchor}" if outer else ""
@@ -4791,10 +4725,9 @@ def _held_names(bound: Surfaces, pages: "_Pages", targets: "_Targets") -> tuple[
             seen[base] = count + 1
             if number in skip:
                 hidden.add(base if count == 0 else f"{base}-{count}")
-        hidden |= {name for number in skip if number <= len(lines) for name in _ANCHOR_ATTRIBUTE.findall(lines[number - 1])}
-        hidden -= {
-            name for number, line in enumerate(lines, 1) if number not in skip for name in _ANCHOR_ATTRIBUTE.findall(line)
-        }
+        declared = _anchors_by_line(lines)
+        hidden |= {name for number in skip for name in declared.get(number, ())}
+        hidden -= {name for number, names in declared.items() if number not in skip for name in names}
         held[_shown(path, bound.root)] = {
             name for name in targets.anchors(path) or () if "(" not in name and name not in hidden
         }
@@ -5620,8 +5553,9 @@ def cited_by(
         # it, and by the id it opens with
         anchor, names = _Targets().names(page, anchor)
         lines = (_read_text(page) or "").splitlines() if page.suffix in {".md", ".markdown"} else []
+        titles = {found.line: found.title for found in _md.parse("\n".join(lines)).headings}
         for number, heading, _ in _heading_names(lines):
-            opens = _ID_HEADING.match(lines[number - 1]) if heading == anchor else None
+            opens = _ID_HEADING.match(titles.get(number, "")) if heading == anchor else None
             if opens:
                 idents.add(opens[1])
     elif page is not None:

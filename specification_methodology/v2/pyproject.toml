@@ -13,7 +13,8 @@ authors = [
   { name = "Dimitar Popov" }
 ]
 dependencies = [
-  "jsonschema[format-nongpl]>=4.23,<5"
+  "jsonschema[format-nongpl]>=4.23,<5",
+  "markdown-it-py>=4.3,<5"
 ]
 
 [project.scripts]
