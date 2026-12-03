@@ -4141,6 +4141,36 @@ class ThePayloadAsAProduct(unittest.TestCase):
             self.assertEqual((lines_of(report), report["invalid"]), ([], []))
             self.assertIn("payload/standards/frames/FRAME_INPUTS.json", report["places"]["generated-record"])
 
+    def test_the_shipped_payload_reports_nothing_as_common_pages_or_as_a_tenant(self) -> None:
+        """The rc.11 cut, item 4: the shipped standards, plugins and release checked as a Product a
+        user declares, with the plugins and the release as common HOW pages or as a build tenant's
+        implementation: the plugin's licence is the one its manifests declare, and the release
+        note declares itself, so neither is read as an authored page."""
+        for layout in ("common", "tenant"):
+            with self.subTest(layout=layout), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                record_adoption(definition)
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                document["constitution"]["stdo"]["selector"] = "stdo://channels/3.3.0"
+                document["constitution"]["stdo"]["basis"]["uri"] = "stdo://releases/v3.3.0-rc.10/"
+                document["what"]["specification"] = ["./payload/standards/"]
+                if layout == "common":
+                    document["how"]["common"] = ["./payload/plugins/", "./payload/release/"]
+                else:
+                    document["how"]["build_tenants"].append({
+                        "id": "urn:payload:build-tenant:payload", "root": "./payload/", "design": [],
+                        "implementation": ["./payload/plugins/", "./payload/release/"],
+                    })
+                write(definition, json.dumps(document, indent=2) + "\n")
+                for part in ("standards", "plugins", "release"):
+                    shutil.copytree(SOURCE / part, root / "payload" / part,
+                                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+                report = check_references(definition)
+                self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+                self.assertIn("payload/plugins/spec/LICENSE", report["places"]["third-party-text"])
+                self.assertIn("payload/release/release-note.md", report["places"]["release-record"])
+
     def test_another_products_manifest_and_an_unmarked_record_are_reported(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -5006,6 +5036,67 @@ class LabelsPlacedByAnotherPlace(unittest.TestCase):
             self.assertEqual(reference_binding._lettered(self.PAGE)[0], set())
 
 
+class LicenceAndReleaseNoteByDeclaration(unittest.TestCase):
+    """The rc.11 cut, item 4: on a surface where no name exempts a page, a file named as a
+    licence or notice is third-party text where the package manifest of the package that holds
+    it declares the package's licence in a `license` field, as the method's plugin manifests and
+    Builder's `package.json` do; a page on a common HOW or implementation surface that declares
+    `Kind: release note` near its top is the release's record, one in a Product. A licence no
+    manifest declares, a note that declares nothing, a declaration on a WHAT page and a second
+    declaring page are not."""
+
+    LICENCE = "\n   Apache License\n   Version 2.0, January 2004\n\n   1. Definitions, Sections 1 through 9.\n"
+    NOTE = ("# Widget 2.4.0\n\nKind: release note\n\nIts predecessor is 2.3.1 (commit "
+            "`b2e21ad0a2bab04e59afd5246b990da992417047`); see the table above.\n")
+
+    def product(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["how"]["common"] = ["./payload/plugins/", "./payload/release/"]
+        write(definition, json.dumps(document, indent=2) + "\n")
+        write(root / "payload/plugins/spec/.claude-plugin/plugin.json",
+              json.dumps({"name": "spec", "license": "Apache-2.0"}, indent=2) + "\n")
+        write(root / "payload/plugins/spec/LICENSE", self.LICENCE)
+        write(root / "payload/plugins/bare/.claude-plugin/plugin.json", json.dumps({"name": "bare"}, indent=2) + "\n")
+        write(root / "payload/plugins/bare/LICENSE", self.LICENCE)
+        write(root / "payload/release/release-note.md", self.NOTE)
+        write(root / "payload/release/CHANGELOG.md", "# Changes\n\nWidget 2.4.0 follows 2.3.1.\n")
+        return definition
+
+    def test_a_declared_licence_and_note_have_their_standing_and_the_others_do_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [])
+            self.assertIn("payload/plugins/spec/LICENSE", report["places"]["third-party-text"])
+            self.assertIn("payload/release/release-note.md", report["places"]["release-record"])
+            self.assertEqual(sorted((path, line, kind) for path, line, kind, _ in lines_of(report)), [
+                ("payload/plugins/bare/LICENSE", 3, "release-version"),
+                ("payload/plugins/bare/LICENSE", 5, "section-number"),
+                ("payload/release/CHANGELOG.md", 3, "release-version"),
+                ("payload/release/CHANGELOG.md", 3, "release-version"),
+                ("payload/release/release-note.md", 5, "ordinal"),
+            ])
+
+    def test_a_declaration_on_a_what_page_and_a_second_declaring_page_are_not_the_record(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / "specification/requirements/notes.md", self.NOTE)
+            found = sorted((path, kind) for path, _, kind, _ in lines_of(check_references(definition)))
+            self.assertIn(("specification/requirements/notes.md", "release-version"), found)
+            self.assertIn(("specification/requirements/notes.md", "content-digest"), found)
+            write(root / "payload/release/second/release-note.md", self.NOTE)
+            report = check_references(definition)
+            self.assertEqual(report["invalid"], [{
+                "path": "payload/release/second/release-note.md",
+                "reason": "a second page declares Kind: release note, after payload/release/release-note.md; "
+                          "a Product's pages hold one release note, so remove the declaration from one of them",
+            }])
+
+
 class ShippedPagesKeepTheRule(unittest.TestCase):
     """The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop
     names the check, no page shows a form the rule forbids, the interpreter is stated once, the
@@ -5176,6 +5267,18 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertIn("`a recipe card lists step 1`", check)
         self.assertIn("stdo record-names --definition <definition> --write", check)
         self.assertNotIn("#known-limits", note)
+
+    def test_the_release_note_and_the_plugin_licence_carry_their_standing(self) -> None:
+        """The rc.11 cut, item 4: the shipped release note declares itself the release's note,
+        each plugin manifest declares the licence its package holds, and Reference check states
+        both standings."""
+        self.assertTrue(reference_binding._declares_release_note((SOURCE / "release/release-note.md").read_text()))
+        for directory in (".claude-plugin", ".codex-plugin"):
+            manifest = json.loads((SOURCE / "plugins/spec" / directory / "plugin.json").read_text())
+            self.assertEqual(manifest["license"], "Apache-2.0")
+        check = self.section("standards/PRODUCT_DEFINITION.md", "reference-check")
+        self.assertIn("declares `Kind: release note` near its top", check)
+        self.assertIn("declares the package's licence in a `license` field", check)
 
     def test_the_heading_map_is_shipped_generated_and_current(self) -> None:
         """Finding 9: the payload ships the map from the predecessor's numbered headings,

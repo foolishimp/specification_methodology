@@ -182,6 +182,15 @@ _DECLARED_STATUS = re.compile(
     re.M,
 )
 _STATUS_LINES = 40
+# A release's note declares itself near its top, `Kind: release note`, `**Kind**: release note`
+# or a table row `| Kind: | release note |`: the one page of a release that states its identity
+# and its predecessors', on a common HOW or implementation surface, one in a Product.
+_DECLARED_KIND = re.compile(
+    r"^\s*(?:\|\s*)?[`*_]*Kind[`*_]*\s*(?::\s*\|?|\|)\s*[`*_]*([A-Za-z][A-Za-z -]*?)[`*_]*\s*\|?\s*$",
+    re.M,
+)
+RELEASE_NOTE_KIND = "release note"
+RELEASE_NOTE_SURFACES = frozenset({"how-common", "implementation"})
 SKIPPED_PLACES = ("generated-record", "third-party-text", "check-fixture")
 # The surfaces whose pages, all but a JSON data record, no file name, attribute
 # or release-note name exempts: the definition declares them as goals, WHAT, design,
@@ -1616,6 +1625,44 @@ def _declares_superseded(text: str) -> bool:
     head = "\n".join(text.splitlines()[:_STATUS_LINES])
     match = _DECLARED_STATUS.search(head)
     return bool(match) and match[1].lower() == "superseded"
+
+
+def _declares_release_note(text: str) -> bool:
+    """Whether a page declares near its top, outside code, that it is a release's note."""
+    head = "\n".join(_visible(text).splitlines()[:_STATUS_LINES])
+    match = _DECLARED_KIND.search(head)
+    return bool(match) and " ".join(match[1].lower().split()) == RELEASE_NOTE_KIND
+
+
+def _declared_licence(path: Path) -> bool:
+    """Whether the package manifest of the package that holds a file named as a licence or
+    notice declares the package's licence in a `license` field: a `package.json`,
+    `pyproject.toml` or `Cargo.toml` beside it, or a plugin manifest in the `.claude-plugin` or
+    `.codex-plugin` directory beside it."""
+    directory = path.parent
+
+    def declared(value: Any) -> bool:
+        return bool(value) and isinstance(value, (str, dict))
+
+    for manifest in (directory / "package.json", *(directory / name / "plugin.json" for name in sorted(_PLUGIN_DIRECTORIES))):
+        if manifest.is_file():
+            try:
+                document = json.loads(manifest.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(document, dict) and declared(document.get("license")):
+                return True
+    for manifest, table in ((directory / "pyproject.toml", "project"), (directory / "Cargo.toml", "package")):
+        if manifest.is_file():
+            import tomllib
+
+            try:
+                section = tomllib.loads(manifest.read_text(encoding="utf-8")).get(table)
+            except (OSError, ValueError):
+                continue
+            if isinstance(section, dict) and (declared(section.get("license")) or declared(section.get("license-file"))):
+                return True
+    return False
 
 
 def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[int]:
@@ -3316,6 +3363,7 @@ def _place(
     protected: bool = False,
     definitions: frozenset[Path] = frozenset(),
     superseded: bool = False,
+    release_note: bool = False,
 ) -> tuple[str, str]:
     """(place, reason) for one file: its place by kind, and, for a place that is
     not read as a page, the reason the report gives.
@@ -3325,6 +3373,8 @@ def _place(
     bootstrap target: no file name, attribute or release-note name exempts it.
     `superseded` marks a design or decision record, a page on a design or HOW
     surface, whose declared status is superseded: it is kept in place as history.
+    `release_note` marks the one page on a common HOW or implementation surface that
+    declares itself the release's note.
     """
     resolved = path.resolve()
     if any(_within(resolved, fixture) for fixture in fixtures):
@@ -3335,6 +3385,8 @@ def _place(
         return "binding-place", ""
     if not protected and _THIRD_PARTY_NAME.match(path.name):
         return "third-party-text", "third-party text: named as a licence or notice"
+    if _THIRD_PARTY_NAME.match(path.name) and _declared_licence(path):
+        return "third-party-text", "third-party text: the licence its package manifest declares"
     if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
         return "generated-record", "generated record: an installed-release manifest by its kind"
     if isinstance(document, dict) and document.get("kind") == NAMES_KIND:
@@ -3354,7 +3406,7 @@ def _place(
         return "located-binding-place", ""
     if not protected and attributes is not None and attributes.evidence(resolved):
         return "evidence-record", ""
-    if not protected and _RELEASE_NOTE.search(path.as_posix()):
+    if release_note or not protected and _RELEASE_NOTE.search(path.as_posix()):
         return "release-record", ""
     if superseded:
         return "superseded-record", ""
@@ -3455,6 +3507,8 @@ def _read_pages(bound: Surfaces) -> _Pages:
     texts: dict[Path, str] = {}
     documents: dict[Path, Any] = {}
     place_of: dict[Path, str] = {}
+    # the pages that declare themselves the release's note, in path order: the first is it
+    release_notes: list[Path] = []
     for path in sorted(labels):
         text, reason, bad = _read_page(path)
         if text is None:
@@ -3467,8 +3521,22 @@ def _read_pages(bound: Surfaces) -> _Pages:
             and bool(labels[path] & DESIGN_SURFACES)
             and _declares_superseded(text)
         )
+        release_note = (
+            path.suffix.lower() in _MARKDOWN_SUFFIXES
+            and bool(labels[path] & RELEASE_NOTE_SURFACES)
+            and _declares_release_note(text)
+        )
+        if release_note:
+            if release_notes:
+                invalid[path] = (
+                    f"a second page declares Kind: {RELEASE_NOTE_KIND}, after {_shown(release_notes[0], bound.root)}; "
+                    f"a Product's pages hold one release note, so remove the declaration from one of them"
+                )
+                release_note = False
+            release_notes.append(path)
         place, reason = _place(
-            path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions, superseded
+            path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions, superseded,
+            release_note,
         )
         if place in SKIPPED_PLACES:
             not_read[path] = reason

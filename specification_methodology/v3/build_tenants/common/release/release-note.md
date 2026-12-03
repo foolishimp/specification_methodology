@@ -1,5 +1,7 @@
 # STDO 3.3.0-rc.10
 
+Kind: release note
+
 This release belongs to public line **STDO 3.3.0**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
 commit and manifest digest and each asset with its digest. Its exact native

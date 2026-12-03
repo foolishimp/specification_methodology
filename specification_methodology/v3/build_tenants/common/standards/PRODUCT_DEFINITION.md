@@ -519,7 +519,11 @@ properties of the files, and keeps no list of waived files (P6, P3):
 - a binding place, which is the Product Definition, a definition its
   composition names, or a package manifest, a
   release's record, which is the release note the installed-release
-  manifest designates or a changelog, and an evidence record, a file the
+  manifest designates, a changelog, or the one page of a Product on a
+  common HOW or implementation surface that declares `Kind: release note`
+  near its top, in a line or a table row, the page where a release states
+  its identity and its predecessors', a second such page making the report
+  invalid, and an evidence record, a file the
   Product's attribute files mark `stdo-evidence`, such as a recorded
   assessment or disposition, may hold versions, digests and versioned
   names, a binding place never the method's release identity outside the
@@ -549,7 +553,11 @@ lies, on a declared surface or not, may hold the
   checked; the same block anywhere else, such as the setup template it is
   generated from, is authored;
 - text kept from a third party, a file named as a licence or notice, is not
-  an authored page;
+  an authored page, and on any surface is such text where the package
+  manifest of the package that holds it, a `package.json`, `pyproject.toml`
+  or `Cargo.toml` beside it or a plugin manifest in the `.claude-plugin` or
+  `.codex-plugin` directory beside it, declares the package's licence in a
+  `license` field;
 - a superseded record, a Markdown page on a design, common HOW or
   implementation surface that declares `Status: superseded` near its top,
   in a line or a table row, such as a superseded ADR, keeps the identities
@@ -561,7 +569,9 @@ definition its composition names, or a page other than a JSON file on a
 surface the definition declares as goals, WHAT, design, common HOW, a
 reference-frame basis or a bootstrap target, whatever its extension or
 none: there an attribute, a licence's name and a release note's name apply
-only to a JSON data record, and on an implementation surface to any page. A `kind`
+only to a JSON data record, and on an implementation surface to any page; a
+licence its package manifest declares and the page that declares itself the
+release's note keep the standing the list gives them. A `kind`
 or `generated` value makes a JSON file a binding place or a generated record
 only as this section's list states. A declared surface or located page that is a symlink
 and a page that is not UTF-8 text make the report invalid, as do a `<path>`
