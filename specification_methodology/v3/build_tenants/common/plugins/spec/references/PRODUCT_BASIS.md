@@ -67,7 +67,7 @@ URI, and its path must be in that verified installation. A path alone proves
 neither membership nor content identity.
 
 Resolve the member without its fragment, then locate the exact anchor in
-those verified bytes; for example, `#7-closed-result-and-reuse` selects
+those verified bytes; for example, `#closed-result-and-reuse` selects
 ACTIVATION's reuse owner. A missing member, anchor, manifest mismatch or
 content mismatch leaves the route unresolved. Acquire no replacement from a
 checkout, moving selector, later cut or neighbouring Product. A frame is a

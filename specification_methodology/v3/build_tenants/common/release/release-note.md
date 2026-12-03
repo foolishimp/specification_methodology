@@ -163,8 +163,10 @@ The method keeps the rule in its own payload:
 A Product governed on an earlier basis moves to this release under its own
 admitted work item, in this order:
 
-1. From another version line, set `constitution.stdo.selector` to this line
-   by hand, since `stdo adopt` resolves within the selector's line; then
+1. From another version line, set `constitution.stdo.selector` to this
+   line's selector, `stdo://channels/3.3.0`, by hand, as
+   [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
+   binds it, since `stdo adopt` resolves within the selector's line; then
    `stdo adopt --dry-run`, `stdo adopt` with the plan's digest and
    `stdo sync` move and install the basis.
 2. Run `stdo check-references`. Until the Product records adoption it
@@ -491,8 +493,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 323,090 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,441 words, 67 files |
+| whole payload | 456,324 words, 77 files | 323,174 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,493 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
@@ -528,7 +530,9 @@ binds each to this cut. Representation Tools, STDO Representation and Axiom
 Indexer stay separately available from the 3.1.0 release. Combined tooling,
 generated explorers, the ABI example, Lean sources, the proof reader, results
 and original receipts remain on the historical cut
-`specification_methodology/v3.0.5-rc.1`. The method's construction basis remains STDO 3.0.4. Follow
+`specification_methodology/v3.0.5-rc.1`. The method's construction basis remains STDO 3.0.4: the
+method's own source project follows that release's rules while it builds
+this one, and a Product that adopts this release binds this release alone. Follow
 [Getting Started](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for the installation.
 

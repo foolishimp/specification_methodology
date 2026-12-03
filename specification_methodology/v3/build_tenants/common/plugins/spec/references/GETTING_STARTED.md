@@ -27,6 +27,7 @@ bootstrap for a Product explicitly selecting this release.
 
 - [The Operating Loop](#the-operating-loop)
 - [Keep The Ticket And Context In Step](#keep-the-ticket-and-context-in-step)
+- [Coordinate Work And Review](#coordinate-work-and-review)
 - [Get Ready To Work](#get-ready-to-work)
 - [Install Current Host Bindings](#install-current-host-bindings)
 - [Choose And Consume Task Context](#choose-and-consume-task-context)
@@ -34,7 +35,6 @@ bootstrap for a Product explicitly selecting this release.
 - [Iterate Requirements](#iterate-requirements)
 - [Start Code Development And Testing](#start-code-development-and-testing)
 - [Monitor And Help Triage](#monitor-and-help-triage)
-- [Coordinate Work And Review](#coordinate-work-and-review)
 - [Read The Installed Documentation](#read-the-installed-documentation)
 - [Common Stops](#common-stops)
 - [Owning References](#owning-references)

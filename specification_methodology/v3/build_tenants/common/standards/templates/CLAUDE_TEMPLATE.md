@@ -12,6 +12,7 @@ Before constitutional work:
 5. Resolve the applicable accepted Project Reference-Frame Basis or its declared composition.
 6. Bind the exact outcome, basis and existing work grant. Use direct Writer entry when the accepted frame configuration permits it and one capable context suffices; use Executive or the declared project equivalent for material coordination. Activate only applicable dependency-ready evaluations, preserving unknown applicability and required independence. Executive does not mutate files or Git; a separate Writer activation binds those effects.
 7. Fail closed when the Product Definition, frame basis, subject, authority, or activation is missing, ambiguous, stale, or outside the governed scope.
+8. After an edit to the Product's pages, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`; commit when the check reports no breach.
 
 Mutable methodology source, another installed version, a cache entry, and this
 bootstrap cannot replace the exact basis selected by the Product Definition.
