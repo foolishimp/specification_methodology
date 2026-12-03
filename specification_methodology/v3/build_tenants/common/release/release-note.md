@@ -349,7 +349,10 @@ Product's `.gitattributes` mark `linguist-generated`: a JSON data record
 anywhere, and any page on an implementation surface, where a licence's name
 and a release note's name apply to a page too. No file name, folder name or
 attribute exempts any other page on a declared goals, WHAT, design, common
-HOW, frame-basis or bootstrap surface. A value
+HOW, frame-basis or bootstrap surface; a licence that its package manifest
+declares in a `license` field is third-party text there too, and the one
+page that declares `Kind: release note` near its top, on a common HOW or
+implementation surface, is the release's record. A value
 that "such as" or "for example" introduces is an example of a form unless
 it equals a value the basis or a binding place holds. The method's release
 identity is lawful only at the basis. A declared surface or located page
@@ -478,8 +481,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,284 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,002 words, 67 files |
+| whole payload | 456,324 words, 77 files | 322,582 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,258 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
