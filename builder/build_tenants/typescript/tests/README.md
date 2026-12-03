@@ -20,7 +20,7 @@ It needs nothing beside the product's folder: no other checkout, no notes and no
 
 Until the method release the library binds is published, neither it nor its Purpose Context archive can be
 fetched: the release is installed from a private copy of the method's repository, and the archive is named
-or put in the cache as under Offline below. The independent assessment of the query is pending, so the
+or put in the cache as [Offline](#offline) says. The independent assessment of the query is pending, so the
 check stops until it is supplied (D265, D266).
 
 ## A clean set-up
