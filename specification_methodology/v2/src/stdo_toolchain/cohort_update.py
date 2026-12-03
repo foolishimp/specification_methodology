@@ -17,7 +17,10 @@ from .errors import StdoError
 from .cohort_assets import validate_semantic_index
 from .git_source import _git, GitSnapshot, normalize_cut
 from .manifest import build_manifest, manifest_sha256
-from .product_definition import DEFINITION_SCHEMA_MEMBER, load_binding, validate_definition_document, _source_project_root
+from .product_definition import (
+    adopted_schema, definition_schema_identity, load_binding, validate_definition_document,
+    _source_project_root,
+)
 from .store import Store
 from .references import heading_slugs as _heading_slugs
 from .util import atomic_write, canonical_json_bytes, ensure_relative_member, load_json, sha256_bytes
@@ -546,9 +549,9 @@ def _cohort_update(definition: Path | str, store: Store, selection_path: Path | 
                     raise StdoError(f"Cohort STDO {key} mismatch")
             asset_observations = _assets(cohort, source, manifest)
             updated["constitution"]["stdo"]["basis"] = {"uri": Store.release_uri(cut), "manifest_sha256": digest}
-            if urlparse(str(updated.get("$schema", ""))).scheme != "urn":
-                # A locator that is not the schema's identity follows the basis it names.
-                updated["$schema"] = Store.release_uri(cut) + DEFINITION_SCHEMA_MEMBER
+            # a locator becomes the identity of the schema the cut ships, or follows the basis
+            updated["$schema"] = adopted_schema(updated.get("$schema"), definition_schema_identity(source),
+                                                Store.release_uri(cut))
             updated_bytes = (json.dumps(updated, indent=2) + "\n").encode()
             observations, holds = _derived(root, selection["derived_context"], source, (binding.path, updated_bytes))
             for companion in companions:

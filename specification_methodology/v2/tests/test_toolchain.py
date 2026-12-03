@@ -1505,6 +1505,37 @@ class ProductDefinitionTests(unittest.TestCase):
                 "product-definition.schema.json",
             )
 
+    def test_adopt_names_the_schema_by_the_identity_its_target_ships(self) -> None:
+        """The rc.11 cut's moved rc.7 Product: adopt rewrote a release locator in `$schema` to the
+        new release's, which the reference check then reported, since the method's release is
+        named only at the basis. Where the target ships a schema whose identity is a `urn:`, adopt
+        names the schema by that identity, the plan shows it, and the check reports nothing adopt
+        wrote; a target whose schema has no such identity keeps the locator rule."""
+        from stdo_toolchain.reference_binding import check_references
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            identity = "urn:stdo:schema:product-definition:3"
+            fixture = ReleaseFixture(root, schema_id=identity)
+            store = Store(root / "store")
+            rc1 = store.install(str(fixture.repository), "v1.0.0-rc.1")
+            definition = root / "project" / "stdo_default.json"
+            definition.parent.mkdir()
+            document = definition_document(fixture.repository, rc1.uri, rc1.manifest_sha256)
+            document["$schema"] = rc1.uri + "standards/schemas/product-definition.schema.json"
+            definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+            fixture.add_rc2()
+            plan = adopt_definition(definition, store, dry_run=True)
+            self.assertEqual((plan["from"]["schema"], plan["to"]["schema"]), (document["$schema"], identity))
+            adopt_definition(definition, store, accepted_plan_sha256=plan["plan_sha256"])
+            updated = json.loads(definition.read_text(encoding="utf-8"))
+            self.assertEqual(updated["$schema"], identity)
+            self.assertTrue(definition_status(definition, store, verify=True)["valid"])
+            # nothing adopt wrote is reported: the release is named only at the basis it moved
+            report = check_references(definition)
+            self.assertEqual([item for item in report["breaches"]
+                              if item["path"] == "stdo_default.json" and "stdo://releases/" in item["text"]], [])
+
     def test_adopt_refuses_a_plan_after_the_selector_moves(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

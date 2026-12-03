@@ -499,15 +499,32 @@ def _planned_manifest(
     """The cut's manifest, its digest and the `$id` of the definition schema it ships."""
     with GitSnapshot(repository, cut) as snapshot:
         manifest = build_manifest(snapshot)
-        source = f"{STANDARDS_SOURCE_ROOT}/{DEFINITION_SCHEMA_MEMBER.removeprefix('standards/')}"
-        identity = None
-        if snapshot.path_exists(source):
-            try:
-                schema = json.loads(snapshot.read_file(source))
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                schema = None
-            identity = schema.get("$id") if isinstance(schema, dict) else None
+        identity = definition_schema_identity(snapshot)
     return manifest, manifest_sha256(manifest), identity
+
+
+def definition_schema_identity(snapshot: Any) -> Any:
+    """The `$id` of the definition schema a release's source ships, None where it ships none."""
+    source = f"{STANDARDS_SOURCE_ROOT}/{DEFINITION_SCHEMA_MEMBER.removeprefix('standards/')}"
+    if not snapshot.path_exists(source):
+        return None
+    try:
+        schema = json.loads(snapshot.read_file(source))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return schema.get("$id") if isinstance(schema, dict) else None
+
+
+def adopted_schema(reference: Any, target_identity: Any, release_uri: str) -> Any:
+    """The `$schema` a definition names once its basis moves to `release_uri`. A `urn:` is the
+    schema's identity, which names no release, and stays. A locator becomes the identity of the
+    schema the target ships, where that is a `urn:`, since the definition names its schema by its
+    identity and the method's release only at the basis; otherwise it follows the basis it names."""
+    if urlparse(str(reference)).scheme == "urn":
+        return reference
+    if isinstance(target_identity, str) and urlparse(target_identity).scheme == "urn":
+        return target_identity
+    return f"{release_uri}{DEFINITION_SCHEMA_MEMBER}"
 
 
 def adopt_definition(
@@ -552,6 +569,7 @@ def adopt_definition(
         "from": {
             "basis": binding.basis_uri,
             "manifest_sha256": binding.manifest_sha256,
+            "schema": reference,
         },
         "to": {
             "basis": new_uri,
@@ -560,6 +578,7 @@ def adopt_definition(
             "tag_object": release["tag_object"],
             "commit": release["commit"],
             "tree": release["tree"],
+            "schema": adopted_schema(reference, target_schema, new_uri) if changed else reference,
         },
         "changed": changed,
     }
@@ -632,9 +651,8 @@ def adopt_definition(
         "uri": new_uri,
         "manifest_sha256": digest,
     }
-    if urlparse(str(updated.get("$schema", ""))).scheme != "urn":
-        # A locator that is not the schema's identity follows the basis it names.
-        updated["$schema"] = f"{new_uri}{DEFINITION_SCHEMA_MEMBER}"
+    # the schema the accepted plan names: its identity, or a locator that follows the basis
+    updated["$schema"] = acceptance["to"]["schema"]
     validate_definition_document(updated, binding.path, store)
     mode = binding.path.stat().st_mode & 0o777
     atomic_write(

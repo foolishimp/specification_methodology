@@ -273,6 +273,20 @@ class CohortUpdateTests(unittest.TestCase):
                          {"uri": Store.release_uri("v1.0.0-rc.2"), "manifest_sha256": f.digest})
         self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
 
+    def test_a_release_locator_becomes_the_identity_the_cut_ships(self):
+        """The rc.11 cut: a locator `$schema` that followed the basis named the method's release
+        outside the basis, which the reference check reports. Where the cut ships a schema whose
+        identity is a `urn:`, the update names the schema by that identity, and the result verifies."""
+        root = Path(self.temporary.name).resolve() / "locator"
+        root.mkdir()
+        f = CohortFixture(root, schema_id=SCHEMA_URN)
+        f.document["$schema"] = Store.release_uri("v1.0.0-rc.1") + "standards/schemas/product-definition.schema.json"
+        f.save()
+        self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
+        self.assertTrue(f.apply(f.plan())["complete"])
+        self.assertEqual(json.loads(f.definition.read_text())["$schema"], SCHEMA_URN)
+        self.assertTrue(definition_status(f.definition, f.store, verify=True)["valid"])
+
     def test_acceptance_is_required_and_cannot_survive_definition_drift(self):
         f = self.fixture
         before = f.consumer_state()
