@@ -22,9 +22,14 @@ cut (the plugin's two manifests and the release note's title), the note's Correc
 sources the title section's lines join by the difference's alignment, and the seven predecessor-cohort claims, read
 against the rc.11 selection, differ; the frame, manifest, README and SPEC_METHOD claims that rc.10's table read again
 now carry fingerprints current on this tree and statements that hold, and leave the table. New Project, Using STDO,
-the documentation page and the manager are restated for this cut's facts. RESTATED below holds each one: its new
-statement, or None where the statement holds and only a note is added. Its disposition is unchanged. Every judgment
-stays proposed by the build and awaits the Product owner's acceptance; nothing here accepts one.
+the documentation page and the manager are restated for this cut's facts. The recut of rc.11 after the first run
+stopped at the plugin reader (149d034eb to 5a9a1d8ac): the reader reads a heading's alias line, anchor elements with
+text after them and a `<` line that continues a paragraph, and refuses a lone tag wherever it stands; Coordinated
+Handoff's Compact Source Acquisition states each form it reads and refuses; those two claims are read again and
+restated, and the note's Corrected method claim names the plugin bullet and the Size table's recount. RESTATED
+below holds each one: its new statement, or None where the statement holds and only a note is added. Its disposition
+is unchanged. Every judgment stays proposed by the build and awaits the Product owner's acceptance; nothing here
+accepts one.
 """
 import argparse
 import hashlib
@@ -59,12 +64,59 @@ RESTATED = {
                                 '`specification_methodology/v3.1.0` that names it.',
          'successor_locus': 'release-note.md, STDO 3.3.0-rc.11'}),
     'release/release-note.md, Corrected method': (
-        'the Size table is measured on this cut\'s payload (322,582 words in 80 files; standards/ 292,258 in 67; '
+        'the Size table is measured on this cut\'s payload (322,782 words in 80 files; standards/ 292,258 in 67; '
         'frames 8,903 in 15); the repairs since 3.3.0-rc.10 (REPAIR11 Parts A and B and the cut job\'s repairs) are '
-        'read in this claim\'s after_close_up note; the title section\'s lines are among its successor sources by the '
+        'read in this claim\'s after_close_up note; the reader repair of the recut adds one bullet to Changes to the '
+        'plugin, which says what the plugin\'s reader reads and refuses and cites Coordinated Handoff, Compact Source '
+        'Acquisition, and changes the whole-payload count; the title section\'s lines are among its successor sources by the '
         'difference\'s alignment after the line that declares the note\'s kind, and the title now names 3.3.0-rc.11; '
-        'the statement names the sections through Size and none of these details, so it holds',
+        'the statement names the sections through Size and the changes to the plugin among them, and none of these '
+        'details, so it holds',
         None),
+    'plugins/spec/scripts/read_basis.py': (
+        'the reader of the recut reads anchor elements with text after them, and a `<` line that continues a '
+        'paragraph, as paragraph text, and refuses a lone tag wherever it stands, where the statement said every '
+        'refusal other than the alias line was unchanged',
+        {'semantic_comparison': 'The predecessor reader returns the section whose heading text equals the requested '
+                                'words, lists a member\'s headings and refuses an HTML block, refusing every line '
+                                'that opens with `<` after a quote or list prefix. The successor reader also returns, '
+                                'for heading words that no heading holds, the section of the heading whose alias, an '
+                                'anchor element alone on the line directly after it, carries the anchor of those '
+                                'words by the anchor rule of the method\'s link and frame tools; it reads such an '
+                                'alias line as part of the heading\'s section instead of refusing it as an HTML '
+                                'block. Of the other lines that open with `<`, it reads anchor elements with text '
+                                'after them on the line, such as a lead-in\'s id, and a line that continues a '
+                                'paragraph, such as a wrapped code span: the line before it is a paragraph\'s line '
+                                'and it adds no list marker and no quote marker the paragraph lacks; such a line is '
+                                'not read where it opens an HTML block of the kinds that interrupt a paragraph or '
+                                'is one tag alone. Every other such line still refuses: one that opens a paragraph, '
+                                'one complete tag alone on its line wherever it stands, and anchor elements alone '
+                                'on any line but the alias line. CommonMark opens no HTML block at a line read in '
+                                'these forms. One matching section is required as before. Verification of the '
+                                'basis and every other refusal are unchanged.'}),
+    'plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition': (
+        'the section of the recut states the three forms of a line that opens with `<` that the reader reads and '
+        'each that refuses, where the statement said what the section prohibits is unchanged',
+        {'semantic_comparison': 'The predecessor says the compact source reader calls the existing manager\'s '
+                                'read-only `status --verify` and `resolve`. The successor writes the first call as '
+                                '`status --definition <exact-definition> --verify`, the form the manager accepts, '
+                                'since `status` requires `--definition` and the reader passes it. "Begin with the '
+                                'packet section above" now names that section, REFERENCE_FRAME, The activation '
+                                'packet, which the page names as the packet\'s owner. Where the predecessor says '
+                                'that unsupported HTML structures refuse the entire projection, the successor names '
+                                'the lines that open with `<` the reader reads: anchor elements alone on the line '
+                                'directly after a heading, its alias; anchor elements with text after them; and a '
+                                'line that continues a paragraph, one that adds no list or quote marker the '
+                                'paragraph lacks, unless it opens an HTML block that interrupts a paragraph or is '
+                                'one tag alone. Every other such line refuses: one that opens a paragraph, such as '
+                                'an autolink after a blank line, one tag alone wherever it stands, and anchor '
+                                'elements alone anywhere but directly after a heading; so do the containers, setext '
+                                'headings and unfinished comments and fences the predecessor names. The reader\'s '
+                                'change is stated at its own claim '
+                                '([plugins/spec/scripts/read_basis.py]); its calls and what the section requires and '
+                                'permits are unchanged; its other changes are those the claim\'s after_close_up note '
+                                'reads: the method\'s standards cited in plain words and the helper\'s interpreter '
+                                'named by Getting Started, Prerequisites.'}),
     'plugins/spec/references/GETTING_STARTED.md, New Project': (
         'the recipe names no version: it takes the release from STDO_VERSION, read from the plugin manifest that '
         'holds the guide, where the statement said that version and asset names move to 3.3.0-rc.7; what its '
