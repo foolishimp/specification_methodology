@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "66031517fe2b3577d536c970a93e0dc558346e7c32c04f45e14dbb0c8d058c38",
-  "input_view_sha256": "82f7f378bf8f8e71ce1654b896d9a86ad4a5d54d0ac6f2a5dcb523eda734689e",
+  "corpus_sha256": "05b79916be981aadb612afa7a52efc668e2893d8f0b94aa35e4da413f46bd5e0",
+  "input_view_sha256": "46c52f2524c8938599359dc5873d57505788bb78f28bd3e2e2fb960ab6a89ccf",
   "profile": "stdo.context-index/1",
   "purpose_id": "sdlc-workflow/1",
   "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -19,14 +19,14 @@
           "start_line": 9
         },
         {
-          "end_line": 1261,
+          "end_line": 1163,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1168
+          "start_line": 1070
         },
         {
-          "end_line": 1614,
+          "end_line": 1516,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1553
+          "start_line": 1455
         }
       ],
       "text": "Bind the owning Product, exact complete operative method, selected frame/default projection, governed outcome, subject, basis, grant, evidence and return/stop conditions. The Product owns adoption. Discovery or installation selects nothing. A source projection or purpose index cannot substitute for the complete operative constitution or implicitly migrate a consumer.",
@@ -910,9 +910,9 @@
           "start_line": 944
         },
         {
-          "end_line": 1614,
+          "end_line": 1516,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1553
+          "start_line": 1455
         }
       ],
       "text": "A derived context/index/default surface names every deciding source identity and source whose change can alter it. Any mismatch makes it stale, as does a route or bind that no longer resolves in a frame declaration that a released cut or installation carries; do not use it as current. Regenerate from selected sources or explicitly re-accept with new identities and a supported fidelity finding; until then acquire deciding owner sections. Matching digests establish derivation identity, never semantic fidelity/sufficiency. Rebuild affected source, purpose, rule grounds, index and consumer bindings; exact-subject assessments cannot be relabeled.",
@@ -1044,9 +1044,9 @@
           "start_line": 933
         },
         {
-          "end_line": 1261,
+          "end_line": 1163,
           "source_id": "PRODUCT_DEFINITION",
-          "start_line": 1168
+          "start_line": 1070
         },
         {
           "end_line": 26,
@@ -1304,7 +1304,7 @@
           "start_line": 672
         }
       ],
-      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --write`, then `stdo check-references`, and repair each breach; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --write`, then `stdo check-references`, repair each breach and read each note once; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
       "unknowns": [],
       "when": {
         "all": [],

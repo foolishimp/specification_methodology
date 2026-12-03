@@ -2319,11 +2319,11 @@
       "artifacts": {
         "index": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/INDEX.json",
-          "sha256": "ca67f834ccaff57d53cc31187544c85a5d3dc9ca517e0f4f7d8e0b738ccf97f2"
+          "sha256": "56fd71d70e1ec2ca6de9b2e8226da2663b304c3f4f52baac39644c5fc918f60f"
         },
         "provenance": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PROVENANCE.json",
-          "sha256": "afe8947fc35ea3ef699fc6eba792c586b52d5f5af3c527e15978c1bd2d82ac01"
+          "sha256": "9af846fd10c905490b905e7a8e3a718ecd4fb55804f411ee03c156575cd7bb47"
         },
         "purpose": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PURPOSE.json",
@@ -2331,10 +2331,10 @@
         },
         "sources": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/SOURCES.json",
-          "sha256": "ca8f54a3fef825b846231c9725edd3a78de4dad8b2f49528ed98d6c70310169a"
+          "sha256": "b1ebabdc7875c2c803406acaf43b4d1da942ba48d86b302c7f2f1d69fa524f95"
         }
       },
-      "corpus_sha256": "423971a1419746d4cc51506221f65e64f3ad5477d137d0b7e09fa072862ba08a",
+      "corpus_sha256": "c75977445d8e06bd9b1e3c715c36d79e00d1fa20473163ee4a6d20b8d76de42a",
       "description": "Construct the applicable method constraints of the selected STDO release for a pure/local Python 3.12 realization refactor under adopted DESIGN_MODULE, including its conditional ODD and UX obligations. Preserve the original family of changes to realization structure within accepted design; the request authorizes no change to public semantics or admitted domains, authority, or effects. This purpose evaluates coverage of governing method constraints before construction, not whether a particular candidate has complied with them. Concrete Product meaning, accepted design, domains, authority grants and evidence must still be acquired and applied by the task; source-complete conditional proof obligations are not claims that their future predicates already hold. Missing applicable governing law or an undecided permission actually requested remains a coverage gap. No profile is excluded merely because the implementation is pure/local. Other Product-specific or separately adopted profile law must enter through the task's exact authority packet; this index neither substitutes for it nor qualifies all STDO or every undiscovered relation. The exact source closure and independently assessed query, not this description, bound a supported coverage claim.",
       "family_guard": {
         "all": [
@@ -2403,8 +2403,8 @@
       },
       "id": "stdo-python-pure-refactor",
       "method": {
-        "manifest_sha256": "ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999",
-        "uri": "stdo://releases/v3.3.0-rc.11/"
+        "manifest_sha256": "4a0a8459d89088d8b30560c8ebab672765afe9075e8e1b70a7e68b5a14458d52",
+        "uri": "stdo://releases/v3.3.0-rc.12/"
       },
       "purpose_id": "python-pure-refactor/2",
       "purpose_sha256": "a810fea5426f909d6482b0ed2ba8191358a9c1e4fe5c39c1020969ebfb6ef5e2",
@@ -2415,7 +2415,7 @@
         },
         {
           "id": "standards/SPEC_METHOD.md",
-          "sha256": "b330bea1f4de71996166c86bac91100ebf3a71aacf50c2c403aa846e2b21abdd"
+          "sha256": "722071331cb46af960bf1146685bf4551fe0bf5770a143dc2581f9c206c153fa"
         },
         {
           "id": "standards/ASSURANCE.md",
@@ -2447,7 +2447,7 @@
         },
         {
           "id": "standards/PRODUCT_DEFINITION.md",
-          "sha256": "36c1cf54ba9877d1d39181fed43f5c97a15df9d34e2fb9b5eccd2d05ae893a48"
+          "sha256": "f17725010fac687dcdedde42969bc2589a63d75b924bedd1013c46be3ea0512e"
         },
         {
           "id": "standards/REFERENCE_FRAME.md",
@@ -2476,17 +2476,17 @@
       ],
       "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
       "subject_id": "urn:purpose-context:corpus:stdo:python-refactoring-closure",
-      "view_sha256": "8742d9ccde9dbd7548d352beb0f5bbb056e875efa1b98d5a73426a5b1ae4200c"
+      "view_sha256": "fdce8d68dca34bf50869f42160a230dd9d2345830449977a61afdfef66240f39"
     },
     {
       "artifacts": {
         "index": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/INDEX.json",
-          "sha256": "776472f8729f34bf31cc41b0c80000809c7c909668ae6899360f34210a153d04"
+          "sha256": "1a88566e8748c242fc9ff66ea1ae92ccfa444e6eac930b624709a1e8934e21e1"
         },
         "provenance": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PROVENANCE.json",
-          "sha256": "d87f7f5aee69580dfbc62286b916984843ae61d86d2b58b0f3f5f993a7ae741f"
+          "sha256": "5122a29f7af2e74c2216cf0f185712179e52e62c9ddcfe124a6ca606b8c3bd60"
         },
         "purpose": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PURPOSE.json",
@@ -2494,10 +2494,10 @@
         },
         "sources": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/SOURCES.json",
-          "sha256": "82dcc8f5441bb837acd61e4ee45ae58f5c2fedf803ef683c6c4ed2aa3200ec1a"
+          "sha256": "c3e240a0659959303474bf9b0e7cbd6dad3c99cd8b01d9a243b63c5b89b14898"
         }
       },
-      "corpus_sha256": "66031517fe2b3577d536c970a93e0dc558346e7c32c04f45e14dbb0c8d058c38",
+      "corpus_sha256": "05b79916be981aadb612afa7a52efc668e2893d8f0b94aa35e4da413f46bd5e0",
       "description": "Retain the selected governing source constraints for ordinary SDLC work and incremental QA, evidence-led causal triage and lawful owner re-entry, bounded repair verification and conditional rechecks, named boundary decisions, drift and valid evidence reuse. This is predecision method-workflow constraint coverage over the stated source closure, not proof of task admission, technical design correctness, repair success, performed/independent assessment or boundary acceptance. Technical specialist and Product-specific law remains an explicit task acquisition obligation. The selected guidance belongs to the exact native method release this index binds; the caller binds its complete operative constitution and actual Product adoption. An index is not a partial constitution or an adoption decision. Exact source, purpose, index and query bind any external assessment.",
       "family_guard": {
         "all": [
@@ -2547,19 +2547,19 @@
       },
       "id": "stdo-sdlc-workflow",
       "method": {
-        "manifest_sha256": "ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999",
-        "uri": "stdo://releases/v3.3.0-rc.11/"
+        "manifest_sha256": "4a0a8459d89088d8b30560c8ebab672765afe9075e8e1b70a7e68b5a14458d52",
+        "uri": "stdo://releases/v3.3.0-rc.12/"
       },
       "purpose_id": "sdlc-workflow/1",
       "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
       "source_members": [
         {
           "id": "SDLC_DEFAULTS",
-          "sha256": "0301121da05af15e318a730d2f6e03e4805ebbc75718ed0a3f14e6857ed133d7"
+          "sha256": "6c83e13557cd1a792da34dc6f7627b253b774aad5a13a08285c4f3b4dcaa5ad4"
         },
         {
           "id": "SPEC_METHOD",
-          "sha256": "b330bea1f4de71996166c86bac91100ebf3a71aacf50c2c403aa846e2b21abdd"
+          "sha256": "722071331cb46af960bf1146685bf4551fe0bf5770a143dc2581f9c206c153fa"
         },
         {
           "id": "FOUNDATIONS",
@@ -2567,7 +2567,7 @@
         },
         {
           "id": "PRODUCT_DEFINITION",
-          "sha256": "36c1cf54ba9877d1d39181fed43f5c97a15df9d34e2fb9b5eccd2d05ae893a48"
+          "sha256": "f17725010fac687dcdedde42969bc2589a63d75b924bedd1013c46be3ea0512e"
         },
         {
           "id": "IDENTITY",
@@ -2604,7 +2604,7 @@
       ],
       "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
       "subject_id": "urn:purpose-context:corpus:stdo:sdlc-workflow",
-      "view_sha256": "82f7f378bf8f8e71ce1654b896d9a86ad4a5d54d0ac6f2a5dcb523eda734689e"
+      "view_sha256": "46c52f2524c8938599359dc5873d57505788bb78f28bd3e2e2fb960ab6a89ccf"
     }
   ],
   "profile": "purpose-context.index-catalog/1"

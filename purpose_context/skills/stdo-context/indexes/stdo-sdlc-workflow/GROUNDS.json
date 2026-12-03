@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-sdlc-workflow",
   "method": {
-    "manifest_sha256": "ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999",
-    "uri": "stdo://releases/v3.3.0-rc.11/"
+    "manifest_sha256": "4a0a8459d89088d8b30560c8ebab672765afe9075e8e1b70a7e68b5a14458d52",
+    "uri": "stdo://releases/v3.3.0-rc.12/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -15,18 +15,18 @@
         "start_line": 9
       },
       {
-        "end_line": 1261,
+        "end_line": 1163,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1168
+        "start_line": 1070
       },
       {
-        "end_line": 1614,
+        "end_line": 1516,
         "heading": "One constitutional surface and version boundary",
         "sha256": "c43273d8627974ad4b67fd93cd1f9693c9c73ab48453d18f7f2d280499694a42",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1553
+        "start_line": 1455
       }
     ],
     "W02": [
@@ -211,7 +211,7 @@
       {
         "end_line": 193,
         "heading": "Verification and stopping",
-        "sha256": "b76226bd8433b6e8143ab10f83a7cde3b48b58b54058e2139588d8d788e98edb",
+        "sha256": "644e4b52582ca47cd994c264d74e43901b2c8cb28f98d19635334f301c344f32",
         "source": "SDLC_DEFAULTS",
         "start_line": 143
       }
@@ -388,11 +388,11 @@
         "start_line": 944
       },
       {
-        "end_line": 1614,
+        "end_line": 1516,
         "heading": "One constitutional surface and version boundary",
         "sha256": "c43273d8627974ad4b67fd93cd1f9693c9c73ab48453d18f7f2d280499694a42",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1553
+        "start_line": 1455
       }
     ],
     "W31": [
@@ -438,7 +438,7 @@
       {
         "end_line": 193,
         "heading": "Verification and stopping",
-        "sha256": "b76226bd8433b6e8143ab10f83a7cde3b48b58b54058e2139588d8d788e98edb",
+        "sha256": "644e4b52582ca47cd994c264d74e43901b2c8cb28f98d19635334f301c344f32",
         "source": "SDLC_DEFAULTS",
         "start_line": 143
       }
@@ -452,11 +452,11 @@
         "start_line": 933
       },
       {
-        "end_line": 1261,
+        "end_line": 1163,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "PRODUCT_DEFINITION",
-        "start_line": 1168
+        "start_line": 1070
       },
       {
         "end_line": 26,
@@ -608,14 +608,14 @@
       {
         "end_line": 193,
         "heading": "Verification and stopping",
-        "sha256": "b76226bd8433b6e8143ab10f83a7cde3b48b58b54058e2139588d8d788e98edb",
+        "sha256": "644e4b52582ca47cd994c264d74e43901b2c8cb28f98d19635334f301c344f32",
         "source": "SDLC_DEFAULTS",
         "start_line": 143
       },
       {
         "end_line": 690,
         "heading": "Citing and checking",
-        "sha256": "45b8b8337c38fda8f4263ccee830435a5c71a2eada45cc57a830ede4daf45849",
+        "sha256": "ffeef38ac2a20215023980cbdbc21d270f6c9d61f68809e3ac901be7ddfb4a71",
         "source": "SPEC_METHOD",
         "start_line": 672
       }
