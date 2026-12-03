@@ -62,12 +62,32 @@ def _page(bound: Any, pages: Any, value: str, what: str, exists: bool) -> Path:
     if not value or not rb._within(page, bound.root):
         raise StdoError(f"retarget: {what} {value!r} is no path from the Product's root")
     read = page in pages.texts and pages.place_of[page] not in rb.SKIPPED_PLACES
+    if exists and not read and not page.is_file():
+        raise StdoError(f"retarget: {what} {value} does not exist; move the text first, then retarget its citers")
     if exists and not read:
         raise StdoError(
-            f"retarget: {what} {value} is no page a declared surface reads; move the text first, "
-            "then retarget its citers"
+            f"retarget: {what} {value} is no page a declared surface reads, so the check would not read the "
+            "text there; move it onto a declared surface, or declare it in the Product Definition, then "
+            "retarget its citers"
         )
     return page
+
+
+def _declared_move(bound: Any, old: str, new: str | None) -> tuple[Path, Path] | None:
+    """A page the definition declares, as a surface or a located page, whose text moved to a
+    page that exists: the old page and its new place, which the rewritten fields declare. The
+    new place is read as the rewritten definition declares it; None for any other move."""
+    if new is None or "#" in old or "#" in new or not rb._CITED_PAGE.search(old):
+        return None
+    root = bound.root
+    old_page = Path(os.path.normpath(root / old.removeprefix("./")))
+    new_page = Path(os.path.normpath(root / new.removeprefix("./")))
+    if not rb._within(old_page, root) or not rb._within(new_page, root) or os.path.lexists(old_page):
+        return None
+    if not new_page.is_file() or new_page.is_symlink():
+        return None
+    declared = {path for _, path in bound.surfaces} | {page for page, _ in bound.located}
+    return (old_page, new_page) if old_page in declared else None
 
 
 def _move(bound: Any, pages: Any, targets: Any, old: str, new: str | None) -> _Move:
@@ -122,6 +142,10 @@ def _destination(
     raw = written[1:-1] if bracketed else written
     if citation.form == "path" and citation.label == "root" and root is not None:
         relative = rb._shown(page, root)
+    elif citation.form == "field" and root is not None:
+        # a field of the Product Definition names a page from the Product's root
+        relative = rb._shown(page, root)
+        relative = "./" + relative if raw.startswith("./") else relative
     elif page == citation.page and anchor and citation.form != "path":
         relative = ""
     else:
@@ -375,6 +399,11 @@ def retarget(
     (`old` the id). With `new`, the citations go there, each fragment kept for a page; without
     it, to the one other page that holds each anchor now. A dry run unless `write`."""
     bound = rb.definition_surfaces(definition)
+    # a page the definition declares moves with its fields: the new place is read as the
+    # rewritten definition will declare it, and the fields are among the citers rewritten
+    moved_page = _declared_move(bound, old, new)
+    if moved_page is not None:
+        bound = rb.definition_surfaces(definition, moved=moved_page)
     pages = rb._read_pages(bound)
     if pages.invalid:
         raise StdoError(
@@ -392,6 +421,9 @@ def retarget(
         rb._note_gone(targets, bound.root, gone)
         gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
     move = _move(bound, pages, targets, old, new)
+    if move.old is not None and not os.path.lexists(move.old):
+        # the text moved: a field that still names the old page cites it, with or without a record
+        targets.missing = targets.missing | {move.old}
     plan = _plan(bound, pages, targets, move, basis_root, member)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
