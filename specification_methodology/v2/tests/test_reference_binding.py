@@ -84,11 +84,24 @@ def link_failures(root: Path) -> tuple[list[str], dict[str, int]]:
     return tree.run(), tree.counts
 
 
+def reports_of(report: dict) -> list[dict]:
+    """Every report the check makes, breach or note, by file and then by line, a line's
+    breaches before its notes. BreachesAndNotes tests which class each kind falls in; a test of
+    what the check finds reads both."""
+    breaches, notes = report["breaches"], report.get("notes", [])
+    # the files in the order the check read them: each class keeps that order
+    order: dict[str, int] = {}
+    for item in breaches:
+        order.setdefault(item["path"], len(order))
+    for item in notes:
+        if item["path"] not in order:
+            # a file with notes only takes its place after the files with breaches that sort before it
+            order[item["path"]] = max([order[path] for path in order if path < item["path"]] + [-1]) + 0.5
+    return sorted(breaches + notes, key=lambda item: (order[item["path"]], item["line"]))
+
+
 def lines_of(report: dict) -> list[tuple[str, int, str, str]]:
-    return [
-        (item["path"], item["line"], item["kind"], item["text"])
-        for item in report["breaches"]
-    ]
+    return [(item["path"], item["line"], item["kind"], item["text"]) for item in reports_of(report)]
 
 
 def write(path: Path, text: str) -> Path:
@@ -664,6 +677,17 @@ BREACHES = [
     ("- REQ-NEW-001: it holds, declared again.", [("double-declaration", "REQ-NEW-001")]),
 ]
 
+# The reports of BREACHES that are notes, read from prose, on a basis whose standards the check
+# does not read: a version that copies no binding, a short hexadecimal token, a section number with
+# no member the basis lists, and every position but a path with its line.
+NOTED = {
+    ("release-version", "3.3.0-rc.7"), ("content-digest", "6a81893c4"), ("content-digest", "9c9626ffd20ea88"),
+    ("release-version", "3.1"), ("release-version", "v3.3"), ("release-version", "3.3.x"),
+    ("section-number", "§4"), ("section-number", "section 10"), ("release-version", "2.38"),
+    ("release-version", "v24.1"), ("line-range", "lines 10-20"),
+    *((kind, text) for _, found in BREACHES for kind, text in found if kind == "ordinal"),
+}
+
 # The nearest lawful text to each breach; none is a breach.
 LAWFUL = [
     "Stands on the basis today.",
@@ -762,14 +786,20 @@ class EachKind(unittest.TestCase):
                 for index, (_, found) in enumerate(BREACHES, 1)
                 for kind, text in found
             ]
-            self.assertEqual(lines_of(report), expected)
+            self.assertCountEqual(lines_of(report), expected)
+            # each class in the order the check found its reports
+            breaches = [item for item in expected if (item[2], item[3]) not in NOTED]
+            notes = [item for item in expected if (item[2], item[3]) in NOTED]
+            self.assertEqual([lines_of({"breaches": [item]})[0] for item in report["breaches"]], breaches)
+            self.assertEqual([lines_of({"breaches": [item]})[0] for item in report["notes"]], notes)
             self.assertFalse(report["valid"])
-            self.assertEqual(sum(report["totals"].values()), len(expected))
+            self.assertEqual((sum(report["totals"].values()), sum(report["note_totals"].values())),
+                             (len(breaches), len(notes)))
             first = report["breaches"][0]
             self.assertEqual(
                 render_text(report).splitlines()[0],
-                f"specification/requirements/README.md:{base + 1}: release-version: "
-                f"3.3.0-rc.7: {first['instead']}",
+                f"specification/requirements/README.md:{base + 2}: release-version: "
+                f"STDO 3.3: {first['instead']}",
             )
 
     def test_the_nearest_lawful_text_passes(self) -> None:
@@ -779,7 +809,7 @@ class EachKind(unittest.TestCase):
             page = project / "specification/requirements/README.md"
             page.write_text(page.read_text() + "".join(line + "\n" for line in LAWFUL))
             report = check_references(definition)
-            self.assertEqual(report["breaches"], [])
+            self.assertEqual((report["breaches"], report["notes"]), ([], []))
 
     def test_a_numbered_anchor_is_judged_by_the_heading_it_names(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -854,7 +884,7 @@ class GeneratedPlaces(unittest.TestCase):
                 "Outside, see §5.\n",
             )
             report = check_references(definition)
-            self.assertEqual(
+            self.assertCountEqual(
                 [(path, line, kind) for path, line, kind, _ in lines_of(report)],
                 [
                     ("build_tenants/main/src/standards/README.md", 6, "section-number"),
@@ -872,7 +902,7 @@ class GeneratedPlaces(unittest.TestCase):
                 "build_tenants/main/src/standards/frames/FRAME_INPUTS.json linguist-generated\n",
             )
             report = check_references(definition)
-            self.assertEqual(
+            self.assertCountEqual(
                 lines_of(report),
                 [
                     ("build_tenants/main/src/standards/README.md", 6, "section-number", "§5"),
@@ -905,7 +935,7 @@ class PlacesByKind(unittest.TestCase):
             write(src / "LICENSE", "Apache License\nVersion 2.0, January 2004\nSections 1 through 9.\n")
             write(src / "CHANGELOG.md", "# Changes\n\n## 1.2.3\n\nMoved off 1.2.2.\n")
             report = check_references(definition)
-            self.assertEqual(
+            self.assertCountEqual(
                 lines_of(report),
                 [
                     ("build_tenants/main/release/release-note.md", 3, "section-number", "§4"),
@@ -1015,7 +1045,7 @@ class PlacesByKind(unittest.TestCase):
                 + "A version such as 2.38 or later is a copy; such as 2.40 or later is not.\n",
             )
             report = check_references(definition)
-            self.assertEqual(
+            self.assertCountEqual(
                 lines_of(report),
                 [
                     ("specification/requirements/GIT.md", 6, "release-version", "STDO 2.5"),
@@ -1028,16 +1058,21 @@ class PlacesByKind(unittest.TestCase):
                 ],
             )
             self.assertIn("specification/requirements/GIT.md", report["places"]["located-binding-place"])
+            # the basis's line and the copies of the held 2.38 are each a breach
+            self.assertEqual(report["notes"], [])
             # a frame basis binds STDO releases, whose two-part number is a line, not an exact version
             write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nThe 3.1 release; git 2.38 or later.\n")
-            self.assertEqual(
+            self.assertCountEqual(
                 [item for item in lines_of(check_references(definition)) if item[0] == "specification/PRODUCT.md"],
                 [("specification/PRODUCT.md", 5, "release-version", "3.1"), ("specification/PRODUCT.md", 5, "release-version", "2.38")],
             )
             # without the field the page is authored and its versions are breaches
             del document["what"]["dependencies"]
             write(definition, json.dumps(document, indent=2) + "\n")
-            self.assertEqual(check_references(definition)["totals"]["release-version"], 10)
+            report = check_references(definition)
+            self.assertEqual(report["totals"]["release-version"] + report["note_totals"]["release-version"], 10)
+            # copies no binding place holds now: the method's line name alone stays a breach
+            self.assertEqual([item["text"] for item in report["breaches"]], ["STDO 2.5"])
 
     def test_a_value_a_schema_fixes_is_a_protocol_id_and_other_versioned_names_are_not(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -1370,15 +1405,15 @@ class EvidenceByDeclaration(unittest.TestCase):
             found = {}
             for path, _, kind, _ in lines_of(report):
                 found.setdefault(path, []).append(kind)
-            self.assertEqual(
-                found,
-                {
+            # every report, breach or note: the version and the section number are notes
+            self.assertEqual({path: sorted(kinds) for path, kinds in found.items()}, {
+                path: sorted(kinds) for path, kinds in {
                     "build_tenants/main/src/evidence/IMPACT.md": ["section-number"],
                     "build_tenants/main/src/evidence/REVIEW.json": ["section-number"],
                     "build_tenants/main/src/evidence/draft.md": ["release-version", "content-digest", "section-number"],
                     "build_tenants/main/src/notes.md": ["release-version", "content-digest", "section-number"],
-                },
-            )
+                }.items()})
+            self.assertEqual({item["kind"] for item in report["breaches"]}, {"content-digest"})
             self.assertEqual(
                 report["places"]["evidence-record"],
                 [
@@ -1410,7 +1445,7 @@ class EvidenceQuotations(unittest.TestCase):
             write(src / "notes.json", json.dumps({"rows": rows[:1]}, indent=2) + "\n")
             write(root / ".gitattributes", "build_tenants/main/src/evidence/** stdo-evidence\n")
             report = check_references(definition)
-            self.assertEqual(
+            self.assertCountEqual(
                 [(path, kind, text) for path, _, kind, text in lines_of(report)],
                 [
                     ("build_tenants/main/src/evidence/REVIEW.json", "section-number", "§4"),
@@ -1463,9 +1498,13 @@ class DeclaredIds(unittest.TestCase):
             self.assertEqual(
                 report["declared_ids"], ["corpus-3.1.0-rc.2-index-v2", "urn:acme:corpus:2.0.1:closure"]
             )
+            # a version that copies no binding is a note; the basis's 1.0.0 is a breach
+            # "release 3.1.0" stands in a line that names the method's release 3.1.0: a breach
+            self.assertEqual([(item["line"], item["text"]) for item in report["notes"]],
+                             [(4, "3.1.0-rc.3"), (4, "3.1.0-rc.2"), (5, "2.0.0"), (1, "2.0.0")])
             # line 3 cites the declared ids only; each other name is reported in
             # the parts the check reads in it
-            self.assertEqual(
+            self.assertCountEqual(
                 lines_of(report),
                 [
                     ("build_tenants/main/design/README.md", 4, "version-in-name", "corpus-3.1.0-rc.2-index-v2.json"),
@@ -1500,7 +1539,9 @@ class DeclaredIds(unittest.TestCase):
             )
             report = check_references(definition)
             self.assertEqual(report["declared_ids"], ["urn:test:frame-basis:builder-1.4.0"])
-            self.assertEqual(
+            # the basis's version is a breach wherever it stands; another version is a note
+            self.assertEqual([item["text"] for item in report["notes"]], ["2.0.0"])
+            self.assertCountEqual(
                 lines_of(report),
                 [
                     ("specification/PRODUCT.md", 6, "release-version", "1.0.0"),
@@ -1817,9 +1858,9 @@ class UnderConstruction(unittest.TestCase):
                 narrowed = json.loads(text)
                 self.assertEqual((narrowed["valid"], narrowed["invalid"], narrowed["files_checked"]), (True, [], 1))
 
-                # the one page cites a section by its number
-                write(root / "specification/INTENT.md", "# Intent\n\nWhy, under §4.\n")
-                breach = [("specification/INTENT.md", 3, "section-number", "§4")]
+                # the one page numbers its heading
+                write(root / "specification/INTENT.md", "# Intent\n\n## 4. Why\n")
+                breach = [("specification/INTENT.md", 3, "numbered-heading", "## 4. Why")]
                 report = check_references(definition)
                 self.assertEqual(lines_of(report), breach)
                 self.assertEqual((report["invalid"], report["not_read"]), ([], self.UNWRITTEN))
@@ -3001,9 +3042,12 @@ class Messages(unittest.TestCase):
                 "The desk needs Python 3.12 or later.\n"  # 4
                 "This Product is at 1.2.3 now.\n"  # 5
             ))
-            advice = {(item["line"], item["kind"]): item["instead"] for item in check_references(definition)["breaches"]}
+            advice = {(item["line"], item["kind"]): item["instead"] for item in reports_of(check_references(definition))}
             self.assertIn("the method's release is named only at the basis", advice[(3, "version-in-name")])
+            # a third party's version that copies no binding is a note, which says so
+            self.assertIn("a note, not a breach", advice[(4, "release-version")])
             self.assertIn("a third party's version lives in its binding place", advice[(4, "release-version")])
+            self.assertNotIn("a note", advice[(5, "release-version")])
             self.assertIn("a binding place of this Product holds 1.2.3", advice[(5, "release-version")])
 
 
@@ -3101,10 +3145,13 @@ class SupersededRecords(unittest.TestCase):
             self.assertEqual(report["places"]["superseded-record"], ["build_tenants/main/design/adrs/ADR-001-event-ledger.md"])
             write(adr, self.ADR.format(status="active"))
             # an active record is checked: ADR-002, which no record declares, is a dead id
+            report = check_references(definition)
             self.assertEqual(
-                [(line, kind) for _, line, kind, _ in lines_of(check_references(definition))],
-                [(6, "dead-citation"), (10, "release-version"), (10, "ordinal"), (10, "dead-citation")],
+                [(line, kind) for _, line, kind, _ in lines_of(report)],
+                [(6, "dead-citation"), (10, "release-version"), (10, "dead-citation"), (10, "ordinal")],
             )
+            # the step's number, read from prose, is a note
+            self.assertEqual([(item["line"], item["kind"]) for item in report["notes"]], [(10, "ordinal")])
             # a status on a requirement surface is not a design record's
             write(root / "specification/requirements/README.md", self.ADR.format(status="superseded").replace("../README.md", "../INTENT.md"))
             self.assertIn("release-version", [kind for _, _, kind, _ in lines_of(check_references(definition))])
@@ -3212,7 +3259,8 @@ class Adoption(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = product(root)
-            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            # a numbered heading is a breach; a numbered step read from prose is a note
+            write(root / "specification/GOALS.md", "# Goals\n\n## 3. Finish\n\nFinish step 3.\n")
             for uri in (
                 "stdo://releases/v1.0.0/",
                 "stdo://releases/v3.0.4/",
@@ -3224,15 +3272,17 @@ class Adoption(unittest.TestCase):
                 on_basis(definition, uri)
                 report = check_references(definition)
                 self.assertEqual(
-                    (report["breach_count"], report["standing"], report["adoption_recorded"]),
-                    (1, "measure", False),
+                    (report["breach_count"], report["note_count"], report["standing"], report["adoption_recorded"]),
+                    (1, 1, "measure", False),
                     uri,
                 )
                 self.assertEqual(report["standing_reason"], MEASURE)
                 self.assertFalse(report["valid"])
                 code, text = run_main("check-references", "--definition", str(definition))
                 self.assertEqual(code, 0, uri)
-                self.assertEqual(text.splitlines()[0], "specification/GOALS.md:3: ordinal: step 3: " + KINDS["ordinal"])
+                self.assertEqual(text.splitlines()[0],
+                                 "specification/GOALS.md:3: numbered-heading: ## 3. Finish: " + KINDS["numbered-heading"])
+                self.assertTrue(text.splitlines()[1].startswith("note: specification/GOALS.md:5: ordinal: step 3: "))
                 self.assertIn(MEASURE, text.splitlines())
                 code, text = run_main("check-references", "--definition", str(definition), "--json")
                 self.assertEqual(code, 0, uri)
@@ -3250,7 +3300,7 @@ class Adoption(unittest.TestCase):
             root = Path(temporary)
             definition = product(root)
             record_adoption(definition)
-            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            write(root / "specification/GOALS.md", "# Goals\n\n## 3. Finish\n\nFinish step 3.\n")
             for uri in ("stdo://releases/v3.0.4/", "stdo://releases/v3.3.0/", "stdo://releases/v9.8.7/"):
                 on_basis(definition, uri)
                 report = check_references(definition)
@@ -3263,6 +3313,11 @@ class Adoption(unittest.TestCase):
                 code, text = run_main("check-references", "--definition", str(definition))
                 self.assertEqual(code, 1, uri)
                 self.assertNotIn(MEASURE, text)
+            # a predicate whose pages draw notes only passes
+            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            record_names(definition, write=True, drop=["specification/GOALS.md#3-finish"])
+            code, text = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
             write(root / "specification/GOALS.md", "# Goals\n\nFinish the step Admission.\n")
             code, text = run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 0, text)
@@ -3307,12 +3362,12 @@ class CommandLine(unittest.TestCase):
             code, text = self.run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 0)
             self.assertTrue(text.startswith("0 breaches in 0 of "))
-            write(root / "specification/GOALS.md", "# Goals\n\nFinish step 3.\n")
+            write(root / "specification/GOALS.md", "# Goals\n\n## 3. Finish\n")
             code, text = self.run_main("check-references", "--definition", str(definition))
             self.assertEqual(code, 1)
             self.assertEqual(
                 text.splitlines()[0],
-                "specification/GOALS.md:3: ordinal: step 3: " + KINDS["ordinal"],
+                "specification/GOALS.md:3: numbered-heading: ## 3. Finish: " + KINDS["numbered-heading"],
             )
             self.assertIn("by kind: ", text)
             code, text = self.run_main(
@@ -3321,7 +3376,7 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(code, 1)
             report = json.loads(text)
             self.assertEqual(report["kind"], "stdo.reference-binding-check")
-            self.assertEqual(report["totals"]["ordinal"], 1)
+            self.assertEqual((report["totals"]["numbered-heading"], report["note_count"]), (1, 0))
             code, text = self.run_main(
                 "check-references", "--definition", str(root / "missing.json")
             )
@@ -3580,7 +3635,10 @@ class EarlierHeadingMap(unittest.TestCase):
             write(definition, json.dumps(document, indent=2) + "\n")
             write(project / "specification/requirements/README.md", self.LEGACY)
             report = check_references(definition, store=store)
-            return {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
+            # a section number beside a member the basis lists is a breach; one beside none is a note
+            self.assertEqual(sorted({item["line"] for item in report["notes"] if item["kind"] == "section-number"}),
+                             [3, 8])
+            return {(item["line"], item["kind"]): item["instead"] for item in reports_of(report)}
 
     def test_a_map_of_five_columns_still_reads(self) -> None:
         """A basis whose map has no present-page column, as a release before this one shipped."""
@@ -3684,6 +3742,8 @@ class MethodTreeLinksAndWrappedWords(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             _, _, report = self.report(Path(temporary))
             advice = {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
+            # the member's name in a code span names the member before the number: a breach
+            self.assertEqual(report["notes"], [])
             self.assertIn("EVALUATION, When a finding blocks promotion, the heading the line names after the number",
                           advice[(5, "section-number")])
 
@@ -4565,10 +4625,10 @@ class Narrowing(unittest.TestCase):
             report = check_references(definition, [root / "specification/PRODUCT.md"])
             self.assertEqual((report["invalid"], report["places"], exit_status(report)),
                              ([], {"located-binding-place": ["specification/PRODUCT.md"]}, 0))
-            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nSee step 2.\n")
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\n## 2. Steps\n")
             report = check_references(definition, [root / "specification/PRODUCT.md"])
             self.assertEqual((lines_of(report), exit_status(report)),
-                             ([("specification/PRODUCT.md", 5, "ordinal", "step 2")], 1))
+                             ([("specification/PRODUCT.md", 5, "numbered-heading", "## 2. Steps")], 1))
 
 
 class DefinitionGaps(unittest.TestCase):
@@ -5008,7 +5068,9 @@ class RepairsTheMessagesName(unittest.TestCase):
             write(page, self.REQUIREMENTS + "\n## Notes\n\nNotice periods: a month.\n\nAs Fee bands above say, and as "
                   "Notice periods below say.\n")
             report = check_as_found(definition)
-            found = [item for item in report["breaches"] if item["path"] == "specification/requirements/billing.md"]
+            # a heading's or lead-in's words with a direction are read from prose: notes, whose
+            # message names the same-page link to write where the words cite a place
+            found = [item for item in report["notes"] if item["path"] == "specification/requirements/billing.md"]
             self.assertEqual(len(found), 2, render_text(report))
             text = page.read_text()
             for item in found:
@@ -5840,13 +5902,14 @@ class LabelsPlacedByAnotherPlace(unittest.TestCase):
                   "# Safety\n\n## Rules\n\n- (i) Wear a vest.\n- (ii) Stay clear.\n- (iii) Wait.\n")
             write(root / "specification/requirements/fees.md", self.PAGE)
             report = check_references(definition)
-            mine = [item for item in report["breaches"] if item["path"] == "specification/requirements/fees.md"]
+            # a label placed by a page is read from prose: a note, whose message names the repair
+            mine = [item for item in report["notes"] if item["path"] == "specification/requirements/fees.md"]
             self.assertEqual(sorted((item["line"], item["kind"], item["text"]) for item in mine), [
                 (3, "ordinal", "point (iii)"), (4, "ordinal", "Item (b)"), (4, "ordinal", "criterion (a)"),
                 (8, "ordinal", "point (ii)"),
             ])
             for item in mine:
-                self.assertTrue(item["instead"].startswith("give the element an id"), item)
+                self.assertIn("; if it does, give the element an id", item["instead"])
             self.assertEqual(reference_binding._lettered(self.PAGE)[0], set())
 
 
@@ -6654,8 +6717,11 @@ class FourthColdReview(unittest.TestCase):
                 ),
                 "build_tenants/main/src/grid.js": "// The first column holds the key; see the function above.\n",
             })
-            found = [(item["path"], item["line"], item["kind"]) for item in check_as_found(definition)["breaches"]]
+            report = check_as_found(definition)
+            found = [(item["path"], item["line"], item["kind"]) for item in report["breaches"] + report["notes"]]
             self.assertEqual(found, [("build_tenants/main/src/fees.py", 4, "content-digest")])
+            # a short hexadecimal token that opens no value a binding place holds is a note
+            self.assertEqual(report["breaches"], [])
 
     def test_a_list_item_id_message_names_the_declaring_form_and_a_revision_coordinate_passes(self) -> None:
         """4e: a list item that opens with an id but no colon is told the exact declaring form,
@@ -6697,15 +6763,195 @@ class FourthColdReview(unittest.TestCase):
                           f"# Project Reference-Frame Basis\n\n## Declaration And Authority\n\n{filled}\n")
                     keep_names_current(definition)
                     self.passes(definition)
-            # a version written as a revision is still a release name
+            # a version written as a revision is still read as a release name: a note, since it copies
+            # nothing a binding place holds
             for value in ("revision v3", "rev. v2"):
                 with self.subTest(value=value):
                     write(root / "specification/REFERENCE_FRAME_BASIS.md",
                           f"# Project Reference-Frame Basis\n\n## Declaration And Authority\n\n"
                           f"{re.sub(r'`<revision>`', value, line)}\n")
                     keep_names_current(definition)
-                    self.assertEqual([item["kind"] for item in self.found(definition, "specification/REFERENCE_FRAME_BASIS.md")],
-                                     ["release-version"])
+                    report = check_as_found(definition)
+                    self.assertEqual([item["kind"] for item in report["notes"]
+                                      if item["path"] == "specification/REFERENCE_FRAME_BASIS.md"], ["release-version"])
+                    self.passes(definition)
+
+
+class BreachesAndNotes(unittest.TestCase):
+    """The Executive's ruling on rc.11: the check reports two classes. A breach resolves or does
+    not, or is an exact value, and fails a predicate. A note rests on reading free prose: it is
+    listed and counted apart and never changes the exit status, in a measure or a predicate."""
+
+    STANDARDS = {
+        "SPEC_METHOD.md": b"# Spec Method\n\n## Procedures\n\n## Evidence\n\n## Reference binding\n\nThe rule.\n",
+        "TICKETS.md": b"# Tickets\n\n## Ticket rules\n",
+    }
+    HEAD = ("# Requirements\n\n## REQ-NEW-001 First requirement\n\nIt holds.\n\n## Intake\n\nThe form.\n\n"
+            "## Plot\n\nBeds.\n\n")
+    PAGE = "specification/requirements/README.md"
+
+    # Each line alone in its paragraph, with the reports it draws.
+    NOTES = [
+        ("Read the third row first.", [("ordinal", "third row")]),
+        ("The table below holds it.", [("ordinal", "table below")]),
+        ("The former applies.", [("ordinal", "former")]),
+        ("Then step 3 runs.", [("ordinal", "step 3")]),
+        ("The value is in row 4.", [("ordinal", "row 4")]),
+        ("Under section 2 of the guide.", [("section-number", "section 2")]),
+        ("As described in 4.2, it holds.", [("section-number", "described in 4.2")]),
+        ("As §4 requires.", [("section-number", "§4")]),
+        ("The claim rests on lines 10-20.", [("line-range", "lines 10-20")]),
+        ("It spans L10-L20.", [("line-range", "L10-L20")]),
+        ("It needs Python 3.13 or later.", [("release-version", "3.13")]),
+        ("It ships in Release 2.", [("release-version", "Release 2")]),
+        ("Its version is 2.5.1 today.", [("release-version", "2.5.1")]),
+        ("Made at commit 6a81893c4.", [("content-digest", "6a81893c4")]),
+        ("The form (Intake) is kept.", [("unlinked-citation", "(Intake)")]),
+    ]
+    BREACHES = [
+        ("Built on STDO 3.3 for now.", [("release-version", "STDO 3.3")]),
+        ("The basis 1.0.0-rc.2 is bound once.", [("release-version", "1.0.0-rc.2")]),
+        ("Its manifest digest is " + "ab12" * 16 + ".", [("content-digest", "ab12" * 16)]),
+        ("Download larder-1.2.md first.", [("version-in-name", "larder-1.2.md")]),
+        ("The pointer is `policy-v1`.", [("version-in-name", "policy-v1")]),
+        ("As TICKETS 4 requires.", [("section-number", "TICKETS 4")]),
+        ("As SPEC_METHOD 9 states.", [("section-number", "SPEC_METHOD 9")]),
+        ("As SPEC_METHOD, 9. Evidence states.", [("section-number", "SPEC_METHOD, 9")]),
+        ("As SPEC_METHOD section 9 states.", [("section-number", "section 9")]),
+        ("As SPEC_METHOD §4 requires.", [("section-number", "§4")]),
+        ("Its warning is at GETTING_STARTED.md:864.", [("line-range", "GETTING_STARTED.md:864")]),
+        ("## 4. Procedures", [("numbered-heading", "## 4. Procedures")]),
+        ("See [Scope](../PRODUCT.md#scope).", [("dead-citation", "../PRODUCT.md#scope")]),
+        ("See SPEC_METHOD, Scope of work.", [("dead-citation", "SPEC_METHOD, Scope of work")]),
+        ("- REQ-NEW-001: declared again.", [("double-declaration", "REQ-NEW-001")]),
+    ]
+
+    def check(self, lines: list[str]) -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), self.STANDARDS)
+            write(project / self.PAGE, self.HEAD + "".join(line + "\n\n" for line in lines))
+            report = check_references(definition, store=store)
+            report["exit"] = exit_status(report)
+            report["text"] = render_text(report)
+            return report
+
+    @staticmethod
+    def kinds(items: list[dict[str, Any]]) -> list[tuple[str, str]]:
+        return [(item["kind"], item["text"]) for item in items]
+
+    def test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0(self) -> None:
+        for line, expected in self.NOTES:
+            with self.subTest(line=line):
+                report = self.check([line])
+                self.assertTrue(report["adoption_recorded"])
+                self.assertEqual((report["breaches"], self.kinds(report["notes"])), ([], expected), report["text"])
+                self.assertEqual((report["exit"], report["valid"], report["breach_count"], report["note_count"]),
+                                 (0, True, 0, len(expected)))
+                self.assertEqual(sum(report["note_totals"].values()), len(expected))
+                self.assertEqual(sum(report["totals"].values()), 0)
+        report = self.check([line for line, _ in self.NOTES])
+        self.assertEqual((report["exit"], report["breaches"]), (0, []))
+        self.assertEqual(self.kinds(report["notes"]), [found for _, reports in self.NOTES for found in reports])
+        for item in report["notes"]:
+            self.assertEqual(set(item), {"path", "line", "kind", "text", "in_code", "instead"})
+            self.assertTrue(item["instead"].startswith("a note, not a breach: "), item["instead"])
+            self.assertIn("; if ", item["instead"])
+        # the text keeps the notes apart: each opens with "note:", and the summary counts both classes
+        lines = report["text"].splitlines()
+        self.assertEqual(sum(line.startswith("note: ") for line in lines), len(report["notes"]))
+        self.assertTrue(any(line.startswith(f"0 breaches in 0 of ") and f"; {len(report['notes'])} notes" in line
+                            for line in lines), report["text"])
+
+    def test_each_breach_kind_still_exits_1(self) -> None:
+        for line, expected in self.BREACHES:
+            with self.subTest(line=line):
+                report = self.check([line])
+                self.assertEqual(self.kinds(report["breaches"]), expected, report["text"])
+                self.assertEqual((report["exit"], report["valid"], report["breach_count"]), (1, False, len(expected)))
+                self.assertFalse(any(item["instead"].startswith("a note") for item in report["breaches"]))
+                self.assertFalse(any(line.startswith("note: ") for line in report["text"].splitlines()))
+
+    def test_a_measure_lists_both_classes_and_exits_0(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), self.STANDARDS)
+            record_adoption(definition, [])
+            write(project / self.PAGE, self.HEAD + "As TICKETS 4 requires.\n\nThe table below holds it.\n")
+            report = check_as_found(definition, store=store)
+            self.assertEqual((report["standing"], exit_status(report)), ("measure", 0))
+            self.assertEqual((self.kinds(report["breaches"]), self.kinds(report["notes"])),
+                             ([("section-number", "TICKETS 4")], [("ordinal", "table below")]))
+
+    def test_the_cold_reviews_lawful_sentences_draw_no_breach_wrapped_or_not(self) -> None:
+        sentences = [
+            "Freezer section 2 holds the brassicas.",
+            "Plot row 4 holds the beans.",
+            "Hedges follow section 8 of the Allotments Act 1950 in every bed.",
+            "Hedges follow section 8 of the\nAllotments Act 1950 in every bed.",
+            "Hedges follow section\n8 of the Allotments Act 1950 in every bed.",
+            "The seed packet lists step 1.",
+            "The seed packet\nlists step 1.",
+        ]
+        for sentence in sentences:
+            with self.subTest(sentence=sentence):
+                report = self.check([sentence])
+                self.assertEqual((report["breaches"], report["exit"]), ([], 0), report["text"])
+
+    def test_a_section_number_after_a_member_is_a_breach_wrapped_or_not(self) -> None:
+        for sentence, text in (("As the rule of SPEC_METHOD 9 states.", "SPEC_METHOD 9"),
+                               ("As the rule of SPEC_METHOD\n9 states.", "SPEC_METHOD 9"),
+                               ("As the rule of SPEC_METHOD\nsection 9 states.", "section 9"),
+                               ("As the rule of TICKETS,\n4. Ticket rules states.", "TICKETS, 4"),
+                               ("As section 9 of SPEC_METHOD states.", "section 9"),
+                               ("As section 9 of\nSPEC_METHOD states.", "section 9"),
+                               ("As `TICKETS.md` section 4 states.", "section 4")):
+            with self.subTest(sentence=sentence):
+                report = self.check([sentence])
+                self.assertEqual((self.kinds(report["breaches"]), report["exit"]), ([("section-number", text)], 1),
+                                 report["text"])
+        for sentence in ("As section 9 of the method states.", "As section 9 of LEDGER states.",
+                         "As LEDGER section 9 states."):
+            with self.subTest(sentence=sentence):
+                report = self.check([sentence])
+                self.assertEqual((report["breaches"], self.kinds(report["notes"]), report["exit"]),
+                                 ([], [("section-number", "section 9")], 0), report["text"])
+        # without the basis's member list the check cannot tell a member's name: a note
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nAs SPEC_METHOD 9.2 states.\n")
+            report = check_references(definition)
+            self.assertEqual((report["breaches"], self.kinds(report["notes"])),
+                             ([], [("section-number", "SPEC_METHOD 9.2")]), render_text(report))
+
+    def test_a_json_pointer_with_an_index_in_the_definition_is_a_breach(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            document = json.loads(definition.read_text())
+            document["local_constitution"] = {"disambiguations": [{"term": "x", "basis": ["#/constitution/entrypoints/0"]}]}
+            write(definition, json.dumps(document, indent=2) + "\n")
+            report = check_references(definition)
+            self.assertIn(("ordinal", "#/constitution/entrypoints/0"), self.kinds(report["breaches"]), render_text(report))
+            # in prose the same form is a note
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nIt reads #/constitution/entrypoints/0 first.\n")
+            report = check_references(definition)
+            self.assertIn(("ordinal", "#/constitution/entrypoints/0"), self.kinds(report["notes"]), render_text(report))
+
+    def test_the_command_line_exit_and_json_keep_the_classes_apart(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/PRODUCT.md", "# Product\n\n## Frames\n\nThe table below holds it.\n")
+            code, output = run_main("check-references", "--definition", str(definition), "--json")
+            report = json.loads(output)
+            self.assertEqual((code, report["breach_count"], report["note_count"]), (0, 0, 1))
+            self.assertEqual(report["notes"][0]["kind"], "ordinal")
+            code, output = run_main("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0)
+            self.assertIn("note: specification/PRODUCT.md:5: ordinal: table below: a note, not a breach: ", output)
 
 
 if __name__ == "__main__":

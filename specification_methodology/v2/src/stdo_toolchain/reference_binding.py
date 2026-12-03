@@ -90,6 +90,12 @@ the files, never from a list of files:
   rule in its definition, as `reference-binding` in
   `constitution.stdo.adopted`. Without that record the report is a measure:
   it lists every breach, says so, and its breaches do not fail the check.
+- Two classes of report: a breach resolves or does not, or is an exact value,
+  and fails a predicate; a note rests on reading free prose, such as an
+  ordinal, a direction, a number no listed member names, lines named in prose
+  or a version that copies nothing a binding place holds, and is listed and
+  counted apart, never changing the exit status. The comment above
+  `NOTE_LEAD` gives the split of each kind.
 
 - The method's release identity (a `stdo://releases/` or `stdo://channels/`
   URI, a method version name, the basis's manifest digest) is lawful only at
@@ -163,6 +169,31 @@ KINDS: dict[str, str] = {
     "unlinked-citation": "cite a heading of the same page by a same-page link, [Heading](#anchor), which the check resolves",
 }
 EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
+
+# The two classes of report. A breach resolves or does not, or is an exact value, and fails a
+# predicate. A note rests on reading free prose, which the check cannot decide without a guess at
+# what the words mean: it is listed and counted apart and never changes the exit status. A kind
+# splits by a condition read from form alone:
+# - release-version is a breach where it names the method's release (a method release name or URI
+#   in its line, a version after the method's name or the word basis, a value equal to the
+#   basis's) or equals a value a binding place holds; any other version is a note;
+# - content-digest is a breach for 64 or 40 hexadecimal characters, and a short one only where it
+#   opens a value a binding place holds or its line names a method release;
+# - section-number is a breach where a member the basis lists stands directly before the number
+#   ("TICKETS 4", "SPEC_METHOD, 9. Evidence", "SPEC_METHOD section 9"); a number with no such member,
+#   or where the basis's member list is not read, is a note;
+# - line-range is a breach for a path with a line ("PAGE.md:12") and a line anchor ("#L12"); lines
+#   named in prose are a note;
+# - ordinal is a note, but a JSON Pointer with an index in a Product Definition's field, which is
+#   no prose, is a breach;
+# - unlinked-citation is a note; every other kind is a breach.
+NOTE_LEAD = "a note, not a breach: "
+_NOTE_DOUBT = {
+    "release-version": "the check cannot tell from the words whose version this is; if the Product depends on it, ",
+    "content-digest": "the check cannot tell from the words whether this is a digest; if it is, ",
+    "unlinked-citation": "the check cannot tell from the words whether this cites the heading; if it does, ",
+}
+_NOTE_PLACE = "the check cannot tell from the words whether this cites a place; if it does, "
 
 # Places by kind: what each is exempt from.
 PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
@@ -1388,10 +1419,15 @@ class Breach:
     in_code: bool
     # Advice that fits this case, in place of the kind's general advice.
     advice: str = ""
+    # A note rests on reading free prose: listed apart, it never fails the check.
+    note: bool = False
 
     @property
     def instead(self) -> str:
-        return self.advice or KINDS[self.kind]
+        advice = self.advice or KINDS[self.kind]
+        if not self.note:
+            return advice
+        return NOTE_LEAD + _NOTE_DOUBT.get(self.kind, _NOTE_PLACE) + advice
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -1772,16 +1808,81 @@ def _scan_segment(
     declared: re.Pattern[str] | None = None,
     domain: _Domain | None = None,
 ) -> list[tuple[str, str]]:
-    """(kind, text) for each breach in one line or one JSON string.
+    """(kind, text) for each report in one line or one JSON string, breach or note."""
+    return [(kind, value) for kind, value, _ in _scan_found(text, protocol_ids, held, declared, domain)]
+
+
+# A member's name directly before a section's number or the word section: "SPEC_METHOD section 9",
+# "SPEC_METHOD's § 4", "`TICKETS.md`, section 4".
+_MEMBER_BEFORE = re.compile(r"(?<![\w./#-])`?([A-Z][A-Z0-9_]+)(?:\.md)?`?(?:['’]s|,)?[ \t]*$")
+# The method named directly before a version: its name, a tag or path under it, or the word basis.
+_METHOD_BEFORE = re.compile(r"(?i)(?:(?<![A-Za-z0-9])stdo(?:%2F|/|[-_ ])|\bbasis[ \t]+)v?$")
+
+
+# A member's name after the word section and its number, "section 9 of SPEC_METHOD".
+_MEMBER_AFTER = re.compile(r"[ \t]+of[ \t]+`?([A-Z][A-Z0-9_]+)(?:\.md)?`?(?![\w-])")
+
+
+def _listed_member_before(before: str, domain: _Domain | None) -> bool:
+    """Whether a member the basis lists stands directly before a section's number or word."""
+    match = _MEMBER_BEFORE.search(before)
+    return bool(match) and domain is not None and domain.members is not None and match[1] in domain.members
+
+
+def _listed_member_after(text: str, end: int, domain: _Domain | None) -> bool:
+    """Whether "of" and a member the basis lists follow a section's number, "section 9 of SPEC_METHOD"."""
+    match = _MEMBER_AFTER.match(text, end)
+    return bool(match) and domain is not None and domain.members is not None and match[1] in domain.members
+
+
+def _copies_exactly(value: str, held: frozenset[str]) -> bool:
+    """Whether a version equals one a binding place holds, the basis's included: each exact
+    version it carries, or its two parts where it has two and a binding place holds that pair."""
+    versions = [
+        re.sub(r"-?rc\.?(\d+)$", r"-rc.\1", found.replace("_", "."))
+        for found in re.findall(r"\d+[._]\d+[._]\d+(?:-?rc\.?\d+)?", value)
+    ]
+    if versions:
+        return any(version in held for version in versions)
+    two = re.search(r"(\d+)\.(\d+)", value)
+    return bool(two) and f"{two[1]}.{two[2]}" in held
+
+
+def _version_note(value: str, text: str, start: int, held: frozenset[str]) -> bool:
+    """Whether a version is a note: it names no release of the method and copies no value a
+    binding place holds, so whose version it is rests on what the words mean."""
+    if _METHOD_VERSION_NAME.match(value) or _METHOD_BEFORE.search(text[:start]):
+        return False
+    named = {_release_version(match[1]) for match in _METHOD_RELEASE_VERSION.finditer(text)}
+    if _release_version(value) in named or any(_release_version(found) in named for found in re.findall(
+            r"\d+[._]\d+(?:[._]\d+)?(?:-?rc[._]?\d+)?", value)):
+        return False
+    return not _copies_exactly(value, held)
+
+
+def _scan_found(
+    text: str,
+    protocol_ids: frozenset[str] = frozenset(),
+    held: frozenset[str] = frozenset(),
+    declared: re.Pattern[str] | None = None,
+    domain: _Domain | None = None,
+    raw: str | None = None,
+) -> list[tuple[str, str, bool]]:
+    """(kind, text, note) for each report in one line or one JSON string.
+
+    `raw` is the line before its code spans were masked, of the same length: a member's name in
+    a code span, such as `` `EVALUATION.md` section 5 ``, still names the member before a number.
 
     An exact value that an example of a form introduces is not reported unless
     it equals a value in `held`, the values the basis and the binding places hold.
     A declared id that `declared` matches as a whole token is masked first. With a
-    `domain`, domain text is not reported.
+    `domain`, domain text is not reported. `note` is whether the report is a note,
+    which rests on reading prose, rather than a breach.
     """
     if declared is not None:
         text = declared.sub(lambda match: _MASK * len(match.group(0)), text)
-    found: list[tuple[str, str, int]] = []
+    named = raw if raw is not None and len(raw) == len(text) else text
+    found: list[tuple[str, str, int, bool]] = []
     taken: list[tuple[int, int]] = []
     for pattern in (_NAME_WITH_VERSION, _FILE_WITH_VERSION, _KEBAB_WITH_VERSION):
         for match in pattern.finditer(text):
@@ -1789,17 +1890,21 @@ def _scan_segment(
                 if pattern is _KEBAB_WITH_VERSION and match.group(0) in protocol_ids:
                     taken.append(match.span())
                     continue
-                found.append(("version-in-name", match.group(0), match.start()))
+                found.append(("version-in-name", match.group(0), match.start(), False))
                 taken.append(match.span())
+
+    def version(value: str, start: int) -> None:
+        found.append(("release-version", value, start, _version_note(value, text, start, held)))
+
     for match in _VERSION.finditer(text):
         if any(start <= match.start() < end for start, end in taken):
             continue
         if _DOTTED_DATE.match(match.group(0)):
             continue
-        found.append(("release-version", match.group(0), match.start()))
+        version(match.group(0), match.start())
     line_names = [match.span() for match in _LINE_NAME.finditer(text)]
     for match in _LINE_NAME.finditer(text):
-        found.append(("release-version", match.group(0), match.start()))
+        version(match.group(0), match.start())
     for match in _SINGLE_VERSION.finditer(text):
         if match.group(0).startswith("Release") and (_UNIT_AFTER.match(text, match.end()) or (
             _SENTENCE_OPENING.search(text, 0, match.start()) and re.match(r"[ \t]+[a-z]", text[match.end():])
@@ -1807,20 +1912,22 @@ def _scan_segment(
             continue  # a measure, "Release 2 m of line", or the verb, "Release 2 moorings when ..."
         if not any(start <= match.start() < end for start, end in taken + line_names):
             if not _domain_text(_SINGLE_VERSION, text, match, domain):
-                found.append(("release-version", match.group(0), match.start()))
+                version(match.group(0), match.start())
     for match in _TWO_PART.finditer(text):
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
-            found.append(("release-version", match.group(group), match.start(group)))
+            version(match.group(group), match.start(group))
     for pattern in (_MEMBER_SECTION, _MEMBER_NUMBERED_HEADING):
         for match in pattern.finditer(text):
             if _member_section(match["name"], match["number"], domain) and not _UNIT_AFTER.match(text, match.end()):
                 if not any(start <= match.start() < end for start, end in taken):
                     taken.append(match.span())
-                    found.append(("section-number", match.group(0), match.start()))
+                    # a member the basis lists decides it; a name's shape alone is a guess
+                    unread = domain is None or domain.members is None
+                    found.append(("section-number", match.group(0), match.start(), unread))
     for match in _NAMED_VERSION.finditer(text):
-        if _named_version(text, match, taken + line_names, found):
-            found.append(("release-version", match["version"], match.start("version")))
+        if _named_version(text, match, taken + line_names, [entry[:3] for entry in found]):
+            version(match["version"], match.start("version"))
     if domain is not None and domain.product:
         # the Product's own name before a number names its release: "Larder 2"
         for match in re.finditer(
@@ -1829,20 +1936,21 @@ def _scan_segment(
         ):
             if match.group(0)[0].isupper() and not _UNIT_AFTER.match(text, match.end()) and not any(
                 start <= match.start("version") < end for start, end in taken + line_names
-            ) and not any(match.start() <= start < match.end() for _, _, start in found):
-                found.append(("release-version", match.group(0), match.start()))
+            ) and not any(match.start() <= entry[2] < match.end() for entry in found):
+                version(match.group(0), match.start())
     for match in _NAMED_VALUE.finditer(text):
         words = {word.lower() for word in _IDENTIFIER_WORD.findall(match.group("name"))}
         if words & _VERSION_NAME_WORDS and not any(
-            start == match.start("value") for _, _, start in found
+            entry[2] == match.start("value") for entry in found
         ):
-            found.append(("release-version", match.group("value"), match.start("value")))
+            version(match.group("value"), match.start("value"))
     masked =_UUID.sub(lambda match: "-" * len(match.group(0)), text)
     long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
     for match in _DIGEST64.finditer(masked):
-        found.append(("content-digest", match.group(0), match.start()))
+        found.append(("content-digest", match.group(0), match.start(), False))
     for match in _COMMIT40.finditer(masked):
-        found.append(("content-digest", match.group(0), match.start()))
+        found.append(("content-digest", match.group(0), match.start(), False))
+    method_named = bool(_METHOD_RELEASE_VERSION.search(text))
     for match in _SHORT_HEX.finditer(masked):
         value = match.group(0)
         if (
@@ -1850,17 +1958,22 @@ def _scan_segment(
             and re.search(r"[a-f]", value)
             and not any(start <= match.start() < end for start, end in long_digests)
         ):
-            found.append(("content-digest", value, match.start()))
+            # a short one is a digest by its form only where it opens a held value or its line
+            # names a method release
+            found.append(("content-digest", value, match.start(),
+                          not (method_named or _copies_held("content-digest", value, held))))
     for pattern in (_SECTION_SIGN, _SECTION_WORD):
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
-                found.append(("section-number", match.group(0), match.start()))
+                found.append(("section-number", match.group(0), match.start(),
+                              not (_listed_member_before(named[: match.start()], domain)
+                                   or _listed_member_after(named, match.end(), domain))))
     for match in _BARE_SECTION.finditer(text):
-        found.append(("section-number", match.group("position"), match.start("position")))
+        found.append(("section-number", match.group("position"), match.start("position"), True))
     for pattern in (_NUMBERED_PART, _ORDINAL, _ADJACENT, _LABEL_OF):
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
-                found.append(("ordinal", match.group(0), match.start()))
+                found.append(("ordinal", match.group(0), match.start(), True))
     for pattern in (
         *_ELEMENT_PARTS, _ORDINAL_LISTED, _LIST_ORDER, _ORDINAL_ELEMENT, _BARE_DIRECTION, _DIRECTION,
         *_PLACING,
@@ -1868,27 +1981,28 @@ def _scan_segment(
         for match in pattern.finditer(text):
             if pattern is _ORDINAL_ELEMENT and any(
                 start <= match.start("position") < start + len(value)
-                for kind, value, start in found if kind == "ordinal"
+                for kind, value, start, _ in found if kind == "ordinal"
             ):
                 continue
             if pattern is _DIRECTION and any(
                 start < match.end("position") and match.start("position") < start + len(value)
-                for kind, value, start in found if kind == "ordinal"
+                for kind, value, start, _ in found if kind == "ordinal"
             ):
                 continue
             if _domain_text(pattern, text, match, domain):
                 continue
-            found.append(("ordinal", match.group("position"), match.start("position")))
+            found.append(("ordinal", match.group("position"), match.start("position"), True))
     for match in _LINES.finditer(text):
         if not any(start <= match.start() < end for start, end in line_names):
             if not _domain_text(_LINES, text, match, domain):
-                found.append(("line-range", match.group(0), match.start()))
+                found.append(("line-range", match.group(0), match.start(), True))
     for pattern in (_LINE_ANCHOR, _PATH_LINE, _LINE_PAIR):
         for match in pattern.finditer(text):
-            found.append(("line-range", match.group(0), match.start()))
+            # a path or anchor with a line is a coordinate by its form; "L10-L20" in prose may be a level
+            found.append(("line-range", match.group(0), match.start(), pattern is _LINE_PAIR))
     return [
-        (kind, value)
-        for kind, value, start in found
+        (kind, value, note)
+        for kind, value, start, note in found
         if not (
             kind in EXACT_VALUE_KINDS
             and _EXAMPLE_BEFORE.search(text[:start])
@@ -2011,8 +2125,8 @@ def scan_page(
         in_code = number in code
         if number in skip:
             continue
-        # (kind, value, the segment it stands in, whether it stands at the basis)
-        found: list[tuple[str, str, str, bool]] = []
+        # (kind, value, the segment it stands in, whether it stands at the basis, whether a note)
+        found: list[tuple[str, str, str, bool, bool]] = []
         if is_json:
             if strings is not None:
                 segments = [
@@ -2032,11 +2146,12 @@ def scan_page(
                     continue
                 pointer = definition and _POSITIONAL_POINTER.match(value) is not None
                 if pointer:
-                    # a JSON Pointer that names a list's member by its index names a place
-                    found.append(("ordinal", value, value, at_basis))
+                    # a JSON Pointer that names a list's member by its index names a place, by its
+                    # form in a field, which is no prose: a breach
+                    found.append(("ordinal", value, value, at_basis, False))
                 found.extend(
-                    (kind, text_, value, at_basis)
-                    for kind, text_ in _scan_segment(value, protocol_ids, held, declared, domain)
+                    (kind, text_, value, at_basis, note)
+                    for kind, text_, note in _scan_found(value, protocol_ids, held, declared, domain)
                     if not (pointer and kind == "ordinal" and text_ == value)
                 )
         else:
@@ -2045,20 +2160,20 @@ def scan_page(
             prose = shown_lines[number - 1] if number <= len(shown_lines) else line
             spanned = prose != line
             found.extend(
-                (kind, value, line, False)
-                for kind, value in _scan_segment(line, protocol_ids, held, declared, domain)
+                (kind, value, line, False, note)
+                for kind, value, note in _scan_found(line, protocol_ids, held, declared, domain)
                 if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned and not is_code
             )
             if spanned and not in_code:
                 found.extend(
-                    (kind, value, line, False)
-                    for kind, value in _scan_segment(prose, protocol_ids, held, declared, domain)
+                    (kind, value, line, False, note)
+                    for kind, value, note in _scan_found(prose, protocol_ids, held, declared, domain, line)
                     if kind not in EXACT_VALUE_KINDS
                 )
             if is_markdown and not in_code:
                 heading = _HEADING.match(line)
                 if heading and _NUMBERED_TITLE.match(heading[2]):
-                    found.append(("numbered-heading", line.strip(), line, False))
+                    found.append(("numbered-heading", line.strip(), line, False, False))
         if is_markdown and in_code:
             line = ""
         elif is_markdown:
@@ -2067,9 +2182,10 @@ def scan_page(
             # a link or address into the method's repository at a revision names a revision the
             # basis does not bind
             source = lines[number - 1]
-            found.extend(("version-in-name", address, source, False) for address in _method_paths(source, repository))
-        found.extend(("numbered-anchor", value, line, False) for value in numbered.get(number, ()))
-        for kind, value, segment, at_basis in found:
+            found.extend(("version-in-name", address, source, False, False)
+                         for address in _method_paths(source, repository))
+        found.extend(("numbered-anchor", value, line, False, False) for value in numbered.get(number, ()))
+        for kind, value, segment, at_basis, note in found:
             allowed = kind in exempt and (
                 place != "located-binding-place"
                 or (
@@ -2087,11 +2203,12 @@ def scan_page(
                 breaches.append(Breach(
                     shown, number, kind, value, in_code,
                     _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
+                    note,
                 ))
     if not is_json and not is_code:
         breaches.extend(
-            Breach(shown, number, kind, value, False, _position_advice(kind, value))
-            for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
+            Breach(shown, number, kind, value, False, _position_advice(kind, value), note)
+            for number, kind, value, note in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
@@ -2103,7 +2220,17 @@ def scan_page(
                 for breach in breaches
             ):
                 continue
-            breaches.append(Breach(shown, number, kind, value, False, advice))
+            # a heading's words read from prose, by a direction or in parentheses: a note
+            breaches.append(Breach(shown, number, kind, value, False, advice, True))
+    # a note that a breach repeats at its line, as a member's section number the line alone reads
+    # without its member, is reported once, as the breach
+    breaches = [
+        breach for breach in breaches
+        if not (breach.note and any(
+            not other.note and other.line == breach.line and other.kind == breach.kind and other.text == breach.text
+            for other in breaches
+        ))
+    ]
     if not is_json:
         breaches.sort(key=lambda breach: breach.line)
     return breaches
@@ -2149,27 +2276,33 @@ _POSITIONS = (
     ("section-number", _SECTION_WORD),
     ("section-number", _BARE_SECTION),
     ("line-range", _LINES),
+    # a member's section number whose name ends one line and number opens the next
+    ("section-number", _MEMBER_SECTION),
+    ("section-number", _MEMBER_NUMBERED_HEADING),
 )
 
 
 def _wrapped_positions(
     lines: list[str], skip: set[int], code: bool = True, domain: _Domain | None = None
-) -> list[tuple[int, str, str]]:
-    """(line, text) for each positional citation that wraps across a line of a
+) -> list[tuple[int, str, str, bool]]:
+    """(line, kind, text, note) for each positional citation that wraps across a line of a
     prose paragraph; a table row, a heading, a code block and a skipped line
     end a paragraph, so no phrase is read across them. With `code`, a Markdown
-    page's code blocks and code spans are code, which holds no position."""
-    found: list[tuple[int, str]] = []
+    page's code blocks and code spans are code, which holds no position. A member's
+    section number is a breach, as on one line; every other position is a note."""
+    found: list[tuple[int, str, str, bool]] = []
     paragraph: list[tuple[int, str]] = []
     blocks = _code_lines(lines, code)
     prose = _prose_lines(lines) if code else lines
 
     def close() -> None:
         if len(paragraph) > 1:
-            joined, starts = "", []
+            joined, starts, written = "", [], ""
             for number, line in paragraph:
                 starts.append((len(joined), number))
                 joined += prose[number - 1].strip() + " "
+                # the same text with its code spans, where a member's name may stand
+                written += line.strip() + " "
             # a position two patterns read is reported once, by the first
             taken: list[tuple[int, int]] = []
             for kind, pattern in _POSITIONS:
@@ -2189,11 +2322,31 @@ def _wrapped_positions(
                         following = [offset for offset, number in starts if number > first]
                         if first == last or (following and _label_place(joined[: following[0]], end, domain)):
                             continue
-                    if pattern is not _SECTION_SIGN and _domain_text(pattern, joined, match, domain):
+                    member = pattern in (_MEMBER_SECTION, _MEMBER_NUMBERED_HEADING)
+                    if member:
+                        # as on one line: a name the member list holds, no unit after the number
+                        if not _member_section(match["name"], match["number"], domain) or _UNIT_AFTER.match(
+                                joined, match.end()):
+                            continue
+                        note = domain is None or domain.members is None
+                    elif _domain_text(pattern, joined, match, domain):
                         continue
+                    else:
+                        named = written if len(written) == len(joined) else joined
+                        note = not (pattern is _SECTION_WORD
+                                    and _listed_member_before(named[: match.start()], domain))
+                        if note and pattern is _SECTION_WORD and _listed_member_after(named, match.end(), domain):
+                            # "section 9 of" and the member, which may open the next line
+                            note = False
+                            after = _MEMBER_AFTER.match(named, match.end())
+                            last = max(number for offset, number in starts if offset < after.end())
+                        elif not note:
+                            # the member that names the section may end the line before
+                            before = _MEMBER_BEFORE.search(named[: match.start()])
+                            first = max(number for offset, number in starts if offset <= before.start(1))
                     if first != last:
                         at = max(number for offset, number in starts if offset <= match.start(group))
-                        found.append((at, kind, " ".join(match.group(group).split())))
+                        found.append((at, kind, " ".join(match.group(group).split()), note))
                         taken.append(match.span(group))
         paragraph.clear()
 
@@ -4280,7 +4433,7 @@ def _located_advice(
     if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
         for token in re.findall(r"\S+", line):
             if breach.text in token and _method_address(token, repository) and "/" in token:
-                return replace(breach, advice=_METHOD_ADVICE)
+                return replace(breach, advice=_METHOD_ADVICE, note=False)
     return breach
 
 
@@ -5184,11 +5337,17 @@ def check_references(
             f"{_shown(bound.definition, bound.root)} --write` writes it"
         ))
 
+    # The two classes: a note rests on reading prose and never fails the check.
+    notes = [breach for breach in breaches if breach.note]
+    breaches = [breach for breach in breaches if not breach.note]
     totals = {kind: 0 for kind in KINDS}
     by_file: dict[str, dict[str, int]] = {}
     for breach in breaches:
         totals[breach.kind] += 1
         by_file.setdefault(breach.path, {kind: 0 for kind in KINDS})[breach.kind] += 1
+    note_totals = {kind: 0 for kind in KINDS}
+    for note in notes:
+        note_totals[note.kind] += 1
     problems = {path for path, _ in bound.problems}
     files_checked = sum(len(value) for key, value in places.items() if key not in SKIPPED_PLACES)
     # The authored pages read: every file checked but the Product Definitions.
@@ -5254,6 +5413,10 @@ def check_references(
         "breach_count": len(breaches),
         "by_file": dict(sorted(by_file.items())),
         "breaches": [breach.as_dict() for breach in breaches],
+        "note_totals": note_totals,
+        "note_count": len(notes),
+        "files_with_notes": len({note.path for note in notes}),
+        "notes": [note.as_dict() for note in notes],
     }
     report["valid"] = not breaches and not report["invalid"]
     if report["standing"] == "measure":
@@ -5261,10 +5424,16 @@ def check_references(
     return report
 
 
+NOTES_SUMMARY = (
+    "notes never fail the check: read each once, and where one is a real citation, write it as its "
+    "message says"
+)
+
+
 def render_text(report: dict[str, Any]) -> str:
-    """One line per breach, each invalid entry and each entry not read, then the
-    summary, the declared surfaces not yet written, the summary by kind, and the
-    standing of a measure."""
+    """One line per breach, each invalid entry and each entry not read, then one line per note,
+    each opening "note:", then the summary, the declared surfaces not yet written, the summary by
+    kind of the breaches and of the notes, and the standing of a measure."""
     lines = [
         f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
         for item in report["breaches"]
@@ -5274,6 +5443,11 @@ def render_text(report: dict[str, Any]) -> str:
     lines += [
         f"unresolved: {item['path']}:{item['line']}: {item['text']}: {item['reason']}"
         for item in report.get("citations_unresolved", [])
+    ]
+    notes = report.get("notes", [])
+    lines += [
+        f"note: {item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
+        for item in notes
     ]
     # The declared surfaces not yet written, also beside the summary, where a reader of it sees them.
     unwritten = [item["path"] for item in report.get("not_read", []) if item["reason"] == NOT_YET_WRITTEN]
@@ -5286,6 +5460,7 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         f"{report['breach_count']} breaches in {report['files_with_breaches']} of "
         f"{report['files_checked']} checked files"
+        + (f"; {len(notes)} notes in {report.get('files_with_notes', 0)} files" if notes else "")
         + (f"; checked files by place: {checked}" if checked else "")
         + (f"; files not checked by place: {skipped}" if skipped else "")
         + (f"; {len(report['invalid'])} invalid" if report.get("invalid") else "")
@@ -5296,6 +5471,12 @@ def render_text(report: dict[str, Any]) -> str:
     lines.append(
         "by kind: " + ", ".join(f"{kind} {count}" for kind, count in report["totals"].items())
     )
+    if notes:
+        lines.append(
+            "notes by kind: "
+            + ", ".join(f"{kind} {count}" for kind, count in report.get("note_totals", {}).items() if count)
+            + f"; {NOTES_SUMMARY}"
+        )
     basis = report.get("basis_standards") or {}
     if basis and not basis.get("read"):
         lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
@@ -5519,7 +5700,7 @@ def render_citations(listing: dict[str, Any]) -> str:
 
 def exit_status(report: dict[str, Any]) -> int:
     """2 where the report is invalid; 0 where the pages keep the rule or the report
-    is a measure; else 1."""
+    is a measure; else 1. Notes never change it: only breaches fail the check."""
     if report.get("invalid"):
         return 2
     return 0 if report["valid"] or report.get("standing") == "measure" else 1
