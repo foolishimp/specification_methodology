@@ -11,6 +11,7 @@ Wanted:
 1. The basis and the pins moved to rc.12 in their binding places, by the move script of the last ticket (D276), and the release's own step for a move within the version line run where it can run.
 2. Each note read once: one that is a real citation written by its link or its id; each other kept, with its reason.
 3. The names record written by the command, and the check on rc.12 a predicate with no breach.
+4. Added on 4 December, after the staged check on rc.12 stopped every product that records adoption at its first reference check: the framework writes the method's names record of such a product before it runs the method's reference check, as rc.12's check needs; and the reference check's scenario line breaks rc.12's rule as it broke rc.10's.
 
 Done when:
 
@@ -30,12 +31,12 @@ Not in this ticket:
 
 ## Triage, by hand
 
-- kind: chore
-- class: realization_refactor
-- enters: code
+- kind: bug
+- class: design_reframe
+- enters: design
 - ends: code
 
-It is a move of configuration: the release and the pins Builder is bound to change in their binding places, and the citations the new check reads are repaired by name. No requirement, design decision, intent or product sentence changes; the check and the tests are the proof of no upstream drift.
+Triaged first as a chore and a realization_refactor: a move of configuration, with the citations the new check reads repaired by name. The staged check on rc.12 showed otherwise: rc.12's check needs a names record that the framework does not write, so the framework cannot build a product that records adoption, and set-up records it. It enters at the design: REQ-METHOD-007 already asks for the method's own reference check, run by the method's manager, and on rc.12 that check is `stdo record-names --write` and then `stdo check-references` (SPEC_METHOD, Citing and checking), so no requirement changes. A new decision, the code and the tests follow. The intent and the product definition do not change.
 
 ## How it is worked
 
