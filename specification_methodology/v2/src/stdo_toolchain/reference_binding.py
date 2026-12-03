@@ -3889,6 +3889,16 @@ def _mapped_number(heading_map: dict[tuple[str, str], tuple[str, str]], member: 
     return None
 
 
+def _paragraph_before(lines: list[str], number: int) -> str:
+    """The line before line `number` where line `number` continues its paragraph, else ""."""
+    if number < 2 or number > len(lines):
+        return ""
+    line, before = lines[number - 1], lines[number - 2]
+    if not before.strip() or not line.strip() or _PARAGRAPH_END.match("\n" + line) or _HEADING.match(before):
+        return ""
+    return before
+
+
 def _paragraph_after(lines: list[str], number: int) -> str:
     """The lines of a paragraph after line `number`, to its end: a blank line or a line that
     opens a list item, a quotation, a table row or a heading."""
@@ -3919,6 +3929,7 @@ def _named_subsection(line: str, after: int, member: str, basis_root: Path | Non
 def _located_advice(
     breach: Breach, line: str, heading_map: dict[tuple[str, str], tuple[str, str]] | None, repository: str,
     basis_root: Path | None = None, page: Path | None = None, moved: Any = None, following: str = "",
+    preceding: str = "",
 ) -> Breach:
     """A section number, a numbered anchor or a release version given the advice its place
     asks: a link into a release of the method is told to cite the standard in plain words,
@@ -3927,6 +3938,12 @@ def _located_advice(
     map gives, and a number on a line that names no member is told so."""
     if breach.kind == "section-number" and heading_map is not None and not breach.advice:
         number = re.search(r"\d+(?:\.\d+)*[A-Z]?", breach.text)
+        at = line.find(breach.text)
+        member_before = re.search(r"\b([A-Z][A-Z0-9_]{2,})(?:\.md)?`?\s*$", preceding)
+        if (member_before and at >= 0 and not line[:at].strip(" \t([`'\"*_")
+                and not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line)):
+            # the member wraps onto the line before, directly before the number: the line names it
+            line = member_before[1] + " " + line
         if not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
             return replace(breach, advice=(
                 f"{KINDS['section-number']}, with the member's name: the line names no member, so its number "
@@ -4764,7 +4781,7 @@ def check_references(
         found = [
             _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
                             heading_map, bound.method_repository, basis_root, path, moved,
-                            _paragraph_after(lines, breach.line))
+                            _paragraph_after(lines, breach.line), _paragraph_before(lines, breach.line))
             for breach in found
         ]
         found.sort(key=lambda breach: breach.line)

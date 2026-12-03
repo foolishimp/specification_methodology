@@ -3610,6 +3610,8 @@ class MethodTreeLinksAndWrappedWords(unittest.TestCase):
         "And [the envelope](../ACTIVATION.md#2-context-construction-under-an-envelope).\n"  # 4
         "A blocker is decided by `EVALUATION.md` section 5, When a finding blocks\n"  # 5
         "promotion.\n"  # 6
+        "\nEach change is recorded as a changed basis (`ACTIVATION.md`\n"  # 8
+        "section 2).\n"  # 9
     )
 
     def report(self, root: Path) -> tuple[Path, Store, dict]:
@@ -3635,7 +3637,8 @@ class MethodTreeLinksAndWrappedWords(unittest.TestCase):
                 "[the envelope](../ACTIVATION.md#2-context-construction-under-an-envelope)",
                 "ACTIVATION, Context construction under an envelope").replace(
                 "`EVALUATION.md` section 5, When a finding blocks\npromotion",
-                "EVALUATION, When a finding blocks\npromotion"))
+                "EVALUATION, When a finding blocks\npromotion").replace(
+                "(`ACTIVATION.md`\nsection 2)", "(ACTIVATION, Context construction under an\nenvelope)"))
             report = check_references(definition, store=store)
             self.assertEqual((report["valid"], report["invalid"]), (True, []), render_text(report))
 
@@ -3645,6 +3648,13 @@ class MethodTreeLinksAndWrappedWords(unittest.TestCase):
             advice = {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
             self.assertIn("EVALUATION, When a finding blocks promotion, the heading the line names after the number",
                           advice[(5, "section-number")])
+
+    def test_a_member_named_at_the_end_of_the_line_before_the_number_is_the_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            _, _, report = self.report(Path(temporary))
+            advice = {(item["line"], item["kind"]): item["instead"] for item in report["breaches"]}
+            self.assertNotIn("the line names no member", advice[(9, "section-number")])
+            self.assertIn("ACTIVATION, Context construction under an envelope", advice[(9, "section-number")])
 
 
 class PositionsInCode(unittest.TestCase):

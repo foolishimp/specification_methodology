@@ -991,9 +991,10 @@ numbered heading of the method's earlier release, at every level of its
 standards, frame pages and plugin pages, to the page, heading and anchor
 that hold its section now, the check reads it. A dead citation of a numbered
 anchor is given the place the map holds for it, or told that the map holds
-none. A section number on a line that names a member is given the heading
-the line names in words after the number where the member holds it, also
-where the words wrap onto the next line of the paragraph, and
+none. A section number on a line that names a member, or that opens with
+the number after a member that ends the paragraph's line before, is given
+the heading the line names in words after the number where the member holds
+it, also where the words wrap onto the next line of the paragraph, and
 otherwise the heading the map gives for that number; a number below a mapped heading, such as `2.4` where
 the earlier release numbered only `2`, is given that section's heading and
 told that no heading carried the number. A section number on a line that
