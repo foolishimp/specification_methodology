@@ -2348,8 +2348,9 @@ def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
 
 def _own_revision(kind: str, value: str) -> bool:
     """A declaration's revision coordinate, such as `revision 1`, which a located binding
-    place, such as a frame basis, holds for the declaration it is."""
-    return kind == "release-version" and re.fullmatch(r"(?:[Rr]evision|[Rr]ev\.)\s+v?\d+", value) is not None
+    place, such as a frame basis, holds for the declaration it is: a whole number, never a
+    version, so `revision v3` or `rev. 3.3.0` stays a release name."""
+    return kind == "release-version" and re.fullmatch(r"(?:[Rr]evision|[Rr]ev\.)\s+\d+", value) is not None
 
 
 def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_part: bool = False) -> bool:

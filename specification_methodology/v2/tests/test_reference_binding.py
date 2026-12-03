@@ -6693,6 +6693,15 @@ class FourthColdReview(unittest.TestCase):
                           f"# Project Reference-Frame Basis\n\n## Declaration And Authority\n\n{filled}\n")
                     keep_names_current(definition)
                     self.passes(definition)
+            # a version written as a revision is still a release name
+            for value in ("revision v3", "rev. v2"):
+                with self.subTest(value=value):
+                    write(root / "specification/REFERENCE_FRAME_BASIS.md",
+                          f"# Project Reference-Frame Basis\n\n## Declaration And Authority\n\n"
+                          f"{re.sub(r'`<revision>`', value, line)}\n")
+                    keep_names_current(definition)
+                    self.assertEqual([item["kind"] for item in self.found(definition, "specification/REFERENCE_FRAME_BASIS.md")],
+                                     ["release-version"])
 
 
 if __name__ == "__main__":
