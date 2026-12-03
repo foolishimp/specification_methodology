@@ -318,7 +318,7 @@ const checkable = (ws: Workspace): Flow<{ readonly ws: Workspace; readonly said:
         : { ws: { ...ws, graph: without(ws.graph, "references") }, said: [NO_REFERENCES] })))
 
 /** The run's words where a reference check of the run measured the product's pages: once, with how many lines the measures found, and how many notes apart where they listed any (REQ-METHOD-007, D274, D283). */
-export const measuredWords = (definition: string, lines: number, notes = 0): string =>
+export const measuredWords = (definition: string, lines: number, notes: number): string =>
   `The method's reference check measured this product's pages and judged none, since the definition file ${definition} records no adoption of its rule: it found ${lines} ${lines === 1 ? "line that cites" : "lines that cite"} by a copied value or a position${notes === 0 ? "" : `, and ${notes} ${notes === 1 ? "note" : "notes"}, read once and never a failure`}; stdo check-references --definition ${definition} lists them.`
 
 /** The run's words where a reference check of the run listed places of the product it did not read: once, each place with the method's reason (REQ-METHOD-007, D279). */
