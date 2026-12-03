@@ -403,7 +403,10 @@ move's citers before making it; `stdo retarget` moves a page the definition
 locates with those fields. A plain citation binds the longest heading
 whose words it carries; words that two headings of one member hold cite
 neither and are reported. A heading, anchor, alias, id or row inside a
-fenced block, a code span or an HTML comment declares nothing. A page that
+fenced block, a code span or an HTML comment declares nothing. It reads a
+Markdown page as CommonMark renders it, by the bundled parser
+markdown-it-py, so a link or definition inside a blockquote or a list item
+counts and escaped HTML declares no anchor. A page that
 `what.dependencies` locates is read wherever it lies. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
@@ -510,8 +513,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 321,706 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 290,852 words, 67 files |
+| whole payload | 456,324 words, 77 files | 321,807 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 290,889 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
@@ -530,7 +533,9 @@ archive `stdo-purpose-context-v<version>.zip`; the STDO Skills archive
 `stdo-skills-v<version>.zip`; and the cohort record
 `cohort-release-v<version>.json`. The manager behaves as in 3.1.0 under its
 own version, the wheel version, except as Changes to the manager says; its
-third-party wheels and constraints are those of 3.1.0.
+third-party wheels and constraints are those of 3.1.0 with two added, which
+the reference check reads Markdown with: markdown-it-py 4.3.0 and mdurl
+0.1.2, each under the MIT licence.
 
 The manager, its offline runtime and its constraints are for CPython 3.13,
 whose tag their names carry as `cp313` and `python313`. Getting Started's
@@ -564,4 +569,5 @@ consumer adoption remain separate. The session controls that
 `plugins/spec/references/HOST_BINDING.md` describes were inspected on Claude
 Code 2.1.306 and Codex 0.164.0. Installing the release changes no global
 installation or existing consumer selection.
-The [licence](../LICENSE) and third-party notices apply.
+The [licence](../LICENSE) applies, and so does each third-party package's
+own licence, which the offline runtime's `THIRD_PARTY_NOTICES.md` lists.
