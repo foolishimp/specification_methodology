@@ -1,0 +1,16 @@
+...F.............
+======================================================================
+FAIL: test_a_move_into_a_path_with_a_space_by_the_command_the_message_writes (test_reference_binding.RepairsTheMessagesName.test_a_move_into_a_path_with_a_space_by_the_command_the_message_writes)
+The rc.12 rehearsal's defect: a command a message writes names a path with a space as one
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4960, in test_a_move_into_a_path_with_a_space_by_the_command_the_message_writes
+    self.assertIn("'specification/requirements/fee rules/billing.md' --write`", advice)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "'specification/requirements/fee rules/billing.md' --write`" not found in "write [rates](<fee rules/billing.md#mooring-rates>): mooring-rates is now in specification/requirements/fee rules/billing.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/billing.md specification/requirements/fee rules/billing.md --write` rewrites every citer of what moved from it; specification/requirements/billing.md, which the link's path names, does not exist"
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.924s
+
+FAILED (failures=1)
+exit=1

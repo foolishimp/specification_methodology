@@ -1,0 +1,30 @@
+FF
+======================================================================
+FAIL: test_the_commands_retarget_names_run_as_written (test_reference_binding.RepairsTheMessagesName.test_the_commands_retarget_names_run_as_written)
+The rc.12 rehearsal: the commands `stdo retarget` names in its own reasons and errors
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4960, in test_the_commands_retarget_names_run_as_written
+    self.assertIn("`stdo retarget --definition stdo_default.json specification/requirements/billing.md "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "<new page> --write`", reason)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`stdo retarget --definition stdo_default.json specification/requirements/billing.md <new page> --write`' not found in 'name the page specification/requirements/billing.md became: stdo retarget specification/requirements/billing.md <new page>'
+
+======================================================================
+FAIL: test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor (test_reference_binding.SameWordHeadingsAreTheAuthorsChoice.test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor)
+The rc.12 rehearsal's defect: another page holding a heading with the same words made
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7228, in test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor
+    self.assertIn(f"`stdo retarget --definition stdo_default.json specification/requirements/storage.md#"
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  f"{anchor} <new page>#<anchor> --write`", item["reason"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`stdo retarget --definition stdo_default.json specification/requirements/storage.md#acceptance <new page>#<anchor> --write`' not found in 'specification/requirements/storage.md still holds acceptance, so the citation resolves where it is and no move of it is known; where the heading meant moved, name its new place: stdo retarget specification/requirements/storage.md#acceptance <new page>#<anchor>'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.046s
+
+FAILED (failures=2)
+exit=1

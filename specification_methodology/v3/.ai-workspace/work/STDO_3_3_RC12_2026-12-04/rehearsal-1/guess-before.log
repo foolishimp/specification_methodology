@@ -1,0 +1,28 @@
+...F
+======================================================================
+FAIL: test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor (test_reference_binding.SameWordHeadingsAreTheAuthorsChoice.test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor)
+The rc.12 rehearsal's defect: another page holding a heading with the same words made
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7198, in test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor
+    self.assertEqual((result["changes"], result["written"]), ([], []), result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([{'path': 'specification/requirements/prob[133 chars]md']) != ([], [])
+
+First differing element 0:
+[{'path': 'specification/requirements/prob[91 chars]ce'}]
+[]
+
++ ([], [])
+- ([{'form': 'link',
+-    'line': 3,
+-    'path': 'specification/requirements/probe.md',
+-    'text': 'storage.md#acceptance',
+-    'to': 'plots.md#acceptance'}],
+-  ['specification/requirements/probe.md']) : {'kind': 'stdo.retarget', 'definition': '/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.12-work/parser/tmp/tmpnpghscru/stdo_default.json', 'old': 'specification/requirements/storage.md#acceptance', 'new': None, 'changes': [{'path': 'specification/requirements/probe.md', 'line': 3, 'form': 'link', 'text': 'storage.md#acceptance', 'to': 'plots.md#acceptance'}], 'not_changed': [], 'kept': [], 'files': 1, 'written': ['specification/requirements/probe.md'], 'names_record': {}}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.123s
+
+FAILED (failures=1)
+exit=1

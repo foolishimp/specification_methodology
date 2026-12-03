@@ -1,0 +1,21 @@
+....F
+======================================================================
+FAIL: test_the_listing_names_the_alias_chosen_not_a_position (test_reference_binding.SameWordHeadingsAreTheAuthorsChoice.test_the_listing_names_the_alias_chosen_not_a_position)
+The rc.12 rehearsal: after the author's alias and an insert above, `--cited` of the alias
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7219, in test_the_listing_names_the_alias_chosen_not_a_position
+    self.assertEqual(listing["target"], "specification/requirements/storage.md#cold-store-acceptance")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'specification/requirements/storage.md#acceptance-1' != 'specification/requirements/storage.md#cold-store-acceptance'
+- specification/requirements/storage.md#acceptance-1
+?                                                 --
++ specification/requirements/storage.md#cold-store-acceptance
+?                                       +++++++++++
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.160s
+
+FAILED (failures=1)
+exit=1
