@@ -10,8 +10,8 @@ This guide belongs to the exact native cut that ships it, which the
 adoptable SDLC default and separate Skills/Purpose Context setup. An existing
 Product retains its selected complete method and frame basis until its own
 authorized adoption. An existing Product that moves its basis to this release
-is measured by `stdo check-references`, repairs its pages under its own work
-item, and then records its adoption of SPEC_METHOD, Reference binding, in
+is measured by `stdo check-references`, repairs its breaches and reads its
+notes once under its own work item, and then records its adoption of SPEC_METHOD, Reference binding, in
 its Product Definition, at `constitution.stdo.adopted`; from then on, after
 editing pages, it runs `stdo record-names --write`, then `stdo
 check-references`. From another version line it first sets
@@ -741,7 +741,8 @@ stdo check-references --definition stdo_default.json
 `stdo record-names` writes the names record the check judges a renamed or
 removed heading, page or id by. After editing pages, run `stdo record-names
 --definition stdo_default.json --write`, then `stdo check-references
---definition stdo_default.json`, and repair each breach.
+--definition stdo_default.json`, repair each breach and read each note
+once.
 
 Read the Product Definition and frame-basis template guides from that same
 installed cut when completing this release-specific setup. The installed

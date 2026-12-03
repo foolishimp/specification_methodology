@@ -166,7 +166,7 @@ list its citers with `stdo check-references --cited`. A renamed heading keeps
 its earlier anchor as an alias on the line directly after it, so no citer
 changes; `stdo retarget` rewrites the citers of a moved or renamed page. After
 editing pages and before closing the work, run `stdo record-names --write`,
-then `stdo check-references`, and repair each breach.
+then `stdo check-references`, repair each breach and read each note once.
 Source: [SPEC_METHOD, Citing and checking](SPEC_METHOD.md#citing-and-checking).
 
 Close the repair/work claim when its applicable conjunction is satisfied and

@@ -686,8 +686,8 @@ earlier name as an alias, an anchor on the one line directly after the
 heading, such as `<a id="units-of-measure"></a><a id="measurement-units"></a>`
 after `## Units and quantities`; each rename adds one. After editing pages
 and before closing the work, run `stdo record-names --write` and `stdo
-check-references` and repair each breach; `stdo retarget` rewrites the
-citers of a moved page or section (P3, P5).
+check-references`, repair each breach and read each note once; `stdo
+retarget` rewrites the citers of a moved page or section (P3, P5).
 
 #### What the rule binds
 

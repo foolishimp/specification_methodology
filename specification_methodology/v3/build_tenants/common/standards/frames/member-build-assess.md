@@ -26,7 +26,7 @@ Read first, in bytes:
 
 - [FOUNDATIONS, Imports between members](../FOUNDATIONS.md#imports-between-members): 3145.
 - [FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law): 13394.
-- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1166.
+- [SPEC_METHOD, Citing and checking](../SPEC_METHOD.md#citing-and-checking): 1187.
 
 Acquire when material:
 
@@ -70,7 +70,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 263908; read first 17705; bound outside the routes 46237.
+Bytes: routes 263929; read first 17726; bound outside the routes 46237.
 
 Independence: where the member's assessment must be independent, its author's self-review is construction output and cannot stand in for it ([EVALUATION, Independent assessment](../EVALUATION.md#independent-assessment)).
 

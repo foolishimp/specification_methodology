@@ -58,7 +58,7 @@ Acquire when material, in bytes:
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [REFERENCE_FRAME, RF-002 Finite attention](../REFERENCE_FRAME.md#rf-002-finite-attention): 737.
 - [REFERENCE_FRAME, RF-014 Capability fit](../REFERENCE_FRAME.md#rf-014-capability-fit): 790.
-- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 7107.
+- [SPEC_METHOD, Reference binding](../SPEC_METHOD.md#reference-binding): 7128.
 
 Read first: the Orientation and the [common parts](../README.md#common-parts-of-every-shipped-declaration) (15397 bytes).
 
@@ -87,7 +87,7 @@ Read first: the Orientation and the [common parts](../README.md#common-parts-of-
 
 ## Capability Envelope
 
-Bytes: routes 296501; read first 0; bound outside the routes 31937.
+Bytes: routes 296522; read first 0; bound outside the routes 31937.
 
 [Common lines](../README.md#capability-envelope).
 

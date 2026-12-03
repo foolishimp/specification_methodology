@@ -2954,7 +2954,7 @@ class SamePageCitations(unittest.TestCase):
         self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[12])
         self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[15])
         words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
-        self.assertIn("such as `(Intake)`, or by an earlier name its alias keeps, is an unlinked citation", words)
+        self.assertIn("such as `(Intake)`, or by an earlier name its alias keeps, an unlinked citation", words)
         self.assertIn("or an earlier name its alias keeps, or the words one of its paragraphs", words)
 
 
@@ -6106,16 +6106,27 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     )
 
     def test_the_reference_check_shows_each_forbidden_form_in_code(self) -> None:
-        """REPAIR11 B2: in PRODUCT_DEFINITION, Reference check, every forbidden form shown as an
-        example sits in a code span, never in running prose a model could copy."""
+        """REPAIR11 B2 and the Executive's ruling on the section's shape: in PRODUCT_DEFINITION,
+        Reference check, a forbidden form is described in words, and shown only in the one bounded
+        part titled as the forms the check reports, there in a code span, never in running prose a
+        model could copy."""
         text = self.section("standards/PRODUCT_DEFINITION.md", "reference-check")
-        spans = [match.span(2) for match in re.finditer(r"(`+)(.+?)\1", text)]
+        bounded = self.section("standards/PRODUCT_DEFINITION.md", "forms-the-check-reports")
+        self.assertTrue(bounded and text.endswith(bounded), "the bounded part closes the section")
+        outside = text[: len(text) - len(bounded)]
+        self.assertEqual([example for example in self.FORBIDDEN_EXAMPLES if example in outside], [])
+        spans = [match.span(2) for match in re.finditer(r"(`+)(.+?)\1", bounded)]
         prose = []
         for example in self.FORBIDDEN_EXAMPLES:
-            for match in re.finditer(re.escape(example), text):
+            for match in re.finditer(re.escape(example), bounded):
                 if not any(start <= match.start() and match.end() <= end for start, end in spans):
-                    prose.append(text[max(0, match.start() - 40): match.end() + 20])
+                    prose.append(bounded[max(0, match.start() - 40): match.end() + 20])
         self.assertEqual(prose, [])
+        # what an author writes and what fails come first: the two classes, then the table of kinds
+        self.assertLess(text.index("A note is a form whose standing needs a guess at what prose means"),
+                        text.index("| Kind | A breach | A note |"))
+        self.assertIn("repair each breach and read each note once",
+                      self.section("standards/SPEC_METHOD.md", "citing-and-checking"))
 
     def test_no_known_limit_remains_but_the_two_the_executive_accepted(self) -> None:
         """REPAIR11 B4 and R-B2: what was stated as a known limit is built; the check's scope,
@@ -6214,7 +6225,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         """The fourth cold review's 5: a code span that names a standard's heading,
         `MEMBER.md#anchor`, names one the standard holds; a numbered anchor in a code span stands
         only as the earlier release's anchor the heading map describes or as a form the
-        Reference check section names as forbidden."""
+        part of Reference check that shows the forms the check reports."""
         standards = SOURCE / "standards"
         targets = reference_binding._Targets()
         found: list[tuple[str, int, str]] = []
@@ -6222,7 +6233,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
             relative = page.relative_to(SOURCE).as_posix()
             text = page.read_text(encoding="utf-8")
             lines = text.splitlines()
-            forms = (reference_binding._section_lines(lines, {"reference-check"})
+            forms = (reference_binding._section_lines(lines, {"forms-the-check-reports"})
                      if relative == "standards/PRODUCT_DEFINITION.md" else set())
             for match in re.finditer(r"`([^`\n]*#[A-Za-z0-9][\w.-]*)`", text):
                 line = text.count("\n", 0, match.start()) + 1

@@ -128,6 +128,13 @@ which installs it. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap`, `ticket-build` and `member-build-assess` frames
 and Getting Started's New Project route to the rule.
 
+The check reports two classes. A breach, decided from the form of the text
+alone, such as a dead citation, a numbered heading or a copied release,
+fails a predicate. A note rests on what prose means, such as an ordinal, a
+direction or a version that copies no binding: the report lists and counts
+it apart, its message says what to write where it is a real citation, and
+it never fails the check.
+
 The check does not decide two things that only meaning tells apart from
 domain prose, an ordinal before a noun that names neither a part of a page
 nor an element kind and prose that names a section's subject without a
@@ -170,7 +177,7 @@ admitted work item, in this order:
    `stdo adopt --dry-run`, `stdo adopt` with the plan's digest and
    `stdo sync` move and install the basis.
 2. Run `stdo check-references`. Until the Product records adoption it
-   measures the pages, lists each breach and exits 0.
+   measures the pages, lists each breach and each note and exits 0.
 3. Rewrite each citation of a numbered heading or anchor of the earlier
    release to the heading that
    [the heading map](../plugins/spec/references/HEADING_MAP.md) gives: a
@@ -181,12 +188,14 @@ admitted work item, in this order:
    a section number on a line that names the member is given the heading
    the line names after it, or the one the map gives; a number on a line
    that names no member is told to name one.
-4. Repair every other breach by name: the basis is called the basis, an
-   exact identity moves to its one binding place, and a position becomes
-   the heading, row or id it stands for.
+4. Repair every other breach by name: the basis is called the basis, and
+   an exact identity moves to its one binding place. Read each note once;
+   where one is a real citation, write the heading, row or id it stands
+   for, as its message says.
 5. Record the adoption at `constitution.stdo.adopted`, run
    `stdo record-names --write`, then `stdo check-references`, which is now a
-   predicate over the pages and passes with no breach.
+   predicate over the pages. The move is done when it reports 0 breaches;
+   notes do not fail it.
 
 ## Breaking changes
 
@@ -501,8 +510,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 323,174 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,493 words, 67 files |
+| whole payload | 456,324 words, 77 files | 321,706 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 290,852 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution

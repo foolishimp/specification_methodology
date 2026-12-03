@@ -486,400 +486,413 @@ a refusal for missing acceptance as one for a defective basis (P5, P6).
 
 `check-references --definition <definition> [--json] [--cited <target>] [<path> ...]` checks
 the authored pages of one Product against
-[SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding). It
-reports each breach as `<path>:<line>: <kind>: <text found>: <what the
-rule asks instead>`, then a summary by kind; `--json` gives the same report
-as data. It exits 0 when it finds no breach or its report is a measure, 1
-when it finds a breach the rule binds, and 2 when the definition cannot be
-read or the report is invalid. It reads files only and writes nothing; it
-reads the basis's standards where the store holds the basis, and the report
-says when it does not. A predicate whose pages cite the method's standards
-in plain words cannot judge those citations without them, so its report on
-a store that does not hold the basis is invalid and names `stdo sync`,
-which installs it; a measure keeps the note (P5, P3).
+[SPEC_METHOD, Reference binding](SPEC_METHOD.md#reference-binding), whose
+Citing and checking states what an author writes. It reads files only and
+writes nothing (P3, P6).
 
-The command learns what to read from the Product Definition and from
+It reports two classes, each as `<path>:<line>: <kind>: <text found>: <what
+to write instead>`, then a count of each by kind; `--json` gives the same
+report as data, with `breaches` and `notes` in one record shape. A breach is
+decided from the form of the text alone and fails the check. A note is a
+form whose standing needs a guess at what prose means: its line opens
+`note:`, its message says it is a note and what to write where it is a real
+citation, and it never changes the exit status.
+
+| Kind | A breach | A note |
+|---|---|---|
+| `dead-citation` | a link, id, plain citation or Product Definition field that resolves to nothing | never |
+| `double-declaration` | a second declaration of an id | never |
+| `numbered-heading` | a heading that carries a number | never |
+| `numbered-anchor` | a link to a numbered heading's anchor, or to the anchor of a heading whose words another heading of its page holds | never |
+| `version-in-name` | a version inside a file, index, artifact or identifier name | never |
+| `release-version` | the method's release, or a version the basis or a binding place holds, outside its binding place | any other version that prose names |
+| `content-digest` | 40 or 64 hexadecimal characters, or fewer where they open a value a binding place holds or stand beside the method's release | any other short hexadecimal token |
+| `section-number` | a section number beside a member the basis lists | one beside no member the basis lists |
+| `line-range` | a page's path with a line, or a link to a line | a line or line range that prose names |
+| `ordinal` | an index into a list in a JSON Pointer of the Product Definition | every other position that prose names |
+| `unlinked-citation` | never | a heading of the same page named without a link |
+
+It exits 0 when a predicate finds no breach and whenever the report is a
+measure, 1 when a predicate finds a breach, and 2 when the definition
+cannot be read or the report is invalid. It reads the basis's standards
+where the store holds the basis and says when it does not; a section number
+is then a note, since the member list is unread. A predicate whose pages
+cite the method's standards in plain words cannot judge those citations
+without them, so its report on a store that does not hold the basis is
+invalid and names `stdo sync`, which installs it; a measure says so (P5,
+P3).
+
+#### What the check reads
+
+The check learns what to read from the Product Definition and from
 properties of the files, and keeps no list of waived files (P6, P3):
 
-- the authored surfaces are the definition's goals, WHAT, HOW (the common
-  entries and each build tenant's design and implementation; a tenant's
-  root is its territory, not a surface), reference-frame bases and agent
-  bootstrap targets, with any URI fragment dropped; a `<path>` narrows the
-  check to the surfaces under it;
-- a build tenant's `fixtures` locate its check fixtures, the test inputs
-  that hold a breach on purpose, each inside the tenant's root and not the
-  root itself, or the check refuses; the report lists them and does not
-  check them, and a breach in a test input anywhere else counts;
-- the ticket, comment and sprint roots the definition declares are records
-  and are not read, nor is a version-control store (`.git`, `.hg`, `.svn`,
-  `.bzr`); no other folder is skipped by its name; a record root or check
-  fixtures that equal or contain a declared goals, WHAT, common HOW, design
-  or reference-frame-basis surface or a located page make the report
-  invalid, naming both;
-- a binding place, which is the Product Definition, a definition its
-  composition names, or a package manifest, a
-  release's record, which is the release note the installed-release
-  manifest designates, a changelog, or the one page of a Product on a
-  common HOW or implementation surface that declares `Kind: release note`
-  near its top, in a line or a table row, the page where a release states
-  its identity and its predecessors', a second such page making the report
-  invalid, and an evidence record, a file the
-  Product's attribute files mark `stdo-evidence`, such as a recorded
-  assessment or disposition, may hold versions, digests and versioned
-  names, a binding place never the method's release identity outside the
-  basis, save the method's own plugin manifests in its payload
+- Authored surfaces: the definition's goals, WHAT, HOW (the common entries
+  and each build tenant's design and implementation, not the tenant's
+  root), reference-frame bases and agent bootstrap targets, any URI
+  fragment dropped. A `<path>` narrows the check to the surfaces under it.
+- Check fixtures: test inputs that hold a breach on purpose, which a build
+  tenant's `fixtures` locate inside its root, not the root itself, or the
+  check refuses. They are listed and not checked; a test input elsewhere
+  counts.
+- Records: the ticket, comment and sprint roots the definition declares,
+  and a version-control store (`.git`, `.hg`, `.svn`, `.bzr`), are not
+  read; no other folder is skipped by its name. A record root or fixture
+  that equals or contains a declared surface or located page makes the
+  report invalid, naming both.
+- Binding places: the Product Definition, a definition its composition
+  names and a package manifest hold exact values, never the method's
+  release identity, save the method's own plugin manifests in its payload
   (`plugins/<plugin>/.claude-plugin/plugin.json` or `.codex-plugin` beside
-  the `standards/` that holds SPEC_METHOD), which hold its own version as
-  any Product's package manifest does; their positional references still
-  count, except in a quotation that an evidence record binds by its
-  digest, a JSON string whose sibling
-  `<field>_sha256` is the SHA-256 of its text, alone or with a line end,
-  which is text kept verbatim;
-- a page the Product Definition locates by a field as the binding place of
-  an exact identity the Product depends on, a composition's contract, a
-  reference-frame basis or a third-party dependency's page under
-  `what.dependencies` (with a fragment, only that section), read wherever it
-lies, on a declared surface or not, may hold the
-  exact versions, release URIs and digests of what it binds, never the
-  method's release identity, and a dependency's page also a two-part
-  version, such as a tool's least version, other than the basis's line;
-  its line names, versioned names and positional references still count;
-- a generated record (an installed-release manifest, a lock file or the
-  names record, each a JSON record by its kind, a JSON record whose own
-  `generated` field opens "generated by" and names the tool that writes
-  it, such as the frame manifest, or a file the Product's attribute files,
-  `.gitattributes`, mark `linguist-generated`), the frame generator's
-  marked regions and the bootstrap block in a declared target are not
-  checked; the same block anywhere else, such as the setup template it is
-  generated from, is authored;
-- text kept from a third party, a file named as a licence or notice, is not
-  an authored page, and on any surface is such text where the package
-  manifest of the package that holds it, a `package.json`, `pyproject.toml`
-  or `Cargo.toml` beside it or a plugin manifest in the `.claude-plugin` or
-  `.codex-plugin` directory beside it, declares the package's licence in a
-  `license` field;
-- a superseded record, a Markdown page on a design, common HOW or
-  implementation surface that declares `Status: superseded` near its top,
-  in a line or a table row, such as a superseded ADR, keeps the identities
-  and citations it was decided with: its exact values and dead citations are
-  not reported, and its positional references still count.
+  the `standards/` that holds SPEC_METHOD), which hold its own version.
+- Located pages: a page the definition locates by a field as the binding
+  place of an exact identity the Product depends on, a composition's
+  contract, a reference-frame basis or a dependency's page under
+  `what.dependencies` (with a fragment, only that section), is read
+  wherever it lies and may hold the exact values of what it binds, never
+  the method's release identity; a dependency's page also a two-part
+  version other than the basis's line.
+- A release's record (the release note the installed-release manifest
+  designates, a changelog, or the one page on a common HOW or
+  implementation surface that declares `Kind: release note` near its top,
+  in a line or a table row, a second making the report invalid), an
+  evidence record (a file the attribute files mark `stdo-evidence`) and a
+  superseded record (a Markdown page on a design, common HOW or
+  implementation surface that declares `Status: superseded` near its top)
+  may hold exact values and dead citations. A quotation an evidence record
+  binds by its digest, a JSON string whose sibling `<field>_sha256` is the
+  SHA-256 of its text, alone or with a line end, is not read.
+- Generated records are not read: an installed-release manifest, a lock
+  file and the names record, by their kind; a JSON record whose own
+  `generated` field opens "generated by" and names its tool; a file
+  `.gitattributes` marks `linguist-generated`; the frame generator's marked
+  regions; and the bootstrap block in a declared target, which is authored
+  anywhere else.
+- Third-party text is not read: a file named as a licence or notice, which
+  on any surface is such text where the package manifest beside it (a
+  `package.json`, `pyproject.toml` or `Cargo.toml`, or a plugin manifest in
+  the `.claude-plugin` or `.codex-plugin` directory) declares the package's
+  licence in a `license` field.
 
-No file name, folder name or attribute exempts the Product Definition, a
-definition its composition names, or a page other than a JSON file on a
-surface the definition declares as goals, WHAT, design, common HOW, a
-reference-frame basis or a bootstrap target, whatever its extension or
-none: there an attribute, a licence's name and a release note's name apply
-only to a JSON data record, and on an implementation surface to any page; a
-licence its package manifest declares and the page that declares itself the
-release's note keep the standing the list gives them. A `kind`
-or `generated` value makes a JSON file a binding place or a generated record
-only as this section's list states. A declared surface or located page that is a symlink
-and a page that is not UTF-8 text make the report invalid, as do a `<path>`
-that does not exist and a run, narrowed or not, that reads no authored
-page, only the Product Definition or nothing; a page is a Markdown, text or
-JSON file by its extension, or any file without a NUL byte. The report
-names each such entry, and the command exits 2 whatever the report's
-standing. A declared surface or located page not yet written, as in a
-Product under construction, a symlink inside a declared surface, which the
-check does not walk through, and a binary file that is not a page are not
-read. The report lists, in its text and as `not_read` in its data, every
-file and directory on a declared surface that it did not read, with the
-reason, so a valid report shows what it read; its text names each declared
-surface not yet written again beside its summary. A declared page the names
-record lists was written and read: where it is no longer there, the report
-lists it as gone, moved or removed, never as not yet written, and each field
-that locates it is a dead citation (P5, P6).
+In each such place every other report counts, positions included. No name
+or attribute exempts the Product Definition, a definition its composition
+names, or a page other than a JSON file on a goals, WHAT, design, common
+HOW, reference-frame-basis or bootstrap surface: there an attribute and a
+licence's or release note's name apply only to a JSON data record, and on
+an implementation surface to any page; a declared licence and the declared
+release note keep their standing. A `kind` or `generated` value places a
+JSON file only as this list states.
 
-The kinds of breach are a release or version name, a content digest, a
-version inside a file, index, artifact or identifier name, a section
-number, also one alone after a word that cites it, such as
-`as described in 4.2` or `see 3.1`, a link to a numbered heading's anchor
-or to the anchor a heading has by its place among the headings of its
-page with the same words, such as `#notes-1`, a heading that carries a
-number, an ordinal position (a numbered step, row, item, acceptance, law,
-condition or other part; an ordinal, opening or closing word that names a
-part of a page or a part of a named element; an ordinal that names any
-thing by its place in a list a direction from the citing text points to,
-or by its place in a declared list, such as `the value listed first`, which
-gives the order of a list a meaning that only a name holds; a
-part of a page named by its neighbour or by its direction from the citing
-text; a direction that alone stands for what it cites; `the former` or
-`the latter` before a mark or a verb; a part of a page placed by another
-place, such as `the paragraph before`, `the paragraph after its table` or
-`the table above the requirements`, where "before" or "after" is followed
-by no object, a pronoun, a part of a page, a name, a link or code, which
-"the table before anything else" is not; an element or a part of a page
-placed by what follows or precedes it, such as `the requirement that follows`;
-a place by its distance in the page, such as `earlier in this page`, or
-after its noun, such as `the waiver later on`; a JSON Pointer that names a
-member of a list by its index, such as `#/constitution/entrypoints/0`) and a line or line
-range, also where the words wrap across a line of a paragraph. A position names a place that an edit
-moves, not the thing, so a citation names the section, row or id instead.
-Code is not prose: in a Markdown page a code span or a code block holds no
-position, as it holds no citation the check resolves, and the check reports
-only the exact values it holds, a release or version name, a digest and a
-versioned name. Nor does code declare: a heading, anchor, alias, id or row
-written inside a code block, a code span or an HTML comment, such as an
-example table or `<a id="old-name"></a>` shown in a sentence, declares
-nothing, and a citation whose only target is one is a dead citation. Every
-reader of the check and of `--cited` takes code from one reading by
-CommonMark's rules: a fenced block, of backticks or tildes, closes only at a
-line of its own character, at least as long, with nothing after it but
-spaces, or at the end of the page; a line indented four spaces past the list
-item that holds it, after a blank line, a heading or other code, is an
-indented code block, and a list item's continuation is not; an HTML comment
-runs from its opening to its closing mark across lines; and a code span
-closes at the next run of exactly as many backticks as opened it, within its
-paragraph.
-A letter or numeral written at an element, such as "(c)" at a premise, is
-the element's id, so its citation, such as "instance premise c" or "by
-(c)" in a table row, is no position; a part's plural name with one number,
-such as the byte total "routes 169318", counts and names no part.
-Domain text, a number that names a thing outside the Product and the
-method, is no position. A numbered part, a section or line named by the
-word, an ordinal part, and a version named by the word version, revision,
-rev. or Release, are domain text where the sentence names whose they are and that
-owner is an outside thing: after them, "of" and a noun of two words or
-more, such as `clause 4.2 of the marina design standard` or
-`version 2 of its paper shopping list`; before them, the noun they qualify
-after an article or a preposition, such as `freezer row 2` or
-`the lot log line 12`, or the subject of a verb of having, such as
-`a recipe card lists step 1`; for a version also a noun after a verb, such
-as `holds insurance policy version 2`, or one set off by commas, such as
-`the harbour bylaws of 2019, revision 3,`; and a step counted earlier in
-its sentence, such as `moors a vessel in two steps; in step 2`. An owner is
-the Product's or the method's where it holds a link, code, a path or file
-name, a name in capitals, the Product's name or a heading's title of two
-words or more, is a heading's title, or holds a word that names a part of a
-page, an element kind, a procedure, a file or the method, such as
-`step 3 of the allocation procedure`; a version's also where it holds a
-capitalised or hyphenated name, which names software, or a word that names
-a release, a package or a tool. A lone noun after "of" names a thing the
-text has introduced, which may be the Product's own, so the part or
-version before it is reported. The section sign, an ordinal of an element
-kind, a version with `v`, two parts or "or later", and a direction are
-never domain text; a direction after a file or folder, such as
-`the files below`, names a place in the file system, not in a page. A JSON
-string that is `v` and one number alone, such as `v1`, is a token unless
-its key's words name a version.
-"Above" or "below" after a named term, which a name cites, or after a
-predicate, such as `the level is below minimum`, and the next step of a
-procedure name no place and are not positions, but after a heading of the
-same page, or an earlier name its alias keeps, or the words one of its
-paragraphs or list items opens with up to the first mark, the direction
-names a place: the page cites its own
-heading by a same-page link, such as `[Intake](#intake)`, and gives a
-lead-in it cites an id at its opening, such as `<a id="scope"></a>`; nor does "above" or
-"below" as a preposition before its object, such as `below the cutoff` or
-`the level below which`, or as a comparison after "or" or "and", such as
-`the minimum or above`. After the kind of a part of a page or of an element that
-carries an id, such as a table, a requirement, a family, a decision or an
-acceptance criterion, the direction alone cites it, so it names a place,
-as does an ordinal, in words or digits, before that kind. The check knows an id by its form, a token of letters and
-digits, such as a requirement's acceptance id, and a UUID as an id, not a
-digest. It reads a two-part number as a version only where a word places
-it as one: a leading `v`, a series, a release word, "or later" or "or
-earlier", a release it came or went with, or a code name whose words say
-version, needed or required and whose value it is, both in backticks, such
-as a constant `GIT_NEEDED`, or a name directly before it: a word that
-opens with a capital or holds one,
-such as `Python 3.13`, `SQLite 3.45`, `macOS 14.5` or `Larder 1.0`. A
-word a sentence opens with, such as "Over" or "Some", a part of a page or
-of a count, such as "Table" or "Step", a measure, such as "Width", a
-licence's name, such as `Apache License 2.0`, a currency's code before an
-amount of two decimal places, such as `AUD 3.50`, and a number a unit
-follows, such as `2.5 m`, place no version; any other two-part number is a
-decimal. A
-member's name in capitals with an underscore, or of five capitals or more,
-before a number, such as `SPEC_METHOD 9` or `EVALUATION 4.2`, is a section
-number, and the Product's own name before a number names its release, such
-as `Larder 2`. It reads a number of
-one part as a version where a word names it one: after the word version,
-revision or rev., after the word `Release` with a capital,
-such as `Release 2`, unless a measure follows the number or the word opens a
-sentence and a word in small letters follows the number, as the verb with its
-count does, such as `Release 2 moorings when the closure ends`; the verb in
-small letters, such as `release 2 boats`, names none; after the method's name, after a `v` that stands alone,
-such as `SQLite v3`, before "or later" or "or earlier", and after `-v` in a
-name. A file name that carries a version of one or two parts, after `-v`
-or as a two-part number, such as `larder-1.2.md`, is a versioned name, and
-a line range written `L10-L20` is a line range. It
-reads a versioned identifier, such as the release profile `stable-v1`, as a
-schema-fixed id of the rule where a JSON Schema among the Product's
-authored surfaces fixes it with `const` or `enum` in a subschema.
+A page is a Markdown, text or JSON file by its extension, or any file
+without a NUL byte. A declared surface or located page that is a symlink, a
+page that is not UTF-8, a `<path>` that does not exist and a run that reads
+no authored page make the report invalid, each named, and the command exits
+2 whatever the standing. A surface or located page not yet written, a
+symlink inside a surface and a binary file are not read; the report lists
+what it did not read, with the reason, as `not_read`, and names each
+surface not yet written beside its summary. Where a declared page the names
+record lists is gone, the report says so, and each field that locates it is
+a dead citation (P5, P6).
 
-An id is never renamed, so an id that a declaring place holds keeps its
-name where the name carries a version: the value of an `id` or `*_id`
-field of a Product Definition, a package manifest or a generated JSON
-record, such as an index catalog, and a `urn:` name that a binding place
-or a page the definition locates holds. A citation of a declared id as a
-whole token is not reported. A longer name that contains one, an id that
-only an authored JSON file or a check fixture holds, a bare version, a
-release URI and a path are not declared ids; nor is an id that names a
-release of the method (`stdo-` followed by a version), that is a release
-name alone (such as `release-` followed by a version) or that carries the
-basis's version. A new id names its purpose
-and carries no version; the check cannot tell a new id from an old one,
-so that part of the rule binds the author. Outside a declared id the
-check reports a release version wherever it stands.
+Code is not prose. A code span or code block of a Markdown page holds no
+position and no citation, only exact values, which the check reports; a
+heading, anchor, alias, id or row inside code or an HTML comment declares
+nothing, and a citation written whole inside code, a comment in a code file and a string in a JSON file
+other than a Product Definition are code or data, cite nothing the check
+resolves and are not listed by `--cited`. Every reader takes code by
+CommonMark's rules (P3, P5).
 
-A third party's version that the Product depends on, such as the version
-of a tool it runs, is an exact identity like any other: its binding place
-is a package manifest or the page `what.dependencies` locates, and a copy
-elsewhere counts. The check reports such a copy where a word or a name
-places it as a version. A version, digest or versioned name that "such as", "for
-example", "for instance" or "e.g." introduces is an example of a form and
-binds nothing; the check reports it only where it equals the basis or a
-value a binding place holds, which makes it a copy. Positional references
-count wherever they stand. A test input that holds a breach on purpose,
-such as a simulated tool's output, is a check fixture (P3, P6).
+#### Exact values in pages
 
 The method's release identity, a `stdo://releases/` or `stdo://channels/`
-URI, a version name of the method (`STDO` or `stdo-` followed by a
-version) and the basis's manifest digest, is lawful only at the basis,
-`constitution.stdo` of the Product Definition. Anywhere else, in another
-field of the definition, a package manifest, a page the definition locates
-or any authored page, it is a breach whether or not it equals the basis,
-since a copy that equals the basis goes stale when the basis moves. The
-check reads a version or digest in the same line or JSON string as a method
-release's name as that release's; a digest elsewhere is the method's only
-where it equals the basis's. An address of a file or folder in the
-repository `constitution.stdo.source` names, at a revision, bare or as a
-link, such as `<repository>/blob/main/standards/SPEC_METHOD.md`, names a
-revision of the method the basis does not bind: it is a versioned name,
-and its message gives the standard's plain form with the heading the basis
-holds; the repository's own address, its releases page and a release's
-download are not. The definition names its schema by the
-schema's identity, and an override names a clause of the method relative
-to the basis (P3, P6).
+URI, a version name of the method and the basis's manifest digest, is
+lawful only at the basis, `constitution.stdo` of the Product Definition,
+and a breach anywhere else, also where it equals the basis. A version or
+digest in the same line or JSON string as a method release's name is that
+release's; a digest elsewhere is the method's where it equals the basis's.
+An address in the repository `constitution.stdo.source` names, at a
+revision, bare or as a link, is a versioned name, and its message gives the
+standard's plain form with the heading the basis holds; the repository's
+own address, its releases page and a release's download are not. A
+third party's version the Product depends on has its binding place in a
+package manifest or the page `what.dependencies` locates; a copy elsewhere
+is a breach. A value that "such as", "for example", "for instance" or
+"e.g." introduces is an example of a form, reported only where it equals
+the basis or a value a binding place holds. A versioned identifier that a
+JSON Schema among the Product's authored surfaces fixes with `const` or
+`enum` in a subschema is an id the schema binds (P3, P6).
 
-A citation of a page is a relative link to it without a fragment, or a
-field of the Product Definition that locates it: a declared surface or
-located page, an authority, a local entry's own page or the bounded
-context's definition. Each resolves where the page exists. A heading citation is a link with a
-fragment, the plain form "MEMBER, Heading words" outside code, or a
-fragment in a field of the Product Definition. The check resolves each against the cited page's present
-headings, by the frame generator's anchor rule, each heading's aliases and
-its declared ids, the `id` and `name` attributes: an entrypoint's `uri`,
-which without a fragment cites its file, and each clause an override names
-against the basis, and an override's own `uri`, which carries the local
-decision, against the Product's pages. One that resolves to nothing is a
-dead citation, a breach everywhere but a release's record, an evidence
-record and a superseded record. A link or field whose path or fragment is
-a template's placeholder, such as `#replace-with-term`, names no place
-until it is replaced: the report lists it as not resolved, with that
-reason. Every
-earlier name of a heading is an anchor on its one alias line, the line
-directly after it that holds anchor elements only, and the check reads each
-as an alias. An alias that is another heading's anchor or alias in the same
-page, an anchor line directly after the alias line, or after a blank line
-under a heading, which no reader takes as an alias, and an `id` or `name`
-attribute elsewhere outside code that is a heading's anchor or alias each
-make the report invalid, naming the line. A label
-is held by the section of the nearest heading above it, of any level, to
-the next heading. A lettered citation cites the label in the section that
-holds it: one whose section writes no such label at an element is a dead
-citation, whose message names the section, and one that names
-another section, such as "premise (c) of" a link, is not resolved. A label
-after point, item, clause or criterion that "of" places by a page or section
-of the Product or by a member, in words, such as `point (iii) of the safety
-page`, is a position, also where it wraps, and its message says to give the
-element an id where it is written and cite that id; a label of an outside
-thing, such as `clause (b) of the Harbours Act`, is domain text, and a lone
-noun after "of" that names no part of a page or element kind places none. An
-element's id is declared once, where a page writes it at the element:
-opening a heading, opening a list item as "- ID:", or in a table's Id
-column; a list item that opens "- ID,", as in a family's list of consumers,
-cites it. A second declaration of an id on a page of the Product, a record
-aside, is a double declaration, a breach where it stands. A directory below
-the Product's root that holds its own `specification` directory or a
-Product Definition holds another Product's tree, such as a test input that
-copies a workspace, and the ids declared in it count for that tree alone.
-The report lists the ids it learned as `declared_ids`. A token
-shaped like a declared id, with the same prefix and the same kind of
-ending, digits or letters, that no page of the Product and no standard of
-the basis declares is a dead citation, such as `REQ-LOAN-099` beside a declared
-`REQ-LOAN-001`. A token whose prefix is one letter added, removed, changed
-or swapped from a declared prefix, in a part of three letters or more, is
-also a dead citation, and its message names the nearest declared id, such
-as `REQ-STOK-002` beside a declared `REQ-STOCK-002`; a token of no declared
-shape and near none, such as SHA-256 or `REQ-FOO-001` where no page declares
-a `REQ-FOO` form, and an id in code or inside a link, which the link
-resolves, are not read as one. A
-label after an id, "ID (x)", cites the label (x) that the section ID's
-heading opens writes, or one section under that heading, to the next
-heading of the same or a higher level, such as its Acceptance; the message
-of one that none or two of them write names the sections looked in. The
-member's name in the plain form names the method's standard of that name:
-the basis's, or, in the method's own source project, where a tree on a
-declared surface holds `standards/SPEC_METHOD.md`, that tree's. A page of
-the Product with the same name changes nothing. A name that is no standard
-is a dead citation where a page of the Product has that name, since that
-page is cited by a relative link, or where it is a near spelling of a
-standard's name, such as `GLOSARY`; other capitals before a comma, such as
-"JSON, Markdown", cite nothing. A plain citation is resolved against the
-names its member really holds, never by a guess at where a heading ends: it
-binds the longest heading whose words the citation carries in full, the
-heading's own punctuation included and whatever their case, a possessive
-ending or a mark after its last word aside, or the longest run of its words
-whose anchor is an alias or an `id` attribute of the member; one word alone
-binds only where the words end after it or go on in small letters. Words that
-open with a capital and a small letter and bind no name are a dead citation;
-words that open otherwise, such as `QA cadence`, cite only a name the member
-holds; and words that spell out the member's name, such as an acronym's
-expansion, cite nothing. A dead
-citation's message names the page it was resolved against and how: the
-method's standard of the name, or the page a link's, a field's or a bare
-path names, and whether that page exists; where one other page of the Product holds
-the link's anchor, or declares the id the anchor opens with, it says where
-the heading is now, the link to write and the retarget command. Every message of the check
-leads with the remedy that costs least: for a heading that a page the
-Product owns no longer holds, the alias to write on the line after the
-renamed heading, which every citer then resolves through; for a standard
-of the installed basis, which the Product does not edit, a heading it holds
-now; for a heading another page holds now, the link to write; and for a
-link that names a standard of the method by a path the Product does not
-hold, such as `../TICKETS.md` written in the method's own tree, the plain
-form with the heading the basis holds.
+An id is never renamed, so an id a declaring place holds keeps a version in
+its name: the value of an `id` or `*_id` field of a Product Definition, a
+package manifest or a generated JSON record, and a `urn:` name a binding
+place or located page holds. The report lists them as `declared_ids`, and a
+citation of one as a whole token is not reported. A longer name that
+contains one, an id only an authored JSON file or a check fixture holds, a
+bare version, a release URI, a path, an id that names a release of the
+method or is a release name alone, and one that carries the basis's version
+are not declared ids. The check cannot tell a new id from an old one, so the
+rule that a new id carries no version binds the author (P3, P6).
+
+#### How a citation resolves
 
 The check resolves these citation forms and no other: a relative Markdown
 link to a page, with or without a fragment, inline, by a reference
-definition or as an HTML anchor's `href`, such as
-`<a href="PRODUCT.md#product-terms">`; a bare path in prose to a page of
-the Product, with or without a fragment, such as `PRODUCT.md#product-terms`,
-read from the citing page's folder or else from the Product's root, a path
-that names no page of the Product, nor one the names record lists, being
-no citation; the plain form, the
-member's name and the heading's words as written, capitals included, which
-the check finds by the capital its words open with and matches to a name the
-member holds whatever the case of the rest, also with the member's name in backticks, such
-as `` `SPEC_METHOD.md`, Procedures ``; an id; a lettered label; and an
-address in a field of the Product Definition. The plain form with the
-heading's words in small letters, such as `SPEC_METHOD, reference binding`,
-where the words are a heading's of the member it names, names no heading as
-written: it is a dead citation, and its message gives the words as the
-heading writes them. So is the member's name not in capitals, a standard's
-name with its underscore before words a heading of it holds, such as
-`spec_method, design records`, whose message gives the member and the
-heading as written; a one-word standard's name in small letters, such as
-`release`, is an ordinary word. A plain citation binds one
-heading: the longest whose words it carries in full, never a shorter one its
-words also carry, and `--cited` lists it under that heading alone, so a
-citation of Change record owner is not a citation of Change record. Words
-that two headings of one member hold cite neither and are a dead citation;
-the author links the anchor of the one meant. A sub-part's label after a
-citation, such as ", Fit" after a link to a section whose list names the
-step Fit, and a span from one cited heading through another are lawful:
-each names its thing by name, so an edit that moves it changes none of
-them, and the check reads the citations they hold. A heading of the same
-page named by its words alone in parentheses, such as `(Intake)`, or by
-an earlier name its alias keeps, is an unlinked citation, a breach: no
-rename keeps it, so the check reports it with the same-page link to the
-heading as it is now. The check reads the prose of the
-surfaces the definition declares: a citation written whole inside code, a
-comment in a code file and a string in a JSON file other than a Product
-Definition are code or data, cite nothing the check resolves and are not
-listed by `--cited` (P3, P5).
+definition or as an HTML anchor's `href`; a bare path in prose to a page of
+the Product, with or without a fragment, from the citing page's folder or
+else the Product's root, a path that names no page, nor one the names
+record lists, being no citation; the plain form, also with the member's
+name in backticks; an id; a lettered label; and a field of the Product
+Definition: a declared surface or located page, an authority, a local
+entry's own page, the bounded context's definition, an entrypoint's `uri`,
+which without a fragment cites its file, each clause an override names,
+against the basis, and an override's own `uri`, against the Product's
+pages.
+
+A citation of a page resolves where the page exists, and a fragment against
+the page's present headings by the frame generator's anchor rule, their
+aliases and its declared ids and `id` and `name` attributes. One that
+resolves to nothing is a dead citation, except in a release's record, an
+evidence record and a superseded record. A path or fragment that is a
+template's placeholder is listed as not resolved, with that reason. Each
+anchor on a heading's alias line is an alias. An alias line that
+[SPEC_METHOD, What the rule binds](SPEC_METHOD.md#what-the-rule-binds)
+makes invalid, an anchor line after a blank line under a heading, and an
+`id` or `name` attribute elsewhere outside code that is a heading's anchor
+or alias make the report invalid, naming the line. A rename without an
+alias leaves each citer a dead citation.
+
+An id is declared once, at its element: opening a heading, opening a list
+item as "- ID:", or in a table's Id column; a list item that opens "- ID,"
+cites it. A second declaration on a page of the Product, a record aside, is
+a double declaration. A directory below the Product's root that holds its
+own `specification` directory or a Product Definition is another Product's
+tree, whose ids count for it alone. The check knows an id by its form, a
+token of letters and digits, and a UUID as an id, not a digest. A token
+with a declared id's prefix and kind of ending, digits or letters, that no
+page and no standard of the basis declares is a dead citation, as is one
+whose prefix is one letter added, removed, changed or swapped from a
+declared prefix, in a part of three letters or more, and its message names
+the nearest declared id. A token near no declared form, and an id in code
+or inside a link, are not read as one.
+
+A letter or numeral written at an element is its id, and a citation of it
+is no position. A label belongs to the section that holds it, whatever the
+heading's level. A lettered citation cites the label in its own section: one whose
+section writes no such label is a dead citation naming the section, and one
+that names another section is not resolved. A label after an id, "ID (x)",
+cites the label in the section the id's heading opens, or in one section
+under it to the next heading of the same or a higher level; the message of
+one that none or two of them write names the sections looked in.
+
+The member's name in the plain form names the method's standard of that
+name: the basis's, or, in the method's own source project, the tree on a
+declared surface that holds `standards/SPEC_METHOD.md`; a page of the
+Product with the same name changes nothing. A name that is no standard is a
+dead citation where a page of the Product has that name or it is a near
+spelling of a standard's name; other capitals before a comma cite nothing.
+A plain citation is resolved against the names its member holds, never by a
+guess at where a heading ends. A plain citation binds one heading: the longest whose words it carries in full,
+its punctuation included, whatever the case, a possessive ending or a mark
+after its last word aside, or the longest run of its words whose anchor is
+an alias or `id` of the member, never a shorter one, and `--cited` lists it
+under that heading alone. One word binds only where the words end after it
+or go on in small letters. Words that two headings of one member hold cite
+neither and are a dead citation; the author links the anchor of the one
+meant. Words that open with a capital and a small letter and bind no name
+are a dead citation; words that open otherwise cite only a name the member
+holds; words that spell out the member's name cite nothing. The plain form
+with a heading's words in small letters, or a member's name not in
+capitals, is a dead citation whose message gives both as written; a
+one-word standard's name in small letters is an ordinary word. A
+sub-part's label after a citation and a span from one heading through
+another are lawful.
+
+A dead citation's message names the page it was resolved against and
+whether it exists; where one other page of the Product holds the link's
+anchor or declares the id it opens with, it gives the link to write and the
+retarget command. Every message of the check leads with the remedy that
+costs least: the alias to write on the line after a renamed heading of the
+Product; a heading the installed basis holds now, for a standard, which the
+Product does not edit; the link to a heading another page holds now; and
+the plain form with the basis's heading, for a link that names a standard
+by a path the Product does not hold (P3, P5).
+
+#### Citers, names record and moves
+
+`--cited <page>#<anchor or heading words>` lists, in text and as data,
+every citation of that heading under any of its names on the declared
+surfaces, and each line that holds the id the heading opens with as a whole
+token. `--cited <page>`, a target with a path separator or a page's suffix
+and no fragment, lists every citation of the page and of anything in it:
+links, fields of the Product Definition and lines that hold an id it
+declares, other than its declarations. The page is a path from the source
+project, the name or end of the path of one page on a declared surface, or
+a standard's name; `--cited <id>` lists each line that holds the id as a
+whole token, but its declaration. Paths after the target narrow the
+listing as they narrow the check. A page it cannot find, a heading, alias
+or id the page does not hold and an id nothing declares or holds are
+errors, exit 2, never an empty list, unless the names record lists them;
+where the cited page is invalid, the listing says why and that it is
+incomplete, and exits 2 (P3, P5).
+
+The check's history is the names record, a generated record beside the
+Product Definition, named as the definition with `.names.json` for `.json`,
+which `stdo record-names --definition <definition> --write` writes and no
+one edits: every heading anchor, alias and `id` or `name` attribute of each
+page a declared surface reads, every id the pages declare, and, where the
+store holds the basis, every name of a standard of the basis that a plain citation binds, under the
+standard's name. Without `--write` the command reports what it would
+write. A name the record lists that its page or standard no longer holds,
+as after a basis moved to a release that renamed a cited heading without an alias, a page no
+declared surface reads now, such as one a mistyped path hides, and an id no
+page declares are each a dead citation at the record's line: a plain
+citation whose words carry such a name binds it and is dead, a removed id
+keeps its shape known, and `--cited` lists their citers. Writing the record
+again keeps each such name until an alias restores it or
+`--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop <page>` or
+`--drop <id>` drops one that nothing outside a record cites; a drop of a
+name still cited is refused with its citers, and nothing is written. A
+record a merge leaves unreadable is repaired by the same command, which
+keeps every name either side kept. A predicate needs the record current:
+one absent, not written by the command, or lacking a name the pages hold or
+cite in the basis makes the report invalid, naming the command; a measure
+says so (P3, P5).
+
+An alias names a place in its own page, so a move to another page is
+repaired by `stdo retarget --definition <definition> <old> [<new>]
+--write`, run after the text moves. The old place is a page, a page and
+heading, or an id whose heading moved; the new place, a page, keeps each
+fragment, or names a page and heading; without it, each citation goes to
+the one other page that holds its anchor now. It rewrites every citation of
+the old place the check reads, in the form written, a link's label that
+opens with the old page's name before a comma or is its file name, and the
+moved page's own relative links. It drops from the names record each name
+the new place now holds, and the old page. It writes nothing in a record, a
+generated region, another Product's tree or the basis, lists those
+citations as kept and each mention in a form the check does not read as
+not changed, and exits 1 while any is listed; without `--write` it is a dry
+run. A page the definition declares or locates moves with its fields. An
+old place it cannot read, a new place that does not exist or that no
+declared surface reads, and an id with a new name are errors, exit 2. A
+citation by id needs no change (P3, P5).
+
+#### Adoption and earlier releases
+
+The report is a predicate, which fails on a breach, where
+`constitution.stdo.adopted` of the Product Definition names
+`reference-binding`. The shipped definition template records it, so a new
+Product is held to the rule from its first page. Without it the report is a
+measure: it states "measure: this Product has not recorded adoption of the
+reference rule" in its text and as `standing` and `standing_reason` in its
+data, and exits 0. The check reads no release version to decide this, and
+no caller states it. An existing Product moves its basis, is measured,
+repairs its breaches and reads its notes once under its own work item, and
+then records its adoption; a move to another version line first sets
+`constitution.stdo.selector` by hand, since `adopt` resolves within the
+selector's line.
+
+A heading a release renames keeps its earlier anchor as an alias, except a
+numbered anchor of a release whose headings carried numbers, which is a
+dead citation rewritten to the present anchor. Where the basis ships
+`plugins/spec/references/HEADING_MAP.md`, a generated table from each
+numbered heading of the method's earlier release, at every level of its
+standards, frame pages and plugin pages, to the page, heading and anchor
+that hold its section now, the check reads it: a numbered anchor is given
+the place the map holds or told it holds none; a section number beside a
+member is given the heading the line names after the number, wrapped or
+not, where the member holds it, else the map's heading, and a number below
+a mapped heading that heading and the fact that no heading carried the
+number; a number beside no member is told so; and a link into a release of
+the method, by its release address or the source repository, is given the
+plain form with the present heading (P5, P6).
+
+#### Forms the check reports
+
+This part alone shows, in code, the forms the check reports and the domain
+text it does not.
+
+Breaches: a section number beside a member the basis lists, such as
+`SPEC_METHOD 9`, `EVALUATION 4.2` or `TICKETS, 4. Ticket rules`, or the
+word section and its number before "of" and the member, wrapped or not; an anchor such as
+`#9-evidence`, or `#notes-1` and the first `#notes` where two headings say
+Notes; a name such as `larder-1.2.md` or the release profile `stable-v1`,
+unless a schema fixes it; a line such as `GUIDE.md:12` or `#L12`; a
+pointer such as `#/constitution/entrypoints/0` in the definition; a plain
+form such as `SPEC_METHOD, reference binding` or
+`spec_method, design records`; a member such as `GLOSARY`; and an id such
+as `REQ-LOAN-099` beside a declared `REQ-LOAN-001`, or `REQ-STOK-002`
+beside `REQ-STOCK-002`, while `REQ-FOO-001`, of no declared form, is not
+read as an id.
+
+Notes: a section number beside no listed member, or alone after a word
+that cites it, such as `as described in 4.2` or `see 3.1`; a numbered
+step, row, item, acceptance, law, condition or other part; an ordinal,
+opening or closing word that names a part of a page or of an element, or a
+thing by its place in a list, such as `the value listed first`; a part
+named by its neighbour or direction, or a direction that alone stands for
+what it cites; `the former` or `the latter` before a mark or a verb; a part
+placed by another place, such as `the paragraph before`,
+`the paragraph after its table` or `the table above the requirements`,
+where no object, a pronoun, a part of a page, a name, a link or code
+follows "before" or "after"; a part placed by what follows or precedes it,
+such as `the requirement that follows`; a place by its distance, such as
+`earlier in this page` or `the waiver later on`; a label after point, item,
+clause or criterion that "of" places in the Product or a member, such as
+`point (iii) of the safety page`, wrapped or not; a line range, such as
+`L10-L20`; a version that copies no binding, such as `Python 3.13` or `SQLite v3`,
+or the Product's own name and a number, such as `Larder 2`;
+and a heading of the same page named by its words alone in parentheses, such as `(Intake)`, or by an earlier name
+its alias keeps, an unlinked citation, whose message gives the same-page
+link.
+
+Domain text, a number that names a thing outside the Product and the
+method, is not reported. A numbered part, a section or line by the word, an
+ordinal part and a version by the word version, revision, rev. or Release
+are domain text where the sentence names an outside owner: "of" and a noun
+of two words or more after them, such as
+`clause 4.2 of the marina design standard`; the noun they qualify before
+them, after an article or a preposition, such as `freezer row 2`; the
+subject of a verb of having, such as `a recipe card lists step 1`; for a
+version also a noun after a verb, such as
+`holds insurance policy version 2`, or one set off by commas; and a step
+counted earlier in its sentence, such as
+`moors a vessel in two steps; in step 2`. The owner is the Product's or the
+method's where it holds a link, code, a path, a name in capitals, the
+Product's name or a heading's title, or a word for a part of a page, an
+element kind, a procedure, a file or the method, such as
+`step 3 of the allocation procedure`, and a version's also where it holds a
+capitalised or hyphenated name or a word for a release, a package or a
+tool; a lone noun after "of" may be the Product's own. The section sign, an
+ordinal of an element kind, a version with `v`, two parts or "or later",
+and a direction are never domain text, but a direction after a file or
+folder, such as `the files below`, names no place in a page. A plural part
+name with one number, such as `routes 169318`, names no part, and a JSON
+string that is `v` and one number is a token unless its key names a
+version.
+
+"Above" or "below" after a named term or a predicate, such as
+`the level is below minimum`, before its object, such as
+`below the cutoff`, or after "or" or "and", such as `the minimum or above`,
+names no place; but after a heading of the same page, or an earlier name its alias keeps, or the words one of its paragraphs
+or list items opens with up to the first mark, it does: the page links its
+own heading, such as `[Intake](#intake)`, and gives a lead-in an id, such
+as `<a id="scope"></a>`. After the kind of a part or element that carries
+an id, such as a table or a requirement, a direction or an ordinal cites
+it.
+
+A two-part number is a version only where a word places it: a leading
+`v`, a series, a release word, "or later" or "or earlier", a release it
+came with, a code name whose words say version, needed or required, such
+as `GIT_NEEDED`, or a capitalised name before it, such as `SQLite 3.45`,
+such as `macOS 14.5`; a sentence's first word, a part of a page, a measure, a
+licence's name, such as `Apache License 2.0`, a currency's code, such as
+`AUD 3.50`, and a following unit, such as `2.5 m`, place none. A number of
+one part is a version after version, revision or rev., after `Release`
+with a capital, such as `Release 2`, unless a measure follows or the word
+opens a sentence before a word in small letters, as the verb does, such as `Release 2 moorings when the closure ends`;
+after the method's name; after a lone `v`; before "or later" or "or earlier"; and after `-v` in a name. A
+member's name in capitals with an underscore, or of five capitals or more,
+before a number is a section number.
 
 Two things only meaning tells apart from domain prose, and the check does
 not decide them: an ordinal before a noun that names neither a part of a
@@ -887,120 +900,6 @@ page nor an element kind, such as `the third alert kind`, and prose that
 names a section's subject without a citation form, such as `the Product
 Terms section of PRODUCT`. An author cites such a thing by its id or by a
 link to its heading, which the check resolves and a rename keeps (P3, P5).
-
-`--cited <page>#<anchor or heading words>` lists, in text and as data,
-every citation of that heading under any of its names, or of a declared
-id, on the declared surfaces, and each line that holds, as a whole token,
-the id the heading opens with. `--cited <page>`, a target with a path
-separator or a page's suffix and no fragment, lists every citation of the
-page and of anything in it: each link to it or into it, each field of the
-Product Definition that locates it, and each line that holds an id it
-declares, other than the lines that declare them. The page is a path from the source project,
-the name or the end of the path of one page on a declared surface, or a
-standard's name, which names the method's standard as the plain form
-does; `--cited <id>` lists each line that holds the id as a whole token,
-but a line that declares it, which the check reads the same way. Paths
-after it narrow the listing to the citers under them, as they narrow the
-check, which reads a page under them in any place, a located binding place
-included.
-A page it cannot find, a heading, alias or id the page does not hold and
-an id no page declares or holds are errors, exit 2, never an empty list,
-unless the names record lists them.
-Where the cited page is invalid, the listing names why, says it is
-incomplete and exits 2. A rename is one edit: rename the
-heading and add its earlier anchor to the alias line directly after it.
-Every citer still resolves and `--cited` lists it under each of its names; the
-citers may move to the new name at leisure. A rename that leaves no alias
-reports each citer as a dead citation (P3, P5).
-
-The check's history is the names record, a generated record beside the
-Product Definition, named as the definition with `.names.json` for
-`.json`, which `stdo record-names --definition <definition> --write`
-writes and no one edits: every heading anchor, alias and `id` or `name`
-attribute of each page a declared surface reads, every id the pages
-declare, and, where the store holds the basis, every name of a standard of
-the basis that a plain citation binds, listed under the standard's name.
-Without `--write` the command reports what it would write. A
-name the record lists that its page or standard no longer holds under any
-name, so a basis moved to a release that renamed a cited heading without
-an alias, a page no declared surface reads now, such as one a mistyped
-path in the definition hides, and an id no page declares are each a
-dead citation at the record's line, though no citation shows it: a plain
-citation whose words carry such a name binds it and is dead, never a
-shorter heading its words open with; a removed id keeps its shape known,
-the last of its shape included; and `--cited` lists their citers.
-Writing the record again adds each name the pages hold and keeps each
-one they no longer hold, so the report stands until an alias restores the
-name or `--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop
-<page>` or `--drop <id>` drops one that nothing outside a record cites; a drop of a name still cited is
-refused with its citers, and nothing is written. A record that a merge of
-two branches leaves unreadable as JSON, with conflict marks or not, is
-repaired by the same command, never by hand: it reads the names each side
-lists and writes the record again, keeping every name either side kept. A predicate needs the
-record current: one that is absent, not one the command writes, or that
-lacks a name the pages hold or cite in the basis makes the report invalid,
-naming the command;
-a measure notes it (P3, P5).
-
-An alias names a place in its own page, so a move to another page is
-repaired by one command. To move a section, or to split, move or rename a
-page, move the text, then run `stdo retarget --definition <definition>
-<old> [<new>] --write`. The old place is a page or a page and heading, as
-a path from the Product's root, or an id whose heading moved; the new
-place, a page, keeps each fragment, or a page and heading; without it,
-each citation goes to the one other page that holds its anchor now. It
-rewrites every citation of the old place the check reads, in the form
-written: a link's destination, and a label that opens with the old page's
-name before a comma or is its file name; a reference definition; an
-autolink; an HTML anchor's `href`; a bare path in prose, from the folder
-or the root it was written from; a field of the Product Definition; and the plain form's
-member's name, where the new page is a standard of the same tree. A moved
-page's own relative links, dead where it now stands and live from the old
-place, are rewritten too. It drops from the names record each name of the
-old place that the new place now holds, and the old page. It writes
-nothing in a record, a generated region, another Product's tree or the
-basis, lists those citations as kept, lists each citation and each
-mention of the old place in a form the check does not read, such as a
-path or a link in code, as not changed, and exits 1 while
-any is listed; without `--write` it is a dry run. A page the definition
-declares or locates moves with the fields that name it: the new place must
-exist, and the check reads it there once the fields name it. An old place it
-cannot read, a new place that does not exist or that no declared surface
-reads, and an id with a new name, since an id is never renamed, are errors,
-exit 2. A citation by id needs no change, since an id
-resolves on whichever page of the Product declares it (P3, P5).
-
-The report is a predicate, which fails on a breach, where the Product
-Definition records the Product's adoption of the rule:
-`constitution.stdo.adopted` names `reference-binding`. The shipped
-definition template records it, so a new Product made from that template
-is held to the rule from its first page. Without that record the report is a measure: it lists every
-breach, states "measure: this Product has not recorded adoption of the
-reference rule" in its text and as `standing` and `standing_reason` in its
-data, and exits 0 for those breaches. The check reads no release version
-to decide this, and no caller states it. An existing Product moves its
-basis, is measured, repairs its pages under its own work item, and then
-records its adoption. A move to another version line first sets
-`constitution.stdo.selector` to that line by hand, since `adopt` resolves
-within the selector's line. A heading a release renames keeps its earlier anchor
-as an alias, except a numbered anchor of a release whose headings carried
-numbers, such as `#9-evidence`: a citation of one is a dead citation, and
-the author rewrites it to the heading's present anchor. Where the basis
-ships `plugins/spec/references/HEADING_MAP.md`, a generated table from each
-numbered heading of the method's earlier release, at every level of its
-standards, frame pages and plugin pages, to the page, heading and anchor
-that hold its section now, the check reads it. A dead citation of a numbered
-anchor is given the place the map holds for it, or told that the map holds
-none. A section number on a line that names a member, or that opens with
-the number after a member that ends the paragraph's line before, is given
-the heading the line names in words after the number where the member holds
-it, also where the words wrap onto the next line of the paragraph, and
-otherwise the heading the map gives for that number; a number below a mapped heading, such as `2.4` where
-the earlier release numbered only `2`, is given that section's heading and
-told that no heading carried the number. A section number on a line that
-names no member is told so. A link into a release of the method, by its
-release address or an address in the repository `constitution.stdo.source`
-names, is told the standard's plain form with the present heading (P5, P6).
 
 ## Bounded-context semantic resolution
 
