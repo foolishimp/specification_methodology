@@ -1,0 +1,7 @@
+stdo_default.names.json:26: dead-citation: specification/REFERENCE_FRAME_BASIS.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/REFERENCE_FRAME_BASIS.md <new page> --write` rewrites its citers and drops it here; where it was removed on purpose, repair the citers `--cited specification/REFERENCE_FRAME_BASIS.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/REFERENCE_FRAME_BASIS.md`: the names record lists specification/REFERENCE_FRAME_BASIS.md, which no declared surface reads now
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+not read: specification/REFERENCE_FRAME_BASIS.md: declared, not yet written
+1 breaches in 1 of 7 checked files; checked files by place: authored 6, binding-place 1; 3 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design, specification/REFERENCE_FRAME_BASIS.md
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
