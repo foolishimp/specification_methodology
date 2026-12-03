@@ -378,8 +378,10 @@ page of the Product and no standard of the basis declares, such as
 does not exist, with or without a fragment; where another page of the
 Product now holds a heading a link names, the message gives the link to
 write. `--cited` lists what cites a page, a heading or an id, a heading's
-citers by the id it opens with too, so an author sees a rename's or a
-move's citers before making it. A plain citation binds the longest heading
+citers by the id it opens with too and a page's by each field of the
+Product Definition that locates it, so an author sees a rename's or a
+move's citers before making it; `stdo retarget` moves a page the definition
+locates with those fields. A plain citation binds the longest heading
 whose words it carries; words that two headings of one member hold cite
 neither and are reported. A heading, anchor, alias, id or row inside a
 fenced block, a code span or an HTML comment declares nothing. A page that
@@ -394,9 +396,11 @@ the definition schema of the basis the definition binds and refuses the
 definition when that schema's `$id` differs, in validation, composition
 and cohort update. Existing definitions keep verifying: a
 `stdo://releases/<cut>/standards/schemas/product-definition.schema.json`
-locator must still name the basis's cut, and `stdo adopt` and cohort
-update still rewrite a locator and leave an identity alone, so adoption
-changes only the basis. `stdo adopt --dry-run` refuses a target whose
+locator must still name the basis's cut. `stdo adopt` and cohort update
+leave an identity alone and replace a locator with the identity of the
+schema the target ships, since a definition names its schema by its
+identity and the method's release only at the basis; the adoption plan
+names the `$schema` it writes. `stdo adopt --dry-run` refuses a target whose
 definition schema has another identity than the one a definition names, as
 `stdo adopt` does, before anything is installed.
 
@@ -487,8 +491,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,782 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,258 words, 67 files |
+| whole payload | 456,324 words, 77 files | 323,075 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,426 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution

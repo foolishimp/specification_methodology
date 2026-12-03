@@ -585,7 +585,10 @@ check does not walk through, and a binary file that is not a page are not
 read. The report lists, in its text and as `not_read` in its data, every
 file and directory on a declared surface that it did not read, with the
 reason, so a valid report shows what it read; its text names each declared
-surface not yet written again beside its summary (P5, P6).
+surface not yet written again beside its summary. A declared page the names
+record lists was written and read: where it is no longer there, the report
+lists it as gone, moved or removed, never as not yet written, and each field
+that locates it is a dead citation (P5, P6).
 
 The kinds of breach are a release or version name, a content digest, a
 version inside a file, index, artifact or identifier name, a section
@@ -750,8 +753,10 @@ download are not. The definition names its schema by the
 schema's identity, and an override names a clause of the method relative
 to the basis (P3, P6).
 
-A citation of a page is a relative link to it without a fragment, which
-resolves where the page exists. A heading citation is a link with a
+A citation of a page is a relative link to it without a fragment, or a
+field of the Product Definition that locates it: a declared surface or
+located page, an authority, a local entry's own page or the bounded
+context's definition. Each resolves where the page exists. A heading citation is a link with a
 fragment, the plain form "MEMBER, Heading words" outside code, or a
 fragment in a field of the Product Definition. The check resolves each against the cited page's present
 headings, by the frame generator's anchor rule, each heading's aliases and
@@ -832,7 +837,10 @@ leads with the remedy that costs least: for a heading that a page the
 Product owns no longer holds, the alias to write on the line after the
 renamed heading, which every citer then resolves through; for a standard
 of the installed basis, which the Product does not edit, a heading it holds
-now; for a heading another page holds now, the link to write.
+now; for a heading another page holds now, the link to write; and for a
+link that names a standard of the method by a path the Product does not
+hold, such as `../TICKETS.md` written in the method's own tree, the plain
+form with the heading the basis holds.
 
 The check resolves these citation forms and no other: a relative Markdown
 link to a page, with or without a fragment, inline, by a reference
@@ -885,8 +893,9 @@ every citation of that heading under any of its names, or of a declared
 id, on the declared surfaces, and each line that holds, as a whole token,
 the id the heading opens with. `--cited <page>`, a target with a path
 separator or a page's suffix and no fragment, lists every citation of the
-page and of anything in it: each link to it or into it and each line that
-holds an id it declares, other than the lines that declare them. The page is a path from the source project,
+page and of anything in it: each link to it or into it, each field of the
+Product Definition that locates it, and each line that holds an id it
+declares, other than the lines that declare them. The page is a path from the source project,
 the name or the end of the path of one page on a declared surface, or a
 standard's name, which names the method's standard as the plain form
 does; `--cited <id>` lists each line that holds the id as a whole token,
@@ -953,9 +962,12 @@ nothing in a record, a generated region, another Product's tree or the
 basis, lists those citations as kept, lists each citation and each
 mention of the old place in a form the check does not read, such as a
 path or a link in code, as not changed, and exits 1 while
-any is listed; without `--write` it is a dry run. An old or new place it
-cannot read, and an id with a new name, since an id is never renamed,
-are errors, exit 2. A citation by id needs no change, since an id
+any is listed; without `--write` it is a dry run. A page the definition
+declares or locates moves with the fields that name it: the new place must
+exist, and the check reads it there once the fields name it. An old place it
+cannot read, a new place that does not exist or that no declared surface
+reads, and an id with a new name, since an id is never renamed, are errors,
+exit 2. A citation by id needs no change, since an id
 resolves on whichever page of the Product declares it (P3, P5).
 
 The report is a predicate, which fails on a breach, where the Product
@@ -980,7 +992,8 @@ standards, frame pages and plugin pages, to the page, heading and anchor
 that hold its section now, the check reads it. A dead citation of a numbered
 anchor is given the place the map holds for it, or told that the map holds
 none. A section number on a line that names a member is given the heading
-the line names in words after the number where the member holds it, and
+the line names in words after the number where the member holds it, also
+where the words wrap onto the next line of the paragraph, and
 otherwise the heading the map gives for that number; a number below a mapped heading, such as `2.4` where
 the earlier release numbered only `2`, is given that section's heading and
 told that no heading carried the number. A section number on a line that
