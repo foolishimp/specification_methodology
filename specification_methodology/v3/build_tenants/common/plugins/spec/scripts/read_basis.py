@@ -23,6 +23,19 @@ class Refusal(ValueError):
 # A renamed heading's alias: anchor elements alone on the line directly after it.
 ALIAS_ELEMENT = re.compile(r"""<a\s+(?:id|name)\s*=\s*["']([^"']+)["']\s*>\s*</a>""", re.I)
 ALIAS_LINE = re.compile(r"""[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+""", re.I)
+# An id at the opening of a paragraph or list item: anchor elements with the text after
+# them on the same line, which CommonMark reads as inline HTML in a paragraph.
+LEAD_ANCHORS = re.compile(r"""(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+[^\s<]""", re.I)
+# The HTML blocks CommonMark lets interrupt a paragraph (its types 1 to 6); a `<` line of
+# any other form inside a paragraph is paragraph text, such as a wrapped code span.
+INTERRUPTING_HTML = re.compile(
+    r"<(?:(?:script|pre|style|textarea)(?:[\s>]|\Z)|\?|![A-Za-z]|!\[CDATA\[|/?(?:address|article|aside|base|"
+    r"basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|"
+    r"figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|"
+    r"noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)"
+    r"(?:[\s/>]|\Z))", re.I)
+# A line that ends a paragraph without opening one: a thematic break or a list marker alone.
+NO_PARAGRAPH = re.compile(r"(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,}|[-+*]|\d{1,9}[.)])")
 
 
 def digest(data: bytes) -> str:
@@ -97,17 +110,27 @@ def physical_lines(text: str):
 
 
 def headings(text: str):
-    """Closed ATX subset; ignore examples/comments, refuse unsupported HTML blocks.
+    """Closed ATX subset; ignore examples/comments, refuse HTML blocks that could hide a heading.
 
     Only column-zero ATX headings, fence and comment openers are supported.
     Unsupported placements refuse before their state can hide a boundary.
-    Outside those blocks, any leading angle form after a potential quote/list
-    prefix refuses, including autolinks and incomplete tags. No HTML parsing
-    or positive interpretation of these container prefixes is attempted.
+    A line whose text, after a potential quote/list prefix, opens with `<` is
+    read as CommonMark reads it, and is paragraph text in two forms only:
+    anchor elements (`<a id="..."></a>`) with text after them on the same
+    line, such as a lead-in's id; and a line that continues a paragraph,
+    such as a code span wrapped onto it, unless it opens an HTML block of a
+    kind that interrupts a paragraph (script, pre, style, textarea, `<?`,
+    `<!` and a declaration, CDATA, or a block-level tag such as `<div>`).
+    Every other such line refuses: an HTML block that opens a paragraph's
+    place, such as `<div>` or a lone tag after a blank line, a heading, a
+    thematic break, a fence or indented code; an autolink that opens a
+    paragraph; and anchor elements alone on a line anywhere but directly
+    after a heading, where they are its alias. No other HTML is parsed.
     """
     found = []
     fence = None
     comment = False
+    in_paragraph = False
     source_lines = [line.rstrip("\r\n") for line in physical_lines(text)]
     for index, line in enumerate(source_lines):
         if fence:
@@ -137,6 +160,8 @@ def headings(text: str):
                     visible += tail[:start]
                     comment, tail = True, tail[start + 4:]
         clean_container = visible.lstrip(" \t")
+        # an indented line that no paragraph holds is code, which opens no paragraph
+        indented = not in_paragraph and re.match(r" {4}| {0,3}\t", visible) is not None
         while True:
             prefix = re.match(r"(?:>[ \t]*|(?:[-+*]|\d+[.)])[ \t]+)", clean_container)
             if not prefix:
@@ -151,13 +176,18 @@ def headings(text: str):
             if marker[1][0] == "`" and "`" in marker[2]:
                 raise Refusal("unsupported_fence_info")
             fence = marker[1]
+            in_paragraph = False
             continue
         if re.match(r"#{1,6}(?:[ \t]|\Z)", clean_container) and not visible.startswith("#"):
             raise Refusal("unsupported_container_heading")
         if found and found[-1][0] == index - 1 and ALIAS_LINE.fullmatch(visible) and not commented_line:
             # a renamed heading's alias line: anchor elements only, directly after the heading
+            in_paragraph = False
             continue
-        if clean_container.startswith("<"):
+        if clean_container.startswith("<") and (
+                ALIAS_LINE.fullmatch(clean_container)
+                or not (LEAD_ANCHORS.match(clean_container)
+                        or in_paragraph and not INTERRUPTING_HTML.match(clean_container))):
             raise Refusal("unsupported_markdown_html_block")
         if commented_line and re.match(r"^ {0,3}#{1,6}(?:[ \t]|\Z)", visible):
             raise Refusal("unsupported_heading_comment")
@@ -169,6 +199,8 @@ def headings(text: str):
             title = (match[2] or "").strip(" \t")
             title = re.sub(r"(?:\A|[ \t]+)#+\Z", "", title).rstrip(" \t")
             found.append((index, len(match[1]), title))
+        in_paragraph = (bool(clean_container) and not match and not commented_line and not indented
+                        and not NO_PARAGRAPH.fullmatch(clean_container))
     if fence or comment:
         raise Refusal("unterminated_markdown_structure")
     return found
