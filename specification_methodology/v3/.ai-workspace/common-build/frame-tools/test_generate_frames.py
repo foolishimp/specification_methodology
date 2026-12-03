@@ -9,7 +9,8 @@ per part, the common routes written once and resolved with each frame's own,
 route variables, the bytes to adopt a frame alone and a pair of frames, the
 README frame index, route labels, the adoption limit, the check over
 declarations, the link check over the release tree, and the tree's plugin
-reader over every standard and each route's section.
+reader over every standard, each route's section and each read call a
+shipped page writes.
 
 Run from the v3 source root:
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py
@@ -23,6 +24,7 @@ import io
 import json
 from pathlib import Path
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -2073,6 +2075,37 @@ class PluginReader(unittest.TestCase):
                 section = self.reader.sections(text, titles)[0]
                 self.assertEqual((section['sha256'], len(section['text'].encode())),
                                  (route['section_sha256'], route['bytes']))
+
+    def test_each_read_call_a_shipped_page_writes_selects_its_section_of_the_tree(self):
+        """Each `read_basis.py read` call in a fenced block of the tree's pages, where it names
+        its member and headings exactly, lists that member's headings or returns one section per
+        heading; a call written with placeholders is skipped. ACTIVATION, Acquisition, which the
+        reader returns, writes the call form from the installed release root."""
+        calls = []
+        pages = sorted([*(TENANT / 'standards').rglob('*.md'), *(TENANT / 'plugins').rglob('*.md')])
+        for page in pages:
+            text = page.read_text(encoding='utf-8')
+            for _, body in re.findall(r'^(`{3,}|~{3,})[^\n]*\n(.*?)^\1[ \t]*$', text, re.M | re.S):
+                for line in re.sub(r'\\\n[ \t]*', ' ', body).split('\n'):
+                    if 'read_basis.py read ' in line:
+                        calls.append((page.relative_to(TENANT).as_posix(), shlex.split(line)))
+        exact = [(page, words) for page, words in calls
+                 if not any('<' in words[i + 1] for i, word in enumerate(words[:-1])
+                            if word in ('--member', '--heading'))]
+        self.assertTrue(exact, calls)
+        for page, words in exact:
+            member = words[words.index('--member') + 1]
+            headings = [words[i + 1] for i, word in enumerate(words[:-1]) if word == '--heading']
+            with self.subTest(page=page, member=member, headings=headings):
+                text = (TENANT / member).read_text(encoding='utf-8')
+                if '--list-headings' in words:
+                    self.assertTrue(self.reader.headings(text))
+                else:
+                    self.assertTrue(headings)
+                    self.assertEqual([s['heading'] for s in self.reader.sections(text, headings)], headings)
+        acquisition = self.reader.sections((TENANT / 'standards/ACTIVATION.md').read_text(encoding='utf-8'),
+                                           ['Acquisition'])[0]
+        self.assertIn('python3 -B plugins/spec/scripts/read_basis.py read', acquisition['text'])
 
 
 if __name__ == '__main__':

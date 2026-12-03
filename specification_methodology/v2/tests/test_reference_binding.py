@@ -2481,11 +2481,11 @@ def plugin_reader():
 
 class PluginReader(unittest.TestCase):
     """ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section of a
-    verified basis, and refuses a page whose section bounds an HTML block could hide. It reads a
-    line that opens with `<` as CommonMark does: anchor elements with text after them, such as
-    a lead-in's id, and a line that continues a paragraph, such as a code span wrapped onto it,
-    are paragraph text, whatever column a line wraps at. Every page the payload ships is read,
-    with the headings the reference check finds."""
+    verified basis, and refuses a page whose section bounds an HTML block could hide. Of the
+    lines that open with `<`, it reads a heading's alias line, anchor elements with text after
+    them, such as a lead-in's id, and a line that continues a paragraph, such as a code span
+    wrapped onto it, and refuses every other, a lone tag wherever it stands. Every page the
+    payload ships is read, with the headings the reference check finds."""
 
     def titles(self, text: str) -> list[str]:
         return [title for _, _, title in plugin_reader().headings(text)]
@@ -2531,10 +2531,12 @@ class PluginReader(unittest.TestCase):
             "# M\n\n## Retarget\n\n"
             "Run `stdo retarget --definition <definition>\n"
             "<old> [<new>] --write`. The old place is a page.\n"
-            "<x>\n"
             "<https://example.org> is an autolink that continues the paragraph.\n\n"
             "- An item that wraps `--drop\n"
             "<page>` onto its next line.\n\n"
+            "> A quote that wraps `<a>\n"
+            "> <b>` onto its next line,\n"
+            "<c> and a line the quote's paragraph takes without its marker.\n\n"
             "## Next\n\nN.\n"
         )
         self.assertEqual(self.titles(text), ["M", "Retarget", "Next"])
@@ -2549,7 +2551,10 @@ class PluginReader(unittest.TestCase):
         self.assert_refused("# M\n\n<div>block</div>\n")
         self.assert_refused("# M\n<div>\n# Hidden\n</div>\n")
 
-    def test_the_reader_refuses_a_lone_tag_line_where_no_paragraph_holds_it(self) -> None:
+    def test_the_reader_refuses_a_lone_tag_line_wherever_it_stands(self) -> None:
+        """One complete tag alone on its line opens an HTML block that runs to the next blank
+        line wherever no paragraph holds it, so the reader refuses it in every place, a
+        paragraph's next line included."""
         for place, text in (
             ("after a blank line", "# M\n\nText.\n\n<x>\n"),
             ("after a heading", "# M\n<x>\n"),
@@ -2557,9 +2562,24 @@ class PluginReader(unittest.TestCase):
             ("after a closed fence", "# M\n\n```\ncode\n```\n<x>\n"),
             ("after indented code", "# M\n\n    code\n<x>\n"),
             ("after a quote's blank line", "# M\n\n> quote\n>\n<x>\n"),
+            ("continuing a paragraph", "# M\n\nText.\n<x>\n"),
+            ("a closing tag continuing a paragraph", "# M\n\nText.\n</span>  \n"),
+            ("a tag with attributes continuing a paragraph", "# M\n\nText.\n<img src=\"a>b.png\" alt='c' />\n"),
         ):
             with self.subTest(place=place):
                 self.assert_refused(text)
+
+    def test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading(self) -> None:
+        """CommonMark ends the item or the quote at the unmarked line, where the second tag
+        opens an HTML block that holds the `#` line, so that line is no heading."""
+        self.assert_refused("# M\n\nText\n- <span>\n<span>\n# Hidden\n")
+        self.assert_refused("# M\n\nText\n> <span>\n<span>\n# Hidden\n")
+
+    def test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds(self) -> None:
+        """A list marker, or a quote marker the paragraph before lacks, opens a block of its own:
+        the `<` line opens that block's paragraph and continues none."""
+        self.assert_refused("# M\n\nText.\n- <https://example.org> opens a list item.\n")
+        self.assert_refused("# M\n\nText.\n> <code>x</code> opens a quote.\n")
 
     def test_the_reader_refuses_script_that_continues_a_paragraph(self) -> None:
         self.assert_refused("# M\n\nText\n<script>\n")
