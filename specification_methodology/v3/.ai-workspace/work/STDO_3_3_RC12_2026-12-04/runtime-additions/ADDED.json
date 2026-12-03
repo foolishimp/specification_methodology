@@ -1,0 +1,34 @@
+{
+  "kind": "stdo.manager-runtime-additions/1",
+  "version_added_in": "3.3.0-rc.12",
+  "reason": "The reference check reads Markdown pages by the CommonMark preset of markdown-it-py, which requires mdurl.",
+  "members": [
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "path": "wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+      "bytes": 96951,
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "licence": "MIT License",
+      "licence_files": [
+        "markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+        "markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it"
+      ],
+      "requires_python": ">=3.10",
+      "source": "PyPI, by pip download on 4 Dec 2026"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "path": "wheels/mdurl-0.1.2-py3-none-any.whl",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "licence": "MIT License",
+      "licence_files": [
+        "mdurl-0.1.2.dist-info/LICENSE"
+      ],
+      "requires_python": ">=3.7",
+      "source": "PyPI, by pip download on 4 Dec 2026"
+    }
+  ]
+}
