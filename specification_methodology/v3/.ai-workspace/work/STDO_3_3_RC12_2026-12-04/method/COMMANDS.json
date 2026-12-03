@@ -1,0 +1,82 @@
+[
+  {
+    "name": "freeze",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.12/tools/package_tools.py",
+      "freeze",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common",
+      "--inventory",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC12_2026-12-04/method/NATIVE_READY_INVENTORY.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "package-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.12/tools/package_tools.py",
+      "check",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common",
+      "--inventory",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC12_2026-12-04/method/NATIVE_READY_INVENTORY.json",
+      "--inventory-sha256",
+      "96c9b228bf706a82dd126fe7ed35410a2cffd5a5c2efcc362c065238d9593bcc",
+      "--report",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC12_2026-12-04/method/PACKAGE_CHECK.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "frame-tests",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/test_generate_frames.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "check-frames",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_frames.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "check-links",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_links.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "cohort-tool-tests",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.12/tools/test_cohort_record.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  }
+]

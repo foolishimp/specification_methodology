@@ -1,0 +1,18 @@
+{
+  "exit": null,
+  "standing": "predicate",
+  "adoption_recorded": true,
+  "valid": false,
+  "breach_count": 0,
+  "files_checked": 3,
+  "files_with_breaches": 0,
+  "by_kind": {},
+  "by_file": {},
+  "invalid": [
+    {
+      "path": "stdo_default.names.json",
+      "reason": "no names record, so no heading renamed without an alias, page removed or id removed that a citation does not show is judged; `stdo record-names --definition stdo_default.json --write` writes it"
+    }
+  ],
+  "not_read": 7
+}

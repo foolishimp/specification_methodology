@@ -1,0 +1,38 @@
+test_a_changed_guard_of_an_unselected_rule_that_joins_the_selection_voids_the_claim (__main__.ScopedClaims.test_a_changed_guard_of_an_unselected_rule_that_joins_the_selection_voids_the_claim) ... ok
+test_a_claim_binds_query_selection_grounds_and_remainders_and_carries_no_judgment (__main__.ScopedClaims.test_a_claim_binds_query_selection_grounds_and_remainders_and_carries_no_judgment) ... ok
+test_a_claim_carrying_a_judgment_field_refuses (__main__.ScopedClaims.test_a_claim_carrying_a_judgment_field_refuses) ... ok
+test_a_claim_covering_every_member_is_complete (__main__.ScopedClaims.test_a_claim_covering_every_member_is_complete) ... ok
+test_a_claim_whose_query_differs_from_its_digest_refuses (__main__.ScopedClaims.test_a_claim_whose_query_differs_from_its_digest_refuses) ... ok
+test_a_claim_without_the_evidence_of_a_rule_it_selects_does_not_stand_and_names_the_rule (__main__.ScopedClaims.test_a_claim_without_the_evidence_of_a_rule_it_selects_does_not_stand_and_names_the_rule)
+Every rule the claim selects has its evidence in the record, and no other rule does. ... ok
+test_a_covered_member_outside_the_closure_refuses (__main__.ScopedClaims.test_a_covered_member_outside_the_closure_refuses) ... ok
+test_an_edit_to_a_member_the_claim_does_not_cover_leaves_it_standing (__main__.ScopedClaims.test_an_edit_to_a_member_the_claim_does_not_cover_leaves_it_standing) ... 
+  uncovered member: paragraph at RELEASE line 32; the claim stands; a complete claim is void
+ok
+test_an_edit_to_a_selected_rules_ground_voids_the_claim_even_after_acceptance (__main__.ScopedClaims.test_an_edit_to_a_selected_rules_ground_voids_the_claim_even_after_acceptance) ... 
+  selected ground: SDLC_DEFAULTS line 11 in W01's ground; void after acceptance
+ok
+test_an_edit_to_an_unselected_rules_ground_leaves_the_claim_standing_once_accepted (__main__.ScopedClaims.test_an_edit_to_an_unselected_rules_ground_leaves_the_claim_standing_once_accepted) ... 
+  unselected ground: EVALUATION line 268 in W15's ground; pending, then stands after acceptance
+ok
+test_new_text_in_a_covered_members_remainder_voids_the_claim_and_names_the_member (__main__.ScopedClaims.test_new_text_in_a_covered_members_remainder_voids_the_claim_and_names_the_member) ... 
+  covered remainder: paragraph at SDLC_DEFAULTS line 9; no rule marked; void, naming SDLC_DEFAULTS
+ok
+test_remainder_is_the_nonblank_text_outside_every_ground (__main__.ScopedClaims.test_remainder_is_the_nonblank_text_outside_every_ground) ... ok
+test_the_whole_index_assessment_behaves_as_before_on_the_same_edit (__main__.ScopedClaims.test_the_whole_index_assessment_behaves_as_before_on_the_same_edit) ... ok
+test_unchanged_source_stands (__main__.ScopedClaims.test_unchanged_source_stands) ... ok
+test_a_judgment_of_a_complete_claim_is_read_on_a_later_build_where_the_whole_index_assessment_is_refused (__main__.ScopedDelivery.test_a_judgment_of_a_complete_claim_is_read_on_a_later_build_where_the_whole_index_assessment_is_refused) ... 
+  delivery: EVALUATION line 268 in an unselected ground; the scoped judgment is read, the whole-index assessment refused
+ok
+test_a_partial_claim_is_read_after_an_edit_to_a_member_it_does_not_cover (__main__.ScopedDelivery.test_a_partial_claim_is_read_after_an_edit_to_a_member_it_does_not_cover)
+The default claim covers the members holding a selected ground; an edit to another ... 
+  delivery: paragraph at RELEASE line 32, a member the claim does not cover; the partial claim's judgment is read
+ok
+test_an_edit_to_a_selected_ground_or_a_remainder_refuses_the_judgment_and_names_it (__main__.ScopedDelivery.test_an_edit_to_a_selected_ground_or_a_remainder_refuses_the_judgment_and_names_it) ... ok
+test_another_claim_another_query_or_a_missing_claim_is_refused (__main__.ScopedDelivery.test_another_claim_another_query_or_a_missing_claim_is_refused) ... ok
+test_the_command_line_threads_the_claim_through_build_and_check (__main__.ScopedDelivery.test_the_command_line_threads_the_claim_through_build_and_check) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 14.589s
+
+OK
