@@ -6965,6 +6965,105 @@ class BreachesAndNotes(unittest.TestCase):
             self.assertIn("note: specification/PRODUCT.md:5: ordinal: table below: a note, not a breach: ", output)
 
 
+class DefinitionsWhereCommonMarkReadsThem(unittest.TestCase):
+    """The fifth review's first defect: a link reference definition stands wherever CommonMark
+    lets it, inside a blockquote, in a list item and after a thematic break as at the top of a
+    page. Each is a citation: a dead one is reported at its line, a live one is listed by
+    --cited, and `stdo retarget` rewrites the definition line."""
+
+    PAGE = (
+        "# Probe\n\n"
+        "> Pond rules follow [the pond][quoted].\n>\n> [quoted]: water.md#pond-water\n\n"  # 5
+        "- Pond care follows [the pond][listed].\n\n  [listed]: water.md#pond-water\n\n"  # 9
+        "***\n[ruled]: water.md#pond-water\n\n"  # 12
+        "Pond levels follow [ruled].\n"
+    )
+
+    def project(self, root: Path, page: str) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / "specification/requirements/water.md", "# Water\n\n## Pond water\n\nClear.\n")
+        write(root / "specification/requirements/probe.md", page)
+        record_names(definition, write=True)
+        return definition
+
+    def test_a_dead_definition_in_each_container_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root, self.PAGE.replace("#pond-water", "#pond-weed"))
+            report = check_as_found(definition)
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in report["breaches"]
+                              if item["path"] == "specification/requirements/probe.md"],
+                             [(5, "dead-citation", "water.md#pond-weed"), (9, "dead-citation", "water.md#pond-weed"),
+                              (12, "dead-citation", "water.md#pond-weed")])
+
+    def test_a_live_definition_in_each_container_is_listed_and_moved(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.project(root, self.PAGE)
+            self.assertEqual(check_as_found(definition)["breaches"], [])
+            listing = cited_by(definition, "specification/requirements/water.md#pond-water")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/probe.md", line) for line in (5, 9, 12)])
+            requirements = root / "specification/requirements"
+            (requirements / "water.md").rename(requirements / "pond water.md")
+            result = retarget(definition, "specification/requirements/water.md",
+                              "specification/requirements/pond water.md", write=True)
+            self.assertEqual(result["not_changed"], [], result)
+            self.assertEqual((requirements / "probe.md").read_text(), self.PAGE.replace(
+                "water.md#pond-water", "<pond water.md#pond-water>"))
+            keep_names_current(definition)
+            self.assertEqual(check_as_found(definition)["breaches"], [])
+
+
+class AnchorsWhereAPageRendersOne(unittest.TestCase):
+    """The fifth review's third defect: an anchor exists only where a rendered page has one, a
+    heading's, or the `id` of an HTML element outside code, or the `name` of an `a` element there,
+    as PRODUCT_DEFINITION, Reference check, and the alias line state. Escaped HTML, HTML shown in
+    code, a `data-id` attribute and a `name` on any other element declare none: a link to it is a
+    dead citation, and the names record records nothing for it."""
+
+    def test_escaped_html_code_and_data_id_declare_no_anchor(self) -> None:
+        hidden = {
+            "escaped": "An example: \\<a id=\"sample\"></a> shows the form.\n",
+            "entities": "An example: &lt;a id=\"sample\"&gt;&lt;/a&gt; shows the form.\n",
+            "code span": "An example: `<a id=\"sample\"></a>` shows the form.\n",
+            "fence": "An example:\n\n```html\n<a id=\"sample\"></a>\n```\n",
+            "data-id": "<div data-id=\"sample\">An example.</div>\n",
+            "data-id inline": "An <span data-id=\"sample\">example</span>.\n",
+            # a name is an anchor only on an `a` element
+            "name on a div": "<div name=\"sample\">An example.</div>\n",
+            "name on a span": "An <span name=\"sample\">example</span>.\n",
+        }
+        for name, body in hidden.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                record_adoption(definition)
+                write(root / "specification/requirements/samples.md", "# Samples\n\n" + body)
+                write(root / "specification/requirements/probe.md", "# Probe\n\nSee [the sample](samples.md#sample).\n")
+                record_names(definition, write=True)
+                record = json.loads(names_path(definition).read_text())
+                self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+                report = check_as_found(definition)
+                self.assertEqual([(line, kind) for path, line, kind, _ in lines_of(report)
+                                  if path == "specification/requirements/probe.md"], [(3, "dead-citation")])
+
+    def test_an_id_on_an_element_outside_code_is_an_anchor(self) -> None:
+        for body in ("<a id=\"sample\"></a>\nAn example.\n", "<div id=\"sample\">An example.</div>\n",
+                     "An <span id=\"sample\">example</span>.\n", "<a name=\"sample\"></a>\nAn example.\n"):
+            with self.subTest(body=body), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                record_adoption(definition)
+                write(root / "specification/requirements/samples.md", "# Samples\n\n" + body)
+                write(root / "specification/requirements/probe.md", "# Probe\n\nSee [the sample](samples.md#sample).\n")
+                record_names(definition, write=True)
+                self.assertIn("sample", json.loads(names_path(definition).read_text())["pages"][
+                    "specification/requirements/samples.md"])
+                self.assertEqual(check_as_found(definition)["breaches"], [])
+
+
 class PlacesTheParserReads(unittest.TestCase):
     """Every reader takes a page's structure at the offsets the parser read, and the reading
     verifies each link's place against the page. Where the two disagree, the page is reported and

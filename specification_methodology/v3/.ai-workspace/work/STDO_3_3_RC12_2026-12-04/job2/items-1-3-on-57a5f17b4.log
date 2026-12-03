@@ -1,0 +1,75 @@
+.F.FFFFFF
+======================================================================
+FAIL: test_a_live_definition_in_each_container_is_listed_and_moved (test_reference_binding.DefinitionsWhereCommonMarkReadsThem.test_a_live_definition_in_each_container_is_listed_and_moved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7012, in test_a_live_definition_in_each_container_is_listed_and_moved
+    self.assertEqual(result["not_changed"], [], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'specification/requirements/prob[592 chars]it"}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'path': 'specification/requirements/probe.md', 'line': 5, 'form': 'path', 'text': 'water.md#pond-water', 'reason': "the new path holds a space, a parenthesis or an angle bracket, which a bare path or an HTML anchor's path cannot carry; cite the page by a Markdown link, whose destination in angle brackets holds it"}
+
+Diff is 784 characters long. Set self.maxDiff to None to see it. : {'kind': 'stdo.retarget', 'definition': '<parser>/tmp/tmp4iext75k/stdo_default.json', 'old': 'specification/requirements/water.md', 'new': 'specification/requirements/pond water.md', 'changes': [{'path': 'specification/requirements/probe.md', 'line': 9, 'form': 'link', 'text': 'water.md#pond-water', 'to': '<pond water.md#pond-water>'}], 'not_changed': [{'path': 'specification/requirements/probe.md', 'line': 5, 'form': 'path', 'text': 'water.md#pond-water', 'reason': "the new path holds a space, a parenthesis or an angle bracket, which a bare path or an HTML anchor's path cannot carry; cite the page by a Markdown link, whose destination in angle brackets holds it"}, {'path': 'specification/requirements/probe.md', 'line': 12, 'form': 'path', 'text': 'water.md#pond-water', 'reason': "the new path holds a space, a parenthesis or an angle bracket, which a bare path or an HTML anchor's path cannot carry; cite the page by a Markdown link, whose destination in angle brackets holds it"}], 'kept': [], 'files': 1, 'written': ['specification/requirements/probe.md'], 'names_record': {'dropped': [], 'refused': ['specification/requirements/water.md: still cited at specification/requirements/probe.md:5, specification/requirements/probe.md:12']}}
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='escaped')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='entities')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='data-id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='data-id inline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='name on a div')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+======================================================================
+FAIL: test_escaped_html_code_and_data_id_declare_no_anchor (test_reference_binding.AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor) (name='name on a span')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/specification_methodology/v2/tests/test_reference_binding.py", line 7047, in test_escaped_html_code_and_data_id_declare_no_anchor
+    self.assertNotIn("sample", record["pages"].get("specification/requirements/samples.md", []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sample' unexpectedly found in ['sample', 'samples']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.216s
+
+FAILED (failures=7)
+exit=1
