@@ -1,0 +1,251 @@
+{
+ "written": true,
+ "edits": 29,
+ "by_source": {
+  "page": 6,
+  "note": 1,
+  "message": 6,
+  "map": 12,
+  "author": 2,
+  "line": 2
+ },
+ "files": [
+  "specification/PRODUCT.md",
+  "specification/REFERENCE_FRAME_BASIS.md",
+  "stdo_default.json"
+ ],
+ "edits_list": [
+  {
+   "file": "specification/PRODUCT.md",
+   "line": 4,
+   "breaches": "release-version",
+   "source": "page",
+   "old": "test subject for the installed STDO candidate `v3.3.0-rc.7`.",
+   "new": "test subject for the installed STDO candidate that the basis names."
+  },
+  {
+   "file": "stdo_default.json",
+   "line": 2,
+   "breaches": "version-in-name",
+   "source": "note",
+   "old": "\"$schema\": \"stdo://releases/v3.3.0-rc.11/standards/schemas/product-definition.schema.json\"",
+   "new": "\"$schema\": \"urn:stdo:schema:product-definition:3\""
+  },
+  {
+   "file": "stdo_default.json",
+   "line": 44,
+   "breaches": "ordinal",
+   "source": "message",
+   "old": "\"entrypoint\": \"#/constitution/entrypoints/0\"",
+   "new": "\"entrypoint\": \"standards/frames/bootstrap.md\""
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 26,
+   "breaches": "ordinal",
+   "source": "page",
+   "old": "The authorities above own this concrete basis;",
+   "new": "The owning and admitting authorities own this concrete basis;"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 32,
+   "breaches": "dead-citation",
+   "source": "page",
+   "old": "[SDLC_DEFAULTS](../SDLC_DEFAULTS.md#selected-default-flow), the existing-law",
+   "new": "SDLC_DEFAULTS, Selected default flow, the existing-law"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 40,
+   "breaches": "ordinal",
+   "source": "page",
+   "old": "`standards/SDLC_DEFAULTS.md` in the exact method basis\n  above, or",
+   "new": "`standards/SDLC_DEFAULTS.md` in the basis, or"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 46,
+   "breaches": "ordinal",
+   "source": "message",
+   "old": "Product selects in Technical Triage And Promotion Policy below;",
+   "new": "Product selects in [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy);"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 88,
+   "breaches": "section-number dead-citation",
+   "source": "map",
+   "old": "[TICKETS §5](../TICKETS.md#carrier-selection)",
+   "new": "TICKETS, From carrier to execution,"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 89,
+   "breaches": "section-number dead-citation",
+   "source": "map",
+   "old": "[§7 continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity),",
+   "new": "TICKETS, Authority, judgment, closure and state,"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 90,
+   "breaches": "section-number numbered-anchor dead-citation",
+   "source": "map",
+   "old": "[ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope),",
+   "new": "ACTIVATION, Context construction under an envelope,"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 91,
+   "breaches": "section-number numbered-anchor dead-citation",
+   "source": "map",
+   "old": "[§5](../ACTIVATION.md#5-work-state-and-restart) and",
+   "new": "ACTIVATION, Work state and restart, and"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 92,
+   "breaches": "section-number numbered-anchor dead-citation",
+   "source": "map",
+   "old": "[§7](../ACTIVATION.md#7-closed-result-and-reuse).",
+   "new": "ACTIVATION, Closed result and reuse."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 110,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "`ACTIVATION.md` §5 and §7. Select",
+   "new": "ACTIVATION, Work state and restart and ACTIVATION, Closed\nresult and reuse. Select"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 110,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "Select sufficient attention under §2;",
+   "new": "Select sufficient attention under ACTIVATION, Context construction under an\nenvelope;"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 112,
+   "breaches": "section-number",
+   "source": "author",
+   "old": "adopted, its §6 attention cycle governs",
+   "new": "adopted, its attention cycle (EXECUTIVE_BASELINE, Attention cycle) governs"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 131,
+   "breaches": "section-number",
+   "source": "message",
+   "old": "under `ACTIVATION.md` section 1, Applicability,",
+   "new": "under ACTIVATION, Applicability,"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 156,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "bind EXECUTIVE_BASELINE §5's 1 highest–5 lowest\n  convention and",
+   "new": "bind the 1 highest–5 lowest convention of\n  EXECUTIVE_BASELINE, Profile terms, and"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 165,
+   "breaches": "section-number",
+   "source": "message",
+   "old": "under `ACTIVATION.md` section 4, Hard stops,",
+   "new": "under ACTIVATION, Hard stops,"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 170,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "when expressly adopted from EXECUTIVE_BASELINE §5)",
+   "new": "when expressly adopted from EXECUTIVE_BASELINE, Profile terms)"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 184,
+   "breaches": "section-number dead-citation",
+   "source": "map",
+   "old": "under [ACTIVATION §3](../ACTIVATION.md#disposition) remain",
+   "new": "under ACTIVATION, Step results and disposition, remain"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 190,
+   "breaches": "section-number",
+   "source": "line",
+   "old": "is decided by `EVALUATION.md` section 5, When a finding blocks\npromotion.",
+   "new": "is decided by EVALUATION, When a finding blocks promotion."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 194,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "effects under EVALUATION §5.",
+   "new": "effects under EVALUATION, Acceptance."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 201,
+   "breaches": "ordinal",
+   "source": "page",
+   "old": "the Executive steps of the topology below, bind",
+   "new": "the Executive steps of [Activation And Return Topology](#activation-and-return-topology), bind"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 244,
+   "breaches": "section-number",
+   "source": "message",
+   "old": "(`ACTIVATION.md` section 1, Admission).",
+   "new": "(ACTIVATION, Admission)."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 262,
+   "breaches": "section-number",
+   "source": "line",
+   "old": "(`REFERENCE_FRAME.md` section 8, Operational full\ncoverage).",
+   "new": "(REFERENCE_FRAME, Operational full\ncoverage)."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 268,
+   "breaches": "ordinal",
+   "source": "page",
+   "old": "stays in the inventory above.",
+   "new": "stays in the [Evaluation Inventory](#evaluation-inventory)."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 275,
+   "breaches": "section-number",
+   "source": "map",
+   "old": "of `ACTIVATION.md` section 7; a new role",
+   "new": "of ACTIVATION, Closed result and reuse; a new role"
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 300,
+   "breaches": "section-number",
+   "source": "author",
+   "old": "(`ACTIVATION.md`\nsection 7).",
+   "new": "(ACTIVATION, Closed\nresult and reuse)."
+  },
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 315,
+   "breaches": "section-number",
+   "source": "message",
+   "old": "under `ACTIVATION.md` section 2, Acquisition and Staleness of",
+   "new": "under ACTIVATION, Acquisition and ACTIVATION, Staleness of"
+  }
+ ]
+}

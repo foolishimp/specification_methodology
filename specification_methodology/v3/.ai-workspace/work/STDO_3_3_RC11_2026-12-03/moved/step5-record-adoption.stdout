@@ -1,0 +1,25 @@
+{
+  "before": {
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/rc7-cut-only.git"
+    },
+    "selector": "stdo://channels/3.3.0",
+    "basis": {
+      "uri": "stdo://releases/v3.3.0-rc.11/",
+      "manifest_sha256": "ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42"
+    }
+  },
+  "after": {
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/rc7-cut-only.git"
+    },
+    "selector": "stdo://channels/3.3.0",
+    "basis": {
+      "uri": "stdo://releases/v3.3.0-rc.11/",
+      "manifest_sha256": "ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42"
+    },
+    "adopted": [
+      "reference-binding"
+    ]
+  }
+}

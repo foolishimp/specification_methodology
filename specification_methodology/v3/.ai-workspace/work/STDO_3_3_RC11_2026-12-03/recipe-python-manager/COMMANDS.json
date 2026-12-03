@@ -1,0 +1,91 @@
+[
+  {
+    "name": "extract-runtime",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "zipfile",
+      "-e",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-manager-runtime-v3.3.0-rc.11-macos-arm64-cp313.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/runtime"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/manager"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "venv-python-version",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/manager/bin/python",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "offline-install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/manager/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/runtime/wheels",
+      "--require-hashes",
+      "--no-deps",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m/runtime/requirements-macos-arm64-cp313.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/home/r2m",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "changed": true,
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/moved-rc7/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:line-count-fixture",
+  "definition_sha256": "3a16f2d3cff30cf7a8647a60b848763178c43d3dfc7a3f1e90e21541b79f340f",
+  "dry_run": true,
+  "from": {
+    "basis": "stdo://releases/v3.3.0-rc.7/",
+    "manifest_sha256": "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+  },
+  "install_path": null,
+  "install_status": "would_install",
+  "kind": "stdo.adoption-plan",
+  "plan_sha256": "5a55b6982b087bf59b5c1df7d893df045a46f19f20391dbf4949d13851351a44",
+  "schema_version": 1,
+  "selector": "stdo://channels/3.3.0",
+  "to": {
+    "basis": "stdo://releases/v3.3.0-rc.11/",
+    "commit": "438d82b62fb9ccfaca0555430217ab9464d2685c",
+    "cut": "v3.3.0-rc.11",
+    "manifest_sha256": "ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42",
+    "tag_object": "e188da7a7a4878c2e1dc16c6cf7ecf1d5bb9ac75",
+    "tree": "e1e12df17f5d1eb697233c0955b4a014ffbfc9a9"
+  }
+}
