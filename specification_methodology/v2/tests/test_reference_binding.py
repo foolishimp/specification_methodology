@@ -6300,6 +6300,27 @@ class LinkSyntax(unittest.TestCase):
             self.assertEqual([(item["line"], item["kind"]) for item in found], [(3, "dead-citation")])
             self.assertIn("[owner](<../product page/PRODUCT.md#product-owner>)", found[0]["instead"])
 
+    def test_text_written_as_a_link_is_listed_and_moved_with_its_page(self) -> None:
+        """Text written as a link to a page is a citation of it, dead as written: `--cited` lists
+        it and `stdo retarget` rewrites it, fragment and title kept, as a link that resolves."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write(root / "specification/requirements/fee rules.md", "# Fee rules\n\n## Night fees\n\nNight.\n")
+            definition = self.project(root, (
+                '# Probe\n\nSee [nights](fee rules.md#night-fees "Nights") and [all](fee rules.md).\n'))
+            listing = cited_by(definition, "specification/requirements/fee rules.md")
+            self.assertEqual([(item["line"], item["text"]) for item in listing["citations"]],
+                             [(3, "fee rules.md#night-fees"), (3, "fee rules.md")])
+            (root / "specification/requirements/fee rules.md").rename(root / "specification/requirements/fee scales.md")
+            result = retarget(definition, "specification/requirements/fee rules.md",
+                              "specification/requirements/fee scales.md", write=True)
+            self.assertEqual(result["not_changed"], [])
+            self.assertIn('[nights](<fee scales.md#night-fees> "Nights") and [all](<fee scales.md>)',
+                          (root / "specification/requirements/probe.md").read_text())
+            record_names(definition, write=True)
+            report = check_as_found(definition)
+            self.assertEqual((report["valid"], report["invalid"]), (True, []), render_text(report))
+
     def test_heading_anchors_of_the_shipped_pages_are_unchanged_by_the_reader(self) -> None:
         """The reader reads a heading's links as their text, as the frame generator's rule did:
         every heading anchor of every shipped page is the anchor the earlier pattern gave."""
@@ -6365,19 +6386,37 @@ class FourthColdReview(unittest.TestCase):
             self.assertNotIn("write [pond water](water.md", advice)
             self.assertTrue(advice.startswith("correct the path to the page meant"), advice)
             self.assertIn("the names record never listed it, so it is no page that moved", advice)
-            self.assertIn("specification/requirements/water.md holds a heading or id with the anchor pond-water, "
-                          "if that is the page meant", advice)
+            self.assertNotIn("water.md", advice)  # no other page is offered as the one meant
             before = (root / page).read_text()
             result = retarget(definition, "specification/ponds.md", write=True)
             self.assertEqual((result["changes"], result["written"]), ([], []))
             self.assertIn("the names record never listed specification/ponds.md",
                           " ".join(item["reason"] for item in result["not_changed"]))
             self.assertEqual((root / page).read_text(), before)
-            # the page named, the move is the author's and is rewritten
-            write(root / "specification/requirements/water.md", "# Water\n\n## Pond water\n\nClear.\n")
-            result = retarget(definition, "specification/ponds.md", "specification/requirements/water.md", write=True)
-            self.assertEqual(result["not_changed"], [])
+            # the page named, the move is the author's: the command the message names, performed
+            command = repair_from(advice, new_page="specification/requirements/water.md")
+            code, text = run_main_as_found(command[0], "--definition", str(definition), *command[3:])
+            self.assertEqual(code, 0, text)
+            self.assertIn("[pond water](water.md#pond-water)", (root / page).read_text())
             self.passes(definition)
+
+    def test_without_a_names_record_no_move_is_guessed(self) -> None:
+        """1b, no record read: nothing says the page was ever read, so `stdo retarget` without a
+        new page takes no page that holds the anchor as where it went."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            page = "specification/requirements/probe.md"
+            definition = self.project(root, {
+                "specification/requirements/water.md": "# Water\n\n## Pond water\n\nClear.\n",
+                page: "# Probe\n\nSee [pond water](../ponds.md#pond-water).\n",
+            })
+            (root / "stdo_default.names.json").unlink()
+            before = (root / page).read_text()
+            result = retarget(definition, "specification/ponds.md", write=True)
+            self.assertEqual((result["changes"], result["written"]), ([], []))
+            self.assertIn("no names record is read to list specification/ponds.md, so no move of it is known",
+                          " ".join(item["reason"] for item in result["not_changed"]))
+            self.assertEqual((root / page).read_text(), before)
 
     def test_a_numbered_anchor_is_never_offered_or_kept_as_an_alias(self) -> None:
         """1c: a dead numbered anchor is told to cite the heading by its present anchor, never to
@@ -6421,6 +6460,23 @@ class FourthColdReview(unittest.TestCase):
                                              *repair_from(advice)[3:]])
             self.assertEqual(code, 0, text)
             self.passes(definition)
+
+    def test_a_number_with_a_letter_is_a_section_number_only_beside_the_words_without_it(self) -> None:
+        """A heading's words that open with a number and a letter, as "3D printing", keep a lawful
+        rename alias; "5B. Notes" is a numbered heading, its alias beside "Notes" reported."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            page = "specification/requirements/probe.md"
+            definition = self.project(root, {
+                "specification/requirements/making.md": "# Making\n\n## Printing in three dimensions\n"
+                                                        '<a id="3d-printing"></a>\n\nLayers.\n',
+                page: "# Probe\n\nSee [printing](making.md#3d-printing).\n",
+            })
+            self.passes(definition)
+            write(root / "specification/PRODUCT.md", self.PRODUCT.replace("## Notes\n", '## Notes\n<a id="5b-notes"></a>\n'))
+            found = self.found(definition, "specification/PRODUCT.md")
+            self.assertEqual([(item["kind"], item["text"]) for item in found],
+                             [("numbered-anchor", '<a id="5b-notes"></a>')])
 
 
     def test_a_link_to_the_first_of_same_word_headings_is_a_position(self) -> None:

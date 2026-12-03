@@ -42,9 +42,12 @@ class _Move:
     new: Path | None = None
     new_anchor: str | None = None
     ident: str = ""
-    # False where the old page is not there and the names record never listed it: it was never
-    # read, so no move of it is known and no other page is taken as where it went
+    # False where the old page is not there and no names record lists it, the record never
+    # listing it or no record being read: nothing says it was read, so no move of it is known
+    # and no other page is taken as where it went
     known: bool = True
+    # why no move is known: the record never listed the page, or no record is read
+    unread: str = ""
 
 
 @dataclass
@@ -138,6 +141,10 @@ def _cited_anchor(citation: Any) -> str | None:
     name, or the anchor of its words; None for a citation of a page alone."""
     if citation.anchors and citation.anchors[0]:
         return citation.anchors[0]
+    if citation.form == "link" and "#" in citation.text:
+        # text written as a link that CommonMark reads as none, which resolves to nothing: its
+        # fragment as written
+        return unquote(citation.text.partition("#")[2]) or None
     if citation.form == "plain":
         return rb._anchor_slug(citation.text.split(", ", 1)[-1])
     return None
@@ -214,7 +221,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
             return move.new, move.new_anchor, ""
         if move.new is None and not move.known:
             return None, None, (
-                f"the names record never listed {shown(move.old)}, so no move of it is known; correct the path, "
+                f"{move.unread}, so no move of it is known; correct the path, "
                 f"or name the page it became: stdo retarget {shown(move.old)} <new page>"
             )
         if move.kind == "heading":
@@ -447,9 +454,11 @@ def retarget(
         rb._note_gone(targets, bound.root, gone)
         gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
     move = _move(bound, pages, targets, old, new)
-    if (move.old is not None and not os.path.lexists(move.old) and record is not None and not record.problem
-            and rb._shown(move.old, bound.root) not in record.pages):
-        move.known = False
+    if move.old is not None and not os.path.lexists(move.old):
+        if record is None or record.problem:
+            move.known, move.unread = False, f"no names record is read to list {rb._shown(move.old, bound.root)}"
+        elif rb._shown(move.old, bound.root) not in record.pages:
+            move.known, move.unread = False, f"the names record never listed {rb._shown(move.old, bound.root)}"
     if move.old is not None and not os.path.lexists(move.old):
         # the text moved: a field that still names the old page cites it, with or without a record
         targets.missing = targets.missing | {move.old}

@@ -897,9 +897,21 @@ def _position_advice(kind: str, value: str) -> str:
     return ""
 
 
-# The anchor of a numbered heading, such as `2-notes` or `115a-the-runtime-owns`; a date's
-# anchor, such as `2026-12-01-owner-ruling`, opens with four digits and is none.
+# The anchor of a numbered heading, such as `2-notes`; a date's anchor, such as
+# `2026-12-01-owner-ruling`, opens with four digits and is none. A number with a letter, as in
+# `115a-the-runtime-owns` or `3d-printing`, is a section number only where the page holds the
+# words without it: "5B. Name" is a numbered heading, "3D printing" a heading's words.
 _NUMBERED_ANCHOR = re.compile(r"^\d{1,3}[a-z]?-")
+_NUMBERED_DIGITS = re.compile(r"^\d{1,3}-")
+
+
+def _numbered_anchor(anchor: str, held: Iterable[str] | None = None) -> bool:
+    """Whether an anchor is a numbered heading's: its number of digits alone, or with a letter
+    where `held`, the names its page holds, holds the words without the number."""
+    if _NUMBERED_DIGITS.match(anchor):
+        return True
+    return bool(_NUMBERED_ANCHOR.match(anchor)) and held is not None and (
+        _NUMBERED_ANCHOR.sub("", anchor, count=1) in held)
 _NUMBERED_ALIAS_ADVICE = (
     "remove this alias and cite the heading by its present anchor: a heading names its section without a "
     "number, so a numbered anchor is kept as no alias"
@@ -2119,9 +2131,9 @@ def _numbered_anchors(
         if page is None or anchors.numbered(page, match.group(1), match.group(2)):
             found.setdefault(_line_at(bare, match.start()), []).append(match.group(0))
     if markdown:
-        for number, _, aliases in _heading_names(lines):
+        for number, own, aliases in _heading_names(lines):
             for alias in aliases:
-                if _NUMBERED_ANCHOR.match(alias):
+                if _numbered_anchor(alias, (own,)):
                     found.setdefault(number + 1, []).append(f'<a id="{alias}"></a>')
     return found
 
@@ -2975,10 +2987,13 @@ def _page_citations(
         target = _link_citation(page, 1, unquote(written["path"]), "")
         label = text[item.text[0] : item.text[1]]
         citations.append(Citation(
-            page, _line_at(shown, item.span[0]), "link", item.written.strip(), target.target if target else page,
-            ("",), label=" ".join(label.split()),
+            page, _line_at(shown, item.span[0]), "link", written["path"], target.target if target else page,
+            ("",), label=" ".join(label.split()), syntax="markdown",
+            # the path as written, which `stdo retarget` rewrites where the page moves
+            span=(item.span[0] + written.start("path"), item.span[0] + written.end("path")),
             advice=(
-                f"write the destination in angle brackets, [{label}](<{written['path']}>): as written it is no link, "
+                f"write the destination in angle brackets, [{label}]({markdown_destination(written['path'])}): as "
+                "written it is no link, "
                 "since a link's destination holds a space only inside angle brackets, so it renders as plain text and "
                 "cites nothing"
             ),
@@ -3922,7 +3937,7 @@ def _alias_first(anchor: str, place: str, held: frozenset[str] | None = None) ->
     holds: one alias line at the renamed heading, which every citer then resolves through. A
     numbered anchor is kept as no alias: its citer cites the heading by its present anchor, the
     one the page holds with the number taken off where it holds one."""
-    if _NUMBERED_ANCHOR.match(anchor):
+    if _numbered_anchor(anchor, held):
         present = _NUMBERED_ANCHOR.sub("", anchor, count=1)
         if held and present in held:
             return (
@@ -3989,17 +4004,6 @@ class _Moved:
         """Whether a cited page is not there and the names record never listed it: it was never
         read, so nothing says it moved."""
         return not target.exists() and target not in self.targets.missing and target not in self.recorded
-
-    def hint(self, citation: Citation) -> str:
-        """For a citation of a page never read, the one page that holds a heading with its
-        anchor, offered as a possibility, never as where the heading is now."""
-        if citation.form not in {"link", "field", "path"} or not citation.anchors or not citation.anchors[0]:
-            return ""
-        holders = [path for path in self.holders(citation.anchors[0]) if path != citation.target]
-        if len(holders) != 1:
-            return ""
-        return (f"; {_shown(holders[0], self.root)} holds a heading or id with the anchor {citation.anchors[0]}, "
-                "if that is the page meant")
 
     def __call__(self, citation: Citation) -> str:
         if citation.form not in {"link", "field", "path"} or not citation.anchors:
@@ -4401,7 +4405,7 @@ def _dead_reason(
         command = getattr(moved, "command", "stdo retarget")
         if moved is not None and moved.unknown(target) and moved.recorded_names:
             # the names record never listed the page: say what is known, and that a move is not
-            advice += " and the names record never listed it, so it is no page that moved" + moved.hint(citation)
+            advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
                     f"written, `{command} {place} <new page> --write` rewrites every citer of it: " + advice)
         if citation.form == "field" and not citation.anchors:
@@ -4722,7 +4726,7 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
     drop = f"`stdo record-names --definition {definition} --write --drop {page}#{name}`"
-    if _NUMBERED_ANCHOR.match(name):
+    if _numbered_anchor(name, [held for held, pages in holders.items() if page in pages]):
         # a numbered anchor is kept as no alias: its citers cite the heading by its present anchor
         return (
             f"repair the citers `--cited {page}#{name}` lists, each by the present anchor of the heading it means, "
