@@ -7174,6 +7174,145 @@ class SameWordHeadingsAreTheAuthorsChoice(unittest.TestCase):
             [advice] = self.messages(definition)
             self.assertEqual(self.CANDIDATE.findall(advice), [("Notes", "1", ""), ("Notes", "5", "")], advice)
 
+class LinkFormsByPlace(unittest.TestCase):
+    """The fifth review's table: each link form in each place a page can hold it. In a
+    container a dead target is a breach at the line that writes the destination, and a live one
+    is listed by --cited and moved by `stdo retarget`. In a hiding place the link is nothing: no
+    breach, not listed, not moved (the command lists it as a mention for the author to read). An
+    escaped or entity-written link renders as its text: it is no link, and the one path it leaves
+    in prose is read once by the path rules, as any path written in prose is. `grid` holds each
+    cell's outcome after the test."""
+
+    FORMS = {
+        "inline": ("[the pond]({d})", ""),
+        "angle-bracketed": ("[the pond](<{d}>)", ""),
+        "full reference": ("[the pond][pond]", "[pond]: {d}"),
+        "collapsed reference": ("[pond][]", "[pond]: {d}"),
+        "shortcut reference": ("[pond]", "[pond]: {d}"),
+        "html anchor": ('<a href="{d}">the pond</a>', ""),
+        "path in angle brackets": ("<{d}>", ""),
+    }
+    # each place, a line holding {D} dropped where the form has no definition
+    CONTAINERS = {
+        "top level": "Pond care follows {L}.\n\n{D}\n",
+        "blockquote": "> Pond care follows {L}.\n>\n> {D}\n",
+        "list item": "- Pond care follows {L}.\n\n  {D}\n",
+        "nested list": "- Ponds\n  - Pond care follows {L}.\n\n    {D}\n",
+        "table cell": "| Rule | Text |\n|---|---|\n| care | follows {L} |\n\n{D}\n",
+        "heading text": "## Care follows {L}\n\n{D}\n",
+        "after a thematic break": "***\nPond care follows {L}.\n\n***\n{D}\n",
+        "after an HTML block": "<div>\nAside.\n</div>\n\nPond care follows {L}.\n\n<div>\nAside.\n</div>\n\n{D}\n",
+        "inside emphasis": "*Pond care follows {L}.*\n\n{D}\n",
+    }
+    HIDING = {
+        "code span": "Pond care follows `{L}`.\n\n`{D}`\n",
+        "fenced code, backticks": "```\nPond care follows {L}.\n{D}\n```\n",
+        "fenced code, tildes": "~~~\nPond care follows {L}.\n{D}\n~~~\n",
+        "fenced code, nested": "````\n```\nPond care follows {L}.\n{D}\n```\n````\n",
+        "indented code": "    Pond care follows {L}.\n    {D}\n",
+        "HTML comment, a block": "<!--\nPond care follows {L}.\n{D}\n-->\n",
+        "HTML comment, in a paragraph": "Pond care follows <!-- {L} --> today.\n\nAnd <!-- {D} --> too.\n",
+        "HTML block": "<div>\nPond care follows {L}.\n{D}\n</div>\n",
+    }
+    # the first character of the link and of its definition written so that it is text
+    TEXT = {"escaped characters": {"[": "\\[", "<": "\\<"}, "entity references": {"[": "&#91;", "<": "&lt;"}}
+    # what reads the path an escaped or entity-written link leaves in prose: a path in angle
+    # brackets is read as one, any other as a bare path
+    ANGLE = {("escaped characters", "angle-bracketed"), ("escaped characters", "path in angle brackets"),
+             ("entity references", "angle-bracketed")}
+    LIVE, DEAD = "water.md#pond-water", "water.md#pond-weed"
+    REQUIREMENTS = "specification/requirements"
+    grid: dict[tuple[str, str], str] = {}
+
+    def page(self, place: str, form: str, destination: str) -> str:
+        template = {**self.CONTAINERS, **self.HIDING}.get(place, self.CONTAINERS["top level"])
+        link, definition = (part.replace("{d}", destination) for part in self.FORMS[form])
+        if place in self.TEXT:
+            link, definition = (self.TEXT[place][part[0]] + part[1:] if part else part for part in (link, definition))
+        lines = [line for line in template.split("\n") if definition or "{D}" not in line]
+        return "# Probe\n\n" + "\n".join(lines).replace("{L}", link).replace("{D}", definition)
+
+    def expected(self, place: str, form: str) -> str:
+        """The form of the page's one citation, a link or a bare path, or nothing."""
+        if place in self.TEXT:
+            return "link" if (place, form) in self.ANGLE else "path"
+        if place in self.HIDING and not (place == "HTML block" and form == "html anchor"):
+            return "nothing"
+        return "link"  # an HTML element in an HTML block is HTML the page renders
+
+    def product(self, root: Path, place: str, destination: str) -> tuple[Path, dict[str, str]]:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / self.REQUIREMENTS / "water.md", "# Water\n\n## Pond water\n\nClear.\n")
+        pages = {}
+        for number, form in enumerate(self.FORMS, 1):
+            pages[form] = f"{self.REQUIREMENTS}/probe-{number}.md"
+            write(root / pages[form], self.page(place, form, destination))
+        record_names(definition, write=True)
+        return definition, pages
+
+    @staticmethod
+    def line_of(text: str) -> int:
+        return next(number for number, line in enumerate(text.splitlines(), 1) if "water.md" in line)
+
+    def test_each_form_in_each_place(self) -> None:
+        failed: list[str] = []
+        for place in [*self.CONTAINERS, *self.HIDING, *self.TEXT]:
+            with self.subTest(place=place), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                outcome: dict[str, list[str]] = {form: [] for form in self.FORMS}
+                # a dead target
+                definition, pages = self.product(root / "dead", place, self.DEAD)
+                report = check_as_found(definition)
+                for form, path in pages.items():
+                    found = [(item["line"], item["kind"]) for item in report["breaches"] if item["path"] == path]
+                    line = self.line_of((root / "dead" / path).read_text())
+                    want = [] if self.expected(place, form) == "nothing" else [(line, "dead-citation")]
+                    outcome[form].append("breach" if found else "no breach")
+                    if found != want:
+                        failed.append(f"{place} / {form} / dead: {found} != {want}")
+                # a live target, listed and moved
+                definition, pages = self.product(root / "live", place, self.LIVE)
+                written = {form: (root / "live" / path).read_text() for form, path in pages.items()}
+                if check_as_found(definition)["breaches"]:
+                    failed.append(f"{place} / live: {render_text(check_as_found(definition))}")
+                listing = cited_by(definition, f"{self.REQUIREMENTS}/water.md#pond-water")["citations"]
+                for form, path in pages.items():
+                    found = [(item["line"], item["form"]) for item in listing if item["path"] == path]
+                    expected = self.expected(place, form)
+                    want = [] if expected == "nothing" else [(self.line_of(written[form]), expected)]
+                    outcome[form].append(f"listed as a {found[0][1]}" if found else "not listed")
+                    if found != want:
+                        failed.append(f"{place} / {form} / listed: {found} != {want}")
+                (root / "live" / self.REQUIREMENTS / "water.md").rename(root / "live" / self.REQUIREMENTS / "ponds.md")
+                result = retarget(definition, f"{self.REQUIREMENTS}/water.md", f"{self.REQUIREMENTS}/ponds.md",
+                                  write=True)
+                mentioned = sorted(item["path"] for item in result["not_changed"] if item["form"] == "mention")
+                hidden = sorted(path for form, path in pages.items() if self.expected(place, form) == "nothing")
+                if mentioned != hidden or len(result["not_changed"]) != len(mentioned):
+                    failed.append(f"{place} / moved: not changed {result['not_changed']}")
+                for form, path in pages.items():
+                    after = (root / "live" / path).read_text()
+                    want = (written[form] if self.expected(place, form) == "nothing"
+                            else written[form].replace("water.md#", "ponds.md#"))
+                    outcome[form].append("moved" if after != written[form] else
+                                         "not moved, a mention" if path in mentioned else "not moved")
+                    if after != want:
+                        failed.append(f"{place} / {form} / moved: {after!r} != {want!r}")
+                keep_names_current(definition)
+                after = check_as_found(definition)
+                # a path written as a heading's words is part of its anchor: the move renames the
+                # heading, and the names record reports the earlier anchor for the author's alias or drop
+                renamed = [item for item in after["breaches"] if place == "heading text"
+                           and item["path"] == "stdo_default.names.json"
+                           and item["text"] == f"{pages['path in angle brackets']}#care-follows-watermdpond-water"]
+                if [item for item in after["breaches"] if item not in renamed] or (place == "heading text") != bool(renamed):
+                    failed.append(f"{place} / after the move: {render_text(after)}")
+                for form in self.FORMS:
+                    self.grid[(place, form)] = ", ".join(outcome[form])
+        self.assertEqual(failed, [])
+
+
 class PlacesTheParserReads(unittest.TestCase):
     """Every reader takes a page's structure at the offsets the parser read, and the reading
     verifies each link's place against the page. Where the two disagree, the page is reported and
