@@ -14,7 +14,7 @@ their published digests before extraction, then this distribution's public
 manifest. Use the native method's Getting Started, New Project, for the actual
 native manager and cut. The native manifest asset is
 `stdo-v3.3.0-rc.11-manifest.json`, SHA-256
-`ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42`; that
+`ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999`; that
 digest must match both the installed method and the two release-target entries
 in the pinned catalog. Publication and qualification are external exact-subject
 records, never claims created by the generator or the public manifest alone.

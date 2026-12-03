@@ -7,7 +7,7 @@ suffixes do not merge their Product identities or assessment claims.
 
 Acquire the native Method through its manager with the native Getting Started,
 New Project. The published native manifest is `stdo-v3.3.0-rc.11-manifest.json`,
-SHA-256 `ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42`.
+SHA-256 `ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999`.
 This Product is delivered in its own archive, `stdo-skills-v3.3.0-rc.11.zip`,
 whose single root is `stdo_skills/`. Purpose Context is delivered in
 `stdo-purpose-context-v3.3.0-rc.11.zip`, whose single root is `purpose_context/`.
