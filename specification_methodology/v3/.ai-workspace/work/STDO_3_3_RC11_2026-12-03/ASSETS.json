@@ -1,0 +1,49 @@
+{
+  "version": "3.3.0-rc.11",
+  "assets": [
+    {
+      "name": "stdo-v3.3.0-rc.11-manifest.json",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-v3.3.0-rc.11-manifest.json",
+      "bytes": 16072,
+      "sha256": "ae07fa58f83e7eb40d24b363b2d33a55f78076fc56bf14909f19fd0a89caf999"
+    },
+    {
+      "name": "stdo_toolchain-3.3.0rc11-py3-none-any.whl",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo_toolchain-3.3.0rc11-py3-none-any.whl",
+      "bytes": 146377,
+      "sha256": "21be264f477a26b62ec72bb46709287112a6fce5e7a7ca04c940fdc55bdbfd24"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.0-rc.11-python313.txt",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-manager-constraints-v3.3.0-rc.11-python313.txt",
+      "bytes": 354,
+      "sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.0-rc.11-macos-arm64-cp313.zip",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-manager-runtime-v3.3.0-rc.11-macos-arm64-cp313.zip",
+      "bytes": 3085092,
+      "sha256": "136b5dcd4fbb69d914cf4ebee9012008f76321009ea0f5f39055216dd359ae7b"
+    },
+    {
+      "name": "stdo-purpose-context-v3.3.0-rc.11.zip",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-purpose-context-v3.3.0-rc.11.zip",
+      "bytes": 361318,
+      "sha256": "59ae265b79ef8e006a81a61de277e5862a12fde07fe461d580540cbb8719afa0",
+      "built_from": "git archive of commit B e11482cdf9e4f3ed699284392b8442059dea38eb; records in companions/runs/"
+    },
+    {
+      "name": "stdo-skills-v3.3.0-rc.11.zip",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets/stdo-skills-v3.3.0-rc.11.zip",
+      "bytes": 55823,
+      "sha256": "1c994964ab2fc422a802735ceb8ea510c636dbab8f6f49c49ac5c2a896c4408d",
+      "built_from": "git archive of commit B e11482cdf9e4f3ed699284392b8442059dea38eb; records in companions/runs/"
+    }
+  ],
+  "not_built": [
+    {
+      "name": "cohort-release-v3.3.0-rc.11.json",
+      "reason": "written only by the final mode of releases/3.3.0-rc.11/tools/cohort_record.py, which needs the Product owner's publication decision, a qualified prepublication record and the operative ref plan; the draft mode ran on this cut (cohort/cohort-draft)"
+    }
+  ]
+}

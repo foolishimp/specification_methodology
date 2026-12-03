@@ -1,0 +1,135 @@
+[
+  {
+    "name": "make-copy-scripts",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/make_copy.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/bin/stdo-private",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "setup-templates",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/new-project-copy.sh"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases",
+    "exit": 127,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "copied-modes",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find . -type f -exec stat -f \"%Sp %OLp %N\" {} \\; | LC_ALL=C sort; test -w stdo_default.json && test -w specification/PRODUCT.md && test -w specification/REFERENCE_FRAME_BASIS.md && echo owner-writable"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/new-project",
+    "exit": 1
+  },
+  {
+    "name": "copied-bytes",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "shasum -a 256 stdo_default.json specification/PRODUCT.md specification/REFERENCE_FRAME_BASIS.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/standards/templates/PRODUCT_TEMPLATE.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md; stat -f \"%Sp %N\" /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/new-project",
+    "exit": 0
+  },
+  {
+    "name": "basis-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/plugins/spec/scripts/read_basis.py",
+      "check",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/basis/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "status-verify-for-size",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1",
+      "status",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/basis/stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "basis-check-wrong-digest",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1/releases/v3.3.0-rc.11/plugins/spec/scripts/read_basis.py",
+      "check",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/basis-wrong-digest/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "cohort-draft",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.11/tools/cohort_record.py",
+      "draft",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "--native",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/native/NATIVE.json",
+      "--assets",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/assets",
+      "--installs",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/INSTALLS.json",
+      "--dispositions",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/PREDECESSOR_DISPOSITIONS.json",
+      "--qualification",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/PREPUBLICATION_QUALIFICATION.json",
+      "--plan",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cohort-draft/PLAN.json",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/COHORT_DRAFT.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]

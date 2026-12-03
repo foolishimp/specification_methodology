@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/cases/make_copy.py", line 25, in <module>
+    assert len(blocks) == 4, len(blocks)
+           ^^^^^^^^^^^^^^^^
+AssertionError: 5

@@ -1,0 +1,77 @@
+[
+  {
+    "name": "fetch-carrier",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/repo.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "+refs/heads/release-prep/stdo-3.3:refs/heads/release-prep/stdo-3.3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "carrier-is-commit-b",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test \"$(git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/repo.git rev-parse refs/heads/release-prep/stdo-3.3)\" = e11482cdf9e4f3ed699284392b8442059dea38eb && echo carrier e11482cdf9e4f3ed699284392b8442059dea38eb"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11",
+    "exit": 0
+  },
+  {
+    "name": "expected-remote-main-last-fetched",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "rev-parse",
+      "refs/remotes/origin/main"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "qualification-record",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.11/tools/qualification_record.py",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11/repo.git",
+      "--native",
+      "8d417d2557dd5268a0e03eb6d3d95e6f37b3f51d",
+      "--carrier",
+      "e11482cdf9e4f3ed699284392b8442059dea38eb",
+      "--expected-remote-main",
+      "42ccfa23089e820e12b7126814fb76f3c3d11600",
+      "--scope-record",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/PREPUBLICATION.md",
+      "--dispositions",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/PREDECESSOR_DISPOSITIONS.json",
+      "--evidence",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/PREPUBLICATION_QUALIFICATION.json",
+      "--evidence",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/COHORT_DRAFT.json",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC11_2026-12-03/QUALIFICATION_RECORD.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]
