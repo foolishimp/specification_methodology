@@ -6137,9 +6137,15 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
 
 
 
-    # The value a content-addressed record's field takes, which TRAVERSAL_OCCURRENCE fixes and this
-    # repair does not change: the fourth cold review's 5, stopped for the owner's decision.
-    CONTRACT_VALUE = ("standards/TRAVERSAL_OCCURRENCE.md", "#2-signature")
+    def test_the_signature_clause_reference_names_the_present_anchor(self) -> None:
+        """The fourth cold review's 5, as the Executive ruled: the value TRAVERSAL_OCCURRENCE fixes
+        for `calculus_signature_schema_clause_ref` ends with the anchor AXIOMATIC_CALCULUS's
+        Signature heading has now, never the numbered anchor of the earlier release."""
+        targets = reference_binding._Targets()
+        self.assertIn("signature", targets.anchors(SOURCE / "standards/AXIOMATIC_CALCULUS.md") or ())
+        clause = re.sub(r"\s+", " ", (SOURCE / "standards/TRAVERSAL_OCCURRENCE.md").read_text(encoding="utf-8"))
+        self.assertIn("`calculus_signature_schema_clause_ref` is that exact member URI plus `#signature`", clause)
+        self.assertNotIn("#2-signature", clause)
 
     def test_fragments_in_the_shipped_pages_code_spans_resolve(self) -> None:
         """The fourth cold review's 5: a code span that names a standard's heading,
@@ -6164,8 +6170,6 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
                         found.append((relative, line, match[1]))
                 elif not path and re.match(r"\d", anchor):
                     if relative == "plugins/spec/references/HEADING_MAP.md" or line in forms:
-                        continue
-                    if (relative, match[1]) == self.CONTRACT_VALUE:
                         continue
                     found.append((relative, line, match[1]))
         self.assertEqual(found, [])

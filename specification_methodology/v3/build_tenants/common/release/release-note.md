@@ -200,6 +200,14 @@ admitted work item, in this order:
   of its heading, and one that cited a family-table row, discriminator or
   list item by its position must cite its id. A numbered anchor is kept as
   no alias; the reference check reports each citation of one as dead.
+- The value that
+  [TRAVERSAL_OCCURRENCE, Closed profile signature](../standards/TRAVERSAL_OCCURRENCE.md#closed-profile-signature)
+  fixes for `calculus_signature_schema_clause_ref` is the calculus member's
+  URI plus `#signature`, the anchor of
+  [AXIOMATIC_CALCULUS, Signature](../standards/AXIOMATIC_CALCULUS.md#signature).
+  It named the numbered anchor of that heading in 3.1.0. A profile basis
+  record that holds the earlier value fails that clause, and the record's
+  identity, a digest of its canonical bytes, changes when it is built again.
 
 ## Changes to the standards
 

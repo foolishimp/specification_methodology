@@ -1575,7 +1575,7 @@ publication manifest digest resolves the exact manifest bytes; that
 manifest contains the calculus member path and digest once; the resolved
 calculus member bytes have that digest; and
 `calculus_signature_schema_clause_ref` is that exact member URI plus
-`#2-signature` (P3, P5).
+`#signature` (P3, P5).
 
 The calculus derivation and publication bases bind the same exact
 immutable package. Their roles remain distinct: the derivation basis
