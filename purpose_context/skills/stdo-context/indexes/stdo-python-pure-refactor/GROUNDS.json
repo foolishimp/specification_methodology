@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
-    "uri": "stdo://releases/v3.3.0-rc.10/"
+    "manifest_sha256": "ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42",
+    "uri": "stdo://releases/v3.3.0-rc.11/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -150,19 +150,19 @@
         "start_line": 141
       },
       {
-        "end_line": 739,
+        "end_line": 738,
         "heading": "Results",
         "part": "lead",
         "sha256": "f8583e9984aee7424e1176084a51c2e95386a3110078b9bc62e409a8bfecd5d3",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 739
+        "start_line": 738
       },
       {
-        "end_line": 803,
+        "end_line": 802,
         "heading": "Core values",
-        "sha256": "335ef4b33b342e4d09695d62eb96118c3d86aba00de61c40ec9fce25af727015",
+        "sha256": "ce87d9e50f03e908e743d7f049acf08ff3b6865f211597ea57e9b3599799a17e",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 741
+        "start_line": 740
       },
       {
         "end_line": 389,
@@ -218,7 +218,7 @@
       {
         "end_line": 691,
         "heading": "Roles and delegation",
-        "sha256": "e2c2ecf6586614fdb7ab1ab8de316db38d2016ebe8f9590a681e63eea3dbf055",
+        "sha256": "24de8fbe3234a828fc81ebed5d3f597020c2436ca6fa66ef28ce8b99a2dc5d29",
         "source": "standards/ACTIVATION.md",
         "start_line": 619
       },
@@ -280,26 +280,26 @@
     ],
     "C06": [
       {
-        "end_line": 739,
+        "end_line": 738,
         "heading": "Results",
         "part": "lead",
         "sha256": "f8583e9984aee7424e1176084a51c2e95386a3110078b9bc62e409a8bfecd5d3",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 739
+        "start_line": 738
       },
       {
-        "end_line": 803,
+        "end_line": 802,
         "heading": "Core values",
-        "sha256": "335ef4b33b342e4d09695d62eb96118c3d86aba00de61c40ec9fce25af727015",
+        "sha256": "ce87d9e50f03e908e743d7f049acf08ff3b6865f211597ea57e9b3599799a17e",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 741
+        "start_line": 740
       },
       {
-        "end_line": 1073,
+        "end_line": 1072,
         "heading": "Conjunction of results",
-        "sha256": "ed56b4b60c9290c23e05eaf8d6d345acb8d15949da7fc80734b8cc67a7de643e",
+        "sha256": "4d2bad76bc058e1a98f17e34d7d404dec15ed5db3aaed2f42d44039a1497b050",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 956
+        "start_line": 955
       },
       {
         "end_line": 57,
@@ -312,19 +312,19 @@
     ],
     "C07": [
       {
-        "end_line": 1799,
+        "end_line": 1798,
         "heading": "Closed result and reuse",
         "part": "lead",
         "sha256": "be6a28a5949a7c5a6b8fc489033f2cf549d606a19645a6b966fcb421c28582c2",
         "source": "standards/ACTIVATION.md",
-        "start_line": 1732
+        "start_line": 1731
       },
       {
-        "end_line": 1478,
+        "end_line": 1476,
         "heading": "Change impact and evidence reuse",
         "sha256": "b9e6a8d7f0c489836ca4c1c776eb5d84ddc4a430007221fae30c50b583d6f227",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 1395
+        "start_line": 1393
       }
     ],
     "C08": [
@@ -368,18 +368,18 @@
         "start_line": 1245
       },
       {
-        "end_line": 996,
+        "end_line": 997,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 948
+        "start_line": 949
       },
       {
-        "end_line": 1030,
+        "end_line": 1031,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 998
+        "start_line": 999
       }
     ],
     "C10": [
@@ -501,18 +501,18 @@
         "start_line": 225
       },
       {
-        "end_line": 940,
+        "end_line": 1112,
         "heading": "Bounded-context semantic resolution",
         "sha256": "cfad7a9c69061aa732e8621178a4df0b776f81acb0b25d9bf312de63acc01a02",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 819
+        "start_line": 991
       },
       {
-        "end_line": 1075,
+        "end_line": 1247,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 982
+        "start_line": 1154
       },
       {
         "end_line": 7,
@@ -532,18 +532,18 @@
     ],
     "C12": [
       {
-        "end_line": 1178,
+        "end_line": 1177,
         "heading": "Preservation through construction",
-        "sha256": "7ec94bd9adc24462206b36c39e7ee44472327cf9f0ad4daf8585269230e83e05",
+        "sha256": "b033bc7296d053b627677779d889dff1bb4618ed8356b3fa23bd258ad0cca85e",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 1127
+        "start_line": 1126
       },
       {
-        "end_line": 1286,
+        "end_line": 1284,
         "heading": "Assertions and observation",
-        "sha256": "6c23e4ebb2f38690c37305633bc9178b64abf3079fd4997eeadc3d9f7736f1d4",
+        "sha256": "9e6e5b8ef2a0f8380d0e1114097182d46b8b474b919873c93fafcf0d5fbf5754",
         "source": "standards/FOUNDATIONS.md",
-        "start_line": 1180
+        "start_line": 1179
       },
       {
         "end_line": 1115,
@@ -555,7 +555,7 @@
       {
         "end_line": 1330,
         "heading": "Refinement",
-        "sha256": "e029cd040676fbf46ccb992a69aded572f52856f0dec1644d6e5e563f4c12fc9",
+        "sha256": "80b2b97029e1c78fc4cd758e350ee53d85f0df8808ff939c059240a1f3575bef",
         "source": "standards/ACTIVATION.md",
         "start_line": 1256
       }
@@ -588,7 +588,7 @@
       {
         "end_line": 691,
         "heading": "Roles and delegation",
-        "sha256": "e2c2ecf6586614fdb7ab1ab8de316db38d2016ebe8f9590a681e63eea3dbf055",
+        "sha256": "24de8fbe3234a828fc81ebed5d3f597020c2436ca6fa66ef28ce8b99a2dc5d29",
         "source": "standards/ACTIVATION.md",
         "start_line": 619
       },
@@ -641,9 +641,9 @@
         "start_line": 1567
       },
       {
-        "end_line": 1676,
+        "end_line": 1675,
         "heading": "Proportion in design, execution and cost",
-        "sha256": "97a8183acc23663e0be7ba375f388527e74c5a8304a369c02fd2f96362b8502c",
+        "sha256": "b7a3f03673b7598b6ce25521e87e8e74ca9d7493574dcfe33e15ec026acf128c",
         "source": "standards/ACTIVATION.md",
         "start_line": 1604
       },
@@ -776,11 +776,11 @@
         "start_line": 129
       },
       {
-        "end_line": 1075,
+        "end_line": 1247,
         "heading": "Collective reference-frame basis",
         "sha256": "b6c988d5544b3d151469ba91c03dbace6f4828aadb528933e58bd9f61a73eba7",
         "source": "standards/PRODUCT_DEFINITION.md",
-        "start_line": 982
+        "start_line": 1154
       }
     ],
     "C20": [
@@ -812,14 +812,14 @@
       {
         "end_line": 197,
         "heading": "Transitions",
-        "sha256": "4a97e7a4531955039a511b31bf629d136d1a8de8457fb405e7abacdc8998e1db",
+        "sha256": "bf0a7183795e407a471d04b89e3591d715194367ffd629cb30a7928a4d1b5eac",
         "source": "standards/ACTIVATION.md",
         "start_line": 116
       },
       {
         "end_line": 1089,
         "heading": "Construction availability",
-        "sha256": "a59d753d7f0750451029e7f140138fb7f4faaa70908da4622f314a85a5561e0d",
+        "sha256": "de4e0bb512a7a77e86b83a5dbcd592329561465bfccac08fde331e78cfb5be95",
         "source": "standards/ACTIVATION.md",
         "start_line": 1044
       }
@@ -844,7 +844,7 @@
       {
         "end_line": 1089,
         "heading": "Construction availability",
-        "sha256": "a59d753d7f0750451029e7f140138fb7f4faaa70908da4622f314a85a5561e0d",
+        "sha256": "de4e0bb512a7a77e86b83a5dbcd592329561465bfccac08fde331e78cfb5be95",
         "source": "standards/ACTIVATION.md",
         "start_line": 1044
       },
@@ -1583,11 +1583,11 @@
         "start_line": 717
       },
       {
-        "end_line": 881,
+        "end_line": 882,
         "heading": "Outcome conservation",
         "sha256": "52362032880bde17fc001474ce009ecf0009fb351e817a38d2676390a9826a24",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 794
+        "start_line": 795
       }
     ],
     "O05": [
@@ -1781,45 +1781,45 @@
     ],
     "S02": [
       {
-        "end_line": 996,
+        "end_line": 997,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 948
+        "start_line": 949
       },
       {
-        "end_line": 1030,
+        "end_line": 1031,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 998
+        "start_line": 999
       }
     ],
     "S03": [
       {
-        "end_line": 1030,
+        "end_line": 1031,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 998
+        "start_line": 999
       }
     ],
     "S04": [
       {
-        "end_line": 1137,
+        "end_line": 1138,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1032
+        "start_line": 1033
       }
     ],
     "S05": [
       {
-        "end_line": 1137,
+        "end_line": 1138,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1032
+        "start_line": 1033
       }
     ],
     "S06": [
@@ -1831,11 +1831,11 @@
         "start_line": 566
       },
       {
-        "end_line": 1168,
+        "end_line": 1169,
         "heading": "Consistency gate",
         "sha256": "d925e8c3c1172788786c6262628364d820b6117e39dfe0b6b60cee98e38fefe3",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1139
+        "start_line": 1140
       }
     ],
     "S07": [
@@ -1858,11 +1858,11 @@
     ],
     "S09": [
       {
-        "end_line": 1367,
+        "end_line": 1368,
         "heading": "Ambiguity governance and lifecycle",
         "sha256": "91aecfef21a44df8257933bdc319eb11a7a8db4f556447c2c55618fd8fbb0e99",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1301
+        "start_line": 1302
       }
     ],
     "S10": [
@@ -1876,29 +1876,29 @@
     ],
     "S14": [
       {
-        "end_line": 1748,
+        "end_line": 1749,
         "heading": "Transformation wave",
         "sha256": "80dc38bcaaf913275be28b29d3d7fb7f14b542af5817e16b975efec49db10e04",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1725
+        "start_line": 1726
       }
     ],
     "S15": [
       {
-        "end_line": 1651,
+        "end_line": 1652,
         "heading": "Closure criterion",
         "sha256": "a49c1b8397824ecd08813b76e85cdb652d956d5e51e0445c633f0cd3fab5d5d7",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1626
+        "start_line": 1627
       }
     ],
     "S16": [
       {
-        "end_line": 1817,
+        "end_line": 1818,
         "heading": "Bounded execution in this method",
         "sha256": "38ec73a0de66fad6b0afbb185d72debc958b9e07474b61152214e6e22fe12529",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1750
+        "start_line": 1751
       }
     ],
     "U01": [

@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "139eb4ef73ef87fdd9723161fec1787e9e17a5342537a13f8a671b23ebd4555f",
-    "INDEX.json": "1f0b0ec19ad60ec7413eb9e10b4b549edebed179c5340adb1ba0822522ed8409",
+    "GROUNDS.json": "67dbc297ee50cf309b8badb5a15e15588dd732914db64fd5e1aa7786f7dea287",
+    "INDEX.json": "f10d98b3d7a35865e003abb5f841876e03fe63b3fc0bf380595a2c7ce2e37287",
     "PURPOSE.json": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6",
-    "SOURCE-DELTA.json": "6f41f60138f7bc4d822c2c46c2077b16560c03a564efc5090f3d5caf018e1b0b",
-    "SOURCES.json": "23c8078f44174ed8ce9114e926ff8156eceb6a8add61c0ee2dee61a825066e57"
+    "SOURCE-DELTA.json": "ad032ff783ee699f53739df318eba22af30cd846c0dae065fea783529c692262",
+    "SOURCES.json": "fd6cacd7b3d24081d67007936614230fbf6db9c395322076da0ea55389bd8716"
   },
   "index_id": "stdo-python-pure-refactor",
   "inputs": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "authoring/stdo-python-pure-refactor/GROUNDS.lock.json",
-      "sha256": "cc7082b580e66b7274902a53dd3bd41969f60738238195fa4dd2e2da821fb33c"
+      "sha256": "a94ac81624f7a2ec49f3d745bce7e8675a63baa29583051868b9b99fff31844b"
     },
     {
       "path": "scripts/build_indexes.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "scripts/grounds.py",
-      "sha256": "8456e560b5f1510df086c89a2f24d70d2615b36ac062fc9ed8d2f338c2dcd151"
+      "sha256": "c386317e25c0664bc4501d11f380163c084ebf743a0b2a53209d93e618ba20b4"
     }
   ],
   "limits": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "dab6f24f3fc78690bb18ef1642271651b54dbf0ef87c580300ef0327c1141ffd",
-    "index_sha256": "ba5a03100d48cc6136337a9e86bac5f108f3f07a74eb35a60f7737f1cc9209e0",
+    "corpus_sha256": "5158c9e38ddf77d13cc3dcde33d1922e344bb2003aedf1cd0651b9afa86e99b0",
+    "index_sha256": "31e28e813ead874cc485567ffc713da14601652ed4637c6e782b4b41fd93aeb0",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 113,
     "semantic_coverage": "unassessed",
@@ -49,8 +49,8 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
-    "uri": "stdo://releases/v3.3.0-rc.10/"
+    "manifest_sha256": "ad4860d808c657b3a9cfe7921fa1c0c13d12bdceff214f5bcc4deeb52a5c2d42",
+    "uri": "stdo://releases/v3.3.0-rc.11/"
   },
   "profile": "purpose-context.grounded-provenance/1",
   "semantic_coverage": "unassessed"
