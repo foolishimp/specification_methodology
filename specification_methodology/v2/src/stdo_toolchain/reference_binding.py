@@ -135,6 +135,7 @@ from .constants import (
     MANIFEST_KIND,
     PRODUCT_DEFINITION_KIND,
 )
+from . import links as _links
 from .errors import StdoError
 from .product_definition import basis_cut
 
@@ -218,6 +219,15 @@ _DATA_RECORD_SUFFIXES = frozenset({".json"})
 # A page by its extension: a file of these kinds that is not UTF-8 text makes
 # the report invalid. Any other file is a page unless it holds a NUL byte.
 _PAGE_SUFFIXES = _MARKDOWN_SUFFIXES | {".txt", ".json"}
+# A code file by its extension: its comments are code, as its other lines are, so it holds no
+# position, only exact values. Any other file the check reads is read as before: plain text as
+# prose, and a data file, JSON, YAML, TOML or XML among them, whose values are read for every kind.
+_CODE_SUFFIXES = frozenset(
+    """.py .pyi .js .mjs .cjs .ts .mts .cts .tsx .jsx .sh .bash .zsh .fish .ps1 .bat .cmd .rb .go .rs
+    .java .kt .kts .scala .groovy .gradle .c .h .cc .cpp .cxx .hpp .hh .cs .fs .swift .m .mm .php .pl
+    .pm .lua .r .jl .sql .lean .hs .ml .mli .ex .exs .erl .clj .cljs .dart .elm .vue .svelte .css
+    .scss .sass .less .tf .nix .mk .cmake .proto .graphql .gql .zig .nim .v .sv .vhd .asm .s""".split()
+)
 # A version-control store is the history of the files, not one of them.
 _VERSION_CONTROL_STORES = frozenset({".git", ".hg", ".svn", ".bzr"})
 # A Product under construction declares surfaces before it writes them: such a
@@ -293,17 +303,33 @@ _TWO_PART = re.compile(
 )
 # A two-part number directly after a name is that name's version: a word that opens with a
 # capital, or holds one after small letters, such as "Python 3.13", "SQLite 3.45",
-# "macOS 14.5" or "Larder 1.0" (`_named_version` sets the words that are no name). A name
-# in capitals with an underscore, or of five capitals or more, before a section's number,
-# such as "SPEC_METHOD 4.2" or "EVALUATION 4.2", is a member's section number.
+# "macOS 14.5" or "Larder 1.0" (`_named_version` sets the words that are no name). A name in
+# capitals before a section's number, such as "SPEC_METHOD 4.2", "TICKETS 4" or "GLOSSARY 2",
+# or before a comma and a numbered heading's number, such as "SPEC_METHOD, 9. Evidence", is a
+# member's section number where the basis's member list holds the name. Where no member list
+# is known, a name with an underscore, or of five capitals or more before a number with parts,
+# is taken as a member's.
 _NAMED_VERSION = re.compile(
     r"(?<![\w.§%/$£€@#&'’-])(?P<name>[A-Z][A-Za-z0-9+#]*|[a-z]+[A-Z][A-Za-z0-9]*)"
     r"[ \t]+v?(?P<version>\d+\.\d+)(?![\w%]|[.,]\d)"
 )
 _MEMBER_SECTION = re.compile(
-    r"(?<![\w./#-])(?P<name>[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+|[A-Z]{5,})"
+    r"(?<![\w./#-])(?P<name>[A-Z][A-Z0-9_]+)"
     r"[ \t]+(?P<number>\d+(?:\.\d+)*)(?![\w%]|[.,]\d)"
 )
+_MEMBER_NUMBERED_HEADING = re.compile(
+    r"(?<![\w./#-])(?P<name>[A-Z][A-Z0-9_]+)(?:\.md)?,[ \t]+(?P<number>\d+(?:\.\d+)*[A-Z]?)(?=[.)]?[ \t]+[A-Z])"
+)
+_MEMBER_SHAPE = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+|[A-Z]{5,}")
+
+
+def _member_section(name: str, number: str, domain: "_Domain | None") -> bool:
+    """Whether a name before a section's number names a member of the basis: by the basis's
+    member list where it is known, else by the shape of a member's name."""
+    members = domain.members if domain is not None else None
+    if members is not None:
+        return name in members
+    return bool(_MEMBER_SHAPE.fullmatch(name)) and ("_" in name or "." in number)
 # A unit or a count after a number makes it a measure, not a version.
 _UNIT_AFTER = re.compile(
     r"\s*(?:%|×|°|(?:percent|per|x|times|m|km|cm|mm|kg|g|mg|l|ml|s|ms|mins?|h|hrs?|kn|knots?|metres?|meters?"
@@ -420,9 +446,6 @@ _SHORT_HEX = re.compile(r"(?<![0-9A-Za-z_-])[0-9a-f]{7,39}(?:…[0-9a-f]{4,12})?
 # Positions.
 _SECTION_SIGN = re.compile(r"§\s*\d+(?:\.\d+)*")
 _SECTION_WORD = re.compile(r"\b[Ss]ections?\s+\d+(?:\.\d+)*\b")
-_LINK_FRAGMENT = re.compile(r"\]\(([^)\s#]*)#(\d[^)\s]*)\)")
-# A whole Markdown link, its text included.
-_LINK_WHOLE = re.compile(r"\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)\s]*\)")
 # A member's numbered anchor named outside a link, such as `PAGE.md#7-scope`.
 _BARE_ANCHOR = re.compile(r"(?<![\w/.-])([\w./-]*\.md)#(\d[\w-]*)")
 # A part named with its number ("step 3"), or parts with a list or range of
@@ -480,7 +503,11 @@ _PART_OF_ELEMENT = (
 )
 _ELEMENT_PARTS = (
     re.compile(r"(?:\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|\b[A-Z][A-Z0-9_]{2,})['’]s\s+" + _PART_OF_ELEMENT),
-    re.compile(r"\]\([^)\s]*\)(?:['’]s|,?\s+(?i:its|whose))\s+" + _PART_OF_ELEMENT),
+    # after a link's end: its destination bare or in angle brackets, perhaps with a title
+    re.compile(
+        r"\]\((?:<[^<>\n]*>|[^)\s]*)(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\)(?:['’]s|,?\s+(?i:its|whose))\s+"
+        + _PART_OF_ELEMENT
+    ),
     re.compile(
         r"(?<![-\w])" + _PART_OF_ELEMENT + r"\s+of\s+(?=\[|[A-Z][A-Z0-9_]{2,},|[A-Z][A-Z0-9]*-[A-Z0-9])"
     ),
@@ -670,6 +697,8 @@ class _Domain:
 
     names: frozenset[str] = frozenset()
     product: str = ""
+    # The basis's members, each standard's name, where a basis or the method's own tree is known.
+    members: frozenset[str] | None = None
 
 
 _OWNER_WORDS = frozenset(
@@ -863,7 +892,18 @@ def _position_advice(kind: str, value: str) -> str:
     """The advice that fits a position's case, or "" for the kind's own."""
     if kind == "ordinal" and _LABEL_PART.fullmatch(" ".join(value.split())):
         return _LABEL_ADVICE
+    if kind == "numbered-anchor" and value.startswith("<a "):
+        return _NUMBERED_ALIAS_ADVICE
     return ""
+
+
+# The anchor of a numbered heading, such as `2-notes` or `115a-the-runtime-owns`; a date's
+# anchor, such as `2026-12-01-owner-ruling`, opens with four digits and is none.
+_NUMBERED_ANCHOR = re.compile(r"^\d{1,3}[a-z]?-")
+_NUMBERED_ALIAS_ADVICE = (
+    "remove this alias and cite the heading by its present anchor: a heading names its section without a "
+    "number, so a numbered anchor is kept as no alias"
+)
 
 
 def _domain_text(pattern: re.Pattern[str], text: str, match: re.Match[str], domain: _Domain | None) -> bool:
@@ -1458,6 +1498,17 @@ def _code_map(
     return frozenset(code), tuple(spans), tuple(comments)
 
 
+def _merged(ranges: Iterable[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Ranges in order with those that overlap joined, as `_blank` takes them."""
+    merged: list[tuple[int, int]] = []
+    for start, end in sorted(ranges):
+        if merged and start < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    return merged
+
+
 def _blank(text: str, ranges: Iterable[tuple[int, int]], mark: str = " ") -> str:
     """The text with each range's characters replaced by `mark`, line ends kept."""
     parts: list[str] = []
@@ -1749,11 +1800,12 @@ def _scan_segment(
         group = "after" if match.group("after") else "version"
         if not any(start <= match.start(group) < end for start, end in taken + line_names):
             found.append(("release-version", match.group(group), match.start(group)))
-    for match in _MEMBER_SECTION.finditer(text):
-        if "_" in match["name"] or "." in match["number"]:
-            if not _UNIT_AFTER.match(text, match.end()):
-                taken.append(match.span())
-                found.append(("section-number", match.group(0), match.start()))
+    for pattern in (_MEMBER_SECTION, _MEMBER_NUMBERED_HEADING):
+        for match in pattern.finditer(text):
+            if _member_section(match["name"], match["number"], domain) and not _UNIT_AFTER.match(text, match.end()):
+                if not any(start <= match.start() < end for start, end in taken):
+                    taken.append(match.span())
+                    found.append(("section-number", match.group(0), match.start()))
     for match in _NAMED_VERSION.finditer(text):
         if _named_version(text, match, taken + line_names, found):
             found.append(("release-version", match["version"], match.start("version")))
@@ -1928,6 +1980,8 @@ def scan_page(
     # own version, as any Product's package manifest is of its own
     method_package = place == "binding-place" and page is not None and _method_package(page)
     is_markdown = page is None or page.suffix in {".md", ".markdown"}
+    # a code file, its comments included, is code: only exact values are reported in it
+    is_code = page is not None and page.suffix.lower() in _CODE_SUFFIXES
     strings: dict[int, list[tuple[tuple[Any, ...], str]]] | None = None
     if is_json:
         tokens = _json_strings(text)
@@ -1938,6 +1992,9 @@ def scan_page(
     breaches: list[Breach] = []
     code = _code_lines(lines, is_markdown)
     shown_lines = _prose_lines(lines) if is_markdown else lines
+    numbered = {} if is_code else _numbered_anchors(
+        shown_lines, code if is_markdown else frozenset(), page, anchors, is_markdown
+    )
     for number, line in enumerate(lines, 1):
         in_code = number in code
         if number in skip:
@@ -1978,7 +2035,7 @@ def scan_page(
             found.extend(
                 (kind, value, line, False)
                 for kind, value in _scan_segment(line, protocol_ids, held, declared, domain)
-                if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned
+                if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned and not is_code
             )
             if spanned and not in_code:
                 found.extend(
@@ -1999,21 +2056,14 @@ def scan_page(
             # basis does not bind
             source = lines[number - 1]
             found.extend(("version-in-name", address, source, False) for address in _method_paths(source, repository))
-        links = [link.span() for link in _LINK_WHOLE.finditer(line)]
-        for link in _LINK_FRAGMENT.finditer(line):
-            if page is None or anchors.numbered(page, link.group(1), link.group(2)):
-                found.append(("numbered-anchor", link.group(0)[2:-1], line, False))
-        for bare in _BARE_ANCHOR.finditer(line):
-            if any(start <= bare.start() < end for start, end in links):
-                continue
-            if page is None or anchors.numbered(page, bare.group(1), bare.group(2)):
-                found.append(("numbered-anchor", bare.group(0), line, False))
+        found.extend(("numbered-anchor", value, line, False) for value in numbered.get(number, ()))
         for kind, value, segment, at_basis in found:
             allowed = kind in exempt and (
                 place != "located-binding-place"
                 or (
                     (binding_lines is None or number in binding_lines)
-                    and _exact_identity(kind, value, basis_values, number in two_part_lines)
+                    and (_exact_identity(kind, value, basis_values, number in two_part_lines)
+                         or _own_revision(kind, value))
                 )
             ) and not (
                 place in {"binding-place", "located-binding-place"}
@@ -2026,7 +2076,7 @@ def scan_page(
                     shown, number, kind, value, in_code,
                     _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
                 ))
-    if not is_json:
+    if not is_json and not is_code:
         breaches.extend(
             Breach(shown, number, kind, value, False, _position_advice(kind, value))
             for number, kind, value in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
@@ -2045,6 +2095,35 @@ def scan_page(
     if not is_json:
         breaches.sort(key=lambda breach: breach.line)
     return breaches
+
+
+def _numbered_anchors(
+    lines: list[str], code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False
+) -> dict[int, list[str]]:
+    """For each line, each numbered anchor it names: in a link's destination, read by the one
+    link reader, outside a link a page's anchor written bare, such as `PAGE.md#7-scope`, and in
+    a Markdown page an alias that is one, which a heading never keeps."""
+    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
+    read, _ = _links.read(reading)
+    found: dict[int, list[str]] = {}
+    for link in read:
+        if link.span is None:
+            continue
+        target, hashed, fragment = link.destination.partition("#")
+        if hashed and re.match(r"\d", fragment) and (
+            page is None or anchors.numbered(page, target, fragment)
+        ):
+            found.setdefault(_line_at(reading, link.span[0]), []).append(link.destination)
+    bare = _blank(reading, _merged((link.start, link.end) for link in read))
+    for match in _BARE_ANCHOR.finditer(bare):
+        if page is None or anchors.numbered(page, match.group(1), match.group(2)):
+            found.setdefault(_line_at(bare, match.start()), []).append(match.group(0))
+    if markdown:
+        for number, _, aliases in _heading_names(lines):
+            for alias in aliases:
+                if _NUMBERED_ANCHOR.match(alias):
+                    found.setdefault(number + 1, []).append(f'<a id="{alias}"></a>')
+    return found
 
 
 _POSITIONS = (
@@ -2116,6 +2195,19 @@ def _wrapped_positions(
     return found
 
 
+def _destinations_masked(lines: list[str], code: frozenset[int]) -> list[str]:
+    """The lines with what stands between each inline link's parentheses, read by the one link
+    reader, masked: a destination's words, a space in angle brackets or a parenthesis included,
+    are no prose, and a link stays one word that holds `](`."""
+    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(lines, 1))
+    ranges = [(link.text[1] + 2, link.end - 1) for link in _links.read(reading)[0]
+              if link.form == "inline" and link.end - 1 > link.text[1] + 2]
+    if not ranges:
+        return lines
+    masked = _blank(reading, _merged(ranges), "x").split("\n")
+    return [line if number in code else masked[number - 1] for number, line in enumerate(lines, 1)]
+
+
 # A direction after a name, unless an object follows it, which makes it a preposition.
 _OWN_DIRECTION = re.compile(
     r"(?<![-\w])(?:above|below)(?![-\w])(?!\s+(?:(?i:" + _OBJECT + r")(?![-\w])|[A-Z`\[⁠]))"
@@ -2131,7 +2223,7 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
     words followed by above or below are a position, and a heading's words alone in parentheses
     are a citation that no rename keeps; each is cited by a same-page link instead."""
     blocks = _code_lines(lines)
-    prose = _prose_lines(lines)
+    prose = _destinations_masked(_prose_lines(lines), blocks)
     titles = list(_headings(lines))
     names: dict[tuple[str, ...], tuple[str, bool]] = {}
     # An earlier name a heading's alias keeps cites that heading, as it is now.
@@ -2242,6 +2334,12 @@ def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
     return inside
 
 
+def _own_revision(kind: str, value: str) -> bool:
+    """A declaration's revision coordinate, such as `revision 1`, which a located binding
+    place, such as a frame basis, holds for the declaration it is."""
+    return kind == "release-version" and re.fullmatch(r"(?:[Rr]evision|[Rr]ev\.)\s+v?\d+", value) is not None
+
+
 def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_part: bool = False) -> bool:
     """An exact version, release URI or digest other than the basis's own; on a
     third-party dependency's binding place (`two_part`), a two-part version too."""
@@ -2269,16 +2367,21 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_par
 
 # --- Citations ---------------------------------------------------------
 
-# A link destination, as the source tree's link check reads it; link text may
-# wrap across a line, never across a blank line.
-_DESTINATION = r"(<[^>\n]+>|(?:\\.|[^\s()]|\([^()\n]*\))+)"
-_INLINE_LINK = re.compile(r"!?\[((?:[^\[\]\n]|\n(?![ \t]*\n))*)\]\(\s*" + _DESTINATION)
-_LINK_DEFINITION = re.compile(r"(?m)^ {0,3}\[[^\]\n]+\]:\s*" + _DESTINATION)
+# Links are read by the one link reader, `links.read`, by CommonMark's rules: inline,
+# reference and definition, the destination in angle brackets or bare. A page's path written
+# in angle brackets outside a link, `<PRODUCT.md#product-terms>`, which CommonMark renders as
+# text, is read as a citation of that page too, as the rule names it.
 _AUTOLINK = re.compile(r"<([^<>\s:]+\.(?:md|html)(?:#[^<>\s]*)?)>")
 _HREF = re.compile(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", re.I)
 _ANCHOR_ATTRIBUTE = re.compile(r"\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
-_HEADING_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
+# What stands between the parentheses of text written as an inline link that CommonMark reads
+# as plain text, where it names a page: a relative path with a page's suffix, perhaps a
+# fragment and a title, such as `fee rules.md#bands`.
+_BROKEN_PAGE = re.compile(
+    r"\s*(?P<path>(?![A-Za-z][\w+.-]*:)[^<>\s](?:[^<>\n]*?)\.(?:md|markdown|html)(?:#[^\s<>]*)?)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*"
+)
 # The plain form "MEMBER, Heading words": a member's name in capitals, a comma, then
 # words that open with a capital. Words that open with a capital and a small letter are a
 # citation; others, such as "QA cadence", are one only where they carry a name the member
@@ -2294,32 +2397,59 @@ _CODE_MEMBER_CITATION = re.compile(
 METHOD_MEMBER = "SPEC_METHOD.md"
 _WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
 _FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?:md|html)#[^/\s#][^\s#]*$")
-# The fields of a Product Definition that locate a page of the Product, from its root: each
-# surface and located page the check reads, each authority a frame basis or a local entry names,
-# a local entry's own page and the bounded context's definition. `*` is any member of a list.
-# A field that resolves against the basis, such as an entrypoint or the bootstrap's entrypoint,
-# is none of them.
-_LOCATOR_FIELDS = (
+# The fields of a Product Definition that may locate a page of the Product, from its root: every
+# field the schema types as a reference, but the method's repository, which names no page of the
+# Product, and the fields that resolve against a constitutional basis: an entrypoint's `uri`, the
+# bootstrap's `entrypoint` and an override's clauses, read in the basis they name. A field whose
+# value is a URI with a scheme, a URN, a fragment alone or a folder locates no page. `*` is any
+# member of a list.
+_SURFACE_FIELDS = (
     ("ticketing", "goals"), ("what", "intent"), ("what", "product"), ("what", "specification", "*"),
     ("what", "dependencies", "*"), ("how", "common", "*"), ("how", "build_tenants", "*", "design", "*"),
-    ("how", "build_tenants", "*", "implementation", "*"), ("reference_frame_bases", "*", "uri"),
-    ("reference_frame_bases", "*", "authority", "*"), ("constitution", "agent_bootstrap", "targets", "*"),
-    ("constitution", "additional_authorities", "*"), ("composition", "*", "contracts", "*"),
+    ("how", "build_tenants", "*", "implementation", "*"), ("how", "build_tenants", "*", "fixtures", "*"),
+    ("reference_frame_bases", "*", "uri"), ("constitution", "agent_bootstrap", "targets", "*"),
+    ("composition", "*", "contracts", "*"),
+)
+_LOCATOR_FIELDS = _SURFACE_FIELDS + (
+    ("product", "source_project"), ("product", "bounded_context", "definition"),
+    ("constitution", "additional_authorities", "*"), ("constitution", "entrypoints", "*", "basis"),
+    ("how", "build_tenants", "*", "root"),
+    ("reference_frame_bases", "*", "authority", "*"), ("reference_frame_bases", "*", "applies_to", "*"),
     ("local_constitution", "axioms", "*", "uri"), ("local_constitution", "axioms", "*", "authority", "*"),
-    ("local_constitution", "overrides", "*", "uri"), ("local_constitution", "overrides", "*", "authority", "*"),
+    ("local_constitution", "axioms", "*", "applies_to", "*"),
+    ("local_constitution", "overrides", "*", "uri"), ("local_constitution", "overrides", "*", "basis"),
+    ("local_constitution", "overrides", "*", "authority", "*"),
+    ("local_constitution", "overrides", "*", "applies_to", "*"),
     ("local_constitution", "disambiguations", "*", "uri"),
+    ("local_constitution", "disambiguations", "*", "disambiguates", "*"),
+    ("local_constitution", "disambiguations", "*", "resolves_to"),
     ("local_constitution", "disambiguations", "*", "authority", "*"),
-    ("product", "bounded_context", "definition"),
+    ("local_constitution", "disambiguations", "*", "basis", "*"),
+    ("local_constitution", "disambiguations", "*", "applies_to", "*"),
+    ("composition", "*", "product_definition"), ("composition", "*", "relation"),
+    ("ticketing", "tickets", "root"), ("ticketing", "tickets", "lanes", "backlog"),
+    ("ticketing", "tickets", "lanes", "active"), ("ticketing", "tickets", "lanes", "completed"),
+    ("ticketing", "comments", "root"), ("ticketing", "sprints", "root"),
 )
 
 
-def _locator_field(path: tuple[Any, ...]) -> bool:
-    """Whether a JSON path of a Product Definition is a field that locates a page of the Product."""
+def _field_matches(path: tuple[Any, ...], patterns: tuple[tuple[Any, ...], ...]) -> bool:
     return any(
         len(path) == len(pattern)
         and all(isinstance(key, int) if part == "*" else key == part for key, part in zip(path, pattern))
-        for pattern in _LOCATOR_FIELDS
+        for pattern in patterns
     )
+
+
+def _locator_field(path: tuple[Any, ...]) -> bool:
+    """Whether a JSON path of a Product Definition is a field that may locate a page of the Product."""
+    return _field_matches(path, _LOCATOR_FIELDS)
+
+
+def _surface_field(path: tuple[Any, ...]) -> bool:
+    """Whether a field declares a surface or a located page, which may name a page not yet written;
+    any other field that names a page names one that is there."""
+    return _field_matches(path, _SURFACE_FIELDS)
 
 
 def _located_page(value: Any, root: Path) -> Path | None:
@@ -2390,7 +2520,7 @@ BASIS_REFERENCE = "#/constitution/stdo/basis"
 def _anchor_slug(title: str) -> str:
     """A heading's anchor by the source tree's link check: entities and link
     syntax read as text, then the frame generator's slug rule."""
-    value = _HEADING_LINK.sub(r"\1", html.unescape(title))
+    value = _links.plain_text(html.unescape(title))
     value = re.sub(r"<[^>]*>", "", value).replace("`", "").lower()
     value = unicodedata.normalize("NFC", value)
     return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
@@ -2482,6 +2612,9 @@ class Citation:
     # or a plain citation's member name; and a link's label. `stdo retarget` rewrites them.
     span: tuple[int, int] | None = None
     label_span: tuple[int, int] | None = None
+    # `markdown` for a Markdown link the link reader reads, whose destination a rewrite writes in
+    # angle brackets where it holds a space or a parenthesis
+    syntax: str = ""
 
 
 @dataclass
@@ -2502,6 +2635,10 @@ class _Targets:
     # For each page, each anchor that a heading has only by its place among the headings
     # whose words it repeats, such as `notes-1` for the second Notes, with those words.
     placed: dict[Path, dict[str, str]] = field(default_factory=dict)
+    # For each page, each anchor that the first of two or more headings with the same words has,
+    # such as `notes` where a later heading is `notes-1`, with no id or alias that writes it: an
+    # insert or a reorder above the heading gives it to another of them, so it too is a place.
+    first: dict[Path, frozenset[str]] = field(default_factory=dict)
     # The Product's root and its pages, with each page the names record lists that is gone:
     # a bare path in prose is a citation only where it names one of them.
     root: Path | None = None
@@ -2535,6 +2672,10 @@ class _Targets:
                         f"{base}-{n}": base for base, count in seen.items() for n in range(1, count)
                         if f"{base}-{n}" not in attributes and f"{base}-{n}" not in seen
                     }
+                    aliases = {alias for _, _, written in _heading_names(text.splitlines()) for alias in written}
+                    self.first[page] = frozenset(
+                        base for base in repeated if base not in attributes and base not in aliases
+                    )
             self.cache[page] = None if found is None else frozenset(found)
             self.repeated[page] = repeated
         return self.cache[page]
@@ -2617,7 +2758,7 @@ def _fold(text: str) -> str:
     """Words as a plain citation and a heading are compared: link syntax, entities, tags,
     backticks and emphasis read as their text, a curly apostrophe as a straight one, case
     folded."""
-    value = _HEADING_LINK.sub(r"\1", html.unescape(text))
+    value = _links.plain_text(html.unescape(text))
     value = re.sub(r"<[^>]*>", "", value).replace("`", "").replace("*", "").replace("’", "'")
     value = re.sub(r"(?<!\w)_+|_+(?!\w)", "", value)
     return unicodedata.normalize("NFC", value).casefold()
@@ -2692,9 +2833,9 @@ def _placeholder_link(destination: str) -> bool:
 
 
 def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
-    """A relative link to a page: with a fragment it cites that heading or id, and
-    without one it cites the page, which must exist."""
-    destination = html.unescape(destination.strip("<>"))
+    """A relative link to a page, its destination as the link reader decodes it: with a
+    fragment it cites that heading or id, and without one it cites the page, which must
+    exist."""
     parsed = urlparse(destination)
     if parsed.scheme or parsed.netloc or _PLACEHOLDER.search(destination):
         return None
@@ -2783,44 +2924,77 @@ def _page_citations(
                         page, line, "field", value, citation.target, citation.anchors, span=value_span(line, value)
                     ))
             elif targets.root is not None and _locator_field(path):
-                # A field that locates a page cites it. A page it names that does not exist is
-                # declared, not yet written, unless the names record lists it: then it was
-                # written and read, and is gone, moved or removed, and the field is dead.
+                # A field that locates a page cites it. A page a surface's field names that does
+                # not exist is declared, not yet written, unless the names record lists it: then
+                # it was written and read, and is gone, moved or removed, and the field is dead.
+                # A page any other field names, an authority or a basis, must be there.
                 located = _located_page(value, targets.root)
-                if located is not None and (located.is_file() or located in targets.missing):
+                if located is not None and (
+                    located.is_file() or located in targets.missing or not _surface_field(path)
+                ):
                     citations.append(Citation(page, line, "field", value, located, (), span=value_span(line, value)))
         return citations, unresolved
     if suffix == ".html":
         for match in _HREF.finditer(text):
-            citation = _link_citation(page, _line_at(text, match.start(1)), match[1], match[1])
+            citation = _link_citation(page, _line_at(text, match.start(1)), html.unescape(match[1]), match[1])
             if citation is not None:
                 citations.append(replace(citation, span=match.span(1)))
         return citations, unresolved
     if suffix not in {".md", ".markdown"}:
         return citations, unresolved
     shown = _visible(text)
+    # Each link, by the one link reader: an inline link cites at its destination, a reference
+    # link at its definition, which holds the destination; a link's label is its own.
+    read, broken = _links.read(shown)
     linked: list[tuple[int, int]] = []
-    for match in _INLINE_LINK.finditer(shown):
+    links = [(link.start, link.end) for link in read]
+    for link in read:
+        if link.form == "reference":
+            if _link_citation(page, 1, link.destination, "") is not None:
+                linked.append(link.text)
+            continue
+        line = _line_at(shown, link.span[0])
         # the label as written, its code spans included
-        citation = _link_citation(page, _line_at(shown, match.start(2)), match[2], text[match.start(1) : match.end(1)])
-        if citation is None and _placeholder_link(match[2]):
-            unresolved.append({
-                "page": page, "line": _line_at(shown, match.start(2)), "text": match[2], "reason": PLACEHOLDER_NOTE
-            })
+        label = text[link.text[0] : link.text[1]] if link.form == "inline" else link.destination
+        citation = _link_citation(page, line, link.destination, label)
+        if citation is None and _placeholder_link(link.destination):
+            unresolved.append({"page": page, "line": line, "text": link.destination, "reason": PLACEHOLDER_NOTE})
         if citation is not None:
-            citations.append(replace(citation, span=match.span(2), label_span=match.span(1)))
-            linked.append(match.span(1))
-    links = [match.span() for match in _INLINE_LINK.finditer(shown)]
-    for pattern in (_LINK_DEFINITION, _AUTOLINK):
-        for match in pattern.finditer(shown):
-            links.append(match.span())
-            citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], match[1])
-            if citation is not None:
-                citations.append(replace(citation, span=match.span(1)))
+            citations.append(replace(
+                citation, span=link.span, label_span=link.text if link.form == "inline" else None, syntax="markdown"
+            ))
+            if link.form == "inline":
+                linked.append(link.text)
+    # Text written as a link to a page that CommonMark reads as plain text, such as a path with
+    # a space outside angle brackets: no link, so it cites nothing, and it is reported.
+    for item in broken:
+        written = _BROKEN_PAGE.fullmatch(item.written)
+        if written is None:
+            continue
+        links.append((item.start, item.end))
+        target = _link_citation(page, 1, unquote(written["path"]), "")
+        label = text[item.text[0] : item.text[1]]
+        citations.append(Citation(
+            page, _line_at(shown, item.span[0]), "link", item.written.strip(), target.target if target else page,
+            ("",), label=" ".join(label.split()),
+            advice=(
+                f"write the destination in angle brackets, [{label}](<{written['path']}>): as written it is no link, "
+                "since a link's destination holds a space only inside angle brackets, so it renders as plain text and "
+                "cites nothing"
+            ),
+        ))
+    # a page's path in angle brackets outside a link
+    for match in _AUTOLINK.finditer(shown):
+        if any(begin <= match.start() < end for begin, end in links):
+            continue
+        links.append(match.span())
+        citation = _link_citation(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1])
+        if citation is not None:
+            citations.append(replace(citation, span=match.span(1)))
     # an HTML anchor's href is a link
     for match in _HREF.finditer(shown):
         links.append(match.span())
-        citation = _link_citation(page, _line_at(shown, match.start(1)), match[1], "")
+        citation = _link_citation(page, _line_at(shown, match.start(1)), html.unescape(match[1]), "")
         if citation is not None:
             citations.append(replace(citation, span=match.span(1)))
     # a bare path in prose that names a page of the Product
@@ -2949,6 +3123,18 @@ def _method_trees(bound: Surfaces | None) -> list[Path]:
         if path.is_dir() and (path / "standards" / METHOD_MEMBER).is_file() and path not in trees:
             trees.append(path)
     return trees
+
+
+def _member_names(bound: Surfaces | None, basis_root: Path | None) -> frozenset[str] | None:
+    """The basis's member list: the name of each standard of the basis, or of the method's own
+    payload tree in its source project; None where neither is known."""
+    folders = [tree / "standards" for tree in _method_trees(bound)]
+    if basis_root is not None:
+        folders.append(basis_root / "standards")
+    folders = [folder for folder in folders if folder.is_dir()]
+    if not folders:
+        return None
+    return frozenset(page.stem for folder in folders for page in folder.glob("*.md"))
 
 
 def _members(
@@ -3327,7 +3513,7 @@ def _dead_ids(
             f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
             f"the sections {', '.join(writing)} each write ({letter})")))
     # An id inside a link is cited by the link, which the link check resolves.
-    linked = [match.span() for match in _INLINE_LINK.finditer(shown)]
+    linked = [(link.start, link.end) for link in _links.read(shown)[0]]
     for match in _ID_TOKEN.finditer(shown):
         ident = match[1]
         line = _line_at(shown, match.start())
@@ -3342,6 +3528,18 @@ def _dead_ids(
                 found.append((line, ident, (
                     f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
                     f"letter from a declared form; the nearest declared id is {near}")))
+            continue
+        written = text.splitlines()[line - 1] if line <= text.count("\n") + 1 else ""
+        item = re.match(
+            r"^([ \t]*(?:[-*+]|\d+[.)])[ \t]+)[`*_]*" + re.escape(ident) + r"[`*_]*[ \t]*(?:[-–—][ \t]*)?(.*)$", written
+        )
+        if item:
+            # a list item that opens with the id declares it only as `- ID: words`
+            form = f"{item[1]}{ident}: {item[2].strip()}".rstrip()
+            found.append((line, ident, (
+                f"write the list item as `{form.strip()}`, the form that declares an id at a list item, its id "
+                f"followed by a colon; or cite an id a page declares: no page of this Product declares {ident}, "
+                f"an id of the form of {example}")))
             continue
         found.append((line, ident, (
             f"cite an id a page declares, or declare this one at its element, a heading, a list item "
@@ -3719,14 +3917,35 @@ _PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
 _RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
 
 
-def _alias_first(anchor: str, place: str) -> str:
+def _alias_first(anchor: str, place: str, held: frozenset[str] | None = None) -> str:
     """The remedy that costs least for a citation of a heading a page of the Product no longer
-    holds: one alias line at the renamed heading, which every citer then resolves through."""
+    holds: one alias line at the renamed heading, which every citer then resolves through. A
+    numbered anchor is kept as no alias: its citer cites the heading by its present anchor, the
+    one the page holds with the number taken off where it holds one."""
+    if _NUMBERED_ANCHOR.match(anchor):
+        present = _NUMBERED_ANCHOR.sub("", anchor, count=1)
+        if held and present in held:
+            return (
+                f"cite the heading by its present anchor, #{present}, which {place} holds: {anchor} is a numbered "
+                f"anchor, and a numbered anchor is kept as no alias"
+            )
+        return (
+            f"cite the heading meant by its present anchor in {place}, which carries no number: {anchor} is a "
+            f"numbered anchor, and a numbered anchor is kept as no alias"
+        )
     return (
         f'where the heading was renamed, write its earlier anchor as an alias, <a id="{anchor}"></a>, '
         f"on the line directly after it in {place}, and every citer resolves; otherwise cite a heading "
         f"or id it holds now"
     )
+
+
+def markdown_destination(value: str) -> str:
+    """A link's destination as a Markdown link writes it: in angle brackets where it holds a
+    space or a parenthesis, which CommonMark reads only there, each angle bracket escaped."""
+    if re.search(r"[\s()<>]", value):
+        return "<" + value.replace("<", "\\<").replace(">", "\\>") + ">"
+    return value
 
 
 def _relabel(label: str, old: str, new: str) -> str | None:
@@ -3745,12 +3964,14 @@ class _Moved:
 
     def __init__(
         self, pages: "_Pages", targets: "_Targets", root: Path, definition: str = "",
-        recorded: dict[Path, tuple[str, ...]] | None = None,
+        recorded: dict[Path, tuple[str, ...]] | None = None, recorded_names: bool = False,
     ) -> None:
         self.pages, self.targets, self.root = pages, targets, root
         self.index: dict[str, list[Path]] | None = None
         # each gone page's names, as the names record lists them
         self.recorded = recorded or {}
+        # whether a names record is read, which tells a page that was read from one never read
+        self.recorded_names = recorded_names
         # the command line's `--definition`, as a message gives it
         self.command = f"stdo retarget --definition {definition}" if definition else "stdo retarget"
 
@@ -3764,9 +3985,27 @@ class _Moved:
                         self.index.setdefault(name, []).append(path)
         return self.index.get(anchor, [])
 
+    def unknown(self, target: Path) -> bool:
+        """Whether a cited page is not there and the names record never listed it: it was never
+        read, so nothing says it moved."""
+        return not target.exists() and target not in self.targets.missing and target not in self.recorded
+
+    def hint(self, citation: Citation) -> str:
+        """For a citation of a page never read, the one page that holds a heading with its
+        anchor, offered as a possibility, never as where the heading is now."""
+        if citation.form not in {"link", "field", "path"} or not citation.anchors or not citation.anchors[0]:
+            return ""
+        holders = [path for path in self.holders(citation.anchors[0]) if path != citation.target]
+        if len(holders) != 1:
+            return ""
+        return (f"; {_shown(holders[0], self.root)} holds a heading or id with the anchor {citation.anchors[0]}, "
+                "if that is the page meant")
+
     def __call__(self, citation: Citation) -> str:
         if citation.form not in {"link", "field", "path"} or not citation.anchors:
             return ""
+        if self.unknown(citation.target):
+            return ""  # a page never read: no move is known, so no place is given as where it went
         anchor = citation.anchors[0]
         holders = [path for path in self.holders(anchor) if path != citation.target]
         now, written = (holders[0], anchor) if len(holders) == 1 else (None, "")
@@ -3788,7 +4027,8 @@ class _Moved:
             relative = _shown(now, self.root)
         label = citation.label if citation.form == "link" else ""
         label = _relabel(label, citation.target.stem, now.stem) or label
-        link = f"[{label}]({relative}#{written})" if label else f"{relative}#{written}"
+        destination = markdown_destination(f"{relative}#{written}")
+        link = f"[{label}]({destination})" if label else f"{relative}#{written}"
         # a gone page whose recorded names another page holds only where this heading is now moved
         # there whole: the retarget names that page, so its citations of the page alone move with
         # the rest; a page split among pages is named by none, and each citation of a heading goes
@@ -3949,12 +4189,24 @@ def _located_advice(
                 f"{KINDS['section-number']}, with the member's name: the line names no member, so its number "
                 "names no section a reader can find"
             ))
-        named = [name for name in re.findall(r"\b[A-Z][A-Z0-9_]{2,}\b", line)
-                 if any(member == name for member, _ in heading_map)]
-        if not number or not named:
-            return breach
         at = line.find(breach.text)
         after = at + len(breach.text) if at >= 0 else len(line)
+        # The number is the section of one member: the one its own text names, as in
+        # "TICKETS 4.3", else the member named nearest before it on the line, else the nearest
+        # after it. No other member's heading is given for it.
+        members = [(match.start(), match[0]) for match in re.finditer(r"\b[A-Z][A-Z0-9_]{2,}\b", line)
+                   if any(member == match[0] for member, _ in heading_map)]
+        own = re.match(r"([A-Z][A-Z0-9_]{2,})\b", breach.text)
+        position = (at if at >= 0 else len(line)) + (number.start() if number else 0)
+        before = [name for start, name in members if start < position]
+        if own and any(name == own[1] for _, name in members):
+            named = [own[1]]
+        elif before:
+            named = before[-1:]
+        else:
+            named = [name for start, name in members if start >= position][:1]
+        if not number or not named:
+            return breach
         top = number[0].split(".")[0]
         for name in named:
             place = _mapped_number(heading_map, name, number[0])
@@ -4147,6 +4399,11 @@ def _dead_reason(
         if where:
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
+        if moved is not None and moved.unknown(target) and moved.recorded_names:
+            # the names record never listed the page: say what is known, and that a move is not
+            advice += " and the names record never listed it, so it is no page that moved" + moved.hint(citation)
+            return (f"correct the path to the page meant, or, where the page was moved since the names record was "
+                    f"written, `{command} {place} <new page> --write` rewrites every citer of it: " + advice)
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the page moved, `{command} {place} <new page> --write` rewrites this field and every "
@@ -4159,7 +4416,37 @@ def _dead_reason(
         return where + "; " + reason
     if installed:
         return f"cite a heading or id {place} holds now: " + reason
-    return _alias_first(citation.anchors[0], place) + ". " + reason[0].upper() + reason[1:]
+    targets = getattr(moved, "targets", None)
+    held = targets.anchors(target) if targets is not None else None
+    return _alias_first(citation.anchors[0], place, held) + ". " + reason[0].upper() + reason[1:]
+
+
+def _first_namesake_advice(citation: Citation, root: Path, targets: "_Targets") -> str:
+    """The remedy for a link to the first of a page's headings with the same words: an alias no
+    other name of the page holds, on the line after it, named by its section and its words, and
+    a link to that alias; or the id of the element meant."""
+    anchor = citation.anchors[0]
+    page = citation.target
+    lines = (_read_text(page) or "").splitlines()
+    held = targets.anchors(page) or frozenset()
+    count = len(targets.repeated.get(page, {}).get(anchor, ()))
+    alias = ""
+    above: list[tuple[int, str]] = []
+    for number, title in _headings(lines):
+        level = len(_HEADING.match(lines[number - 1])[1])
+        if _anchor_slug(title) == anchor:
+            outer = next((words for depth, words in reversed(above) if depth < level), "")
+            alias = f"{_anchor_slug(outer)}-{anchor}" if outer else ""
+            break
+        above.append((level, title))
+    shown = _shown(page, root)
+    where = f"#{anchor} is the anchor of the first of the {count} headings of {shown} with these words, and an " \
+            f"insert or a reorder above it gives the anchor to another of them"
+    if alias and alias not in held:
+        return (f'give the heading an alias no other name of its page holds, <a id="{alias}"></a>, on the line '
+                f"directly after it in {shown}, and link #{alias}; or link the id of the element meant: {where}")
+    return (f"give the heading an alias no other name of its page holds, on the line directly after it in {shown}, "
+            f"and link that; or link the id of the element meant: {where}")
 
 
 def names_path(definition: Path) -> Path:
@@ -4418,10 +4705,11 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
         )
     if ident:
         return (
-            f"declare {ident} again at its element, since an id is never renamed; where it was removed on "
-            f"purpose, repair the citers `--cited {ident}` lists and drop it here with `stdo record-names "
-            f"--definition {definition} --write --drop {ident}`: the names record lists {ident} and no page "
-            "declares it"
+            f"where its declaration was deleted by mistake, restore that line as the page's history holds it, at "
+            f"the element it declared, since an id is never renamed or reused and so is never declared at another "
+            f"element; where it was removed on purpose, repair the citers `--cited {ident}` lists and drop it here "
+            f"with `stdo record-names --definition {definition} --write --drop {ident}`: the names record lists "
+            f"{ident} and no page declares it"
         )
     if not name:
         return (
@@ -4434,6 +4722,13 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
     drop = f"`stdo record-names --definition {definition} --write --drop {page}#{name}`"
+    if _NUMBERED_ANCHOR.match(name):
+        # a numbered anchor is kept as no alias: its citers cite the heading by its present anchor
+        return (
+            f"repair the citers `--cited {page}#{name}` lists, each by the present anchor of the heading it means, "
+            f"and drop it here with {drop}: the names record lists {name}, a numbered anchor, which {page} holds "
+            "under no name and which is kept as no alias"
+        )
     if len(now) == 1:
         return (
             f"`stdo retarget --definition {definition} {page}#{name} {now[0]}#{name} --write` rewrites its "
@@ -4536,6 +4831,32 @@ def record_names(
         if name not in set(recorded_basis.get(standard, ()))
     )
     kept = sorted(key for key in gone_keys if key not in dropped)
+    # What leaves the record that no `--drop` named, each with why: a page read now as a place
+    # whose names the record does not keep, such as a superseded record, an id no kept page
+    # declares, a basis name no plain citation binds. The report names each as dropped.
+    released: list[dict[str, str]] = []
+    for page, names in sorted(recorded_pages.items()):
+        if page in dropped:
+            continue
+        place = pages.place_of.get(Path(os.path.normpath(bound.root / page)), "")
+        reason = (f"{page} is read as a {place} now, whose names the record does not keep" if place
+                  else f"{page} is no page the record keeps names of now")
+        if page not in pages_out:
+            released.append({"name": page, "reason": reason})
+            continue
+        released.extend(
+            {"name": f"{page}#{name}", "reason": reason if page not in held else f"{page} holds it as no name it keeps"}
+            for name in sorted(set(names) - pages_out[page]) if f"{page}#{name}" not in dropped
+        )
+    released.extend(
+        {"name": ident, "reason": "no page whose names the record keeps declares it now"}
+        for ident in sorted(set(recorded_ids) - ids_out) if ident not in dropped
+    )
+    released.extend(
+        {"name": f"{standard}#{name}", "reason": "no plain citation of the Product binds it now"}
+        for standard, names in sorted(recorded_basis.items()) if basis_root is not None
+        for name in sorted(set(names) - basis.get(standard, set())) if f"{standard}#{name}" not in dropped
+    )
     text = _names_document(shown_definition, pages_out, ids_out, basis)
     current = record is not None and not record.problem and (_read_text(path) or "") == text
     written = False
@@ -4550,6 +4871,8 @@ def record_names(
         "added": added,
         "kept": kept,
         "dropped": dropped,
+        # what leaves the record that no `--drop` named, with why
+        "released": released,
         "refused": refused,
         "current": current,
         "written": written,
@@ -4571,6 +4894,7 @@ def render_names(result: dict[str, Any]) -> str:
         lines.append(f"add: and {len(result['added']) - 20} more")
     lines += [f"keep, no longer held and reported by the check: {item}" for item in result["kept"]]
     lines += [f"drop: {item}" for item in result["dropped"]]
+    lines += [f"drop, no longer kept: {item['name']}: {item['reason']}" for item in result.get("released", [])]
     if result.get("unwritten"):
         lines.append("declared, not yet written, so no names recorded: " + ", ".join(result["unwritten"]))
     if result["refused"]:
@@ -4578,7 +4902,8 @@ def render_names(result: dict[str, Any]) -> str:
     elif result["current"]:
         lines.append(f"{result['record']} is current")
     elif result["written"]:
-        lines.append(f"{result['record']} written: {len(result['added'])} added, {len(result['dropped'])} dropped")
+        dropped = len(result["dropped"]) + len(result.get("released", []))
+        lines.append(f"{result['record']} written: {len(result['added'])} added, {dropped} dropped")
     else:
         lines.append(f"dry run: {result['record']} not written; --write writes it")
     return "\n".join(lines)
@@ -4697,10 +5022,11 @@ def check_references(
             shapes.setdefault(_id_shape(ident), ident)
 
     anchors = _Anchors()
-    domain = _product_domain(bound, pages)
+    domain = replace(_product_domain(bound, pages), members=_member_names(bound, basis_root))
     recorded = {Path(os.path.normpath(bound.root / page)): record.pages.get(page, ()) for page in gone.pages} if (
         record is not None and not record.problem) else {}
-    moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root), recorded)
+    moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root), recorded,
+                   record is not None and not record.problem)
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
@@ -4765,6 +5091,14 @@ def check_references(
                 for citation in citations
                 if citation.form == "link" and citation.anchors and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
+            )
+            # a link to the anchor the first of them has, which an insert above gives to another
+            found.extend(
+                Breach(shown, citation.line, "numbered-anchor", citation.text, False,
+                       _first_namesake_advice(citation, bound.root, targets))
+                for citation in citations
+                if citation.form == "link" and citation.anchors and targets.resolves(citation)
+                and citation.anchors[0] in targets.first.get(citation.target, frozenset())
             )
             unresolved.extend(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}

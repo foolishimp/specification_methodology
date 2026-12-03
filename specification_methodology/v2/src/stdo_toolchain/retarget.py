@@ -14,11 +14,19 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from . import reference_binding as rb
 from .errors import StdoError
 
 RETARGET_KIND = "stdo.retarget"
+
+# Why a citation in a form that cannot carry the new path is not rewritten.
+_UNWRITABLE = (
+    "the new path holds a space, a parenthesis or an angle bracket, which a bare path or an HTML "
+    "anchor's path cannot carry; cite the page by a Markdown link, whose destination in angle "
+    "brackets holds it"
+)
 
 # A token that may name a page by its path, in prose or code.
 _PATH_TOKEN = r"[\w./%~-]*"
@@ -34,6 +42,9 @@ class _Move:
     new: Path | None = None
     new_anchor: str | None = None
     ident: str = ""
+    # False where the old page is not there and the names record never listed it: it was never
+    # read, so no move of it is known and no other page is taken as where it went
+    known: bool = True
 
 
 @dataclass
@@ -136,8 +147,11 @@ def _destination(
     citation: Any, written: str, page: Path, anchor: str | None, root: Path | None = None
 ) -> str | None:
     """The destination a link, field or bare path writes for `page#anchor`, in the style it was
-    written, a bare path from the Product's root where it was written so; None where the path
-    needs characters a destination cannot carry as written."""
+    written, a bare path from the Product's root where it was written so. A Markdown link writes
+    a path with a space or a parenthesis in angle brackets, which CommonMark reads as one
+    destination, or percent-encoded where it was written so; None where the path needs
+    characters the form cannot carry: a bare path in prose or an HTML anchor's path with a
+    space, which would read as two words."""
     bracketed = written.startswith("<") and written.endswith(">")
     raw = written[1:-1] if bracketed else written
     if citation.form == "path" and citation.label == "root" and root is not None:
@@ -154,9 +168,16 @@ def _destination(
             relative = "./" + relative
         if citation.form == "field" and not relative.startswith((".", "/")):
             relative = "./" + relative if raw.startswith("./") else relative
+    value = relative + (f"#{anchor}" if anchor else "")
+    if citation.syntax == "markdown":
+        if "%20" in raw and not re.search(r"[()<>]", value):
+            return value.replace(" ", "%20")
+        written_value = rb.markdown_destination(value)
+        return f"<{value}>" if bracketed and not written_value.startswith("<") else written_value
+    if citation.form == "field" and not re.search(r"[<>\n]", relative):
+        return value  # a JSON string holds any path
     if re.search(r"[\s()<>]", relative):
         return None
-    value = relative + (f"#{anchor}" if anchor else "")
     return f"<{value}>" if bracketed else value
 
 
@@ -191,6 +212,11 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         """Where a citation of the old place goes, or why it cannot be said."""
         if move.kind == "id":
             return move.new, move.new_anchor, ""
+        if move.new is None and not move.known:
+            return None, None, (
+                f"the names record never listed {shown(move.old)}, so no move of it is known; correct the path, "
+                f"or name the page it became: stdo retarget {shown(move.old)} <new page>"
+            )
         if move.kind == "heading":
             if move.new is not None:
                 return move.new, move.new_anchor, ""
@@ -271,8 +297,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 value = _destination(citation, written, new_page, new_anchor, root) if written else None
                 if value is None:
                     plan.not_changed.append({**item, "reason": (
-                        "its text could not be placed" if not written
-                        else "the new path holds a space, a parenthesis or an angle bracket")})
+                        "its text could not be placed" if not written else _UNWRITABLE)})
                     continue
                 plan.edit(path, citation.span, value)
                 change = {**item, "to": value}
@@ -310,7 +335,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if citation.form != "link" or citation.span is None or citation.target.exists() or citation.target == page:
                 continue
             written = text[citation.span[0] : citation.span[1]]
-            path_part = written.strip("<>").partition("#")[0]
+            # the path the link's destination names, as the link reader decodes it
+            path_part = unquote(citation.text.partition("#")[0])
             from_old = Path(os.path.normpath(move.old.parent / path_part))
             target = move.new if from_old == move.old and move.new is not None else from_old
             if not path_part or target is None or not target.exists():
@@ -320,7 +346,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
             value = _destination(citation, written, target, citation.anchors[0] if citation.anchors else None)
             if value is None:
-                plan.not_changed.append({**item, "reason": "the new path holds a space, a parenthesis or an angle bracket"})
+                plan.not_changed.append({**item, "reason": _UNWRITABLE})
                 continue
             plan.edit(page, citation.span, value)
             plan.changes.append({**item, "to": value})
@@ -421,6 +447,9 @@ def retarget(
         rb._note_gone(targets, bound.root, gone)
         gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
     move = _move(bound, pages, targets, old, new)
+    if (move.old is not None and not os.path.lexists(move.old) and record is not None and not record.problem
+            and rb._shown(move.old, bound.root) not in record.pages):
+        move.known = False
     if move.old is not None and not os.path.lexists(move.old):
         # the text moved: a field that still names the old page cites it, with or without a record
         targets.missing = targets.missing | {move.old}
