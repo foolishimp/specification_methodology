@@ -3832,6 +3832,9 @@ class _Names:
     path: Path
     pages: dict[str, tuple[str, ...]] = field(default_factory=dict)
     ids: tuple[str, ...] = ()
+    # each standard of the basis, by the name the plain form gives it, with the names of it
+    # that the Product's plain citations bind
+    basis: dict[str, tuple[str, ...]] = field(default_factory=dict)
     lines: dict[tuple[str, str], int] = field(default_factory=dict)
     problem: str = ""
     # A record the command wrote that a merge of two branches left unreadable as JSON, with
@@ -3845,7 +3848,9 @@ _NAMES_ENTRY_LINE = re.compile(r'^(?:      |    )("(?:[^"\\]|\\.)*"),?$')
 _MERGE_MARK = re.compile(r"^(?:<{7}|={7}|>{7}|\|{7})(?: |$)")
 
 
-def _merged_names(text: str, definition: str) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...]] | None:
+def _merged_names(
+    text: str, definition: str
+) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...], dict[str, tuple[str, ...]]] | None:
     """The names a record the command wrote lists, read line by line where a merge left it
     unreadable as JSON: each side's lines of a conflict, the common ancestor's aside, and the
     lines outside one. None where the text is not a names record of this definition."""
@@ -3855,7 +3860,7 @@ def _merged_names(text: str, definition: str) -> tuple[dict[str, tuple[str, ...]
         f'"definition": {json.dumps(definition)}',
     } <= head:
         return None
-    pages: dict[str, list[str]] = {}
+    sections: dict[str, dict[str, list[str]]] = {"pages": {}, "basis": {}}
     ids: list[str] = []
     page, section, ancestor = None, "", False
     for line in text.splitlines():
@@ -3867,26 +3872,26 @@ def _merged_names(text: str, definition: str) -> tuple[dict[str, tuple[str, ...]
             continue
         if ancestor:
             continue
-        if line.startswith('  "pages"'):
-            section, page = "pages", None
+        if line.startswith(('  "pages"', '  "ids"', '  "basis"')):
+            section, page = line.split('"')[1], None
             continue
-        if line.startswith('  "ids"'):
-            section, page = "ids", None
-            continue
-        opening = _NAMES_PAGE_LINE.match(line) if section == "pages" else None
+        opening = _NAMES_PAGE_LINE.match(line) if section in sections else None
         if opening:
             page = json.loads(opening[1])
-            pages.setdefault(page, []).extend(json.loads(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"', line[opening.end():]))
+            sections[section].setdefault(page, []).extend(
+                json.loads(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"', line[opening.end():])
+            )
             continue
         if line.strip().startswith("]"):
             page = None
             continue
         entry = _NAMES_ENTRY_LINE.match(line)
-        if entry and section == "pages" and page is not None:
-            pages[page].append(json.loads(entry[1]))
+        if entry and section in sections and page is not None:
+            sections[section][page].append(json.loads(entry[1]))
         elif entry and section == "ids":
             ids.append(json.loads(entry[1]))
-    return {key: tuple(dict.fromkeys(value)) for key, value in pages.items()}, tuple(dict.fromkeys(ids))
+    pages, basis = ({key: tuple(dict.fromkeys(value)) for key, value in sections[name].items()} for name in ("pages", "basis"))
+    return pages, tuple(dict.fromkeys(ids)), basis
 
 
 def _read_names(bound: Surfaces) -> _Names | None:
@@ -3903,7 +3908,7 @@ def _read_names(bound: Surfaces) -> _Names | None:
     definition = _shown(bound.definition, bound.root)
     merged = _merged_names(text or "", definition) if document is None else None
     if merged is not None:
-        record.pages, record.ids, record.merged = merged[0], merged[1], True
+        record.pages, record.ids, record.basis, record.merged = merged[0], merged[1], merged[2], True
         record.problem = (
             "a merge left it unreadable as JSON; the command reads the names each side lists and writes "
             "it again"
@@ -3916,12 +3921,18 @@ def _read_names(bound: Surfaces) -> _Names | None:
     elif not isinstance(document.get("pages"), dict) or not all(
         isinstance(names, list) and all(isinstance(name, str) for name in names)
         for names in document["pages"].values()
-    ) or not isinstance(document.get("ids"), list) or not all(isinstance(i, str) for i in document["ids"]):
-        record.problem = "its pages or ids are not lists of names"
+    ) or not isinstance(document.get("ids"), list) or not all(isinstance(i, str) for i in document["ids"]) or not (
+        isinstance(document.get("basis", {}), dict) and all(
+            isinstance(names, list) and all(isinstance(name, str) for name in names)
+            for names in document.get("basis", {}).values()
+        )
+    ):
+        record.problem = "its pages, ids or basis are not lists of names"
     if record.problem:
         return record
     record.pages = {page: tuple(names) for page, names in document["pages"].items()}
     record.ids = tuple(document["ids"])
+    record.basis = {standard: tuple(names) for standard, names in document.get("basis", {}).items()}
     # the line of each entry, as the command writes one name to a line
     page, section = "", ""
     for number, line in enumerate((text or "").splitlines(), 1):
@@ -3929,15 +3940,40 @@ def _read_names(bound: Surfaces) -> _Names | None:
             section = "pages"
         elif line.startswith('  "ids"'):
             section, page = "ids", ""
-        opening = _NAMES_PAGE_LINE.match(line) if section == "pages" else None
+        elif line.startswith('  "basis"'):
+            section, page = "basis", ""
+        opening = _NAMES_PAGE_LINE.match(line) if section in ("pages", "basis") else None
         if opening:
             page = json.loads(opening[1])
+            page = _BASIS_KEY + page if section == "basis" else page
             record.lines[(page, "")] = number
             continue
         entry = _NAMES_ENTRY_LINE.match(line)
         if entry and section:
             record.lines[(page, json.loads(entry[1]))] = number
     return record
+
+
+# A standard of the basis keyed apart from the Product's pages in the record's line index.
+_BASIS_KEY = "basis:"
+
+
+def _basis_standard(target: Path, basis_root: Path | None) -> str | None:
+    """The name the plain form gives a standard of the basis, such as `ACTIVATION`, where
+    `target` is one; None for any other page."""
+    if basis_root is None or target.suffix != ".md" or not _within(target, basis_root / "standards"):
+        return None
+    return target.relative_to(basis_root / "standards").with_suffix("").as_posix()
+
+
+def _cited_basis(citations: Iterable[Citation], targets: "_Targets", basis_root: Path | None) -> dict[str, set[str]]:
+    """Each standard of the basis that these plain citations resolve into, with the names they bind."""
+    cited: dict[str, set[str]] = {}
+    for citation in citations:
+        standard = _basis_standard(citation.target, basis_root) if citation.form == "plain" else None
+        if standard is not None and targets.resolves(citation):
+            cited.setdefault(standard, set()).add(targets.bound(citation) or "")
+    return cited
 
 
 def _held_names(bound: Surfaces, pages: "_Pages", targets: "_Targets") -> tuple[dict[str, set[str]], set[str]]:
@@ -3990,20 +4026,31 @@ class _Gone:
     pages: list[str] = field(default_factory=list)
     names: list[tuple[str, str]] = field(default_factory=list)
     ids: list[str] = field(default_factory=list)
+    # each name of a standard of the basis the record lists and the basis holds under no name
+    basis: list[tuple[str, str]] = field(default_factory=list)
 
 
-def _note_gone(targets: "_Targets", root: Path, gone: "_Gone") -> None:
+def _note_gone(targets: "_Targets", root: Path, gone: "_Gone", basis_root: Path | None = None) -> None:
     """Give `targets` what the names record lists that the pages no longer hold: each name a
-    page no longer holds, which binds a plain citation that carries it, and each page gone,
-    which a bare path still names."""
+    page or a standard of the basis no longer holds, which binds a plain citation that carries
+    it, and each page gone, which a bare path still names."""
     for page, name in gone.names:
         path = Path(os.path.normpath(root / page))
+        targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+    for standard, name in gone.basis if basis_root is not None else ():
+        path = basis_root / "standards" / f"{standard}.md"
         targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
     targets.missing = frozenset(Path(os.path.normpath(root / page)) for page in gone.pages)
 
 
-def _gone_names(bound: Surfaces, pages: "_Pages", targets: "_Targets", record: _Names) -> _Gone:
+def _gone_names(
+    bound: Surfaces, pages: "_Pages", targets: "_Targets", record: _Names, basis_root: Path | None = None
+) -> _Gone:
     gone = _Gone()
+    # a name of the basis is judged where the store holds the basis
+    for standard, names in sorted(record.basis.items()) if basis_root is not None else ():
+        held = targets.anchors(basis_root / "standards" / f"{standard}.md") or frozenset()
+        gone.basis.extend((standard, name) for name in names if name not in held)
     for page, names in sorted(record.pages.items()):
         path = Path(os.path.normpath(bound.root / page))
         anchors = targets.anchors(path) if path in pages.texts and pages.place_of[path] not in SKIPPED_PLACES else None
@@ -4018,6 +4065,14 @@ def _gone_names(bound: Surfaces, pages: "_Pages", targets: "_Targets", record: _
 def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "") -> str:
     """The remedy that costs least for a name the record lists and the pages no longer hold."""
     definition = _shown(bound.definition, bound.root)
+    if page.startswith(_BASIS_KEY):
+        standard = page[len(_BASIS_KEY):]
+        return (
+            f"cite the heading of {standard} that now holds what its citers rely on, `--cited {standard}#{name}` "
+            f"lists them, and drop it here with `stdo record-names --definition {definition} --write --drop "
+            f"{standard}#{name}`: the names record lists {name}, which the basis's {standard} holds under no "
+            "name, and its citers' words bind no shorter heading of it"
+        )
     if ident:
         return (
             f"declare {ident} again at its element, since an id is never renamed; where it was removed on "
@@ -4048,14 +4103,18 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
     )
 
 
-def _names_document(definition: str, pages: dict[str, Iterable[str]], ids: Iterable[str]) -> str:
-    document = {
+def _names_document(
+    definition: str, pages: dict[str, Iterable[str]], ids: Iterable[str], basis: dict[str, Iterable[str]]
+) -> str:
+    document: dict[str, Any] = {
         "kind": NAMES_KIND,
         "generated": NAMES_MARK,
         "definition": definition,
         "pages": {page: sorted(set(names)) for page, names in sorted(pages.items())},
         "ids": sorted(set(ids)),
     }
+    if any(basis.values()):
+        document["basis"] = {standard: sorted(set(names)) for standard, names in sorted(basis.items()) if names}
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -4065,7 +4124,11 @@ def record_names(
     """The names record a Product's pages call for: every name they hold now, and each name
     the record lists that they no longer hold, kept, so the check reports it until an alias
     restores it or `drop` names it. A dropped name must be one the pages no longer hold and
-    that no citer outside a record still cites. Writes the record only with `write`."""
+    that no citer outside a record still cites. Writes the record only with `write`.
+
+    It lists, too, each name of a standard of the basis that a plain citation binds, where
+    `store` holds the basis, and keeps one the basis no longer holds as it keeps a page's; a
+    run that cannot read the basis keeps the record's basis names as they are."""
     bound = definition_surfaces(definition)
     pages = _read_pages(bound)
     targets = _Targets()
@@ -4077,11 +4140,26 @@ def record_names(
     readable = record is not None and (not record.problem or record.merged)
     recorded_pages: dict[str, tuple[str, ...]] = record.pages if readable else {}
     recorded_ids: tuple[str, ...] = record.ids if readable else ()
-    gone = _gone_names(bound, pages, targets, record) if readable else _Gone()
+    recorded_basis: dict[str, tuple[str, ...]] = record.basis if readable else {}
+    basis_root, _ = _basis_root(bound, store)
+    gone = _gone_names(bound, pages, targets, record, basis_root) if readable else _Gone()
+    if basis_root is None:
+        basis: dict[str, set[str]] = {standard: set(names) for standard, names in recorded_basis.items()}
+    else:
+        # the names the plain citations bind now, a gone one binding the citation that carries it
+        _note_gone(targets, bound.root, gone, basis_root)
+        member = _members(pages.labels, basis_root, bound.root, bound)
+        basis = {}
+        for page in sorted(pages.texts):
+            if pages.place_of[page] in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[pages.place_of[page]]:
+                continue
+            for standard, names in _cited_basis(_citations(bound, pages, page, basis_root, member, targets)[0],
+                                                targets, basis_root).items():
+                basis.setdefault(standard, set()).update(names)
     wanted = set(drop)
     refused: list[str] = []
     dropped: list[str] = []
-    gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages) | set(gone.ids)
+    gone_keys = {f"{page}#{name}" for page, name in gone.names + gone.basis} | set(gone.pages) | set(gone.ids)
     for target in sorted(wanted):
         if target not in gone_keys:
             refused.append(f"{target}: the names record lists no name of that kind the pages no longer hold")
@@ -4104,11 +4182,17 @@ def record_names(
             if (page, name) in set(gone.names) and f"{page}#{name}" not in dropped:
                 pages_out.setdefault(page, set()).add(name)
     ids_out = set(ids) | {ident for ident in gone.ids if ident not in dropped}
+    for standard, name in gone.basis:
+        if f"{standard}#{name}" not in dropped:
+            basis.setdefault(standard, set()).add(name)
     added = sorted(
         f"{page}#{name}" for page, names in held.items() for name in names if name not in set(recorded_pages.get(page, ()))
-    ) + sorted(ident for ident in ids if ident not in set(recorded_ids))
+    ) + sorted(ident for ident in ids if ident not in set(recorded_ids)) + sorted(
+        f"{standard}#{name}" for standard, names in basis.items() for name in names
+        if name not in set(recorded_basis.get(standard, ()))
+    )
     kept = sorted(key for key in gone_keys if key not in dropped)
-    text = _names_document(shown_definition, pages_out, ids_out)
+    text = _names_document(shown_definition, pages_out, ids_out, basis)
     current = record is not None and not record.problem and (_read_text(path) or "") == text
     written = False
     if write and not refused and not current:
@@ -4258,8 +4342,10 @@ def check_references(
     # no longer hold is reported at the record, binds a plain citation that carries it, and
     # keeps its id's shape known after the last id of that shape is removed.
     record = _read_names(bound)
-    gone = _gone_names(bound, pages, targets, record) if record is not None and not record.problem else _Gone()
-    _note_gone(targets, bound.root, gone)
+    gone = _gone_names(bound, pages, targets, record, basis_root) if record is not None and not record.problem else _Gone()
+    _note_gone(targets, bound.root, gone, basis_root)
+    # the names of the basis the plain citations bind, which the record lists
+    cited_basis: dict[str, set[str]] = {}
     if record is not None and not record.problem:
         for ident in record.ids:
             shapes.setdefault(_id_shape(ident), ident)
@@ -4309,6 +4395,8 @@ def check_references(
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
+            for standard, names in _cited_basis(citations, targets, basis_root).items():
+                cited_basis.setdefault(standard, set()).update(names)
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
@@ -4370,6 +4458,10 @@ def check_references(
             Breach(record_shown, record.lines.get(("", ident), 1), "dead-citation", ident, False,
                    _gone_advice(bound, holders, "", ident=ident))
             for ident in gone.ids if not selected
+        ] + [
+            Breach(record_shown, record.lines.get((_BASIS_KEY + standard, name), 1), "dead-citation",
+                   f"{standard}#{name}", False, _gone_advice(bound, holders, _BASIS_KEY + standard, name))
+            for standard, name in gone.basis if not selected
         ]
         breaches.extend(sorted(found, key=lambda breach: breach.line))
         # current: the record lists every name the pages hold now
@@ -4379,12 +4471,18 @@ def check_references(
             if chosen(Path(os.path.normpath(bound.root / page)))
             for name in names - set(record.pages.get(page, ()))
         ) + (sorted(ids - set(record.ids)) if not selected else [])
-        names_standing.update(read=True, unrecorded=len(unrecorded), gone=len(found))
-        if unrecorded:
+        # a name of the basis a plain citation binds, where the store holds the basis
+        uncited = sorted(
+            f"{standard}#{name}" for standard, names in cited_basis.items()
+            for name in names - set(record.basis.get(standard, ()))
+        )
+        names_standing.update(read=True, unrecorded=len(unrecorded) + len(uncited), gone=len(found))
+        if unrecorded or uncited:
             names_standing["reason"] = (
-                f"the names record is not current: {len(unrecorded)} names the pages hold are not recorded, "
-                f"such as {unrecorded[0]}; `stdo record-names --definition {_shown(bound.definition, bound.root)} "
-                "--write` records them"
+                f"the names record is not current: {len(unrecorded) + len(uncited)} names the pages "
+                + ("hold are" if not uncited else "hold or cite in the basis are" if unrecorded else "cite in the basis are")
+                + f" not recorded, such as {(unrecorded or uncited)[0]}; `stdo record-names --definition "
+                f"{_shown(bound.definition, bound.root)} --write` records them"
             )
     elif record is not None:
         names_standing.update(read=False, reason=(
@@ -4556,6 +4654,9 @@ def _cited_target(
         # a name the names record lists that its page no longer holds
         return Path(os.path.normpath(bound.root / path)), anchor, path.lstrip("./")
     page, shown = _cited_page(bound, pages, target, path, basis_root, member)
+    if (_basis_standard(page, basis_root), anchor) in set(gone.basis):
+        # a name of the basis the names record lists and the basis no longer holds
+        return page, anchor, shown
     anchors = _Targets().anchors(page)
     if page.suffix in {".md", ".markdown", ".html", ".htm"} and anchors is not None and anchor not in anchors:
         raise StdoError(
@@ -4626,10 +4727,13 @@ def cited_by(
     basis_root, basis_reason = _basis_root(bound, store)
     member = _members(pages.labels, basis_root, bound.root, bound)
     record = _read_names(bound)
-    gone = _gone_names(bound, pages, _Targets(), record) if record is not None and not record.problem else _Gone()
+    gone = (
+        _gone_names(bound, pages, _Targets(), record, basis_root) if record is not None and not record.problem else _Gone()
+    )
     page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
     gone_name = page is not None and anchor is not None and (
         (_shown(page, bound.root), anchor) in set(gone.names) or _shown(page, bound.root) in gone.pages
+        or (_basis_standard(page, basis_root), anchor) in set(gone.basis)
     )
     # where the cited page's names collide or an alias line is misplaced, the listing is
     # incomplete: it says so, and the command exits 2
@@ -4662,7 +4766,7 @@ def cited_by(
     )
     found: list[dict[str, Any]] = []
     targets = _Targets()
-    _note_gone(targets, bound.root, gone)
+    _note_gone(targets, bound.root, gone, basis_root)
     for path, text in sorted(pages.texts.items()):
         if pages.place_of[path] in SKIPPED_PLACES or (selected and not any(_within(path, value) for value in selected)):
             continue

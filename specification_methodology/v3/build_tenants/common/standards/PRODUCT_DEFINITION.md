@@ -888,25 +888,29 @@ The check's history is the names record, a generated record beside the
 Product Definition, named as the definition with `.names.json` for
 `.json`, which `stdo record-names --definition <definition> --write`
 writes and no one edits: every heading anchor, alias and `id` or `name`
-attribute of each page a declared surface reads, and every id the pages
-declare. Without `--write` the command reports what it would write. A
-name the record lists that its page no longer holds under any name, a
-page no declared surface reads now, such as one a mistyped path in the
-definition hides, and an id no page declares are each a
+attribute of each page a declared surface reads, every id the pages
+declare, and, where the store holds the basis, every name of a standard of
+the basis that a plain citation binds, listed under the standard's name.
+Without `--write` the command reports what it would write. A
+name the record lists that its page or standard no longer holds under any
+name, so a basis moved to a release that renamed a cited heading without
+an alias, a page no declared surface reads now, such as one a mistyped
+path in the definition hides, and an id no page declares are each a
 dead citation at the record's line, though no citation shows it: a plain
 citation whose words carry such a name binds it and is dead, never a
 shorter heading its words open with; a removed id keeps its shape known,
 the last of its shape included; and `--cited` lists their citers.
 Writing the record again adds each name the pages hold and keeps each
 one they no longer hold, so the report stands until an alias restores the
-name or `--drop <page>#<anchor>`, `--drop <page>` or `--drop <id>` drops
-one that nothing outside a record cites; a drop of a name still cited is
+name or `--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop
+<page>` or `--drop <id>` drops one that nothing outside a record cites; a drop of a name still cited is
 refused with its citers, and nothing is written. A record that a merge of
 two branches leaves unreadable as JSON, with conflict marks or not, is
 repaired by the same command, never by hand: it reads the names each side
 lists and writes the record again, keeping every name either side kept. A predicate needs the
 record current: one that is absent, not one the command writes, or that
-lacks a name the pages hold makes the report invalid, naming the command;
+lacks a name the pages hold or cite in the basis makes the report invalid,
+naming the command;
 a measure notes it (P3, P5).
 
 An alias names a place in its own page, so a move to another page is

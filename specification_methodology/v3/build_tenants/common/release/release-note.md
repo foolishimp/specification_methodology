@@ -103,7 +103,8 @@ release's record. An id is never renumbered or reused, and a repetition a
 reader needs is generated from its binding place. A cited heading that is renamed keeps
 its earlier anchor as an alias on the line directly after it, so a rename
 changes no citation, and the names record makes the check report a rename
-that leaves no alias; a design record whose status is superseded keeps the
+that leaves no alias, in the Product's pages or in a cited standard of a
+basis it moves to; a design record whose status is superseded keeps the
 identities and citations it was decided with.
 
 Adoption: a Product records that it has adopted the rule in its Product

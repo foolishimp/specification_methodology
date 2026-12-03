@@ -535,10 +535,11 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertEqual(definition.read_bytes(), before)
 
 
-def keep_names_current(definition: Path | str) -> None:
+def keep_names_current(definition: Path | str, store: Store | None = None) -> None:
     """What a Product that records adoption does before each check: `stdo record-names
-    --write`, which adds the names its pages hold and keeps every name they no longer hold.
-    The class NamesRecord tests the record itself, with `check_as_found`."""
+    --write`, which adds the names its pages hold and the basis names they cite, and keeps
+    every name they no longer hold. The class NamesRecord tests the record itself, with
+    `check_as_found`."""
     try:
         document = json.loads(Path(definition).read_text(encoding="utf-8"))
         adopted = RULE in document["constitution"]["stdo"]["adopted"]
@@ -546,7 +547,7 @@ def keep_names_current(definition: Path | str) -> None:
         return
     if adopted:
         try:
-            record_names(definition, write=True)
+            record_names(definition, write=True, store=store)
         except StdoError:
             pass
 
@@ -562,13 +563,14 @@ def run_main_as_found(*arguments: str) -> tuple[int, str]:
 
 
 def check_references(definition: Path | str, *arguments: object, **options: object) -> dict:
-    keep_names_current(definition)
+    keep_names_current(definition, options.get("store"))
     return check_as_found(definition, *arguments, **options)
 
 
 def run_main(*arguments: str) -> tuple[int, str]:
     if "check-references" in arguments and "--definition" in arguments:
-        keep_names_current(arguments[arguments.index("--definition") + 1])
+        store = Store(Path(arguments[arguments.index("--store") + 1])) if "--store" in arguments else None
+        keep_names_current(arguments[arguments.index("--definition") + 1], store)
     return run_main_as_found(*arguments)
 
 
@@ -3501,6 +3503,129 @@ class OneHeadingPerCitation(unittest.TestCase):
             self.assertIn("2 headings with these words, change-record and change-record-1", found[0]["instead"])
             # the longer heading is held once and stays bound
             self.assertEqual(self.listed(definition, store, "LEDGER#Change record owner"), [3])
+
+
+class BasisNamesAcrossAMove(unittest.TestCase):
+    """The third cold review's 3i-B (REPAIR11 A3): the basis's next release renames a heading
+    without its alias, and a plain citation of it would bind a shorter heading its words open
+    with. The names record lists each name of the basis a plain citation binds, so the move is
+    reported at the citer and at the record, never bound to the shorter heading."""
+
+    ACTIVATION = (
+        "# Activation\n\n## Admission\n\nWork is admitted.\n\n"
+        "## Admission and activation\n\nAdmitted work is activated.\n\n## Closing\n\nWork closes.\n"
+    )
+    START = (
+        "# Start\n\nACTIVATION, Admission and activation governs the start of a night.\n\n"
+        "ACTIVATION, Admission governs the queue.\n"
+    )
+
+    def project(self, root: Path) -> tuple[Path, Path, Store]:
+        standards = dict(BASIS_STANDARDS)
+        standards["ACTIVATION.md"] = self.ACTIVATION.encode()
+        project, definition, store = new_project(root, lawful_templates(), standards)
+        record_adoption(definition)
+        write(project / "specification/requirements/start.md", self.START)
+        record_names(definition, write=True, store=store)
+        return project, definition, store
+
+    def move(self, definition: Path, store: Store, heading: str) -> None:
+        """The next release of the basis, with `heading` in place of Admission and activation."""
+        repository = Path(json.loads(definition.read_text())["constitution"]["stdo"]["source"]["repository"])
+        write(repository / "specification/standards/ACTIVATION.md",
+              self.ACTIVATION.replace("## Admission and activation\n", heading))
+        run_git(repository, "add", ".")
+        run_git(repository, "commit", "-qm", "release three")
+        run_git(repository, "tag", "-a", "v1.0.0-rc.3", "-m", "RC3")
+        run_git(repository, "tag", "-fa", "v1.0.0", "-m", "line three")
+        code, text = run_main_as_found("--store", str(store.root), "adopt", "--definition", str(definition), "--dry-run")
+        self.assertEqual(code, 0, text)
+        code, text = run_main_as_found(
+            "--store", str(store.root), "adopt", "--definition", str(definition),
+            "--accept-plan-sha256", json.loads(text)["plan_sha256"],
+        )
+        self.assertEqual(code, 0, text)
+
+    def listed(self, definition: Path, store: Store, target: str) -> list[int]:
+        return [item["line"] for item in cited_by(definition, target, store=store)["citations"]]
+
+    def test_the_rule_is_stated(self) -> None:
+        words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
+        self.assertIn("every name of a standard of the basis that a plain citation binds", words)
+        self.assertIn("a basis moved to a release that renamed a cited heading without an alias", words)
+        self.assertIn("`--drop <standard>#<anchor>`", words)
+        self.assertIn("or in a cited standard of a basis it moves to",
+                      ShippedPagesKeepTheRule.words("release/release-note.md"))
+
+    def test_the_record_lists_the_basis_names_its_citations_bind(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            basis = json.loads(names_path(definition).read_text())["basis"]
+            self.assertEqual(basis["ACTIVATION"], ["admission", "admission-and-activation"])
+            self.assertTrue(check_as_found(definition, store=store)["valid"])
+            # a citation of a basis name the record does not list leaves the record not current
+            write(project / "specification/requirements/start.md", self.START + "\nACTIVATION, Closing ends it.\n")
+            report = check_as_found(definition, store=store)
+            self.assertEqual([item["path"] for item in report["invalid"]], ["stdo_default.names.json"])
+            self.assertIn("1 names the pages cite in the basis are not recorded, such as ACTIVATION#closing; "
+                          "`stdo record-names --definition stdo_default.json --write` records them",
+                          report["invalid"][0]["reason"])
+
+    def test_a_basis_heading_renamed_without_its_alias_is_reported_not_rebound(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = self.project(Path(temporary))
+            self.move(definition, store, "## Activation of admitted work\n")
+            found = sorted((path, line, kind, text) for path, line, kind, text in lines_of(check_as_found(definition, store=store)))
+            self.assertEqual([(path, kind, text) for path, _, kind, text in found], [
+                ("specification/requirements/start.md", "dead-citation", "ACTIVATION, Admission and activation"),
+                ("stdo_default.names.json", "dead-citation", "ACTIVATION#admission-and-activation"),
+            ])
+            self.assertEqual(found[0][1], 3)
+            # the shorter heading keeps its own citer only; the gone name lists the stale one
+            self.assertEqual(self.listed(definition, store, "ACTIVATION#Admission"), [5])
+            self.assertEqual(self.listed(definition, store, "ACTIVATION#admission-and-activation"), [3])
+            # the command keeps the gone name, refuses to drop it while it is cited, and drops it after
+            self.assertIn("ACTIVATION#admission-and-activation", record_names(definition, write=True, store=store)["kept"])
+            refused = record_names(definition, write=True, drop=["ACTIVATION#admission-and-activation"], store=store)
+            self.assertEqual(refused["dropped"], [])
+            self.assertIn("still cited at specification/requirements/start.md:3", refused["refused"][0])
+            write(project / "specification/requirements/start.md",
+                  self.START.replace("Admission and activation", "Activation of admitted work"))
+            dropped = record_names(definition, write=True, drop=["ACTIVATION#admission-and-activation"], store=store)
+            self.assertEqual(dropped["dropped"], ["ACTIVATION#admission-and-activation"])
+            self.assertTrue(check_as_found(definition, store=store)["valid"])
+            self.assertEqual(json.loads(names_path(definition).read_text())["basis"]["ACTIVATION"],
+                             ["activation-of-admitted-work", "admission"])
+
+    def test_a_basis_heading_renamed_with_its_alias_keeps_its_citation(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            _, definition, store = self.project(Path(temporary))
+            before = names_path(definition).read_bytes()
+            self.move(definition, store, '## Activation of admitted work\n<a id="admission-and-activation"></a>\n')
+            self.assertTrue(check_as_found(definition, store=store)["valid"])
+            self.assertTrue(record_names(definition, store=store)["current"])
+            self.assertEqual(names_path(definition).read_bytes(), before)
+            self.assertEqual(self.listed(definition, store, "ACTIVATION#Admission"), [5])
+
+    def test_a_merged_record_keeps_the_basis_names_either_side_lists(self) -> None:
+        """One side kept a name of the basis that the basis no longer holds; the merge left the
+        record unreadable; the command keeps that name, and the check reports it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            _, definition, store = self.project(Path(temporary))
+            text = names_path(definition).read_text()
+            listed = '      "admission-and-activation"\n'
+            self.assertEqual(text.count(listed), 1)
+            names_path(definition).write_text(text.replace(listed, (
+                '<<<<<<< ours\n      "admission-and-activation",\n      "retired-step"\n=======\n'
+                + listed + ">>>>>>> theirs\n")))
+            self.assertEqual(check_as_found(definition, store=store)["invalid"][0]["path"], "stdo_default.names.json")
+            self.assertTrue(record_names(definition, write=True, store=store)["written"])
+            basis = json.loads(names_path(definition).read_text())["basis"]
+            self.assertEqual(basis["ACTIVATION"], ["admission", "admission-and-activation", "retired-step"])
+            self.assertEqual(
+                [(path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition, store=store))],
+                [("stdo_default.names.json", "dead-citation", "ACTIVATION#retired-step")],
+            )
 
 
 class EveryHeadingOfTheStandards(unittest.TestCase):
