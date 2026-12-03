@@ -377,15 +377,21 @@ permitted. The policy binding should expose its actual approved catalog/read
 commands and source routes to the actor, so it need not invent commands.
 
 The reader supports column-zero ATX headings, comment openers and fenced examples.
-A line that opens with `<` is paragraph text in two forms: anchor elements with
-text after them, such as a lead-in's id, and a line that continues a paragraph,
-such as a wrapped code span, unless it opens an HTML block that interrupts a
-paragraph, such as `<div>` or `<script>`. Quoted/list/indented heading or fence
-containers, setext headings, any other HTML block, an autolink that opens a
-paragraph, anchor elements alone on any line but the alias line directly after
-a heading, and unfinished comments/fences refuse the entire projection. This
-closed selector domain is not a general Markdown parser. Refusal supplies no
-partial section; an alternative exact verified route still needs its own grant.
+Of the lines that open with `<`, after any quote or list marker, it reads three
+forms: anchor elements alone on the line directly after a heading, which are
+that heading's alias; anchor elements with text after them, such as a lead-in's
+id; and a line that continues a paragraph, such as a wrapped code span, unless
+it opens an HTML block that interrupts a paragraph, such as `<div>` or
+`<script>`, or is one tag alone. A line continues a paragraph when the line
+before it is the paragraph's and it adds no list marker and no quote marker the
+paragraph lacks. Every other line that opens with `<` refuses the entire
+projection: one that opens a paragraph, such as an autolink after a blank line;
+one tag alone on its line, such as `<span>`, wherever it stands; and anchor
+elements alone anywhere but directly after a heading. So do quoted/list/indented
+heading or fence containers, setext headings and unfinished comments/fences.
+This closed selector domain is not a general Markdown parser. Refusal supplies
+no partial section; an alternative exact verified route still needs its own
+grant.
 
 For a handoff, begin with REFERENCE_FRAME, The activation packet. Acquire the particular activation/return subsection of EXECUTIVE_BASELINE,
 Complete engagement transition, only when its decision is needed.

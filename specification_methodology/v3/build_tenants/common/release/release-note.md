@@ -302,6 +302,12 @@ admitted work item, in this order:
   entrypoint, with the same exception.
 - `references/COORDINATED_HANDOFF.md` states, with no version name, that a
   loaded skill cannot amend the method its Product selects.
+- `scripts/read_basis.py` reads a renamed heading's alias, an id at the
+  opening of a paragraph and a paragraph's line that opens with `<`, such as
+  a wrapped code span, and still refuses a member where an HTML block could
+  hide a heading;
+  [COORDINATED_HANDOFF, Compact Source Acquisition](../plugins/spec/references/COORDINATED_HANDOFF.md#compact-source-acquisition)
+  states each form it reads and each it refuses.
 - `references/GETTING_STARTED.md` and `references/COORDINATED_HANDOFF.md`
   give the `status` command with the `--definition` argument it requires.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
@@ -481,7 +487,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,656 words, 80 files |
+| whole payload | 456,324 words, 77 files | 322,782 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 292,258 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
