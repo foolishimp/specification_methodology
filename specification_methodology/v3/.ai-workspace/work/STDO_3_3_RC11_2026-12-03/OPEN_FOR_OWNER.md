@@ -18,11 +18,13 @@ budget (`catalog/catalog-default-rc11`, Purpose Context `6d89862c3`).
   Each is proposed by the build. None is accepted. Rule: RELEASE, Successor
   baseline conservation, and EVALUATION, Acceptance.
 - **Seven predecessor-cohort claims rest on a fingerprint that was not
-  reproduced.** They are the claims "predecessor cohort: Product archive",
-  "... companion Product a_c", "... axiom_indexer", "... purpose_context",
-  "... stdo_representation", "... stdo_skills" and "... dependency edges".
-  This item is carried from the Executive's list; this cut did not check it
-  again.
+  reproduced.** This item is carried from the Executive's list, and this cut
+  did not check it again. The disposition record holds exactly seven claims
+  whose key begins "predecessor cohort:": "Product archive", "companion
+  Product purpose_context", "companion Product stdo_skills", "companion
+  Product a_c", "companion Product stdo_representation", "companion Product
+  axiom_indexer" and "dependency edges". The build reads these as the seven
+  claims meant.
 - **The outside assessment has not started.** No assessor independent of
   the author has reviewed this exact cut. The same holds for Purpose
   Context's indexes. They are built on the installed cut and unassessed,
@@ -35,7 +37,9 @@ budget (`catalog/catalog-default-rc11`, Purpose Context `6d89862c3`).
   and cohort record. Rule: RELEASE, Acceptance criteria.
 - **Self-adoption of the method's source project and of Purpose Context.**
   Neither records adoption of the reference rule. Measured as Products,
-  they have 13 and 9 lines to repair. 15 proposed `PRODUCT.md` lines are at
+  they have 13 and 9 lines to repair. These figures and the 15 proposed
+  `PRODUCT.md` lines come from the earlier part B of the rc.11 repair; this
+  cut did not measure them again. The proposed lines are at
   `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11-work/part-b/for-the-owner/PRODUCT-LINES.md`.
   The build edits no `PRODUCT.md` or `INTENT.md`. Two further points are
   open with it. A composed dependency's method release has no binding
