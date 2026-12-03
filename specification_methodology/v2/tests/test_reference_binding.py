@@ -2471,6 +2471,174 @@ class HeadingAliases(unittest.TestCase):
             reader.headings("# M\n\n<div>block</div>\n")
 
 
+def plugin_reader():
+    """The `spec` plugin's reader, `plugins/spec/scripts/read_basis.py`, as the payload ships it."""
+    spec = importlib.util.spec_from_file_location("read_basis", SOURCE / "plugins/spec/scripts/read_basis.py")
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    return reader
+
+
+class PluginReader(unittest.TestCase):
+    """ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section of a
+    verified basis, and refuses a page whose section bounds an HTML block could hide. It reads a
+    line that opens with `<` as CommonMark does: anchor elements with text after them, such as
+    a lead-in's id, and a line that continues a paragraph, such as a code span wrapped onto it,
+    are paragraph text, whatever column a line wraps at. Every page the payload ships is read,
+    with the headings the reference check finds."""
+
+    def titles(self, text: str) -> list[str]:
+        return [title for _, _, title in plugin_reader().headings(text)]
+
+    def assert_refused(self, text: str) -> None:
+        reader = plugin_reader()
+        with self.assertRaises(reader.Refusal) as refused:
+            reader.headings(text)
+        self.assertEqual(str(refused.exception), "unsupported_markdown_html_block")
+
+    def test_the_reader_reads_every_standard_and_frame_the_payload_ships(self) -> None:
+        reader = plugin_reader()
+        pages = sorted((SOURCE / "standards").rglob("*.md"))
+        self.assertIn(SOURCE / "standards/PRODUCT_DEFINITION.md", pages)
+        self.assertTrue(any(page.parent.name == "frames" for page in pages))
+        for page in pages:
+            with self.subTest(page=page.relative_to(SOURCE).as_posix()):
+                try:
+                    reader.headings(page.read_text(encoding="utf-8"))
+                except reader.Refusal as refusal:
+                    self.fail(f"refused: {refusal}")
+
+    def test_the_reader_and_the_check_find_the_same_headings_in_every_shipped_page(self) -> None:
+        reader = plugin_reader()
+        for page in sorted((SOURCE / "standards").rglob("*.md")):
+            text = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.relative_to(SOURCE).as_posix()):
+                self.assertEqual([(index + 1, title) for index, _, title in reader.headings(text)],
+                                 list(reference_binding._headings(text.split("\n"))))
+
+    def test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them(self) -> None:
+        text = (
+            "# M\n\n## Scope\n\n"
+            '<a id="scope"></a>Scope. The lead-in the form PRODUCT_DEFINITION prescribes.\n\n'
+            '- <a id="item"></a>Item. A list item that opens with an id.\n\n'
+            '<a id="one"></a> <a id="two"></a>Two ids. Text after them.\n\n'
+            "## Next\n\nN.\n"
+        )
+        self.assertEqual(self.titles(text), ["M", "Scope", "Next"])
+
+    def test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph(self) -> None:
+        text = (
+            "# M\n\n## Retarget\n\n"
+            "Run `stdo retarget --definition <definition>\n"
+            "<old> [<new>] --write`. The old place is a page.\n"
+            "<x>\n"
+            "<https://example.org> is an autolink that continues the paragraph.\n\n"
+            "- An item that wraps `--drop\n"
+            "<page>` onto its next line.\n\n"
+            "## Next\n\nN.\n"
+        )
+        self.assertEqual(self.titles(text), ["M", "Retarget", "Next"])
+
+    def test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph(self) -> None:
+        for opening in ("<script>", "<pre>", "<style>", "<textarea>", "<?php echo 1; ?>", "<!DOCTYPE html>",
+                        "<![CDATA[ x ]]>", "<div>", "</div>", "<table>", "<details>", "<p>"):
+            with self.subTest(opening=opening):
+                self.assert_refused(f"# M\n\nText of a paragraph\n{opening}\n# Hidden\n\n## Next\n")
+
+    def test_the_reader_refuses_a_div_block(self) -> None:
+        self.assert_refused("# M\n\n<div>block</div>\n")
+        self.assert_refused("# M\n<div>\n# Hidden\n</div>\n")
+
+    def test_the_reader_refuses_a_lone_tag_line_where_no_paragraph_holds_it(self) -> None:
+        for place, text in (
+            ("after a blank line", "# M\n\nText.\n\n<x>\n"),
+            ("after a heading", "# M\n<x>\n"),
+            ("after a thematic break", "# M\n\n***\n<x>\n"),
+            ("after a closed fence", "# M\n\n```\ncode\n```\n<x>\n"),
+            ("after indented code", "# M\n\n    code\n<x>\n"),
+            ("after a quote's blank line", "# M\n\n> quote\n>\n<x>\n"),
+        ):
+            with self.subTest(place=place):
+                self.assert_refused(text)
+
+    def test_the_reader_refuses_script_that_continues_a_paragraph(self) -> None:
+        self.assert_refused("# M\n\nText\n<script>\n")
+
+    def test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading(self) -> None:
+        self.assertEqual(self.titles('# M\n<a id="old-m"></a>\n\nText.\n'), ["M"])
+        for place, text in (
+            ("opening a paragraph", '# M\n\nText.\n\n<a id="x"></a>\n'),
+            ("a blank line after its heading", '# M\n\n<a id="x"></a>\n'),
+            ("continuing a paragraph", '# M\n\nText.\n<a id="x"></a>\n'),
+        ):
+            with self.subTest(place=place):
+                self.assert_refused(text)
+
+    def test_the_reader_refuses_an_autolink_that_opens_a_paragraph(self) -> None:
+        self.assert_refused("# M\n\n<https://example.org> is a site.\n")
+
+    def test_an_id_at_a_paragraph_opening_is_resolved_by_the_check_in_the_section_the_reader_reads(self) -> None:
+        """The check resolves a citation of an id at a paragraph's opening; the reader reads that
+        page, takes the line for neither a heading nor an alias, and holds it in the same owning
+        section as the check: the section of the heading before it."""
+        member = (
+            "# Spec Method\n\n## Reference binding\n\nThe rule.\n\n"
+            '<a id="scope"></a>Scope. The rule governs every page.\n\n'
+            "## Procedures\n\nSteps.\n"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(
+                Path(temporary), lawful_templates(), {"SPEC_METHOD.md": member.encode()})
+            write(project / "specification/requirements/LOANS.md", "# Loans\n\nThe reach is SPEC_METHOD, Scope.\n")
+            report = check_references(definition, store=store)
+            self.assertEqual([item for item in report["breaches"] if item["kind"] == "dead-citation"], [])
+            listing = cited_by(definition, "standards/SPEC_METHOD.md#scope", store=store)
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/LOANS.md", 3)])
+        reader = plugin_reader()
+        parsed = reader.headings(member)
+        self.assertEqual([title for _, _, title in parsed], ["Spec Method", "Reference binding", "Procedures"])
+        line = member.split("\n").index('<a id="scope"></a>Scope. The rule governs every page.')
+        owner = [title for index, _, title in parsed if index < line][-1]
+        section = reader.sections(member, [owner])[0]
+        self.assertIn('<a id="scope"></a>Scope.', section["text"])
+        self.assertEqual(reference_binding._section_anchors(member.split("\n"))[line], reader.anchor(owner))
+
+    def test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager(self) -> None:
+        """The call ACTIVATION, Acquisition gives, on a basis the manager verifies, and its refusal
+        of a basis that fails verification."""
+        member = "# Spec Method\n\n## Reference binding\n\nThe rule.\n\n## Procedures\n\nSteps.\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            project, definition, store = new_project(root, lawful_templates(), {"SPEC_METHOD.md": member.encode()})
+            manager = write(root / "bin/stdo", (
+                "#!/bin/sh\n"
+                f"PYTHONPATH='{Path(__file__).resolve().parents[1] / 'src'}' exec '{sys.executable}' -B -m stdo_toolchain.cli \"$@\"\n"
+            ))
+            manager.chmod(0o755)
+            reader = SOURCE / "plugins/spec/scripts/read_basis.py"
+
+            def read(definition_path: Path, *selection: str) -> tuple[int, dict]:
+                completed = subprocess.run(
+                    [sys.executable, "-I", "-B", str(reader), "read", "--stdo", str(manager), "--store",
+                     str(store.root), "--definition", str(definition_path), "--member", "standards/SPEC_METHOD.md",
+                     *selection], capture_output=True, text=True, timeout=60, check=False)
+                return completed.returncode, json.loads(completed.stdout)
+
+            code, reply = read(definition, "--heading", "Reference binding")
+            self.assertEqual((code, reply["status"]), (0, "checked"), reply)
+            self.assertEqual([(s["first_line"], s["last_line"]) for s in reply["sections"]], [(3, 6)])
+            self.assertEqual(reply["sections"][0]["text"], "## Reference binding\n\nThe rule.\n\n")
+            code, reply = read(definition, "--list-headings")
+            self.assertEqual([h["heading"] for h in reply["headings"]], ["Spec Method", "Reference binding", "Procedures"])
+            wrong = json.loads(definition.read_text(encoding="utf-8"))
+            wrong["constitution"]["stdo"]["basis"]["manifest_sha256"] = "0" * 64
+            failed = write(root / "wrong/stdo_default.json", json.dumps(wrong, indent=2) + "\n")
+            code, reply = read(failed, "--heading", "Reference binding")
+            self.assertEqual((code, reply["status"]), (1, "refused"), reply)
+            self.assertNotIn("sections", reply)
+
+
 class CitationForms(unittest.TestCase):
     """SPEC_METHOD, Reference binding: one form each. A page of the Product is cited by a
     relative Markdown link; a standard of the method is cited in plain words, "SPEC_METHOD,

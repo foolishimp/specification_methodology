@@ -8,7 +8,8 @@ orientation, the common parts written once into the README with a pointer
 per part, the common routes written once and resolved with each frame's own,
 route variables, the bytes to adopt a frame alone and a pair of frames, the
 README frame index, route labels, the adoption limit, the check over
-declarations, and the link check over the release tree.
+declarations, the link check over the release tree, and the tree's plugin
+reader over every standard and each route's section.
 
 Run from the v3 source root:
   python3 -I -B .ai-workspace/common-build/frame-tools/test_generate_frames.py
@@ -2039,6 +2040,39 @@ class Links(unittest.TestCase):
                 self.assertTrue(any(needle in f for f in failures), (needle, failures))
             self.assertEqual(len(failures), 6, failures)
             self.assertEqual((tree.counts['external'], tree.counts['placeholders']), (1, 1))
+
+
+class PluginReader(unittest.TestCase):
+    """ACTIVATION, Acquisition: the tree's own `spec` plugin reader reads every standard and frame
+    the tree holds, none refused, and returns each route's section with the digest and bytes the
+    frame index records for it, so a frame's reader and its generator bound the same sections.
+    With `--root`, the tree is an installed release."""
+
+    def setUp(self):
+        self.reader = load('read_basis', TENANT / 'plugins/spec/scripts/read_basis.py')
+
+    def test_the_reader_reads_every_standard_and_frame_of_the_tree(self):
+        pages = sorted((TENANT / 'standards').rglob('*.md'))
+        self.assertTrue(any(page.parent.name == 'frames' for page in pages))
+        for page in pages:
+            with self.subTest(page=page.relative_to(TENANT).as_posix()):
+                try:
+                    self.reader.headings(page.read_text(encoding='utf-8'))
+                except self.reader.Refusal as refusal:
+                    self.fail(f'refused: {refusal}')
+
+    def test_the_reader_returns_each_route_section_the_frame_index_records(self):
+        inputs = json.loads((TENANT / 'standards/frames/FRAME_INPUTS.json').read_text(encoding='utf-8'))
+        routes = inputs['common_routes'] + [route for frame in inputs['frames'] for route in frame['routes']]
+        self.assertTrue(routes)
+        for route in routes:
+            with self.subTest(owner=route['owner'], anchor=route['anchor']):
+                text = (TENANT / route['owner']).read_text(encoding='utf-8')
+                titles = [t for _, _, t in self.reader.headings(text) if self.reader.anchor(t) == route['anchor']]
+                self.assertEqual(len(titles), 1, titles)
+                section = self.reader.sections(text, titles)[0]
+                self.assertEqual((section['sha256'], len(section['text'].encode())),
+                                 (route['section_sha256'], route['bytes']))
 
 
 if __name__ == '__main__':
