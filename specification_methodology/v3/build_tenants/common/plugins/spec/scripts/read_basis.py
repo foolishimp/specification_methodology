@@ -26,8 +26,14 @@ ALIAS_LINE = re.compile(r"""[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>
 # An id at the opening of a paragraph or list item: anchor elements with the text after
 # them on the same line, which CommonMark reads as inline HTML in a paragraph.
 LEAD_ANCHORS = re.compile(r"""(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+[^\s<]""", re.I)
-# The HTML blocks CommonMark lets interrupt a paragraph (its types 1 to 6); a `<` line of
-# any other form inside a paragraph is paragraph text, such as a wrapped code span.
+# A lone tag: one complete open or closing tag with only spaces or tabs after it, by
+# CommonMark's grammar of a tag. Where no paragraph holds it, it opens an HTML block that
+# runs to the next blank line, so it refuses wherever it stands.
+_TAG_NAME = r"[A-Za-z][A-Za-z0-9-]*"
+_ATTRIBUTE = r"""[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^ \t"'=<>`]+|'[^']*'|"[^"]*"))?"""
+LONE_TAG = re.compile(r"(?:<" + _TAG_NAME + "(?:" + _ATTRIBUTE + r")*[ \t]*/?>|</" + _TAG_NAME + r"[ \t]*>)[ \t]*")
+# The HTML blocks CommonMark lets interrupt a paragraph; a `<` line of any other form that
+# continues a paragraph is paragraph text, such as a wrapped code span.
 INTERRUPTING_HTML = re.compile(
     r"<(?:(?:script|pre|style|textarea)(?:[\s>]|\Z)|\?|![A-Za-z]|!\[CDATA\[|/?(?:address|article|aside|base|"
     r"basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|"
@@ -114,23 +120,30 @@ def headings(text: str):
 
     Only column-zero ATX headings, fence and comment openers are supported.
     Unsupported placements refuse before their state can hide a boundary.
-    A line whose text, after a potential quote/list prefix, opens with `<` is
-    read as CommonMark reads it, and is paragraph text in two forms only:
-    anchor elements (`<a id="..."></a>`) with text after them on the same
-    line, such as a lead-in's id; and a line that continues a paragraph,
-    such as a code span wrapped onto it, unless it opens an HTML block of a
-    kind that interrupts a paragraph (script, pre, style, textarea, `<?`,
-    `<!` and a declaration, CDATA, or a block-level tag such as `<div>`).
-    Every other such line refuses: an HTML block that opens a paragraph's
-    place, such as `<div>` or a lone tag after a blank line, a heading, a
-    thematic break, a fence or indented code; an autolink that opens a
-    paragraph; and anchor elements alone on a line anywhere but directly
-    after a heading, where they are its alias. No other HTML is parsed.
+    A line whose text, after any quote or list markers, opens with `<` is read
+    in three forms only:
+    - anchor elements (`<a id="..."></a>`) alone on the line directly after a
+      heading, which are that heading's alias;
+    - anchor elements with text after them on the same line, such as a
+      lead-in's id;
+    - a line that continues a paragraph, such as a code span wrapped onto
+      it: the line before it is a paragraph's line, and it adds no list
+      marker and no quote marker the paragraph lacks. It is not read where it
+      opens an HTML block of a kind that interrupts a paragraph (script, pre,
+      style, textarea, `<?`, `<!` and a declaration, CDATA, or a block-level
+      tag such as `<div>`) or holds one tag alone.
+    Every other such line refuses: one that opens a paragraph, after a blank
+    line, a heading, a thematic break, a fence, indented code or a list or
+    quote marker, such as an autolink; a lone tag (`<x>`, `</x>`) wherever it
+    stands; and anchor elements alone anywhere but directly after a heading.
+    CommonMark opens no HTML block at a line read in these forms, so no
+    heading the reader returns lies inside one. No other HTML is parsed.
     """
     found = []
     fence = None
     comment = False
     in_paragraph = False
+    paragraph_quotes = 0
     source_lines = [line.rstrip("\r\n") for line in physical_lines(text)]
     for index, line in enumerate(source_lines):
         if fence:
@@ -162,11 +175,15 @@ def headings(text: str):
         clean_container = visible.lstrip(" \t")
         # an indented line that no paragraph holds is code, which opens no paragraph
         indented = not in_paragraph and re.match(r" {4}| {0,3}\t", visible) is not None
+        quotes = markers = 0
         while True:
-            prefix = re.match(r"(?:>[ \t]*|(?:[-+*]|\d+[.)])[ \t]+)", clean_container)
+            prefix = re.match(r"(?:(>)[ \t]*|(?:[-+*]|\d+[.)])[ \t]+)", clean_container)
             if not prefix:
                 break
+            quotes, markers = (quotes + 1, markers) if prefix[1] else (quotes, markers + 1)
             clean_container = clean_container[prefix.end():].lstrip(" \t")
+        # a line that adds a list marker or a quote marker opens a block of its own
+        continues = in_paragraph and not markers and quotes <= paragraph_quotes
         marker = re.match(r"(`{3,}|~{3,})(.*)$", clean_container)
         if marker:
             if commented_line:
@@ -185,9 +202,9 @@ def headings(text: str):
             in_paragraph = False
             continue
         if clean_container.startswith("<") and (
-                ALIAS_LINE.fullmatch(clean_container)
+                ALIAS_LINE.fullmatch(clean_container) or LONE_TAG.fullmatch(clean_container)
                 or not (LEAD_ANCHORS.match(clean_container)
-                        or in_paragraph and not INTERRUPTING_HTML.match(clean_container))):
+                        or continues and not INTERRUPTING_HTML.match(clean_container))):
             raise Refusal("unsupported_markdown_html_block")
         if commented_line and re.match(r"^ {0,3}#{1,6}(?:[ \t]|\Z)", visible):
             raise Refusal("unsupported_heading_comment")
@@ -199,6 +216,8 @@ def headings(text: str):
             title = (match[2] or "").strip(" \t")
             title = re.sub(r"(?:\A|[ \t]+)#+\Z", "", title).rstrip(" \t")
             found.append((index, len(match[1]), title))
+        if not continues:
+            paragraph_quotes = quotes
         in_paragraph = (bool(clean_container) and not match and not commented_line and not indented
                         and not NO_PARAGRAPH.fullmatch(clean_container))
     if fence or comment:
