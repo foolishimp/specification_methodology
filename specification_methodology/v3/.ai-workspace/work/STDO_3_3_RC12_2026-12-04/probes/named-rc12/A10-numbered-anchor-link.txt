@@ -1,0 +1,7 @@
+$ stdo check-references --definition stdo_default.json specification/requirements/probes/A10-numbered-anchor-link.md
+specification/requirements/probes/A10-numbered-anchor-link.md:3: numbered-anchor: A09-numbered-heading.md#2-scope: link to the section's heading anchor, which carries no number
+specification/requirements/probes/A10-numbered-anchor-link.md:3: numbered-anchor: ../../PRODUCT.md#2-notes: link to the section's heading anchor, which carries no number
+specification/requirements/probes/A10-numbered-anchor-link.md:3: dead-citation: ../../PRODUCT.md#2-notes: cite the heading by its present anchor, #notes, which specification/PRODUCT.md holds: 2-notes is a numbered anchor, and a numbered anchor is kept as no alias. Resolved against specification/PRODUCT.md, the page the link's path names, which holds no heading, alias or id 2-notes
+3 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 2, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]

@@ -40,8 +40,8 @@ of them. Rules are cited by owning section in the cut's `standards/`.
 - **The release bar the Executive proposed for rc.12**, which holds unless
   the owner says otherwise: an explicit reference in ordinary Markdown that
   is dead and passes, or a named repair that makes things worse, blocks the
-  release; everything else goes to the following release. On this cut no
-  probe or install check showed either.
+  release; everything else goes to the following release. The build did
+  not judge this cut against the bar.
 
 ## Not built on this cut
 
@@ -65,7 +65,7 @@ of them. Rules are cited by owning section in the cut's `standards/`.
 - **The probes name a release.** The probe Product's pages name the method's
   release as a test subject. On a cut with another label, those mentions
   stop being the method's release and the outputs change there only. Install
-  check 5 ran both ways (`README.md`).
+  check 5 ran both ways (`README.md`, `probes/`).
 
 ## Carried from rc.11
 
@@ -142,8 +142,9 @@ of them. Rules are cited by owning section in the cut's `standards/`.
   - `rc.12-work/reh1/` and `rc.12-work/reh2/` (1.5 GB each), the rc.12
     rehearsal builds, labelled rc.11; their scratch clones hold rehearsal
     tags named `specification_methodology/v3.3.0-rc.11` and the stand-in
-    selector, in scratch only;
-  - `rc.11/` itself, if rc.12 supersedes it; it is held unchanged.
+    selector, in scratch only; rehearsal 2's probe outputs, which install
+    check 5 compares against, are copied into `probes/reh2/`.
+  `rc.11/` is held unchanged and is not on this list.
 - **Publication.** The owner gives the word to push, tag or publish. The
   word names the digest of each record it rests on and authorises the
   atomic ref transaction and the upload of the seven assets. Before it, the

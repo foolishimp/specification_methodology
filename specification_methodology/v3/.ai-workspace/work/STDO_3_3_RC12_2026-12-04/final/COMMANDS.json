@@ -48,5 +48,15 @@
     ],
     "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
     "exit": 0
+  },
+  {
+    "name": "codex-paths-in-rc12-work",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.12-work -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.12",
+    "exit": 0
   }
 ]

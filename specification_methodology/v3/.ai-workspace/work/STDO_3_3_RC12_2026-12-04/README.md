@@ -49,13 +49,13 @@ work tools at the freeze (`READ_AT.json`, `rekey_proposals.py`,
   conserved, 98 superseded, 16 intentionally removed) and 382 conserved by
   rule. Each is proposed by the build. None is accepted.
 - `PREPUBLICATION_QUALIFICATION.json` (`write_qualification.py`)
-  `5c5d6562…f8f3`: status
+  `67f09d52…763e`: status
   `identity-and-operation-checks-passed-not-qualified`, 276 commands in 18
   groups (255 passed, 15 refused as intended, 4 known differences, 2
   listings), an empty `qualified_files`
 - `QUALIFICATION_RECORD.json` (`qualification_record.py`, no decision)
-  `05c56bc6…0ccc`: `identity-and-operation-checks-passed-not-qualified`
-- `COHORT_DRAFT.json` `4f005281…1d54`: 3 Products, 0 companions pending, 6
+  `f5c36fb9…64c8`: `identity-and-operation-checks-passed-not-qualified`, carrier commit B
+- `COHORT_DRAFT.json` `626ee18a…47dc`: 3 Products, 0 companions pending, 6
   assets bound, 365 dispositions, on the native-only stand-in plan;
   `EXPECTED_ASSETS.json` `ebbaf71f…32b6`: 7 assets, the cohort record pending
 - `ASSETS.json`, `INSTALLS.json`, `REF_PLAN.json` (`D/scripts/s14-records.py`)
@@ -77,8 +77,8 @@ work tools at the freeze (`READ_AT.json`, `rekey_proposals.py`,
   exits as at rc.11. Sizes: the whole payload is 321,807 words in 80 files,
   the standards 290,889 words in 67 files, the frames 8,903 words in 15
   files, as the release note's Size table states. The bootstrap fixture's
-  adopted Product is judged with 27 breaches and 12 notes; rc.11 counted the
-  same lines as 39 breaches.
+  adopted Product is judged with 27 breaches and 12 notes: the same 39
+  lines, by path, line and kind, that rc.11 counted as 39 breaches.
 - `repairs`: after the cut, from the installed store only. All commands exit
   0 except the three meant refusals (a wrong digest, a member URI, a basis
   that fails verification). The installed reader reads all 67 standards
@@ -112,7 +112,8 @@ work tools at the freeze (`READ_AT.json`, `rekey_proposals.py`,
   change: rename 2, move of the located frame basis 1, adding the cited page
   2, moving it 1, the section added with the names record forgotten 1.
 - `moved` (install check 3): a Product on rc.7 moved by the release note's
-  five steps alone. The check measures 26 breaches and 12 notes. Then come
+  five steps alone. The check measures 26 breaches and 12 notes, the same
+  38 lines rc.11 counted as breaches. Then come
   28 recorded hand edits (12 from a message, 10 from the heading map, 5 from
   the page, 1 by the author's reading; 21 on a breach's line, 7 on a note's)
   and 1 more for the adoption record. After `record-names` the check is a
@@ -126,10 +127,23 @@ work tools at the freeze (`READ_AT.json`, `rekey_proposals.py`,
 - `cohort`, `qualification`: the cohort draft and the qualification record.
   The first `qualification-record` ran before the cohort draft existed and
   was refused, writing nothing ("COHORT_DRAFT.json is not a regular file");
-  after `s13b`, the rerun wrote the record.
-- `final`: no `comments/codex` path in `D`, in the scratch folder or in the
+  after `s13b`, the rerun wrote the record. After `PREPUBLICATION.md` was
+  corrected (install check 5's evidence moved into `probes/`, two counts
+  checked line by line, one phrase dropped from the agent route's row), the
+  records bound to it were written again in order: the check record, the
+  cohort draft and expected assets, the qualification record. The tools
+  refuse to overwrite, so the first three are in
+  `aside/records-before-scope-correction/`; the rows that refused for that
+  reason stay in `cohort/`, `tools/` and `qualification/`. The work branch
+  then held the records commit after commit B, so `s13c` now sets the
+  private `repo.git` branch ref to commit B after checking that commit B is
+  on the fetched branch.
+- `final`: no `comments/codex` path in `D`, in `rc.12-work/` or in the
   cut's tag tree; the stand-in selector only in `D/rc7-cut-only.git` and
   `D/r10-repo.git`; no cut or selector tag in the work repository.
+- `aside/records-before-scope-correction/`: the first cohort draft,
+  expected assets and qualification record, bound to the scope record
+  before its correction.
 - `aside/cases-rc11-copy-paths`: the first `cases` run, set aside unchanged.
   `D/cases/make_copy.py` named rc.11's case and wrapper paths, and the
   template setup refused to overwrite rc.11's `stdo_default.json` (exit 1);
@@ -139,12 +153,18 @@ work tools at the freeze (`READ_AT.json`, `rekey_proposals.py`,
 
 `D/scripts/probes.sh` (the rehearsal's `reh-probes.sh`, with the probe
 source as a parameter) ran every probe in a fresh copy of the probe Product
-through `D/bin/stdo-private`: 71 commands. With the probe pages naming the
-release under test (`rc.12-work/cut/probe-src-rc12/`), every output equals
-rehearsal 2's once the release label is read as the same
-(`rc.12-work/cut/probes-named-rc12/`). On the probe source as rehearsed,
-whose pages name 3.3.0-rc.11 (`rc.12-work/cut/probes/`), the outputs differ
-only where a page names that version, no longer the method's release.
+through `D/bin/stdo-private`: 71 commands. The outputs are in `probes/`:
+`named-rc12/`, the run whose probe pages name the release under test (the
+rehearsal's source with `3.3.0-rc.11` written `3.3.0-rc.12` in 12 files,
+`PROBE_SOURCE.json`); `as-rehearsed/`, the run on the rehearsal's source;
+and `reh2/`, rehearsal 2's outputs, copied from `rc.12-work/reh2/probes/`.
+Each of the 26 outputs of `named-rc12/` equals rehearsal 2's line for line
+once the manifest digest, the output path and the release label are written
+alike. In `as-rehearsed/`, whose pages name 3.3.0-rc.11, now not the
+method's release, 7 outputs differ, and only in two lines and the counts:
+`specification/DEPENDENCIES.md:10` (`bazlib 3.3.0-rc.11`) is no longer a
+breach, and the fenced `stdo install v3.3.0-rc.11` is still a breach whose
+message reads it as a binding place's value. Notes are equal.
 
 What the probes show, each from its output. The probe Product holds pages
 that breach on purpose, so a whole-Product check there fails by design; each

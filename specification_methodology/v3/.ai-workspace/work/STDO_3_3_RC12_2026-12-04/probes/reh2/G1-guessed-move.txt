@@ -1,0 +1,6 @@
+$ stdo check-references --definition stdo_default.json specification/requirements/probes/G1-guessed-move.md
+specification/requirements/probes/G1-guessed-move.md:3: dead-citation: ../ponds.md#concessions: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/ponds.md <new page> --write` rewrites every citer of it: specification/requirements/ponds.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/probes/G1-guessed-move.md:3: dead-citation: ../ponds.md#water: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/ponds.md <new page> --write` rewrites every citer of it: specification/requirements/ponds.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+2 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]
