@@ -1,11 +1,11 @@
-# Purpose Context 3.3.0-rc.16 package
+# Purpose Context 3.3.0-rc.17 package
 
-The release target is Purpose Context 3.3.0-rc.16 in the three-Product cohort of
+The release target is Purpose Context 3.3.0-rc.17 in the three-Product cohort of
 STDO 3.3: the native method, Purpose Context and STDO Skills. Its Product
 identity remains `urn:stdo:product-definition:purpose-context`. The complete
 native method is acquired through its manager. This Product is delivered in its
-own archive, `stdo-purpose-context-v3.3.0-rc.16.zip`, whose single root is
-`purpose_context/`. The external `cohort-release-v3.3.0-rc.16.json` binds the
+own archive, `stdo-purpose-context-v3.3.0-rc.17.zip`, whose single root is
+`purpose_context/`. The external `cohort-release-v3.3.0-rc.17.json` binds the
 exact Products, each companion archive by its bytes and digest, and their
 dependencies.
 
@@ -13,8 +13,8 @@ Select the archive and cohort record from the same immutable release. Verify
 their published digests before extraction, then this distribution's public
 manifest. Use the native method's Getting Started, New Project, for the actual
 native manager and cut. The native manifest asset is
-`stdo-v3.3.0-rc.16-manifest.json`, SHA-256
-`5c4da0cd848d0afb56f5a6235b66960c0345d9f8334b3fd61cf909aa241ec688`; that
+`stdo-v3.3.0-rc.17-manifest.json`, SHA-256
+`a776d9acbb45f1438a4fbe67a609bb7d7b8c081c1c2b2d1d5397d7ad8e7e2a58`; that
 digest must match both the installed method and the two release-target entries
 in the pinned catalog. Publication and qualification are external exact-subject
 records, never claims created by the generator or the public manifest alone.
@@ -45,7 +45,7 @@ registration is changed by release publication.
 
 The source catalog and source public manifest retain the historical entries.
 The portable 3.3 distribution has its own public manifest and contains only the
-two 3.3.0-rc.16 entries. `SOURCE_RELATION.json` records the selected source
+two 3.3.0-rc.17 entries. `SOURCE_RELATION.json` records the selected source
 manifest, member equality, catalog filtering and excluded history. Skills
 release packaging binds that distribution manifest explicitly. Runtime, rule and
 purpose bytes remain equal to their selected source files.
