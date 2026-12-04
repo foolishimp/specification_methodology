@@ -7443,5 +7443,409 @@ class PlacesTheParserReads(unittest.TestCase):
             self.assertEqual(probe.read_text(), before)
             self.assertEqual(check_as_found(definition)["invalid"], [])
 
+
+REQUIREMENTS = "specification/requirements"
+# a binary file: a PNG's signature, which holds a NUL byte
+PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+
+
+class DeadLinksToAnyFile(unittest.TestCase):
+    """The rc.12 review's first defect: a Markdown link to a missing `delivery-instructions.json`,
+    and one to a missing `.txt` file, passed the predicate with 0 breaches and 0 notes, and once
+    the files existed `--cited` did not list the link. Every relative link or image of a checked
+    page cites its target, whatever the target's suffix or kind, a file or a folder: a target that
+    does not exist is a dead citation, `--cited` lists the citers of one that does, its fragment is
+    read only where the target is a Markdown or HTML page, and a query never names the file."""
+
+    maxDiff = None
+
+    def test_the_reviewers_reproduction(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "delivery.md",
+                  "# Delivery\n\nFollow [the delivery instructions](delivery-instructions.json).\n\n"
+                  "Keep [the notes](notes.txt).\n")
+            record_names(definition, write=True)
+            code, text = run_main_as_found("check-references", "--definition", str(definition), "--json")
+            report = json.loads(text)
+            self.assertEqual(code, 1, text)
+            self.assertEqual([(item["path"], item["line"], item["kind"], item["text"]) for item in report["breaches"]], [
+                (f"{REQUIREMENTS}/delivery.md", 3, "dead-citation", "delivery-instructions.json"),
+                (f"{REQUIREMENTS}/delivery.md", 5, "dead-citation", "notes.txt"),
+            ])
+            self.assertEqual(report["note_count"], 0)
+            write(root / REQUIREMENTS / "delivery-instructions.json", '{"steps": []}\n')
+            write(root / REQUIREMENTS / "notes.txt", "Notes.\n")
+            code, text = run_main_as_found("check-references", "--definition", str(definition))
+            self.assertEqual(code, 0, text)
+            for target, line in ((f"{REQUIREMENTS}/delivery-instructions.json", 3), ("notes.txt", 5)):
+                code, text = run_main_as_found("check-references", "--definition", str(definition), "--cited", target,
+                                               "--json")
+                self.assertEqual(code, 0, text)
+                self.assertEqual([(item["path"], item["line"], item["form"]) for item in json.loads(text)["citations"]],
+                                 [(f"{REQUIREMENTS}/delivery.md", line, "link")])
+
+    # each form a page writes a link or image in; `.html` is a page of its own
+    FORMS = {
+        "inline link": ("md", "See [it]({d}).\n"),
+        "image": ("md", "See ![it]({d}).\n"),
+        "reference definition": ("md", "See [it][it].\n\n[it]: {d}\n"),
+        "definition in a blockquote": ("md", "> See [it][it].\n>\n> [it]: {d}\n"),
+        "href in a Markdown page": ("md", 'See <a href="{d}">it</a>.\n'),
+        "href in an HTML page": ("html", '<html><body>\n<p><a href="{d}">it</a></p>\n</body></html>\n'),
+    }
+    # each target, from the citing page's folder, and the path from the root `--cited` names it by
+    TARGETS = {
+        "JSON file": ("delivery.json", "delivery.json"),
+        "text file": ("notes.txt", "notes.txt"),
+        "binary image": ("diagram.png", "diagram.png"),
+        "file without a suffix": ("CHANGES", "CHANGES"),
+        "folder": ("assets", "assets"),
+        "folder with a slash": ("assets/", "assets"),
+    }
+    DECORATIONS = ("", "#part", "?v=1", "?v=1#part")
+
+    def table(self, root: Path, existing: bool) -> tuple[Path, dict[str, tuple[str, str, int]]]:
+        """A Product whose pages each hold one form, target and decoration; each page's path with
+        its target's name, its destination and the line that writes it."""
+        definition = product(root)
+        record_adoption(definition)
+        folder = root / REQUIREMENTS
+        if existing:
+            write(folder / "delivery.json", '{"part": 1}\n')
+            write(folder / "notes.txt", "Notes.\n")
+            (folder / "diagram.png").write_bytes(PNG)
+            write(folder / "CHANGES", "Changes.\n")
+            write(folder / "assets/logo.txt", "Logo.\n")
+        pages: dict[str, tuple[str, str, int]] = {}
+        number = 0
+        for form, (suffix, template) in self.FORMS.items():
+            for target, (written, _) in self.TARGETS.items():
+                for decoration in self.DECORATIONS:
+                    number += 1
+                    destination = written + decoration
+                    text = template.replace("{d}", destination)
+                    if suffix == "md":
+                        text = f"# Probe {number}\n\n" + text
+                    path = f"{REQUIREMENTS}/probe-{number}.{suffix}"
+                    write(root / path, text)
+                    line = next(at for at, held in enumerate(text.splitlines(), 1) if destination in held)
+                    pages[path] = (target, destination, line)
+        record_names(definition, write=True)
+        return definition, pages
+
+    def test_each_form_to_each_kind_of_target(self) -> None:
+        failed: list[str] = []
+        with tempfile.TemporaryDirectory() as temporary:
+            definition, pages = self.table(Path(temporary) / "missing", existing=False)
+            report = check_as_found(definition)
+            for path, (target, destination, line) in pages.items():
+                found = [(item["line"], item["kind"], item["text"]) for item in report["breaches"] if item["path"] == path]
+                if found != [(line, "dead-citation", destination)]:
+                    failed.append(f"missing / {path} / {target} / {destination}: {found}")
+            if report["note_count"]:
+                failed.append(f"missing / notes: {render_text(report)}")
+            definition, pages = self.table(Path(temporary) / "existing", existing=True)
+            report = check_as_found(definition)
+            if report["breaches"] or report["invalid"]:
+                failed.append(f"existing: {render_text(report)}")
+            for target, (_, cited) in self.TARGETS.items():
+                try:
+                    listing = cited_by(definition, f"{REQUIREMENTS}/{cited}")
+                except StdoError as error:
+                    failed.append(f"--cited {cited}: {error}")
+                    continue
+                found = sorted((item["path"], item["line"]) for item in listing["citations"])
+                want = sorted((path, line) for path, (named, _, line) in pages.items()
+                              if self.TARGETS[named][1] == cited)
+                if found != want:
+                    failed.append(f"--cited {cited}: {len(found)} listed, {len(want)} cite it")
+        self.assertEqual(failed, [])
+
+    def test_a_query_names_no_part_of_the_path(self) -> None:
+        """A link's query is no part of the path it names: `report.html?team=sales#summary` names
+        report.html and its anchor; a fragment of a page is still read with a query before it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "report.html", '<html><body><h2 id="summary">Summary</h2></body></html>\n')
+            write(root / REQUIREMENTS / "water.md", "# Water\n\n## Pond water\n\nClear.\n")
+            write(root / REQUIREMENTS / "probe.md",
+                  "# Probe\n\nSee [the report](report.html?team=sales#summary).\n\n"
+                  "See [the totals](report.html?team=sales#totals).\n\n"
+                  "See [the pond](water.md?x=1#pond-water).\n\n"
+                  "See [the weed](water.md?x=1#pond-weed).\n")
+            record_names(definition, write=True)
+            report = check_as_found(definition)
+            self.assertEqual([(item["line"], item["kind"], item["text"]) for item in report["breaches"]], [
+                (5, "dead-citation", "report.html?team=sales#totals"),
+                (9, "dead-citation", "water.md?x=1#pond-weed"),
+            ])
+            listing = cited_by(definition, f"{REQUIREMENTS}/report.html#summary")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [(f"{REQUIREMENTS}/probe.md", 3)])
+
+    def test_cited_refuses_a_fragment_the_check_does_not_read(self) -> None:
+        """A fragment of a file that is no Markdown or HTML page names nothing the check reads, so
+        `--cited` of one is an error, never an empty list."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / REQUIREMENTS / "delivery.json", '{"part": 1}\n')
+            write(root / REQUIREMENTS / "probe.md", "# Probe\n\nSee [the part](delivery.json#/part).\n")
+            code, text = run_main_as_found("check-references", "--definition", str(definition), "--cited",
+                                           f"{REQUIREMENTS}/delivery.json#part")
+            self.assertEqual(code, 2, text)
+            self.assertIn("is no Markdown or HTML page", json.loads(text)["error"])
+            code, text = run_main_as_found("check-references", "--definition", str(definition), "--cited",
+                                           f"{REQUIREMENTS}/delivery.json", "--json")
+            self.assertEqual((code, json.loads(text)["count"]), (0, 1), text)
+
+
+class RetargetChangesOnlyThePath(unittest.TestCase):
+    """The rc.12 review's second defect: after a report moved, the `stdo retarget` the message
+    named rewrote `report.html?team=sales#summary` without `?team=sales`, and both it and the next
+    check exited 0. A rewrite changes only the path it was asked to move, and the fragment only
+    where a heading moved: the query, the rest of the fragment, the title, angle brackets,
+    escapes and percent-encoding stay byte for byte, in an inline link, an image, a reference
+    definition, an HTML element's `href` and a field of the Product Definition."""
+
+    maxDiff = None
+
+    # (case, as written, after the page moved, after its heading moved)
+    CASES = [
+        ("query", "[w](water.md?team=sales#pond-water)",
+         "[w](still/ponds.md?team=sales#pond-water)", "[w](still/ponds.md?team=sales#still-water)"),
+        ("query of a page alone", "[w](water.md?team=sales)", "[w](still/ponds.md?team=sales)", None),
+        ("title in double quotes", '[w](water.md#pond-water "Pond water")',
+         '[w](still/ponds.md#pond-water "Pond water")', '[w](still/ponds.md#still-water "Pond water")'),
+        ("title in single quotes", "[w](water.md#pond-water 'Pond water')",
+         "[w](still/ponds.md#pond-water 'Pond water')", "[w](still/ponds.md#still-water 'Pond water')"),
+        ("title in parentheses", "[w](water.md#pond-water (Pond water))",
+         "[w](still/ponds.md#pond-water (Pond water))", "[w](still/ponds.md#still-water (Pond water))"),
+        ("angle brackets", "[w](<water.md?team=sales#pond-water>)",
+         "[w](<still/ponds.md?team=sales#pond-water>)", "[w](<still/ponds.md?team=sales#still-water>)"),
+        ("an escape in the query", "[w](water.md?a=1\\&b=2#pond-water)",
+         "[w](still/ponds.md?a=1\\&b=2#pond-water)", "[w](still/ponds.md?a=1\\&b=2#still-water)"),
+        ("an escape in the fragment", "[w](water.md#pond\\-water)",
+         "[w](still/ponds.md#pond\\-water)", "[w](still/ponds.md#still-water)"),
+        ("an escaped query mark", "[w](water.md\\?team=sales#pond-water)",
+         "[w](still/ponds.md\\?team=sales#pond-water)", "[w](still/ponds.md\\?team=sales#still-water)"),
+        ("%20 in the query", "[w](water.md?q=a%20b#pond-water)",
+         "[w](still/ponds.md?q=a%20b#pond-water)", "[w](still/ponds.md?q=a%20b#still-water)"),
+        ("%28 in the query", "[w](water.md?q=%28a%29#pond-water)",
+         "[w](still/ponds.md?q=%28a%29#pond-water)", "[w](still/ponds.md?q=%28a%29#still-water)"),
+        ("non-ASCII percent-encoding", "[w](water.md?q=caf%C3%A9#pond-water)",
+         "[w](still/ponds.md?q=caf%C3%A9#pond-water)", "[w](still/ponds.md?q=caf%C3%A9#still-water)"),
+        ("a percent-encoded fragment", "[w](water.md#pond%2Dwater)",
+         "[w](still/ponds.md#pond%2Dwater)", "[w](still/ponds.md#still-water)"),
+        ("an entity in the fragment", "[w](water.md#pond&#45;water)",
+         "[w](still/ponds.md#pond&#45;water)", "[w](still/ponds.md#still-water)"),
+        ("image with a query and a title", '![w](water.md?v=1#pond-water "Pond")',
+         '![w](still/ponds.md?v=1#pond-water "Pond")', '![w](still/ponds.md?v=1#still-water "Pond")'),
+        ("reference definition", '[w][d1]\n\n[d1]: water.md?team=sales#pond-water "Pond water"',
+         '[w][d1]\n\n[d1]: still/ponds.md?team=sales#pond-water "Pond water"',
+         '[w][d1]\n\n[d1]: still/ponds.md?team=sales#still-water "Pond water"'),
+        ("definition in angle brackets", "[w][d2]\n\n[d2]: <water.md?team=sales#pond%2Dwater> 'Pond water'",
+         "[w][d2]\n\n[d2]: <still/ponds.md?team=sales#pond%2Dwater> 'Pond water'",
+         "[w][d2]\n\n[d2]: <still/ponds.md?team=sales#still-water> 'Pond water'"),
+        ("href with an entity", '<a href="water.md?a=1&amp;b=2#pond-water">w</a>',
+         '<a href="still/ponds.md?a=1&amp;b=2#pond-water">w</a>',
+         '<a href="still/ponds.md?a=1&amp;b=2#still-water">w</a>'),
+    ]
+    # the bounded context's definition, a field that locates a page with a fragment
+    FIELD = ("./specification/requirements/water.md#pond%2Dwater",
+             "./specification/requirements/still/ponds.md#pond%2Dwater",
+             "./specification/requirements/still/ponds.md#still-water")
+
+    def project(self, root: Path) -> tuple[Path, Path]:
+        definition = product(root)
+        record_adoption(definition)
+        document = json.loads(definition.read_text(encoding="utf-8"))
+        document["product"]["bounded_context"] = {"id": "urn:stdo:bounded-context:pond", "definition": self.FIELD[0]}
+        write(definition, json.dumps(document, indent=2) + "\n")
+        write(root / REQUIREMENTS / "water.md", "# Water\n\n## Pond water\n\nClear.\n")
+        page = write(root / REQUIREMENTS / "probe.md",
+                     "# Probe\n\n" + "".join(f"{case}:\n{written}\n\n" for case, written, _, _ in self.CASES))
+        record_names(definition, write=True)
+        report = check_as_found(definition)
+        self.assertEqual((report["breaches"], report["invalid"]), ([], []), render_text(report))
+        return definition, page
+
+    def compare(self, root: Path, definition: Path, page: Path, column: int, failed: list[str], move: str) -> None:
+        text = page.read_text()
+        heads = [text.find(f"\n{case}:\n") for case, *_ in self.CASES] + [len(text)]
+        for number, (case, *written) in enumerate(self.CASES):
+            want = written[column] or written[0]
+            found = text[heads[number] + len(case) + 3 : heads[number + 1]].rstrip("\n") if heads[number] >= 0 else None
+            if found != want:
+                failed.append(f"{move} / {case}: {found!r} != {want!r}")
+        want = "\n".join(f"{case}:\n{written[column] or written[0]}\n" for case, *written in self.CASES)
+        if text != "# Probe\n\n" + want + "\n":
+            failed.append(f"{move}: the page differs outside the cases")
+        field = json.loads(definition.read_text(encoding="utf-8"))["product"]["bounded_context"]["definition"]
+        if field != self.FIELD[column]:
+            failed.append(f"{move} / field: {field!r} != {self.FIELD[column]!r}")
+        keep_names_current(definition)
+        report = check_as_found(definition)
+        if report["breaches"] or report["invalid"]:
+            failed.append(f"{move} / after: {render_text(report)}")
+
+    def test_each_part_of_a_destination_survives_a_move(self) -> None:
+        failed: list[str] = []
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "page"
+            definition, page = self.project(root)
+            (root / REQUIREMENTS / "still").mkdir()
+            (root / REQUIREMENTS / "water.md").rename(root / REQUIREMENTS / "still/ponds.md")
+            result = retarget(definition, f"{REQUIREMENTS}/water.md", f"{REQUIREMENTS}/still/ponds.md", write=True)
+            if result["not_changed"]:
+                failed.append(f"page / not changed: {result['not_changed']}")
+            self.compare(root, definition, page, 1, failed, "page")
+            root = Path(temporary) / "heading"
+            definition, page = self.project(root)
+            write(root / REQUIREMENTS / "water.md", "# Water\n\nOther.\n")
+            write(root / REQUIREMENTS / "still/ponds.md", "# Ponds\n\n## Still water\n\nClear.\n")
+            result = retarget(definition, f"{REQUIREMENTS}/water.md#pond-water",
+                              f"{REQUIREMENTS}/still/ponds.md#still-water", write=True)
+            if result["not_changed"]:
+                failed.append(f"heading / not changed: {result['not_changed']}")
+            self.compare(root, definition, page, 2, failed, "heading")
+        self.assertEqual(failed, [])
+
+    def test_the_reviewers_reproduction(self) -> None:
+        """The report moved; the check names `stdo retarget`, which run as the message writes it
+        keeps `?team=sales` and `#summary`, and the check after it is 0."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "report.html", '<html><body><h2 id="summary">Summary</h2></body></html>\n')
+            page = write(root / REQUIREMENTS / "sales.md", "# Sales\n\nSee [the report](report.html?team=sales#summary).\n")
+            record_names(definition, write=True)
+            self.assertEqual(run_main_as_found("check-references", "--definition", str(definition))[0], 0)
+            (root / REQUIREMENTS / "reports").mkdir()
+            (root / REQUIREMENTS / "report.html").rename(root / REQUIREMENTS / "reports/report.html")
+            code, text = run_main_as_found("check-references", "--definition", str(definition), "--json")
+            self.assertEqual(code, 1, text)
+            [breach] = json.loads(text)["breaches"]
+            command = repair_from(breach["instead"], new_page=f"{REQUIREMENTS}/reports/report.html")
+            code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+            self.assertEqual(code, 0, text)
+            self.assertEqual(page.read_text(), "# Sales\n\nSee [the report](reports/report.html?team=sales#summary).\n")
+            self.assertEqual(run_main_as_found("check-references", "--definition", str(definition))[0], 0)
+
+    def test_a_moved_pages_own_link_keeps_its_query(self) -> None:
+        """A moved page's own relative link, which named its page from the old place, is rewritten
+        from where the page now stands, its query and fragment kept."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "safety.md", "# Safety\n\n## Mooring safety\n\nSafe.\n")
+            write(root / REQUIREMENTS / "billing.md",
+                  "# Billing\n\nSee [safety](safety.md?v=1#mooring-safety) and [the data](rates.json?v=2#/day).\n")
+            write(root / REQUIREMENTS / "rates.json", '{"day": 1}\n')
+            write(root / REQUIREMENTS / "README.md", "# Requirements\n\nSee [billing](billing.md).\n")
+            record_names(definition, write=True)
+            (root / REQUIREMENTS / "visitors").mkdir()
+            (root / REQUIREMENTS / "billing.md").rename(root / REQUIREMENTS / "visitors/billing.md")
+            result = retarget(definition, f"{REQUIREMENTS}/billing.md", f"{REQUIREMENTS}/visitors/billing.md", write=True)
+            self.assertEqual(result["not_changed"], [])
+            self.assertEqual((root / REQUIREMENTS / "visitors/billing.md").read_text(),
+                             "# Billing\n\nSee [safety](../safety.md?v=1#mooring-safety) and "
+                             "[the data](../rates.json?v=2#/day).\n")
+            keep_names_current(definition)
+            self.assertTrue(check_as_found(definition)["valid"], render_text(check_as_found(definition)))
+
+    def test_the_link_a_message_gives_keeps_its_query(self) -> None:
+        """A heading moved to another page: the message writes the link to it with the query the
+        link wrote, and the command it names keeps the query too."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "water.md", "# Water\n\n## Pond water\n\nClear.\n")
+            page = write(root / REQUIREMENTS / "probe.md", "# Probe\n\nSee [the pond](water.md?team=sales#pond-water).\n")
+            record_names(definition, write=True)
+            write(root / REQUIREMENTS / "water.md", "# Water\n\nOther.\n")
+            write(root / REQUIREMENTS / "ponds.md", "# Ponds\n\n## Pond water\n\nClear.\n")
+            report = check_as_found(definition)
+            [advice] = [item["instead"] for item in report["breaches"] if item["path"] == f"{REQUIREMENTS}/probe.md"]
+            self.assertIn("write [the pond](ponds.md?team=sales#pond-water)", advice)
+            command = repair_from(advice)
+            code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+            self.assertEqual(code, 0, text)
+            self.assertEqual(page.read_text(), "# Probe\n\nSee [the pond](ponds.md?team=sales#pond-water).\n")
+
+
+class RetargetMovesLinksToAnyFile(unittest.TestCase):
+    """A link to a file of any kind, or to a folder, moves with it: the check's message names
+    `stdo retarget`, which run as the message writes it rewrites the link's path and nothing
+    else, and the check after it is 0."""
+
+    maxDiff = None
+
+    def test_a_moved_file_image_and_folder_by_the_command_the_message_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            folder = root / REQUIREMENTS
+            write(folder / "delivery-instructions.json", '{"steps": []}\n')
+            (folder / "diagram.png").write_bytes(PNG)
+            write(folder / "assets/logo.txt", "Logo.\n")
+            page = write(folder / "delivery.md",
+                         "# Delivery\n\nFollow [the steps](delivery-instructions.json#/steps) and "
+                         "[the instructions](delivery-instructions.json?v=2).\n\n"
+                         '![the map](diagram.png "Map")\n\nKeep [the assets](assets/).\n')
+            record_names(definition, write=True)
+            self.assertTrue(check_as_found(definition)["valid"])
+            moves = [
+                ("delivery-instructions.json", "delivery/instructions.json", 3),
+                ("diagram.png", "img/diagram.png", 5),
+                ("assets", "media", 7),
+            ]
+            for old, new, line in moves:
+                with self.subTest(old=old):
+                    (folder / new).parent.mkdir(parents=True, exist_ok=True)
+                    (folder / old).rename(folder / new)
+                    report = check_as_found(definition)
+                    found = [item for item in report["breaches"] if item["path"] == f"{REQUIREMENTS}/delivery.md"]
+                    self.assertEqual({item["line"] for item in found}, {line}, render_text(report))
+                    command = repair_from(found[0]["instead"], new_page=f"{REQUIREMENTS}/{new}")
+                    code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+                    self.assertEqual(code, 0, text)
+                    keep_names_current(definition)
+                    report = check_as_found(definition)
+                    self.assertEqual((report["breaches"], report["invalid"]), ([], []), render_text(report))
+            self.assertEqual(page.read_text(),
+                             "# Delivery\n\nFollow [the steps](delivery/instructions.json#/steps) and "
+                             "[the instructions](delivery/instructions.json?v=2).\n\n"
+                             '![the map](img/diagram.png "Map")\n\nKeep [the assets](media/).\n')
+
+    def test_retarget_without_a_new_place_says_why(self) -> None:
+        """The names record lists Markdown pages only, so a file of another kind that is gone is no
+        page it lists: retarget asks for the new place, by a command that runs as written."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / REQUIREMENTS / "delivery-instructions.json", '{"steps": []}\n')
+            write(root / REQUIREMENTS / "delivery.md", "# Delivery\n\nFollow [the steps](delivery-instructions.json).\n")
+            record_names(definition, write=True)
+            (root / REQUIREMENTS / "delivery-instructions.json").rename(root / REQUIREMENTS / "steps.json")
+            result = retarget(definition, f"{REQUIREMENTS}/delivery-instructions.json")
+            [reason] = [item["reason"] for item in result["not_changed"]]
+            self.assertIn("is no Markdown page, which alone the names record lists", reason)
+            command = repair_from(reason, new_page=f"{REQUIREMENTS}/steps.json")
+            code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+            self.assertEqual(code, 0, text)
+            self.assertTrue(check_as_found(definition)["valid"])
+
+
 if __name__ == "__main__":
     unittest.main()
