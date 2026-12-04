@@ -1,0 +1,367 @@
+test_a_declared_page_moved_by_hand_with_a_fragment_it_never_held_names_no_command (test_reference_scope.ScopeFindings.test_a_declared_page_moved_by_hand_with_a_fragment_it_never_held_names_no_command)
+A page the definition declares, moved by hand: a citation of it with a fragment no page ... ok
+test_a_declared_page_moved_by_hand_with_a_recorded_fragment_names_retarget_which_rewrites_its_path (test_reference_scope.ScopeFindings.test_a_declared_page_moved_by_hand_with_a_recorded_fragment_names_retarget_which_rewrites_its_path)
+A page the definition declares, moved by hand, its heading renamed: a citation of it with ... ok
+test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form (test_reference_scope.ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form)
+The marker contract (rc.16, item 1): a pair of marker lines opens a generated region ... FAIL
+test_a_page_and_a_file_moved_together_by_hand_keep_their_link (test_reference_scope.ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link)
+No command a message names turns a citation that resolves into a dead one (rc.16, item ... FAIL
+test_an_error_other_than_the_managers_own_exits_2 (test_reference_scope.ScopeFindings.test_an_error_other_than_the_managers_own_exits_2)
+An error inside a reference command that is not the manager's own is a defect of the ... ok
+test_cited_lists_an_id_only_where_the_check_reads_it (test_reference_scope.ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it)
+`--cited` lists an id where the check reads it as one: in the prose of a Markdown page, ... FAIL
+test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist)
+`--cited` of a target that does not exist lists the citations of it the check reads, ... 
+  test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/notes.txt')
+`--cited` of a target that does not exist lists the citations of it the check reads, ... FAIL
+  test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='ROADMAP')
+`--cited` of a target that does not exist lists the citations of it the check reads, ... FAIL
+  test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/gone.md')
+`--cited` of a target that does not exist lists the citations of it the check reads, ... FAIL
+  test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/water.md#gone-heading')
+`--cited` of a target that does not exist lists the citations of it the check reads, ... FAIL
+  test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/notes.txt#x')
+`--cited` of a target that does not exist lists the citations of it the check reads, ... FAIL
+test_f10_a_target_outside_the_root_names_no_command (test_reference_scope.ScopeFindings.test_f10_a_target_outside_the_root_names_no_command) ... ok
+test_f11_the_exit_status_and_the_rule_sentence_agree (test_reference_scope.ScopeFindings.test_f11_the_exit_status_and_the_rule_sentence_agree) ... ok
+test_f12_an_htm_page_is_read_as_html (test_reference_scope.ScopeFindings.test_f12_an_htm_page_is_read_as_html) ... ok
+test_f13_a_definition_field_naming_a_file_of_any_kind_must_exist (test_reference_scope.ScopeFindings.test_f13_a_definition_field_naming_a_file_of_any_kind_must_exist) ... ok
+test_f1_a_placeholder_is_a_whole_path_or_a_whole_fragment (test_reference_scope.ScopeFindings.test_f1_a_placeholder_is_a_whole_path_or_a_whole_fragment)
+A placeholder is recognised only as the whole path or the whole fragment: a marker ... ok
+test_f2_a_fragment_opening_a_slash_is_checked_on_a_page (test_reference_scope.ScopeFindings.test_f2_a_fragment_opening_a_slash_is_checked_on_a_page) ... ok
+test_f3_a_fragment_dead_before_a_move_names_no_command (test_reference_scope.ScopeFindings.test_f3_a_fragment_dead_before_a_move_names_no_command)
+Ruling 6 after a page move: a citation whose fragment named nothing the page held ... ok
+test_f3_a_moved_pages_dead_link_stays_dead_and_reported (test_reference_scope.ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported)
+Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead ... ok
+test_f3_retarget_rewrites_only_the_moved_texts_own_links (test_reference_scope.ScopeFindings.test_f3_retarget_rewrites_only_the_moved_texts_own_links) ... ok
+test_f3_the_message_and_retarget_decide_by_the_same_pages (test_reference_scope.ScopeFindings.test_f3_the_message_and_retarget_decide_by_the_same_pages)
+Ruling 6, one predicate: a gone page's citation whose fragment two other pages hold ... ok
+test_f4_a_dead_path_from_the_root_names_no_dead_link (test_reference_scope.ScopeFindings.test_f4_a_dead_path_from_the_root_names_no_dead_link)
+Ruling 6 on a link from `/` whose target is gone: the message names no link to the ... ok
+test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target (test_reference_scope.ScopeFindings.test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target) ... ok
+test_f4_retarget_drops_a_name_only_where_nothing_names_it (test_reference_scope.ScopeFindings.test_f4_retarget_drops_a_name_only_where_nothing_names_it)
+Ruling 5: the names record drops the old page only where no citation, mention or listed ... ok
+test_f4_retarget_keeps_a_name_a_mention_still_names (test_reference_scope.ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names) ... ok
+test_f5_a_bare_paths_placeholder_fragment_is_listed (test_reference_scope.ScopeFindings.test_f5_a_bare_paths_placeholder_fragment_is_listed) ... ok
+test_f5_a_placeholder_is_listed_in_every_form (test_reference_scope.ScopeFindings.test_f5_a_placeholder_is_listed_in_every_form) ... ok
+test_f6_the_command_a_message_names_runs_for_a_root_name_without_a_suffix (test_reference_scope.ScopeFindings.test_f6_the_command_a_message_names_runs_for_a_root_name_without_a_suffix) ... ok
+test_f7_a_link_a_message_writes_resolves_where_the_name_holds_a_question_mark (test_reference_scope.ScopeFindings.test_f7_a_link_a_message_writes_resolves_where_the_name_holds_a_question_mark) ... ok
+test_f8_a_message_writes_the_remedy_in_the_form_of_the_place (test_reference_scope.ScopeFindings.test_f8_a_message_writes_the_remedy_in_the_form_of_the_place) ... ok
+test_f9_a_name_in_other_letter_case_is_dead (test_reference_scope.ScopeFindings.test_f9_a_name_in_other_letter_case_is_dead) ... ok
+test_f9_a_page_suffix_in_capitals_is_a_markdown_page (test_reference_scope.ScopeFindings.test_f9_a_page_suffix_in_capitals_is_a_markdown_page) ... ok
+test_the_plain_forms_member_name_edit_is_read_back (test_reference_scope.ScopeFindings.test_the_plain_forms_member_name_edit_is_read_back)
+The member-name edit of the plain form is read back before it is written: where the new ... ok
+test_verify_refuses_a_rewrite_that_changes_more_than_its_path (test_reference_scope.ScopeFindings.test_verify_refuses_a_rewrite_that_changes_more_than_its_path) ... ok
+test_a_a_destination_no_reading_classifies_is_an_error (test_reference_scope.ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error) ... ok
+test_a_every_destination_is_classified_exactly_once (test_reference_scope.ScopeProperties.test_a_every_destination_is_classified_exactly_once) ... ok
+test_a_every_line_has_one_outcome_across_all_readers (test_reference_scope.ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers)
+The classification law across every reader: on one page holding each form and each ... 
+  test_a_every_line_has_one_outcome_across_all_readers (test_reference_scope.ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers) (line=55, text='See [k](gone.md) between copied markers.')
+The classification law across every reader: on one page holding each form and each ... FAIL
+test_b_a_rewrite_changes_only_the_path (test_reference_scope.ScopeProperties.test_b_a_rewrite_changes_only_the_path) ... ok
+test_b_the_reviewers_query_and_fragment_are_kept (test_reference_scope.ScopeProperties.test_b_the_reviewers_query_and_fragment_are_kept) ... ok
+test_each_command_a_message_names_runs_as_written (test_reference_scope.ScopeProperties.test_each_command_a_message_names_runs_as_written)
+Each move a message advises on: the command it names, run as written with the new place ... ok
+test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead)
+The named-command law, sharpened (rc.16, item 3): after each command a message names, run ... 
+  test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/a/x.md', new='specification/requirements/b/x.md')
+The named-command law, sharpened (rc.16, item 3): after each command a message names, run ... FAIL
+test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) ... 
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=1, operation='--cited') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=2, operation='--cited') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=4, operation='--cited') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=5, operation='--cited') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='check-references') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='--cited') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='record-names') ... FAIL
+test_the_design_page_is_the_tables_one_source (test_reference_scope.ScopeTable.test_the_design_page_is_the_tables_one_source)
+The outcome table has one source, the design page: the rows run here are read from it, ... ok
+
+======================================================================
+FAIL: test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form (test_reference_scope.ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form)
+The marker contract (rc.16, item 1): a pair of marker lines opens a generated region
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 592, in test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form
+    self.assertEqual(breaches_at(report, regions), [4, 8, 12], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [12] != [4, 8, 12]
+
+First differing element 0:
+12
+4
+
+Second list contains 2 additional elements.
+First extra element 1:
+8
+
+- [12]
++ [4, 8, 12] : build_tenants/main/design/AGENTS_TEMPLATE.md:2: dead-citation: gone-p.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json build_tenants/main/design/gone-p.md <new page> --write` rewrites every citer of it: build_tenants/main/design/gone-p.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:12: dead-citation: gone-c.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-c.md <new page> --write` rewrites every citer of it: specification/requirements/gone-c.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+2 breaches in 2 of 18 checked files; checked files by place: authored 16, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_a_page_and_a_file_moved_together_by_hand_keep_their_link (test_reference_scope.ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link)
+No command a message names turns a citation that resolves into a dead one (rc.16, item
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 670, in test_a_page_and_a_file_moved_together_by_hand_keep_their_link
+    self.assertEqual((folder / "b/x.md").read_text(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n", text)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# X\[14 chars]tes](../a/notes.txt).\n\nSee [the terms](../a/[14 chars]).\n' != '# X\[14 chars]tes](notes.txt).\n\nSee [the terms](terms.md#words).\n'
+  # X
+  
+- See [the notes](../a/notes.txt).
+?                 -----
++ See [the notes](notes.txt).
+  
+- See [the terms](../a/terms.md#words).
+?                 -----
++ See [the terms](terms.md#words).
+ : change: specification/requirements/b/x.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/b/x.md:5: terms.md#words -> ../a/terms.md#words
+change: specification/requirements/c.md:3: a/x.md -> b/x.md
+names record: dropped specification/requirements/a/x.md
+3 citations rewritten in 2 files
+
+
+======================================================================
+FAIL: test_cited_lists_an_id_only_where_the_check_reads_it (test_reference_scope.ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it)
+`--cited` lists an id where the check reads it as one: in the prose of a Markdown page,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 501, in test_cited_lists_an_id_only_where_the_check_reads_it
+    self.assertEqual(listed(self.definition, "REQ-001"), [(page, 3), (page, 10)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('sp[21 chars]nts/citer.md', 3)] != [('sp[21 chars]nts/citer.md', 3), ('specification/requirements/citer.md', 10)]
+
+Second list contains 1 additional elements.
+First extra element 1:
+('specification/requirements/citer.md', 10)
+
+- [('specification/requirements/citer.md', 3)]
+?                                            ^
+
++ [('specification/requirements/citer.md', 3),
+?                                            ^
+
++  ('specification/requirements/citer.md', 10)]
+
+======================================================================
+FAIL: test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/notes.txt')
+`--cited` of a target that does not exist lists the citations of it the check reads,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 634, in test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist
+    self.assertEqual(code, 0, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {
+  "error": "--cited specification/requirements/notes.txt: specification/requirements/notes.txt names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+
+
+======================================================================
+FAIL: test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='ROADMAP')
+`--cited` of a target that does not exist lists the citations of it the check reads,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 634, in test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist
+    self.assertEqual(code, 0, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {
+  "error": "--cited ROADMAP: no page declares or holds ROADMAP"
+}
+
+
+======================================================================
+FAIL: test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/gone.md')
+`--cited` of a target that does not exist lists the citations of it the check reads,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 634, in test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist
+    self.assertEqual(code, 0, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {
+  "error": "--cited specification/requirements/gone.md: specification/requirements/gone.md names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+
+
+======================================================================
+FAIL: test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/water.md#gone-heading')
+`--cited` of a target that does not exist lists the citations of it the check reads,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 634, in test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist
+    self.assertEqual(code, 0, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {
+  "error": "--cited specification/requirements/water.md#gone-heading: gone-heading names no heading, alias or id of specification/requirements/water.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists"
+}
+
+
+======================================================================
+FAIL: test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist (test_reference_scope.ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist) (target='specification/requirements/notes.txt#x')
+`--cited` of a target that does not exist lists the citations of it the check reads,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 648, in test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist
+    self.assertIn(words, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'no Markdown or HTML page' not found in '{\n  "error": "--cited specification/requirements/notes.txt#x: specification/requirements/notes.txt names no page: it is neither a path from the Product\'s root, a page on a declared surface nor a standard of the method"\n}\n'
+
+======================================================================
+FAIL: test_a_every_line_has_one_outcome_across_all_readers (test_reference_scope.ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers) (line=55, text='See [k](gone.md) between copied markers.')
+The classification law across every reader: on one page holding each form and each
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1537, in test_a_every_line_has_one_outcome_across_all_readers
+    self.assertEqual(outcomes, [expected[number]] if number in expected else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['breach']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'breach'
+
+- []
++ ['breach']
+
+======================================================================
+FAIL: test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/a/x.md', new='specification/requirements/b/x.md')
+The named-command law, sharpened (rc.16, item 3): after each command a message names, run
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1611, in test_no_command_a_message_names_turns_a_live_citation_dead
+    self.assertEqual(live & set(dead_after), set(), text + "\n" + render_text(after))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('specification/requirements/b/x.md', 3)
+('specification/requirements/b/x.md', 5) : change: specification/requirements/b/x.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/b/x.md:5: terms.md#words -> ../a/terms.md#words
+change: specification/requirements/m.md:3: a/x.md -> b/x.md
+names record: dropped specification/requirements/a/x.md
+3 citations rewritten in 2 files
+
+specification/requirements/b/x.md:3: dead-citation: ../a/notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/a/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/a/notes.txt, which the link's path names, does not exist
+specification/requirements/b/x.md:5: dead-citation: ../a/terms.md#words: write [the terms](terms.md#words): words is now in specification/requirements/b/terms.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/a/terms.md specification/requirements/b/terms.md --write` rewrites every citer of what moved from it; specification/requirements/a/terms.md, which the link's path names, does not exist
+stdo_default.names.json:31: dead-citation: specification/requirements/a/terms.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/a/terms.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/a/terms.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/a/terms.md`: the names record lists specification/requirements/a/terms.md, which no declared surface reads now
+3 breaches in 2 of 16 checked files; checked files by place: authored 14, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=1, operation='--cited')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: listed; dead: refused, exit 2' != 'live: listed; dead: listed'
+- live: listed; dead: refused, exit 2
+?                     ^^^^   --------
++ live: listed; dead: listed
+?                     ^^ +
+ : Markdown link → page, no fragment
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=2, operation='--cited')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: listed; dead: refused, exit 2' != 'live: listed; dead: listed'
+- live: listed; dead: refused, exit 2
+?                     ^^^^   --------
++ live: listed; dead: listed
+?                     ^^ +
+ : Markdown link → page, fragment
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=4, operation='--cited')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: listed; dead: refused, exit 2' != 'live: listed; dead: listed'
+- live: listed; dead: refused, exit 2
+?                     ^^^^   --------
++ live: listed; dead: listed
+?                     ^^ +
+ : Markdown link → other file, folder (with or without `/`)
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=5, operation='--cited')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: listed; dead: refused, exit 2' != 'live: listed; dead: listed'
+- live: listed; dead: refused, exit 2
+?                     ^^^^   --------
++ live: listed; dead: listed
+?                     ^^ +
+ : Markdown link → file at the root with no suffix (`ROADMAP`)
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: no destination / no destination / resolve[45 chars]each' != 'live: resolves; dead: breach'
+- live: no destination / no destination / resolves; dead: no destination / no destination / breach
++ live: resolves; dead: breach
+ : Any form between marker lines outside their writer's place or form: a frame pair on another page, a marker with spaces beside it, a bootstrap block in a file that is no declared target
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='--cited')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not listed / not listed / listed' != 'listed'
+- not listed / not listed / listed
++ listed
+ : Any form between marker lines outside their writer's place or form: a frame pair on another page, a marker with spaces beside it, a bootstrap block in a file that is no declared target
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched / untouched / rewritten, exit 0[45 chars]lves' != 'rewritten, exit 0; then resolves'
+- untouched / untouched / rewritten, exit 0; then no destination / no destination / resolves
++ rewritten, exit 0; then resolves
+ : Any form between marker lines outside their writer's place or form: a frame pair on another page, a marker with spaces beside it, a bootstrap block in a file that is no declared target
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=36, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1393, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not recorded' != 'names recorded'
+- not recorded
+?  ^^
++ names recorded
+?  ^^^^
+ : Any form between marker lines outside their writer's place or form: a frame pair on another page, a marker with spaces beside it, a bootstrap block in a file that is no declared target
+
+----------------------------------------------------------------------
+Ran 39 tests in 6.950s
+
+FAILED (failures=18)
+exit 1

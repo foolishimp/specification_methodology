@@ -1,0 +1,50 @@
+$ stdo --version
+stdo 3.3.0rc16
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/delivery.md#delivery
+add: specification/requirements/q.md#kept
+add: specification/requirements/q.md#q
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+### notes.txt removed: expect three breaches, delivery.md lines 3, 3 and 5
+$ stdo check-references --definition stdo_default.json
+specification/requirements/delivery.md:3: dead-citation: gone.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/delivery.md:3: dead-citation: q.md#gone-heading: where the heading was renamed, write its earlier anchor as an alias, <a id="gone-heading"></a>, on the line directly after it in specification/requirements/q.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/q.md, the page the link's path names, which holds no heading, alias or id gone-heading
+specification/requirements/delivery.md:5: dead-citation: notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/notes.txt, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]
+### expect each listed, exit 0: notes.txt by its path from the root, gone.md, q.md#gone-heading
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/notes.txt
+specification/requirements/delivery.md:5: link: notes.txt
+1 citations of specification/requirements/notes.txt
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/gone.md
+specification/requirements/delivery.md:3: link: gone.md
+1 citations of specification/requirements/gone.md
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/q.md#gone-heading
+specification/requirements/delivery.md:3: link: q.md#gone-heading
+1 citations of specification/requirements/q.md#gone-heading
+[exit=0]
+### expect exit 2: notes.txt by a name alone, a page nothing cites, a heading nothing cites
+$ stdo check-references --definition stdo_default.json --cited notes.txt
+{
+  "error": "--cited notes.txt: notes.txt names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method, and no citation the check reads names notes.txt from the Product's root"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/nothing.md
+{
+  "error": "--cited specification/requirements/nothing.md: specification/requirements/nothing.md names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method, and no citation the check reads names specification/requirements/nothing.md from the Product's root"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/q.md#no-such-heading
+{
+  "error": "--cited specification/requirements/q.md#no-such-heading: no-such-heading names no heading, alias or id of specification/requirements/q.md, and no citation the check reads names it; a heading renamed without an alias leaves its citers as dead citations, which check-references and --cited list"
+}
+[exit=2]

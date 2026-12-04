@@ -1,0 +1,152 @@
+test_a_position_in_code_is_not_reported_and_one_after_it_is (test_reference_binding.CommonMarkCode.test_a_position_in_code_is_not_reported_and_one_after_it_is) ... ok
+test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) ... 
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [nested-backticks] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [backticks-in-tildes] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [tildes-in-backticks] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [longer-close] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [info-string-is-no-close] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [indented-code] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [comment-over-lines] ... ERROR
+  test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [code-span-of-two] ... ERROR
+test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing (test_reference_binding.InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing) ... ERROR
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [nested-backticks]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [backticks-in-tildes]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [tildes-in-backticks]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [longer-close]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [info-string-is-no-close]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [indented-code]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [comment-over-lines]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it (test_reference_binding.CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it) [code-span-of-two]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4169, in test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it
+    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/policy.md#hidden: hidden names no heading, alias or id of specification/requirements/policy.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+======================================================================
+ERROR: test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing (test_reference_binding.InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 4117, in test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing
+    listing = cited_by(definition, "specification/requirements/stock.md#hidden-shelf")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5976, in cited_by
+    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.16-work/old-src/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 5904, in _cited_target
+    raise StdoError(
+    ...<2 lines>...
+    )
+stdo_toolchain.errors.StdoError: --cited specification/requirements/stock.md#hidden-shelf: hidden-shelf names no heading, alias or id of specification/requirements/stock.md; a heading renamed without an alias leaves its citers as dead citations, which check-references lists
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.181s
+
+FAILED (errors=9)
+exit 1

@@ -1,0 +1,19 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p10.md#p10
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p10.md:3: dead-citation: gone.mp4: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.mp4 <new page> --write` rewrites every citer of it: specification/requirements/gone.mp4, which the link's path names, does not exist
+specification/requirements/p10.md:5: dead-citation: gone.mp3: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.mp3 <new page> --write` rewrites every citer of it: specification/requirements/gone.mp3, which the link's path names, does not exist
+specification/requirements/p10.md:7: dead-citation: gone-frame.html: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/gone-frame.html <new page> --write` rewrites every citer of it: specification/requirements/gone-frame.html, which the link's path names, does not exist
+specification/requirements/p10.md:9: dead-citation: gone@2x.png: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone@2x.png <new page> --write` rewrites every citer of it: specification/requirements/gone@2x.png, which the link's path names, does not exist
+specification/requirements/p10.md:11: dead-citation: gone.css: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.css <new page> --write` rewrites every citer of it: specification/requirements/gone.css, which the link's path names, does not exist
+specification/requirements/p10.md:13: dead-citation: gone.svg: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.svg <new page> --write` rewrites every citer of it: specification/requirements/gone.svg, which the link's path names, does not exist
+specification/requirements/p10.md:15: dead-citation: gone-a.html: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/gone-a.html <new page> --write` rewrites every citer of it: specification/requirements/gone-a.html, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+7 breaches in 1 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 7, double-declaration 0, unlinked-citation 0
+[exit=1]

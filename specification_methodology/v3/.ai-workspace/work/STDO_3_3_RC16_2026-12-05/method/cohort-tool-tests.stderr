@@ -1,0 +1,33 @@
+test_archive_is_bound_and_its_members_lie_under_the_product_directory (__main__.Companions.test_archive_is_bound_and_its_members_lie_under_the_product_directory) ... ok
+test_draft_records_a_missing_archive_as_pending_and_final_refuses (__main__.Companions.test_draft_records_a_missing_archive_as_pending_and_final_refuses) ... ok
+test_final_needs_a_plan_row_for_each_companion (__main__.Companions.test_final_needs_a_plan_row_for_each_companion) ... ok
+test_acceptance_is_recorded_under_the_dispositions (__main__.Final.test_acceptance_is_recorded_under_the_dispositions) ... ok
+test_awaiting_record_needs_acceptance_of_that_record_by_digest (__main__.Final.test_awaiting_record_needs_acceptance_of_that_record_by_digest) ... ok
+test_awaiting_standing_is_never_copied (__main__.Final.test_awaiting_standing_is_never_copied) ... ok
+test_carrier_targets_the_plan_carrier_commit (__main__.Final.test_carrier_targets_the_plan_carrier_commit) ... ok
+test_cli_final_without_decision_refuses_and_writes_nothing (__main__.Final.test_cli_final_without_decision_refuses_and_writes_nothing) ... ok
+test_cli_final_without_repository_refuses_and_writes_nothing (__main__.Final.test_cli_final_without_repository_refuses_and_writes_nothing) ... ok
+test_commit_role_comes_from_the_plan (__main__.Final.test_commit_role_comes_from_the_plan) ... ok
+test_companion_refs_target_their_own_commit (__main__.Final.test_companion_refs_target_their_own_commit) ... ok
+test_complete_inputs_bind_the_contract (__main__.Final.test_complete_inputs_bind_the_contract) ... ok
+test_decision_is_bound_by_path_and_digest (__main__.Final.test_decision_is_bound_by_path_and_digest) ... ok
+test_decision_must_bind_each_record (__main__.Final.test_decision_must_bind_each_record) ... ok
+test_decision_must_decide_and_accept (__main__.Final.test_decision_must_decide_and_accept) ... ok
+test_dispositions_are_read_in_the_kind_the_derivation_writes (__main__.Final.test_dispositions_are_read_in_the_kind_the_derivation_writes)
+The derivation writes stdo.successor-dispositions/2, which adds the claims conserved by rule; the ... ok
+test_dispositions_need_lawful_values (__main__.Final.test_dispositions_need_lawful_values) ... ok
+test_final_record_names_the_cut_native_cut (__main__.Final.test_final_record_names_the_cut_native_cut) ... ok
+test_plan_must_carry_the_version_line_selector (__main__.Final.test_plan_must_carry_the_version_line_selector) ... ok
+test_plan_needs_prepared_objects_and_absent_immutable_tags (__main__.Final.test_plan_needs_prepared_objects_and_absent_immutable_tags) ... ok
+test_plan_objects_must_be_40_lowercase_hexadecimal_characters (__main__.Final.test_plan_objects_must_be_40_lowercase_hexadecimal_characters) ... ok
+test_plan_objects_must_exist_and_peel_in_the_repository (__main__.Final.test_plan_objects_must_exist_and_peel_in_the_repository) ... ok
+test_qualification_must_have_passed (__main__.Final.test_qualification_must_have_passed) ... ok
+test_qualification_must_identify_the_disposition_record (__main__.Final.test_qualification_must_identify_the_disposition_record) ... ok
+test_qualification_must_list_its_evidence_files (__main__.Final.test_qualification_must_list_its_evidence_files) ... ok
+test_qualified_file_bytes_must_match (__main__.Final.test_qualified_file_bytes_must_match) ... ok
+test_remote_must_match_the_plan (__main__.Final.test_remote_must_match_the_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 5.863s
+
+OK

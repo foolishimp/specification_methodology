@@ -1,0 +1,67 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/glossary.md#glossary-of-a
+add: specification/requirements/a/x.md#berths
+add: specification/requirements/a/x.md#tide-windows
+add: specification/requirements/a/x.md#x
+add: specification/requirements/b/y.md#y
+add: specification/requirements/c.md#c
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/y.md:3: dead-citation: glossary.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/glossary.md <new page> --write` rewrites every citer of it: specification/requirements/b/glossary.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+### the Tide windows section moved from a/x.md to b/y.md
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/b/y.md#tide-windows
+keep, no longer held and reported by the check: specification/requirements/a/x.md#tide-windows
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/y.md:3: dead-citation: glossary.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/glossary.md <new page> --write` rewrites every citer of it: specification/requirements/b/glossary.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/b/y.md:7: dead-citation: notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/b/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/b/notes.txt, which the link's path names, does not exist
+specification/requirements/c.md:3: dead-citation: a/x.md#tide-windows: write [tide windows](b/y.md#tide-windows): tide-windows is now in specification/requirements/b/y.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/a/x.md --write` rewrites every citer of what moved from it; resolved against specification/requirements/a/x.md, the page the link's path names, which holds no heading, alias or id tide-windows
+stdo_default.names.json:53: dead-citation: specification/requirements/a/x.md#tide-windows: `stdo retarget --definition stdo_default.json specification/requirements/a/x.md#tide-windows specification/requirements/b/y.md#tide-windows --write` rewrites its citers and drops it here: tide-windows is now in specification/requirements/b/y.md, and an alias names a place in its own page only
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+4 breaches in 3 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]
+### the command the message names: stdo retarget --definition stdo_default.json specification/requirements/a/x.md --write
+$ stdo retarget --definition stdo_default.json specification/requirements/a/x.md --write
+change: specification/requirements/b/y.md:7: notes.txt -> ../a/notes.txt
+change: specification/requirements/c.md:3: a/x.md#tide-windows -> b/y.md#tide-windows
+names record: dropped specification/requirements/a/x.md#tide-windows
+2 citations rewritten in 2 files
+[exit=0]
+### file specification/requirements/b/y.md
+# Y
+
+See [the glossary](glossary.md).
+
+## Tide windows
+
+See [the notes](../a/notes.txt).
+### file specification/requirements/c.md
+# C
+
+See [tide windows](b/y.md#tide-windows).
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/y.md:3: dead-citation: glossary.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/glossary.md <new page> --write` rewrites every citer of it: specification/requirements/b/glossary.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
