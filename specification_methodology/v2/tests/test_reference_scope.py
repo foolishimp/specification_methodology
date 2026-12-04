@@ -1709,3 +1709,264 @@ class ScopeProperties(unittest.TestCase):
                 code, text = run_named(b.definition, advice, new_page=new)
                 self.assertEqual(code, 0, advice + "\n" + text)
                 self.assertEqual(b.after(page, line), "resolves")
+
+
+# A decision record that declares two ids, active: the names record keeps its names and ids until it
+# is superseded, when no page whose names the record keeps declares them (install check 5's r6).
+ADR = "# ADR-077 Catalogue store\n\n| Field | Value |\n|---|---|\n| `Status:` | `active` |\n\n## Decision\n\n- DEC-077: one store.\n"
+ADR_PAGE = "build_tenants/main/design/adrs/ADR-077.md"
+
+
+def record_text(b: Bench) -> str:
+    return rb.names_path(b.definition).read_text(encoding="utf-8")
+
+
+def record_values(b: Bench) -> "rb._Names":
+    return rb._read_names(rb.definition_surfaces(b.definition))
+
+
+def rendered(b: Bench, pages: dict, record: "rb._Names") -> str:
+    """The record as `record-names` writes it, with these pages and the ids, withdrawn ids and basis
+    names of `record` as read."""
+    return rb._names_document(b.definition.name, pages, record.ids, record.basis, record.withdrawn)
+
+
+def with_changes(record: "rb._Names", names: dict) -> dict:
+    """The record's pages with the changes `retarget`'s result lists, and no other."""
+    pages = {page: set(listed) for page, listed in record.pages.items()}
+    for key in names.get("dropped", []):
+        page, hashed, name = key.partition("#")
+        if hashed:
+            pages[page].discard(name)
+        else:
+            pages.pop(page)
+    for key in names.get("recorded", []):
+        page, hashed, name = key.partition("#")
+        pages.setdefault(page, set())
+        if hashed:
+            pages[page].add(name)
+    return pages
+
+
+class RetargetNamesRecord(unittest.TestCase):
+    """The law on the names record, for `stdo retarget --write`: it changes the entries of the pages
+    the move names and no other. The old page's entry loses each name the move carried, or leaves
+    whole where the old page is gone; each page those names went to then lists every name it holds
+    now. Every other page's entry, the ids, the withdrawn ids and the basis's names stay byte-equal,
+    so it withdraws and restores no id. It lists each change, and a dry run lists the same and writes
+    nothing; a record not as `record-names` writes it is left as it is; where there is none, none is
+    written."""
+
+    maxDiff = None
+
+    def fees(self, b: Bench) -> str:
+        """fees.md and the page that cites its heading, before the names record is written."""
+        b.page("fees.md", "# Fees\n\n## Scope\n\nFees.\n")
+        return b.page("cite.md", "# Cite\n\nSee [fees](fees.md#scope).\n")
+
+    def move_fees(self, b: Bench) -> dict:
+        b.move(f"{REQ}/fees.md", f"{REQ}/moved/fees.md")
+        result = b.retarget(f"{REQ}/fees.md", f"{REQ}/moved/fees.md")
+        self.assertIsInstance(result, dict, result)
+        return result
+
+    def test_an_unrelated_page_with_unrecorded_names_is_left_as_the_record_had_it(self) -> None:
+        """rc.17's closing read: `retarget --write` wrote the record whole and recorded the names of a
+        page the move did not name."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            self.fees(b)
+            b.page("other.md", "# Other\n\nText.\n")
+            b.names()
+            b.page("other.md", "# Other\n\n## Fresh heading\n\nText.\n")
+            b.page("unrelated.md", "# Unrelated\n\n## Fresh\n\nText.\n")
+            before = record_values(b)
+            result = self.move_fees(b)
+            pages = {page: set(names) for page, names in before.pages.items()}
+            pages[f"{REQ}/moved/fees.md"] = pages.pop(f"{REQ}/fees.md")
+            self.assertEqual(record_text(b), rendered(b, pages, before), rt.render(result))
+            self.assertEqual(exit_status(result), 0, rt.render(result))
+            # the record is not current for the unrelated names, as it was not before the move
+            reason = check_as_found(b.definition)["names_record"].get("reason", "")
+            self.assertIn("3 names the pages hold are not recorded, such as specification/requirements/other.md#fresh-heading",
+                          reason)
+
+    def test_an_id_that_left_the_kept_pages_is_not_withdrawn(self) -> None:
+        """A decision record superseded after the record was written: no page whose names the record
+        keeps declares its ids now. `record-names --write` would withdraw them; `retarget` does not."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            self.fees(b)
+            write(b.root / ADR_PAGE, ADR)
+            b.names()
+            write(b.root / ADR_PAGE, ADR.replace("`active`", "`superseded`"))
+            before = record_values(b)
+            self.assertEqual((before.ids, before.withdrawn), (("ADR-077", "DEC-077"), ()))
+            result = self.move_fees(b)
+            after = record_values(b)
+            self.assertEqual((after.ids, after.withdrawn), (("ADR-077", "DEC-077"), ()), rt.render(result))
+            self.assertIn(ADR_PAGE, after.pages)
+            self.assertNotIn("withdrawn", json.loads(record_text(b)))
+
+    def test_the_withdrawn_set_is_byte_equal(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            withdrawn(b)
+            self.fees(b)
+            write(b.root / ADR_PAGE, ADR)
+            b.names()
+            write(b.root / ADR_PAGE, ADR.replace("`active`", "`superseded`"))
+            block = lambda text: text.split('  "withdrawn": [', 1)[1].split("  ],", 1)[0]
+            before = record_text(b)
+            self.assertEqual(json.loads(before)["withdrawn"], ["REQ-LOAN-002"])
+            result = self.move_fees(b)
+            self.assertEqual(block(record_text(b)), block(before), rt.render(result))
+
+    def test_a_record_with_an_id_declared_again_is_not_rewritten_elsewhere(self) -> None:
+        """REQ-LOAN-002 withdrawn and declared again at another element, which `record-names` lists
+        and refuses to restore: `retarget` changes only the moved page's entries, and the check and
+        `record-names` still report the declaration."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            loans = withdrawn(b)
+            self.fees(b)
+            b.names()
+            b.page("loans.md", LOANS + "\n## REQ-LOAN-002 Penalties\n\nOther.\n")
+            before = record_values(b)
+            result = self.move_fees(b)
+            pages = {page: set(names) for page, names in before.pages.items()}
+            pages[f"{REQ}/moved/fees.md"] = pages.pop(f"{REQ}/fees.md")
+            self.assertEqual(record_text(b), rendered(b, pages, before), rt.render(result))
+            self.assertEqual(exit_status(result), 0, rt.render(result))
+            code, output = run_main_as_found("record-names", "--definition", str(b.definition))
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"declared again though withdrawn: REQ-LOAN-002 at {loans}:7", output)
+            self.assertEqual(b.judged(loans, 7), "breach")
+
+    def test_each_change_is_listed_and_a_dry_run_lists_the_same(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            self.fees(b)
+            b.names()
+            b.move(f"{REQ}/fees.md", f"{REQ}/moved/fees.md")
+            # the moved page gained a heading on the way, which the new page's entry records as it stands
+            b.page("fees.md", "# Fees\n\n## Scope\n\nFees.\n\n## Bands\n\nBands.\n", folder=f"{REQ}/moved")
+            before_text, before = record_text(b), record_values(b)
+            dry = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/moved/fees.md")
+            self.assertEqual(record_text(b), before_text)
+            moved = f"{REQ}/moved/fees.md"
+            recorded = [moved, f"{moved}#bands", f"{moved}#fees", f"{moved}#scope"]
+            self.assertEqual(dry["names_record"],
+                             {"would_drop": [f"{REQ}/fees.md"], "would_record": recorded, "refused": []})
+            self.assertIn(f"names record: would record {', '.join(recorded)}", rt.render(dry))
+            done = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/moved/fees.md", write=True)
+            self.assertEqual(done["names_record"], {"dropped": [f"{REQ}/fees.md"], "recorded": recorded, "refused": []})
+            self.assertIn(f"names record: recorded {', '.join(recorded)}", rt.render(done))
+            # the record holds exactly the listed changes
+            self.assertEqual(record_text(b), rendered(b, with_changes(before, done["names_record"]), before))
+
+    def test_where_there_is_no_names_record_none_is_written(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            self.fees(b)
+            b.names()
+            rb.names_path(b.definition).unlink()
+            result = self.move_fees(b)
+            self.assertEqual((result["names_record"], rb.names_path(b.definition).exists()), ({}, False))
+
+    def test_a_record_not_as_record_names_writes_it_is_left_as_it_is(self) -> None:
+        """Its entries cannot be kept byte-equal while others change, so none is changed: the command
+        lists why and exits 1, and `record-names` writes it again."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            self.fees(b)
+            b.names()
+            path = rb.names_path(b.definition)
+            path.write_text(json.dumps(json.loads(path.read_text()), indent=4) + "\n", encoding="utf-8")
+            before = path.read_bytes()
+            result = self.move_fees(b)
+            self.assertEqual(path.read_bytes(), before, rt.render(result))
+            [refused] = result["names_record"]["refused"]
+            self.assertIn("is not as stdo record-names writes it", refused)
+            self.assertIn("`stdo record-names --definition stdo_default.json --write`", refused)
+            self.assertEqual(exit_status(result), 1)
+
+    def test_the_named_command_leaves_the_record_current_for_the_moved_names(self) -> None:
+        """With the record current before the move, the command the check's message names, run as
+        written and with no `record-names` after it, leaves no report that the record is not current:
+        the moved page is recorded as it stands, a renamed heading included."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            page = self.fees(b)
+            b.names()
+            self.assertTrue(check_as_found(b.definition)["valid"])
+            b.move(f"{REQ}/fees.md", f"{REQ}/moved/fees.md")
+            b.page("fees.md", "# Fees\n\n## Scope\n\nFees.\n\n## Renamed bands\n\nBands.\n", folder=f"{REQ}/moved")
+            code, text = run_named(b.definition, advice_at(check_as_found(b.definition), page, 3),
+                                   new_page=f"{REQ}/moved/fees.md")
+            self.assertEqual(code, 0, text)
+            report = check_as_found(b.definition)
+            self.assertEqual((report["names_record"].get("reason"), report["invalid"], report["valid"]),
+                             (None, [], True), render_text(report))
+
+    def test_the_law_over_every_move_the_outcome_table_runs(self) -> None:
+        """Each row of the outcome table whose retarget runs on a names record, run as `ScopeTable`
+        runs it, with, at each `retarget --write`, a page the move does not name added unrecorded, a
+        decision record become superseded, whose ids left the kept pages, and a withdrawn id: the dry
+        run writes nothing and lists the changes the write lists, and the record after is the record
+        before with exactly those changes, byte for byte."""
+        watched = []
+        for number, form, *expected in ROWS:
+            if expected[OPERATIONS.index("retarget")] == "n/a":
+                continue
+            with self.subTest(row=number), tempfile.TemporaryDirectory() as temporary:
+                b = WatchedBench(Path(temporary), self)
+                globals()[f"row_{number}"](b)
+                watched.extend([number] * b.seen)
+        # every row whose retarget writes on a names record: all but rows 5, 6, 8 and 37, which refuse or run
+        # the command a message names
+        self.assertGreaterEqual(len(set(watched)), 31, watched)
+
+
+class WatchedBench(Bench):
+    """A bench whose `retarget` holds the law on the names record at every move it writes."""
+
+    def __init__(self, root: Path, test: unittest.TestCase) -> None:
+        super().__init__(root)
+        self.test = test
+        self.seen = self.calls = 0
+        write(self.root / ADR_PAGE, ADR)
+
+    def retarget(self, old: str, new: str | None) -> dict | str:
+        path = rb.names_path(self.definition)
+        record = record_values(self) if path.is_file() else None
+        if record is None or record.problem:
+            return super().retarget(old, new)
+        self.calls += 1
+        unrelated = f"{REQ}/zz-unrelated-{self.calls}.md"
+        write(self.root / unrelated, "# Zz unrelated\n\n## Zz unrelated heading\n\nText.\n")
+        write(self.root / ADR_PAGE, ADR.replace("`active`", "`superseded`"))
+        text = rb._names_document(self.definition.name, record.pages, record.ids, record.basis,
+                                  set(record.withdrawn) | {"ZZW-077"})
+        path.write_text(text, encoding="utf-8")
+        before = record_values(self)
+        try:
+            dry = retarget(self.definition, old, new, store=self.store)
+        except StdoError:
+            dry = None
+        self.test.assertEqual(path.read_text(encoding="utf-8"), text)
+        result = super().retarget(old, new)
+        if isinstance(result, str):
+            self.test.assertIsNone(dry)
+            self.test.assertEqual(path.read_text(encoding="utf-8"), text)
+            return result
+        self.test.assertIsNotNone(dry)
+        names, would = result["names_record"], dry["names_record"]
+        self.test.assertEqual(
+            (would.get("would_drop", []), would.get("would_record", []), would.get("refused", [])),
+            (names.get("dropped", []), names.get("recorded", []), names.get("refused", [])), rt.render(result))
+        self.test.assertEqual(path.read_text(encoding="utf-8"),
+                              rendered(self, with_changes(before, names), before), rt.render(result))
+        self.test.assertNotIn(unrelated, record_values(self).pages)
+        self.seen += 1
+        return result

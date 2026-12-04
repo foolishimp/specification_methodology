@@ -4797,12 +4797,17 @@ class Retarget(unittest.TestCase):
             )
             self.assertEqual(dry["changes"][1]["label"], "fees, Fee bands")
             self.assertEqual([item["path"] for item in dry["kept"]], ["build_tenants/main/src/evidence/REVIEW.md"])
+            # rc.18: the names record's changes, each listed, the page it became recorded as it stands
+            recorded = ["specification/requirements/fees.md"] + [
+                f"specification/requirements/fees.md#{name}" for name in ("billing", "fee-bands", "fee-bands-for-visitors")]
             self.assertEqual((dry["not_changed"], dry["names_record"]),
-                             ([], {"would_drop": ["specification/requirements/billing.md"]}))
+                             ([], {"would_drop": ["specification/requirements/billing.md"], "would_record": recorded,
+                                   "refused": []}))
             done = retarget(definition, "specification/requirements/billing.md", "specification/requirements/fees.md",
                             write=True)
             self.assertEqual(len(done["written"]), 3)
-            self.assertEqual(done["names_record"], {"dropped": ["specification/requirements/billing.md"], "refused": []})
+            self.assertEqual(done["names_record"], {"dropped": ["specification/requirements/billing.md"],
+                                                    "recorded": recorded, "refused": []})
             self.assertIn("Fees follow [fees, Fee bands](fees.md#fee-bands).",
                           (requirements / "safety.md").read_text())
             # the record keeps the history it cites; the check reads it as such
