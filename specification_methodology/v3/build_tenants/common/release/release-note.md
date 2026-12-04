@@ -393,14 +393,19 @@ the Reference check names, against the cited page's present headings, an
 override's own `uri` against the Product's pages, and reports one that
 resolves to nothing as a dead citation, as it reports a cited id that no
 page of the Product and no standard of the basis declares, such as
-`REQ-LOAN-099` beside a declared `REQ-LOAN-001`, and a link to a page that
-does not exist, with or without a fragment; where another page of the
+`REQ-LOAN-099` beside a declared `REQ-LOAN-001`, and a link or image to a
+page, to a file of any other kind or to a folder that does not exist, with
+or without a fragment, its query no part of the path; it checks no fragment
+of a file that is no Markdown or HTML page. Where another page of the
 Product now holds a heading a link names, the message gives the link to
-write. `--cited` lists what cites a page, a heading or an id, a heading's
-citers by the id it opens with too and a page's by each field of the
-Product Definition that locates it, so an author sees a rename's or a
-move's citers before making it; `stdo retarget` moves a page the definition
-locates with those fields. A plain citation binds the longest heading
+write. `--cited` lists what cites a page, another file, a folder, a heading
+or an id, a heading's citers by the id it opens with too and a page's by
+each field of the Product Definition that locates it, so an author sees a
+rename's or a move's citers before making it; `stdo retarget` moves a page
+the definition locates with those fields, and rewrites only the path of
+each citation it moves, and the fragment where it names a moved heading,
+keeping a query, title, angle brackets, escapes and percent-encoding as
+written. A plain citation binds the longest heading
 whose words it carries; words that two headings of one member hold cite
 neither and are reported. A heading, anchor, alias, id or row inside a
 fenced block, a code span or an HTML comment declares nothing. It reads a
@@ -513,8 +518,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 321,807 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 290,889 words, 67 files |
+| whole payload | 456,324 words, 77 files | 321,995 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 291,009 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution

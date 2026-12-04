@@ -1483,6 +1483,8 @@ class DeclaredIds(unittest.TestCase):
                     "plain_id": "index-plain",
                 }]}, indent=2) + "\n",
             )
+            # the record the design's link names: a link to a file of any kind must resolve
+            write(src / "indexes/corpus-3.1.0-rc.2-index-v2/RECORD.json", "{}\n")
             write(src / "data.json", '{"id": "authored-2.0.0-v9"}\n')
             write(src / "fixtures/CATALOG.json", '{"id": "fixture-1.0.0-v1"}\n')
             write(root / ".gitattributes", "build_tenants/main/src/indexes/CATALOG.json linguist-generated\n"

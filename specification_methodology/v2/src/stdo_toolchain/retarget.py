@@ -9,13 +9,16 @@ never into a record, a generated region, another Product's tree or the basis.
 
 from __future__ import annotations
 
+import html
+import json
 import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
+from . import commonmark as _md
 from . import reference_binding as rb
 from .errors import StdoError
 
@@ -26,6 +29,13 @@ _UNWRITABLE = (
     "the new path holds a space, a parenthesis or an angle bracket, which a bare path or an HTML "
     "anchor's path cannot carry; cite the page by a Markdown link, whose destination in angle "
     "brackets holds it"
+)
+
+# Why a Markdown link that needs angle brackets for its new path keeps its old form: what
+# follows the path holds what a destination in angle brackets cannot carry as written.
+_UNBRACKETED = (
+    "the new path needs angle brackets, and the link's query or fragment holds an angle bracket or a "
+    "line end, which a destination in angle brackets cannot carry as written; rewrite it by hand"
 )
 
 # A token that may name a page by its path, in prose or code.
@@ -76,6 +86,8 @@ def _page(bound: Any, pages: Any, value: str, what: str, exists: bool) -> Path:
     if not value or not rb._within(page, bound.root):
         raise StdoError(f"retarget: {what} {value!r} is no path from the Product's root")
     read = page in pages.texts and pages.place_of[page] not in rb.SKIPPED_PLACES
+    if exists and not read and rb._whole(page) and page.exists():
+        return page  # a file of another kind or a folder is cited whole: it need only exist
     if exists and not read and not page.is_file():
         raise StdoError(f"retarget: {what} {value} does not exist; move the text first, then retarget its citers")
     if exists and not read:
@@ -91,7 +103,7 @@ def _declared_move(bound: Any, old: str, new: str | None) -> tuple[Path, Path] |
     """A page the definition declares, as a surface or a located page, whose text moved to a
     page that exists: the old page and its new place, which the rewritten fields declare. The
     new place is read as the rewritten definition declares it; None for any other move."""
-    if new is None or "#" in old or "#" in new or not rb._CITED_PAGE.search(old):
+    if new is None or "#" in old or "#" in new or not rb.path_target(old, bound.root):
         return None
     root = bound.root
     old_page = Path(os.path.normpath(root / old.removeprefix("./")))
@@ -111,7 +123,7 @@ def _command(bound: Any) -> str:
 
 
 def _move(bound: Any, pages: Any, targets: Any, old: str, new: str | None) -> _Move:
-    if "#" not in old and not rb._CITED_PAGE.search(old):
+    if "#" not in old and not rb.path_target(old, bound.root):
         # an id: it is never renamed, and resolves wherever it is declared; the links to the
         # heading it opens are what a move leaves behind
         if new is not None:
@@ -147,7 +159,7 @@ def _cited_anchor(citation: Any) -> str | None:
     name, or the anchor of its words; None for a citation of a page alone."""
     if citation.anchors and citation.anchors[0]:
         return citation.anchors[0]
-    if citation.form == "link" and "#" in citation.text:
+    if citation.form == "link" and citation.anchors[:1] == ("",) and "#" in citation.text:
         # text written as a link that CommonMark reads as none, which resolves to nothing: its
         # fragment as written
         return unquote(citation.text.partition("#")[2]) or None
@@ -156,17 +168,69 @@ def _cited_anchor(citation: Any) -> str | None:
     return None
 
 
+def _decoder(citation: Any) -> Any:
+    """How the form a citation is written in reads its text: a Markdown link's destination by
+    CommonMark, a field by JSON, an HTML element's `href` and a page's path in angle brackets by
+    HTML, and a bare path as written. None for text that does not read whole."""
+    if citation.syntax == "markdown":
+        return _md.decoded
+    if citation.form == "field":
+        def field_text(text: str) -> str | None:
+            try:
+                value = json.loads(f'"{text}"')
+            except ValueError:
+                return None
+            return value if isinstance(value, str) else None
+        return field_text
+    if citation.form == "path":
+        return lambda text: text
+    return html.unescape
+
+
+def _cut(written: str, read: str, decode: Any, at: int) -> int | None:
+    """The offset in `written` whose two sides read as `read` up to `at` and from it; None where
+    none does, as inside an escape."""
+    for offset in range(len(written) + 1):
+        if decode(written[:offset]) == read[:at] and decode(written[offset:]) == read[at:]:
+            return offset
+    return None
+
+
+def _parts(written: str, decode: Any) -> tuple[str, str, str] | None:
+    """A destination as written, without angle brackets, split where a URL reads its parts: its
+    path, its query from the `?` and its fragment from the `#`, each as written, escapes and
+    entities included. None where it cannot be split so that each part reads as its own."""
+    read = decode(written)
+    if read is None:
+        return None
+    hashed = read.find("#")
+    fragment = hashed if hashed >= 0 else len(read)
+    asked = read.find("?", 0, fragment)
+    query = asked if asked >= 0 else fragment
+    path_end, fragment_start = _cut(written, read, decode, query), _cut(written, read, decode, fragment)
+    if path_end is None or fragment_start is None or path_end > fragment_start:
+        return None
+    return written[:path_end], written[path_end:fragment_start], written[fragment_start:]
+
+
 def _destination(
     citation: Any, written: str, page: Path, anchor: str | None, root: Path | None = None
-) -> str | None:
-    """The destination a link, field or bare path writes for `page#anchor`, in the style it was
-    written, a bare path from the Product's root where it was written so. A Markdown link writes
-    a path with a space or a parenthesis in angle brackets, which CommonMark reads as one
-    destination, or percent-encoded where it was written so; None where the path needs
-    characters the form cannot carry: a bare path in prose or an HTML anchor's path with a
-    space, which would read as two words."""
-    bracketed = written.startswith("<") and written.endswith(">")
-    raw = written[1:-1] if bracketed else written
+) -> tuple[str | None, str]:
+    """The destination a link, field or bare path writes for `page#anchor`: the written text with
+    only its path replaced, and its fragment only where it names another anchor now; the query,
+    the rest of the fragment, angle brackets, escapes, entities and percent-encoding stay as
+    written. The new path is written in the style of the old: from the Product's root where it
+    was written so, `./` kept, `%20` for a space where the path was written so, and a Markdown
+    link's destination in angle brackets where the path holds a space or a parenthesis, which
+    CommonMark reads as one destination only there. None, with the reason, where the form cannot
+    carry the path as written: a bare path in prose or an HTML element's path with a space, which
+    would read as two words."""
+    bracketed = citation.syntax == "markdown" and written.startswith("<") and written.endswith(">")
+    decode = _decoder(citation)
+    parts = _parts(written[1:-1] if bracketed else written, decode)
+    if parts is None:
+        return None, "its text could not be placed"
+    raw, query, fragment = parts
     if citation.form == "path" and citation.label == "root" and root is not None:
         relative = rb._shown(page, root)
     elif citation.form == "field" and root is not None:
@@ -181,17 +245,54 @@ def _destination(
             relative = "./" + relative
         if citation.form == "field" and not relative.startswith((".", "/")):
             relative = "./" + relative if raw.startswith("./") else relative
-    value = relative + (f"#{anchor}" if anchor else "")
+    if relative and raw.endswith("/") and not relative.endswith("/"):
+        relative += "/"  # a folder written with its slash keeps it
+    if anchor != _cited_anchor(citation):
+        fragment = f"#{anchor}" if anchor else ""  # the fragment names the anchor the heading has now
+    rest = query + fragment
     if citation.syntax == "markdown":
-        if "%20" in raw and not re.search(r"[()<>]", value):
-            return value.replace(" ", "%20")
-        written_value = rb.markdown_destination(value)
-        return f"<{value}>" if bracketed and not written_value.startswith("<") else written_value
-    if citation.form == "field" and not re.search(r"[<>\n]", relative):
-        return value  # a JSON string holds any path
-    if re.search(r"[\s()<>]", relative):
-        return None
-    return f"<{value}>" if bracketed else value
+        if "%20" in raw and not re.search(r"[()<>]", relative):
+            relative = relative.replace(" ", "%20")
+        if not bracketed and not re.search(r"[\s()<>]", relative):
+            value = relative + rest
+        elif bracketed or not re.search(r"[<>\n]", rest):
+            value = "<" + relative.replace("<", "\\<").replace(">", "\\>") + rest + ">"
+        else:
+            return None, _UNBRACKETED
+    elif citation.form == "field" and not re.search(r"[<>\n]", relative):
+        value = json.dumps(relative, ensure_ascii=False)[1:-1] + rest  # a JSON string holds any path
+    elif re.search(r"[\s()<>]", relative):
+        return None, _UNWRITABLE
+    else:
+        value = relative + rest
+    _verify(citation, decode, written, value, page, anchor, root)
+    return value, ""
+
+
+def _verify(citation: Any, decode: Any, written: str, value: str, page: Path, anchor: str | None,
+            root: Path | None) -> None:
+    """A rewrite reads as the text it replaces but for its path, and its fragment where the anchor
+    changed: its query and fragment as the old text reads them, its path naming the new place.
+    Where it does not, the command stops before it writes anything."""
+    def read(text: str) -> Any:
+        angle = citation.syntax == "markdown" and text.startswith("<") and text.endswith(">")
+        decoded = decode(text[1:-1] if angle else text)
+        return None if decoded is None else urlsplit(decoded)
+
+    old, new = read(written), read(value)
+    if old is not None and new is not None:
+        path = unquote(new.path)
+        from_root = root is not None and (citation.form == "field" or (citation.form == "path" and citation.label == "root"))
+        base = root if from_root else citation.page.parent
+        lands = (Path(os.path.normpath(base / path)) if path else citation.page) == page
+        fragment = (new.fragment == old.fragment if anchor == _cited_anchor(citation)
+                    else unquote(new.fragment) == (anchor or ""))
+        if new.query == old.query and fragment and lands:
+            return
+    raise StdoError(
+        f"retarget: the rewrite of {citation.text} at {rb._shown(citation.page, root or citation.page.parent)}:"
+        f"{citation.line} as {value} would change more than its path; nothing is written"
+    )
 
 
 def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
@@ -215,7 +316,8 @@ def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
 def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any) -> _Plan:
     plan = _Plan()
     moved = rb._Moved(pages, targets, bound.root)
-    old_alive = move.old is not None and move.old in pages.texts
+    # a file of another kind or a folder is there where it exists, read or not
+    old_alive = move.old is not None and (move.old in pages.texts or (rb._whole(move.old) and move.old.exists()))
     root = bound.root
 
     def shown(path: Path) -> str:
@@ -318,10 +420,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}"})
             else:
                 written = text[citation.span[0] : citation.span[1]] if citation.span else ""
-                value = _destination(citation, written, new_page, new_anchor, root) if written else None
+                value, why = (_destination(citation, written, new_page, new_anchor, root) if written
+                              else (None, "its text could not be placed"))
                 if value is None:
-                    plan.not_changed.append({**item, "reason": (
-                        "its text could not be placed" if not written else _UNWRITABLE)})
+                    plan.not_changed.append({**item, "reason": why})
                     continue
                 plan.edit(path, citation.span, value)
                 change = {**item, "to": value}
@@ -359,8 +461,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if citation.form != "link" or citation.span is None or citation.target.exists() or citation.target == page:
                 continue
             written = text[citation.span[0] : citation.span[1]]
-            # the path the link's destination names, as the link reader decodes it
-            path_part = unquote(citation.text.partition("#")[0])
+            # the path the link's destination names, as the link reader decodes it, its query no part of it
+            path_part = unquote(citation.text.partition("#")[0].partition("?")[0])
             from_old = Path(os.path.normpath(move.old.parent / path_part))
             target = move.new if from_old == move.old and move.new is not None else from_old
             if not path_part or target is None or not target.exists():
@@ -368,9 +470,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
                 continue
             item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
-            value = _destination(citation, written, target, citation.anchors[0] if citation.anchors else None)
+            value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:
-                plan.not_changed.append({**item, "reason": _UNWRITABLE})
+                plan.not_changed.append({**item, "reason": why})
                 continue
             plan.edit(page, citation.span, value)
             plan.changes.append({**item, "to": value})
@@ -403,6 +505,8 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
             if line in skip:
                 continue
             written = match[1]
+            if not move.old.suffix and "/" not in written and text[match.end(1) : match.end(1) + 1] != "/":
+                continue  # a word of prose, such as "assets", names no path
             if move.kind == "heading" and not written:
                 if path != move.old:
                     continue
@@ -474,6 +578,9 @@ def retarget(
     if move.old is not None and not os.path.lexists(move.old):
         if record is None or record.problem:
             move.known, move.unread = False, f"no names record is read to list {rb._shown(move.old, bound.root)}"
+        elif rb._shown(move.old, bound.root) not in record.pages and move.old.suffix not in rb._MARKDOWN_SUFFIXES:
+            move.known, move.unread = False, (
+                f"{rb._shown(move.old, bound.root)} is no Markdown page, which alone the names record lists")
         elif rb._shown(move.old, bound.root) not in record.pages:
             move.known, move.unread = False, f"the names record never listed {rb._shown(move.old, bound.root)}"
     if move.old is not None and not os.path.lexists(move.old):

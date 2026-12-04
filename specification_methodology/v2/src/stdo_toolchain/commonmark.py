@@ -418,6 +418,12 @@ def plain(text: str) -> str:
     return _words(tokens[0].children or []) if tokens else ""
 
 
+def decoded(written: str) -> str:
+    """A link destination's text, written without its angle brackets, as CommonMark reads it: its
+    backslash escapes and entity references decoded."""
+    return unescapeAll(written)
+
+
 def slug(words: str) -> str:
     """A heading's anchor from its words as rendered, by the frame generator's rule, which
     GitHub also uses: small letters, marks dropped, each space a hyphen."""

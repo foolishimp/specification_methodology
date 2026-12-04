@@ -134,7 +134,7 @@ import unicodedata
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlparse, urlsplit
 
 from .constants import (
     BOOTSTRAP_END,
@@ -2152,6 +2152,7 @@ def _numbered_anchors(
         if link.span is None:
             continue
         target, hashed, fragment = link.destination.partition("#")
+        target = target.partition("?")[0]
         if hashed and re.match(r"\d", fragment) and (
             page is None or anchors.numbered(page, target, fragment)
         ):
@@ -2579,7 +2580,9 @@ _BY_LABELS = re.compile(
     r"\b[Bb]y\s+(?:[A-Z][A-Za-z0-9]*\s+and\s+)?" + _LABEL_TOKEN + r"(?:\s+and\s+" + _LABEL_TOKEN + r")*"
 )
 _ANOTHER_SECTION = re.compile(r"\s+(?:of|in)\b")
-_PAGE_TARGETS = frozenset({".md", ".markdown", ".html"})
+# A Markdown or HTML page, whose fragments name its anchors; a link to any other file, or to a
+# folder, cites it whole and resolves where it exists.
+_PAGE_TARGETS = frozenset({".md", ".markdown", ".html", ".htm"})
 # A bare path in prose to a page, with or without a fragment, such as
 # `specification/requirements/fees.md#night-fees`; a citation only where it names a page of
 # the Product, from the citing page's folder or else from the Product's root.
@@ -2715,6 +2718,10 @@ class _Targets:
     missing: frozenset[Path] = frozenset()
 
     def anchors(self, page: Path) -> frozenset[str] | None:
+        if page not in self.cache and _whole(page):
+            # a file that is no Markdown or HTML page, or a folder: there where it exists, unread,
+            # with no anchor
+            self.cache[page], self.repeated[page] = (frozenset() if page.exists() else None), {}
         if page not in self.cache:
             found: set[str] | None = None
             repeated: dict[str, tuple[str, ...]] = {}
@@ -2896,33 +2903,36 @@ def _plain_run(
 
 
 def _placeholder_link(destination: str) -> bool:
-    """A relative link to a page whose path or fragment is a template's placeholder."""
+    """A relative link whose path or fragment is a template's placeholder."""
     parsed = urlparse(html.unescape(destination.strip("<>")))
     return (
         not parsed.scheme and not parsed.netloc and bool(_PLACEHOLDER.search(destination))
-        and Path(unquote(parsed.path)).suffix.lower() in _PAGE_TARGETS | {""}
         and bool(parsed.fragment or parsed.path)
     )
 
 
 def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
-    """A relative link to a page, its destination as the link reader decodes it: with a
-    fragment it cites that heading or id, and without one it cites the page, which must
-    exist."""
+    """A relative link, its destination as the link reader decodes it, to a file of any kind or
+    a folder, which must exist; a query names no part of its path. A fragment of a Markdown or
+    HTML page cites that heading or id; any other fragment, a JSON Pointer among them, is not
+    read, and the link cites its target whole."""
     parsed = urlparse(destination)
     if parsed.scheme or parsed.netloc or _PLACEHOLDER.search(destination):
         return None
     fragment = unquote(parsed.fragment)
-    if fragment.startswith("/"):
-        return None
     path = unquote(parsed.path)
     if path.startswith("/") or not (path or fragment):
         return None
     target = page if not path else Path(os.path.normpath(page.parent / path))
-    if target.suffix.lower() not in _PAGE_TARGETS:
-        return None
-    anchors = (fragment,) if fragment else ()
+    anchored = target.suffix.lower() in _PAGE_TARGETS and not fragment.startswith("/")
+    anchors = (fragment,) if fragment and anchored else ()
     return Citation(page, line, "link", destination, target, anchors, label=" ".join(text.split()))
+
+
+def _whole(target: Path) -> bool:
+    """Whether a link cites its target whole, a file that is no Markdown or HTML page or a
+    folder, which resolves where it exists and holds no anchor the check reads."""
+    return target.suffix.lower() not in _PAGE_TARGETS
 
 
 def _page_citations(
@@ -3025,7 +3035,8 @@ def _page_citations(
     links = [(link.start, link.end) for link in read] + list(parsed.autolinks)
     for link in read:
         if link.form == "reference":
-            if _link_citation(page, 1, link.destination, "") is not None:
+            cited = _link_citation(page, 1, link.destination, "")
+            if cited is not None and not _whole(cited.target):
                 linked.append(link.text)
             continue
         line = _line_at(text, link.span[0])
@@ -3038,7 +3049,8 @@ def _page_citations(
             citations.append(replace(
                 citation, span=link.span, label_span=link.text if link.form == "inline" else None, syntax="markdown"
             ))
-            if link.form == "inline":
+            # a label stays prose, read for plain citations, where its link cites a file whole
+            if link.form == "inline" and not _whole(citation.target):
                 linked.append(link.text)
     # Text written as a link to a page that CommonMark reads as plain text, such as a path with
     # a space outside angle brackets: no link, so it cites nothing, and it is reported.
@@ -4120,8 +4132,10 @@ class _Moved:
             relative = _shown(now, self.root)
         label = citation.label if citation.form == "link" else ""
         label = _relabel(label, citation.target.stem, now.stem) or label
-        destination = markdown_destination(f"{relative}#{written}")
-        link = f"[{label}]({destination})" if label else f"{relative}#{written}"
+        query = urlsplit(citation.text).query if citation.form == "link" else ""
+        path = f"{relative}?{query}" if query else relative
+        destination = markdown_destination(f"{path}#{written}")
+        link = f"[{label}]({destination})" if label else f"{path}#{written}"
         # a gone page whose recorded names another page holds only where this heading is now moved
         # there whole: the retarget names that page, so its citations of the page alone move with
         # the rest; a page split among pages is named by none, and each citation of a heading goes
@@ -4327,6 +4341,7 @@ def _located_advice(
     if breach.kind == "numbered-anchor":
         link = _METHOD_STANDARD_LINK.search(breach.text)
         written, _, fragment = breach.text.strip("<>").partition("#")
+        written = written.partition("?")[0]
         target = Path(os.path.normpath(page.parent / unquote(written))) if page is not None and written else None
         standard = (
             _named_standard(target, basis_root, moved)
@@ -4417,8 +4432,9 @@ def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, bas
 def _named_standard(target: Path, basis_root: Path | None, moved: Any = None) -> Path | None:
     """The basis's standard a path the Product does not hold names by its file name, such as
     `../TICKETS.md` written in the method's own tree, where it was never a page of the Product,
-    which the names record would list; None otherwise."""
-    if basis_root is None or _within(target, basis_root) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem):
+    which the names record would list; None otherwise, as for a path to a file of another kind."""
+    if (basis_root is None or _within(target, basis_root) or target.suffix != ".md"
+            or not re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem)):
         return None
     targets = getattr(moved, "targets", None)
     if targets is not None and target in targets.missing:
@@ -4471,7 +4487,8 @@ def _dead_reason(
             return "name a file the basis holds: " + advice
         standard = _named_standard(target, basis_root, moved)
         if standard is not None or (
-            target.parent.name == "standards" and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem)
+            target.parent.name == "standards" and target.suffix == ".md"
+            and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem)
         ):
             anchor = citation.anchors[0] if citation.anchors else ""
             mapped = (heading_map or {}).get((target.stem, anchor))
@@ -4492,7 +4509,9 @@ def _dead_reason(
         if where:
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
-        if moved is not None and moved.unknown(target) and moved.recorded_names:
+        # the names record lists Markdown pages only: of a file of another kind it says nothing
+        if (moved is not None and moved.unknown(target) and moved.recorded_names
+                and target.suffix in _MARKDOWN_SUFFIXES):
             # the names record never listed the page: say what is known, and that a move is not
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
@@ -5451,9 +5470,15 @@ def render_text(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-# A `--cited` target with no fragment names a page where it holds a path separator or
-# ends in a page's suffix, and otherwise an id.
-_CITED_PAGE = re.compile(r"[/\\]|\.(?:md|markdown|html?|json)$", re.I)
+# A `--cited` or `stdo retarget` target with no fragment names a file or folder where it holds a
+# path separator or ends in a suffix, and otherwise an id, unless it names one from the root.
+_CITED_PAGE = re.compile(r"[/\\]|\.[A-Za-z][A-Za-z0-9]*$")
+
+
+def path_target(target: str, root: Path) -> bool:
+    """Whether a `--cited` or `stdo retarget` target without a fragment names a file or a folder,
+    not an id."""
+    return bool(_CITED_PAGE.search(target)) or os.path.lexists(root / target)
 
 
 def _cited_target(
@@ -5467,7 +5492,7 @@ def _cited_target(
     page, no heading, alias or id of its page, or an id that no page declares or
     holds, is an error."""
     gone = gone or _Gone()
-    if "#" not in target and _CITED_PAGE.search(target):
+    if "#" not in target and path_target(target, bound.root):
         if target.lstrip("./") in gone.pages:
             # a page the names record lists and the Product no longer reads
             return Path(os.path.normpath(bound.root / target)), None, target.lstrip("./")
@@ -5486,6 +5511,11 @@ def _cited_target(
         # a name the names record lists that its page no longer holds
         return Path(os.path.normpath(bound.root / path)), anchor, path.lstrip("./")
     page, shown = _cited_page(bound, pages, target, path, basis_root, member)
+    if _whole(page):
+        raise StdoError(
+            f"--cited {target}: {shown} is no Markdown or HTML page, so the check reads no fragment of it; "
+            f"--cited {_word(shown)} lists its citers"
+        )
     if (_basis_standard(page, basis_root), anchor) in set(gone.basis):
         # a name of the basis the names record lists and the basis no longer holds
         return page, anchor, shown
@@ -5514,7 +5544,7 @@ def _cited_page(
     standard, where, advice = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", "")
     if standard is not None and advice:
         standard = None
-    if direct.is_file():
+    if direct.exists():
         page, shown = direct, _shown(direct, bound.root)
     elif Path(path).suffix and len(named) == 1:
         page, shown = named[0], _shown(named[0], bound.root)

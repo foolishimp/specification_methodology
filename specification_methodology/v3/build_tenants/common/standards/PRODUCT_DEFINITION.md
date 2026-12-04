@@ -639,8 +639,9 @@ rule that a new id carries no version binds the author (P3, P6).
 #### How a citation resolves
 
 The check resolves these citation forms and no other: a relative Markdown
-link to a page, with or without a fragment, inline, by a reference
-definition or as an HTML anchor's `href`; a bare path in prose to a page of
+link or image to a page, a file of any other kind or a folder, with or
+without a fragment, inline, by a reference definition or as an HTML
+anchor's `href`; a bare path in prose to a page of
 the Product, with or without a fragment, from the citing page's folder or
 else the Product's root, a path that names no page, nor one the names
 record lists, being no citation; the plain form, also with the member's
@@ -653,7 +654,10 @@ pages.
 
 A citation of a page resolves where the page exists, and a fragment against
 the page's present headings by the frame generator's anchor rule, their
-aliases and its declared ids and `id` and `name` attributes. One that
+aliases and its declared ids and `id` and `name` attributes. A link to a
+file that is no Markdown or HTML page, or to a folder, resolves where it
+exists, and its fragment is not checked, since no page declares anchors
+there. A link's query names no part of its path. One that
 resolves to nothing is a dead citation, except in a release's record, an
 evidence record and a superseded record. A path or fragment that is a
 template's placeholder is listed as not resolved, with that reason. Each
@@ -725,10 +729,12 @@ by a path the Product does not hold (P3, P5).
 `--cited <page>#<anchor or heading words>` lists, in text and as data,
 every citation of that heading under any of its names on the declared
 surfaces, and each line that holds the id the heading opens with as a whole
-token. `--cited <page>`, a target with a path separator or a page's suffix
-and no fragment, lists every citation of the page and of anything in it:
-links, fields of the Product Definition and lines that hold an id it
-declares, other than its declarations. The page is a path from the source
+token. `--cited <page>`, a target with a path separator or a file's
+suffix, or one that names a file or folder from the root, and no fragment,
+lists every citation of the page and of anything in it: links, fields of
+the Product Definition and lines that hold an id it declares, other than
+its declarations; of another file or a folder, every link to it, and a
+fragment after one is an error, exit 2. The page is a path from the source
 project, the name or end of the path of one page on a declared surface, or
 a standard's name; `--cited <id>` lists each line that holds the id as a
 whole token, but its declaration. Paths after the target narrow the
@@ -763,11 +769,14 @@ says so (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
---write`, run after the text moves. The old place is a page, a page and
-heading, or an id whose heading moved; the new place, a page, keeps each
-fragment, or names a page and heading; without it, each citation goes to
-the one other page that holds its anchor now. It rewrites every citation of
-the old place the check reads, in the form written, a link's label that
+--write`, run after the text moves. The old place is a page, another file
+or a folder, a page and heading, or an id whose heading moved; the new
+place, a page, file or folder, keeps each fragment, or names a page and
+heading; without it, each citation goes to the one other page that holds
+its anchor now. It rewrites every citation of the old place the check
+reads, in the form written, its path alone, and its fragment only where it
+names a moved heading: a query, a title, angle brackets, escapes and
+percent-encoding stay as written. It rewrites a link's label that
 opens with the old page's name before a comma or is its file name, and the
 moved page's own relative links. It drops from the names record each name
 the new place now holds, and the old page. It writes nothing in a record, a
@@ -775,8 +784,9 @@ generated region, another Product's tree or the basis, lists those
 citations as kept and each mention in a form the check does not read as
 not changed, and exits 1 while any is listed; without `--write` it is a dry
 run. A page the definition declares or locates moves with its fields. An
-old place it cannot read, a new place that does not exist or that no
-declared surface reads, and an id with a new name are errors, exit 2. A
+old place it cannot read, a new place that does not exist, a new page
+that no declared surface reads, and an id with a new name are errors,
+exit 2. A
 citation by id needs no change (P3, P5).
 
 #### Adoption and earlier releases
