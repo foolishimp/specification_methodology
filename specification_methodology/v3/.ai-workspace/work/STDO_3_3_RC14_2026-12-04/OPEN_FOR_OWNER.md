@@ -120,6 +120,13 @@ cells holds no destination.
     The message and `retarget` decide by the same pages
     (`_Moved.left_as_written`). A page the definition declares can move
     anywhere, so its citations' messages always name the command.
+  - That is the one place a message still names a command that leaves its
+    citation as written. Run once on the installed cut
+    (`aside/declared-page-by-hand/`): after `PRODUCT.md` moves by hand, the
+    message for `../PRODUCT.md#nope` names `stdo retarget`. The command
+    rewrites the definition's two fields, lists the citation as not changed,
+    keeps the old name and exits 1. The check then says to correct the
+    citation by hand.
 - **Tests changed to follow the rulings.** In `test_reference_binding.py`:
   - `Retarget.test_what_it_cannot_change_it_lists_and_exits_one` now
     expects the names record to keep a page that a mention names;

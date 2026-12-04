@@ -216,8 +216,10 @@ ticket-build adopt-alone set stays 43,918 bytes, 82 under its limit.
 Run on the installed cut through `D/bin/stdo-private` or the installed
 manager: the four blocking findings F1 to F4 and the other 23 scope probes
 (`scope-probes/`); the reviewer's reproductions of rc.12 (`reproductions/`);
-install checks 1 to 5; and every check rc.13 ran, with equal results except
-the differences named above.
+install checks 1 to 5; every check rc.13 ran, with equal results except
+the differences named above; and, after the records were first committed,
+one probe of a page the definition declares moved by hand
+(`aside/declared-page-by-hand/`, `OPEN_FOR_OWNER.md`).
 
 Shown only by the manager's tests on the source (`test_reference_scope`,
 classes `ScopeTable`, `ScopeProperties`, `ScopeFindings`): the 123 asserted
