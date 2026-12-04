@@ -1,0 +1,20 @@
+{
+  "status": "installed",
+  "entries": 18,
+  "installed": [
+    "stdo-sdlc-workflow",
+    "stdo-python-pure-refactor"
+  ],
+  "release": {
+    "version": "3.3.0-rc.15",
+    "native_method": {
+      "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "uri": "stdo://releases/v3.3.0-rc.15/"
+    },
+    "standing": "Release candidate; publication and qualification are externally recorded."
+  },
+  "changed_files": [
+    "skills/stdo-context/indexes/CATALOG.json",
+    "PUBLIC_MANIFEST.json"
+  ]
+}

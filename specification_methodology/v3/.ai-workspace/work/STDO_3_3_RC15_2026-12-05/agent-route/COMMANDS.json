@@ -1,0 +1,534 @@
+[
+  {
+    "name": "00-check-before",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "10-rename-cited",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited 'specification/REFERENCE_FRAME_BASIS.md#evaluation-inventory'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "11-rename-edits",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/route_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+      "rename",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0
+  },
+  {
+    "name": "12-rename-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "13-rename-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "20-move-located-cited",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited 'specification/REFERENCE_FRAME_BASIS.md'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "21-move-located-edit",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/route_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+      "move-located",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0
+  },
+  {
+    "name": "22-move-located-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "23-move-located-command-named",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/command_from.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/agent-route/22-move-located-check.stdout",
+      "stdo_default.json:",
+      "retarget",
+      "<new page>=specification/frames/REFERENCE_FRAME_BASIS.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "24-move-located-retarget-dry-run",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/REFERENCE_FRAME_BASIS.md specification/frames/REFERENCE_FRAME_BASIS.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "25-move-located-retarget",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/REFERENCE_FRAME_BASIS.md specification/frames/REFERENCE_FRAME_BASIS.md --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "26-move-located-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "27-move-located-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "30-add-cited-edits",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/route_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+      "add-cited",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0
+  },
+  {
+    "name": "31-add-cited-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "32-add-cited-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "33-move-cited-cited",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json --cited 'specification/requirements/fees.md'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "34-move-cited-edit",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/route_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+      "move-cited",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0
+  },
+  {
+    "name": "35-move-cited-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "36-move-cited-command-named",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/command_from.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/agent-route/35-move-cited-check.stdout",
+      "specification/requirements/fees.md",
+      "retarget",
+      "<new page>=specification/requirements/billing/fee rules.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "37-move-cited-retarget-dry-run",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/requirements/fees.md 'specification/requirements/billing/fee rules.md'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "38-move-cited-retarget",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo retarget --definition stdo_default.json specification/requirements/fees.md 'specification/requirements/billing/fee rules.md' --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "39-move-cited-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "40-move-cited-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "50-add-edit",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/route_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+      "add",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0
+  },
+  {
+    "name": "51-add-check-names-record-forgotten",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "52-add-command-named",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/command_from.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/agent-route/51-add-check-names-record-forgotten.stdout",
+      "names record",
+      "record-names"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "53-add-record-names",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo record-names --definition stdo_default.json --write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "54-add-check",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo check-references --definition stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "60-status-verify",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { \"$HOME/.local/share/stdo-toolchain-3.3.0-rc.15/bin/stdo\" --store \"$HOME/.local/share/stdo-store-3.3.0-rc.15\" \"$@\"; }; stdo status --definition stdo_default.json --verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/product",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

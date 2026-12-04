@@ -1,0 +1,522 @@
+{
+  "kind": "stdo.release-cohort/1",
+  "profile": "rc-native-manager-companions-v1",
+  "version": "3.3.0-rc.15",
+  "public_version": "3.3.0",
+  "repository": "https://github.com/foolishimp/specification_methodology.git",
+  "native": {
+    "commit": "391301a50b1fd979589a15a501ee6fe7ae9145db",
+    "cut": "v3.3.0-rc.15",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "b30e5c98d118b65d01696428ded6ec66045a0eff",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.0-rc.15",
+    "standards_tree": "6f06ff594b65c3fd5b10431832c09dcc1db872ec",
+    "tag_object": "73fef951ad2f7851cc63b9eab9177b60344f594c",
+    "tree": "c8719f5676fa9a46f4c370e398f21ccec37e869a"
+  },
+  "native_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+  "native_local_cut": {
+    "native_commit": "391301a50b1fd979589a15a501ee6fe7ae9145db",
+    "native_tree": "c8719f5676fa9a46f4c370e398f21ccec37e869a",
+    "tag": "specification_methodology/v3.3.0-rc.15",
+    "tag_object": "73fef951ad2f7851cc63b9eab9177b60344f594c",
+    "predecessor": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "source_commit": "6645ab7459c1dcce67fc7941bd59bc8d3efd3e7d",
+    "source_path": "specification_methodology/v3/build_tenants/common",
+    "source_tree": "b30e5c98d118b65d01696428ded6ec66045a0eff",
+    "subtree": "specification_methodology/v3",
+    "subtree_tree": "b30e5c98d118b65d01696428ded6ec66045a0eff",
+    "file_count": 98,
+    "inventory_sha256": "daa1ba72c8d3ba76a8e3a2082e683c8076b2a67ec46720875ca0037060dca8c8",
+    "source_record_sha256": "0ae35ef4ecae7c9327b921daf96b0465cdd2b644641e56d8a8aa5be96845d8c4"
+  },
+  "predecessor": {
+    "version": "3.1.0-rc.3",
+    "cut": "specification_methodology/v3.1.0-rc.3",
+    "native_commit": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "version_line_selector": "specification_methodology/v3.1.0",
+    "source_carrier": "be3d42211130b960d325b0415529405dcc76a375"
+  },
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A",
+      "source_commit": "6645ab7459c1dcce67fc7941bd59bc8d3efd3e7d",
+      "subtree_tree": "b30e5c98d118b65d01696428ded6ec66045a0eff",
+      "definition": {
+        "commit": "6645ab7459c1dcce67fc7941bd59bc8d3efd3e7d",
+        "path": "specification_methodology/v3/stdo_3.json",
+        "sha256": "c5774affecbf42bd71c185b25386822846e63f0ff797a4ff3a48f6db02e46543",
+        "construction_basis": {
+          "uri": "stdo://releases/v3.0.4/",
+          "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b"
+        }
+      },
+      "distribution": {
+        "asset": "stdo-v3.3.0-rc.15-manifest.json",
+        "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "native_members": 98
+      }
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged",
+      "commit_role": "source-B",
+      "commit": null,
+      "distribution": {
+        "asset": "stdo-purpose-context-v3.3.0-rc.15.zip",
+        "archive_root": "purpose_context/",
+        "bytes": 361319,
+        "sha256": "28509d4e396d596816eb12060d06ce69945f457e31e85f297f0877938ffe8120",
+        "members": 73
+      }
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged",
+      "commit_role": "source-B",
+      "commit": null,
+      "distribution": {
+        "asset": "stdo-skills-v3.3.0-rc.15.zip",
+        "archive_root": "stdo_skills/",
+        "bytes": 55825,
+        "sha256": "0ffc5b3e5f14f705f5e87c0b5684ab8403054a0efa510607d05f128dde071a66",
+        "members": 35
+      }
+    }
+  ],
+  "dependency_edges": [
+    {
+      "consumer": "purpose_context",
+      "provider": "specification_methodology",
+      "relation": "Exact native-source purpose indexes; no implicit method adoption",
+      "selected": {
+        "uri": "stdo://releases/v3.3.0-rc.15/",
+        "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37"
+      }
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "specification_methodology",
+      "relation": "Exact native workflow host bindings",
+      "selected": {
+        "uri": "stdo://releases/v3.3.0-rc.15/",
+        "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37"
+      }
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "purpose_context",
+      "relation": "Required single context runtime and catalog",
+      "distribution_sha256": "28509d4e396d596816eb12060d06ce69945f457e31e85f297f0877938ffe8120"
+    }
+  ],
+  "manager": {
+    "distribution_version": "3.3.0rc15",
+    "source": "specification_methodology/v2",
+    "runtime_inventory": {
+      "kind": "stdo.manager-runtime-artifacts/1",
+      "version": "3.3.0-rc.15",
+      "python_distribution_version": "3.3.0rc15",
+      "platform": "macOS arm64",
+      "python": "CPython3.13",
+      "members": [
+        {
+          "name": "arrow",
+          "version": "1.4.0",
+          "path": "wheels/arrow-1.4.0-py3-none-any.whl",
+          "bytes": 68797,
+          "sha256": "749f0769958ebdc79c173ff0b0670d59051a535fa26e8eba02953dc19eb43205"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "path": "wheels/attrs-26.1.0-py3-none-any.whl",
+          "bytes": 67548,
+          "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+        },
+        {
+          "name": "fqdn",
+          "version": "1.6.0",
+          "path": "wheels/fqdn-1.6.0-py3-none-any.whl",
+          "bytes": 12569,
+          "sha256": "6c793c312ccfa29981e1135b3ef5e1277ebe639731a6b0f7350d90e96e63f0b4"
+        },
+        {
+          "name": "idna",
+          "version": "3.20",
+          "path": "wheels/idna-3.20-py3-none-any.whl",
+          "bytes": 69583,
+          "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+        },
+        {
+          "name": "isoduration",
+          "version": "20.11.0",
+          "path": "wheels/isoduration-20.11.0-py3-none-any.whl",
+          "bytes": 11321,
+          "sha256": "b2904c2a4228c3d44f409c8ae8e2370eb21a26f7ac2ec5446df141dde3452042"
+        },
+        {
+          "name": "jsonpointer",
+          "version": "3.6",
+          "path": "wheels/jsonpointer-3.6-py3-none-any.whl",
+          "bytes": 9333,
+          "sha256": "a45c858f8a9e171f6b3790ed9446c9382782f6c4cb4589176813c5a553f4cfcd"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "path": "wheels/jsonschema-4.26.0-py3-none-any.whl",
+          "bytes": 90630,
+          "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "path": "wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+          "bytes": 18437,
+          "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+        },
+        {
+          "name": "lark",
+          "version": "1.3.1",
+          "path": "wheels/lark-1.3.1-py3-none-any.whl",
+          "bytes": 113151,
+          "sha256": "c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12"
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.3.0",
+          "path": "wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+          "bytes": 96951,
+          "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2",
+          "path": "wheels/mdurl-0.1.2-py3-none-any.whl",
+          "bytes": 9979,
+          "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+        },
+        {
+          "name": "pip",
+          "version": "26.2.1",
+          "path": "wheels/pip-26.2.1-py3-none-any.whl",
+          "bytes": 1816632,
+          "sha256": "71138adf1f4ca900cdb7d289c21b7494329f2332b6d85f0e1c42108c0384ed3e"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "3.0.0",
+          "path": "wheels/python_dateutil-3.0.0-py2.py3-none-any.whl",
+          "bytes": 94659,
+          "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "path": "wheels/referencing-0.37.0-py3-none-any.whl",
+          "bytes": 26766,
+          "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+        },
+        {
+          "name": "rfc3339-validator",
+          "version": "0.1.4",
+          "path": "wheels/rfc3339_validator-0.1.4-py2.py3-none-any.whl",
+          "bytes": 3490,
+          "sha256": "24f6ec1eda14ef823da9e36ec7113124b39c04d50a4d3d3a3c2859577e7791fa"
+        },
+        {
+          "name": "rfc3986-validator",
+          "version": "0.1.1",
+          "path": "wheels/rfc3986_validator-0.1.1-py2.py3-none-any.whl",
+          "bytes": 4242,
+          "sha256": "2f235c432ef459970b4306369336b9d5dbdda31b510ca1e327636e01f528bfa9"
+        },
+        {
+          "name": "rfc3987-syntax",
+          "version": "1.1.0",
+          "path": "wheels/rfc3987_syntax-1.1.0-py3-none-any.whl",
+          "bytes": 8046,
+          "sha256": "6c3d97604e4c5ce9f714898e05401a0445a641cfa276432b0a648c80856f6a3f"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1",
+          "path": "wheels/rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "bytes": 340514,
+          "sha256": "eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858"
+        },
+        {
+          "name": "six",
+          "version": "1.17.0",
+          "path": "wheels/six-1.17.0-py2.py3-none-any.whl",
+          "bytes": 11050,
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+        },
+        {
+          "name": "stdo-toolchain",
+          "version": "3.3.0rc15",
+          "path": "wheels/stdo_toolchain-3.3.0rc15-py3-none-any.whl",
+          "bytes": 172839,
+          "sha256": "14326db0e36e64f2a0f155f53ac0a0b9b7701e1f999f4c360580c69f53f48d79"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.5",
+          "path": "wheels/tzdata-2026.5-py2.py3-none-any.whl",
+          "bytes": 347996,
+          "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+        },
+        {
+          "name": "uri-template",
+          "version": "1.3.0",
+          "path": "wheels/uri_template-1.3.0-py3-none-any.whl",
+          "bytes": 11140,
+          "sha256": "a44a133ea12d44a0c0f06d7d42a52d71282e77e2f937d8abd5655b8d56fc1363"
+        },
+        {
+          "name": "webcolors",
+          "version": "25.10.0",
+          "path": "wheels/webcolors-25.10.0-py3-none-any.whl",
+          "bytes": 14905,
+          "sha256": "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d"
+        }
+      ],
+      "dependency_provenance": {
+        "predecessor_inventory_sha256": "23ac5c227966fcfb7f36de0a1b6f6f298a09ea2ce3a5cbbb2f0c48f8e0dd8082",
+        "predecessor_constraints_sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255",
+        "additions_record_sha256": "d8ab59881316da433e0d4e3339b59876a864954ce142c7e8d6d4df521147cb0f",
+        "added": [
+          "wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+          "wheels/mdurl-0.1.2-py3-none-any.whl"
+        ],
+        "policy": "Every third-party wheel is byte-identical to an inventoried predecessor wheel or to a recorded addition; only the owned manager is rebuilt."
+      }
+    },
+    "build_dependencies": {
+      "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+      "wheels": [
+        {
+          "name": "setuptools-75.8.0-py3-none-any.whl",
+          "sha256": "e3982f444617239225d675215d51f6ba05f845d4eec313da4418fdbb56fb27e3"
+        },
+        {
+          "name": "wheel-0.45.1-py3-none-any.whl",
+          "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "stdo-v3.3.0-rc.15-manifest.json",
+      "bytes": 16072,
+      "sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37"
+    },
+    {
+      "name": "stdo_toolchain-3.3.0rc15-py3-none-any.whl",
+      "bytes": 172839,
+      "sha256": "14326db0e36e64f2a0f155f53ac0a0b9b7701e1f999f4c360580c69f53f48d79"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.0-rc.15-python313.txt",
+      "bytes": 389,
+      "sha256": "8c2b01c27d202ffc253656cc892dd74a39bd3efc607c7e4f8b413edfb2f5127f"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.0-rc.15-macos-arm64-cp313.zip",
+      "bytes": 3212922,
+      "sha256": "4cd2d3fa99a369c69be01ba0591f868da5f879883ca337ffaf94dd8ce8bf445d"
+    },
+    {
+      "name": "stdo-purpose-context-v3.3.0-rc.15.zip",
+      "bytes": 361319,
+      "sha256": "28509d4e396d596816eb12060d06ce69945f457e31e85f297f0877938ffe8120"
+    },
+    {
+      "name": "stdo-skills-v3.3.0-rc.15.zip",
+      "bytes": 55825,
+      "sha256": "0ffc5b3e5f14f705f5e87c0b5684ab8403054a0efa510607d05f128dde071a66"
+    }
+  ],
+  "asset_digest_policy": "This asset is excluded from its own digest inventory; the expected-asset list and the publication metadata bind its final bytes.",
+  "private_installs": {
+    "kind": "stdo.private-install-evidence/1",
+    "version": "3.3.0-rc.15",
+    "stores": [
+      {
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager",
+        "manager_version": "stdo 3.3.0rc15",
+        "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.15-macos-arm64-cp313.zip",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+        "pin_source": "installed manifest of this store",
+        "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+        "verify_valid": true,
+        "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "records": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/COMMANDS.json",
+            "sha256": "cf66dd247d0070ea8bd4cca1089ef75f74ba0ba24951a8013ad9d0616d9b7023"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/install.stdout",
+            "sha256": "dda0b391b7aaae0c073ea3bed563d4c2482fd057b3ae224ee75ad461bbd23722"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/verify.stdout",
+            "sha256": "80891443426ee68f304a4ed1d702dfd748623deba0ed7d54604ae59c93193da4"
+          }
+        ]
+      },
+      {
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store2",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-2/manager",
+        "manager_version": "stdo 3.3.0rc15",
+        "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.15-macos-arm64-cp313.zip",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+        "pin_source": "manifest asset stdo-v3.3.0-rc.15-manifest.json",
+        "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+        "verify_valid": true,
+        "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "records": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/COMMANDS.json",
+            "sha256": "9e019eed921c2b6118155d40fb45f414916f21db8e2ed42061397b504646cdfd"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/install.stdout",
+            "sha256": "be2c624f855efde6106369fc3c9285c32e61868a478e053af51ee03f7bc3de49"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/verify.stdout",
+            "sha256": "d7098480bb282074f1622c1d9ee41a3cb4ac5119cc4b9920ebdc9cf64a2ec1d7"
+          }
+        ]
+      }
+    ],
+    "new_project_recipe_installs": [
+      {
+        "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1",
+        "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-1.json",
+        "path": "/opt/homebrew/bin:/usr/bin:/bin",
+        "exit": 0,
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/.local/share/stdo-store-3.3.0-rc.15",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/.local/share/stdo-toolchain-3.3.0-rc.15",
+        "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+        "check_references": {
+          "standing": "predicate",
+          "adoption_recorded": true,
+          "valid": true,
+          "breach_count": 0,
+          "files_checked": 8
+        },
+        "transcript": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/21-recipe-home-1.stdout",
+          "sha256": "aa7c7a3ca56d5c209ddc6be1488b376a074ae43ec17837e14bc015457aa4efca",
+          "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/21-recipe-home-1.stderr"
+        }
+      },
+      {
+        "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3",
+        "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-3.json",
+        "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/python313-only:/usr/bin:/bin",
+        "exit": 0,
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3/.local/share/stdo-store-3.3.0-rc.15",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3/.local/share/stdo-toolchain-3.3.0-rc.15",
+        "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+        "check_references": {
+          "standing": "predicate",
+          "adoption_recorded": true,
+          "valid": true,
+          "breach_count": 0,
+          "files_checked": 8
+        },
+        "transcript": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/23-recipe-home-3.stdout",
+          "sha256": "04d2c6c3e415c8f6ff71ac10b9fab1be3521cf6ed58f58d04fbe1ad88ecd0265",
+          "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/23-recipe-home-3.stderr"
+        }
+      }
+    ],
+    "new_project_recipe_stopped": [
+      {
+        "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r2",
+        "home_state": "a home made for this run and checked empty (12-home-empty)",
+        "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-2.json",
+        "path": "/usr/bin:/bin",
+        "exit": 1,
+        "stopped_at": "recipe.sh line 9, Getting Started, Get Ready To Work, Prerequisites: \"${STDO_PYTHON:?python3.13 is not on PATH; get CPython 3.13 as Prerequisites says, from the python.org installer, Homebrew (brew install python@3.13), uv or pyenv}\" --version, the first line the recipe runs after `command -v python3.13` found nothing, before any download or install; it is the only line written to stderr and nothing is written to stdout",
+        "stderr_lines": [
+          "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/recipe.sh: line 9: STDO_PYTHON: python3.13 is not on PATH; get CPython 3.13 as Prerequisites says, from the python.org installer, Homebrew (brew install python@3.13), uv or pyenv"
+        ],
+        "transcript": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/22-recipe-home-2.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/22-recipe-home-2.stderr"
+        },
+        "interpreters": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/12-interpreters-home-2.stdout"
+      }
+    ],
+    "recipe": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/recipe.sh",
+      "sha256": "696f0441e3e0434e3bc81b6708dad624b682c2563c97f500f433c1cef6e5123b",
+      "substitutions": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/SUBSTITUTIONS.json"
+    },
+    "wrapper": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "sha256": "0a1a34910c93a1c8349c1901fbbfe43186a4e932c07f83c3305a7f7d07c2c7fb",
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1"
+    }
+  },
+  "successor_dispositions": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/PREDECESSOR_DISPOSITIONS.json",
+    "sha256": "7220a9b920340441be2c021b8e8ca852149aa8353f30fc4c92c79265ca8c7718",
+    "claims": 365,
+    "standing": "Writer comparison for independent assessment and Product-owner acceptance; each disposition is proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded"
+  },
+  "qualification": {
+    "prepublication": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/PREPUBLICATION_QUALIFICATION.json",
+      "sha256": "3f5fb66bd768953a0bae7500ec82e81fb7a955d8b1c62e988e8d7096d3ea6722",
+      "status": "identity-and-operation-checks-passed-not-qualified"
+    }
+  },
+  "limits": [
+    "Finite declared claims only; no whole-method qualification or arbitrary-query coverage.",
+    "Purpose Context and STDO Skills, selected by decision P4, ship each in its own archive; a companion archive not yet packaged is recorded as pending and only the draft admits it.",
+    "Human exact-cut acceptance and consumer adoption remain separate.",
+    "Earlier immutable cuts, index assets, models and judgments retain their original subjects."
+  ],
+  "ref_plan": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cohort-draft/PLAN.json",
+    "sha256": "05bc9b152ec48411a5e738dc089484e4f3116becefff5c205e8d1bd4a2c3cf2e",
+    "standing": "draft; objects and remote expectations are bound by the final mode"
+  },
+  "refs": [
+    {
+      "ref": "refs/tags/specification_methodology/v3.3.0-rc.15",
+      "object": "73fef951ad2f7851cc63b9eab9177b60344f594c",
+      "peels_to": "391301a50b1fd979589a15a501ee6fe7ae9145db",
+      "location": "local clone only; not in the source repository; not pushed"
+    }
+  ],
+  "publication_contract": {
+    "authority": "None granted. The Product owner decides publication.",
+    "published": false,
+    "existing_consumers_adopted": false
+  },
+  "standing": "draft cohort record of a local candidate; not published and not a release asset"
+}

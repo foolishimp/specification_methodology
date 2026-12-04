@@ -1,0 +1,499 @@
+[
+  {
+    "name": "new-setup-templates",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-copy.sh",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "new-fill-definition",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "cp -p /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill/stdo_default.json ./stdo_default.json && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill/specification/. ./specification/ && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill/build_tenants /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill/.ai-workspace . && find . -type f | LC_ALL=C sort"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-agent-files-absent",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test ! -e AGENTS.md && test ! -e CLAUDE.md && echo AGENTS.md and CLAUDE.md absent"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-bootstrap-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-bootstrap",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-record-names",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+      "record-names",
+      "--definition",
+      "stdo_default.json",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "new-compare",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1/releases/v3.3.0-rc.15/standards/templates"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "older-install-predecessor",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-older",
+      "install",
+      "v3.1.0-rc.3",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/repo.git",
+      "--manifest-sha256",
+      "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "older-verify-predecessor",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-older",
+      "verify",
+      "v3.1.0-rc.3",
+      "--manifest-sha256",
+      "2b3a7391dfb731219e64240199fe2e1b2736b9d5a44d030602fe7f07dd6c7a9a"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "older-setup-templates",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-copy-older.sh",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "older-fill-definition",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "cp -p /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill-older/stdo_default.json ./stdo_default.json && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill-older/specification/. ./specification/ && cp -pR /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill-older/build_tenants /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-fill-older/.ai-workspace . && find . -type f | LC_ALL=C sort"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-agent-files",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/write_basis_block.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-older/releases/v3.1.0-rc.3/standards/templates",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "older-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-state-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-bootstrap-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-state-after-dry-run",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-bootstrap",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-state-after-bootstrap",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "older-compare",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-older/releases/v3.1.0-rc.3/standards/templates",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older/OWNER_PREFIX.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-repin",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/repin.py",
+      "stdo_default.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "v3.3.0-rc.15",
+      "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "3.3.0",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1/releases/v3.3.0-rc.15/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-check-references-measured",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-check-references-measured-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/bootstrap/adopt-check-references-measured.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-bootstrap-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-state-after-dry-run",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-bootstrap",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "bootstrap",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-compare",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-older/releases/v3.3.0-rc.15/standards/templates",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older/OWNER_PREFIX.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-record-adoption",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/record_adoption.py",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-check-references-before-names-record",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 2
+  },
+  {
+    "name": "adopt-record-names",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "record-names",
+      "--definition",
+      "stdo_default.json",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-status-verify-after-adoption",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  },
+  {
+    "name": "adopt-check-references-judged",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 1
+  },
+  {
+    "name": "adopt-check-references-judged-text",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-older",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 1
+  },
+  {
+    "name": "adopt-check-references-judged-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/bootstrap/adopt-check-references-judged.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/bootstrap-older",
+    "exit": 0
+  }
+]

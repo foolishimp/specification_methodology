@@ -1,0 +1,27 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p16.md#p16
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p16.md:3: dead-citation: water.md#pond-water: write [the pond](what%3F.md#pond-water): pond-water is now in specification/requirements/what?.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/water.md 'specification/requirements/what?.md' --write` rewrites every citer of what moved from it; specification/requirements/water.md, which the link's path names, does not exist
+stdo_default.names.json:55: dead-citation: specification/requirements/water.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 3 names the pages hold are not recorded, such as specification/requirements/what?.md#pond-water; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 2 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=2]
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/what?.md --write
+change: specification/requirements/p16.md:3: water.md#pond-water -> what%3F.md#pond-water
+names record: dropped specification/requirements/water.md
+1 citations rewritten in 1 files
+[exit=0]
+### file specification/requirements/p16.md
+# P16
+
+See [the pond](what%3F.md#pond-water).

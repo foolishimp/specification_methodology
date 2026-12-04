@@ -1,0 +1,133 @@
+{
+  "kind": "stdo.private-install-evidence/1",
+  "version": "3.3.0-rc.15",
+  "stores": [
+    {
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager",
+      "manager_version": "stdo 3.3.0rc15",
+      "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.15-macos-arm64-cp313.zip",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "pin_source": "installed manifest of this store",
+      "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+      "verify_valid": true,
+      "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "records": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/COMMANDS.json",
+          "sha256": "cf66dd247d0070ea8bd4cca1089ef75f74ba0ba24951a8013ad9d0616d9b7023"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/install.stdout",
+          "sha256": "dda0b391b7aaae0c073ea3bed563d4c2482fd057b3ae224ee75ad461bbd23722"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-1/verify.stdout",
+          "sha256": "80891443426ee68f304a4ed1d702dfd748623deba0ed7d54604ae59c93193da4"
+        }
+      ]
+    },
+    {
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store2",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-2/manager",
+      "manager_version": "stdo 3.3.0rc15",
+      "runtime_asset": "stdo-manager-runtime-v3.3.0-rc.15-macos-arm64-cp313.zip",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "pin_source": "manifest asset stdo-v3.3.0-rc.15-manifest.json",
+      "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+      "verify_valid": true,
+      "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "records": [
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/COMMANDS.json",
+          "sha256": "9e019eed921c2b6118155d40fb45f414916f21db8e2ed42061397b504646cdfd"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/install.stdout",
+          "sha256": "be2c624f855efde6106369fc3c9285c32e61868a478e053af51ee03f7bc3de49"
+        },
+        {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/install-2/verify.stdout",
+          "sha256": "d7098480bb282074f1622c1d9ee41a3cb4ac5119cc4b9920ebdc9cf64a2ec1d7"
+        }
+      ]
+    }
+  ],
+  "new_project_recipe_installs": [
+    {
+      "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1",
+      "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-1.json",
+      "path": "/opt/homebrew/bin:/usr/bin:/bin",
+      "exit": 0,
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/.local/share/stdo-store-3.3.0-rc.15",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r1/.local/share/stdo-toolchain-3.3.0-rc.15",
+      "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "check_references": {
+        "standing": "predicate",
+        "adoption_recorded": true,
+        "valid": true,
+        "breach_count": 0,
+        "files_checked": 8
+      },
+      "transcript": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/21-recipe-home-1.stdout",
+        "sha256": "aa7c7a3ca56d5c209ddc6be1488b376a074ae43ec17837e14bc015457aa4efca",
+        "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/21-recipe-home-1.stderr"
+      }
+    },
+    {
+      "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3",
+      "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-3.json",
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/python313-only:/usr/bin:/bin",
+      "exit": 0,
+      "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3/.local/share/stdo-store-3.3.0-rc.15",
+      "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r3/.local/share/stdo-toolchain-3.3.0-rc.15",
+      "installed_manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "check_references": {
+        "standing": "predicate",
+        "adoption_recorded": true,
+        "valid": true,
+        "breach_count": 0,
+        "files_checked": 8
+      },
+      "transcript": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/23-recipe-home-3.stdout",
+        "sha256": "04d2c6c3e415c8f6ff71ac10b9fab1be3521cf6ed58f58d04fbe1ad88ecd0265",
+        "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/23-recipe-home-3.stderr"
+      }
+    }
+  ],
+  "new_project_recipe_stopped": [
+    {
+      "home": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/home/r2",
+      "home_state": "a home made for this run and checked empty (12-home-empty)",
+      "environment": "complete replacement (env -i): /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/env/recipe-2.json",
+      "path": "/usr/bin:/bin",
+      "exit": 1,
+      "stopped_at": "recipe.sh line 9, Getting Started, Get Ready To Work, Prerequisites: \"${STDO_PYTHON:?python3.13 is not on PATH; get CPython 3.13 as Prerequisites says, from the python.org installer, Homebrew (brew install python@3.13), uv or pyenv}\" --version, the first line the recipe runs after `command -v python3.13` found nothing, before any download or install; it is the only line written to stderr and nothing is written to stdout",
+      "stderr_lines": [
+        "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/recipe.sh: line 9: STDO_PYTHON: python3.13 is not on PATH; get CPython 3.13 as Prerequisites says, from the python.org installer, Homebrew (brew install python@3.13), uv or pyenv"
+      ],
+      "transcript": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/22-recipe-home-2.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/22-recipe-home-2.stderr"
+      },
+      "interpreters": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/recipe/12-interpreters-home-2.stdout"
+    }
+  ],
+  "recipe": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/recipe.sh",
+    "sha256": "696f0441e3e0434e3bc81b6708dad624b682c2563c97f500f433c1cef6e5123b",
+    "substitutions": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/recipe/r/SUBSTITUTIONS.json"
+  },
+  "wrapper": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-private",
+    "sha256": "0a1a34910c93a1c8349c1901fbbfe43186a4e932c07f83c3305a7f7d07c2c7fb",
+    "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store1"
+  }
+}

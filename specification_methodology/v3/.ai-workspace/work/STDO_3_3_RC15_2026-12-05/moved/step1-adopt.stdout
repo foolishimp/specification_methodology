@@ -1,0 +1,28 @@
+{
+  "accepted_plan_sha256": "166551bcf225439220040ec252246d1013d6c99a4b6a1b747dd2e01d2fbaa00a",
+  "changed": true,
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:line-count-fixture",
+  "definition_sha256": "0cdab6a5f44f89d8dc70d493274327f7618b3b4e4a3106b43856936a399e4b11",
+  "dry_run": false,
+  "from": {
+    "basis": "stdo://releases/v3.3.0-rc.7/",
+    "manifest_sha256": "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+    "schema": "stdo://releases/v3.3.0-rc.7/standards/schemas/product-definition.schema.json"
+  },
+  "install_path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-moved/releases/v3.3.0-rc.15",
+  "install_status": "installed",
+  "kind": "stdo.adoption-plan",
+  "plan_sha256": "166551bcf225439220040ec252246d1013d6c99a4b6a1b747dd2e01d2fbaa00a",
+  "schema_version": 1,
+  "selector": "stdo://channels/3.3.0",
+  "to": {
+    "basis": "stdo://releases/v3.3.0-rc.15/",
+    "commit": "391301a50b1fd979589a15a501ee6fe7ae9145db",
+    "cut": "v3.3.0-rc.15",
+    "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
+    "schema": "urn:stdo:schema:product-definition:3",
+    "tag_object": "73fef951ad2f7851cc63b9eab9177b60344f594c",
+    "tree": "c8719f5676fa9a46f4c370e398f21ccec37e869a"
+  }
+}

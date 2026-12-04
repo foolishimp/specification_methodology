@@ -1,0 +1,159 @@
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.15/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-rc10/releases/v3.3.0-rc.15/standards",
+    "read": true
+  },
+  "breach_count": 1,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "cite a heading the basis's standards/PRODUCT_DEFINITION.md holds now: resolved against the basis's standards/PRODUCT_DEFINITION.md, the method's standard of that name, which holds no heading, alias or id with these words",
+      "kind": "dead-citation",
+      "line": 26,
+      "path": "specification/requirements/README.md",
+      "text": "PRODUCT_DEFINITION, Known limits says"
+    }
+  ],
+  "by_file": {
+    "specification/requirements/README.md": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc10/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 8,
+  "files_with_breaches": 1,
+  "files_with_notes": 1,
+  "fixtures": [],
+  "invalid": [
+    {
+      "path": "stdo_default.names.json",
+      "reason": "no names record, so no heading renamed without an alias, page removed or id removed that a citation does not show is judged; `stdo record-names --definition stdo_default.json --write` writes it"
+    }
+  ],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "path": "stdo_default.names.json",
+    "read": false,
+    "reason": "no names record, so no heading renamed without an alias, page removed or id removed that a citation does not show is judged; `stdo record-names --definition stdo_default.json --write` writes it"
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default",
+      "reason": "declared, not yet written"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 1,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 1,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite this page's heading by a same-page link, [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy), which the check resolves and an alias keeps through a rename; a direction names a place an edit moves",
+      "kind": "ordinal",
+      "line": 50,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "Technical Triage And Promotion Policy below"
+    }
+  ],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc10",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 1,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "codex-paths-in-D",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-scratch",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15-work/cut -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-cut-tag",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git ls-tree -r --name-only refs/tags/specification_methodology/v3.3.0-rc.15 | /usr/bin/grep -c '/comments/codex/'; true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "selector-stand-ins",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "for r in repo.git cut-only.git rc7-cut-only.git r10-repo.git; do printf '%s: ' $r; git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/$r for-each-ref --format='%(refname) %(objectname)' refs/tags/specification_methodology/v3.3.0 | tr '\\n' ' '; echo; done"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "cut-tags-in-work-repository",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 tag -l 'specification_methodology/v3.3.0' 'specification_methodology/v3.3.0-rc.15' | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-rc15-work",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15-work -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "earlier-candidates-unchanged",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find rc.7 rc.10 rc.11 rc.12 rc.13 rc.13-work rc.14 rc.14-work \\( -path '*comments/codex*' -o -name '*-independent-review-*' \\) -prune -o -cnewer /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15-work/v2run.sh -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates",
+    "exit": 0
+  }
+]

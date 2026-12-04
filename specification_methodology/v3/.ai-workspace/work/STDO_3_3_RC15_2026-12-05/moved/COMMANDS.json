@@ -1,0 +1,401 @@
+[
+  {
+    "name": "codex-paths-in-rc7-cut",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git ls-tree -r --name-only refs/tags/specification_methodology/v3.3.0-rc.7 | /usr/bin/grep -c '/comments/codex/'; true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "install-rc7",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-moved",
+      "install",
+      "v3.3.0-rc.7",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "verify-rc7",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-moved",
+      "verify",
+      "v3.3.0-rc.7",
+      "--manifest-sha256",
+      "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "state-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "pin-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json; d=json.load(open('stdo_default.json')); s=d['constitution']['stdo']; print(json.dumps({'$schema': d['$schema'], 'source': s['source'], 'basis': s['basis'], 'selector': s['selector'], 'adopted': s.get('adopted')}, indent=1))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "status-verify-rc7",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-tag",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cut-only.git",
+      "+refs/tags/specification_methodology/v3.3.0-rc.15:refs/tags/specification_methodology/v3.3.0-rc.15"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-selector",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git",
+      "tag",
+      "-a",
+      "specification_methodology/v3.3.0",
+      "391301a50b1fd979589a15a501ee6fe7ae9145db",
+      "-m",
+      "STDO 3.3.0-rc.15 specification_methodology\n\nSTDO-Product-Subtree: specification_methodology/v3\nSTDO-Product-Tree: b30e5c98d118b65d01696428ded6ec66045a0eff\nSTDO-Native-Commit: 391301a50b1fd979589a15a501ee6fe7ae9145db\nSTDO-Cohort-Profile: rc-native-manager-companions-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-refs",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git",
+      "for-each-ref",
+      "--format=%(refname) %(objecttype) %(objectname) %(*objectname)",
+      "refs/tags"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-repository",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json,sys; p='stdo_default.json'; d=json.load(open(p)); s=d['constitution']['stdo']['source']; old=s['repository']; assert old.endswith('/rc.7/cut-only.git'), old; s['repository']=sys.argv[1]; open(p,'w').write(json.dumps(d, indent=2)+'\\n'); print(old, '->', sys.argv[1])",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/rc7-cut-only.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step1-adopt-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "adopt",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step1-adopt",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "adopt",
+      "--definition",
+      "stdo_default.json",
+      "--accept-plan-sha256",
+      "166551bcf225439220040ec252246d1013d6c99a4b6a1b747dd2e01d2fbaa00a"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step1-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step1-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step1-pin-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json; d=json.load(open('stdo_default.json')); s=d['constitution']['stdo']; print(json.dumps({'$schema': d['$schema'], 'source': s['source'], 'basis': s['basis'], 'selector': s['selector'], 'adopted': s.get('adopted')}, indent=1))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step2-check-references-measured",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step2-check-references-measured-text",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step2-check-references-measured-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/moved/step2-check-references-measured.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step3-heading-map-lines",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/heading_map_check.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/moved/step2-check-references-measured.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-moved/releases/v3.3.0-rc.15/plugins/spec/references/HEADING_MAP.md",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/store-moved/releases/v3.3.0-rc.7/standards"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "steps3-4-edits-checked",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved_rc7_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "steps3-4-edits-written",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved_rc7_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "steps3-4-check-references-measured-after-edits",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step5-record-adoption",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/record_adoption.py",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step5-check-references-before-names-record",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 2
+  },
+  {
+    "name": "step5-record-names",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "record-names",
+      "--definition",
+      "stdo_default.json",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step5-check-references",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step5-check-references-text",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "step5-check-references-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC15_2026-12-05/moved/step5-check-references.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "status-verify-after",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/bin/stdo-moved",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "state-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7",
+    "exit": 0
+  },
+  {
+    "name": "changed-files",
+    "argv": [
+      "/usr/bin/diff",
+      "-rq",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.7/cases/bootstrap-new",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15/cases/moved-rc7"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15",
+    "exit": 1
+  }
+]

@@ -1,0 +1,41 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p14.md#p14
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited ROADMAP
+specification/requirements/p14.md:3: link: ../../ROADMAP
+1 citations of ROADMAP
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/data.json#part
+{
+  "error": "--cited specification/requirements/data.json#part: specification/requirements/data.json is no Markdown or HTML page, so the check reads no fragment of it; --cited specification/requirements/data.json lists its citers"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/report.html?team=sales
+{
+  "error": "--cited specification/requirements/report.html?team=sales: specification/requirements/report.html?team=sales names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/assets
+specification/requirements/p14.md:3: link: assets/
+1 citations of specification/requirements/assets
+[exit=0]
+### ROADMAP removed
+$ stdo check-references --definition stdo_default.json --cited ROADMAP
+{
+  "error": "--cited ROADMAP: no page declares or holds ROADMAP"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited ./ROADMAP
+{
+  "error": "--cited ./ROADMAP: ./ROADMAP names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+[exit=2]
