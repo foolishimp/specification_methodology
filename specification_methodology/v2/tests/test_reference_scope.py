@@ -192,6 +192,25 @@ class ScopeFindings(unittest.TestCase):
         keep_names_current(self.definition)
         self.assertEqual(breaches_at(report_of(self.definition), page), [3, 5, 7, 11])
 
+    def test_f3_a_fragment_dead_before_a_move_names_no_command(self) -> None:
+        """Ruling 6 after a page move: a citation whose fragment named nothing the page held
+        when the names record was written is not repaired by `stdo retarget`, so its message
+        names no such command; the citation that was live is moved by the command named."""
+        page = self.page("p03c.md", "# P03c\n\nSee [c](water.md#pond-weed).\n\nSee [d](water.md#pond-water).\n")
+        record_names(self.definition, write=True)
+        (self.root / REQUIREMENTS / "water.md").rename(self.root / REQUIREMENTS / "ponds.md")
+        report = report_of(self.definition)
+        self.assertNotIn("stdo retarget", advice_at(report, page, 3))
+        self.assertIn("by hand", advice_at(report, page, 3))
+        self.assertIn("stdo retarget", advice_at(report, page, 5))
+        result = retarget(self.definition, f"{REQUIREMENTS}/water.md", f"{REQUIREMENTS}/ponds.md", write=True)
+        self.assertEqual(exit_status(result), 1, rt.render(result))
+        self.assertEqual((self.root / page).read_text(),
+                         "# P03c\n\nSee [c](water.md#pond-weed).\n\nSee [d](ponds.md#pond-water).\n")
+        keep_names_current(self.definition)
+        after = report_of(self.definition)
+        self.assertNotIn("stdo retarget", advice_at(after, page, 3))
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""

@@ -4746,6 +4746,13 @@ def _dead_reason(
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
                     f"written, `{command} {_path_word(place)} <new page> --write` rewrites every citer of it: " + advice)
+        recorded = getattr(moved, "recorded", None) or {}
+        if citation.anchors and target in recorded and citation.anchors[0] not in recorded[target]:
+            # the fragment named nothing the page held when the names record was written: it was dead
+            # before the page went, and `stdo retarget` leaves it, so no command is named
+            return (f"correct the citation by hand: the names record lists no heading, alias or id "
+                    f"{citation.anchors[0]} for {place}, so the fragment named nothing there before the page went, "
+                    "and moving the page does not repair it; " + advice)
         noun = ("page" if _page_target(target)
                 else "folder" if urlsplit(citation.text).path.endswith("/") else "file")
         if citation.form == "field" and not citation.anchors:

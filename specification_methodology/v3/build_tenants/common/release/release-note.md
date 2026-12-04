@@ -444,7 +444,8 @@ listed with the reason. Changes in this cut an adopter can meet:
 - `stdo retarget` rewrites only the moved page's or section's own links
   that resolved before the move, reads every rewrite back before writing,
   and keeps the old page in the names record while a mention still names
-  it, exiting 1.
+  it, exiting 1; the check then reports the kept name, with the mention,
+  until the mention is rewritten.
 - The plain form of a standard the names record lists as gone is a dead
   citation, and `stdo retarget` moves it.
 
@@ -549,7 +550,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,724 words, 80 files |
+| whole payload | 456,324 words, 77 files | 322,739 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 291,409 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
