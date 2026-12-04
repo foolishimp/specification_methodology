@@ -216,14 +216,17 @@ rc.14: `test_f3_a_moved_pages_dead_link_stays_dead_and_reported`,
 guard behaviour that held before and must not break. Two tests were added with the repair:
 `test_f5_a_bare_paths_placeholder_fragment_is_listed` and
 `test_f4_retarget_drops_a_name_only_where_nothing_names_it` (`rc.14-work/tests/added-on-f320c9d83.log`).
-On rc.14 every test passes.
+The rehearsal's scope probes found one more message to repair: a dead link from `/` was given the
+same dead link written from the page. `test_f4_a_dead_path_from_the_root_names_no_dead_link` fails
+on the repair commit `b669ce315` (`rc.14-work/tests/rooted-dead-on-b669ce315.log`). On rc.14 every
+test passes.
 
 | Finding | Built | Test |
 |---|---|---|
 | F1 placeholder inside a destination | A placeholder is the whole path or the whole fragment (rb `_placeholder`, a full match). | `test_f1_a_placeholder_is_a_whole_path_or_a_whole_fragment` |
 | F2 fragment opening `/` | Checked as any fragment on a page. | `test_f2_a_fragment_opening_a_slash_is_checked_on_a_page` |
 | F3 `retarget` rewrote a dead link it was not asked to move | Only the moved page's or section's links that resolved from the old place are rewritten. | `test_f3_retarget_rewrites_only_the_moved_texts_own_links`, `test_f3_a_moved_pages_dead_link_stays_dead_and_reported` |
-| F4 path from `/` | A breach in every form; the message gives the relative link; `--cited` lists it; `retarget` writes it relative. The names record keeps a page a mention names. | `test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target`, `test_f4_retarget_keeps_a_name_a_mention_still_names` |
+| F4 path from `/` | A breach in every form; the message gives the relative link; `--cited` lists it; `retarget` writes it relative. Where the target is gone, the message names no link to it. The names record keeps a page a mention names. | `test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target`, `test_f4_a_dead_path_from_the_root_names_no_dead_link`, `test_f4_retarget_keeps_a_name_a_mention_still_names` |
 | F5 placeholder in `href`, `src`, `.html`, empty path | Listed in every form, a bare path's fragment too. A query is never a placeholder. | `test_f5_a_placeholder_is_listed_in_every_form`, `test_f5_a_bare_paths_placeholder_fragment_is_listed` |
 | F6 root name without a suffix | The command names `./ROADMAP` and runs. | `test_f6_the_command_a_message_names_runs_for_a_root_name_without_a_suffix` |
 | F7 a name holding `?` | The link is written `what%3F.md`, and the command runs. | `test_f7_a_link_a_message_writes_resolves_where_the_name_holds_a_question_mark` |

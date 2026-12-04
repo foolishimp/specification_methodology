@@ -662,10 +662,10 @@ reason: as not resolved, or, with a scheme or a host such as `https:`,
 `mailto:` or `//host`, as not checked; one it cannot read is an error. An
 empty path cites the citing page. A path that opens with `/` resolves from
 the Product's root and is a dead citation, since a host reads `/` as its
-own root; its message gives the relative path. A page is Markdown by `.md`
-or `.markdown` and HTML by `.html` or `.htm`, in any letter case. Below the
-Product's root a path resolves by each name as written, letter case
-included.
+own root; its message gives the relative path where the target exists. A
+page is Markdown by `.md` or `.markdown` and HTML by `.html` or `.htm`, in
+any letter case. Below the Product's root a path resolves by each name as
+written, letter case included.
 
 A citation of a page resolves where the page exists, and a fragment against
 the page's present headings by the frame generator's anchor rule, their

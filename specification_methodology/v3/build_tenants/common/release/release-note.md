@@ -420,8 +420,9 @@ reference rule", and exits 0 for them.
 Each destination the check reads has one outcome: resolved, reported, or
 listed with the reason. Changes in this cut an adopter can meet:
 
-- A link whose path opens with `/` is a dead citation; its message gives
-  the relative path, and `stdo retarget` writes it.
+- A link whose path opens with `/` is a dead citation. Its message gives
+  the relative path where the target exists, and `stdo retarget` writes
+  it relative.
 - A destination with a scheme or a host is listed as not checked, after the
   summary and as `destinations_not_checked`.
 - A placeholder is a whole path or a whole fragment, listed in every form;

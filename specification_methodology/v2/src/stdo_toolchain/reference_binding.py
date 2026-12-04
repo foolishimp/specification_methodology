@@ -4638,19 +4638,20 @@ def _standard_titles(page: Path | None) -> dict[str, str]:
     return {_anchor_slug(title): title for _, title in _headings(text.splitlines())} if text else {}
 
 
-def _rooted_advice(citation: Citation, root: Path, targets: "_Targets | None") -> str:
+def _rooted_advice(citation: Citation, resolves: bool) -> str:
     """The remedy for a link whose path opens with `/`: the same destination written from the
-    citing page, its query and fragment kept as written."""
+    citing page, its query and fragment kept as written. Where it resolves to nothing from the
+    Product's root either, the message names no link to it, since that link would be dead too."""
+    why = ("a path that opens with / names the root of the host that serves the page, not the Product's root, "
+           "so no host resolves it to this Product's file")
+    if not resolves:
+        return "write the path from this page, not from /: " + why
     written = citation.text
     cut = min([index for index in (written.find("?"), written.find("#")) if index >= 0] or [len(written)])
     relative = os.path.relpath(citation.target, citation.page.parent).replace(os.sep, "/")
     if written[:cut].endswith("/") and not relative.endswith("/"):
         relative += "/"
-    return (
-        f"write the path from this page, {_in_form(citation, _url_path(relative) + written[cut:])}: a path that "
-        "opens with / names the root of the host that serves the page, not the Product's root, so no host "
-        "resolves it to this Product's file"
-    )
+    return f"write the path from this page, {_in_form(citation, _url_path(relative) + written[cut:])}: " + why
 
 
 def _dead_reason(
@@ -4659,8 +4660,9 @@ def _dead_reason(
 ) -> str:
     targets = getattr(moved, "targets", None)
     if citation.rooted:
-        advice = _rooted_advice(citation, root, targets)
-        if (targets if targets is not None else _Targets(root=root)).resolves(citation):
+        resolves = (targets if targets is not None else _Targets(root=root)).resolves(citation)
+        advice = _rooted_advice(citation, resolves)
+        if resolves:
             return advice
         return advice + "; and from the Product's root it resolves to nothing: " + _dead_reason(
             replace(citation, rooted=False), root, basis_root, moved, heading_map)

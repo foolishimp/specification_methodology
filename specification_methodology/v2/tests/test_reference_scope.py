@@ -192,6 +192,21 @@ class ScopeFindings(unittest.TestCase):
         keep_names_current(self.definition)
         self.assertEqual(breaches_at(report_of(self.definition), page), [3, 5, 7, 11])
 
+    def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
+        """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
+        missing target, and the link it names resolves where pasted."""
+        page = self.page("p21b.md", "# P21b\n\nSee [a](/specification/requirements/gone.md).\n\n"
+                                    "See [the pond](/specification/requirements/water.md#pond-water).\n")
+        record_names(self.definition, write=True)
+        (self.root / REQUIREMENTS / "water.md").rename(self.root / REQUIREMENTS / "ponds.md")
+        report = report_of(self.definition)
+        self.assertNotIn("[a](gone.md)", advice_at(report, page, 3))
+        self.assertNotIn("](water.md", advice_at(report, page, 5))
+        self.assertIn("[the pond](ponds.md#pond-water)", advice_at(report, page, 5))
+        pasted = self.page("p21c.md", "# P21c\n\nSee [the pond](ponds.md#pond-water).\n")
+        keep_names_current(self.definition)
+        self.assertEqual(breaches_at(report_of(self.definition), pasted), [])
+
     def test_f4_retarget_keeps_a_name_a_mention_still_names(self) -> None:
         page = self.page("p21.md", "# P21\n\nSee [the pond](water.md#pond-water) and `water.md` in code.\n")
         record_names(self.definition, write=True)
