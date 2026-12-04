@@ -86,13 +86,14 @@ import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithm
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now as clock } from "../kit/clock.js"
+import { NamesNoteShape } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow, Services } from "../services/services.js"
-import { read as readValue } from "../kit/lossless_encoding.js"
+import { read as readValue, write } from "../kit/lossless_encoding.js"
 import { withPath } from "../kit/path_in_command.js"
-import { BY_HAND, committed } from "./commit.js"
+import { BY_HAND, committed, committedText } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
 import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
@@ -295,7 +296,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       return sequence(
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
-        // What the step's readings wrote of the method's names record is committed before the session starts, so it finds none changed (D283).
+        // The method's names record the step's readings had the manager write is committed alone before the session starts, so it finds none
+        // changed, and a change there is the session's (D283, D284).
         namesCommitted(ws, here.folder, here.line, run, ticket, v.name),
         // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007), which the run carries to the comparison after the session, where it stands in for identities that cannot serve (REQ-ALG-008, D255).
         using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) => sequence(
@@ -362,23 +364,43 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
 export const NAMES_RECORD = "the method's names record"
 
 /**
- * The method's names record, committed alone on a ticket's branch where it is changed and not committed, and noted, naming the vector where
- * a step commits it: a reading of a product that records adoption has the manager write it (D282), and no session finds it so, nor does a
- * run count it the user's change by hand (D283). Nothing is done on main, where the framework has it written by no reading.
+ * The method's names record the manager wrote, committed alone on a ticket's branch, as the manager wrote it, and noted, naming the vector
+ * where a step commits it (D282, D283, D284). The record is what the note the checks service wrote names: the line, the record's place, and
+ * the identity of what the manager wrote, stored in git. It is committed where the line's tip still holds at that place what it held when the
+ * manager wrote it, and not what the manager wrote: so not twice, nor over a commit made since; and not where git left the place unmerged,
+ * which the user resolves. Whatever the folder holds there now is left as it is: a change made there since the manager wrote it is an
+ * ordinary change, the user's change by hand or a session's trespass. Once committed, or found committed, the note says so. Nothing is
+ * done on main, where no reading has the record written, nor on a product that records no adoption, where its place has no standing.
  */
 export const namesCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string, vector?: string): Flow<void, Fault> => {
   const record = namesRecordOf(ws.settings.definition)
-  return !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main
-    ? end(undefined)
-    // A record no reading has written yet is not there, and there is nothing to commit.
-    : using(Files, (files) => decide(files.exists(at(folder, record)), (there) => !there ? end(undefined) :
-      decide(committed({ folder, line }, vector === undefined ? NAMES_RECORD : `step ${vector}: ${NAMES_RECORD}`, [record]), (commit) =>
-        commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, ...(vector === undefined ? {} : { vector }), commit, why: NAMES_RECORD }))))
+  const notePath = at(folder, PLACES.names)
+  if (!(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main) return end(undefined)
+  return using(Files, (files) => using(Git, (git) => decide(files.read(notePath), (text): Flow<void, Fault> => {
+    const got = text === undefined ? undefined : readValue(NamesNoteShape, text)
+    const noted = got === undefined || "refused" in got ? undefined : got.value
+    if (noted === undefined || noted.line !== line || noted.record !== record || noted.before === noted.identity) return end(undefined)
+    const settled = files.write(notePath, write(NamesNoteShape, { ...noted, before: noted.identity }))
+    return decide(git.underCommit(folder, line, [record]), (held): Flow<void, Fault> => {
+      const now = held?.get(record) ?? ""
+      if (now === noted.identity) return settled
+      if (now !== noted.before) return end(undefined)
+      return decide(git.unmerged(folder, [record]), (unmerged): Flow<void, Fault> => unmerged.length > 0 ? end(undefined) :
+        // Where git no longer holds what the manager wrote, as after a prune of what no commit holds, there is nothing to commit of it.
+        decide(outcome(git.textOf(folder, noted.identity)), (manager): Flow<void, Fault> => "fault" in manager ? end(undefined) :
+          decide(committedText({ folder, line }, vector === undefined ? NAMES_RECORD : `step ${vector}: ${NAMES_RECORD}`, record, manager.value), (commit) =>
+            sequence(commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, ...(vector === undefined ? {} : { vector }), commit, why: NAMES_RECORD }), settled))))
+    })
+  })))
 }
 
+/** The step's result committed, after the names record the manager wrote in the step, alone (D284). */
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>
-  decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
-    commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` }))
+  sequence(
+    namesCommitted(on.ws, on.here.folder, on.here.line, on.run, on.ticket, v.name),
+    decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
+      commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` }))
+  )
 
 /**
  * Commits what the step left, then adds to the framework's part of the

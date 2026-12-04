@@ -23,7 +23,10 @@
  * For a product that has recorded it, where the manager has the method's
  * names record, the record is written with the manager's command before the
  * check is run, as the method orders them, once a reading: before the first
- * reference check that the reading runs (D282, D283). The notes a report
+ * reference check that the reading runs (D282, D283). What the manager wrote
+ * is stored in git by its identity and noted in the framework's own folder,
+ * with the line the folder is on: a file at the record's place is the record
+ * only where it is what a note names (D284). The notes a report
  * lists apart from its lines are counted and given apart, never as a
  * failure (D283).
  *
@@ -37,7 +40,7 @@ import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
 import type { Identities } from "../kit/content_addressing.js"
 import { fieldsOf } from "../kit/field_lines.js"
-import { anything, read } from "../kit/lossless_encoding.js"
+import { anything, read, record, text, write as written } from "../kit/lossless_encoding.js"
 import { difference } from "../kit/map_difference.js"
 import { memo } from "../kit/memo.js"
 import { formOf, namesIn, type Form } from "../kit/pattern_search.js"
@@ -47,6 +50,7 @@ import { supervise } from "../kit/supervised_child.js"
 import type { Tri } from "../kit/three_valued.js"
 import { covered, type Check, type Run } from "../graph/terms.js"
 import { Files } from "./files.js"
+import { Git } from "./git.js"
 
 /** Where a check is run: the workspace's folder as it is now. */
 export interface Site {
@@ -74,7 +78,19 @@ export interface Site {
   readonly adopts: boolean
   /** Whether the reading may have the manager write the method's names record: on a ticket's branch, and never on main (D283). */
   readonly records: boolean
+  /**
+   * The method's names record, by its path from the folder; the place, from the folder, where the framework notes what the manager wrote
+   * there; and the line the folder is on, which the note names (D284).
+   */
+  readonly names: { readonly record: string; readonly note: string; readonly line: string }
 }
+
+/**
+ * What the framework notes of the names record the manager wrote in a reading: the line the folder was on, the record's path from the
+ * folder, the identity of what the manager wrote, its content stored in git, and the identity the line's tip held at that path then, empty
+ * where it held none. A file at the record's place is the record only where it is what a note names (D284).
+ */
+export const NamesNoteShape = record({ line: text, record: text, identity: text, before: text })
 
 export interface Ran {
   readonly result: Tri
@@ -161,10 +177,11 @@ function stated(texts: readonly string[], form: Form): Map<string, string> {
   return new Map([...anywhere].map(([name, section]) => [name, byHeading.get(name) ?? section]))
 }
 
-export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
+export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
   Checks,
   Effect.gen(function*() {
     const files = yield* Files
+    const git = yield* Git
     const context = yield* Effect.context<ChildProcessSpawner.ChildProcessSpawner>()
     const kept = memo<Ran>()
     // The lines and the notes each asset's last measured report found in this run, by the asset (D274, D283).
@@ -267,6 +284,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | ChildProcessSpawner.
               const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
               if (w.outcome !== "returned") return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` } satisfies Ran
               if (w.code !== 0) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
+              // What the manager wrote is stored in git by its identity and noted, with the line and what its tip held there, so the record
+              // is told from any other write at its place, and committed as the manager wrote it (D284).
+              const { record: at, note, line } = site.names
+              const noted = yield* Effect.gen(function*() {
+                const identity = yield* git.stored(site.folder, at)
+                const held = yield* git.underCommit(site.folder, line, [at])
+                yield* files.write(`${site.folder}/${note}`, written(NamesNoteShape, { line, record: at, identity, before: held?.get(at) ?? "" }))
+              }).pipe(Effect.match({ onFailure: (e) => e.why, onSuccess: () => undefined }))
+              if (noted !== undefined) return { result: "cannot", found: `the framework could not note the names record ${[MANAGER, ...write].join(" ")} wrote: ${noted}` } satisfies Ran
               recordedFor = reading
             }
             const args = [REFERENCES, "--definition", site.definition, "--json", ...there]

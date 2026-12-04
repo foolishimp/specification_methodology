@@ -14,7 +14,7 @@ import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner"
-import { differenceNow, filesOf, folderTreeAt, identitiesOf, identityOfText, textAt, textOf, treeDifference, underCommit, type Identities, type IdentityMap } from "../kit/content_addressing.js"
+import { differenceNow, filesOf, folderTreeAt, identitiesOf, identityOfText, storedIdentityOf, textAt, textOf, treeDifference, underCommit, type Identities, type IdentityMap } from "../kit/content_addressing.js"
 import * as Lines from "../kit/three_way_merge.js"
 
 /** Git could not do what the framework asked, and why. */
@@ -52,6 +52,8 @@ export class Git extends Context.Service<Git, {
   /** The files git holds in the folder or does not ignore there. */
   readonly files: (folder: string) => Effect.Effect<readonly string[], GitRefused>
   readonly identityOfText: (folder: string, text: string) => Effect.Effect<string, GitRefused>
+  /** The identity of the file at `path`, from the folder, its content stored in git so it is read back by that identity (C1, D284). */
+  readonly stored: (folder: string, path: string) => Effect.Effect<string, GitRefused>
   /** The text of the file git holds under an identity (C1). */
   readonly textOf: (folder: string, identity: string) => Effect.Effect<string, GitRefused>
   /** The identity of each place that is there under a commit, from the folder; none where git does not hold the commit (REQ-ALG-004). */
@@ -76,6 +78,8 @@ export class Git extends Context.Service<Git, {
   readonly commit: (folder: string, index: string, line: string, message: string, paths?: readonly string[], taken?: string) => Effect.Effect<Committed, GitRefused>
   /** Commits on `line` the file at `path` as `text` gives it, and nothing else the folder holds; none where the line's tip holds that text there (REQ-FLOW-006-S3, D227). */
   readonly commitText: (folder: string, index: string, line: string, message: string, path: string, text: string) => Effect.Effect<string | undefined, GitRefused>
+  /** Each of `paths`, from the folder, that the folder's own index holds unmerged (D284). */
+  readonly unmerged: (folder: string, paths: readonly string[]) => Effect.Effect<readonly string[], GitRefused>
   /** Puts the file at `path` as the line `from` has it in the folder, by git. */
   readonly takeFrom: (folder: string, from: string, path: string) => Effect.Effect<void, GitRefused>
   /** Makes the line `line` at `commit`, where there is none (D239). */
@@ -123,6 +127,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       refs: (folder) => lift(Lines.refs(folder)),
       outside: (top, within) => lift(Lines.outside(top, within)),
       identityOfText: (folder, text) => lift(identityOfText(folder, text)),
+      stored: (folder, path) => lift(storedIdentityOf(folder, path)),
       textOf: (folder, identity) => lift(textOf(folder, identity)),
       underCommit: (folder, commit, places) => lift(underCommit(folder, commit, places)),
       textAt: (folder, commit, path) => textAt(folder, commit, path).pipe(Effect.provideContext(context)),
@@ -136,6 +141,7 @@ export const gitLive: Layer.Layer<Git, never, ChildProcessSpawner.ChildProcessSp
       tipOf: (folder, name) => lift(Lines.tipOf(folder, name)),
       commit: (folder, index, line, message, paths, taken) => lift(Lines.commit(folder, index, line, message, paths, taken)),
       commitText: (folder, index, line, message, path, text) => lift(Lines.commitText(folder, index, line, message, path, text)),
+      unmerged: (folder, paths) => lift(Lines.unmergedOf(folder, paths)),
       takeFrom: (folder, from, path) => lift(Lines.takeFrom(folder, from, path)),
       makeLine: (folder, line, commit) => lift(Lines.makeLine(folder, line, commit)),
       switchTo: (folder, line) => lift(Lines.switchTo(folder, line)),

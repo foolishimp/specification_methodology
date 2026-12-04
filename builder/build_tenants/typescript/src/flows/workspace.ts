@@ -67,6 +67,8 @@ export const PLACES = {
   index: `${LOCAL}/identity.index`,
   /** Where a commit that cannot stage in the folder's own index stages, in the folder committed (C13, D201). */
   commitIndex: `${LOCAL}/commit.index`,
+  /** What the framework notes of the method's names record the manager last wrote in a reading, until it is committed (D284). */
+  names: `${LOCAL}/names.json`,
   agentFiles: ["AGENTS.md", "CLAUDE.md"],
   lanes: {
     backlog: ".ai-workspace/tickets/backlog",

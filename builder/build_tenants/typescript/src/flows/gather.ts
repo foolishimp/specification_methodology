@@ -40,7 +40,7 @@ import { bindingOf, declaration, FRAMEWORK, TICKET, ASKED, type Given, type Reco
 import { identity } from "../algorithms/identity.js"
 import { takesPart } from "../algorithms/next.js"
 import { checkOrder, composes, confirmedOn, confirmedTerm, counts, inducting, recordsOf, termOf, termWrites, type Confirmed } from "../algorithms/passes.js"
-import { apart } from "../algorithms/trespass.js"
+import { apart, namesRecordOf } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, well_formed } from "../algorithms/well_formed.js"
 import { Checks, type Ran, type Site } from "../services/checks.js"
 import { Files } from "../services/files.js"
@@ -305,8 +305,11 @@ const boundNow = (ws: Workspace, here: Here, lines: readonly TicketLine[], whole
   return decide(onCommit(ws, here.folder, b.ended.commit, here.name), (on) => end(on !== undefined && whole !== undefined && on.get(TICKET) === whole))
 }
 
-/** What a command check's key leaves aside (CALCULUS L2): what the framework and an evaluating session write between readings, and the branch's ticket, whose framework part the framework adds to (D202). */
-const asideOf = (ws: Workspace, here: Here): readonly string[] => [...apart(ws.graph, frameworkPlaces(ws)), ...(here.ticket === undefined ? [] : [here.ticket])]
+/** Whether the definition file records the product's adoption of the method's rule of reference binding (D274). */
+const adopts = (ws: Workspace): boolean => (ws.adopted ?? []).includes(REFERENCE_BINDING)
+
+/** What a command check's key leaves aside (CALCULUS L2): what the framework and an evaluating session write between readings, the method's names record among it where the product records adoption (D284), and the branch's ticket, whose framework part the framework adds to (D202). */
+const asideOf = (ws: Workspace, here: Here): readonly string[] => [...apart(ws.graph, frameworkPlaces(ws), adopts(ws)), ...(here.ticket === undefined ? [] : [here.ticket])]
 
 /**
  * The reading of the folder, `snapshot` of CALCULUS, "The flows as effect terms"; with `stepping`, `snapshot(v)` for a step on that vector. Its checks are done where `counts` says (L3).
@@ -365,9 +368,10 @@ export const gather = (ws: Workspace, here: Here, stepping?: string, opening?: t
                 minutes: Math.max(0, ...vectors(ws).filter((v) => v.name === place || placedOf(ws.graph, v).writes.includes(place)).map((v) => v.minutes ?? MINUTES)) || MINUTES,
                 at: place,
                 definition: ws.settings.definition,
-                adopts: (ws.adopted ?? []).includes(REFERENCE_BINDING),
+                adopts: adopts(ws),
                 // The framework writes nothing on main but the move of a ticket to the active lane (the Commit row of REQ-FLOW-001; D283).
-                records: here.line !== ws.main
+                records: here.line !== ws.main,
+                names: { record: namesRecordOf(ws.settings.definition), note: PLACES.names, line: here.line }
               })
               const top = new Set(ws.graph.graph.vectors)
               const taking = vectors(ws).filter((v) => takesPart(ws.graph, v, bare, top.has(v)))

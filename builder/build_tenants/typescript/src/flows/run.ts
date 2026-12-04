@@ -212,7 +212,7 @@ const takeIn = (b: Building, stepped: boolean): Flow<Ending | undefined, Fault> 
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
     if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed, after.noted) })
-    // What the last reading wrote of the method's names record is committed before main is taken in or the ticket merged (D283).
+    // The method's names record the last reading had the manager write is committed alone before main is taken in or the ticket merged (D283, D284).
     const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) => sequence(namesCommitted(b.ws, here.folder, here.line, b.run, b.ticket),
       decide(git.holdsAll(b.ws.root, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>
         !holds
@@ -471,10 +471,9 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
     if (heldAtStart.length > 0) return end({ said: [] })
     // Below the top of a larger repository, the merge in progress this commit completes is the take-in's alone, of main into the active ticket's branch; a merge of the user's own is left as it is (D201, D240).
     const line = ws.on ?? ws.main
-    // On a ticket's branch, the method's names record a run left changed is committed apart first, and never as the user's change by hand;
-    // within a merge in progress, it is the merge's (REQ-FLOW-003-S1, D283).
-    const record: Flow<void, Fault> = ticket === undefined || line === ws.main ? end(undefined) : using(Git, (git) =>
-      decide(git.tipOf(ws.root, "MERGE_HEAD"), (merging) => (merging === undefined ? namesCommitted(ws, ws.root, line, run, ticket) : end(undefined))))
+    // On a ticket's branch, the method's names record the manager wrote and a run left not committed is the step's result: it is committed
+    // alone first, within a merge in progress too, and never as the user's change by hand (REQ-FLOW-003-S1, D283, D284).
+    const record: Flow<void, Fault> = ticket === undefined || line === ws.main ? end(undefined) : namesCommitted(ws, ws.root, line, run, ticket)
     const byHand = (said: readonly string[]): Flow<Told, Fault> => decide(sequence(record, commitOf({ folder: ws.root, line }, BY_HAND, undefined, ticket === undefined ? undefined : ws.main)), (c): Flow<Told, Fault> =>
       "unresolved" in c
         // A merge git could not make, left in the folder while a ticket is active, keeps the run on it stopped until the user resolves it (REQ-FLOW-008); each file is named as the take-in named it, from the repository's top and said so where it lies outside the folder (D240).

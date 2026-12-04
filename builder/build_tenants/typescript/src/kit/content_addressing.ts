@@ -12,7 +12,8 @@
  * from what the folder's own index knows of the last commit (`read-tree -m`),
  * so it too follows what changed. The folders' identities are written as
  * trees, which hold names and identities and no content of a file. Files git
- * ignores are no part of them. A file git holds is read back by its identity.
+ * ignores are no part of them. A file git holds is read back by its identity;
+ * a file the caller asks for is stored by its identity, so it can be (D284).
  *
  * Git is started in the folder, so the files are those under it, by their
  * paths from it. Where the folder lies below the top of its repository, its
@@ -244,6 +245,14 @@ export const underCommit = (folder: string, commit: string, places: readonly str
 /** The text of the file at `path`, from the folder, under `commit`; none where git holds no such file there. */
 export const textAt = (folder: string, commit: string, path: string): Effect.Effect<string | undefined, never, ChildProcessSpawner.ChildProcessSpawner> =>
   asks(folder, ["cat-file", "blob", `${commit}:./${path}`]).pipe(Effect.orElseSucceed(() => undefined))
+
+/**
+ * The identity git gives the file at `path`, from the folder, with its content
+ * stored in git's store, so it is read back by that identity (`textOf`) whatever
+ * the file holds later (D284).
+ */
+export const storedIdentityOf = (folder: string, path: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>
+  asks(folder, ["hash-object", "-w", "--", path]).pipe(Effect.map((out) => out.trim()))
 
 /** The identity git gives to a text, as it would to a file holding it. Nothing is stored. */
 export const identityOfText = (folder: string, text: string): Effect.Effect<string, IdentityRefused, ChildProcessSpawner.ChildProcessSpawner> =>

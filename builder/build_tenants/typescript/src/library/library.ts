@@ -76,7 +76,7 @@ const layerOf = (options: Options): Layer.Layer<Services> => {
   const files = filesLive.pipe(Layer.provide(base))
   const sessions = options.standIn === undefined ? commandSessions : standInSessions(options.standIn)
   const own = Layer.mergeAll(gitLive, eventLogLive, holdLive, sessions).pipe(Layer.provide(base))
-  const onFiles = checksLive.pipe(Layer.provide(Layer.merge(files, base)))
+  const onFiles = checksLive.pipe(Layer.provide(Layer.mergeAll(files, gitLive.pipe(Layer.provide(base)), base)))
   return Layer.mergeAll(files, own, onFiles)
 }
 

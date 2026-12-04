@@ -288,6 +288,12 @@ export const commit = (folder: string, index: string, line: string, message: str
     return { commit: made, files: how.map(([p, h]) => [fromTop(p), h] as const), within: prefix, ...(merging === undefined ? {} : { merged: true as const }), ...(refused === undefined ? {} : { refused }) }
   })
 
+/** Each of `paths`, from the folder, that the folder's own index holds unmerged: where git could not merge it and no one has resolved it (D284). */
+export const unmergedOf = (folder: string, paths: readonly string[]): Effect.Effect<readonly string[], LineRefused, Spawner> =>
+  paths.length === 0
+    ? Effect.succeed([])
+    : must(folder, ["ls-files", "-u", "-z", "--", ...paths]).pipe(Effect.map((out) => [...new Set(parts(out).map((e) => e.slice(e.indexOf("\t") + 1)))]))
+
 /**
  * Commits on `line` the file at `path`, from the folder, as `text` gives it,
  * and nothing else: what the folder holds of that file or of any other is not

@@ -534,9 +534,12 @@ branch took the user's edit of the ticket: as the run's first take-in, that
 is the lone commit of `build`'s second branch, and later it is `last`. In
 `round`, git would not merge the branch into main, after the ticket moved to
 done: that is `last`. Before a take-in or a merge in `round`, the method's
-names record the last reading had the manager write is committed where it
-changed: the first `commit made` of `take-in`, of `last` and of `merge` where
-there are two (D283).
+names record the last reading had the manager write is committed alone where
+it is not committed yet: the first `commit made` of `take-in`, of `last` and
+of `merge` where there are two (D283). So is it before a session starts, as a
+`commit made` of `step`, before a step's own commit, as one more `commit made`
+of `judged`, and at a run's start, within a merge in progress too, as the
+second of the three `commit made` of `run` after `user asked` (D284).
 
 Where the log a run was adding to is gone when the run next adds to it, the
 run starts a new one whose first entry is that run's `new log started`, with

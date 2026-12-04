@@ -100,11 +100,16 @@ command for the names record, `stdo record-names`, the run has it write the
 record on the ticket's branch each time it reads the folder, once, before the
 first reference check of that reading, as the method orders them: the file
 beside the definition file whose name ends in `.names.json` in place of
-`.json`. Where the record changed, the run commits it alone before the next
-session starts, so you need not write it, and a session that writes it with
-that command is not named to you. A record a stopped run left changed is
-committed apart when the next run starts, never as your change by hand. On
-main the run writes no record.
+`.json`. The file there is the record only where the run had the manager
+write it: the run notes what the manager wrote, and commits that alone, in a
+commit of its own, before the next session starts and before the step's own
+commit, so you need not write it. A session that writes the file itself, with
+that command or by hand, changed a file outside what its step writes, and is
+named to you. A record the manager wrote that a stopped run left is committed
+alone when the next run starts, also within a merge you made by hand, never as
+your change by hand; a change you make to the file yourself is your change by
+hand. On main the run writes no record, and where the definition file records
+no adoption the file has no standing of its own.
 
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run

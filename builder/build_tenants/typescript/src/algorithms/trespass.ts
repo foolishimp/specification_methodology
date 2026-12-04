@@ -6,10 +6,12 @@
  * step writes, is returned with whether it was added, changed or removed. Of the branch's ticket each part is compared
  * apart: the user's words, the triage and the term, and the framework's part.
  * What the framework itself wrote in that time is not returned, a ticket the
- * user writes with the product's command among it, and the method's names
- * record, which the framework has the method's manager write, among it
- * whoever wrote it, since the manager writes it from the pages (D283); nor a file the user said
- * yes to, where its identity is the one it had at the yes. Where the
+ * user writes with the product's command among it; nor a file the user said
+ * yes to, where its identity is the one it had at the yes. The method's names
+ * record is no such file by its place: a session that writes it, with the
+ * manager's command or by hand, changed a file outside what its step writes,
+ * and the framework has the manager write it only between sessions, where it
+ * is committed before the next session starts (D284). Where the
  * identities from the start are missing, cannot be read, name a step the graph
  * does not hold or name what git no longer holds, the identities of the
  * commit the session started from stand in their place, or, where that is not
@@ -111,9 +113,13 @@ export function namesRecordOf(definition: string): string {
   return `${dot > definition.lastIndexOf("/") + 1 ? definition.slice(0, dot) : definition}.names.json`
 }
 
-/** What the framework and an evaluating session write between two readings: its own folder, the method's names record, which the framework writes before the method's reference check (D282), and the findings and verdict of each evaluation (CALCULUS L2). */
-export function apart(graph: WellFormed, places: FrameworkPlaces): readonly string[] {
-  return [places.folder, namesRecordOf(places.definition), ...vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.findings, v.evaluation.verdict]))]
+/**
+ * What the framework and an evaluating session write between two readings: its own folder; the method's names record, which the framework
+ * has the manager write before the method's reference check, where `records` says the product records adoption of the rule, and on no other
+ * product (D282, D284); and the findings and verdict of each evaluation (CALCULUS L2).
+ */
+export function apart(graph: WellFormed, places: FrameworkPlaces, records: boolean): readonly string[] {
+  return [places.folder, ...(records ? [namesRecordOf(places.definition)] : []), ...vectorsOf(graph.graph, graph.registry).flatMap((v) => (v.evaluation === undefined ? [] : [v.evaluation.findings, v.evaluation.verdict]))]
 }
 
 /** The files whose identity differs, as added, changed or removed (C2). */
@@ -142,15 +148,12 @@ export interface Trespassed {
  */
 export function trespass(s: Session): Trespassed {
   const free = s.stood === true ? [] : writes(s.graph, s.vector, s.kind, s.ticket)
-  // The method's names record is what the framework itself writes, by the method's manager, whoever ran the command (D283).
-  const record = namesRecordOf(s.places.definition)
   const left = (path: string, now: string | undefined): boolean =>
     (now !== undefined && s.framework?.get(path) === now) || s.yes?.get(path) === (now ?? "")
   const inFolder = differing(s.start, s.end).filter((c) => {
     // The ticket's whole file is compared by its parts (D202, D226).
     if (s.ticket !== undefined && c.path === s.ticket && s.start.has(`${s.ticket}${PART}`)) return false
     if (free.some((place) => covers(place, c.path) || place === c.path)) return false
-    if (c.path === record) return false
     return !left(c.path, s.end.get(c.path))
   })
   const ticketPart = s.ticket === undefined ? [] : inFolder.filter((c) => c.path.startsWith(`${s.ticket}#`))
