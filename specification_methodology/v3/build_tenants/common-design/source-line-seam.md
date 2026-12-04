@@ -40,7 +40,7 @@ Class A: the code conforms, and only the design was missing. Class B: a small ch
 
 | Id | Difference | Class |
 |---|---|---|
-| D1 | No test held that the code units a design page names exist; a rename in the manager left the page naming a unit that is gone. About twenty lines of test, built in this increment. | B, built |
+| D1 | No test held that the code units a design page names exist, so a rename in the manager would leave a page naming a unit that is gone; none is gone today. About twenty lines of test, built in this increment. | B, built |
 | D2 | The manager's design for this line's rules has two homes: this line's design pages and the earlier line's `TOOLCHAIN_MANAGER.md`, which routes one subject to them. No definition declares that split. | C |
 | D3 | The manager's tests are declared by neither definition, so no Product Definition binds the test surface the design pages name. | C |
 | D4 | The earlier line's `$schema` names a release, which the reference check reports where that definition is checked. | C |
