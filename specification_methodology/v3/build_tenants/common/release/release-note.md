@@ -453,8 +453,11 @@ listed with the reason. Changes in this cut an adopter can meet:
   own relative links, so each names from the new place what it named from
   the old: a link dead before the move keeps naming the same missing target
   and stays reported, and never comes to resolve to another file because
-  the page moved. It reads every rewrite back before writing, and keeps the
-  old page in the names record while a mention still names it, exiting 1;
+  the page moved. A link to a file moved by hand with the page is re-based
+  to the old place too: the check then reports it, and `stdo retarget` of
+  that file, which the message names, rewrites it. It reads every rewrite
+  back before writing, and keeps the old page in the names record while a
+  mention still names it, exiting 1;
   the check then reports the kept name, with the mention, until the mention
   is rewritten.
 - `--cited <id>` lists an id only where the check reads it as one: in the
@@ -568,7 +571,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 323,069 words, 80 files |
+| whole payload | 456,324 words, 77 files | 323,104 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 291,519 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
