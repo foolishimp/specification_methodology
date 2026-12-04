@@ -162,9 +162,11 @@ its limit.
 - `probes` (install check 5, the defects reviewed on rc.11): 71 commands.
   Each of the 26 outputs of `named-rc13/` equals rc.12's `named-rc12/` line
   for line once the manifest digest, the output path and the release label
-  are written alike (`PROBE_SOURCE.json`).
-- `reproductions` (the defects reviewed on rc.12), through
-  `D/bin/stdo-private` on copies of the Product the agent route left:
+  are written alike (`PROBE_SOURCE.json`, written by
+  `D/scripts/probe_source.py`).
+- `reproductions` (the defects reviewed on rc.12), by `D/scripts/repros.sh`
+  through `D/bin/stdo-private` on copies of the Product the agent route left
+  (`D/home/r1/product`):
   - `d1`: exits 0 1 0 0 0. The check reports the dead links to
     `delivery-instructions.json` (line 3) and `notes.txt` (line 5) as dead
     citations; after the two files are created it passes, and `--cited`
@@ -178,9 +180,32 @@ its limit.
   manifests, the release note and PRODUCT_DEFINITION.
 - `cohort`, `qualification`: the cohort draft and the qualification record,
   written after `PREPUBLICATION.md`, each once.
-- `final`: no `comments/codex` path in `D`, in `rc.13-work/` or in the cut's
+- `final` (`D/scripts/final-checks.sh`): no `comments/codex` path in `D`, in
+  `rc.13-work/` or in the cut's
   tag tree; the stand-in selector only in `D/rc7-cut-only.git` and
-  `D/r10-repo.git`; no cut or selector tag in the work repository.
+  `D/r10-repo.git`; no cut or selector tag in the work repository. Added
+  after the records commit: nothing under `rc.7`, `rc.10`, `rc.11`, `rc.12`
+  or `rc.12-work` changed since this work began, by inode change time
+  (`earlier-candidates-unchanged`, 0).
+
+## What ran on the installed cut, and what only the tests show
+
+Run on the installed cut through `D/bin/stdo-private`: dead links to a
+`.json` and a `.txt` file reported and then passing, `--cited` of each file,
+and `--cited` refusing a fragment after one (`reproductions/d1-*`); a query
+and a fragment kept through a page move by the command the message names
+(`reproductions/d2.txt`); and every check rc.12 ran, with equal results.
+
+Shown only by the manager's tests on the source (`test_reference_binding`,
+classes `DeadLinksToAnyFile`, `RetargetChangesOnlyThePath`,
+`RetargetMovesLinksToAnyFile`): each link form to each kind of target (a
+folder, a name without a suffix, an HTML image's `src`); a title, angle
+brackets, escapes, entities and percent-encoding kept by a rewrite, in
+inline links, reference definitions, an `href` and the definition's locating
+field; a moved image and folder. No test makes `retarget`'s read-back
+refusal fire ("would change more than its path"): every passing rewrite test
+shows it lets a correct splice through, and that it stops a wrong one is
+reasoned, not tested.
 - `aside/cases-rc12-copy-paths`: the first `cases` run, set aside unchanged.
   `D/cases/make_copy.py`, copied from rc.12, named rc.12's case and wrapper
   paths, and the template setup refused to overwrite rc.12's
@@ -199,6 +224,10 @@ the results above. The freeze differs from `c14ba14b0` only in the
 version's five files, the release tools and this directory's work tools.
 
 ## What the stricter check found
+
+In the manager's tests, one: the DeclaredIds fixture's design page linked a
+`src/indexes/corpus-3.1.0-rc.2-index-v2/RECORD.json` the fixture never
+wrote. The fixture now writes it (`0534423c2`).
 
 In the payload, nothing: it checks at 0 breaches and 0 notes. Its 8 links to
 files that are no Markdown or HTML page all exist (1 without a suffix, 2

@@ -58,5 +58,15 @@
     ],
     "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13",
     "exit": 0
+  },
+  {
+    "name": "earlier-candidates-unchanged",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find rc.7 rc.10 rc.11 rc.12 rc.12-work \\( -path '*comments/codex*' -o -name '*-independent-review-*' \\) -prune -o -cnewer /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13-work/logs/new-tests-on-dd58476ef.log -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates",
+    "exit": 0
   }
 ]
