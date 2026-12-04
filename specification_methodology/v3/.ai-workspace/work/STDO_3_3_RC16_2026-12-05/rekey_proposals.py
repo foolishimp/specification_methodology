@@ -1,0 +1,735 @@
+#!/usr/bin/env python3
+"""Rekey the T-009 close-up proposals into the judgments the cut's derivation reads, on the cut's exact tree.
+
+usage: rekey_proposals.py --proposals PROPOSALS.json --keys KEYS.json --conserved CONSERVED.json
+                          --out JUDGMENTS.json --record RESTATED.json
+
+PROPOSALS.json is T009_REFERENCE_BINDING_2026-12-01/closeup/PROPOSALS.json: 746 claims, 382 conserved by rule and
+364 proposed, each stated where its `earlier` field says, the last of them on 7e5f31297. KEYS.json and CONSERVED.json
+are the keyed derivation's --keys-out and --conserved-out over the cut's exact payload (step7b/derive_dispositions.py
+with the step 7d options and the rc.12 selection). The tool refuses unless the derived keys equal the proposed keys
+and the conserved-by-rule keys equal the proposal's.
+
+Each judgment is {disposition, semantic_comparison, successor_locus}, the fields the derivation reads. A proposal
+that states them is carried with its words. A proposal that states a `reason` (and a `rule`) carries the reason as
+its semantic comparison, the rule appended, and its claim key as its successor locus.
+
+A proposal whose successor fingerprint differs on this tree, or whose statement names a fact of the 3.3.0-rc.7
+candidate or a version the payload no longer states, or the manager's (whose fingerprint in --list mode never sees
+the manager), was read again against this tree. rc.11 (from rc.10's tool, the same mechanism): the close-up record
+was brought to the source before the cut (7e5f31297) claim by claim, so on this tree only the version lines of the
+cut (the plugin's two manifests and the release note's title), the note's Corrected method claim, whose successor
+sources the title section's lines join by the difference's alignment, and the seven predecessor-cohort claims, read
+against the rc.11 selection, differ; the frame, manifest, README and SPEC_METHOD claims that rc.10's table read again
+now carry fingerprints current on this tree and statements that hold, and leave the table. New Project, Using STDO,
+the documentation page and the manager are restated for this cut's facts. The recut of rc.11 after the first run
+stopped at the plugin reader (149d034eb to 5a9a1d8ac): the reader reads a heading's alias line, anchor elements with
+text after them and a `<` line that continues a paragraph, and refuses a lone tag wherever it stands; Coordinated
+Handoff's Compact Source Acquisition states each form it reads and refuses; those two claims are read again and
+restated, and the note's Corrected method claim names the plugin bullet and the Size table's recount. RESTATED
+The second recut, after the cut on 3272432be stopped at install check 1 (35042a612 to the freeze): the Reference
+check reads a locator field of the Product Definition as a citation of its page, tells a declared page that is gone
+from one not yet written, and gives the plain form for a link to a standard from the method's own tree; retarget
+moves a declared or located page with its fields; adopt and cohort update write the identity of the target's
+definition schema; Getting Started stops first at the interpreter. Getting Started's Get Ready To Work and New
+Project, PRODUCT_DEFINITION's Bounded-context semantic resolution (whose successor sources hold the Reference check),
+the manager and the note's Corrected method are read again for it. RESTATED
+below holds each one: its new statement, or None where the statement holds and only a note is added. Its disposition
+is unchanged except where the new statement names one. Every judgment stays proposed by the build and awaits the Product owner's acceptance; nothing here
+accepts one.
+
+rc.12 (from rc.11's tool, the same mechanism): every claim whose derived fingerprint differs from the rc.11 freeze's
+(d35284567) was read again against `git diff d35284567 <tree>`: 25 section and cohort claims, the 39 claims of the 13
+predecessor frames, and the manager, whose fingerprint in --list mode never sees it. The changes since that freeze:
+the fourth cold review's page findings (6d75a96b2); the signature clause reference names the present anchor
+`#signature`, as the Executive ruled (9e0293636); the reference check reports two classes, breaches and notes
+(beaa1130c, 1933044eb), and the pages tell an author to repair each breach and read each note once; the check reads
+Markdown by one CommonMark parser, markdown-it-py, on which the manager now depends and which the offline runtime
+bundles with mdurl; the version lines name 3.3.0-rc.12 and the selection is releases/3.3.0-rc.12/COHORT_INPUTS.json.
+The frame pages, FRAME_INPUTS.json and the frame index were regenerated: each frame claim's task text, qualification
+task, carried excerpt sections and qualification column equal the rc.11 freeze's and only digests and byte sizes
+differ, which no statement names, so FRAME_REASON keeps each. A statement that no longer holds is restated; for
+TRAVERSAL_OCCURRENCE, Closed profile signature the build now proposes superseded where it proposed conserved, since
+the value the clause fixes changed. One claim is new on this tree: the fourth cold review changed PRODUCT_BASIS, Read
+A Member From That Basis, whose one predecessor line that names ACTIVATION's reuse owner by a numbered anchor now
+names its present anchor; the section was byte-identical to the predecessor before, so it was no claim of the
+close-up. ADDED holds the build's proposal for it, proposed like every other and accepted by no one. The derived keys
+must equal the proposals' and ADDED's. READ_AT.json, beside this tool, holds the fingerprint each claim read for
+rc.12 was read against; the tool refuses where the derived fingerprint differs, so a claim changed after its reading
+is not carried unread.
+
+rc.13 (from rc.12's tool, the same mechanism): every claim whose derived fingerprint differs from the rc.12 freeze's
+(39ed26c40) was read again against `git diff 39ed26c40 <tree>`: the two plugin manifests, the release note's title and
+Corrected method claims, PRODUCT_DEFINITION's Bounded-context semantic resolution, the seven predecessor-cohort claims,
+and the manager, whose fingerprint in --list mode never sees it. The changes since that freeze: the reference check
+reads a link or image to a file of any kind or to a folder, an image element's `src` among them, as a citation that
+must exist, its fragment read only on a Markdown or HTML page and its query no part of the path; `--cited` lists the
+citers of such a file and refuses a fragment after one; `stdo retarget` moves such links and rewrites only the path
+(a3a51bd3e to c14ba14b0); the version lines name 3.3.0-rc.13 and the selection is releases/3.3.0-rc.13/COHORT_INPUTS.json.
+A statement that names a fact of rc.12 is restated; READ_AT.json holds the fingerprint each claim read for rc.13 was
+read against.
+
+rc.14 (from rc.13's tool, the same mechanism): the same twelve claims' derived fingerprints differ from the rc.13
+freeze's (031056a4f), and each was read again against `git diff 031056a4f <tree>`, with the manager: the reference
+check classifies every destination it reads once, as resolved, reported or listed with its reason; a path from `/`
+is a dead citation; a placeholder is a whole path or a whole fragment; a page's fragment is checked whatever it opens
+with; `stdo retarget` rewrites only the moved text's own links that resolved from the old place, reads each rewrite
+back, and keeps a page in the names record while a mention names it, and a message names no command that leaves a
+citation as written (3a41f6017 to 144197ec4); the release note's Changes to the manager lists these, and its Size
+table is recounted (98d40710c to 144197ec4); the version lines name 3.3.0-rc.14
+and the selection is releases/3.3.0-rc.14/COHORT_INPUTS.json. A statement that names a fact of rc.13 is restated;
+READ_AT.json holds the fingerprint each claim read for rc.14 was read against.
+
+rc.15 (from rc.14's tool, the same mechanism): the same twelve claims' derived fingerprints differ from the rc.14
+freeze's (7964879c3), and each was read again against `git diff 7964879c3 <tree>`, with the manager: the reference
+tooling is brought into conformance with its design (f48c27ffd to 969f8a047): `--cited` lists an id only where the
+check reads it as one, a page the definition declares and moves by hand is decided by the names record in the
+check's message and in `stdo retarget`, which rewrites a citation's path alone where the new page lacks a recorded
+fragment, `stdo retarget` re-bases a moved text's own relative links so a link dead before the move keeps naming
+its missing target, and an error that is not the manager's own exits 2; PRODUCT_DEFINITION, Reference check says
+so and its line-range cell names a line anchor in a link or not; the release note's Changes to the manager lists
+these, and its Size table is recounted (7eec587e7, 278e48c38); the version lines name 3.3.0-rc.15 and the selection
+is releases/3.3.0-rc.15/COHORT_INPUTS.json. A statement that names a fact of rc.14 is restated; READ_AT.json holds
+the fingerprint each claim read for rc.15 was read against. No disposition differs from rc.14's.
+
+rc.16 (from rc.15's tool, the same mechanism): the same twelve claims' derived fingerprints differ from the rc.15
+freeze's (6645ab745), and each was read again against `git diff 6645ab745 <tree>`, with the manager: the second
+increment on the reference tooling (946a5d078 to 03558443d): a generated region's markers count only in their
+writer's place and form, the frame generator's pairs in its standards README beside its inputs and the bootstrap
+block in a declared target, each marker alone on its line; `--cited` of a target that does not exist lists the dead
+citations of it that the check reads and exits 0, an error only where nothing the check reads names it; `stdo
+retarget` leaves as written, and lists as kept, a moved text's own link whose target is gone from the old place and
+resolves from the new, but for a gone page the names record never listed; PRODUCT_DEFINITION, Reference check says
+so, and its `--cited` sentences for a heading and a page list an id's lines only where the check reads it; the
+release note's Changes to the manager lists these, and its Size table is recounted (1fd50ff22); the version lines
+name 3.3.0-rc.16 and the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json. A statement that names a fact of
+rc.15 is restated; READ_AT.json holds the fingerprint each claim read for rc.16 was read against. No disposition
+differs from rc.15's."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+STANDING = 'proposed by the build; awaiting Product-owner acceptance; nothing here is accepted'
+
+COHORT = 'releases/3.3.0-rc.16/COHORT_INPUTS.json'
+REMOVED = ('The ticket keeps this Product separately available, pinned to v3.1.0 or re-pointed by its owner, and '
+           'outside the 3.3 cohort. The 3.3.0-rc.16 cohort does not list it.')
+RESTATED = {
+    'plugins/spec/.claude-plugin/plugin.json': (
+        'the version the plugin declares is 3.3.0-rc.16 at this cut',
+        {'semantic_comparison': 'The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.16. Every other '
+                                'field is byte-identical.'}),
+    'plugins/spec/.codex-plugin/plugin.json': (
+        'the version the plugin declares is 3.3.0-rc.16 at this cut',
+        {'semantic_comparison': 'The declared plugin version 3.1.0-rc.3 is replaced by 3.3.0-rc.16. Every other '
+                                'field is byte-identical.'}),
+    'release/release-note.md, STDO 3.1.0-rc.3': (
+        'the note is titled for this candidate, declares its kind on the line after its title, and its opening names '
+        'no tag, commit or manifest digest',
+        {'semantic_comparison': 'The predecessor note is titled STDO 3.1.0-rc.3 and identifies that corrective cut '
+                                'of public line STDO 3.1.0 by its tag, its logical cut and its native predecessor '
+                                'RC2 `21a9d4b93`. The successor note is titled STDO 3.3.0-rc.16, the version of its '
+                                'cut, declares `Kind: release note`, the standing the reference check reads as the '
+                                'release\'s record, and says that it belongs to public line STDO 3.3.0 and that the '
+                                'release record of the cut names its tag, commit and manifest digest and each asset '
+                                'with its digest; it names the exact native predecessor cut '
+                                '`specification_methodology/v3.1.0-rc.3` (`b2e21ad0a`) and the selector '
+                                '`specification_methodology/v3.1.0` that names it.',
+         'successor_locus': 'release-note.md, STDO 3.3.0-rc.16'}),
+    'release/release-note.md, Corrected method': (
+        'the Size table is measured on this cut\'s payload (321,807 words in 80 files; standards/ 290,889 in 67; '
+        'frames 8,903 in 15); rc.12 adds to Changes to the manager that the reference check reads Markdown by one '
+        'CommonMark parser, markdown-it-py, and to Distribution and Evidence boundaries the two third-party packages '
+        'the offline runtime adds and their licences; the second recut changes the note\'s paragraph on `$schema` (adopt and cohort update '
+        'write the identity of the schema the target ships) and its sentence on `--cited`, which names a page\'s '
+        'locating fields and `stdo retarget`; the repairs since 3.3.0-rc.10 (REPAIR11 Parts A and B and the cut job\'s repairs) are '
+        'read in this claim\'s after_close_up note; the reader repair of the recut adds one bullet to Changes to the '
+        'plugin, which says what the plugin\'s reader reads and refuses and cites Coordinated Handoff, Compact Source '
+        'Acquisition, and changes the whole-payload count; the title section\'s lines are among its successor sources by the '
+        'difference\'s alignment after the line that declares the note\'s kind, and the title now names 3.3.0-rc.16; '
+        'the statement names the sections through Size and the changes to the plugin among them, and none of these '
+        'details, so it holds; rc.12: Pages bind by name gains the check\'s two classes, a breach that fails a '
+        'predicate and a note that never does; Moving an existing Product writes the line\'s selector itself, has each '
+        'note read once and the move done at 0 breaches; Breaking changes gains a third item, the value the signature '
+        'clause reference fixes; the statement named "the breaking change", so it is restated to name the breaking '
+        'changes and the two classes; rc.13: the title names 3.3.0-rc.13, Changes to the manager states that the '
+        'check reads a link or image to a file of any kind or to a folder and that `stdo retarget` rewrites only '
+        'the path, and the Size table is recounted (322,000 words in 80 files; standards/ 291,014 in 67); the '
+        'statement names none of these details; read, and the edits it carries still hold; rc.14: the title names '
+        '3.3.0-rc.14, Changes to the manager gains that each destination the check reads is resolved, reported or '
+        'listed with its reason, and a list of the changes of this cut an adopter can meet (a path from `/`, '
+        'destinations not checked, placeholders, `#/` fragments, HTML attributes and `.htm`, letter case, the forms '
+        'read with any file suffix, definition fields, messages, `stdo retarget`, the plain form of a gone '
+        'standard), and the Size table is recounted (322,757 words in 80 files; standards/ 291,418 in 67); the '
+        'statement names the changes to the manager and none of these details; read, and the edits it carries '
+        'still hold; rc.15: the title names 3.3.0-rc.15, the list of changes an adopter can meet gains a page the '
+        'definition declares moved by hand, `stdo retarget` re-basing a moved text\'s own links and a link to a '
+        'file moved with its page, `--cited <id>`, and an error that is not the manager\'s own, which exits 2, and '
+        'the Size table is recounted (323,104 words in 80 files; standards/ 291,519 in 67); the statement names the '
+        'changes to the manager and none of these details; read, and the edits it carries still hold; rc.16: the '
+        'title names 3.3.0-rc.16, the list of changes an adopter can meet gains where a generated region\'s markers '
+        'count, `--cited` of a target that does not exist, which lists its dead citations, and the refusal of an id '
+        'held only where the check reads none, and its `stdo retarget` bullet says that a link whose target moved '
+        'with the text is left as written and listed as kept, and the Size table is recounted (323,464 words in 80 '
+        'files; standards/ 291,679 in 67); the statement names the changes to the manager and none of these '
+        'details; read, and the edits it carries still hold',
+        {'edits': [
+            ('when the reference check is a predicate or a measure; the breaking change;',
+             'when the reference check is a predicate or a measure, and its two classes, a breach that fails a '
+             'predicate and a note that never fails it; the breaking changes, the third of them the value the '
+             'signature clause reference fixes;'),
+        ]}),
+    'plugins/spec/scripts/read_basis.py': (
+        'the reader of the recut reads anchor elements with text after them, and a `<` line that continues a '
+        'paragraph, as paragraph text, and refuses a lone tag wherever it stands, where the statement said every '
+        'refusal other than the alias line was unchanged',
+        {'semantic_comparison': 'The predecessor reader returns the section whose heading text equals the requested '
+                                'words, lists a member\'s headings and refuses an HTML block, refusing every line '
+                                'that opens with `<` after a quote or list prefix. The successor reader also returns, '
+                                'for heading words that no heading holds, the section of the heading whose alias, an '
+                                'anchor element alone on the line directly after it, carries the anchor of those '
+                                'words by the anchor rule of the method\'s link and frame tools; it reads such an '
+                                'alias line as part of the heading\'s section instead of refusing it as an HTML '
+                                'block. Of the other lines that open with `<`, it reads anchor elements with text '
+                                'after them on the line, such as a lead-in\'s id, and a line that continues a '
+                                'paragraph, such as a wrapped code span: the line before it is a paragraph\'s line '
+                                'and it adds no list marker and no quote marker the paragraph lacks; such a line is '
+                                'not read where it opens an HTML block of the kinds that interrupt a paragraph or '
+                                'is one tag alone. Every other such line still refuses: one that opens a paragraph, '
+                                'one complete tag alone on its line wherever it stands, and anchor elements alone '
+                                'on any line but the alias line. CommonMark opens no HTML block at a line read in '
+                                'these forms. One matching section is required as before. Verification of the '
+                                'basis and every other refusal are unchanged.'}),
+    'plugins/spec/references/COORDINATED_HANDOFF.md, Compact Source Acquisition': (
+        'the section of the recut states the three forms of a line that opens with `<` that the reader reads and '
+        'each that refuses, where the statement said what the section prohibits is unchanged',
+        {'semantic_comparison': 'The predecessor says the compact source reader calls the existing manager\'s '
+                                'read-only `status --verify` and `resolve`. The successor writes the first call as '
+                                '`status --definition <exact-definition> --verify`, the form the manager accepts, '
+                                'since `status` requires `--definition` and the reader passes it. "Begin with the '
+                                'packet section above" now names that section, REFERENCE_FRAME, The activation '
+                                'packet, which the page names as the packet\'s owner. Where the predecessor says '
+                                'that unsupported HTML structures refuse the entire projection, the successor names '
+                                'the lines that open with `<` the reader reads: anchor elements alone on the line '
+                                'directly after a heading, its alias; anchor elements with text after them; and a '
+                                'line that continues a paragraph, one that adds no list or quote marker the '
+                                'paragraph lacks, unless it opens an HTML block that interrupts a paragraph or is '
+                                'one tag alone. Every other such line refuses: one that opens a paragraph, such as '
+                                'an autolink after a blank line, one tag alone wherever it stands, and anchor '
+                                'elements alone anywhere but directly after a heading; so do the containers, setext '
+                                'headings and unfinished comments and fences the predecessor names. The reader\'s '
+                                'change is stated at its own claim '
+                                '([plugins/spec/scripts/read_basis.py]); its calls and what the section requires and '
+                                'permits are unchanged; its other changes are those the claim\'s after_close_up note '
+                                'reads: the method\'s standards cited in plain words and the helper\'s interpreter '
+                                'named by Getting Started, Prerequisites.'}),
+    'plugins/spec/references/GETTING_STARTED.md, New Project': (
+        'the recipe names no version: it takes the release from STDO_VERSION, read from the plugin manifest that '
+        'holds the guide, where the statement said that version and asset names move to 3.3.0-rc.7; what its '
+        'after_close_up note adds is stated: the interpreter of Prerequisites, `"$STDO_PYTHON"`, and the CPython tag '
+        'the runtime\'s and constraints\' names carry; the pairing without strict; STDO_PRODUCT_DIR; the entry page; '
+        'the basis step; the two ways to cite a place, the alias of a renamed heading and `stdo retarget`; the place '
+        'of a third-party version; the status summary; the Product page copied with the definition and the frame '
+        'basis; and the names record the closing block writes before the reference check; the second recut\'s guards '
+        'stop first at the interpreter, with a message that names it and where to get it; rc.12: after editing pages '
+        'the closing paragraph has each breach repaired and each note read once; the statement names the two commands, '
+        'not the repair, and holds',
+        {'semantic_comparison': 'The predecessor bootstrap acquires six Products through one Product archive, '
+                                'installs host bindings from it, and copies the templates with their installed '
+                                'read-only mode. The successor release ships seven assets; the recipe takes the '
+                                'release from one variable, `STDO_VERSION`, read from the `version` of the plugin '
+                                'manifest that holds the guide, which the release note\'s title also names, and '
+                                'derives the tag, the asset names and the directories from it; it runs every Python '
+                                'step with `"$STDO_PYTHON"`, the CPython that Getting Started, Prerequisites says how '
+                                'to get and whose version the release note\'s Distribution names, and first checks '
+                                'that it is set, stopping with a message that names that CPython and where to get '
+                                'it; the runtime\'s and the constraints\' names carry that CPython\'s tag, '
+                                'which the recipe derives from it; it downloads and verifies all seven assets, '
+                                'extracts the Purpose Context and STDO Skills archives side by side under the '
+                                'Products root, says that the cohort record binds each companion archive by bytes '
+                                'and digest and that the public manifest is the one in the extracted '
+                                '`purpose_context/`, where the predecessor named public manifests in every '
+                                'extracted Product directory, follows the Skills installation guide before host '
+                                'installation, and names `standards/README.md` as the installed cut\'s entry page '
+                                'and how to resolve it. It sets the Product\'s source project directory, '
+                                '`STDO_PRODUCT_DIR`, and works from it; in one transaction it copies the Product '
+                                'Definition, Product page and Project Reference-Frame Basis templates, the Product '
+                                'page because the definition\'s bounded context cites its Product Terms heading, '
+                                'owner-writable (installed mode with 0200 added) while still refusing to overwrite an '
+                                'existing setup file, and pairs sources and targets after checking that they are '
+                                'even, without `zip(..., strict=True)`, which the system Python 3.9 lacks. A stated '
+                                'step binds the basis in the copied definition: the cut, its manifest digest and the '
+                                'version line\'s selector `stdo://channels/<version>`, for a candidate and a release '
+                                'alike. The successor says that every other page is written from the first by '
+                                'SPEC_METHOD, Citing and checking, which gives the two ways to cite a place, a page '
+                                'of the Product by a relative Markdown link and a standard of the method in plain '
+                                'words, the member\'s name and the heading\'s words as written, and an element by its '
+                                'id; that a renamed heading keeps its earlier anchor as an alias on the line directly '
+                                'after it and `stdo retarget` rewrites the citers of a moved or renamed page; that a '
+                                'third-party version lives in a package manifest or a page `what.dependencies` '
+                                'locates; and that the definition template records the Product\'s adoption of the '
+                                'rule in `constitution.stdo.adopted`, so the reference check fails a breach from the '
+                                'first page. Its closing block says that `status --verify` prints a summary and '
+                                '`--members` each standard, its `stdo bootstrap` writes the bootstrap block of the '
+                                'basis the new Product pins, this cut\'s setup templates with the new entrypoint item '
+                                '([manager stdo_toolchain]), and it writes the names record with `stdo record-names '
+                                '--write` before `stdo check-references`, the two commands a Product runs again after '
+                                'editing pages.'}),
+    'plugins/spec/references/GETTING_STARTED.md, Using STDO': (
+        'the guide names no cut: it belongs to the exact native cut that ships it, which the release note names, '
+        'where the statement said the cut moves to 3.3.0-rc.7; what its after_close_up note adds (the selector edit '
+        'for a move from another line, the rewrite of numbered-anchor citations to the heading map\'s headings, New '
+        'Project named where a direction word pointed, the names record after editing pages and the release note\'s '
+        'order of the move) is stated; rc.12: an existing Product repairs its breaches and reads its notes once, '
+        'where the statement said it repairs its pages, so that sentence is restated',
+        {'semantic_comparison': 'The predecessor guide belongs to the exact native 3.1.0-rc.3 cut. The successor '
+                                'guide belongs to the exact native cut that ships it, which the release note names, '
+                                'and names no version. Its statement that it includes the separate Skills and '
+                                'Purpose Context setup is kept, and both Products ship with this cut ([predecessor '
+                                'cohort: companion Product purpose_context], [predecessor cohort: companion Product '
+                                'stdo_skills]). The successor adds that an existing Product moving its basis to '
+                                'this release is measured by `stdo check-references`, repairs its breaches and reads '
+                                'its notes once under its own work item and then records its adoption of SPEC_METHOD, Reference binding, '
+                                'cited in plain words, in its Product Definition, at `constitution.stdo.adopted`, and '
+                                'from then on, after editing pages, runs `stdo record-names --write`, then `stdo '
+                                'check-references`; that from another version line it first sets '
+                                '`constitution.stdo.selector` to this line by hand, since `adopt` resolves within the '
+                                'selector\'s line; that it rewrites each citation of a numbered anchor of its earlier '
+                                'release, which keeps no alias, to the heading the heading map gives; and that the '
+                                'release note\'s Moving an existing Product gives the order of that work.'}),
+    'standards/documentation/README.md, Read and use STDO 3.1': (
+        'the page is titled "Read and use STDO" and names no cut, where the statement said 3.3 and 3.3.0-rc.7 and '
+        'the anchor read-and-use-stdo-33',
+        {'semantic_comparison': 'The predecessor page is titled "Read and use STDO 3.1" and routes the native '
+                                '3.1.0-rc.3 method. The successor page is titled "Read and use STDO", so its anchor '
+                                'changes from `read-and-use-stdo-31` to `read-and-use-stdo`, and routes the native '
+                                'method of the exact installed cut, which the release note names; it names no '
+                                'version.',
+         'successor_locus': 'documentation/README.md, Read and use STDO'}),
+    'predecessor cohort: Product archive': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json and the archives are named for 3.3.0-rc.16; the '
+        'selection also records the offline runtime\'s two added third-party wheels, which are no Product of the '
+        'cohort',
+        {'semantic_comparison': 'The predecessor ships one archive of five companion Products, '
+                                'stdo-products-v3.1.0-rc.3.zip. The successor ships Purpose Context and STDO Skills '
+                                'each in its own archive, stdo-purpose-context-v3.3.0-rc.16.zip and '
+                                'stdo-skills-v3.3.0-rc.16.zip, whose root is the Product\'s own directory, bound by '
+                                'bytes and digest in the cohort record; the other three Products leave the cohort '
+                                '([predecessor cohort: companion Product a_c] to [predecessor cohort: companion '
+                                'Product axiom_indexer]). The 3.1.0 archive stays published with its own release.',
+         'successor_locus': COHORT + ', products and assets'}),
+    'predecessor cohort: companion Product purpose_context': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json and the archive is named for 3.3.0-rc.16',
+        {'semantic_comparison': 'Decision P4 releases Purpose Context with the constitution, separately packaged. '
+                                'The successor cohort selects it with commit role source-B and its own archive '
+                                'stdo-purpose-context-v3.3.0-rc.16.zip, packaged on the exact installed cut; the '
+                                'cohort record binds its commit, Product tree and archive digest. Its dependency on '
+                                'the native method is kept ([predecessor cohort: dependency edges]).',
+         'successor_locus': COHORT + ', products, purpose_context'}),
+    'predecessor cohort: companion Product stdo_skills': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json and the archive is named for 3.3.0-rc.16',
+        {'semantic_comparison': 'Decision P4 releases STDO Skills with the constitution, separately packaged. The '
+                                'successor cohort selects it with commit role source-B and its own archive '
+                                'stdo-skills-v3.3.0-rc.16.zip, packaged on the exact installed cut; the cohort record '
+                                'binds its commit, Product tree and archive digest. Its dependencies on the native '
+                                'method and on Purpose Context are kept ([predecessor cohort: dependency edges]).',
+         'successor_locus': COHORT + ', products, stdo_skills'}),
+    'predecessor cohort: companion Product a_c': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json',
+        {'semantic_comparison': REMOVED, 'successor_locus': COHORT}),
+    'predecessor cohort: companion Product stdo_representation': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json',
+        {'semantic_comparison': REMOVED, 'successor_locus': COHORT}),
+    'predecessor cohort: companion Product axiom_indexer': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json',
+        {'semantic_comparison': REMOVED, 'successor_locus': COHORT}),
+    'predecessor cohort: dependency edges': (
+        'the selection is releases/3.3.0-rc.16/COHORT_INPUTS.json, whose three edges equal 3.3.0-rc.15\'s',
+        {'successor_locus': COHORT + ', dependency_edges'}),
+    'plugins/spec/references/GETTING_STARTED.md, Get Ready To Work': (
+        'the second recut guards Prerequisites\' block: where no interpreter of the version named is on the path, it '
+        'stops first with a message naming it and where to get it, which the statement did not say',
+        {'edits': [
+            ('and to set `STDO_PYTHON` to it and check its version.',
+             'and to set `STDO_PYTHON` to it and check its version; where no such interpreter is on the path, the '
+             'block stops before anything else runs, with a message that names the interpreter and where to get '
+             'it.'),
+        ]}),
+    'standards/PRODUCT_DEFINITION.md, Bounded-context semantic resolution': (
+        'the second recut\'s repairs lie in PRODUCT_DEFINITION, Reference check, within the same class (the rule text '
+        'it states by design): a field of the Product Definition that locates a page cites it and `--cited` lists '
+        'it; a declared page the names record lists and the disk no longer holds is reported as gone, not as not yet '
+        'written; `stdo retarget` moves a page the definition declares or locates with the fields that name it; a '
+        'link to a standard of the method written from the method\'s own tree is told the plain form; a section '
+        'number is given the heading its words name where they wrap onto the next line, and the member that ends '
+        'the line before; rc.12: Reference check is restructured (1933044eb): it opens with the two classes, a breach '
+        'decided from form alone that fails a predicate and a note read from prose that never fails it, with a table '
+        'of each kind\'s breach and note and the exit codes, and ends with the one bounded part that shows the forms '
+        'the check reports; every reader takes a Markdown page as CommonMark renders it, read by one conformant '
+        'parser, so a link or reference definition counts wherever CommonMark lets it stand and an anchor only where '
+        'the rendered page has one; the statement says the section states the Reference check and that its meaning '
+        'changes by design; read, and the statement holds; rc.13: How a citation resolves and Citers, names '
+        'record and moves state that a link or image to a file of any kind or to a folder, an image element\'s '
+        '`src` among them, resolves where it exists, that its fragment is not checked, that a query names no part '
+        'of the path, that `--cited` lists the links to such a file and refuses a fragment after one, and that '
+        '`stdo retarget` moves such a file and rewrites only the path; the statement says the section states the '
+        'Reference check and that its meaning changes by design; read, and the statement holds; rc.14: How a '
+        'citation resolves states that each destination the check reads is resolved, reported or listed with its '
+        'reason, that a path from `/` is a dead citation, what a placeholder is, that a fragment is checked '
+        'whatever it opens with, that a page is Markdown or HTML by its suffix in any letter case, that a name '
+        'below the root resolves as written, letter case included, and that each link and command a message names '
+        'resolves or runs as written; Citers, names record and moves states that `stdo retarget` rewrites only the '
+        'moved text\'s own links that resolved from the old place, reads each rewrite back, keeps a page in the '
+        'names record while a mention names it, and when it exits 1; the statement says the section states the '
+        'Reference check and that its meaning changes by design; read, and the statement holds; rc.15: How a '
+        'citation resolves says that a gone page\'s fragment that no page holds and, for a page the definition '
+        'declares, that the names record does not list under it, is corrected by hand; Citers, names record and '
+        'moves says that `--cited <id>` lists each line of prose that holds the id, outside code, comments and '
+        'generated regions, that `stdo retarget` re-bases a moved text\'s own relative links so a link dead before '
+        'the move keeps naming the same missing target and stays reported, and that for a page the definition '
+        'declares it rewrites a citation\'s path alone where the new page lacks a recorded fragment; the kind '
+        'table\'s line-range breach names a line anchor in a link or not; the statement says the section states '
+        'the Reference check and that its meaning changes by design; read, and the statement holds; rc.16: the '
+        'list of what is not read says the frame generator\'s regions and the bootstrap block are generated only in '
+        'their place and as their writer writes them, a marker line elsewhere being authored; Citers, names record '
+        'and moves says that `--cited` of a heading or a page lists an id\'s lines only where the check reads it, '
+        'that a target that does not exist lists its dead citations and exits 0 and is an error only where no '
+        'citation the check reads names it, and that `stdo retarget` leaves as written, listed as kept, a moved '
+        'text\'s own link whose target is gone from the old place and resolves from the new, a gone page the names '
+        'record never listed aside; the statement says the section states the Reference check and that its meaning '
+        'changes by design; read, and the statement holds',
+        None),
+    'manager stdo_toolchain': (
+        'the statement described the manager of 3.3.0-rc.7 (version 3.3.0rc7, 13 package files) and none of the '
+        'T-009 manager changes; read against `git diff be3d42211 <freeze> -- specification_methodology/v2` (since '
+        'the rc.10 freeze 2aba88c3a: cli.py, the commands `record-names` and `retarget`, `verify`\'s summary and '
+        '`--manifest`, and the help\'s note on citing; reference_binding.py, the names record and the forms the check '
+        'now reads; retarget.py, new; the tests in test_reference_binding and test_getting_started, and the fixture '
+        'store the calculus and traversal tests build from the v2.4.3-rc.3 tag, installed_rc3.py); the bootstrap and '
+        'verify statements hold on this cut (bootstrap/older-* unchanged, bootstrap/adopt-* updated, '
+        'repairs/verify-*); the version, the package-file count, the conserved remainder and the locus are corrected '
+        'and the T-009 changes added; the second recut (to the freeze of this cut): retarget moves a page the '
+        'definition declares or locates with the fields that name it, and adopt and cohort update write the identity '
+        'of the definition schema the target ships, so the cohort-update sentence is restated; rc.12, read against '
+        '`git diff d35284567 <freeze> -- specification_methodology/v2` (bd4ea1dd6 to 0822b6465): the check reports '
+        'two classes, a breach that fails a predicate and a note that never changes the exit, where the statement '
+        'listed positions and versions among what it reports, so that sentence is restated; the check, '
+        '`--cited`, `retarget` and `record-names` read every page\'s Markdown structure by markdown-it-py\'s '
+        'CommonMark preset (src/stdo_toolchain/commonmark.py, new), which the manager now depends on, so the '
+        'package files and the dependency sentence are restated; rc.13, read against `git diff 39ed26c40 <freeze> -- specification_methodology/v2` (a3a51bd3e to c14ba14b0 and the version line): the check reads a link or image to a file of any kind or to a folder, an image element\'s `src` among them, as a citation that must exist, its fragment read only on a Markdown or HTML page and its query no part of the path; `--cited` lists the citers of such a file or folder; `stdo retarget` moves such links and rewrites only the path of a citation and its fragment where it names a moved heading; the three sentences that said a link to a page, the citations of a page and a moved page, heading or id are restated; the version line names 3.3.0rc13; rc.14, read against `git diff 031056a4f <freeze> -- specification_methodology/v2` (3a41f6017 to 144197ec4 and the version line): the check classifies every destination it reads once, as resolved, reported or listed with its reason, and lists a destination with a scheme or a host as not checked; a path from `/` is a dead citation; a placeholder is a whole path or a whole fragment; a page\'s fragment is checked whatever it opens with; `.htm` is an HTML page and a suffix is read in any letter case; a field of the definition that names a file of any kind must name one that exists; `stdo retarget` rewrites only the moved page\'s or section\'s own relative links that resolved from the old place, reads each rewrite back, and keeps a page in the names record while a mention names it; the sentences on what the check reports and on `stdo retarget` are restated; the version line names 3.3.0rc14; rc.15, read against `git diff 7964879c3 <freeze> -- specification_methodology/v2` (f48c27ffd to 969f8a047 and the version line): `--cited` lists an id only where the check reads it as one, in a Markdown page\'s prose; a page the definition declares, moved by hand, is decided by the names record in the check\'s message and in `stdo retarget`, which rewrites a citation\'s path alone where the new page lacks a recorded fragment and lists the fragment; `stdo retarget` re-bases a moved text\'s own relative links so each names from the new place what it named from the old; an error inside `check-references`, `record-names` or `retarget` that is not the manager\'s own exits 2; TOOLCHAIN_MANAGER routes the reference tooling to its design page; the sentences on `--cited` and on `stdo retarget` are restated and one on the exit of an error added; the version line names 3.3.0rc15; rc.16, read against `git diff 6645ab745 <freeze> -- specification_methodology/v2` (166c29459 to 03558443d and the version line): a generated region counts only in its writer\'s place and form, the frame generator\'s README beside its inputs and the bootstrap block in a declared target, each marker alone on its line; `--cited` of a target that does not exist lists the dead citations of it that the check reads and refuses one that nothing the check reads names; `stdo retarget` leaves as written, and lists as kept, a moved text\'s own link whose target is gone from the old place and resolves from the new, but for a gone page the names record never listed; the sentences on `--cited` and on `stdo retarget` are restated and one on generated regions added; the version line names 3.3.0rc16',
+        {'edits': [
+            ('in the two version lines (3.1.0rc3 to 3.3.0rc7), in what `stdo verify` accepts, and in where',
+             'in the two version lines (3.1.0rc3 to 3.3.0rc16), in what `stdo verify` accepts and prints, in the new '
+             '`stdo check-references`, `stdo record-names` and `stdo retarget`, in how a `urn:` `$schema` is '
+             'resolved, in what `stdo status --verify` prints, in its help, and in where'),
+            ('Every other behaviour is conserved under the new version.',
+             '`stdo check-references` is new (src/stdo_toolchain/reference_binding.py): it reports each breach of '
+             'SPEC_METHOD, Reference binding in one Product\'s authored pages, with `--json`, `--cited` and '
+             'optional paths, as a predicate that exits 1 on a breach where the definition records the adoption at '
+             '`constitution.stdo.adopted` and as a measure that exits 0 otherwise, as PRODUCT_DEFINITION, '
+             'Reference check states (bootstrap/adopt-check-references-*). It resolves a heading citation in '
+             'either form, a page of the Product by a relative Markdown link with a fragment and a standard of the '
+             'method in plain words, which names the standard of the basis and binds the longest heading its words '
+             'carry, against the cited page\'s headings, each heading\'s aliases (an anchor element alone on the '
+             'line directly after it) and its declared ids, and reports one that resolves to nothing as a dead '
+             'citation, as it reports a link or image to a page, to a file of any other kind or to a folder that does '
+             'not exist, its query no part of the path and the fragment of a file that is no Markdown or HTML page '
+             'not checked, a path that opens with `/`, a token shaped like a declared id '
+             'that no page of the Product and no standard of the basis declares, and a standard\'s name in small or mixed '
+             'letters, with its underscore, before a heading\'s words; where a cited heading moved it says where it is now, and its '
+             'messages name the basis\'s heading map where the basis ships one. It reports a direction word that '
+             'points at a place, a lettered step, a lettered label that "of" places by a page, section or member, '
+             'a thing named by its place in a declared list, an ordinal and exact release versions, in two classes: '
+             'a breach, decided from form alone, fails a predicate (a dead citation, a double declaration, a numbered '
+             'heading or anchor, the first of same-word headings\' anchor among them, a version in a name, the '
+             'method\'s release or a value the basis or a binding place holds copied elsewhere, a section number '
+             'beside a member the basis lists, a path with a line, an index in a definition\'s JSON Pointer), and a '
+             'note rests on reading prose (an ordinal or direction, a number beside no listed member, a line range '
+             'in prose, a version or short hexadecimal token that copies no binding, an unlinked citation): the '
+             'report lists and counts notes apart, each message says what to write where it is a real citation, and '
+             'a note never changes the exit status. It reads a '
+             'code span or fenced block as holding no position, while a heading, anchor, alias, id or row inside a '
+             'fenced block, a code span or an HTML comment declares nothing. A generated region, which the check does not '
+             'read, is the frame generator\'s marked region in its standards README beside the generator\'s inputs '
+             'or the bootstrap block in a declared target, each marker alone on its line, one pair; a marker line '
+             'anywhere else is read as text. An anchor line after the alias line '
+             'and an id that is a heading\'s anchor make the report invalid. `--cited` lists every citation of a '
+             'page, another file or a folder, a heading under any of its names, or an id where the check reads it as '
+             'one, in a Markdown page\'s prose, and of a target that does not exist each dead citation of it the check '
+             'reads, refusing one that nothing the check reads names, and on an invalid page '
+             'names why, says the listing '
+             'is incomplete and exits 2; a predicate whose pages cite the method\'s standards in plain words is '
+             'invalid on a store that does not hold the basis; a design page that declares a superseded status is '
+             'a superseded record, in which no exact value or dead citation is reported; a licence its package '
+             'manifest declares is third-party text, and the one page that declares `Kind: release note` is the '
+             'release\'s record. Under a predicate the check requires the names record current: `stdo record-names '
+             '--definition <definition> --write` writes it beside the definition from the headings, aliases and ids '
+             'of the Product\'s pages and the names of the basis\'s standards its plain citations bind; a name the '
+             'record lists that no page holds any more is reported until an alias restores it or `--drop` names it, '
+             'and the check names that command where the record is missing or stale. `stdo retarget --definition '
+             '<definition> OLD [NEW] [--write]` (src/stdo_toolchain/retarget.py) rewrites every citation the check '
+             'reads of a moved page, file, folder, heading or id, and re-bases the relative links of a moved page or '
+             'section so each names from the new place what it named from the old, leaving as written, and listing as '
+             'kept, one whose target is gone from the old place and resolves from the new, but for a gone page the '
+             'names record never listed, '
+             'rewriting only the path of each and its fragment where it names a moved heading, a query, title, '
+             'angle brackets, escapes and percent-encoding kept as written, moves a page the '
+             'definition declares or locates with the fields that name it, rewrites the path alone of a citation of '
+             'such a page whose new page lacks a fragment the names record lists under the old, and lists what it '
+             'could not change, reading each rewrite back before it writes and keeping a page in the names record '
+             'while a mention in a form the check does not read names it. Each destination the check reads is '
+             'resolved, reported or listed with its reason: a destination with a scheme or a host is listed as not '
+             'checked, and a path or fragment that is, whole, a template\'s placeholder as not resolved. An error '
+             'inside `check-references`, `record-names` or `retarget` that is not the manager\'s own is reported '
+             'as a defect of the manager and exits 2. A `urn:` '
+             '`$schema` is the schema\'s identity: the manager resolves it to the '
+             'definition schema of the basis the definition binds (schema_locator) when it validates a definition, '
+             'composes definitions and plans a cohort update, and refuses a basis whose schema carries another '
+             '`$id`; `stdo adopt` and cohort update replace a `stdo:` locator with the `urn:` identity of the '
+             'definition schema the target ships, where it has one, and leave a `urn:` identity as it is. `stdo status '
+             '--verify` prints the basis and a summary of its standards, their count, member-set digest and roots, '
+             'and `--members` adds each standard\'s path and digest (definition_status); `stdo verify` prints the '
+             'cut\'s identity, validity and standards summary, and `--manifest` the whole installed manifest. The '
+             'help names the installed cut\'s entry page and its guide, and the commands a Product runs before a '
+             'rename and after editing pages. The tests add test_reference_binding and test_getting_started and '
+             'tests in test_cohort_update and test_composition, and the calculus and traversal tests read a fixture '
+             'store built from the v2.4.3-rc.3 tag (installed_rc3.py). Every other behaviour is conserved under '
+             'the new version. Every reader of the check takes a page\'s Markdown structure from one CommonMark '
+             'parser, markdown-it-py\'s CommonMark preset (src/stdo_toolchain/commonmark.py), on which the manager '
+             'depends (markdown-it-py>=4.3,<5); the offline runtime bundles markdown-it-py 4.3.0 and mdurl 0.1.2.'),
+            ('The wheel\'s 13 package files equal the committed source',
+             'The wheel\'s 16 package files equal the committed source'),
+            ('specification_methodology/v2 at the rc.7 repair source,', 'specification_methodology/v2 at the freeze of this cut,'),
+            ('src/stdo_toolchain/cli.py, verify, and product_definition.py, basis_cut; the manager assets of 3.3.0-rc.7',
+             'src/stdo_toolchain/cli.py, verify, status, check-references, record-names and retarget, '
+             'product_definition.py, basis_cut, schema_locator and definition_status, src/stdo_toolchain/'
+             'reference_binding.py, src/stdo_toolchain/commonmark.py and src/stdo_toolchain/retarget.py; the manager '
+             'assets of 3.3.0-rc.16'),
+        ]}),
+    # rc.12: claims changed since the rc.11 freeze that rc.11 did not read
+    'plugins/spec/references/GETTING_STARTED.md, Contents': (
+        'rc.12: the contents list Coordinate Work And Review third, in the order the page holds its sections (the '
+        'fourth cold review of 3.3.0-rc.11, 6d75a96b2), where the statement said they list the same sections in the '
+        'same order',
+        {'edits': [
+            ('and the contents list the same sections in the same order.',
+             'and the contents list the same sections, in the order the page holds them: Coordinate Work And Review '
+             'moves to third, after Keep The Ticket And Context In Step, where its section stands (the fourth cold '
+             'review of 3.3.0-rc.11).'),
+        ]}),
+    'plugins/spec/skills/stdo-work/SKILL.md, Construct And Prove': (
+        'rc.12: step 2 repairs each breach and reads each note once, where the statement said it repairs each breach',
+        {'edits': [
+            ('run `stdo check-references` and repair each breach, citing SPEC_METHOD, Citing and checking.',
+             'run `stdo check-references`, repair each breach and read each note once, citing SPEC_METHOD, Citing '
+             'and checking.'),
+        ]}),
+    'standards/SDLC_DEFAULTS.md, Verification and stopping': (
+        'rc.12: the obligation repairs each breach and reads each note once, where the statement said it repairs '
+        'each breach',
+        {'edits': [
+            ('run `stdo check-references` and repair each breach;',
+             'run `stdo check-references`, repair each breach and read each note once;'),
+        ]}),
+    'standards/SPEC_METHOD.md, Outcome conservation': (
+        'rc.12: Citing and checking, among the claim\'s successor sources, has each breach repaired and each note '
+        'read once; the statement says the section states T-009\'s new law and that its meaning changes by design; '
+        'read, and the statement holds',
+        None),
+    'standards/README.md, Documents': (
+        'rc.12: four rows of the frame index and its adoption sentence give new byte sizes (ticket-build 19,766 read '
+        'first and 43,918 alone, 24,350 after candidate-evaluate); the statement names none of these figures; read, '
+        'and the statement holds',
+        None),
+    'standards/frames/FRAME_INPUTS.json': (
+        'rc.12: the manifest was regenerated; only frame and section digests and byte sizes differ, within the '
+        'limits it records (20000 bytes read first, 44000 to adopt a declaration alone), which are unchanged; read, '
+        'and the statement holds',
+        None),
+    'standards/TRAVERSAL_OCCURRENCE.md, Closed profile signature': (
+        'rc.12: the value the section fixes for `calculus_signature_schema_clause_ref` is the calculus member\'s URI '
+        'plus `#signature`, where it was `#2-signature` (9e0293636, the Executive\'s ruling on the contract value); '
+        'the statement said what the section requires is unchanged, which no longer holds, so the build proposes '
+        'superseded where it proposed conserved; the Product owner\'s acceptance decides',
+        {'disposition': 'superseded',
+         'semantic_comparison': 'The value the section fixes for `calculus_signature_schema_clause_ref` is the '
+                                'calculus member\'s URI plus `#signature`, the anchor of AXIOMATIC_CALCULUS, '
+                                'Signature, whose heading carries no number in this cut; the predecessor fixed '
+                                '`#2-signature`, that heading\'s numbered anchor in 3.1.0. The clause names the same '
+                                'section, but a profile basis record that holds the predecessor\'s value fails the '
+                                'clause, and the record\'s identity, a digest of its canonical bytes, changes when it '
+                                'is built again, so what the section requires changes; the release note lists it '
+                                'among the breaking changes. "their schemas above" is "their schemas", the ones the '
+                                'same section gives, a change of citation form only.',
+         'successor_locus': 'TRAVERSAL_OCCURRENCE.md, Closed profile signature'}),
+    'standards/templates/AGENTS_TEMPLATE.md, STDO Bootstrap': (
+        'rc.12: the bootstrap block gains an eighth item, record-names then check-references after an edit to the '
+        'pages (the fourth cold review of 3.3.0-rc.11, 6d75a96b2), where the statement said every other line is '
+        'byte-identical',
+        {'edits': [
+            ('Every other line of the block is byte-identical.',
+             'The block also gains an eighth item: after an edit to the Product\'s pages, run `stdo record-names '
+             '--definition <definition> --write`, then `stdo check-references --definition <definition>`, and commit '
+             'when the check reports no breach. Every other line of the block is byte-identical.'),
+        ]}),
+    'standards/templates/CLAUDE_TEMPLATE.md, STDO Bootstrap': (
+        'rc.12: the bootstrap block gains an eighth item, record-names then check-references after an edit to the '
+        'pages (the fourth cold review of 3.3.0-rc.11, 6d75a96b2), where the statement said every other line is '
+        'byte-identical',
+        {'edits': [
+            ('Every other line of the block is byte-identical.',
+             'The block also gains an eighth item: after an edit to the Product\'s pages, run `stdo record-names '
+             '--definition <definition> --write`, then `stdo check-references --definition <definition>`, and commit '
+             'when the check reports no breach. Every other line of the block is byte-identical.'),
+        ]}),
+    'release/release-note.md, Distribution': (
+        'rc.12: the third-party wheels and constraints are 3.1.0\'s with markdown-it-py 4.3.0 and mdurl 0.1.2 added, '
+        'and the construction basis is explained (6d75a96b2), where the statement said the third-party wheels are '
+        'kept; the statement\'s "manager behaviour is kept except" two changes predates T-009\'s manager, which the '
+        'section defers to Changes to the manager; restated to the section',
+        {'semantic_comparison': 'The predecessor ships six Products in one cohort with one Product archive. The '
+                                'successor ships the native cut and seven assets, each named with the version of the '
+                                'note\'s title: the manifest, the manager wheel, constraints and runtime, one archive '
+                                'each for Purpose Context and STDO Skills, bound to the cut by the cohort record, and '
+                                'the cohort record; the three visual and formal Products stay outside the cohort, '
+                                'available from 3.1.0. The manager behaves as in 3.1.0 under its own version except '
+                                'as Changes to the manager says ([manager stdo_toolchain]); its third-party wheels '
+                                'and constraints are those of 3.1.0 with two added, which the reference check reads '
+                                'Markdown with, markdown-it-py 4.3.0 and mdurl 0.1.2, each under the MIT licence. The '
+                                'manager, its runtime and its constraints are for CPython 3.13, whose tag their names '
+                                'carry; three New Project steps and the plugin\'s reader also run on the system '
+                                'Python 3 of macOS. The construction basis STDO 3.0.4 is kept: the method\'s own '
+                                'source project follows that release\'s rules while it builds this one, and a Product '
+                                'that adopts this release binds this release alone.'}),
+    'release/release-note.md, Evidence boundaries': (
+        'rc.12: the last line names each third-party package\'s own licence and the runtime\'s THIRD_PARTY_NOTICES.md; '
+        'read again, the statement named a sentence on cold-actor rounds and a private installation that the section '
+        'does not hold, nor did it at the rc.11 freeze, so it is restated to the section',
+        {'semantic_comparison': 'The predecessor boundaries name a Claude-family assessment before owner approval '
+                                'and public acquisition of 3.1.0, and say that the licence and third-party notices '
+                                'apply. The successor says that package identity and the frame, link and reference '
+                                'checks the release record names show that the cut operates and qualify neither the '
+                                'method nor any frame; that no frame is qualified, the frame index stating each as '
+                                'not qualified in this form; that indexes and summaries built on an earlier cut '
+                                'transfer no coverage to this one; which host versions the session controls of '
+                                'HOST_BINDING were inspected on; and that installing the release changes no global '
+                                'installation or existing consumer selection. The licence applies, and so does each '
+                                'third-party package\'s own licence, which the offline runtime\'s '
+                                '`THIRD_PARTY_NOTICES.md` lists. Human exact-cut acceptance and consumer adoption '
+                                'stay separate in both.'}),
+}
+
+# The 39 claims of the 13 predecessor frames, read again for rc.12 by comparing their derived claims with the rc.11
+# freeze's: equal apart from digests and byte sizes.
+FRAME_REASON = ('rc.12: the frame pages, FRAME_INPUTS.json and the frame index were regenerated after Reference check '
+                'was restructured and the pages had each note read once (1933044eb); the derived claim\'s task text, '
+                'qualification task, carried excerpt sections and the frame index\'s qualification column equal the '
+                'rc.11 freeze\'s, and only digests and byte sizes differ, which the statement names none of; read, '
+                'and the statement holds')
+for _frame in ('ac-task-a', 'acceptance-release', 'binding', 'bootstrap', 'configuration', 'dm-task-d', 'eb-task-d',
+               'member-build-assess', 'product-composition', 'rf-task-a', 'rf-task-b', 'stale-summary',
+               'traversal-task-f'):
+    for _part in ('task', 'prior qualification', 'copied section text'):
+        assert f'frame {_frame}: {_part}' not in RESTATED
+        RESTATED[f'frame {_frame}: {_part}'] = (FRAME_REASON, None)
+
+# Claims the derivation finds on this tree that the close-up proposals do not hold: the build's proposal for each,
+# proposed only.
+ADDED = {
+    'plugins/spec/references/PRODUCT_BASIS.md, Read A Member From That Basis': {
+        'disposition': 'conserved',
+        'semantic_comparison': 'The section\'s example of locating an anchor in verified bytes names ACTIVATION\'s '
+                               'reuse owner by `#7-closed-result-and-reuse` in the predecessor and by '
+                               '`#closed-result-and-reuse` in the successor, the anchor of ACTIVATION, Closed result '
+                               'and reuse in this cut, whose headings carry no number (the fourth cold review of '
+                               '3.3.0-rc.11, 6d75a96b2). The example selects the same section. Every other '
+                               'predecessor line of the section is byte-identical in the successor, in the same '
+                               'order, so what the section requires, permits and prohibits is unchanged.',
+        'successor_locus': 'PRODUCT_BASIS.md, Read A Member From That Basis'},
+}
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    for name in ('proposals', 'keys', 'conserved', 'out', 'record'):
+        p.add_argument('--' + name, type=Path, required=True)
+    args = p.parse_args()
+    raw = args.proposals.read_bytes()
+    proposals = json.loads(raw)
+    keys = {row['key']: row for row in json.loads(args.keys.read_text())}
+    conserved = {row['key'] for row in json.loads(args.conserved.read_text())}
+    claims = proposals['claims']
+    if set(claims) & set(ADDED):
+        print('refused: an added claim is already proposed:', sorted(set(claims) & set(ADDED)))
+        return 2
+    if set(keys) != set(claims) | set(ADDED) or conserved != set(proposals['conserved_by_rule']['keys']):
+        print('refused: the derived claims or the conserved-by-rule set differ from the proposals')
+        return 2
+    read_at = json.loads(Path(__file__).with_name('READ_AT.json').read_text())['fingerprints']
+    moved = sorted(k for k, f in read_at.items() if k not in keys or keys[k]['successor_fingerprint'] != f)
+    if moved:
+        print('refused: changed after it was read for rc.16:', moved)
+        return 2
+    changed = sorted(k for k in claims if keys[k]['successor_fingerprint'] != claims[k]['successor_fingerprint'])
+    unread = sorted(set(changed) - set(RESTATED))
+    if unread:
+        print('refused: successor text changed and not read again:', unread)
+        return 2
+    judgments, record = {}, []
+    for key, proposal in claims.items():
+        if 'semantic_comparison' in proposal:
+            judgment = {'disposition': proposal['disposition'], 'semantic_comparison': proposal['semantic_comparison'],
+                        'successor_locus': proposal['successor_locus']}
+        else:
+            text = proposal['reason'] + (' Rule: ' + proposal['rule'] + '.' if proposal.get('rule') else '')
+            judgment = {'disposition': proposal['disposition'], 'semantic_comparison': text, 'successor_locus': key}
+        if key in RESTATED:
+            why, new = RESTATED[key]
+            before, restating = dict(judgment), bool(new)
+            if new:
+                new = dict(new)
+                for old_text, new_text in new.pop('edits', []):
+                    hits = [f for f in ('semantic_comparison', 'successor_locus') if old_text in judgment[f]]
+                    if len(hits) != 1 or judgment[hits[0]].count(old_text) != 1:
+                        print('refused: an edit does not apply exactly once:', key, old_text[:60])
+                        return 2
+                    judgment[hits[0]] = judgment[hits[0]].replace(old_text, new_text)
+                judgment.update(new)
+            record.append({'key': key, 'disposition': judgment['disposition'],
+                           'successor_fingerprint_changed': key in changed,
+                           'read_again': why, 'outcome': 'restated' if restating else 'kept: the statement holds',
+                           'before': before if restating else None, 'after': dict(judgment) if restating else None})
+        judgment['standing'] = STANDING
+        judgments[key] = judgment
+    for key, added in ADDED.items():
+        judgment = dict(added, standing=STANDING)
+        judgments[key] = judgment
+        record.append({'key': key, 'disposition': judgment['disposition'], 'successor_fingerprint_changed': True,
+                       'read_again': 'a claim the close-up did not hold: the build proposes it', 'outcome': 'added',
+                       'before': None, 'after': dict(judgment)})
+    args.out.write_text(json.dumps(judgments, indent=1, ensure_ascii=False) + '\n')
+    counts = {}
+    for j in judgments.values():
+        counts[j['disposition']] = counts.get(j['disposition'], 0) + 1
+    value = {'kind': 'stdo.rc16-rekeyed-proposals/1', 'standing': STANDING,
+             'proposals': {'path': str(args.proposals), 'sha256': sha(raw)},
+             'derived_on': {'keys': str(args.keys), 'keys_sha256': sha(args.keys.read_bytes()),
+                            'conserved': str(args.conserved), 'conserved_sha256': sha(args.conserved.read_bytes())},
+             'claims': len(judgments), 'added': sorted(ADDED),
+             'read_at': {'path': 'READ_AT.json', 'claims': len(read_at)}, 'conserved_by_rule': len(conserved), 'counts': counts,
+             'successor_fingerprint_changed': changed, 'read_again': record,
+             'judgments': {'path': str(args.out), 'sha256': sha(args.out.read_bytes())}}
+    args.record.write_text(json.dumps(value, indent=1, ensure_ascii=False) + '\n')
+    print(json.dumps({'claims': len(judgments), 'counts': counts, 'fingerprint_changed': len(changed),
+                      'read_again': len(record), 'restated': sum(1 for r in record if r['after']), 'added': len(ADDED),
+                      'judgments_sha256': value['judgments']['sha256']}))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
