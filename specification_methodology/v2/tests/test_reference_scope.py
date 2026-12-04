@@ -184,9 +184,10 @@ class ScopeFindings(unittest.TestCase):
         """Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead
         before the move is re-based like a live one, so it keeps naming the same missing target and
         stays reported; no link of the moved text comes to resolve to another page because the page
-        moved. This is the one exception to the named-command law (rc.16, item 3): `lost.md`, a
-        page the names record never listed, resolves after the hand move to `b/lost.md`, and the
-        command the message names turns it dead."""
+        moved. The named-command law, stated against the state before the move, holds here:
+        `lost.md`, a page the names record never listed, was dead before the move, resolves after
+        the hand move only by an accident of it, to `b/lost.md`, and is dead again after the command
+        the message names, as before the move."""
         folder = self.root / REQUIREMENTS
         write(folder / "a/x.md", "# X\n\nSee [the notes](notes.txt) and [the lost](lost.md).\n\nSee [the terms](terms.md).\n")
         write(folder / "a/notes.txt", "Notes.\n")
@@ -1361,6 +1362,67 @@ def row_36(b: Bench) -> dict:
     return out
 
 
+LOANS = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n"
+
+
+def withdrawn(b: Bench, ident: str = "REQ-LOAN-002") -> str:
+    """A page that declared `ident` at a heading, its element removed on purpose and the id and
+    heading dropped, so the names record lists the id as withdrawn."""
+    loans = b.page("loans.md", LOANS + f"\n## {ident} Terms\n\nTerms.\n")
+    b.names()
+    b.page("loans.md", LOANS)
+    result = record_names(b.definition, write=True, drop=[ident, f"{loans}#{ident.lower()}-terms"], store=b.store)
+    assert result["refused"] == [], result["refused"]
+    return loans
+
+
+def kept_withdrawn(b: Bench, ident: str) -> bool:
+    record = json.loads(rb.names_path(b.definition).read_text())
+    return ident in record.get("withdrawn", []) and ident not in record["ids"]
+
+
+def row_37(b: Bench) -> dict:
+    withdrawn(b)
+    page = b.page("r.md", "# R\n\nUnder REQ-LOAN-002 the terms applied.\n")
+    advice = " ".join(item["instead"] for item in at(check_as_found(b.definition)["breaches"], page, 3))
+    says = "says it was withdrawn" if "REQ-LOAN-002 was withdrawn" in advice else "does not say it was withdrawn"
+    names = "names no command" if "`stdo" not in advice and "declare this one" not in advice else "names a command"
+    return {"check-references": f"{b.judged(page, 3)}; the message {says} and {names}",
+            "--cited": b.cited("REQ-LOAN-002", page, 3),
+            "retarget": b.outcome(b.retarget("REQ-LOAN-002", None), page, 3),
+            "record-names": "kept withdrawn" if kept_withdrawn(b, "REQ-LOAN-002") else "not kept withdrawn"}
+
+
+def row_38(b: Bench) -> dict:
+    loans = withdrawn(b)
+    # declared again at a row of an Id column, then at a list item, then at a heading
+    cases = ((f"{REQ}/rows.md", "# Rows\n\n| Id | Rule |\n|----|------|\n| REQ-LOAN-002 | A row. |\n", 5),
+             (f"{REQ}/items.md", "# Items\n\n- REQ-LOAN-002: a list item.\n", 3),
+             (loans, LOANS + "\n## REQ-LOAN-002 Penalties\n\nOther.\n", 7))
+    judged = []
+    for path, text, line in cases:
+        b.page(Path(path).name, text)
+        judged.append(b.judged(path, line))
+        if path != loans:
+            b.remove(path)
+    code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+    listed = "listed as declared again" if f"declared again though withdrawn: REQ-LOAN-002 at {loans}:7" in output else "not listed"
+    names = f"{'kept withdrawn' if kept_withdrawn(b, 'REQ-LOAN-002') else 'not kept withdrawn'} and {listed}, exit {code}"
+    restored = record_names(b.definition, write=True, restore=["REQ-LOAN-002"], store=b.store)
+    record = json.loads(rb.names_path(b.definition).read_text())
+    names += "; with `--restore`, " + ("ids recorded" if "REQ-LOAN-002" in record["ids"] and restored["restored"]
+                                       else "ids not recorded")
+    return {"check-references": f"{same(*judged)}; after `--restore`, {b.judged(loans, 7)}", "--cited": "n/a",
+            "retarget": "n/a", "record-names": names}
+
+
+def row_39(b: Bench) -> dict:
+    withdrawn(b, "OPS-001")
+    page = b.page("r.md", "# R\n\nUnder OPS-007 the rule applies.\n")
+    return {"check-references": b.judged(page, 3), "--cited": b.cited("OPS-007", page, 3), "retarget": "n/a",
+            "record-names": "n/a"}
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -1402,7 +1464,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 37)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 40)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -1582,10 +1644,14 @@ class ScopeProperties(unittest.TestCase):
     ]
 
     def test_no_command_a_message_names_turns_a_live_citation_dead(self) -> None:
-        """The named-command law, sharpened (rc.16, item 3): after each command a message names, run
-        as written, no citation that resolved before it is dead, and the count of dead citations is
-        no higher than before it. Each move of `MOVES`, and a page moved by hand together with a
-        file and a page its links name, the case rc.15's aside found."""
+        """The named-command law, against the state before the move as the names record witnesses
+        it: after the move by hand and each command a message names, run as written, no citation
+        that resolved before the move is dead, each read at its page's new place, and the count of
+        dead citations on the Product's pages is no higher than before the move; a page moved by hand
+        that no command followed is reported at the names record, by its own law. Each move of `MOVES`, and a page moved by
+        hand together with a file and a page its links name, the case rc.15's aside found; the page
+        moved holds, too, a link dead before the move to a page the record never listed, which a page
+        of that name beside the new place makes resolve after the hand move."""
         moves = [(old, new, link, ()) for old, new, link in self.MOVES] + [
             (f"{REQ}/a/x.md", f"{REQ}/b/x.md", "[x](a/x.md)", (f"{REQ}/a/notes.txt", f"{REQ}/a/terms.md")),
         ]
@@ -1595,24 +1661,33 @@ class ScopeProperties(unittest.TestCase):
                 b.file("ROADMAP")
                 b.file("assets/logo.txt")
                 b.file(f"{REQ}/notes.txt")
-                b.page("a/x.md", "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n")
+                b.page("a/x.md", "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n\n"
+                                 "See [the lost](lost.md).\n")
                 b.file(f"{REQ}/a/notes.txt")
                 b.page("a/terms.md", "# Terms\n\n## Words\n\nWords.\n")
+                b.page("b/lost.md", "# Lost\n\nAnother page of that name.\n")
                 page = b.page("m.md", f"# M\n\nSee {link}.\n" if not link.startswith("[w]:") else
                               f"# M\n\nSee [w].\n\n{link}\n")
                 line = 5 if link.startswith("[w]:") else 3
                 b.names()
+                before = check_as_found(b.definition)
+                moved = {old: new, **{each: each.replace("/a/", "/b/") for each in together}}
+                place = lambda path: moved.get(path, path)
+                live = {(place(path), number) for path, number, _ in resolving(b.definition)}
+                record = rb.names_path(b.definition).name
+                dead_before = [item for item in before["breaches"]
+                               if item["kind"] == "dead-citation" and item["path"] != record]
+                self.assertIn((f"{REQ}/a/x.md", 7), [(item["path"], item["line"]) for item in dead_before])
                 b.move(old, new)
                 for each in together:
-                    b.move(each, each.replace("/a/", "/b/"))
+                    b.move(each, moved[each])
                 keep_names_current(b.definition)
-                before = check_as_found(b.definition)
-                live = {(path, number) for path, number, _ in resolving(b.definition)}
-                dead_before = [item for item in before["breaches"] if item["kind"] == "dead-citation"]
-                code, text = run_named(b.definition, advice_at(before, page, line), new_page=new)
+                advice = advice_at(check_as_found(b.definition), page, line)
+                code, text = run_named(b.definition, advice, new_page=new)
                 keep_names_current(b.definition)
                 after = check_as_found(b.definition)
-                dead_after = [(item["path"], item["line"]) for item in after["breaches"] if item["kind"] == "dead-citation"]
+                dead_after = [(item["path"], item["line"]) for item in after["breaches"]
+                              if item["kind"] == "dead-citation" and item["path"] != record]
                 self.assertEqual(live & set(dead_after), set(), text + "\n" + render_text(after))
                 self.assertLessEqual(len(dead_after), len(dead_before), text + "\n" + render_text(after))
 

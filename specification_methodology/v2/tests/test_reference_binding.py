@@ -34,6 +34,7 @@ from stdo_toolchain.reference_binding import (
     names_path,
     record_names,
     render_citations,
+    render_names,
     render_text,
     scan_page,
 )
@@ -2557,8 +2558,26 @@ class PluginReader(unittest.TestCase):
         for page in sorted((SOURCE / "standards").rglob("*.md")):
             text = page.read_text(encoding="utf-8")
             with self.subTest(page=page.relative_to(SOURCE).as_posix()):
-                self.assertEqual([(index + 1, title) for index, _, title in reader.headings(text)],
+                found = reader.headings(text)
+                self.assertEqual([(index + 1, title) for index, _, title in found],
                                  list(reference_binding._headings(text.split("\n"))))
+                # and the anchor of each heading's words, by which an earlier name is read
+                self.assertEqual([reader.anchor(title) for _, _, title in found],
+                                 [reference_binding._anchor_slug(title) for _, _, title in found])
+
+    def test_the_reader_gives_heading_words_the_anchor_the_check_gives_them(self) -> None:
+        reader = plugin_reader()
+        for words in ("Use [the guide](x.md) daily", "Fish &amp; chips", "![a map](m.png) of the pond",
+                      "See <https://example.org/a>", "A *bold* claim", "Code `x_y` here", "<b>Tagged</b> words",
+                      "Café menu", "C++ / C#", "Tabs\tand  spaces"):
+            with self.subTest(words=words):
+                self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+
+    def test_the_reader_refuses_words_two_headings_hold(self) -> None:
+        reader = plugin_reader()
+        with self.assertRaises(reader.Refusal) as refused:
+            reader.sections("# M\n\n## Scope\n\nOne.\n\n## Scope\n\nTwo.\n", ["Scope"])
+        self.assertEqual(str(refused.exception), "section_missing_or_ambiguous:Scope")
 
     def test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them(self) -> None:
         text = (
@@ -7881,6 +7900,221 @@ class RetargetMovesLinksToAnyFile(unittest.TestCase):
             code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
             self.assertEqual(code, 0, text)
             self.assertTrue(check_as_found(definition)["valid"])
+
+
+class WithdrawnIds(unittest.TestCase):
+    """SPEC_METHOD, Reference binding: an id is never renumbered or reused. The names record keeps
+    each id that leaves its ids in a withdrawn set, by `--drop` or because no page whose names it
+    keeps declares it now. A declaration of a withdrawn id on a page of the Product is a double
+    declaration whose remedy is a new id; a citation of one is dead and names no command that would
+    declare it again; its form stays known; and only `--restore` takes it out of the set."""
+
+    LOANS = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Terms\n\nTerms.\n"
+    KEPT = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n"
+    # line 7 declares the withdrawn id at another element
+    REUSED = KEPT + "\n## REQ-LOAN-002 Penalties\n\nOther.\n"
+
+    def product(self, root: Path) -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / REQUIREMENTS / "loans.md", self.LOANS)
+        write(root / REQUIREMENTS / "other.md", "# Other\n\n## OPS-001 Only\n\nOnly.\n")
+        write(root / REQUIREMENTS / "cite.md", "# Cite\n\nUnder REQ-LOAN-001.\n")
+        record_names(definition, write=True)
+        return definition
+
+    def withdraw(self, root: Path, definition: Path) -> dict:
+        """REQ-LOAN-002's element removed on purpose, and its id and heading dropped."""
+        write(root / REQUIREMENTS / "loans.md", self.KEPT)
+        result = record_names(definition, write=True,
+                              drop=["REQ-LOAN-002", f"{REQUIREMENTS}/loans.md#req-loan-002-terms"])
+        self.assertEqual(result["refused"], [])
+        return result
+
+    @staticmethod
+    def recorded(definition: Path) -> dict:
+        return json.loads(names_path(definition).read_text(encoding="utf-8"))
+
+    def test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            # before the drop the id is held, and a declaration of it anywhere reads as its element
+            # restored: the record keeps no identity of an element to compare it with
+            write(root / REQUIREMENTS / "loans.md", self.REUSED)
+            self.assertEqual(check_references(definition)["breaches"], [])
+            self.withdraw(root, definition)
+            self.assertEqual(self.recorded(definition).get("withdrawn"), ["REQ-LOAN-002"])
+            self.assertNotIn("REQ-LOAN-002", self.recorded(definition)["ids"])
+            write(root / REQUIREMENTS / "loans.md", self.REUSED)
+            report = check_references(definition)
+            found = [item for item in report["breaches"] if item["text"] == "REQ-LOAN-002"]
+            self.assertEqual([(item["path"], item["line"], item["kind"]) for item in found],
+                             [(f"{REQUIREMENTS}/loans.md", 7, "double-declaration")], render_text(report))
+            self.assertIn("give this element a new id", found[0]["instead"])
+            self.assertIn("REQ-LOAN-002 was withdrawn", found[0]["instead"])
+            self.assertNotIn("`stdo", found[0]["instead"])
+            # record-names keeps it withdrawn, lists where it is declared again, and exits 1
+            code, output = run_main_as_found("record-names", "--definition", str(definition), "--write")
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"declared again though withdrawn: REQ-LOAN-002 at {REQUIREMENTS}/loans.md:7", output)
+            self.assertEqual(self.recorded(definition).get("withdrawn"), ["REQ-LOAN-002"])
+            self.assertNotIn("REQ-LOAN-002", self.recorded(definition)["ids"])
+
+    def test_an_id_no_kept_page_declares_is_withdrawn_unasked(self) -> None:
+        adr = "build_tenants/main/design/adrs/ADR-001-event-ledger.md"
+        text = ("# ADR-001 Event ledger\n\n| Field | Value |\n|-------|-------|\n| `Status:` | `{status}` |\n\n"
+                "## Decision\n\nThe ledger holds events.\n\n- DEC-001: one ledger.\n")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / adr, text.format(status="active"))
+            record_names(definition, write=True)
+            self.assertIn("DEC-001", self.recorded(definition)["ids"])
+            # superseded, the record is history, whose names the names record does not keep
+            write(root / adr, text.format(status="superseded"))
+            result = record_names(definition, write=True)
+            self.assertEqual(self.recorded(definition).get("withdrawn"), ["ADR-001", "DEC-001"])
+            self.assertEqual(result["withdrawn"], ["ADR-001", "DEC-001"])
+            self.assertEqual(check_references(definition)["breaches"], [])
+            # a page of the Product that declares one of them again is reported; the record is not
+            write(root / REQUIREMENTS / "cite.md", "# Cite\n\nUnder REQ-LOAN-001.\n\n- DEC-001: another decision.\n")
+            found = [(item["path"], item["line"], item["kind"]) for item in check_references(definition)["breaches"]]
+            self.assertEqual(found, [(f"{REQUIREMENTS}/cite.md", 5, "double-declaration")])
+
+    def test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            self.withdraw(root, definition)
+            cite = f"{REQUIREMENTS}/cite.md"
+            write(root / cite, "# Cite\n\nUnder REQ-LOAN-001 and REQ-LOAN-002.\n\n- REQ-LOAN-002 the terms.\n")
+            report = check_references(definition)
+            dead = {item["line"]: item["instead"] for item in report["breaches"]
+                    if item["path"] == cite and item["kind"] == "dead-citation"}
+            self.assertEqual(sorted(dead), [3, 5], render_text(report))
+            for advice in dead.values():
+                self.assertIn("REQ-LOAN-002 was withdrawn", advice)
+                self.assertNotIn("declare this one", advice)
+                self.assertNotIn("write the list item", advice)
+                self.assertNotIn("`stdo", advice)
+            # --cited lists its citations, and an empty listing where none is left
+            listing = cited_by(definition, "REQ-LOAN-002")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]], [(cite, 3), (cite, 5)])
+            write(root / cite, "# Cite\n\nUnder REQ-LOAN-001.\n")
+            self.assertEqual(cited_by(definition, "REQ-LOAN-002")["citations"], [])
+
+    def test_a_withdrawn_id_keeps_its_form_known(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            # the last id of its form removed and dropped
+            write(root / REQUIREMENTS / "other.md", "# Other\n\nNone.\n")
+            result = record_names(definition, write=True, drop=["OPS-001", f"{REQUIREMENTS}/other.md#ops-001-only"])
+            self.assertEqual(result["refused"], [])
+            cite = f"{REQUIREMENTS}/cite.md"
+            write(root / cite, "# Cite\n\nUnder REQ-LOAN-001, OPS-001, OPS-007 and OPT-007.\n")
+            report = check_references(definition)
+            dead = {item["text"]: item["instead"] for item in report["breaches"]
+                    if item["path"] == cite and item["kind"] == "dead-citation"}
+            # OPT-007 is one letter from the withdrawn form, which names no nearest declared id
+            self.assertEqual(sorted(dead), ["OPS-001", "OPS-007"], render_text(report))
+            self.assertIn("OPS-001 was withdrawn", dead["OPS-001"])
+            self.assertIn("no page of this Product declares OPS-007", dead["OPS-007"])
+
+    def test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            self.withdraw(root, definition)
+            before = names_path(definition).read_bytes()
+            code, output = run_main_as_found("record-names", "--definition", str(definition), "--write",
+                                             "--restore", "REQ-LOAN-001")
+            self.assertEqual(code, 1, output)
+            self.assertIn("refused: REQ-LOAN-001: the names record lists no withdrawn id of that name", output)
+            self.assertEqual(names_path(definition).read_bytes(), before)
+            # restored, an id no page declares is held, and reported at the record until a page declares it
+            result = record_names(definition, write=True, restore=["REQ-LOAN-002"])
+            self.assertEqual((result["restored"], result["refused"]), (["REQ-LOAN-002"], []))
+            self.assertNotIn("withdrawn", self.recorded(definition))
+            self.assertIn("REQ-LOAN-002", self.recorded(definition)["ids"])
+            found = [(item["path"], item["text"]) for item in check_as_found(definition)["breaches"]]
+            self.assertEqual(found, [("stdo_default.names.json", "REQ-LOAN-002")])
+            # declared again at its element, it resolves
+            write(root / REQUIREMENTS / "loans.md", self.LOANS)
+            self.assertEqual(check_references(definition)["breaches"], [])
+
+    def test_a_record_without_the_withdrawn_set_reads_as_an_empty_set(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            # nothing withdrawn: the shape an earlier manager writes, current as it is
+            self.assertNotIn("withdrawn", self.recorded(definition))
+            self.assertTrue(record_names(definition)["current"])
+            self.assertEqual(check_as_found(definition)["breaches"], [])
+            # the first id to leave writes the set, before the pages
+            self.withdraw(root, definition)
+            self.assertEqual(list(self.recorded(definition)), ["kind", "generated", "definition", "withdrawn", "pages", "ids"])
+
+    def test_a_merged_record_keeps_every_id_either_side_withdrew(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            base = names_path(definition).read_text(encoding="utf-8")
+            # one branch withdraws REQ-LOAN-002, the other OPS-001
+            self.withdraw(root, definition)
+            ours = names_path(definition).read_text(encoding="utf-8")
+            write(names_path(definition), base)
+            write(root / REQUIREMENTS / "loans.md", self.LOANS)
+            write(root / REQUIREMENTS / "other.md", "# Other\n\nNone.\n")
+            record_names(definition, write=True, drop=["OPS-001", f"{REQUIREMENTS}/other.md#ops-001-only"])
+            theirs = names_path(definition).read_text(encoding="utf-8")
+            write(names_path(definition), f"<<<<<<< ours\n{ours}=======\n{theirs}>>>>>>> theirs\n")
+            write(root / REQUIREMENTS / "loans.md", self.KEPT)
+            result = record_names(definition, write=True)
+            self.assertTrue(result["written"], render_names(result))
+            recorded = self.recorded(definition)
+            # each side still lists in its ids the id the other withdrew: withdrawn wins
+            self.assertEqual(recorded.get("withdrawn"), ["OPS-001", "REQ-LOAN-002"])
+            self.assertEqual(recorded["ids"], ["REQ-LOAN-001"])
+
+
+class DesignCodeUnits(unittest.TestCase):
+    """The source-line seam: every code unit a design page of the method names in a table's Code
+    or Code unit column, by module and name, exists in the module it names, the plugin's reader or
+    a module of this manager. A bare name after `module.name` in the same cell is that module's."""
+
+    def test_every_code_unit_a_design_page_names_exists(self) -> None:
+        modules = {"read_basis": plugin_reader()}
+        named = 0
+        for page in sorted((SOURCE.parent / "common-design").glob("*.md")):
+            column = None
+            for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.startswith("|"):
+                    column = None
+                    continue
+                cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                if column is None:
+                    column = next((index for index, cell in enumerate(cells) if cell in ("Code", "Code unit")), -1)
+                    continue
+                owner = None
+                for name in re.findall(r"`([A-Za-z_][\w.]*)`", cells[column] if 0 <= column < len(cells) else ""):
+                    first, *rest = name.split(".")
+                    if rest and first not in modules:
+                        with contextlib.suppress(ImportError):
+                            modules[first] = importlib.import_module(f"stdo_toolchain.{first}")
+                    if rest and first in modules:
+                        owner, parts = modules[first], rest
+                    else:
+                        parts = [first, *rest]
+                    with self.subTest(page=page.name, line=number, name=name):
+                        self.assertIsNotNone(owner, "a code unit named with no module before it")
+                        value = owner
+                        for part in parts:
+                            value = getattr(value, part, None)
+                        self.assertIsNotNone(value)
+                    named += 1
+        self.assertGreater(named, 100)
 
 
 if __name__ == "__main__":
