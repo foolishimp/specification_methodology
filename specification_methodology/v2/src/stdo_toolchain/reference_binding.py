@@ -1514,7 +1514,7 @@ class _Anchors:
     def titles(self, path: Path) -> dict[str, str] | None:
         if path not in self.cache:
             titles: dict[str, str] | None = None
-            if path.is_file() and path.suffix == ".md":
+            if path.is_file() and _markdown(path):
                 text = _read_text(path)
                 if text is not None:
                     titles = {}
@@ -2008,7 +2008,7 @@ def scan_page(
     # the method's own package manifest, in its payload, is the binding place of the method's
     # own version, as any Product's package manifest is of its own
     method_package = place == "binding-place" and page is not None and _method_package(page)
-    is_markdown = page is None or page.suffix in {".md", ".markdown"}
+    is_markdown = page is None or _markdown(page)
     # a code file, its comments included, is code: only exact values are reported in it
     is_code = page is not None and page.suffix.lower() in _CODE_SUFFIXES
     strings: dict[int, list[tuple[tuple[Any, ...], str]]] | None = None
@@ -2444,10 +2444,11 @@ def _exact_identity(kind: str, value: str, basis_values: frozenset[str], two_par
 # --- Citations ---------------------------------------------------------
 
 # Links are read by the one link reader, `links.read`, by CommonMark's rules: inline,
-# reference and definition, the destination in angle brackets or bare. A page's path written
-# in angle brackets outside a link, `<PRODUCT.md#product-terms>`, which CommonMark renders as
-# text, is read as a citation of that page too, as the rule names it.
-_AUTOLINK = re.compile(r"<([^<>\s:]+\.(?:md|html)(?:#[^<>\s]*)?)>")
+# reference and definition, the destination in angle brackets or bare. A file's path written
+# in angle brackets outside a link, `<PRODUCT.md#product-terms>` or `<rates.json>`, which
+# CommonMark renders as text, is read as a citation of that file too, as the rule names it.
+_FILE_SUFFIX = r"\.[A-Za-z][A-Za-z0-9]*"
+_AUTOLINK = re.compile(r"<([^<>\s:]+" + _FILE_SUFFIX + r"(?:[?#][^<>\s]*)?)>")
 # Text written as an inline link that CommonMark reads as plain text, such as `[x](my page.md)`:
 # a label in brackets, then what stands in parentheses on its line. The parser reads it as no
 # link; the pattern runs on text with code, HTML and every link the parser read blanked, and
@@ -2455,12 +2456,15 @@ _AUTOLINK = re.compile(r"<([^<>\s:]+\.(?:md|html)(?:#[^<>\s]*)?)>")
 _WRITTEN_AS_LINK = re.compile(
     r"\[(?P<text>(?:[^\[\]\n\\]|\\.|\[[^\[\]\n]*\])*)\]\((?P<written>[^)\n]*)\)?"
 )
-_PLACEHOLDER = re.compile(r"(?i)<[^>]+>|\{[^}]+\}|replace[-_]with|replace-me")
+# A template's placeholder: a destination's whole path, or its whole fragment, written as one
+# `{…}` or `<…>`, or opening with a marker word, `replace-with`, `replace_with` or `replace-me`;
+# never a query, and never a marker inside other words, as a heading's anchor may hold one.
+_PLACEHOLDER = re.compile(r"(?i)\{[^{}]+\}|<[^<>]+>|(?:replace[-_]with|replace-me)(?![A-Za-z0-9])[^/]*")
 # What stands between the parentheses of text written as an inline link that CommonMark reads
-# as plain text, where it names a page: a relative path with a page's suffix, perhaps a
-# fragment and a title, such as `fee rules.md#bands`.
+# as plain text, where it names a file: a relative path with a file's suffix, perhaps a query,
+# a fragment and a title, such as `fee rules.md#bands` or `my data.json`.
 _BROKEN_PAGE = re.compile(
-    r"\s*(?P<path>(?![A-Za-z][\w+.-]*:)[^<>\s](?:[^<>\n]*?)\.(?:md|markdown|html)(?:#[^\s<>]*)?)"
+    r"\s*(?P<path>(?![A-Za-z][\w+.-]*:)[^<>\s](?:[^<>\n]*?)" + _FILE_SUFFIX + r"(?:[?#][^\s<>]*)?)"
     r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*"
 )
 # The plain form "MEMBER, Heading words": a member's name in capitals, a comma, then
@@ -2477,7 +2481,7 @@ _CODE_MEMBER_CITATION = re.compile(
 # The member that marks a tree as the method's payload: its `standards/` holds it.
 METHOD_MEMBER = "SPEC_METHOD.md"
 _WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
-_FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?:md|html)#[^/\s#][^\s#]*$")
+_FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?i:md|markdown|html?)#[^\s#]+$")
 # The fields of a Product Definition that may locate a page of the Product, from its root: every
 # field the schema types as a reference, but the method's repository, which names no page of the
 # Product, and the fields that resolve against a constitutional basis: an entrypoint's `uri`, the
@@ -2587,7 +2591,8 @@ _PAGE_TARGETS = frozenset({".md", ".markdown", ".html", ".htm"})
 # `specification/requirements/fees.md#night-fees`; a citation only where it names a page of
 # the Product, from the citing page's folder or else from the Product's root.
 _BARE_PATH = re.compile(
-    r"(?<![\w./%~=:@#\\-])((?:\.{1,2}/)*(?:[\w.-]+/)*[\w-][\w.-]*\.(?:md|markdown|html)(?:#[\w-]+)?)(?![\w/#-]|\.\w)"
+    r"(?<![\w./%~=:@#\\-])((?:\.{1,2}/)*(?:[\w.-]+/)*[\w-][\w.-]*\.(?i:md|markdown|html?)(?:#(?:[\w-]+|\{[\w-]+\}))?)"
+    r"(?![\w/#{-]|\.\w)"
 )
 # The plain form with the heading's words in small letters, "SPEC_METHOD, reference binding".
 _LOWER_MEMBER_CITATION = re.compile(r"(?<![\w/.#-])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)(?:\.md)?,[ \t]*\n?[ \t]*(?=[a-z])")
@@ -2687,6 +2692,15 @@ class Citation:
     # `markdown` for a Markdown link the link reader reads, whose destination a rewrite writes in
     # angle brackets where it holds a space or a parenthesis
     syntax: str = ""
+    # The form a destination is written in, which a message writes its remedy in: `inline`,
+    # `image`, `definition`, `written` (text written as a link), `angle` (a path in angle
+    # brackets), an HTML attribute's name, `path` (a bare path) or `field`.
+    shape: str = ""
+    # Why a citation that resolves is listed as not resolved: its fragment is a placeholder.
+    listed: str = ""
+    # A link whose path opens with `/`: resolved from the Product's root, and a dead citation
+    # wherever it stands, since a host reads `/` as its own root.
+    rooted: bool = False
 
 
 @dataclass
@@ -2716,21 +2730,27 @@ class _Targets:
     root: Path | None = None
     product_pages: frozenset[Path] = frozenset()
     missing: frozenset[Path] = frozenset()
+    # each folder's names as written, read once a run
+    listings: dict[Path, frozenset[str]] = field(default_factory=dict)
+
+    def exists(self, path: Path) -> bool:
+        """Whether a file or folder is there by its name as written (`_exists`)."""
+        return _exists(path, self.root, self.listings)
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache and _whole(page):
             # a file that is no Markdown or HTML page, or a folder: there where it exists, unread,
             # with no anchor
-            self.cache[page], self.repeated[page] = (frozenset() if page.exists() else None), {}
+            self.cache[page], self.repeated[page] = (frozenset() if self.exists(page) else None), {}
         if page not in self.cache:
             found: set[str] | None = None
             repeated: dict[str, tuple[str, ...]] = {}
-            text = _read_text(page) if page.is_file() else None
+            text = _read_text(page) if page.is_file() and self.exists(page) else None
             if text is not None:
                 # an anchor exists where a rendered page has one: an `id`, or an `a` element's
                 # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
                 # comment, and any other attribute declare nothing
-                markdown = page.suffix in {".md", ".markdown"}
+                markdown = _markdown(page)
                 attributes = (
                     {anchor.name for anchor in _md.parse("\n".join(text.splitlines())).anchors} if markdown
                     else {anchor.name for anchor in _md.html_page(text)[0]}
@@ -2787,7 +2807,7 @@ class _Targets:
         alias or an `id` or `name` attribute, as its anchor alone."""
         if page not in self.headings:
             names: list[tuple[tuple[str, ...], str]] = []
-            text = _read_text(page) if page.is_file() and page.suffix in {".md", ".markdown"} else None
+            text = _read_text(page) if page.is_file() and _markdown(page) else None
             if text is not None:
                 seen: dict[str, int] = {}
                 for _, title in _headings(text.splitlines()):
@@ -2799,13 +2819,16 @@ class _Targets:
                 held = {anchor for _, anchor in names}
                 names += [((), anchor) for anchor in sorted((self.anchors(page) or frozenset()) - held)]
                 names += [((), anchor) for anchor in sorted(self.gone.get(page, frozenset()) - held)]
+            elif page in self.missing:
+                # a page the names record lists and no longer read: its names bind, and are dead
+                names += [((), anchor) for anchor in sorted(self.gone.get(page, frozenset()))]
             self.headings[page] = tuple(names)
         return self.headings[page]
 
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
         """The heading an anchor or alias names in `page`, and all of its names: its
         anchor and each alias written at it. A name no heading holds names itself."""
-        text = _read_text(page) if page.is_file() and page.suffix in {".md", ".markdown"} else None
+        text = _read_text(page) if page.is_file() and _markdown(page) else None
         for _, heading, aliases in _heading_names(text.splitlines()) if text is not None else []:
             if anchor == heading or anchor in aliases:
                 return heading, frozenset({heading, *aliases})
@@ -2823,6 +2846,53 @@ def _listing(directory: Path) -> frozenset[str]:
         return frozenset(os.listdir(directory))
     except OSError:
         return frozenset()
+
+
+def _exists(path: Path, root: Path | None, listings: dict[Path, frozenset[str]] | None = None) -> bool:
+    """Whether a file or folder is there by its name as written. Below the Product's root each
+    part of the path is compared with the name its folder holds, letter case included, which a
+    case-insensitive file system does not compare: a host that compares case serves no other.
+    Elsewhere the file system decides."""
+    if not os.path.lexists(path):
+        return False
+    if root is None or path == root or not _within(path, root):
+        return True
+    current = root
+    for part in path.relative_to(root).parts:
+        names = listings.get(current) if listings is not None else None
+        if names is None:
+            names = _listing(current)
+            if listings is not None:
+                listings[current] = names
+        if part not in names:
+            return False
+        current = current / part
+    return True
+
+
+def _as_named(path: Path, root: Path) -> Path | None:
+    """The path as the file system names it, where `path` names a file or folder below the
+    Product's root in other letter case; None otherwise."""
+    if _exists(path, root) or not os.path.lexists(path) or not _within(path, root):
+        return None
+    current = root
+    for part in path.relative_to(root).parts:
+        names = _listing(current)
+        found = part if part in names else next((name for name in sorted(names) if name.casefold() == part.casefold()), None)
+        if found is None:
+            return None
+        current = current / found
+    return current
+
+
+def _page_target(target: Path) -> bool:
+    """Whether a target is a Markdown or HTML page, whose fragment names an anchor, by its suffix
+    in any letter case."""
+    return target.suffix.lower() in _PAGE_TARGETS
+
+
+def _markdown(path: Path) -> bool:
+    return path.suffix.lower() in _MARKDOWN_SUFFIXES
 
 
 # A plain citation's words run to the end of its paragraph: a blank line, or a line that
@@ -2902,37 +2972,84 @@ def _plain_run(
     return run, anchor, start + end - tail
 
 
-def _placeholder_link(destination: str) -> bool:
-    """A relative link whose path or fragment is a template's placeholder."""
-    parsed = urlparse(html.unescape(destination.strip("<>")))
-    return (
-        not parsed.scheme and not parsed.netloc and bool(_PLACEHOLDER.search(destination))
-        and bool(parsed.fragment or parsed.path)
-    )
+def _placeholder(value: str) -> bool:
+    """Whether a destination's path or fragment, the whole of it, is a template's placeholder."""
+    return bool(value) and _PLACEHOLDER.fullmatch(value) is not None
 
 
-def _link_citation(page: Path, line: int, destination: str, text: str) -> Citation | None:
-    """A relative link, its destination as the link reader decodes it, to a file of any kind or
-    a folder, which must exist; a query names no part of its path. A fragment of a Markdown or
-    HTML page cites that heading or id; any other fragment, a JSON Pointer among them, is not
-    read, and the link cites its target whole."""
-    parsed = urlparse(destination)
-    if parsed.scheme or parsed.netloc or _PLACEHOLDER.search(destination):
-        return None
-    fragment = unquote(parsed.fragment)
-    path = unquote(parsed.path)
-    if path.startswith("/") or not (path or fragment):
-        return None
-    target = page if not path else Path(os.path.normpath(page.parent / path))
-    anchored = target.suffix.lower() in _PAGE_TARGETS and not fragment.startswith("/")
-    anchors = (fragment,) if fragment and anchored else ()
-    return Citation(page, line, "link", destination, target, anchors, label=" ".join(text.split()))
+# Why a destination with a scheme or a host is listed and not checked.
+NOT_FOLLOWED = "which the check does not follow"
+
+
+def _not_followed(parsed: Any) -> str:
+    scheme = parsed.scheme.lower()
+    if not scheme or scheme in {"http", "https"}:
+        return f"an external URL, {NOT_FOLLOWED}"
+    return f"a URI with the scheme {scheme}:, {NOT_FOLLOWED}"
+
+
+def _classify(
+    page: Path, line: int, destination: str, label: str, root: Path | None, shape: str, base: Path | None = None
+) -> "Citation | dict[str, Any]":
+    """The one reading of a destination, whatever form writes it, with no other way out:
+
+    - a scheme or a host, such as `https:`, `mailto:` or `//host`: listed as not checked, with
+      the reason;
+    - a path that, whole, is a template's placeholder: listed as not resolved, with the reason;
+    - any other: a citation of a file or folder, which resolves where it exists. The path is read
+      from the citing page's folder (from `base` where given), or from the Product's root where it
+      opens with `/`, which is a dead citation wherever it stands; an empty path names the citing
+      page. A query names no part of the path. The fragment of a Markdown or HTML page names an
+      anchor; a fragment that is, whole, a placeholder leaves the citation of the page whole, and
+      it is listed; the fragment of any other file is not read.
+
+    A destination that is no URL the check can read is an error, never a pass."""
+    try:
+        parsed = urlsplit(destination)
+    except ValueError as error:
+        raise StdoError(f"{page}:{line}: the destination {destination!r} is no URL the check can read: {error}")
+    if parsed.scheme or parsed.netloc:
+        return {"page": page, "line": line, "text": destination, "reason": _not_followed(parsed), "unchecked": True}
+    path, fragment = unquote(parsed.path), unquote(parsed.fragment)
+    if _placeholder(path):
+        return {"page": page, "line": line, "text": destination, "reason": PLACEHOLDER_NOTE}
+    rooted = path.startswith("/")
+    if rooted and root is None:
+        raise StdoError(f"{page}:{line}: the destination {destination!r} opens with / and no Product root is read")
+    if not path:
+        target = page
+    else:
+        folder = root if rooted else (base or page.parent)
+        target = Path(os.path.normpath(folder / path.lstrip("/")))
+    listed = PLACEHOLDER_NOTE if _placeholder(fragment) else ""
+    anchors = (fragment,) if fragment and not listed and _page_target(target) else ()
+    return Citation(page, line, "link", destination, target, anchors, label=" ".join(label.split()),
+                    shape=shape, listed=listed, rooted=rooted)
 
 
 def _whole(target: Path) -> bool:
     """Whether a link cites its target whole, a file that is no Markdown or HTML page or a
     folder, which resolves where it exists and holds no anchor the check reads."""
-    return target.suffix.lower() not in _PAGE_TARGETS
+    return not _page_target(target)
+
+
+def _definition_ids(document: Any) -> set[str]:
+    """The ids a Product Definition declares: the value of each `id` or `*_id` field holding a URI
+    with a scheme, such as `urn:`. A locating field that names one cites the id, which resolves."""
+    found: set[str] = set()
+
+    def walk(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if (key == "id" or key.endswith("_id")) and isinstance(item, str) and urlsplit(item).scheme:
+                    found.add(item)
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(document)
+    return found
 
 
 def _page_citations(
@@ -2954,13 +3071,26 @@ def _page_citations(
     targets = targets if targets is not None else _Targets()
     citations: list[Citation] = []
     unresolved: list[dict[str, Any]] = []
+    root = targets.root
     suffix = page.suffix.lower()
+
+    def take(result: "Citation | dict[str, Any]", **places: Any) -> Citation | None:
+        """One destination's one outcome: a citation kept with where it is written, or an item
+        listed as not resolved or not checked."""
+        if isinstance(result, dict):
+            unresolved.append(result)
+            return None
+        citation = replace(result, **places)
+        citations.append(citation)
+        return citation
+
     if suffix == ".json":
         if not definition:
             # a field cites a heading only in a Product Definition the check reads
             return citations, unresolved
-        tokens = _json_strings(text) or []
+        tokens = _json_strings(text, keys=False) or []
         starts = [0] + [offset + 1 for offset, character in enumerate(text) if character == "\n"]
+        own_ids = _definition_ids(document)
 
         def value_span(line: int, value: str) -> tuple[int, int] | None:
             written = json.dumps(value, ensure_ascii=False)
@@ -2985,45 +3115,63 @@ def _page_citations(
                     or path[-2:-1] == ("overrides",)
                 )
             )
-            if "#" in value and _PLACEHOLDER.search(value) and (in_basis or _FRAGMENT_REFERENCE.match(value)):
-                # a template's placeholder names no place until it is replaced
-                unresolved.append({"page": page, "line": line, "text": value, "reason": PLACEHOLDER_NOTE})
-                continue
             if in_basis:
-                if basis_root is None:
-                    continue
                 member_path, _, fragment = value.partition("#")
+                if _placeholder(unquote(member_path)) or _placeholder(unquote(fragment)):
+                    # a template's placeholder names no place until it is replaced
+                    unresolved.append({"page": page, "line": line, "text": value, "reason": PLACEHOLDER_NOTE})
+                    continue
+                if basis_root is None:
+                    continue  # the report says the basis's standards are not read
                 target = Path(os.path.normpath(basis_root / unquote(member_path)))
                 if not fragment:
-                    # a uri without a fragment cites its file, which must exist; a key is no uri
-                    if value != path[-1] and "/" in value:
-                        citations.append(Citation(page, line, "field", value, target, (), span=value_span(line, value)))
-                elif target.suffix.lower() in _PAGE_TARGETS and not fragment.startswith("/"):
-                    citations.append(Citation(page, line, "field", value, target, (unquote(fragment),)))
-            elif "#" in value and _FRAGMENT_REFERENCE.match(value):
-                citation = _link_citation(page, line, value, value)
-                if citation is not None:
-                    citations.append(Citation(
-                        page, line, "field", value, citation.target, citation.anchors, span=value_span(line, value)
-                    ))
-            elif targets.root is not None and _locator_field(path):
-                # A field that locates a page cites it. A page a surface's field names that does
-                # not exist is declared, not yet written, unless the names record lists it: then
-                # it was written and read, and is gone, moved or removed, and the field is dead.
-                # A page any other field names, an authority or a basis, must be there.
-                located = _located_page(value, targets.root)
-                if located is not None and (
-                    located.is_file() or located in targets.missing or not _surface_field(path)
-                ):
-                    citations.append(Citation(page, line, "field", value, located, (), span=value_span(line, value)))
+                    # a uri without a fragment cites its file, which must exist
+                    if "/" in value:
+                        citations.append(Citation(page, line, "field", value, target, (), span=value_span(line, value),
+                                                  shape="field"))
+                else:
+                    anchors = (unquote(fragment),) if _page_target(target) else ()
+                    citations.append(Citation(page, line, "field", value, target, anchors, shape="field"))
+                continue
+            locator = targets.root is not None and _locator_field(path)
+            if not locator and not ("#" in value and _FRAGMENT_REFERENCE.match(value)):
+                continue  # a string of the definition that names no place: data
+            try:
+                parsed = urlsplit(value)
+            except ValueError:
+                parsed = None
+            if locator and parsed is not None and not parsed.scheme and not parsed.netloc:
+                written = unquote(parsed.path)
+                if not written and not parsed.fragment or written.endswith("/"):
+                    # a folder the definition declares as a surface or a record root, which the
+                    # report lists where it is not yet written: a place, no destination
+                    continue
+                if not written:
+                    # a JSON Pointer into the definition itself, a JSON file, whose fragment the
+                    # check does not read, as for a link
+                    citations.append(Citation(page, line, "field", value, page, (), span=value_span(line, value),
+                                              shape="field"))
+                    continue
+                if _surface_field(path) and not _placeholder(written):
+                    # a surface or located page not yet written is declared, not read, unless the
+                    # names record lists it: then it was read, and is gone, and the field is dead
+                    declared = Path(os.path.normpath(targets.root / written))
+                    if not targets.exists(declared) and declared not in targets.missing:
+                        continue
+            if locator and value in own_ids:
+                continue  # an id the definition declares, such as its own `definition_id`: it resolves
+            result = _classify(page, line, value, "", targets.root, "field", base=targets.root if locator else None)
+            if isinstance(result, Citation):
+                take(result, span=value_span(line, value), form="field")
+            else:
+                take(result)
         return citations, unresolved
-    if suffix == ".html":
+    if suffix in {".html", ".htm"}:
         for href in _md.html_page(text)[1]:
-            citation = _link_citation(page, href.line, href.value, text[href.span[0] : href.span[1]])
-            if citation is not None:
-                citations.append(replace(citation, span=href.span))
+            take(_classify(page, href.line, href.value, text[href.span[0] : href.span[1]], root, href.attribute),
+                 span=href.span)
         return citations, unresolved
-    if suffix not in {".md", ".markdown"}:
+    if suffix not in _MARKDOWN_SUFFIXES:
         return citations, unresolved
     shown = _visible(text)
     parsed = _md.parse(text)
@@ -3035,24 +3183,21 @@ def _page_citations(
     links = [(link.start, link.end) for link in read] + list(parsed.autolinks)
     for link in read:
         if link.form == "reference":
-            cited = _link_citation(page, 1, link.destination, "")
-            if cited is not None and not _whole(cited.target):
+            # it cites through its definition, which is the one citation
+            cited = _classify(page, 1, link.destination, "", root, "inline")
+            if isinstance(cited, Citation) and not _whole(cited.target):
                 linked.append(link.text)
             continue
         line = _line_at(text, link.span[0])
-        # the label as written, its code spans included
-        label = text[link.text[0] : link.text[1]] if link.form == "inline" else link.destination
-        citation = _link_citation(page, line, link.destination, label)
-        if citation is None and _placeholder_link(link.destination):
-            unresolved.append({"page": page, "line": line, "text": link.destination, "reason": PLACEHOLDER_NOTE})
-        if citation is not None:
-            citations.append(replace(
-                citation, span=link.span, label_span=link.text if link.form == "inline" else None, syntax="markdown"
-            ))
-            # a label stays prose, read for plain citations, where its link cites a file whole
-            if link.form == "inline" and not _whole(citation.target):
-                linked.append(link.text)
-    # Text written as a link to a page that CommonMark reads as plain text, such as a path with
+        # the label as written, its code spans included; a definition's label as written
+        label = text[link.text[0] : link.text[1]]
+        shape = "definition" if link.form == "definition" else "image" if link.image else "inline"
+        citation = take(_classify(page, line, link.destination, label, root, shape), span=link.span,
+                        label_span=link.text if link.form == "inline" else None, syntax="markdown")
+        # a label stays prose, read for plain citations, where its link cites a file whole
+        if citation is not None and link.form == "inline" and not _whole(citation.target):
+            linked.append(link.text)
+    # Text written as a link to a file that CommonMark reads as plain text, such as a path with
     # a space outside angle brackets: no link, so it cites nothing, and it is reported.
     for item in list(_WRITTEN_AS_LINK.finditer(_md.blanked(shown, links))):
         written = _BROKEN_PAGE.fullmatch(item["written"])
@@ -3062,12 +3207,13 @@ def _page_citations(
             # an escaped bracket is text, written as no link
             continue
         links.append(item.span())
-        target = _link_citation(page, 1, unquote(written["path"]), "")
         label = text[item.start("text") : item.end("text")]
         at = item.start("written")
+        result = _classify(page, _line_at(shown, at), written["path"], label, root, "written")
+        target = result.target if isinstance(result, Citation) else page
         citations.append(Citation(
-            page, _line_at(shown, at), "link", written["path"], target.target if target else page,
-            ("",), label=" ".join(label.split()), syntax="markdown",
+            page, _line_at(shown, at), "link", written["path"], target,
+            ("",), label=" ".join(label.split()), syntax="markdown", shape="written",
             # the path as written, which `stdo retarget` rewrites where the page moves
             span=(at + written.start("path"), at + written.end("path")),
             advice=(
@@ -3077,20 +3223,17 @@ def _page_citations(
                 "cites nothing"
             ),
         ))
-    # a page's path in angle brackets outside a link
+    # a file's path in angle brackets outside a link
     for match in _AUTOLINK.finditer(shown):
         if any(begin <= match.start() < end for begin, end in links):
             continue
         links.append(match.span())
-        citation = _link_citation(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1])
-        if citation is not None:
-            citations.append(replace(citation, span=match.span(1)))
-    # an HTML element's href is a link
+        take(_classify(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1], root, "angle"),
+             span=match.span(1))
+    # an HTML element's destination, and a CommonMark autolink's
     for href in parsed.hrefs:
         links.append(href.span)
-        citation = _link_citation(page, href.line, href.value, "")
-        if citation is not None:
-            citations.append(replace(citation, span=href.span))
+        take(_classify(page, href.line, href.value, "", root, href.attribute), span=href.span)
     # a bare path in prose that names a page of the Product
     for match in _BARE_PATH.finditer(shown):
         if any(begin <= match.start() < end for begin, end in links):
@@ -3104,9 +3247,11 @@ def _page_citations(
             target, base = rooted, "root"
         else:
             continue
+        # a fragment that is, whole, a template's placeholder leaves the page cited, and is listed
+        listed = PLACEHOLDER_NOTE if fragment and _placeholder(fragment) else ""
         citations.append(Citation(
-            page, _line_at(shown, match.start(1)), "path", match[1], target, (fragment,) if fragment else (),
-            label=base, span=match.span(1),
+            page, _line_at(shown, match.start(1)), "path", match[1], target,
+            (fragment,) if fragment and not listed else (), label=base, span=match.span(1), shape="path", listed=listed,
         ))
     kept = _visible(text, spans=True)
     plain = [(match, match.start(), match.end()) for match in _MEMBER_CITATION.finditer(shown)]
@@ -3167,7 +3312,7 @@ def _page_citations(
         run, anchor, end = named
         if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
             continue  # one word that prose goes on from
-        lines = (_read_text(target) or "").splitlines()
+        lines = ((_read_text(target) if target.is_file() else None) or "").splitlines()
         titles = {_anchor_slug(title): title for _, title in _headings(lines)}
         written = titles.get(anchor, run)
         citations.append(Citation(
@@ -3185,7 +3330,7 @@ def _page_citations(
             continue
         target, reason, advice = member(name.upper(), page)
         # the standard's own file name, compared as written, whatever the file system's case
-        if target is None or advice or target.name not in _listing(target.parent):
+        if target is None or advice or (target.name not in _listing(target.parent) and target not in targets.missing):
             continue
         named = _plain_run(kept, finish, targets.plain(target))
         if named is None:
@@ -3193,7 +3338,7 @@ def _page_citations(
         run, anchor, end = named
         if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
             continue  # one word that prose goes on from
-        lines = (_read_text(target) or "").splitlines()
+        lines = ((_read_text(target) if target.is_file() else None) or "").splitlines()
         titles = {_anchor_slug(title): title for _, title in _headings(lines)}
         written = titles.get(anchor, run)
         citations.append(Citation(
@@ -3232,7 +3377,8 @@ def _member_names(bound: Surfaces | None, basis_root: Path | None) -> frozenset[
 
 
 def _members(
-    pages: Iterable[Path], basis_root: Path | None, root: Path, bound: Surfaces | None = None
+    pages: Iterable[Path], basis_root: Path | None, root: Path, bound: Surfaces | None = None,
+    targets: "_Targets | None" = None,
 ) -> Any:
     """The standard a member's name names in the plain form: the method's standard
     of that name. That is the basis's, or, in the method's own source project, the
@@ -3242,7 +3388,10 @@ def _members(
     standard's name; other capitals before a comma cite nothing.
 
     `member(name, page)` gives (target, where, advice): the standard, the words
-    that say where it was looked for, and, for a dead citation, why it is dead.
+    that say where it was looked for, and, for a dead citation, why it is dead. A
+    standard of the method's own tree that the names record lists and the tree no
+    longer holds (`targets.missing`) is still the one its name names: its citations
+    are dead, and `stdo retarget` moves them.
     """
     index: dict[str, list[Path]] = {}
     for page in pages:
@@ -3262,7 +3411,9 @@ def _members(
             standards, where, owner = basis, "the basis's standards", "the basis"
         else:
             return None, BASIS_WANTED, ""
-        if (standards / f"{name}.md").is_file():
+        if (standards / f"{name}.md").is_file() or (
+            tree is not None and targets is not None and standards / f"{name}.md" in targets.missing
+        ):
             return standards / f"{name}.md", f"{where}/{name}.md", ""
         own = index.get(name, [])
         if own:
@@ -3352,10 +3503,11 @@ def _method_release(kind: str, value: str, segment: str, basis_values: frozenset
     return False
 
 
-def _json_strings(text: str) -> list[tuple[int, tuple[Any, ...], str]] | None:
+def _json_strings(text: str, keys: bool = True) -> list[tuple[int, tuple[Any, ...], str]] | None:
     """(line, path, value) for each key and string value of a JSON text, the path
     being the keys and indexes that lead to it, a key's path ending in the key
-    itself; None where the text is not JSON."""
+    itself; without `keys`, for each string value alone. None where the text is not
+    JSON."""
     try:
         json.loads(text)
     except ValueError:
@@ -3386,7 +3538,8 @@ def _json_strings(text: str) -> list[tuple[int, tuple[Any, ...], str]] | None:
             top = stack[-1] if stack else None
             if top is not None and top[0] == "object" and top[2]:
                 top[1], top[2] = value, False
-                found.append((line, tuple(entry[1] for entry in stack), value))
+                if keys:
+                    found.append((line, tuple(entry[1] for entry in stack), value))
             else:
                 found.append((line, tuple(entry[1] for entry in stack), value))
             index = end
@@ -4064,6 +4217,44 @@ def markdown_destination(value: str) -> str:
     return value
 
 
+def _url_path(path: str) -> str:
+    """A path as a link's destination writes it so that it reads back as that path: `%`, `?` and
+    `#` percent-encoded, which a destination otherwise reads as an escape, a query and a fragment."""
+    return path.replace("%", "%25").replace("?", "%3F").replace("#", "%23")
+
+
+def _path_word(shown: str) -> str:
+    """A path from the Product's root as one word of a command a message writes, which the
+    command reads as a path: `./` before a name with no folder and no suffix, which it would read
+    as an id."""
+    return _word(shown if _CITED_PAGE.search(shown) else "./" + shown)
+
+
+def _in_form(citation: Citation, destination: str, label: str | None = None) -> str:
+    """A destination as the form that cites it writes it: an inline link or image with its label,
+    a reference definition with its label, an HTML attribute, a path in angle brackets, a bare
+    path or a field's JSON string."""
+    label = citation.label if label is None else label
+    shape = citation.shape or ("field" if citation.form == "field" else "path" if citation.form == "path" else "inline")
+    if shape in {"inline", "written"}:
+        return f"[{label}]({markdown_destination(destination)})"
+    if shape == "image":
+        return f"![{label}]({markdown_destination(destination)})"
+    if shape == "definition":
+        return f"[{label}]: {markdown_destination(destination)}"
+    if shape == "angle":
+        return f"<{destination}>"
+    if shape == "field":
+        return json.dumps(destination, ensure_ascii=False)
+    if shape == "path":
+        return destination
+    if shape == "srcset":
+        return f"{destination.replace(' ', '%20')} in the srcset"
+    if shape == "autolink":
+        return f"<{destination}>"
+    return f'{shape}="{html.escape(destination.replace(" ", "%20"), quote=True)}"'
+
+
 def _relabel(label: str, old: str, new: str) -> str | None:
     """A link's label for the page a citation now names: where the label opens with the
     page's name it cited before a comma, as `[allocation, Tide windows]`, or is its file name,
@@ -4104,7 +4295,7 @@ class _Moved:
     def unknown(self, target: Path) -> bool:
         """Whether a cited page is not there and the names record never listed it: it was never
         read, so nothing says it moved."""
-        return not target.exists() and target not in self.targets.missing and target not in self.recorded
+        return not self.targets.exists(target) and target not in self.targets.missing and target not in self.recorded
 
     def __call__(self, citation: Citation) -> str:
         if citation.form not in {"link", "field", "path"} or not citation.anchors:
@@ -4130,26 +4321,24 @@ class _Moved:
             relative = "./" + _shown(now, self.root)
         elif citation.form == "path" and citation.label == "root":
             relative = _shown(now, self.root)
-        label = citation.label if citation.form == "link" else ""
-        label = _relabel(label, citation.target.stem, now.stem) or label
-        query = urlsplit(citation.text).query if citation.form == "link" else ""
-        path = f"{relative}?{query}" if query else relative
-        destination = markdown_destination(f"{path}#{written}")
-        link = f"[{label}]({destination})" if label else f"{path}#{written}"
+        query = urlsplit(citation.text).query if citation.form in {"link", "field"} else ""
+        path = _url_path(relative) if citation.form != "path" else relative
+        link = _in_form(citation, (f"{path}?{query}" if query else path) + f"#{written}",
+                        _relabel(citation.label, citation.target.stem, now.stem) or citation.label)
         # a gone page whose recorded names another page holds only where this heading is now moved
         # there whole: the retarget names that page, so its citations of the page alone move with
         # the rest; a page split among pages is named by none, and each citation of a heading goes
         # to the page that holds it
         new_page = ""
-        if not citation.target.exists() and citation.target in self.recorded:
+        if not self.targets.exists(citation.target) and citation.target in self.recorded:
             places = {holder for name in self.recorded[citation.target] for holder in self.holders(name)
                       if holder != citation.target}
             if places == {now}:
-                new_page = f" {_word(_shown(now, self.root))}"
+                new_page = f" {_path_word(_shown(now, self.root))}"
         return (
             f"write {link}: {anchor} is now in {_shown(now, self.root)}"
             + (f" as {written}" if written != anchor else "")
-            + f"; an alias names a place in its own page only, and `{self.command} {_word(_shown(citation.target, self.root))}"
+            + f"; an alias names a place in its own page only, and `{self.command} {_path_word(_shown(citation.target, self.root))}"
             f"{new_page} --write` rewrites every citer of what moved from it"
         )
 
@@ -4449,10 +4638,32 @@ def _standard_titles(page: Path | None) -> dict[str, str]:
     return {_anchor_slug(title): title for _, title in _headings(text.splitlines())} if text else {}
 
 
+def _rooted_advice(citation: Citation, root: Path, targets: "_Targets | None") -> str:
+    """The remedy for a link whose path opens with `/`: the same destination written from the
+    citing page, its query and fragment kept as written."""
+    written = citation.text
+    cut = min([index for index in (written.find("?"), written.find("#")) if index >= 0] or [len(written)])
+    relative = os.path.relpath(citation.target, citation.page.parent).replace(os.sep, "/")
+    if written[:cut].endswith("/") and not relative.endswith("/"):
+        relative += "/"
+    return (
+        f"write the path from this page, {_in_form(citation, _url_path(relative) + written[cut:])}: a path that "
+        "opens with / names the root of the host that serves the page, not the Product's root, so no host "
+        "resolves it to this Product's file"
+    )
+
+
 def _dead_reason(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
     heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
 ) -> str:
+    targets = getattr(moved, "targets", None)
+    if citation.rooted:
+        advice = _rooted_advice(citation, root, targets)
+        if (targets if targets is not None else _Targets(root=root)).resolves(citation):
+            return advice
+        return advice + "; and from the Product's root it resolves to nothing: " + _dead_reason(
+            replace(citation, rooted=False), root, basis_root, moved, heading_map)
     where = moved(citation) if moved is not None else ""
     if citation.advice:
         return citation.advice
@@ -4481,8 +4692,25 @@ def _dead_reason(
         words = citation.text.split(", ", 1)[1] if ", " in citation.text else citation.text
         return _alias_first(_anchor_slug(words), place) + ". " + reason[0].upper() + reason[1:]
     form = {"link": "the link's path", "path": "the bare path"}.get(citation.form, "the field's path")
-    if not target.exists():
+    exists = targets.exists(target) if targets is not None else _exists(target, root)
+    if not exists:
         advice = f"{place}, which {form} names, does not exist"
+        named = _as_named(target, root)
+        if named is not None and citation.form in {"link", "field", "path"}:
+            # the name in other letter case: a host that compares case serves no such file
+            relative = (_shown(named, root) if citation.form == "field" or citation.label == "root"
+                        else os.path.relpath(named, citation.page.parent).replace(os.sep, "/"))
+            if citation.form == "field":
+                relative = "./" + relative
+            cut = min([index for index in (citation.text.find("?"), citation.text.find("#")) if index >= 0]
+                      or [len(citation.text)])
+            fixed = (_url_path(relative) if citation.form != "path" else relative) + citation.text[cut:]
+            return (f"write the name as the file system holds it, {_in_form(citation, fixed)}: " + advice
+                    + f" as written; {_shown(named, root)} differs from it only in letter case, and a host that "
+                    "compares case serves no file by the name written")
+        if not _within(target, root) and (basis_root is None or not _within(target, basis_root)):
+            # outside the Product's root no command moves its citers: the path is corrected by hand
+            return f"correct the path to the file meant: {advice}, and it lies outside the Product's root"
         if citation.form == "field" and installed:
             return "name a file the basis holds: " + advice
         standard = _named_standard(target, basis_root, moved)
@@ -4511,24 +4739,26 @@ def _dead_reason(
         command = getattr(moved, "command", "stdo retarget")
         # the names record lists Markdown pages only: of a file of another kind it says nothing
         if (moved is not None and moved.unknown(target) and moved.recorded_names
-                and target.suffix in _MARKDOWN_SUFFIXES):
+                and _markdown(target)):
             # the names record never listed the page: say what is known, and that a move is not
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
-                    f"written, `{command} {_word(place)} <new page> --write` rewrites every citer of it: " + advice)
+                    f"written, `{command} {_path_word(place)} <new page> --write` rewrites every citer of it: " + advice)
+        noun = ("page" if _page_target(target)
+                else "folder" if urlsplit(citation.text).path.endswith("/") else "file")
         if citation.form == "field" and not citation.anchors:
             return (
-                f"where the page moved, `{command} {_word(place)} <new page> --write` rewrites this field and every "
-                f"other citer of it; where it was removed on purpose, remove this field or name another page: "
+                f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "
+                f"every other citer of it; where it was removed on purpose, remove this field or name another page: "
                 + advice
             )
-        return f"where the page moved, `{command} {_word(place)} <new page> --write` rewrites every citer of it: " + advice
+        return (f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites every citer of "
+                "it: " + advice)
     reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
         return where + "; " + reason
     if installed:
         return f"cite a heading or id {place} holds now: " + reason
-    targets = getattr(moved, "targets", None)
     held = targets.anchors(target) if targets is not None else None
     return _alias_first(citation.anchors[0], place, held) + ". " + reason[0].upper() + reason[1:]
 
@@ -4795,6 +5025,8 @@ class _Gone:
     ids: list[str] = field(default_factory=list)
     # each name of a standard of the basis the record lists and the basis holds under no name
     basis: list[tuple[str, str]] = field(default_factory=list)
+    # the names the record lists for each page no longer read
+    page_names: dict[str, list[str]] = field(default_factory=dict)
 
 
 def _note_gone(targets: "_Targets", root: Path, gone: "_Gone", basis_root: Path | None = None) -> None:
@@ -4807,6 +5039,9 @@ def _note_gone(targets: "_Targets", root: Path, gone: "_Gone", basis_root: Path 
     for standard, name in gone.basis if basis_root is not None else ():
         path = basis_root / "standards" / f"{standard}.md"
         targets.gone[path] = targets.gone.get(path, frozenset()) | {name}
+    for page, names in gone.page_names.items():
+        path = Path(os.path.normpath(root / page))
+        targets.gone[path] = targets.gone.get(path, frozenset()) | set(names)
     targets.missing = frozenset(Path(os.path.normpath(root / page)) for page in gone.pages)
 
 
@@ -4823,10 +5058,53 @@ def _gone_names(
         anchors = targets.anchors(path) if path in pages.texts and pages.place_of[path] not in SKIPPED_PLACES else None
         if anchors is None:
             gone.pages.append(page)
+            gone.page_names[page] = list(names)
             continue
         gone.names.extend((page, name) for name in names if name not in anchors)
     gone.ids = sorted(ident for ident in record.ids if ident not in pages.elements)
     return gone
+
+
+# A token that may name a page by its path, in prose or code.
+_PATH_TOKEN = r"[\w./%~-]*"
+
+
+def _mention_matches(
+    bound: Surfaces, pages: "_Pages", old: Path, spans: Any, anchor: str | None = None, heading: bool = False,
+) -> list[tuple[Path, re.Match[str], int]]:
+    """Each place a page the check reads names `old` by its path, or a heading of it by its anchor,
+    in a form the check does not read, such as a path or a link in code: (page, match, line). A
+    record, which keeps its history, another Product's tree, a generated region and each citation
+    the check reads (`spans(page)`) are not looked in."""
+    name = re.escape(old.name)
+    if heading:
+        pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name}|)#{re.escape(anchor or '')}(?![\w-])")
+    else:
+        pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name})(?:#([\w-]+))?(?![\w-])")
+    trees = _Trees(bound.root)
+    found: list[tuple[Path, re.Match[str], int]] = []
+    for path, text in sorted(pages.texts.items()):
+        place = pages.place_of[path]
+        if place in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[place] or trees(path) != trees.root:
+            continue
+        skip = _skip_lines(bound, path, text.splitlines())
+        cited = spans(path)
+        for match in pattern.finditer(text):
+            if any(start <= match.start() < end or match.start() <= start < match.end() for start, end in cited):
+                continue  # a citation the check reads
+            line = _line_at(text, match.start())
+            if line in skip:
+                continue
+            written = match[1]
+            if not old.suffix and "/" not in written and text[match.end(1) : match.end(1) + 1] != "/":
+                continue  # a word of prose, such as "assets", names no path
+            if heading and not written:
+                if path != old:
+                    continue
+            elif old not in {Path(os.path.normpath(base / written)) for base in (path.parent, bound.root)}:
+                continue
+            found.append((path, match, line))
+    return found
 
 
 def _word(value: str) -> str:
@@ -4835,9 +5113,23 @@ def _word(value: str) -> str:
     return value if re.fullmatch(r"[\w@%+=:,./#~-]+", value) else shlex.quote(value)
 
 
-def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "") -> str:
+def _gone_advice(
+    bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "",
+    mentions: list[str] | None = None,
+) -> str:
     """The remedy that costs least for a name the record lists and the pages no longer hold."""
     definition = _word(_shown(bound.definition, bound.root))
+    if not name and not ident and mentions:
+        # a page that pages still name in forms the check does not read: `stdo retarget` keeps it
+        # here until they are rewritten by hand, so the message names them first
+        return (
+            f"rewrite by hand each place that names it in a form the check does not read, "
+            + ", ".join(mentions[:5]) + ("…" if len(mentions) > 5 else "")
+            + f"; then, where the page moved, `stdo retarget --definition {definition} {_path_word(page)} <new page> "
+            f"--write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names "
+            f"--definition {definition} --write --drop {_path_word(page)}` drops it: the names record lists {page}, "
+            "which no declared surface reads now"
+        )
     if page.startswith(_BASIS_KEY):
         standard = page[len(_BASIS_KEY):]
         return (
@@ -4857,10 +5149,10 @@ def _gone_advice(bound: Surfaces, holders: dict[str, list[str]], page: str, name
     if not name:
         return (
             f"where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
-            f"--definition {definition} {_word(page)} <new page> --write` rewrites its citers, the definition's fields "
+            f"--definition {definition} {_path_word(page)} <new page> --write` rewrites its citers, the definition's fields "
             f"among them, and drops it here; where "
-            f"it was removed on purpose, repair the citers `--cited {_word(page)}` lists and drop it with `stdo "
-            f"record-names --definition {definition} --write --drop {_word(page)}`: the names record lists {page}, "
+            f"it was removed on purpose, repair the citers `--cited {_path_word(page)}` lists and drop it with `stdo "
+            f"record-names --definition {definition} --write --drop {_path_word(page)}`: the names record lists {page}, "
             "which no declared surface reads now"
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
@@ -4931,7 +5223,7 @@ def record_names(
     else:
         # the names the plain citations bind now, a gone one binding the citation that carries it
         _note_gone(targets, bound.root, gone, basis_root)
-        member = _members(pages.labels, basis_root, bound.root, bound)
+        member = _members(pages.labels, basis_root, bound.root, bound, targets)
         basis = {}
         for page in sorted(pages.texts):
             if pages.place_of[page] in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[pages.place_of[page]]:
@@ -5121,9 +5413,13 @@ def check_references(
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
     heading_map = _heading_map(basis_root)
-    member = _members(labels, basis_root, bound.root, bound)
     targets = _Targets()
+    member = _members(labels, basis_root, bound.root, bound, targets)
     unresolved: list[dict[str, Any]] = []
+    # Each destination with a scheme or a host, listed with why it is not checked.
+    unchecked: list[dict[str, Any]] = []
+    # Where each page's citations stand, which a mention of a gone page is not.
+    cited_spans: dict[Path, list[tuple[int, int]]] = {}
     # The citations in plain words that name a standard of the basis the store does not hold.
     wanting = 0
     # An id citation is checked only where it has the shape of an id the Product declares;
@@ -5213,8 +5509,11 @@ def check_references(
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
+            cited_spans[path] = [citation.span for citation in citations if citation.span is not None]
             for standard, names in _cited_basis(citations, targets, basis_root).items():
                 cited_basis.setdefault(standard, set()).update(names)
+            # each citation once: a dead citation, a link from `/` among them, or a breach of the
+            # anchor it names, or listed where its fragment is a placeholder, or resolved
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
@@ -5222,14 +5521,14 @@ def check_references(
                     or _dead_advice(citation, bound.root, basis_root, moved, heading_map),
                 )
                 for citation in citations
-                if not targets.resolves(citation)
+                if citation.rooted or not targets.resolves(citation)
             )
             # a link to the anchor a repeated heading has by its place among its namesakes
             found.extend(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False,
                        _placed_namesake_advice(citation, bound.root, targets))
                 for citation in citations
-                if citation.form == "link" and citation.anchors and targets.resolves(citation)
+                if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
             )
             # a link to the anchor the first of them has, which an insert above gives to another
@@ -5237,13 +5536,23 @@ def check_references(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False,
                        _first_namesake_advice(citation, bound.root, targets))
                 for citation in citations
-                if citation.form == "link" and citation.anchors and targets.resolves(citation)
+                if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.first.get(citation.target, frozenset())
             )
             unresolved.extend(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
                 for item in ambiguous
-                if item["reason"] != BASIS_WANTED
+                if item["reason"] != BASIS_WANTED and not item.get("unchecked")
+            )
+            unresolved.extend(
+                {"path": shown, "line": citation.line, "text": citation.text, "reason": citation.listed}
+                for citation in citations
+                if citation.listed and not citation.rooted and targets.resolves(citation)
+            )
+            unchecked.extend(
+                {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
+                for item in ambiguous
+                if item.get("unchecked")
             )
             wanting += sum(item["reason"] == BASIS_WANTED for item in ambiguous)
             if path.suffix.lower() in _MARKDOWN_SUFFIXES:
@@ -5269,9 +5578,19 @@ def check_references(
             if path.suffix.lower() in _MARKDOWN_SUFFIXES and pages.place_of[path] not in SKIPPED_PLACES:
                 for name in targets.anchors(path) or ():
                     holders.setdefault(name, []).append(_shown(path, bound.root))
+
+        def spans(path: Path) -> list[tuple[int, int]]:
+            if path not in cited_spans:
+                cited_spans[path] = [citation.span for citation in
+                                     _citations(bound, pages, path, basis_root, member, targets)[0]
+                                     if citation.span is not None]
+            return cited_spans[path]
+
         found = [
             Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False,
-                   _gone_advice(bound, holders, page))
+                   _gone_advice(bound, holders, page, mentions=[
+                       f"{_shown(path, bound.root)}:{line}" for path, _, line in
+                       _mention_matches(bound, pages, Path(os.path.normpath(bound.root / page)), spans)]))
             for page in gone.pages if chosen(Path(os.path.normpath(bound.root / page)))
         ] + [
             Breach(record_shown, record.lines.get((page, name), 1), "dead-citation", f"{page}#{name}", False,
@@ -5376,7 +5695,9 @@ def check_references(
         "standing": standing(bound.adoption_recorded),
         "basis_standards": _basis_standing(basis_root, basis_reason),
         "names_record": names_standing,
-        "citations_unresolved": unresolved,
+        "citations_unresolved": sorted(unresolved, key=lambda item: (item["path"], item["line"])),
+        # every destination with a scheme or a host, which the check lists and does not follow
+        "destinations_not_checked": unchecked,
         "valid": not breaches and not invalid,
         "invalid": [
             {"path": _shown(path, bound.root), "reason": reason}
@@ -5413,9 +5734,10 @@ NOTES_SUMMARY = (
 
 
 def render_text(report: dict[str, Any]) -> str:
-    """One line per breach, each invalid entry and each entry not read, then one line per note,
-    each opening "note:", then the summary, the declared surfaces not yet written, the summary by
-    kind of the breaches and of the notes, and the standing of a measure."""
+    """One line per breach, each invalid entry, each entry not read and each citation not
+    resolved, then one line per note, each opening "note:", then the summary, the declared
+    surfaces not yet written, the summary by kind of the breaches and of the notes, one line per
+    destination not checked, each opening "not checked:", and the standing of a measure."""
     lines = [
         f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
         for item in report["breaches"]
@@ -5447,6 +5769,8 @@ def render_text(report: dict[str, Any]) -> str:
         + (f"; files not checked by place: {skipped}" if skipped else "")
         + (f"; {len(report['invalid'])} invalid" if report.get("invalid") else "")
         + (f"; {len(report['not_read'])} not read" if report.get("not_read") else "")
+        + (f"; {len(report['destinations_not_checked'])} destinations not checked"
+           if report.get("destinations_not_checked") else "")
     )
     if unwritten:
         lines.append(f"{NOT_YET_WRITTEN}, so not read: " + ", ".join(unwritten))
@@ -5459,6 +5783,10 @@ def render_text(report: dict[str, Any]) -> str:
             + ", ".join(f"{kind} {count}" for kind, count in report.get("note_totals", {}).items() if count)
             + f"; {NOTES_SUMMARY}"
         )
+    lines += [
+        f"not checked: {item['path']}:{item['line']}: {item['text']}: {item['reason']}"
+        for item in report.get("destinations_not_checked", [])
+    ]
     basis = report.get("basis_standards") or {}
     if basis and not basis.get("read"):
         lines.append(f"basis: citations into the basis's standards are not resolved: {basis['reason']}")
@@ -5478,7 +5806,7 @@ _CITED_PAGE = re.compile(r"[/\\]|\.[A-Za-z][A-Za-z0-9]*$")
 def path_target(target: str, root: Path) -> bool:
     """Whether a `--cited` or `stdo retarget` target without a fragment names a file or a folder,
     not an id."""
-    return bool(_CITED_PAGE.search(target)) or os.path.lexists(root / target)
+    return bool(_CITED_PAGE.search(target)) or _exists(Path(os.path.normpath(root / target)), root)
 
 
 def _cited_target(
@@ -5514,13 +5842,13 @@ def _cited_target(
     if _whole(page):
         raise StdoError(
             f"--cited {target}: {shown} is no Markdown or HTML page, so the check reads no fragment of it; "
-            f"--cited {_word(shown)} lists its citers"
+            f"--cited {_path_word(shown)} lists its citers"
         )
     if (_basis_standard(page, basis_root), anchor) in set(gone.basis):
         # a name of the basis the names record lists and the basis no longer holds
         return page, anchor, shown
     anchors = _Targets().anchors(page)
-    if page.suffix in {".md", ".markdown", ".html", ".htm"} and anchors is not None and anchor not in anchors:
+    if _page_target(page) and anchors is not None and anchor not in anchors:
         raise StdoError(
             f"--cited {target}: {anchor} names no heading, alias or id of {shown}; a heading renamed without "
             "an alias leaves its citers as dead citations, which check-references lists"
@@ -5544,7 +5872,7 @@ def _cited_page(
     standard, where, advice = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", "")
     if standard is not None and advice:
         standard = None
-    if direct.exists():
+    if _exists(direct, bound.root):
         page, shown = direct, _shown(direct, bound.root)
     elif Path(path).suffix and len(named) == 1:
         page, shown = named[0], _shown(named[0], bound.root)
@@ -5587,7 +5915,8 @@ def cited_by(
             raise StdoError(f"--cited: {NAMED_ABSENT}: {value}")
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
-    member = _members(pages.labels, basis_root, bound.root, bound)
+    targets = _Targets()
+    member = _members(pages.labels, basis_root, bound.root, bound, targets)
     record = _read_names(bound)
     gone = (
         _gone_names(bound, pages, _Targets(), record, basis_root) if record is not None and not record.problem else _Gone()
@@ -5614,7 +5943,7 @@ def cited_by(
         # it, and by the id it opens with
         asked = anchor
         anchor, names = _Targets().names(page, anchor)
-        lines = (_read_text(page) or "").splitlines() if page.suffix in {".md", ".markdown"} else []
+        lines = (_read_text(page) or "").splitlines() if _markdown(page) else []
         titles = {found.line: found.title for found in _md.parse("\n".join(lines)).headings}
         for number, heading, _ in _heading_names(lines):
             opens = _ID_HEADING.match(titles.get(number, "")) if heading == anchor else None
@@ -5634,7 +5963,6 @@ def cited_by(
         if idents else None
     )
     found: list[dict[str, Any]] = []
-    targets = _Targets()
     _note_gone(targets, bound.root, gone, basis_root)
     for path, text in sorted(pages.texts.items()):
         if pages.place_of[path] in SKIPPED_PLACES or (selected and not any(_within(path, value) for value in selected)):

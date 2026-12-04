@@ -417,6 +417,36 @@ records adoption of the rule, and a measure otherwise: it lists every
 breach, states "measure: this Product has not recorded adoption of the
 reference rule", and exits 0 for them.
 
+Each destination the check reads has one outcome: resolved, reported, or
+listed with the reason. Changes in this cut an adopter can meet:
+
+- A link whose path opens with `/` is a dead citation; its message gives
+  the relative path, and `stdo retarget` writes it.
+- A destination with a scheme or a host is listed as not checked, after the
+  summary and as `destinations_not_checked`.
+- A placeholder is a whole path or a whole fragment, listed in every form;
+  `{…}` inside a name or a query, and `replace-with` inside a heading's
+  anchor, are read as any destination.
+- A page's fragment that opens with `/` is checked.
+- An HTML element's `src`, a `srcset` candidate, an `object`'s `data` and a
+  `video`'s `poster` are read; an `.htm` page is read as HTML; a page's
+  suffix counts in any letter case.
+- A path that differs from the file's name only in letter case is a dead
+  citation, whose message gives the name as the file system holds it.
+- A path in angle brackets outside a link and text written as a link are
+  read with any file suffix.
+- A field of the Product Definition that names a file of any kind must
+  name one that exists, and a page's fragment there must name an anchor.
+- A message writes its remedy in the form of the place, and each command it
+  names runs as written: `./` before a root name with no suffix, `%3F` for
+  a `?` in a name. A path outside the Product's root names no command.
+- `stdo retarget` rewrites only the moved page's or section's own links
+  that resolved before the move, reads every rewrite back before writing,
+  and keeps the old page in the names record while a mention still names
+  it, exiting 1.
+- The plain form of a standard the names record lists as gone is a dead
+  citation, and `stdo retarget` moves it.
+
 The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
 schema's own identity, which names no release. The manager resolves it to
 the definition schema of the basis the definition binds and refuses the

@@ -95,12 +95,16 @@ class Anchor:
 
 @dataclass(frozen=True)
 class Href:
-    """An `href` attribute an HTML element writes outside code, or an `img` element's `src`: its
-    value as HTML decodes it, where the value is written, quotes excluded, and its 1-based line."""
+    """A destination an HTML element writes outside code: an `href` or a `src` of any element,
+    each URL of a `srcset`, an `object` element's `data` or a `video` element's `poster`; or a
+    CommonMark autolink's destination. Its value as HTML decodes it, where the value is written,
+    quotes excluded, its 1-based line, and the attribute that writes it (`autolink` for an
+    autolink)."""
 
     value: str
     span: tuple[int, int]
     line: int
+    attribute: str = "href"
 
 
 @dataclass(frozen=True)
@@ -345,16 +349,47 @@ class _Html(HTMLParser):
         self.tags.append((tag, attrs, self.getpos(), self.get_starttag_text() or ""))
 
 
-# A link's destination as an element writes it: an `href`, or an image's `src`.
+# The attributes that write a destination, with the elements that read it so (None: any element).
+_URL_ATTRIBUTES: dict[str, frozenset[str] | None] = {
+    "href": None, "src": None, "srcset": None, "data": frozenset({"object"}), "poster": frozenset({"video"}),
+}
+# A destination as an element writes it, its value quoted or bare.
 _DESTINATION_ATTRIBUTES = {
     name: re.compile(r"(?<![^\s<])" + name + r"""\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", re.I)
-    for name in ("href", "src")
+    for name in _URL_ATTRIBUTES
 }
 
 
+def _srcset(written: str) -> list[tuple[int, int]]:
+    """Where each URL of a `srcset` value stands in its text as written: candidates parted by
+    commas, each a URL, a run of characters that are no white space, then its descriptors; a URL's
+    trailing commas part it from the next."""
+    places: list[tuple[int, int]] = []
+    at = 0
+    while at < len(written):
+        while at < len(written) and (written[at].isspace() or written[at] == ","):
+            at += 1
+        if at >= len(written):
+            break
+        start = at
+        while at < len(written) and not written[at].isspace():
+            at += 1
+        end = at
+        if written[start:end].endswith(","):
+            while end > start and written[end - 1] == ",":
+                end -= 1
+            places.append((start, end))
+            continue
+        places.append((start, end))
+        depth = 0
+        while at < len(written) and (depth or written[at] != ","):
+            depth += {"(": 1, ")": -1}.get(written[at], 0)
+            at += 1
+    return places
+
+
 def _html_places(content: str, at: Any, line_of: Any) -> tuple[list[Anchor], list[Href]]:
-    """The anchors and hrefs of an HTML text, an image's `src` among the hrefs, `at` mapping its
-    offsets to the page."""
+    """The anchors and destinations of an HTML text, `at` mapping its offsets to the page."""
     parser = _Html()
     parser.feed(content)
     parser.close()
@@ -372,14 +407,19 @@ def _html_places(content: str, at: Any, line_of: Any) -> tuple[list[Anchor], lis
                 continue
             if name == "id" or (name == "name" and tag == "a"):
                 anchors.append(Anchor(value, line))
-            if name == "href" or (name == "src" and tag == "img"):
-                found = [match for match in _DESTINATION_ATTRIBUTES[name].finditer(written)]
-                match = found[0] if len(found) == 1 else None
-                group = next((index for index in (1, 2, 3) if match is not None and match.group(index) is not None), 0)
-                if match is None or html.unescape(match.group(group)) != value:
-                    raise StdoError(f"markdown: the {name} at line {line} could not be placed")
-                start = at(opens + match.start(group))
-                hrefs.append(Href(value, (start, start + len(match.group(group))), line))
+            readers = _URL_ATTRIBUTES.get(name, frozenset())
+            if readers is not None and tag not in readers:
+                continue
+            found = [match for match in _DESTINATION_ATTRIBUTES[name].finditer(written)]
+            match = found[0] if len(found) == 1 else None
+            group = next((index for index in (1, 2, 3) if match is not None and match.group(index) is not None), 0)
+            if match is None or html.unescape(match.group(group)) != value:
+                raise StdoError(f"markdown: the {name} at line {line} could not be placed")
+            raw = match.group(group)
+            places = _srcset(raw) if name == "srcset" else [(0, len(raw))]
+            for begin, end in places:
+                start = at(opens + match.start(group) + begin)
+                hrefs.append(Href(html.unescape(raw[begin:end]), (start, start + end - begin), line, name))
     return anchors, hrefs
 
 
@@ -523,6 +563,9 @@ def _inline(children: list[Any], content: str, at: _Placer, source: str, line_of
             hrefs += written
         elif token.type == "link_open" and token.markup == "autolink" and "span" in meta:
             autolinks.append((at(meta["span"][0]), at(meta["span"][1])))
+            # its destination, between its angle brackets: an email address's reads with `mailto:`
+            inner = (at(meta["span"][0] + 1), at(meta["span"][1] - 1))
+            hrefs.append(Href(str(token.attrGet("href") or ""), inner, line_of(inner[0]), "autolink"))
         elif token.type in {"link_open", "image"} and "span" in meta:
             image = token.type == "image"
             start, end = at(meta["span"][0]), at(meta["span"][1])

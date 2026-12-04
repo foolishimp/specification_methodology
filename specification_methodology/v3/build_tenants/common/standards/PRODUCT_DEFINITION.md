@@ -638,29 +638,47 @@ rule that a new id carries no version binds the author (P3, P6).
 
 #### How a citation resolves
 
-The check resolves these citation forms and no other: a relative Markdown
-link or image to a page, a file of any other kind or a folder, with or
-without a fragment, inline, by a reference definition, as an HTML
-anchor's `href` or as an HTML image's `src`; a bare path in prose to a page of
-the Product, with or without a fragment, from the citing page's folder or
-else the Product's root, a path that names no page, nor one the names
-record lists, being no citation; the plain form, also with the member's
-name in backticks; an id; a lettered label; and a field of the Product
-Definition: a declared surface or located page, an authority, a local
-entry's own page, the bounded context's definition, an entrypoint's `uri`,
-which without a fragment cites its file, each clause an override names,
-against the basis, and an override's own `uri`, against the Product's
-pages.
+The check resolves these citation forms and no other: a Markdown link or
+image to a page, a file of any other kind or a folder, with or without a
+fragment, inline or by a reference definition; the same destination as an
+HTML element's `href` or `src`, a `srcset` candidate, an `object`'s `data`
+or a `video`'s `poster`; a path with a file's suffix in angle brackets
+outside a link; text written as an inline link to a path with a file's
+suffix that CommonMark reads as none, a dead citation; a bare path in prose
+to a page of the Product, with or without a fragment, from the citing
+page's folder or else the Product's root, a path that names no page, nor
+one the names record lists, being no citation; the plain form, also with
+the member's name in backticks; an id; a lettered label; and a field of the
+Product Definition: a declared surface or located page, an authority, a
+local entry's own page, the bounded context's definition, an entrypoint's
+`uri`, which without a fragment cites its file, each clause an override
+names, against the basis, and an override's own `uri`, against the
+Product's pages. A field that names a file of any kind cites it; a fragment
+alone cites the definition; an id the definition declares, such as its
+`definition_id`, resolves; a folder declares a place.
+
+Each destination the check reads is resolved, reported, or listed with the
+reason: as not resolved, or, with a scheme or a host such as `https:`,
+`mailto:` or `//host`, as not checked; one it cannot read is an error. An
+empty path cites the citing page. A path that opens with `/` resolves from
+the Product's root and is a dead citation, since a host reads `/` as its
+own root; its message gives the relative path. A page is Markdown by `.md`
+or `.markdown` and HTML by `.html` or `.htm`, in any letter case. Below the
+Product's root a path resolves by each name as written, letter case
+included.
 
 A citation of a page resolves where the page exists, and a fragment against
 the page's present headings by the frame generator's anchor rule, their
-aliases and its declared ids and `id` and `name` attributes. A link to a
+aliases and its declared ids and `id` and `name` attributes, whatever the
+fragment opens with. A link to a
 file that is no Markdown or HTML page, or to a folder, resolves where it
 exists, and its fragment is not checked, since no page declares anchors
 there. A link's query names no part of its path. One that
 resolves to nothing is a dead citation, except in a release's record, an
-evidence record and a superseded record. A path or fragment that is a
-template's placeholder is listed as not resolved, with that reason. Each
+evidence record and a superseded record. A path or fragment that is, whole,
+a template's placeholder, `{…}`, `<…>` or a word opening `replace-with`,
+`replace_with` or `replace-me`, is listed as not resolved, with that reason,
+in every form; such text inside a name or a query is no placeholder. Each
 anchor on a heading's alias line is an alias. An alias line that
 [SPEC_METHOD, What the rule binds](SPEC_METHOD.md#what-the-rule-binds)
 makes invalid, an anchor line after a blank line under a heading, and an
@@ -717,7 +735,9 @@ another are lawful.
 A dead citation's message names the page it was resolved against and
 whether it exists; where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
-retarget command. Every message of the check leads with the remedy that
+retarget command. A remedy is written in the form of the place it is for,
+and each link and command it names resolves or runs as written; a path
+outside the Product's root is corrected by hand. Every message of the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the
 Product does not edit; the link to a heading another page holds now; and
@@ -776,18 +796,25 @@ heading; without it, each citation goes to the one other page that holds
 its anchor now. It rewrites every citation of the old place the check
 reads, in the form written, its path alone, and its fragment only where it
 names a moved heading: a query, a title, angle brackets, escapes and
-percent-encoding stay as written. It rewrites a link's label that
-opens with the old page's name before a comma or is its file name, and the
-moved page's own relative links. It drops from the names record each name
-the new place now holds, and the old page. It writes nothing in a record, a
+percent-encoding stay as written. It rewrites a link's label that opens
+with the old page's name before a comma or is its file name, and, in the
+moved page or section alone, each relative link that resolved from the old
+place; a link that was dead before the move stays as written. A folder's
+move rewrites the links to the folder; a link into it is a dead citation
+whose message names its own move. Each rewrite is read back first: one that
+would change more than its path, or a plain citation whose words would bind
+another heading, stops the command, and nothing is written. It drops from
+the names record each name the new place now holds, and the old page,
+unless a mention in a form the check does not read still names it: then it
+keeps the page and lists the mention. It writes nothing in a record, a
 generated region, another Product's tree or the basis, lists those
-citations as kept and each mention in a form the check does not read as
-not changed, and exits 1 while any is listed; without `--write` it is a dry
-run. A page the definition declares or locates moves with its fields. An
-old place it cannot read, a new place that does not exist, a new page
+citations as kept and each mention as not changed, and exits 1 while any is
+not changed or the names record keeps or refuses a name the move left; a
+citation kept in a record does not change the exit. Without `--write` it is
+a dry run. A page the definition declares or locates moves with its fields.
+An old place it cannot read, a new place that does not exist, a new page
 that no declared surface reads, and an id with a new name are errors,
-exit 2. A
-citation by id needs no change (P3, P5).
+exit 2. A citation by id needs no change (P3, P5).
 
 #### Adoption and earlier releases
 
@@ -830,7 +857,10 @@ word section and its number before "of" and the member, wrapped or not; an ancho
 `#9-evidence`, or `#notes-1` and the first `#notes` where two headings say
 Notes; a name such as `larder-1.2.md` or the release profile `stable-v1`,
 unless a schema fixes it; a line such as `GUIDE.md:12` or `#L12`; a
-pointer such as `#/constitution/entrypoints/0` in the definition; a plain
+pointer such as `#/constitution/entrypoints/0` in the definition; a link
+from the root such as `[the goals](/specification/GOALS.md)`; text written
+as a link such as `[the notes](my notes.md)`; a name such as `notes.md` for
+the file `Notes.md`; a plain
 form such as `SPEC_METHOD, reference binding` or
 `spec_method, design records`; a member such as `GLOSARY`; and an id such
 as `REQ-LOAN-099` beside a declared `REQ-LOAN-001`, or `REQ-STOK-002`

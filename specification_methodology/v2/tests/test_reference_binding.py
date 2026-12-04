@@ -4807,7 +4807,19 @@ class Retarget(unittest.TestCase):
             self.assertEqual(code, 1, text)
             self.assertEqual(text.splitlines()[-1], "6 citations rewritten in 3 files")
             self.assertIn("In prose, see fees.md for the bands.", (requirements / "safety.md").read_text())
-            # the mention it listed is the author's: it is in code
+            self.assertIn("names record: kept specification/requirements/billing.md: still named, in a form the check "
+                          "does not read, at specification/requirements/safety.md:11", text)
+            # the mention it listed is the author's, in code: the names record keeps the page, and the
+            # check reports it, naming the mention, until it is rewritten by hand
+            [(path, _, name)] = self.dead(definition)
+            self.assertEqual((path, name), ("stdo_default.names.json", "specification/requirements/billing.md"))
+            [gone] = [item for item in check_as_found(definition)["breaches"] if item["path"] == path]
+            self.assertIn("specification/requirements/safety.md:11", gone["instead"])
+            text = (requirements / "safety.md").read_text()
+            write(requirements / "safety.md", text.replace("`[x](billing.md#fee-bands)`", "`[x](fees.md#fee-bands)`"))
+            command = repair_from(gone["instead"], new_page="specification/requirements/fees.md")
+            code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+            self.assertEqual(code, 0, text)
             self.assertEqual(self.dead(definition), [])
 
     def test_a_split_page_costs_one_command_without_naming_the_new_page(self) -> None:
@@ -6723,7 +6735,10 @@ class FourthColdReview(unittest.TestCase):
         than a declared surface that names a page no file holds is reported."""
         terms = "./specification/requirements/terms.md"
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary) / "product"
+            root.mkdir()
+            # the composed Product's definition, which a field naming a file of any kind requires
+            write(Path(temporary) / "other/stdo_default.json", "{}\n")
             definition = product(root)
             record_adoption(definition)
             document = json.loads(definition.read_text(encoding="utf-8"))
@@ -7394,7 +7409,12 @@ class LinkFormsByPlace(unittest.TestCase):
                 renamed = [item for item in after["breaches"] if place == "heading text"
                            and item["path"] == "stdo_default.names.json"
                            and item["text"] == f"{pages['path in angle brackets']}#care-follows-watermdpond-water"]
-                if [item for item in after["breaches"] if item not in renamed] or (place == "heading text") != bool(renamed):
+                # a mention leaves the page in the names record, reported until it is rewritten by hand
+                kept = [item for item in after["breaches"] if item["path"] == "stdo_default.names.json"
+                        and item["text"] == f"{self.REQUIREMENTS}/water.md"]
+                if ([item for item in after["breaches"] if item not in renamed + kept]
+                        or (place == "heading text") != bool(renamed) or bool(mentioned) != bool(kept)
+                        or bool(mentioned) != bool(result["names_record"].get("kept"))):
                     failed.append(f"{place} / after the move: {render_text(after)}")
                 for form in self.FORMS:
                     self.grid[(place, form)] = ", ".join(outcome[form])

@@ -225,6 +225,38 @@ class ScopeFindings(unittest.TestCase):
         # a query is never a placeholder: `?{x}` cites the page it stands in
         self.assertIn((page, 11), listed(self.definition, page))
 
+    def test_f5_a_bare_paths_placeholder_fragment_is_listed(self) -> None:
+        page = self.page("p09.md", "# P09\n\nSee water.md#{anchor} here.\n\nSee water.md#replace-with-term here.\n")
+        record_names(self.definition, write=True)
+        report = report_of(self.definition)
+        self.assertEqual(breaches_at(report, page), [], render_text(report))
+        self.assertEqual(unresolved_at(report, page), [3, 5], render_text(report))
+
+    def test_f4_retarget_drops_a_name_only_where_nothing_names_it(self) -> None:
+        """Ruling 5: the names record drops the old page only where no citation, mention or listed
+        destination names it. A destination listed as not resolved that names the page is a
+        citation of the page with a placeholder fragment, which is rewritten with the page; one
+        listed as not checked has a scheme or a host, and names no page of the Product."""
+        page = self.page("p21c.md", (
+            "# P21c\n\nSee [b](water.md#{anchor}).\n\nSee <a href=\"water.md#replace-with-term\">c</a>.\n\n"
+            "See [h](https://example.com/specification/requirements/water.md).\n"
+        ))
+        record_names(self.definition, write=True)
+        before = report_of(self.definition)
+        self.assertEqual(unresolved_at(before, page), [3, 5], render_text(before))
+        self.assertEqual(unchecked_at(before, page), [7], render_text(before))
+        (self.root / REQUIREMENTS / "water.md").rename(self.root / REQUIREMENTS / "ponds.md")
+        result = retarget(self.definition, f"{REQUIREMENTS}/water.md", f"{REQUIREMENTS}/ponds.md", write=True)
+        self.assertEqual(exit_status(result), 0, rt.render(result))
+        self.assertEqual(result["names_record"].get("dropped"), [f"{REQUIREMENTS}/water.md"], rt.render(result))
+        text = (self.root / page).read_text()
+        self.assertIn("[b](ponds.md#{anchor})", text)
+        self.assertIn('href="ponds.md#replace-with-term"', text)
+        keep_names_current(self.definition)
+        after = report_of(self.definition)
+        self.assertEqual(breaches_at(after, page), [], render_text(after))
+        self.assertEqual(unresolved_at(after, page), [3, 5], render_text(after))
+
     def test_f6_the_command_a_message_names_runs_for_a_root_name_without_a_suffix(self) -> None:
         write(self.root / "ROADMAP", "Plans.\n")
         write(self.root / "assets/logo.txt", "Logo.\n")
@@ -428,7 +460,11 @@ class Bench:
             kinds.append("listed not checked")
         if not kinds:
             found, targets = self.citations(path, line)
-            if not found:
+            if not found and path == self.definition.name and any(
+                    json.dumps(value) in self.definition.read_text().splitlines()[line - 1]
+                    for value in rb._definition_ids(json.loads(self.definition.read_text()))):
+                kinds.append("resolves, as an id the definition declares")
+            elif not found:
                 kinds.append("no destination")
             elif all(targets.resolves(citation) for citation in found):
                 kinds.append("resolves")
@@ -923,16 +959,17 @@ def row_30(b: Bench) -> dict:
 
 def row_31(b: Bench) -> dict:
     b.file("specification/auth.json", b"{}\n")
+    own = json.loads(b.definition.read_text())["product"]["definition_id"]
     values = ["./specification/auth.json", "./specification/gone.json", "./specification/PRODUCT.md#frames",
               "./specification/PRODUCT.md#nope", "#/constitution/stdo/basis", "urn:example:authority",
-              "./specification/requirements/"]
+              "./specification/requirements/", own]
     b.amend(lambda document: document["constitution"].update(additional_authorities=values))
     b.names()
     c = {value: b.check("stdo_default.json", b.json_line(value)) for value in values}
     out = {"check-references": (f"a file: {c[values[0]]}, or {c[values[1]]} where it is missing; a page with a "
                                 f"fragment: {c[values[2]]}, or {c[values[3]]} where the page holds no such anchor; "
                                 f"a fragment alone: {c[values[4]]}; a URI with a scheme: {c[values[5]]}; "
-                                f"a folder: {c[values[6]]}"),
+                                f"the definition's own id: {c[values[7]]}; a folder: {c[values[6]]}"),
            "--cited": b.cited("specification/auth.json", "stdo_default.json", b.json_line(values[0])),
            "record-names": "n/a"}
     line = b.json_line(values[0])
@@ -1046,7 +1083,7 @@ ROWS = [
      "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
     (16, "HTML `srcset` candidate, `object` `data`, `video` `poster`",
      "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "n/a"),
-    (17, "Text written as an inline link that CommonMark reads as none (`[a](my page.md)`), any suffix",
+    (17, "Text written as an inline link that CommonMark reads as none (`[a](my page.md)`), any file suffix",
      "breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
     (18, "Escaped link `\\[d](water.md)`",
      "resolves, as a bare path", "listed", "rewritten, exit 0; then resolves", "names recorded"),
@@ -1075,10 +1112,11 @@ ROWS = [
      "no destination", "not listed", "mention, exit 1; the names record keeps the old page", "n/a"),
     (30, "Definition locator field → page",
      "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (31, "Definition locator field → another file, a page with a fragment, a fragment alone, a URI, a folder",
+    (31, "Definition locator field → another file, a page with a fragment, a fragment alone, a URI, an id, a folder",
      "a file: resolves, or breach where it is missing; a page with a fragment: resolves, or breach where the page "
-     "holds no such anchor; a fragment alone: resolves; a URI with a scheme: listed not checked; a folder: no "
-     "destination", "listed", "rewritten, exit 0; then resolves", "n/a"),
+     "holds no such anchor; a fragment alone: resolves; a URI with a scheme: listed not checked; the definition's "
+     "own id: resolves, as an id the definition declares; a folder: no destination",
+     "listed", "rewritten, exit 0; then resolves", "n/a"),
     (32, "Any definition string `x.md#a`, `x.md#/a`",
      "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "n/a"),
     (33, "Entrypoint `uri` against the basis",
