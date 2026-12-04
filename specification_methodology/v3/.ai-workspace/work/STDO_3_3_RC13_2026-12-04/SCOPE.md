@@ -9,6 +9,9 @@ only. It changes no shipped file, code, test or other record.
   `retarget.py` (rt), `commonmark.py` (cm), and `tests/test_reference_binding.py`.
 - Rule text read: `v3/build_tenants/common/standards/SPEC_METHOD.md`, Citing and checking, and
   `PRODUCT_DEFINITION.md`, Reference check.
+- Scratch: `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13-work/scope/`. Below,
+  `rc.13` and `rc.13-work` name folders of
+  `/Users/jim/src/apps/specification_methodology-3.3-candidates/`.
 - **run** means the operation ran on the installed cut, through
   `rc.13-work/scope/stdo`, on a fresh copy of `rc.13/home/r1/product`, which checks at 0 breaches
   (probe `p00`). That wrapper is `rc.13/bin/stdo-private` with `HOME` and `TMPDIR` moved into
@@ -80,44 +83,48 @@ The `retarget` column states what happens to the citation when its target moves 
 |---|---|---|---|---|---|---|
 | 1 | Markdown link → page, no fragment | resolves where the file exists, else breach (run `p06`, `p08`, `p11`) | listed under the page (run `p13`) | path rewritten; query, title, angle brackets, escapes, entities kept; a label that opens with the old name relabelled (run `p17`; read `RetargetChangesOnlyThePath`) | `.md`, `.markdown`: names recorded; `.html`, `.htm`: not (run `p11`, `p13`) | rb `_link_citation`, `_Targets.resolves`; rt `_destination`, `_verify`, rb `_relabel`; rb `_held_names` |
 | 2 | Markdown link → page, fragment not opening `/` | resolves against heading anchors, aliases, `id` and `a name`, labels; `.html`, `.htm` against `id` and `a name`; else breach (run `p05`, `p06`, `p13`) | listed under the heading's names (run `p06`, `p12`); a name the page lacks: exit 2 (read `CitedTargets`) | page move keeps the fragment; heading move replaces it only where the anchor changed (run `p18`, `p20`; read `RetargetChangesOnlyThePath`) | anchors recorded for `.md`, `.markdown` (run `p03`) | rb `_link_citation`, `_Targets.anchors`, `_cited_target`; rt `_destination` |
-| 3 | Markdown link → page, fragment opening `/`, also same-page `#/x` | fragment not read; resolves where the page exists (run `p05`) | target read as the anchor of the words after `/`; exit 2 unless held (read) | fragment kept: it binds no anchor (read) | n/a | rb `_link_citation` (`anchored`), `_cited_target`; rt `_cited_anchor` |
+| 3 | Markdown link → page, fragment opening `/`, also same-page `#/x` | fragment not read; resolves where the page exists (run `p05`) | `<page>#/x` read as the anchor of the words after `/`, exit 2 unless held; `<page>` lists the link (run `p23`) | page move: fragment kept, it binds no anchor (run `p23`) | n/a | rb `_link_citation` (`anchored`), `_cited_target`; rt `_cited_anchor` |
 | 4 | Markdown link → other file, folder (with or without `/`), name without a suffix below the root | resolves where it exists; fragment not read; query no part of the path (run `p05`, `p06`, `p10`; read `DeadLinksToAnyFile`) | links to it listed; a folder's listing holds links to the folder only; `<path>#x`: exit 2 (run `p14`) | path rewritten, query and fragment kept (run `p15`; read `RetargetMovesLinksToAnyFile`); folder move: links into the folder untouched and not listed, exit 0 (run `p21`) | not recorded (run `p11`, `p14`) | rb `_whole`, `_Targets.anchors`, `cited_by`; rt `_page`, `_plan` |
-| 5 | Markdown link → file or folder at the root, no suffix | as row 4; the message names `retarget … ROADMAP <new page>`, without `./` (run `p15`) | listed while it exists; once gone, read as an id, each line holding the word listed as form `id`; `./ROADMAP` once gone: exit 2 (run `p14`) | the command the message names: exit 2, "an id is never renamed"; with `./ROADMAP`: rewritten (run `p15`) | not recorded (read) | rb `path_target`, `_cited_target`; rt `_move` |
-| 6 | Markdown link → file outside the Product root | resolves where it exists on this file system; gone: breach, message names `retarget` with an absolute path (run `p13`) | no root check in `_cited_page` (read) | the command the message names: exit 2, "no path from the Product's root" (run `p13`) | not recorded (read) | rb `_link_citation`, `_dead_reason`; rt `_page` |
+| 5 | Markdown link → file or folder at the root, no suffix | as row 4; the message names `retarget … ROADMAP <new page>`, without `./` (run `p15`) | listed while it exists; once gone, read as an id, each line holding the word listed as form `id`; `./ROADMAP` once gone: exit 2 (run `p14`) | the command the message names: exit 2, "an id is never renamed"; with `./ROADMAP`: rewritten (run `p15`) | not recorded (run `p14`) | rb `path_target`, `_cited_target`; rt `_move` |
+| 6 | Markdown link → file outside the Product root | resolves where it exists on this file system; gone: breach, message names `retarget` with an absolute path (run `p13`) | no root check in `_cited_page` (read) | the command the message names: exit 2, "no path from the Product's root" (run `p13`) | not recorded (run `p13`) | rb `_link_citation`, `_dead_reason`; rt `_page` |
 | 7 | Markdown link → page whose suffix is upper case (`NOTES.MD`) | a page by `_whole`; its fragment read against HTML `id`s only, so a present heading is a breach (run `p13`) | `NOTES.MD#intro`: 0 citations, exit 0; `NOTES.MD`: listed (run `p13`) | path as row 1 (read) | page listed with no names (run `p13`) | rb `_whole`, `_Targets.anchors`, `_Targets.names`, `_cited_target` |
 | 8 | Markdown link → existing file in other letter case | resolves on this case-insensitive file system (run `p13`) | read | read | n/a | `Path.exists()` |
-| 9 | Markdown link → path from `/` | not read, nothing listed (run `p02`) | not listed (read) | not rewritten, not listed as a mention; after a page move it is dead and the check exits 0 (run `p21`) | n/a | rb `_link_citation`; rt `_mentions` |
-| 10 | Markdown link or autolink → scheme or `//host`: `https:`, `mailto:`, `file:`, `notes:2024.md` | not read (run `p01`) | not listed (read) | untouched (read) | n/a | rb `_link_citation`; cm `_Reader._atom` |
+| 9 | Markdown link → path from `/` | not read, nothing listed (run `p02`) | not listed (run `p22`) | not rewritten, not listed as a mention, "nothing to rewrite", exit 0; after a page move it is dead and the check exits 0 (run `p21`, `p21b`) | the target page's names recorded; a page move's `retarget` drops the page from the record (run `p21b`) | rb `_link_citation`; rt `_mentions`, `_plan` |
+| 10 | Markdown link or autolink → scheme or `//host`: `https:`, `mailto:`, `file:`, `notes:2024.md` | not read (run `p01`) | not listed (run `p23`) | untouched, not listed as a mention (run `p23`) | n/a | rb `_link_citation`; cm `_Reader._atom`; rt `_mentions` |
 | 11 | Markdown link → empty path and fragment: `()`, `(#)`, `(?q=1)`, `(<>)` | not read (run `p04`) | n/a | n/a | n/a | rb `_link_citation` |
-| 12 | Markdown link whose decoded destination holds `{…}`, `<…>`, `replace-with`, `replace_with` or `replace-me` anywhere, path or fragment not empty | listed as "unresolved: … a template's placeholder", exit 0, whether the target exists or not. This includes a dead path with `{team}` in its query and a dead or live anchor holding `replace-with` (run `p03`) | not listed, also for a live link (run `p03`) | not rewritten; listed as a mention, exit 1 (run `p03`) | the target page's names recorded as usual (run `p03`) | rb `_PLACEHOLDER`, `_link_citation`, `_placeholder_link` |
-| 13 | HTML `href` or `img src` holding that pattern; a Markdown link holding it with an empty path and fragment (`?{x}`) | not read, nothing listed (run `p03`) | not listed (read) | a mention where it names the old place (read) | n/a | rb `_link_citation`; `_placeholder_link` is not called for hrefs |
+| 12 | Markdown link whose decoded destination holds `{…}`, `<…>`, `replace-with`, `replace_with` or `replace-me` anywhere, path or fragment not empty | listed as "unresolved: … a template's placeholder", exit 0, whether the target exists or not. This includes a dead path with `{team}` in its query and a dead or live anchor holding `replace-with` (run `p03`) | not listed, also for a live link (run `p03`) | not rewritten; listed as a mention, exit 1 (run `p03`) | the target page's names recorded as usual; a page move's `retarget` drops the page from the record while the mention names it (run `p03`) | rb `_PLACEHOLDER`, `_link_citation`, `_placeholder_link` |
+| 13 | HTML `href` or `img src` holding that pattern; a Markdown link holding it with an empty path and fragment (`?{x}`) | not read, nothing listed (run `p03`) | not listed (run `p22`) | listed as a mention where its text holds the old page's name, exit 1 (run `p23`) | n/a | rb `_link_citation`; `_placeholder_link` is not called for hrefs |
 | 14 | Reference use: full, collapsed, shortcut | no citation of its own; the definition is the citation, at its line, in a blockquote or list item too (run `p06`) | one listing, at the definition's line (run `p06`) | the definition's destination rewritten (run `p20`; read `RetargetChangesOnlyThePath`) | as the target | rb `_page_citations` (`form == "reference"`) |
 | 15 | HTML `href` of any element, `img src`, in a Markdown page or an `.html` page → targets of rows 1–4 | as rows 1–4; `<link href>` is read (run `p10`, `p11`; read `DeadLinksToAnyFile`) | listed (read `DeadLinksToAnyFile`) | rewritten, entities kept (run `p20`); a new path with a space, `(`, `)`, `<`, `>`: not changed, exit 1 (run `p17`) | as the target | cm `_html_places`; rt `_destination` (`_UNWRITABLE`) |
-| 16 | Other HTML destinations: `src` of `video`, `audio`, `iframe`; `srcset`; `object data` | not read (run `p10`) | not listed (read) | a mention where it names the old place (read) | n/a | cm `_html_places` |
+| 16 | Other HTML destinations: `src` of `video`, `audio`, `iframe`; `srcset`; `object data` | not read (run `p10`) | not listed (run `p22`) | listed as a mention, exit 1 (run `p22`) | n/a | cm `_html_places` |
 | 17 | Text written as an inline link that CommonMark reads as none, suffix `.md`, `.markdown`, `.html` | breach; the advice is to write angle brackets (run `p07`) | listed (read `test_text_written_as_a_link_is_listed_and_moved_with_its_page`) | rewritten in angle brackets (read, same test) | as the target | rb `_WRITTEN_AS_LINK`, `_BROKEN_PAGE` |
-| 18 | The same with another suffix (`[b](my data.json)`); an escaped link `\[d](x.md)` | not read as a link; an escaped link's path is read by rows 19 and 21 (run `p07`) | not listed (read) | a mention where it names the old place (read) | n/a | rb `_BROKEN_PAGE` |
+| 18 | The same with another suffix (`[b](my data.json)`); an escaped link `\[d](x.md)` | not read as a link; an escaped link's path is read by rows 19 and 21 (run `p07`) | not listed (run `p23`) | listed as a mention, exit 1 (run `p23`) | n/a | rb `_BROKEN_PAGE` |
 | 19 | Page path in angle brackets outside a link, `.md` or `.html` | as rows 1–2 (run `p08`) | listed (read `LinkFormsByPlace`) | rewritten (read `LinkFormsByPlace`) | as the target | rb `_AUTOLINK` |
-| 20 | The same with `.json`, `.markdown`, `.htm` or another suffix | not read (run `p08`) | not listed (read) | a mention (read) | n/a | rb `_AUTOLINK` |
+| 20 | The same with `.json`, `.markdown`, `.htm` or another suffix | not read (run `p08`) | not listed (run `p22`) | listed as a mention, exit 1 (run `p22`) | n/a | rb `_AUTOLINK` |
 | 21 | Bare path in prose naming a page the Product reads, from the citing folder or the root | as rows 1–2 (run `p09`) | listed as form `path` (read `LinkFormsByPlace`) | rewritten; a new path with a space: not changed (run `p17`) | as the target | rb `_BARE_PATH`; rt `_destination` |
-| 22 | Bare path naming a page the names record lists as gone | breach (run `p09`) | listed (read) | rewritten (read) | the gone page kept in the record and reported at its line (run `p09`) | rb `_note_gone`, `_BARE_PATH` |
-| 23 | Bare path naming no page read or recorded, or a file that is no page | not read (run `p09`) | not listed (read) | a mention (read) | n/a | rb `_BARE_PATH` |
+| 22 | Bare path naming a page the names record lists as gone | breach (run `p09`) | listed as form `path` (run `p23b`) | rewritten (run `p23b`) | the gone page kept in the record and reported at its line (run `p09`) | rb `_note_gone`, `_BARE_PATH` |
+| 23 | Bare path naming no page read or recorded, or a file that is no page | not read (run `p09`) | not listed (run `p22`) | listed as a mention, exit 1 (run `p22`) | n/a | rb `_BARE_PATH` |
 | 24 | Plain form `MEMBER, Heading` (member in backticks too) | resolved against the basis's standard; breach where no name binds (read) | listed under the heading it binds (read) | member name rewritten only to a capitals-named page in the same folder; else not changed (read) | the basis names it binds, under `basis` (read) | rb `_page_citations`, `_plain_run`; rt `_plan` |
 | 25 | Plain form with the heading's words in small letters, or the member not in capitals | breach giving both as written (read) | read | read | n/a | rb `_LOWER_MEMBER_CITATION`, `_SMALL_MEMBER_CITATION` |
 | 26 | Id form | breach where its shape is a declared id's and nothing declares it (read) | each line holding the token (run `p14`) | `retarget <id>` rewrites links to the heading the id opens (read `Retarget`) | ids recorded (read) | rb `_dead_ids`, `cited_by`; rt `_move` |
 | 27 | Lettered label | breach where its section writes no such label (read `LetteredLabels`) | n/a | skipped (read) | not recorded (read) | rb `_lettered`; rt `_plan`; rb `_held_names` |
 | 28 | Any form in a code span, fenced or indented code, an HTML comment, or the text of an HTML block | not read (run `p09`, `p17`; read `LinkFormsByPlace`) | not listed (read `LinkFormsByPlace`) | listed as a mention "not changed", exit 1 (run `p17`) | n/a | rb `_visible`; rt `_mentions` |
-| 29 | Citing page `.htm`, `.txt`, code file, YAML, a JSON file other than a Product Definition | not read for citations (run `p11`) | not listed (read) | a mention where it names the old place (read) | n/a | rb `_page_citations` (suffix) |
+| 29 | Citing page `.htm`, `.txt`, code file, YAML, a JSON file other than a Product Definition | not read for citations (run `p11`) | not listed (run `p22`) | listed as a mention, exit 1 (run `p22`) | n/a | rb `_page_citations` (suffix) |
 | 30 | Definition locator field → page, no fragment, inside the root | resolves where it exists; missing in a surface field and not in the names record: "declared, not yet written", not read; missing otherwise: breach (run `p19`; read `DefinitionGaps`) | listed (read `test_cited_lists_the_fields_that_locate_a_page`) | rewritten; a declared page moves with its fields (read `Retarget`) | n/a | rb `_located_page`, `_surface_field`, `definition_surfaces` |
-| 31 | Definition locator field → another file, a folder, or a value with a fragment (`./x.htm#a`) | not read; a surface field naming a missing folder: "declared, not yet written" (run `p19`) | not listed (read) | not rewritten (read) | n/a | rb `_located_page` |
+| 31 | Definition locator field → another file, a folder, or a value with a fragment (`./x.htm#a`) | not read; a surface field naming a missing folder: "declared, not yet written" (run `p19`) | not listed (run `p22`) | not rewritten; a surface folder moved: the field listed as a mention, exit 1; after it the field is "declared, not yet written" and the names record reports the folder's pages gone (run `p22`) | n/a | rb `_located_page` |
 | 32 | Any definition string `x.md#a` or `x.html#a` | as row 2 (read `RetargetChangesOnlyThePath`) | listed (read) | rewritten, `./` and percent-encoding kept (read `RetargetChangesOnlyThePath`) | n/a | rb `_FRAGMENT_REFERENCE` |
 | 33 | Entrypoint `uri`, an override's clauses (against the basis) | resolved where the store holds the basis, skipped otherwise (read `test_a_basis_uri_without_a_fragment_cites_its_file`) | read | skipped: the target is in the basis (read) | n/a | rb `_page_citations` (`in_basis`); rt `_plan` |
 | 34 | Any form in a release record, an evidence record, a superseded record | dead citation not reported (run `p12`) | listed (run `p12`) | kept, not rewritten; exit 0 when only kept items are listed (run `p12`) | the page's names not recorded (run `p12`) | rb `PLACE_EXEMPTIONS`; rt `_citing_pages`, `exit_status` |
-| 35 | Any form in a generated region; in a generated record, third-party text, a check fixture, a record root, a version-control store, or a file on no declared surface | not read (run `p12` for a region; read for the others) | not listed (read) | not rewritten, not listed (read) | not recorded (read) | rb `_skip_lines`, `_place`, `_walk`; rt `_mentions` |
+| 35 | Any form in a generated region; in a generated record, third-party text, a check fixture, a record root, a version-control store, or a file on no declared surface | not read (run `p12` for a region; read for the others) | not listed (run `p22` for a region) | not rewritten, not listed (run `p22` for a region) | not recorded (read) | rb `_skip_lines`, `_place`, `_walk`; rt `_mentions` |
 
-Size: 35 rows, 140 cells. 57 cells are run, 58 are read, 20 are n/a, and 5 are "as the target"
-(row 1 or 2 decides them). Every row whose code has an explicit skip, early return or fallthrough
-has its `check-references` cell run, except rows 24–27, 32 and 33 (the plain form, id and label
-forms, the fragment field and the basis fields), which are read.
+Size: 35 rows, 140 cells. 83 cells are run, 33 are read, 19 are n/a, and 5 are "as the target"
+(row 1 or 2 decides them). Every cell whose outcome is a skip, an early return or a fallthrough
+(not read, not listed, untouched, a mention, not recorded) is run. There are three exceptions:
+
+- the `--cited` cell of row 6;
+- the `record-names` cell of row 35;
+- rows 24–27, 32 and 33: the plain form, the id and label forms, the fragment field and the basis
+  fields. These rows are read whole.
 
 Other edits `retarget` makes besides the destination:
 
@@ -126,7 +133,7 @@ Other edits `retarget` makes besides the destination:
 | a link's label | it opens with the old page's stem before a comma, or is its file name (rb `_relabel`) | run `p17` |
 | a plain citation's member name | the new page is a capitals-named page in the same folder (rt `_plan`) | read |
 | links in each page citations moved to, in another folder: each dead link that resolves from the old page's folder | every page move and section move (rt `_own_links`) | run `p18`; read `test_a_moved_pages_own_link_keeps_its_query` |
-| the names record | drops each name the new place now holds, and the old page (rt `retarget`, rb `record_names`) | run `p03`, `p18`, `p20` |
+| the names record | drops each name the new place now holds, and the old page; the old page also where a mention, or a link the check does not read, still names it, since a drop is refused only for citers the check reads (rt `_plan`, `retarget`; rb `record_names`, `_citers_outside_records`) | run `p03`, `p18`, `p20`, `p21b`, `p22` |
 
 ## 3. Out of scope, stated
 
@@ -159,6 +166,7 @@ does not rewrite.
 | `retarget` new path an `href` or bare path cannot carry; a query or fragment holding `<` or a line end with a new path that needs brackets (rows 15, 21) | rt `_UNWRITABLE`, `_UNBRACKETED` | no rule sentence names them; they are listed as not changed |
 | `retarget` of links from `/` and with a scheme (rows 9, 10) | rt `_plan` reads only citations; rt `_mentions` resolves the mention against the folder and the root | no rule sentence says so |
 | `--cited` of a whole target once it is gone (row 5) | rb `_cited_page` error | "A page it cannot find … errors, exit 2, … unless the names record lists them"; the record lists Markdown pages only |
+| `retarget` drops the old page from the names record while a mention, or a link the check does not read, still names it (rows 9, 12) | rt `_plan` adds the old page to the drops; rb `record_names` refuses a drop only for citers the check reads (`_citers_outside_records`) | "It drops from the names record each name the new place now holds, and the old page"; no sentence covers a page that only mentions or unread links still name |
 
 ## 4. The two invariants
 
@@ -174,7 +182,7 @@ silence.**
     into an unresolved item for a placeholder in a Markdown link.
 - Tests: `PlacesTheParserReads`, `LinkFormsByPlace`, `DeadLinksToAnyFile`.
 - Paths that escape it, each run on the cut:
-  - path from `/` (`p02`, `p21`);
+  - path from `/` (`p02`, `p21`, `p21b`);
   - empty path and fragment (`p04`);
   - fragment opening `/` on a page (`p05`);
   - placeholder pattern in a Markdown link: reported only as unresolved, exit 0 (`p03`);
@@ -202,7 +210,9 @@ silence.**
     page's name before a comma or is its file name" (`p17`).
   - the plain form's member-name edit in rt `_plan` does not pass through `_verify` (read).
   - the names record is rewritten by `record_names(..., drop=...)`. Rule sentence: "It drops from the
-    names record each name the new place now holds, and the old page".
+    names record each name the new place now holds, and the old page". It drops the old page also
+    where a mention or a link from `/` still names it (`p03`, `p21b`), which removes the record's
+    report of the gone page (Findings 1 and 4).
 
 ## 5. Findings
 
@@ -210,8 +220,10 @@ Each finding gives the cell, the fact and a minimal reproduction. Probe outputs 
 `rc.13-work/scope/out/`.
 
 1. **A placeholder pattern inside a real destination** (row 12; rb `_link_citation`, `_PLACEHOLDER`).
-   The pattern is searched over the whole decoded destination, the query included, and matches
-   `replace-with` inside any word run.
+   The template's marker is intended: `DefinitionGaps.test_a_placeholder_is_listed_as_not_read`
+   uses `#replace-with-term` as one. The fact here is the pattern's reach. It is searched over the
+   whole decoded destination, the query included, and it matches `replace-with` inside a longer
+   word run, such as a heading's anchor.
    - Reproduction (`p03`): `water.md` holds `## Search and replace with regular expressions`, and a
      requirements page holds:
      - `[d](water.md#search-and-replace-with-regex)`, a dead anchor;
@@ -220,7 +232,8 @@ Each finding gives the cell, the fact and a minimal reproduction. Probe outputs 
    - `check-references` exits 0 with 0 breaches. It lists each as "unresolved: … a template's
      placeholder". `--cited …water.md#search-and-replace-with-regular-expressions` lists 0 citations.
    - After `mv water.md ponds.md`, `retarget water.md ponds.md --write` leaves `[h]` unchanged, lists it
-     as a mention and exits 1. `record-names --write` follows, and the check exits 0 with `[h]` dead.
+     as a mention and exits 1. It also prints "names record: dropped specification/requirements/water.md".
+     `record-names --write` follows, and the check exits 0 with `[h]` dead.
    - Rule: "A path or fragment that is a template's placeholder is listed as not resolved". A query is
      neither, and a real heading's anchor is no placeholder.
 2. **Fragment opening `/` on a Markdown or HTML page** (row 3; rb `_link_citation`, `anchored`).
@@ -245,11 +258,17 @@ Each finding gives the cell, the fact and a minimal reproduction. Probe outputs 
    - Reproduction (`p02`): `[a](/specification/requirements/gone.md)`, `![b](/gone.png)`,
      `<a href="/gone.html">` and a definition `[d]: /specification/requirements/gone-too.md`: 0
      breaches, 0 unresolved, exit 0.
-   - `p21`: `[the pond](/specification/requirements/water.md#pond-water)` while `water.md` exists. After
-     `mv water.md ponds.md`, `retarget … --write` reports "nothing to rewrite" with exit 0, and the
-     check exits 0.
+   - `p21b`: the only citer of `water.md` is `[the pond](/specification/requirements/water.md#pond-water)`.
+     After `mv water.md ponds.md`, the check exits 2. Its one breach is at the names record's line for
+     `water.md`, and the record is not current. The message names `stdo retarget --definition
+     stdo_default.json specification/requirements/water.md <new page> --write`.
+   - Run as written with `ponds.md`, that command prints "names record: dropped
+     specification/requirements/water.md" and "nothing to rewrite", and exits 0. After
+     `record-names --write`, the check exits 0 with the link dead (`p21` likewise, without the check
+     between).
    - Rule: the closed list names "a relative Markdown link". No sentence says such a link is neither
-     read nor listed.
+     read nor listed. RFC 3986 calls `/specification/…` a relative reference (an absolute-path
+     reference).
 5. **Placeholder in an `href`, an `img src`, an `.html` page, or with an empty path, is not listed**
    (row 13; `_placeholder_link` is never called for hrefs).
    - Reproduction (`p03`): `<a href="gone-{lang}.html">`, `<img src="gone-{size}.png">`, `[f](?{x})`,
@@ -319,3 +338,5 @@ Rule-text sentences this table shows to be missing or wrong (PRODUCT_DEFINITION,
   target outside the root (rows 6 and 8).
 - "the moved page's own relative links" is narrower than rt `_own_links` (Finding 3).
 - "exits 1 while any is listed" does not match `exit_status` for kept citations (Finding 11).
+- No sentence says that `retarget` drops the old page from the names record while a mention or a link
+  the check does not read still names it (Findings 1 and 4).
