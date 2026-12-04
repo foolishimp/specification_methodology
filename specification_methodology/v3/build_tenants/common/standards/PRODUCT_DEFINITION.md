@@ -508,7 +508,7 @@ citation, and it never changes the exit status.
 | `release-version` | the method's release, or a version the basis or a binding place holds, outside its binding place | any other version that prose names |
 | `content-digest` | 40 or 64 hexadecimal characters, or fewer where they open a value a binding place holds or stand beside the method's release | any other short hexadecimal token |
 | `section-number` | a section number beside a member the basis lists | one beside no member the basis lists |
-| `line-range` | a page's path with a line, or a link to a line | a line or line range that prose names |
+| `line-range` | a page's path with a line, or a line anchor, in a link or not | a line or line range that prose names |
 | `ordinal` | an index into a list in a JSON Pointer of the Product Definition | every other position that prose names |
 | `unlinked-citation` | never | a heading of the same page named without a link |
 
@@ -737,8 +737,9 @@ whether it exists; where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
 retarget command. A remedy is written in the form of the place it is for,
 and each link and command it names resolves or runs as written; a path
-outside the Product's root, and a gone page's fragment that no page holds,
-are corrected by hand. Every message of the check leads with the remedy that
+outside the Product's root, and a gone page's fragment that no page holds
+and, for a page the definition declares, that the names record does not
+list under it, are corrected by hand. Every message of the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the
 Product does not edit; the link to a heading another page holds now; and
@@ -757,8 +758,9 @@ the Product Definition and lines that hold an id it declares, other than
 its declarations; of another file or a folder, every link to it, and a
 fragment after one is an error, exit 2. The page is a path from the source
 project, the name or end of the path of one page on a declared surface, or
-a standard's name; `--cited <id>` lists each line that holds the id as a
-whole token, but its declaration. Paths after the target narrow the
+a standard's name; `--cited <id>` lists each line of prose that holds the
+id as a whole token, outside code, comments and generated regions, but its
+declaration. Paths after the target narrow the
 listing as they narrow the check. A page it cannot find, a heading, alias
 or id the page does not hold and an id nothing declares or holds are
 errors, exit 2, never an empty list, unless the names record lists them;
@@ -799,8 +801,11 @@ reads, in the form written, its path alone, and its fragment only where it
 names a moved heading: a query, a title, angle brackets, escapes and
 percent-encoding stay as written. It rewrites a link's label that opens
 with the old page's name before a comma or is its file name, and, in the
-moved page or section alone, each relative link that resolved from the old
-place; a link that was dead before the move stays as written. A folder's
+moved page or section alone, each relative link, so that it names from the
+new place what it named from the old: a link dead before the move keeps
+naming the same missing target and stays reported, and none comes to
+resolve to another file because the page moved; no link in text that did
+not move is rewritten, but a citation of the moved place. A folder's
 move rewrites the links to the folder; a link into it is a dead citation
 whose message names its own move. Each rewrite is read back first: one that
 would change more than its path, or a plain citation whose words would bind
@@ -812,7 +817,10 @@ generated region, another Product's tree or the basis, lists those
 citations as kept and each mention as not changed, and exits 1 while any is
 not changed or the names record keeps or refuses a name the move left; a
 citation kept in a record does not change the exit. Without `--write` it is
-a dry run. A page the definition declares or locates moves with its fields.
+a dry run. A page the definition declares or locates moves with its fields;
+where the new page holds no fragment the names record lists under the old,
+a citation's path alone is rewritten and the fragment is listed beside the
+change, which leaves the exit unchanged.
 An old place it cannot read, a new place that does not exist, a new page
 that no declared surface reads, and an id with a new name are errors,
 exit 2. A citation by id needs no change (P3, P5).

@@ -159,29 +159,10 @@ exact basis.
   both this operation and the existing root stack-release checker. The root
   checker imports the extracted functions; the manager supplies an exact Git
   view and the verified STDO inventory to the same checks.
-- `reference_binding.py` reads the authored surfaces one Product Definition
-  declares, prunes its record roots and the discovery prune list, classifies
-  each file's place by kind (check fixture, binding place, a page the
-  definition locates by a field as a binding place, release record,
-  evidence record, generated record, generated page or region, third-party
-  text, authored)
-  and reports each copied release, digest or position by kind. A located
-  page holds the exact versions, release URIs and digests of what it binds,
-  not the basis's; a third-party dependency's page, which `what.dependencies`
-  locates, also holds a two-part version. A two-part number in backticks is
-  a version where the code name beside it says version, needed or
-  required. A generated record is known by the installed-release
-  manifest's kind, a lock file's name or the `linguist-generated` attribute
-  of the Product's `.gitattributes` files; an evidence record by their
-  `stdo-evidence` attribute, and a quotation in it by the digest of its
-  text beside it. A declared id keeps its name: the `id` and `*_id` values
-  of a Product Definition, a package manifest or a generated JSON record,
-  and the `urn:` names a binding place or located page holds, are masked
-  as whole tokens before the scan. An example of a form ("such as",
-  "for example") is no copy unless it equals a value the basis or a binding
-  place holds. The basis the definition binds decides the standing: earlier
-  than the first cut carrying the rule, the report is a measure until the
-  caller states the adoption closed. It reads files only.
+- The reference tooling, the modules `reference_binding.py`, `retarget.py` and
+  `commonmark.py` and the operations `check-references`, `record-names` and
+  `retarget`, is designed in the method's
+  [reference tooling design](../../v3/build_tenants/common-design/reference-tooling.md).
 - `cli.py` exposes singular and fleet operations without creating another
   authority surface.
 
@@ -266,23 +247,6 @@ special entries without following them; every undeclared entry is damage.
 - `bootstrap` owns only one delimited block in each declared agent file and
   preserves all other project bytes exactly. Targets are relative to the
   resolved `product.source_project`; every target is preflighted before writes.
-- `check-references` reports each breach of Reference binding in the authored
-  pages of one definition, as text or with `--json` as data, and exits 1 on
-  any breach the rule binds. The report is a predicate where the definition's
-  `constitution.stdo.adopted` names `reference-binding` and a measure, which
-  exits 0, otherwise; an invalid report exits 2. Optional paths narrow it, and
-  `--cited` lists the citers of a page, heading or id. It reads the basis's
-  standards from the store where it holds the basis.
-- `record-names` writes, with `--write`, the names record the check judges
-  renames and removals by, beside the definition; without it, a dry run. It
-  never drops a name the pages no longer hold unless `--drop` names it, and
-  refuses that drop while a citer remains.
-- `retarget OLD [NEW]` rewrites, after a move, every citation `check-references`
-  reads of a page, a page and heading, or the heading an id opens, from the
-  spans the check records as it reads; without `--write`, a dry run. It
-  writes no record, generated region or other Product's tree, lists what it
-  could not change and exits 1 while any remains, and drops the moved names
-  from the names record.
 - `fleet` discovers `stdo_<label>.json` files recursively while excluding VCS,
   dependency, generated, and managed-store directories. Every fleet write
   requires `--all`; adoption also requires its aggregate accepted plan digest,

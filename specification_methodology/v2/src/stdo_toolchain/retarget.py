@@ -330,9 +330,11 @@ def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
     return found
 
 
-def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any) -> _Plan:
+def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any, moved: Any) -> _Plan:
+    """The move's plan. `moved` is the `_Moved` the check's message decides by: the pages that hold
+    each anchor, each gone page's names as the names record lists them, and the pages the
+    definition declares as written, before the move rewrites its fields."""
     plan = _Plan()
-    moved = rb._Moved(pages, targets, bound.root)
     # a file of another kind or a folder is there where it exists, read or not
     root = bound.root
     old_alive = move.old is not None and (move.old in pages.texts or (rb._whole(move.old) and rb._exists(move.old, root)))
@@ -341,7 +343,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         return rb._shown(path, root)
 
     def destination_of(citation: Any, anchor: str | None) -> tuple[Path | None, str | None, str]:
-        """Where a citation of the old place goes, or why it cannot be said."""
+        """Where a citation of the old place goes, or why it cannot be said; with a place, what the
+        change leaves for the check to report."""
         if move.kind == "id":
             return move.new, move.new_anchor, ""
         if move.new is None and not move.known:
@@ -371,6 +374,14 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
             if anchor is not None and anchor not in (targets.anchors(move.new) or ()):
                 if old_alive:
                     return None, None, ""  # another section's move, not this one
+                if move.old in moved.declared and not moved.left_as_written(move.old, anchor):
+                    # a page the definition declares, moved by hand: the names record lists the anchor
+                    # under it, so the page held it, and the message named this command; the path alone
+                    # moves, and the check gives the fragment its own remedy at the new page
+                    return move.new, anchor, (
+                        f"{shown(move.new)} holds no heading, alias or id {anchor}, which the names record "
+                        f"lists under {shown(move.old)}: the path alone is rewritten, and the check gives "
+                        "the fragment its remedy")
                 return None, None, f"{shown(move.new)} holds no heading, alias or id {anchor}"
             return move.new, anchor, ""
         if anchor is None:
@@ -436,7 +447,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     continue
                 _verify_plain(bound, citation, text, new_page, new_anchor, member, targets)
                 plan.edit(path, citation.span, new_page.stem)
-                plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}"})
+                plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}",
+                                     **({"note": reason} if reason else {})})
             else:
                 written = text[citation.span[0] : citation.span[1]] if citation.span else ""
                 value, why = (_destination(citation, written, new_page, new_anchor, root) if written
@@ -445,7 +457,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     plan.not_changed.append({**item, "reason": why})
                     continue
                 plan.edit(path, citation.span, value)
-                change = {**item, "to": value}
+                change = {**item, "to": value, **({"note": reason} if reason else {})}
                 if citation.label_span is not None and citation.target != new_page:
                     label = text[citation.label_span[0] : citation.label_span[1]]
                     relabelled = rb._relabel(label, citation.target.stem, new_page.stem)
@@ -468,9 +480,11 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     """A moved page's or section's own relative links, which named their files from the old
     place, and only those: the moved page whole, or, in a page a section moved to, the moved
     section, from its heading to the next heading of the same or a higher level. A link there that
-    is dead where it now stands and resolved from the old place is rewritten; a link that resolved
-    from neither was dead before the move and is left as written, for the check to report. Every
-    other link of a receiving page was there before the move, and is not touched."""
+    names from where it now stands another file than it named from the old place is re-based, so
+    it names from the new place what it named from the old: a live link keeps resolving, and a
+    link dead before the move keeps naming the same missing file, for the check to report, and
+    never comes to resolve to another file because the page moved. Every other link of a
+    receiving page was there before the move, and is not touched."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
@@ -499,16 +513,14 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 continue
             if inside is not None and citation.line not in inside:
                 continue  # a link of the receiving page, there before the move
-            if targets.exists(citation.target):
-                continue
             # the path the destination names, as the link reader decodes it, its query no part of it
             path_part = unquote(urlsplit(citation.text).path)
             if not path_part:
                 continue
             from_old = Path(os.path.normpath(move.old.parent / path_part))
             target = move.new if from_old == move.old and move.new is not None else from_old
-            if target is None or not targets.resolves(rb.replace(citation, target=target)):
-                continue  # it resolved from nowhere before the move: dead then, and left so
+            if target == citation.target:
+                continue  # it names from here what it named from the old place
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
                 continue
             item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
@@ -588,6 +600,8 @@ def retarget(
     (`old` the id). With `new`, the citations go there, each fragment kept for a page; without
     it, to the one other page that holds each anchor now. A dry run unless `write`."""
     bound = rb.definition_surfaces(definition)
+    # the pages the definition declares as written, which the check's message decides by
+    declared = {path for _, path in bound.surfaces} | {page for page, _ in bound.located}
     # a page the definition declares moves with its fields: the new place is read as the
     # rewritten definition will declare it, and the fields are among the citers rewritten
     moved_page = _declared_move(bound, old, new)
@@ -621,11 +635,15 @@ def retarget(
     if move.old is not None and not rb._exists(move.old, bound.root):
         # the text moved: a field that still names the old page cites it, with or without a record
         targets.missing = targets.missing | {move.old}
-    plan = _plan(bound, pages, targets, move, basis_root, member)
+    # each gone page's names as the names record lists them, as the check reads them
+    recorded = {Path(os.path.normpath(bound.root / page)): record.pages.get(page, ()) for page in gone.pages} if (
+        record is not None and not record.problem) else {}
+    moved = rb._Moved(pages, targets, bound.root, recorded=recorded,
+                      recorded_names=record is not None and not record.problem, declared=declared)
+    plan = _plan(bound, pages, targets, move, basis_root, member, moved)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
         # cited or not: the record drops it, as a removed name it would not
-        moved = rb._Moved(pages, targets, bound.root)
         old_shown = rb._shown(move.old, bound.root)
         for page, name in gone.names:
             if page != old_shown or (move.kind == "heading" and name != move.anchor):
@@ -686,6 +704,7 @@ def render(result: dict[str, Any]) -> str:
     lines = [
         f"change: {item['path']}:{item['line']}: {item['text']} -> {item['to']}"
         + (f" [{item['label']}]" if item.get("label") else "")
+        + (f"; {item['note']}" if item.get("note") else "")
         for item in result["changes"]
     ]
     lines += [

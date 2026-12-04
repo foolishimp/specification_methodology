@@ -3804,6 +3804,24 @@ def _dead_ids(
     return found
 
 
+def _id_token(idents: Iterable[str]) -> re.Pattern[str]:
+    """A whole token of any of `idents`, bounded as `_ID_TOKEN` bounds an id the check reads."""
+    return re.compile(r"(?<![\w./#-])(?:" + "|".join(re.escape(ident) for ident in sorted(idents))
+                      + r")(?![\w-]|\.\w)")
+
+
+def _id_lines(text: str, token: re.Pattern[str], skip: set[int]) -> list[int]:
+    """Each line of a Markdown page at which the check reads a token of `token` as an id, as
+    `_dead_ids` reads one: in the page's prose, outside code, HTML, an HTML comment, a link and the
+    lines `skip` holds, a generated region's."""
+    shown = _visible(text)
+    linked = [(link.start, link.end) for link in _md.parse(text).links]
+    return sorted({
+        _line_at(shown, match.start()) for match in token.finditer(shown)
+        if not any(start <= match.start() < end for start, end in linked)
+    } - skip)
+
+
 def _declared_ids(
     document: Any, text: str, place: str, basis_values: frozenset[str] = frozenset()
 ) -> set[str]:
@@ -4303,10 +4321,15 @@ class _Moved:
 
     def left_as_written(self, page: Path, anchor: str) -> bool:
         """Whether `stdo retarget` of a gone page, to any new place, leaves a citation of it with
-        this fragment as written. A page the definition does not declare moves only to a page the
-        check reads (`retarget._page`), and a citation is rewritten only where that page holds the
-        anchor: where no page but the gone one holds it, no move repairs the citation."""
-        return page not in self.declared and not self.elsewhere(anchor, page)
+        this fragment as written: where no other page the check reads holds the anchor, and either
+        the page is not declared or the names record does not list the anchor under it (without a
+        names record, the anchor counts as not listed). A page the definition does not declare
+        moves only to a page the check reads (`retarget._page`), so for it the record adds
+        nothing. A declared page's new place is read only once the definition names it: where the
+        record lists the anchor, the page held it, and `stdo retarget` rewrites the citation's
+        path to the new place even where that page does not hold the anchor."""
+        return not self.elsewhere(anchor, page) and (
+            page not in self.declared or anchor not in self.recorded.get(page, ()))
 
     def unknown(self, target: Path) -> bool:
         """Whether a cited page is not there and the names record never listed it: it was never
@@ -5852,9 +5875,13 @@ def _cited_target(
         page, shown = _cited_page(bound, pages, target, target, basis_root, member)
         return page, None, shown
     if "#" not in target:
-        token = re.compile(r"(?<![\w-])" + re.escape(target) + r"(?![\w-])")
+        # an id the pages hold only where the check reads none, in code, a comment, a link or a
+        # generated region, is held by no page the check reads
+        token = _id_token([target])
         if target not in pages.elements and target not in pages.declared and target not in gone.ids and not any(
-            token.search(text) for path, text in pages.texts.items() if pages.place_of[path] not in SKIPPED_PLACES
+            _id_lines(text, token, _skip_lines(bound, path, text.splitlines()))
+            for path, text in pages.texts.items()
+            if pages.place_of[path] not in SKIPPED_PLACES and path.suffix.lower() in _MARKDOWN_SUFFIXES
         ):
             raise StdoError(f"--cited {target}: no page declares or holds {target}")
         return None, target, target
@@ -5983,10 +6010,7 @@ def cited_by(
         idents = {ident for ident, (holder, _) in pages.elements.items() if holder == page}
     else:
         idents = {anchor}
-    token = (
-        re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(ident) for ident in sorted(idents)) + r")(?![\w-])")
-        if idents else None
-    )
+    token = _id_token(idents) if idents else None
     found: list[dict[str, Any]] = []
     _note_gone(targets, bound.root, gone, basis_root)
     for path, text in sorted(pages.texts.items()):
@@ -6007,17 +6031,17 @@ def cited_by(
                     or bool(names & ({targets.bound(citation)} | set(targets.ambiguous(citation))))
                 )
             )
-        if token is not None:
+        if token is not None and path.suffix.lower() in _MARKDOWN_SUFFIXES:
             seen = {item["line"] for item in listed}
-            # a line that declares the id is not a citation of it, by the check's own reading
-            declaring = (
-                {number for number, ident, _ in _declarations(text) if ident in idents}
-                if path.suffix.lower() in _MARKDOWN_SUFFIXES else set()
-            )
+            # an id is cited where the check reads it as one: in a Markdown page's prose, never
+            # in code, a comment, a link or a generated region; a line that declares it is not a
+            # citation of it, by the check's own reading
+            declaring = {number for number, ident, _ in _declarations(text) if ident in idents}
+            lines = text.split("\n")
             listed.extend(
-                {"path": shown, "line": number, "form": "id", "text": line.strip()}
-                for number, line in enumerate(text.splitlines(), 1)
-                if token.search(line) and number not in seen and number not in declaring
+                {"path": shown, "line": number, "form": "id", "text": lines[number - 1].strip()}
+                for number in _id_lines(text, token, _skip_lines(bound, path, text.splitlines()))
+                if number not in seen and number not in declaring
             )
         found.extend(sorted(listed, key=lambda item: item["line"]))
     return {

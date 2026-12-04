@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -485,6 +487,11 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
     raise StdoError(f"Unsupported command: {arguments.command}")
 
 
+# The reference commands, whose exit 1 means a breach found: any error inside them is an invalid
+# result, exit 2, never 1.
+REFERENCE_COMMANDS = frozenset({"check-references", "retarget", "record-names"})
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = _parser()
     arguments = parser.parse_args(argv)
@@ -500,6 +507,15 @@ def main(argv: list[str] | None = None) -> None:
             _print(result)
     except StdoError as exc:
         _print({"error": str(exc)})
+        exit_code = 2
+    except Exception as exc:
+        if arguments.command not in REFERENCE_COMMANDS:
+            raise
+        # an error that is not the manager's own is a defect of the manager: the result is
+        # invalid, never a breach found, and the traceback goes to standard error for its report
+        traceback.print_exc(file=sys.stderr)
+        _print({"error": f"a defect of the manager, not of the Product, so nothing is judged: "
+                         f"{type(exc).__name__}: {exc}; the traceback is on standard error"})
         exit_code = 2
     raise SystemExit(exit_code)
 

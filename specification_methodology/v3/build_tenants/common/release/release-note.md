@@ -442,11 +442,28 @@ listed with the reason. Changes in this cut an adopter can meet:
   names runs as written: `./` before a root name with no suffix, `%3F` for
   a `?` in a name. A path outside the Product's root, and a gone page's
   fragment that no page holds, name no command.
-- `stdo retarget` rewrites only the moved page's or section's own links
-  that resolved before the move, reads every rewrite back before writing,
-  and keeps the old page in the names record while a mention still names
-  it, exiting 1; the check then reports the kept name, with the mention,
-  until the mention is rewritten.
+- A page the definition declares, moved by hand: a citation of it with a
+  fragment that no page holds and the names record does not list under it
+  names no command; with a fragment the record lists, the message names
+  `stdo retarget`, which rewrites the citation's path alone where the new
+  page lacks the fragment, lists the fragment beside the change and exits
+  0, and the check then gives the fragment its remedy.
+- `stdo retarget` rewrites, of the links in text that did not move, only a
+  citation of the moved place. It re-bases the moved page's or section's
+  own relative links, so each names from the new place what it named from
+  the old: a link dead before the move keeps naming the same missing target
+  and stays reported, and never comes to resolve to another file because
+  the page moved. It reads every rewrite back before writing, and keeps the
+  old page in the names record while a mention still names it, exiting 1;
+  the check then reports the kept name, with the mention, until the mention
+  is rewritten.
+- `--cited <id>` lists an id only where the check reads it as one: in the
+  prose of a Markdown page, never in code, a comment, a link or a generated
+  region, nor in a file that is no Markdown page.
+- An error inside `check-references`, `record-names` or `retarget` that is
+  not the manager's own exits 2, as an invalid report does, never 1, which
+  means a breach; it names itself a defect of the manager and prints its
+  traceback on standard error.
 - The plain form of a standard the names record lists as gone is a dead
   citation, and `stdo retarget` moves it.
 
