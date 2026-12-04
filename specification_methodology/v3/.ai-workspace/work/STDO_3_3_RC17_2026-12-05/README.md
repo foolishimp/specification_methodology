@@ -360,8 +360,10 @@ reader page) and this directory's five work tools.
 
 ## What Part A found
 
-In the method's pages, no reused id: the v3 names record lists nothing
-withdrawn and no page declares an id twice. The whole v3 Product's measure
+In the method's pages, no reused id the check can see: the v3 names record
+lists nothing withdrawn and no page declares an id twice. The check sees
+only ids withdrawn from rc.17 on; ids an earlier manager dropped were
+forgotten. The whole v3 Product's measure
 against its basis store is 9 breaches and 8 notes, the same lines as rc.16
 by the installed manager (`rc.17-work/logs/cut-v3-whole-304.txt`). Nothing
 was renumbered.

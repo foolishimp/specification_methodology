@@ -21,30 +21,43 @@ and [the source-line seam page](../../../build_tenants/common-design/source-line
   marked "none" stand as at rc.16. The requirements page is outside the
   installed payload, so the edit needs no recut.
 
-  Two draft sentences differ from the code and need rewording before they
-  are appended:
+  Three draft sentences differ from the code and need rewording before they
+  are appended. The Executive's brief named two; the closing read found the
+  third, the second item.
   - The first item says the manager lists, before a rename, move or
     removal, each place that names the target in text the check does not
     read, apart. `--cited` lists no mention. `retarget` and the check's
     message for a gone page list mentions, after the move. Since rc.16
     `--cited` also lists the citations of a target after it is gone, and
     since rc.17 those of a withdrawn id.
+  - The second item says the names record is "written only by its own
+    command" and that the manager "drops a name only when asked and only
+    while nothing cites it". `retarget --write` writes the record too, and
+    names leave it unasked: `record-names --write` drops the names of a page
+    read now as a place whose names the record does not keep, such as a
+    design record become superseded, with no `--drop`
+    (`probes/named-rc17/r6.txt`, "drop, no longer kept", as at rc.16), and
+    `retarget --write` drops the names a move carried. From rc.17 an id that
+    leaves this way is kept as withdrawn, not forgotten.
   - The third item says `stdo retarget` changes nothing but a citation's
     path and fragment and writes no record. It also re-bases or keeps as
     written a moved text's own links, rewrites a plain citation's member
     name, a link label that opens with the old page's name and a definition
-    field that locates the old page, and writes the names record: it drops
-    the moved names and, writing the record whole, records every name the
-    read pages hold (the closing read below). It renames no id: `stdo
-    retarget` of an id rewrites the links to the heading the id opens and
-    refuses a new id.
+    field that locates the old page, and writes the names record. It renames
+    no id: `stdo retarget` of an id rewrites the links to the heading the id
+    opens and refuses a new id.
 
-  The second item, "It drops a name only when asked and only while nothing
-  cites it", is not made false by rc.17: an id leaves the record's ids only
-  by a drop or because no page whose names the record keeps declares it, and
-  from rc.17 it is then kept as withdrawn, not forgotten. The requirement
-  that an id is never renumbered or reused is the authority for the
-  withdrawn set; it is already in the Reference Binding Requirement.
+  What `retarget` writes to the names record is stated three ways, and the
+  owner picks which governs before the third item is appended: the draft
+  item says it writes no record; the reference tooling page's laws say it
+  writes, of the record, only the drops of the moved names; the code writes
+  the record whole, recording every name the read pages hold (the closing
+  read below). Appending the item as reworded to the code would ratify that
+  finding.
+
+  The requirement that an id is never renumbered or reused is the authority
+  for the withdrawn set; it is already in the Reference Binding
+  Requirement.
 
   The earlier source line's Product still excludes such tooling from the
   manager. The seam page's proposal below settles it in one of the two ways
@@ -73,7 +86,9 @@ None was repaired.
   Its output lists only the drop (`closing/retarget-record.txt`: an
   unrelated page's two names recorded by `retarget`). `retarget.py` is
   unchanged since rc.16, so rc.16 and rc.15 wrote the same way. The laws say
-  `retarget` writes, of the names record, only the drops.
+  `retarget` writes, of the names record, only the drops. Part B's
+  correction to the codomain law changed only its words "a record place";
+  its names-record clause stands as it was and is the one not held.
 
 ## The seam between the two source lines
 
@@ -433,9 +448,11 @@ cell by cell.
   excluding the `comments/codex` folders on the input side was refused. It
   was run again with `Read` and with those folders excluded; nothing was
   done around the refusal.
-- **No reused id in the method's pages.** The withdrawn-id check finds
-  none: the v3 names record lists nothing withdrawn, and no page declares an
-  id twice. Nothing was renumbered.
+- **No detectable reused id in the method's pages.** The withdrawn-id check
+  finds none: the v3 names record lists nothing withdrawn, and no page
+  declares an id twice. The check sees only ids withdrawn from rc.17 on; an
+  id an earlier manager dropped was forgotten, so a reuse of one of those
+  cannot be seen. Nothing was renumbered.
 - **The rehearsal's own probes were corrected, not the product.** In the
   first run of the withdrawn-id probes on the rehearsal, two checks stopped
   (exit 2) because the probes changed headings without writing the names
