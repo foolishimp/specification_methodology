@@ -66,3 +66,43 @@ What remains, for the Executive:
 - The outside assessment of the trial's query (D265), as before.
 
 The adopter's cost, from `afb78e9f8`: by script and the manager's commands, 5 files (the binding's 3, the bootstrap block's 2) and the names record; by hand, 6 lines of pages in 3 files for the move, and 6 files for D282. The manager was asked 19 times of Builder's definition: `adopt --dry-run` 2, refused; `sync` 1; `bootstrap` 2 and its help 1; `status` 1; `record-names` 4; `check-references` 8.
+
+## Progress, 4 December 2026, the Executive's rulings on D282
+
+By a second Worker under the Executive of the method's ticket T-009, by hand, on `release-prep/builder-3.3` from `87b1247be`, on the method's private candidate 3.3.0-rc.12. The Executive kept D282 and ruled its questions: the record once a reading; committed with the step; not a change by hand, not a trespass, not the change's content; notes carried, not hidden; S4's time measured, not guessed. D283 builds the rulings.
+
+Corrections to the entry above:
+
+- The adopter's cost: of the 19 times the manager was asked of Builder's definition, `record-names` was 3, not 4, and `check-references` 9, not 8. The fourth `record-names` counted ran on a scratch copy of Builder; the first `check-references`, on the candidate's store before the move, ran before the wrapper kept a log of its calls.
+- The first class of failures is now shown inside a failing case, not attributed: in `tests/session_result.scenario.test.ts` on `87b1247be`, the evaluating session's `git checkout main` printed "error: Your local changes to the following files would be overwritten by checkout:", naming `stdo_hello.names.json`, then "Please commit your changes or stash them before you switch branches." and "Aborting".
+- D282 wrote the record before each reference check: in the reference scenario on `87b1247be`, two readings of three checks each gave 6 writes for 6 checks. The message of `f2d091cb4` says "in one gather"; it was two readings.
+
+The rulings, built:
+
+- Tests first (`f2d091cb4`): 9 cases, 6 in `tests/references.scenario.test.ts`, 1 in `tests/session_result.scenario.test.ts` and 2 in `tests/cases/trespass.json`, fail on `87b1247be`, each for the reason its ruling names; S8's oracle changed with them. The note case and the measure's case first failed for a quote in the fixture's note line, which broke the session's shell line; with the line repaired they fail for the missing notes.
+- D283 (`19edef950`, then `1c4b61f3a`, `62b5508ce` and `f038af6e7`): the record is written once a reading, before its first reference check, on a ticket's branch alone; it is committed alone where it changed, before each session, before main is taken in or the ticket merged, and at a run's start before the user's change by hand; `trespass` never returns it; S8's oracle leaves it out by `namesRecordOf` of the settings' definition; the check's notes are named apart, never a failure, and counted in the measure's words. The event log's grammar admits the record's commit before a take-in and a merge. `INSTRUCTIONS.md` says so. `62b5508ce` drops a default parameter that the compliance checks read as a changed value.
+- Builder's reference check on the candidate, after D283: a valid predicate, 0 breaches and 0 notes in 254 files, exit 0; the record current.
+
+S4's time, its hook alone:
+
+- With the record, on `62b5508ce`: 120.8, 121.0 and 120.7 seconds. Without it, on a copy whose set-up records no adoption: 117.4, 116.8 and 116.0. The record's own command: 19 writes a run, 1.9 seconds. The reference check: 105 calls a run, 54.4 seconds, with the record and without.
+- On `c3f271212`, on rc.10's manager and store: 72.3, 70.9 and 71.0 seconds.
+- In the staged check: on `1c4b61f3a` it passed its limit of 300 seconds and its 9 tests were skipped; on a copy of `62b5508ce` with the limit raised for the measure it took 367 seconds; on `62b5508ce` it passed in 216.5. On `c3f271212` the stage gave it 270.
+- So the record step adds about 4 seconds of 121 alone: inherent and small. The rest of the rise over `c3f271212`, about 45 seconds alone, comes with the candidate's reference check. The limit stays 300: S4 came under it in the staged check of the head.
+
+The adopter's cost of this entry: by hand, 13 files, 321 lines added and 57 removed (the tests 4 files, the code, design and instructions 9); by the manager's command, the record, 1 line. The manager was asked 10 times of Builder's definition: `record-names --write` 5, `check-references` 5.
+
+## Result, 4 December 2026
+
+Closed by hand by the second Worker under the Executive of the method's ticket T-009, on `release-prep/builder-3.3` at `f038af6e7`, whose tenant's code is that of `62b5508ce`, on the method's private candidate 3.3.0-rc.12.
+
+Done when, as built and checked:
+
+- `stdo check-references --definition stdo_builder.json` on the candidate's manager and store, after `stdo record-names --write`: a valid predicate, 0 breaches and 0 notes in 254 files, exit 0. No note is left.
+- The staged check on `62b5508ce`, in the stages `tests/run.sh` orders, compared with `c3f271212` test by test: the type check passes; the tests but the cuts and the scale test, 1,119: 1,111 passed, 8 skipped, none failed, where `c3f271212` gave 1,110: 1,101 passed, 8 skipped, 1 failed; the cuts, 143: 126 passed, 17 skipped, as there; the scale test, 2 of 2; the compliance checks, no break in 163 modules. Each test that differs: 8 new cases of D283 pass (5 in the reference scenarios, 2 of `trespass`, 1 in `tests/session_result.scenario.test.ts`); D282's case of a manager without the record's command passes; the measure's case of the reference scenarios passes under its new title; the process test of `tests/marks.test.ts`, which failed there under the stage's load, passes. `tests/context_inputs.test.ts`, 2 passed and 7 skipped, and `tests/context_provider.scenario.test.ts`, 17 skipped, stop as there for want of the outside assessment of the trial's query (D265), and the unit and cuts stages exit 1 for them alone, as there.
+
+Not in this ticket, for the Executive:
+
+- S4's margin under load: it came under its limit in the staged check of the head, at 216.5 seconds, but took 367 under a heavier load and passed its limit once, on `1c4b61f3a`. The record's share is about 4 seconds alone; the rest is the candidate's reference check.
+- A packet line that gives a session the check's notes. What the checks found, notes among it, reaches the next working session of the vector by its path (`found` of the packet's facts and `lines`, `src/algorithms/brief.ts`; written by `foundText`, `src/flows/step.ts`, from `detail` of `Ran`, `src/services/checks.ts`), so a session sees the notes where the vector stays open; the notes of a vector that closes reach no session.
+- The outside assessment of the trial's query (D265), which stays the owner's to start.
