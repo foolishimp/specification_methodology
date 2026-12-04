@@ -14,7 +14,12 @@ methodology amendment for QA cadence, linked findings and explicit acceptance
 gates. Published releases and the installed construction basis remain unchanged.
 
 The [reference tooling design](reference-tooling.md) declares the calculus of the
-manager's reference check, citer listing, names record and move repair.
+manager's reference check, citer listing, names record and move repair. The
+[basis reader design](basis-reader.md) declares the `spec` plugin's reader of a
+verified basis, and the [definition adoption design](definition-adoption.md)
+what `stdo adopt` writes into a Product Definition. The
+[source-line seam design](source-line-seam.md) states what this line's definition
+and the earlier line's declare where the manager's source crosses between them.
 
 The [installed documentation design](installed-documentation.md) binds the
 constraint-explorer distribution under T-006, for the release T-006 names. Its maintained bundler and
