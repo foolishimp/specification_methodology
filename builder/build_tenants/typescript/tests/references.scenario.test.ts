@@ -33,8 +33,8 @@
  * @is REQ-METHOD-007 REQ-ALG-007
  */
 import { execFileSync, spawnSync } from "node:child_process"
-import { chmodSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
+import { chmodSync, existsSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs"
+import { dirname, join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { declarationsOf } from "../src/flows/workspace.js"
 import { namesRecordOf } from "../src/algorithms/trespass.js"
@@ -752,6 +752,60 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(Object.keys(kept.pages ?? {})).toContain(PAGE)
     expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
   }, 180_000)
+
+  // The method's record command keeps an id that left the record as withdrawn; where a page declares it again, the command writes the record
+  // all the same and exits 1, and the method's check reports the declaration (D285).
+  it.skipIf(real === undefined)("D285: a page that declares again an id the record lists as withdrawn: with the manager STDO_REFERENCE_MANAGER names, in a product that records adoption, the manager writes the record and exits 1; the framework notes that write and commits it alone, and its check names the declaration, which keeps the vector open for the next session to give the element a new id, never a check that cannot be run", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    surfaces(ws)
+    ws.env.PATH = `${real ?? ""}:${ws.env.PATH}`
+    const def = definitionOf(ws)
+    const record = namesRecordOf(def)
+    const stdo = (args: readonly string[]): number | null => spawnSync("stdo", [...args], { cwd: ws.root, env: ws.env, encoding: "utf8" }).status
+    const withdrawn = (text: string): unknown => (JSON.parse(text) as { readonly withdrawn?: unknown }).withdrawn
+    // On main the user had a page that declared the id the requirements' fixture declares, had the manager record it, removed the page and
+    // dropped its names by hand: the record main holds lists the id as withdrawn, never to be declared again.
+    write(ws.path(PAGE), "# Requirements\n\n### REQ-HELLO-001 Say hello\n\nAn element of the user's, since removed.\n")
+    expect(stdo(["record-names", "--definition", def, "--write"])).toBe(0)
+    rmSync(ws.path(PAGE))
+    if (readdirSync(dirname(ws.path(PAGE))).length === 0) rmdirSync(dirname(ws.path(PAGE)))
+    expect(stdo(["record-names", "--definition", def, "--write", "--drop", "REQ-HELLO-001", "--drop", PAGE])).toBe(0)
+    expect(withdrawn(ws.read(record) ?? "{}")).toEqual(["REQ-HELLO-001"])
+    ws.git(["add", "--", record])
+    ws.git([...USER, "commit", "-q", "-m", "the names record, by hand", "--", record])
+    const agent = fixtureAgent(ws, S1_FIXTURES)
+    // Each session of the specification keeps, outside the workspace, what the checks of the one before found; the second gives the element a
+    // new id and keeps the anchor of the heading the record holds as an alias, the method's remedy for a renamed heading.
+    const found = join(agent.state, "found")
+    const seen = join(agent.state, "seen")
+    agent.each("write-specification.work", [
+      `if [ -f "$ROOT/.stdo-builder/local/found/write-specification.md" ]; then cat "$ROOT/.stdo-builder/local/found/write-specification.md" >> "${found}"; fi`,
+      `if [ -f "${seen}" ]; then perl -pi -e 's/^### REQ-HELLO-001 Say hello$/### REQ-HELLO-002 Say hello\\n<a id="req-hello-001-say-hello"><\\/a>/' ${PAGE}; else : > "${seen}"; fi`,
+      ""
+    ].join("\n"))
+    const { second } = await toSpecification(ws)
+    // The reading after the first session: the framework took the manager's exit 1 as the record written, noted it and ran the check; so no
+    // commit on the ticket's branch holds the record beside the session's pages, as the step's commit holds a write the framework did not note.
+    const branch = branchOf(ws)
+    const made = madeSince(ws, "main", branch)
+    const holding = made.filter((c) => changedBy(ws, c.commit).includes(record))
+    expect.soft(second.out, "the check of the step could not be run").not.toContain("could not be run")
+    for (const c of holding) expect.soft(changedBy(ws, c.commit), `the record is committed beside other files by "${c.subject}"`).toEqual([record])
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
+    expect(second.out).toContain("waits for your answer on write-specification")
+    const said = readFileSync(found, "utf8")
+    expect(said).toContain("## the requirements name what they cite by a stable name: no")
+    expect(said).toContain(`${PAGE}:3: double-declaration`)
+    // Each commit on the ticket's branch that holds the record holds it alone, as the method's names record, and none is the user's change by
+    // hand; the record the branch ends with still lists the id as withdrawn, and is what the manager writes from the pages.
+    expect(holding.length).toBeGreaterThan(0)
+    for (const c of holding) expect(c.subject.endsWith(NAMES_RECORD), c.subject).toBe(true)
+    expect(made.map((c) => c.subject)).not.toContain(BY_HAND)
+    expect(withdrawn(ws.git(["show", `${branch}:${record}`]))).toEqual(["REQ-HELLO-001"])
+    expect(current(ws)).toBe(true)
+  }, 240_000)
 
   // The method's own check on the definition as set-up wrote it, whose declared goals and build tenant no session has written yet: the
   // check lists them as not read and judges, or measures, the pages written (D274, "Places not yet written").
