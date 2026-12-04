@@ -316,9 +316,13 @@ breaches and 8 notes, the same lines as rc.17's
 Shown only by the manager's tests on the source (`test_reference_scope`,
 `RetargetNamesRecord`, `ScopeTable`, `ScopeProperties`;
 `test_reference_binding`, `PluginReader`, `DesignCodeUnits`): the names
-record law over every move the outcome table runs (31 rows); the dry run's
-listing equal to the write's; and the shipped-page guard comparing the
-reader's anchor with the check's for every shipped heading.
+record law over every move the outcome table runs (31 rows); a record not
+as `record-names` writes it (indented otherwise) left unchanged by
+`retarget --write`, which lists the refusal and exits 1; and the
+shipped-page guard comparing the reader's anchor with the check's for every
+shipped heading. The dry run's listing equal to the write's is shown on the
+installed cut too: the agent route's steps `37` and `38` list the same
+names, "would record" and "recorded".
 
 ## Rehearsal before this cut
 
@@ -347,9 +351,12 @@ misses are two file names and the basis reader page's naming convention
   says, "while anything cites the name"). `closing/mention-drop.txt`:
   with `gone.md` deleted and named only in a code span, `record-names --write
   --drop specification/requirements/gone.md` drops it, exit 0, and the
-  check passes. The clause stood at rc.17 as a sentence on writing in
-  general; item 1's restatement attributes it to `record-names`. Not
-  repaired; listed in `OPEN_FOR_OWNER.md`.
+  check passes. The clause stood at rc.17 (from `1c85ba6f1`) as a sentence
+  on writing the record in general; item 1's restatement (`9f77cc441`)
+  attributes it to `record-names`, so the law and the record-names
+  operation row on the same page now disagree. Removing "or mention" from
+  that sentence is one clause of design text, outside the payload, and
+  needs no recut. Not repaired; listed in `OPEN_FOR_OWNER.md`.
 - Basis reader: "One anchor for heading words", restated by item 2, holds:
   the guard compares the anchor of every shipped heading, and the law
   states the result for D6's forms. The other laws hold as at rc.17;

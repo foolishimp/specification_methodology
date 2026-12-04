@@ -82,13 +82,15 @@ Neither was repaired.
   code span is dropped by `record-names --write --drop
   specification/requirements/gone.md`, exit 0, and the check passes
   (`closing/mention-drop.txt`). `retarget` keeps a page a mention names, as
-  the law's `retarget` sentences say. At rc.17 the clause was a sentence on
-  writing the record in general; item 1's restatement of the law attributes
-  it to `record-names`. Settling it chooses between removing "or mention"
-  from the `record-names` sentence, which states what the code does, and
-  `record-names` refusing such a drop, a code change. The Executive or the
-  owner chooses; this increment's brief listed other findings without
-  starting them.
+  the law's `retarget` sentences say. At rc.17 (from `1c85ba6f1`) the
+  clause was a sentence on writing the record in general; item 1's
+  restatement of the law (`9f77cc441`) attributes it to `record-names`, so
+  the law and the record-names operation row on the same page now
+  disagree. Settling it chooses between removing "or mention" from the
+  `record-names` sentence, which states what the code does, one clause of
+  design text outside the payload that needs no recut, and `record-names`
+  refusing such a drop, a code change. The Executive or the owner chooses;
+  this increment's brief listed other findings without starting them.
 
 rc.17's two other findings of this kind are closed by this increment: the
 basis reader's anchor law (item 2) and `retarget`'s whole-record write
