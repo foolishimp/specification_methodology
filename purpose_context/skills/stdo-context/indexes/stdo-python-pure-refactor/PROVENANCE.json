@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "516d1b685fb837ec53d005866fce50b28ba5ec4c2c2dcbbabf8519232dd108a9",
-    "INDEX.json": "cdf76b78c69dc1abee3cfb44868c2ffd57796887bb74c0613f3cba2f22dfb81b",
+    "GROUNDS.json": "31f447547a417bbd84ce2208ce55b354ebac9621fdc410a26eeb450170d05d31",
+    "INDEX.json": "9289144ad64b27123ca1808e0de6c27b59b3b9f97bb5a7e820d13cbfc73f01be",
     "PURPOSE.json": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6",
-    "SOURCE-DELTA.json": "e3f1cd445323c0ade4a5870057da1d820270c04ebf1b3fe007fa99585627f4c3",
-    "SOURCES.json": "17a27fab41c9c591adf05e625175dd46bfbddf9c7d51bc1c634101a9d510fa03"
+    "SOURCE-DELTA.json": "9be61ce50ffaae73e72d1ab5c52a369d193cc1247e187452f270941644538d18",
+    "SOURCES.json": "47888575e24667ec3ca977f5b99ab85c0242c7032a6c67d3a3ee2b935afee256"
   },
   "index_id": "stdo-python-pure-refactor",
   "inputs": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "31f8e56b5f912f3a7c031f3271de927077eb89fbb79394301be700c2d529fe63",
-    "index_sha256": "1fdc2f172902c809dfdb6204df717e82b394daca3da5336e407c1defe999500d",
+    "corpus_sha256": "2d4f8251268935b04204f698f07b5197e18a10dfe4f10a8b8ca558bedc5823c8",
+    "index_sha256": "82ef8d5c306f95ba15ef3619f84857d0758c0beef54827d801cc76dc094e6a30",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 113,
     "semantic_coverage": "unassessed",
@@ -49,8 +49,8 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "f66f0f3db28382cb18f45211464aac04d3f0db2253c7a4da94238ef525472c37",
-    "uri": "stdo://releases/v3.3.0-rc.15/"
+    "manifest_sha256": "5c4da0cd848d0afb56f5a6235b66960c0345d9f8334b3fd61cf909aa241ec688",
+    "uri": "stdo://releases/v3.3.0-rc.16/"
   },
   "profile": "purpose-context.grounded-provenance/1",
   "semantic_coverage": "unassessed"
