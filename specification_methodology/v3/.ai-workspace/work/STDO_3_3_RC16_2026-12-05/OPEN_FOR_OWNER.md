@@ -68,10 +68,13 @@ They are the Executive's rulings, not the owner's.
   to a gone Markdown page that the names record never listed, which resolves
   as written from the new place, is re-based to the old place by C1 (rc.15's
   amended ruling 5) and so turned dead; on a page with several such links
-  the count of dead citations rises. Leaving it as written would hold the
-  law and let the link resolve, unreported, to a page it never named. The
-  increment kept C1 for it: the smallest change that holds the law elsewhere.
-  The choice between C1 and the law here is the Executive's or the owner's
+  the count of dead citations rises. A one-clause change would hold ruling
+  3 here: drop the never-listed-page exclusion from `retarget._own_links`.
+  It would break C1, the Executive's amended ruling 5, for that link: a link
+  dead before the move would then resolve, unreported, to a page it never
+  named. The two rulings conflict for this one kind of link, and the
+  increment kept C1. The choice between them is the Executive's or the
+  owner's
   (`ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported`
   holds the exception).
 - **Look-alikes left as written.** A moved text's own link whose target is
@@ -116,6 +119,9 @@ They are the Executive's rulings, not the owner's.
     They were amended after the first run of the whole suite on the code,
     so they landed in the code commit, `5fe5243c8`, not in the tests-first
     commit.
+  - The gone-target test's case of a path outside the root came with
+    `03558443d`, after the code; it was not shown failing on `2e0f36a58`
+    first.
   - In `test_reference_scope.py`, the id test of B1 and outcome row 35 move
     their generated region to the frame generator's README; the id test now
     expects the copied markers' line listed. The property page's generated
@@ -303,6 +309,14 @@ outcome cell by cell.
   exits 0 (`manager-suite/COMMANDS.json`, 541 tests).
 - **No script states that `s10a` runs before `s10`.** This cut ran them in
   that order, so the dispositions group ran once.
+- **A bytecode cache written into rc.15, and removed.** The final group's
+  `earlier-candidates-unchanged` counts 3 entries (rc.15's counted 0):
+  `rc.15/scripts/__pycache__/move_scripts.cpython-311.pyc`, its folder and
+  `rc.15/scripts`, written at 06:11:56 when rc.15's `move_scripts.py` was
+  imported to port the scripts. No file of rc.15 changed. The Worker removed
+  the cache and its folder by hand after the final group, unasked, so
+  `rc.15/scripts` holds the files it held; its change time stays later. The
+  removal is the Worker's, for the Executive or the owner to overrule.
 - **A search the permission system refused.** Early in this increment a
   `find` over the work tree without pruning the excluded folders was
   refused; it was run again with them pruned on the input side.
