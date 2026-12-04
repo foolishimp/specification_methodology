@@ -13,6 +13,9 @@ The later [review-flow design](REVIEW_FLOW.md) selects a bounded candidate
 methodology amendment for QA cadence, linked findings and explicit acceptance
 gates. Published releases and the installed construction basis remain unchanged.
 
+The [reference tooling design](reference-tooling.md) declares the calculus of the
+manager's reference check, citer listing, names record and move repair.
+
 The [installed documentation design](installed-documentation.md) binds the
 constraint-explorer distribution under T-006, for the release T-006 names. Its maintained bundler and
 verification command live in `../../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/common-tools/documentation.py`; the output
