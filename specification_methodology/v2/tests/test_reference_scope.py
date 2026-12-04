@@ -77,6 +77,22 @@ def listed(definition: Path, target: str) -> list[tuple[str, int]]:
     return [(item["path"], item["line"]) for item in cited_by(definition, target)["citations"]]
 
 
+def resolving(definition: Path) -> set[tuple[str, int, str]]:
+    """(path, line, text) of each citation the check reads that resolves, on every page it reads."""
+    bound = rb.definition_surfaces(definition)
+    pages = rb._read_pages(bound)
+    targets = rb._Targets()
+    member = rb._members(pages.labels, None, bound.root, bound)
+    found = set()
+    for path in pages.texts:
+        if pages.place_of[path] in rb.SKIPPED_PLACES:
+            continue
+        citations, _ = rb._citations(bound, pages, path, None, member, targets)
+        found |= {(rb._shown(path, bound.root), citation.line, citation.text) for citation in citations
+                  if not citation.rooted and not citation.listed and targets.resolves(citation)}
+    return found
+
+
 def advice_at(report: dict, path: str, line: int) -> str:
     found = at(report["breaches"], path, line)
     if len(found) != 1:
@@ -167,8 +183,10 @@ class ScopeFindings(unittest.TestCase):
     def test_f3_a_moved_pages_dead_link_stays_dead_and_reported(self) -> None:
         """Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead
         before the move is re-based like a live one, so it keeps naming the same missing target and
-        stays reported; no link of the moved text comes to resolve to another file because the page
-        moved."""
+        stays reported; no link of the moved text comes to resolve to another page because the page
+        moved. This is the one exception to the named-command law (rc.16, item 3): `lost.md`, a
+        page the names record never listed, resolves after the hand move to `b/lost.md`, and the
+        command the message names turns it dead."""
         folder = self.root / REQUIREMENTS
         write(folder / "a/x.md", "# X\n\nSee [the notes](notes.txt) and [the lost](lost.md).\n\nSee [the terms](terms.md).\n")
         write(folder / "a/notes.txt", "Notes.\n")
@@ -179,6 +197,7 @@ class ScopeFindings(unittest.TestCase):
         record_names(self.definition, write=True)
         self.assertEqual(breaches_at(report_of(self.definition), f"{REQUIREMENTS}/a/x.md"), [3])
         (folder / "a/x.md").rename(folder / "b/x.md")
+        self.assertIn((f"{REQUIREMENTS}/b/x.md", 3, "lost.md"), resolving(self.definition))
         retarget(self.definition, f"{REQUIREMENTS}/a/x.md", f"{REQUIREMENTS}/b/x.md", write=True)
         # lost.md named a/lost.md, which never existed: it names that missing file still, not b/lost.md
         self.assertEqual((folder / "b/x.md").read_text(),
@@ -464,19 +483,24 @@ class ScopeFindings(unittest.TestCase):
     def test_cited_lists_an_id_only_where_the_check_reads_it(self) -> None:
         """`--cited` lists an id where the check reads it as one: in the prose of a Markdown page,
         never in a code span, a code block, an HTML comment, a generated region or a code file
-        (B1). A target held only there names nothing the check reads, an error."""
+        (B1). A target held only there names nothing the check reads, an error. The generated
+        region is the frame generator's, in its README (rc.16, item 1); frame markers copied to a
+        requirements page open none, and the id between them is read (line 10)."""
         write(self.root / REQUIREMENTS / "reqs.md", "# Reqs\n\n## REQ-001 Water\n\nStill.\n")
         page = self.page("citer.md", (
             "# Citer\n\nProse cites REQ-001 here.\n\nA span `REQ-001` here.\n\n"
-            "<!-- a comment REQ-001 -->\n\n<!-- frame-index:start -->\nGenerated REQ-001.\n<!-- frame-index:end -->\n\n"
+            "<!-- a comment REQ-001 -->\n\n<!-- frame-index:start -->\nCopied markers REQ-001.\n<!-- frame-index:end -->\n\n"
             "```\nblock REQ-001\n```\n\nOnly in code: `REQ-777`.\n"
         ))
+        write(self.root / "build_tenants/main/src/standards/frames/FRAME_INPUTS.json", "{}\n")
+        write(self.root / "build_tenants/main/src/standards/README.md",
+              "# Standards\n\n<!-- frame-index:start -->\nGenerated REQ-001.\n<!-- frame-index:end -->\n")
         write(self.root / "build_tenants/main/src/main.py", "# REQ-001 in code\nprint('hello')\n")
         record_names(self.definition, write=True)
         self.assertEqual(breaches_at(report_of(self.definition), page), [])
-        self.assertEqual(listed(self.definition, "REQ-001"), [(page, 3)])
-        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md#req-001-water"), [(page, 3)])
-        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md"), [(page, 3)])
+        self.assertEqual(listed(self.definition, "REQ-001"), [(page, 3), (page, 10)])
+        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md#req-001-water"), [(page, 3), (page, 10)])
+        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md"), [(page, 3), (page, 10)])
         with self.assertRaisesRegex(StdoError, "no page declares or holds REQ-777"):
             cited_by(self.definition, "REQ-777")
 
@@ -529,6 +553,130 @@ class ScopeFindings(unittest.TestCase):
                 code, text = run_main_as_found(*arguments)
                 self.assertEqual(code, 2, text)
                 self.assertIn("a defect of the manager", json.loads(text)["error"])
+
+    def test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form(self) -> None:
+        """The marker contract (rc.16, item 1): a pair of marker lines opens a generated region
+        only where its writer places it and as its writer writes it. The frame generator's pairs
+        count in the standards README beside `frames/FRAME_INPUTS.json`, each marker alone on its
+        line, one start line then one end line; the bootstrap block in a declared bootstrap
+        target, each marker once and alone on its line. rc.15's aside first: on a requirements
+        page, dead links between exact frame markers and between indented ones passed."""
+        regions = self.page("regions.md", (
+            "# Regions\n\n<!-- frame-index:start -->\nExact markers: [x](gone-a.md).\n<!-- frame-index:end -->\n\n"
+            "   <!-- frame-index:start -->\nIndented markers: [y](gone-b.md).\n   <!-- frame-index:end -->\n\n"
+            "<!-- frame-common:start -->\nStart with no end: [z](gone-c.md).\n"
+        ))
+        readme = "build_tenants/main/src/standards/README.md"
+        write(self.root / "build_tenants/main/src/standards/frames/FRAME_INPUTS.json", "{}\n")
+        write(self.root / readme, (
+            "# Standards\n\n<!-- frame-common:start -->\nGenerated: [g](gone-g.md).\n<!-- frame-common:end -->\n\n"
+            "<!-- frame-index:start --> \nTrailing space: [t](gone-t.md).\n<!-- frame-index:end -->\n"
+        ))
+        twice = "build_tenants/main/design/twice/standards/README.md"
+        write(self.root / "build_tenants/main/design/twice/standards/frames/FRAME_INPUTS.json", "{}\n")
+        write(self.root / twice, (
+            "# Twice\n\n<!-- frame-common:start -->\nFirst pair: [f](gone-f.md).\n<!-- frame-common:end -->\n\n"
+            "<!-- frame-common:start -->\nSecond pair: [s](gone-s.md).\n<!-- frame-common:end -->\n"
+        ))
+        bare = "build_tenants/main/design/bare/README.md"
+        write(self.root / bare, "# Bare\n\n<!-- frame-common:start -->\nNo inputs beside it: [b](gone-b.md).\n"
+                                "<!-- frame-common:end -->\n")
+        write(self.root / "AGENTS.md", "# Agents\n\nOwned text.\n\n<!-- STDO_BOOTSTRAP_START -->\n"
+                                       "Block: [k](gone-k.md).\n<!-- STDO_BOOTSTRAP_END -->\n")
+        write(self.root / "CLAUDE.md", "# Claude\n\nQuoted: `<!-- STDO_BOOTSTRAP_START -->`.\n\n"
+                                       "<!-- STDO_BOOTSTRAP_START -->\nBlock: [q](gone-q.md).\n<!-- STDO_BOOTSTRAP_END -->\n")
+        template = "build_tenants/main/design/AGENTS_TEMPLATE.md"
+        write(self.root / template, "<!-- STDO_BOOTSTRAP_START -->\nTemplate: [p](gone-p.md).\n<!-- STDO_BOOTSTRAP_END -->\n")
+        record_names(self.definition, write=True)
+        report = report_of(self.definition)
+        self.assertEqual(breaches_at(report, regions), [4, 8, 12], render_text(report))
+        # the lawful region in the README is not read; a marker with a space after it opens none
+        self.assertEqual(breaches_at(report, readme), [8], render_text(report))
+        # a second pair: the generator refuses the page, and the check reads both pairs
+        self.assertEqual(breaches_at(report, twice), [4, 8], render_text(report))
+        # a README with no frame inputs beside it is no generator's README
+        self.assertEqual(breaches_at(report, bare), [4], render_text(report))
+        # the block in a declared target is the command's; a target whose text holds the start
+        # marker twice is one the command refuses, and a template is no declared target
+        self.assertEqual(breaches_at(report, "AGENTS.md"), [], render_text(report))
+        self.assertEqual(breaches_at(report, "CLAUDE.md"), [6], render_text(report))
+        self.assertEqual(breaches_at(report, template), [2], render_text(report))
+        # what the check reads, `--cited` lists and `stdo retarget` rewrites
+        write(self.root / REQUIREMENTS / "gone-a.md", "# Gone a\n")
+        keep_names_current(self.definition)
+        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/gone-a.md"), [(regions, 4)])
+        (self.root / REQUIREMENTS / "gone-a.md").rename(self.root / REQUIREMENTS / "found-a.md")
+        result = retarget(self.definition, f"{REQUIREMENTS}/gone-a.md", f"{REQUIREMENTS}/found-a.md", write=True)
+        self.assertIn("Exact markers: [x](found-a.md).", (self.root / regions).read_text(), rt.render(result))
+
+    def test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist(self) -> None:
+        """`--cited` of a target that does not exist lists the citations of it the check reads,
+        each dead, and exits 0; it is an error only where nothing the check reads names it
+        (rc.16, item 2). rc.15's aside first: a dead link to a gone file that is no page was
+        reported by the check, and `--cited` of it exited 2."""
+        folder = self.root / REQUIREMENTS
+        write(folder / "notes.txt", "Notes.\n")
+        write(self.root / "ROADMAP", "Plans.\n")
+        page = self.page("delivery.md", (
+            "# Delivery\n\nSee [the pond](water.md#pond-water).\n\nSee [the notes](notes.txt).\n\n"
+            "See [the plan](../../ROADMAP).\n\nSee [the gone](gone.md) and [the heading](water.md#gone-heading).\n"
+        ))
+        record_names(self.definition, write=True)
+        (folder / "notes.txt").unlink()
+        (self.root / "ROADMAP").unlink()
+        report = report_of(self.definition)
+        self.assertEqual(breaches_at(report, page), [5, 7, 9, 9], render_text(report))
+        for target, line in ((f"{REQUIREMENTS}/notes.txt", 5), ("ROADMAP", 7), (f"{REQUIREMENTS}/gone.md", 9),
+                             (f"{REQUIREMENTS}/water.md#gone-heading", 9)):
+            with self.subTest(target=target):
+                code, text = run_main_as_found("check-references", "--definition", str(self.definition),
+                                               "--cited", target)
+                self.assertEqual(code, 0, text)
+                self.assertEqual(listed(self.definition, target), [(page, line)])
+        for target, words in (
+            # a name alone names a page that is there; a target not there is named from the root
+            ("notes.txt", "names no page"),
+            (f"{REQUIREMENTS}/nothing.md", "names no page"),
+            (f"{REQUIREMENTS}/water.md#no-such-heading", "names no heading, alias or id"),
+            ("NOPE-1", "no page declares or holds NOPE-1"),
+            (f"{REQUIREMENTS}/notes.txt#x", "no Markdown or HTML page"),
+        ):
+            with self.subTest(target=target):
+                code, text = run_main_as_found("check-references", "--definition", str(self.definition),
+                                               "--cited", target)
+                self.assertEqual(code, 2, text)
+                self.assertIn(words, text)
+
+    def test_a_page_and_a_file_moved_together_by_hand_keep_their_link(self) -> None:
+        """No command a message names turns a citation that resolves into a dead one (rc.16, item
+        3). rc.15's aside first: `x.md` and `notes.txt` moved together by hand, and `stdo
+        retarget` of the page, which the message named, re-based the page's link to the file's
+        old place, where it was dead. A page the names record lists, moved with it, is kept the
+        same way."""
+        folder = self.root / REQUIREMENTS
+        write(folder / "a/x.md", "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n")
+        write(folder / "a/notes.txt", "Notes.\n")
+        write(folder / "a/terms.md", "# Terms\n\n## Words\n\nWords.\n")
+        c = self.page("c.md", "# C\n\nSee [x](a/x.md).\n")
+        record_names(self.definition, write=True)
+        for name in ("x.md", "notes.txt", "terms.md"):
+            (folder / "b").mkdir(exist_ok=True)
+            (folder / "a" / name).rename(folder / "b" / name)
+        before = report_of(self.definition)
+        moved = f"{REQUIREMENTS}/b/x.md"
+        self.assertEqual((breaches_at(before, c), breaches_at(before, moved)), ([3], []), render_text(before))
+        code, text = run_named(self.definition, advice_at(before, c, 3), new_page=moved)
+        self.assertEqual(code, 0, text)
+        self.assertEqual((folder / "b/x.md").read_text(),
+                         "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n", text)
+        self.assertIn(f"kept: {REQUIREMENTS}/b/x.md:3: notes.txt", text)
+        self.assertIn(f"{REQUIREMENTS}/a/notes.txt", text)
+        self.assertIn(f"kept: {REQUIREMENTS}/b/x.md:5: terms.md#words", text)
+        keep_names_current(self.definition)
+        after = report_of(self.definition)
+        # the record still lists the page terms.md moved from, at its own line, until its own move is
+        # repaired; no citation of a page is dead
+        self.assertEqual([item["path"] for item in after["breaches"]], ["stdo_default.names.json"], render_text(after))
 
 
 # --- The table -------------------------------------------------------------------------------
@@ -689,7 +837,8 @@ def row_1(b: Bench) -> dict:
     dead = b.page("d.md", "# D\n\nSee [g](gone.md).\n")
     b.names()
     out = {"check-references": f"live: {b.check(live, 3)}; dead: {b.check(dead, 3)}",
-           "--cited": b.cited(f"{REQ}/water.md", live, 3), "record-names": b.recorded(f"{REQ}/water.md")}
+           "--cited": f"live: {b.cited(f'{REQ}/water.md', live, 3)}; dead: {b.cited(f'{REQ}/gone.md', dead, 3)}",
+           "record-names": b.recorded(f"{REQ}/water.md")}
     b.remove(dead)
     out["retarget"] = page_move(b, live, 3)
     return out
@@ -700,7 +849,9 @@ def row_2(b: Bench) -> dict:
     dead = b.page("d.md", "# D\n\nSee [q](water.md#gone-heading).\n")
     b.names()
     out = {"check-references": f"live: {b.check(live, 3)}; dead: {b.check(dead, 3)}",
-           "--cited": b.cited(f"{REQ}/water.md#pond-water", live, 3), "record-names": b.recorded(f"{REQ}/water.md")}
+           "--cited": (f"live: {b.cited(f'{REQ}/water.md#pond-water', live, 3)}; "
+                       f"dead: {b.cited(f'{REQ}/water.md#gone-heading', dead, 3)}"),
+           "record-names": b.recorded(f"{REQ}/water.md")}
     b.remove(dead)
     out["retarget"] = page_move(b, live, 3)
     return out
@@ -725,7 +876,8 @@ def row_4(b: Bench) -> dict:
     dead = b.page("d.md", "# D\n\nSee [m](missing.json).\n")
     b.names()
     out = {"check-references": f"live: {same(b.check(live, 3), b.check(live, 5))}; dead: {b.check(dead, 3)}",
-           "--cited": same(b.cited(f"{REQ}/notes.txt", live, 3), b.cited(f"{REQ}/assets", live, 5)),
+           "--cited": (f"live: {same(b.cited(f'{REQ}/notes.txt', live, 3), b.cited(f'{REQ}/assets', live, 5))}; "
+                       f"dead: {b.cited(f'{REQ}/missing.json', dead, 3)}"),
            "record-names": b.recorded(f"{REQ}/notes.txt")}
     b.remove(dead)
     out["retarget"] = page_move(b, live, 3, f"{REQ}/notes.txt", f"{REQ}/texts/notes.txt")
@@ -736,10 +888,11 @@ def row_5(b: Bench) -> dict:
     b.file("ROADMAP")
     live = b.page("r.md", "# R\n\nSee [r](../../ROADMAP).\n")
     b.names()
-    out = {"check-references": f"live: {b.check(live, 3)}", "--cited": b.cited("ROADMAP", live, 3),
+    out = {"check-references": f"live: {b.check(live, 3)}", "--cited": f"live: {b.cited('ROADMAP', live, 3)}",
            "record-names": b.recorded("ROADMAP")}
     b.move("ROADMAP", "docs/ROADMAP")
     out["check-references"] += f"; dead: {b.check(live, 3)}"
+    out["--cited"] += f"; dead: {b.cited('ROADMAP', live, 3)}"
     advice = advice_at(check_as_found(b.definition), live, 3)
     code, _ = run_named(b.definition, advice, new_page="docs/ROADMAP")
     rewritten = "rewritten" if "docs/ROADMAP" in (b.root / live).read_text() else "untouched"
@@ -1161,13 +1314,45 @@ def row_34(b: Bench) -> dict:
 
 
 def row_35(b: Bench) -> dict:
-    page = b.page("r.md", "# R\n\n<!-- frame-common:start -->\nSee [g](gone.md) and [w](water.md).\n"
-                          "<!-- frame-common:end -->\n")
+    # the frame generator's README, beside its inputs: its marked regions are generated
+    b.file("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", b"{}\n")
+    page = b.page("README.md", "# R\n\n<!-- frame-common:start -->\n"
+                               "See [g](../../../../specification/requirements/gone.md) and "
+                               "[w](../../../../specification/requirements/water.md).\n"
+                               "<!-- frame-common:end -->\n", folder="build_tenants/main/src/standards")
     b.names()
     out = {"check-references": b.check(page, 4), "--cited": b.cited(f"{REQ}/water.md", page, 4), "record-names": "n/a"}
     b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
     result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
     out["retarget"] = f"{b.outcome(result, page, 4)}{b.status(result)}"
+    return out
+
+
+def row_36(b: Bench) -> dict:
+    # a frame pair copied to a requirements page, a pair indented in the generator's README, and the
+    # bootstrap block in a template that is no declared target: none opens a region
+    b.file("build_tenants/main/src/standards/frames/FRAME_INPUTS.json", b"{}\n")
+    copied = b.page("r.md", "# R\n\n<!-- frame-common:start -->\n## Kept heading\n\nSee [w](water.md).\n\n"
+                            "See [g](gone.md).\n<!-- frame-common:end -->\n")
+    indented = b.page("README.md", "# S\n\n  <!-- frame-index:start -->\n"
+                                   "See [w](../../../../specification/requirements/water.md).\n\n"
+                                   "See [g](../../../../specification/requirements/gone.md).\n"
+                                   "  <!-- frame-index:end -->\n", folder="build_tenants/main/src/standards")
+    template = b.page("AGENTS_TEMPLATE.md", "<!-- STDO_BOOTSTRAP_START -->\nSee [w](../../../specification/requirements/"
+                                            "water.md).\n\nSee [g](../../../specification/requirements/gone.md).\n"
+                                            "<!-- STDO_BOOTSTRAP_END -->\n", folder="build_tenants/main/design")
+    b.names()
+    record = json.loads(rb.names_path(b.definition).read_text())
+    out = {"check-references": (f"live: {same(b.check(copied, 6), b.check(indented, 4), b.check(template, 2))}; "
+                                f"dead: {same(b.check(copied, 8), b.check(indented, 6), b.check(template, 4))}"),
+           "--cited": same(*(b.cited(f"{REQ}/water.md", page, line)
+                             for page, line in ((copied, 6), (indented, 4), (template, 2)))),
+           "record-names": "names recorded" if "kept-heading" in record["pages"].get(copied, []) else "not recorded"}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    outcomes = same(*(b.outcome(result, page, line) for page, line in ((copied, 6), (indented, 4), (template, 2))))
+    after = same(b.after(copied, 6), b.check(indented, 4), b.check(template, 2))
+    out["retarget"] = f"{outcomes}{b.status(result)}; then {after}"
     return out
 
 
@@ -1212,7 +1397,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 36)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 37)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -1301,8 +1486,14 @@ class ScopeProperties(unittest.TestCase):
         ("A span `[h](water.md) REQ-001 (a)` here.", None),
         ("```\n[i](water.md) REQ-001\n```", None),
         ("<!-- [j](water.md) REQ-001 -->", None),
-        ("<!-- frame-common:start -->\n[k](gone.md) REQ-001 and (c)\n<!-- frame-common:end -->", None),
+        # frame markers copied to a page that is not the generator's README open no region
+        ("<!-- frame-common:start -->", None),
+        ("See [k](gone.md) between copied markers.", "breach"),
+        ("<!-- frame-common:end -->", None),
     ]
+    # the generated region, in the frame generator's README beside its inputs: no line has an outcome
+    REGION = ("# Standards\n\n<!-- frame-common:start -->\n[k](gone.md) REQ-001 and (c)\n"
+              "Under GLOSSARY, Nothing Here applies.\n<!-- frame-common:end -->\n")
 
     def test_a_every_line_has_one_outcome_across_all_readers(self) -> None:
         """The classification law across every reader: on one page holding each form and each
@@ -1310,12 +1501,20 @@ class ScopeProperties(unittest.TestCase):
         citer listing of the id, and a line in code, a comment or a generated region has none."""
         with tempfile.TemporaryDirectory() as temporary:
             b = Bench(Path(temporary))
-            method_source(b)
+            standards = method_source(b)
+            write(standards / "frames/FRAME_INPUTS.json", "{}\n")
+            readme = b.page("README.md", self.REGION, folder="build_tenants/main/payload/standards")
             b.file(f"{REQ}/diagram.png", PNG)
             b.file(f"{REQ}/notes.txt")
             text = "\n\n".join(entry for entry, _ in self.LINES) + "\n"
             page = b.page("all.md", text)
             b.names()
+            region_report = check_as_found(b.definition)
+            for number in range(1, self.REGION.count("\n") + 1):
+                found, targets = b.citations(readme, number)
+                with self.subTest(region_line=number):
+                    self.assertEqual((found, at(region_report["breaches"], readme, number)), ([], []))
+            self.assertNotIn(readme, [path for path, _ in listed(b.definition, "REQ-001")])
             expected: dict[int, str] = {}
             number = 1
             for entry, outcome in self.LINES:
@@ -1367,18 +1566,55 @@ class ScopeProperties(unittest.TestCase):
             self.assertEqual((b.root / page).read_text(),
                              "# Report\n\nSee [the dashboard](lake/water.md?team=sales#summary).\n")
 
+    # each move a message advises on, with the link that cites the moved place
+    MOVES = [
+        ("ROADMAP", "docs/ROADMAP", "[r](../../ROADMAP)"),
+        ("assets", "media", "[a](../../assets/)"),
+        (f"{REQ}/notes.txt", f"{REQ}/texts/notes.txt", "[n](notes.txt)"),
+        (f"{REQ}/water.md", f"{REQ}/what?.md", "[w](water.md#pond-water)"),
+        (f"{REQ}/water.md", f"{REQ}/my ponds.md", "<a href=\"water.md#pond-water\">w</a>"),
+        (f"{REQ}/water.md", f"{REQ}/ponds.md", "[w]: water.md#pond-water"),
+    ]
+
+    def test_no_command_a_message_names_turns_a_live_citation_dead(self) -> None:
+        """The named-command law, sharpened (rc.16, item 3): after each command a message names, run
+        as written, no citation that resolved before it is dead, and the count of dead citations is
+        no higher than before it. Each move of `MOVES`, and a page moved by hand together with a
+        file and a page its links name, the case rc.15's aside found."""
+        moves = [(old, new, link, ()) for old, new, link in self.MOVES] + [
+            (f"{REQ}/a/x.md", f"{REQ}/b/x.md", "[x](a/x.md)", (f"{REQ}/a/notes.txt", f"{REQ}/a/terms.md")),
+        ]
+        for old, new, link, together in moves:
+            with self.subTest(old=old, new=new), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                b.file("ROADMAP")
+                b.file("assets/logo.txt")
+                b.file(f"{REQ}/notes.txt")
+                b.page("a/x.md", "# X\n\nSee [the notes](notes.txt).\n\nSee [the terms](terms.md#words).\n")
+                b.file(f"{REQ}/a/notes.txt")
+                b.page("a/terms.md", "# Terms\n\n## Words\n\nWords.\n")
+                page = b.page("m.md", f"# M\n\nSee {link}.\n" if not link.startswith("[w]:") else
+                              f"# M\n\nSee [w].\n\n{link}\n")
+                line = 5 if link.startswith("[w]:") else 3
+                b.names()
+                b.move(old, new)
+                for each in together:
+                    b.move(each, each.replace("/a/", "/b/"))
+                keep_names_current(b.definition)
+                before = check_as_found(b.definition)
+                live = {(path, number) for path, number, _ in resolving(b.definition)}
+                dead_before = [item for item in before["breaches"] if item["kind"] == "dead-citation"]
+                code, text = run_named(b.definition, advice_at(before, page, line), new_page=new)
+                keep_names_current(b.definition)
+                after = check_as_found(b.definition)
+                dead_after = [(item["path"], item["line"]) for item in after["breaches"] if item["kind"] == "dead-citation"]
+                self.assertEqual(live & set(dead_after), set(), text + "\n" + render_text(after))
+                self.assertLessEqual(len(dead_after), len(dead_before), text + "\n" + render_text(after))
+
     def test_each_command_a_message_names_runs_as_written(self) -> None:
         """Each move a message advises on: the command it names, run as written with the new place
         given, rewrites the citation, and the check passes it after."""
-        moves = [
-            ("ROADMAP", "docs/ROADMAP", "[r](../../ROADMAP)"),
-            ("assets", "media", "[a](../../assets/)"),
-            (f"{REQ}/notes.txt", f"{REQ}/texts/notes.txt", "[n](notes.txt)"),
-            (f"{REQ}/water.md", f"{REQ}/what?.md", "[w](water.md#pond-water)"),
-            (f"{REQ}/water.md", f"{REQ}/my ponds.md", "<a href=\"water.md#pond-water\">w</a>"),
-            (f"{REQ}/water.md", f"{REQ}/ponds.md", "[w]: water.md#pond-water"),
-        ]
-        for old, new, link in moves:
+        for old, new, link in self.MOVES:
             with self.subTest(old=old, new=new), tempfile.TemporaryDirectory() as temporary:
                 b = Bench(Path(temporary))
                 b.file("ROADMAP")
