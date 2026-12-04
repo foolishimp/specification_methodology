@@ -54,7 +54,8 @@ the files, never from a list of files:
     a JSON record by its kind, and a file the Product's attribute files mark
     `linguist-generated`) and a marker-bounded generated region (the
     bootstrap block in a declared target, the frame generator's README
-    regions) are exempt for every kind;
+    regions, each only in its writer's place and form, `_skip_lines`) are
+    exempt for every kind;
   - text kept verbatim from a third party, a file named as a licence or
     notice, is not an authored page.
   A file name, an attribute or a release-note name never exempts a page
@@ -1673,18 +1674,26 @@ def _declared_licence(path: Path) -> bool:
     return False
 
 
-def _region_lines(lines: list[str], markers: Iterable[tuple[str, str]]) -> set[int]:
-    inside: set[int] = set()
-    for start, end in markers:
-        open_at = None
-        for number, line in enumerate(lines, 1):
-            stripped = line.strip()
-            if open_at is None and stripped == start:
-                open_at = number
-            elif open_at is not None and stripped == end:
-                inside.update(range(open_at, number + 1))
-                open_at = None
-    return inside
+def _frame_readme(path: Path) -> bool:
+    """Whether a page is the frame generator's README, where it writes its marked regions:
+    `standards/README.md` beside the generator's inputs, `standards/frames/FRAME_INPUTS.json`."""
+    return (path.name == "README.md" and path.parent.name == "standards"
+            and (path.parent / "frames" / "FRAME_INPUTS.json").is_file())
+
+
+def _marked_region(lines: list[str], start: str, end: str, once_in: str | None = None) -> set[int]:
+    """The lines of the one region a writer marks, its start line through its end line, where
+    the page holds one start line and one end line, the start first, each the marker alone on
+    its line as the writer writes it; with `once_in`, the page's text, also where that text holds
+    each marker once, as `stdo bootstrap` counts them. Otherwise none: a marker line is an HTML
+    comment, and the lines after it are read."""
+    starts = [number for number, line in enumerate(lines, 1) if line == start]
+    ends = [number for number, line in enumerate(lines, 1) if line == end]
+    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
+        return set()
+    if once_in is not None and (once_in.count(start) != 1 or once_in.count(end) != 1):
+        return set()
+    return set(range(starts[0], ends[0] + 1))
 
 
 def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
@@ -4173,9 +4182,15 @@ _DEFINITION_FILE = re.compile(r"stdo_[a-z0-9][a-z0-9_-]*\.json")
 
 
 def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
-    skip = _region_lines(lines, GENERATED_REGION_MARKERS)
+    """The lines of a page's generated regions, by the marker contract: each pair of the frame
+    generator in its README, and the bootstrap block in a declared bootstrap target, each only in
+    the form its writer writes."""
+    skip: set[int] = set()
+    if _frame_readme(path):
+        for start, end in GENERATED_REGION_MARKERS:
+            skip |= _marked_region(lines, start, end)
     if path in bound.bootstrap_targets:
-        skip |= _region_lines(lines, [(BOOTSTRAP_START, BOOTSTRAP_END)])
+        skip |= _marked_region(lines, BOOTSTRAP_START, BOOTSTRAP_END, "\n".join(lines))
     return skip
 
 
@@ -5860,20 +5875,23 @@ def path_target(target: str, root: Path) -> bool:
 def _cited_target(
     bound: Surfaces, pages: "_Pages", target: str, basis_root: Path | None, member: Any,
     gone: "_Gone | None" = None,
-) -> tuple[Path | None, str | None, str]:
+) -> tuple[Path | None, str | None, str, str]:
     """The page, anchor and shown name a `--cited` target names: `<page>#<anchor or
-    heading words>`, a page alone, whose anchor is None, or a bare id. The page is a
-    path from the Product's root, the name or end of a path of one page on a declared
-    surface, or a standard's name as the plain form gives it. A target that names no
-    page, no heading, alias or id of its page, or an id that no page declares or
-    holds, is an error."""
+    heading words>`, a page alone, whose anchor is None, or a bare id; and, for a target
+    that does not exist, the error to give where no citation the check reads names it, else
+    "". The page is a path from the Product's root, the name or end of a path of one page on
+    a declared surface, or a standard's name as the plain form gives it; a target that is
+    not there is named by its path from the root. A target that does not exist, a page,
+    file or folder not there or a heading, alias or id its page does not hold, is listed by
+    its dead citations; one that nothing the check reads names, and an id that no page
+    declares or holds, is an error (`cited_by`)."""
     gone = gone or _Gone()
     if "#" not in target and path_target(target, bound.root):
         if target.lstrip("./") in gone.pages:
             # a page the names record lists and the Product no longer reads
-            return Path(os.path.normpath(bound.root / target)), None, target.lstrip("./")
-        page, shown = _cited_page(bound, pages, target, target, basis_root, member)
-        return page, None, shown
+            return Path(os.path.normpath(bound.root / target)), None, target.lstrip("./"), ""
+        page, shown, absent = _cited_page(bound, pages, target, target, basis_root, member)
+        return page, None, shown, absent
     if "#" not in target:
         # an id the pages hold only where the check reads none, in code, a comment, a link or a
         # generated region, is held by no page the check reads
@@ -5883,14 +5901,20 @@ def _cited_target(
             for path, text in pages.texts.items()
             if pages.place_of[path] not in SKIPPED_PLACES and path.suffix.lower() in _MARKDOWN_SUFFIXES
         ):
-            raise StdoError(f"--cited {target}: no page declares or holds {target}")
-        return None, target, target
+            # no id: a name at the root with no suffix that is not there, such as a file a link
+            # names and that was moved or removed, is listed by the links to it
+            direct = Path(os.path.normpath(bound.root / target))
+            absent = f"--cited {target}: no page declares or holds {target}"
+            if direct == bound.root:
+                raise StdoError(absent)
+            return direct, None, target, absent
+        return None, target, target, ""
     path, _, fragment = target.partition("#")
     anchor = fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else _anchor_slug(fragment)
     if (path.lstrip("./"), anchor) in set(gone.names) or path.lstrip("./") in gone.pages:
         # a name the names record lists that its page no longer holds
-        return Path(os.path.normpath(bound.root / path)), anchor, path.lstrip("./")
-    page, shown = _cited_page(bound, pages, target, path, basis_root, member)
+        return Path(os.path.normpath(bound.root / path)), anchor, path.lstrip("./"), ""
+    page, shown, absent = _cited_page(bound, pages, target, path, basis_root, member)
     if _whole(page):
         raise StdoError(
             f"--cited {target}: {shown} is no Markdown or HTML page, so the check reads no fragment of it; "
@@ -5898,20 +5922,24 @@ def _cited_target(
         )
     if (_basis_standard(page, basis_root), anchor) in set(gone.basis):
         # a name of the basis the names record lists and the basis no longer holds
-        return page, anchor, shown
+        return page, anchor, shown, ""
     anchors = _Targets().anchors(page)
-    if _page_target(page) and anchors is not None and anchor not in anchors:
-        raise StdoError(
-            f"--cited {target}: {anchor} names no heading, alias or id of {shown}; a heading renamed without "
-            "an alias leaves its citers as dead citations, which check-references lists"
+    if not absent and _page_target(page) and anchors is not None and anchor not in anchors:
+        # a heading, alias or id the page does not hold: its citers are dead citations
+        absent = (
+            f"--cited {target}: {anchor} names no heading, alias or id of {shown}, and no citation the check reads "
+            "names it; a heading renamed without an alias leaves its citers as dead citations, which "
+            "check-references and --cited list"
         )
-    return page, anchor, shown
+    return page, anchor, shown, absent
 
 
 def _cited_page(
     bound: Surfaces, pages: "_Pages", target: str, path: str, basis_root: Path | None, member: Any
-) -> tuple[Path, str]:
-    """The page and its shown name that the page part of a `--cited` target names."""
+) -> tuple[Path, str, str]:
+    """The page and its shown name that the page part of a `--cited` target names, and, where
+    it names nothing that is there, the error to give unless a citation the check reads names
+    it, the path from the root (else "")."""
     page: Path | None = None
     shown = ""
     direct = Path(os.path.normpath(bound.root / path))
@@ -5942,11 +5970,16 @@ def _cited_page(
                 + ", ".join(_shown(candidate, bound.root) for candidate in named)
                 + "; give its path from the Product's root"
             )
-        raise StdoError(
+        absent = (
             f"--cited {target}: {path} names no page: it is neither a path from the Product's root, "
-            "a page on a declared surface nor a standard of the method"
+            "a page on a declared surface nor a standard of the method, and no citation the check reads names "
+            f"{path} from the Product's root"
         )
-    return page, shown
+        if direct == bound.root:
+            raise StdoError(absent)
+        # not there: a target that moved or was removed, listed by its citations, read from the root
+        return direct, _shown(direct, bound.root), absent
+    return page, shown, ""
 
 
 def cited_by(
@@ -5956,8 +5989,10 @@ def cited_by(
     declared id (`<page>#<anchor>`) under any of its names and by the id the heading
     opens with, of one page and everything in it (`<page>`), or of one id (a bare
     token): the cost of a rename, move or removal before it, and after a rename that
-    left an alias, the citers still to update. A target that names nothing is an error.
-    `paths` narrows the listing to the citers under them, as it narrows the check."""
+    left an alias, the citers still to update. A target that does not exist is listed by
+    the citations of it the check reads, each dead; one that no citation the check reads
+    names is an error. `paths` narrows the listing to the citers under them, as it narrows
+    the check, and not what names a target that does not exist."""
     bound = definition_surfaces(definition)
     selected = [Path(value).resolve() for value in paths]
     for value in selected:
@@ -5973,10 +6008,12 @@ def cited_by(
     gone = (
         _gone_names(bound, pages, _Targets(), record, basis_root) if record is not None and not record.problem else _Gone()
     )
-    page, anchor, shown_target = _cited_target(bound, pages, target, basis_root, member, gone)
+    page, anchor, shown_target, absent = _cited_target(bound, pages, target, basis_root, member, gone)
+    # a name the record lists that is gone, or a heading its page does not hold: cited by the name
+    # it writes
     gone_name = page is not None and anchor is not None and (
         (_shown(page, bound.root), anchor) in set(gone.names) or _shown(page, bound.root) in gone.pages
-        or (_basis_standard(page, basis_root), anchor) in set(gone.basis)
+        or (_basis_standard(page, basis_root), anchor) in set(gone.basis) or bool(absent)
     )
     # where the cited page's names collide or an alias line is misplaced, the listing is
     # incomplete: it says so, and the command exits 2
@@ -6013,24 +6050,35 @@ def cited_by(
     token = _id_token(idents) if idents else None
     found: list[dict[str, Any]] = []
     _note_gone(targets, bound.root, gone, basis_root)
+
+    def cites(citation: Citation) -> bool:
+        # a citation is listed under the one heading it binds, or, where its words name
+        # several headings, under each of them; a gone name, by the name it writes
+        return citation.target == page and (
+            anchor is None
+            or (gone_name and citation.anchors[:1] == (anchor,))
+            or bool(names & ({targets.bound(citation)} | set(targets.ambiguous(citation))))
+        )
+
+    # whether a citation the check reads names a target that does not exist, under the paths
+    # given or not
+    named = False
     for path, text in sorted(pages.texts.items()):
-        if pages.place_of[path] in SKIPPED_PLACES or (selected and not any(_within(path, value) for value in selected)):
+        if pages.place_of[path] in SKIPPED_PLACES:
+            continue
+        if selected and not any(_within(path, value) for value in selected):
+            if absent and not named and page is not None:
+                named = any(cites(citation) for citation in _citations(bound, pages, path, basis_root, member, targets)[0])
             continue
         shown = _shown(path, bound.root)
         listed: list[dict[str, Any]] = []
         if page is not None:
             citations, _ = _citations(bound, pages, path, basis_root, member, targets)
-            # a citation is listed under the one heading it binds, or, where its words
-            # name several headings, under each of them; a gone name, by the name it writes
             listed.extend(
                 {"path": shown, "line": citation.line, "form": citation.form, "text": citation.text}
-                for citation in citations
-                if citation.target == page and (
-                    anchor is None
-                    or (gone_name and citation.anchors[:1] == (anchor,))
-                    or bool(names & ({targets.bound(citation)} | set(targets.ambiguous(citation))))
-                )
+                for citation in citations if cites(citation)
             )
+            named = named or bool(listed)
         if token is not None and path.suffix.lower() in _MARKDOWN_SUFFIXES:
             seen = {item["line"] for item in listed}
             # an id is cited where the check reads it as one: in a Markdown page's prose, never
@@ -6044,6 +6092,10 @@ def cited_by(
                 if number not in seen and number not in declaring
             )
         found.extend(sorted(listed, key=lambda item: item["line"]))
+    if absent and not named:
+        # a target that does not exist and that nothing the check reads names: an error, never an
+        # empty list
+        raise StdoError(absent)
     return {
         "kind": CITATIONS_KIND,
         "definition": str(bound.definition),

@@ -4112,8 +4112,13 @@ class InvisibleTargets(unittest.TestCase):
                 (3, "stock.md#hidden-shelf"), (4, "stock.md#fenced-shelf"), (5, "stock.md#fenced-anchor"),
                 (6, "stock.md#old-shelf"), (7, "stock.md#spanned-anchor"), (8, "SH-002"), (10, "SH-003"),
             ])
+            # a heading the page does not hold is listed by its dead citations (rc.16, item 2); one that
+            # nothing the check reads names is an error
+            listing = cited_by(definition, "specification/requirements/stock.md#hidden-shelf")
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                             [("specification/requirements/shopping.md", 3)])
             with self.assertRaises(StdoError):
-                cited_by(definition, "specification/requirements/stock.md#hidden-shelf")
+                cited_by(definition, "specification/requirements/stock.md#no-such-shelf")
 
 
 class CommonMarkCode(unittest.TestCase):
@@ -4160,8 +4165,12 @@ class CommonMarkCode(unittest.TestCase):
                     listing = cited_by(definition, "specification/requirements/policy.md#real")
                     self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
                                      [("specification/requirements/control.md", 4)])
+                    # the hidden anchor is no anchor of the page: its citer is listed, dead (rc.16, item 2)
+                    listing = cited_by(definition, "specification/requirements/policy.md#hidden")
+                    self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]],
+                                     [("specification/requirements/control.md", 3)])
                     with self.assertRaises(StdoError):
-                        cited_by(definition, "specification/requirements/policy.md#hidden")
+                        cited_by(definition, "specification/requirements/policy.md#no-such-anchor")
 
     def test_a_position_in_code_is_not_reported_and_one_after_it_is(self) -> None:
         text = "# Page\n\n````\n```\nthe table below\n````\nthe table below\n\nText.\n\n    the row above\n"

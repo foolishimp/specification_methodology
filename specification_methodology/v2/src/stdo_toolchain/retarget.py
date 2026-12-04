@@ -471,20 +471,25 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 plan.drops.add(f"{shown(move.old)}#{anchor}" if anchor else shown(move.old))
     if move.kind == "page" and move.old is not None and not old_alive:
         plan.drops.add(shown(move.old))
-    _own_links(bound, pages, targets, move, plan, basis_root, member)
+    _own_links(bound, pages, targets, move, plan, basis_root, member, moved)
     _mentions(bound, pages, move, plan)
     return plan
 
 
-def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any) -> None:
+def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any,
+               moved: Any) -> None:
     """A moved page's or section's own relative links, which named their files from the old
     place, and only those: the moved page whole, or, in a page a section moved to, the moved
     section, from its heading to the next heading of the same or a higher level. A link there that
     names from where it now stands another file than it named from the old place is re-based, so
     it names from the new place what it named from the old: a live link keeps resolving, and a
-    link dead before the move keeps naming the same missing file, for the check to report, and
-    never comes to resolve to another file because the page moved. Every other link of a
-    receiving page was there before the move, and is not touched."""
+    link dead before the move keeps naming the same missing file, for the check to report. A link
+    whose target is gone from the old place and that resolves from the new place, its target moved
+    with the text, is left as written and listed as kept (`moved` decides as the check's message
+    does), save a gone Markdown page the names record never listed while a record is read: that
+    one is re-based, and stays reported, so a link of a moved page never comes to resolve to
+    another page because the page moved. Every other link of a receiving page was there before the
+    move, and is not touched."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
@@ -524,6 +529,15 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
                 continue
             item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
+            if (not targets.exists(target) and targets.resolves(citation)
+                    and not (moved.unknown(target) and moved.recorded_names and rb._markdown(target))):
+                # its target is gone from the old place and is there from the new place: moved with
+                # the text, by the same hand. Re-based, the link would turn dead
+                plan.kept.append({**item, "reason": (
+                    f"{rb._shown(target, bound.root)}, which it named from the old place, is gone, and from the new "
+                    f"place it names {rb._shown(citation.target, bound.root)}: left as written, as a target moved "
+                    "with the text")})
+                continue
             written = text[citation.span[0] : citation.span[1]]
             value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:

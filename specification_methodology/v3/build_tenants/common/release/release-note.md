@@ -452,17 +452,33 @@ listed with the reason. Changes in this cut an adopter can meet:
   citation of the moved place. It re-bases the moved page's or section's
   own relative links, so each names from the new place what it named from
   the old: a link dead before the move keeps naming the same missing target
-  and stays reported, and never comes to resolve to another file because
-  the page moved. A link to a file moved by hand with the page is re-based
-  to the old place too: the check then reports it, and `stdo retarget` of
-  that file, which the message names, rewrites it. It reads every rewrite
+  and stays reported. A link whose target is gone from the old place and
+  resolves from the new, a file or a page the names record lists moved by
+  hand with the page, is left as written and listed as kept with the old
+  place it named; a link to a gone page the names record never listed is
+  re-based and stays reported, so none comes to resolve to another page
+  because the page moved. It reads every rewrite
   back before writing, and keeps the old page in the names record while a
   mention still names it, exiting 1;
   the check then reports the kept name, with the mention, until the mention
   is rewritten.
 - `--cited <id>` lists an id only where the check reads it as one: in the
   prose of a Markdown page, never in code, a comment, a link or a generated
-  region, nor in a file that is no Markdown page.
+  region, nor in a file that is no Markdown page; `--cited` of a heading or
+  a page lists the id it opens with or declares the same way. An id held
+  only where the check reads none is refused, exit 2, as an id no page
+  declares or holds.
+- `--cited` of a target that does not exist, a page, file or folder not
+  there, named by its path from the Product's root, or a heading, alias or
+  id its page does not hold, lists the dead citations of it the check
+  reports, and exits 0; it is an error, exit 2, only where no citation the
+  check reads names it.
+- A marker line opens a generated region only where its writer places it
+  and as its writer writes it: the frame generator's pairs in
+  `standards/README.md` beside `frames/FRAME_INPUTS.json`, and the
+  bootstrap block in a declared target, each marker alone on its line, one
+  pair. Elsewhere, or with spaces or text beside it, the lines after it are
+  read, and a dead citation there is reported.
 - An error inside `check-references`, `record-names` or `retarget` that is
   not the manager's own exits 2, as an invalid report does, never 1, which
   means a breach; it names itself a defect of the manager and prints its
