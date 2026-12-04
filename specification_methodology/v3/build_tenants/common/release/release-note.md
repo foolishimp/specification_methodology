@@ -455,9 +455,10 @@ listed with the reason. Changes in this cut an adopter can meet:
   and stays reported. A link whose target is gone from the old place and
   resolves from the new, a file or a page the names record lists moved by
   hand with the page, is left as written and listed as kept with the old
-  place it named; a link to a gone page the names record never listed is
-  re-based and stays reported, so none comes to resolve to another page
-  because the page moved. It reads every rewrite
+  place it named, for the author to check: a target removed rather than
+  moved, beside a namesake at the new place, looks the same. A link to a
+  gone page the names record never listed is re-based and stays reported.
+  It reads every rewrite
   back before writing, and keeps the old page in the names record while a
   mention still names it, exiting 1;
   the check then reports the kept name, with the mention, until the mention

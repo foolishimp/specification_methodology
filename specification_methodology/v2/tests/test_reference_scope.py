@@ -633,8 +633,13 @@ class ScopeFindings(unittest.TestCase):
                                                "--cited", target)
                 self.assertEqual(code, 0, text)
                 self.assertEqual(listed(self.definition, target), [(page, line)])
+        # a path from the root that leaves it names a target outside the root, as the check reads the link
+        outside = self.page("outside.md", "# Outside\n\nSee [out](../../../outside.json).\n")
+        self.assertEqual(breaches_at(report_of(self.definition), outside), [3])
+        self.assertEqual(listed(self.definition, "../outside.json"), [(outside, 3)])
         for target, words in (
             # a name alone names a page that is there; a target not there is named from the root
+            ("../nothing.json", "names no page"),
             ("notes.txt", "names no page"),
             (f"{REQUIREMENTS}/nothing.md", "names no page"),
             (f"{REQUIREMENTS}/water.md#no-such-heading", "names no heading, alias or id"),

@@ -811,10 +811,11 @@ with the old page's name before a comma or is its file name, and, in the
 moved page or section alone, each relative link, so that it names from the
 new place what it named from the old: a link dead before the move keeps
 naming the same missing target and stays reported. A link whose target is
-gone from the old place and resolves from the new, moved with the text, is
-left as written and listed as kept, but for a gone page the names record
-never listed, which is re-based and stays reported, so none comes to
-resolve to another page because the page moved; no link in text that did
+gone from the old place and resolves from the new, as one moved with the
+text, is left as written and listed as kept with the old place it named,
+for the author to check, since a target removed rather than moved, beside
+a namesake at the new place, looks the same; a gone page the names record
+never listed is re-based and stays reported; no link in text that did
 not move is rewritten, but a citation of the moved place. A folder's
 move rewrites the links to the folder; a link into it is a dead citation
 whose message names its own move. Each rewrite is read back first: one that
