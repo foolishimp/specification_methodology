@@ -8,3 +8,6 @@
 - [Decisions of the build](DECISIONS.md): what the requirements, the
   computational algorithms and the calculus leave open, and how each
   requirement is met.
+- [The method's names record](NAMES_RECORD.md): how the framework has the
+  method's manager write the record, notes it and commits it alone, as a
+  calculus: carrier sets, operations, laws and every cell.
