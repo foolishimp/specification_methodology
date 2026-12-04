@@ -1,0 +1,7 @@
+'Use `code` here': reader use-code-here, check use-code-here, equal
+'Use `<b>` here': reader use--here, check use-b-here, DIFFER
+'A *b* c': reader a-b-c, check a-b-c, equal
+'A <span>tag</span> c': reader a-tag-c, check a-tag-c, equal
+'A _b_ c': reader a-_b_-c, check a-b-c, DIFFER
+'A \\<b\\> c': reader a--c, check a-b-c, DIFFER
+'Fish &amp; chips': reader fish--chips, check fish--chips, equal

@@ -1,0 +1,175 @@
+[
+  {
+    "name": "export-source",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 595deb640549ee587b24a11abccf442404a53da3 -- specification_methodology/v2 ':(exclude,glob)**/comments/codex/**' | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/source"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-source-export",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/source -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build",
+    "exit": 0
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/venv"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install-build-dependencies",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+      "--require-hashes",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/build-requirements.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "wheel",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/venv/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-build-isolation",
+      "--no-deps",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--wheel-dir",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/dist",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/source/specification_methodology/v2"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "copy-wheel-asset",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/manager-build/dist/stdo_toolchain-3.3.0rc17-py3-none-any.whl",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo_toolchain-3.3.0rc17-py3-none-any.whl"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17",
+    "exit": 0
+  },
+  {
+    "name": "runtime",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.17/tools/runtime_bundle.py",
+      "--predecessor-dir",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001",
+      "--additions-dir",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC12_2026-12-04/runtime-additions",
+      "--wheel",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo_toolchain-3.3.0rc17-py3-none-any.whl",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/runtime/build"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "wheel-content-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/bin/check_wheel.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo_toolchain-3.3.0rc17-py3-none-any.whl",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "595deb640549ee587b24a11abccf442404a53da3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "copy-runtime-asset",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/runtime/stdo-manager-runtime-v3.3.0-rc.17-macos-arm64-cp313.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo-manager-runtime-v3.3.0-rc.17-macos-arm64-cp313.zip"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17",
+    "exit": 0
+  },
+  {
+    "name": "copy-constraints-asset",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/runtime/build/constraints-python313.txt",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo-manager-constraints-v3.3.0-rc.17-python313.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17",
+    "exit": 0
+  },
+  {
+    "name": "copy-manifest-asset",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/store1/releases/v3.3.0-rc.17/manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo-v3.3.0-rc.17-manifest.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17",
+    "exit": 0
+  }
+]

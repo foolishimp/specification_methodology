@@ -1,0 +1,115 @@
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.17/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/store-moved/releases/v3.3.0-rc.17/standards",
+    "read": true
+  },
+  "breach_count": 0,
+  "breaches": [],
+  "by_file": {},
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/cases/moved-rc7/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 9,
+  "files_with_breaches": 0,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/design/README.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/cases/moved-rc7",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": true
+}

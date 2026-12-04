@@ -1,0 +1,22 @@
+{
+ "change": "add-cited",
+ "written": true,
+ "hand_edits": 2,
+ "edits": [
+  {
+   "file": "specification/requirements/fees.md",
+   "new": "# Fees\n\n## Fee bands\n\nEach berth pays the band its length falls in.\n",
+   "hand_edits": [
+    "the new page"
+   ]
+  },
+  {
+   "file": "specification/requirements/README.md",
+   "old": null,
+   "new": "\nFees are set by [the fee bands](fees.md#fee-bands), as [the fees page](fees.md) states.\n",
+   "hand_edits": [
+    "the citing sentence"
+   ]
+  }
+ ]
+}

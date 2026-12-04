@@ -1,0 +1,17 @@
+== ids: 7 commands, exits 0 0 0 0 0 0 2 
+== declared-never: 5 commands, exits 0 0 1 1 1 
+== declared-recorded: 6 commands, exits 0 0 0 1 0 1 
+== own-links: 6 commands, exits 0 0 1 0 0 1 
+$ stdo retarget --definition stdo_default.json specification/requirements/a/x.md specification/requirements/b/x.md --write
+change: specification/requirements/c.md:3: a/x.md -> b/x.md
+kept: specification/requirements/b/x.md:3: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/notes.txt: left as written, as a target moved with the text
+### file specification/requirements/b/x.md
+== co-move: 7 commands, exits 0 0 0 0 0 0 0 
+== generated-region-markers: 5 commands, exits 0 0 1 0 1 
+== gone-file-cited: 9 commands, exits 0 0 1 0 0 0 2 2 2 
+== withdrawn-reuse: 9 commands, exits 0 0 2 0 0 2 1 1 0 
+== withdrawn-last-of-form: 4 commands, exits 0 0 0 1 
+== withdrawn-restore: 7 commands, exits 0 0 0 1 0 1 2 
+== withdrawn-old-shape: 6 commands, exits 0 0 0 0 0 0 
+== withdrawn-merged: 7 commands, exits 0 0 0 0 2 0 1 
+exit 0

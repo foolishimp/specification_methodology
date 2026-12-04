@@ -1,0 +1,16 @@
+test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it (test_reference_binding.WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it) ... ok
+test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach (test_reference_binding.WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach) ... ok
+test_a_merged_record_keeps_every_id_either_side_withdrew (test_reference_binding.WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew) ... ok
+test_a_record_without_the_withdrawn_set_reads_as_an_empty_set (test_reference_binding.WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set) ... ok
+test_a_withdrawn_id_keeps_its_form_known (test_reference_binding.WithdrawnIds.test_a_withdrawn_id_keeps_its_form_known) ... ok
+test_an_id_no_kept_page_declares_is_withdrawn_unasked (test_reference_binding.WithdrawnIds.test_an_id_no_kept_page_declares_is_withdrawn_unasked) ... ok
+test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other (test_reference_binding.WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other) ... ok
+test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) ... ok
+test_the_design_page_is_the_tables_one_source (test_reference_scope.ScopeTable.test_the_design_page_is_the_tables_one_source)
+The outcome table has one source, the design page: the rows run here are read from it, ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.844s
+
+OK
+exit 0

@@ -1,0 +1,448 @@
+{
+  "adoption_recorded": false,
+  "basis": "stdo://releases/v3.3.0-rc.17/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/store-moved/releases/v3.3.0-rc.17/standards",
+    "read": true
+  },
+  "breach_count": 26,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as SDLC_DEFAULTS, Selected default flow, which the check resolves against the basis: SDLC_DEFAULTS.md, which the link's path names, does not exist, and the basis's standards/SDLC_DEFAULTS.md is the method's",
+      "kind": "dead-citation",
+      "line": 32,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../SDLC_DEFAULTS.md#selected-default-flow"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: TICKETS, From carrier to execution, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of TICKETS's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 88,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as TICKETS, Carrier selection, which the check resolves against the basis: TICKETS.md, which the link's path names, does not exist, and the basis's standards/TICKETS.md is the method's",
+      "kind": "dead-citation",
+      "line": 88,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../TICKETS.md#carrier-selection"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as TICKETS, Recorded judgment and owner-ruling continuity, which the check resolves against the basis: TICKETS.md, which the link's path names, does not exist, and the basis's standards/TICKETS.md is the method's",
+      "kind": "dead-citation",
+      "line": 89,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../TICKETS.md#recorded-judgment-and-owner-ruling-continuity"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Context construction under an envelope, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 2",
+      "kind": "section-number",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a72"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard in plain words, ACTIVATION, Context construction under an envelope, as the basis's plugins/spec/references/HEADING_MAP.md gives it: the link names ACTIVATION.md, a standard of the method, from a place the Product does not hold",
+      "kind": "numbered-anchor",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#2-context-construction-under-an-envelope"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as ACTIVATION, Context construction under an envelope, which the check resolves against the basis: ACTIVATION.md, which the link's path names, does not exist, and the basis's standards/ACTIVATION.md is the method's, as the basis's plugins/spec/references/HEADING_MAP.md gives it",
+      "kind": "dead-citation",
+      "line": 90,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#2-context-construction-under-an-envelope"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard in plain words, ACTIVATION, Work state and restart, as the basis's plugins/spec/references/HEADING_MAP.md gives it: the link names ACTIVATION.md, a standard of the method, from a place the Product does not hold",
+      "kind": "numbered-anchor",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#5-work-state-and-restart"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as ACTIVATION, Work state and restart, which the check resolves against the basis: ACTIVATION.md, which the link's path names, does not exist, and the basis's standards/ACTIVATION.md is the method's, as the basis's plugins/spec/references/HEADING_MAP.md gives it",
+      "kind": "dead-citation",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#5-work-state-and-restart"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard in plain words, ACTIVATION, Closed result and reuse, as the basis's plugins/spec/references/HEADING_MAP.md gives it: the link names ACTIVATION.md, a standard of the method, from a place the Product does not hold",
+      "kind": "numbered-anchor",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#7-closed-result-and-reuse"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as ACTIVATION, Closed result and reuse, which the check resolves against the basis: ACTIVATION.md, which the link's path names, does not exist, and the basis's standards/ACTIVATION.md is the method's, as the basis's plugins/spec/references/HEADING_MAP.md gives it",
+      "kind": "dead-citation",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#7-closed-result-and-reuse"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Work state and restart, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Applicability, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 131,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 1"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: EXECUTIVE_BASELINE, Profile terms, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of EXECUTIVE_BASELINE's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 156,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Hard stops, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 165,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 4"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: EXECUTIVE_BASELINE, Profile terms, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of EXECUTIVE_BASELINE's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 170,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Step results and disposition, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 3",
+      "kind": "section-number",
+      "line": 184,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a73"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the standard of the method in plain words, such as ACTIVATION, Disposition, which the check resolves against the basis: ACTIVATION.md, which the link's path names, does not exist, and the basis's standards/ACTIVATION.md is the method's",
+      "kind": "dead-citation",
+      "line": 184,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "../ACTIVATION.md#disposition"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: EVALUATION, When a finding blocks promotion, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 190,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 5"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: EVALUATION, Acceptance, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of EVALUATION's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 194,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Admission, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 244,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 1"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: REFERENCE_FRAME, Operational full coverage, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 262,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 8"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Closed result and reuse, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 7",
+      "kind": "section-number",
+      "line": 275,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 7"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Closed result and reuse, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 7",
+      "kind": "section-number",
+      "line": 300,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 7"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the section by its heading: ACTIVATION, Acquisition, the heading the line names after the number",
+      "kind": "section-number",
+      "line": 315,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "section 2"
+    },
+    {
+      "in_code": false,
+      "instead": "cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 44,
+      "path": "stdo_default.json",
+      "text": "#/constitution/entrypoints/0"
+    }
+  ],
+  "by_file": {
+    "specification/REFERENCE_FRAME_BASIS.md": {
+      "content-digest": 0,
+      "dead-citation": 7,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 3,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 15,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    },
+    "stdo_default.json": {
+      "content-digest": 0,
+      "dead-citation": 0,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 1,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/cases/moved-rc7/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 9,
+  "files_with_breaches": 2,
+  "files_with_notes": 2,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "path": "stdo_default.names.json",
+    "read": false,
+    "reason": "no names record, so no heading renamed without an alias, page removed or id removed that a citation does not show is judged; `stdo record-names --definition stdo_default.json --write` writes it"
+  },
+  "not_read": [],
+  "note_count": 12,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 5,
+    "release-version": 1,
+    "section-number": 6,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whose version this is; if the Product depends on it, a third party's version lives in its binding place, a package manifest or the page what.dependencies locates, and this Product's own version in its package manifest; name the place, not the value",
+      "kind": "release-version",
+      "line": 4,
+      "path": "specification/PRODUCT.md",
+      "text": "v3.3.0-rc.7"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 26,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "authorities above"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 40,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "exact method basis above"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite this page's heading by a same-page link, [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy), which the check resolves and an alias keeps through a rename; a direction names a place an edit moves",
+      "kind": "ordinal",
+      "line": 46,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "Technical Triage And Promotion Policy below"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading: TICKETS, Authority, judgment, closure and state, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of TICKETS's earlier numbered heading 7",
+      "kind": "section-number",
+      "line": 89,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading: ACTIVATION, Work state and restart, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 5",
+      "kind": "section-number",
+      "line": 91,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a75"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading: ACTIVATION, Closed result and reuse, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 7",
+      "kind": "section-number",
+      "line": 92,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading: ACTIVATION, Closed result and reuse, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 7",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a77"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading: ACTIVATION, Context construction under an envelope, as the basis's plugins/spec/references/HEADING_MAP.md gives the present heading of ACTIVATION's earlier numbered heading 2",
+      "kind": "section-number",
+      "line": 110,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a72"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the section by its heading, with the member's name: the line names no member, so its number names no section a reader can find",
+      "kind": "section-number",
+      "line": 112,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "\u00a76"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 201,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "topology below"
+    },
+    {
+      "in_code": false,
+      "instead": "a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position",
+      "kind": "ordinal",
+      "line": 268,
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "text": "inventory above"
+    }
+  ],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/design/README.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/cases/moved-rc7",
+  "standing": "measure",
+  "standing_reason": "measure: this Product has not recorded adoption of the reference rule",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 7,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 3,
+    "numbered-heading": 0,
+    "ordinal": 1,
+    "release-version": 0,
+    "section-number": 15,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}

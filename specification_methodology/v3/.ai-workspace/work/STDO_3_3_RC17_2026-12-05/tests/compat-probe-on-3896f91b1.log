@@ -1,0 +1,6 @@
+keys as written: ['kind', 'generated', 'definition', 'pages', 'ids']
+JSON with withdrawn: valid True breaches 0 record current
+after an earlier manager's write, withdrawn kept: False
+merged, withdrawn after ids: ids read ['REQ-LOAN-001', 'REQ-LOAN-002']
+merged, withdrawn before pages: ids read ['REQ-LOAN-001']
+retarget of an id no page declares: refused: StdoError retarget: REQ-LOAN-002 opens no heading of the Product, so no link names it by an anchor

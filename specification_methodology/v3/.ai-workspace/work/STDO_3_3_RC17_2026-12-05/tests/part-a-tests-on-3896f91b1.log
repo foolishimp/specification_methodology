@@ -1,0 +1,180 @@
+test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it (test_reference_binding.WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it) ... FAIL
+test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach (test_reference_binding.WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach) ... FAIL
+test_a_merged_record_keeps_every_id_either_side_withdrew (test_reference_binding.WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew) ... FAIL
+test_a_record_without_the_withdrawn_set_reads_as_an_empty_set (test_reference_binding.WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set) ... FAIL
+test_a_withdrawn_id_keeps_its_form_known (test_reference_binding.WithdrawnIds.test_a_withdrawn_id_keeps_its_form_known) ... FAIL
+test_an_id_no_kept_page_declares_is_withdrawn_unasked (test_reference_binding.WithdrawnIds.test_an_id_no_kept_page_declares_is_withdrawn_unasked) ... FAIL
+test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other (test_reference_binding.WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other) ... usage: stdo [-h] [--store STORE] [--version]
+            {install,list,resolve,verify,manifest,status,sync,adopt,cohort-update,bootstrap,check-references,record-names,retarget,fleet} ...
+stdo: error: unrecognized arguments: --restore REQ-LOAN-001
+FAIL
+test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) ... 
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=37, operation='check-references') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=37, operation='record-names') ... FAIL
+test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) ... ERROR
+test_the_design_page_is_the_tables_one_source (test_reference_scope.ScopeTable.test_the_design_page_is_the_tables_one_source)
+The outcome table has one source, the design page: the rows run here are read from it, ... ok
+test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead)
+The named-command law, against the state before the move as the names record witnesses ... 
+  test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/a/x.md', new='specification/requirements/b/x.md')
+The named-command law, against the state before the move as the names record witnesses ... FAIL
+test_f3_a_moved_pages_dead_link_stays_dead_and_reported (test_reference_scope.ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported)
+Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead ... ok
+
+======================================================================
+ERROR: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1457, in test_each_row_on_real_files
+    observed = observe(number)
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1428, in observe
+    return globals()[f"row_{number}"](Bench(Path(temporary)))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1411, in row_38
+    restored = record_names(b.definition, write=True, restore=["REQ-LOAN-002"], store=b.store)
+TypeError: record_names() got an unexpected keyword argument 'restore'. Did you mean 'store'?
+
+======================================================================
+FAIL: test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it (test_reference_binding.WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7979, in test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it
+    self.assertIn("REQ-LOAN-002 was withdrawn", advice)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REQ-LOAN-002 was withdrawn' not found in "cite an id a page declares, or declare this one at its element, a heading, a list item or a table's Id column: no page of this Product declares REQ-LOAN-002, an id of the form of REQ-LOAN-001"
+
+======================================================================
+FAIL: test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach (test_reference_binding.WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7927, in test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach
+    self.assertEqual(check_references(definition)["breaches"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'stdo_default.names.json', 'line[694 chars]me'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'path': 'stdo_default.names.json', 'line': 38, 'kind': 'dead-citation', 'text': 'specification/requirements/loans.md#req-loan-002-terms', 'in_code': False, 'instead': 'where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-terms"></a>, on the line directly after it in specification/requirements/loans.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-terms` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-terms`: the names record lists req-loan-002-terms, which specification/requirements/loans.md holds under no name'}
+
+Diff is 931 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_a_merged_record_keeps_every_id_either_side_withdrew (test_reference_binding.WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 8060, in test_a_merged_record_keeps_every_id_either_side_withdrew
+    self.assertEqual(recorded.get("withdrawn"), ["OPS-001", "REQ-LOAN-002"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != ['OPS-001', 'REQ-LOAN-002']
+
+======================================================================
+FAIL: test_a_record_without_the_withdrawn_set_reads_as_an_empty_set (test_reference_binding.WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 8039, in test_a_record_without_the_withdrawn_set_reads_as_an_empty_set
+    self.assertEqual(list(self.recorded(definition)), ["kind", "generated", "definition", "withdrawn", "pages", "ids"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['kind', 'generated', 'definition', 'pages', 'ids'] != ['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids']
+
+First differing element 3:
+'pages'
+'withdrawn'
+
+Second list contains 1 additional elements.
+First extra element 5:
+'ids'
+
+- ['kind', 'generated', 'definition', 'pages', 'ids']
++ ['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids']
+?                                     +++++++++++++
+
+
+======================================================================
+FAIL: test_a_withdrawn_id_keeps_its_form_known (test_reference_binding.WithdrawnIds.test_a_withdrawn_id_keeps_its_form_known)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 8003, in test_a_withdrawn_id_keeps_its_form_known
+    self.assertEqual(sorted(dead), ["OPS-001", "OPS-007"], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['OPS-001', 'OPS-007']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'OPS-001'
+
+- []
++ ['OPS-001', 'OPS-007'] : 0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_an_id_no_kept_page_declares_is_withdrawn_unasked (test_reference_binding.WithdrawnIds.test_an_id_no_kept_page_declares_is_withdrawn_unasked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7959, in test_an_id_no_kept_page_declares_is_withdrawn_unasked
+    self.assertEqual(self.recorded(definition).get("withdrawn"), ["ADR-001", "DEC-001"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != ['ADR-001', 'DEC-001']
+
+======================================================================
+FAIL: test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other (test_reference_binding.WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 8015, in test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=37, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1460, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'breach; the message does not say it was withdrawn and names a command' != 'breach; the message says it was withdrawn and names no command'
+- breach; the message does not say it was withdrawn and names a command
+?                     ---------                               ^
++ breach; the message says it was withdrawn and names no command
+?                        +                            ^^
+ : Id form → an id the names record lists as withdrawn
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=37, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1460, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not kept withdrawn' != 'kept withdrawn'
+- not kept withdrawn
+? ----
++ kept withdrawn
+ : Id form → an id the names record lists as withdrawn
+
+======================================================================
+FAIL: test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/a/x.md', new='specification/requirements/b/x.md')
+The named-command law, against the state before the move as the names record witnesses
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1688, in test_no_command_a_message_names_turns_a_live_citation_dead
+    self.assertLessEqual(len(dead_after), len(dead_before), text + "\n" + render_text(after))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 not less than or equal to 1 : change: specification/requirements/b/x.md:7: lost.md -> ../a/lost.md
+change: specification/requirements/m.md:3: a/x.md -> b/x.md
+kept: specification/requirements/b/x.md:3: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/notes.txt: left as written, as a target moved with the text
+kept: specification/requirements/b/x.md:5: terms.md#words: specification/requirements/a/terms.md, which it named from the old place, is gone, and from the new place it names specification/requirements/b/terms.md: left as written, as a target moved with the text
+names record: dropped specification/requirements/a/x.md
+2 citations rewritten in 2 files
+
+specification/requirements/b/x.md:7: dead-citation: ../a/lost.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/lost.md <new page> --write` rewrites every citer of it: specification/requirements/a/lost.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+stdo_default.names.json:31: dead-citation: specification/requirements/a/terms.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/a/terms.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/a/terms.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/a/terms.md`: the names record lists specification/requirements/a/terms.md, which no declared surface reads now
+2 breaches in 2 of 17 checked files; checked files by place: authored 15, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.466s
+
+FAILED (failures=10, errors=1)
+exit 1

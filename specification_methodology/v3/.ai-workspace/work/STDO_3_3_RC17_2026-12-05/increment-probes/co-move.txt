@@ -1,0 +1,50 @@
+$ stdo --version
+stdo 3.3.0rc17
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/x.md#x
+add: specification/requirements/c.md#c
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo retarget --definition stdo_default.json specification/requirements/a/x.md specification/requirements/b/x.md --write
+change: specification/requirements/c.md:3: a/x.md -> b/x.md
+kept: specification/requirements/b/x.md:3: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/notes.txt: left as written, as a target moved with the text
+names record: dropped specification/requirements/a/x.md
+1 citations rewritten in 1 files
+[exit=0]
+### file specification/requirements/b/x.md
+# X
+
+See [the notes](notes.txt).
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+### after the page's retarget: expect notes.txt left as written, listed as kept, and no breach
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### no command named for b/x.md
+### file specification/requirements/b/x.md
+# X
+
+See [the notes](notes.txt).
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

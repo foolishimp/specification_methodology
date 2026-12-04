@@ -1,0 +1,106 @@
+# git archive of 2504bf330 (3896f91b1's code with the design pages and tests written first) into rc.17-work/recheck-b; PluginReader, HeadingAliases, DesignCodeUnits
+test_an_id_at_a_paragraph_opening_is_resolved_by_the_check_in_the_section_the_reader_reads (test_reference_binding.PluginReader.test_an_id_at_a_paragraph_opening_is_resolved_by_the_check_in_the_section_the_reader_reads)
+The check resolves a citation of an id at a paragraph's opening; the reader reads that ... ok
+test_the_reader_and_the_check_find_the_same_headings_in_every_shipped_page (test_reference_binding.PluginReader.test_the_reader_and_the_check_find_the_same_headings_in_every_shipped_page) ... ok
+test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) ... 
+  test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Use [the guide](x.md) daily') ... FAIL
+  test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Fish &amp; chips') ... FAIL
+  test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='![a map](m.png) of the pond') ... FAIL
+  test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='See <https://example.org/a>') ... FAIL
+  test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Café menu') ... FAIL
+test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph (test_reference_binding.PluginReader.test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph) ... ok
+test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager (test_reference_binding.PluginReader.test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager)
+The call ACTIVATION, Acquisition gives, on a basis the manager verifies, and its refusal ... ok
+test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them (test_reference_binding.PluginReader.test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them) ... ok
+test_the_reader_reads_every_standard_and_frame_the_payload_ships (test_reference_binding.PluginReader.test_the_reader_reads_every_standard_and_frame_the_payload_ships) ... ok
+test_the_reader_refuses_a_div_block (test_reference_binding.PluginReader.test_the_reader_refuses_a_div_block) ... ok
+test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds (test_reference_binding.PluginReader.test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds)
+A list marker, or a quote marker the paragraph before lacks, opens a block of its own: ... ok
+test_the_reader_refuses_a_lone_tag_line_wherever_it_stands (test_reference_binding.PluginReader.test_the_reader_refuses_a_lone_tag_line_wherever_it_stands)
+One complete tag alone on its line opens an HTML block that runs to the next blank ... ok
+test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading (test_reference_binding.PluginReader.test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading)
+CommonMark ends the item or the quote at the unmarked line, where the second tag ... ok
+test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading (test_reference_binding.PluginReader.test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading) ... ok
+test_the_reader_refuses_an_autolink_that_opens_a_paragraph (test_reference_binding.PluginReader.test_the_reader_refuses_an_autolink_that_opens_a_paragraph) ... ok
+test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph (test_reference_binding.PluginReader.test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph) ... ok
+test_the_reader_refuses_script_that_continues_a_paragraph (test_reference_binding.PluginReader.test_the_reader_refuses_script_that_continues_a_paragraph) ... ok
+test_the_reader_refuses_words_two_headings_hold (test_reference_binding.PluginReader.test_the_reader_refuses_words_two_headings_hold) ... ok
+test_a_dead_heading_citation_leads_with_the_alias (test_reference_binding.HeadingAliases.test_a_dead_heading_citation_leads_with_the_alias)
+The message leads with the remedy that costs least: one alias line at the renamed ... ok
+test_a_rename_that_leaves_its_alias_changes_no_citer (test_reference_binding.HeadingAliases.test_a_rename_that_leaves_its_alias_changes_no_citer) ... ok
+test_a_rename_without_its_alias_reports_each_citer (test_reference_binding.HeadingAliases.test_a_rename_without_its_alias_reports_each_citer) ... ok
+test_an_alias_that_names_another_heading_makes_the_report_invalid (test_reference_binding.HeadingAliases.test_an_alias_that_names_another_heading_makes_the_report_invalid) ... ok
+test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name (test_reference_binding.HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name)
+ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section. An ... ok
+test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) ... ok
+
+======================================================================
+FAIL: test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Use [the guide](x.md) daily')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17-work/recheck-b/old/specification_methodology/v2/tests/test_reference_binding.py", line 2574, in test_the_reader_gives_heading_words_the_anchor_the_check_gives_them
+    self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'use-the-guidexmd-daily' != 'use-the-guide-daily'
+- use-the-guidexmd-daily
+?              ---
++ use-the-guide-daily
+
+
+======================================================================
+FAIL: test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Fish &amp; chips')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17-work/recheck-b/old/specification_methodology/v2/tests/test_reference_binding.py", line 2574, in test_the_reader_gives_heading_words_the_anchor_the_check_gives_them
+    self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fish-amp-chips' != 'fish--chips'
+- fish-amp-chips
+?      ---
++ fish--chips
+
+
+======================================================================
+FAIL: test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='![a map](m.png) of the pond')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17-work/recheck-b/old/specification_methodology/v2/tests/test_reference_binding.py", line 2574, in test_the_reader_gives_heading_words_the_anchor_the_check_gives_them
+    self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a-mapmpng-of-the-pond' != 'a-map-of-the-pond'
+- a-mapmpng-of-the-pond
+?      ----
++ a-map-of-the-pond
+
+
+======================================================================
+FAIL: test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='See <https://example.org/a>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17-work/recheck-b/old/specification_methodology/v2/tests/test_reference_binding.py", line 2574, in test_the_reader_gives_heading_words_the_anchor_the_check_gives_them
+    self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'see-' != 'see-httpsexampleorga'
+- see-
++ see-httpsexampleorga
+
+
+======================================================================
+FAIL: test_the_reader_gives_heading_words_the_anchor_the_check_gives_them (test_reference_binding.PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them) (words='Café menu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17-work/recheck-b/old/specification_methodology/v2/tests/test_reference_binding.py", line 2574, in test_the_reader_gives_heading_words_the_anchor_the_check_gives_them
+    self.assertEqual(reader.anchor(words), reference_binding._anchor_slug(words))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cafe-menu' != 'café-menu'
+- cafe-menu
+?    ^
++ café-menu
+?    ^
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 11.511s
+
+FAILED (failures=5)
+exit 1

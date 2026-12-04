@@ -1,0 +1,21 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite2.md#cite
+add: specification/requirements/fees2.md#fees
+add: specification/requirements/fees2.md#scope
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+### unrelated.md added, not recorded; fees2.md moved by hand to moved/fees2.md
+### names record lines naming unrelated.md before retarget: 0
+$ stdo retarget --definition stdo_default.json specification/requirements/fees2.md specification/requirements/moved/fees2.md --write
+change: specification/requirements/cite2.md:3: fees2.md -> moved/fees2.md
+names record: dropped specification/requirements/fees2.md
+1 citations rewritten in 1 files
+[exit=0]
+### names record lines naming unrelated.md after retarget: 2
+    "specification/requirements/unrelated.md": [
+      "unrelated"
+$ stdo record-names --definition stdo_default.json
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
