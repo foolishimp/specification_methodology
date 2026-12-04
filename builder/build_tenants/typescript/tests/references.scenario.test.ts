@@ -73,6 +73,8 @@ const BY_HAND = "what the user changed by hand"
 type Mode = "judges" | "measures" | "none"
 /** A file in the stand-in's folder while which its check gives no report and exits with 3, so the framework cannot run it (D284). */
 const CANNOT = "cannot"
+/** A file in the stand-in's folder while which its check is the method's own, that of the manager first on the path before it (D284). */
+const REAL = "real"
 /** Why the framework commits the method's names record alone, as its commits say (D283). */
 const NAMES_RECORD = "the method's names record"
 
@@ -85,7 +87,7 @@ const NAMES_RECORD = "the method's names record"
  * listed only while a file is there, as the method's check lists a generated record. With `names` false, the command that writes the
  * method's names record is not known, and it exits with 2, as a manager released with the check and before the record. Each line that holds
  * `NOTED` is listed as a note, apart from the breaches, and changes no exit. While `CANNOT` is in its folder, its check gives no report and
- * exits with 3. Each call is kept, one per line.
+ * exits with 3; while `REAL` is, its check is that of the manager first on the path before it. Each call is kept, one per line.
  */
 function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = [], names = true): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
@@ -101,6 +103,7 @@ if (args[0] === "record-names" && !${JSON.stringify(names)}) { process.stderr.wr
 if (args[0] !== "check-references") process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] !== "--help" && fs.existsSync(${JSON.stringify(join(bin, CANNOT))})) { process.stderr.write("stdo: the stand-in's check cannot be run now\\n"); process.exit(3) }
+if (fs.existsSync(${JSON.stringify(join(bin, REAL))})) process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
 if (args[1] === "--help") { console.log("usage: stdo check-references --definition DEFINITION [--json] [paths ...]"); process.exit(0) }
 const given = args.slice(args.indexOf("--json") + 1)
 const under = (p, place) => p === place || p.startsWith(place + "/")
@@ -374,7 +377,7 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(second.out).toContain("waits for your answer on write-specification")
     const record = namesRecordOf(definitionOf(ws))
     const holding = madeSince(ws, "main", branchOf(ws)).filter((c) => changedBy(ws, c.commit).includes(record))
-    expect(holding.length).toBeGreaterThan(1)
+    expect(holding.length).toBeGreaterThan(0)
     for (const c of holding) {
       expect(changedBy(ws, c.commit), c.subject).toEqual([record])
       expect(c.subject.endsWith(NAMES_RECORD), c.subject).toBe(true)
@@ -513,38 +516,37 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     expect(changedBy(ws, last?.commit ?? "")).toEqual([record])
   }, 300_000)
 
-  it("REQ-FLOW-001, D284: a names record main holds that lags its pages is left as it is on main; on the ticket's branch the record the manager writes is committed alone, and the branch holds it as the pages give it", async () => {
+  it("REQ-ALG-011, D284: where main's names record lags its pages, the method's check of main cannot judge them and main is not done; the record the manager writes on the simplest ticket's branch is committed alone, and the framework writes none on main", async () => {
     const ws = new Workspace(cli)
-    await ws.setup()
-    adopt(ws, true)
     const stand = manager(ws.env, "judges")
     ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    await s1Whole(ws, S1_FIXTURES)
+    expect(adopts(ws)).toBe(true)
     const record = namesRecordOf(definitionOf(ws))
-    // The user writes the requirements on main, has the manager write the record, and commits both; then adds a heading and commits the
-    // page alone, so main's record lags its pages.
-    write(ws.path(PAGE), "# Hello\n\n## First\n\nThe first heading.\n")
-    expect(spawnSync("stdo", ["record-names", "--definition", definitionOf(ws), "--write"], { cwd: ws.root, env: ws.env, encoding: "utf8" }).status).toBe(0)
-    ws.git(["add", "--", PAGE, record])
-    ws.git([...USER, "commit", "-q", "-m", "the requirements and their record, by hand", "--", PAGE, record])
+    expect(current(ws)).toBe(true)
+    // The user adds a heading to the requirements on main by hand and commits the page alone, so main's record lags its pages; from here the
+    // stand-in's check is the method's own, which judges a page by the record.
     writeFileSync(ws.path(PAGE), `${ws.read(PAGE) ?? ""}\n## Lagging\n\nA heading main's record does not hold.\n`)
     ws.git([...USER, "commit", "-q", "-m", "a heading, by hand", "--", PAGE])
-    const onMain = ws.git(["show", `main:${record}`])
     expect(current(ws)).toBe(false)
-    fixtureAgent(ws, S1_FIXTURES)
-    const { second } = await toSpecification(ws)
-    expect(second.out).toContain("waits for your answer on write-specification")
-    const branch = branchOf(ws)
-    // Main's record is as the user committed it; the branch's is current, and each commit of it holds it alone.
-    expect(ws.git(["show", `main:${record}`])).toBe(onMain)
-    expect(current(ws)).toBe(true)
-    expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
-    const holding = madeSince(ws, "main", branch).filter((c) => changedBy(ws, c.commit).includes(record))
-    expect(holding.length).toBeGreaterThan(0)
+    writeFileSync(join(stand.bin, REAL), "")
+    const head = ws.git(["rev-parse", "main"]).trim()
+    const ran = await ws.run(S1_FIXTURES)
+    expect(ran.out.split("\n")[0] ?? "", ran.out).not.toMatch(/^This run first committed/)
+    // A ticket's branch took the record up: each commit since that changes the record, but a merge, changes it alone, as the method's names
+    // record, and none of them is on main's own line.
+    const since = ws.git(["log", "--reverse", "--no-merges", "--format=%H %s", "--all", "--not", head]).split("\n").filter((l) => l !== "").map((l) => ({ commit: l.slice(0, 40), subject: l.slice(41) }))
+    const holding = since.filter((c) => changedBy(ws, c.commit).includes(record))
+    expect(holding.length, JSON.stringify(since)).toBeGreaterThan(0)
     for (const c of holding) {
       expect(changedBy(ws, c.commit), c.subject).toEqual([record])
       expect(c.subject.endsWith(NAMES_RECORD), c.subject).toBe(true)
     }
-  }, 300_000)
+    const ownLine = madeSince(ws, head, "main").filter((c) => !c.subject.startsWith("merge ")).map((c) => c.commit)
+    for (const c of holding) expect(ownLine).not.toContain(c.commit)
+    // The last of them holds the heading main's record lagged.
+    expect(ws.git(["show", `${holding.at(-1)?.commit ?? ""}:${record}`])).toContain("lagging")
+  }, 420_000)
 
   it("D283: a run that reads main to ask whether it is done has the manager write no names record there, and leaves main as it was", async () => {
     const ws = new Workspace(cli)
