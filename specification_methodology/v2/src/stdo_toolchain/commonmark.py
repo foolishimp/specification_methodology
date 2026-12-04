@@ -95,8 +95,8 @@ class Anchor:
 
 @dataclass(frozen=True)
 class Href:
-    """An `href` attribute an HTML element writes outside code: its value as HTML decodes it,
-    where the value is written, quotes excluded, and its 1-based line."""
+    """An `href` attribute an HTML element writes outside code, or an `img` element's `src`: its
+    value as HTML decodes it, where the value is written, quotes excluded, and its 1-based line."""
 
     value: str
     span: tuple[int, int]
@@ -345,11 +345,16 @@ class _Html(HTMLParser):
         self.tags.append((tag, attrs, self.getpos(), self.get_starttag_text() or ""))
 
 
-_HREF_ATTRIBUTE = re.compile(r"""(?<![^\s<])href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", re.I)
+# A link's destination as an element writes it: an `href`, or an image's `src`.
+_DESTINATION_ATTRIBUTES = {
+    name: re.compile(r"(?<![^\s<])" + name + r"""\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", re.I)
+    for name in ("href", "src")
+}
 
 
 def _html_places(content: str, at: Any, line_of: Any) -> tuple[list[Anchor], list[Href]]:
-    """The anchors and hrefs of an HTML text, `at` mapping its offsets to the page."""
+    """The anchors and hrefs of an HTML text, an image's `src` among the hrefs, `at` mapping its
+    offsets to the page."""
     parser = _Html()
     parser.feed(content)
     parser.close()
@@ -367,12 +372,12 @@ def _html_places(content: str, at: Any, line_of: Any) -> tuple[list[Anchor], lis
                 continue
             if name == "id" or (name == "name" and tag == "a"):
                 anchors.append(Anchor(value, line))
-            if name == "href":
-                found = [match for match in _HREF_ATTRIBUTE.finditer(written)]
+            if name == "href" or (name == "src" and tag == "img"):
+                found = [match for match in _DESTINATION_ATTRIBUTES[name].finditer(written)]
                 match = found[0] if len(found) == 1 else None
                 group = next((index for index in (1, 2, 3) if match is not None and match.group(index) is not None), 0)
                 if match is None or html.unescape(match.group(group)) != value:
-                    raise StdoError(f"markdown: the href at line {line} could not be placed")
+                    raise StdoError(f"markdown: the {name} at line {line} could not be placed")
                 start = at(opens + match.start(group))
                 hrefs.append(Href(value, (start, start + len(match.group(group))), line))
     return anchors, hrefs

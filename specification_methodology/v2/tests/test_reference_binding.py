@@ -7489,7 +7489,8 @@ class DeadLinksToAnyFile(unittest.TestCase):
                 self.assertEqual([(item["path"], item["line"], item["form"]) for item in json.loads(text)["citations"]],
                                  [(f"{REQUIREMENTS}/delivery.md", line, "link")])
 
-    # each form a page writes a link or image in; `.html` is a page of its own
+    # each form a page writes a link or image in, an HTML element's `href` or an image's `src` among them;
+    # `.html` is a page of its own
     FORMS = {
         "inline link": ("md", "See [it]({d}).\n"),
         "image": ("md", "See ![it]({d}).\n"),
@@ -7497,6 +7498,8 @@ class DeadLinksToAnyFile(unittest.TestCase):
         "definition in a blockquote": ("md", "> See [it][it].\n>\n> [it]: {d}\n"),
         "href in a Markdown page": ("md", 'See <a href="{d}">it</a>.\n'),
         "href in an HTML page": ("html", '<html><body>\n<p><a href="{d}">it</a></p>\n</body></html>\n'),
+        "image element in a Markdown page": ("md", 'See <img src="{d}" alt="it">.\n'),
+        "image element in an HTML page": ("html", '<html><body>\n<p><img src="{d}" alt="it"></p>\n</body></html>\n'),
     }
     # each target, from the citing page's folder, and the path from the root `--cited` names it by
     TARGETS = {
@@ -7803,7 +7806,8 @@ class RetargetMovesLinksToAnyFile(unittest.TestCase):
             page = write(folder / "delivery.md",
                          "# Delivery\n\nFollow [the steps](delivery-instructions.json#/steps) and "
                          "[the instructions](delivery-instructions.json?v=2).\n\n"
-                         '![the map](diagram.png "Map")\n\nKeep [the assets](assets/).\n')
+                         '![the map](diagram.png "Map") <img src="diagram.png?v=3&amp;w=2" alt="Map">\n\n'
+                         'Keep [the assets](assets/).\n')
             record_names(definition, write=True)
             self.assertTrue(check_as_found(definition)["valid"])
             moves = [
@@ -7827,7 +7831,8 @@ class RetargetMovesLinksToAnyFile(unittest.TestCase):
             self.assertEqual(page.read_text(),
                              "# Delivery\n\nFollow [the steps](delivery/instructions.json#/steps) and "
                              "[the instructions](delivery/instructions.json?v=2).\n\n"
-                             '![the map](img/diagram.png "Map")\n\nKeep [the assets](media/).\n')
+                             '![the map](img/diagram.png "Map") <img src="img/diagram.png?v=3&amp;w=2" alt="Map">\n\n'
+                             'Keep [the assets](media/).\n')
 
     def test_retarget_without_a_new_place_says_why(self) -> None:
         """The names record lists Markdown pages only, so a file of another kind that is gone is no

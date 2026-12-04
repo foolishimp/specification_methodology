@@ -640,8 +640,8 @@ rule that a new id carries no version binds the author (P3, P6).
 
 The check resolves these citation forms and no other: a relative Markdown
 link or image to a page, a file of any other kind or a folder, with or
-without a fragment, inline, by a reference definition or as an HTML
-anchor's `href`; a bare path in prose to a page of
+without a fragment, inline, by a reference definition, as an HTML
+anchor's `href` or as an HTML image's `src`; a bare path in prose to a page of
 the Product, with or without a fragment, from the citing page's folder or
 else the Product's root, a path that names no page, nor one the names
 record lists, being no citation; the plain form, also with the member's
