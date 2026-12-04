@@ -66,9 +66,9 @@ Class A: the code conforms, and only the design was missing. Class B: a small ch
 | D1 | The line kinds, their order and the refusal reasons are as the code tests them. The heading pattern admits up to three spaces before the marker, but an indented marker is refused first as a heading out of place, so only column zero is read. | A |
 | D2 | The guard tests read every page under the payload's `standards/`, frames included; the reader reads no other member. | A |
 | D3 | The reader's anchor differed from the check's for words holding an inline link, an image, an autolink or an entity, and for letters not in NFC; no heading the payload ships was affected. Four lines in `read_basis.anchor` and two imports, one test of those forms, and the anchors compared in the shipped-page guard, built in this increment. | B, built |
-| D6 | Words holding emphasis by `_`, a backslash escape, a reference link or a code span that holds a tag still anchor otherwise than the check: the reader holds no inline parser. Such a request finds no heading by its alias and is refused, unless another heading's alias equals the reader's anchor of it. No heading the payload ships holds these forms. | C |
 | D4 | A page that opens with YAML front matter is refused by the reader as a setext underline; the check reads front matter as no Markdown. No shipped page holds any. | A |
 | D5 | The law of refusal over a guess is held case by case; a property test that generates pages would need a CommonMark parser beside the reader's tests, more than a few lines. | C |
+| D6 | Words holding emphasis by `_`, a backslash escape, a reference link or a code span that holds a tag still anchor otherwise than the check: the reader holds no inline parser. Such a request finds no heading by its alias and is refused, unless another heading's alias equals the reader's anchor of it. No heading the payload ships holds these forms. | C |
 
 ## Traceability
 
