@@ -1,19 +1,23 @@
 """The scope of the reference tooling, as a test.
 
-The rc.13 scope record (`STDO_3_3_RC13_2026-12-04/SCOPE.md`) states, for each form a destination
-is written in and each kind of target, what the four reference operations do: the check,
-`--cited`, `stdo retarget` and `stdo record-names`. Its findings F1 to F13 are reproduced here
-first (`ScopeFindings`). The table itself is `ScopeTable.ROWS`: each row is run on real files
-and each cell's outcome compared with the row's. The rc.14 record's table is rendered from the
-same rows and must match (`ScopeTable.test_the_record_holds_this_table`). `ScopeProperties`
-holds the two invariants: every destination the parser yields is classified exactly once, and
-a rewrite changes only what it is asked to change.
+The reference tooling's design page (`v3/build_tenants/common-design/reference-tooling.md`)
+states, in its outcome table, for each form a destination is written in and each kind of target,
+what the four reference operations do: the check, `--cited`, `stdo retarget` and `stdo
+record-names`. The rc.13 scope record's findings F1 to F13, and the design page's laws that had
+no test, are reproduced here first (`ScopeFindings`). `ScopeTable` reads its rows from the design
+page's table, the one source of it, runs each row on real files and compares each cell's outcome
+with the row's. `ScopeProperties` holds the two invariants: every destination the parser yields
+is classified exactly once, and every line of a page has one outcome across all readers; and a
+rewrite changes only what it is asked to change.
 """
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -41,8 +45,8 @@ from test_reference_binding import (
 )
 
 RULE_PAGE = SOURCE / "standards/PRODUCT_DEFINITION.md"
-RECORD = (Path(__file__).resolve().parents[2]
-          / "v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/SCOPE.md")
+# the reference tooling's design page, whose outcome table is the source of `ScopeTable`'s rows
+DESIGN_PAGE = SOURCE.parent / "common-design/reference-tooling.md"
 
 WATER = (
     "# Water\n\n## Pond water\n\nStill.\n\n## Search and replace with regular expressions\n\nFind.\n"
@@ -161,18 +165,30 @@ class ScopeFindings(unittest.TestCase):
         self.assertEqual([(item["path"], item["line"]) for item in after["breaches"]], [(f"{REQUIREMENTS}/b/y.md", 3)])
 
     def test_f3_a_moved_pages_dead_link_stays_dead_and_reported(self) -> None:
+        """Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead
+        before the move is re-based like a live one, so it keeps naming the same missing target and
+        stays reported; no link of the moved text comes to resolve to another file because the page
+        moved."""
         folder = self.root / REQUIREMENTS
-        write(folder / "a/x.md", "# X\n\nSee [the notes](notes.txt) and [the lost](lost.md).\n")
+        write(folder / "a/x.md", "# X\n\nSee [the notes](notes.txt) and [the lost](lost.md).\n\nSee [the terms](terms.md).\n")
         write(folder / "a/notes.txt", "Notes.\n")
+        write(folder / "a/terms.md", "# Terms\n\nWords.\n")
         write(folder / "b/lost.md", "# Lost\n\nFound here.\n")
+        write(folder / "b/terms.md", "# Other terms\n\nOther words.\n")
         write(folder / "c.md", "# C\n\nSee [x](a/x.md).\n")
         record_names(self.definition, write=True)
+        self.assertEqual(breaches_at(report_of(self.definition), f"{REQUIREMENTS}/a/x.md"), [3])
         (folder / "a/x.md").rename(folder / "b/x.md")
         retarget(self.definition, f"{REQUIREMENTS}/a/x.md", f"{REQUIREMENTS}/b/x.md", write=True)
-        # the link to lost.md resolved from nowhere before the move: it was dead, and is left so
+        # lost.md named a/lost.md, which never existed: it names that missing file still, not b/lost.md
         self.assertEqual((folder / "b/x.md").read_text(),
-                         "# X\n\nSee [the notes](../a/notes.txt) and [the lost](lost.md).\n")
+                         "# X\n\nSee [the notes](../a/notes.txt) and [the lost](../a/lost.md).\n\n"
+                         "See [the terms](../a/terms.md).\n")
         self.assertEqual((folder / "c.md").read_text(), "# C\n\nSee [x](b/x.md).\n")
+        keep_names_current(self.definition)
+        after = report_of(self.definition)
+        self.assertEqual([(item["path"], item["line"], item["text"]) for item in after["breaches"]],
+                         [(f"{REQUIREMENTS}/b/x.md", 3, "../a/lost.md")], render_text(after))
 
     def test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target(self) -> None:
         page = self.page("p02.md", (
@@ -444,6 +460,75 @@ class ScopeFindings(unittest.TestCase):
                       "ponds.md?v=1#still"):
             with self.subTest(wrong=wrong), self.assertRaisesRegex(StdoError, "would change more than its path"):
                 rt._verify(citation, decode, "water.md?v=1#pond-water", wrong, ponds, "pond-water", self.root)
+
+    def test_cited_lists_an_id_only_where_the_check_reads_it(self) -> None:
+        """`--cited` lists an id where the check reads it as one: in the prose of a Markdown page,
+        never in a code span, a code block, an HTML comment, a generated region or a code file
+        (B1). A target held only there names nothing the check reads, an error."""
+        write(self.root / REQUIREMENTS / "reqs.md", "# Reqs\n\n## REQ-001 Water\n\nStill.\n")
+        page = self.page("citer.md", (
+            "# Citer\n\nProse cites REQ-001 here.\n\nA span `REQ-001` here.\n\n"
+            "<!-- a comment REQ-001 -->\n\n<!-- frame-index:start -->\nGenerated REQ-001.\n<!-- frame-index:end -->\n\n"
+            "```\nblock REQ-001\n```\n\nOnly in code: `REQ-777`.\n"
+        ))
+        write(self.root / "build_tenants/main/src/main.py", "# REQ-001 in code\nprint('hello')\n")
+        record_names(self.definition, write=True)
+        self.assertEqual(breaches_at(report_of(self.definition), page), [])
+        self.assertEqual(listed(self.definition, "REQ-001"), [(page, 3)])
+        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md#req-001-water"), [(page, 3)])
+        self.assertEqual(listed(self.definition, f"{REQUIREMENTS}/reqs.md"), [(page, 3)])
+        with self.assertRaisesRegex(StdoError, "no page declares or holds REQ-777"):
+            cited_by(self.definition, "REQ-777")
+
+    def test_a_declared_page_moved_by_hand_with_a_fragment_it_never_held_names_no_command(self) -> None:
+        """A page the definition declares, moved by hand: a citation of it with a fragment no page
+        holds and the names record never listed under it names no command, and `stdo retarget`
+        leaves it as the message says (B4, B6)."""
+        page = self.page("q.md", "# Q\n\nSee [the product](../PRODUCT.md#nope).\n")
+        record_names(self.definition, write=True)
+        (self.root / "specification/PRODUCT.md").rename(self.root / "specification/PRODUCT-moved.md")
+        advice = advice_at(report_of(self.definition), page, 3)
+        self.assertNotIn("stdo retarget", advice)
+        self.assertIn("by hand", advice)
+        result = retarget(self.definition, "specification/PRODUCT.md", "specification/PRODUCT-moved.md", write=True)
+        self.assertEqual([(item["path"], item["line"]) for item in result["not_changed"]], [(page, 3)], rt.render(result))
+        self.assertEqual((self.root / page).read_text(), "# Q\n\nSee [the product](../PRODUCT.md#nope).\n")
+
+    def test_a_declared_page_moved_by_hand_with_a_recorded_fragment_names_retarget_which_rewrites_its_path(self) -> None:
+        """A page the definition declares, moved by hand, its heading renamed: a citation of it with
+        a fragment the names record lists under it names `stdo retarget`, which, run as written,
+        rewrites the citation's path alone, lists the fragment the new page does not hold and exits
+        0; the check then gives the fragment's own remedy (B5, B6)."""
+        page = self.page("q.md", "# Q\n\nSee [the frames](../PRODUCT.md#frames).\n")
+        record_names(self.definition, write=True)
+        (self.root / "specification/PRODUCT-moved.md").write_text("# Product\n\n## Views\n\nThe frames.\n")
+        (self.root / "specification/PRODUCT.md").unlink()
+        advice = advice_at(report_of(self.definition), page, 3)
+        self.assertIn("stdo retarget", advice)
+        code, text = run_named(self.definition, advice, new_page="specification/PRODUCT-moved.md")
+        self.assertEqual(code, 0, advice + "\n" + text)
+        self.assertEqual((self.root / page).read_text(), "# Q\n\nSee [the frames](../PRODUCT-moved.md#frames).\n")
+        self.assertIn("holds no heading, alias or id frames", text)
+        keep_names_current(self.definition)
+        self.assertIn('<a id="frames"></a>', advice_at(report_of(self.definition), page, 3))
+
+    def test_an_error_other_than_the_managers_own_exits_2(self) -> None:
+        """An error inside a reference command that is not the manager's own is a defect of the
+        manager: the command reports it and exits 2, the invalid report's status, never 1, which
+        means a breach (B12)."""
+        from unittest import mock
+        record_names(self.definition, write=True)
+        for name, arguments in (
+            ("check_references", ("check-references", "--definition", str(self.definition))),
+            ("cited_by", ("check-references", "--definition", str(self.definition), "--cited", "specification/PRODUCT.md")),
+            ("retarget", ("retarget", "--definition", str(self.definition), "specification/PRODUCT.md")),
+            ("record_names", ("record-names", "--definition", str(self.definition))),
+        ):
+            with self.subTest(name=name), mock.patch(f"stdo_toolchain.cli.{name}", side_effect=KeyError("boom")), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                code, text = run_main_as_found(*arguments)
+                self.assertEqual(code, 2, text)
+                self.assertIn("a defect of the manager", json.loads(text)["error"])
 
 
 # --- The table -------------------------------------------------------------------------------
@@ -1091,100 +1176,22 @@ def observe(number: int) -> dict:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
 
 
-# Each row: its number, the form and target, and the outcome of each operation, in the words
-# `Bench` gives them. "n/a" marks an operation the row's destination has no part in.
-ROWS = [
-    (1, "Markdown link → page, no fragment",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (2, "Markdown link → page, fragment",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (3, "Markdown link → page, fragment opening `/`; same-page `#/x`",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (4, "Markdown link → other file, folder (with or without `/`)",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "not recorded"),
-    (5, "Markdown link → file at the root with no suffix (`ROADMAP`)",
-     "live: resolves; dead: breach", "listed",
-     "by the command the message names: rewritten, exit 0; then resolves", "not recorded"),
-    (6, "Markdown link → file outside the Product's root",
-     "live: resolves; dead: breach", "listed", "the message names no command; refused, exit 2", "not recorded"),
-    (7, "Markdown link → page whose suffix is in capitals (`NOTES.MD`)",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (8, "Markdown link → page named in other letter case",
-     "live: resolves; other letter case: breach", "live: listed; other letter case: not listed",
-     "no move: the message writes the name as the file system holds it; written so, resolves", "names recorded"),
-    (9, "Markdown link → path from `/`",
-     "live: breach; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (10, "Markdown link or autolink → scheme or `//host` (`https:`, `mailto:`, `file:`, `notes:`)",
-     "listed not checked", "not listed", "untouched, exit 0; then listed not checked", "n/a"),
-    (11, "Markdown link → empty path: `()`, `(#)`, `(?q=1)`, `(<>)`",
-     "resolves", "listed", "untouched, exit 0; then resolves", "n/a"),
-    (12, "Markdown link with a placeholder: `{…}`, `<…>`, `replace-with…`",
-     "whole path: listed unresolved; whole fragment: listed unresolved, or breach where the path is dead; "
-     "inside a name or a query: breach where dead, resolves where live",
-     "whole fragment: listed under its page", "whole fragment: path rewritten; whole path: untouched, exit 0", "n/a"),
-    (13, "HTML `href` or `src` with a placeholder",
-     "whole path: listed unresolved; whole fragment: listed unresolved, or breach where the path is dead; "
-     "inside a name or a query: breach where dead, resolves where live",
-     "whole fragment: listed under its page", "whole fragment: path rewritten; whole path: untouched, exit 0", "n/a"),
-    (14, "Reference use, full, collapsed or shortcut, and its definition",
-     "definition: resolves; use: no destination", "listed once, at the definition",
-     "the definition rewritten, exit 0; then resolves", "names recorded"),
-    (15, "HTML `href` or `src` of any element, in a Markdown or an HTML page",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (16, "HTML `srcset` candidate, `object` `data`, `video` `poster`",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "n/a"),
-    (17, "Text written as an inline link that CommonMark reads as none (`[a](my page.md)`), any file suffix",
-     "breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (18, "Escaped link `\\[d](water.md)`",
-     "resolves, as a bare path", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (19, "Path with a file suffix in angle brackets outside a link (`<notes.txt>`)",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (20, "Path with no suffix in angle brackets (`<docs/ROADMAP>`)",
-     "no destination", "not listed", "mention, exit 1; then no destination", "n/a"),
-    (21, "Bare path in prose naming a page the Product reads",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (22, "Bare path naming a page the names record lists as gone",
-     "breach", "listed", "rewritten, exit 0; then resolves", "the gone page kept"),
-    (23, "Bare path naming no page read or recorded, or a file that is no page",
-     "no destination", "not listed", "mention, exit 1; then no destination", "n/a"),
-    (24, "Plain form `MEMBER, Heading`",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (25, "Plain form with the heading's words in small letters, or the member's name not in capitals",
-     "breach", "not listed", "member name rewritten, exit 0", "n/a"),
-    (26, "Id form",
-     "live: resolves; dead: breach", "listed",
-     "`retarget REQ-001`: a link to its heading rewritten, the id itself untouched, exit 0", "ids recorded"),
-    (27, "Lettered label",
-     "live: resolves; dead: breach", "n/a", "n/a", "labels not recorded"),
-    (28, "Any form in a code span, a code block or an HTML comment",
-     "no destination", "not listed", "mention, exit 1; the names record keeps the old page", "n/a"),
-    (29, "Citing file `.txt`, code, YAML, or JSON other than a Product Definition",
-     "no destination", "not listed", "mention, exit 1; the names record keeps the old page", "n/a"),
-    (30, "Definition locator field → page",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "names recorded"),
-    (31, "Definition locator field → another file, a page with a fragment, a fragment alone, a URI, an id, a folder",
-     "a file: resolves, or breach where it is missing; a page with a fragment: resolves, or breach where the page "
-     "holds no such anchor; a fragment alone: resolves; a URI with a scheme: listed not checked; the definition's "
-     "own id: resolves, as an id the definition declares; a folder: no destination",
-     "listed", "rewritten, exit 0; then resolves", "n/a"),
-    (32, "Any definition string `x.md#a`, `x.md#/a`",
-     "live: resolves; dead: breach", "listed", "rewritten, exit 0; then resolves", "n/a"),
-    (33, "Entrypoint `uri` against the basis",
-     "live: resolves; dead: breach", "listed", "n/a", "n/a"),
-    (34, "Any form in a release, evidence or superseded record",
-     "live: resolves; dead: dead, not reported", "listed", "kept, exit 0", "not recorded"),
-    (35, "Any form in a generated region",
-     "no destination", "not listed", "untouched, exit 0", "n/a"),
-]
+def design_rows(page: Path | None = None) -> list[tuple]:
+    """The rows of the outcome table of the reference tooling's design page, the one source of the
+    table: each row's number, its form and target, and each operation's outcome as the page writes
+    it, in the words `Bench` gives them. "n/a" marks an operation the row's destination has no part
+    in."""
+    text = (page or DESIGN_PAGE).read_text(encoding="utf-8")
+    table = text.split("\n## Outcome table\n", 1)[1].split("\n## ", 1)[0]
+    rows = []
+    for line in table.splitlines():
+        if re.match(r"\| \d+ \|", line):
+            cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
+            rows.append((int(cells[0]), *cells[1:]))
+    return rows
 
 
-def render_table() -> str:
-    """The rc.14 record's table, from `ROWS`."""
-    lines = ["| # | Form → target | `check-references` | `--cited` | `retarget` | `record-names` |",
-             "|---|---|---|---|---|---|"]
-    for number, form, *cells in ROWS:
-        lines.append(f"| {number} | {form} | " + " | ".join(cells) + " |")
-    return "\n".join(lines)
+ROWS = design_rows()
 
 
 class ScopeTable(unittest.TestCase):
@@ -1202,8 +1209,13 @@ class ScopeTable(unittest.TestCase):
                 cells += want != "n/a"
         self.assertEqual(cells, CELLS)
 
-    def test_the_record_holds_this_table(self) -> None:
-        self.assertIn(render_table(), RECORD.read_text())
+    def test_the_design_page_is_the_tables_one_source(self) -> None:
+        """The outcome table has one source, the design page: the rows run here are read from it,
+        each with its six cells, and this module writes none of them."""
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 36)))
+        self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
+        source = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
 
 
 CELLS = sum(cell != "n/a" for _, _, *row in ROWS for cell in row)
@@ -1261,6 +1273,69 @@ class ScopeProperties(unittest.TestCase):
                 self.assertTrue(isinstance(result, rb.Citation) or result.get("reason"), result)
         with self.assertRaises(StdoError):
             rb._classify(page, 1, "http://[::1", "", root, "inline")
+
+    # One page, one paragraph each: every form a reader takes, and every region, each with the one
+    # outcome all readers together give it, the citer listing of the id among them; None where no
+    # reader reads a destination there.
+    LINES = [
+        ("# All", None), ("## REQ-001 Fees", None), ("## Family", None),
+        ("Its premises are: (a) one outcome; (b) work.", None),
+        ("See [a](water.md#pond-water).", "resolves"),
+        ("See ![b](diagram.png).", "resolves"),
+        ("See [c](gone.md).", "breach"),
+        ("See [r].", None),
+        ("[r]: water.md#pond-water", "resolves"),
+        ('See <a href="notes.txt">d</a>.', "resolves"),
+        ('See <img srcset="diagram.png 1x" alt="e">.', "resolves"),
+        ('See <object data="gone.pdf"></object>.', "breach"),
+        ('See <video poster="diagram.png"></video>.', "resolves"),
+        ("See <https://example.com/x>.", "listed not checked"),
+        ("See <notes.txt>.", "resolves"),
+        ("See [f](my page.md).", "breach"),
+        ("See [g]({page}).", "listed unresolved"),
+        ("See water.md#pond-water here.", "resolves"),
+        ("Under GLOSSARY, Defined terms apply.", "resolves"),
+        ("Under REQ-001 the fee applies.", "resolves"),
+        ("Under REQ-099 nothing applies.", "breach"),
+        ("The premise (a) holds.", "resolves"),
+        ("A span `[h](water.md) REQ-001 (a)` here.", None),
+        ("```\n[i](water.md) REQ-001\n```", None),
+        ("<!-- [j](water.md) REQ-001 -->", None),
+        ("<!-- frame-common:start -->\n[k](gone.md) REQ-001 and (c)\n<!-- frame-common:end -->", None),
+    ]
+
+    def test_a_every_line_has_one_outcome_across_all_readers(self) -> None:
+        """The classification law across every reader: on one page holding each form and each
+        region, each line of a form has exactly one outcome among all the check's readers and the
+        citer listing of the id, and a line in code, a comment or a generated region has none."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            method_source(b)
+            b.file(f"{REQ}/diagram.png", PNG)
+            b.file(f"{REQ}/notes.txt")
+            text = "\n\n".join(entry for entry, _ in self.LINES) + "\n"
+            page = b.page("all.md", text)
+            b.names()
+            expected: dict[int, str] = {}
+            number = 1
+            for entry, outcome in self.LINES:
+                if outcome is not None:
+                    expected[number] = outcome
+                number += entry.count("\n") + 2
+            report = check_as_found(b.definition)
+            ids = [line for path, line in listed(b.definition, "REQ-001") if path == page]
+            for number, line in enumerate(text.splitlines(), 1):
+                found, targets = b.citations(page, number)
+                outcomes = (
+                    ["breach"] * len(at(report["breaches"], page, number))
+                    + ["listed unresolved"] * len(at(report["citations_unresolved"], page, number))
+                    + ["listed not checked"] * len(at(report["destinations_not_checked"], page, number))
+                    + ["resolves" for citation in found
+                       if not citation.rooted and not citation.listed and targets.resolves(citation)]
+                    + ["resolves"] * ids.count(number)
+                )
+                with self.subTest(line=number, text=line):
+                    self.assertEqual(outcomes, [expected[number]] if number in expected else [])
 
     def test_b_a_rewrite_changes_only_the_path(self) -> None:
         links = [
