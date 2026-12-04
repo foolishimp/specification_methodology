@@ -1,0 +1,30 @@
+{
+  "basis": "stdo://releases/v3.3.0-rc.14/",
+  "cut": "v3.3.0-rc.14",
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc7/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:line-count-fixture",
+  "failures": [],
+  "installed": true,
+  "manifest_sha256": "2ae8acaf75193279baa9a0600afc69493f6c3e1f85431d74c6f2413c84c14d25",
+  "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-moved/releases/v3.3.0-rc.14",
+  "release": {
+    "commit": "e6e09ba708a7d44e66df3559a3e6fc958e897023",
+    "cut": "v3.3.0-rc.14",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "5633c5ba7fdf73bcb3aaad8590c142782b30731e",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.0-rc.14",
+    "standards_tree": "80fa3f896623885a7081d9755428153cbd7da6e8",
+    "tag_object": "ad2a9f284b2eb5bf175fdb3cc03081a69a406c09",
+    "tree": "3e40aff7272a912d6fa452dbcff78758512be9b0"
+  },
+  "schema": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-moved/releases/v3.3.0-rc.14/standards/schemas/product-definition.schema.json",
+  "selector": "stdo://channels/3.3.0",
+  "standards": {
+    "installed_root": "standards",
+    "member_count": 74,
+    "member_set_sha256": "2ed00ccb8e47e8e0dde575173606d46855f2e1e5976ff666ecd2816e7d70e038",
+    "source_root": "specification/standards"
+  },
+  "valid": true
+}

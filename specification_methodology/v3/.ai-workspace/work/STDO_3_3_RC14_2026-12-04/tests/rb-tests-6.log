@@ -1,0 +1,14 @@
+..............................................................................................................F.................................................................................................................................................................................
+======================================================================
+FAIL: test_a_move_to_a_path_with_a_space_is_written_as_a_link (tests.test_reference_binding.LinkSyntax.test_a_move_to_a_path_with_a_space_is_written_as_a_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 6448, in test_a_move_to_a_path_with_a_space_is_written_as_a_link
+    self.assertIn("retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write", advice)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write' not found in "correct the citation by hand: no page of the Product holds a heading, alias or id frames, so no move of specification/PRODUCT.md repairs it; specification/PRODUCT.md, which the field's path names, does not exist"
+
+----------------------------------------------------------------------
+Ran 288 tests in 225.504s
+
+FAILED (failures=1)

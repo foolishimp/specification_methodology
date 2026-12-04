@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_f3_a_fragment_dead_before_a_move_names_no_command (tests.test_reference_scope.ScopeFindings.test_f3_a_fragment_dead_before_a_move_names_no_command)
+Ruling 6 after a page move: a citation whose fragment named nothing the page held
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 203, in test_f3_a_fragment_dead_before_a_move_names_no_command
+    self.assertNotIn("stdo retarget", advice_at(report, page, 3))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'stdo retarget' unexpectedly found in "where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+FAILED (failures=1)

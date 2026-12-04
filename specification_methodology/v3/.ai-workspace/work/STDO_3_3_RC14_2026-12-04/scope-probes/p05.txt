@@ -1,0 +1,19 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p05.md#p05
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p05.md:3: dead-citation: water.md#/nothing: where the heading was renamed, write its earlier anchor as an alias, <a id="/nothing"></a>, on the line directly after it in specification/requirements/water.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id /nothing
+specification/requirements/p05.md:5: dead-citation: #/nope: where the heading was renamed, write its earlier anchor as an alias, <a id="/nope"></a>, on the line directly after it in specification/requirements/p05.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/p05.md, the page the link's path names, which holds no heading, alias or id /nope
+specification/requirements/p05.md:7: dead-citation: report.html#/nope: where the heading was renamed, write its earlier anchor as an alias, <a id="/nope"></a>, on the line directly after it in specification/requirements/report.html, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/report.html, the page the link's path names, which holds no heading, alias or id /nope
+specification/requirements/p05.md:13: dead-citation: water.md#nothing: where the heading was renamed, write its earlier anchor as an alias, <a id="nothing"></a>, on the line directly after it in specification/requirements/water.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id nothing
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+4 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]

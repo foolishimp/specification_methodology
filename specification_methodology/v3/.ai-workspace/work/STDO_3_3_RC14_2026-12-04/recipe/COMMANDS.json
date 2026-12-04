@@ -1,0 +1,310 @@
+[
+  {
+    "name": "00-make-recipe",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/make_recipe.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store1/releases/v3.3.0-rc.14",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/assets",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cut-only.git",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/fill.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/r"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "11-home-empty",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test -d /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1 && test -z \"$(ls -A /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1)\" && echo empty"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "11-interpreters-home-1",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "echo \"PATH=$PATH\"; for n in python3.13 python3 git curl shasum; do printf \"%s: \" $n; command -v $n || echo \"not found\"; done; python3 --version 2>&1 || true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "21-recipe-home-1",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/r/recipe.sh"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "12-home-empty",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test -d /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r2 && test -z \"$(ls -A /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r2)\" && echo empty"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "12-interpreters-home-2",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "echo \"PATH=$PATH\"; for n in python3.13 python3 git curl shasum; do printf \"%s: \" $n; command -v $n || echo \"not found\"; done; python3 --version 2>&1 || true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "22-recipe-home-2",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/r/recipe.sh"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r2",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "13-home-empty",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test -d /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3 && test -z \"$(ls -A /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3)\" && echo empty"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "13-interpreters-home-3",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "echo \"PATH=$PATH\"; for n in python3.13 python3 git curl shasum; do printf \"%s: \" $n; command -v $n || echo \"not found\"; done; python3 --version 2>&1 || true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "23-recipe-home-3",
+    "argv": [
+      "/bin/bash",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/recipe/r/recipe.sh"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "31-check-references-summary-home-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1/check-references.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0
+  },
+  {
+    "name": "31-check-references-after-copy-and-basis-summary-home-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1/check-references-after-copy-and-basis.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0
+  },
+  {
+    "name": "31-check-references-before-bootstrap-summary-home-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1/check-references-before-bootstrap.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0
+  },
+  {
+    "name": "41-compare-bootstrap-home-1",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1/product",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1/.local/share/stdo-store-3.3.0-rc.14/releases/v3.3.0-rc.14/standards/templates"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0
+  },
+  {
+    "name": "51-products-extracted-home-1",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "ls .local/share/stdo-products-3.3.0-rc.14; shasum -a 256 .local/share/stdo-products-3.3.0-rc.14/purpose_context/PUBLIC_MANIFEST.json .local/share/stdo-products-3.3.0-rc.14/stdo_skills/INVENTORY.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r1",
+    "exit": 0
+  },
+  {
+    "name": "33-check-references-summary-home-3",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3/check-references.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0
+  },
+  {
+    "name": "33-check-references-after-copy-and-basis-summary-home-3",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3/check-references-after-copy-and-basis.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0
+  },
+  {
+    "name": "33-check-references-before-bootstrap-summary-home-3",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3/check-references-before-bootstrap.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0
+  },
+  {
+    "name": "43-compare-bootstrap-home-3",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/compare_bootstrap.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3/product",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3/.local/share/stdo-store-3.3.0-rc.14/releases/v3.3.0-rc.14/standards/templates"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0
+  },
+  {
+    "name": "53-products-extracted-home-3",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "ls .local/share/stdo-products-3.3.0-rc.14; shasum -a 256 .local/share/stdo-products-3.3.0-rc.14/purpose_context/PUBLIC_MANIFEST.json .local/share/stdo-products-3.3.0-rc.14/stdo_skills/INVENTORY.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/home/r3",
+    "exit": 0
+  },
+  {
+    "name": "60-new-case-check-references",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/bin/stdo-private",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/bootstrap-new",
+    "exit": 0
+  },
+  {
+    "name": "61-new-case-check-references-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/recipe/60-new-case-check-references.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/bootstrap-new",
+    "exit": 0
+  }
+]

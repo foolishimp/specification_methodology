@@ -1,0 +1,9 @@
+== 00-make-recipe: exit 1
+== 10-recipe-home-1: exit 127
+/bin/bash: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14-work/reh3/rc.13/recipe/r/recipe.sh: No such file or directory
+== 20-recipe-home-2: exit 127
+-- home 2, the first lines it wrote to stderr:
+/bin/bash: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14-work/reh3/rc.13/recipe/r/recipe.sh: No such file or directory
+-- home 2 holds: 
+no Product in home 1: the route is not run
+exit 1

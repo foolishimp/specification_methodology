@@ -1,0 +1,505 @@
+[
+  {
+    "name": "copy-rc10-product",
+    "argv": [
+      "/bin/cp",
+      "-pR",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/home/r1/product",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-rc10-cut",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git ls-tree -r --name-only refs/tags/specification_methodology/v3.3.0-rc.10 | /usr/bin/grep -c '/comments/codex/'; true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "install-rc10",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "install",
+      "v3.3.0-rc.10",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git",
+      "--manifest-sha256",
+      "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "verify-rc10",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "verify",
+      "v3.3.0-rc.10",
+      "--manifest-sha256",
+      "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "state-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "setup-cite-removed-heading",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "\nfrom pathlib import Path\np = Path('specification/requirements/README.md'); t = p.read_text(encoding='utf-8')\np.write_text(t.rstrip('\\n') + '\\n\\nThe check reads forms, not meaning, as PRODUCT_DEFINITION, Known limits says.\\n', encoding='utf-8')"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "pin-before",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json; d=json.load(open('stdo_default.json')); s=d['constitution']['stdo']; print(json.dumps({'$schema': d['$schema'], 'source': s['source'], 'basis': s['basis'], 'selector': s['selector'], 'adopted': s.get('adopted')}, indent=1))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "status-verify-rc10",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "publication-stand-in-tag",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cut-only.git",
+      "+refs/tags/specification_methodology/v3.3.0-rc.14:refs/tags/specification_methodology/v3.3.0-rc.14"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-selector",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git",
+      "tag",
+      "-a",
+      "specification_methodology/v3.3.0",
+      "e6e09ba708a7d44e66df3559a3e6fc958e897023",
+      "-m",
+      "STDO 3.3.0-rc.14 specification_methodology\n\nSTDO-Product-Subtree: specification_methodology/v3\nSTDO-Product-Tree: 5633c5ba7fdf73bcb3aaad8590c142782b30731e\nSTDO-Native-Commit: e6e09ba708a7d44e66df3559a3e6fc958e897023\nSTDO-Cohort-Profile: rc-native-manager-companions-v1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-refs",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git",
+      "for-each-ref",
+      "--format=%(refname) %(objecttype) %(objectname) %(*objectname)",
+      "refs/tags"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "publication-stand-in-repository",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json,sys; p='stdo_default.json'; d=json.load(open(p)); s=d['constitution']['stdo']['source']; old=s['repository']; assert old.endswith('/rc.10/cut-only.git'), old; s['repository']=sys.argv[1]; open(p,'w').write(json.dumps(d, indent=2)+'\\n')",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "step1-adopt-dry-run",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "adopt",
+      "--definition",
+      "stdo_default.json",
+      "--dry-run"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step1-adopt",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "adopt",
+      "--definition",
+      "stdo_default.json",
+      "--accept-plan-sha256",
+      "40176b9f906cd2cc2113a85e7dd249e82117bb963c5e32083c76bf59a4be8d7d"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step1-sync",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "sync",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step1-status-verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step1-pin-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json; d=json.load(open('stdo_default.json')); s=d['constitution']['stdo']; print(json.dumps({'$schema': d['$schema'], 'source': s['source'], 'basis': s['basis'], 'selector': s['selector'], 'adopted': s.get('adopted')}, indent=1))"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "step2-check-references-measured",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step2-check-references-measured-text",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "steps3-4-edits-checked",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved_rc10_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "steps3-4-edits-written",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved_rc10_edits.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "steps3-4-check-references-after-edits",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 2,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step5-record-names",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "record-names",
+      "--definition",
+      "stdo_default.json",
+      "--write"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step5-check-references",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "check-references",
+      "--definition",
+      "stdo_default.json",
+      "--json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step5-check-references-text",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "check-references",
+      "--definition",
+      "stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "step5-check-references-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/references_summary.py",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/moved-rc10/step5-check-references.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "status-verify-after",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/store-rc10",
+      "status",
+      "--definition",
+      "stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "state-after",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/files_state.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10",
+    "exit": 0
+  },
+  {
+    "name": "changed-files",
+    "argv": [
+      "/usr/bin/diff",
+      "-rq",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.10/home/r1/product",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/cases/moved-rc10"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 1
+  }
+]

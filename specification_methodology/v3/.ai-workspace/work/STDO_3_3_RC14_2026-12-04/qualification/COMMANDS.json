@@ -1,0 +1,104 @@
+[
+  {
+    "name": "fetch-carrier",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/repo.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "+refs/heads/release-prep/stdo-3.3:refs/remotes/work/release-prep/stdo-3.3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "commit-b-on-work-branch",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/repo.git",
+      "merge-base",
+      "--is-ancestor",
+      "b51c185fb399fc94cef3be52a6a880d112a22e12",
+      "refs/remotes/work/release-prep/stdo-3.3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "carrier-ref-is-commit-b",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/repo.git",
+      "update-ref",
+      "refs/heads/release-prep/stdo-3.3",
+      "b51c185fb399fc94cef3be52a6a880d112a22e12"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "carrier-is-commit-b",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "test \"$(git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/repo.git rev-parse refs/heads/release-prep/stdo-3.3)\" = b51c185fb399fc94cef3be52a6a880d112a22e12 && echo carrier b51c185fb399fc94cef3be52a6a880d112a22e12"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14",
+    "exit": 0
+  },
+  {
+    "name": "expected-remote-main-last-fetched",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "rev-parse",
+      "refs/remotes/origin/main"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "qualification-record",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.14/tools/qualification_record.py",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/repo.git",
+      "--native",
+      "e6e09ba708a7d44e66df3559a3e6fc958e897023",
+      "--carrier",
+      "b51c185fb399fc94cef3be52a6a880d112a22e12",
+      "--expected-remote-main",
+      "42ccfa23089e820e12b7126814fb76f3c3d11600",
+      "--scope-record",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/PREPUBLICATION.md",
+      "--dispositions",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/PREDECESSOR_DISPOSITIONS.json",
+      "--evidence",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/PREPUBLICATION_QUALIFICATION.json",
+      "--evidence",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/COHORT_DRAFT.json",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC14_2026-12-04/QUALIFICATION_RECORD.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  }
+]

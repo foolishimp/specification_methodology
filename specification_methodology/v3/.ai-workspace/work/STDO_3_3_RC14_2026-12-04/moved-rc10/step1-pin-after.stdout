@@ -1,0 +1,14 @@
+{
+ "$schema": "urn:stdo:schema:product-definition:3",
+ "source": {
+  "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14/r10-repo.git"
+ },
+ "basis": {
+  "uri": "stdo://releases/v3.3.0-rc.14/",
+  "manifest_sha256": "2ae8acaf75193279baa9a0600afc69493f6c3e1f85431d74c6f2413c84c14d25"
+ },
+ "selector": "stdo://channels/3.3.0",
+ "adopted": [
+  "reference-binding"
+ ]
+}

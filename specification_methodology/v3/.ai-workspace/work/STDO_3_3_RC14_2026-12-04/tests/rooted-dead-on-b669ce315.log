@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_f4_a_dead_path_from_the_root_names_no_dead_link (tests.test_reference_scope.ScopeFindings.test_f4_a_dead_path_from_the_root_names_no_dead_link)
+Ruling 6 on a link from `/` whose target is gone: the message names no link to the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 203, in test_f4_a_dead_path_from_the_root_names_no_dead_link
+    self.assertNotIn("[a](gone.md)", advice_at(report, page, 3))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[a](gone.md)' unexpectedly found in "write the path from this page, [a](gone.md): a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file; and from the Product's root it resolves to nothing: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)

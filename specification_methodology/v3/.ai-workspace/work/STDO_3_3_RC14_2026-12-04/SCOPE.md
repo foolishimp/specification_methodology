@@ -13,8 +13,8 @@ rc.14 pass; the owner may overrule them (`OPEN_FOR_OWNER.md`).
 - Rule text: `v3/build_tenants/common/standards/PRODUCT_DEFINITION.md`, Reference check.
   SPEC_METHOD, Citing and checking is unchanged.
 - **test** means the manager's tests ran it on the source. **probe** means it also ran on the
-  installed cut, through `rc.14-work/scope/probes.sh`. That script is rc.13's, ported. Its results
-  are in `README.md`, probes. Below, `rc.14-work` names
+  installed cut, through `rc.14-work/scope/probes.sh`. That script is rc.13's, ported. Its 27
+  outputs on the installed cut are in `scope-probes/`. Below, `rc.14-work` names
   `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14-work/`.
 
 ## 1. The model
@@ -135,10 +135,11 @@ text names a page but holds no destination the parser yields:
 - a file that is no page the check reads;
 - a generated region.
 
-The rule says each is no citation (section 3). The scope ruling asks that each out-of-scope cell
-show the destination as listed not checked. The record reads these five as holding no
-destination, so that ruling does not reach them, and the record does not list them. That reading
-is the Worker's, listed in `OPEN_FOR_OWNER.md`. Where such text names a file that moves,
+The rule says each is no citation (section 3). Ruling 8 asks that each out-of-scope cell show
+its destination as listed not checked. In these five cells it cannot be met as written: the
+parser yields no destination to list. Listing such text would mean reading code, comments and
+generated records as prose, which the rule forbids. The test asserts that each holds no
+destination (`OPEN_FOR_OWNER.md`). Where such text names a file that moves,
 `retarget` lists it as a mention not changed and exits 1 (rows 20, 23, 28, 29). Where the file is a
 page the names record lists, the record keeps it (rows 28, 29), and the check reports the record's
 line until the text is rewritten by hand.
@@ -210,27 +211,27 @@ line until the text is rewritten by hand.
 
 Each finding of rc.13's `SCOPE.md` is reproduced by a test of `ScopeFindings`. Commit A (`3a41f6017`)
 added the tests. On `f320c9d83` each finding's reproduction fails for its finding's reason
-(`rc.14-work/tests/scope-on-f320c9d83.log`). Four tests of commit A pass on `f320c9d83` and on
+(`tests/scope-on-f320c9d83.log`). Four tests of commit A pass on `f320c9d83` and on
 rc.14: `test_f3_a_moved_pages_dead_link_stays_dead_and_reported`,
 `test_verify_refuses_a_rewrite_that_changes_more_than_its_path` and the two `test_b_` tests. They
 guard behaviour that held before and must not break. Two tests were added with the repair:
 `test_f5_a_bare_paths_placeholder_fragment_is_listed` and
-`test_f4_retarget_drops_a_name_only_where_nothing_names_it` (`rc.14-work/tests/added-on-f320c9d83.log`).
+`test_f4_retarget_drops_a_name_only_where_nothing_names_it` (`tests/added-on-f320c9d83.log`).
 The rehearsal's scope probes found two more messages to repair, each a remedy that did not work
 as written (ruling 6):
 
 - p02 and p21b: a dead link from `/` was given the same dead link written from the page.
   `test_f4_a_dead_path_from_the_root_names_no_dead_link` fails on the repair commit `b669ce315`
-  (`rc.14-work/tests/rooted-dead-on-b669ce315.log`).
+  (`tests/rooted-dead-on-b669ce315.log`).
 - p03: after a page moved, a citation whose fragment no page holds was told to run
   `stdo retarget`, which leaves it as written.
   `test_f3_a_fragment_dead_before_a_move_names_no_command` fails on `98d40710c`
-  (`rc.14-work/tests/dead-fragment-on-98d40710c.log`). The message and `stdo retarget` now
+  (`tests/dead-fragment-on-98d40710c.log`). The message and `stdo retarget` now
   decide by the same pages: `_Moved.left_as_written` holds where the gone page is no page the
   definition declares and no other page the check reads holds the fragment, which is where
   `stdo retarget`, to any new place, leaves the citation. Only then does the message name no
   command. `test_f3_the_message_and_retarget_decide_by_the_same_pages` fails on `5528ec9ba`,
-  whose message decided from the names record (`rc.14-work/tests/same-pages-on-5528ec9ba.log`).
+  whose message decided from the names record (`tests/same-pages-on-5528ec9ba.log`).
 
 On rc.14 every test passes.
 
@@ -249,6 +250,21 @@ On rc.14 every test passes.
 | F11 exit status and rule sentence | The rule now says "exits 1 while any is not changed or the names record keeps or refuses a name the move left; a citation kept in a record does not change the exit". The code was unchanged on this point. | `test_f11_the_exit_status_and_the_rule_sentence_agree` |
 | F12 `.htm` citing page | Read as HTML. | `test_f12_an_htm_page_is_read_as_html` |
 | F13 definition fields | A field that names a file of any kind must name one that exists. A page's fragment there must name an anchor, `#/…` included. A URI with a scheme is listed as not checked. | `test_f13_a_definition_field_naming_a_file_of_any_kind_must_exist` |
+
+On the installed cut, through `D/bin/stdo-private` (`scope-probes/`), the four blocking findings:
+
+- F1 (`p03`): `gone-{lang}.md`, `gone.md?team={team}` and `gone-{x}.html` are each a breach, and
+  `water.md?team={team}#pond-weed` is a breach naming the missing anchor. The live
+  `water.md#search-and-replace-with-regular-expressions` resolves and `--cited` lists it.
+- F2 (`p05`): `water.md#/nothing`, `#/nope` and `report.html#/nope` are each a breach.
+- F3 (`p18`): after the Tide windows section moves from `a/x.md` to `b/y.md`, the command the
+  message names rewrites `notes.txt` to `../a/notes.txt` and the citation in `c.md`. The dead
+  `glossary.md` link in the section stays as written and is still reported.
+- F4 (`p02`, `p21`, `p21b`): each path from `/` is a breach. Where the target exists, its message
+  gives the relative link; where it is gone, it names none. After `water.md` moves, the command the
+  message names writes `ponds.md#pond-water`, and the check passes.
+
+All 27 outputs equal those of the rehearsal of `144197ec4` once paths are written alike.
 
 ## 6. rc.13's rule-text list
 
@@ -274,8 +290,11 @@ The sentences that rc.13's record showed missing or wrong in PRODUCT_DEFINITION,
   the names record keeps or refuses a name the move left".
 - The names record and a remaining mention: now "unless a mention in a form the check does not read
   still names it: then it keeps the page and lists the mention".
+- Added with the rehearsal's repair: "a path outside the Product's root, and a gone page's fragment
+  that no page holds, are corrected by hand".
 
 ## 7. Open
 
-No finding is open. The decisions the owner may overrule are in `OPEN_FOR_OWNER.md`, This cut's
-choices. The section 2 reading of the five no-destination cells is among them.
+No finding is open. Ruling 8 cannot be met as written for the five no-destination cells of
+section 2; `OPEN_FOR_OWNER.md` states why. The decisions the owner or the Executive may overrule
+are in `OPEN_FOR_OWNER.md`, This cut's choices.

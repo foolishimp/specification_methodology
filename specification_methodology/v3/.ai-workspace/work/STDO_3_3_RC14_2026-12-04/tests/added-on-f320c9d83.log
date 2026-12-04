@@ -1,0 +1,49 @@
+test_f5_a_bare_paths_placeholder_fragment_is_listed (tests.test_reference_scope.ScopeFindings.test_f5_a_bare_paths_placeholder_fragment_is_listed) ... FAIL
+test_f4_retarget_drops_a_name_only_where_nothing_names_it (tests.test_reference_scope.ScopeFindings.test_f4_retarget_drops_a_name_only_where_nothing_names_it)
+Ruling 5: the names record drops the old page only where no citation, mention or listed ... FAIL
+
+======================================================================
+FAIL: test_f5_a_bare_paths_placeholder_fragment_is_listed (tests.test_reference_scope.ScopeFindings.test_f5_a_bare_paths_placeholder_fragment_is_listed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14-work/head/specification_methodology/v2/tests/test_reference_scope.py", line 232, in test_f5_a_bare_paths_placeholder_fragment_is_listed
+    self.assertEqual(breaches_at(report, page), [], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [5] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+5
+
+- [5]
+?  -
+
++ [] : specification/requirements/p09.md:5: dead-citation: water.md#replace-with-term: where the heading was renamed, write its earlier anchor as an alias, <a id="replace-with-term"></a>, on the line directly after it in specification/requirements/water.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the bare path names, which holds no heading, alias or id replace-with-term
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_f4_retarget_drops_a_name_only_where_nothing_names_it (tests.test_reference_scope.ScopeFindings.test_f4_retarget_drops_a_name_only_where_nothing_names_it)
+Ruling 5: the names record drops the old page only where no citation, mention or listed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.14-work/head/specification_methodology/v2/tests/test_reference_scope.py", line 246, in test_f4_retarget_drops_a_name_only_where_nothing_names_it
+    self.assertEqual(unresolved_at(before, page), [3, 5], render_text(before))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [3] != [3, 5]
+
+Second list contains 1 additional elements.
+First extra element 1:
+5
+
+- [3]
++ [3, 5] : unresolved: specification/requirements/p21c.md:3: water.md#{anchor}: a template's placeholder, which names no place until it is replaced, so not read
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.038s
+
+FAILED (failures=2)

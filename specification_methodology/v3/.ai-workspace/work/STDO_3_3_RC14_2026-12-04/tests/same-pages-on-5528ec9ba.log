@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_f3_the_message_and_retarget_decide_by_the_same_pages (tests.test_reference_scope.ScopeFindings.test_f3_the_message_and_retarget_decide_by_the_same_pages)
+Ruling 6, one predicate: a gone page's citation whose fragment two other pages hold
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 225, in test_f3_the_message_and_retarget_decide_by_the_same_pages
+    self.assertIn("stdo retarget", advice_at(report, page, 3))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'stdo retarget' not found in "correct the citation by hand: the names record lists no heading, alias or id pond-moss for specification/requirements/water.md, so the fragment named nothing there before the page went, and moving the page does not repair it; specification/requirements/water.md, which the link's path names, does not exist"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)
