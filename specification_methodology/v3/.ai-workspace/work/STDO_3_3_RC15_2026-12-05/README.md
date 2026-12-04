@@ -78,8 +78,9 @@ Two additions to the design page, asked for with the increment:
 - **The generated-region marker contract** (section "Generated regions").
   Writing it found that the check reads the frame markers on every page, and
   a marker line with spaces around it, while the frame generator writes them
-  only in the standards' README and requires the exact line. Not changed:
-  `OPEN_FOR_OWNER.md`.
+  only in the standards' README and requires the exact line; a dead link
+  between copied markers on any page passes (`aside/generated-region-markers.txt`).
+  Not changed: `OPEN_FOR_OWNER.md`.
 
 Commits on `release-prep/stdo-3.3`, from `ac16dbaf1`:
 
@@ -287,11 +288,17 @@ declared-page cases and the `--cited` id probe among them; the own-links
 probe; F1 to F4 and the other 23 scope probes (`scope-probes/`); the
 reviewer's reproductions of rc.12 (`reproductions/`); install checks 1 to 5;
 every check rc.14 ran, with equal results except the differences named
-above. One more probe ran on the installed cut, after the scope probes, in
-scratch only (`rc.15-work/cut/aside-gone-file.txt`): with
-`notes.txt` removed, the check reports the dead link and names `stdo
-retarget` for the file, and `--cited` of the file by either path exits 2
-("names no page"), as at rc.14.
+above. Two more probes ran on the installed cut, in scratch copies, their
+outputs in `aside/`:
+
+- `gone-file-cited.txt`, after the scope probes: with `notes.txt` removed,
+  the check reports the dead link and names `stdo retarget` for the file,
+  and `--cited` of the file by either path exits 2 ("names no page"), as at
+  rc.14.
+- `generated-region-markers.txt`, after the records were first committed:
+  on a requirements page, dead links between exact `frame-index` markers
+  and between markers indented by three spaces are not reported; a dead
+  link after a start marker with no end marker is reported (exit 1).
 
 The design page and the v3 names record were checked by the installed
 manager against the store that holds the v3 Product's basis, 3.0.4

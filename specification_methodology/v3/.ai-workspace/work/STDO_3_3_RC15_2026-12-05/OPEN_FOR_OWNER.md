@@ -53,24 +53,33 @@ reference tooling's design is
   - `--cited REQ-777`, where REQ-777 is held only in code, a comment, a link,
     a generated region or a file that is no Markdown page, is refused with
     "no page declares or holds REQ-777" (exit 2). The release note's line
-    says where an id is listed and does not name this refusal.
+    says where an id is listed and does not name this refusal, so the brief's
+    "a line for each behaviour an adopter can meet" is not fully met for it;
+    the cut was made once and is not repeated for it.
   - A name with no suffix at the root of a file that is gone, `ROADMAP`, is
     refused the same way (scope probe `p14`); rc.14 listed the link
     `../../ROADMAP` under the form `id`.
 - **A dead link to a gone file that is no page has no `--cited` listing.**
   The check reads such a link and reports it, and its message names `stdo
   retarget` for the file, but `--cited` of the file by any path exits 2
-  ("names no page"), because the names record lists pages, not other files.
-  This was so at rc.14 for a file with a suffix
-  (`rc.15-work/cut/aside-gone-file.txt`); with B1 it holds for a root name
-  with no suffix too. The design law "citer listing and check agree" holds
-  for every target `--cited` accepts; this target it refuses.
+  ("names no page"), because the names record lists pages, not other files
+  (`aside/gone-file-cited.txt`, run on the installed cut). This was so at
+  rc.14 for a file with a suffix; with B1 it holds for a root name with no
+  suffix too. Here two statements of the design page conflict: the law
+  "citer listing and check agree" (`cited` lists exactly the citations of
+  the target that the check reads) and the cited operation's rule that a
+  target naming nothing is an error, never an empty list. Open for the
+  Executive or the owner.
 - **The generated-region marker contract** (design page, Generated
   regions). The check reads a region as generated on every page it reads,
   from a frame marker line with any spaces around it, while the frame
   generator writes the markers only in the standards' README and requires
   the exact line. Text between copied frame markers on any page is never
-  read, so a dead citation there passes. The release bar the Executive
+  read, so a dead citation there passes. Run on the installed cut
+  (`aside/generated-region-markers.txt`): on a requirements page, dead links
+  between exact `frame-index` markers and between markers indented by three
+  spaces are not reported, and the check passes them; only the dead link
+  after a start marker with no end marker is reported. The release bar the Executive
   proposed for rc.12 names "an explicit reference in ordinary Markdown that
   is dead and passes" as blocking; this is recorded beside it as a fact.
   Not changed here: the rule text does not say where the markers count, so
@@ -92,9 +101,20 @@ reference tooling's design is
   catches errors in three, `check-references`, `record-names` and
   `retarget`, since `--cited` is an option of `check-references`. The test
   patches all four functions.
-- **B8.** rc.14's `SCOPE.md` record test is dropped; the design page's
-  outcome table is the table's one source, and this cut writes no scope
-  record.
+- **Tests changed by this increment.** In `test_reference_scope.py`:
+  - `ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported`
+    now expects the moved page's dead link written `../a/lost.md` and its
+    live link `../a/terms.md` (C1); rc.14's version expected `lost.md` left
+    as written;
+  - `ScopeTable.test_the_record_holds_this_table`, bound to rc.14's
+    `SCOPE.md`, is removed; `test_the_design_page_is_the_tables_one_source`
+    and `design_rows` read the rows from the design page (B8), and this cut
+    writes no scope record.
+- **The test environment before the cut.** The pre-cut runs in
+  `rc.15-work` (`suite.sh`, `v2run.sh`: the tests-first log, the scope and
+  reference-binding runs and the two whole-suite runs) used rc.14's
+  manager-tests interpreter, read only. The cut's own manager tests built
+  their own environment (`manager-tests/`).
 - **The line-range cell** of PRODUCT_DEFINITION's kind table now says "a
   page's path with a line, or a line anchor, in a link or not", which is
   what the code reads. Writing the design's breach-or-note table found the
@@ -190,6 +210,16 @@ outcome cell by cell.
   name at the Product's root that has no suffix and no slash, and names
   nothing on disk, as an id, not as a path. A message that names such a
   file writes `./` before it.
+- **Tests changed at rc.14 to follow the rulings.** In
+  `test_reference_binding.py`:
+  - `Retarget.test_what_it_cannot_change_it_lists_and_exits_one` expects the
+    names record to keep a page that a mention names;
+  - `LinkFormsByPlace` expects the same wherever a form leaves a mention;
+  - `FourthColdReview.test_a_moved_page_is_rewritten…` gives its
+    definition a composition file that exists, since a field that names a
+    file must name one that exists.
+- **A test fixture changed at rc.13.** The DeclaredIds fixture writes the
+  `RECORD.json` its design page links.
 
 ## The Executive's earlier rulings, built, for the owner to overrule
 

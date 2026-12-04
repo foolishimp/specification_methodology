@@ -1,0 +1,14 @@
+$ stdo check-references --definition stdo_default.json
+specification/requirements/delivery.md:5: dead-citation: notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/notes.txt, w
+1 breaches in 1 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/notes.txt
+{
+  "error": "--cited specification/requirements/notes.txt: specification/requirements/notes.txt names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited notes.txt
+{
+  "error": "--cited notes.txt: notes.txt names no page: it is neither a path from the Product's root, a page on a declared surface nor a standard of the method"
+}
+[exit=2]
