@@ -5339,15 +5339,9 @@ def record_names(
     dropped: list[str] = []
     gone_keys = {f"{page}#{name}" for page, name in gone.names + gone.basis} | set(gone.pages) | set(gone.ids)
     for target in sorted(wanted):
-        if target not in gone_keys:
-            refused.append(f"{target}: the names record lists no name of that kind the pages no longer hold")
-            continue
-        listing, problem = _citers_outside_records(bound, pages, target, store)
-        if problem:
-            refused.append(f"{target}: {problem}")
-            continue
-        if listing:
-            refused.append(f"{target}: still cited at " + ", ".join(listing[:5]) + ("…" if len(listing) > 5 else ""))
+        refusal = _drop_refusal(bound, pages, target, gone_keys, store)
+        if refusal:
+            refused.append(refusal)
             continue
         dropped.append(target)
     restored: list[str] = []
@@ -5475,11 +5469,31 @@ def render_names(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _drop_refusal(
+    bound: Surfaces, pages: "_Pages", target: str, gone_keys: set[str], store: Any,
+    rewritten: frozenset[tuple[str, int, str, str]] | set[tuple[str, int, str, str]] = frozenset(),
+) -> str:
+    """Why a drop of `target` from the names record is refused, or "" where it is not: only a name
+    the record lists and the pages no longer hold, and that nothing outside a record cites, is
+    dropped. `stdo record-names` and `stdo retarget` both decide by it; a citation in `rewritten`,
+    as (path, line, form, text), is one a move about to be written rewrites, so it is not counted."""
+    if target not in gone_keys:
+        return f"{target}: the names record lists no name of that kind the pages no longer hold"
+    listing, problem = _citers_outside_records(bound, pages, target, store, rewritten)
+    if problem:
+        return f"{target}: {problem}"
+    if listing:
+        return f"{target}: still cited at " + ", ".join(listing[:5]) + ("…" if len(listing) > 5 else "")
+    return ""
+
+
 def _citers_outside_records(
-    bound: Surfaces, pages: "_Pages", target: str, store: Any
+    bound: Surfaces, pages: "_Pages", target: str, store: Any,
+    rewritten: frozenset[tuple[str, int, str, str]] | set[tuple[str, int, str, str]] = frozenset(),
 ) -> tuple[list[str], str]:
     """Each citation of a name, outside the records where history may cite it, as `path:line`,
-    or why they cannot all be listed: a page the check cannot read may cite it."""
+    or why they cannot all be listed: a page the check cannot read may cite it. A citation in
+    `rewritten`, as (path, line, form, text), is not listed."""
     if pages.invalid:
         return [], "its citers cannot all be listed: " + "; ".join(
             f"{_shown(path, bound.root)}: {reason}" for path, reason in sorted(pages.invalid.items())
@@ -5497,7 +5511,10 @@ def _citers_outside_records(
         for path, place in pages.place_of.items()
         if "dead-citation" in PLACE_EXEMPTIONS.get(place, frozenset())
     }
-    return [f"{item['path']}:{item['line']}" for item in listing["citations"] if item["path"] not in exempt], ""
+    return [
+        f"{item['path']}:{item['line']}" for item in listing["citations"]
+        if item["path"] not in exempt and (item["path"], item["line"], item["form"], item["text"]) not in rewritten
+    ], ""
 
 
 def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:

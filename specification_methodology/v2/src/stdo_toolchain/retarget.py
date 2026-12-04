@@ -606,6 +606,64 @@ def _apply(plan: _Plan, pages: Any) -> list[Path]:
     return written
 
 
+def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_keys: set[str], move: _Move,
+                    moved: Any, plan: _Plan, store: Any, write: bool) -> dict[str, Any]:
+    """What a move changes in the names record, and nothing else: each name of `drops`, which the move
+    carried, leaves the old page's entry, or, for a page, the entry leaves whole; each page those names
+    went to then lists every name it holds now. Every other page's entry, the ids, the withdrawn ids
+    and the basis's names are written back as read, byte for byte, which the record's rendering keeps
+    only for a record as `record-names` writes it: any other is left as it is, and so is the record
+    where a drop is refused, as `record-names` refuses one. With `write` the rewrite is on disk and
+    the record is written; a dry run does not count the citations the plan rewrites, so it lists the
+    changes the write makes."""
+    root = bound.root
+    shown_definition = rb._shown(bound.definition, root)
+    done, would = ("dropped", "recorded") if write else ("would_drop", "would_record")
+    text = rb._read_text(record.path) or ""
+    if rb._names_document(shown_definition, record.pages, record.ids, record.basis, record.withdrawn) != text:
+        return {done: [], would: [], "refused": [
+            f"{rb._shown(record.path, root)} is not as stdo record-names writes it, so none of its entries is "
+            f"changed; `stdo record-names --definition {rb._word(shown_definition)} --write` writes it again"]}
+    rewritten = set() if write else {(item["path"], item["line"], item["form"], item["text"]) for item in plan.changes}
+    refused = [reason for key in drops if (reason := rb._drop_refusal(bound, pages, key, gone_keys, store, rewritten))]
+    if refused:
+        return {done: [], would: [], "refused": refused}
+    entries = {page: set(names) for page, names in record.pages.items()}
+    receivers: set[str] = set()
+    for key in drops:
+        page, hashed, name = key.partition("#")
+        if hashed:
+            entries[page].discard(name)
+            carried = [name]
+        else:
+            carried = sorted(entries.pop(page))
+        if move.new is not None:
+            receivers.add(rb._shown(move.new, root))
+            if hashed:
+                continue  # a moved heading's anchor, or one the new place holds: it went there
+        # a name went to the new place where it holds it, and otherwise to the one other page that
+        # holds it now, as the plan finds a place for a citation of it where no new place is named
+        for each in carried:
+            holders = moved.elsewhere(each, Path(os.path.normpath(root / page)))
+            if (move.new is None or move.new not in holders) and len(holders) == 1:
+                receivers.add(rb._shown(holders[0], root))
+    held, _ = rb._held_names(bound, pages, rb._Targets())
+    recorded: list[str] = []
+    for page in sorted(receivers):
+        if page not in held:
+            continue  # a page whose names the record does not keep
+        listed = entries.get(page)
+        if listed is None:
+            recorded.append(page)
+        recorded.extend(f"{page}#{name}" for name in sorted(held[page] - (listed or set())))
+        entries[page] = (listed or set()) | held[page]
+    if write:
+        after = rb._names_document(shown_definition, entries, record.ids, record.basis, record.withdrawn)
+        if after != text:
+            record.path.write_text(after, encoding="utf-8")
+    return {done: list(drops), would: recorded, "refused": []}
+
+
 def retarget(
     definition: Path | str, old: str, new: str | None = None, write: bool = False, store: Any = None
 ) -> dict[str, Any]:
@@ -682,14 +740,11 @@ def retarget(
                                    + ", ".join(naming)})
     if write and plan.edits:
         written = _apply(plan, pages)
-    # the names record drops a name the move left behind once nothing cites it
+    # the names record drops a name the move left behind once nothing cites it, and records the
+    # pages it went to as they stand; no other entry changes
     drops = sorted(plan.drops & gone_keys)
-    if drops:
-        if write:
-            result = rb.record_names(bound.definition, write=True, drop=drops, store=store)
-            names = {"dropped": result["dropped"], "refused": result["refused"]}
-        else:
-            names = {"would_drop": drops}
+    if drops and record is not None:
+        names = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write)
     if kept_names:
         names["kept"] = kept_names
     return {
@@ -729,8 +784,12 @@ def render(result: dict[str, Any]) -> str:
     names = result["names_record"]
     if names.get("would_drop"):
         lines.append("names record: would drop " + ", ".join(names["would_drop"]))
+    if names.get("would_record"):
+        lines.append("names record: would record " + ", ".join(names["would_record"]))
     if names.get("dropped"):
         lines.append("names record: dropped " + ", ".join(names["dropped"]))
+    if names.get("recorded"):
+        lines.append("names record: recorded " + ", ".join(names["recorded"]))
     lines += [f"names record: refused: {item}" for item in names.get("refused", [])]
     lines += [f"names record: kept {item['name']}: {item['reason']}" for item in names.get("kept", [])]
     count = len(result["changes"])

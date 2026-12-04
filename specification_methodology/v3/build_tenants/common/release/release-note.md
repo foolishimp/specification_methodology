@@ -465,6 +465,12 @@ listed with the reason. Changes in this cut an adopter can meet:
   mention still names it, exiting 1;
   the check then reports the kept name, with the mention, until the mention
   is rewritten.
+- `stdo retarget --write` changes, in the names record, only the entries of
+  the pages a move names: each name the move carried leaves the old page,
+  and each page it went to is recorded as it stands. It records no other
+  page and withdraws or restores no id, lists each change, and its dry run
+  lists the same; a record not as `record-names` writes it is left as it
+  is, and the command exits 1.
 - `--cited <id>` lists an id only where the check reads it as one: in the
   prose of a Markdown page, never in code, a comment, a link or a generated
   region, nor in a file that is no Markdown page; `--cited` of a heading or

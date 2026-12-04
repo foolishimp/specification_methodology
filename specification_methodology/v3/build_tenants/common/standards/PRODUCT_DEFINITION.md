@@ -828,7 +828,9 @@ would change more than its path, or a plain citation whose words would bind
 another heading, stops the command, and nothing is written. It drops from
 the names record each name the new place now holds, and the old page,
 unless a mention in a form the check does not read still names it: then it
-keeps the page and lists the mention. It writes nothing in a record, a
+keeps the page and lists the mention. It records each page those names went
+to as the page stands and changes no other entry, so it withdraws no id; it
+lists each change. It writes nothing in a record, a
 generated region, another Product's tree or the basis, lists those
 citations as kept and each mention as not changed, and exits 1 while any is
 not changed or the names record keeps or refuses a name the move left; a
