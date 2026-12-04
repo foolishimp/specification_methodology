@@ -182,7 +182,8 @@ def _parser() -> argparse.ArgumentParser:
             "Write the names record beside the Product Definition: every heading anchor, alias and id "
             "attribute of the Product's pages and every id they declare. A name the record lists that the "
             "pages no longer hold is kept, and check-references reports it, until an alias restores it or "
-            "--drop names it. Without --write it reports what it would write."
+            "--drop names it. An id that leaves the record is withdrawn, never to be declared again; it "
+            "exits 1 where a page declares a withdrawn id. Without --write it reports what it would write."
         ),
     )
     names.add_argument("--definition", type=Path, required=True)
@@ -193,6 +194,13 @@ def _parser() -> argparse.ArgumentParser:
         default=[],
         metavar="NAME",
         help="Drop a name the pages no longer hold and nothing outside a record cites: <page>#<anchor>, <page> or an id",
+    )
+    names.add_argument(
+        "--restore",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="Take an id the record lists as withdrawn back into its ids, as for an id dropped by mistake",
     )
     names.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
@@ -386,8 +394,9 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
         result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store))
         return result, retarget_status(result)
     if arguments.command == "record-names":
-        result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store))
-        return result, 1 if result["refused"] else 0
+        result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store),
+                              restore=arguments.restore)
+        return result, 1 if result["refused"] or result["reused"] else 0
     store = Store(arguments.store)
     if arguments.command == "install":
         installed = store.install(

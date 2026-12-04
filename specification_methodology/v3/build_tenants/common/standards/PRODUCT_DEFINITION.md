@@ -501,7 +501,7 @@ citation, and it never changes the exit status.
 | Kind | A breach | A note |
 |---|---|---|
 | `dead-citation` | a link, id, plain citation or Product Definition field that resolves to nothing | never |
-| `double-declaration` | a second declaration of an id | never |
+| `double-declaration` | a second declaration of an id, or one of an id the names record lists as withdrawn | never |
 | `numbered-heading` | a heading that carries a number | never |
 | `numbered-anchor` | a link to a numbered heading's anchor, or to the anchor of a heading whose words another heading of its page holds | never |
 | `version-in-name` | a version inside a file, index, artifact or identifier name | never |
@@ -790,9 +790,14 @@ keeps its shape known, and `--cited` lists their citers. Writing the record
 again keeps each such name until an alias restores it or
 `--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop <page>` or
 `--drop <id>` drops one that nothing outside a record cites; a drop of a
-name still cited is refused with its citers, and nothing is written. A
+name still cited is refused with its citers, and nothing is written. An id
+dropped, or one no page whose names the record keeps declares now, is
+withdrawn: the record lists it as withdrawn, and it is never declared
+again. A page that declares it is reported, and the remedy is a new id; a
+citation of it is dead, and its message names no command that would
+declare it. `--restore <id>` takes back an id dropped by mistake. A
 record a merge leaves unreadable is repaired by the same command, which
-keeps every name either side kept. A predicate needs the record current:
+keeps every name either side kept and every id either side withdrew. A predicate needs the record current:
 one absent, not written by the command, or lacking a name the pages hold or
 cite in the basis makes the report invalid, naming the command; a measure
 says so (P3, P5).

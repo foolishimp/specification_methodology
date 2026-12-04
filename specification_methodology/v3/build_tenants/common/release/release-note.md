@@ -326,7 +326,9 @@ admitted work item, in this order:
   a wrapped code span, and still refuses a member where an HTML block could
   hide a heading;
   [COORDINATED_HANDOFF, Compact Source Acquisition](../plugins/spec/references/COORDINATED_HANDOFF.md#compact-source-acquisition)
-  states each form it reads and each it refuses.
+  states each form it reads and each it refuses. It gives an earlier
+  name the anchor the check gives it where the words hold an inline link,
+  an image, an autolink or an entity, or letters not composed.
 - `references/GETTING_STARTED.md` and `references/COORDINATED_HANDOFF.md`
   give the `status` command with the `--definition` argument it requires.
 - `references/GETTING_STARTED.md` describes frames as declarations. Its New
@@ -486,6 +488,14 @@ listed with the reason. Changes in this cut an adopter can meet:
   traceback on standard error.
 - The plain form of a standard the names record lists as gone is a dead
   citation, and `stdo retarget` moves it.
+- An id that leaves the names record, dropped or no longer declared by a
+  page whose names it keeps, is listed as withdrawn and never declared
+  again: a page that declares it is a `double-declaration`, whose remedy
+  is a new id, `record-names` exits 1 while one does, and a citation of it
+  is dead with no command named. `record-names --restore <id>` takes back
+  an id dropped by mistake. An earlier manager writing the record leaves
+  the withdrawn ids out, and an id dropped before this release is not
+  known as withdrawn.
 
 The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
 schema's own identity, which names no release. The manager resolves it to

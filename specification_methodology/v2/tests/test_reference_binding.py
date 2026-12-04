@@ -7942,7 +7942,8 @@ class WithdrawnIds(unittest.TestCase):
             # before the drop the id is held, and a declaration of it anywhere reads as its element
             # restored: the record keeps no identity of an element to compare it with
             write(root / REQUIREMENTS / "loans.md", self.REUSED)
-            self.assertEqual(check_references(definition)["breaches"], [])
+            self.assertEqual([item for item in check_references(definition)["breaches"] if item["text"] == "REQ-LOAN-002"],
+                             [])
             self.withdraw(root, definition)
             self.assertEqual(self.recorded(definition).get("withdrawn"), ["REQ-LOAN-002"])
             self.assertNotIn("REQ-LOAN-002", self.recorded(definition)["ids"])

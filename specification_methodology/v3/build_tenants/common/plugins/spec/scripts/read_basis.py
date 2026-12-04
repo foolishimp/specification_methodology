@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import math
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+import unicodedata
 
 
 class Refusal(ValueError):
@@ -226,8 +228,13 @@ def headings(text: str):
 
 
 def anchor(words: str) -> str:
-    """The anchor of heading words, by the rule the method's link and frame tools use."""
-    value = re.sub(r"<[^>]*>", "", words).replace("`", "").lower()
+    """The anchor of heading words, by the rule the method's link and frame tools use: an inline
+    link or image read as its text, an autolink as its address, tags and code marks dropped,
+    entities decoded and letters composed."""
+    value = re.sub(r"!?\[([^\[\]]*)\]\([^()]*\)", r"\1", words)
+    value = re.sub(r"<([A-Za-z][A-Za-z0-9+.-]{1,31}:[^<>\s]*)>", r"\1", value)
+    value = html.unescape(re.sub(r"<[^>]*>", "", value).replace("`", ""))
+    value = unicodedata.normalize("NFC", value.lower())
     return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
 
 

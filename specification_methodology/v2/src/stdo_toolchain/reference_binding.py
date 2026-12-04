@@ -3744,8 +3744,10 @@ def _dead_ids(
     known: set[str],
     shapes: dict[tuple[str, str], str],
     targets: "_Targets",
+    withdrawn: frozenset[str] = frozenset(),
 ) -> list[tuple[int, str, str]]:
-    """Each id citation in a page that resolves to nothing: (line, text, advice)."""
+    """Each id citation in a page that resolves to nothing: (line, text, advice). A withdrawn id
+    is never declared again, so its advice names no way to declare it."""
     shown = _visible(text)
     found: list[tuple[int, str, str]] = []
     labelled: set[int] = set()
@@ -3779,6 +3781,8 @@ def _dead_ids(
     parsed = _md.parse(text)
     linked = [(link.start, link.end) for link in parsed.links]
     items = {block.line: block for block in parsed.blocks if block.item}
+    # a declaration of a withdrawn id is reported as a double declaration, not as a citation
+    declaring = {(number, ident) for number, ident, _ in _declarations(text)} if withdrawn else set()
     for match in _ID_TOKEN.finditer(shown):
         ident = match[1]
         line = _line_at(shown, match.start())
@@ -3786,9 +3790,17 @@ def _dead_ids(
             continue
         if any(start <= match.start(1) < end for start, end in linked):
             continue
+        if ident in withdrawn and (line, ident) in declaring:
+            continue
+        if ident in withdrawn:
+            found.append((line, ident, (
+                f"cite an id a page declares: {ident} was withdrawn, as the names record lists, and an id "
+                "once withdrawn is never declared again")))
+            continue
         example = shapes.get(_id_shape(ident))
         if example is None:
-            near = _near_shape(ident, shapes, known)
+            # a form whose every id is withdrawn names no nearest declared id
+            near = _near_shape(ident, {shape: one for shape, one in shapes.items() if one not in withdrawn}, known)
             if near is not None:
                 found.append((line, ident, (
                     f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
@@ -4895,6 +4907,9 @@ class _Names:
     # each standard of the basis, by the name the plain form gives it, with the names of it
     # that the Product's plain citations bind
     basis: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    # each id that left the ids, by a drop or because no kept page declares it, which is never
+    # declared again; a record without the set reads as one whose set is empty
+    withdrawn: tuple[str, ...] = ()
     lines: dict[tuple[str, str], int] = field(default_factory=dict)
     problem: str = ""
     # A record the command wrote that a merge of two branches left unreadable as JSON, with
@@ -4910,10 +4925,11 @@ _MERGE_MARK = re.compile(r"^(?:<{7}|={7}|>{7}|\|{7})(?: |$)")
 
 def _merged_names(
     text: str, definition: str
-) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...], dict[str, tuple[str, ...]]] | None:
+) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...], dict[str, tuple[str, ...]], tuple[str, ...]] | None:
     """The names a record the command wrote lists, read line by line where a merge left it
     unreadable as JSON: each side's lines of a conflict, the common ancestor's aside, and the
-    lines outside one. None where the text is not a names record of this definition."""
+    lines outside one, the withdrawn ids among them. None where the text is not a names record
+    of this definition."""
     head = {line.strip().rstrip(",") for line in text.splitlines()[:6]}
     if not {
         f'"kind": {json.dumps(NAMES_KIND)}', f'"generated": {json.dumps(NAMES_MARK)}',
@@ -4922,6 +4938,7 @@ def _merged_names(
         return None
     sections: dict[str, dict[str, list[str]]] = {"pages": {}, "basis": {}}
     ids: list[str] = []
+    withdrawn: list[str] = []
     page, section, ancestor = None, "", False
     for line in text.splitlines():
         if _MERGE_MARK.match(line):
@@ -4932,7 +4949,7 @@ def _merged_names(
             continue
         if ancestor:
             continue
-        if line.startswith(('  "pages"', '  "ids"', '  "basis"')):
+        if line.startswith(('  "pages"', '  "ids"', '  "basis"', '  "withdrawn"')):
             section, page = line.split('"')[1], None
             continue
         opening = _NAMES_PAGE_LINE.match(line) if section in sections else None
@@ -4950,8 +4967,10 @@ def _merged_names(
             sections[section][page].append(json.loads(entry[1]))
         elif entry and section == "ids":
             ids.append(json.loads(entry[1]))
+        elif entry and section == "withdrawn":
+            withdrawn.append(json.loads(entry[1]))
     pages, basis = ({key: tuple(dict.fromkeys(value)) for key, value in sections[name].items()} for name in ("pages", "basis"))
-    return pages, tuple(dict.fromkeys(ids)), basis
+    return pages, tuple(dict.fromkeys(ids)), basis, tuple(dict.fromkeys(withdrawn))
 
 
 def _read_names(bound: Surfaces) -> _Names | None:
@@ -4968,7 +4987,7 @@ def _read_names(bound: Surfaces) -> _Names | None:
     definition = _shown(bound.definition, bound.root)
     merged = _merged_names(text or "", definition) if document is None else None
     if merged is not None:
-        record.pages, record.ids, record.basis, record.merged = merged[0], merged[1], merged[2], True
+        record.pages, record.ids, record.basis, record.withdrawn, record.merged = (*merged, True)
         record.problem = (
             "a merge left it unreadable as JSON; the command reads the names each side lists and writes "
             "it again"
@@ -4986,13 +5005,16 @@ def _read_names(bound: Surfaces) -> _Names | None:
             isinstance(names, list) and all(isinstance(name, str) for name in names)
             for names in document.get("basis", {}).values()
         )
+    ) or not (
+        isinstance(document.get("withdrawn", []), list) and all(isinstance(i, str) for i in document.get("withdrawn", []))
     ):
-        record.problem = "its pages, ids or basis are not lists of names"
+        record.problem = "its pages, ids, withdrawn ids or basis are not lists of names"
     if record.problem:
         return record
     record.pages = {page: tuple(names) for page, names in document["pages"].items()}
     record.ids = tuple(document["ids"])
     record.basis = {standard: tuple(names) for standard, names in document.get("basis", {}).items()}
+    record.withdrawn = tuple(document.get("withdrawn", []))
     # the line of each entry, as the command writes one name to a line
     page, section = "", ""
     for number, line in enumerate((text or "").splitlines(), 1):
@@ -5002,6 +5024,8 @@ def _read_names(bound: Surfaces) -> _Names | None:
             section, page = "ids", ""
         elif line.startswith('  "basis"'):
             section, page = "basis", ""
+        elif line.startswith('  "withdrawn"'):
+            section, page = "withdrawn", _WITHDRAWN_KEY
         opening = _NAMES_PAGE_LINE.match(line) if section in ("pages", "basis") else None
         if opening:
             page = json.loads(opening[1])
@@ -5016,6 +5040,8 @@ def _read_names(bound: Surfaces) -> _Names | None:
 
 # A standard of the basis keyed apart from the Product's pages in the record's line index.
 _BASIS_KEY = "basis:"
+# The withdrawn ids, keyed apart from the held ids in the record's line index.
+_WITHDRAWN_KEY = "withdrawn:"
 
 
 def _basis_standard(target: Path, basis_root: Path | None) -> str | None:
@@ -5089,6 +5115,8 @@ class _Gone:
     basis: list[tuple[str, str]] = field(default_factory=list)
     # the names the record lists for each page no longer read
     page_names: dict[str, list[str]] = field(default_factory=dict)
+    # the ids the record lists as withdrawn, which no page declares again
+    withdrawn: list[str] = field(default_factory=list)
 
 
 def _note_gone(targets: "_Targets", root: Path, gone: "_Gone", basis_root: Path | None = None) -> None:
@@ -5123,7 +5151,9 @@ def _gone_names(
             gone.page_names[page] = list(names)
             continue
         gone.names.extend((page, name) for name in names if name not in anchors)
-    gone.ids = sorted(ident for ident in record.ids if ident not in pages.elements)
+    # an id the record lists both as held and as withdrawn, as a merge may leave it, is withdrawn
+    gone.withdrawn = sorted(set(record.withdrawn))
+    gone.ids = sorted(ident for ident in record.ids if ident not in pages.elements and ident not in gone.withdrawn)
     return gone
 
 
@@ -5241,27 +5271,37 @@ def _gone_advice(
 
 
 def _names_document(
-    definition: str, pages: dict[str, Iterable[str]], ids: Iterable[str], basis: dict[str, Iterable[str]]
+    definition: str, pages: dict[str, Iterable[str]], ids: Iterable[str], basis: dict[str, Iterable[str]],
+    withdrawn: Iterable[str] = (),
 ) -> str:
-    document: dict[str, Any] = {
-        "kind": NAMES_KIND,
-        "generated": NAMES_MARK,
-        "definition": definition,
+    document: dict[str, Any] = {"kind": NAMES_KIND, "generated": NAMES_MARK, "definition": definition}
+    # written only where it holds an id, and before the pages: an earlier manager that repairs a
+    # merged record reads its names line by line, and would read a set after the ids as more ids
+    if set(withdrawn):
+        document["withdrawn"] = sorted(set(withdrawn))
+    document.update({
         "pages": {page: sorted(set(names)) for page, names in sorted(pages.items())},
         "ids": sorted(set(ids)),
-    }
+    })
     if any(basis.values()):
         document["basis"] = {standard: sorted(set(names)) for standard, names in sorted(basis.items()) if names}
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
 def record_names(
-    definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None
+    definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None,
+    restore: Iterable[str] = (),
 ) -> dict[str, Any]:
     """The names record a Product's pages call for: every name they hold now, and each name
     the record lists that they no longer hold, kept, so the check reports it until an alias
     restores it or `drop` names it. A dropped name must be one the pages no longer hold and
-    that no citer outside a record still cites. Writes the record only with `write`.
+    that no citer outside a record still cites. Writes the record only with `write`, and not
+    where a drop or a restore is refused.
+
+    An id that leaves the ids, dropped or because no page whose names the record keeps declares
+    it now, is withdrawn: the record lists it as withdrawn, and it is never declared again. A
+    withdrawn id a kept page declares again stays withdrawn and is listed with where it is
+    declared. Only `restore` takes an id out of the withdrawn set, and only an id the set holds.
 
     It lists, too, each name of a standard of the basis that a plain citation binds, where
     `store` holds the basis, and keeps one the basis no longer holds as it keeps a page's; a
@@ -5278,6 +5318,7 @@ def record_names(
     recorded_pages: dict[str, tuple[str, ...]] = record.pages if readable else {}
     recorded_ids: tuple[str, ...] = record.ids if readable else ()
     recorded_basis: dict[str, tuple[str, ...]] = record.basis if readable else {}
+    withdrawn_before = set(record.withdrawn) if readable else set()
     basis_root, _ = _basis_root(bound, store)
     gone = _gone_names(bound, pages, targets, record, basis_root) if readable else _Gone()
     if basis_root is None:
@@ -5309,6 +5350,12 @@ def record_names(
             refused.append(f"{target}: still cited at " + ", ".join(listing[:5]) + ("…" if len(listing) > 5 else ""))
             continue
         dropped.append(target)
+    restored: list[str] = []
+    for ident in sorted(set(restore)):
+        if ident not in withdrawn_before:
+            refused.append(f"{ident}: the names record lists no withdrawn id of that name")
+            continue
+        restored.append(ident)
     pages_out: dict[str, set[str]] = {page: set(names) for page, names in held.items()}
     for page, names in recorded_pages.items():
         if page in gone.pages:
@@ -5318,13 +5365,23 @@ def record_names(
         for name in names:
             if (page, name) in set(gone.names) and f"{page}#{name}" not in dropped:
                 pages_out.setdefault(page, set()).add(name)
-    ids_out = set(ids) | {ident for ident in gone.ids if ident not in dropped}
+    ids_out = set(ids) | {ident for ident in gone.ids if ident not in dropped} | set(restored)
+    # an id leaves the ids only to be withdrawn: dropped, or no longer declared by a kept page
+    leaving = sorted(ident for ident in set(recorded_ids) - ids_out - withdrawn_before)
+    withdrawn_out = (withdrawn_before - set(restored)) | set(leaving)
+    ids_out -= withdrawn_out
+    reused = [
+        {"name": ident, "at": [f"{_shown(holder, bound.root)}:{line}"
+                               for holder, line in sorted(pages.declarations.get(ident, []))
+                               if _shown(holder, bound.root) in held]}
+        for ident in sorted(set(ids) & withdrawn_out)
+    ]
     for standard, name in gone.basis:
         if f"{standard}#{name}" not in dropped:
             basis.setdefault(standard, set()).add(name)
     added = sorted(
         f"{page}#{name}" for page, names in held.items() for name in names if name not in set(recorded_pages.get(page, ()))
-    ) + sorted(ident for ident in ids if ident not in set(recorded_ids)) + sorted(
+    ) + sorted(ident for ident in ids if ident not in set(recorded_ids) and ident not in withdrawn_out) + sorted(
         f"{standard}#{name}" for standard, names in basis.items() for name in names
         if name not in set(recorded_basis.get(standard, ()))
     )
@@ -5348,14 +5405,14 @@ def record_names(
         )
     released.extend(
         {"name": ident, "reason": "no page whose names the record keeps declares it now"}
-        for ident in sorted(set(recorded_ids) - ids_out) if ident not in dropped
+        for ident in leaving if ident not in dropped
     )
     released.extend(
         {"name": f"{standard}#{name}", "reason": "no plain citation of the Product binds it now"}
         for standard, names in sorted(recorded_basis.items()) if basis_root is not None
         for name in sorted(set(names) - basis.get(standard, set())) if f"{standard}#{name}" not in dropped
     )
-    text = _names_document(shown_definition, pages_out, ids_out, basis)
+    text = _names_document(shown_definition, pages_out, ids_out, basis, withdrawn_out)
     current = record is not None and not record.problem and (_read_text(path) or "") == text
     written = False
     if write and not refused and not current:
@@ -5371,6 +5428,11 @@ def record_names(
         "dropped": dropped,
         # what leaves the record that no `--drop` named, with why
         "released": released,
+        # the ids this run withdraws, the ids it restores, and each withdrawn id a kept page
+        # declares again, with where
+        "withdrawn": leaving,
+        "restored": restored,
+        "reused": reused,
         "refused": refused,
         "current": current,
         "written": written,
@@ -5393,10 +5455,16 @@ def render_names(result: dict[str, Any]) -> str:
     lines += [f"keep, no longer held and reported by the check: {item}" for item in result["kept"]]
     lines += [f"drop: {item}" for item in result["dropped"]]
     lines += [f"drop, no longer kept: {item['name']}: {item['reason']}" for item in result.get("released", [])]
+    lines += [f"withdraw, never declared again: {item}" for item in result.get("withdrawn", [])]
+    lines += [f"restore: {item}" for item in result.get("restored", [])]
+    lines += [
+        f"declared again though withdrawn: {item['name']} at {', '.join(item['at'])}; give each such element a new id"
+        for item in result.get("reused", [])
+    ]
     if result.get("unwritten"):
         lines.append("declared, not yet written, so no names recorded: " + ", ".join(result["unwritten"]))
     if result["refused"]:
-        lines.append(f"{result['record']} not written: a name to drop is still held or cited")
+        lines.append(f"{result['record']} not written: a drop or a restore is refused")
     elif result["current"]:
         lines.append(f"{result['record']} is current")
     elif result["written"]:
@@ -5490,7 +5558,11 @@ def check_references(
     shapes: dict[tuple[str, str], str] = {}
     for ident in sorted(elements):
         shapes.setdefault(_id_shape(ident), ident)
-    known = set(elements) | set(declared)
+    # the names record: an id it lists as withdrawn is never declared again, so a citation of it
+    # resolves to nothing, and a declaration of it is reported
+    record = _read_names(bound)
+    withdrawn = frozenset(record.withdrawn) if record is not None and not record.problem else frozenset()
+    known = (set(elements) | set(declared)) - withdrawn
     if basis_root is not None:
         for standard in sorted((basis_root / "standards").rglob("*.md")):
             known |= set(_element_ids(_read_text(standard) or ""))
@@ -5503,6 +5575,12 @@ def check_references(
         firsts: dict[Path, tuple[Path, int]] = {}
         for holder, line in where:
             tree = trees(holder)
+            if ident in withdrawn and tree == trees.root:
+                doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
+                    f"give this element a new id, one no page declares and the names record does not list: "
+                    f"{ident} was withdrawn, as the names record lists, and an id once withdrawn is never "
+                    "declared again")))
+                continue
             if tree not in firsts:
                 firsts[tree] = (holder, line)
                 continue
@@ -5514,13 +5592,12 @@ def check_references(
     # The names record: what the pages held when it was written. A name it lists that the pages
     # no longer hold is reported at the record, binds a plain citation that carries it, and
     # keeps its id's shape known after the last id of that shape is removed.
-    record = _read_names(bound)
     gone = _gone_names(bound, pages, targets, record, basis_root) if record is not None and not record.problem else _Gone()
     _note_gone(targets, bound.root, gone, basis_root)
     # the names of the basis the plain citations bind, which the record lists
     cited_basis: dict[str, set[str]] = {}
     if record is not None and not record.problem:
-        for ident in record.ids:
+        for ident in (*record.ids, *sorted(record.withdrawn)):
             shapes.setdefault(_id_shape(ident), ident)
 
     anchors = _Anchors()
@@ -5621,7 +5698,7 @@ def check_references(
             if path.suffix.lower() in _MARKDOWN_SUFFIXES:
                 found.extend(
                     Breach(shown, line, "dead-citation", cited, False, advice)
-                    for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets)
+                    for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets, withdrawn)
                 )
         found.extend(Breach(shown, *item) for item in doubles.get(path, ()))
         found = [
@@ -5675,7 +5752,7 @@ def check_references(
             f"{page}#{name}" for page, names in held.items()
             if chosen(Path(os.path.normpath(bound.root / page)))
             for name in names - set(record.pages.get(page, ()))
-        ) + (sorted(ids - set(record.ids)) if not selected else [])
+        ) + (sorted(ids - set(record.ids) - withdrawn) if not selected else [])
         # a name of the basis a plain citation binds, where the store holds the basis
         uncited = sorted(
             f"{standard}#{name}" for standard, names in cited_basis.items()
@@ -5896,7 +5973,9 @@ def _cited_target(
         # an id the pages hold only where the check reads none, in code, a comment, a link or a
         # generated region, is held by no page the check reads
         token = _id_token([target])
-        if target not in pages.elements and target not in pages.declared and target not in gone.ids and not any(
+        if target not in pages.elements and target not in pages.declared and target not in gone.ids and (
+            target not in gone.withdrawn
+        ) and not any(
             _id_lines(text, token, _skip_lines(bound, path, text.splitlines()))
             for path, text in pages.texts.items()
             if pages.place_of[path] not in SKIPPED_PLACES and path.suffix.lower() in _MARKDOWN_SUFFIXES
