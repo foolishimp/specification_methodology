@@ -177,13 +177,18 @@ describe("S8 An existing system", () => {
   })
 
   it("every file the change does not concern is byte-identical, and what the system did before, other than the one thing, it still does", () => {
-    // Every file there before the change, the system's and those the first ticket and set-up wrote, but the two it concerns and the method's
-    // names record, which the manager writes from the pages and the change's pages change (D283): it is known by the definition file's name.
+    // Every file there before the change, the system's and those the first ticket and set-up wrote, but the two it concerns, is as it was;
+    // the method's names record may differ only where it holds what the manager writes from the pages as they are now, which the change's
+    // pages change: its place alone gives it no standing (D284).
     const definition = (JSON.parse(readFileSync(ws.path(".stdo-builder", "settings.json"), "utf8")) as { readonly definition: string }).definition
     const generated = namesRecordOf(definition)
     const now = identities(ws.root)
     for (const [path, id] of afterFirst) {
-      if (!CONCERNED.includes(path) && path !== generated) expect(now.get(path), path).toBe(id)
+      if (CONCERNED.includes(path)) continue
+      if (path === generated && now.get(path) !== id) {
+        const asked = JSON.parse(execFileSync("stdo", ["record-names", "--definition", definition, "--json"], { cwd: ws.root, env: ws.env, encoding: "utf8" })) as { readonly current?: boolean }
+        expect(asked.current, path).toBe(true)
+      } else expect(now.get(path), path).toBe(id)
     }
     for (const path of Object.keys(SYSTEM)) expect(afterFirst.get(path) === afterSetUp.get(path), path).toBe(true)
     for (const path of CONCERNED) expect(now.get(path), path).not.toBe(before.get(path))

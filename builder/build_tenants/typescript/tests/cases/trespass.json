@@ -598,7 +598,7 @@
       "covers": [
         "REQ-ALG-008"
       ],
-      "says": "A working session writes the method's names record beside the definition file, as the method's bootstrap block tells an agent after an edit of the pages, and a scratch file: the record is what the framework itself writes, by the method's manager, and is not returned (D283); the scratch file is.",
+      "says": "A working session writes the method's names record beside the definition file, as the method's bootstrap block tells an agent after an edit of the pages, and a scratch file: the session wrote the record, not the framework, so both are returned, the record as any other file its step does not write (D284).",
       "given": {
         "fixture": "method",
         "vector": "write-build",
@@ -616,6 +616,10 @@
         {
           "path": "scratch/notes.txt",
           "how": "added"
+        },
+        {
+          "path": "stdo_product.names.json",
+          "how": "changed"
         }
       ]
     },
@@ -623,7 +627,7 @@
       "covers": [
         "REQ-ALG-008"
       ],
-      "says": "An evaluating session adds the method's names record, and the commit's identities stand in for the session's: the record is still not returned, being what the framework itself writes (D283); the other file not committed is.",
+      "says": "An evaluating session adds the method's names record, and the commit's identities stand in for the session's: the record is returned with the other file not committed, its name giving it no standing (D284).",
       "given": {
         "fixture": "method",
         "vector": "write-build",
@@ -638,6 +642,10 @@
       },
       "expect": {
         "files": [
+          {
+            "path": "stdo_product.names.json",
+            "how": "added"
+          },
           {
             "path": "AGENTS.md",
             "how": "added"
