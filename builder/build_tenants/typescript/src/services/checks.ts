@@ -278,12 +278,14 @@ export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSp
             // A product that records adoption keeps the method's names record, written by the manager before its check: the method orders
             // them so, and judges a page by the record (SPEC_METHOD, Citing and checking; D282). One record covers every page, so it is written
             // once a reading, before the first reference check the reading runs (D283). Where writing it fails, the check cannot be run.
+            // Asked for no drop and no restore, the command exits 1 only where a page declares again an id the record lists as withdrawn, and
+            // it writes the record all the same: that is a write, and the check names the declaration (D285).
             const reading = `${site.folder}\n${site.tree.beside ?? site.tree.root}`
             if (site.adopts && site.records && names && recordedFor !== reading) {
               const write = [NAMES, "--definition", site.definition, "--write"]
               const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
               if (w.outcome !== "returned") return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` } satisfies Ran
-              if (w.code !== 0) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
+              if (w.code !== 0 && w.code !== 1) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
               // What the manager wrote is stored in git by its identity and noted, with the line and what its tip held there, so the record
               // is told from any other write at its place, and committed as the manager wrote it (D284).
               const { record: at, note, line } = site.names

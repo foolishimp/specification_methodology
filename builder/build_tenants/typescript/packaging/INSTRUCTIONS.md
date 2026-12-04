@@ -109,7 +109,11 @@ named to you. A record the manager wrote that a stopped run left is committed
 alone when the next run starts, also within a merge you made by hand, never as
 your change by hand; a change you make to the file yourself is your change by
 hand. On main the run writes no record, and where the definition file records
-no adoption the file has no standing of its own.
+no adoption the file has no standing of its own. Where a page declares again
+an id the record lists as withdrawn, the manager writes the record all the
+same and exits 1: the run takes that as the record written, and the check
+names the page's line as a `double-declaration`, which the next session meets
+by giving the element a new id.
 
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run
