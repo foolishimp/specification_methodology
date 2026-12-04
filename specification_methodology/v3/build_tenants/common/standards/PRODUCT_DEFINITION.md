@@ -737,7 +737,8 @@ whether it exists; where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
 retarget command. A remedy is written in the form of the place it is for,
 and each link and command it names resolves or runs as written; a path
-outside the Product's root is corrected by hand. Every message of the check leads with the remedy that
+outside the Product's root, and a gone page's fragment that no page holds,
+are corrected by hand. Every message of the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the
 Product does not edit; the link to a heading another page holds now; and

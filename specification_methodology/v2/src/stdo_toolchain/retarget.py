@@ -360,7 +360,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     f"move of it is known; where the heading meant moved, name its new place: `{_command(bound)} "
                     f"{rb._word(shown(move.old) + '#' + (move.anchor or ''))} <new page>#<anchor> --write`"
                 )
-            holders = [path for path in moved.holders(move.anchor or "") if path != move.old]
+            holders = moved.elsewhere(move.anchor or "", move.old)
             if len(holders) == 1:
                 return holders[0], move.anchor, ""
             return None, None, f"{len(holders)} other pages hold {move.anchor}; name the new place"
@@ -378,7 +378,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 f"name the page {shown(move.old)} became: `{_command(bound)} {rb._path_word(shown(move.old))} <new page> "
                 "--write`"
             )
-        holders = [path for path in moved.holders(anchor) if path != move.old]
+        holders = moved.elsewhere(anchor, move.old)
         if len(holders) == 1:
             return holders[0], anchor, ""
         return None, None, f"{len(holders)} other pages hold {anchor}; name the new place"

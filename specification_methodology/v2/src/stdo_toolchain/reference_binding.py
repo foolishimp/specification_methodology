@@ -4272,8 +4272,12 @@ class _Moved:
     def __init__(
         self, pages: "_Pages", targets: "_Targets", root: Path, definition: str = "",
         recorded: dict[Path, tuple[str, ...]] | None = None, recorded_names: bool = False,
+        declared: Iterable[Path] = (),
     ) -> None:
         self.pages, self.targets, self.root = pages, targets, root
+        # the pages the definition declares, as a surface or a located page, which `stdo retarget`
+        # moves to wherever the rewritten definition declares them, read by the check or not
+        self.declared = frozenset(declared)
         self.index: dict[str, list[Path]] | None = None
         # each gone page's names, as the names record lists them
         self.recorded = recorded or {}
@@ -4292,6 +4296,18 @@ class _Moved:
                         self.index.setdefault(name, []).append(path)
         return self.index.get(anchor, [])
 
+    def elsewhere(self, anchor: str, page: Path) -> list[Path]:
+        """Each page the check reads, other than `page`, that holds an anchor: where `page` is gone,
+        the places a citation of it with that fragment can be moved to (`left_as_written`)."""
+        return [path for path in self.holders(anchor) if path != page]
+
+    def left_as_written(self, page: Path, anchor: str) -> bool:
+        """Whether `stdo retarget` of a gone page, to any new place, leaves a citation of it with
+        this fragment as written. A page the definition does not declare moves only to a page the
+        check reads (`retarget._page`), and a citation is rewritten only where that page holds the
+        anchor: where no page but the gone one holds it, no move repairs the citation."""
+        return page not in self.declared and not self.elsewhere(anchor, page)
+
     def unknown(self, target: Path) -> bool:
         """Whether a cited page is not there and the names record never listed it: it was never
         read, so nothing says it moved."""
@@ -4303,7 +4319,7 @@ class _Moved:
         if self.unknown(citation.target):
             return ""  # a page never read: no move is known, so no place is given as where it went
         anchor = citation.anchors[0]
-        holders = [path for path in self.holders(anchor) if path != citation.target]
+        holders = self.elsewhere(anchor, citation.target)
         now, written = (holders[0], anchor) if len(holders) == 1 else (None, "")
         if now is None:
             # a heading that opens with a declared id, moved and perhaps renamed
@@ -4739,6 +4755,12 @@ def _dead_reason(
         if where:
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
+        if (moved is not None and citation.form in {"link", "field", "path"} and citation.anchors
+                and citation.anchors[0] and _page_target(target) and moved.left_as_written(target, citation.anchors[0])):
+            # no page holds the fragment, so `stdo retarget` of this page, to any page, leaves the citation
+            # as written: no command is named
+            return (f"correct the citation by hand: no page of the Product holds a heading, alias or id "
+                    f"{citation.anchors[0]}, so no move of {place} repairs it; " + advice)
         # the names record lists Markdown pages only: of a file of another kind it says nothing
         if (moved is not None and moved.unknown(target) and moved.recorded_names
                 and _markdown(target)):
@@ -4746,13 +4768,6 @@ def _dead_reason(
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
                     f"written, `{command} {_path_word(place)} <new page> --write` rewrites every citer of it: " + advice)
-        recorded = getattr(moved, "recorded", None) or {}
-        if citation.anchors and target in recorded and citation.anchors[0] not in recorded[target]:
-            # the fragment named nothing the page held when the names record was written: it was dead
-            # before the page went, and `stdo retarget` leaves it, so no command is named
-            return (f"correct the citation by hand: the names record lists no heading, alias or id "
-                    f"{citation.anchors[0]} for {place}, so the fragment named nothing there before the page went, "
-                    "and moving the page does not repair it; " + advice)
         noun = ("page" if _page_target(target)
                 else "folder" if urlsplit(citation.text).path.endswith("/") else "file")
         if citation.form == "field" and not citation.anchors:
@@ -5475,7 +5490,8 @@ def check_references(
     recorded = {Path(os.path.normpath(bound.root / page)): record.pages.get(page, ()) for page in gone.pages} if (
         record is not None and not record.problem) else {}
     moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root), recorded,
-                   record is not None and not record.problem)
+                   record is not None and not record.problem,
+                   {path for _, path in bound.surfaces} | {page for page, _ in bound.located})
     declared_pattern = _declared_pattern(declared)
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}

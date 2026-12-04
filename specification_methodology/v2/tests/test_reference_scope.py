@@ -211,6 +211,22 @@ class ScopeFindings(unittest.TestCase):
         after = report_of(self.definition)
         self.assertNotIn("stdo retarget", advice_at(after, page, 3))
 
+    def test_f3_the_message_and_retarget_decide_by_the_same_pages(self) -> None:
+        """Ruling 6, one predicate: a gone page's citation whose fragment two other pages hold
+        names `stdo retarget`, which rewrites it to the page given, though the names record never
+        listed the fragment for the gone page."""
+        water = self.root / REQUIREMENTS / "water.md"
+        page = self.page("p03d.md", "# P03d\n\nSee [e](water.md#pond-moss).\n")
+        record_names(self.definition, write=True)
+        water.write_text(water.read_text() + "\n## Pond moss\n\nMoss.\n")
+        self.page("lake.md", "# Lake\n\n## Pond moss\n\nMoss too.\n")
+        water.rename(self.root / REQUIREMENTS / "ponds.md")
+        report = report_of(self.definition)
+        self.assertIn("stdo retarget", advice_at(report, page, 3))
+        self.assertNotIn("by hand", advice_at(report, page, 3))
+        result = retarget(self.definition, f"{REQUIREMENTS}/water.md", f"{REQUIREMENTS}/ponds.md", write=True)
+        self.assertIn("See [e](ponds.md#pond-moss).\n", (self.root / page).read_text(), rt.render(result))
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""

@@ -440,7 +440,8 @@ listed with the reason. Changes in this cut an adopter can meet:
   name one that exists, and a page's fragment there must name an anchor.
 - A message writes its remedy in the form of the place, and each command it
   names runs as written: `./` before a root name with no suffix, `%3F` for
-  a `?` in a name. A path outside the Product's root names no command.
+  a `?` in a name. A path outside the Product's root, and a gone page's
+  fragment that no page holds, name no command.
 - `stdo retarget` rewrites only the moved page's or section's own links
   that resolved before the move, reads every rewrite back before writing,
   and keeps the old page in the names record while a mention still names
@@ -550,8 +551,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,739 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 291,409 words, 67 files |
+| whole payload | 456,324 words, 77 files | 322,757 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 291,418 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
