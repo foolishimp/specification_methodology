@@ -121,8 +121,15 @@ They are the Executive's rulings, not the owner's.
     expects the copied markers' line listed. The property page's generated
     entry becomes three lines, the copied markers open no region, and a
     README region is checked beside it.
-- **The Reference check section grows by 837 bytes, to 31,198,** by
-  `STDO_3_3_RC13_2026-12-04/measure/section_bytes.py` (30,361 at rc.15).
+- **The test environment before the cut.** The pre-cut runs in
+  `rc.16-work` (`suite.sh`, `v2run.sh`: the tests-first logs, the scope and
+  reference-binding runs and the whole-suite runs, and the old-and-new
+  comparisons of item 1) used rc.15's manager-tests interpreter, read only.
+  The cut's own manager tests built their own environment
+  (`manager-tests/`).
+- **The Reference check section is 31,198 bytes against a 20 KB aim.** By
+  `STDO_3_3_RC13_2026-12-04/measure/section_bytes.py` it grows by 837 bytes
+  from rc.15's 30,361.
   SPEC_METHOD is unchanged, so every frame keeps its size: the ticket-build
   adopt-alone set stays 43,918 bytes, 82 under its limit, and the largest
   read-first set 19,766, 234 under.
