@@ -549,8 +549,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 322,000 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 291,014 words, 67 files |
+| whole payload | 456,324 words, 77 files | 322,724 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 291,409 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
