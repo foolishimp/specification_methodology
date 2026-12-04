@@ -333,9 +333,10 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     const record = namesRecordOf(definitionOf(ws))
     const { second } = await toSpecification(ws)
     expect(stand.calls()).toContainEqual(["record-names", "--definition", definitionOf(ws), "--write"])
-    // The framework wrote no record while the session worked: the session's write is its own, and the user rules on it.
+    // No reading had the manager write the record before the session, since no page of the requirements was there: the session's write is
+    // its own, and the user rules on it.
     expect(second.out).toContain("waits for your ruling")
-    expect(second.out).toContain(`${record} (changed)`)
+    expect(second.out).toContain(`- ${record} (added)`)
     expect(second.out).not.toContain("waits for your answer on write-specification")
     expect(ws.git(["status", "--porcelain", "--", record]).trim()).not.toBe("")
   }, 180_000)
@@ -495,10 +496,13 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
     const record = namesRecordOf(definitionOf(ws))
     const agent = fixtureAgent(ws, S1_FIXTURES)
-    // The session adds a blank line to the record its step's reading had the manager write.
-    agent.does("write-specification.work", `printf '\\n' >> ${record}\n`)
+    // The first session of the specification cites a section by its number, so the reading after it has the manager write the record and
+    // keeps the vector open; the second adds a blank line to that record, which the framework committed before it started.
+    agent.does("write-specification.work", `printf '%s\\n' '${CITES}' >> ${PAGE}\n`)
+    const seen = join(agent.state, "seen")
+    agent.each("write-specification.work", `if [ -f "${seen}" ]; then printf '\\n' >> ${record}; else : > "${seen}"; fi\n`)
     const { second } = await toSpecification(ws)
-    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work"])
+    expect(agent.sessions()).toEqual(["induct-ticket.work", "write-specification.work", "write-specification.work"])
     expect(second.out).toContain("waits for your ruling")
     expect(second.out).toContain(`- ${record} (changed)`)
     const bySession = ws.read(record)
