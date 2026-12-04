@@ -1,0 +1,28 @@
+[
+  {
+    "name": "manifest-members-against-rc17",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/bin/manifest_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/assets/stdo-v3.3.0-rc.18-manifest.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/assets/stdo-v3.3.0-rc.17-manifest.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "export-members-against-rc17",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/bin/compare_members.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/export-cut/specification_methodology/v3",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.17/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  }
+]

@@ -1,0 +1,29 @@
+codex paths in the earlier cut: 0
+== install-earlier: exit 0
+== verify-earlier: exit 0
+== pin-before: exit 0
+== status-verify-before: exit 0
+== stand-in-repository: exit 0
+== step1-adopt-dry-run: exit 0
+== step1-adopt: exit 0
+== step1-sync: exit 0
+== step1-status-verify: exit 0
+== pin-after: exit 0
+== step2-check: exit 0
+== step2-check-json: exit 0
+{
+ "$schema": "urn:stdo:schema:product-definition:3",
+ "source": {
+  "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18-work/reh1/rc.18/rc7-repo.git"
+ },
+ "basis": {
+  "uri": "stdo://releases/v3.3.0-rc.18/",
+  "manifest_sha256": "2743b67a6533cfa6797d8fb69fee9f5d62298c19f384c85c368c7f16e657aefb"
+ },
+ "selector": "stdo://channels/3.3.0",
+ "adopted": null
+}
+notes by kind: release-version 1, section-number 6, ordinal 5; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+names: no names record, so no heading renamed without an alias, page removed or id removed that a citation does not show is judged; `stdo record-names --definition stdo_default.json --write` writes it
+measure: this Product has not recorded adoption of the reference rule
+exit 0

@@ -1,0 +1,77 @@
+$ stdo --version
+stdo 3.3.0rc18
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite.md#cite
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-terms
+add: specification/requirements/other.md#ops-001-only
+add: specification/requirements/other.md#other
+add: OPS-001
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+### before a drop, REQ-LOAN-002 declared at another element and the record written: expect no breach for REQ-LOAN-002, read as its element restored; only the old heading's anchor reported at the names record, exit 1
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/loans.md#req-loan-002-penalties
+keep, no longer held and reported by the check: specification/requirements/loans.md#req-loan-002-terms
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+stdo_default.names.json:59: dead-citation: specification/requirements/loans.md#req-loan-002-terms: where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-terms"></a>, on the line directly after it in specification/requirements/loans.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-terms` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-terms`: the names record lists req-loan-002-terms, which specification/requirements/loans.md holds under no name
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+### REQ-LOAN-002's element removed; the id and both its headings dropped: expect it listed as withdrawn, exit 0, and the check passing
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop specification/requirements/loans.md#req-loan-002-terms --drop specification/requirements/loans.md#req-loan-002-penalties
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-penalties
+drop: specification/requirements/loans.md#req-loan-002-terms
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 3 dropped
+[exit=0]
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids', 'basis']
+withdrawn ['REQ-LOAN-002']
+ids ['OPS-001', 'REQ-LOAN-001']
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### after the drop, REQ-LOAN-002 declared again at another element and cited: expect record-names to list it as declared again at loans.md:7, keep it withdrawn and exit 1
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/loans.md#req-loan-002-penalties
+declared again though withdrawn: REQ-LOAN-002 at specification/requirements/loans.md:7; give each such element a new id
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=1]
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids', 'basis']
+withdrawn ['REQ-LOAN-002']
+ids ['OPS-001', 'REQ-LOAN-001']
+### expect a double-declaration at loans.md line 7 whose remedy is a new id, and a dead citation at cite.md line 3 that says it was withdrawn; neither names a command; exit 1
+$ stdo check-references --definition stdo_default.json
+specification/requirements/cite.md:3: dead-citation: REQ-LOAN-002: cite an id a page declares: REQ-LOAN-002 was withdrawn, as the names record lists, and an id once withdrawn is never declared again
+specification/requirements/loans.md:7: double-declaration: REQ-LOAN-002: give this element a new id, one no page declares and the names record does not list: REQ-LOAN-002 was withdrawn, as the names record lists, and an id once withdrawn is never declared again
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 1, unlinked-citation 0
+[exit=1]
+### expect --cited to list cite.md line 3 and not the declaration, exit 0
+$ stdo check-references --definition stdo_default.json --cited REQ-LOAN-002
+specification/requirements/cite.md:3: id: Under REQ-LOAN-001 and REQ-LOAN-002.
+1 citations of REQ-LOAN-002
+[exit=0]

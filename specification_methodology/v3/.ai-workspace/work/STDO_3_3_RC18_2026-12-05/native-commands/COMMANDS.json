@@ -1,0 +1,214 @@
+[
+  {
+    "name": "clone",
+    "argv": [
+      "git",
+      "clone",
+      "--quiet",
+      "--bare",
+      "--no-hardlinks",
+      "--single-branch",
+      "--branch",
+      "release-prep/stdo-3.3",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/repo.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "fetch-predecessor",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/repo.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "origin",
+      "refs/tags/specification_methodology/v3.1.0-rc.3:refs/tags/specification_methodology/v3.1.0-rc.3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "remove-remote",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/repo.git",
+      "remote",
+      "remove",
+      "origin"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/releases/3.3.0-rc.18/tools/native_cut.py",
+      "--repo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/repo.git",
+      "--source-commit",
+      "aa1786312219f87314cc5a137886712862c4f840",
+      "--inventory",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC18_2026-12-05/method/NATIVE_READY_INVENTORY.json",
+      "--inventory-sha256",
+      "4b3489ce31b000eb48ef187b2553c5075337a6f555fc31253757bcc01f89987f",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/native"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-init",
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "--bare",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-fetch",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/repo.git",
+      "+refs/tags/specification_methodology/v3.3.0-rc.18:refs/tags/specification_methodology/v3.3.0-rc.18"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-refs",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git",
+      "for-each-ref"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-commits",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git",
+      "rev-list",
+      "--all"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-tip",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git",
+      "log",
+      "-1",
+      "--format=%H%n%P%n%s",
+      "refs/tags/specification_methodology/v3.3.0-rc.18"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "cut-repo-tag",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git",
+      "cat-file",
+      "-p",
+      "refs/tags/specification_methodology/v3.3.0-rc.18"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "export-cut",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git archive refs/tags/specification_methodology/v3.3.0-rc.18 | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/export-cut"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-cut",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/cut-only.git ls-tree -r --name-only refs/tags/specification_methodology/v3.3.0-rc.18 | /usr/bin/grep -c '/comments/codex/' ; true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "codex-paths-in-export",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/export-cut -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  },
+  {
+    "name": "check-frames",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_frames.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "check-links",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_links.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/export-cut/specification_methodology/v3"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "copy-native-records",
+    "argv": [
+      "/bin/cp",
+      "-p",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/native/SOURCE.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/native/NATIVE.json",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18/native/TAG_MESSAGE.txt",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC18_2026-12-05/native/"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.18",
+    "exit": 0
+  }
+]

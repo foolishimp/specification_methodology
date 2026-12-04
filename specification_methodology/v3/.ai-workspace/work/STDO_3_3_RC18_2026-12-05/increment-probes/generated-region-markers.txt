@@ -1,0 +1,55 @@
+$ stdo --version
+stdo 3.3.0rc18
+[exit=0]
+### file specification/requirements/regions.md
+# Regions
+
+<!-- frame-index:start -->
+Exact markers: [x](gone-a.md).
+<!-- frame-index:end -->
+
+   <!-- frame-index:start -->
+Indented markers: [y](gone-b.md).
+   <!-- frame-index:end -->
+
+<!-- frame-common:start -->
+Start with no end: [z](gone-c.md).
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/regions.md#regions
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+### expect three breaches, regions.md lines 4, 8 and 12
+$ stdo check-references --definition stdo_default.json
+specification/requirements/regions.md:4: dead-citation: gone-a.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-a.md <new page> --write` rewrites every citer of it: specification/requirements/gone-a.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:8: dead-citation: gone-b.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-b.md <new page> --write` rewrites every citer of it: specification/requirements/gone-b.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:12: dead-citation: gone-c.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-c.md <new page> --write` rewrites every citer of it: specification/requirements/gone-c.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]
+### file build_tenants/default/design/standards/README.md
+# Standards
+
+<!-- frame-common:start -->
+Generated: [g](gone-g.md).
+<!-- frame-common:end -->
+
+  <!-- frame-index:start -->
+Indented here: [t](gone-t.md).
+  <!-- frame-index:end -->
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/design/standards/README.md#standards
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+### the generator's README beside its inputs: expect its line 4 hidden and its line 8 reported, with regions.md's three
+$ stdo check-references --definition stdo_default.json
+build_tenants/default/design/standards/README.md:8: dead-citation: gone-t.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json build_tenants/default/design/standards/gone-t.md <new page> --write` rewrites every citer of it: build_tenants/default/design/standards/gone-t.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:4: dead-citation: gone-a.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-a.md <new page> --write` rewrites every citer of it: specification/requirements/gone-a.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:8: dead-citation: gone-b.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-b.md <new page> --write` rewrites every citer of it: specification/requirements/gone-b.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/regions.md:12: dead-citation: gone-c.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-c.md <new page> --write` rewrites every citer of it: specification/requirements/gone-c.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+4 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]

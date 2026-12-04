@@ -1,0 +1,21 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/old.md#old
+add: specification/requirements/old.md#old-heading
+add: specification/requirements/p09.md#p09
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+### old.md removed
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p09.md:5: dead-citation: water.md#pond-weed: where the heading was renamed, write its earlier anchor as an alias, <a id="pond-weed"></a>, on the line directly after it in specification/requirements/water.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the bare path names, which holds no heading, alias or id pond-weed
+specification/requirements/p09.md:9: dead-citation: old.md#old-heading: correct the citation by hand: no page of the Product holds a heading, alias or id old-heading, so no move of specification/requirements/old.md repairs it; specification/requirements/old.md, which the bare path names, does not exist
+stdo_default.names.json:52: dead-citation: specification/requirements/old.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/old.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/old.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/old.md`: the names record lists specification/requirements/old.md, which no declared surface reads now
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]

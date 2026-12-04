@@ -1,0 +1,18 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p01.md#p01
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read; 6 destinations not checked
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+not checked: specification/requirements/p01.md:3: https://example.com/gone.md: an external URL, which the check does not follow
+not checked: specification/requirements/p01.md:5: mailto:someone@example.com: a URI with the scheme mailto:, which the check does not follow
+not checked: specification/requirements/p01.md:7: file:///nowhere/gone.md: a URI with the scheme file:, which the check does not follow
+not checked: specification/requirements/p01.md:9: //example.com/gone.md: an external URL, which the check does not follow
+not checked: specification/requirements/p01.md:11: notes:2024.md: a URI with the scheme notes:, which the check does not follow
+not checked: specification/requirements/p01.md:13: https://example.com/gone.md: an external URL, which the check does not follow
+[exit=0]
