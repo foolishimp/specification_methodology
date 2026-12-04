@@ -1,0 +1,25 @@
+{
+  "before": {
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/cut-only.git"
+    },
+    "selector": "stdo://channels/3.3.0",
+    "basis": {
+      "uri": "stdo://releases/v3.3.0-rc.13/",
+      "manifest_sha256": "7c6bb3b769f4ef593f3c2d180189bd603eead5f1c1a83dc8c24297cafbe981ac"
+    }
+  },
+  "after": {
+    "source": {
+      "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/cut-only.git"
+    },
+    "selector": "stdo://channels/3.3.0",
+    "basis": {
+      "uri": "stdo://releases/v3.3.0-rc.13/",
+      "manifest_sha256": "7c6bb3b769f4ef593f3c2d180189bd603eead5f1c1a83dc8c24297cafbe981ac"
+    },
+    "adopted": [
+      "reference-binding"
+    ]
+  }
+}

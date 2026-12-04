@@ -1,0 +1,15 @@
+== steps3-4-edits-checked: exit 0
+== steps3-4-edits-written: exit 0
+== steps3-4-check: exit 2
+== step5-check-before-names-record: exit 2
+== step5-record-names: exit 0
+== step5-check: exit 0
+== step5-check-json: exit 0
+== status-verify-after: exit 0
+{
+ "written": false,
+ "edits": 2,
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 8 checked files; checked files by place: authored 6, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0

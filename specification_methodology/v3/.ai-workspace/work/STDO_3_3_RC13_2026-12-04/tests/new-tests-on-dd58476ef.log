@@ -1,0 +1,663 @@
+test_a_query_names_no_part_of_the_path (test_reference_binding.DeadLinksToAnyFile.test_a_query_names_no_part_of_the_path)
+A link's query is no part of the path it names: `report.html?team=sales#summary` names ... ok
+test_cited_refuses_a_fragment_the_check_does_not_read (test_reference_binding.DeadLinksToAnyFile.test_cited_refuses_a_fragment_the_check_does_not_read)
+A fragment of a file that is no Markdown or HTML page names nothing the check reads, so ... FAIL
+test_each_form_to_each_kind_of_target (test_reference_binding.DeadLinksToAnyFile.test_each_form_to_each_kind_of_target) ... FAIL
+test_the_reviewers_reproduction (test_reference_binding.DeadLinksToAnyFile.test_the_reviewers_reproduction) ... FAIL
+test_a_moved_pages_own_link_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_a_moved_pages_own_link_keeps_its_query)
+A moved page's own relative link, which named its page from the old place, is rewritten ... FAIL
+test_each_part_of_a_destination_survives_a_move (test_reference_binding.RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move) ... FAIL
+test_the_link_a_message_gives_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_the_link_a_message_gives_keeps_its_query)
+A heading moved to another page: the message writes the link to it with the query the ... FAIL
+test_the_reviewers_reproduction (test_reference_binding.RetargetChangesOnlyThePath.test_the_reviewers_reproduction)
+The report moved; the check names `stdo retarget`, which run as the message writes it ... FAIL
+test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) ... 
+  test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='delivery-instructions.json') ... FAIL
+  test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='diagram.png') ... FAIL
+  test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='assets') ... FAIL
+test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) ... FAIL
+test_retarget_without_a_new_place_says_why (test_reference_binding.RetargetMovesLinksToAnyFile.test_retarget_without_a_new_place_says_why)
+The names record lists Markdown pages only, so a file of another kind that is gone is no ... FAIL
+
+======================================================================
+FAIL: test_cited_refuses_a_fragment_the_check_does_not_read (test_reference_binding.DeadLinksToAnyFile.test_cited_refuses_a_fragment_the_check_does_not_read)
+A fragment of a file that is no Markdown or HTML page names nothing the check reads, so
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7601, in test_cited_refuses_a_fragment_the_check_does_not_read
+    self.assertEqual(code, 2, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : basis: citations into the basis's standards are not resolved: the store does not hold the basis: STDO release is not installed: v1.0.0; `stdo sync --definition stdo_default.json` installs it
+0 citations of specification/requirements/delivery.json#part
+
+
+======================================================================
+FAIL: test_each_form_to_each_kind_of_target (test_reference_binding.DeadLinksToAnyFile.test_each_form_to_each_kind_of_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7565, in test_each_form_to_each_kind_of_target
+    self.assertEqual(failed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['missing / specification/requirements/pro[13315 chars]hod"] != []
+
+First list contains 150 additional elements.
+First extra element 0:
+'missing / specification/requirements/probe-1.md / JSON file / delivery.json: []'
+
++ []
+- ['missing / specification/requirements/probe-1.md / JSON file / delivery.json: '
+-  '[]',
+-  'missing / specification/requirements/probe-2.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-3.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-4.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-5.md / text file / notes.txt: []',
+-  'missing / specification/requirements/probe-6.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-7.md / text file / notes.txt?v=1: '
+-  '[]',
+-  'missing / specification/requirements/probe-8.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-9.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-10.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-11.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-12.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-13.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-14.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-15.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-16.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-17.md / folder / assets: []',
+-  'missing / specification/requirements/probe-18.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-19.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-20.md / folder / assets?v=1#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-21.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-22.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-23.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-24.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-25.md / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-26.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-27.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-28.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-29.md / text file / notes.txt: []',
+-  'missing / specification/requirements/probe-30.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-31.md / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-32.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-33.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-34.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-35.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-36.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-37.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-38.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-39.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-40.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-41.md / folder / assets: []',
+-  'missing / specification/requirements/probe-42.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-43.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-44.md / folder / assets?v=1#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-45.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-46.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-47.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-48.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-49.md / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-50.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-51.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-52.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-53.md / text file / notes.txt: []',
+-  'missing / specification/requirements/probe-54.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-55.md / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-56.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-57.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-58.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-59.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-60.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-61.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-62.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-63.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-64.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-65.md / folder / assets: []',
+-  'missing / specification/requirements/probe-66.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-67.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-68.md / folder / assets?v=1#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-69.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-70.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-71.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-72.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-73.md / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-74.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-75.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-76.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-77.md / text file / notes.txt: []',
+-  'missing / specification/requirements/probe-78.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-79.md / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-80.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-81.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-82.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-83.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-84.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-85.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-86.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-87.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-88.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-89.md / folder / assets: []',
+-  'missing / specification/requirements/probe-90.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-91.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-92.md / folder / assets?v=1#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-93.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-94.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-95.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-96.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-97.md / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-98.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-99.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-100.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-101.md / text file / notes.txt: '
+-  '[]',
+-  'missing / specification/requirements/probe-102.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-103.md / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-104.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-105.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-106.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-107.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-108.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-109.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-110.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-111.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-112.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-113.md / folder / assets: []',
+-  'missing / specification/requirements/probe-114.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-115.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-116.md / folder / '
+-  'assets?v=1#part: []',
+-  'missing / specification/requirements/probe-117.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-118.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-119.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-120.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-121.html / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-122.html / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-123.html / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-124.html / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-125.html / text file / notes.txt: '
+-  '[]',
+-  'missing / specification/requirements/probe-126.html / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-127.html / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-128.html / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-129.html / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-130.html / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-131.html / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-132.html / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-133.html / file without a suffix '
+-  '/ CHANGES: []',
+-  'missing / specification/requirements/probe-134.html / file without a suffix '
+-  '/ CHANGES#part: []',
+-  'missing / specification/requirements/probe-135.html / file without a suffix '
+-  '/ CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-136.html / file without a suffix '
+-  '/ CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-137.html / folder / assets: []',
+-  'missing / specification/requirements/probe-138.html / folder / assets#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-139.html / folder / assets?v=1: '
+-  '[]',
+-  'missing / specification/requirements/probe-140.html / folder / '
+-  'assets?v=1#part: []',
+-  'missing / specification/requirements/probe-141.html / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-142.html / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-143.html / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-144.html / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  '--cited delivery.json: 0 listed, 24 cite it',
+-  '--cited notes.txt: 0 listed, 24 cite it',
+-  '--cited diagram.png: 0 listed, 24 cite it',
+-  '--cited CHANGES: 0 listed, 24 cite it',
+-  '--cited assets: --cited specification/requirements/assets: '
+-  'specification/requirements/assets names no page: it is neither a path from '
+-  "the Product's root, a page on a declared surface nor a standard of the "
+-  'method',
+-  '--cited assets: --cited specification/requirements/assets: '
+-  'specification/requirements/assets names no page: it is neither a path from '
+-  "the Product's root, a page on a declared surface nor a standard of the "
+-  'method']
+
+======================================================================
+FAIL: test_the_reviewers_reproduction (test_reference_binding.DeadLinksToAnyFile.test_the_reviewers_reproduction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7473, in test_the_reviewers_reproduction
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v1.0.0/",
+  "basis_standards": {
+    "read": false,
+    "reason": "the store does not hold the basis: STDO release is not installed: v1.0.0; `stdo sync --definition stdo_default.json` installs it"
+  },
+  "breach_count": 0,
+  "breaches": [],
+  "by_file": {},
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13-work/tmp/tmpaj94hlg9/stdo_default.json",
+  "files_checked": 11,
+  "files_with_breaches": 0,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/main/design/README.md",
+      "build_tenants/main/release/README.md",
+      "build_tenants/main/src/main.py",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/delivery.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/PRODUCT.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13-work/tmp/tmpaj94hlg9",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/main/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/main/src",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/main/release",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": true
+}
+
+
+======================================================================
+FAIL: test_a_moved_pages_own_link_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_a_moved_pages_own_link_keeps_its_query)
+A moved page's own relative link, which named its page from the old place, is rewritten
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7758, in test_a_moved_pages_own_link_keeps_its_query
+    self.assertEqual((root / REQUIREMENTS / "visitors/billing.md").read_text(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "# Billing\n\nSee [safety](../safety.md?v=1#mooring-safety) and "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "[the data](../rates.json?v=2#/day).\n")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# Bi[17 chars]ety](safety.md?v=1#mooring-safety) and [the da[23 chars]).\n' != '# Bi[17 chars]ety](../safety.md?v=1#mooring-safety) and [the[29 chars]).\n'
+  # Billing
+  
+- See [safety](safety.md?v=1#mooring-safety) and [the data](rates.json?v=2#/day).
++ See [safety](../safety.md?v=1#mooring-safety) and [the data](../rates.json?v=2#/day).
+?              +++                                             +++
+
+
+======================================================================
+FAIL: test_each_part_of_a_destination_survives_a_move (test_reference_binding.RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7717, in test_each_part_of_a_destination_survives_a_move
+    self.assertEqual(failed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ["page / query: '[w](still/ponds.md#pond-w[3447 chars]ses'] != []
+
+First list contains 29 additional elements.
+First extra element 0:
+"page / query: '[w](still/ponds.md#pond-water)' != '[w](still/ponds.md?team=sales#pond-water)'"
+
++ []
+- ["page / query: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md?team=sales#pond-water)'",
+-  "page / query of a page alone: '[w](still/ponds.md)' != "
+-  "'[w](still/ponds.md?team=sales)'",
+-  "page / angle brackets: '[w](<still/ponds.md#pond-water>)' != "
+-  "'[w](<still/ponds.md?team=sales#pond-water>)'",
+-  "page / an escape in the query: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md?a=1\\\\&b=2#pond-water)'",
+-  "page / an escape in the fragment: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md#pond\\\\-water)'",
+-  "page / an escaped query mark: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md\\\\?team=sales#pond-water)'",
+-  "page / %20 in the query: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md?q=a%20b#pond-water)'",
+-  "page / %28 in the query: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md?q=%28a%29#pond-water)'",
+-  "page / non-ASCII percent-encoding: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md?q=caf%C3%A9#pond-water)'",
+-  "page / a percent-encoded fragment: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md#pond%2Dwater)'",
+-  "page / an entity in the fragment: '[w](still/ponds.md#pond-water)' != "
+-  "'[w](still/ponds.md#pond&#45;water)'",
+-  "page / image with a query and a title: '![w](still/ponds.md#pond-water "
+-  '"Pond")\' != \'![w](still/ponds.md?v=1#pond-water "Pond")\'',
+-  "page / reference definition: '[w][d1]\\n\\n[d1]: still/ponds.md#pond-water "
+-  '"Pond water"\' != \'[w][d1]\\n\\n[d1]: still/ponds.md?team=sales#pond-water '
+-  '"Pond water"\'',
+-  'page / definition in angle brackets: "[w][d2]\\n\\n[d2]: '
+-  '<still/ponds.md#pond-water> \'Pond water\'" != "[w][d2]\\n\\n[d2]: '
+-  '<still/ponds.md?team=sales#pond%2Dwater> \'Pond water\'"',
+-  'page / href with an entity: \'<a href="still/ponds.md#pond-water">w</a>\' != '
+-  '\'<a href="still/ponds.md?a=1&amp;b=2#pond-water">w</a>\'',
+-  'page: the page differs outside the cases',
+-  "page / field: './specification/requirements/still/ponds.md#pond-water' != "
+-  "'./specification/requirements/still/ponds.md#pond%2Dwater'",
+-  "heading / query: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md?team=sales#still-water)'",
+-  "heading / angle brackets: '[w](<still/ponds.md#still-water>)' != "
+-  "'[w](<still/ponds.md?team=sales#still-water>)'",
+-  "heading / an escape in the query: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md?a=1\\\\&b=2#still-water)'",
+-  "heading / an escaped query mark: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md\\\\?team=sales#still-water)'",
+-  "heading / %20 in the query: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md?q=a%20b#still-water)'",
+-  "heading / %28 in the query: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md?q=%28a%29#still-water)'",
+-  "heading / non-ASCII percent-encoding: '[w](still/ponds.md#still-water)' != "
+-  "'[w](still/ponds.md?q=caf%C3%A9#still-water)'",
+-  "heading / image with a query and a title: '![w](still/ponds.md#still-water "
+-  '"Pond")\' != \'![w](still/ponds.md?v=1#still-water "Pond")\'',
+-  "heading / reference definition: '[w][d1]\\n\\n[d1]: "
+-  'still/ponds.md#still-water "Pond water"\' != \'[w][d1]\\n\\n[d1]: '
+-  'still/ponds.md?team=sales#still-water "Pond water"\'',
+-  'heading / definition in angle brackets: "[w][d2]\\n\\n[d2]: '
+-  '<still/ponds.md#still-water> \'Pond water\'" != "[w][d2]\\n\\n[d2]: '
+-  '<still/ponds.md?team=sales#still-water> \'Pond water\'"',
+-  "heading / href with an entity: '<a "
+-  'href="still/ponds.md#still-water">w</a>\' != \'<a '
+-  'href="still/ponds.md?a=1&amp;b=2#still-water">w</a>\'',
+-  'heading: the page differs outside the cases']
+
+======================================================================
+FAIL: test_the_link_a_message_gives_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_the_link_a_message_gives_keeps_its_query)
+A heading moved to another page: the message writes the link to it with the query the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7778, in test_the_link_a_message_gives_keeps_its_query
+    self.assertIn("write [the pond](ponds.md?team=sales#pond-water)", advice)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'write [the pond](ponds.md?team=sales#pond-water)' not found in "write [the pond](ponds.md#pond-water): pond-water is now in specification/requirements/ponds.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/water.md --write` rewrites every citer of what moved from it; resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id pond-water"
+
+======================================================================
+FAIL: test_the_reviewers_reproduction (test_reference_binding.RetargetChangesOnlyThePath.test_the_reviewers_reproduction)
+The report moved; the check names `stdo retarget`, which run as the message writes it
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7738, in test_the_reviewers_reproduction
+    self.assertEqual(page.read_text(), "# Sales\n\nSee [the report](reports/report.html?team=sales#summary).\n")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# Sales\n\nSee [the report](reports/report.html#summary).\n' != '# Sales\n\nSee [the report](reports/report.html?team=sales#summary).\n'
+  # Sales
+  
+- See [the report](reports/report.html#summary).
++ See [the report](reports/report.html?team=sales#summary).
+?                                     +++++++++++
+
+
+======================================================================
+FAIL: test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='delivery-instructions.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7818, in test_a_moved_file_image_and_folder_by_the_command_the_message_writes
+    self.assertEqual({item["line"] for item in found}, {line}, render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+3 : not read: specification/requirements/diagram.png: binary file, not a page
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='diagram.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7818, in test_a_moved_file_image_and_folder_by_the_command_the_message_writes
+    self.assertEqual({item["line"] for item in found}, {line}, render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+5 : not read: specification/requirements/img/diagram.png: binary file, not a page
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) (old='assets')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7818, in test_a_moved_file_image_and_folder_by_the_command_the_message_writes
+    self.assertEqual({item["line"] for item in found}, {line}, render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+7 : not read: specification/requirements/img/diagram.png: binary file, not a page
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7825, in test_a_moved_file_image_and_folder_by_the_command_the_message_writes
+    self.assertEqual(page.read_text(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                     "# Delivery\n\nFollow [the steps](delivery/instructions.json#/steps) and "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "[the instructions](delivery/instructions.json?v=2).\n\n"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '![the map](img/diagram.png "Map")\n\nKeep [the assets](media/).\n')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# De[32 chars]ivery-instructions.json#/steps) and [the instr[103 chars]).\n' != '# De[32 chars]ivery/instructions.json#/steps) and [the instr[106 chars]).\n'
+  # Delivery
+  
+- Follow [the steps](delivery-instructions.json#/steps) and [the instructions](delivery-instructions.json?v=2).
+?                            ^                                                         ^
++ Follow [the steps](delivery/instructions.json#/steps) and [the instructions](delivery/instructions.json?v=2).
+?                            ^                                                         ^
+  
+- ![the map](diagram.png "Map")
++ ![the map](img/diagram.png "Map")
+?            ++++
+  
+- Keep [the assets](assets/).
+?                    -----
++ Keep [the assets](media/).
+?                   ++++
+
+
+======================================================================
+FAIL: test_retarget_without_a_new_place_says_why (test_reference_binding.RetargetMovesLinksToAnyFile.test_retarget_without_a_new_place_says_why)
+The names record lists Markdown pages only, so a file of another kind that is gone is no
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7843, in test_retarget_without_a_new_place_says_why
+    self.assertIn("is no Markdown page, which alone the names record lists", reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'is no Markdown page, which alone the names record lists' not found in 'a form the check does not read, so not changed; rewrite it by hand where it names the old place'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.602s
+
+FAILED (failures=12)

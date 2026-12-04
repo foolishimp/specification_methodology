@@ -1,0 +1,21 @@
+test_a_query_names_no_part_of_the_path (test_reference_binding.DeadLinksToAnyFile.test_a_query_names_no_part_of_the_path)
+A link's query is no part of the path it names: `report.html?team=sales#summary` names ... ok
+test_cited_refuses_a_fragment_the_check_does_not_read (test_reference_binding.DeadLinksToAnyFile.test_cited_refuses_a_fragment_the_check_does_not_read)
+A fragment of a file that is no Markdown or HTML page names nothing the check reads, so ... ok
+test_each_form_to_each_kind_of_target (test_reference_binding.DeadLinksToAnyFile.test_each_form_to_each_kind_of_target) ... ok
+test_the_reviewers_reproduction (test_reference_binding.DeadLinksToAnyFile.test_the_reviewers_reproduction) ... ok
+test_a_moved_pages_own_link_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_a_moved_pages_own_link_keeps_its_query)
+A moved page's own relative link, which named its page from the old place, is rewritten ... ok
+test_each_part_of_a_destination_survives_a_move (test_reference_binding.RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move) ... ok
+test_the_link_a_message_gives_keeps_its_query (test_reference_binding.RetargetChangesOnlyThePath.test_the_link_a_message_gives_keeps_its_query)
+A heading moved to another page: the message writes the link to it with the query the ... ok
+test_the_reviewers_reproduction (test_reference_binding.RetargetChangesOnlyThePath.test_the_reviewers_reproduction)
+The report moved; the check names `stdo retarget`, which run as the message writes it ... ok
+test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes) ... ok
+test_retarget_without_a_new_place_says_why (test_reference_binding.RetargetMovesLinksToAnyFile.test_retarget_without_a_new_place_says_why)
+The names record lists Markdown pages only, so a file of another kind that is gone is no ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.971s
+
+OK

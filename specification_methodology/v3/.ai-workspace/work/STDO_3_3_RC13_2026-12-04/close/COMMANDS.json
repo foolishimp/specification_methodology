@@ -1,0 +1,132 @@
+[
+  {
+    "name": "install-construction-basis",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/manager-tests/venv/bin/python",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/scripts/store304.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "payload-check-references",
+    "argv": [
+      "/usr/bin/env",
+      "REFSTORE=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/store304",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/manager-tests/venv/bin/python",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/scripts/refcheck.py",
+      "close-payload",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/stdo_3.json",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "generate-frames-check",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/generate_frames.py",
+      "--check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "frame-sizes",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/scripts/sizes.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "proof-record",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/T009_REFERENCE_BINDING_2026-12-01/proof.py",
+      "record",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common",
+      "--out",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13-work/cut/pad/proof-close.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "new-project-predicate",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/manager-tests/venv/bin/python",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.13/scripts/new_project_close.py"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "PYTHONPATH",
+        "TMPDIR"
+      ]
+    }
+  }
+]

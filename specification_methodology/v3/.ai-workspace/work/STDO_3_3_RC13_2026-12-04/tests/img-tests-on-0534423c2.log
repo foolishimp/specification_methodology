@@ -1,0 +1,145 @@
+FF.
+======================================================================
+FAIL: test_each_form_to_each_kind_of_target (test_reference_binding.DeadLinksToAnyFile.test_each_form_to_each_kind_of_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7570, in test_each_form_to_each_kind_of_target
+    self.assertEqual(failed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['missing / specification/requirements/pro[4535 chars] it'] != []
+
+First list contains 54 additional elements.
+First extra element 0:
+'missing / specification/requirements/probe-145.md / JSON file / delivery.json: []'
+
++ []
+- ['missing / specification/requirements/probe-145.md / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-146.md / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-147.md / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-148.md / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-149.md / text file / notes.txt: '
+-  '[]',
+-  'missing / specification/requirements/probe-150.md / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-151.md / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-152.md / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-153.md / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-154.md / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-155.md / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-156.md / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-157.md / file without a suffix / '
+-  'CHANGES: []',
+-  'missing / specification/requirements/probe-158.md / file without a suffix / '
+-  'CHANGES#part: []',
+-  'missing / specification/requirements/probe-159.md / file without a suffix / '
+-  'CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-160.md / file without a suffix / '
+-  'CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-161.md / folder / assets: []',
+-  'missing / specification/requirements/probe-162.md / folder / assets#part: []',
+-  'missing / specification/requirements/probe-163.md / folder / assets?v=1: []',
+-  'missing / specification/requirements/probe-164.md / folder / '
+-  'assets?v=1#part: []',
+-  'missing / specification/requirements/probe-165.md / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-166.md / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-167.md / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-168.md / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  'missing / specification/requirements/probe-169.html / JSON file / '
+-  'delivery.json: []',
+-  'missing / specification/requirements/probe-170.html / JSON file / '
+-  'delivery.json#part: []',
+-  'missing / specification/requirements/probe-171.html / JSON file / '
+-  'delivery.json?v=1: []',
+-  'missing / specification/requirements/probe-172.html / JSON file / '
+-  'delivery.json?v=1#part: []',
+-  'missing / specification/requirements/probe-173.html / text file / notes.txt: '
+-  '[]',
+-  'missing / specification/requirements/probe-174.html / text file / '
+-  'notes.txt#part: []',
+-  'missing / specification/requirements/probe-175.html / text file / '
+-  'notes.txt?v=1: []',
+-  'missing / specification/requirements/probe-176.html / text file / '
+-  'notes.txt?v=1#part: []',
+-  'missing / specification/requirements/probe-177.html / binary image / '
+-  'diagram.png: []',
+-  'missing / specification/requirements/probe-178.html / binary image / '
+-  'diagram.png#part: []',
+-  'missing / specification/requirements/probe-179.html / binary image / '
+-  'diagram.png?v=1: []',
+-  'missing / specification/requirements/probe-180.html / binary image / '
+-  'diagram.png?v=1#part: []',
+-  'missing / specification/requirements/probe-181.html / file without a suffix '
+-  '/ CHANGES: []',
+-  'missing / specification/requirements/probe-182.html / file without a suffix '
+-  '/ CHANGES#part: []',
+-  'missing / specification/requirements/probe-183.html / file without a suffix '
+-  '/ CHANGES?v=1: []',
+-  'missing / specification/requirements/probe-184.html / file without a suffix '
+-  '/ CHANGES?v=1#part: []',
+-  'missing / specification/requirements/probe-185.html / folder / assets: []',
+-  'missing / specification/requirements/probe-186.html / folder / assets#part: '
+-  '[]',
+-  'missing / specification/requirements/probe-187.html / folder / assets?v=1: '
+-  '[]',
+-  'missing / specification/requirements/probe-188.html / folder / '
+-  'assets?v=1#part: []',
+-  'missing / specification/requirements/probe-189.html / folder with a slash / '
+-  'assets/: []',
+-  'missing / specification/requirements/probe-190.html / folder with a slash / '
+-  'assets/#part: []',
+-  'missing / specification/requirements/probe-191.html / folder with a slash / '
+-  'assets/?v=1: []',
+-  'missing / specification/requirements/probe-192.html / folder with a slash / '
+-  'assets/?v=1#part: []',
+-  '--cited delivery.json: 24 listed, 32 cite it',
+-  '--cited notes.txt: 24 listed, 32 cite it',
+-  '--cited diagram.png: 24 listed, 32 cite it',
+-  '--cited CHANGES: 24 listed, 32 cite it',
+-  '--cited assets: 48 listed, 64 cite it',
+-  '--cited assets: 48 listed, 64 cite it']
+
+======================================================================
+FAIL: test_a_moved_file_image_and_folder_by_the_command_the_message_writes (test_reference_binding.RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 7831, in test_a_moved_file_image_and_folder_by_the_command_the_message_writes
+    self.assertEqual(page.read_text(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                     "# Delivery\n\nFollow [the steps](delivery/instructions.json#/steps) and "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "[the instructions](delivery/instructions.json?v=2).\n\n"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '![the map](img/diagram.png "Map") <img src="img/diagram.png?v=3&amp;w=2" alt="Map">\n\n'
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'Keep [the assets](media/).\n')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# De[162 chars]src="diagram.png?v=3&amp;w=2" alt="Map">\n\nKe[22 chars]).\n' != '# De[162 chars]src="img/diagram.png?v=3&amp;w=2" alt="Map">\n[26 chars]).\n'
+  # Delivery
+  
+  Follow [the steps](delivery/instructions.json#/steps) and [the instructions](delivery/instructions.json?v=2).
+  
+- ![the map](img/diagram.png "Map") <img src="diagram.png?v=3&amp;w=2" alt="Map">
++ ![the map](img/diagram.png "Map") <img src="img/diagram.png?v=3&amp;w=2" alt="Map">
+?                                             ++++
+  
+  Keep [the assets](media/).
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.599s
+
+FAILED (failures=2)
