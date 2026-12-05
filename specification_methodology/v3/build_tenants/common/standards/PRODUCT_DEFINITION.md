@@ -744,8 +744,9 @@ names resolves or runs as written; a path outside the Product's root, a
 gone page's fragment that no page holds and, for a page the definition
 declares, that the names record does not list under it, and a citation
 written as text in a heading's words, whose anchor a rewrite would rename,
-are corrected by hand, the last with the alias that keeps the heading's
-anchor. Every message of the check leads with the remedy that
+are corrected by hand; at a bare path or a path in angle brackets there the
+message gives the alias that keeps the heading's anchor. Every message of
+the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the
 Product does not edit; the link to a heading another page holds now; and

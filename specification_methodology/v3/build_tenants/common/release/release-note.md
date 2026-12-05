@@ -476,8 +476,9 @@ listed with the reason. Changes in this cut an adopter can meet:
   as written and listed as kept, its destination still rewritten and the
   exit unchanged; a bare path, a path in angle brackets, text written as a
   link and a plain form there, a moved page's own link written so among
-  them, are listed as not changed, exit 1, and the check's message at each
-  names no command and gives the alias that keeps the heading's anchor. A
+  them, are listed as not changed, exit 1, each with the alias that keeps
+  the heading's anchor; the check's message at each names no command, and
+  at a bare path or a path in angle brackets gives that alias. A
   label that opens with the cited page's name is part of its citation, and
   no message lists it as a mention. The dry run lists what the write does:
   both read one plan, made from the pages as the rewrites leave them, before
