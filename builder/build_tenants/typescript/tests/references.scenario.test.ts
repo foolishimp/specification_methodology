@@ -75,6 +75,12 @@ type Mode = "judges" | "measures" | "none"
 const CANNOT = "cannot"
 /** A file in the stand-in's folder while which its check is the method's own, that of the manager first on the path before it (D284). */
 const REAL = "real"
+/** A file in the stand-in's folder while which, once the manager first on the path before it wrote the names record, it puts a folder at the framework's note, so the framework cannot note the write (D286). */
+const UNNOTED = "unnoted"
+/** A file in the stand-in's folder while which, once the manager first on the path before it wrote the names record, it exits with 2 (D286). */
+const FAILS = "fails"
+/** Where the framework notes what the manager wrote, from the workspace's folder (D284). */
+const NOTE = ".stdo-builder/local/names.json"
 /** Why the framework commits the method's names record alone, as its commits say (D283). */
 const NAMES_RECORD = "the method's names record"
 
@@ -87,7 +93,9 @@ const NAMES_RECORD = "the method's names record"
  * listed only while a file is there, as the method's check lists a generated record. With `names` false, the command that writes the
  * method's names record is not known, and it exits with 2, as a manager released with the check and before the record. Each line that holds
  * `NOTED` is listed as a note, apart from the breaches, and changes no exit. While `CANNOT` is in its folder, its check gives no report and
- * exits with 3; while `REAL` is, its check is that of the manager first on the path before it. Each call is kept, one per line.
+ * exits with 3; while `REAL` is, its check is that of the manager first on the path before it. Once that manager has written the names
+ * record, while `UNNOTED` is in its folder it puts a folder at the framework's note in the folder it was run in, and while `FAILS` is, it
+ * exits with 2. Each call is kept, one per line.
  */
 function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = [], names = true): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
@@ -100,7 +108,16 @@ const child = process.getBuiltinModule("node:child_process")
 const args = process.argv.slice(2)
 fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n")
 if (args[0] === "record-names" && !${JSON.stringify(names)}) { process.stderr.write("stdo: argument command: invalid choice: 'record-names'\\n"); process.exit(2) }
-if (args[0] !== "check-references") process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
+if (args[0] !== "check-references") {
+  const status = child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1
+  if (args[0] === "record-names" && args.includes("--write") && fs.existsSync(${JSON.stringify(join(bin, UNNOTED))})) {
+    const note = path.join(process.cwd(), ${JSON.stringify(NOTE)})
+    fs.rmSync(note, { force: true, recursive: true })
+    fs.mkdirSync(note, { recursive: true })
+  }
+  if (args[0] === "record-names" && args.includes("--write") && fs.existsSync(${JSON.stringify(join(bin, FAILS))})) process.exit(2)
+  process.exit(status)
+}
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] !== "--help" && fs.existsSync(${JSON.stringify(join(bin, CANNOT))})) { process.stderr.write("stdo: the stand-in's check cannot be run now\\n"); process.exit(3) }
 if (fs.existsSync(${JSON.stringify(join(bin, REAL))})) process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
@@ -389,6 +406,65 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     for (const c of step) expect(changedBy(ws, c.commit), c.subject).not.toContain(record)
     expect(current(ws)).toBe(true)
   }, 180_000)
+
+  // The reviewer's case: the manager wrote the record and the framework's bookkeeping failed (D286).
+  it("D286: where git or the file refuses the note of the names record the manager wrote, the run ends on that refusal before any commit, naming what refused, and no commit on the ticket's branch holds the record beside the pages the session wrote; the next run puts the record to the user as a change no note names", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    writeFileSync(join(stand.bin, UNNOTED), "")
+    const { second } = await toSpecification(ws)
+    const record = namesRecordOf(definitionOf(ws))
+    const branch = branchOf(ws)
+    const made = madeSince(ws, "main", branch)
+    const seen = JSON.stringify(made.map((c) => ({ subject: c.subject, files: changedBy(ws, c.commit) })))
+    // The manager wrote the record in the reading after the session, and the framework could not note it.
+    expect(recordAndCheck(stand.calls()).map((c) => c[0])).toContain("record-names")
+    for (const c of made.filter((m) => changedBy(ws, m.commit).includes(record))) {
+      expect.soft(changedBy(ws, c.commit), `the record is committed beside other files by "${c.subject}": ${seen}`).toEqual([record])
+    }
+    expect.soft(made.map((c) => c.subject), `the step's commit at the stop was made: ${seen}`).not.toContain("step write-specification: a check could not be run")
+    expect.soft(second.out, "the run's words name what refused the note").toContain(NOTE)
+    expect(second.out).not.toContain("waits for your answer on write-specification")
+    // What the manager wrote lies in the folder, which no commit holds.
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).not.toBe("")
+    // Once the user has put right what the run named, the next run puts the record to the user as a file changed while the session worked.
+    rmSync(join(stand.bin, UNNOTED))
+    rmSync(ws.path(NOTE), { recursive: true, force: true })
+    const third = await ws.run("")
+    expect(third.out).toContain("waits for your ruling")
+    expect(third.out).toContain(record)
+  }, 300_000)
+
+  it("D286: a record command that exits with 2 after it wrote the record: the framework notes the write and commits it alone, before the step's own commit, which holds the pages the session wrote and not the record; the check of the step could not be run", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    writeFileSync(join(stand.bin, FAILS), "")
+    const { second } = await toSpecification(ws)
+    expect(second.out).toContain("could not be run")
+    const record = namesRecordOf(definitionOf(ws))
+    const made = madeSince(ws, "main", branchOf(ws))
+    const seen = JSON.stringify(made.map((c) => ({ subject: c.subject, files: changedBy(ws, c.commit) })))
+    const holding = made.filter((c) => changedBy(ws, c.commit).includes(record))
+    for (const c of holding) expect.soft(changedBy(ws, c.commit), `the record is committed beside other files by "${c.subject}": ${seen}`).toEqual([record])
+    expect(holding.length, seen).toBeGreaterThan(0)
+    for (const c of holding) expect(c.subject.endsWith(NAMES_RECORD), c.subject).toBe(true)
+    const step = made.find((c) => c.subject === "step write-specification: a check could not be run")
+    expect(step, seen).toBeDefined()
+    expect(changedBy(ws, step?.commit ?? "")).toContain(PAGE)
+    expect(changedBy(ws, step?.commit ?? "")).not.toContain(record)
+    expect(made.findIndex((c) => c === step), seen).toBeGreaterThan(made.findIndex((c) => c === holding[0]))
+    // What the checks found says the record the command wrote is noted; the folder holds it as committed.
+    expect(ws.read(".stdo-builder", "local", "found", "write-specification.md") ?? "").toContain("is noted")
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
+  }, 300_000)
 
   it("REQ-FLOW-003-S1, D284: the names record the manager wrote, which a run stopped before its commit left, is committed alone when the next run starts, before main, which moved, is taken in, and never as the user's change by hand", async () => {
     const ws = new Workspace(cli)
