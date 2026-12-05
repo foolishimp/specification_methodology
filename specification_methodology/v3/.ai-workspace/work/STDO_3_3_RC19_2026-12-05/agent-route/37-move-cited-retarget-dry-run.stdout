@@ -1,0 +1,5 @@
+change: specification/requirements/README.md:26: fees.md#fee-bands -> <billing/fee rules.md#fee-bands>
+change: specification/requirements/README.md:26: fees.md -> <billing/fee rules.md>
+names record: would drop specification/requirements/fees.md
+names record: would record specification/requirements/billing/fee rules.md, specification/requirements/billing/fee rules.md#fee-bands, specification/requirements/billing/fee rules.md#fees
+dry run: 2 citations in 1 files not rewritten; --write rewrites them

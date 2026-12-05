@@ -1,0 +1,69 @@
+$ stdo --version
+stdo 3.3.0rc19
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite.md#cite
+add: specification/requirements/cite2.md#cite
+add: specification/requirements/fees2.md#fees
+add: specification/requirements/fees2.md#scope
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-terms
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop specification/requirements/loans.md#req-loan-002-terms
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-terms
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+### REQ-LOAN-002 withdrawn, declared again at another element and not recorded; fees2.md moved by hand
+$ stdo retarget --definition stdo_default.json specification/requirements/fees2.md specification/requirements/moved/fees2.md --write
+change: specification/requirements/cite2.md:3: fees2.md -> moved/fees2.md
+names record: dropped specification/requirements/fees2.md
+names record: recorded specification/requirements/moved/fees2.md, specification/requirements/moved/fees2.md#fees, specification/requirements/moved/fees2.md#scope
+1 citations rewritten in 1 files
+[exit=0]
+### the names record's diff across the retarget (empty where byte-equal)
+--- before
++++ after
+@@ -58,13 +58,13 @@
+     "specification/requirements/cite2.md": [
+       "cite"
+     ],
+-    "specification/requirements/fees2.md": [
+-      "fees",
+-      "scope"
+-    ],
+     "specification/requirements/loans.md": [
+       "loans",
+       "req-loan-001-fees"
++    ],
++    "specification/requirements/moved/fees2.md": [
++      "fees",
++      "scope"
+     ]
+   },
+   "ids": [
+### the names record: withdrawn ids, and the probe's ids
+withdrawn ['REQ-LOAN-002']
+ids ['REQ-LOAN-001']
+$ stdo record-names --definition stdo_default.json
+add: specification/requirements/loans.md#req-loan-002-penalties
+declared again though withdrawn: REQ-LOAN-002 at specification/requirements/loans.md:7; give each such element a new id
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+dry run: stdo_default.names.json not written; --write writes it
+[exit=1]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/loans.md:7: double-declaration: REQ-LOAN-002: give this element a new id, one no page declares and the names record does not list: REQ-LOAN-002 was withdrawn, as the names record lists, and an id once withdrawn is never declared again
+invalid: stdo_default.names.json: the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/loans.md#req-loan-002-penalties; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 1, unlinked-citation 0
+[exit=2]

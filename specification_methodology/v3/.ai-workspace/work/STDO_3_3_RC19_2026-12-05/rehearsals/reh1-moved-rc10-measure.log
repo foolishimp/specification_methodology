@@ -1,0 +1,32 @@
+codex paths in the earlier cut: 0
+== install-earlier: exit 0
+== verify-earlier: exit 0
+== setup-cite-removed-heading: exit 0
+== pin-before: exit 0
+== status-verify-before: exit 0
+== stand-in-repository: exit 0
+== step1-adopt-dry-run: exit 0
+== step1-adopt: exit 0
+== step1-sync: exit 0
+== step1-status-verify: exit 0
+== pin-after: exit 0
+== step2-check: exit 2
+== step2-check-json: exit 2
+{
+ "$schema": "urn:stdo:schema:product-definition:3",
+ "source": {
+  "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/reh1/rc.19/rc10-repo.git"
+ },
+ "basis": {
+  "uri": "stdo://releases/v3.3.0-rc.19/",
+  "manifest_sha256": "0a287765251896151a4c0a91585b88046ad7e5876b96f6cddf127ee57519aa5b"
+ },
+ "selector": "stdo://channels/3.3.0",
+ "adopted": [
+  "reference-binding"
+ ]
+}
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 1; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+exit 0

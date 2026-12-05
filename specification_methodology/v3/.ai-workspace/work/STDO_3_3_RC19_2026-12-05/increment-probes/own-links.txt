@@ -1,0 +1,53 @@
+$ stdo --version
+stdo 3.3.0rc19
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/terms.md#terms
+add: specification/requirements/a/x.md#x
+add: specification/requirements/b/lost.md#lost
+add: specification/requirements/b/terms.md#other-terms
+add: specification/requirements/c.md#c
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+### before the move: expect one breach, lost.md at a/x.md:3
+$ stdo check-references --definition stdo_default.json
+specification/requirements/a/x.md:3: dead-citation: lost.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/lost.md <new page> --write` rewrites every citer of it: specification/requirements/a/lost.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 15 checked files; checked files by place: authored 13, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo retarget --definition stdo_default.json specification/requirements/a/x.md specification/requirements/b/x.md --write
+change: specification/requirements/b/x.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/b/x.md:3: lost.md -> ../a/lost.md
+change: specification/requirements/b/x.md:5: terms.md -> ../a/terms.md
+change: specification/requirements/c.md:3: a/x.md -> b/x.md
+names record: dropped specification/requirements/a/x.md
+names record: recorded specification/requirements/b/x.md, specification/requirements/b/x.md#x
+4 citations rewritten in 2 files
+[exit=0]
+### file specification/requirements/b/x.md
+# X
+
+See [the notes](../a/notes.txt) and [the lost](../a/lost.md).
+
+See [the terms](../a/terms.md).
+### file specification/requirements/c.md
+# C
+
+See [x](b/x.md).
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+### after: expect one breach, ../a/lost.md at b/x.md:3
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/x.md:3: dead-citation: ../a/lost.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/lost.md <new page> --write` rewrites every citer of it: specification/requirements/a/lost.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 15 checked files; checked files by place: authored 13, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]

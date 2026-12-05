@@ -1,0 +1,22 @@
+test_each_form_in_each_place (test_reference_binding.LinkFormsByPlace.test_each_form_in_each_place) ... FAIL
+
+======================================================================
+FAIL: test_each_form_in_each_place (test_reference_binding.LinkFormsByPlace.test_each_form_in_each_place)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 7464, in test_each_form_in_each_place
+    self.assertEqual(failed, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: ['heading text / moved: not changed []', "[1342 chars]ven'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'heading text / moved: not changed []'
+
+Diff is 1522 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 1.657s
+
+FAILED (failures=1)
+exit 1

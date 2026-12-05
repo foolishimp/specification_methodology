@@ -1,0 +1,15 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p07.md#p07
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p07.md:3: dead-citation: my page.md: write the destination in angle brackets, [a](<my page.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+specification/requirements/p07.md:5: dead-citation: my data.json: write the destination in angle brackets, [b](<my data.json>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+specification/requirements/p07.md:7: dead-citation: my page.html#x: write the destination in angle brackets, [c](<my page.html#x>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]

@@ -1,0 +1,51 @@
+$ stdo --version
+stdo 3.3.0rc19
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite.md#cite
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-terms
+add: specification/requirements/other.md#ops-001-only
+add: specification/requirements/other.md#other
+add: OPS-001
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+### nothing withdrawn: expect the shape rc.16 writes, no withdrawn key, the record current and the check passing
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'pages', 'ids', 'basis']
+withdrawn None
+ids ['OPS-001', 'REQ-LOAN-001', 'REQ-LOAN-002']
+$ stdo record-names --definition stdo_default.json
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the first id to leave: expect the record rewritten with withdrawn before pages
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop specification/requirements/loans.md#req-loan-002-terms
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-terms
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids', 'basis']
+withdrawn ['REQ-LOAN-002']
+ids ['OPS-001', 'REQ-LOAN-001']
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

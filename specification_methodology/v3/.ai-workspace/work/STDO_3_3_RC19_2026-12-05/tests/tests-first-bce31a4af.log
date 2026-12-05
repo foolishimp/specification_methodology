@@ -1,0 +1,882 @@
+test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words: ... 
+  test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command) (line=3)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words: ... FAIL
+  test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command) (line=7)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words: ... FAIL
+test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words: ... FAIL
+test_a_label_that_opens_with_the_pages_name_is_no_mention (test_reference_scope.RetargetLaws.test_a_label_that_opens_with_the_pages_name_is_no_mention)
+A link's label that opens with the cited page's name belongs to its citation: the gone page's ... FAIL
+test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) ... 
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=40, law='anchors') ... FAIL
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=41, law='anchors') ... FAIL
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=42, law='anchors') ... FAIL
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=43, law='anchors') ... FAIL
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=44, law='anchors') ... FAIL
+  test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=45, law='anchors') ... FAIL
+test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) ... FAIL
+test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) ... 
+  test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) (row=40, law='dry run') ... FAIL
+  test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) (row=43, law='dry run') ... FAIL
+test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) ... FAIL
+test_the_reviewers_heading_link_on_another_page (test_reference_scope.RetargetLaws.test_the_reviewers_heading_link_on_another_page)
+The heading `## [policy.md](policy.md)` on a handbook page, cited by its anchor from a ... FAIL
+test_the_reviewers_heading_link_on_the_moved_page (test_reference_scope.RetargetLaws.test_the_reviewers_heading_link_on_the_moved_page)
+The heading `## [policy.md](policy.md)` on policy.md itself, cited by its anchor from a ... FAIL
+test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) ... 
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=40, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=41, operation='check-references') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=41, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=42, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=43, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=44, operation='retarget') ... FAIL
+  test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=45, operation='retarget') ... FAIL
+test_the_design_page_is_the_tables_one_source (test_reference_scope.ScopeTable.test_the_design_page_is_the_tables_one_source)
+The outcome table has one source, the design page: the rows run here are read from it, ... ok
+test_a_a_destination_no_reading_classifies_is_an_error (test_reference_scope.ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error) ... ok
+test_a_every_destination_is_classified_exactly_once (test_reference_scope.ScopeProperties.test_a_every_destination_is_classified_exactly_once) ... ok
+test_a_every_line_has_one_outcome_across_all_readers (test_reference_scope.ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers)
+The classification law across every reader: on one page holding each form and each ... ok
+test_b_a_rewrite_changes_only_the_path (test_reference_scope.ScopeProperties.test_b_a_rewrite_changes_only_the_path) ... ok
+test_b_the_reviewers_query_and_fragment_are_kept (test_reference_scope.ScopeProperties.test_b_the_reviewers_query_and_fragment_are_kept) ... ok
+test_each_command_a_message_names_runs_as_written (test_reference_scope.ScopeProperties.test_each_command_a_message_names_runs_as_written)
+Each move a message advises on: the command it names, run as written with the new place ... ok
+test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead)
+The named-command law, against the state before the move as the names record witnesses ... 
+  test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/water.md', new='specification/requirements/ponds.md', read_at=('specification/requirements/h.md', 3))
+The named-command law, against the state before the move as the names record witnesses ... FAIL
+  test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/pool.md', new='specification/requirements/lake.md', read_at=('specification/requirements/lake.md', 3))
+The named-command law, against the state before the move as the names record witnesses ... FAIL
+test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) ... 
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=71, name='reference_binding._text_anchors') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=72, name='reference_binding._anchor_reads') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=73, name='_planned') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=97, name='_anchor_reads') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_planned') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_verify_anchors') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_anchor_reads') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_label_spans') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_verify_anchors') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='reference_binding._anchor_reads') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_text_anchors') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_label_spans') ... FAIL
+  test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=302, name='retarget._planned') ... FAIL
+
+======================================================================
+FAIL: test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command) (line=3)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2272, in test_a_citation_an_anchor_is_made_from_names_no_command
+    self.assertNotIn("`stdo", advice)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: '`stdo' unexpectedly found in 'where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the bare path names, does not exist'
+
+======================================================================
+FAIL: test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command) (line=7)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2272, in test_a_citation_an_anchor_is_made_from_names_no_command
+    self.assertNotIn("`stdo", advice)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: '`stdo' unexpectedly found in "where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist"
+
+======================================================================
+FAIL: test_a_citation_an_anchor_is_made_from_names_no_command (test_reference_scope.RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command)
+A bare path, a path in angle brackets and text written as a link, each in a heading's words:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2278, in test_a_citation_an_anchor_is_made_from_names_no_command
+    self.assertIn(f"{page}:3, {page}:7", gone)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'specification/requirements/h.md:3, specification/requirements/h.md:7' not found in "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now"
+
+======================================================================
+FAIL: test_a_label_that_opens_with_the_pages_name_is_no_mention (test_reference_scope.RetargetLaws.test_a_label_that_opens_with_the_pages_name_is_no_mention)
+A link's label that opens with the cited page's name belongs to its citation: the gone page's
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2302, in test_a_label_that_opens_with_the_pages_name_is_no_mention
+    self.assertNotIn("in a form the check does not read", gone[0]["instead"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'in a form the check does not read' unexpectedly found in 'rewrite by hand each place that names it in a form the check does not read, specification/requirements/r.md:3, specification/requirements/r.md:5; then, where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/policy.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop specification/requirements/policy.md` drops it: the names record lists specification/requirements/policy.md, which no declared surface reads now'
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=40, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1452, in row_40
+    first = kept_label(b, other, 3, b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md"), citer)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[523 chars]h', 'pondsmd'}), 'specification/requirements/p[209 chars]d'})} != {'AGE[523 chars]h', 'watermd'}), 'specification/requirements/p[209 chars]d'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+-  'specification/requirements/h.md': frozenset({'h', 'pondsmd'}),
+?                                                      ^^^^^
+
++  'specification/requirements/h.md': frozenset({'h', 'watermd'}),
+?                                                      ^^^^^
+
+   'specification/requirements/p.md': frozenset({'p'}),
+   'specification/requirements/ponds.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'}),
+   'specification/requirements/pool.md': frozenset({'pool', 'poolmd'})} : change: specification/requirements/h.md:3: water.md -> ponds.md [ponds.md]
+names record: dropped specification/requirements/water.md
+names record: recorded specification/requirements/ponds.md, specification/requirements/ponds.md#pond-water, specification/requirements/ponds.md#search-and-replace-with-regular-expressions, specification/requirements/ponds.md#water
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=41, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1469, in row_41
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[527 chars]'see-pondsmd'}), 'specification/requirements/h[160 chars]s'})} != {'AGE[527 chars]'see-watermd'}), 'specification/requirements/h[160 chars]s'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+-  'specification/requirements/g.md': frozenset({'g', 'see-pondsmd'}),
+?                                                          ^^^^^
+
++  'specification/requirements/g.md': frozenset({'g', 'see-watermd'}),
+?                                                          ^^^^^
+
+-  'specification/requirements/h.md': frozenset({'h', 'notes-on-pondsmd'}),
+?                                                               ^^^^^
+
++  'specification/requirements/h.md': frozenset({'h', 'notes-on-watermd'}),
+?                                                               ^^^^^
+
+   'specification/requirements/ponds.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'})} : change: specification/requirements/g.md:3: water.md -> ponds.md
+change: specification/requirements/h.md:3: water.md -> ponds.md
+names record: dropped specification/requirements/water.md
+names record: recorded specification/requirements/ponds.md, specification/requirements/ponds.md#pond-water, specification/requirements/ponds.md#search-and-replace-with-regular-expressions, specification/requirements/ponds.md#water
+2 citations rewritten in 2 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=42, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1486, in row_42
+    result = b.retarget(glossary, lexicon)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[726 chars]nder-lexicon-defined-terms'}), 'specification/[101 chars]s'})} != {'AGE[726 chars]nder-glossary-defined-terms'}), 'specification[102 chars]s'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/payload/standards/LEXICON.md': frozenset({'defined-terms',
+                                                                 'glossary'}),
+   'build_tenants/main/payload/standards/SPEC_METHOD.md': frozenset({'reference-binding',
+                                                                     'spec-method'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+   'specification/requirements/h.md': frozenset({'h',
+-                                                'under-lexicon-defined-terms'}),
+?                                                        ---- ^
+
++                                                'under-glossary-defined-terms'}),
+?                                                       +  ^^^^^
+
+   'specification/requirements/water.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'})} : change: specification/requirements/h.md:3: GLOSSARY, Defined terms -> LEXICON, Defined terms
+names record: dropped build_tenants/main/payload/standards/GLOSSARY.md
+names record: recorded build_tenants/main/payload/standards/LEXICON.md, build_tenants/main/payload/standards/LEXICON.md#defined-terms, build_tenants/main/payload/standards/LEXICON.md#glossary
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=43, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1504, in row_43
+    result = b.retarget(page, moved)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[534 chars]'see-atermsmd', 'x', 'the-notes'}), 'specifica[159 chars]s'})} != {'AGE[534 chars]'see-termsmd', 'x', 'the-notes'}), 'specificat[158 chars]s'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/a/terms.md': frozenset({'terms'}),
+-  'specification/requirements/b/x.md': frozenset({'see-atermsmd',
+?                                                       -
+
++  'specification/requirements/b/x.md': frozenset({'see-termsmd',
+                                                   'the-notes',
+                                                   'x'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+   'specification/requirements/water.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'})} : change: specification/requirements/b/x.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/b/x.md:7: terms.md -> ../a/terms.md
+change: specification/requirements/c.md:3: a/x.md#the-notes -> b/x.md#the-notes
+change: specification/requirements/c.md:3: a/x.md#see-termsmd -> b/x.md#see-termsmd
+names record: dropped specification/requirements/a/x.md
+names record: recorded specification/requirements/b/x.md, specification/requirements/b/x.md#see-atermsmd, specification/requirements/b/x.md#the-notes, specification/requirements/b/x.md#x
+4 citations rewritten in 2 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=44, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1521, in row_44
+    out["retarget"] = kept_label(b, page, 3, b.retarget(f"{REQ}/assets", f"{REQ}/media"), citer)
+                                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[523 chars]h', 'media-the-folder'}), 'specification/requi[96 chars]s'})} != {'AGE[523 chars]h', 'assets-the-folder'}), 'specification/requ[97 chars]s'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+-  'specification/requirements/h.md': frozenset({'h', 'media-the-folder'}),
+?                                                      ^ ^^^
+
++  'specification/requirements/h.md': frozenset({'h', 'assets-the-folder'}),
+?                                                      ^^^ ^^
+
+   'specification/requirements/water.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'})} : change: specification/requirements/h.md:3: assets/ -> media/ [media, the folder]
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move) (row=45, law='anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1535, in row_45
+    result = b.retarget(f"{rules}#pond-rules", f"{rules}#lake-rules")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2148, in retarget
+    self.test.assertEqual(self.anchors(), anchors, shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGE[591 chars]n-hmdlake-rules', 'see-the-rules', 'n'}), 'spe[112 chars]s'})} != {'AGE[591 chars]n-hmdpond-rules', 'see-the-rules', 'n'}), 'spe[112 chars]s'})}
+  {'AGENTS.md': frozenset({'agents'}),
+   'CLAUDE.md': frozenset({'claude'}),
+   'build_tenants/main/design/README.md': frozenset({'design'}),
+   'build_tenants/main/release/README.md': frozenset({'release'}),
+   'specification/GOALS.md': frozenset({'goals'}),
+   'specification/INTENT.md': frozenset({'intent'}),
+   'specification/PRODUCT.md': frozenset({'product', 'frames'}),
+   'specification/requirements/README.md': frozenset({'requirements'}),
+   'specification/requirements/c.md': frozenset({'c'}),
+   'specification/requirements/h.md': frozenset({'h', 'lake-rules'}),
+   'specification/requirements/n.md': frozenset({'n',
+-                                                'on-hmdlake-rules',
+?                                                       ^^^^
+
++                                                'on-hmdpond-rules',
+?                                                       ^^^^
+
+                                                 'see-the-rules'}),
+   'specification/requirements/water.md': frozenset({'pond-water',
+                                                     'search-and-replace-with-regular-expressions',
+                                                     'water'})} : change: specification/requirements/n.md:3: h.md#pond-rules -> h.md#lake-rules
+change: specification/requirements/n.md:7: h.md#pond-rules -> h.md#lake-rules
+names record: dropped specification/requirements/h.md#pond-rules
+names record: recorded specification/requirements/h.md#lake-rules
+2 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_changes_no_anchor_over_every_move (test_reference_scope.RetargetLaws.test_retarget_changes_no_anchor_over_every_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2200, in test_retarget_changes_no_anchor_over_every_move
+    self.over_every_move("anchors")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2195, in over_every_move
+    self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          if expected[OPERATIONS.index("retarget")] != "n/a"
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          and number not in (5, 8)])
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1, 2[81 chars]26, 28, 29, 30, 31, 32, 34, 35, 36, 37] != [1, 2[81 chars]26, 28, 29, 30, 31, 32, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45]
+
+Second list contains 6 additional elements.
+First extra element 33:
+40
+
+  [1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   34,
+   35,
+   36,
+-  37]
+?    ^
+
++  37,
+?    ^
+
++  40,
++  41,
++  42,
++  43,
++  44,
++  45]
+
+======================================================================
+FAIL: test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) (row=40, law='dry run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1454, in row_40
+    second = kept_label(b, f"{REQ}/lake.md", 3, b.retarget(pool, f"{REQ}/lake.md"), pool_citer)
+                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2155, in retarget
+    self.test.assertEqual(listing(dry), listing(result), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'cha[459 chars]e.md#pool', 'specification/requirements/lake.m[34 chars] []}} != {'cha[459 chars]e.md#lakemd', 'specification/requirements/lake[34 chars] []}}
+  {'changes': [{'form': 'link',
+                'label': 'lake.md',
+                'line': 3,
+                'path': 'specification/requirements/lake.md',
+                'text': 'pool.md',
+                'to': 'lake.md'},
+               {'form': 'link',
+                'line': 3,
+                'path': 'specification/requirements/p.md',
+                'text': 'pool.md#poolmd',
+                'to': 'lake.md#poolmd'}],
+   'exit': 0,
+   'files': 2,
+   'kept': [],
+   'names': {'dropped': ['specification/requirements/pool.md'],
+             'kept': [],
+             'recorded': ['specification/requirements/lake.md',
++                         'specification/requirements/lake.md#lakemd',
+-                         'specification/requirements/lake.md#pool',
++                         'specification/requirements/lake.md#pool'],
+?                                                                  +
+
+-                         'specification/requirements/lake.md#poolmd'],
+             'refused': []},
+   'not_changed': []} : change: specification/requirements/lake.md:3: pool.md -> lake.md [lake.md]
+change: specification/requirements/p.md:3: pool.md#poolmd -> lake.md#poolmd
+names record: dropped specification/requirements/pool.md
+names record: recorded specification/requirements/lake.md, specification/requirements/lake.md#lakemd, specification/requirements/lake.md#pool
+2 citations rewritten in 2 files
+
+======================================================================
+FAIL: test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move) (row=43, law='dry run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2192, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1504, in row_43
+    result = b.retarget(page, moved)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2155, in retarget
+    self.test.assertEqual(listing(dry), listing(result), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'cha[699 chars]#see-termsmd', 'specification/requirements/b/x[78 chars] []}} != {'cha[699 chars]#see-atermsmd', 'specification/requirements/b/[79 chars] []}}
+  {'changes': [{'form': 'link',
+                'line': 3,
+                'path': 'specification/requirements/b/x.md',
+                'text': 'notes.txt',
+                'to': '../a/notes.txt'},
+               {'form': 'link',
+                'line': 7,
+                'path': 'specification/requirements/b/x.md',
+                'text': 'terms.md',
+                'to': '../a/terms.md'},
+               {'form': 'link',
+                'line': 3,
+                'path': 'specification/requirements/c.md',
+                'text': 'a/x.md#the-notes',
+                'to': 'b/x.md#the-notes'},
+               {'form': 'link',
+                'line': 3,
+                'path': 'specification/requirements/c.md',
+                'text': 'a/x.md#see-termsmd',
+                'to': 'b/x.md#see-termsmd'}],
+   'exit': 0,
+   'files': 2,
+   'kept': [],
+   'names': {'dropped': ['specification/requirements/a/x.md'],
+             'kept': [],
+             'recorded': ['specification/requirements/b/x.md',
+-                         'specification/requirements/b/x.md#see-termsmd',
++                         'specification/requirements/b/x.md#see-atermsmd',
+?                                                                +
+
+                          'specification/requirements/b/x.md#the-notes',
+                          'specification/requirements/b/x.md#x'],
+             'refused': []},
+   'not_changed': []} : change: specification/requirements/b/x.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/b/x.md:7: terms.md -> ../a/terms.md
+change: specification/requirements/c.md:3: a/x.md#the-notes -> b/x.md#the-notes
+change: specification/requirements/c.md:3: a/x.md#see-termsmd -> b/x.md#see-termsmd
+names record: dropped specification/requirements/a/x.md
+names record: recorded specification/requirements/b/x.md, specification/requirements/b/x.md#see-atermsmd, specification/requirements/b/x.md#the-notes, specification/requirements/b/x.md#x
+4 citations rewritten in 2 files
+
+======================================================================
+FAIL: test_the_dry_run_predicts_the_write_over_every_move (test_reference_scope.RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2203, in test_the_dry_run_predicts_the_write_over_every_move
+    self.over_every_move("dry run")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2195, in over_every_move
+    self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          if expected[OPERATIONS.index("retarget")] != "n/a"
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          and number not in (5, 8)])
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1, 2[81 chars]26, 28, 29, 30, 31, 32, 34, 35, 36, 37, 41, 42, 44, 45] != [1, 2[81 chars]26, 28, 29, 30, 31, 32, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45]
+
+First differing element 33:
+41
+40
+
+Second list contains 2 additional elements.
+First extra element 37:
+44
+
+  [1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   34,
+   35,
+   36,
+   37,
++  40,
+   41,
+   42,
++  43,
+   44,
+   45]
+
+======================================================================
+FAIL: test_the_reviewers_heading_link_on_another_page (test_reference_scope.RetargetLaws.test_the_reviewers_heading_link_on_another_page)
+The heading `## [policy.md](policy.md)` on a handbook page, cited by its anchor from a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2222, in test_the_reviewers_heading_link_on_another_page
+    self.assertEqual((b.root / handbook).read_text(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "# Handbook\n\n## [policy.md](governance.md)\n\nThe policy.\n", text)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# Handbook\n\n## [governance.md](governance.md)\n\nThe policy.\n' != '# Handbook\n\n## [policy.md](governance.md)\n\nThe policy.\n'
+  # Handbook
+  
+- ## [governance.md](governance.md)
+?     ^ ^^^^^^ ^
++ ## [policy.md](governance.md)
+?     ^ ^^ ^
+  
+  The policy.
+ : change: specification/requirements/handbook.md:3: policy.md -> governance.md [governance.md]
+names record: dropped specification/requirements/policy.md
+names record: recorded specification/requirements/governance.md, specification/requirements/governance.md#policy
+1 citations rewritten in 1 files
+
+
+======================================================================
+FAIL: test_the_reviewers_heading_link_on_the_moved_page (test_reference_scope.RetargetLaws.test_the_reviewers_heading_link_on_the_moved_page)
+The heading `## [policy.md](policy.md)` on policy.md itself, cited by its anchor from a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 2244, in test_the_reviewers_heading_link_on_the_moved_page
+    self.assertEqual(listing(dry), listing(done), rt.render(done))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'cha[512 chars]e.md#policy', 'specification/requirements/gove[44 chars] []}} != {'cha[512 chars]e.md#governancemd', 'specification/requirement[48 chars] []}}
+  {'changes': [{'form': 'link',
+                'line': 3,
+                'path': 'specification/requirements/dispatch.md',
+                'text': 'policy.md#policymd',
+                'to': 'governance.md#policymd'},
+               {'form': 'link',
+                'label': 'governance.md',
+                'line': 3,
+                'path': 'specification/requirements/governance.md',
+                'text': 'policy.md',
+                'to': 'governance.md'}],
+   'exit': 0,
+   'files': 2,
+   'kept': [],
+   'names': {'dropped': ['specification/requirements/policy.md'],
+             'kept': [],
+             'recorded': ['specification/requirements/governance.md',
++                         'specification/requirements/governance.md#governancemd',
+-                         'specification/requirements/governance.md#policy',
++                         'specification/requirements/governance.md#policy'],
+?                                                                          +
+
+-                         'specification/requirements/governance.md#policymd'],
+             'refused': []},
+   'not_changed': []} : change: specification/requirements/dispatch.md:3: policy.md#policymd -> governance.md#policymd
+change: specification/requirements/governance.md:3: policy.md -> governance.md [governance.md]
+names record: dropped specification/requirements/policy.md
+names record: recorded specification/requirements/governance.md, specification/requirements/governance.md#governancemd, specification/requirements/governance.md#policy
+2 citations rewritten in 2 files
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=40, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewritten, exit 0; then resolves, and the heading's citer breach" != "rewritten, its label kept as written and listed, exi[48 chars]lves"
+- rewritten, exit 0; then resolves, and the heading's citer breach
++ rewritten, its label kept as written and listed, exit 0; then resolves, and the heading's citer resolves
+ : Markdown link → page, its label opening with the page's name, in the words of a heading another page cites by its anchor: the heading on another page, and on the page that moves
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=41, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'live: resolves; after the move by hand: breach, its message naming a command' != 'live: resolves; after the move by hand: breach, its message naming no command'
+- live: resolves; after the move by hand: breach, its message naming a command
+?                                                                    ^
++ live: resolves; after the move by hand: breach, its message naming no command
+?                                                                    ^^
+ : Bare path, or path in angle brackets, → page, in the words of a heading another page cites by its anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=41, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewritten, exit 0; then resolves, and the heading's citer breach" != "not changed, exit 1; then breach, and the heading's citer resolves"
+- rewritten, exit 0; then resolves, and the heading's citer breach
++ not changed, exit 1; then breach, and the heading's citer resolves
+ : Bare path, or path in angle brackets, → page, in the words of a heading another page cites by its anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=42, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewritten, exit 0; then resolves, and the heading's citer breach" != "not changed, exit 1; then breach, and the heading's citer resolves"
+- rewritten, exit 0; then resolves, and the heading's citer breach
++ not changed, exit 1; then breach, and the heading's citer resolves
+ : Plain form `MEMBER, Heading` in the words of a heading another page cites by its anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=43, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "the [47 chars]kets rewritten, exit 0; then the Markdown link[80 chars]each" != "the [47 chars]kets not changed, exit 1; then the Markdown li[82 chars]lves"
+- the Markdown link rewritten, the path in angle brackets rewritten, exit 0; then the Markdown link resolves, the path in angle brackets is a resolves, and each heading's citer breach
+?                                                         ^ ^^^^^^^       ^                                                                    -------------                     -  ^^^
++ the Markdown link rewritten, the path in angle brackets not changed, exit 1; then the Markdown link resolves, the path in angle brackets is a breach, and each heading's citer resolves
+?                                                         ^^^^^^^^^ ^       ^                                                                   +     ++++++++++                   ^^^^^^
+ : A moved page's own link in the words of a heading another page cites by its anchor: a Markdown link, and a path in angle brackets
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=44, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewritten, exit 0; then resolves, and the heading's citer breach" != "rewritten, its label kept as written and listed, exi[48 chars]lves"
+- rewritten, exit 0; then resolves, and the heading's citer breach
++ rewritten, its label kept as written and listed, exit 0; then resolves, and the heading's citer resolves
+ : Markdown link → folder, its label opening with the folder's name, in the words of a heading another page cites by its anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=45, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1576, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "the [34 chars]path rewritten, exit 0; then the Markdown link[67 chars]each" != "the [34 chars]path not changed, exit 1; then the Markdown li[69 chars]lves"
+- the Markdown link rewritten, the bare path rewritten, exit 0; then the Markdown link resolves, the bare path is a resolves, and each heading's citer breach
+?                                            ^ ^^^^^^^       ^                                                       -------------                     -  ^^^
++ the Markdown link rewritten, the bare path not changed, exit 1; then the Markdown link resolves, the bare path is a breach, and each heading's citer resolves
+?                                            ^^^^^^^^^ ^       ^                                                      +     ++++++++++                   ^^^^^^
+ : Markdown link or bare path → a heading renamed by hand, written in the words of another heading another page cites by its anchor, and `retarget <page>#<earlier anchor> <page>#<new anchor>`
+
+======================================================================
+FAIL: test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/water.md', new='specification/requirements/ponds.md', read_at=('specification/requirements/h.md', 3))
+The named-command law, against the state before the move as the names record witnesses
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1816, in test_no_command_a_message_names_turns_a_live_citation_dead
+    self.assertEqual(live & set(dead_after), set(), text + "\n" + render_text(after))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('specification/requirements/m.md', 3) : change: specification/requirements/h.md:3: water.md -> ponds.md [ponds.md]
+names record: dropped specification/requirements/water.md
+1 citations rewritten in 1 files
+
+specification/requirements/a/x.md:7: dead-citation: lost.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/lost.md <new page> --write` rewrites every citer of it: specification/requirements/a/lost.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/m.md:3: dead-citation: h.md#watermd: where the heading was renamed, write its earlier anchor as an alias, <a id="watermd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/h.md, the page the link's path names, which holds no heading, alias or id watermd
+stdo_default.names.json:44: dead-citation: specification/requirements/h.md#watermd: where the heading was renamed, write its earlier anchor as an alias, <a id="watermd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#watermd` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#watermd`: the names record lists watermd, which specification/requirements/h.md holds under no name
+3 breaches in 3 of 18 checked files; checked files by place: authored 16, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_no_command_a_message_names_turns_a_live_citation_dead (test_reference_scope.ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead) (old='specification/requirements/pool.md', new='specification/requirements/lake.md', read_at=('specification/requirements/lake.md', 3))
+The named-command law, against the state before the move as the names record witnesses
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_scope.py", line 1816, in test_no_command_a_message_names_turns_a_live_citation_dead
+    self.assertEqual(live & set(dead_after), set(), text + "\n" + render_text(after))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('specification/requirements/m.md', 3) : change: specification/requirements/lake.md:3: pool.md -> lake.md [lake.md]
+change: specification/requirements/m.md:3: pool.md#poolmd -> lake.md#poolmd
+names record: dropped specification/requirements/pool.md
+names record: recorded specification/requirements/lake.md#lakemd
+2 citations rewritten in 2 files
+
+specification/requirements/a/x.md:7: dead-citation: lost.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/lost.md <new page> --write` rewrites every citer of it: specification/requirements/a/lost.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/m.md:3: dead-citation: lake.md#poolmd: where the heading was renamed, write its earlier anchor as an alias, <a id="poolmd"></a>, on the line directly after it in specification/requirements/lake.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/lake.md, the page the link's path names, which holds no heading, alias or id poolmd
+stdo_default.names.json:44: dead-citation: specification/requirements/lake.md#poolmd: where the heading was renamed, write its earlier anchor as an alias, <a id="poolmd"></a>, on the line directly after it in specification/requirements/lake.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/lake.md#poolmd` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/lake.md#poolmd`: the names record lists poolmd, which specification/requirements/lake.md holds under no name
+3 breaches in 3 of 18 checked files; checked files by place: authored 16, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=71, name='reference_binding._text_anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=72, name='reference_binding._anchor_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=73, name='_planned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=97, name='_anchor_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_planned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_verify_anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_anchor_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=100, name='_label_spans')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_verify_anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='reference_binding._anchor_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_text_anchors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=301, name='_label_spans')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=302, name='retarget._planned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.19-work/recheck-tests/specification_methodology/v2/tests/test_reference_binding.py", line 8121, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 16 tests in 15.794s
+
+FAILED (failures=38)
+exit 1
