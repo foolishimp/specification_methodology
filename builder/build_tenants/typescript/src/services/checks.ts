@@ -28,8 +28,9 @@
  * with the line the folder is on: a file at the record's place is the record
  * only where it is what a note names (D284). On any outcome of the command
  * but those that declare the record written, a write that changed the
- * record's place across the call is noted as well, and a refused note of
- * such a write ends the reading (D286). The notes a report
+ * record's place across the call is noted as well, and a note git or the
+ * file refuses is held for the run, which commits the record alone from it
+ * (D286). The notes a report
  * lists apart from its lines are counted and given apart, never as a
  * failure (D283).
  *
