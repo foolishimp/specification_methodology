@@ -596,7 +596,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     another page because the page moved. Every other link of a receiving page was there before the
     move, and is not touched. The move finds the moved text, whether or not anything cites it: the
     new place, or, where none is named, the one other page that holds the moved anchor now, each
-    section of a split page so; a folder's move moves no page's text of its own."""
+    section of a split page so; a folder's move moves no page's text of its own. A moved section's
+    link to its old page names the old page, save one to the moved heading or to a name the section
+    carried, which names the page the section went to."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
@@ -641,7 +643,16 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if not path_part:
                 continue
             from_old = Path(os.path.normpath(move.old.parent / path_part))
-            target = move.new if from_old == move.old and move.new is not None else from_old
+            anchor = _cited_anchor(citation)
+            if from_old == move.old and move.kind == "heading":
+                # a link to the old page: the moved heading, or a name its section carried, which the old page
+                # no longer holds, is where the section stands now; any other name, or the page whole, the old page's
+                carried = anchor is not None and (anchor == move.anchor or (
+                    anchor not in (targets.anchors(move.old) or ()) and anchor in (targets.anchors(page) or ())))
+                target = page if carried else from_old
+                anchor = move.new_anchor or anchor if carried and anchor == move.anchor else anchor
+            else:
+                target = move.new if from_old == move.old and move.new is not None else from_old
             if target == citation.target:
                 continue  # it names from here what it named from the old place
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
@@ -661,13 +672,13 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if reading is not None:
                 # a path in angle brackets or text written as a link in a heading's words: re-based, it
                 # would rename the anchor
-                value = _heading_value(citation, written, target, _cited_anchor(citation))
+                value = _heading_value(citation, written, target, anchor)
                 plan.not_changed.append({**item, "reason": _in_heading(
                     bound, page, reading, text=text, line=citation.line,
                     edits=[(citation.span[0], citation.span[1], value)] if value is not None else None,
                     cited=written), "rule": "anchor-text"})
                 continue
-            value, why = _destination(citation, written, target, _cited_anchor(citation))
+            value, why = _destination(citation, written, target, anchor)
             if value is None:
                 plan.not_changed.append({**item, "reason": why, "rule": _form_rule(why)})
                 continue
