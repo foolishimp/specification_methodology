@@ -7920,8 +7920,9 @@ class RetargetMovesLinksToAnyFile(unittest.TestCase):
 
 class WithdrawnIds(unittest.TestCase):
     """SPEC_METHOD, Reference binding: an id is never renumbered or reused. The names record keeps
-    each id that leaves its ids in a withdrawn set, by `--drop` or because no page whose names it
-    keeps declares it now. A declaration of a withdrawn id on a page of the Product is a double
+    each id that leaves its ids in a withdrawn set: one `--drop` names, or one only pages whose names
+    the record does not keep declare, as a superseded record; an id whose declaration or page is
+    removed stays held until it is dropped. A declaration of a withdrawn id on a page of the Product is a double
     declaration whose remedy is a new id; a citation of one is dead and names no command that would
     declare it again; its form stays known; and only `--restore` takes it out of the set."""
 
@@ -7978,7 +7979,34 @@ class WithdrawnIds(unittest.TestCase):
             self.assertEqual(self.recorded(definition).get("withdrawn"), ["REQ-LOAN-002"])
             self.assertNotIn("REQ-LOAN-002", self.recorded(definition)["ids"])
 
-    def test_an_id_no_kept_page_declares_is_withdrawn_unasked(self) -> None:
+    def test_an_id_whose_declaration_or_page_is_removed_stays_held(self) -> None:
+        """rc.20's review: the withdrawal sentence read as if removing a declaration from a page the record
+        keeps withdrew the id; it leaves the id held, reported at the record, as does removing the page and
+        dropping the page's entry by its path; only a drop that names the id withdraws it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / REQUIREMENTS / "loans.md", self.KEPT)
+            record_names(definition, write=True)
+            held = self.recorded(definition)
+            self.assertIn("REQ-LOAN-002", held["ids"])
+            self.assertNotIn("withdrawn", held)
+            self.assertEqual(sorted(item["text"] for item in check_references(definition)["breaches"]
+                                    if item["kind"] == "dead-citation"),
+                             sorted(["REQ-LOAN-002", f"{REQUIREMENTS}/loans.md#req-loan-002-terms"]))
+            (root / REQUIREMENTS / "loans.md").unlink()
+            record_names(definition, write=True)
+            result = record_names(definition, write=True, drop=[f"{REQUIREMENTS}/loans.md"])
+            self.assertEqual((result["refused"], result["withdrawn"]), ([], []))
+            held = self.recorded(definition)
+            self.assertNotIn(f"{REQUIREMENTS}/loans.md", held["pages"])
+            self.assertEqual([ident for ident in held["ids"] if ident.startswith("REQ-LOAN")], ["REQ-LOAN-001", "REQ-LOAN-002"])
+            self.assertNotIn("withdrawn", held)
+            result = record_names(definition, write=True, drop=["REQ-LOAN-002"])
+            self.assertEqual(result["withdrawn"], ["REQ-LOAN-002"])
+            self.assertEqual(self.recorded(definition)["withdrawn"], ["REQ-LOAN-002"])
+
+    def test_an_id_only_a_page_the_record_keeps_no_names_of_declares_is_withdrawn_unasked(self) -> None:
         adr = "build_tenants/main/design/adrs/ADR-001-event-ledger.md"
         text = ("# ADR-001 Event ledger\n\n| Field | Value |\n|-------|-------|\n| `Status:` | `{status}` |\n\n"
                 "## Decision\n\nThe ledger holds events.\n\n- DEC-001: one ledger.\n")

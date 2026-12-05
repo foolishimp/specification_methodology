@@ -14,15 +14,19 @@ rewrite changes only what it is asked to change.
 from __future__ import annotations
 
 import contextlib
+import errno
 import io
 import json
 import os
 import re
 import shlex
 import shutil
+import stat
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from stdo_toolchain import commonmark
 from stdo_toolchain import reference_binding as rb
@@ -32,6 +36,7 @@ from stdo_toolchain.reference_binding import check_references as check_as_found
 from stdo_toolchain.reference_binding import cited_by, record_names, render_text
 from stdo_toolchain.retarget import exit_status, retarget
 
+from test_toolchain import run_git
 from test_reference_binding import (
     PNG,
     REQUIREMENTS,
@@ -1657,6 +1662,265 @@ def row_51(b: Bench) -> dict:
     return out
 
 
+# --- rc.20's review: the address a remedy proposes ------------------------------------------------
+
+# An `id` or `name` value of any element, read on lines no heading's alias line is.
+_ID_VALUE = re.compile(r"""<[A-Za-z][^<>]*?\s(?:id|name)\s*=\s*["']([^"']+)["']""")
+
+
+def page_addresses(text: str) -> dict[str, frozenset[tuple[str, int]]]:
+    """Each address a page holds, with the elements that answer to it, as the design page's Proposed
+    addresses reads them: a heading by its place among the page's headings, with its aliases; any other
+    element with an `id` or `name`, by its place among those. Headings and aliases are read as the check
+    reads them (`_heading_names`)."""
+    lines = text.split("\n")
+    held: dict[str, set[tuple[str, int]]] = {}
+    alias_lines = set()
+    for index, (line, anchor, aliases) in enumerate(rb._heading_names(lines)):
+        held.setdefault(anchor, set()).add(("heading", index))
+        for alias in aliases:
+            held.setdefault(alias, set()).add(("heading", index))
+        if aliases:
+            alias_lines.add(line + 1)
+    others = 0
+    for number, line in enumerate(lines, 1):
+        if number in alias_lines:
+            continue
+        for match in _ID_VALUE.finditer(line):
+            held.setdefault(match[1], set()).add(("element", others))
+            others += 1
+    return {address: frozenset(elements) for address, elements in held.items()}
+
+
+def product_addresses(root: Path) -> dict[str, dict[str, frozenset[tuple[str, int]]]]:
+    return {path.relative_to(root).as_posix(): page_addresses(path.read_text(encoding="utf-8"))
+            for path in sorted(root.rglob("*.md")) if path.is_file()}
+
+
+def doubled(before: dict, after: dict) -> list[str]:
+    """Each address a page holds for two elements after, but not before."""
+    return sorted(f"{page}#{address}" for page, held in after.items() for address, elements in held.items()
+                  if len(elements) > 1 and len(before.get(page, {}).get(address, ())) <= 1)
+
+
+def moved_addresses(before: dict, after: dict) -> list[str]:
+    """Each address that named one element before and names another after."""
+    return sorted(f"{page}#{address}" for page, held in before.items() for address, elements in held.items()
+                  if len(elements) == 1 and address in after.get(page, {}) and after[page][address] != elements)
+
+
+def resolved_elements(definition: Path) -> dict[tuple[str, int, str], tuple[str, frozenset | None]]:
+    """(path, line, text) of each citation the check reads that resolves, on every page it reads, with the
+    page it resolves into and the element its anchor names there, None where it names no anchor."""
+    bound = rb.definition_surfaces(definition)
+    pages = rb._read_pages(bound)
+    targets = rb._Targets()
+    member = rb._members(pages.labels, None, bound.root, bound)
+    found = {}
+    for path in pages.texts:
+        if pages.place_of[path] in rb.SKIPPED_PLACES:
+            continue
+        citations, _ = rb._citations(bound, pages, path, None, member, targets)
+        for citation in citations:
+            if citation.rooted or citation.listed or not targets.resolves(citation):
+                continue
+            anchor = targets.bound(citation)
+            element = None
+            if anchor and citation.target.suffix.lower() in (".md", ".markdown") and citation.target.is_file():
+                element = page_addresses(citation.target.read_text(encoding="utf-8")).get(anchor)
+            found[(rb._shown(path, bound.root), citation.line, citation.text)] = (
+                rb._shown(citation.target, bound.root), element)
+    return found
+
+
+# `retarget`'s instruction to rename a heading in whose words a rewrite was not made, with the words it
+# proposes; and the instruction without words, as rc.20 wrote it
+RENAME = re.compile(r"rewrite the heading's line to read (.+?), whose anchor is then (\S+), and write the earlier anchor "
+                    r"as an alias, (<a id=\"[^\"]+\"></a>)")
+RENAME_UNWORDED = re.compile(r"to rename it, edit the heading by hand, then write the earlier anchor as an alias, "
+                             r"(<a id=\"[^\"]+\"></a>)")
+COLLISION = " would name "
+
+
+def renamed_as_written(root: Path, page: str, line: int, heading: str, alias: str) -> tuple[list[str], list[str]]:
+    """The heading at `line` of `page` rewritten to `heading` and its earlier anchor written as `alias`,
+    beside any alias already there: the addresses each page holds for two elements after, and those
+    that name another element after."""
+    before = product_addresses(root)
+    path = root / page
+    lines = path.read_text(encoding="utf-8").split("\n")
+    lines[line - 1] = heading
+    if line < len(lines) and rb._ALIAS_LINE.match(lines[line]):
+        lines[line] = lines[line].rstrip() + " " + alias
+    else:
+        lines.insert(line, alias)
+    path.write_text("\n".join(lines), encoding="utf-8")
+    after = product_addresses(root)
+    return doubled(before, after), moved_addresses(before, after)
+
+
+def rename_proposed(b: Bench, result: dict | str, page: str, line: int, form: str, relabel: str = "") -> str:
+    """What `retarget` proposes for an item in a heading's words: a rename, applied as written on a copy
+    (rc.20's instruction, which names no words, applied with the label `relabel` would be written as),
+    and whether it keeps every address; or no rename, and whether it names the collision."""
+    if isinstance(result, str):
+        return result
+    items = [item for item in result["kept"] + result["not_changed"]
+             if (item["path"], item["line"], item["form"] == "label") == (page, line, form == "label")]
+    if len(items) != 1:
+        return f"{len(items)} items"
+    reason = items[0]["reason"]
+    worded, unworded = RENAME.search(reason), RENAME_UNWORDED.search(reason)
+    if not worded and not unworded:
+        return "with no rename, the collision named" if COLLISION in reason else "with no rename"
+    with tempfile.TemporaryDirectory() as temporary:
+        copy = Path(temporary) / "product"
+        shutil.copytree(b.root, copy)
+        lines = (copy / page).read_text(encoding="utf-8").split("\n")
+        heading = worded[1] if worded else lines[line - 1].replace(items[0]["text"], relabel, 1)
+        twice, moved = renamed_as_written(copy, page, line, heading, (worded or unworded)[3 if worded else 1])
+    return "with a rename that keeps every address" if not twice and not moved else "with a rename that moves an address"
+
+
+def kept_unrenamed(b: Bench, page: str, line: int, result: dict | str, citers: tuple[str, ...], relabel: str) -> str:
+    return (f"{b.outcome(result, page, line)}, its label kept as written and listed "
+            f"{rename_proposed(b, result, page, line, 'label', relabel)}{b.status(result)}; then {b.after(page, line)}, "
+            f"and each heading's citer {same(*(b.check(citer, 3) for citer in citers))}")
+
+
+def correcting(b: Bench, page: str, line: int) -> str:
+    """The check's message at a citation in a heading's words: the heading's remedy, or the correction by
+    hand naming the collision."""
+    advice = advice_at(check_as_found(b.definition, store=b.store), page, line)
+    if HEADING_REMEDY.match(advice):
+        return "its message keeping the heading's anchor and naming " + ("no command" if "`stdo" not in advice else "a command")
+    if advice.startswith("correct it by hand") and COLLISION in advice:
+        return "its message correcting by hand, naming the collision and " + ("no command" if "`stdo" not in advice else "a command")
+    return f"its message: {advice}"
+
+
+TWO_POLICIES = ("# H\n\n## Travel\n\n### Approval in {words}\n<a id=\"travel-approval\"></a>\n\nBoard approval is "
+                "required.\n\n## Expenses\n\n### Approval in {words}\n<a id=\"expense-approval\"></a>\n\nAccounting "
+                "approval is sufficient.\n")
+BY_ALIASES = "# C\n\nSee [t](h.md#travel-approval) and [e](h.md#expense-approval).\n"
+
+
+def row_52(b: Bench) -> dict:
+    page = b.page("h.md", TWO_POLICIES.format(words="[water.md](water.md)"))
+    citer = b.page("c.md", BY_ALIASES)
+    b.names()
+    out = {"check-references": f"live: {same(b.check(page, 5), b.check(page, 12))}",
+           "--cited": same(b.cited(f"{REQ}/water.md", page, 5), b.cited(f"{REQ}/water.md", page, 12)),
+           "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["retarget"] = kept_unrenamed(b, page, 5, result, (citer,), "ponds.md")
+    return out
+
+
+def row_53(b: Bench) -> dict:
+    b.page("travel policy.md", "# Travel policy\n\nTrips.\n")
+    page = b.page("h.md", "# H\n\n## Approval [policy](travel policy.md)\n<a id=\"travel-approval\"></a>\n\nBoard "
+                          "approval is required.\n\n## Approval policy\n\nAccounting approval is sufficient.\n")
+    b.page("c.md", "# C\n\nSee [t](h.md#travel-approval) and [e](h.md#approval-policy).\n")
+    b.names()
+    return {"check-references": f"page there: {b.check(page, 3)}, {correcting(b, page, 3)}",
+            "--cited": b.cited(f"{REQ}/travel policy.md", page, 3), "retarget": "n/a", "record-names": "n/a"}
+
+
+def row_54(b: Bench) -> dict:
+    page = b.page("h.md", TWO_POLICIES.format(words="water.md"))
+    citer = b.page("c.md", BY_ALIASES)
+    b.names()
+    out = {"check-references": f"live: {same(b.check(page, 5), b.check(page, 12))}; after the move by hand: ",
+           "--cited": same(b.cited(f"{REQ}/water.md", page, 5), b.cited(f"{REQ}/water.md", page, 12)),
+           "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["check-references"] += f"{b.check(page, 5)}, {correcting(b, page, 5)}"
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    reason = [item["reason"] for item in (result["not_changed"] if isinstance(result, dict) else [])
+              if (item["path"], item["line"]) == (page, 5)]
+    named_collision = ", its reason naming the collision" if reason and COLLISION in reason[0] else ""
+    out["retarget"] = (f"{b.outcome(result, page, 5)}{b.status(result)}{named_collision}; then {b.after(page, 5)}, and each "
+                       f"heading's citer {b.check(citer, 3)}")
+    return out
+
+
+def row_55(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## 2. Approval\n\nBoard approval is required.\n\n## Approval\n\n"
+                          "Accounting approval is sufficient.\n")
+    b.page("c.md", "# C\n\nSee [e](h.md#approval).\n")
+    b.names()
+    judged = b.judged(page, 3)
+    found = [item for item in check_as_found(b.definition, store=b.store)["breaches"]
+             if (item["path"], item["line"], item["kind"]) == (page, 3, "numbered-heading")]
+    advice = found[0]["instead"] if found else ""
+    return {"check-references": f"{judged}, its advice " + ("naming the heading that holds the words"
+                                                            if COLLISION in advice else f"as written: {advice}"),
+            "--cited": "n/a", "retarget": "n/a", "record-names": "n/a"}
+
+
+def row_56(b: Bench) -> dict:
+    page = b.page("h.md", TWO_POLICIES.format(words="policy"))
+    b.page("c.md", BY_ALIASES)
+    b.names()
+    b.page("h.md", TWO_POLICIES.format(words="policy").replace("### Approval in policy\n<a id=\"travel",
+                                                                   "### Approval of travel\n<a id=\"travel"))
+    report = check_as_found(b.definition, store=b.store)
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+    gone = [item for item in report["breaches"] if item["path"] == record and item["text"] == f"{page}#approval-in-policy-1"]
+    advice = gone[0]["instead"] if gone else ""
+    if gone:
+        b.check(record, gone[0]["line"])
+    shown = ("its message repairing the citers by the alias each means and dropping it"
+             if advice.startswith("repair the citers") and "alias" in advice and "--drop" in advice
+             else "its message writing it as an alias" if RENAMED.match(advice) else f"its message: {advice}")
+    return {"check-references": f"after the rename by hand: {'breach at the record' if gone else 'no breach'}, {shown}",
+            "--cited": "n/a", "retarget": "n/a", "record-names": "n/a"}
+
+
+def row_57(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## Travel\n\n### Approval in [water.md](water.md)\n\nBoard approval is required.\n\n"
+                          "## Expenses\n\n### Approval in `ponds.md`\n\nAccounting approval is sufficient.\n")
+    citer = b.page("c.md", "# C\n\nSee [t](h.md#approval-in-watermd) and [e](h.md#approval-in-pondsmd).\n")
+    b.names()
+    out = {"check-references": f"live: {b.check(page, 5)}", "--cited": b.cited(f"{REQ}/water.md", page, 5),
+           "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["retarget"] = kept_unrenamed(b, page, 5, result, (citer,), "ponds.md")
+    return out
+
+
+def row_58(b: Bench) -> dict:
+    page = b.page("h.md", TWO_POLICIES.format(words="`water.md`"))
+    citer = b.page("c.md", BY_ALIASES)
+    b.names()
+    out = {"check-references": f"{b.check(page, 5)}; after the move by hand, ",
+           "--cited": b.cited(f"{REQ}/water.md", page, 5), "record-names": "n/a"}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    report = check_as_found(b.definition, store=b.store)
+    record = rb.names_path(b.definition).name
+    gone = advice_at(report, record, next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md"))
+    headings = re.search(r"each place that names it in the words of a heading, (.*?), after writing that heading's "
+                         r"anchor as an alias", gone)
+    if headings and f"{page}:5" in headings[1].split(", "):
+        out["check-references"] += "listed by the gone page's message with the heading's alias"
+    elif f"{page}:5" in gone and COLLISION in gone:
+        out["check-references"] += "listed by the gone page's message apart, naming the collision"
+    else:
+        out["check-references"] += "listed as a mention"
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    reason = [item["reason"] for item in (result["not_changed"] if isinstance(result, dict) else [])
+              if (item["path"], item["line"]) == (page, 5)]
+    named_collision = ", its reason naming the collision" if reason and COLLISION in reason[0] else ""
+    kept = "; the names record keeps the old page" if isinstance(result, dict) and result["names_record"].get("kept") else ""
+    status = f", exit {exit_status(result)}" if isinstance(result, dict) else ""
+    out["retarget"] = (f"{b.outcome(result, page, 5)}{status}{named_collision}{kept}, and each heading's citer "
+                       f"{b.check(citer, 3)}")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -1698,7 +1962,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 52)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 59)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -2568,7 +2832,9 @@ class RemedyInAHeading(unittest.TestCase):
             result = b.retarget(f"{REQ}/policy.md", f"{REQ}/governance.md")
             [item] = result["kept"]
             alias = '<a id="policymd"></a>'
-            self.assertIn(f"to rename it, edit the heading by hand, then write the earlier anchor as an alias, {alias}, "
+            # the rename it proposes names the words, as the move's rewrite would leave them, and their anchor
+            self.assertIn(f"to rename it, rewrite the heading's line to read ## [governance.md](governance.md), whose "
+                          f"anchor is then governancemd, and write the earlier anchor as an alias, {alias}, "
                           "on the line directly after the heading", item["reason"])
             b.page("handbook.md", f"# Handbook\n\n## [governance.md](governance.md)\n{alias}\n\nThe policy.\n")
             self.assertEqual(b.check(dispatch, 3), "resolves")
@@ -2638,10 +2904,33 @@ class RemedyBench(Bench):
         self.done: set[tuple[str, int, str]] = set()
         self.applied = 0
         self.by_hand: set[tuple[int, str]] = set()
+        # each page's addresses when the names record was last written, which a name it keeps names
+        self.at_record: dict = {}
 
     def move(self, old: str, new: str) -> None:
         super().move(old, new)
         self.moves[old] = new
+
+    def names(self) -> None:
+        super().names()
+        self.at_record = product_addresses(self.root)
+
+    def retarget(self, old: str, new: str | None) -> dict | str:
+        """`retarget`, and each rename it proposes in a heading's words, applied as written on a copy: it makes
+        no address name two elements and moves none."""
+        result = super().retarget(old, new)
+        for item in (result["kept"] + result["not_changed"]) if isinstance(result, dict) else []:
+            worded = RENAME.search(item["reason"])
+            if not worded:
+                continue
+            with tempfile.TemporaryDirectory() as temporary:
+                copy = Path(temporary) / "product"
+                shutil.copytree(self.root, copy)
+                twice, moved = renamed_as_written(copy, item["path"], item["line"], worded[1], worded[3])
+            self.test.assertEqual((twice, moved), ([], []), f"row {self.number}: retarget's rename at "
+                                                            f"{item['path']}:{item['line']}: {item['reason']}")
+            self.applied += 1
+        return result
 
     def page(self, name: str, text: str, folder: str = REQ) -> str:
         path = self.root / folder / name
@@ -2675,6 +2964,8 @@ class RemedyBench(Bench):
         record = rb.names_path(self.definition).relative_to(self.root).as_posix()
         found = [item for item in report["breaches"] if item["kind"] == "dead-citation"
                  and ((item["path"], item["line"]) == (path, line) or item["path"] == record)]
+        found += [item for item in report["breaches"] if item["kind"] == "numbered-heading"
+                  and (item["path"], item["line"]) == (path, line)]
         if not found:
             return
         live = {(each, number) for each, number, _ in resolving(self.definition)}
@@ -2689,6 +2980,11 @@ class RemedyBench(Bench):
     def plans(self, advice: str, path: str, line: int) -> list[tuple[str, list[tuple]]]:
         """Each way the remedy is applied as written, by its shape: a list of steps, the last of them
         `("by hand", why)` where the remedy names nothing to apply."""
+        if advice == rb.KINDS["numbered-heading"]:
+            return [("numbered heading", [("rename", path, line)])]
+        if advice.startswith(rb.KINDS["numbered-heading"] + ", "):
+            return [("numbered heading, its words by hand",
+                     [("by hand", "the advice names the heading that holds the words, and the words are the author's")])]
         heading = HEADING_REMEDY.match(advice)
         if heading:
             return [(f"in a heading's words, then {shape}", [("alias", path, line, heading[1])] + steps)
@@ -2711,6 +3007,12 @@ class RemedyBench(Bench):
         if renamed:
             self.test.assertTrue((self.root / renamed[3]).is_file(), f"the alias names a page not there: {advice}")
             at = self.renamed.get(renamed[3], {}).get(renamed[2])
+            base = re.sub(r"-\d+$", "", renamed[2])
+            group = [value for key, value in self.renamed.get(renamed[3], {}).items() if key == base]
+            if at is None and base != renamed[2] and len(group) == 1:
+                # a repeated heading's numbered anchor, gone where an earlier heading of its words was renamed:
+                # the author writes it at the heading they renamed, as the message says
+                at = group[0]
             if at is None:
                 return [("alias at a renamed heading", [("by hand", "the message cannot know which heading was renamed")])]
             return [("alias at a renamed heading", [("alias", renamed[3], at[0], renamed[1])])]
@@ -2759,6 +3061,8 @@ class RemedyBench(Bench):
             def placed(page: str, number: int) -> int:
                 return number + (page in inserted and number > inserted[page])
 
+            addresses = product_addresses(copy)
+            elements = resolved_elements(definition)
             complete = True
             for step in steps:
                 if step[0] == "alias":
@@ -2791,6 +3095,12 @@ class RemedyBench(Bench):
                         value = cited.replace(Path(old).stem, Path(new).stem, 1)
                     lines[at] = self.edited(lines[at], cited, value)
                     (copy / page).write_text("\n".join(lines), encoding="utf-8")
+                elif step[0] == "rename":
+                    # the numbered heading named by its words alone, without its number
+                    _, page, number = step
+                    lines = (copy / page).read_text(encoding="utf-8").split("\n")
+                    lines[number - 1] = re.sub(r"^(#{1,6}[ \t]+)\d{1,3}[A-Za-z]?[.)]?[ \t]+", r"\1", lines[number - 1])
+                    (copy / page).write_text("\n".join(lines), encoding="utf-8")
                 elif step[0] == "command":
                     words = step[1]
                     self.test.assertEqual(words[1], "--definition", words)
@@ -2798,14 +3108,33 @@ class RemedyBench(Bench):
                 else:
                     complete = False
                     self.by_hand.add((self.number, shape))
+            shown = f"row {self.number}, {shape}: {item['path']}:{item['line']}: {item['instead']}"
+            # rc.20's review: no address names two elements after, none moves to another element, no live citation
+            # resolves to another element, and a name the names record keeps names the element it named when written
+            now = product_addresses(copy)
+            self.test.assertEqual((doubled(addresses, now), moved_addresses(addresses, now)), ([], []), shown)
+            resolved = resolved_elements(definition)
+            for (page, number, text), (target, element) in elements.items():
+                later = resolved.get((page, placed(page, number), text))
+                if element is not None and later is not None and later[0] == target:
+                    self.test.assertEqual(later[1], element, f"{shown}\nthe live citation {page}:{number} {text} "
+                                                              "resolves to another element")
+            if item["path"] == record and "#" in item["text"]:
+                page, _, name = item["text"].partition("#")
+                was, held = self.at_record.get(page, {}).get(name), now.get(page, {}).get(name)
+                if was is not None and held is not None:
+                    self.test.assertEqual(held, was, f"{shown}\n{name} names another element than when recorded")
             keep_names_current(definition, self.store)
             after = check_as_found(definition, store=self.store)
-            shown = f"row {self.number}, {shape}: {item['path']}:{item['line']}: {item['instead']}\n{render_text(after)}"
+            shown = f"{shown}\n{render_text(after)}"
             self.test.assertEqual(after["invalid"], [], shown)
             dead = [(each["path"], each["line"]) for each in after["breaches"]
                     if each["kind"] == "dead-citation" and each["path"] != record]
             self.test.assertEqual({(page, placed(page, number)) for page, number in live} & set(dead), set(), shown)
-            if complete:
+            if complete and item["kind"] == "numbered-heading":
+                self.test.assertEqual([each for each in after["breaches"] if each["kind"] == "numbered-heading"
+                                       and (each["path"], each["line"]) == (item["path"], item["line"])], [], shown)
+            elif complete:
                 if item["path"] == record:
                     self.test.assertNotIn(item["text"], [each["text"] for each in after["breaches"]
                                                          if each["path"] == record], shown)
@@ -2851,9 +3180,16 @@ class RemedyLaw(unittest.TestCase):
         "choice of what a page holds": (
             (26, 27, 33, 37, 39),
             "the remedy is a choice among the ids, labels, headings or files a page holds, which the author makes"),
-        "correct by hand": ((6,), "a path outside the Product's root: the file meant is the author's"),
+        "citers to repair": (
+            (56,),
+            "a repeated heading's numbered anchor the names record lists, gone where an earlier heading of its words "
+            "was renamed: its citers are repaired by the alias of the heading each means, which the author knows"),
+        "correct by hand": (
+            (6, 53, 54),
+            "a path outside the Product's root: the file meant is the author's; in a heading's words, the alias or "
+            "the new words would give an address to two elements or move one, so the correction is the author's"),
         "gone page named in other forms": (
-            (41, 42, 46, 49),
+            (41, 42, 46, 49, 54, 58),
             "the gone page's message names the places to rewrite by hand, each citation and mention in a heading's "
             "words among them, before its command"),
         "in a heading's words, then choice of what a page holds": (
@@ -2876,6 +3212,8 @@ class RemedyLaw(unittest.TestCase):
             (31, 50),
             "the branch for a target removed on purpose, or a standard moved out of its folder, names the correction "
             "by hand"),
+        "numbered heading, its words by hand": (
+            (55,), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
             (1, 12, 13, 15, 30, 36, 40), "the names record never listed the page, so the page meant is the author's"),
         "never listed, its command": (
@@ -2894,3 +3232,464 @@ class RemedyLaw(unittest.TestCase):
         listed = {(number, shape) for shape, (numbers, _) in self.NOT_MECHANICAL.items() for number in numbers}
         self.assertEqual(sorted(by_hand), sorted(listed))
         self.assertTrue({41, 42, 45, 46, 47, 48, 50, 51} <= set(applied), sorted(set(applied)))
+
+
+
+# --- rc.20's review: a failed write ---------------------------------------------------------------
+
+class Refused(OSError):
+    """A write or a rename the test refuses, as a full disk or a file-size limit does."""
+
+
+@contextlib.contextmanager
+def refused_writes(write: int | None = None, rename: int | None = None, onward: bool = False):
+    """Under it, the `write`th file opened for writing takes half its bytes and then refuses the rest, or the
+    `rename`th atomic rename is refused; with `onward`, every later one too. It counts both, for a run with
+    neither. It patches the one point every write of the manager passes, `io.open`, which `Path.write_text`,
+    `Path.write_bytes`, `open` and `os.fdopen` all call, and `os.replace`."""
+    counts = {"write": 0, "rename": 0}
+    real_open, real_replace = io.open, os.replace
+
+    def due(kind: str, nth: int | None) -> bool:
+        counts[kind] += 1
+        return nth is not None and (counts[kind] == nth or (onward and counts[kind] > nth))
+
+    class Refusing:
+        def __init__(self, handle) -> None:
+            self.handle = handle
+
+        def write(self, data) -> int:
+            self.handle.write(data[: len(data) // 2])
+            self.handle.flush()
+            raise Refused(errno.EFBIG, "File too large: refused part-way by the test")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc) -> bool:
+            self.handle.close()
+            return False
+
+        def __getattr__(self, name: str):
+            return getattr(self.handle, name)
+
+    def opening(file, mode="r", *args, **kwargs):
+        handle = real_open(file, mode, *args, **kwargs)
+        if any(letter in mode for letter in "wax+") and due("write", write):
+            return Refusing(handle)
+        return handle
+
+    def replacing(source, destination, *args, **kwargs):
+        if due("rename", rename):
+            raise Refused(errno.EIO, "rename refused by the test")
+        return real_replace(source, destination, *args, **kwargs)
+
+    with mock.patch("io.open", opening), mock.patch("builtins.open", opening), mock.patch("os.replace", replacing):
+        yield counts
+
+
+def every_file(root: Path) -> dict[str, bytes]:
+    """Every file under `root`, a temporary file a writer left among them, with its bytes; a link as its target."""
+    return {path.relative_to(root).as_posix(): (b"-> " + os.readlink(path).encode() if path.is_symlink() else path.read_bytes())
+            for path in sorted(root.rglob("*")) if path.is_symlink() or path.is_file()}
+
+
+def differing(before: dict[str, bytes], after: dict[str, bytes]) -> list[str]:
+    return [f"{name}: {len(before.get(name, b''))} bytes before, {len(after.get(name, b''))} after"
+            for name in sorted(set(before) | set(after)) if before.get(name) != after.get(name)]
+
+
+class FaultBench(Bench):
+    """A bench whose every `retarget --write` and names-record write is first run on copies, refused at each
+    of its writes and each of its renames in turn. After each refusal every file is as it was read, none
+    part-written and no temporary file left, the command is refused with what it did listed, and run again it
+    writes exactly what an unfailed run writes."""
+
+    def __init__(self, root: Path, test: unittest.TestCase, number: int) -> None:
+        super().__init__(root)
+        self.test, self.number, self.seen = test, number, 0
+
+    def faults(self, what: str, run) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            before = every_file(self.root)
+
+            def fresh(name: str) -> tuple[Path, Path]:
+                copy = base / name
+                shutil.copytree(self.root, copy, symlinks=True)
+                return copy, copy / self.definition.relative_to(self.root)
+
+            copy, definition = fresh("unfailed")
+            with refused_writes() as counts:
+                try:
+                    run(definition)
+                except StdoError:
+                    return  # refused before any write: no write to refuse
+            end = every_file(copy)
+            if end == before:
+                return
+            for kind in ("write", "rename"):
+                for nth in range(1, counts[kind] + 1):
+                    copy, definition = fresh(f"{kind}-{nth}")
+                    raised = None
+                    with refused_writes(**{kind: nth}):
+                        try:
+                            run(definition)
+                        except Exception as exc:  # what a refused write raises is part of the law
+                            raised = exc
+                    shown = f"row {self.number}, {what}, its {kind} {nth} of {counts[kind]} refused: {raised!r}"
+                    self.test.assertEqual(differing(before, every_file(copy)), [],
+                                          f"{shown}: a file part-written, left rewritten or left behind")
+                    self.test.assertIsInstance(raised, StdoError, shown)
+                    listing = getattr(raised, "listing", {})
+                    self.test.assertEqual(listing.get("left_rewritten"), [], shown)
+                    self.test.assertTrue(listing.get("failed"), shown)
+                    run(definition)
+                    self.test.assertEqual(differing(end, every_file(copy)), [], f"{shown}: the rerun")
+
+    def retarget(self, old: str, new: str | None) -> dict | str:
+        self.faults(f"retarget {old} {new}", lambda definition: retarget(definition, old, new, write=True, store=self.store))
+        self.seen += 1
+        return super().retarget(old, new)
+
+    def names(self) -> None:
+        self.faults("record-names", lambda definition: record_names(definition, write=True, store=self.store))
+        super().names()
+
+
+def moved_product(root: Path) -> tuple[Bench, str, str]:
+    """A page with its own link moved to a deeper folder by hand, two pages citing it and the names record."""
+    b = Bench(root)
+    b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+    b.page("x.md", "# X\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/a")
+    b.page("c1.md", "# C1\n\nSee [x](a/x.md).\n")
+    b.page("c2.md", "# C2\n\nSee [x](a/x.md#x).\n")
+    b.names()
+    b.move(f"{REQ}/a/x.md", f"{REQ}/c/d/x.md")
+    return b, f"{REQ}/a/x.md", f"{REQ}/c/d/x.md"
+
+
+class WriteFaults(unittest.TestCase):
+    """rc.20's review: `retarget --write` left part of a page written when a write was refused, and its rerun
+    and the check passed with the page's last paragraph gone. Each write of each command, refused part-way in
+    turn, over every move of the outcome table and every names-record write the rows make."""
+
+    maxDiff = None
+
+    def test_every_write_is_whole_and_a_failure_restores_what_it_replaced(self) -> None:
+        seen = []
+        for number, form, *expected in ROWS:
+            with self.subTest(row=number), tempfile.TemporaryDirectory() as temporary:
+                b = FaultBench(Path(temporary), self, number)
+                globals()[f"row_{number}"](b)
+                seen.extend([number] * b.seen)
+        self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
+                                              if expected[OPERATIONS.index("retarget")] != "n/a" and number not in (5, 8)])
+
+    def test_a_restore_refused_too_leaves_every_file_whole_and_lists_each(self) -> None:
+        """The boundary: from the names record's write on, every write refused, the restores among them. Every
+        file is whole, as read or as planned; each left rewritten is listed, and the moved page's own link with
+        the text it had, to write back before a rerun."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+            with tempfile.TemporaryDirectory() as other:
+                copy = Path(other) / "product"
+                shutil.copytree(b.root, copy)
+                retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
+                end = every_file(copy)
+            with tempfile.TemporaryDirectory() as other:
+                copy = Path(other) / "product"
+                shutil.copytree(b.root, copy)
+                with refused_writes() as counts:
+                    retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
+            raised = None
+            with refused_writes(write=counts["write"], onward=True):
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except Exception as exc:
+                    raised = exc
+            after = every_file(b.root)
+            self.assertEqual([name for name in after if after[name] not in (before.get(name), end.get(name))], [],
+                             "a file part-written")
+            self.assertIsInstance(raised, StdoError, repr(raised))
+            left = sorted(name for name in after if after[name] != before.get(name))
+            self.assertEqual(raised.listing["left_rewritten"], left)
+            self.assertIn(f"{REQ}/c/d/x.md", left)
+            self.assertIn(f"{new}:3", str(raised))
+            self.assertIn("terms.md", str(raised))
+
+    def test_the_command_line_exits_2_and_lists_each_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            with refused_writes(write=2):
+                code, output = run_main_as_found("retarget", "--definition", str(b.definition), old, new, "--write", "--json")
+            self.assertEqual(code, 2, output)
+            result = json.loads(output)
+            self.assertNotIn("a defect of the manager", result["error"])
+            self.assertEqual(result["left_rewritten"], [])
+            self.assertEqual(result["failed"], f"{REQ}/c2.md")
+            self.assertEqual(result["restored"], [f"{REQ}/c1.md"])
+            self.assertEqual(result["not_written"], [f"{REQ}/c/d/x.md", rb.names_path(b.definition).name])
+            with refused_writes(write=1):
+                code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+            self.assertEqual(code, 2, output)
+            self.assertIn("not written", output)
+            self.assertNotIn("a defect of the manager", output)
+
+    def test_a_symbolic_link_is_never_written_through_or_replaced(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            record = rb.names_path(b.definition)
+            kept = b.root / "kept-record.json"
+            record.rename(kept)
+            record.symlink_to(kept.name)
+            before = every_file(b.root)
+            for run in (lambda: retarget(b.definition, old, new, write=True),
+                        lambda: record_names(b.definition, write=True)):
+                with self.assertRaises(StdoError) as refusal:
+                    run()
+                self.assertIn("symbolic link", str(refusal.exception))
+                self.assertEqual(differing(before, every_file(b.root)), [])
+                self.assertTrue(record.is_symlink())
+
+    def test_a_written_file_keeps_its_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            record = rb.names_path(b.definition)
+            (b.root / REQ / "c1.md").chmod(0o640)
+            record.chmod(0o600)
+            retarget(b.definition, old, new, write=True)
+            self.assertEqual(stat.S_IMODE((b.root / REQ / "c1.md").stat().st_mode), 0o640)
+            self.assertEqual(stat.S_IMODE(record.stat().st_mode), 0o600)
+            record.unlink()
+            record_names(b.definition, write=True)
+            mask = os.umask(0)
+            os.umask(mask)
+            self.assertEqual(stat.S_IMODE(record.stat().st_mode), 0o666 & ~mask)
+
+
+# --- rc.20's review: an unreadable names record ---------------------------------------------------
+
+def state_rows(page: Path | None = None) -> list[tuple[str, ...]]:
+    """The rows of the design page's Names-record states table, the one source of `RecordStates`."""
+    text = (page or DESIGN_PAGE).read_text(encoding="utf-8")
+    table = text.split("\n## Names-record states\n", 1)[1].split("\n## ", 1)[0]
+    rows = []
+    for line in table.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
+        if line.startswith("| ") and len(cells) == 6 and cells[0] not in ("State", "---"):
+            rows.append(tuple(cells))
+    return rows
+
+
+STATES = state_rows()
+STATE_COLUMNS = ("check-references", "--cited", "record-names", "rebuild", "retarget --write")
+LOANS_PAGE = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Terms\n\nTerms.\n\n## Spare\n\nSpare.\n"
+# a command that writes over the record, other than the one that names the loss
+WRITES_OVER = re.compile(r"`stdo record-names(?![^`]*--rebuild-without-withdrawn)[^`]*--write[^`]*`")
+
+
+def withdrawn_shown(text: str) -> list[str]:
+    """The withdrawn ids a record's text shows, read line by line as far as it goes."""
+    section = re.search(r'^  "withdrawn": \[\n((?:    "[^"\n]*",?\n)*)', text, re.M)
+    return re.findall(r'"([^"\n]*)"', section[1]) if section else []
+
+
+class RecordStates(unittest.TestCase):
+    """rc.20's review: a names record cut short by a refused write was rebuilt by the command the check's
+    message named, the withdrawal it held was lost, and the withdrawn id was accepted for another requirement.
+    Each command on each state of the names record, as the design page's table states."""
+
+    maxDiff = None
+
+    def product(self, root: Path) -> tuple[Bench, str]:
+        """A Product whose names record holds a withdrawn id, REQ-LOAN-002, and a name gone from its page,
+        `#spare`, which nothing cites; and its text."""
+        root.mkdir(parents=True, exist_ok=True)
+        b = Bench(root)
+        b.page("loans.md", LOANS_PAGE)
+        b.page("c.md", "# C\n\nUnder REQ-LOAN-001; see [water](water.md#pond-water).\n")
+        b.names()
+        b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n")
+        result = record_names(b.definition, write=True, drop=["REQ-LOAN-002", f"{REQ}/loans.md#req-loan-002-terms"])
+        self.assertEqual(result["refused"], [])
+        text = rb.names_path(b.definition).read_text(encoding="utf-8")
+        self.assertEqual(json.loads(text)["withdrawn"], ["REQ-LOAN-002"])
+        self.assertIn("spare", json.loads(text)["pages"][f"{REQ}/loans.md"])
+        return b, text
+
+    @staticmethod
+    def variants(state: str, text: str) -> list[tuple[str, bytes | None, list[str]]]:
+        """Each record of the state, with the withdrawn ids each side of it holds."""
+        definition = json.loads(text)["definition"]
+        if state.startswith("absent"):
+            return [("absent", None, [])]
+        if state.startswith("readable"):
+            bare = json.loads(text)
+            del bare["withdrawn"]
+            bare["ids"] = sorted(set(bare["ids"]) | {"REQ-LOAN-002"})
+            return [("with withdrawn ids", text.encode(), ["REQ-LOAN-002"]),
+                    ("none", (json.dumps(bare, indent=2) + "\n").encode(), [])]
+        if state.startswith("merged"):
+            line = '    "REQ-LOAN-001",\n' if '    "REQ-LOAN-001",\n' in text else '    "REQ-LOAN-001"\n'
+            marked = text.replace(line, f"<<<<<<< ours\n{line}=======\n{line.rstrip(',' + chr(10))},\n"
+                                        f'    "OPS-777",\n>>>>>>> theirs\n', 1)
+            comma = text.replace('"kind": "stdo.reference-names",', '"kind": "stdo.reference-names"', 1)
+            return [("with conflict marks", marked.encode(), ["REQ-LOAN-002"]),
+                    ("without", comma.encode(), ["REQ-LOAN-002"])]
+        if state.startswith("another shape"):
+            other = text.replace(json.dumps(definition), json.dumps("other.json"), 1)
+            return [("of another kind", b'{"kind": "another-tool", "pages": {}}\n', ["REQ-LOAN-002"]),
+                    ("of another definition", other.encode(), ["REQ-LOAN-002"])]
+        return [("cut at half", text.encode()[: len(text) // 2], ["REQ-LOAN-002"]),
+                ("cut at 100 bytes", text.encode()[:100], ["REQ-LOAN-002"]),
+                ("not UTF-8", b"\xff\xfe" + text.encode()[2:], ["REQ-LOAN-002"])]
+
+    def fresh(self, base: Path, b: Bench, name: str, data: bytes | None) -> tuple[Path, Path]:
+        copy = base / name
+        shutil.copytree(b.root, copy)
+        definition = copy / b.definition.relative_to(b.root)
+        record = rb.names_path(definition)
+        if data is None:
+            record.unlink()
+        else:
+            record.write_bytes(data)
+        return definition, record
+
+    def observe(self, state: str) -> dict[str, str]:
+        cells: dict[str, list[str]] = {column: [] for column in STATE_COLUMNS}
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            b, text = self.product(base / "source")
+            for index, (variant, data, withdrawn) in enumerate(self.variants(state, text)):
+                definition, record = self.fresh(base, b, f"check-{index}", data)
+                reasons = [item["reason"] for item in check_as_found(definition)["invalid"]
+                           if item["path"] == record.name]
+                reason = reasons[0] if reasons else ""
+                cells["check-references"].append(
+                    "reads it" if not reason else
+                    "invalid, naming record-names to write it" if reason.startswith("no names record") and WRITES_OVER.search(reason) else
+                    "invalid, naming record-names to repair it" if "merge" in reason and WRITES_OVER.search(reason) else
+                    "invalid, naming its restore and no command that writes over it"
+                    if "git restore" in reason and not WRITES_OVER.search(reason) else f"invalid: {reason}")
+                try:
+                    listing = cited_by(definition, f"{REQ}/water.md")["citations"]
+                    cells["--cited"].append("listed" if [item for item in listing if item["path"] == f"{REQ}/c.md"] else "not listed")
+                except StdoError:
+                    cells["--cited"].append("refused, exit 2")
+                runs = []
+                for number, extra in enumerate(([], ["--write"], ["--write", "--drop", f"{REQ}/loans.md#spare"],
+                                                ["--write", "--restore", "REQ-LOAN-002"])):
+                    definition, record = self.fresh(base, b, f"names-{index}-{number}", data)
+                    code, output = run_main_as_found("record-names", "--definition", str(definition), *extra)
+                    after = record.read_bytes() if record.exists() else None
+                    if code == 2:
+                        whole = after == data
+                        runs.append("refused, exit 2, naming its restore and the rebuild; nothing written"
+                                    if whole and "git restore" in output and "--rebuild-without-withdrawn" in output
+                                    and "not committed" in output else f"refused: {output}")
+                    elif extra == ["--write"]:
+                        kept = json.loads(after).get("withdrawn", [])
+                        runs.append("runs; " + ("no withdrawn id known" if state.startswith("absent") and kept == [] else
+                                                "every withdrawn id either side kept" if state.startswith("merged")
+                                                and set(withdrawn) <= set(kept) else
+                                                "every withdrawn id kept" if state.startswith("readable")
+                                                and set(withdrawn) <= set(kept) else f"withdrawn {kept}"))
+                    else:
+                        runs.append(None)
+                written = [run for run in runs if run is not None]
+                cells["record-names"].append(same(*written))
+                definition, record = self.fresh(base, b, f"rebuild-{index}", data)
+                code, output = run_main_as_found("record-names", "--definition", str(definition), "--write",
+                                                 "--rebuild-without-withdrawn")
+                after = record.read_bytes() if record.exists() else None
+                shown = withdrawn_shown(data.decode("utf-8", "replace")) if data else []
+                if code == 2 and after == data:
+                    cells["rebuild"].append("refused, exit 2; nothing written")
+                elif code == 0 and "forgotten" in output and all(ident in output for ident in shown) \
+                        and json.loads(after).get("withdrawn", []) == []:
+                    cells["rebuild"].append("written, listing the withdrawn ids its text shows as forgotten, exit 0")
+                else:
+                    cells["rebuild"].append(f"exit {code}: {output}")
+                definition, record = self.fresh(base, b, f"retarget-{index}", data)
+                root = definition.parent
+                (root / REQ / "water.md").rename(root / REQ / "ponds.md")
+                try:
+                    result = retarget(definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=True)
+                except StdoError as exc:
+                    cells["retarget --write"].append(f"refused: {exc}")
+                    continue
+                after = record.read_bytes() if record.exists() else None
+                written = ("the record not written" if data is None and after is None else
+                           "the record not changed" if after == data else "the record's entries changed")
+                cells["retarget --write"].append(f"{Bench.outcome(result, f'{REQ}/c.md', 3)}, exit {exit_status(result)}; "
+                                                 f"{written}")
+        return {column: same(*values) for column, values in cells.items()}
+
+    def test_each_command_on_each_state(self) -> None:
+        self.assertEqual([row[0] for row in STATES], ["absent", "readable, with withdrawn ids or none",
+                                                       "merged, with conflict marks or without", "another shape",
+                                                       "cut short or not parseable"])
+        for state, *expected in STATES:
+            observed = self.observe(state)
+            for column, want in zip(STATE_COLUMNS, expected):
+                with self.subTest(state=state, command=column):
+                    self.assertEqual(observed[column], want)
+
+    def test_a_record_cut_at_any_byte_is_never_read_as_merged(self) -> None:
+        """A record cut short at any byte is read as cut short, never as a merge read line by line, which would
+        drop every name after the cut; and `record-names --write` writes over none of them."""
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            b, text = self.product(base / "source")
+            record = rb.names_path(b.definition)
+            data = text.encode()
+            bound = rb.definition_surfaces(b.definition)
+            merged = []
+            for cut in range(1, len(data) - 1):
+                record.write_bytes(data[:cut])
+                read = rb._read_names(bound)
+                if read.merged or not read.problem:
+                    merged.append(cut)
+            self.assertEqual(merged, [])
+            for cut in sorted({100, 1024 % len(data)} | set(range(7, len(data) - 1, 97))):
+                definition, record = self.fresh(base, b, f"cut-{cut}", data[:cut])
+                code, output = run_main_as_found("record-names", "--definition", str(definition), "--write")
+                self.assertEqual((code, record.read_bytes()), (2, data[:cut]), output)
+
+    def test_the_reviewers_cut_record_is_restored_by_the_printed_command(self) -> None:
+        """The reviewer's case: a withdrawal, then the record cut short. `record-names --write` refuses and names
+        the restore; run as printed, from the Product's root in a repository whose root is above it, the
+        restore brings back the committed record, and the withdrawn id declared again is reported."""
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = Path(temporary)
+            b, text = self.product(repository / "work")
+            run_git(repository, "init", "-q")
+            run_git(repository, "config", "user.name", "Test")
+            run_git(repository, "config", "user.email", "test@example.invalid")
+            run_git(repository, "add", "-A")
+            run_git(repository, "commit", "-qm", "the withdrawal committed")
+            record = rb.names_path(b.definition)
+            record.write_bytes(text.encode()[:100])
+            code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+            self.assertEqual(code, 2, output)
+            self.assertEqual(record.read_bytes(), text.encode()[:100])
+            restore = re.search(r"`(git restore --source=<commit> -- [^`]+)`", output)
+            self.assertIsNotNone(restore, output)
+            self.assertIn("from the Product's root", output)
+            self.assertIn("a withdrawal not yet committed is not recovered", output)
+            words = shlex.split(restore[1].replace("<commit>", "HEAD"))
+            done = subprocess.run(words, cwd=b.root, capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(record.read_text(encoding="utf-8"), text)
+            b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Penalties\n\nA penalty.\n")
+            found = [(item["kind"], item["text"]) for item in check_as_found(b.definition)["breaches"]]
+            self.assertIn(("double-declaration", "REQ-LOAN-002"), found)
+            # the rebuild that names the loss: the withdrawal is forgotten, as it says
+            record.write_bytes(text.encode()[:100])
+            code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write",
+                                             "--rebuild-without-withdrawn")
+            self.assertEqual(code, 0, output)
+            self.assertIn("forgotten", output)
+            self.assertEqual(json.loads(record.read_text(encoding="utf-8")).get("withdrawn", []), [])
