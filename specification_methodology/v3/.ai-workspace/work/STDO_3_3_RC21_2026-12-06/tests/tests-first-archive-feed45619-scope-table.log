@@ -1,0 +1,126 @@
+FFFFFFFFF.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=52, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewr[44 chars]with a rename that moves an address, exit 0; t[43 chars]lves" != "rewr[44 chars]with no rename, the collision named, exit 0; t[43 chars]lves"
+- rewritten, its label kept as written and listed with a rename that moves an address, exit 0; then resolves, and each heading's citer resolves
+?                                                      ^           -- -- ------ -----
++ rewritten, its label kept as written and listed with no rename, the collision named, exit 0; then resolves, and each heading's citer resolves
+?                                                      ^^       +   +++++++++++++
+ : Markdown link → page, its label the page's name, in the words of the first of two headings of the same words, each cited by an alias of its own
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=53, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "page there: breach, its message keeping [38 chars]mand" != 'page there: breach, its message correcti[43 chars]mand'
+- page there: breach, its message keeping the heading's anchor and naming no command
++ page there: breach, its message correcting by hand, naming the collision and no command
+ : Text written as an inline link (`[policy](travel policy.md)`) → page, in the words of a heading, where the words the link's correction leaves are another heading's
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=54, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "live: resolves; after the move by hand: [66 chars]mand" != 'live: resolves; after the move by hand: [71 chars]mand'
+- live: resolves; after the move by hand: breach, its message keeping the heading's anchor and naming no command
+?                                                             ^ ^^    ^ -------------------
++ live: resolves; after the move by hand: breach, its message correcting by hand, naming the collision and no command
+?                                                             ^^^^ ^^    ^^^    +        ++++++++++++++++++
+ : Bare path → page, in the words of the first of two headings of the same words, each cited by an alias of its own; the page moved by hand
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=54, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "not changed, exit 1; then breach, and each heading's citer resolves" != "not changed, exit 1, its reason naming the collision; then b[36 chars]lves"
+- not changed, exit 1; then breach, and each heading's citer resolves
++ not changed, exit 1, its reason naming the collision; then breach, and each heading's citer resolves
+?                    +++++++++++++++++++++++++++++++++
+ : Bare path → page, in the words of the first of two headings of the same words, each cited by an alias of its own; the page moved by hand
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=55, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'breach, its advice as written: name the section by its headi[22 chars]mber' != 'breach, its advice naming the heading that holds the words'
+- breach, its advice as written: name the section by its heading alone, without a number
++ breach, its advice naming the heading that holds the words
+ : Numbered heading (`## 2. Approval`) whose words without the number another heading of the page holds
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=56, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'afte[51 chars]sage writing it as an alias' != 'afte[51 chars]sage repairing the citers by the alias each me[15 chars]g it'
+- after the rename by hand: breach at the record, its message writing it as an alias
+?                                                             -  ^      ^^  ^^
++ after the rename by hand: breach at the record, its message repairing the citers by the alias each means and dropping it
+?                                                              +++ ^    +++++  ^^  ^^^^^^      +++++++++++++++++++++++++++
+ : The names record's numbered anchor of a repeated heading (`approval-1`), after an earlier heading of the same words is renamed by hand, each cited by an alias of its own
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=57, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewr[44 chars]with a rename that moves an address, exit 0; t[43 chars]lves" != "rewr[44 chars]with no rename, the collision named, exit 0; t[43 chars]lves"
+- rewritten, its label kept as written and listed with a rename that moves an address, exit 0; then resolves, and each heading's citer resolves
+?                                                      ^           -- -- ------ -----
++ rewritten, its label kept as written and listed with no rename, the collision named, exit 0; then resolves, and each heading's citer resolves
+?                                                      ^^       +   +++++++++++++
+ : Markdown link → page, its label the page's name, in the words of a heading, where the words a rename to the new name leaves are another heading's
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=58, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "no d[35 chars] listed by the gone page's message with the heading's alias" != "no d[35 chars] listed by the gone page's message apart, naming the collision"
+- no destination; after the move by hand, listed by the gone page's message with the heading's alias
+?                                                                           ^ ^^     ^^^^^^^^^^^  -
++ no destination; after the move by hand, listed by the gone page's message apart, naming the collision
+?                                                                           ^^^^^^^^^^ ^^     ^^^   +++
+ : A page's path in a code span in the words of the first of two headings of the same words, each cited by an alias of its own
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=58, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1958, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "mention, exit 1; the names record keeps the old page, an[27 chars]lves" != "mention, exit 1, its reason naming the collision; the na[60 chars]lves"
+- mention, exit 1; the names record keeps the old page, and each heading's citer resolves
+?                ^
++ mention, exit 1, its reason naming the collision; the names record keeps the old page, and each heading's citer resolves
+?                ^^^^^^^^^^^^^^^^^^^    +++++++++++++++
+ : A page's path in a code span in the words of the first of two headings of the same words, each cited by an alias of its own
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.549s
+
+FAILED (failures=9)

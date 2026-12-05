@@ -123,10 +123,13 @@ Commits on `release-prep/stdo-3.3`, from `f5d15b657` (rc.20's records):
 - `feed45619`: the tests, written first: `WriteFaults`, `RecordStates`,
   `RemedyLaw`'s collision and resolved-element comparison, the outcome rows,
   `RemedyInAHeading`, `DesignCodeUnits` and `WithdrawnIds`. Run on rc.20's
-  code, the worktree at this commit, whose source equals rc.20's freeze
-  (`tests/tests-first-feed45619-on-rc20-*.log`): `WriteFaults` 61 failures
-  in 5 tests, each a file part-written, such as "stdo_default.names.json: 0
-  bytes before, 434 after"; `RecordStates` 8; `RemedyLaw` 5; the outcome table 9;
+  code: the working tree before the code commit
+  (`tests/tests-first-feed45619-on-rc20-*.log`), and again from a `git
+  archive` of `feed45619`, whose source equals rc.20's freeze, with the same
+  counts (`tests/tests-first-archive-feed45619-*.log`, by
+  `tests/run-from-archive.sh`): `WriteFaults` 61 failures in 5 tests, each
+  a file part-written, such as "stdo_default.names.json: 0 bytes before, 434
+  after"; `RecordStates` 8; `RemedyLaw` 5; the outcome table 9;
   `RemedyInAHeading` 1; `DesignCodeUnits` 15, the code units the design
   names and rc.20's code lacks. `RetargetLaws` and `WithdrawnIds` passed on
   rc.20's code: their new assertions hold there.
@@ -152,9 +155,10 @@ Commits on `release-prep/stdo-3.3`, from `f5d15b657` (rc.20's records):
 - `c197c49c9`: design text and tests first after the reverse-direction
   probe: the words a correction may write are checked, and a heading given
   an earlier heading's words is a taken address; outcome rows 59 to 61. Run
-  on the source of `eda51f64d`
-  (`tests/tests-first-c197c49c9-on-eda51f64d-*.log`): the outcome table 4
-  failures, `RemedyLaw` 4; `RetargetLaws` passed.
+  on the source of `eda51f64d`, which `c197c49c9` holds unchanged
+  (`tests/tests-first-c197c49c9-on-eda51f64d-*.log`, and from a `git
+  archive` of `c197c49c9`, `tests/tests-first-archive-c197c49c9-*.log`):
+  the outcome table 4 failures, `RemedyLaw` 4; `RetargetLaws` passed.
 - `46cdd9ca1`: the code (`reference_binding.py`, `retarget.py`).
 - `a2bfc79d1`: PRODUCT_DEFINITION and the release note's bullet for it, and
   the Size table recounted. The third rehearsal ran on this commit.
@@ -325,8 +329,11 @@ the predecessor's label (rc.20's `export-rc19`, rc.21's `export-rc20`, in
     or "rewrite it by hand in the heading" (ruling C: the line is written so
     that its address can be checked). No other line differs.
   - `reviewer-cases/`, the reviewer's findings on rc.20 and the rulings'
-    cases (`D/scripts/reviewer_cases.py`), each printed instruction applied
-    exactly as written, then the check; each also run on installed rc.20
+    cases (`D/scripts/reviewer_cases.py`), built from the findings' words,
+    not the reviewer's own files (on rc.20 the fault case leaves its
+    handbook at 1024 of 1201 bytes, the reviewer's run 48 of 176; on rc.21
+    the handbook stays whole), each printed instruction
+    applied exactly as written, then the check; each also run on installed rc.20
     (`reviewer-cases/before-rc20/`). `OPEN_FOR_OWNER.md` gives each case
     before and after. Exits on rc.21: `label-taken` 0 0 0 0 0 2 0 (the last
     2 and 0 are rc.20's forced rename and its control); `label-collision` 0
@@ -354,9 +361,12 @@ the predecessor's label (rc.20's `export-rc19`, rc.21's `export-rc20`, in
   `rc.20-work` changed since 01:26 on 6 December, after `rc.20-work`'s last
   change (21:32:11 on 5 December) and before `rc.21-work`'s first file
   (01:26:56), the folders named `*-independent-review-*` and every
-  `comments/codex` path pruned before the sweep. The runs of installed
-  rc.20's wrapper for `reviewer-cases/before-rc20/` fall in that window, so
-  they wrote nothing under `rc.20/` or `rc.20-work/`.
+  `comments/codex` path pruned before the sweep. The runs for
+  `reviewer-cases/before-rc20/` went through installed rc.20's wrapper,
+  `rc.20/bin/stdo-private` (its installed manager and store 1, `HOME`
+  `rc.20/home/1`, `TMPDIR` `rc.20-work/cut/t/1/`), within that window; both
+  folders are empty and unchanged since 5 December, so those runs wrote
+  nothing under `rc.20/` or `rc.20-work/`.
 - `closing`: the closing read's evidence (below).
 
 ## What ran on the installed cut, and what only the tests show

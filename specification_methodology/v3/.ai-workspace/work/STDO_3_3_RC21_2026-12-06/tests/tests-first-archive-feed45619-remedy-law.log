@@ -1,0 +1,214 @@
+FFFFF
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=53)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3229, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1827, in row_53
+    return {"check-references": f"page there: {b.check(page, 3)}, {correcting(b, page, 3)}",
+                                               ~~~~~~~^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2954, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2978, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3115, in apply
+    self.test.assertEqual((doubled(addresses, now), moved_addresses(addresses, now)), ([], []), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], ['specification/requirements/h.md#approval-policy']) != ([], [])
+
+First differing element 1:
+['specification/requirements/h.md#approval-policy']
+[]
+
+- ([], ['specification/requirements/h.md#approval-policy'])
++ ([], []) : row 53, in a heading's words, then angle brackets: specification/requirements/h.md:3: first keep the heading's anchor: write <a id="approval-policytravel-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then write the destination in angle brackets, [policy](<travel policy.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=54)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3229, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1839, in row_54
+    out["check-references"] += f"{b.check(page, 5)}, {correcting(b, page, 5)}"
+                                  ~~~~~~~^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2954, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2978, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3115, in apply
+    self.test.assertEqual((doubled(addresses, now), moved_addresses(addresses, now)), ([], []), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['specification/requirements/h.md#approval[66 chars]md']) != ([], [])
+
+First differing element 0:
+['specification/requirements/h.md#approval-in-watermd']
+[]
+
++ ([], [])
+- (['specification/requirements/h.md#approval-in-watermd'],
+-  ['specification/requirements/h.md#approval-in-watermd']) : row 54, in a heading's words, then path corrected to where the row moved it: specification/requirements/h.md:5: first keep the heading's anchor: write <a id="approval-in-watermd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/water.md, which the bare path names, does not exist
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=55)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3229, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1854, in row_55
+    judged = b.judged(page, 3)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2959, in judged
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2978, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3115, in apply
+    self.test.assertEqual((doubled(addresses, now), moved_addresses(addresses, now)), ([], []), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], ['specification/requirements/h.md#approval']) != ([], [])
+
+First differing element 1:
+['specification/requirements/h.md#approval']
+[]
+
+- ([], ['specification/requirements/h.md#approval'])
++ ([], []) : row 55, numbered heading: specification/requirements/h.md:3: name the section by its heading alone, without a number
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=56)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3229, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 1874, in row_56
+    b.check(record, gone[0]["line"])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2954, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 2978, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3126, in apply
+    self.test.assertEqual(held, was, f"{shown}\n{name} names another element than when recorded")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('heading', 2)
+Items in the second set but not the first:
+('heading', 4) : row 56, alias at a renamed heading: stdo_default.names.json:36: where the heading was renamed, write its earlier anchor as an alias, <a id="approval-in-policy-1"></a>, on the line directly after it in specification/requirements/h.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#approval-in-policy-1` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#approval-in-policy-1`: the names record lists approval-in-policy-1, which specification/requirements/h.md holds under no name
+approval-in-policy-1 names another element than when recorded
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/feed45619/specification_methodology/v2/tests/test_reference_scope.py", line 3233, in test_each_printed_remedy_applied_as_written_over_every_row
+    self.assertEqual(sorted(by_hand), sorted(listed))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(1, [2525 chars]), (58, 'gone page named in other forms')] != [(1, [2525 chars]), (53, 'correct by hand'), (54, 'correct by h[152 chars]ms')]
+
+First differing element 76:
+(58, 'gone page named in other forms')
+(53, 'correct by hand')
+
+Second list contains 5 additional elements.
+First extra element 77:
+(54, 'correct by hand')
+
+  [(1, 'mistyped or moved'),
+   (1, 'mistyped or moved, its other branch'),
+   (1, 'never listed'),
+   (1, 'never listed, its command'),
+   (2, 'alias at a renamed heading'),
+   (2, 'mistyped or moved'),
+   (2, 'mistyped or moved, its other branch'),
+   (3, 'alias at a renamed heading'),
+   (3, 'mistyped or moved'),
+   (3, 'mistyped or moved, its other branch'),
+   (4, 'mistyped or moved'),
+   (4, 'mistyped or moved, its other branch'),
+   (4, 'moved'),
+   (6, 'correct by hand'),
+   (7, 'alias at a renamed heading'),
+   (7, 'mistyped or moved'),
+   (7, 'mistyped or moved, its other branch'),
+   (9, 'mistyped or moved'),
+   (9, 'mistyped or moved, its other branch'),
+   (12, 'never listed'),
+   (12, 'never listed, its command'),
+   (13, 'moved'),
+   (13, 'never listed'),
+   (13, 'never listed, its command'),
+   (15, 'mistyped or moved'),
+   (15, 'mistyped or moved, its other branch'),
+   (15, 'moved'),
+   (15, 'never listed'),
+   (15, 'never listed, its command'),
+   (16, 'mistyped or moved'),
+   (16, 'mistyped or moved, its other branch'),
+   (16, 'moved'),
+   (19, 'mistyped or moved'),
+   (19, 'mistyped or moved, its other branch'),
+   (19, 'moved'),
+   (21, 'alias at a renamed heading'),
+   (21, 'mistyped or moved'),
+   (21, 'mistyped or moved, its other branch'),
+   (22, 'mistyped or moved'),
+   (22, 'mistyped or moved, its other branch'),
+   (22, 'moved'),
+   (24, 'alias at a renamed heading'),
+   (24, 'mistyped or moved'),
+   (24, 'mistyped or moved, its other branch'),
+   (26, 'choice of what a page holds'),
+   (27, 'choice of what a page holds'),
+   (30, 'never listed'),
+   (30, 'never listed, its command'),
+   (31, 'alias at a renamed heading'),
+   (31, 'moved'),
+   (31, 'moved, its other branch'),
+   (32, 'alias at a renamed heading'),
+   (33, 'choice of what a page holds'),
+   (36, 'never listed'),
+   (36, 'never listed, its command'),
+   (37, 'choice of what a page holds'),
+   (39, 'choice of what a page holds'),
+   (40, 'mistyped or moved'),
+   (40, 'mistyped or moved, its other branch'),
+   (40, 'never listed'),
+   (40, 'never listed, its command'),
+   (41, 'gone page named in other forms'),
+   (42, 'gone page named in other forms'),
+   (43, "in a heading's words, then path corrected to where the row moved it"),
+   (43, 'mistyped or moved, its other branch'),
+   (43, 'moved'),
+   (44, 'mistyped or moved'),
+   (44, 'mistyped or moved, its other branch'),
+   (44, 'moved'),
+   (46, 'gone page named in other forms'),
+   (47, "in a heading's words, then choice of what a page holds"),
+   (48, 'mistyped or moved, its other branch'),
+   (49, 'gone page named in other forms'),
+   (50, 'mistyped or moved, its other branch'),
+   (50, 'moved, its other branch'),
+   (51, 'mistyped or moved, its other branch'),
++  (53, 'correct by hand'),
++  (54, 'correct by hand'),
++  (54, 'gone page named in other forms'),
++  (55, 'numbered heading, its words by hand'),
++  (56, 'citers to repair'),
+   (58, 'gone page named in other forms')]
+
+----------------------------------------------------------------------
+Ran 1 test in 10.461s
+
+FAILED (failures=5)

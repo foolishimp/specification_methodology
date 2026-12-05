@@ -15,10 +15,13 @@ where rc.21 did not change it.
 The owner pasted his reviewer's report on rc.20: hold rc.20, on two
 findings, with a suggestion that the Executive's brief for this increment
 (T-009, the seventh increment) made its rulings A to D. Each case below was
-built from the findings' words alone (`reviewer_cases.py`) and run on
-installed rc.20 and on installed rc.21, each printed instruction applied
-exactly as written; the outputs are in `increment-probes/reviewer-cases/`,
-rc.20's in `before-rc20/`.
+built from the findings' words alone (`reviewer_cases.py`), not from the
+reviewer's own files, and run on installed rc.20 and on installed rc.21,
+each printed instruction applied exactly as written; the outputs are in
+`increment-probes/reviewer-cases/`, rc.20's in `before-rc20/`. The fault
+case limits each written file to 1024 bytes, so on rc.20 its handbook is
+left at 1024 of 1201 bytes where the reviewer's run left 48 of 176; on
+rc.21 the handbook stays whole.
 
 - **A printed repair can redirect a live policy link** (ruling C).
   - The finding as written (`label-taken.txt`): a heading holding a link to
@@ -346,7 +349,9 @@ increment may not edit. Proposed replacement text for each, none applied:
   requirements page (`version-in-name`). rc.20 proposed moving the cut,
   manifest and digest lines to the binding place the Product Definition
   locates for the dependency. This cut ran that proposal and one other, each
-  on its own copy of the v3 Product (a `git archive` of the worktree with
+  on its own copy of the v3 Product (a `git archive` of `feed45619`, whose
+  files carry that commit's time, 02:14:40, and whose Product page,
+  requirements pages and definition equal the freeze's, with
   the axiom indexer's definition beside it, `rc.21-work/theory/`, made by
   `rc.21-work/scripts/theory.py`), checked by the installed rc.21 manager
   against the 3.0.4 store (`rc.21-work/logs/theory/installed-rc21-*.txt`;
@@ -360,10 +365,13 @@ increment may not edit. Proposed replacement text for each, none applied:
     basis, `constitution.stdo`; no other line changes. It is withdrawn.
   - Proposed instead, and run: line 39 reads "- Cut: the method's release
     whose manifest has the SHA256 below". The breach goes, and no breach or
-    note is added. The manifest and calculus digest lines stay in the page
-    as they are, so the cut is still bound by its manifest digest; the
-    release's version is then named nowhere in the Product. This is a
-    requirement edit, the owner's; the build made none.
+    note is added: the check of the copy then reports no
+    `version-in-name`. The manifest and calculus digest lines stay in the
+    page as they are, so the cut is still bound by its manifest digest; the
+    page's Immutable Mechanical Subject table still names the axiom
+    indexer's tag `refs/tags/axiom_indexer/v2.5.1-rc.2` at line 49, which
+    neither run reports. This is a requirement edit, the owner's; the build
+    made none.
 
 ## The closing read
 
@@ -622,15 +630,21 @@ owner's.
 - **The manager comparison's withdrawal sentence** in the rekeyed proposals
   is restated with ruling D's wording.
 - **Tests first, twice.** The tests of rulings A to C were written first
-  (`feed45619`); on rc.20's code they failed as
+  (`feed45619`); on rc.20's code (the working tree before the code commit,
+  and again from a `git archive` of `feed45619`, whose source equals
+  rc.20's freeze, with the same counts,
+  `tests/tests-first-archive-feed45619-*.log`) they failed as
   `tests/tests-first-feed45619-on-rc20-*.log` show:
   `WriteFaults` 61 failures in 5 tests, each a part-written file such as
   "stdo_default.names.json: 0 bytes before, 434 after" (every row failed at
   the names record's write before `retarget`'s own faults ran),
   `RecordStates` 8, `RemedyLaw` 5, the outcome table 9, `RemedyInAHeading`
   1, `DesignCodeUnits` 15. The rows 59 to 61 and the repeated-words measure
-  were written first again (`c197c49c9`) and failed on `eda51f64d`: the
-  outcome table 4, `RemedyLaw` 4 (`tests/tests-first-c197c49c9-on-eda51f64d-*.log`).
+  were written first again (`c197c49c9`) and failed on the source of
+  `eda51f64d`, which `c197c49c9` holds unchanged: the outcome table 4,
+  `RemedyLaw` 4 (`tests/tests-first-c197c49c9-on-eda51f64d-*.log`, and
+  from a `git archive` of `c197c49c9`,
+  `tests/tests-first-archive-c197c49c9-*.log`).
 
 ## Closed by this increment
 
@@ -1294,6 +1308,13 @@ shared helper:
   that could not be imported (`rc.21-work/logs/dev/whole-suite-c2.log`,
   `whole-suite-c2b.log`); the run as rc.20's and the cut's suite run it
   passed.
+- **A search that excluded `comments/codex` only on the output side.**
+  While checking the noun of the theory-URI proposal, `git ls-files | grep
+  -i AXIOMATIC_CALCULUS.md | grep -v comments/codex` ran in the worktree: it
+  listed every tracked path, those under `comments/codex` among them, and
+  dropped them only from what it printed. It read no file's contents and
+  printed none of those paths. The brief asks for the exclusion on the input
+  side; this is a slip against that rule.
 - **A sweep refused.** A search for the old word counts over the whole v3
   tree, which excluded `comments/codex` only on the output side, was refused
   by the permission system before it ran; the counts were searched again in
@@ -1512,7 +1533,9 @@ scratch.
   - `rc.21-work/before/` (5.4 MB), the reviewer cases' runs on installed
     rc.20 and on the source manager; `rc.21-work/probe/`, `probe-bp-1/` to
     `probe-bp-4/`, `probe-hc-1/` and `probe-hc-2/` (under 100 KB each), the
-    source-manager probes of ruling C; `rc.21-work/rekey-dry/` (under 1 MB).
+    source-manager probes of ruling C; `rc.21-work/rekey-dry/` (under 1 MB);
+    `rc.21-work/tf/` (15 MB), the two `git archive` copies the tests-first
+    classes were rerun from after the cut.
 
   `rc.11/` to `rc.20/` are held unchanged and are not on this list.
 - **Publication.** The owner gives the word to push, tag or publish.
