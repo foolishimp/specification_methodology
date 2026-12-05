@@ -2402,6 +2402,40 @@ def row_78(b: Bench) -> dict:
     return out
 
 
+# a section's own links to its own page: another heading there, the page whole, the section's heading and a
+# heading inside the section, each on a line of its own
+OWN_PAGE_SECTION = ("## Sec\n\nSee [k](P.md#keep).\n\nSee [w](P.md).\n\nSee [s](P.md#sec).\n\n### Part\n\n"
+                    "See [p](P.md#part).\n")
+
+
+def names_now(b: Bench, path: str, line: int) -> str:
+    """The page each link at a line names now, from the Product's root."""
+    found, _ = b.citations(path, line)
+    return same(*(Path(os.path.relpath(citation.target, b.root)).as_posix() for citation in found))
+
+
+def row_79(b: Bench) -> dict:
+    old = b.page("P.md", f"# P\n\n{OWN_PAGE_SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+    b.names()
+    out = {"check-references": f"live: {same(*(b.check(old, line) for line in (5, 7, 9, 13)))}; after the move by hand: ",
+           "--cited": f"live: {same(*(b.cited(old, old, line) for line in (5, 7, 9, 13)))}; after the move by hand: ",
+           "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{OWN_PAGE_SECTION}", folder=f"{REQ}/b/deep")
+    lines = (7, 9, 11, 15)
+    out["check-references"] += same(*(b.check(new, line) for line in lines))
+    out["--cited"] += same(*(b.cited(old, new, line) for line in lines))
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    to_old = same(*(names_now(b, new, line) for line in lines[:2]))
+    to_new = same(*(names_now(b, new, line) for line in lines[2:]))
+    out["retarget"] = (f"{same(*(b.outcome(result, new, line) for line in lines))}{b.status(result)}; then "
+                       f"{same(*(b.after(new, line) for line in lines))}, the links to the other heading and to the page "
+                       f"naming {'the old page' if to_old == old else to_old}, and those to the section's heading and to "
+                       f"the heading inside it {'the new page' if to_new == new else to_new}")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2443,7 +2477,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 79)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 80)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3097,8 +3131,14 @@ class LawBench(Bench):
                 if not path:
                     continue
                 named = os.path.normpath(Path(old_page).parent / path)
+                fragment = unquote(urlsplit(citation.text.strip("<>")).fragment)
                 if named == old_page and old_page == old and not (self.root / old_page).exists():
                     named = new.partition("#")[0] if new else page
+                elif named == old_page and old_page != old and fragment and (
+                        fragment == old.partition("#")[2]
+                        or (fragment not in (rb._Targets().anchors(self.root / old_page) or ())
+                            and fragment in (rb._Targets().anchors(self.root / page) or ()))):
+                    named = page  # the moved heading, or a name its section carried: where the section stands now
                 own[(page, citation.line)] = Path(named).as_posix()
         return own
 
@@ -3189,7 +3229,7 @@ class RetargetLaws(unittest.TestCase):
                     own.add(number)
         if law == "enough":
             # rc.23, item 1: the moves whose moved text holds an own link, the six of rc.23 cited by nothing
-            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78} <= own, sorted(own))
+            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79} <= own, sorted(own))
         # every row that runs `retarget` but rows 5 and 8, which run the command a message names
         self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
                                               if expected[OPERATIONS.index("retarget")] != "n/a"
@@ -3844,9 +3884,9 @@ class RemedyLaw(unittest.TestCase):
         "numbered heading, its words by hand": (
             (55, 61), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
-            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78), "the names record never listed the page, so the page meant is the author's"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79), "the names record never listed the page, so the page meant is the author's"),
         "never listed, its command": (
-            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78), "no move of a page the names record never listed is known"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79), "no move of a page the names record never listed is known"),
     }
 
     def test_each_printed_remedy_applied_as_written_over_every_row(self) -> None:
