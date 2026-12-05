@@ -330,9 +330,15 @@ second way: the line written back, the check passes and nothing leaves.
   (exit 1), and `qualification_record.py` refused, "carrier '92dc6424f' is
   not a full object name" (exit 2). The refused group was moved to
   `rc.22-work/qualification-first-run/`, both names written in full, and the
-  step ran again as `s13c-2`, all exit 0. The commands `p7-package` and
-  `s17-catalog-default` recorded the short name of commit B in their command
-  lines, where rc.21's recorded the full one; their outputs equal rc.21's.
+  step ran again as `s13c-2`, all exit 0. `s14` had also written commit
+  B's short name into `ASSETS.json` and `REF_PLAN.json`, so `s14`,
+  `write_qualification.py`, `s13b` and `s13c` ran again in that order, the
+  first outputs kept in `rc.22-work/records-first-run/`; each record
+  written again equals its first but for the full name and the digests
+  that chain from `ASSETS.json`. The short names stay in the command lines
+  recorded by `native-commands` (the freeze), `manager` (the freeze's
+  source export), `companions` and `catalog` (commit B's archive), where
+  rc.21's recorded full names; their outputs equal rc.21's.
 - **A payload cut the suite caught.** `2e746439c` cut the drop sentence's
   literal `--drop <standard>#<anchor>`, which
   `BasisNamesAcrossAMove.test_the_rule_is_stated` reads; the whole suite on

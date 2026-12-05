@@ -16,7 +16,7 @@
       "root": "purpose_context",
       "definition_id": "urn:stdo:product-definition:purpose-context",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "commit_standing": "commit B of the private cut"
     },
     {
@@ -24,7 +24,7 @@
       "root": "stdo_skills",
       "definition_id": "urn:stdo:product-definition:stdo-skills",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "commit_standing": "commit B of the private cut"
     }
   ],
@@ -32,7 +32,7 @@
     {
       "destination": "refs/heads/main",
       "commit_role": "carrier, commit B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": "42ccfa23089e820e12b7126814fb76f3c3d11600"
@@ -78,7 +78,7 @@
       "destination": "refs/tags/purpose_context/v3.3.0-rc.22",
       "kind": "cut",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": true,
       "expected_remote": ""
@@ -87,7 +87,7 @@
       "destination": "refs/tags/purpose_context/v3.3.0",
       "kind": "selector",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -96,7 +96,7 @@
       "destination": "refs/heads/rc/purpose_context/3.3.0",
       "kind": "rc",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -105,7 +105,7 @@
       "destination": "refs/heads/release/purpose_context/3.3.0",
       "kind": "release",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -114,7 +114,7 @@
       "destination": "refs/tags/stdo_skills/v3.3.0-rc.22",
       "kind": "cut",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": true,
       "expected_remote": ""
@@ -123,7 +123,7 @@
       "destination": "refs/tags/stdo_skills/v3.3.0",
       "kind": "selector",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -132,7 +132,7 @@
       "destination": "refs/heads/rc/stdo_skills/3.3.0",
       "kind": "rc",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -141,7 +141,7 @@
       "destination": "refs/heads/release/stdo_skills/3.3.0",
       "kind": "release",
       "commit_role": "source-B",
-      "commit": "92dc6424f",
+      "commit": "92dc6424f713c507fd0501d9dad62c157cd1f89d",
       "object": null,
       "immutable": false,
       "expected_remote": ""
@@ -162,7 +162,7 @@
       "id": "carrier",
       "answer": "The transaction carries refs/heads/main to commit B, which must descend from the remote main it leases.",
       "basis": "RELEASE section 7 step 7 and the 3.1.0-rc.3 transaction (25 refs, main to its source carrier); releases/3.3.0-rc.22/RELEASE.md, Construction of the cohort.",
-      "consequence": "The freeze 1ba846068db6fc5ed47b1f5b453a17c5631a97b8 descends from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: the work branch merged that fetched origin/main, never local main, at 1c73cbb60, and lacks none of its commits. Commit B, 92dc6424f, made on this branch, descends from the freeze; prepare re-reads the remote main and refuses a carrier that does not descend from it."
+      "consequence": "The freeze 1ba846068db6fc5ed47b1f5b453a17c5631a97b8 descends from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: the work branch merged that fetched origin/main, never local main, at 1c73cbb60, and lacks none of its commits. Commit B, 92dc6424f713c507fd0501d9dad62c157cd1f89d, made on this branch, descends from the freeze; prepare re-reads the remote main and refuses a carrier that does not descend from it."
     },
     {
       "id": "two-commit",

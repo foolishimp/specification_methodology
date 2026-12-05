@@ -154,15 +154,15 @@ largest read-first set 19,766, 234 under its limit of 20,000
   conserved, 98 superseded, 16 intentionally removed) and 382 conserved by
   rule. Each is proposed by the build. None is accepted.
 - `PREPUBLICATION_QUALIFICATION.json` (`write_qualification.py`)
-  `648632c9…614d`: status
+  `637a7d50…0a6f`: status
   `identity-and-operation-checks-passed-not-qualified`, 276 commands in 18
   groups (255 passed, 15 refused as intended, 4 known differences, 2
   listings), an empty `qualified_files`; each command's group, name, exit
   and outcome equal rc.21's (`rc.22-work/compare_qualification.py`)
 - `QUALIFICATION_RECORD.json` (`qualification_record.py`, no decision)
-  `33a9a3d4…1900`: `identity-and-operation-checks-passed-not-qualified`,
+  `3f4e74ae…b43a`: `identity-and-operation-checks-passed-not-qualified`,
   carrier commit B
-- `COHORT_DRAFT.json` `795f21b4…7608`: 3 Products, 6 assets bound, on the
+- `COHORT_DRAFT.json` `61e5f96e…7a7d`: 3 Products, 6 assets bound, on the
   native-only stand-in plan; `EXPECTED_ASSETS.json` `0cfa0004…6899`: 7
   assets, the cohort record pending
 - `ASSETS.json`, `INSTALLS.json`, `REF_PLAN.json` (`D/scripts/s14-records.py`)
@@ -320,7 +320,7 @@ the predecessor's label (rc.21's `export-rc20`, rc.22's `export-rc21`, in
     alike.
 - `compare`: against rc.21, 94 members are equal and 4 differ: both plugin
   manifests, the release note and PRODUCT_DEFINITION.
-- `cohort`, `qualification`: the cohort draft and the expected-assets draft by `D/scripts/s13b-cohort-standin.sh`, once, after `PREPUBLICATION.md` and `PREPUBLICATION_QUALIFICATION.json` existed; then the qualification record by `s13c-qualification-record.sh`, which binds `PREPUBLICATION.md` as its scope record. Its first run (`rc.22-work/logs/cut/s13c.log`) was refused, "carrier '92dc6424f' is not a full object name": the cut's `vars.sh` held the freeze and commit B as short names, where rc.21's held full ones, and `carrier-is-commit-b` compared the full name with the short one (exit 1). That group was moved to `rc.22-work/qualification-first-run/`, both names were written in full, and the step ran again as `s13c-2`. All exit 0; names, exits and outputs equal rc.21's. `write_qualification.py` ran once, after the page was written.
+- `cohort`, `qualification`: the cohort draft and the expected-assets draft by `D/scripts/s13b-cohort-standin.sh`, once, after `PREPUBLICATION.md` and `PREPUBLICATION_QUALIFICATION.json` existed; then the qualification record by `s13c-qualification-record.sh`, which binds `PREPUBLICATION.md` as its scope record. Its first run (`rc.22-work/logs/cut/s13c.log`) was refused, "carrier '92dc6424f' is not a full object name": the cut's `vars.sh` held the freeze and commit B as short names, where rc.21's held full ones, and `carrier-is-commit-b` compared the full name with the short one (exit 1). That group was moved to `rc.22-work/qualification-first-run/`, both names were written in full, and the step ran again as `s13c-2`. `ASSETS.json` and `REF_PLAN.json`, written by `s14` before the names were full, held commit B's short name, so `s14`, `write_qualification.py`, `s13b` and `s13c` ran again in that order (`s14-2`, `write-qualification-2`, `s13b-2`, `s13c-3`), the first outputs moved to `rc.22-work/records-first-run/` and the one entry `s13b` had appended to `tools/COMMANDS.json` taken out before its rerun. Each record written again equals its first once commit B's full name and the digests that chain from `ASSETS.json` are written alike. All exit 0; names, exits and outputs equal rc.21's. `PREPUBLICATION.md` was written once, before the first `write_qualification.py`, and both qualification records bind its digest `bc0c1669…532c`.
 - `final` (`D/scripts/final-checks.sh`): no `comments/codex` path in `D`, in the cut's scratch `rc.22-work/cut/` or in the cut's tag tree; one in `rc.22-work/`: `rc.22-work/tf/ac57f2563/specification_methodology/v2/.ai-workspace/comments/codex`, copied by a `git archive` of `ac57f2563`'s `specification_methodology/v2` made without the exclusion, for the tests-first run (`OPEN_FOR_OWNER.md`, Found during this increment); it is left as it is, unread. The stand-in selector only in `D/rc7-cut-only.git` and `D/r10-repo.git`; no cut or selector tag in the work repository. `earlier-candidates-unchanged` counts 0: nothing under `rc.7`, `rc.10` to `rc.21`, the stopped rc.11, `rc.13-work` to `rc.20-work` changed since 05:10 on 6 December, the folders named `*-independent-review-*` and every `comments/codex` path pruned before the sweep; `rc.21-work/` is not swept, as the brief asks. The runs for `increment-probes/heading-id-cases/before-rc21/`, `moved-together/before-rc21/` and `section-moved/before-rc21/` went through installed rc.21's wrapper, `rc.21/bin/stdo-private` (its installed manager and store 1, `HOME` `rc.21/home/1`, `TMPDIR` `rc.21-work/cut/t/1/`); read by exact path after the cut, both folders are empty, `rc.21/home/1` last changed at 03:31:52 and `rc.21-work/cut/t/1` and `rc.21/store1` at 03:34:00 on 6 December, so those runs wrote nothing there.
 - `closing`: the closing read's evidence (below).
 
