@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=122, name='_withdrawable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8293, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_every_code_unit_a_design_page_names_exists (test_reference_binding.DesignCodeUnits.test_every_code_unit_a_design_page_names_exists) (page='reference-tooling.md', line=125, name='_withdrawable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8293, in test_every_code_unit_a_design_page_names_exists
+    self.assertIsNotNone(value)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=2)

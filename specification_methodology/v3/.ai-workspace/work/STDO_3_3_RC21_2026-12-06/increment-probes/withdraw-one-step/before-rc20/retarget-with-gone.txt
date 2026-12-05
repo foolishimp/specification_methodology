@@ -1,0 +1,49 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+### wrote specification/requirements/loans.md (68 bytes)
+### wrote specification/requirements/c.md (31 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/c.md#c
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-rates
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the record: ids ['REQ-LOAN-001', 'REQ-LOAN-002'], withdrawn [], loans.md entry there
+### wrote specification/requirements/notes.md (31 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/notes.md#notes
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+### the record: ids ['REQ-LOAN-001', 'REQ-LOAN-002'], withdrawn [], loans.md entry there
+### wrote specification/requirements/loans.md (37 bytes)
+### REQ-LOAN-002's declaration removed; no record-names after it
+### specification/requirements/c.md renamed by hand to specification/requirements/d.md
+$ stdo retarget --definition stdo_default.json specification/requirements/c.md specification/requirements/d.md --write
+change: specification/requirements/notes.md:3: c.md -> d.md
+names record: dropped specification/requirements/c.md
+names record: recorded specification/requirements/d.md, specification/requirements/d.md#c
+1 citations rewritten in 1 files
+[exit=0]
+### the record: ids ['REQ-LOAN-001', 'REQ-LOAN-002'], withdrawn [], loans.md entry there
+$ stdo check-references --definition stdo_default.json
+stdo_default.names.json:58: dead-citation: specification/requirements/loans.md#req-loan-002-rates: where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-rates"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-rates` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-rates`: the names record lists req-loan-002-rates, which specification/requirements/loans.md holds under no name
+stdo_default.names.json:66: dead-citation: REQ-LOAN-002: where its declaration was deleted by mistake, restore that line as the page's history holds it, at the element it declared, since an id is never renamed or reused and so is never declared at another element; where it was removed on purpose, repair the citers `--cited REQ-LOAN-002` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002`: the names record lists REQ-LOAN-002 and no page declares it
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]

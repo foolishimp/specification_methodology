@@ -1,0 +1,76 @@
+.....F.F.FF
+======================================================================
+FAIL: test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write (test_reference_binding.WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write)
+The owner's decision of 6 December: removing a declaration withdraws the id in one step. An id no
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8001, in test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write
+    self.assertEqual((dry["withdrawn"], dry["written"]), (["REQ-LOAN-002"], False))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], False) != (['REQ-LOAN-002'], False)
+
+First differing element 0:
+[]
+['REQ-LOAN-002']
+
+- ([], False)
++ (['REQ-LOAN-002'], False)
+
+======================================================================
+FAIL: test_an_id_still_cited_stays_held_until_its_citation_is_removed (test_reference_binding.WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed)
+Where something outside a record still cites the id, it is not withdrawn: where no page declares it,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8069, in test_an_id_still_cited_stays_held_until_its_citation_is_removed
+    self.assertEqual(result["withdrawn"], ["REQ-LOAN-002"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['REQ-LOAN-002']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'REQ-LOAN-002'
+
+- []
++ ['REQ-LOAN-002']
+
+======================================================================
+FAIL: test_retarget_withdraws_no_id (test_reference_binding.WithdrawnIds.test_retarget_withdraws_no_id)
+`retarget` changes no id and no withdrawn id: a record holding an id to withdraw stays so, read as not
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8140, in test_retarget_withdraws_no_id
+    self.assertEqual([reason.split(":")[0] for reason in reasons], ["the names record is not current"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['the names record is not current']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'the names record is not current'
+
+- []
++ ['the names record is not current']
+
+======================================================================
+FAIL: test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current (test_reference_binding.WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current)
+Before the write, the check reads a record that holds an id `record-names` would withdraw as not
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_binding.py", line 8110, in test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current
+    self.assertEqual(report["breaches"], [], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'stdo_default.names.json', 'line[1306 chars]it"}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'path': 'stdo_default.names.json', 'line': 37, 'kind': 'dead-citation', 'text': 'specification/requirements/loans.md#req-loan-002-terms', 'in_code': False, 'instead': 'where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-terms"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-terms` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-terms`: the names record lists req-loan-002-terms, which specification/requirements/loans.md holds under no name'}
+
+Diff is 1710 characters long. Set self.maxDiff to None to see it. : stdo_default.names.json:37: dead-citation: specification/requirements/loans.md#req-loan-002-terms: where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-terms"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-terms` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-terms`: the names record lists req-loan-002-terms, which specification/requirements/loans.md holds under no name
+stdo_default.names.json:47: dead-citation: REQ-LOAN-002: where its declaration was deleted by mistake, restore that line as the page's history holds it, at the element it declared, since an id is never renamed or reused and so is never declared at another element; where it was removed on purpose, repair the citers `--cited REQ-LOAN-002` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002`: the names record lists REQ-LOAN-002 and no page declares it
+2 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.469s
+
+FAILED (failures=4)

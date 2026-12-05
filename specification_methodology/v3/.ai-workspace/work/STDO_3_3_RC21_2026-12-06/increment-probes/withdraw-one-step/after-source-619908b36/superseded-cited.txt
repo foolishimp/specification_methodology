@@ -1,0 +1,30 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+### wrote build_tenants/default/design/adrs/ADR-077.md (116 bytes)
+### wrote specification/requirements/c.md (32 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/design/adrs/ADR-077.md#adr-077-catalogue-store
+add: build_tenants/default/design/adrs/ADR-077.md#decision
+add: specification/requirements/c.md#c
+add: ADR-077
+add: DEC-077
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the record: ids ['ADR-077', 'DEC-077'], withdrawn [], loans.md entry gone
+### wrote build_tenants/default/design/adrs/ADR-077.md (120 bytes)
+$ stdo record-names --definition stdo_default.json --write
+drop, no longer kept: build_tenants/default/design/adrs/ADR-077.md: build_tenants/default/design/adrs/ADR-077.md is read as a superseded-record now, whose names the record does not keep
+drop, no longer kept: ADR-077: no page whose names the record keeps declares it now, and nothing outside a record cites it
+withdraw, never declared again: ADR-077
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+### the record: ids ['DEC-077'], withdrawn ['ADR-077'], loans.md entry gone
+$ stdo check-references --definition stdo_default.json
+0 breaches in 0 of 11 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1, superseded-record 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

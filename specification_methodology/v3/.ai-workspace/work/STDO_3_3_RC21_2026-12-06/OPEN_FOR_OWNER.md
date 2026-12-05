@@ -10,6 +10,181 @@ and [the source-line seam page](../../../build_tenants/common-design/source-line
 Every item rc.20's list held is carried below, under rc.20's own headings
 where rc.21 did not change it.
 
+## The owner's decision of 6 December, built after the cut, not in rc.21
+
+The owner decided on 6 December ("going with recommendations") that removing
+a declaration withdraws the id in one step, and the Executive added it to
+ruling D. The addition arrived after rc.21 was cut, tagged in the private
+candidate repositories, installed into both stores and recorded. rc.21 was
+not cut again: the brief cuts rc.21 once, and a second cut under the same
+version would overwrite the tags, stores and records of this one. **rc.21 as
+cut does not hold the one-step withdrawal**; it is built on
+`release-prep/stdo-3.3` after the cut, uncut, and a cut that ships it is the
+Executive's to order. This is a decision for the Executive or the owner to
+overrule.
+
+What was built, design first, then failing tests, then code:
+
+- `d8d232298`, the design: an id leaves the names record's ids by `--drop`
+  naming it, or unasked at the next `record-names --write` where no page
+  whose names the record keeps declares it and nothing outside a record
+  cites it: its declaration removed, its page removed, its page's entry
+  dropped by its path, or its page become a superseded record. One
+  predicate, `reference_binding._withdrawable`, decides it for the command
+  and for the check, and lists citers as a drop's refusal does
+  (`_citers_outside_records`). An id still cited, or whose citers cannot all
+  be listed, stays held. `retarget` withdraws no id. The law on withdrawn
+  ids, the `record-names` and check rows, the Withdrawn ids table (a new
+  state, "held, to be withdrawn"), a paragraph under Names-record states
+  and outcome rows 62 to 64 say so.
+- `68cf37a8b`, the tests, written first: four `WithdrawnIds` tests (the
+  withdrawal at the next write, its dry run, a page removed, its entry
+  dropped by its path, `--drop` as the explicit form; an id held while
+  cited, while its citers cannot all be listed, and a superseded record's
+  cited id; the check's not-current reading and the command it names, run;
+  `retarget` withdrawing none), outcome rows 62 to 64, and row 62 in
+  `RemedyLaw`'s exact list. Run from a `git archive` of `68cf37a8b`, whose
+  source equals the cut's: `WithdrawnIds` 4 failures, the outcome table 5,
+  `DesignCodeUnits` 2, `RemedyLaw` 1, `RecordStates` passed
+  (`tests/tests-first-archive-68cf37a8b-*.log`).
+  `test_an_id_whose_declaration_or_page_is_removed_stays_held` is removed:
+  it asserted the rule the owner replaced.
+- `619908b36`, the code (`reference_binding.record_names`,
+  `check_references`, `_withdrawable`), and two test changes in the same
+  commit: the restore test's assertion that a restored id no page declares
+  is a breach at the record, now the record read as not current, since the
+  next write withdraws it again; and a new test's fixture, which first
+  removed a heading whose anchor the record keeps. `RecordStates`' readable
+  record without a withdrawn set no longer lists the withdrawn id in `ids`,
+  as an earlier manager writes it; with the id listed, the record is not
+  current under the new rule.
+- `5a8c8c37b`, `PRODUCT_DEFINITION`'s Reference check and the release note's
+  ruling D bullet, which replaces rc.21's. The Size table is recounted:
+  324,859 words in 80 files, `standards/` 292,121 in 67.
+- `9335a0c0c`, three earlier tests brought to the owner's rule (the
+  checks below), and `99f07a8b9`, one phrase of the design page that the
+  check read as an ordinal.
+
+What the check prints for a removed id that nothing cites, before the
+record is written (`after-source-619908b36/removed-uncited-item.txt`):
+
+> invalid: stdo_default.names.json: the names record is not current: it
+> holds 1 id that no page whose names it keeps declares and nothing outside
+> a record cites, REQ-LOAN-002; `stdo record-names --definition
+> stdo_default.json --write` withdraws it
+
+The report is invalid, exit 2, where rc.21 reported a `dead-citation` breach
+at the record's line, exit 1. The command it names, run as written,
+withdraws the id and lists it ("drop, no longer kept: REQ-LOAN-002: no page
+whose names the record keeps declares it now, and nothing outside a record
+cites it"; "withdraw, never declared again: REQ-LOAN-002"); the check then
+passes. Where both a new name and an id to withdraw are pending, the reason
+names both and the command "records the names and withdraws the ids".
+
+**The cost the owner was told**, as the Executive's message states it: "a
+mistyped rename of an uncited id is withdrawn without a breach, visible
+only in the command's output and the record's diff". Run
+(`mistyped-rename-item.txt`): `- REQ-LOAN-002: rates.` rewritten as
+`- REQ-LAON-002: rates.`; after `record-names --write` the record holds
+`REQ-LAON-002` and withdraws `REQ-LOAN-002`, and the check passes, exit 0;
+on rc.20 and rc.21 the same check reports `REQ-LOAN-002` at the record,
+exit 1. Before the write, the check's not-current reason also names the id.
+At a heading the removal is not silent: the heading's anchor stays in the
+record, as any heading's name does, and the check reports it at the record
+until an alias restores it or `--drop` names it (`mistyped-rename.txt`,
+`removed-uncited.txt`, exit 1 after the write).
+
+**One rule where rc.21 had two.** The Executive's message calls the
+superseded record's withdrawal the same rule. On rc.21 it was not: a
+superseded record's id was withdrawn without consulting its citers, so a
+cited one became a dead citation at the next write, and a check that
+passed before `record-names --write` failed after it
+(`before-rc21/superseded-cited.txt`, exit 1). Both paths now decide by
+the one predicate: a superseded record's id that a page still cites is
+held, its citation resolving to the record that declares it, and is
+withdrawn at the first write after the citation is removed (outcome row
+64; `after-source-619908b36/superseded-cited.txt`, exit 0).
+
+Each case, run on installed rc.20 and installed rc.21 through their
+wrappers and on the source manager of `619908b36` from a `git archive`
+(`stdo-source-619908b36`, a source run, not an installed one), by
+`withdraw_cases.py`; the script, the wrapper and the outputs are in
+`increment-probes/withdraw-one-step/`, where the probe paths in this
+section are. The last exits of each:
+
+| Case | rc.20 and rc.21 | source `619908b36` |
+|---|---|---|
+| removed, nothing citing, a list item | check 1, write 0, check 1: held | dry run lists it; check 2, not current; write 0, withdrawn; check 0 |
+| removed, nothing citing, a heading | check 1, write 0, check 1 | check 2; write 0, withdrawn; check 1, the heading's anchor |
+| removed, still cited | write 0, held; check 1; citation removed; write 0, held; check 1 | write 0, held; check 1; citation removed; write 0, withdrawn; check 1, the heading's anchor |
+| mistyped rename, a list item | write 0; check 1 | write 0, withdrawn; check 0 |
+| mistaken removal, then `--restore` | write 0, held; written back: check 0; `--restore` refused, exit 1 | write 0, withdrawn; written back: check 1, a double declaration; `--write --restore` 0; check 0 |
+| page removed, one id cited | write 0, both held; check 1; citation removed, `--drop <page>` 0, both held; check 1 | write 0, the uncited one withdrawn; check 1; citation removed, `--drop <page>` 0, the other withdrawn; check 0 |
+| page's entry dropped by its path, nothing citing | `--drop <page>` 0, both held; check 1 | `--drop <page>` 0, both withdrawn; check 0 |
+| `--drop <id>` | 0, withdrawn, listed once; check 1, the heading's anchor | the same |
+| superseded record's id, cited | write 0, withdrawn; check 1 | write 0, held; check 0 |
+| superseded record's id, nothing citing | write 0, withdrawn; check 0 | the same |
+| `retarget` with an id to withdraw | ids and withdrawn unchanged; check 1 | ids and withdrawn unchanged; check 2, not current |
+| removed, then declared again for another requirement | write 0, held; declared again: write 0, read as its element restored; check 1, the heading's anchor only | write 0, withdrawn; declared again: write 1; check 1, a double declaration |
+
+**Against ruling B.** An unasked withdrawal is a change `record-names`
+makes to a record it can read, readable or merged. A record of another
+shape or cut short is refused before any id is judged, so no withdrawal
+writes over it, and the rebuild writes a first record, which withdraws
+none; an absent record holds no id and withdraws none on its first write.
+`RecordStates` passes unchanged in its rows.
+
+**Requirement item 2.** Its sentence "A name the pages no longer hold stays
+recorded until a drop names it" is untrue for an id now. The pending
+requirement edit below gives item 2 reworded.
+
+**What the change does to the Products here.** None that writes. On the v3
+Product, `record-names` without `--write`, by the source manager, reports
+the record current, so the change withdraws no id there
+(`after-cut/v3-names.txt`, `v3-names-2.txt`); the whole v3 check holds
+rc.21's 5 breaches and, after `99f07a8b9`, its 8 notes
+(`after-cut/v3-whole-2.txt`; `v3-whole.txt`, run before that wording fix,
+shows a ninth note, the ordinal "below" in the new law's text). The payload
+check, which names `build_tenants/common` and so does not judge the record,
+has 0 breaches and 0 notes in 79 files (`after-cut/payload.txt`).
+
+**Checks after the change**, each run unless marked: the manager suite, 584
+tests, OK, on `5a8c8c37b` (`after-cut/whole-suite-5a8c8c37b.log`); it was
+581 at the cut: four `WithdrawnIds` tests added, one removed. Its first run
+on `619908b36` failed three tests that asserted rc.21's rule, a removed id
+nothing cites reported at the record
+(`NamesRecord.test_the_last_id_of_a_shape_removed_is_reported_with_its_citer`,
+`RepairsTheMessagesName.test_drop_a_page_a_heading_and_an_id_removed_on_purpose`,
+`RepairsTheMessagesName.test_a_lost_id_declaration_restored_as_the_message_says`);
+`9335a0c0c` brings their assertions to the owner's rule, the last keeping
+the restore message by giving the id a citer
+(`after-cut/whole-suite-619908b36.log`). The frame tests, 137, pass; the
+frame checks pass; the frame sizes are unchanged, the largest read-first
+19,766 bytes and adopt-alone 43,918, both `ticket-build`
+(`after-cut/frame-sizes.txt`). The 46 tool tests pass; no file under
+`releases/` changed. The payload: 0 breaches, 0 notes in 79 files. The v3
+design pages: 0 breaches, and the one note the new wording made, removed by
+`99f07a8b9`, after which the design pages were checked again
+(`after-cut/v3-design-pages-2.txt`) and `DesignCodeUnits`, `ScopeTable` and
+`RecordStates` run again (`after-cut/design-tests-after-fix.log`). The v3
+names record is current. The whole v3: 5 breaches, as at rc.21. Read, not
+run: of the code, the change touches `record_names`, `check_references` and
+the new `_withdrawable` alone; `retarget.py`, `_drop_refusal`,
+`_citers_outside_records` and `cited_by` are unchanged, so `retarget`
+withdraws no id by construction, and
+`WithdrawnIds.test_retarget_withdraws_no_id` runs it. The law on withdrawn
+ids, the `record-names` row and the check row were read against the code:
+`_withdrawable` is the only place an id leaves unasked, `record_names` takes
+it with the drops, `kept` leaves it out, and `check_references` leaves it
+out of the record's breaches and names it in the not-current reason; the
+predicate skips a run limited to paths, as the record's other names are.
+
+**Listed, not started.** A heading that declared a removed id keeps its
+anchor in the record, so removing an id declared at a heading still needs
+`--drop <page>#<anchor>`, or an alias, before the check passes; the
+one-step rule covers ids, as the decision states, and not a heading's
+name.
+
 ## The reviewer's findings on rc.20, and where this cut leaves each
 
 The owner pasted his reviewer's report on rc.20: hold rc.20, on two
@@ -120,7 +295,9 @@ rc.21 the handbook stays whole.
   record does not keep; an id whose declaration is removed from a page the
   record keeps, or whose page is removed, stays held
   (`withdrawal-declaration-removed.txt`, `withdrawal-page-removed.txt`,
-  `withdrawal-superseded.txt`, the same on rc.20 and rc.21).
+  `withdrawal-superseded.txt`, the same on rc.20 and rc.21). After the cut,
+  the owner's decision of 6 December replaced that rule with the one-step
+  withdrawal, built but not in rc.21 (the first section of this page).
 
 ## The Executive's findings on rc.19, carried from rc.20
 
@@ -197,7 +374,8 @@ withdraws it are ruling D's sentence; item 2's "written only by its own
 commands" still holds, since an unreadable record is now refused rather
 than written over unasked; item 4's "where no command does, the remedy says
 to correct the citation by hand" covers ruling C's correction by hand that
-names a collision. No wording changes.
+names a collision. No wording changes at the cut. After it, item 2 is
+reworded for the one-step withdrawal (the first section of this page).
 
 - **C3: requirement authority for the reference tooling.** The owner
   approved the four draft items of
@@ -224,14 +402,16 @@ names a collision. No wording changes.
      none of them.
   2. The toolchain manager keeps a generated record of the names the
      Product's pages hold, written only by its own commands, by which the
-     check tells a renamed or removed name from one never written. A name
-     the pages no longer hold stays recorded until a drop names it, and a
-     drop is refused while a citation outside a record names it. The names
-     of a page whose names the record no longer keeps leave it unasked. A
-     move by the manager changes only the entries of the pages the move
-     names. An id that leaves the record is kept as withdrawn, and a page
-     that declares it again is reported until the id is restored on
-     request.
+     check tells a renamed or removed name from one never written. A page
+     or heading's name the pages no longer hold stays recorded until a drop
+     names it, and a drop is refused while a citation outside a record
+     names it. An id leaves the record unasked where no page whose names
+     the record keeps declares it and nothing outside a record cites it,
+     and stays while cited. The names of a page whose names the record no
+     longer keeps leave it unasked, its ids as any id does. A move by the
+     manager changes only the entries of the pages the move names. An id
+     that leaves the record is kept as withdrawn, and a page that declares
+     it again is reported until the id is restored on request.
   3. After a page, file, folder or heading moves, the toolchain manager
      rewrites, when asked, each citation of the old place that the check
      reads: its path, its fragment only where the heading moved, a link's
@@ -560,7 +740,9 @@ owner's.
   citation comes to cite the anchor of one of two headings of the same
   words; outcome rows 52 to 61 hold the collision shapes.
 - **D. The withdrawal sentence.** Corrected in the design page,
-  `PRODUCT_DEFINITION` and the release note (above).
+  `PRODUCT_DEFINITION` and the release note (above). The Executive's
+  addition to ruling D, the owner's decision of 6 December, came after the
+  cut and is built after it (the first section of this page).
 - **The text stays within the frame limits; one release-note bullet per
   ruling.** The largest read-first set is 19,766 bytes and the largest
   adopt-alone cost 43,918 bytes (`ticket-build`), under 20,000 and 44,000.
@@ -1534,8 +1716,11 @@ scratch.
     rc.20 and on the source manager; `rc.21-work/probe/`, `probe-bp-1/` to
     `probe-bp-4/`, `probe-hc-1/` and `probe-hc-2/` (under 100 KB each), the
     source-manager probes of ruling C; `rc.21-work/rekey-dry/` (under 1 MB);
-    `rc.21-work/tf/` (15 MB), the two `git archive` copies the tests-first
-    classes were rerun from after the cut.
+    `rc.21-work/tf/` (30 MB), the four `git archive` copies the tests-first
+    classes were rerun from after the cut, two of them for the one-step
+    withdrawal; `rc.21-work/d1/` (2.7 MB), that withdrawal's probe copies
+    and source wrapper, and `rc.21-work/d2/` (124 KB), the checks after it,
+    both copied into the records but for the probe copies.
 
   `rc.11/` to `rc.20/` are held unchanged and are not on this list.
 - **Publication.** The owner gives the word to push, tag or publish.

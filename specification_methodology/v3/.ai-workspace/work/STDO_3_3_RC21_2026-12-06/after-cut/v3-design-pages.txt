@@ -1,0 +1,7 @@
+$ stdo check-references --definition stdo_3.json build_tenants/common-design/reference-tooling.md build_tenants/common-design/basis-reader.md build_tenants/common-design/definition-adoption.md build_tenants/common-design/source-line-seam.md build_tenants/common-design/README.md
+note: build_tenants/common-design/reference-tooling.md:166: ordinal: law on withdrawn ids below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+0 breaches in 0 of 5 checked files; 1 notes in 1 files; checked files by place: authored 5
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 1; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+measure: this Product has not recorded adoption of the reference rule
+[exit=0]

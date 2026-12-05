@@ -1,0 +1,6 @@
+#!/bin/bash
+# rc.21, after the cut: the SOURCE manager of commit 619908b36 (a git archive under rc.21-work/tf/), not an installed
+# build, against the first private store of rc.21, read only, in a replaced environment.
+exec /usr/bin/env -i HOME=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/home/tests PATH=/opt/homebrew/bin:/usr/bin:/bin TMPDIR=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tt/d1/ \
+  PYTHONPATH=/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/619908b36/specification_methodology/v2/src PYTHONDONTWRITEBYTECODE=1 \
+  /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/dev/venv/bin/python -B -m stdo_toolchain.cli --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1 "$@"

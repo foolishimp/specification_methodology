@@ -172,6 +172,42 @@ adopt-alone set stays 43,918 bytes, 82 under its limit of 44,000, and the
 largest read-first set 19,766, 234 under its limit of 20,000
 (`close/frame-sizes.stdout`).
 
+## After the cut: the one-step withdrawal, not in rc.21
+
+The Executive's addition to ruling D, the owner's decision of 6 December
+that removing a declaration withdraws the id in one step, arrived after
+this cut was tagged, installed and recorded. rc.21 was not cut again, and
+holds rc.21's rule: an id whose declaration or page is removed stays held
+until a drop names it. The change is built on `release-prep/stdo-3.3`
+after the records, uncut:
+
+- `d8d232298`: the design (`reference-tooling.md`: the law on withdrawn
+  ids, the `record-names` and check rows, the Withdrawn ids table and
+  paragraphs, a paragraph under Names-record states, outcome rows 62 to
+  64).
+- `68cf37a8b`: the tests, written first; run from a `git archive` of this
+  commit, whose source equals the cut's
+  (`tests/tests-first-archive-68cf37a8b-*.log`, by
+  `tests/run-from-archive.sh`): `WithdrawnIds` 4 failures, the outcome
+  table 5, `DesignCodeUnits` 2, `RemedyLaw` 1; `RecordStates` passed.
+- `619908b36`: the code, `reference_binding._withdrawable` and its two
+  callers, with the restore test's assertion and a new test's fixture.
+- `5a8c8c37b`: `PRODUCT_DEFINITION`'s Reference check and the release
+  note's ruling D bullet; the Size table recounted.
+- `9335a0c0c`: three earlier tests that asserted rc.21's rule, brought to
+  the owner's; `99f07a8b9`: one phrase of the design page the check read as
+  an ordinal.
+
+The probes are in `increment-probes/withdraw-one-step/`: `before-rc20/` and
+`before-rc21/` through the installed wrappers, `after-source-619908b36/`
+through the source manager of `619908b36` from a `git archive`, a source
+run. The checks after the change, by the source manager of the final
+commit, are in `after-cut/`: the manager suite, 584 tests, OK on
+`5a8c8c37b`; the frame tests, checks and sizes; the 46 tool tests; the
+payload check; the v3 design pages, names record and whole Product.
+`OPEN_FOR_OWNER.md` opens with the change, its cost, the checks run after
+it and what is left.
+
 ## What exists
 
 - native commit `e29994055ca40a6023b47a57f30e6377482095e8`, tree

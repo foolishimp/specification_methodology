@@ -1,0 +1,41 @@
+$ stdo check-references --definition stdo_3.json
+specification/PRODUCT.md:97: dead-citation: ../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md: correct the path to the file meant: /Users/jim/src/apps/specification_methodology-3.3/.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md, which the link's path names, does not exist, and it lies outside the Product's root
+specification/PRODUCT.md:293: dead-citation: SPEC_METHOD, Agentic Construction Execution: where the heading was renamed, write its earlier anchor as an alias, <a id="agentic-construction-execution"></a>, on the line directly after it in build_tenants/common/standards/SPEC_METHOD.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against the method's build_tenants/common/standards/SPEC_METHOD.md, the method's standard of that name, which holds no heading, alias or id with these words
+specification/PRODUCT.md:304: dead-citation: REFERENCE_FRAME_METHOD, Applicability And Required Results: REFERENCE_FRAME_METHOD is no standard of the method's build_tenants/common/standards; the nearest is REFERENCE_FRAME
+specification/PRODUCT.md:306: dead-citation: REFERENCE_FRAME_METHOD, Result Conjunction: REFERENCE_FRAME_METHOD is no standard of the method's build_tenants/common/standards; the nearest is REFERENCE_FRAME
+specification/requirements/A_C_DEPENDENCY.md:39: version-in-name: stdo://releases/v2.5.1-rc.2/: the method's release is named only at the basis, constitution.stdo of the Product Definition; call it the basis, or cite its standard by name
+not read: build_tenants/common/LICENSE: third-party text: named as a licence or notice
+not read: build_tenants/common/plugins/spec/LICENSE: third-party text: named as a licence or notice
+not read: build_tenants/common/plugins/spec/references/HEADING_MAP.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/FRAME_INPUTS.json: generated record: marked generated in its own text
+not read: build_tenants/common/standards/frames/ac-task-a.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/acceptance-release.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/binding.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/bootstrap.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/candidate-evaluate.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/configuration.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/dm-task-d.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/eb-task-d.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/member-build-assess.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/product-composition.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/rf-task-a.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/rf-task-b.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/stale-summary.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/ticket-build.md: generated record: marked linguist-generated
+not read: build_tenants/common/standards/frames/traversal-task-f.md: generated record: marked linguist-generated
+note: specification/PRODUCT.md:9: release-version: v3: a note, not a breach: the check cannot tell from the words whose version this is; if the Product depends on it, a third party's version lives in its binding place, a package manifest or the page what.dependencies locates, and this Product's own version in its package manifest; name the place, not the value
+note: specification/PRODUCT.md:9: ordinal: builder selected below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/PRODUCT.md:63: release-version: v3: a note, not a breach: the check cannot tell from the words whose version this is; if the Product depends on it, a third party's version lives in its binding place, a package manifest or the page what.dependencies locates, and this Product's own version in its package manifest; name the place, not the value
+note: specification/PRODUCT.md:283: ordinal: selected responsibilities below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/PRODUCT.md:289: ordinal: existing grants below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/PRODUCT.md:302: ordinal: satisfied conjunction below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/PRODUCT.md:493: ordinal: disposition grant above: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/PRODUCT.md:515: ordinal: reconstruction decisions below: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+5 breaches in 2 of 111 checked files; 8 notes in 1 files; checked files by place: authored 105, binding-place 3, located-binding-place 2, release-record 1; files not checked by place: generated-record 17, third-party-text 2; 19 not read; 3 destinations not checked
+by kind: release-version 0, content-digest 0, version-in-name 1, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+notes by kind: release-version 2, ordinal 6; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+not checked: build_tenants/common/plugins/spec/references/HOST_BINDING.md:92: https://code.claude.com/docs/en/hooks: an external URL, which the check does not follow
+not checked: build_tenants/common/plugins/spec/references/HOST_BINDING.md:93: https://code.claude.com/docs/en/cli-reference: an external URL, which the check does not follow
+not checked: build_tenants/common/plugins/spec/references/HOST_BINDING.md:94: https://code.claude.com/docs/en/memory: an external URL, which the check does not follow
+measure: this Product has not recorded adoption of the reference rule
+[exit=0]

@@ -1,0 +1,72 @@
+FFFFF.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=62, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_scope.py", line 2084, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'kept; after the citation is removed, not withdrawn: []' != 'kept; after the citation is removed, withdrawn and listed'
+- kept; after the citation is removed, not withdrawn: []
+?                                     ----          ^^^^
++ kept; after the citation is removed, withdrawn and listed
+?                                               ^^^^^^^^^^^
+ : Id form → an id whose declaration, a list item, is removed from a page the names record keeps, a page of the Product still citing it
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=63, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_scope.py", line 2084, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'reasons [], breaches at the record [{\'pa[1521 chars]iven' != 'the record not current, its reason naming[47 chars]each'
++ the record not current, its reason naming `record-names --write`; after the write, no breach
+- reasons [], breaches at the record [{'path': 'stdo_default.names.json', 'line': 45, 'kind': 'dead-citation', 'text': 'REQ-LOAN-002', 'in_code': False, 'instead': "where its declaration was deleted by mistake, restore that line as the page's history holds it, at the element it declared, since an id is never renamed or reused and so is never declared at another element; where it was removed on purpose, repair the citers `--cited REQ-LOAN-002` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002`: the names record lists REQ-LOAN-002 and no page declares it"}]; after the write, stdo_default.names.json:45: dead-citation: REQ-LOAN-002: where its declaration was deleted by mistake, restore that line as the page's history holds it, at the element it declared, since an id is never renamed or reused and so is never declared at another element; where it was removed on purpose, repair the citers `--cited REQ-LOAN-002` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002`: the names record lists REQ-LOAN-002 and no page declares it
+- 1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+- by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+- basis: citations into the basis's standards are not resolved: no store was given
+ : Declaration of an id, a list item, removed from a page the names record keeps, nothing outside a record citing it
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=63, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_scope.py", line 2084, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'exit 0: keep, no longer held and reported[106 chars]nged' != 'withdrawn and listed, without `--drop`; w[40 chars]tten'
++ withdrawn and listed, without `--drop`; without `--write`, listed and nothing written
+- exit 0: keep, no longer held and reported by the check: REQ-LOAN-002
+- stdo_default.names.json is current
+- ; without `--write`, [], the record unchanged
+ : Declaration of an id, a list item, removed from a page the names record keeps, nothing outside a record citing it
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=64, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_scope.py", line 2084, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'breach' != 'resolves'
+- breach
++ resolves
+ : Id form → an id only a design record declared superseded declares
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=64, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/68cf37a8b/specification_methodology/v2/tests/test_reference_scope.py", line 2084, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "not kept: ['ADR-001', 'DEC-001']; after [38 chars]: []" != 'kept while cited; after the citation is [25 chars]sted'
+- not kept: ['ADR-001', 'DEC-001']; after the citation is removed, not withdrawn: []
++ kept while cited; after the citation is removed, withdrawn and listed
+ : Id form → an id only a design record declared superseded declares
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.355s
+
+FAILED (failures=5)

@@ -1,0 +1,22 @@
+test_another_release_native_name_or_existing_output_refuses (__main__.CompanionArchive.test_another_release_native_name_or_existing_output_refuses) ... {"status": "refused", "reason": "PUBLIC_MANIFEST.json binds another native method: {'uri': 'stdo://releases/v3.3.0-rc.21/', 'manifest_sha256': 'dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9'}"}
+{"status": "refused", "reason": "output is named other.zip, not stdo-purpose-context-v3.3.0-rc.21.zip"}
+{"status": "refused", "reason": "distribution directory is not named stdo_skills"}
+{"status": "refused", "reason": "output exists: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tt/d1/stdo-rc7-archive-fixture-_hpvhxia/out/stdo-skills-v3.3.0-rc.21.zip"}
+ok
+test_equal_distributions_give_equal_bytes_and_exact_members (__main__.CompanionArchive.test_equal_distributions_give_equal_bytes_and_exact_members) ... ok
+test_unlisted_missing_changed_linked_and_excluded_files_refuse (__main__.CompanionArchive.test_unlisted_missing_changed_linked_and_excluded_files_refuse) ... {"status": "refused", "reason": "files not in PUBLIC_MANIFEST.json: ['NOTES.md']"}
+{"status": "refused", "reason": "files in PUBLIC_MANIFEST.json but absent: ['b/a.json']"}
+{"status": "refused", "reason": "README.md differs from INVENTORY.json"}
+{"status": "refused", "reason": "distribution symlink: README.md"}
+{"status": "refused", "reason": "excluded path: __pycache__/tool.pyc"}
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+OK
+{"status": "written", "asset": "stdo-skills-v3.3.0-rc.21.zip", "archive_root": "stdo_skills/", "bytes": 876, "sha256": "dc8939c0e696f1017b06cbd27fe1e22b89fcfe17be49d0b542744fbea3fb557b", "members": 4, "inventory": "INVENTORY.json", "inventory_sha256": "54d33eefe63363b818f8f80c242777b1fe5c3804c6b6023864f7f3c3b8863121"}
+{"status": "written", "asset": "stdo-purpose-context-v3.3.0-rc.21.zip", "archive_root": "purpose_context/", "bytes": 920, "sha256": "5b180ec3583f974b406d92729c48fd055a4ee80d1d528c12dbd0001991041021", "members": 4, "inventory": "PUBLIC_MANIFEST.json", "inventory_sha256": "54d33eefe63363b818f8f80c242777b1fe5c3804c6b6023864f7f3c3b8863121"}
+{"status": "written", "asset": "stdo-purpose-context-v3.3.0-rc.21.zip", "archive_root": "purpose_context/", "bytes": 920, "sha256": "5b180ec3583f974b406d92729c48fd055a4ee80d1d528c12dbd0001991041021", "members": 4, "inventory": "PUBLIC_MANIFEST.json", "inventory_sha256": "54d33eefe63363b818f8f80c242777b1fe5c3804c6b6023864f7f3c3b8863121"}
+{"status": "written", "asset": "stdo-skills-v3.3.0-rc.21.zip", "archive_root": "stdo_skills/", "bytes": 876, "sha256": "dc8939c0e696f1017b06cbd27fe1e22b89fcfe17be49d0b542744fbea3fb557b", "members": 4, "inventory": "INVENTORY.json", "inventory_sha256": "54d33eefe63363b818f8f80c242777b1fe5c3804c6b6023864f7f3c3b8863121"}
+{"status": "written", "asset": "stdo-skills-v3.3.0-rc.21.zip", "archive_root": "stdo_skills/", "bytes": 876, "sha256": "dc8939c0e696f1017b06cbd27fe1e22b89fcfe17be49d0b542744fbea3fb557b", "members": 4, "inventory": "INVENTORY.json", "inventory_sha256": "54d33eefe63363b818f8f80c242777b1fe5c3804c6b6023864f7f3c3b8863121"}
