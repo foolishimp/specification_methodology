@@ -26,21 +26,21 @@
   },
   "binding": {
     "method_release": {
-      "uri": "stdo://releases/v3.3.0-rc.18/",
-      "manifest": "9007a888f6b2ef13c332d66d8f4553a1f1de5e42bd9e7a73306f4727ea0c1bca"
+      "uri": "stdo://releases/v3.3.0-rc.20/",
+      "manifest": "e02ca9b0693cb1d3fc77f6b177873eb6a2eaf1152a0458b37d1e7c21b6c99a93"
     },
     "context": {
       "archive": {
         "place": "https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2F{cut}/stdo-purpose-context-{cut}.zip",
-        "sha256": "21715745d39f96bbb736524079e018eb13b050c111dc6057938f675f13c892b9"
+        "sha256": "9a8426c7b458ad5f8d0d8778dc856406b98853ba4bf939ebc9fdeb436d0dadaa"
       },
       "providers": {
-        "canonical": "69513bbbf58cc28ff451387ea0f492857834108a8f84d136f9092a29503c810c",
-        "source": "4b372e607bc4457216b4ade2906636b0ee4e3524aa5ce07f7e49dcf6d7a48f74"
+        "canonical": "32f28610d73da0befb438cf19a5cede98a504892331d2b4d5cd7c2ae959fbc92",
+        "source": "9e87038f457436e00a3b0f3544186f2f3f5a8ed95b4b303d6859842e6b5ee44c"
       },
       "index_id": "stdo-sdlc-workflow",
       "trial": {
-        "hello/query.json": "9e6afab047724b0bdd7ca2fcb9b77e3e873f2fc5c1615f020538f93197bae96a",
+        "hello/query.json": "47a90ed494507adfeadc4bc9acafb0905fd46cfad22aa62d207277874294619e",
         "hello/assessment.json": null
       },
       "baseline": {
