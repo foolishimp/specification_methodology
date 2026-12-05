@@ -594,14 +594,27 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     does), save a gone Markdown page the names record never listed while a record is read: that
     one is re-based, and stays reported, so a link of a moved page never comes to resolve to
     another page because the page moved. Every other link of a receiving page was there before the
-    move, and is not touched."""
+    move, and is not touched. The move finds the moved text, whether or not anything cites it: the
+    new place, or, where none is named, the one other page that holds the moved anchor now, each
+    section of a split page so; a folder's move moves no page's text of its own."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
-    receivers = set(plan.receivers)
-    if move.kind == "page" and move.new is not None and move.new in pages.texts:
-        receivers.add(move.new)
     record = rb._read_names(bound)
+    receivers = set(plan.receivers)
+    if move.new is not None and move.new in pages.texts:
+        receivers.add(move.new)
+    elif move.new is None:
+        if move.kind == "heading" and not (move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ())):
+            carried = {move.anchor or ""}
+        elif move.kind == "page" and move.old not in pages.texts and record is not None and not record.problem:
+            carried = set(record.pages.get(rb._shown(move.old, bound.root), ()))
+        else:
+            carried = set()
+        for anchor in sorted(carried):
+            holders = moved.elsewhere(anchor, move.old) if anchor else []
+            if len(holders) == 1:
+                receivers.add(holders[0])
     for page in sorted(receivers):
         if page.parent == move.old.parent or withheld.get(page, "not read") or page not in pages.texts:
             continue
