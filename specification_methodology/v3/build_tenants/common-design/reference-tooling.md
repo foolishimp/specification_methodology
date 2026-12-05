@@ -125,33 +125,42 @@ Each item `retarget` lists as kept or not changed has one rule, which its data g
 | record-names | definition, write, drops, restores, rebuild → names added, kept and dropped; ids withdrawn, restored, and declared again though withdrawn; drops and restores refused with their reasons; with write, the record; exit 1 where a drop or restore is refused or an id is declared again though withdrawn; a refusal, exit 2, where the record cannot be read and rebuild is not asked or the record can and it is | every name a read page holds is recorded, but an id the withdrawn set holds, which stays withdrawn and is listed with each line that declares it; a drop is refused unless the record lists the name, the pages no longer hold it and nothing outside a record cites it, and nothing is written; a name a read page no longer holds, and a name of a standard of the basis that the basis no longer holds, leaves the record unasked where nothing outside a record cites it, and stays while cited or while its citers cannot all be listed; a page no declared surface reads keeps its entry until `retarget` or a drop names it; an id leaves the record's ids, and joins the withdrawn set, by a drop that names it, or unasked where no page whose names the record keeps declares it and nothing outside a record cites it: its declaration removed, its page removed, its page's entry dropped by its path, or its page one whose names the record does not keep, as a superseded record; an id still cited, or whose citers cannot all be listed, stays held; without write, the same withdrawals and drops are listed and nothing is written; an id leaves the set only by a restore that names it, and a restore of an id the set does not hold is refused, and nothing is written; each [names-record state](#names-record-states) has its outcome, and a record of another shape or cut short is written over only with `--rebuild-without-withdrawn`, which lists the loss | `reference_binding.record_names`, `render_names`, `_unreadable_record`, `_withdrawable`, `_droppable` | `NamesRecord`, `WithdrawnIds`, `NamesAPageNoLongerHolds`, `RecordStates` |
 | retarget | definition, old place, new place or none, write → the plan's move items, or a refusal, exit 2 | every citation of the old place the check reads is changed, or kept or not changed with its rule and reason ([Move items](#move-items)); for a section, so is every citation of a name the section carried, by the declared carrier ([Names a moved section carries](#names-a-moved-section-carries)); every own link of the moved text, found by the move whether or not anything cites it ([Pages and files moved together](#pages-and-files-moved-together)), that names from the new place another target than from the old is re-based, or kept as written and listed with the old place it named where that target is gone from the old place and the link resolves from the new, a gone Markdown page the names record never listed aside while a record is read, which is re-based; every rewrite is read back before anything is written; a rewrite of a span an anchor is made from is not made: a label is kept as written and listed as kept, any other rewrite listed as not changed with its reason; of the names record it changes only the entries the [law on the names record](#laws) names and lists each change; the plan, its record changes included, is computed once before anything is written, from the pages as its rewrites leave them, and a dry run lists what the write writes; the write replaces each file whole, in the order [Writes](#writes) states, and a failed write restores what it replaced and exits 2, listing each file; a rename it proposes in a heading's words names the words and is [checked first](#proposed-addresses) | `retarget.retarget`, `_plan`, `_carried`, `_destination`, `_verify`, `_verify_plain`, `_own_links`, `_mentions`, `_planned`, `_verify_anchors`, `_apply`, `_record_changes`, `_in_heading`; `reference_binding._drop_refusal`, `_anchor_reads`, `_label_spans`, `_address_change` | `Retarget`, `RetargetChangesOnlyThePath`, `ScopeProperties.test_b_a_rewrite_changes_only_the_path`, `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `RetargetNamesRecord`, `RetargetLaws`, `SectionMoves`, `WriteFaults` |
 
-Each outcome maps to one value of [FOUNDATIONS, Results](../common/standards/FOUNDATIONS.md#results). The predicate is the one named; the domain outcome stays in the report beside the core value.
-
-| Operation and predicate | Outcome | Core value |
-|---|---|---|
-| check, for a destination: it keeps the rule at its place | resolves; dead, kept in a record | `satisfied` |
-| | breach | `falsified` |
-| | note; listed unresolved | `indeterminate` |
-| | listed not checked | `out_of_frame` |
-| | no destination | none: no evaluation opens, and the report never counts it as satisfied |
-| check, for the Product: its pages keep the rule | predicate, exit 0 | `satisfied` |
-| | predicate, exit 1 | `falsified` |
-| | measure, the definition records no adoption | `out_of_frame` |
-| | invalid, exit 2 | `invalid_basis` |
-| cited: the listing holds every citation of the target | listing, of a target there or not there | `satisfied` |
-| | listing incomplete, the cited page invalid | `indeterminate` |
-| | the target does not exist and no citation the check reads names it | `invalid_basis` |
-| record-names: the record holds the pages' names | written or current | `satisfied` |
-| | a drop or a restore refused; an id declared again though withdrawn | `falsified` |
-| | refused: the record cannot be read and no rebuild is asked, or a rebuild is asked of a record that can; a write failed | `invalid_basis` |
-| retarget, for a citation: it follows the move | changed; kept in a record; kept as written, its target gone from the old place and the link resolving from the new, listed with the old place it named because a target moved with the text and a look-alike both give it; changed, its label kept as written in text an anchor is made from | `satisfied` |
-| | not changed, with its reason, in text an anchor is made from among them; mention | `falsified` |
-| | several pages hold the anchor, so the new place is not known | `indeterminate` |
-| retarget, for the run | refused; a write failed | `invalid_basis` |
-| retarget, for the names record: it follows the move | entries changed as the law states; nothing to change | `satisfied` |
-| | a page kept for a mention; a drop refused; the record left unchanged because it is not as `record-names` writes it | `falsified` |
-
 The permitted transformations are `retarget`'s rewrites: a citation's path; its fragment where the heading it names moved; a plain citation's member name; a link's label that opens with the old page's name; a moved text's own relative links, each re-based to name from the new place what it named from the old, so that one dead before the move keeps naming the same missing target (see [Pages and files moved together](#pages-and-files-moved-together) for the links left as written); a definition field that locates the old page; and, in the names record, the entries of the pages the move names, as the [law on the names record](#laws) states. None is made in text an anchor is made from ([Rewrites inside an anchor-bearing element](#rewrites-inside-an-anchor-bearing-element)). `record-names` writes the names record. Nothing else is written.
+
+### Core values
+
+This table maps each domain outcome of the four operations to its value of [FOUNDATIONS, Results](../common/standards/FOUNDATIONS.md#results), once, as a total function a consumer applies to what a result or an exit states. An item's outcome is the list of the result it stands in, and for a mention its rule too. A run's outcome is its exit status, and where one exit stands for two outcomes, the field of the result that tells them apart. The run's exit status, read so, carries the run's value. A result states the domain outcome only: it does not repeat a value derived from what it already holds. The predicates: for the check, that a place keeps the rule, and for its run, that the Product's pages keep it; for `--cited`, that the listing holds every citation of the target; for `record-names`, that the record holds the pages' names; for `retarget`, that a citation follows the move and that the names record follows it, and for its run, that every citation does. The outcomes are the code's declared sets, `reference_binding.OUTCOMES` and `retarget.OUTCOMES`. A destination that resolves or that a record keeps, and text with no destination, stand in no list of the report, so they have no row. Tests: `CoreValues.test_the_mapping_is_total_over_the_declared_outcomes`, which reads this table and holds that every outcome the code declares has exactly one row, that no row names one it does not, that each item outcome is a list the operation's result holds, and that no result names a core value.
+
+| Operation | Outcome | Core value |
+|---|---|---|
+| check-references | `breaches` | `falsified` |
+| check-references | `notes` | `indeterminate` |
+| check-references | `citations_unresolved` | `indeterminate` |
+| check-references | `destinations_not_checked` | `out_of_frame` |
+| check-references | `exit 0, standing predicate` | `satisfied` |
+| check-references | `exit 0, standing measure` | `out_of_frame` |
+| check-references | `exit 1` | `falsified` |
+| check-references | `exit 2` | `invalid_basis` |
+| --cited | `exit 0` | `satisfied` |
+| --cited | `exit 2, invalid` | `indeterminate` |
+| --cited | `exit 2, error` | `invalid_basis` |
+| record-names | `exit 0, written or current` | `satisfied` |
+| record-names | `exit 0, not current` | `falsified` |
+| record-names | `exit 1` | `falsified` |
+| record-names | `exit 2` | `invalid_basis` |
+| retarget | `changes` | `satisfied` |
+| retarget | `kept` | `satisfied` |
+| retarget | `not_changed` | `falsified` |
+| retarget | `not_changed, mention` | none: a mention opens no evaluation of a citation |
+| retarget | `names_record.dropped` | `satisfied` |
+| retarget | `names_record.recorded` | `satisfied` |
+| retarget | `names_record.would_drop` | `satisfied` |
+| retarget | `names_record.would_record` | `satisfied` |
+| retarget | `names_record.kept` | `falsified` |
+| retarget | `names_record.refused` | `falsified` |
+| retarget | `exit 0` | `satisfied` |
+| retarget | `exit 1` | `falsified` |
+| retarget | `exit 2` | `invalid_basis` |
 
 ## Laws
 
@@ -185,7 +194,7 @@ Text in a region the check reads no citation in has the region's type, and each 
 | generated region | not read | not listed | untouched, exit 0; regenerating the region from its binding place carries the move | no names: the generator renames what it writes |
 | generated record, third-party text, check fixture | not read, listed with the reason | not listed | untouched | no names |
 
-A mention is found by `reference_binding._mention_matches`, the one finder the check's message for a gone page and `retarget` share; the message names each mention to rewrite by hand. A link's label that opens with the name of the page the link cites is part of that citation, which `retarget` relabels or keeps as written, and is no mention for either (`reference_binding._label_spans`). A mention's core value is none: it opens no evaluation.
+A mention is found by `reference_binding._mention_matches`, the one finder the check's message for a gone page and `retarget` share; the message names each mention to rewrite by hand. A link's label that opens with the name of the page the link cites is part of that citation, which `retarget` relabels or keeps as written, and is no mention for either (`reference_binding._label_spans`). A mention opens no evaluation of a citation, so [Core values](#core-values) gives it none.
 
 ## Generated regions
 
@@ -489,6 +498,7 @@ Requirement items are cited by their words under the [Reference Binding Requirem
 | none | retarget changes no anchor: no rewrite in text an anchor is made from, decided as the message decides | `retarget._plan`, `_own_links`, `_verify_anchors`; `reference_binding._anchor_reads`, `_text_anchors`, `_label_spans`, `_dead_reason` | `RetargetLaws`, outcome rows 40 to 51 |
 | none | retarget: the dry run predicts the write, from one plan computed before anything is written | `retarget._planned`, `_record_changes`, `_apply` | `RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move` |
 | none | retarget: a moved text's own links, found by the move whether or not anything cites it, decided by the message's predicate | `retarget._own_links`; `reference_binding._Moved.unknown`, `_Moved.elsewhere` | `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead`, `ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported`, `RetargetLaws.test_retarget_rewrites_enough_over_every_move`, outcome rows 73 to 80 |
+| none | the core value of each domain outcome of the four operations, mapped once as a total function a consumer applies; no result carries one | `reference_binding.OUTCOMES`, `retarget.OUTCOMES` | `CoreValues` |
 | none | retarget: the names a moved section carries, by the declared carrier: each citation of one the page it went to holds rewritten there and the old page's entry losing it; one that page holds under another anchor left, its citations not changed and the record keeping it, listed | `retarget._carried`, `_plan`, `_own_links`, `_record_changes` | `SectionMoves`, `RetargetLaws.test_retarget_rewrites_enough_over_every_move`, `RetargetNamesRecord.test_the_law_over_every_move_the_outcome_table_runs`, outcome rows 81 to 85 |
 | none | message: the printed-remedy law; total over citation form × place, the heading's remedy at every form the check reads in text an anchor is made from | `reference_binding._located_advice`, `_citation_remedy`, `_dead_reason`, `_heading_remedy`, `_alias_remedy`, `_dead_ids`, `_gone_advice`, `_Moved`, `check_references` | `Messages`, `RepairsTheMessagesName`, `ScopeFindings`, `RemedyLaw`, `RemedyInAHeading`, outcome rows 41, 42 and 46 to 51 |
 | none | retarget rewrites enough: every citation of the old place the check reads names the new place, or is listed under a rule of Move items | `retarget._plan`, `_own_links`, `_mentions`, `_form_rule`, `_WITHHELD` | `RetargetLaws.test_retarget_rewrites_enough_over_every_move` |
