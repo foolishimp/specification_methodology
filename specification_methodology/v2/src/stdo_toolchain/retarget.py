@@ -82,6 +82,72 @@ class _Plan:
         self.edits.setdefault(path, []).append((span[0], span[1], value))
 
 
+@dataclass
+class _Carried:
+    """The names a moved section carried, by the declared carrier: the section as it stands at the
+    page it went to, read against the names record, which says what the old page held. `held`: each
+    name the record lists under the old page, which the old page no longer holds, that an element of
+    the section holds there. `lacking`: each such name a heading under the moved heading makes by its
+    words, the words' anchor or it with a number after it, while holding another anchor there, with
+    that anchor. Nothing for a move of a page or an id, where no record is read, or where the page it
+    went to is not one page."""
+
+    page: Path | None = None
+    held: frozenset[str] = frozenset()
+    lacking: dict[str, str] = field(default_factory=dict)
+
+
+def _carried(bound: Any, pages: Any, targets: Any, move: _Move, moved: Any, record: Any) -> _Carried:
+    """The names a moved section carried (`_Carried`). The page it went to is the new place, or,
+    where none is named, the one other page that holds the moved anchor now, as a citation of the
+    moved heading is placed; where two other pages hold it, or none, the section carries no name
+    but its heading's."""
+    if move.kind != "heading" or move.old is None or record is None or record.problem:
+        return _Carried()
+    if move.new is not None:
+        page, at = move.new, move.new_anchor or move.anchor or ""
+    else:
+        if move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ()):
+            return _Carried()  # the old page still holds it: no move is known
+        holders = moved.elsewhere(move.anchor or "", move.old)
+        if len(holders) != 1:
+            return _Carried()
+        page, at = holders[0], move.anchor or ""
+    if page == move.old or page not in pages.texts or not rb._markdown(page) or not at:
+        return _Carried()
+    gone = set(record.pages.get(rb._shown(move.old, bound.root), ())) - set(targets.anchors(move.old) or ())
+    lines = pages.texts[page].splitlines()
+    inside = rb._section_lines(lines, {targets.names(page, at)[0]})
+    if not inside:
+        return _Carried()
+    headings = [(line, anchor, aliases) for line, anchor, aliases in rb._heading_names(lines) if line in inside]
+    there = {name for _, anchor, aliases in headings for name in (anchor, *aliases)}
+    there |= {name for line, names in rb._anchors_by_line(lines).items() if line in inside for name in names}
+    held = (there & gone) - {move.anchor}
+    anchors = {line: anchor for line, anchor, _ in headings}
+    lacking: dict[str, str] = {}
+    for line, title in rb._headings(lines):
+        if line not in anchors or line == min(inside):
+            continue  # outside the section, or the moved heading, whose citations the move places
+        base = rb._anchor_slug(title)
+        for name in sorted(gone - held - there - {move.anchor}):
+            if name != anchors[line] and (name == base or re.fullmatch(re.escape(base) + r"-\d+", name)):
+                lacking.setdefault(name, anchors[line])
+    return _Carried(page, frozenset(held), lacking)
+
+
+def _lacking(bound: Any, carried: _Carried, name: str, record: bool = False) -> str:
+    """Why a name a moved section carried that the page it went to holds under another anchor is
+    left: for a citation of it, and for the names record's entry."""
+    page, there = rb._shown(carried.page, bound.root), carried.lacking[name]
+    if record:
+        return (f"the section carried it to {page}, where the heading that made it holds {there}; kept, so the "
+                "check reports what still names it")
+    return (f"the section carried {name} to {page}, where the heading that made it holds {there}: left as "
+            "written, for the check to report; give the heading meant an alias of its own, "
+            "<a id=\"<alias>\"></a> on the line directly after it, and link that alias")
+
+
 def _anchor(fragment: str) -> str:
     return fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else rb._anchor_slug(fragment)
 
@@ -408,10 +474,13 @@ def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
     return found
 
 
-def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any, moved: Any) -> _Plan:
+def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any, moved: Any,
+          carried: _Carried) -> _Plan:
     """The move's plan. `moved` is the `_Moved` the check's message decides by: the pages that hold
     each anchor, each gone page's names as the names record lists them, and the pages the
-    definition declares as written, before the move rewrites its fields."""
+    definition declares as written, before the move rewrites its fields. `carried`: the names a
+    moved section carried, whose citations go where the section went, or are left where the page
+    holds the name under another anchor."""
     plan = _Plan()
     # a file of another kind or a folder is there where it exists, read or not
     root = bound.root
@@ -431,6 +500,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 f"or name the page it became: `{_command(bound)} {rb._path_word(shown(move.old))} <new page> --write`"
             ), "no-move"
         if move.kind == "heading":
+            if anchor is not None and anchor in carried.held:
+                return carried.page, anchor, "", ""  # a name the section carried: its anchor kept
+            if anchor is not None and anchor in carried.lacking:
+                return None, None, _lacking(bound, carried, anchor), "anchor"
             if move.new is not None:
                 return move.new, move.new_anchor, "", ""
             if old_alive and move.anchor in (targets.anchors(move.old) or ()):
@@ -495,7 +568,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     continue  # it resolves: the heading it names is where it says
             elif citation.target != move.old:
                 continue
-            elif move.kind == "heading" and anchor not in ({move.anchor} | targets_of_names):
+            elif move.kind == "heading" and anchor not in ({move.anchor} | targets_of_names | carried.held
+                                                           | set(carried.lacking)):
                 continue
             new_page, new_anchor, reason, rule = destination_of(citation, anchor)
             if new_page is None and not reason:
@@ -576,13 +650,13 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 plan.drops.add(f"{shown(move.old)}#{anchor}" if anchor else shown(move.old))
     if move.kind == "page" and move.old is not None and not old_alive:
         plan.drops.add(shown(move.old))
-    _own_links(bound, pages, targets, move, plan, basis_root, member, moved)
+    _own_links(bound, pages, targets, move, plan, basis_root, member, moved, carried)
     _mentions(bound, pages, move, plan)
     return plan
 
 
 def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any,
-               moved: Any) -> None:
+               moved: Any, carried: _Carried) -> None:
     """A moved page's or section's own relative links, which named their files from the old
     place, and only those: the moved page whole, or, in a page a section moved to, the moved
     section, from its heading to the next heading of the same or a higher level. A link there that
@@ -598,7 +672,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     new place, or, where none is named, the one other page that holds the moved anchor now, each
     section of a split page so; a folder's move moves no page's text of its own. A moved section's
     link to its old page names the old page, save one to the moved heading or to a name the section
-    carried, which names the page the section went to, in the old page's folder too."""
+    carried and the page it went to holds (`_carried`), which names that page, in the old page's
+    folder too; one to a name the section carried that the page holds under another anchor is not
+    changed, under the rule `anchor`."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
@@ -646,20 +722,22 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 continue
             from_old = Path(os.path.normpath(move.old.parent / path_part))
             anchor = _cited_anchor(citation)
+            item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
             if from_old == move.old and move.kind == "heading":
-                # a link to the old page: the moved heading, or a name its section carried, which the old page
-                # no longer holds, is where the section stands now; any other name, or the page whole, the old page's
-                carried = anchor is not None and (anchor == move.anchor or (
-                    anchor not in (targets.anchors(move.old) or ()) and anchor in (targets.anchors(page) or ())))
-                target = page if carried else from_old
-                anchor = move.new_anchor or anchor if carried and anchor == move.anchor else anchor
+                # a link to the old page: the moved heading, or a name its section carried and the page it went to
+                # holds, is where the section stands now; any other name, or the page whole, the old page's
+                if anchor is not None and page == carried.page and anchor in carried.lacking:
+                    plan.not_changed.append({**item, "reason": _lacking(bound, carried, anchor), "rule": "anchor"})
+                    continue
+                with_it = anchor is not None and (anchor == move.anchor or (page == carried.page and anchor in carried.held))
+                target = page if with_it else from_old
+                anchor = move.new_anchor or anchor if with_it and anchor == move.anchor else anchor
             else:
                 target = move.new if from_old == move.old and move.new is not None else from_old
             if target == citation.target:
                 continue  # it names from here what it named from the old place
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
                 continue
-            item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
             if (not targets.exists(target) and targets.resolves(citation)
                     and not (moved.unknown(target) and moved.recorded_names and rb._markdown(target))):
                 # its target is gone from the old place and is there from the new place: moved with
@@ -845,7 +923,7 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
 
 def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_keys: set[str], move: _Move,
                     moved: Any, plan: _Plan, store: Any, write: bool,
-                    after: dict[Path, str]) -> tuple[dict[str, Any], str | None]:
+                    after: dict[Path, str], section: _Carried) -> tuple[dict[str, Any], str | None]:
     """What a move changes in the names record, and nothing else: each name of `drops`, which the move
     carried, leaves the old page's entry, or, for a page, the entry leaves whole; each page those names
     went to then lists every name it holds now. Every other page's entry, the ids, the withdrawn ids
@@ -879,6 +957,9 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
             carried = [name]
         else:
             carried = sorted(entries.pop(page))
+        if hashed and section.page is not None and name in section.held:
+            receivers.add(rb._shown(section.page, root))
+            continue  # a name a moved section carried: it went where the section went
         if move.new is not None:
             receivers.add(rb._shown(move.new, root))
             if hashed:
@@ -951,7 +1032,8 @@ def retarget(
         record is not None and not record.problem) else {}
     moved = rb._Moved(pages, targets, bound.root, recorded=recorded,
                       recorded_names=record is not None and not record.problem, declared=declared)
-    plan = _plan(bound, pages, targets, move, basis_root, member, moved)
+    carried = _carried(bound, pages, targets, move, moved, record)
+    plan = _plan(bound, pages, targets, move, basis_root, member, moved, carried)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
         # cited or not: the record drops it, as a removed name it would not
@@ -963,12 +1045,18 @@ def retarget(
                        if path != move.old]
             if (move.new in holders) if move.new is not None else len(holders) == 1:
                 plan.drops.add(f"{page}#{name}")
+        # a name a moved section carried and the page it went to holds went there with it, cited or not;
+        # one the page holds under another anchor stays, listed as kept
+        plan.drops |= {f"{old_shown}#{name}" for name in carried.held}
     written: list[Path] = []
     names: dict[str, Any] = {}
-    # A page a mention still names, in a form the check does not read, stays in the names record
-    # until the mention is rewritten by hand: the check keeps reporting it, and the command lists
-    # what still names it.
-    kept_names: list[dict[str, str]] = []
+    # A name a moved section carried that the page it went to holds under another anchor stays in the
+    # names record, listed as kept. A page a mention still names, in a form the check does not read,
+    # stays in the names record until the mention is rewritten by hand: the check keeps reporting it,
+    # and the command lists what still names it.
+    kept_names: list[dict[str, str]] = [
+        {"name": f"{rb._shown(move.old, bound.root)}#{name}", "reason": _lacking(bound, carried, name, record=True)}
+        for name in sorted(carried.lacking) if move.old is not None]
     if move.old is not None:
         old_shown = rb._shown(move.old, bound.root)
         naming = [f"{item['path']}:{item['line']}" for item in plan.not_changed if item["form"] == "mention"]
@@ -986,7 +1074,8 @@ def retarget(
     drops = sorted(plan.drops & gone_keys)
     document = None
     if drops and record is not None:
-        names, document = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write, after)
+        names, document = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write, after,
+                                          carried)
     if write and (after or document is not None):
         written = _apply(bound, after, pages, plan, record, document)
     if kept_names:
