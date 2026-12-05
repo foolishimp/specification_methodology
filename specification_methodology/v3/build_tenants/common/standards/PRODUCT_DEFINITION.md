@@ -792,32 +792,33 @@ page a declared surface reads, every id the pages declare, and, where the
 store holds the basis, every name of a standard of the basis that a plain citation binds, under the
 standard's name. Without `--write` the command reports what it would
 write. A name the record lists that its page or standard no longer holds,
-as after a basis moved to a release that renamed a cited heading without an alias, a page no
-declared surface reads now, such as one a mistyped path hides, and an id no
-page declares that a page still cites are each a dead citation at the record's line: a plain
-citation whose words carry such a name binds it and is dead, a removed id
-keeps its shape known, and `--cited` lists their citers. Writing the record
-again keeps each such name until an alias restores it or
-`--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop <page>` or
-`--drop <id>` drops one that nothing outside a record cites; a drop of a
-name still cited is refused with its citers, and nothing is written. An id
-is withdrawn when dropped, or, at the next write without `--drop`, when no
-page whose names the record keeps declares it and nothing outside a record
-cites it, as after its declaration or its page is removed or its page
-becomes a superseded record: the record lists it as withdrawn, and it is
-never declared again. An id still cited stays held. A page that declares a
-withdrawn id is reported, and the remedy is a new id; a
-citation of it is dead, and its message names no command that would
-declare it. `--restore <id>` takes back an id withdrawn by mistake, its
-declaration written back. A
+as after a basis moved to a release that renamed a cited heading without an alias,
+and an id no page declares, each still cited outside a record, and a page no
+declared surface reads now, such as one a mistyped path hides, are each a
+dead citation at the record's line: a plain citation whose words carry such
+a name binds it and is dead, a removed id keeps its shape known, and
+`--cited` lists their citers. Where nothing outside a record cites it, such
+a name or id leaves at the next write, listed, with no `--drop`: the name is
+dropped; the id is withdrawn, as after its declaration or its page is
+removed or its page becomes a superseded record, and never declared again.
+A page no declared surface reads keeps its entry until `stdo retarget` moves
+it or `--drop <page>` drops it. `--drop <page>#<anchor>`,
+`--drop <standard>#<anchor>`, `--drop <page>` and `--drop <id>` drop one
+that nothing outside a record cites; a drop of one still cited is refused
+with its citers, and nothing is written. A page that declares a withdrawn id
+is reported, and the remedy is a new id; a citation of it is dead, and its
+message names no command that would declare it. `--restore <id>` takes back
+an id withdrawn by mistake, its declaration written back. A
 whole record a merge leaves unreadable is repaired by the same command, which
 keeps every name either side kept and every id either side withdrew. A
 record cut short or of another shape is refused, with its restore from
 version control; only `--rebuild-without-withdrawn` writes over it, listing
 the withdrawals it forgets. A predicate needs the record current:
 one absent, not written by the command, lacking a name the pages hold or
-cite in the basis, or holding an id the command would withdraw makes the report invalid, naming the command, or the
-restore of one that cannot be read; a measure says so (P3, P5).
+cite in the basis, or holding a name or id the command would drop or
+withdraw makes the report invalid, naming the command, and, for one removed
+by mistake, its line written back; or naming the restore of one that cannot
+be read. A measure says so (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
@@ -851,7 +852,7 @@ another heading, stops the command, and nothing is written. It drops from
 the names record, written last, each name the new place now holds, and the old page,
 unless a mention in a form the check does not read still names it: then it
 keeps the page and lists the mention. It records each page those names went
-to as the page stands and changes no other entry, so it withdraws no id; it
+to as the page stands and changes no other entry; it
 lists each change. It writes nothing in a record, a
 generated region, another Product's tree or the basis, lists those
 citations as kept and each mention as not changed, and exits 1 while any is

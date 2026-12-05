@@ -531,15 +531,21 @@ listed with the reason. Changes in this cut an adopter can meet:
   traceback on standard error.
 - The plain form of a standard the names record lists as gone is a dead
   citation, and `stdo retarget` moves it.
-- An id that leaves the names record is listed as withdrawn and never
-  declared again. It leaves by `--drop`, or at the next `record-names
-  --write` without one where no page whose names the record keeps declares
-  it and nothing outside a record cites it: its declaration or its page
-  removed, or its page a superseded record. Until that write the check reads
-  the record as not current, naming the command; an id still cited stays
-  held. A mistyped rename of an id nothing cites withdraws the old id with
-  no breach once written: the command's output and the record's diff show
-  it. A page that declares a withdrawn id is a `double-declaration`, whose
+- An id or a name leaves the names record in one step. It leaves by
+  `--drop`, or at the next `record-names --write` without one where nothing
+  outside a record cites it: an id no page whose names the record keeps
+  declares, its declaration or its page removed or its page a superseded
+  record, is withdrawn, listed as withdrawn and never declared again; a
+  heading's anchor, an alias or another name a read page no longer holds,
+  as after a heading is removed or renamed by hand, and a name the basis no
+  longer holds, is dropped. One still cited stays, its citation the dead
+  citation the check reports. A page no declared surface reads keeps its
+  entry until `retarget` or `--drop`. Until that write the check reads the
+  record as not current, naming the ids and names that would leave, the
+  command and, for one removed by mistake, the line written back. A
+  mistyped rename of an id or a heading nothing cites withdraws or drops
+  the old name with no breach once written: the command's output and the record's diff
+  show it. A page that declares a withdrawn id is a `double-declaration`, whose
   remedy is a new id, `record-names` exits 1 while one does, and a citation
   of it is dead with no command named. `record-names --restore <id>` takes
   back an id withdrawn by mistake. An earlier manager writing the record leaves
@@ -666,8 +672,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 324,859 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,121 words, 67 files |
+| whole payload | 456,324 words, 77 files | 324,941 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,122 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
