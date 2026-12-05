@@ -131,7 +131,8 @@ Commits on `release-prep/stdo-3.3`, from `d400447e3` (rc.19's records):
   (`tests/tests-first-259939aeb-on-rc19.log`): 61 tests, 57 failures, each
   for a stated reason: the rule field missing from every kept and
   not-changed item (17, the new law), the code units the design names and
-  rc.19's code lacks (13), the outcome rows 41, 42 and 46 to 51 (7), the
+  rc.19's code lacks (13), the outcome rows 41, 42 and 46 to 49 and row 50,
+  whose observation stopped the test before row 51 was reached (7), the
   printed remedies applied as written (6), the earlier laws over every move
   at row 50, whose gone standard's link rc.19's message gives no command
   for (8), the heading's remedy text at a bare path, a path in angle
@@ -193,7 +194,7 @@ largest read-first set 19,766, 234 under its limit of 20,000
   Archives: `stdo-purpose-context-v3.3.0-rc.20.zip` `9a8426c7…adaa`
   (361,329 bytes) and `stdo-skills-v3.3.0-rc.20.zip` `f792d143…f602`
   (55,823 bytes), each built twice and byte-equal.
-- `PREDECESSOR_DISPOSITIONS.json` `217b16ad…c9cc`: 365 claims (251
+- `PREDECESSOR_DISPOSITIONS.json` `217b16ad…ccc9`: 365 claims (251
   conserved, 98 superseded, 16 intentionally removed) and 382 conserved by
   rule. Each is proposed by the build. None is accepted.
 - `PREPUBLICATION_QUALIFICATION.json` (`write_qualification.py`)

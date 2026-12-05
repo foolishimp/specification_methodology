@@ -234,6 +234,10 @@ basis reader page's naming convention `read_basis.function`, as at rc.19).
 The read found no law of the reference tooling page that the code does not
 hold. No design page changed after it.
 
+rc.19's closing read, "laws the code does not hold", is superseded by this
+one; its findings are closed by this increment (Closed by this increment,
+below).
+
 - **Classification**, **A rewrite changes only the part asked**, **Citer
   listing and check agree**, **An id, once withdrawn, is never declared
   again**, **Places by kind**, **Exit and notes** and **Writes stay inside
@@ -556,6 +560,22 @@ paths name rc.19's records, `../STDO_3_3_RC19_2026-12-05/`.
   tracking the archive would add files the source project dropped.
 - **`releases/3.3.0-rc.19/RELEASE.md`** says it selects the three Products
   of 3.3.0-rc.19 and that 3.3.0-rc.1 to 3.3.0-rc.18 were never published.
+
+## Closed at rc.19, carried
+
+The text is rc.19's: in it, "this increment" and the items are rc.19's, and
+"the closing read above" is rc.19's, in
+`../STDO_3_3_RC19_2026-12-05/OPEN_FOR_OWNER.md`.
+
+- **The release-blocking defect of rc.18**: `retarget` renaming a heading's
+  anchor, and its dry run listing another anchor than its write. Closed by
+  item 1 (`increment-probes/heading-link/`, before and after).
+- **D1 left to the owner**: now a documented limit (item 2).
+- **The four dead links outside the payload** carried since rc.15: closed by
+  item 3.
+- **rc.18's closing finding on "or mention"** was settled at `fcf43e1ff`,
+  before this increment; the sentence's remaining width is listed under the
+  closing read above.
 
 ## The Executive's rc.18 rulings, built, for the owner to overrule
 
