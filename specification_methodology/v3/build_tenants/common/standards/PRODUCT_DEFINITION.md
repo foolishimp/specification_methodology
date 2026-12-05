@@ -794,27 +794,29 @@ standard's name. Without `--write` the command reports what it would
 write. A name the record lists that its page or standard no longer holds,
 as after a basis moved to a release that renamed a cited heading without an alias, a page no
 declared surface reads now, such as one a mistyped path hides, and an id no
-page declares are each a dead citation at the record's line: a plain
+page declares that a page still cites are each a dead citation at the record's line: a plain
 citation whose words carry such a name binds it and is dead, a removed id
 keeps its shape known, and `--cited` lists their citers. Writing the record
 again keeps each such name until an alias restores it or
 `--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop <page>` or
 `--drop <id>` drops one that nothing outside a record cites; a drop of a
 name still cited is refused with its citers, and nothing is written. An id
-dropped, or declared only on pages whose names the record does not keep,
-such as a superseded record, is withdrawn: the record lists it as
-withdrawn, and it is never declared again. An id whose declaration or page
-is removed stays held until it is dropped. A page that declares a withdrawn
-id is reported, and the remedy is a new id; a
+is withdrawn when dropped, or, at the next write without `--drop`, when no
+page whose names the record keeps declares it and nothing outside a record
+cites it, as after its declaration or its page is removed or its page
+becomes a superseded record: the record lists it as withdrawn, and it is
+never declared again. An id still cited stays held. A page that declares a
+withdrawn id is reported, and the remedy is a new id; a
 citation of it is dead, and its message names no command that would
-declare it. `--restore <id>` takes back an id dropped by mistake. A
+declare it. `--restore <id>` takes back an id withdrawn by mistake, its
+declaration written back. A
 whole record a merge leaves unreadable is repaired by the same command, which
 keeps every name either side kept and every id either side withdrew. A
 record cut short or of another shape is refused, with its restore from
 version control; only `--rebuild-without-withdrawn` writes over it, listing
 the withdrawals it forgets. A predicate needs the record current:
-one absent, not written by the command, or lacking a name the pages hold or
-cite in the basis makes the report invalid, naming the command, or the
+one absent, not written by the command, lacking a name the pages hold or
+cite in the basis, or holding an id the command would withdraw makes the report invalid, naming the command, or the
 restore of one that cannot be read; a measure says so (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
