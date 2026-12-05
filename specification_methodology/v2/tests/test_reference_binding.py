@@ -7313,7 +7313,9 @@ class SameWordHeadingsAreTheAuthorsChoice(unittest.TestCase):
 class LinkFormsByPlace(unittest.TestCase):
     """The fifth review's table: each link form in each place a page can hold it. In a
     container a dead target is a breach at the line that writes the destination, and a live one
-    is listed by --cited and moved by `stdo retarget`. In a hiding place the link is nothing: no
+    is listed by --cited and moved by `stdo retarget`, save a path in angle brackets written as a
+    heading's words, which makes the heading's anchor: no rewrite renames an anchor, so it is
+    listed as not changed and corrected by hand. In a hiding place the link is nothing: no
     breach, not listed, not moved (the command lists it as a mention for the author to read). An
     escaped or entity-written link renders as its text: it is no link, and the one path it leaves
     in prose is read once by the path rules, as any path written in prose is. `grid` holds each
@@ -7425,11 +7427,19 @@ class LinkFormsByPlace(unittest.TestCase):
                                   write=True)
                 mentioned = sorted(item["path"] for item in result["not_changed"] if item["form"] == "mention")
                 hidden = sorted(path for form, path in pages.items() if self.expected(place, form) == "nothing")
-                if mentioned != hidden or len(result["not_changed"]) != len(mentioned):
+                # a path in angle brackets written as a heading's words makes the heading's anchor, and
+                # no rewrite renames an anchor: it is listed as not changed, for the author's hand;
+                # every other form's destination makes no anchor and is rewritten
+                worded = sorted(path for form, path in pages.items()
+                                if place == "heading text" and form == "path in angle brackets")
+                in_words = sorted(item["path"] for item in result["not_changed"] if item["form"] == "link"
+                                  and "stands in the words of a heading" in item["reason"])
+                if (mentioned != hidden or in_words != worded
+                        or len(result["not_changed"]) != len(mentioned) + len(in_words)):
                     failed.append(f"{place} / moved: not changed {result['not_changed']}")
                 for form, path in pages.items():
                     after = (root / "live" / path).read_text()
-                    want = (written[form] if self.expected(place, form) == "nothing"
+                    want = (written[form] if self.expected(place, form) == "nothing" or path in worded
                             else written[form].replace("water.md#", "ponds.md#"))
                     outcome[form].append("moved" if after != written[form] else
                                          "not moved, a mention" if path in mentioned else "not moved")
@@ -7437,16 +7447,16 @@ class LinkFormsByPlace(unittest.TestCase):
                         failed.append(f"{place} / {form} / moved: {after!r} != {want!r}")
                 keep_names_current(definition)
                 after = check_as_found(definition)
-                # a path written as a heading's words is part of its anchor: the move renames the
-                # heading, and the names record reports the earlier anchor for the author's alias or drop
-                renamed = [item for item in after["breaches"] if place == "heading text"
-                           and item["path"] == "stdo_default.names.json"
-                           and item["text"] == f"{pages['path in angle brackets']}#care-follows-watermdpond-water"]
-                # a mention leaves the page in the names record, reported until it is rewritten by hand
+                # a path written as a heading's words stays as written: it is reported dead at its line,
+                # with the hand correction and the alias, and no anchor of the heading is renamed
+                unwritten = [item for item in after["breaches"] if item["path"] in worded
+                             and item["kind"] == "dead-citation" and "the words of a heading" in item["instead"]]
+                # a mention, or a path left in a heading's words, leaves the page in the names record,
+                # reported until it is rewritten by hand
                 kept = [item for item in after["breaches"] if item["path"] == "stdo_default.names.json"
                         and item["text"] == f"{self.REQUIREMENTS}/water.md"]
-                if ([item for item in after["breaches"] if item not in renamed + kept]
-                        or (place == "heading text") != bool(renamed) or bool(mentioned) != bool(kept)
+                if ([item for item in after["breaches"] if item not in unwritten + kept]
+                        or bool(worded) != bool(unwritten) or bool(mentioned or worded) != bool(kept)
                         or bool(mentioned) != bool(result["names_record"].get("kept"))):
                     failed.append(f"{place} / after the move: {render_text(after)}")
                 for form in self.FORMS:
