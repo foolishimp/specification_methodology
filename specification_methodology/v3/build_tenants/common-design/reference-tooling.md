@@ -16,7 +16,7 @@ The manager's reference tooling is four operations over one Product: the check (
 - A symlink inside a surface, a version-control store and a record root are not followed or read.
 - The operations read files only. `record-names --write` and `retarget --write` are the only writers, and each writes only what its codomain names, each file whole or not at all, as [Writes](#writes) states. One process writes a Product at a time: a file changed by another between a command's last read and its write is not detected.
 - The basis's standards are read from the store where it holds the basis; otherwise the report says so.
-- Resource measures: each page on a declared surface is read and parsed once per run, so a run's cost grows with the bytes on those surfaces; `retarget` writes only the spans its plan holds (`retarget._apply`). No operation uses the network.
+- Resource measures: each page on a declared surface is read once per run, and each page's text is parsed once per process, a process being one command: the parser keeps every text it parsed, a Markdown page's (`commonmark.parse`) and an HTML page's (`commonmark.html_page`), for the life of the process, so a run's cost grows with the bytes on those surfaces and so does the memory it holds (test `ParsedOnce.test_each_page_text_is_parsed_once_per_process`); `retarget` writes only the spans its plan holds (`retarget._apply`). No operation uses the network.
 
 ## Carrier sets
 
