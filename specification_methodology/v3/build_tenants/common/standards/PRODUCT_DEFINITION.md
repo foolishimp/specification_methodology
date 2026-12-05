@@ -848,7 +848,7 @@ move rewrites the links to the folder; a link into it is a dead citation
 whose message names its own move. Each rewrite is read back first: one that
 would change more than its path, or a plain citation whose words would bind
 another heading, stops the command, and nothing is written. It drops from
-the names record, written last, each name the new place now holds, and the old page,
+the names record, written last, each name the moved text holds at the new place, and the old page,
 unless a mention in a form the check does not read still names it: then it
 keeps the page and lists the mention. It records each page those names went
 to as the page stands and changes no other entry; it
