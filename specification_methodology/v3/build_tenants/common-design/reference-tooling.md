@@ -129,7 +129,7 @@ The permitted transformations are `retarget`'s rewrites: a citation's path; its 
 
 ### Core values
 
-This table maps each domain outcome of the four operations to its value of [FOUNDATIONS, Results](../common/standards/FOUNDATIONS.md#results), once, as a total function a consumer applies to what a result or an exit states. An item's outcome is the list of the result it stands in, and for a mention its rule too. A run's outcome is its exit status, and where one exit stands for two outcomes, the field of the result that tells them apart. The run's exit status, read so, carries the run's value. A result states the domain outcome only: it does not repeat a value derived from what it already holds. The predicates: for the check, that a place keeps the rule, and for its run, that the Product's pages keep it; for `--cited`, that the listing holds every citation of the target; for `record-names`, that the record holds the pages' names; for `retarget`, that a citation follows the move and that the names record follows it, and for its run, that every citation does. The outcomes are the code's declared sets, `reference_binding.OUTCOMES` and `retarget.OUTCOMES`. A destination that resolves or that a record keeps, and text with no destination, stand in no list of the report, so they have no row. Tests: `CoreValues.test_the_mapping_is_total_over_the_declared_outcomes`, which reads this table and holds that every outcome the code declares has exactly one row, that no row names one it does not, that each item outcome is a list the operation's result holds, and that no result names a core value.
+This table maps each domain outcome of the four operations to its value of [FOUNDATIONS, Results](../common/standards/FOUNDATIONS.md#results), once, as a total function a consumer applies to what a result or an exit states. An item's outcome is the list of the result it stands in, and for a mention its rule too. A run's outcome is its exit status, and where one exit stands for two outcomes, the field of the result that tells them apart. The run's exit status, read so, carries the run's value. A result states the domain outcome only: it does not repeat a value derived from what it already holds. The predicates: for the check, that a place keeps the rule, and for its run, that the Product's pages keep it; for `--cited`, that the listing holds every citation of the target; for `record-names`, that the record holds the pages' names; for `retarget`, that a citation follows the move and that the names record follows it, and for its run, that every citation does. The outcomes are the code's declared sets, `reference_binding.OUTCOMES` and `retarget.OUTCOMES`. A destination that resolves or that a record keeps, and text with no destination, stand in no list of the report, so they have no row. Tests: `CoreValues.test_the_mapping_is_total_over_the_declared_outcomes`, which reads this table and holds that every outcome the code declares has exactly one row, that no row names one it does not, that each row's value is a core value, that each item outcome is a list the operation's result holds, and that no result names a core value.
 
 | Operation | Outcome | Core value |
 |---|---|---|
@@ -151,7 +151,7 @@ This table maps each domain outcome of the four operations to its value of [FOUN
 | retarget | `changes` | `satisfied` |
 | retarget | `kept` | `satisfied` |
 | retarget | `not_changed` | `falsified` |
-| retarget | `not_changed, mention` | none: a mention opens no evaluation of a citation |
+| retarget | `not_changed, mention` | `out_of_frame` |
 | retarget | `names_record.dropped` | `satisfied` |
 | retarget | `names_record.recorded` | `satisfied` |
 | retarget | `names_record.would_drop` | `satisfied` |
@@ -194,7 +194,7 @@ Text in a region the check reads no citation in has the region's type, and each 
 | generated region | not read | not listed | untouched, exit 0; regenerating the region from its binding place carries the move | no names: the generator renames what it writes |
 | generated record, third-party text, check fixture | not read, listed with the reason | not listed | untouched | no names |
 
-A mention is found by `reference_binding._mention_matches`, the one finder the check's message for a gone page and `retarget` share; the message names each mention to rewrite by hand. A link's label that opens with the name of the page the link cites is part of that citation, which `retarget` relabels or keeps as written, and is no mention for either (`reference_binding._label_spans`). A mention opens no evaluation of a citation, so [Core values](#core-values) gives it none.
+A mention is found by `reference_binding._mention_matches`, the one finder the check's message for a gone page and `retarget` share; the message names each mention to rewrite by hand. A link's label that opens with the name of the page the link cites is part of that citation, which `retarget` relabels or keeps as written, and is no mention for either (`reference_binding._label_spans`). Whether a mention should name the new place is a relation no declared input gives, the author's intent for text the check reads no citation in, so [Core values](#core-values) gives a mention `out_of_frame`, and the listing names the mention for the author to rewrite by hand.
 
 ## Generated regions
 
