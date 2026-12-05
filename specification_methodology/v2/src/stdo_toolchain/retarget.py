@@ -22,6 +22,7 @@ from urllib.parse import unquote, urlsplit
 from . import commonmark as _md
 from . import reference_binding as rb
 from .errors import StdoError
+from .util import write_whole
 
 RETARGET_KIND = "stdo.retarget"
 
@@ -74,6 +75,8 @@ class _Plan:
     cited: dict[Path, list[tuple[int, int]]] = field(default_factory=dict)
     # for each page citations were moved to, the anchors they name there ("" for the page)
     moved: dict[Path, set[str]] = field(default_factory=dict)
+    # each page whose own links the plan re-bases, with each such link's line and its text before
+    rebased: dict[Path, list[tuple[int, str]]] = field(default_factory=dict)
 
     def edit(self, path: Path, span: tuple[int, int], value: str) -> None:
         self.edits.setdefault(path, []).append((span[0], span[1], value))
@@ -313,20 +316,64 @@ def _verify(citation: Any, decode: Any, written: str, value: str, page: Path, an
     )
 
 
-def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False) -> str:
+def _heading_value(citation: Any, written: str, page: Path, anchor: str | None, root: Path | None = None) -> str | None:
+    """The text a rewrite would give a citation in a heading's words, which is not made: the words the
+    rename `_in_heading` proposes are made from it; None where no rewrite reads back, and any words
+    stand for it."""
+    if not written:
+        return None
+    try:
+        return _destination(citation, written, page, anchor, root)[0]
+    except StdoError:
+        return None
+
+
+def _line_edited(text: str, line: int, edits: list[tuple[int, int, str]]) -> str:
+    """The text of `line` with each edit, by its offsets in the page, that lies inside it applied."""
+    lines = text.splitlines(keepends=True)
+    start = sum(len(each) for each in lines[: line - 1])
+    current = lines[line - 1].rstrip("\r\n") if line <= len(lines) else ""
+    for begin, end, value in sorted(edits, reverse=True):
+        if start <= begin and end <= start + len(current):
+            current = current[: begin - start] + value + current[end - start:]
+    return current
+
+
+def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False, text: str | None = None, line: int = 0,
+                edits: list[tuple[int, int, str]] | None = None) -> str:
     """Why a rewrite in text an anchor of its page is made from is not made, and the remedy: the
-    rewrite would rename the heading's anchor and turn each citation of it dead."""
+    rewrite would rename the heading's anchor and turn each citation of it dead. The rename it
+    proposes is checked first, on the page's `text`: the heading's line as `edits`, the move's
+    rewrites there, would leave it, or any words where none are known, and the earlier anchor as an
+    alias (`rb._address_change`). Where the rename keeps every address and its words are known, it is
+    written with its words and their anchor; where it would take or move an address, no rename is
+    proposed, a label is kept with its destination naming the new place, and any other is corrected
+    by hand, each naming the collision."""
     shown = rb._shown(path, bound.root)
     earlier = anchor or "<earlier anchor>"
-    return (
-        f"{'the label' if label else 'it'} stands in the words of a heading, whose anchor"
-        f"{' ' + anchor if anchor else ''} is made from it, and a rewrite would rename the anchor, so it is "
-        f"{'kept as written' if label else 'not changed'}; {'to rename it, edit' if label else 'rewrite it by hand in'} "
-        f"the heading{' by hand' if label else ''}, then write the earlier anchor as an alias, {rb._alias_line(anchor)}, "
-        f"on the line directly after the heading, beside any alias already there, or run `{_command(bound)} "
-        f"{rb._word(shown + '#' + earlier)} "
-        f"{rb._word(shown)}#<new anchor> --write`, which rewrites the heading's citers"
-    )
+    opening = (f"{'the label' if label else 'it'} stands in the words of a heading, whose anchor"
+               f"{' ' + anchor if anchor else ''} is made from it, and a rewrite would rename the anchor, so it is "
+               f"{'kept as written' if label else 'not changed'}")
+    command = (f"or run `{_command(bound)} {rb._word(shown + '#' + earlier)} {rb._word(shown)}#<new anchor> --write`, "
+               "which rewrites the heading's citers")
+    alias = f"write the earlier anchor as an alias, {rb._alias_line(anchor)}, on the line directly after the heading, " \
+            "beside any alias already there"
+    lines = text.splitlines() if text is not None and anchor and line else None
+    new_line = _line_edited(text, line, edits) if lines is not None and edits else None
+    change, renamed = rb._address_change(lines, line, new_line, anchor) if lines is not None else ("", "")
+    if change and label:
+        return (f"{opening}, the destination naming the new place; it is not renamed, since renamed as the move "
+                f"would rename it, with the earlier anchor as an alias, {change}")
+    if change:
+        return (f"{opening}; rewrite it by hand, keeping the words the anchor is made from, as a link whose label is "
+                f"those words does, since the heading rewritten "
+                f"{'as the move would leave it' if new_line is not None else 'in any words'}, with the earlier anchor "
+                f"as an alias, {change}")
+    if new_line is not None:
+        return (f"{opening}; {'to rename it' if label else 'to rewrite it'}, rewrite the heading's line to read "
+                f"{new_line.strip()}, whose anchor is then {renamed}, and {alias}, {command}")
+    return (f"{opening}; {'to rename it, edit' if label else 'rewrite it by hand in'} the heading"
+            f"{' by hand' if label else ''}, then {alias}, {command}")
 
 
 # The rule of each item kept for its place, as the design page's Move items name it.
@@ -475,19 +522,25 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     continue
                 reading = rb._anchor_reading(path, text, citation.span, citation.line)
                 if reading is not None:
-                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading), "rule": "anchor-text"})
+                    plan.not_changed.append({**item, "reason": _in_heading(
+                        bound, path, reading, text=text, line=citation.line,
+                        edits=[(citation.span[0], citation.span[1], new_page.stem)]), "rule": "anchor-text"})
                     continue
                 _verify_plain(bound, citation, text, new_page, new_anchor, member, targets)
                 plan.edit(path, citation.span, new_page.stem)
                 plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}",
                                      **({"note": reason} if reason else {})})
             else:
+                written = text[citation.span[0] : citation.span[1]] if citation.span else ""
                 reading = rb._anchor_reading(path, text, citation.span, citation.line)
                 if reading is not None:
                     # a path written as text in a heading's words: its rewrite would rename the anchor
-                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading), "rule": "anchor-text"})
+                    value = _heading_value(citation, written, new_page, new_anchor, root)
+                    plan.not_changed.append({**item, "reason": _in_heading(
+                        bound, path, reading, text=text, line=citation.line,
+                        edits=[(citation.span[0], citation.span[1], value)] if value is not None else None),
+                        "rule": "anchor-text"})
                     continue
-                written = text[citation.span[0] : citation.span[1]] if citation.span else ""
                 value, why = (_destination(citation, written, new_page, new_anchor, root) if written
                               else (None, "its text could not be placed"))
                 if value is None:
@@ -502,7 +555,11 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     if relabelled is not None and reading is not None:
                         # the label is in a heading's words: kept, and listed, so the anchor stays
                         plan.kept.append({**item, "form": "label", "text": label,
-                                          "reason": _in_heading(bound, path, reading, label=True),
+                                          "reason": _in_heading(bound, path, reading, label=True, text=text,
+                                                                line=citation.line, edits=[
+                                                                    (citation.span[0], citation.span[1], value),
+                                                                    (citation.label_span[0], citation.label_span[1],
+                                                                     relabelled)]),
                                           "rule": "anchor-label"})
                     elif relabelled is not None:
                         plan.edit(path, citation.label_span, relabelled)
@@ -581,18 +638,23 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                     f"place it names {rb._shown(citation.target, bound.root)}: left as written, as a target moved "
                     "with the text"), "rule": "moved-with-text"})
                 continue
+            written = text[citation.span[0] : citation.span[1]]
             reading = rb._anchor_reading(page, text, citation.span, citation.line)
             if reading is not None:
                 # a path in angle brackets or text written as a link in a heading's words: re-based, it
                 # would rename the anchor
-                plan.not_changed.append({**item, "reason": _in_heading(bound, page, reading), "rule": "anchor-text"})
+                value = _heading_value(citation, written, target, _cited_anchor(citation))
+                plan.not_changed.append({**item, "reason": _in_heading(
+                    bound, page, reading, text=text, line=citation.line,
+                    edits=[(citation.span[0], citation.span[1], value)] if value is not None else None),
+                    "rule": "anchor-text"})
                 continue
-            written = text[citation.span[0] : citation.span[1]]
             value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:
                 plan.not_changed.append({**item, "reason": why, "rule": _form_rule(why)})
                 continue
             plan.edit(page, citation.span, value)
+            plan.rebased.setdefault(page, []).append((citation.line, written))
             plan.changes.append({**item, "to": value})
 
 
@@ -616,7 +678,8 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
         reading = rb._anchor_reading(path, pages.texts[path], match.span(), line)
         plan.not_changed.append({
             "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
-            "reason": ("a form the check does not read; " + _in_heading(bound, path, reading) if reading else
+            "reason": ("a form the check does not read; " + _in_heading(bound, path, reading, text=pages.texts[path],
+                                                                        line=line) if reading else
                        "a form the check does not read, so not changed; rewrite it by hand where it names the old place"),
             "rule": "mention",
         })
@@ -669,16 +732,84 @@ def _verify_anchors(bound: Any, pages: Any, after: dict[Path, str]) -> None:
             )
 
 
-def _apply(after: dict[Path, str], pages: Any) -> list[Path]:
-    """Write every planned page, each file only if it is as it was read."""
-    for path in after:
-        if rb._read_text(path) != pages.texts[path]:
-            raise StdoError(f"retarget: {path} changed while it was read; run the command again")
-    written = []
-    for path, text in sorted(after.items()):
-        path.write_bytes(text.encode("utf-8"))
-        written.append(path)
-    return written
+def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: Any,
+           document: str | None) -> list[Path]:
+    """Write the plan, each file whole (`util.write_whole`): the pages whose citations alone change,
+    then the pages whose own links it re-bases, then the names record, each set by path. Before any
+    write, each file must be no symbolic link and hold what was read, whose bytes are kept. Where a
+    write fails, each file replaced is restored, the last first, where it holds exactly what this run
+    wrote, so a rerun is a first run; `WriteFailure` lists the file that failed and why, each file
+    restored, each not written, and, where a restore fails too, each left as this run wrote it with the
+    text of each own link the run re-based there, which a rerun would re-base again."""
+    files = [(path, after[path]) for path in sorted(after) if path not in plan.rebased]
+    files += [(path, after[path]) for path in sorted(after) if path in plan.rebased]
+    expected = {path: pages.texts[path] for path in after}
+    if document is not None:
+        files.append((record.path, document))
+        expected[record.path] = rb._names_document(rb._shown(bound.definition, bound.root), record.pages, record.ids,
+                                                   record.basis, record.withdrawn)
+    shown = {path: rb._shown(path, bound.root) for path, _ in files}
+    for path, _ in files:
+        if path.is_symlink():
+            raise StdoError(f"retarget: {shown[path]} is a symbolic link, which is never written through or "
+                            "replaced; nothing is written")
+    read: dict[Path, bytes] = {}
+    for path, _ in files:
+        data = path.read_bytes()
+        if rb._read_text(path) != expected[path]:
+            raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; run the "
+                            "command again")
+        read[path] = data
+    done: list[tuple[Path, bytes]] = []
+    for index, (path, text) in enumerate(files):
+        data = text.encode("utf-8")
+        try:
+            write_whole(path, data)
+        except OSError as exc:
+            _restore(bound, plan, done, read, shown, path, exc, [shown[other] for other, _ in files[index + 1:]])
+        done.append((path, data))
+    return [path for path, _ in done if path in after]
+
+
+def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict[Path, bytes],
+             shown: dict[Path, str], failed: Path, error: OSError, not_written: list[str]) -> None:
+    """After a failed write: each file this run replaced restored, the last first, with the bytes read,
+    where it holds exactly what this run wrote; then `WriteFailure`, listing what was done."""
+    restored: list[str] = []
+    left: list[Path] = []
+    changed: list[str] = []
+    for path, data in reversed(done):
+        try:
+            if path.read_bytes() != data:
+                changed.append(shown[path])
+                continue
+            write_whole(path, read[path])
+            restored.append(shown[path])
+        except OSError:
+            left.append(path)
+    why = error.strerror or str(error)
+    own_links = [{"at": f"{shown[path]}:{line}", "text": text}
+                 for path in sorted(left) for line, text in plan.rebased.get(path, [])]
+    message = [f"retarget: the write of {shown[failed]} failed: {why}; it is as it was"]
+    if restored:
+        message.append("restored as read: " + ", ".join(restored))
+    if changed:
+        message.append("changed by another hand since this run wrote it, so left as it is: " + ", ".join(changed))
+    if not_written:
+        message.append("not written: " + ", ".join(not_written))
+    if left:
+        message.append("a restore failed too, so left as this run wrote it, each whole: "
+                       + ", ".join(sorted(shown[path] for path in left)))
+    if own_links:
+        message.append("before a rerun, which would re-base them again, write back each own link this run "
+                       "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
+    if not left:
+        message.append("the Product is as before the command, and a rerun is a first run")
+    raise rb.WriteFailure("; ".join(message), {
+        "failed": shown[failed], "why": why, "restored": restored,
+        "left_rewritten": sorted(shown[path] for path in left), "changed_since": changed,
+        "not_written": not_written, "own_links": own_links,
+    }) from error
 
 
 def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_keys: set[str], move: _Move,
@@ -825,10 +956,8 @@ def retarget(
     document = None
     if drops and record is not None:
         names, document = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write, after)
-    if write and after:
-        written = _apply(after, pages)
-    if write and document is not None:
-        record.path.write_text(document, encoding="utf-8")
+    if write and (after or document is not None):
+        written = _apply(bound, after, pages, plan, record, document)
     if kept_names:
         names["kept"] = kept_names
     return {

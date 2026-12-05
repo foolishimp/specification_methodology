@@ -2790,8 +2790,10 @@ class RemedyInAHeading(unittest.TestCase):
             result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
             [item] = result["not_changed"]
             self.assertEqual((item["path"], item["line"]), (page, 3), rt.render(result))
-            self.assertIn(f"then write the earlier anchor as an alias, {self.ALIAS}, on the line directly after "
-                          "the heading, beside any alias already there, or run `stdo retarget", item["reason"])
+            # rc.20's review: the rename it proposes names the words the move's rewrite would leave, and their anchor
+            self.assertIn("to rewrite it, rewrite the heading's line to read ## Notes on ponds.md, whose anchor is then "
+                          f"notes-on-pondsmd, and write the earlier anchor as an alias, {self.ALIAS}, on the line directly "
+                          "after the heading, beside any alias already there, or run `stdo retarget", item["reason"])
             b.page("h.md", "# H\n\n## Notes on ponds.md\n\nText.\n")
             code, text = run_named(b.definition, item["reason"], new_anchor="notes-on-pondsmd")
             self.assertEqual(code, 0, text)
@@ -3588,7 +3590,7 @@ class RecordStates(unittest.TestCase):
                         whole = after == data
                         runs.append("refused, exit 2, naming its restore and the rebuild; nothing written"
                                     if whole and "git restore" in output and "--rebuild-without-withdrawn" in output
-                                    and "not committed" in output else f"refused: {output}")
+                                    and "not yet committed" in output else f"refused: {output}")
                     elif extra == ["--write"]:
                         kept = json.loads(after).get("withdrawn", [])
                         runs.append("runs; " + ("no withdrawn id known" if state.startswith("absent") and kept == [] else

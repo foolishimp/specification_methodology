@@ -202,6 +202,12 @@ def _parser() -> argparse.ArgumentParser:
         metavar="ID",
         help="Take an id the record lists as withdrawn back into its ids, as for an id dropped by mistake",
     )
+    names.add_argument(
+        "--rebuild-without-withdrawn",
+        action="store_true",
+        help="Write over a names record that cannot be read, as a first record, forgetting every id it withdrew; "
+        "restore the record from version control instead where an earlier one exists",
+    )
     names.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
     move = subparsers.add_parser(
@@ -395,7 +401,7 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
         return result, retarget_status(result)
     if arguments.command == "record-names":
         result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store),
-                              restore=arguments.restore)
+                              restore=arguments.restore, rebuild=arguments.rebuild_without_withdrawn)
         return result, 1 if result["refused"] or result["reused"] else 0
     store = Store(arguments.store)
     if arguments.command == "install":
@@ -515,7 +521,8 @@ def main(argv: list[str] | None = None) -> None:
         else:
             _print(result)
     except StdoError as exc:
-        _print({"error": str(exc)})
+        # a failed write lists what the command did: each file restored, left rewritten or not written
+        _print({"error": str(exc), **getattr(exc, "listing", {})})
         exit_code = 2
     except Exception as exc:
         if arguments.command not in REFERENCE_COMMANDS:

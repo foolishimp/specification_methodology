@@ -146,6 +146,7 @@ from .constants import (
 from . import commonmark as _md
 from .errors import StdoError
 from .product_definition import basis_cut
+from .util import write_whole
 
 REPORT_KIND = "stdo.reference-binding-check"
 CITATIONS_KIND = "stdo.reference-citations"
@@ -2113,7 +2114,8 @@ def scan_page(
             if not allowed:
                 breaches.append(Breach(
                     shown, number, kind, value, in_code,
-                    _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
+                    (_numbered_heading_advice(lines, number) if kind == "numbered-heading" else "")
+                    or _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
                     note,
                 ))
     if not is_json and not is_code:
@@ -2680,10 +2682,146 @@ def _alias_remedy(anchor: str, place: str) -> str:
             "beside any alias already there")
 
 
-def _heading_remedy(reading: str, correction: str) -> str:
+def _numbered_heading_advice(lines: list[str], line: int) -> str:
+    """At a numbered heading: where its words without the number would take or move an address, as
+    where another heading of the page holds those words, the section is named by words no other
+    heading holds, naming the heading that holds them; "" where they would not, and the rule's advice
+    stands as written."""
+    title = next((heading.title for heading in _md.parse("\n".join(lines)).headings if heading.line == line), None)
+    if title is None or line > len(lines) or title not in lines[line - 1]:
+        return ""
+    bare = _NUMBERED_TITLE.sub("", title, count=1).lstrip()
+    if not bare or bare == title:
+        return ""
+    change, _ = _address_change(lines, line, lines[line - 1].replace(title, bare, 1))
+    if not change:
+        return ""
+    return (f"{KINDS['numbered-heading']}, in words no other heading of the page holds: written without its number, "
+            f"as {bare}, {change}")
+
+
+def _addresses(lines: list[str]) -> tuple[dict[str, frozenset[tuple[str, int]]], dict[tuple[str, int], int]]:
+    """Each address a page holds, with the elements that answer to it, and each element's line: a
+    heading, by its place among the page's headings, under its anchor, with the number of a repeated
+    heading's words, and under each alias; any other element with an `id` or `name` outside code, by
+    its place among those. An alias equal to its own heading's anchor names one element twice."""
+    page = _md.parse("\n".join(lines))
+    held: dict[str, set[tuple[str, int]]] = {}
+    where: dict[tuple[str, int], int] = {}
+    alias_lines: set[int] = set()
+    for index, (heading, (line, anchor, aliases)) in enumerate(zip(page.headings, _heading_names(lines))):
+        where[("heading", index)] = line
+        for address in [anchor, *aliases]:
+            held.setdefault(address, set()).add(("heading", index))
+        if aliases:
+            alias_lines.add(heading.last + 1)
+    others = [anchor for anchor in page.anchors if anchor.line not in alias_lines]
+    for index, anchor in enumerate(others):
+        where[("element", index)] = anchor.line
+        held.setdefault(anchor.name, set()).add(("element", index))
+    return {address: frozenset(elements) for address, elements in held.items()}, where
+
+
+# Words no heading holds, standing for any words a remedy leaves to the author: a rename of a heading
+# whose words a later heading shares moves that heading's anchor, whatever the words.
+_ANY_WORDS = "words no other heading holds 0e1f"
+
+
+def _address_change(lines: list[str], line: int, new_line: str | None = None,
+                    alias: str | None = None) -> tuple[str, str]:
+    """What a remedy at `line`, in a heading's words, does to the page's addresses: the line
+    rewritten as `new_line`, or, where it is None, the heading's words changed to any words, and
+    `alias` written on the line directly after the heading, beside any alias already there. Returns
+    the collision, "" where none: each address that would name two elements, and each that would
+    name another element than it names now, with the elements by their lines now; and the heading's
+    anchor after the remedy."""
+    page = _md.parse("\n".join(lines))
+    heading = next((found for found in page.headings if found.line <= line <= found.last), None)
+    if heading is None:
+        return "", ""
+    edited = list(lines)
+    if new_line is not None:
+        edited[line - 1] = new_line
+    else:
+        opening = re.match(r"^[ ]{0,3}#{1,6}(?:[ \t]+|$)", lines[heading.line - 1])
+        edited[heading.line - 1] = (opening[0] if opening else "") + _ANY_WORDS
+    if alias:
+        at = heading.last
+        if at < len(edited) and _ALIAS_LINE.match(edited[at]):
+            edited[at] = edited[at].rstrip() + " " + _alias_line(alias)
+        else:
+            edited.insert(at, _alias_line(alias))
+    (before, where), (after, _) = _addresses(lines), _addresses(edited)
+    index = page.headings.index(heading)
+    now = _heading_names(edited)
+    anchor = now[index][1] if index < len(now) else ""
+
+    def element(key: tuple[str, int]) -> str:
+        return f"the {'heading' if key[0] == 'heading' else 'element'} at line {where.get(key, line)}"
+
+    found: list[str] = []
+    for address, elements in sorted(after.items()):
+        if len(elements) > 1 and len(before.get(address, ())) <= 1:
+            first, second = sorted(elements)[:2]
+            found.append(f"{address} would name both {element(first)} and {element(second)}")
+        elif len(before.get(address, ())) == 1 and elements != before[address]:
+            found.append(f"{address}, the address of {element(next(iter(before[address])))}, would name "
+                         f"{element(next(iter(elements)))}")
+    return "; ".join(found), anchor
+
+
+# The corrections that write a citation's new text, each with that text: the words the heading's line
+# takes where the correction is written as printed.
+_WRITTEN_VALUE = (
+    re.compile(r"^write the destination in angle brackets, (.+?): as written it is no link"),
+    re.compile(r"^write the name as the file system holds it, (.+?): "),
+    re.compile(r"^write the path from this page, (?!not from /)(.+?): a path that opens with /"),
+    re.compile(r"^write the heading's words as the heading writes them, capitals included, (.+?): "),
+    re.compile(r"^write the member's name in capitals and the heading's words as the heading writes them, (.+?): "),
+    re.compile(r"^write (.+?): \S+ is now in \S+"),
+)
+
+
+def _edited_line(line: str, cited: str, value: str) -> str | None:
+    """The line with the citation as written, `cited`, replaced by a correction's text in its form:
+    a link whole, a reference definition, an autolink, an attribute, or the text alone. None where
+    the citation is not placed once."""
+    if re.match(r"!?\[[^\]]*\]\(", value):
+        pattern = r"!?\[[^\]]*\]\([^)\n]*\)"
+    elif re.match(r"\[[^\]]+\]: ", value):
+        pattern = r"\[[^\]]+\]:[ \t]*\S+"
+    elif value.startswith("<"):
+        pattern = r"<[^<>\n]+>"
+    elif re.match(r"[\w-]+=\"", value):
+        pattern = r"[\w-]+=\"[^\"]*\""
+    else:
+        pattern = re.escape(cited)
+    spans = [match.span() for match in re.finditer(pattern, line) if cited in match[0]]
+    if len(spans) != 1:
+        return None
+    start, end = spans[0]
+    return line[:start] + value + line[end:]
+
+
+def _heading_remedy(reading: str, correction: str, text: str | None = None, line: int = 0, cited: str = "") -> str:
     """The remedy at a dead citation in text an anchor is made from, at every form the check reads
     there: the alias that keeps the heading's anchor, `reading`, whatever its words become, then the
-    correction by hand, since no command rewrites the citation there."""
+    correction by hand, since no command rewrites the citation there. The address it proposes is
+    checked first, on the page's `text`: the alias, and the heading's words as the correction writes
+    them, or any words where it writes none. Where either would take an address, the remedy is the
+    correction by hand, naming the collision and the correction the citation needs."""
+    if text is not None and line:
+        lines = text.splitlines()
+        value = next((match[1] for pattern in _WRITTEN_VALUE if (match := pattern.match(correction))), None)
+        new_line = _edited_line(lines[line - 1], cited, value) if value and cited and line <= len(lines) else None
+        change, _ = _address_change(lines, line, new_line, reading)
+        if change:
+            return (f"correct it by hand, keeping every address: the heading's remedy, the alias {_alias_line(reading)} "
+                    f"and then the correction, written as it reads, would change the heading's words "
+                    f"{'as the correction writes them' if new_line is not None else 'whatever they become'}, and then "
+                    f"{change}; keep the words the heading's anchor is made from, as a link whose label is those words "
+                    f"does, or choose words no heading of the page holds and check again; the correction the citation "
+                    f"needs: {correction}")
     return (f"first keep the heading's anchor: write {_alias_line(reading)} on the line directly after the heading, "
             f"beside any alias already there, since the citation stands in its words and no command rewrites it; "
             f"then {correction}")
@@ -3817,7 +3955,7 @@ def _dead_ids(
     def in_heading(span: tuple[int, int], line: int, advice: str) -> str:
         # an id in text an anchor is made from: the heading's remedy, the alias first
         reading = _anchor_reading(page, text, span, line)
-        return advice if reading is None else _heading_remedy(reading, advice)
+        return advice if reading is None else _heading_remedy(reading, advice, text, line, text[span[0]:span[1]])
 
     for match in _ID_LABEL.finditer(shown):
         line = _line_at(shown, match.start())
@@ -4299,11 +4437,29 @@ _PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
 _RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
 
 
+def _renumbered(anchor: str, held: Iterable[str] | None) -> str:
+    """Where `anchor` is a repeated heading's numbered anchor, `<words>-<n>`, and the page holds
+    `<words>`: those words' anchor; otherwise "". The heading that held it may hold another number
+    now, as `x-1` becomes `x` when an earlier heading of the words is renamed."""
+    match = re.fullmatch(r"(.+)-([1-9]\d*)", anchor)
+    return match[1] if match and held is not None and match[1] in set(held) else ""
+
+
 def _alias_first(anchor: str, place: str, held: frozenset[str] | None = None) -> str:
     """The remedy that costs least for a citation of a heading a page of the Product no longer
     holds: one alias line at the renamed heading, which every citer then resolves through. A
     numbered anchor is kept as no alias: its citer cites the heading by its present anchor, the
-    one the page holds with the number taken off where it holds one."""
+    one the page holds with the number taken off where it holds one. A repeated heading's numbered
+    anchor, whose words the page holds, is kept as no alias either: the citer is repaired by an alias
+    of the heading it means."""
+    renumbered = _renumbered(anchor, held)
+    if renumbered and not _numbered_anchor(anchor, held):
+        return (
+            f"cite the heading meant by an alias written at it, on the line directly after it in {place}, beside any "
+            f"alias already there: {anchor} is a repeated heading's numbered anchor, which {place} holds under no name "
+            f"while it holds {renumbered}, and it is kept as no alias, since the heading that held it may hold another "
+            f"number now, as {anchor} becomes {renumbered} when an earlier heading of the words is renamed"
+        )
     if _numbered_anchor(anchor, held):
         present = _NUMBERED_ANCHOR.sub("", anchor, count=1)
         if held and present in held:
@@ -4781,7 +4937,8 @@ def _citation_remedy(
                   or _dead_advice(citation, root, basis_root, moved, heading_map))
     # an anchor made from text no heading's words hold, an `id` or `name` value, holds no citation
     reading = moved.anchor_reading(citation) if moved is not None else None
-    return _heading_remedy(reading, correction) if reading else correction
+    return _heading_remedy(reading, correction, moved.pages.texts.get(citation.page), citation.line,
+                           citation.text) if reading else correction
 
 
 def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, basis_root: Path | None) -> str:
@@ -5032,6 +5189,16 @@ def _placed_namesake_advice(citation: Citation, root: Path, targets: "_Targets")
     )
 
 
+class WriteFailure(StdoError):
+    """A reference command's write that failed, with what the command did: `listing` holds the file
+    whose write failed and why, each file replaced and restored, each file left as this run wrote
+    it, each file not written, and the text each own link the run re-based had before it."""
+
+    def __init__(self, message: str, listing: dict[str, Any]) -> None:
+        super().__init__(message)
+        self.listing = listing
+
+
 def names_path(definition: Path) -> Path:
     """Where a Product Definition's names record lies: beside it, `<definition's stem>.names.json`."""
     return definition.parent / (definition.stem + NAMES_SUFFIX)
@@ -5058,6 +5225,44 @@ class _Names:
     # it again keeps every name either side kept.
     merged: bool = False
 
+    @property
+    def unreadable(self) -> bool:
+        """A record of another shape or cut short: the ids it withdrew cannot be read from it."""
+        return bool(self.problem) and not self.merged
+
+
+def _unreadable_record(bound: Surfaces, why: str) -> str:
+    """The message at a names record of another shape or cut short, whose withdrawn ids cannot be
+    read: its restore from version control, and the one command that writes over it, which says
+    what it forgets. The check prints it as its reason, `record-names` as its refusal."""
+    record = _path_word(_shown(names_path(bound.definition), bound.root))
+    return (
+        f"the names record cannot be read: {why}; the ids it withdrew cannot be recovered from it, so "
+        f"record-names does not write over it: from the Product's root, `git log -- {record}` lists its "
+        f"committed versions and `git restore --source=<commit> -- {record}` restores one, which keeps every "
+        "withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no "
+        f"earlier record exists, `stdo record-names --definition {_word(_shown(bound.definition, bound.root))} "
+        "--write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew"
+    )
+
+
+def _withdrawn_in_text(text: str) -> list[str]:
+    """The withdrawn ids an unreadable record's text still shows, read line by line as the command
+    writes them, as far as the text goes."""
+    found: list[str] = []
+    inside = False
+    for line in text.splitlines():
+        if line.startswith('  "withdrawn": ['):
+            inside = True
+            found.extend(json.loads(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"', line[len('  "withdrawn": ['):]))
+            continue
+        if inside:
+            entry = _NAMES_ENTRY_LINE.match(line)
+            if not entry:
+                break
+            found.append(json.loads(entry[1]))
+    return list(dict.fromkeys(found))
+
 
 _NAMES_PAGE_LINE = re.compile(r'^    ("(?:[^"\\]|\\.)*"): \[')
 _NAMES_ENTRY_LINE = re.compile(r'^(?:      |    )("(?:[^"\\]|\\.)*"),?$')
@@ -5069,13 +5274,29 @@ def _merged_names(
 ) -> tuple[dict[str, tuple[str, ...]], tuple[str, ...], dict[str, tuple[str, ...]], tuple[str, ...]] | None:
     """The names a record the command wrote lists, read line by line where a merge left it
     unreadable as JSON: each side's lines of a conflict, the common ancestor's aside, and the
-    lines outside one, the withdrawn ids among them. None where the text is not a names record
-    of this definition."""
-    head = {line.strip().rstrip(",") for line in text.splitlines()[:6]}
+    lines outside one, the withdrawn ids among them. None where the text is not a whole names
+    record of this definition: its opening lines name it, each conflict it holds is closed, and
+    each side, the lines outside a conflict with that side's lines, ends with the closing `}` line
+    alone. A record cut short at any byte lacks that line, so it is never read so, which would lose
+    every name after the cut."""
+    lines = text.splitlines()
+    head = {line.strip().rstrip(",") for line in lines[:6]}
     if not {
         f'"kind": {json.dumps(NAMES_KIND)}', f'"generated": {json.dumps(NAMES_MARK)}',
         f'"definition": {json.dumps(definition)}',
     } <= head:
+        return None
+    sides: tuple[list[str], list[str]] = ([], [])
+    state = "outside"
+    for line in lines:
+        if _MERGE_MARK.match(line):
+            state = {"<": "ours", "|": "ancestor", "=": "theirs", ">": "outside"}[line[0]]
+            continue
+        if state in ("outside", "ours"):
+            sides[0].append(line)
+        if state in ("outside", "theirs"):
+            sides[1].append(line)
+    if state != "outside" or any(not [line for line in side if line.strip()][-1:] == ["}"] for side in sides):
         return None
     sections: dict[str, dict[str, list[str]]] = {"pages": {}, "basis": {}}
     ids: list[str] = []
@@ -5134,9 +5355,15 @@ def _read_names(bound: Surfaces) -> _Names | None:
             "it again"
         )
         return record
-    if not isinstance(document, dict) or document.get("kind") != NAMES_KIND or document.get("generated") != NAMES_MARK:
+    if text is None:
+        record.problem = "it is not UTF-8 text"
+    elif document is None:
+        record.problem = "it is not JSON, as a record cut short or edited by hand is"
+    elif not isinstance(document, dict) or document.get("kind") != NAMES_KIND or document.get("generated") != NAMES_MARK:
         record.problem = f"it is not a names record that stdo record-names writes, of kind {NAMES_KIND}"
-    elif document.get("definition") != definition:
+    if record.problem:
+        return record
+    if document.get("definition") != definition:
         record.problem = f"it is the names record of {document.get('definition')!r}, not of {definition}"
     elif not isinstance(document.get("pages"), dict) or not all(
         isinstance(names, list) and all(isinstance(name, str) for name in names)
@@ -5354,11 +5581,14 @@ def _word(value: str) -> str:
 
 def _gone_advice(
     bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "",
-    mentions: list[str] | None = None, headings: list[str] | None = None,
+    mentions: list[str] | None = None, headings: list[str] | None = None, colliding: list[str] | None = None,
 ) -> str:
-    """The remedy that costs least for a name the record lists and the pages no longer hold."""
+    """The remedy that costs least for a name the record lists and the pages no longer hold. A
+    heading whose words name a gone page, and whose rewrite in any words with its anchor as an alias
+    would take or move an address, is listed apart, the collision named; a repeated heading's
+    numbered anchor is not given as an alias where the page holds its words."""
     definition = _word(_shown(bound.definition, bound.root))
-    if not name and not ident and (mentions or headings):
+    if not name and not ident and (mentions or headings or colliding):
         # a page that pages still name in forms the check does not read, or in text an anchor is made
         # from, which no command rewrites: `stdo retarget` keeps it here until they are rewritten by
         # hand, so the message names them first
@@ -5369,6 +5599,11 @@ def _gone_advice(
                 + ("…" if len(headings) > 5 else "") + f", after writing that heading's anchor as an alias, "
                 f"{_alias_line('')}, on the line directly after it, beside any alias already there, since no command "
                 "rewrites the words an anchor is made from")
+        if colliding:
+            places.append(
+                "each heading whose words name it where any rewrite of those words would take or move an address, "
+                "keeping the words its anchor is made from, as a link whose label is those words does: "
+                + "; ".join(colliding[:5]) + ("…" if len(colliding) > 5 else ""))
         if mentions:
             places.append("each place that names it in a form the check does not read, "
                           + ", ".join(mentions[:5]) + ("…" if len(mentions) > 5 else ""))
@@ -5406,6 +5641,18 @@ def _gone_advice(
         )
     now = [holder for holder in holders.get(name, []) if holder != page]
     drop = f"`stdo record-names --definition {definition} --write --drop {_word(page + '#' + name)}`"
+    held_here = [held for held, pages in holders.items() if page in pages]
+    renumbered = _renumbered(name, held_here)
+    if renumbered and not _numbered_anchor(name, held_here):
+        # a repeated heading's numbered anchor, whose words the page still holds: the heading that held it
+        # may hold another number now, so it is kept as no alias
+        return (
+            f"repair the citers `--cited {_word(page + '#' + name)}` lists, each by the alias of the heading it means, "
+            f"written on the line directly after that heading in {page}, beside any alias already there, and drop it "
+            f"here with {drop}: the names record lists {name}, a repeated heading's numbered anchor, which {page} holds "
+            f"under no name while it holds {renumbered}, and which is kept as no alias, since the heading that held it "
+            f"may hold another number now, as {name} becomes {renumbered} when an earlier heading of the words is renamed"
+        )
     if _numbered_anchor(name, [held for held, pages in holders.items() if page in pages]):
         # a numbered anchor is kept as no alias: its citers cite the heading by its present anchor
         return (
@@ -5447,7 +5694,7 @@ def _names_document(
 
 def record_names(
     definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None,
-    restore: Iterable[str] = (),
+    restore: Iterable[str] = (), rebuild: bool = False,
 ) -> dict[str, Any]:
     """The names record a Product's pages call for: every name they hold now, and each name
     the record lists that they no longer hold, kept, so the check reports it until an alias
@@ -5459,17 +5706,34 @@ def record_names(
     it now, is withdrawn: the record lists it as withdrawn, and it is never declared again. A
     withdrawn id a kept page declares again stays withdrawn and is listed with where it is
     declared. Only `restore` takes an id out of the withdrawn set, and only an id the set holds.
+    An id whose declaration or page is removed stays held, reported at the record, until it is
+    dropped.
+
+    A record of another shape or cut short is refused, its restore named, since the ids it withdrew
+    cannot be read from it; `rebuild` alone writes over it, as a first record, and lists the ids its
+    text still shows as forgotten. A merged record is read line by line, every name either side kept.
+    The record is written whole or not at all; a failed write raises `WriteFailure`, the record as it
+    was.
 
     It lists, too, each name of a standard of the basis that a plain citation binds, where
     `store` holds the basis, and keeps one the basis no longer holds as it keeps a page's; a
     run that cannot read the basis keeps the record's basis names as they are."""
     bound = definition_surfaces(definition)
+    record = _read_names(bound)
+    path = names_path(bound.definition)
+    if rebuild and (record is None or not record.unreadable):
+        raise StdoError(
+            f"record-names: --rebuild-without-withdrawn writes over only a names record that cannot be read, and "
+            + (f"there is none at {_shown(path, bound.root)}: --write writes the first" if record is None else
+               f"{_shown(path, bound.root)} can be read: --write keeps every id it withdrew")
+            + "; nothing written")
+    if record is not None and record.unreadable and not rebuild:
+        raise StdoError(f"record-names: {_unreadable_record(bound, record.problem)}; nothing written")
+    forgotten = _withdrawn_in_text(path.read_bytes().decode("utf-8", "replace")) if rebuild and record is not None else []
     pages = _read_pages(bound)
     targets = _Targets()
-    record = _read_names(bound)
     held, ids = _held_names(bound, pages, targets)
     shown_definition = _shown(bound.definition, bound.root)
-    path = names_path(bound.definition)
     # a record a merge left unreadable as JSON is read line by line: every name either side kept
     readable = record is not None and (not record.problem or record.merged)
     recorded_pages: dict[str, tuple[str, ...]] = record.pages if readable else {}
@@ -5567,13 +5831,22 @@ def record_names(
     current = record is not None and not record.problem and (_read_text(path) or "") == text
     written = False
     if write and not refused and not current:
-        path.write_text(text, encoding="utf-8")
+        shown = _shown(path, bound.root)
+        try:
+            write_whole(path, text.encode("utf-8"))
+        except OSError as exc:
+            why = exc.strerror or str(exc)
+            raise WriteFailure(f"record-names: {shown} not written: {why}; it is as it was, and a rerun writes it",
+                               {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
+                                "not_written": [shown], "own_links": []}) from exc
         written = True
     return {
         "kind": RECORD_NAMES_KIND,
         "definition": str(bound.definition),
         "record": _shown(path, bound.root),
         "replaced": record.problem if record is not None and record.problem else "",
+        # with rebuild: that the earlier record's withdrawn ids are forgotten, and those its text still shows
+        "forgotten": {"ids": forgotten} if rebuild else {},
         "added": added,
         "kept": kept,
         "dropped": dropped,
@@ -5600,6 +5873,10 @@ def render_names(result: dict[str, Any]) -> str:
     lines = [f"refused: {item}" for item in result["refused"]]
     if result["replaced"]:
         lines.append(f"replaced: {result['record']}: {result['replaced']}")
+    if result.get("forgotten"):
+        shown = result["forgotten"]["ids"]
+        lines.append("forgotten: every id the earlier record withdrew, each of which may be declared again"
+                     + (f"; its text still shows {', '.join(shown)}" if shown else "; its text shows none"))
     lines += [f"add: {item}" for item in result["added"][:20]]
     if len(result["added"]) > 20:
         lines.append(f"add: and {len(result['added']) - 20} more")
@@ -5910,15 +6187,26 @@ def check_references(
 
         def gone_page_advice(page: str) -> str:
             old = Path(os.path.normpath(bound.root / page))
-            mentions, headings = [], [(path, citation.line) for path, citation in in_headings(old)]
+            mentions = []
+            headings = [(path, citation.line, moved.anchor_reading(citation)) for path, citation in in_headings(old)]
             for path, match, line in _mention_matches(bound, pages, old, spans(old)):
                 # a mention in a heading's words is rewritten by hand after the heading's alias; one in an
                 # `id` or `name` value, which no heading's words hold, is any other mention
-                (headings if _anchor_reading(path, pages.texts[path], match.span(), line) else mentions).append(
-                    (path, line))
+                reading = _anchor_reading(path, pages.texts[path], match.span(), line)
+                if reading:
+                    headings.append((path, line, reading))
+                else:
+                    mentions.append((path, line))
+            # a heading whose words, rewritten in any words with its anchor as an alias, would take or move
+            # an address is listed apart, the collision named
+            clean, colliding = [], []
+            for path, line, reading in sorted(set(headings)):
+                change, _ = _address_change(pages.texts[path].splitlines(), line, None, reading)
+                place = f"{_shown(path, bound.root)}:{line}"
+                (colliding if change else clean).append(f"{place}, where {change}" if change else place)
             return _gone_advice(bound, holders, page, mentions=[
                 f"{_shown(path, bound.root)}:{line}" for path, line in mentions
-            ], headings=[f"{_shown(path, bound.root)}:{line}" for path, line in sorted(headings)])
+            ], headings=clean, colliding=colliding)
 
         found = [
             Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page))
@@ -5957,6 +6245,8 @@ def check_references(
                 + f" not recorded, such as {(unrecorded or uncited)[0]}; `stdo record-names --definition "
                 f"{_word(_shown(bound.definition, bound.root))} --write` records them"
             )
+    elif record is not None and record.unreadable:
+        names_standing.update(read=False, reason=_unreadable_record(bound, record.problem))
     elif record is not None:
         names_standing.update(read=False, reason=(
             f"the names record is not one the check reads: {record.problem}; `stdo record-names --definition "

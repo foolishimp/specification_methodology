@@ -5147,6 +5147,12 @@ class RepairsTheMessagesName(unittest.TestCase):
                 else:
                     write(record, record.read_text().replace('"kind"', '"kinds"', 1))
                 reason = self.messages(definition)[("stdo_default.names.json", 0)]
+                if case == "unreadable":
+                    # rc.20's review: the one command it names is the rebuild that says what it forgets, after the
+                    # restore from version control
+                    self.assertIn("git restore --source=<commit> -- stdo_default.names.json", reason)
+                    self.assertEqual(re.findall(r"`(stdo [^`]*)`", reason),
+                                     ["stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn"])
                 self.perform(definition, repair_from(reason))
                 self.passes(definition)
 

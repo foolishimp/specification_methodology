@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,33 @@ def atomic_write(path: Path, data: bytes, *, mode: int = 0o644) -> None:
     finally:
         if temporary_path.exists():
             temporary_path.unlink()
+
+
+def write_whole(path: Path, data: bytes) -> None:
+    """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
+    and synced, given the file's mode, or for a new file the mode the process's umask gives, then
+    put in its place by one atomic rename. On any failure the temporary file is removed and the file
+    is as it was. A symbolic link is never written through or replaced."""
+    if path.is_symlink():
+        raise StdoError(f"{path} is a symbolic link, which is never written through or replaced")
+    try:
+        mode = stat.S_IMODE(path.stat().st_mode)
+    except FileNotFoundError:
+        mask = os.umask(0)
+        os.umask(mask)
+        mode = 0o666 & ~mask
+    descriptor, temporary_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 
 def ensure_relative_member(path: str) -> str:
