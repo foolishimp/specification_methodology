@@ -86,7 +86,7 @@ import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithm
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now as clock } from "../kit/clock.js"
-import { NamesNoteShape } from "../services/checks.js"
+import { Checks, NamesNoteShape } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git } from "../services/git.js"
 import { Sessions } from "../services/sessions.js"
@@ -371,12 +371,15 @@ export const NAMES_RECORD = "the method's names record"
  * which the user resolves. Whatever the folder holds there now is left as it is: a change made there since the manager wrote it is an
  * ordinary change, the user's change by hand or a session's trespass. Once committed, or found committed, the note says so. Nothing is
  * done on main, where no reading has the record written, nor on a product that records no adoption, where its place has no standing.
+ * A note the checks service holds for the run, where git or the file refused it, is taken first: its text is committed alone, and the note's
+ * file is not read at that call (D286).
  */
 export const namesCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string, vector?: string): Flow<void, Fault> => {
   const record = namesRecordOf(ws.settings.definition)
   const notePath = at(folder, PLACES.names)
   if (!(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main) return end(undefined)
-  return using(Files, (files) => using(Git, (git) => decide(files.read(notePath), (text): Flow<void, Fault> => {
+  return decide(heldTaken(ws, folder, line, run, ticket, vector), (taken): Flow<void, Fault> => taken ? end(undefined) :
+    using(Files, (files) => using(Git, (git) => decide(files.read(notePath), (text): Flow<void, Fault> => {
     const got = text === undefined ? undefined : readValue(NamesNoteShape, text)
     const noted = got === undefined || "refused" in got ? undefined : got.value
     if (noted === undefined || noted.line !== line || noted.record !== record || noted.before === noted.identity) return end(undefined)
@@ -391,8 +394,21 @@ export const namesCommitted = (ws: Workspace, folder: string, line: string, run:
           decide(committedText({ folder, line }, vector === undefined ? NAMES_RECORD : `step ${vector}: ${NAMES_RECORD}`, record, manager.value), (commit) =>
             sequence(commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, ...(vector === undefined ? {} : { vector }), commit, why: NAMES_RECORD }), settled))))
     })
-  })))
+  }))))
 }
+
+/** Whether a note of the names record the checks service held for the run, of this folder and line, was taken: its text committed alone, and logged (D286). */
+const heldTaken = (ws: Workspace, folder: string, line: string, run: string, ticket: string, vector?: string): Flow<boolean, Fault> =>
+  using(Checks, (checks) => decide(checks.held(folder, line), (held): Flow<boolean, Fault> => held === undefined ? end(false) :
+    decide(committedText({ folder, line }, vector === undefined ? NAMES_RECORD : `step ${vector}: ${NAMES_RECORD}`, held.record, held.text), (commit) =>
+      sequence(commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, ...(vector === undefined ? {} : { vector }), commit, why: NAMES_RECORD }), end(true)))))
+
+/**
+ * Where the run's steps end, a note of the names record the checks service still holds for the run is committed alone, so no stop leaves it
+ * untaken; a note in the file waits for the next run's start, as D284 gives (D286).
+ */
+export const heldCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string): Flow<void, Fault> =>
+  !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main ? end(undefined) : decide(heldTaken(ws, folder, line, run, ticket), () => end(undefined))
 
 /** The step's result committed, after the names record the manager wrote in the step, alone (D284). */
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>

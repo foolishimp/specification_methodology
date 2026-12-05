@@ -90,7 +90,7 @@ import { gather, hereOf } from "./gather.js"
 import { leave, pull, placedOf, takeUp } from "./branch.js"
 import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
-import { faultEnding, minutesReached, namesCommitted, steps, type Ending, type RunState } from "./step.js"
+import { faultEnding, heldCommitted, minutesReached, namesCommitted, steps, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
 import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, REFERENCE_BINDING, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
@@ -211,7 +211,12 @@ const takeIn = (b: Building, stepped: boolean): Flow<Ending | undefined, Fault> 
 /** One round of `build`: the steps on the governing graph, until none may run, where `done` holds; main taken in again where it moved, or the ticket merged. */
 const round = (b: Building, here: Parameters<typeof steps>[0]["here"]) => (state: RunState): Flow<Round<RunState, Built>> =>
   decide(steps({ ws: b.ws, here, ticket: b.ticket, run: b.run, ...(b.release === undefined ? {} : { release: b.release }) }, b.ws.graph.graph, state), ({ traversed, state: after }): Flow<Round<RunState, Built>> => {
-    if ("ended" in traversed) return end({ leave: built(traversed.ended, after.failed, after.noted) })
+    // A note of the names record the checks service still holds for the run is committed alone where the steps end; where git refuses
+    // that commit, the run ends on the refusal (D286).
+    if ("ended" in traversed) {
+      return decide(outcome(heldCommitted(b.ws, here.folder, here.line, b.run, b.ticket)), (o) =>
+        end({ leave: "fault" in o ? built(faultEnding(b.ws.root, o.fault, b.ticket, after.vector), after.failed) : built(traversed.ended, after.failed, after.noted) }))
+    }
     // The method's names record the last reading had the manager write is committed alone before main is taken in or the ticket merged (D283, D284).
     const merging: Flow<Round<RunState, Built>, Fault> = using(Git, (git) => sequence(namesCommitted(b.ws, here.folder, here.line, b.run, b.ticket),
       decide(git.holdsAll(b.ws.root, b.ws.main), (holds): Flow<Round<RunState, Built>, Fault> =>

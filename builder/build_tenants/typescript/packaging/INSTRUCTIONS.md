@@ -113,7 +113,15 @@ no adoption the file has no standing of its own. Where a page declares again
 an id the record lists as withdrawn, the manager writes the record all the
 same and exits 1: the run takes that as the record written, and the check
 names the page's line as a `double-declaration`, which the next session meets
-by giving the element a new id.
+by giving the element a new id. Where the command fails otherwise, or runs
+over, after it changed the file, the run takes the file as the manager wrote
+it, commits it alone all the same, and stops: a check of the step could not
+be run. Where the run cannot keep its own note of the record, because git or
+the disk refused it, it still commits the record alone within that run, stops
+the same way, and what the checks found names the note's place and what
+refused; where git refuses that commit too, the run stops on git's refusal,
+and the next run commits the record with what the session wrote as your
+change by hand.
 
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run

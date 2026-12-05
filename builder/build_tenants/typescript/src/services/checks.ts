@@ -26,7 +26,10 @@
  * reference check that the reading runs (D282, D283). What the manager wrote
  * is stored in git by its identity and noted in the framework's own folder,
  * with the line the folder is on: a file at the record's place is the record
- * only where it is what a note names (D284). The notes a report
+ * only where it is what a note names (D284). On any outcome of the command
+ * but those that declare the record written, a write that changed the
+ * record's place across the call is noted as well, and a refused note of
+ * such a write ends the reading (D286). The notes a report
  * lists apart from its lines are counted and given apart, never as a
  * failure (D283).
  *
@@ -92,6 +95,14 @@ export interface Site {
  */
 export const NamesNoteShape = record({ line: text, record: text, identity: text, before: text })
 
+/** A note of the names record the manager wrote that git or the file refused, held for the run: the folder and line of the reading, the record's place, and the text the framework read there once the record command ended (D286). */
+export interface HeldNote {
+  readonly folder: string
+  readonly line: string
+  readonly record: string
+  readonly text: string
+}
+
 export interface Ran {
   readonly result: Tri
   /** A short statement of what it found. */
@@ -116,6 +127,8 @@ export class Checks extends Context.Service<Checks, {
   readonly measured: () => Effect.Effect<ReadonlyMap<string, { readonly lines: number; readonly notes: number }>>
   /** The places the reference checks of this run listed as not read: for each asset checked, every place any of its reports in the run listed, each once, with its reason (D279). */
   readonly unread: () => Effect.Effect<ReadonlyMap<string, readonly string[]>>
+  /** The note of the names record held for the run of this folder and line, given up as it is given: one a reading's write left where git or the file refused it (D286). */
+  readonly held: (folder: string, line: string) => Effect.Effect<HeldNote | undefined>
 }>()("stdo-builder/Checks") {}
 
 /** The method's manager, the program the framework runs for the method (D270), and its reference check (D272). */
@@ -194,6 +207,8 @@ export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSp
     // The reading the names record was last written for, by the workspace's folder and the identity of the folder beside what lies apart,
     // which every reference check of that reading reads (D283).
     let recordedFor: string | undefined
+    // The note of the names record the manager wrote that git or the file refused, held for the run until it is taken (D286).
+    let heldNote: HeldNote | undefined
 
     const textsUnder = (site: Site, places: readonly string[]) =>
       Effect.forEach(covered(places, site.tree.files), (f) => files.read(`${site.folder}/${f}`)).pipe(
@@ -283,18 +298,36 @@ export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSp
             const reading = `${site.folder}\n${site.tree.beside ?? site.tree.root}`
             if (site.adopts && site.records && names && recordedFor !== reading) {
               const write = [NAMES, "--definition", site.definition, "--write"]
-              const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
-              if (w.outcome !== "returned") return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` } satisfies Ran
-              if (w.code !== 0 && w.code !== 1) return { result: "cannot", found: `${[MANAGER, ...write].join(" ")} exited with ${w.code}`, detail: tail(w.output) } satisfies Ran
-              // What the manager wrote is stored in git by its identity and noted, with the line and what its tip held there, so the record
-              // is told from any other write at its place, and committed as the manager wrote it (D284).
+              const said = [MANAGER, ...write].join(" ")
               const { record: at, note, line } = site.names
+              // What lies at the record's place before the call and once its outcome has come, by the sha256 of its bytes, none where no file
+              // is there or it cannot be read: the framework runs the call between sessions, so a change across it is the manager's (D286).
+              const hashedAt = files.hashed(`${site.folder}/${at}`)
+              const before = (yield* hashedAt)?.sha256
+              const w = yield* supervise({ command: MANAGER, args: write, cwd: site.folder, deadline: site.minutes * 60_000, merged: true }).pipe(Effect.provideContext(context))
+              const after = yield* hashedAt
+              // Exit 0 and exit 1 declare the record written or current (D285); any other outcome is a check that cannot be run, and a write
+              // the framework witnessed only where the place changed across the call.
+              const failed: Ran | undefined = w.outcome !== "returned"
+                ? { result: "cannot", found: `${said} ${w.outcome}${w.outcome === "ran over" ? "" : `: ${w.why}`}` }
+                : w.code !== 0 && w.code !== 1 ? { result: "cannot", found: `${said} exited with ${w.code}`, detail: tail(w.output) } : undefined
+              if (failed !== undefined && after?.sha256 === before) return failed
+              if (after === undefined) return { result: "cannot", found: `${said} left no file the framework can read at ${at}` } satisfies Ran
+              // What the manager wrote is stored in git by its identity and noted, with the line and what its tip held there, so the record
+              // is told from any other write at its place, and committed alone as the manager wrote it (D284), on any outcome that wrote it (D286).
               const noted = yield* Effect.gen(function*() {
                 const identity = yield* git.stored(site.folder, at)
                 const held = yield* git.underCommit(site.folder, line, [at])
                 yield* files.write(`${site.folder}/${note}`, written(NamesNoteShape, { line, record: at, identity, before: held?.get(at) ?? "" }))
               }).pipe(Effect.match({ onFailure: (e) => e.why, onSuccess: () => undefined }))
-              if (noted !== undefined) return { result: "cannot", found: `the framework could not note the names record ${[MANAGER, ...write].join(" ")} wrote: ${noted}` } satisfies Ran
+              // Where git or the file refuses the note, it is held for the run with the text read at the place, and the record is committed
+              // alone from it at the first path that follows (D286); a note the file takes gives up one held for the same folder and line.
+              if (noted !== undefined) {
+                heldNote = { folder: site.folder, line, record: at, text: after.text }
+                return { result: "cannot", found: `the framework could not note at ${note} the names record ${said} wrote: ${noted}; the record, as the framework read it once the command ended, is committed alone`, ...(failed?.detail === undefined ? {} : { detail: failed.detail }) } satisfies Ran
+              }
+              if (heldNote?.folder === site.folder && heldNote.line === line) heldNote = undefined
+              if (failed !== undefined) return { ...failed, found: `${failed.found}; the names record it wrote at ${at} is noted, and is committed alone` } satisfies Ran
               recordedFor = reading
             }
             const args = [REFERENCES, "--definition", site.definition, "--json", ...there]
@@ -377,6 +410,12 @@ export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSp
       },
       measured: () => Effect.sync(() => new Map(measures)),
       unread: () => Effect.sync(() => new Map([...unreads].map(([at, places]) => [at, [...places]]))),
+      held: (folder, line) => Effect.sync(() => {
+        const h = heldNote
+        if (h === undefined || h.folder !== folder || h.line !== line) return undefined
+        heldNote = undefined
+        return h
+      }),
       // The manager is asked whether it has the reference check by asking it for that check's help: no version is read (D272). Where it
       // has, it is asked the same way, once, whether it has the command that writes the names record (D282).
       runs: (kind, folder) => {
