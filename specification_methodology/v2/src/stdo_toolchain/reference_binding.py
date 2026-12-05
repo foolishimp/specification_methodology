@@ -6169,7 +6169,11 @@ def check_references(
         return not selected or any(_within(path, value) for value in selected)
 
     pages = _read_pages(bound)
-    labels, not_read, invalid = pages.labels, pages.not_read, pages.invalid
+    labels, not_read = pages.labels, pages.not_read
+    # what the report finds invalid; `pages.invalid` stays what `_read_pages` read, so the one predicate
+    # of `_withdrawable` and `_droppable` lists citers here as `record-names` does: a page read and then
+    # reported, such as one with an anchor line out of its heading's place, still has its citers listed
+    invalid = dict(pages.invalid)
     protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
     texts = {path: text for path, text in pages.texts.items() if chosen(path)}
     documents, place_of = pages.documents, pages.place_of
