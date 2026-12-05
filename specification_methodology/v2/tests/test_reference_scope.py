@@ -16,6 +16,7 @@ from __future__ import annotations
 import contextlib
 import errno
 import io
+import itertools
 import json
 import os
 import re
@@ -817,8 +818,12 @@ class Bench:
     def status(result: dict | str) -> str:
         if isinstance(result, str):
             return ""
-        kept = "; the names record keeps the old page" if result["names_record"].get("kept") else ""
-        return f", exit {exit_status(result)}{kept}"
+        kept = result["names_record"].get("kept", [])
+        # a page kept for a mention, and a name a moved section carried that the page it went to holds under
+        # another anchor (rc.24, U4)
+        words = "; the names record keeps the old page" if any("#" not in item["name"] for item in kept) else ""
+        words += "; the names record keeps the name" if any("#" in item["name"] for item in kept) else ""
+        return f", exit {exit_status(result)}{words}"
 
     def after(self, path: str, line: int) -> str:
         keep_names_current(self.definition, self.store)
@@ -2463,6 +2468,125 @@ def row_80(b: Bench) -> dict:
     return out
 
 
+# rc.24, U4: a section moved to another page takes its sub-headings with it. A section holding two headings, the
+# first cited from another page, the second by nothing.
+SUB_SECTION = "## Sec\n\nT.\n\n### Part\n\nU.\n\n### Rest\n\nV.\n"
+
+
+def record_now(b: Bench) -> str:
+    """How the check reads the names record now, with no `record-names` written after the command."""
+    record = rb.names_path(b.definition).name
+    report = check_as_found(b.definition, store=b.store)
+    reasons = [item["reason"] for item in report["invalid"] if item["path"] == record]
+    lines = [item["text"] for item in report["breaches"] if item["path"] == record]
+    if not reasons and not lines:
+        return "the names record is current with no `record-names` after the command"
+    return f"the names record: reasons {reasons}, breaches at it {lines}"
+
+
+def at_record(b: Bench, name: str) -> str:
+    record = rb.names_path(b.definition).name
+    lines = [item["text"] for item in check_as_found(b.definition, store=b.store)["breaches"] if item["path"] == record]
+    return "at the record's line" if lines == [name] else f"at the record's lines {lines}"
+
+
+def sub_heading_moves(b: Bench, moves: list[tuple[str, str, str, bool]]) -> dict:
+    """Each move: the old page, the new page, the page citing the heading inside the section, and whether the new
+    place is named. The pages are written and the names record with them; then each section is moved by hand and
+    `retarget` run, one move after the other, with no `record-names` between."""
+    for old, new, citer, _ in moves:
+        b.page(Path(old).name, f"# P\n\n{SUB_SECTION}\n## Keep\n\nKept.\n", folder=str(Path(old).parent))
+        b.page(Path(new).name, "# Q\n\nQ text.\n", folder=str(Path(new).parent))
+        b.page(citer, f"# C\n\nSee [p]({os.path.relpath(old, REQ)}#part).\n")
+    b.names()
+    live = [b.check(f"{REQ}/{citer}", 3) for _, _, citer, _ in moves]
+    cited = [b.cited(f"{old}#part", f"{REQ}/{citer}", 3) for old, _, citer, _ in moves]
+    recorded = [b.recorded(old) for old, _, _, _ in moves]
+    moved, runs = [], []
+    for old, new, citer, named in moves:
+        b.page(Path(old).name, "# P\n\n## Keep\n\nKept.\n", folder=str(Path(old).parent))
+        b.page(Path(new).name, f"# Q\n\nQ text.\n\n{SUB_SECTION}", folder=str(Path(new).parent))
+        moved.append(b.check(f"{REQ}/{citer}", 3))
+        cited.append(b.cited(f"{old}#part", f"{REQ}/{citer}", 3))
+        result = b.retarget(f"{old}#sec", f"{new}#sec" if named else None)
+        runs.append(f"{b.outcome(result, f'{REQ}/{citer}', 3)}{b.status(result)}; then {b.check(f'{REQ}/{citer}', 3)}, "
+                    f"and {record_now(b)}")
+    return {"check-references": f"live: {same(*live)}; after the move by hand: {same(*moved)}", "--cited": same(*cited),
+            "retarget": same(*runs), "record-names": same(*recorded)}
+
+
+def row_81(b: Bench) -> dict:
+    return sub_heading_moves(b, [(f"{REQ}/a/P.md", f"{REQ}/b/deep/Q.md", "c.md", True),
+                                 (f"{REQ}/s/P.md", f"{REQ}/s/Q.md", "d.md", True)])
+
+
+def row_82(b: Bench) -> dict:
+    """The page the section goes to holds a heading of the words of the heading inside it, before it: the moved
+    heading's anchor there is `part-1`, so `part` there names the page's own heading."""
+    section = "## Sec\n\nSee [the part](P.md#part).\n\n### Part\n\nU.\n"
+    old = b.page("P.md", f"# P\n\n{section}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\n## Part\n\nQ's own part.\n", folder=f"{REQ}/b/deep")
+    citer = b.page("c.md", "# C\n\nSee [p](a/P.md#part).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(citer, 3), b.check(old, 5))}; after the move by hand: ",
+           "--cited": b.cited(f"{old}#part", citer, 3), "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\n## Part\n\nQ's own part.\n\n{section}", folder=f"{REQ}/b/deep")
+    out["check-references"] += same(b.check(citer, 3), b.check(new, 9))
+    out["--cited"] = same(out["--cited"], b.cited(f"{old}#part", citer, 3))
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    out["retarget"] = (f"{same(b.outcome(result, citer, 3), b.outcome(result, new, 9))}{b.status(result)}; then "
+                       f"{same(b.check(citer, 3), b.check(new, 9))}, at each citation and {at_record(b, f'{old}#part')}")
+    return out
+
+
+def row_83(b: Bench) -> dict:
+    """The heading inside the section is `### See [x](../other/x.md)`, whose anchor is `see-x`."""
+    b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+    section = "## Sec\n\nT.\n\n### See [x](../other/x.md)\n\nU.\n"
+    old = b.page("P.md", f"# P\n\n{section}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+    citer = b.page("c.md", "# C\n\nSee [p](a/P.md#see-x).\n")
+    b.names()
+    out = {"check-references": f"live: {b.check(citer, 3)}; after the move by hand: ",
+           "--cited": b.cited(f"{old}#see-x", citer, 3), "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{section}", folder=f"{REQ}/b/deep")
+    out["check-references"] += b.check(citer, 3)
+    out["--cited"] = same(out["--cited"], b.cited(f"{old}#see-x", citer, 3))
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    heading = b.outcome(result, new, 9)
+    out["retarget"] = (f"{b.outcome(result, citer, 3)}{b.status(result)}, the link in the heading's words "
+                       f"{'re-based' if heading == 'rewritten' else heading}; then {b.check(citer, 3)}, the heading's "
+                       f"link {b.check(new, 9)}, and {record_now(b)}")
+    return out
+
+
+def row_84(b: Bench) -> dict:
+    return sub_heading_moves(b, [(f"{REQ}/a/P.md", f"{REQ}/b/deep/Q.md", "c.md", False)])
+
+
+def row_85(b: Bench) -> dict:
+    """A third page holds `## Sec` before the move, so after it two other pages hold the moved anchor."""
+    b.page("X.md", "# X\n\n## Sec\n\nX's own.\n", folder=f"{REQ}/x")
+    old = b.page("P.md", f"# P\n\n{SUB_SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+    citer = b.page("c.md", "# C\n\nSee [s](a/P.md#sec).\n\nSee [p](a/P.md#part).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(citer, 3), b.check(citer, 5))}; after the move by hand: ",
+           "--cited": same(b.cited(f"{old}#sec", citer, 3), b.cited(f"{old}#part", citer, 5)),
+           "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{SUB_SECTION}", folder=f"{REQ}/b/deep")
+    out["check-references"] += same(b.check(citer, 3), b.check(citer, 5))
+    out["--cited"] = same(out["--cited"], b.cited(f"{old}#sec", citer, 3), b.cited(f"{old}#part", citer, 5))
+    result = b.retarget(f"{old}#sec", None)
+    out["retarget"] = (f"the link to the section's heading {b.outcome(result, citer, 3)}, the link to the heading inside "
+                       f"it {b.outcome(result, citer, 5)}{b.status(result)}; then each a "
+                       f"{same(b.check(citer, 3), b.check(citer, 5))}")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2504,7 +2628,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 81)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 86)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3133,11 +3257,73 @@ class LawBench(Bench):
             found.append((page, None if name is None else rb._section_lines(text.splitlines(), {name})))
         return found
 
-    def own_links(self, old: str, new: str | None) -> dict[tuple[str, int], str]:
+    def carried(self, old: str, new: str | None) -> tuple[str, set[str], set[str]]:
+        """The names a moved section carried, read from the move's arguments, the names record and the pages, not from
+        `retarget`'s plan, as the design page's Names a moved section carries declares them (rc.24, U4): the page the
+        section went to; the names the record lists under the old page, which the old page no longer holds, that an
+        element of the section holds there (held); and those a heading under the moved heading makes by its words,
+        the words' anchor or it with a number after it, while holding another anchor there (held under another
+        anchor). Nothing for a move of a page, a file, a folder or an id, where no record is read, or where no one
+        other page holds the moved anchor."""
+        nothing: tuple[str, set[str], set[str]] = ("", set(), set())
+        old_page, hashed, written = old.partition("#")
+        record = rb.names_path(self.definition)
+        if not hashed or not rb._markdown(self.root / old_page) or not record.is_file():
+            return nothing
+        try:
+            listed = set(json.loads(record.read_text(encoding="utf-8"))["pages"].get(old_page, ()))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return nothing
+
+        def anchor_of(fragment: str) -> str:
+            return fragment if re.fullmatch(r"[\w-]+", fragment) and fragment == fragment.lower() else rb._anchor_slug(fragment)
+
+        anchor = anchor_of(written)
+        targets = rb._Targets()
+        gone = listed - set(targets.anchors(self.root / old_page) or ())
+        if new is not None:
+            page, _, at = new.partition("#")
+            at = anchor_of(at) if at else anchor
+        else:
+            if anchor not in gone:
+                return nothing
+            pages = [path.relative_to(self.root).as_posix() for path in sorted(self.root.rglob("*.md"))]
+            holders = [one for one in pages if one != old_page and anchor in (targets.anchors(self.root / one) or ())]
+            if len(holders) != 1:
+                return nothing
+            page, at = holders[0], anchor
+        if page == old_page or not (self.root / page).is_file():
+            return nothing
+        text = "\n".join((self.root / page).read_text(encoding="utf-8").splitlines())
+        parsed = commonmark.parse(text)
+        heads, seen = [], {}
+        for heading in parsed.headings:
+            base = commonmark.slug(commonmark.plain(heading.title))
+            count = seen.get(base, 0)
+            seen[base] = count + 1
+            heads.append((heading.line, heading.level, base if count == 0 else f"{base}-{count}", base))
+        start = next((index for index, head in enumerate(heads) if head[2] == at), None)
+        if start is None:
+            return nothing
+        first, level = heads[start][0], heads[start][1]
+        end = next((head[0] for head in heads[start + 1:] if head[1] <= level), len(text.splitlines()) + 1)
+        elements = {element.name for element in parsed.anchors if first <= element.line < end}
+        held = ({head[2] for head in heads if first <= head[0] < end} | elements) & gone - {anchor}
+        other = set()
+        for line, _, holds, base in heads:
+            if first < line < end:
+                other |= {name for name in gone - held - {anchor} - elements
+                          if name != holds and (name == base or re.fullmatch(re.escape(base) + r"-\d+", name))}
+        return page, held, other
+
+    def own_links(self, old: str, new: str | None) -> dict[tuple[str, int], str | None]:
         """Each relative link of the moved text, by its page and line, with the page or file it named from the old
-        place: the moved page itself where it named that, otherwise its path read from the old page's folder."""
+        place: the moved page itself where it named that, otherwise its path read from the old page's folder; None
+        for a link to a name the section carried that the page it went to holds under another anchor, which
+        `retarget` lists (rc.24, U4)."""
         old_page = old.partition("#")[0]
-        own = {}
+        section_page, held, other = self.carried(old, new)
+        own: dict[tuple[str, int], str | None] = {}
         for page, lines in self.moved_text(old, new):
             bound = rb.definition_surfaces(self.definition)
             if self.root / page not in rb._read_pages(bound).texts:
@@ -3162,10 +3348,11 @@ class LawBench(Bench):
                 if named == old_page and old_page == old and not (self.root / old_page).exists():
                     named = new.partition("#")[0] if new else page
                 elif named == old_page and old_page != old and fragment and (
-                        fragment == old.partition("#")[2]
-                        or (fragment not in (rb._Targets().anchors(self.root / old_page) or ())
-                            and fragment in (rb._Targets().anchors(self.root / page) or ()))):
+                        fragment == old.partition("#")[2] or (page == section_page and fragment in held)):
                     named = page  # the moved heading, or a name its section carried: where the section stands now
+                elif named == old_page and old_page != old and page == section_page and fragment in other:
+                    own[(page, citation.line)] = None  # carried, and held there under another anchor: listed
+                    continue
                 own[(page, citation.line)] = Path(named).as_posix()
         return own
 
@@ -3181,6 +3368,16 @@ class LawBench(Bench):
         except StdoError:
             citers = set()
         own = self.own_links(old, new)
+        # rc.24, U4: the citations of each name a moved section carried, as `--cited` of the old page with it lists them
+        section_page, held, other = self.carried(old, new)
+        carried_citers: dict[tuple[str, int], str] = {}
+        for name in sorted(held | other):
+            try:
+                found = cited_by(self.definition, f"{old.partition('#')[0]}#{name}", store=self.store)["citations"]
+            except StdoError:
+                found = []
+            for item in found:
+                carried_citers[(item["path"], item["line"])] = name
         result = super().retarget(old, new)
         self.seen += 1
         if isinstance(result, str):
@@ -3211,9 +3408,21 @@ class LawBench(Bench):
                 self.test.assertIn(place, naming, f"{path}:{line} names no new place\n{shown}")
             else:
                 self.test.assertNotIn(place, dead, f"{path}:{line} is dead\n{shown}")
-        for (path, line), named in sorted(own.items()):
+        for (path, line), name in sorted(carried_citers.items()):
+            if name in other:
+                self.test.assertIn((path, line), listed, f"{path}:{line} cites {name}, which the section carried and "
+                                   f"{section_page} holds under another anchor, and is not listed\n{shown}")
+                continue
             if (path, line) in listed:
                 continue
+            naming_it = {(item["path"], item["line"])
+                         for item in cited_by(self.definition, f"{section_page}#{name}", store=self.store)["citations"]}
+            self.test.assertIn((path, line), naming_it, f"{path}:{line} does not name {section_page}#{name}\n{shown}")
+        for (path, line), named in sorted(own.items(), key=lambda item: item[0]):
+            if (path, line) in listed:
+                continue
+            self.test.assertIsNotNone(named, f"the own link at {path}:{line} names a name the section carried that "
+                                      f"{section_page} holds under another anchor, and is not listed\n{shown}")
             found, _ = self.citations(path, line)
             self.test.assertIn(self.root / named, {citation.target for citation in found if citation.form == "link"},
                                f"the own link at {path}:{line} names from the new place another target than {named}"
@@ -3230,6 +3439,84 @@ def move_rules(page: Path | None = None) -> set[str]:
 
 
 MOVE_RULES = move_rules()
+
+
+class SectionMoves(unittest.TestCase):
+    """rc.24, U4: a section moved to another page carries its sub-headings, by the declared carrier the design page's
+    Names a moved section carries states. A property over section moves: two headings inside the section, one cited
+    from another page and one cited by nothing; the section moved to another folder or within its own; the new place
+    named, found as the one other page holding the moved heading, or ambiguous, two other pages holding it; the page
+    it went to holding the headings' anchors, numbering them after headings of the same words, or the old page having
+    numbered them; the cited heading's words plain or holding a link."""
+
+    def test_a_section_move_carries_its_sub_headings(self) -> None:
+        for case in itertools.product(("other folder", "same folder"), ("named", "found", "two holders"),
+                                      ("holds", "numbers them", "old numbered them"), ("plain", "a link")):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                self.one_move(Bench(Path(temporary)), *case)
+
+    def one_move(self, b: Bench, folder: str, receiver: str, numbering: str, words: str) -> None:
+        new_folder = f"{REQ}/b/deep" if folder == "other folder" else f"{REQ}/a"
+        b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+        if receiver == "two holders":
+            b.page("H.md", "# H\n\n## Sec\n\nH's own.\n", folder=f"{REQ}/h")
+        title = "See [x](../other/x.md)" if words == "a link" else "Part"
+        base = "see-x" if words == "a link" else "part"
+        same_words = f"## {title}\n\nOwn.\n\n## Rest\n\nOwn rest.\n\n"
+        before_old = same_words if numbering == "old numbered them" else ""
+        before_new = same_words.replace("../other/", os.path.relpath(f"{REQ}/other", new_folder) + "/") if (
+            numbering == "numbers them") else ""
+        section = f"## Sec\n\nT.\n\n### {title}\n\nU.\n\n### Rest\n\nV.\n"
+        old = b.page("P.md", f"# P\n\n{before_old}{section}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+        new = b.page("Q.md", f"# Q\n\n{before_new}Q text.\n", folder=new_folder)
+        cited_name = f"{base}-1" if numbering == "old numbered them" else base
+        rest_name = "rest-1" if numbering == "old numbered them" else "rest"
+        citer = b.page("c.md", f"# C\n\nSee [a](a/P.md#{cited_name}).\n")
+        b.names()
+        # a link to the numbered anchor of a heading whose words another heading of its page shares is a breach before
+        # any move, as the check reads it: the old page's numbering is then the names record's case alone
+        self.assertEqual(b.check(citer, 3), "breach" if numbering == "old numbered them" else "resolves")
+        b.page("P.md", f"# P\n\n{before_old}## Keep\n\nKept.\n", folder=f"{REQ}/a")
+        b.page("Q.md", f"# Q\n\n{before_new}Q text.\n\n{section}", folder=new_folder)  # moved by hand, as written
+        result = b.retarget(f"{old}#sec", f"{new}#sec" if receiver == "named" else None)
+        self.assertIsInstance(result, dict, result)
+        shown = rt.render(result)
+        listed = json.loads(rb.names_path(b.definition).read_text(encoding="utf-8"))["pages"]
+        names_q = rb._Targets().anchors(b.root / new) or ()
+        if receiver == "two holders":
+            # nothing is carried: the citation of the heading inside the section is untouched, and the old page's
+            # entry keeps the headings' names
+            self.assertEqual(b.outcome(result, citer, 3), "untouched", shown)
+            self.assertTrue({cited_name, rest_name} <= set(listed[old]), (listed[old], shown))
+            self.assertEqual(b.check(citer, 3), "breach", shown)
+            return
+        if words == "a link":
+            # the link in the heading's words names what it named, so the anchor stands
+            heading_line = next(number for number, line in enumerate((b.root / new).read_text().splitlines(), 1)
+                                if line.startswith("### See"))
+            self.assertEqual(b.check(new, heading_line), "resolves", shown)
+            self.assertIn(base if numbering != "numbers them" else f"{base}-1", names_q, shown)
+        if numbering == "holds":
+            # carried and held there: each citation rewritten there, the old page's entry losing the names, and the
+            # check after the command reads the record as current
+            self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+            self.assertEqual(names_now(b, citer, 3), new, shown)
+            self.assertEqual(b.check(citer, 3), "resolves", shown)
+            self.assertEqual(set(listed.get(old, ())) & {"sec", cited_name, rest_name}, set(), (listed.get(old), shown))
+            self.assertEqual(record_now(b), "the names record is current with no `record-names` after the command",
+                             shown)
+            self.assertEqual(exit_status(result), 0, shown)
+            return
+        # carried and held there under another anchor: the citation not changed under `anchor`, the record keeping
+        # each such name, listed as kept, and the command exiting 1
+        items = [item for item in result["not_changed"] if (item["path"], item["line"]) == (citer, 3)]
+        self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+        kept = {item["name"] for item in result["names_record"].get("kept", [])}
+        self.assertEqual(kept, {f"{old}#{cited_name}", f"{old}#{rest_name}"}, shown)
+        self.assertTrue({cited_name, rest_name} <= set(listed[old]), (listed[old], shown))
+        self.assertNotIn("sec", listed[old], shown)
+        self.assertEqual(exit_status(result), 1, shown)
+        self.assertEqual(b.check(citer, 3), "breach", shown)
 
 
 class RetargetLaws(unittest.TestCase):
@@ -3255,8 +3542,10 @@ class RetargetLaws(unittest.TestCase):
                 if b.own_seen:
                     own.add(number)
         if law == "enough":
-            # rc.23, item 1: the moves whose moved text holds an own link, the six of rc.23 cited by nothing
-            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79, 80} <= own, sorted(own))
+            # rc.23, item 1: the moves whose moved text holds an own link, the six of rc.23 cited by nothing; rc.24,
+            # U4: a section's own link to a heading it carried that the page it went to holds under another anchor (82),
+            # and a link in the words of a heading inside the section (83)
+            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83} <= own, sorted(own))
         # every row that runs `retarget` but rows 5 and 8, which run the command a message names
         self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
                                               if expected[OPERATIONS.index("retarget")] != "n/a"
