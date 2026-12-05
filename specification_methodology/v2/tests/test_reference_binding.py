@@ -4322,16 +4322,24 @@ class NamesRecord(unittest.TestCase):
             page = root / "specification/requirements/STOCK.md"
             page.write_text(page.read_text().replace("## Change record owner\n", "## Ownership of changes\n"))
             report = check_as_found(definition)
-            self.assertEqual(
-                [(path, kind, text) for path, _, kind, text in lines_of(report)],
-                [("stdo_default.names.json", "dead-citation", "specification/requirements/STOCK.md#change-record-owner")],
-            )
-            self.assertTrue(report["breaches"][0]["instead"].startswith(
+            # nothing citing it, the earlier anchor is no breach (rc.22): the record is read as not current, naming
+            # it, the write, and the line written back, which keeps it
+            self.assertEqual(lines_of(report), [])
+            reason = report["invalid"][0]["reason"]
+            self.assertIn("specification/requirements/STOCK.md#change-record-owner; `stdo record-names", reason)
+            self.assertIn("writing its line back as the page's history holds it keeps it", reason)
+            # cited, it is reported at the record, its message giving the alias
+            write(root / "specification/requirements/owners.md", "# Owners\n\nSee [the owner](STOCK.md#change-record-owner).\n")
+            report = check_as_found(definition)
+            found = [item for item in report["breaches"] if item["path"] == "stdo_default.names.json"]
+            self.assertEqual([item["text"] for item in found], ["specification/requirements/STOCK.md#change-record-owner"])
+            self.assertTrue(found[0]["instead"].startswith(
                 'where the heading was renamed, write its earlier anchor as an alias, <a id="change-record-owner"></a>'))
-            # writing again keeps the name, so the report stays until the alias restores it
+            # writing again keeps the name, so the report stays, at the citation and the record, until the alias
+            # restores it
             result = record_names(definition, write=True)
             self.assertEqual(result["kept"], ["specification/requirements/STOCK.md#change-record-owner"])
-            self.assertEqual(len(lines_of(check_as_found(definition))), 1)
+            self.assertEqual(len(lines_of(check_as_found(definition))), 2)
             page.write_text(page.read_text().replace(
                 "## Ownership of changes\n", '## Ownership of changes\n<a id="change-record-owner"></a>\n'))
             record_names(definition, write=True)
@@ -4449,8 +4457,10 @@ class NamesRecord(unittest.TestCase):
 
     def test_a_merge_of_two_rewritten_records_is_repaired_by_the_command(self) -> None:
         """REPAIR11 R-B1: two branches each edit pages and rewrite the record; their merge,
-        conflicted or not, is repaired by running the command again, never by hand, and a
-        name one branch removed without its alias is still reported."""
+        conflicted or not, is repaired by running the command again, never by hand. A name one
+        branch removed without its alias, which nothing cites, leaves the record (rc.22): by that
+        branch's own write where the merge takes its side, or, where a conflict keeps it, by the
+        write after the repair, the check reading the repaired record as not current until then."""
         for second in ("## Lot dates\n\nDates.\n", None):
             with self.subTest(conflict=second is not None), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
@@ -4489,17 +4499,22 @@ class NamesRecord(unittest.TestCase):
                 self.assertTrue(result["written"] or result["current"], result)
                 held = json.loads(names_path(definition).read_text())
                 stock = held["pages"]["specification/requirements/STOCK.md"]
-                self.assertIn("change-record-owner", stock)
                 self.assertIn("ownership-of-changes", stock)
                 if second is not None:
                     self.assertIn("lot-dates", stock)
+                    # the conflict kept the name the renaming branch dropped; nothing cites it, so the check reads
+                    # the repaired record as not current, and the next write drops it
+                    self.assertIn("change-record-owner", stock)
+                    report = check_as_found(definition)
+                    self.assertEqual(lines_of(report), [])
+                    self.assertIn("STOCK.md#change-record-owner", report["invalid"][0]["reason"])
+                    record_names(definition, write=True)
+                    stock = json.loads(names_path(definition).read_text())["pages"]["specification/requirements/STOCK.md"]
                 else:
                     self.assertIn("AK-3", held["ids"])
-                # the name removed without its alias stays reported, at the record
-                self.assertEqual(
-                    [(path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition))],
-                    [("stdo_default.names.json", "dead-citation", "specification/requirements/STOCK.md#change-record-owner")],
-                )
+                self.assertNotIn("change-record-owner", stock)
+                report = check_as_found(definition)
+                self.assertEqual((report["invalid"], lines_of(report)), ([], []))
                 # running it again changes nothing
                 self.assertTrue(record_names(definition, write=True)["current"])
 
@@ -5082,10 +5097,13 @@ class RepairsTheMessagesName(unittest.TestCase):
                     advice = [messages[("specification/requirements/safety.md", 3)]]
                     self.assertIn("rates.md#mooring-rates", advice[0])
                 else:
-                    # each name that moved with the section: its heading and the id's heading under it
+                    # the cited name that moved with the section, its heading; the id's heading under it, which
+                    # nothing cites, leaves the record at the next write (rc.22), the record read as not current
                     advice = [text for (path, line), text in sorted(messages.items())
                               if path == "stdo_default.names.json" and line]
-                    self.assertEqual(len(advice), 2, messages)
+                    self.assertEqual(len(advice), 1, messages)
+                    self.assertIn("billing.md#rate-001-day-rate", messages[("stdo_default.names.json", 0)])
+                    advice.append(messages[("stdo_default.names.json", 0)])
                 for text in advice:
                     self.perform(definition, repair_from(text))
                 self.passes(definition)
@@ -5142,7 +5160,11 @@ class RepairsTheMessagesName(unittest.TestCase):
             write(requirements / "safety.md", "# Safety\n\nFees follow [the bands](billing.md#fee-bands).\n")
             messages = self.messages(definition)
             records = sorted(text for (path, _), text in messages.items() if path == "stdo_default.names.json")
-            self.assertEqual(len(records), 3, messages)  # two headings, and the record not current for the id
+            # the cited heading is kept; the record is read as not current for the id and the two headings nothing
+            # cites, which the next write withdraws and drops (rc.22)
+            self.assertEqual(len(records), 1, messages)
+            self.assertIn("it holds 1 id that no page whose names it keeps declares and nothing outside a record "
+                          "cites, RATE-001, and it holds 2 names", records[0])
             for advice in records:
                 self.perform(definition, repair_from(advice.split("where it was removed on purpose")[1]
                                                      if "where it was removed on purpose" in advice else advice))
@@ -5292,7 +5314,9 @@ class RepairsTheMessagesName(unittest.TestCase):
             # (the owner's decision of 6 December); the line restored before any write, the check passes
             write(safety, self.SAFETY)
             write(page, original.replace("### RATE-001 Day rate\n\nA day.\n", ""))
-            self.assertIn("RATE-001; `stdo record-names", self.messages(definition)[("stdo_default.names.json", 0)])
+            self.assertIn("RATE-001, and it holds 1 name its page no longer holds and nothing outside a record cites, "
+                          "specification/requirements/billing.md#rate-001-day-rate; `stdo record-names",
+                          self.messages(definition)[("stdo_default.names.json", 0)])
             write(page, original)
             self.passes(definition)
 
@@ -6681,14 +6705,16 @@ class FourthColdReview(unittest.TestCase):
             write(root / "specification/PRODUCT.md", self.PRODUCT.replace("## Notes", "## 2. Notes"))
             record_names(definition, write=True)
             write(root / "specification/PRODUCT.md", self.PRODUCT)
-            records = [item for item in self.found(definition, "stdo_default.names.json") if "2-notes" in item["text"]]
-            self.assertEqual(len(records), 1)
-            advice = records[0]["instead"]
-            self.assertTrue(advice.startswith("repair the citers `--cited specification/PRODUCT.md#2-notes` lists"),
-                            advice)
-            self.assertNotIn('<a id="2-notes">', advice)
-            code, text = run_main_as_found(*[*repair_from(advice)[:1], "--definition", str(definition),
-                                             *repair_from(advice)[3:]])
+            # nothing citing it, the leftover numbered name is no breach: the record is read as not current, naming it,
+            # and the write it names drops it (rc.22, the Executive's ruling extending the one-step withdrawal)
+            self.assertEqual([item for item in self.found(definition, "stdo_default.names.json")
+                              if "2-notes" in item["text"]], [])
+            reasons = [item["reason"] for item in check_as_found(definition)["invalid"]]
+            self.assertEqual(len(reasons), 1, reasons)
+            self.assertIn("specification/PRODUCT.md#2-notes; `stdo record-names", reasons[0])
+            self.assertNotIn('<a id="2-notes">', reasons[0])
+            code, text = run_main_as_found(*[*repair_from(reasons[0])[:1], "--definition", str(definition),
+                                             *repair_from(reasons[0])[3:]])
             self.assertEqual(code, 0, text)
             self.passes(definition)
 

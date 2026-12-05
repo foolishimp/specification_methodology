@@ -5778,10 +5778,12 @@ def record_names(
     restore: Iterable[str] = (), rebuild: bool = False,
 ) -> dict[str, Any]:
     """The names record a Product's pages call for: every name they hold now, and each name
-    the record lists that they no longer hold, kept, so the check reports it until an alias
-    restores it or `drop` names it. A dropped name must be one the pages no longer hold and
-    that no citer outside a record still cites. Writes the record only with `write`, and not
-    where a drop or a restore is refused.
+    the record lists that a read page no longer holds, kept while something outside a record
+    cites it, so the check reports it until an alias restores it or `drop` names it, and dropped
+    unasked where nothing does (`_droppable`); a page no declared surface reads is kept, its names
+    with it, until `drop` names it. A dropped name must be one the pages no longer hold and that no
+    citer outside a record still cites. Without `write` the same drops are listed. Writes the
+    record only with `write`, and not where a drop or a restore is refused.
 
     An id that leaves the ids is withdrawn: the record lists it as withdrawn, and it is never
     declared again. It leaves by a drop that names it, or unasked where no page whose names the
@@ -5798,8 +5800,8 @@ def record_names(
     was.
 
     It lists, too, each name of a standard of the basis that a plain citation binds, where
-    `store` holds the basis, and keeps one the basis no longer holds as it keeps a page's; a
-    run that cannot read the basis keeps the record's basis names as they are."""
+    `store` holds the basis, and keeps or drops one the basis no longer holds as it does a page's;
+    a run that cannot read the basis keeps the record's basis names as they are."""
     bound = definition_surfaces(definition)
     record = _read_names(bound)
     path = names_path(bound.definition)
@@ -5853,6 +5855,10 @@ def record_names(
             refused.append(f"{ident}: the names record lists no withdrawn id of that name")
             continue
         restored.append(ident)
+    # a name a read page or the basis no longer holds leaves unasked where nothing outside a record cites it;
+    # one still cited, or whose citers cannot all be listed, is kept
+    unasked_names = set(_droppable(
+        bound, pages, [f"{page}#{name}" for page, name in gone.names + gone.basis], store)) - set(dropped)
     pages_out: dict[str, set[str]] = {page: set(names) for page, names in held.items()}
     for page, names in recorded_pages.items():
         if page in gone.pages:
@@ -5860,7 +5866,8 @@ def record_names(
                 pages_out.setdefault(page, set()).update(names)
             continue
         for name in names:
-            if (page, name) in set(gone.names) and f"{page}#{name}" not in dropped:
+            key = f"{page}#{name}"
+            if (page, name) in set(gone.names) and key not in dropped and key not in unasked_names:
                 pages_out.setdefault(page, set()).add(name)
     # an id leaves the ids only to be withdrawn: dropped, or, unasked, declared by no kept page and cited by
     # nothing outside a record; one still cited, or whose citers cannot all be listed, is held
@@ -5878,7 +5885,7 @@ def record_names(
         for ident in sorted(set(ids) & withdrawn_out)
     ]
     for standard, name in gone.basis:
-        if f"{standard}#{name}" not in dropped:
+        if f"{standard}#{name}" not in dropped and f"{standard}#{name}" not in unasked_names:
             basis.setdefault(standard, set()).add(name)
     added = sorted(
         f"{page}#{name}" for page, names in held.items() for name in names if name not in set(recorded_pages.get(page, ()))
@@ -5886,10 +5893,11 @@ def record_names(
         f"{standard}#{name}" for standard, names in basis.items() for name in names
         if name not in set(recorded_basis.get(standard, ()))
     )
-    kept = sorted(key for key in gone_keys if key not in dropped and key not in unasked)
+    kept = sorted(key for key in gone_keys if key not in dropped and key not in unasked and key not in unasked_names)
     # What leaves the record that no `--drop` named, each with why: a page read now as a place
-    # whose names the record does not keep, such as a superseded record, an id no kept page
-    # declares and nothing cites, a basis name no plain citation binds. The report names each as dropped.
+    # whose names the record does not keep, such as a superseded record, a name a read page or the
+    # basis no longer holds and nothing cites, an id no kept page declares and nothing cites, a basis
+    # name no plain citation binds. The report names each as dropped.
     released: list[dict[str, str]] = []
     for page, names in sorted(recorded_pages.items()):
         if page in dropped:
@@ -5901,7 +5909,8 @@ def record_names(
             released.append({"name": page, "reason": reason})
             continue
         released.extend(
-            {"name": f"{page}#{name}", "reason": reason if page not in held else f"{page} holds it as no name it keeps"}
+            {"name": f"{page}#{name}", "reason": _DROPPED_UNASKED if f"{page}#{name}" in unasked_names
+             else reason if page not in held else f"{page} holds it as no name it keeps"}
             for name in sorted(set(names) - pages_out[page]) if f"{page}#{name}" not in dropped
         )
     released.extend(
@@ -5910,7 +5919,8 @@ def record_names(
         for ident in leaving if ident not in dropped
     )
     released.extend(
-        {"name": f"{standard}#{name}", "reason": "no plain citation of the Product binds it now"}
+        {"name": f"{standard}#{name}", "reason": "the basis no longer holds it, and nothing outside a record cites it"
+         if f"{standard}#{name}" in unasked_names else "no plain citation of the Product binds it now"}
         for standard, names in sorted(recorded_basis.items()) if basis_root is not None
         for name in sorted(set(names) - basis.get(standard, set())) if f"{standard}#{name}" not in dropped
     )
@@ -6053,6 +6063,76 @@ def _withdrawable(
         if not listing and not problem:
             found.append(ident)
     return found
+
+
+# Why a name `record-names` drops unasked leaves the record, as its output says it.
+_DROPPED_UNASKED = "its page no longer holds it, and nothing outside a record cites it"
+
+
+def _droppable(bound: Surfaces, pages: "_Pages", names: Iterable[str], store: Any) -> list[str]:
+    """Of `names`, each a name the names record lists that a read page no longer holds, a heading's
+    anchor, an alias or another `id` or `name`, as `page#name`, or that a standard of the basis no
+    longer holds, as `standard#name`, those `record-names` drops unasked: nothing outside a record
+    cites it, its citers all listed as a drop's refusal lists them. One predicate for the command and
+    for the check's reading of the record as not current, as `_withdrawable` is for an id; a name
+    still cited, or whose citers cannot all be listed, stays. A mention keeps no name. A page no
+    declared surface reads is no read page: it keeps its entry, since `retarget` reads the entry to
+    tell a page that moved from one never there."""
+    found = []
+    for key in sorted(set(names)):
+        listing, problem = _citers_outside_records(bound, pages, key, store)
+        if not listing and not problem:
+            found.append(key)
+    return found
+
+
+def _not_current(
+    bound: Surfaces, unrecorded: list[str], in_basis: bool, on_pages: bool, withdrawable: list[str],
+    droppable: list[str], basis_names: Iterable[str] = (),
+) -> str:
+    """Why the names record is not current, and both ways to make it so: the write, which records
+    the names the pages hold and the record lacks, withdraws each id in `withdrawable` and drops each
+    name in `droppable`; and, for an id or a page's name removed by mistake, its line written back as
+    the page's history holds it, after which that id or name is held again and nothing leaves for it.
+    A name of the basis, in `basis_names`, is no line of the Product's own pages to write back."""
+    parts, does = [], []
+    plural = lambda count, word: f"{count} {word}{'' if count == 1 else 's'}"
+
+    def such(found: list[str]) -> str:
+        """Each id or name that would leave, the first five and how many more where there are more."""
+        if len(found) > 5:
+            return ", ".join(found[:5]) + f" and {len(found) - 5} more"
+        return found[0] if len(found) == 1 else ", ".join(found[:-1]) + " and " + found[-1]
+    if unrecorded:
+        parts.append(
+            f"{len(unrecorded)} names the pages "
+            + ("hold are" if not in_basis else "hold or cite in the basis are" if on_pages else "cite in the basis are")
+            + f" not recorded, such as {unrecorded[0]}")
+    if withdrawable:
+        parts.append(f"it holds {plural(len(withdrawable), 'id')} that no page whose names it keeps declares and "
+                     f"nothing outside a record cites, {such(withdrawable)}")
+    if droppable:
+        holds = "its page no longer holds" if len(droppable) == 1 else "their pages no longer hold"
+        parts.append(f"it holds {plural(len(droppable), 'name')} {holds} and nothing outside a record cites, "
+                     f"{such(droppable)}")
+    kinds = [bool(unrecorded), bool(withdrawable), bool(droppable)]
+    pronoun = lambda found: "it" if len(found) == 1 else "them"
+    if sum(kinds) == 1:
+        does = ["records them" if unrecorded else f"withdraws {pronoun(withdrawable)}" if withdrawable
+                else f"drops {pronoun(droppable)}"]
+    else:
+        does = (["records the names"] if unrecorded else []) + (
+            [f"withdraws the {'id' if len(withdrawable) == 1 else 'ids'}"] if withdrawable else []) + (
+            [f"drops the {'name' if len(droppable) == 1 else 'names'}"] if droppable else [])
+    own = len(withdrawable) + len(set(droppable) - set(basis_names))
+    alone = "id" if withdrawable else "name"
+    written_back = "" if not own else (
+        ", or, where " + ("one was" if own > 1 else "it was" if len(does) == 1 and len(withdrawable) + len(droppable) == 1
+                          else f"the {alone} was")
+        + " removed by mistake, writing its line back as the page's history holds it keeps it")
+    return ("the names record is not current: " + ", and ".join(parts) + f"; `stdo record-names --definition "
+            f"{_word(_shown(bound.definition, bound.root))} --write` "
+            + (", ".join(does[:-1]) + " and " + does[-1] if len(does) > 1 else does[0]) + written_back)
 
 
 def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:
@@ -6320,13 +6400,18 @@ def check_references(
         held, ids = _held_names(bound, pages, targets)
         # the ids `record-names` would withdraw: no breach at the record, but the record is not current
         withdrawable = [] if selected else _withdrawable(bound, pages, record.ids, ids, withdrawn, store)
+        # the names `record-names` would drop unasked, on the pages chosen: no breach at the record either
+        droppable = _droppable(bound, pages, [
+            f"{page}#{name}" for page, name in gone.names if chosen(Path(os.path.normpath(bound.root / page)))
+        ] + ([] if selected else [f"{standard}#{name}" for standard, name in gone.basis]), store)
         found = [
             Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page))
             for page in gone.pages if chosen(Path(os.path.normpath(bound.root / page)))
         ] + [
             Breach(record_shown, record.lines.get((page, name), 1), "dead-citation", f"{page}#{name}", False,
                    _gone_advice(bound, holders, page, name))
-            for page, name in gone.names if chosen(Path(os.path.normpath(bound.root / page)))
+            for page, name in gone.names
+            if chosen(Path(os.path.normpath(bound.root / page))) and f"{page}#{name}" not in droppable
         ] + [
             Breach(record_shown, record.lines.get(("", ident), 1), "dead-citation", ident, False,
                    _gone_advice(bound, holders, "", ident=ident))
@@ -6334,10 +6419,11 @@ def check_references(
         ] + [
             Breach(record_shown, record.lines.get((_BASIS_KEY + standard, name), 1), "dead-citation",
                    f"{standard}#{name}", False, _gone_advice(bound, holders, _BASIS_KEY + standard, name))
-            for standard, name in gone.basis if not selected
+            for standard, name in gone.basis if not selected and f"{standard}#{name}" not in droppable
         ]
         breaches.extend(sorted(found, key=lambda breach: breach.line))
         # current: the record lists every name the pages hold now, and no id `record-names` would withdraw
+        # or name it would drop
         unrecorded = sorted(
             f"{page}#{name}" for page, names in held.items()
             if chosen(Path(os.path.normpath(bound.root / page)))
@@ -6349,25 +6435,10 @@ def check_references(
             for name in names - set(record.basis.get(standard, ()))
         )
         names_standing.update(read=True, unrecorded=len(unrecorded) + len(uncited), gone=len(found))
-        if unrecorded or uncited or withdrawable:
-            parts = []
-            if unrecorded or uncited:
-                parts.append(
-                    f"{len(unrecorded) + len(uncited)} names the pages "
-                    + ("hold are" if not uncited else "hold or cite in the basis are" if unrecorded else "cite in the basis are")
-                    + f" not recorded, such as {(unrecorded or uncited)[0]}")
-            if withdrawable:
-                count = len(withdrawable)
-                parts.append(
-                    f"it holds {count} id{'' if count == 1 else 's'} that no page whose names it keeps declares and "
-                    "nothing outside a record cites, " + (withdrawable[0] if count == 1 else f"such as {withdrawable[0]}"))
-            does = ("records them" if not withdrawable else
-                    "records the names and withdraws the ids" if unrecorded or uncited else
-                    "withdraws it" if len(withdrawable) == 1 else "withdraws them")
-            names_standing["reason"] = (
-                "the names record is not current: " + ", and ".join(parts) + f"; `stdo record-names --definition "
-                f"{_word(_shown(bound.definition, bound.root))} --write` {does}"
-            )
+        if unrecorded or uncited or withdrawable or droppable:
+            names_standing["reason"] = _not_current(bound, unrecorded + uncited, bool(uncited), bool(unrecorded),
+                                                    withdrawable, droppable,
+                                                    {f"{standard}#{name}" for standard, name in gone.basis})
     elif record is not None and record.unreadable:
         names_standing.update(read=False, reason=_unreadable_record(bound, record.problem))
     elif record is not None:
