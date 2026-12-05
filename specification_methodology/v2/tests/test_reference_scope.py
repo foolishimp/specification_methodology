@@ -1972,6 +1972,81 @@ def row_61(b: Bench) -> dict:
             "--cited": "n/a", "retarget": "n/a", "record-names": "n/a"}
 
 
+def removed_id(b: Bench, cited: bool) -> tuple[str, str]:
+    """A page declaring REQ-LOAN-001 and REQ-LOAN-002 at list items, and a page citing the first, and, where
+    `cited`, the second; the names record written; then the second's declaration removed."""
+    loans = b.page("loans.md", "# Loans\n\n- REQ-LOAN-001: fees.\n- REQ-LOAN-002: rates.\n")
+    page = b.page("r.md", "# R\n\nFees follow REQ-LOAN-001." + (" Rates follow REQ-LOAN-002." if cited else "") + "\n")
+    b.names()
+    b.page("loans.md", "# Loans\n\n- REQ-LOAN-001: fees.\n")
+    return loans, page
+
+
+def withdrawn_after(b: Bench, ident: str, result: dict) -> str:
+    return ("withdrawn and listed" if kept_withdrawn(b, ident) and ident in result["withdrawn"]
+            else f"not withdrawn: {result['withdrawn']}")
+
+
+def row_62(b: Bench) -> dict:
+    _, page = removed_id(b, cited=True)
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+    at_record = [item for item in check_as_found(b.definition)["breaches"]
+                 if item["path"] == record and item["text"] == "REQ-LOAN-002"]
+    judged = f"{b.judged(page, 3)}, at the citation" + (" and at the record's line" if at_record else "")
+    cited = b.cited("REQ-LOAN-002", page, 3)
+    first = record_names(b.definition, write=True, store=b.store)
+    ids = json.loads(rb.names_path(b.definition).read_text())["ids"]
+    kept = "kept" if "REQ-LOAN-002" in ids and first["withdrawn"] == [] else f"not kept: {first['withdrawn']}"
+    b.page("r.md", "# R\n\nFees follow REQ-LOAN-001.\n")
+    second = record_names(b.definition, write=True, store=b.store)
+    return {"check-references": judged, "--cited": cited, "retarget": "n/a",
+            "record-names": f"{kept}; after the citation is removed, {withdrawn_after(b, 'REQ-LOAN-002', second)}"}
+
+
+def row_63(b: Bench) -> dict:
+    removed_id(b, cited=False)
+    path = rb.names_path(b.definition)
+    before = path.read_bytes()
+    report = check_as_found(b.definition, store=b.store)
+    reasons = [item["reason"] for item in report["invalid"] if item["path"] == path.name]
+    at_record = [item for item in report["breaches"] if item["text"] == "REQ-LOAN-002"]
+    stale = ("the record not current, its reason naming `record-names --write`"
+             if len(reasons) == 1 and reasons[0].startswith("the names record is not current: ") and not at_record
+             and re.search(r"`stdo record-names --definition \S+ --write` withdraws it\Z", reasons[0])
+             else f"reasons {reasons}, breaches at the record {at_record}")
+    dry = record_names(b.definition, store=b.store)
+    listed = ("listed and nothing written" if dry["withdrawn"] == ["REQ-LOAN-002"] and path.read_bytes() == before
+              else f"{dry['withdrawn']}, the record {'unchanged' if path.read_bytes() == before else 'written'}")
+    code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+    names = ("withdrawn and listed, without `--drop`"
+             if code == 0 and "withdraw, never declared again: REQ-LOAN-002" in output and kept_withdrawn(b, "REQ-LOAN-002")
+             else f"exit {code}: {output}")
+    after = check_as_found(b.definition, store=b.store)
+    clean = "no breach" if after["valid"] and after["breaches"] == [] and after["invalid"] == [] else render_text(after)
+    return {"check-references": f"{stale}; after the write, {clean}", "--cited": "n/a", "retarget": "n/a",
+            "record-names": f"{names}; without `--write`, {listed}"}
+
+
+SUPERSEDED_ADR = ("# ADR-001 Event ledger\n\n| Field | Value |\n|-------|-------|\n| `Status:` | `{status}` |\n\n"
+                  "## Decision\n\nThe ledger holds events.\n\n- DEC-001: one ledger.\n")
+
+
+def row_64(b: Bench) -> dict:
+    folder = "build_tenants/main/design/adrs"
+    b.page("ADR-001-event-ledger.md", SUPERSEDED_ADR.format(status="active"), folder=folder)
+    page = b.page("r.md", "# R\n\nThe ledger follows DEC-001.\n")
+    b.names()
+    b.page("ADR-001-event-ledger.md", SUPERSEDED_ADR.format(status="superseded"), folder=folder)
+    first = record_names(b.definition, write=True, store=b.store)
+    ids = json.loads(rb.names_path(b.definition).read_text())["ids"]
+    kept = "kept while cited" if "DEC-001" in ids and "DEC-001" not in first["withdrawn"] else f"not kept: {first['withdrawn']}"
+    out = {"check-references": b.judged(page, 3), "--cited": b.cited("DEC-001", page, 3), "retarget": "n/a"}
+    b.page("r.md", "# R\n\nThe ledger.\n")
+    second = record_names(b.definition, write=True, store=b.store)
+    out["record-names"] = f"{kept}; after the citation is removed, {withdrawn_after(b, 'DEC-001', second)}"
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2013,7 +2088,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 62)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 65)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3238,12 +3313,14 @@ class RemedyLaw(unittest.TestCase):
             "the cited heading was never on the page, so no renamed heading is known to write the alias after; "
             "the message gives the alias only where the heading was renamed"),
         "choice of what a page holds": (
-            (26, 27, 33, 37, 39),
+            (26, 27, 33, 37, 39, 62),
             "the remedy is a choice among the ids, labels, headings or files a page holds, which the author makes"),
         "citers to repair": (
-            (56,),
+            (56, 62),
             "a repeated heading's numbered anchor the names record lists, gone where an earlier heading of its words "
-            "was renamed: its citers are repaired by the alias of the heading each means, which the author knows"),
+            "was renamed: its citers are repaired by the alias of the heading each means, which the author knows; an "
+            "id whose declaration is gone and which a page still cites: restoring it or repairing its citers is the "
+            "author's choice"),
         "correct by hand": (
             (6, 53, 54, 59, 60),
             "a path outside the Product's root: the file meant is the author's; in a heading's words, the alias or "
@@ -3586,9 +3663,10 @@ class RecordStates(unittest.TestCase):
         if state.startswith("absent"):
             return [("absent", None, [])]
         if state.startswith("readable"):
+            # with no withdrawn set, as an earlier manager writes it: the id it withdrew is in neither list, since
+            # one in `ids` that no page declares and nothing cites makes the record not current
             bare = json.loads(text)
             del bare["withdrawn"]
-            bare["ids"] = sorted(set(bare["ids"]) | {"REQ-LOAN-002"})
             return [("with withdrawn ids", text.encode(), ["REQ-LOAN-002"]),
                     ("none", (json.dumps(bare, indent=2) + "\n").encode(), [])]
         if state.startswith("merged"):
