@@ -1,0 +1,861 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+### the definition declares ./build_tenants/default/payload/, a payload tree whose standards/ holds SPEC_METHOD.md
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/payload/standards/GLOSSARY.md#defined-terms
+add: build_tenants/default/payload/standards/GLOSSARY.md#glossary
+add: build_tenants/default/payload/standards/SPEC_METHOD.md#requirement-categories-and-classification
+add: build_tenants/default/payload/standards/SPEC_METHOD.md#spec-method
+add: specification/requirements/c.md#c
+add: specification/requirements/h.md#h
+add: specification/requirements/h.md#under-glossary-defined-terms
+drop, no longer kept: ACTIVATION#acquisition: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#admission: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#applicability: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#closed-result-and-reuse: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#context-construction-under-an-envelope: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#disposition: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#hard-stops: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#staleness-of-derived-surfaces: no plain citation of the Product binds it now
+drop, no longer kept: ACTIVATION#work-state-and-restart: no plain citation of the Product binds it now
+drop, no longer kept: EVALUATION#acceptance: no plain citation of the Product binds it now
+drop, no longer kept: EVALUATION#when-a-finding-blocks-promotion: no plain citation of the Product binds it now
+drop, no longer kept: EXECUTIVE_BASELINE#attention-cycle: no plain citation of the Product binds it now
+drop, no longer kept: EXECUTIVE_BASELINE#profile-terms: no plain citation of the Product binds it now
+drop, no longer kept: PRODUCT_DEFINITION#collective-reference-frame-basis: no plain citation of the Product binds it now
+drop, no longer kept: REFERENCE_FRAME#operational-full-coverage: no plain citation of the Product binds it now
+drop, no longer kept: SDLC_DEFAULTS#selected-default-flow: no plain citation of the Product binds it now
+drop, no longer kept: SPEC_METHOD#requirement-categories-and-classification: no plain citation of the Product binds it now
+drop, no longer kept: TICKETS#carrier-selection: no plain citation of the Product binds it now
+drop, no longer kept: TICKETS#recorded-judgment-and-owner-ruling-continuity: no plain citation of the Product binds it now
+declared, not yet written, so no names recorded: build_tenants/default/design
+stdo_default.names.json written: 7 added, 19 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+declared, not yet written, so not read: build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### build_tenants/default/payload/standards/GLOSSARY.md renamed by hand to LEXICON.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/h.md:3: dead-citation: GLOSSARY, Defined terms: first keep the heading's anchor: write <a id="under-glossary-defined-terms"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the member's name to the standard that holds the heading now, or remove the citation: build_tenants/default/payload/standards/GLOSSARY.md, the method's standard of that name, does not exist
+stdo_default.names.json:8: dead-citation: build_tenants/default/payload/standards/GLOSSARY.md: rewrite by hand each place that names it in the words of a heading, specification/requirements/h.md:3, after writing that heading's anchor as an alias, <a id="<earlier anchor>"></a>, on the line directly after it, beside any alias already there, since no command rewrites the words an anchor is made from; then, where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md` drops it: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 2 names the pages hold are not recorded, such as build_tenants/default/payload/standards/LEXICON.md#defined-terms; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 2 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 1 not read
+declared, not yet written, so not read: build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=2]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.21/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1/releases/v3.3.0-rc.21/standards",
+    "read": true
+  },
+  "breach_count": 2,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "first keep the heading's anchor: write <a id=\"under-glossary-defined-terms\"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the member's name to the standard that holds the heading now, or remove the citation: build_tenants/default/payload/standards/GLOSSARY.md, the method's standard of that name, does not exist",
+      "kind": "dead-citation",
+      "line": 3,
+      "path": "specification/requirements/h.md",
+      "text": "GLOSSARY, Defined terms"
+    },
+    {
+      "in_code": false,
+      "instead": "rewrite by hand each place that names it in the words of a heading, specification/requirements/h.md:3, after writing that heading's anchor as an alias, <a id=\"<earlier anchor>\"></a>, on the line directly after it, beside any alias already there, since no command rewrites the words an anchor is made from; then, where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md` drops it: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now",
+      "kind": "dead-citation",
+      "line": 8,
+      "path": "stdo_default.names.json",
+      "text": "build_tenants/default/payload/standards/GLOSSARY.md"
+    }
+  ],
+  "by_file": {
+    "specification/requirements/h.md": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    },
+    "stdo_default.names.json": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 13,
+  "files_with_breaches": 2,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [
+    {
+      "path": "stdo_default.names.json",
+      "reason": "the names record is not current: 2 names the pages hold are not recorded, such as build_tenants/default/payload/standards/LEXICON.md#defined-terms; `stdo record-names --definition stdo_default.json --write` records them"
+    }
+  ],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 1,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "reason": "the names record is not current: 2 names the pages hold are not recorded, such as build_tenants/default/payload/standards/LEXICON.md#defined-terms; `stdo record-names --definition stdo_default.json --write` records them",
+    "unrecorded": 2
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/payload/standards/LEXICON.md",
+      "build_tenants/default/payload/standards/SPEC_METHOD.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/default/payload",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 2,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=2]
+### the message at specification/requirements/h.md:3: first keep the heading's anchor: write <a id="under-glossary-defined-terms"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the member's name to the standard that holds the heading now, or remove the citation: build_tenants/default/payload/standards/GLOSSARY.md, the method's standard of that name, does not exist
+### applied: <a id="under-glossary-defined-terms"></a> written on the line directly after specification/requirements/h.md:3
+### applied, as the words say, with the place the case moved it to: GLOSSARY corrected to LEXICON at specification/requirements/h.md:3
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.21/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1/releases/v3.3.0-rc.21/standards",
+    "read": true
+  },
+  "breach_count": 1,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited build_tenants/default/payload/standards/GLOSSARY.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md`: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now",
+      "kind": "dead-citation",
+      "line": 8,
+      "path": "stdo_default.names.json",
+      "text": "build_tenants/default/payload/standards/GLOSSARY.md"
+    }
+  ],
+  "by_file": {
+    "stdo_default.names.json": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 13,
+  "files_with_breaches": 1,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [
+    {
+      "path": "stdo_default.names.json",
+      "reason": "the names record is not current: 3 names the pages hold are not recorded, such as build_tenants/default/payload/standards/LEXICON.md#defined-terms; `stdo record-names --definition stdo_default.json --write` records them"
+    }
+  ],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 1,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "reason": "the names record is not current: 3 names the pages hold are not recorded, such as build_tenants/default/payload/standards/LEXICON.md#defined-terms; `stdo record-names --definition stdo_default.json --write` records them",
+    "unrecorded": 3
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/payload/standards/LEXICON.md",
+      "build_tenants/default/payload/standards/SPEC_METHOD.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/default/payload",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 1,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=2]
+### the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 1
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/payload/standards/LEXICON.md#defined-terms
+add: build_tenants/default/payload/standards/LEXICON.md#glossary
+add: specification/requirements/h.md#under-lexicon-defined-terms
+keep, no longer held and reported by the check: build_tenants/default/payload/standards/GLOSSARY.md
+declared, not yet written, so no names recorded: build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+stdo_default.names.json:8: dead-citation: build_tenants/default/payload/standards/GLOSSARY.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited build_tenants/default/payload/standards/GLOSSARY.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md`: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+declared, not yet written, so not read: build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.21/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1/releases/v3.3.0-rc.21/standards",
+    "read": true
+  },
+  "breach_count": 1,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited build_tenants/default/payload/standards/GLOSSARY.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md`: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now",
+      "kind": "dead-citation",
+      "line": 8,
+      "path": "stdo_default.names.json",
+      "text": "build_tenants/default/payload/standards/GLOSSARY.md"
+    }
+  ],
+  "by_file": {
+    "stdo_default.names.json": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 13,
+  "files_with_breaches": 1,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 1,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/payload/standards/LEXICON.md",
+      "build_tenants/default/payload/standards/SPEC_METHOD.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/default/payload",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 1,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=1]
+### the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 0
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.21/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1/releases/v3.3.0-rc.21/standards",
+    "read": true
+  },
+  "breach_count": 1,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited build_tenants/default/payload/standards/GLOSSARY.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop build_tenants/default/payload/standards/GLOSSARY.md`: the names record lists build_tenants/default/payload/standards/GLOSSARY.md, which no declared surface reads now",
+      "kind": "dead-citation",
+      "line": 8,
+      "path": "stdo_default.names.json",
+      "text": "build_tenants/default/payload/standards/GLOSSARY.md"
+    }
+  ],
+  "by_file": {
+    "stdo_default.names.json": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 13,
+  "files_with_breaches": 1,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 1,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/payload/standards/LEXICON.md",
+      "build_tenants/default/payload/standards/SPEC_METHOD.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/default/payload",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 1,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=1]
+### the command the names record's message names, its placeholder given: stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md build_tenants/default/payload/standards/LEXICON.md --write
+$ stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md build_tenants/default/payload/standards/LEXICON.md --write
+names record: dropped build_tenants/default/payload/standards/GLOSSARY.md
+nothing to rewrite
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 not read
+declared, not yet written, so not read: build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.21/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/store1/releases/v3.3.0-rc.21/standards",
+    "read": true
+  },
+  "breach_count": 0,
+  "breaches": [],
+  "by_file": {},
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 13,
+  "files_with_breaches": 0,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "build_tenants/default/payload/standards/LEXICON.md",
+      "build_tenants/default/payload/standards/SPEC_METHOD.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/increment/remedy-cases/w-plain-heading",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "build_tenants/default/payload",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": true
+}
+[exit=0]
+### the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 0

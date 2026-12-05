@@ -1,0 +1,178 @@
+{
+  "kind": "stdo.atomic-ref-transaction-draft/1",
+  "version": "3.3.0-rc.21",
+  "standing": "draft ref plan of the private cut of 3.3.0-rc.21; not a publication authority. releases/3.3.0-rc.21/tools/ref_transaction.py prepare writes the operative plan, with every object, after the qualification.",
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A",
+      "commit": "e29994055ca40a6023b47a57f30e6377482095e8",
+      "commit_standing": "native commit of the private cut"
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "commit_standing": "commit B of the private cut"
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "commit_standing": "commit B of the private cut"
+    }
+  ],
+  "refs": [
+    {
+      "destination": "refs/heads/main",
+      "commit_role": "carrier, commit B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": "42ccfa23089e820e12b7126814fb76f3c3d11600"
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.0-rc.21",
+      "kind": "cut",
+      "commit_role": "native-A",
+      "commit": "e29994055ca40a6023b47a57f30e6377482095e8",
+      "object": "934d894c5e7af07390c789c71e29f66e57d38f89",
+      "immutable": true,
+      "expected_remote": "",
+      "local_object_location": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/cut-only.git"
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.0",
+      "kind": "selector",
+      "commit_role": "native-A",
+      "commit": "e29994055ca40a6023b47a57f30e6377482095e8",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/specification_methodology/3.3.0",
+      "kind": "rc",
+      "commit_role": "native-A",
+      "commit": "e29994055ca40a6023b47a57f30e6377482095e8",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/specification_methodology/3.3.0",
+      "kind": "release",
+      "commit_role": "native-A",
+      "commit": "e29994055ca40a6023b47a57f30e6377482095e8",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.0-rc.21",
+      "kind": "cut",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.0",
+      "kind": "selector",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/purpose_context/3.3.0",
+      "kind": "rc",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/purpose_context/3.3.0",
+      "kind": "release",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.0-rc.21",
+      "kind": "cut",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.0",
+      "kind": "selector",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/stdo_skills/3.3.0",
+      "kind": "rc",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/stdo_skills/3.3.0",
+      "kind": "release",
+      "commit_role": "source-B",
+      "commit": "6d532fe47cf4f297503739ccb62e1e8d3b77e869",
+      "object": null,
+      "immutable": false,
+      "expected_remote": ""
+    }
+  ],
+  "ref_count": 13,
+  "expected_remote_basis": "Local remote-tracking refs and tags of the source repository as of its last fetch, 2026-11-28 16:34:52 (FETCH_HEAD time); no network read. None of the twelve Product destinations is present there. prepare reads the remote immediately before it runs.",
+  "protected_predecessor_refs": {
+    "refs/tags/specification_methodology/v3.1.0-rc.3": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+    "refs/tags/specification_methodology/v3.1.0-rc.3^{}": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/tags/purpose_context/v3.1.0-rc.3": "d7c8517010a6b60259db528d569377a76afd4f3a",
+    "refs/tags/purpose_context/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375",
+    "refs/tags/stdo_skills/v3.1.0-rc.3": "3725673ffb3e274f8d3ca9d687a502a1c8bf71e9",
+    "refs/tags/stdo_skills/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375"
+  },
+  "answered_questions": [
+    {
+      "id": "carrier",
+      "answer": "The transaction carries refs/heads/main to commit B, which must descend from the remote main it leases.",
+      "basis": "RELEASE section 7 step 7 and the 3.1.0-rc.3 transaction (25 refs, main to its source carrier); releases/3.3.0-rc.21/RELEASE.md, Construction of the cohort.",
+      "consequence": "The freeze 480ef08e936a3fba0c72bf848b5848a0ea6e2834 descends from the last fetched origin/main 42ccfa23089e820e12b7126814fb76f3c3d11600: the work branch merged that fetched origin/main, never local main, at 1c73cbb60, and lacks none of its commits. Commit B, 6d532fe47cf4f297503739ccb62e1e8d3b77e869, made on this branch, descends from the freeze; prepare re-reads the remote main and refuses a carrier that does not descend from it."
+    },
+    {
+      "id": "two-commit",
+      "answer": "Applies: the companions' release indexes and archives derive from the exact installed cut and enter commit B.",
+      "basis": "RELEASE section 7 step 4 and the 3.1.0-rc.3 precedent; decision P4 ships both companions."
+    },
+    {
+      "id": "release-branch",
+      "answer": "Carried: each Product gets refs/heads/rc/<ns>/3.3.0 and refs/heads/release/<ns>/3.3.0, aligned with its selector.",
+      "basis": "RELEASE section 2 (optional convenience carrier) and the 3.1.0-rc.3 transaction, which carried both for every Product."
+    }
+  ]
+}

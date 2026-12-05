@@ -1,0 +1,18 @@
+F...
+======================================================================
+FAIL: test_a_kept_labels_alias (test_reference_scope.RemedyInAHeading.test_a_kept_labels_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2836, in test_a_kept_labels_alias
+    self.assertIn(f"to rename it, rewrite the heading's line to read ## [governance.md](governance.md), whose "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  f"anchor is then governancemd, and write the earlier anchor as an alias, {alias}, "
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "on the line directly after the heading", item["reason"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'to rename it, rewrite the heading\'s line to read ## [governance.md](governance.md), whose anchor is then governancemd, and write the earlier anchor as an alias, <a id="policymd"></a>, on the line directly after the heading' not found in 'the label stands in the words of a heading, whose anchor policymd is made from it, and a rewrite would rename the anchor, so it is kept as written; to rename it, edit the heading by hand, then write the earlier anchor as an alias, <a id="policymd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/handbook.md#policymd specification/requirements/handbook.md#<new anchor> --write`, which rewrites the heading\'s citers'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.257s
+
+FAILED (failures=1)

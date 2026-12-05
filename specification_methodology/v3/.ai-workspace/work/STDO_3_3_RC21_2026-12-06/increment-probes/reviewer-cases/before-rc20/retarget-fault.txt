@@ -1,0 +1,183 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+### wrote specification/requirements/water.md (30 bytes)
+### wrote specification/requirements/a.md (28 bytes)
+### wrote specification/requirements/handbook.md (1201 bytes)
+### wrote specification/requirements/z.md (38 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a.md#a
+add: specification/requirements/handbook.md#handbook
+add: specification/requirements/water.md#rules
+add: specification/requirements/water.md#water
+add: specification/requirements/z.md#z
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+note: specification/requirements/handbook.md:5: ordinal: paragraph 1: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:7: ordinal: paragraph 2: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:9: ordinal: paragraph 3: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:11: ordinal: paragraph 4: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:13: ordinal: paragraph 5: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:15: ordinal: paragraph 6: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:17: ordinal: paragraph 7: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:19: ordinal: paragraph 8: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:21: ordinal: paragraph 9: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:23: ordinal: paragraph 10: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:25: ordinal: paragraph 11: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:27: ordinal: paragraph 12: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+0 breaches in 0 of 13 checked files; 12 notes in 1 files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 12; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+[exit=0]
+### specification/requirements/water.md renamed by hand to ponds.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/a.md:3: dead-citation: water.md: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist
+specification/requirements/handbook.md:3: dead-citation: water.md#rules: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist
+specification/requirements/z.md:3: dead-citation: water.md#rules: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist
+stdo_default.names.json:58: dead-citation: specification/requirements/water.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/ponds.md#rules; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+note: specification/requirements/handbook.md:5: ordinal: paragraph 1: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:7: ordinal: paragraph 2: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:9: ordinal: paragraph 3: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:11: ordinal: paragraph 4: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:13: ordinal: paragraph 5: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:15: ordinal: paragraph 6: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:17: ordinal: paragraph 7: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:19: ordinal: paragraph 8: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:21: ordinal: paragraph 9: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:23: ordinal: paragraph 10: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:25: ordinal: paragraph 11: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:27: ordinal: paragraph 12: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+4 breaches in 4 of 13 checked files; 12 notes in 1 files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 12; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+[exit=2]
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write (every file it writes limited to 1024 bytes)
+{
+  "error": "a defect of the manager, not of the Product, so nothing is judged: OSError: [Errno 27] File too large; the traceback is on standard error"
+}
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/cli.py", line 508, in main
+    result, exit_code = run(arguments)
+                        ~~~^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/cli.py", line 394, in run
+    result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store))
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/retarget.py", line 829, in retarget
+    written = _apply(after, pages)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/retarget.py", line 679, in _apply
+    path.write_bytes(text.encode("utf-8"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+OSError: [Errno 27] File too large
+[exit=2]
+### file specification/requirements/a.md: 28 bytes
+# A
+
+See [water](ponds.md).
+### file specification/requirements/handbook.md: 1024 bytes
+# Handbook
+
+Rates follow [the water rules](ponds.md#rules).
+
+The text of paragraph 1 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 2 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 3 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 4 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 5 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 6 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 7 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 8 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 9 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 10 of the handbook, which the author wrote and has not committed.
+
+The text of paragraph 11 of the handbook, which the author wrote and has not commi
+[no line end]
+### file specification/requirements/z.md: 38 bytes
+# Z
+
+See [the rules](water.md#rules).
+### the names record's ponds/water entries after the refused write: specification/requirements/water.md
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write
+change: specification/requirements/z.md:3: water.md#rules -> ponds.md#rules
+names record: dropped specification/requirements/water.md
+names record: recorded specification/requirements/ponds.md, specification/requirements/ponds.md#rules, specification/requirements/ponds.md#water
+1 citations rewritten in 1 files
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+note: specification/requirements/handbook.md:5: ordinal: paragraph 1: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:7: ordinal: paragraph 2: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:9: ordinal: paragraph 3: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:11: ordinal: paragraph 4: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:13: ordinal: paragraph 5: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:15: ordinal: paragraph 6: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:17: ordinal: paragraph 7: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:19: ordinal: paragraph 8: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:21: ordinal: paragraph 9: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:23: ordinal: paragraph 10: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:25: ordinal: paragraph 11: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+0 breaches in 0 of 13 checked files; 11 notes in 1 files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 11; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+[exit=0]
+### the approval instruction is no longer in specification/requirements/handbook.md
+### variant: handbook.md cut down to 300 bytes before the move's command, so that only the names record is over the limit
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write (every file it writes limited to 1024 bytes)
+{
+  "error": "a defect of the manager, not of the Product, so nothing is judged: OSError: [Errno 27] File too large; the traceback is on standard error"
+}
+OSError: [Errno 27] File too large
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/cli.py", line 508, in main
+    result, exit_code = run(arguments)
+                        ~~~^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/cli.py", line 394, in run
+    result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store))
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20/install-1/manager/lib/python3.13/site-packages/stdo_toolchain/retarget.py", line 831, in retarget
+    record.path.write_text(document, encoding="utf-8")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 27] File too large
+[exit=2]
+### the names record is 1024 bytes
+$ stdo check-references --definition stdo_default.json
+invalid: stdo_default.names.json: the names record is not one the check reads: a merge left it unreadable as JSON; the command reads the names each side lists and writes it again; `stdo record-names --definition stdo_default.json --write` writes it again
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+note: specification/requirements/handbook.md:5: ordinal: paragraph 1: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:7: ordinal: paragraph 2: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+note: specification/requirements/handbook.md:9: ordinal: paragraph 3: a note, not a breach: the check cannot tell from the words whether this cites a place; if it does, cite the element by its id or name, not by its position
+0 breaches in 0 of 13 checked files; 3 notes in 1 files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+notes by kind: ordinal 3; notes never fail the check: read each once, and where one is a real citation, write it as its message says
+[exit=2]

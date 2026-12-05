@@ -1,0 +1,50 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/q.md#q
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### after PRODUCT.md moved by hand and its heading Product Terms renamed Product Vocabulary: expect q.md's message to name stdo retarget
+$ stdo check-references --definition stdo_default.json
+specification/requirements/q.md:3: dead-citation: ../PRODUCT.md#product-terms: where the page moved, `stdo retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write` rewrites every citer of it: specification/PRODUCT.md, which the link's path names, does not exist
+stdo_default.json:60: dead-citation: ./specification/PRODUCT.md: where the page moved, `stdo retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write` rewrites this field and every other citer of it; where it was removed on purpose, remove this field or name another page: specification/PRODUCT.md, which the field's path names, does not exist
+stdo_default.json:69: dead-citation: ./specification/PRODUCT.md: where the page moved, `stdo retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write` rewrites this field and every other citer of it; where it was removed on purpose, remove this field or name another page: specification/PRODUCT.md, which the field's path names, does not exist
+stdo_default.names.json:20: dead-citation: specification/PRODUCT.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/PRODUCT.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/PRODUCT.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/PRODUCT.md`: the names record lists specification/PRODUCT.md, which no declared surface reads now
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+not read: specification/PRODUCT.md: declared, and gone: the names record lists it, so it moved or was removed
+4 breaches in 3 of 9 checked files; checked files by place: authored 7, binding-place 1, located-binding-place 1; 3 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]
+### the command the message names: stdo retarget --definition stdo_default.json specification/PRODUCT.md specification/PRODUCT-moved.md --write
+$ stdo retarget --definition stdo_default.json specification/PRODUCT.md specification/PRODUCT-moved.md --write
+change: specification/requirements/q.md:3: ../PRODUCT.md#product-terms -> ../PRODUCT-moved.md#product-terms; specification/PRODUCT-moved.md holds no heading, alias or id product-terms, which the names record lists under specification/PRODUCT.md: the path alone is rewritten, and the check gives the fragment its remedy
+change: stdo_default.json:60: ./specification/PRODUCT.md -> ./specification/PRODUCT-moved.md
+change: stdo_default.json:69: ./specification/PRODUCT.md -> ./specification/PRODUCT-moved.md
+names record: dropped specification/PRODUCT.md
+names record: recorded specification/PRODUCT-moved.md, specification/PRODUCT-moved.md#product-end-state, specification/PRODUCT-moved.md#product-position, specification/PRODUCT-moved.md#product-vocabulary, specification/PRODUCT-moved.md#project-product
+3 citations rewritten in 2 files
+[exit=0]
+### file specification/requirements/q.md
+# Q
+
+See [the terms](../PRODUCT-moved.md#product-terms).
+### after the command: expect the fragment's own remedy
+$ stdo check-references --definition stdo_default.json
+specification/requirements/q.md:3: dead-citation: ../PRODUCT-moved.md#product-terms: where the heading was renamed, write its earlier anchor as an alias, <a id="product-terms"></a>, on the line directly after it in specification/PRODUCT-moved.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/PRODUCT-moved.md, the page the link's path names, which holds no heading, alias or id product-terms
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]

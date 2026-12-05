@@ -1,0 +1,20 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p08.md#p08
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p08.md:3: dead-citation: gone.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p08.md:5: dead-citation: gone.json: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.json <new page> --write` rewrites every citer of it: specification/requirements/gone.json, which the link's path names, does not exist
+specification/requirements/p08.md:7: dead-citation: gone.markdown: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.markdown <new page> --write` rewrites every citer of it: specification/requirements/gone.markdown, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p08.md:9: dead-citation: gone.htm: where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/gone.htm <new page> --write` rewrites every citer of it: specification/requirements/gone.htm, which the link's path names, does not exist
+specification/requirements/p08.md:13: dead-citation: water.md#pond-weed: where the heading was renamed, write its earlier anchor as an alias, <a id="pond-weed"></a>, on the line directly after it in specification/requirements/water.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id pond-weed
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+5 breaches in 1 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 5, double-declaration 0, unlinked-citation 0
+[exit=1]

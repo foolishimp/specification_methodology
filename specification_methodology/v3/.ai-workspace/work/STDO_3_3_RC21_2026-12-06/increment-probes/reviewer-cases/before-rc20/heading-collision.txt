@@ -1,0 +1,109 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+### wrote specification/requirements/policy.md (31 bytes)
+### wrote specification/requirements/handbook.md (213 bytes)
+### wrote specification/requirements/claims.md (159 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/claims.md#claims
+add: specification/requirements/handbook.md#approval-in-policymd
+add: specification/requirements/handbook.md#approval-in-policymd-1
+add: specification/requirements/handbook.md#expense-approval
+add: specification/requirements/handbook.md#expenses
+add: specification/requirements/handbook.md#handbook
+add: specification/requirements/handbook.md#travel
+add: specification/requirements/handbook.md#travel-approval
+add: specification/requirements/policy.md#policy
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the anchors of specification/requirements/handbook.md, as the installed manager reads them
+  heading at line 1: '# Handbook': anchor handbook; its section opens: '## Travel'
+  heading at line 3: '## Travel': anchor travel; its section opens: '### Approval in policy.md'
+  heading at line 5: '### Approval in policy.md': anchor approval-in-policymd, aliases travel-approval; its section opens: 'Board approval is required.'
+  heading at line 10: '## Expenses': anchor expenses; its section opens: '### Approval in policy.md'
+  heading at line 12: '### Approval in policy.md': anchor approval-in-policymd-1, aliases expense-approval; its section opens: 'Accounting approval is sufficient.'
+### specification/requirements/policy.md renamed by hand to rules.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/handbook.md:5: dead-citation: policy.md: first keep the heading's anchor: write <a id="approval-in-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+specification/requirements/handbook.md:12: dead-citation: policy.md: first keep the heading's anchor: write <a id="approval-in-policymd-1"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+stdo_default.names.json:64: dead-citation: specification/requirements/policy.md: rewrite by hand each place that names it in the words of a heading, specification/requirements/handbook.md:5, specification/requirements/handbook.md:12, after writing that heading's anchor as an alias, <a id="<earlier anchor>"></a>, on the line directly after it, beside any alias already there, since no command rewrites the words an anchor is made from; then, where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/policy.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop specification/requirements/policy.md` drops it: the names record lists specification/requirements/policy.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/rules.md#policy; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the message at specification/requirements/handbook.md:5: first keep the heading's anchor: write <a id="approval-in-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+### applied: <a id="approval-in-policymd"></a> written on the line directly after the heading at specification/requirements/handbook.md:5, beside the alias already there
+### applied, as the words say, with the place the case moved the page to: '### Approval in policy.md' written '### Approval in rules.md' in specification/requirements/handbook.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/handbook.md:12: dead-citation: policy.md: first keep the heading's anchor: write <a id="approval-in-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+stdo_default.names.json:57: dead-citation: specification/requirements/handbook.md#approval-in-policymd-1: where the heading was renamed, write its earlier anchor as an alias, <a id="approval-in-policymd-1"></a>, on the line directly after it in specification/requirements/handbook.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/handbook.md#approval-in-policymd-1` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/handbook.md#approval-in-policymd-1`: the names record lists approval-in-policymd-1, which specification/requirements/handbook.md holds under no name
+stdo_default.names.json:64: dead-citation: specification/requirements/policy.md: rewrite by hand each place that names it in the words of a heading, specification/requirements/handbook.md:12, after writing that heading's anchor as an alias, <a id="<earlier anchor>"></a>, on the line directly after it, beside any alias already there, since no command rewrites the words an anchor is made from; then, where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/policy.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop specification/requirements/policy.md` drops it: the names record lists specification/requirements/policy.md, which no declared surface reads now
+invalid: specification/requirements/handbook.md: alias approval-in-policymd at line 6 is the anchor of the heading at line 12
+invalid: stdo_default.names.json: the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/handbook.md#approval-in-rulesmd; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the anchors of specification/requirements/handbook.md, as the installed manager reads them
+  heading at line 1: '# Handbook': anchor handbook; its section opens: '## Travel'
+  heading at line 3: '## Travel': anchor travel; its section opens: '### Approval in rules.md'
+  heading at line 5: '### Approval in rules.md': anchor approval-in-rulesmd, aliases travel-approval, approval-in-policymd; its section opens: 'Board approval is required.'
+  heading at line 10: '## Expenses': anchor expenses; its section opens: '### Approval in policy.md'
+  heading at line 12: '### Approval in policy.md': anchor approval-in-policymd, aliases expense-approval; its section opens: 'Accounting approval is sufficient.'
+  collision: alias approval-in-policymd at line 6 is the anchor of the heading at line 12
+$ stdo retarget --definition stdo_default.json specification/requirements/policy.md specification/requirements/rules.md
+not changed: specification/requirements/handbook.md:12: policy.md: it stands in the words of a heading, whose anchor approval-in-policymd is made from it, and a rewrite would rename the anchor, so it is not changed; rewrite it by hand in the heading, then write the earlier anchor as an alias, <a id="approval-in-policymd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/handbook.md#approval-in-policymd specification/requirements/handbook.md#<new anchor> --write`, which rewrites the heading's citers
+names record: refused: specification/requirements/policy.md: still cited at specification/requirements/handbook.md:12
+nothing to rewrite
+[exit=1]
+### the reverse direction, from the state after the move: the remedy at the second heading first
+### the message at specification/requirements/handbook.md:12: first keep the heading's anchor: write <a id="approval-in-policymd-1"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+### applied: <a id="approval-in-policymd-1"></a> written on the line directly after the heading at specification/requirements/handbook.md:12, beside the alias already there
+### applied, as the words say, with the place the case moved the page to, at line 12: '### Approval in policy.md\n<a id="expense' written '### Approval in rules.md\n<a id="expense' in specification/requirements/handbook.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/handbook.md:5: dead-citation: policy.md: first keep the heading's anchor: write <a id="approval-in-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+stdo_default.names.json:64: dead-citation: specification/requirements/policy.md: rewrite by hand each place that names it in the words of a heading, specification/requirements/handbook.md:5, after writing that heading's anchor as an alias, <a id="<earlier anchor>"></a>, on the line directly after it, beside any alias already there, since no command rewrites the words an anchor is made from; then, where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/policy.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop specification/requirements/policy.md` drops it: the names record lists specification/requirements/policy.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/handbook.md#approval-in-rulesmd; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the anchors of specification/requirements/handbook.md, as the installed manager reads them
+  heading at line 1: '# Handbook': anchor handbook; its section opens: '## Travel'
+  heading at line 3: '## Travel': anchor travel; its section opens: '### Approval in policy.md'
+  heading at line 5: '### Approval in policy.md': anchor approval-in-policymd, aliases travel-approval; its section opens: 'Board approval is required.'
+  heading at line 10: '## Expenses': anchor expenses; its section opens: '### Approval in rules.md'
+  heading at line 12: '### Approval in rules.md': anchor approval-in-rulesmd, aliases expense-approval, approval-in-policymd-1; its section opens: 'Accounting approval is sufficient.'
+### the message at specification/requirements/handbook.md:5: first keep the heading's anchor: write <a id="approval-in-policymd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/policy.md, which the bare path names, does not exist
+### applied: <a id="approval-in-policymd"></a> written on the line directly after the heading at specification/requirements/handbook.md:5, beside the alias already there
+### applied, as the words say, with the place the case moved the page to, at line 5: '### Approval in policy.md\n<a id="travel' written '### Approval in rules.md\n<a id="travel' in specification/requirements/handbook.md
+$ stdo check-references --definition stdo_default.json
+stdo_default.names.json:64: dead-citation: specification/requirements/policy.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/policy.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/policy.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/policy.md`: the names record lists specification/requirements/policy.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 3 names the pages hold are not recorded, such as specification/requirements/handbook.md#approval-in-rulesmd; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the anchors of specification/requirements/handbook.md, as the installed manager reads them
+  heading at line 1: '# Handbook': anchor handbook; its section opens: '## Travel'
+  heading at line 3: '## Travel': anchor travel; its section opens: '### Approval in rules.md'
+  heading at line 5: '### Approval in rules.md': anchor approval-in-rulesmd, aliases travel-approval, approval-in-policymd; its section opens: 'Board approval is required.'
+  heading at line 10: '## Expenses': anchor expenses; its section opens: '### Approval in rules.md'
+  heading at line 12: '### Approval in rules.md': anchor approval-in-rulesmd-1, aliases expense-approval, approval-in-policymd-1; its section opens: 'Accounting approval is sufficient.'

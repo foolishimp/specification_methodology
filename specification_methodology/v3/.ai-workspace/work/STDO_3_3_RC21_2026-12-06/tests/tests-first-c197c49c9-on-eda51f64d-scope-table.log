@@ -1,0 +1,58 @@
+FFFF.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=59, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2009, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "live: resolves; after the move by hand: [66 chars]mand" != 'live: resolves; after the move by hand: [71 chars]mand'
+- live: resolves; after the move by hand: breach, its message keeping the heading's anchor and naming no command
+?                                                             ^ ^^    ^ -------------------
++ live: resolves; after the move by hand: breach, its message correcting by hand, naming the collision and no command
+?                                                             ^^^^ ^^    ^^^    +        ++++++++++++++++++
+ : Bare path → page, in the words of a heading, where a later heading's words are those words with the page's new path in them; the page moved by hand
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=60, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2009, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "live: resolves; after the move by hand: [66 chars]mand" != 'live: resolves; after the move by hand: [71 chars]mand'
+- live: resolves; after the move by hand: breach, its message keeping the heading's anchor and naming no command
+?                                                             ^ ^^    ^ -------------------
++ live: resolves; after the move by hand: breach, its message correcting by hand, naming the collision and no command
+?                                                             ^^^^ ^^    ^^^    +        ++++++++++++++++++
+ : Bare path → page, in the words of a heading, where an earlier heading's words are those words with the page's new path in them; the page moved by hand
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=60, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2009, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "not changed, exit 1; then breach, and each heading's citer resolves" != "not changed, exit 1, its reason naming the collision; then b[36 chars]lves"
+- not changed, exit 1; then breach, and each heading's citer resolves
++ not changed, exit 1, its reason naming the collision; then breach, and each heading's citer resolves
+?                    +++++++++++++++++++++++++++++++++
+ : Bare path → page, in the words of a heading, where an earlier heading's words are those words with the page's new path in them; the page moved by hand
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=61, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2009, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'breach, its advice as written: name the section by its headi[22 chars]mber' != 'breach, its advice naming the heading that holds the words'
+- breach, its advice as written: name the section by its heading alone, without a number
++ breach, its advice naming the heading that holds the words
+ : Numbered heading (`## 2. Approval`) whose words without the number an earlier heading of the page holds
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.677s
+
+FAILED (failures=4)

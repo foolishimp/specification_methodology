@@ -1,0 +1,22 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+### wrote build_tenants/default/design/adrs/ADR-077.md (116 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/design/adrs/ADR-077.md#adr-077-catalogue-store
+add: build_tenants/default/design/adrs/ADR-077.md#decision
+add: ADR-077
+add: DEC-077
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+### the record: ids ['ADR-077', 'DEC-077'], withdrawn [], loans.md entry gone
+### wrote build_tenants/default/design/adrs/ADR-077.md (120 bytes)
+$ stdo record-names --definition stdo_default.json --write
+drop, no longer kept: build_tenants/default/design/adrs/ADR-077.md: build_tenants/default/design/adrs/ADR-077.md is read as a superseded-record now, whose names the record does not keep
+drop, no longer kept: ADR-077: no page whose names the record keeps declares it now
+drop, no longer kept: DEC-077: no page whose names the record keeps declares it now
+withdraw, never declared again: ADR-077
+withdraw, never declared again: DEC-077
+stdo_default.names.json written: 0 added, 3 dropped
+[exit=0]
+### the record: ids [], withdrawn ['ADR-077', 'DEC-077'], loans.md entry gone

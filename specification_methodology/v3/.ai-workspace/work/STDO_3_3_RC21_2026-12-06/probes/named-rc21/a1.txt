@@ -1,0 +1,22 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/x/X1.md#x1-link-syntax
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json specification/requirements/x/X1.md
+specification/requirements/x/X1.md:3: dead-citation: #absent: where the heading was renamed, write its earlier anchor as an alias, <a id="absent"></a>, on the line directly after it in specification/requirements/x/X1.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/x/X1.md, the page the link's path names, which holds no heading, alias or id absent
+specification/requirements/x/X1.md:5: dead-citation: ../missing.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/missing.md <new page> --write` rewrites every citer of it: specification/requirements/missing.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/x/X1.md:13: dead-citation: ../../PRODUCT.md#nowhere: where the heading was renamed, write its earlier anchor as an alias, <a id="nowhere"></a>, on the line directly after it in specification/PRODUCT.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/PRODUCT.md, the page the link's path names, which holds no heading, alias or id nowhere
+specification/requirements/x/X1.md:17: dead-citation: ../../PRODUCT.md#absent-ref: where the heading was renamed, write its earlier anchor as an alias, <a id="absent-ref"></a>, on the line directly after it in specification/PRODUCT.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/PRODUCT.md, the page the link's path names, which holds no heading, alias or id absent-ref
+4 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/PRODUCT.md#product-owner
+specification/requirements/x/X1.md:7: link: ../../PRODUCT.md#product-owner
+specification/requirements/x/X1.md:9: link: ../../PRODUCT.md#product-owner
+specification/requirements/x/X1.md:11: link: ../../PRODUCT.md#product-owner
+stdo_default.json:60: field: ./specification/PRODUCT.md#product-owner
+4 citations of specification/PRODUCT.md#product-owner
+[exit=0]

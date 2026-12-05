@@ -1,0 +1,73 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+### wrote specification/requirements/loans.md (68 bytes)
+### wrote specification/requirements/c.md (31 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/c.md#c
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-rates
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### wrote specification/requirements/loans.md (37 bytes)
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop 'specification/requirements/loans.md#req-loan-002-rates'
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-rates
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the record's withdrawn ids: ['REQ-LOAN-002']
+### the names record replaced by a JSON document of another shape
+$ stdo check-references --definition stdo_default.json
+invalid: stdo_default.names.json: the names record cannot be read: it is not a names record that stdo record-names writes, of kind stdo.reference-names; the ids it withdrew cannot be recovered from it, so record-names does not write over it: from the Product's root, `git log -- stdo_default.names.json` lists its committed versions and `git restore --source=<commit> -- stdo_default.names.json` restores one, which keeps every withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no earlier record exists, `stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=2]
+$ stdo record-names --definition stdo_default.json
+{
+  "error": "record-names: the names record cannot be read: it is not a names record that stdo record-names writes, of kind stdo.reference-names; the ids it withdrew cannot be recovered from it, so record-names does not write over it: from the Product's root, `git log -- stdo_default.names.json` lists its committed versions and `git restore --source=<commit> -- stdo_default.names.json` restores one, which keeps every withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no earlier record exists, `stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew; nothing written"
+}
+[exit=2]
+$ stdo record-names --definition stdo_default.json --write
+{
+  "error": "record-names: the names record cannot be read: it is not a names record that stdo record-names writes, of kind stdo.reference-names; the ids it withdrew cannot be recovered from it, so record-names does not write over it: from the Product's root, `git log -- stdo_default.names.json` lists its committed versions and `git restore --source=<commit> -- stdo_default.names.json` restores one, which keeps every withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no earlier record exists, `stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew; nothing written"
+}
+[exit=2]
+### the record's withdrawn ids after it: []
+### wrote specification/requirements/loans.md (96 bytes)
+### REQ-LOAN-002, withdrawn, declared again for another requirement
+$ stdo record-names --definition stdo_default.json --write
+{
+  "error": "record-names: the names record cannot be read: it is not a names record that stdo record-names writes, of kind stdo.reference-names; the ids it withdrew cannot be recovered from it, so record-names does not write over it: from the Product's root, `git log -- stdo_default.names.json` lists its committed versions and `git restore --source=<commit> -- stdo_default.names.json` restores one, which keeps every withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no earlier record exists, `stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew; nothing written"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json
+invalid: stdo_default.names.json: the names record cannot be read: it is not a names record that stdo record-names writes, of kind stdo.reference-names; the ids it withdrew cannot be recovered from it, so record-names does not write over it: from the Product's root, `git log -- stdo_default.names.json` lists its committed versions and `git restore --source=<commit> -- stdo_default.names.json` restores one, which keeps every withdrawal that version holds; a withdrawal not yet committed is not recovered so; only where no earlier record exists, `stdo record-names --definition stdo_default.json --write --rebuild-without-withdrawn` writes a new one, forgetting every id it withdrew
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=2]

@@ -1,0 +1,13 @@
+test_canonical_v3_source_and_standalone_package_have_same_members (test_v3_package.StandaloneV3Tests.test_canonical_v3_source_and_standalone_package_have_same_members) ... ok
+test_install_manifest_resolve_and_reinstall_exact_package (test_v3_package.StandaloneV3Tests.test_install_manifest_resolve_and_reinstall_exact_package) ... ok
+test_missing_package_note_cannot_fall_back_to_old_source_note (test_v3_package.StandaloneV3Tests.test_missing_package_note_cannot_fall_back_to_old_source_note) ... ok
+test_tenant_is_never_selected_as_release_root (test_v3_package.StandaloneV3Tests.test_tenant_is_never_selected_as_release_root) ... ok
+test_two_v3_layouts_refuse_before_installation (test_v3_package.StandaloneV3Tests.test_two_v3_layouts_refuse_before_installation) ... ok
+test_v3_consumer_sync_bootstrap_and_explicit_same_line_adoption (test_v3_package.StandaloneV3Tests.test_v3_consumer_sync_bootstrap_and_explicit_same_line_adoption) ... ok
+test_v3_package_cannot_supply_another_major_version (test_v3_package.StandaloneV3Tests.test_v3_package_cannot_supply_another_major_version) ... ok
+test_wrong_manifest_and_tampering_refuse (test_v3_package.StandaloneV3Tests.test_wrong_manifest_and_tampering_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 8.678s
+
+OK

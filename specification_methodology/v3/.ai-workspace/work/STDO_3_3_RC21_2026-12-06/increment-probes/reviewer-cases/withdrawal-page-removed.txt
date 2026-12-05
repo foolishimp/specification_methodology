@@ -1,0 +1,38 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+### wrote specification/requirements/loans.md (68 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-rates
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+### specification/requirements/loans.md removed
+$ stdo record-names --definition stdo_default.json --write
+keep, no longer held and reported by the check: REQ-LOAN-001
+keep, no longer held and reported by the check: REQ-LOAN-002
+keep, no longer held and reported by the check: specification/requirements/loans.md
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+### the record: ids ['REQ-LOAN-001', 'REQ-LOAN-002'], withdrawn [], loans.md entry there
+$ stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md
+keep, no longer held and reported by the check: REQ-LOAN-001
+keep, no longer held and reported by the check: REQ-LOAN-002
+drop: specification/requirements/loans.md
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 1 dropped
+[exit=0]
+### the record: ids ['REQ-LOAN-001', 'REQ-LOAN-002'], withdrawn [], loans.md entry gone
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002
+keep, no longer held and reported by the check: REQ-LOAN-001
+drop: REQ-LOAN-002
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 1 dropped
+[exit=0]
+### the record: ids ['REQ-LOAN-001'], withdrawn ['REQ-LOAN-002'], loans.md entry gone

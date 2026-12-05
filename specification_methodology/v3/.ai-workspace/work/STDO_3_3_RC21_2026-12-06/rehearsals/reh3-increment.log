@@ -1,0 +1,56 @@
+== ids: 7 commands, exits 0 0 0 0 0 0 2 
+== declared-never: 5 commands, exits 0 0 1 1 1 
+== declared-recorded: 6 commands, exits 0 0 0 1 0 1 
+== own-links: 6 commands, exits 0 0 1 0 0 1 
+$ stdo retarget --definition stdo_default.json specification/requirements/a/x.md specification/requirements/b/x.md --write
+change: specification/requirements/c.md:3: a/x.md -> b/x.md
+kept: specification/requirements/b/x.md:3: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/notes.txt: left as written, as a target moved with the text
+names record: recorded specification/requirements/b/x.md, specification/requirements/b/x.md#x
+### file specification/requirements/b/x.md
+== co-move: 7 commands, exits 0 0 0 0 0 0 0 
+== generated-region-markers: 5 commands, exits 0 0 1 0 1 
+== gone-file-cited: 9 commands, exits 0 0 1 0 0 0 2 2 2 
+== withdrawn-reuse: 9 commands, exits 0 0 0 1 0 0 1 1 0 
+== withdrawn-last-of-form: 4 commands, exits 0 0 0 1 
+== withdrawn-restore: 8 commands, exits 0 0 0 1 0 1 0 0 
+== withdrawn-old-shape: 6 commands, exits 0 0 0 0 0 0 
+== withdrawn-merged: 9 commands, exits 0 0 0 0 2 0 1 0 0 
+== unrelated: 6 commands, exits 0 0 0 0 0 2 
+== declaration-gone: 5 commands, exits 0 0 0 0 1 
+== unasked-withdraw: 5 commands, exits 0 0 0 0 0 
+== declared-again: 6 commands, exits 0 0 0 0 1 2 
+== no-record: 3 commands, exits 0 0 0 
+== other-page: 9 commands, exits 0 0 0 2 0 0 0 0 0 
+== moved-page: 9 commands, exits 0 0 0 2 0 0 0 0 0 
+== control: 9 commands, exits 0 0 0 2 0 0 0 0 0 
+== bare-path: 9 commands, exits 0 0 0 2 1 1 2 0 1 
+== angle: 9 commands, exits 0 0 0 2 1 1 2 0 1 
+== folder: 9 commands, exits 0 0 0 1 0 0 0 0 0 
+== own-link: 9 commands, exits 0 0 0 2 1 1 1 0 1 
+== rename: 9 commands, exits 0 0 0 2 1 1 2 0 1 
+== plain-heading: exits 0 0 0 2 2 2 0 1 1 1 0 0 0 0
+  the definition declares ./build_tenants/default/payload/, a payload tree whose standards/ holds SPEC_METHOD.md
+  build_tenants/default/payload/standards/GLOSSARY.md renamed by hand to LEXICON.md
+  the message at specification/requirements/h.md:3: first keep the heading's anchor: write <a id="under-glossary-defined-terms"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the member's name
+  applied: <a id="under-glossary-defined-terms"></a> written on the line directly after specification/requirements/h.md:3
+  applied, as the words say, with the place the case moved it to: GLOSSARY corrected to LEXICON at specification/requirements/h.md:3
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 1
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 0
+  the command the names record's message names, its placeholder given: stdo retarget --definition stdo_default.json build_tenants/default/payload/standards/GLOSSARY.md build_tenants/default/payload/standards/LEXICON.md --write
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 0
+== textlink-heading: exits 0 0 1 2 2 2 0 1 1 1 0 0 0 0
+  specification/requirements/my pond.md renamed by hand to ponds2.md
+  the message at specification/requirements/h.md:3: first keep the heading's anchor: write <a id="see-pmy-pondmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is n
+  applied: <a id="see-pmy-pondmd"></a> written on the line directly after specification/requirements/h.md:3
+  applied, as the words say, with the place the case moved it to: my pond.md corrected to ponds2.md at specification/requirements/h.md:3
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 1
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 1, invalid 0
+  the command the names record's message names, its placeholder given: stdo retarget --definition stdo_default.json 'specification/requirements/my pond.md' specification/requirements/ponds2.md --write
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 0
+== textlink-there: exits 0 0 1 1 2 0 0 0
+  the message at specification/requirements/h.md:3: first keep the heading's anchor: write <a id="see-pmy-pondmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then write the destination in angle brackets
+  applied: <a id="see-pmy-pondmd"></a> written on the line directly after specification/requirements/h.md:3
+  applied: [p](my pond.md) written as [p](<my pond.md>) at specification/requirements/h.md:3
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 1
+  the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 0
+exit 0

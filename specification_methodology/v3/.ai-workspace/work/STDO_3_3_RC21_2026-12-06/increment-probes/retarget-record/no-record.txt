@@ -1,0 +1,16 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite2.md#cite
+add: specification/requirements/fees2.md#fees
+add: specification/requirements/fees2.md#scope
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+### the names record deleted; fees2.md moved by hand
+$ stdo retarget --definition stdo_default.json specification/requirements/fees2.md specification/requirements/moved/fees2.md --write
+change: specification/requirements/cite2.md:3: fees2.md -> moved/fees2.md
+1 citations rewritten in 1 files
+[exit=0]
+### a names record exists after the retarget: no

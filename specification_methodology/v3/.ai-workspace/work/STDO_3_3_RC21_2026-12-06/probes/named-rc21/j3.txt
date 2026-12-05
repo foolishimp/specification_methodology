@@ -1,0 +1,98 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### escaped: An example: \<a id="sample"></a> shows the form. ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### entities: An example: &lt;a id="sample"&gt;&lt;/a&gt; shows the form. ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### codespan: An example: `<a id="sample"></a>` shows the form. ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### fence: An example:  ```html <a id="sample"></a> ``` ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### dataid: <div data-id="sample">An example.</div> ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+### dataidinline: An <span data-id="sample">example</span>. ; recorded: False
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+specification/requirements/sample-probe.md:3: dead-citation: samples.md#sample: where the heading was renamed, write its earlier anchor as an alias, <a id="sample"></a>, on the line directly after it in specification/requirements/samples.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/samples.md, the page the link's path names, which holds no heading, alias or id sample
+1 breaches in 1 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/sample-probe.md#probe
+add: specification/requirements/samples.md#sample
+add: specification/requirements/samples.md#samples
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#out-of-scope
+keep, no longer held and reported by the check: specification/requirements/probes/A09-numbered-heading.md#scope
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+### idelement: An <span id="sample">example</span>. ; recorded: True
+$ stdo check-references --definition stdo_default.json specification/requirements/sample-probe.md
+0 breaches in 0 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

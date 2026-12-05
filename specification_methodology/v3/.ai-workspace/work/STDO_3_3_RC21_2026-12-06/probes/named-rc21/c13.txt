@@ -1,0 +1,5 @@
+$ stdo check-references --definition stdo_default.json build_tenants/default/src/fees.py build_tenants/default/src/grid.js build_tenants/default/src/register.py
+build_tenants/default/src/register.py:2: release-version: 3.3.0-rc.21: the method's release is named only at the basis, constitution.stdo of the Product Definition; call it the basis, or cite its standard by name
+1 breaches in 1 of 3 checked files; checked files by place: authored 3
+by kind: release-version 1, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=1]

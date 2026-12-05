@@ -1,0 +1,28 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p12.md#p12
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p12.md:4: dead-citation: gone-generated.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-generated.md <new page> --write` rewrites every citer of it: specification/requirements/gone-generated.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+1 breaches in 1 of 15 checked files; checked files by place: authored 10, binding-place 1, evidence-record 1, located-binding-place 1, release-record 1, superseded-record 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md#pond-water
+build_tenants/default/CHANGELOG.md:3: link: ../../specification/requirements/water.md#pond-water
+build_tenants/default/design/old-design.md:5: link: ../../../specification/requirements/water.md#pond-water
+build_tenants/default/evidence.md:3: link: ../../specification/requirements/water.md#pond-water
+specification/requirements/p12.md:7: link: water.md#pond-water
+4 citations of specification/requirements/water.md#pond-water
+[exit=0]
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write
+change: specification/requirements/p12.md:7: water.md#pond-water -> ponds.md#pond-water
+kept: build_tenants/default/CHANGELOG.md:3: ../../specification/requirements/water.md#pond-water: a record keeps the history it cites
+kept: build_tenants/default/design/old-design.md:5: ../../../specification/requirements/water.md#pond-water: a record keeps the history it cites
+kept: build_tenants/default/evidence.md:3: ../../specification/requirements/water.md#pond-water: a record keeps the history it cites
+names record: dropped specification/requirements/water.md
+names record: recorded specification/requirements/ponds.md, specification/requirements/ponds.md#pond-water, specification/requirements/ponds.md#search-and-replace-with-regular-expressions, specification/requirements/ponds.md#water
+1 citations rewritten in 1 files
+[exit=0]

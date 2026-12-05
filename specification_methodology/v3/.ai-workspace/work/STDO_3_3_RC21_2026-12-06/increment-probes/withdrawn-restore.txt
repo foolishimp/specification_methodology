@@ -1,0 +1,62 @@
+$ stdo --version
+stdo 3.3.0rc21
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite.md#cite
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-terms
+add: specification/requirements/other.md#ops-001-only
+add: specification/requirements/other.md#other
+add: OPS-001
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop specification/requirements/loans.md#req-loan-002-terms
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-terms
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+### --restore of REQ-LOAN-001, which is held, not withdrawn: expect a refusal, exit 1, and the record unchanged
+$ stdo record-names --definition stdo_default.json --write --restore REQ-LOAN-001
+refused: REQ-LOAN-001: the names record lists no withdrawn id of that name
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json not written: a drop or a restore is refused
+[exit=1]
+### the record unchanged: yes
+### --restore of REQ-LOAN-002: expect it held again, exit 0
+$ stdo record-names --definition stdo_default.json --write --restore REQ-LOAN-002
+restore: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 0 dropped
+[exit=0]
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'pages', 'ids', 'basis']
+withdrawn None
+ids ['OPS-001', 'REQ-LOAN-001', 'REQ-LOAN-002']
+### no page declares it: expect it reported at the names record, exit 1
+$ stdo check-references --definition stdo_default.json
+stdo_default.names.json:67: dead-citation: REQ-LOAN-002: where its declaration was deleted by mistake, restore that line as the page's history holds it, at the element it declared, since an id is never renamed or reused and so is never declared at another element; where it was removed on purpose, repair the citers `--cited REQ-LOAN-002` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002`: the names record lists REQ-LOAN-002 and no page declares it
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+### declared at another element after the restore and the record written: expect record-names exit 0 and the check passing, exit 0; nothing tells the restored element from another
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/loans.md#req-loan-002-penalties
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

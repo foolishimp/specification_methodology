@@ -1,0 +1,56 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p23.md#p23
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p23.md:3: dead-citation: water.md#/nothing: where the heading was renamed, write its earlier anchor as an alias, <a id="/nothing"></a>, on the line directly after it in specification/requirements/water.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id /nothing
+specification/requirements/p23.md:7: dead-citation: my data.json: write the destination in angle brackets, [b](<my data.json>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read; 1 destinations not checked
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+not checked: specification/requirements/p23.md:5: https://example.com/specification/requirements/water.md: an external URL, which the check does not follow
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md#/nothing
+{
+  "error": "--cited specification/requirements/water.md#/nothing: nothing names no heading, alias or id of specification/requirements/water.md, and no citation the check reads names it; a heading renamed without an alias leaves its citers as dead citations, which check-references and --cited list"
+}
+[exit=2]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md
+specification/requirements/p23.md:3: link: water.md#/nothing
+specification/requirements/p23.md:9: link: water.md?{x}
+specification/requirements/p23.md:11: link: water.md#pond-water
+3 citations of specification/requirements/water.md
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/my data.json
+specification/requirements/p23.md:7: link: my data.json
+1 citations of specification/requirements/my data.json
+[exit=0]
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write
+change: specification/requirements/p23.md:9: water.md?{x} -> ponds.md?{x}
+change: specification/requirements/p23.md:11: water.md#pond-water -> ponds.md#pond-water
+not changed: specification/requirements/p23.md:3: water.md#/nothing: specification/requirements/ponds.md holds no heading, alias or id /nothing
+names record: refused: specification/requirements/water.md: still cited at specification/requirements/p23.md:3
+2 citations rewritten in 1 files
+[exit=1]
+$ stdo retarget --definition stdo_default.json specification/requirements/my data.json specification/requirements/records.json --write
+change: specification/requirements/p23.md:7: my data.json -> records.json
+1 citations rewritten in 1 files
+[exit=0]
+### file specification/requirements/p23.md
+# P23
+
+[a](water.md#/nothing)
+
+[e](https://example.com/specification/requirements/water.md)
+
+[b](records.json)
+
+<a href="ponds.md?{x}">c</a>
+
+[ok](ponds.md#pond-water)

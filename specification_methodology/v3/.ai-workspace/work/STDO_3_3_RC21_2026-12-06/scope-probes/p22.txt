@@ -1,0 +1,106 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/folder-surface/x.md#x
+add: specification/requirements/p22.md#p22
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p22.md:3: dead-citation: /specification/requirements/water.md#pond-water: write the path from this page, [a](water.md#pond-water): a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file
+specification/requirements/p22.md:5: dead-citation: water-{x}.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/water-{x}.md' <new page> --write` rewrites every citer of it: specification/requirements/water-{x}.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p22.md:5: dead-citation: data-{x}.json: where the file moved, `stdo retarget --definition stdo_default.json 'specification/requirements/data-{x}.json' <new page> --write` rewrites every citer of it: specification/requirements/data-{x}.json, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 16 checked files; checked files by place: authored 14, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md#pond-water
+specification/requirements/p22.htm:1: link: water.md#pond-water
+specification/requirements/p22.md:3: link: /specification/requirements/water.md#pond-water
+specification/requirements/p22.md:12: link: water.md#pond-water
+3 citations of specification/requirements/water.md#pond-water
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md
+specification/requirements/p22.htm:1: link: water.md#pond-water
+specification/requirements/p22.md:3: link: /specification/requirements/water.md#pond-water
+specification/requirements/p22.md:7: link: water.md
+specification/requirements/p22.md:12: link: water.md#pond-water
+4 citations of specification/requirements/water.md
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/data.json
+specification/requirements/p22.htm:1: link: data.json
+specification/requirements/p22.md:7: link: data.json
+specification/requirements/p22.md:9: link: data.json
+specification/requirements/p22.md:12: link: data.json
+4 citations of specification/requirements/data.json
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/folder-surface
+0 citations of specification/folder-surface
+[exit=0]
+### water.md moved to ponds.md
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write
+change: specification/requirements/p22.htm:1: water.md#pond-water -> ponds.md#pond-water
+change: specification/requirements/p22.md:3: /specification/requirements/water.md#pond-water -> ponds.md#pond-water
+change: specification/requirements/p22.md:7: water.md -> ponds.md
+change: specification/requirements/p22.md:12: water.md#pond-water -> ponds.md#pond-water
+not changed: specification/requirements/p22.txt:1: water.md#pond-water: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+not changed: specification/requirements/p22.yaml:1: water.md#pond-water: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+names record: kept specification/requirements/water.md: still named, in a form the check does not read, at specification/requirements/p22.txt:1, specification/requirements/p22.yaml:1
+4 citations rewritten in 2 files
+[exit=1]
+### data.json moved to records.json
+$ stdo retarget --definition stdo_default.json specification/requirements/data.json specification/requirements/records.json --write
+change: specification/requirements/p22.htm:1: data.json -> records.json
+change: specification/requirements/p22.md:7: data.json -> records.json
+change: specification/requirements/p22.md:9: data.json -> records.json
+change: specification/requirements/p22.md:12: data.json -> records.json
+not changed: specification/requirements/p22.md:9: data.json: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+not changed: specification/requirements/p22.txt:1: data.json: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+not changed: specification/requirements/p22.yaml:2: data.json: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+4 citations rewritten in 2 files
+[exit=1]
+### specification/folder-surface moved to specification/folder-moved
+$ stdo retarget --definition stdo_default.json specification/folder-surface specification/folder-moved --write
+not changed: stdo_default.json:72: ./specification/folder-surface: a form the check does not read, so not changed; rewrite it by hand where it names the old place
+nothing to rewrite
+[exit=1]
+### file specification/requirements/p22.md
+# P22
+
+[a](ponds.md#pond-water)
+
+<a href="water-{x}.md">b</a> and <a href="data-{x}.json">b2</a>
+
+<video src="ponds.md"></video> <video src="records.json"></video>
+
+<records.json> and data.json in prose.
+
+<!-- frame-common:start -->
+See [g](ponds.md#pond-water) and [g2](records.json).
+<!-- frame-common:end -->
+### the definition's specification surfaces
+['./specification/requirements/', './specification/folder-surface/']
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/ponds.md#pond-water
+add: specification/requirements/ponds.md#search-and-replace-with-regular-expressions
+add: specification/requirements/ponds.md#water
+keep, no longer held and reported by the check: specification/folder-surface/x.md
+keep, no longer held and reported by the check: specification/requirements/water.md
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design, specification/folder-surface
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p22.md:5: dead-citation: water-{x}.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/water-{x}.md' <new page> --write` rewrites every citer of it: specification/requirements/water-{x}.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p22.md:5: dead-citation: data-{x}.json: where the file moved, `stdo retarget --definition stdo_default.json 'specification/requirements/data-{x}.json' <new page> --write` rewrites every citer of it: specification/requirements/data-{x}.json, which the link's path names, does not exist
+stdo_default.names.json:26: dead-citation: specification/folder-surface/x.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/folder-surface/x.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/folder-surface/x.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/folder-surface/x.md`: the names record lists specification/folder-surface/x.md, which no declared surface reads now
+stdo_default.names.json:63: dead-citation: specification/requirements/water.md: rewrite by hand each place that names it in a form the check does not read, specification/requirements/p22.txt:1, specification/requirements/p22.yaml:1; then, where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md` drops it: the names record lists specification/requirements/water.md, which no declared surface reads now
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+not read: specification/folder-surface: declared, not yet written
+4 breaches in 2 of 15 checked files; checked files by place: authored 13, binding-place 1, located-binding-place 1; 3 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design, specification/folder-surface
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 4, double-declaration 0, unlinked-citation 0
+[exit=1]

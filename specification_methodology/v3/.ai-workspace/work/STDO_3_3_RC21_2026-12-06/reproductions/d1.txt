@@ -1,0 +1,31 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/delivery.md#delivery
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+### the two files missing
+$ stdo check-references --definition stdo_default.json
+specification/requirements/delivery.md:3: dead-citation: delivery-instructions.json: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/delivery-instructions.json <new page> --write` rewrites every citer of it: specification/requirements/delivery-instructions.json, which the link's path names, does not exist
+specification/requirements/delivery.md:5: dead-citation: notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/notes.txt, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 10 checked files; checked files by place: authored 8, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]
+### the two files created
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/delivery-instructions.json
+specification/requirements/delivery.md:3: link: delivery-instructions.json
+1 citations of specification/requirements/delivery-instructions.json
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited notes.txt
+specification/requirements/delivery.md:5: link: notes.txt
+1 citations of specification/requirements/notes.txt
+[exit=0]

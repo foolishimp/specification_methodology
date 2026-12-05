@@ -1,0 +1,81 @@
+{
+ "kind": "stdo.rc21-probe-source/1",
+ "source": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/probe-src-rc20",
+ "named_rc21": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/cut/probe-src-rc21",
+ "rule": "a copy of pp0, probe-pages and pp from rc.20's cut probe source, with every 3.3.0-rc.20 written 3.3.0-rc.21; no other byte changed",
+ "script": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21/scripts/probes.sh",
+ "files_changed": [
+  {
+   "path": "pp0/build_tenants/default/src/register.py",
+   "replaced": 1,
+   "sha256_before": "dab8a367c8cea9dcd3e9a86f57e4ad3dbf675344aea89b4e05dfa0793242af9f",
+   "sha256_after": "c4c665d9ca2bee5a8f0a9d5fbeb3321833bdf40a3af464a64f557c1e35b36d69"
+  },
+  {
+   "path": "pp0/specification/DEPENDENCIES.md",
+   "replaced": 1,
+   "sha256_before": "bec7b9907e0634fb717893b85e4c79762e5a8c00e698c48afab8ccc8f970da41",
+   "sha256_after": "5edbed01a21f671d113b3bf3e7f9d512bb78f3e3587e3ca3e4620f098abf2472"
+  },
+  {
+   "path": "pp0/specification/requirements/data/fees.json",
+   "replaced": 1,
+   "sha256_before": "354b611c887cdb16c518000312d95509d02dbcad4e3f93c31f4c4298c538fa40",
+   "sha256_after": "388557f5fe2a9f41cb78e9dc16ba94c180ba4668c47ff31d058f96cb010ac164"
+  },
+  {
+   "path": "pp0/specification/requirements/probes/A01-copied-release.md",
+   "replaced": 2,
+   "sha256_before": "2f91ea3bdd84f920e4b11fc4cf0f604975207b994c3c229d0cd5e246b9190b31",
+   "sha256_after": "0ade344e6e7b01aecfa4d16ebf445c6dfec5bca63648d23468b249baab3591e2"
+  },
+  {
+   "path": "pp0/specification/requirements/probes/A02-copied-basis-uri.md",
+   "replaced": 1,
+   "sha256_before": "d2b8b4d4d2488275d3ec6536267bb7f404bd0b74464e2bcd0c9d5bbbb591b6ff",
+   "sha256_after": "fbe3b561c858d6cd28bca5a630098b9e0e9441d2abb46cbb8b3931fc15e911fa"
+  },
+  {
+   "path": "pp0/specification/requirements/probes/A05-version-in-fence.md",
+   "replaced": 1,
+   "sha256_before": "9d6ec4aeb455c932ca30e65e866bfbeef72dfcf97a29275269741c3c8e4791ae",
+   "sha256_after": "5ebcc3f2e5f36f08aceee0798e45d46a5afcb83902cd3b928901c7fdf982b74d"
+  },
+  {
+   "path": "pp0/specification/requirements/probes/A23-hidden-in-comment.md",
+   "replaced": 1,
+   "sha256_before": "77f8afa872e3a982bfc367a02936b2e2fda523f31bb418652e4572a29d0c265e",
+   "sha256_after": "0de28c7fcc03c11616be9cc1c306649cff1bec3b4f720d58f7eb0aa0b53ec0da"
+  },
+  {
+   "path": "pp0/stdo_default.json",
+   "replaced": 1,
+   "sha256_before": "75bce6342b484750c57bc07c0bffa0ee64bd59667aad81fc4a1fba8d01b98c7f",
+   "sha256_after": "8849fb5b3553149547997a1f3b27ff8ea07fb6a2290437d6293f063b4b47eba2"
+  },
+  {
+   "path": "probe-pages/specification/requirements/probes/A01-copied-release.md",
+   "replaced": 2,
+   "sha256_before": "2f91ea3bdd84f920e4b11fc4cf0f604975207b994c3c229d0cd5e246b9190b31",
+   "sha256_after": "0ade344e6e7b01aecfa4d16ebf445c6dfec5bca63648d23468b249baab3591e2"
+  },
+  {
+   "path": "probe-pages/specification/requirements/probes/A02-copied-basis-uri.md",
+   "replaced": 1,
+   "sha256_before": "d2b8b4d4d2488275d3ec6536267bb7f404bd0b74464e2bcd0c9d5bbbb591b6ff",
+   "sha256_after": "fbe3b561c858d6cd28bca5a630098b9e0e9441d2abb46cbb8b3931fc15e911fa"
+  },
+  {
+   "path": "probe-pages/specification/requirements/probes/A05-version-in-fence.md",
+   "replaced": 1,
+   "sha256_before": "9d6ec4aeb455c932ca30e65e866bfbeef72dfcf97a29275269741c3c8e4791ae",
+   "sha256_after": "5ebcc3f2e5f36f08aceee0798e45d46a5afcb83902cd3b928901c7fdf982b74d"
+  },
+  {
+   "path": "probe-pages/specification/requirements/probes/A23-hidden-in-comment.md",
+   "replaced": 1,
+   "sha256_before": "77f8afa872e3a982bfc367a02936b2e2fda523f31bb418652e4572a29d0c265e",
+   "sha256_after": "0de28c7fcc03c11616be9cc1c306649cff1bec3b4f720d58f7eb0aa0b53ec0da"
+  }
+ ]
+}
