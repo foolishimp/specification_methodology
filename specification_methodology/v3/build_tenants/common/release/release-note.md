@@ -465,6 +465,11 @@ listed with the reason. Changes in this cut an adopter can meet:
   mention still names it, exiting 1;
   the check then reports the kept name, with the mention, until the mention
   is rewritten.
+- `stdo retarget` finds the moved text by the move, whether or not anything
+  cites it: the page or section at the new place, or, where none is named,
+  at the one other page that holds its anchor now, each section of a split
+  page so. A moved section's own link to its old page keeps naming the old
+  page, save one to the moved heading or a heading the section carried.
 - `stdo retarget --write` changes, in the names record, only the entries of
   the pages a move names: each name the move carried leaves the old page,
   and each page it went to is recorded as it stands. It records no other
@@ -672,7 +677,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 324,938 words, 80 files |
+| whole payload | 456,324 words, 77 files | 325,010 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 292,119 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
