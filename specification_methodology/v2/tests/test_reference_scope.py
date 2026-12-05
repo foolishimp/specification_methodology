@@ -3615,16 +3615,26 @@ def state_rows(page: Path | None = None) -> list[tuple[str, ...]]:
     rows = []
     for line in table.splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
-        if line.startswith("| ") and len(cells) == 6 and cells[0] not in ("State", "---"):
+        if line.startswith("| ") and len(cells) == 7 and cells[0] not in ("State", "---"):
             rows.append(tuple(cells))
     return rows
 
 
 STATES = state_rows()
-STATE_COLUMNS = ("check-references", "--cited", "record-names", "rebuild", "retarget --write")
+STATE_COLUMNS = ("check-references", "--cited", "record-names", "rebuild", "retarget --write", "an id to withdraw")
 LOANS_PAGE = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Terms\n\nTerms.\n\n## Spare\n\nSpare.\n"
 # a command that writes over the record, other than the one that names the loss
 WRITES_OVER = re.compile(r"`stdo record-names(?![^`]*--rebuild-without-withdrawn)[^`]*--write[^`]*`")
+
+
+def text_lists(data: bytes) -> tuple[list[str], list[str]]:
+    """A record's ids and withdrawn ids as its text holds them, line by line, conflict marks or not."""
+    text = data.decode("utf-8", "replace")
+    lists = []
+    for key in ("ids", "withdrawn"):
+        section = re.search(rf'^  "{key}": \[\n((?:.*\n)*?)  \]', text, re.M)
+        lists.append(sorted(set(re.findall(r'"([^"\n]+)"', section.group(1)))) if section else [])
+    return lists[0], lists[1]
 
 
 def withdrawn_shown(text: str) -> list[str]:
@@ -3655,6 +3665,76 @@ class RecordStates(unittest.TestCase):
         self.assertEqual(json.loads(text)["withdrawn"], ["REQ-LOAN-002"])
         self.assertIn("spare", json.loads(text)["pages"][f"{REQ}/loans.md"])
         return b, text
+
+    def product_to_withdraw(self, root: Path) -> tuple[Bench, str]:
+        """The same Product, its record also holding REQ-LOAN-003, whose declaration, a list item, was removed
+        after the record was written, and which nothing cites: the id the next write withdraws."""
+        b, _ = self.product(root)
+        loans = b.root / REQ / "loans.md"
+        loans.write_text(loans.read_text(encoding="utf-8") + "\n- REQ-LOAN-003: rates.\n", encoding="utf-8")
+        self.assertEqual(record_names(b.definition, write=True)["refused"], [])
+        loans.write_text(loans.read_text(encoding="utf-8").replace("\n- REQ-LOAN-003: rates.\n", ""), encoding="utf-8")
+        text = rb.names_path(b.definition).read_text(encoding="utf-8")
+        self.assertIn("REQ-LOAN-003", json.loads(text)["ids"])
+        return b, text
+
+    def withdrawal(self, base: Path, b: Bench, index: int, data: bytes | None) -> str:
+        """What each command does with REQ-LOAN-003 on one record of a state."""
+        ident = "REQ-LOAN-003"
+        written_definition, written_record = self.fresh(base, b, f"withdraw-write-{index}", data)
+        code, output = run_main_as_found("record-names", "--definition", str(written_definition), "--write")
+        after = written_record.read_bytes() if written_record.exists() else None
+        if data is None:
+            written = json.loads(after) if code == 0 and after else {}
+            return ("none held, so the first write withdraws none"
+                    if written and ident not in written["ids"] and written.get("withdrawn", []) == []
+                    else f"absent: exit {code}: {output}")
+        if code == 2:
+            definition, record = self.fresh(base, b, f"withdraw-dry-{index}", data)
+            dry, said = run_main_as_found("record-names", "--definition", str(definition))
+            return ("refused before any id is judged; none withdrawn"
+                    if after == data and dry == 2 and record.read_bytes() == data and ident not in said
+                    else f"refused: exit {dry}: {said}")
+        written = json.loads(after)
+        parts = []
+        definition, record = self.fresh(base, b, f"withdraw-check-{index}", data)
+        reasons = [item["reason"] for item in check_as_found(definition)["invalid"] if item["path"] == record.name]
+        reason = reasons[0] if reasons else ""
+        parts.append("the check: " + (
+            "the record not current, naming `record-names --write`" if reason.startswith(
+                "the names record is not current") and f"cites, {ident}; `stdo record-names" in reason
+            and reason.endswith("--write` withdraws it") else
+            "invalid, naming record-names to repair it" if "merge" in reason and WRITES_OVER.search(reason) else
+            f"{reason or 'valid'}"))
+        dry, said = run_main_as_found("record-names", "--definition", str(definition))
+        unchanged = record.read_bytes() == data
+        parts.append("`record-names` lists its withdrawal and writes nothing"
+                     if dry == 0 and f"withdraw, never declared again: {ident}" in said and unchanged else
+                     "`record-names` lists it kept and writes nothing"
+                     if dry == 0 and f"keep, no longer held and reported by the check: {ident}" in said and unchanged
+                     else f"`record-names` exit {dry}: {said}")
+        if code == 0 and ident in written.get("withdrawn", []) and ident not in written["ids"]:
+            parts.append("`--write` withdraws it")
+        elif code == 0 and ident in written["ids"]:
+            # kept by a merged record's repair: the next write, on the record now readable, withdraws it
+            again, more = run_main_as_found("record-names", "--definition", str(written_definition), "--write")
+            final = json.loads(written_record.read_bytes())
+            parts.append("`--write` repairs the record keeping it, and the next `--write` withdraws it"
+                         if again == 0 and ident in final.get("withdrawn", []) and ident not in final["ids"]
+                         else f"`--write` kept it, then exit {again}: {more}")
+        else:
+            parts.append(f"`--write` exit {code}: {output}")
+        definition, record = self.fresh(base, b, f"withdraw-retarget-{index}", data)
+        root = definition.parent
+        (root / REQ / "water.md").rename(root / REQ / "ponds.md")
+        before = text_lists(data)
+        try:
+            retarget(definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=True)
+            moved = text_lists(record.read_bytes())
+            parts.append("`retarget` withdraws none" if moved == before else f"`retarget`: {before} then {moved}")
+        except StdoError as exc:
+            parts.append(f"`retarget` refused: {exc}")
+        return "; ".join(parts)
 
     @staticmethod
     def variants(state: str, text: str) -> list[tuple[str, bytes | None, list[str]]]:
@@ -3763,6 +3843,9 @@ class RecordStates(unittest.TestCase):
                            "the record not changed" if after == data else "the record's entries changed")
                 cells["retarget --write"].append(f"{Bench.outcome(result, f'{REQ}/c.md', 3)}, exit {exit_status(result)}; "
                                                  f"{written}")
+            b, text = self.product_to_withdraw(base / "to-withdraw")
+            for index, (variant, data, withdrawn) in enumerate(self.variants(state, text)):
+                cells["an id to withdraw"].append(self.withdrawal(base, b, index, data))
         return {column: same(*values) for column, values in cells.items()}
 
     def test_each_command_on_each_state(self) -> None:
