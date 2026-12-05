@@ -4779,8 +4779,9 @@ def _citation_remedy(
     alias that keeps the heading's anchor, before it (`_heading_remedy`)."""
     correction = (_ambiguous_advice(citation, targets.ambiguous(citation), root, basis_root)
                   or _dead_advice(citation, root, basis_root, moved, heading_map))
+    # an anchor made from text no heading's words hold, an `id` or `name` value, holds no citation
     reading = moved.anchor_reading(citation) if moved is not None else None
-    return correction if reading is None else _heading_remedy(reading, correction)
+    return _heading_remedy(reading, correction) if reading else correction
 
 
 def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, basis_root: Path | None) -> str:
@@ -4885,7 +4886,7 @@ def _dead_reason(
         if not exists:
             # a standard of the method's own tree, gone from it: its move rewrites the member's name,
             # and an alias in the gone page would name a page that is not there
-            gone = f"{citation.label or place}, the method's standard of that name, does not exist"
+            gone = f"{place}, the method's standard of that name, does not exist"
             if by_hand:
                 return "correct the member's name to the standard that holds the heading now, or remove the citation: " + gone
             return (f"where the standard was renamed in its folder, `{getattr(moved, 'command', 'stdo retarget')} "
@@ -5905,14 +5906,16 @@ def check_references(
         def in_headings(old: Path) -> list[tuple[Path, Citation]]:
             # each citation of `old` in text an anchor of its page is made from, which no command rewrites
             return [(path, citation) for path in _mention_pages(bound, pages) for citation in citations_of(path)
-                    if citation.target == old and moved.anchor_reading(citation) is not None]
+                    if citation.target == old and moved.anchor_reading(citation)]
 
         def gone_page_advice(page: str) -> str:
             old = Path(os.path.normpath(bound.root / page))
             mentions, headings = [], [(path, citation.line) for path, citation in in_headings(old)]
             for path, match, line in _mention_matches(bound, pages, old, spans(old)):
-                # a mention in text an anchor is made from is rewritten by hand after the heading's alias
-                (headings if _anchor_reads(path, pages.texts[path], match.span()) else mentions).append((path, line))
+                # a mention in a heading's words is rewritten by hand after the heading's alias; one in an
+                # `id` or `name` value, which no heading's words hold, is any other mention
+                (headings if _anchor_reading(path, pages.texts[path], match.span(), line) else mentions).append(
+                    (path, line))
             return _gone_advice(bound, holders, page, mentions=[
                 f"{_shown(path, bound.root)}:{line}" for path, line in mentions
             ], headings=[f"{_shown(path, bound.root)}:{line}" for path, line in sorted(headings)])

@@ -611,12 +611,13 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
         if move.kind == "page" and old_alive and (len(match.groups()) < 2 or not match[2]
                                                    or match[2] in (rb._Targets().anchors(move.old) or ())):
             continue  # it names a place the old page still holds
-        # a mention in a heading's words: rewritten by hand, after the alias that keeps the heading's anchor
+        # a mention in a heading's words: rewritten by hand, after the alias that keeps the heading's anchor; one
+        # in an `id` or `name` value, which no heading's words hold, is any other mention
         reading = rb._anchor_reading(path, pages.texts[path], match.span(), line)
         plan.not_changed.append({
             "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
-            "reason": ("a form the check does not read, so not changed; rewrite it by hand where it names the old place"
-                       if reading is None else "a form the check does not read; " + _in_heading(bound, path, reading)),
+            "reason": ("a form the check does not read; " + _in_heading(bound, path, reading) if reading else
+                       "a form the check does not read, so not changed; rewrite it by hand where it names the old place"),
             "rule": "mention",
         })
 
