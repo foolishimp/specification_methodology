@@ -1,4 +1,4 @@
-# STDO Skills 3.3.0-rc.18 package and migration
+# STDO Skills 3.3.0-rc.19 package and migration
 
 This release target has Product identity
 `urn:stdo:product-definition:stdo-skills` and an explicit relation to the exact
@@ -6,12 +6,12 @@ native Method, Purpose Context, and optional visual Product. Matching version
 suffixes do not merge their Product identities or assessment claims.
 
 Acquire the native Method through its manager with the native Getting Started,
-New Project. The published native manifest is `stdo-v3.3.0-rc.18-manifest.json`,
-SHA-256 `9007a888f6b2ef13c332d66d8f4553a1f1de5e42bd9e7a73306f4727ea0c1bca`.
-This Product is delivered in its own archive, `stdo-skills-v3.3.0-rc.18.zip`,
+New Project. The published native manifest is `stdo-v3.3.0-rc.19-manifest.json`,
+SHA-256 `9895cfdfa8140b7a34b2aab4ce6f1c72657853a98a4fb1fe9ba0e3dedd8a8918`.
+This Product is delivered in its own archive, `stdo-skills-v3.3.0-rc.19.zip`,
 whose single root is `stdo_skills/`. Purpose Context is delivered in
-`stdo-purpose-context-v3.3.0-rc.18.zip`, whose single root is `purpose_context/`.
-The external `cohort-release-v3.3.0-rc.18.json` binds each archive by its bytes
+`stdo-purpose-context-v3.3.0-rc.19.zip`, whose single root is `purpose_context/`.
+The external `cohort-release-v3.3.0-rc.19.json` binds each archive by its bytes
 and digest. Obtain all assets from the same immutable release, verify their
 published identities before extraction, and extract the two archives side by
 side. The `stdo_skills` directory is an inventoried package (`INVENTORY.json`);
@@ -47,7 +47,7 @@ roots. Do not delete broad host directories or rewrite legacy receipts. Historic
 change global registrations or existing Product definitions.
 
 Purpose Context preserves old exact entries in its source catalog and adds
-separate Python and SDLC entries for the actual native 3.3.0-rc.18 cut. Follow
+separate Python and SDLC entries for the actual native 3.3.0-rc.19 cut. Follow
 [Getting Started](GETTING_STARTED.md) to select the actual purpose/query. Both
 entries are unassessed: a delivery reports `covered: false` until an applicable
 external assessment binds the exact index, corpus and query. A new query
@@ -58,7 +58,7 @@ Automatic host pickup and general effectiveness are claimed only where actually
 observed.
 
 The source Purpose Context manifest includes historical entries; the portable
-release manifest selects only the two 3.3.0-rc.18 entries. The release package's
+release manifest selects only the two 3.3.0-rc.19 entries. The release package's
 dependency declaration pins that actual portable tree. Its inventory records the
 transformation from the source dependency declaration, and Purpose Context's
 `SOURCE_RELATION.json` records its catalog projection. Use the final package pin
