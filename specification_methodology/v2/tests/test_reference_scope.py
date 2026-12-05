@@ -27,6 +27,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.parse import unquote, urlsplit
 
 from stdo_toolchain import commonmark
 from stdo_toolchain import reference_binding as rb
@@ -2255,6 +2256,152 @@ def row_72(b: Bench) -> dict:
             "record-names": names}
 
 
+# rc.23, item 1: a moved text's own links, the text cited by nothing. A section `## Sec` holding a link to a page of
+# another folder, moved by hand from a/P.md to b/deep/Q.md, as rc.22's closing read found it.
+SECTION = "## Sec\n\nSee [x](../other/x.md).\n"
+
+
+def own_link_row(b: Bench, moving) -> dict:
+    """A row whose moved text holds one own link to other/x.md: `moving(b)` makes the page and moves its text by
+    hand, returning the page as it stood, a check of the link where it stands after the move by hand, and the
+    `retarget` runs with the place the link then stands at."""
+    out: dict = {}
+    page, line, before_move, run = moving(b)
+    target = f"{REQ}/other/x.md"
+    out["check-references"] = f"live: {before_move[0]}; after the move by hand: "
+    out["--cited"] = f"live: {before_move[1]}; after the move by hand: "
+    out["record-names"] = before_move[2]
+    out["check-references"] += b.check(page, line)
+    out["--cited"] += b.cited(target, page, line)
+    out["retarget"] = run()
+    return out
+
+
+def row_73(b: Bench) -> dict:
+    def moving(b: Bench):
+        b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+        old = b.page("P.md", f"# P\n\n{SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+        new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+        b.names()
+        before = (b.check(old, 5), b.cited(f"{REQ}/other/x.md", old, 5), b.recorded(old))
+        b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+        b.page("Q.md", f"# Q\n\nQ text.\n\n{SECTION}", folder=f"{REQ}/b/deep")
+
+        def run() -> str:
+            result = b.retarget(f"{old}#sec", f"{new}#sec")
+            return f"{b.outcome(result, new, 7)}{b.status(result)}; then {b.after(new, 7)}"
+        return new, 7, before, run
+    return own_link_row(b, moving)
+
+
+def row_74(b: Bench) -> dict:
+    b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+    b.file(f"{REQ}/a/notes.txt")
+    words = "## Sec\n\nSee [g](gone.md).\n\nSee [n](notes.txt).\n\n### See <../other/x.md>\n\nT.\n"
+    old = b.page("P.md", f"# P\n\n{words}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(old, 7), b.check(old, 9))}; dead: {b.check(old, 5)}",
+           "--cited": same(b.cited(f"{REQ}/a/gone.md", old, 5), b.cited(f"{REQ}/a/notes.txt", old, 7),
+                           b.cited(f"{REQ}/other/x.md", old, 9)),
+           "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.remove(f"{REQ}/a/notes.txt")
+    b.file(f"{REQ}/b/deep/notes.txt")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{words}", folder=f"{REQ}/b/deep")
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    out["retarget"] = (f"the dead link {b.outcome(result, new, 7)}, the file's link {b.outcome(result, new, 9)}, "
+                       f"the path in angle brackets {b.outcome(result, new, 11)}{b.status(result)}; then the dead link "
+                       f"is a {b.after(new, 7)}, the file's link {b.check(new, 9)}, and the path in angle brackets is a "
+                       f"{b.check(new, 11)}")
+    return out
+
+
+def row_75(b: Bench) -> dict:
+    def moving(b: Bench):
+        b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+        old = b.page("P.md", "# P\n\nSee [x](../other/x.md).\n", folder=f"{REQ}/a")
+        b.names()
+        before = (b.check(old, 3), b.cited(f"{REQ}/other/x.md", old, 3), b.recorded(old))
+        new = f"{REQ}/b/deep/P.md"
+        b.move(old, new)
+
+        def run() -> str:
+            result = b.retarget(old, new)
+            return f"{b.outcome(result, new, 3)}{b.status(result)}; then {b.after(new, 3)}"
+        return new, 3, before, run
+    return own_link_row(b, moving)
+
+
+def row_76(b: Bench) -> dict:
+    def moving(b: Bench):
+        b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+        old = b.page("P.md", "# P\n\nSee [x](../other/x.md).\n", folder=f"{REQ}/a")
+        b.names()
+        before = (b.check(old, 3), b.cited(f"{REQ}/other/x.md", old, 3), b.recorded(old))
+        new = f"{REQ}/b/deep/a/P.md"
+        b.move(f"{REQ}/a", f"{REQ}/b/deep/a")
+
+        def run() -> str:
+            folder = b.retarget(f"{REQ}/a", f"{REQ}/b/deep/a")
+            record = rb.names_path(b.definition).name
+            gone = [item for item in check_as_found(b.definition, store=b.store)["breaches"]
+                    if item["path"] == record and item["text"] == old]
+            named = COMMAND.search(gone[0]["instead"]) if len(gone) == 1 else None
+            words = shlex.split(named[1]) if named else []
+            by = ("by the command the names record's line names" if words[1:2] == ["retarget"] and old in words
+                  and "<new page>" in named[1] else f"the record's line names {gone}")
+            result = b.retarget(old, new)
+            return (f"the folder's move: {b.outcome(folder, new, 3)}{b.status(folder)}; the page's own move, {by}: "
+                    f"{b.outcome(result, new, 3)}{b.status(result)}; then {b.after(new, 3)}")
+        return new, 3, before, run
+    return own_link_row(b, moving)
+
+
+def row_77(b: Bench) -> dict:
+    b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+    old = b.page("P.md", f"# P\n\n{SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/a")
+    b.names()
+    target = f"{REQ}/other/x.md"
+    out = {"check-references": f"live: {b.check(old, 5)}; after the move by hand: ", "--cited": b.cited(target, old, 5),
+           "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{SECTION}", folder=f"{REQ}/a")
+    out["check-references"] += b.check(new, 7)
+    out["--cited"] = same(out["--cited"], b.cited(target, new, 7))
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    out["retarget"] = f"{b.outcome(result, new, 7)}{b.status(result)}; then {b.after(new, 7)}"
+    return out
+
+
+def row_78(b: Bench) -> dict:
+    """Two moves naming no new place, each of a text nothing cites: the section by its anchor, and a page split
+    by hand, its one section moved to another folder and the page removed."""
+    b.page("x.md", "# X\n\nText.\n", folder=f"{REQ}/other")
+    old = b.page("P.md", f"# P\n\n{SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    split = b.page("S.md", "# S\n\n## Part\n\nSee [x](../other/x.md).\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/b/deep")
+    parts = b.page("T.md", "# T\n\nT text.\n", folder=f"{REQ}/b/deep")
+    b.names()
+    target = f"{REQ}/other/x.md"
+    out = {"check-references": f"live: {same(b.check(old, 5), b.check(split, 5))}; after the move by hand: ",
+           "--cited": f"live: {same(b.cited(target, old, 5), b.cited(target, split, 5))}; after the move by hand: ",
+           "record-names": same(b.recorded(old), b.recorded(split))}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{SECTION}", folder=f"{REQ}/b/deep")
+    b.remove(split)
+    b.page("T.md", "# T\n\nT text.\n\n## Part\n\nSee [x](../other/x.md).\n", folder=f"{REQ}/b/deep")
+    out["check-references"] += same(b.check(new, 7), b.check(parts, 7))
+    out["--cited"] += same(b.cited(target, new, 7), b.cited(target, parts, 7))
+    runs = []
+    for moved, at in ((f"{old}#sec", new), (split, parts)):
+        result = b.retarget(moved, None)
+        runs.append(f"{b.outcome(result, at, 7)}{b.status(result)}; then {b.after(at, 7)}")
+    out["retarget"] = same(*runs)
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2296,7 +2443,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 73)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 79)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -2837,7 +2984,7 @@ class LawBench(Bench):
 
     def __init__(self, root: Path, test: unittest.TestCase, law: str) -> None:
         super().__init__(root)
-        self.test, self.law, self.seen = test, law, 0
+        self.test, self.law, self.seen, self.own_seen = test, law, 0, 0
 
     def files(self) -> dict[str, bytes]:
         return {path.relative_to(self.root).as_posix(): path.read_bytes()
@@ -2890,15 +3037,83 @@ class LawBench(Bench):
         return result
 
 
+    def moved_text(self, old: str, new: str | None) -> list[tuple[str, set[int] | None]]:
+        """Where the moved text stands now, read from the move's arguments and the pages, not from `retarget`'s
+        plan: each page with the lines of the moved section, or None for the page whole. A move of a folder,
+        another file or an id moves no page's text of its own."""
+        old_page, hashed, anchor = old.partition("#")
+        if not rb._markdown(self.root / old_page):
+            return []
+        pages = [path.relative_to(self.root).as_posix() for path in sorted(self.root.rglob("*.md"))]
+        targets = rb._Targets()
+
+        def holders(name: str) -> list[str]:
+            return [page for page in pages if page != old_page and name in (targets.anchors(self.root / page) or ())]
+
+        if new is not None:
+            new_page, new_hashed, new_anchor = new.partition("#")
+            placed = [(new_page, rb._anchor_slug(new_anchor) if new_hashed else None)]
+        elif hashed:
+            if anchor in (targets.anchors(self.root / old_page) or ()):
+                return []  # the old page still holds it: no move is known
+            placed = [(page, anchor) for page in holders(anchor)][:1] if len(holders(anchor)) == 1 else []
+        else:
+            if (self.root / old_page).exists():
+                return []
+            record = json.loads(rb.names_path(self.definition).read_text(encoding="utf-8")) if rb.names_path(
+                self.definition).is_file() else {}
+            placed = [(holders(name)[0], name) for name in record.get("pages", {}).get(old_page, ())
+                      if len(holders(name)) == 1]
+        found = []
+        for page, name in placed:
+            if not rb._markdown(self.root / page) or not (self.root / page).is_file():
+                continue
+            text = (self.root / page).read_text(encoding="utf-8")
+            found.append((page, None if name is None else rb._section_lines(text.splitlines(), {name})))
+        return found
+
+    def own_links(self, old: str, new: str | None) -> dict[tuple[str, int], str]:
+        """Each relative link of the moved text, by its page and line, with the page or file it named from the old
+        place: the moved page itself where it named that, otherwise its path read from the old page's folder."""
+        old_page = old.partition("#")[0]
+        own = {}
+        for page, lines in self.moved_text(old, new):
+            bound = rb.definition_surfaces(self.definition)
+            if self.root / page not in rb._read_pages(bound).texts:
+                # a page the definition declares, read where its rewritten fields will declare it
+                bound = rb.definition_surfaces(self.definition, moved=(self.root / old_page, self.root / page))
+            read = rb._read_pages(bound)
+            if self.root / page not in read.texts:
+                continue
+            basis_root, _ = rb._basis_root(bound, self.store)
+            member = rb._members(read.labels, basis_root, bound.root, bound)
+            found, _ = rb._citations(bound, read, self.root / page, basis_root, member, rb._Targets())
+            for citation in found:
+                if citation.form != "link" or citation.rooted or citation.target == self.root / page:
+                    continue
+                if lines is not None and citation.line not in lines:
+                    continue
+                path = unquote(urlsplit(citation.text.strip("<>")).path)
+                if not path:
+                    continue
+                named = os.path.normpath(Path(old_page).parent / path)
+                if named == old_page and old_page == old and not (self.root / old_page).exists():
+                    named = new.partition("#")[0] if new else page
+                own[(page, citation.line)] = Path(named).as_posix()
+        return own
+
     def enough(self, old: str, new: str | None) -> dict | str:
         """`retarget` rewrites enough: each citation of the old place the check reads before the
         command, as `--cited` of the old place lists it, names after the write the new place, or, where
-        none is named, resolves; unless the command lists it as kept or not changed under a rule the
+        none is named, resolves; and each relative link of the moved page or section, cited or not, names
+        after the write from the new place what it named from the old (`own_links`, read from the move and the
+        pages before the command); unless the command lists it as kept or not changed under a rule the
         design page's Move items declare. Each item kept or not changed carries such a rule."""
         try:
             citers = {(item["path"], item["line"]) for item in cited_by(self.definition, old, store=self.store)["citations"]}
         except StdoError:
             citers = set()
+        own = self.own_links(old, new)
         result = super().retarget(old, new)
         self.seen += 1
         if isinstance(result, str):
@@ -2929,6 +3144,14 @@ class LawBench(Bench):
                 self.test.assertIn(place, naming, f"{path}:{line} names no new place\n{shown}")
             else:
                 self.test.assertNotIn(place, dead, f"{path}:{line} is dead\n{shown}")
+        for (path, line), named in sorted(own.items()):
+            if (path, line) in listed:
+                continue
+            found, _ = self.citations(path, line)
+            self.test.assertIn(self.root / named, {citation.target for citation in found if citation.form == "link"},
+                               f"the own link at {path}:{line} names from the new place another target than {named}"
+                               f"\n{shown}")
+        self.own_seen += len(own)
         return result
 
 
@@ -2954,6 +3177,7 @@ class RetargetLaws(unittest.TestCase):
 
     def over_every_move(self, law: str) -> None:
         seen = []
+        own = set()
         for number, form, *expected in ROWS:
             if expected[OPERATIONS.index("retarget")] == "n/a":
                 continue
@@ -2961,6 +3185,11 @@ class RetargetLaws(unittest.TestCase):
                 b = LawBench(Path(temporary), self, law)
                 globals()[f"row_{number}"](b)
                 seen.extend([number] * b.seen)
+                if b.own_seen:
+                    own.add(number)
+        if law == "enough":
+            # rc.23, item 1: the moves whose moved text holds an own link, the six of rc.23 cited by nothing
+            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78} <= own, sorted(own))
         # every row that runs `retarget` but rows 5 and 8, which run the command a message names
         self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
                                               if expected[OPERATIONS.index("retarget")] != "n/a"
@@ -3429,9 +3658,12 @@ class RemedyBench(Bench):
         page, _, anchor = place.partition("#")
         values = {}
         if "<new page>" in written:
-            if page not in self.moves:
+            # a page in a folder the row moved moved with it (rc.23)
+            moved = self.moves.get(page) or next((into + page[len(folder):] for folder, into in self.moves.items()
+                                                  if page.startswith(folder.rstrip("/") + "/")), None)
+            if moved is None:
                 return [("by hand", f"no move of {page} is known: the new place is the author's")]
-            values["new_page"] = self.moves[page]
+            values["new_page"] = moved
         if "<new anchor>" in written:
             if anchor not in self.renamed.get(page, {}):
                 return [("by hand", f"no rename of {place} is known: the new anchor is the author's")]
@@ -3592,15 +3824,15 @@ class RemedyLaw(unittest.TestCase):
         "in a heading's words, then choice of what a page holds": (
             (47,), "the heading's alias is applied; the id or label meant is the author's choice"),
         "in a heading's words, then path corrected to where the row moved it": (
-            (43,),
-            "the heading's alias is applied; the moved page's own path in angle brackets names, from the new place, a "
-            "page that was never there, so no move fills the correction: the page meant is the one it named from the "
+            (43, 74),
+            "the heading's alias is applied; the moved page's or section's own path in angle brackets names, from the new "
+            "place, a page that was never there, so no move fills the correction: the page meant is the one it named from the "
             "old place"),
         "mistyped or moved": (
-            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 44),
+            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 44, 78),
             "the row removed the page rather than moving it, so the branch for a moved page has no new place"),
         "mistyped or moved, its other branch": (
-            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 43, 44, 48, 50, 51, 71),
+            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 43, 44, 48, 50, 51, 71, 75, 76, 78),
             "the branch for a mistyped path or a page removed on purpose names the citers to repair by hand"),
         "moved": (
             (4, 13, 15, 16, 19, 22, 31, 43, 44),
@@ -3612,9 +3844,9 @@ class RemedyLaw(unittest.TestCase):
         "numbered heading, its words by hand": (
             (55, 61), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
-            (1, 12, 13, 15, 30, 36, 40), "the names record never listed the page, so the page meant is the author's"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78), "the names record never listed the page, so the page meant is the author's"),
         "never listed, its command": (
-            (1, 12, 13, 15, 30, 36, 40), "no move of a page the names record never listed is known"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78), "no move of a page the names record never listed is known"),
     }
 
     def test_each_printed_remedy_applied_as_written_over_every_row(self) -> None:
