@@ -476,6 +476,16 @@ listed with the reason. Changes in this cut an adopter can meet:
   page and withdraws or restores no id, lists each change, and its dry run
   lists the same; a record not as `record-names` writes it is left as it
   is, and the command exits 1.
+- `stdo retarget` of a section carries the headings inside it: each
+  citation of a name such a heading makes is rewritten to the page the
+  section went to where that page holds the name, and `--write` drops the
+  name from the old page's entry in the names record, so the check after
+  the move reads the record as current. A carried name the page holds
+  under another anchor, as where the heading's words repeat an earlier
+  heading's there, stays in the record, and its citations are left as
+  written and listed, exit 1, each naming its remedy: an alias of its own
+  for the heading meant. Where no new place is named and two other pages,
+  or none, hold the section's anchor, nothing is carried.
 - `stdo retarget` renames no anchor. In a heading's words, which its anchor
   is made from, a link's label that opens with the old page's name is kept
   as written and listed as kept, its destination still rewritten and the
@@ -568,6 +578,12 @@ listed with the reason. Changes in this cut an adopter can meet:
   names record after every page; where a write fails it restores each file
   it replaced and exits 2, listing each file restored, left rewritten or not
   written, so a rerun finishes the move.
+- `check-references`, `--cited`, `record-names` and `retarget` parse each
+  page's text once per command, however many pages they read.
+- A report of `check-references`, `--cited`, `record-names` or `retarget`
+  states the domain outcome only, and the command's exit status carries
+  the run's value. The design of the reference tooling maps each outcome
+  to one core value of FOUNDATIONS, Results, once.
 
 The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
 schema's own identity, which names no release. The manager resolves it to
@@ -677,8 +693,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 325,010 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,119 words, 67 files |
+| whole payload | 456,324 words, 77 files | 325,197 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,122 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
