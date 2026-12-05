@@ -1,0 +1,152 @@
+FFFFFFFFFF.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=56, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'afte[17 chars]and: breach at the record, the record not curr[41 chars]ite`' != 'afte[17 chars]and: no breach at the record, the record not c[70 chars]back'
+- after the rename by hand: breach at the record, the record not current, its reason naming `record-names --write`
++ after the rename by hand: no breach at the record, the record not current, its reason naming `record-names --write` and the line written back
+?                          +++                                                                                       ++++++++++++++++++++++++++
+ : The names record's numbered anchor of a repeated heading (`approval-1`), after an earlier heading of the same words is renamed by hand, each cited by an alias of its own
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=56, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'exit 0: add: specification/requirements/h[175 chars]ed\n' != 'dropped and listed, without `--drop`'
++ dropped and listed, without `--drop`
+- exit 0: add: specification/requirements/h.md#approval-of-travel
+- keep, no longer held and reported by the check: specification/requirements/h.md#approval-in-policy-1
+- stdo_default.names.json written: 1 added, 0 dropped
+- 
+ : The names record's numbered anchor of a repeated heading (`approval-1`), after an earlier heading of the same words is renamed by hand, each cited by an alias of its own
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=63, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the [52 chars]--write`; after the write, no breach' != 'the [52 chars]--write` and the line written back; after the write, no breach'
+- the record not current, its reason naming `record-names --write`; after the write, no breach
++ the record not current, its reason naming `record-names --write` and the line written back; after the write, no breach
+?                                                                 ++++++++++++++++++++++++++
+ : Declaration of an id, a list item, removed from a page the names record keeps, nothing outside a record citing it
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=65, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the [55 chars]rite`; after the write, stdo_default.names.jso[1079 chars]iven' != 'the [55 chars]rite` and the line written back; after the write, no breach'
++ the record not current, its reason naming `record-names --write` and the line written back; after the write, no breach
+- the record not current, its reason naming `record-names --write`; after the write, stdo_default.names.json:37: dead-citation: specification/requirements/loans.md#req-loan-002-rates: where the heading was renamed, write its earlier anchor as an alias, <a id="req-loan-002-rates"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#req-loan-002-rates` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#req-loan-002-rates`: the names record lists req-loan-002-rates, which specification/requirements/loans.md holds under no name
+- 1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+- by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+- basis: citations into the basis's standards are not resolved: no store was given
+ : Heading declaring an id (`## REQ-LOAN-002 Rates`), removed from a page the names record keeps, nothing outside a record citing the id or the heading's anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=65, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "exit 0: keep, no longer held and reporte[488 chars]nged" != 'the id withdrawn and the anchor dropped,[68 chars]tten'
++ the id withdrawn and the anchor dropped, listed, without `--drop`; without `--write`, listed and nothing written
+- exit 0: keep, no longer held and reported by the check: specification/requirements/loans.md#req-loan-002-rates
+- drop, no longer kept: REQ-LOAN-002: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- withdraw, never declared again: REQ-LOAN-002
+- stdo_default.names.json written: 0 added, 1 dropped
+- ; without `--write`, ['REQ-LOAN-002'], [{'name': 'REQ-LOAN-002', 'reason': 'no page whose names the record keeps declares it now, and nothing outside a record cites it'}], the record unchanged
+ : Heading declaring an id (`## REQ-LOAN-002 Rates`), removed from a page the names record keeps, nothing outside a record citing the id or the heading's anchor
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=66, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'kept; after the citation is removed, not dropped: []' != 'kept; after the citation is removed, dropped and listed'
+- kept; after the citation is removed, not dropped: []
+?                                      ----       ^^^^
++ kept; after the citation is removed, dropped and listed
+?                                             ^^^^^^^^^^^
+ : Markdown link → a heading removed from a page the names record keeps
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=67, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the [55 chars]rite`; after the write, stdo_default.names.jso[1615 chars]iven' != 'the [55 chars]rite` and the line written back; after the write, no breach'
++ the record not current, its reason naming `record-names --write` and the line written back; after the write, no breach
+- the record not current, its reason naming `record-names --write`; after the write, stdo_default.names.json:34: dead-citation: specification/requirements/h.md#travel: where the heading was renamed, write its earlier anchor as an alias, <a id="travel"></a>, on the line directly after it in specification/requirements/h.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#travel` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#travel`: the names record lists travel, which specification/requirements/h.md holds under no name
+- stdo_default.names.json:35: dead-citation: specification/requirements/h.md#trips: where the heading was renamed, write its earlier anchor as an alias, <a id="trips"></a>, on the line directly after it in specification/requirements/h.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#trips` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#trips`: the names record lists trips, which specification/requirements/h.md holds under no name
+- 2 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1
+- by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+- basis: citations into the basis's standards are not resolved: no store was given
+ : Heading renamed by hand on a page the names record keeps, and an alias removed, nothing citing the earlier anchor or the alias
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=67, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'exit 0: add: specification/requirements/h[238 chars]ed\n' != 'the new anchor recorded, the earlier anch[49 chars]rop`'
++ the new anchor recorded, the earlier anchor and the alias dropped and listed, without `--drop`
+- exit 0: add: specification/requirements/h.md#journeys
+- keep, no longer held and reported by the check: specification/requirements/h.md#travel
+- keep, no longer held and reported by the check: specification/requirements/h.md#trips
+- stdo_default.names.json written: 1 added, 0 dropped
+- 
+ : Heading renamed by hand on a page the names record keeps, and an alias removed, nothing citing the earlier anchor or the alias
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=69, operation='check-references')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'reasons []; after the write, stdo_default[1009 chars]iven' != 'the record not current, its reason naming[73 chars]each'
++ the record not current, its reason naming `record-names --write` and the line written back; after the write, no breach
+- reasons []; after the write, stdo_default.names.json:37: dead-citation: specification/requirements/h.md#travel: where the heading was renamed, write its earlier anchor as an alias, <a id="travel"></a>, on the line directly after it in specification/requirements/h.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#travel` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#travel`: the names record lists travel, which specification/requirements/h.md holds under no name
+- 1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+- by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+- basis: citations into the basis's standards are not resolved: no store was given
+ : A removed heading's anchor named only in a code span, a mention
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=69, operation='record-names')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 2256, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'exit 0: keep, no longer held and reported[87 chars]nt\n' != 'dropped and listed, without `--drop`'
++ dropped and listed, without `--drop`
+- exit 0: keep, no longer held and reported by the check: specification/requirements/h.md#travel
+- stdo_default.names.json is current
+- 
+ : A removed heading's anchor named only in a code span, a mention
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.800s
+
+FAILED (failures=10)

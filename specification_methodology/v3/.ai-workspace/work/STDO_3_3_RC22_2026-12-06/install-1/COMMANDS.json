@@ -1,0 +1,242 @@
+[
+  {
+    "name": "extract-runtime",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-m",
+      "zipfile",
+      "-e",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/assets/stdo-manager-runtime-v3.3.0-rc.22-macos-arm64-cp313.zip",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/runtime"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "venv",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-m",
+      "venv",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "offline-install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--find-links",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/runtime/wheels",
+      "--require-hashes",
+      "--no-deps",
+      "-r",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/runtime/requirements-macos-arm64-cp313.txt"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "pip-check",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/python",
+      "-m",
+      "pip",
+      "check",
+      "--disable-pip-version-check"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "version",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/stdo",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "store-probe",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/python",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/bin/store_probe.py",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "manifest",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1",
+      "manifest",
+      "v3.3.0-rc.22",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/cut-only.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "install",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1",
+      "install",
+      "v3.3.0-rc.22",
+      "--repository",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/cut-only.git"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "verify",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1",
+      "verify",
+      "v3.3.0-rc.22",
+      "--manifest-sha256",
+      "84091e547c63ad881f9e42a79d666bbe5e12ca84164e2cd643e2ecec7c11509f"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/install-1",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "check-links-installed",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_links.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "check-frames-installed",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/check_frames.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  },
+  {
+    "name": "frame-tests-installed",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      ".ai-workspace/common-build/frame-tools/test_generate_frames.py",
+      "--root",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0
+  }
+]

@@ -1,0 +1,84 @@
+$ stdo --version
+stdo 3.3.0rc22
+[exit=0]
+### wrote specification/requirements/loans.md (68 bytes)
+### wrote specification/requirements/c.md (31 bytes)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/c.md#c
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-rates
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### wrote specification/requirements/loans.md (37 bytes)
+$ stdo record-names --definition stdo_default.json --write --drop REQ-LOAN-002 --drop 'specification/requirements/loans.md#req-loan-002-rates'
+drop: REQ-LOAN-002
+drop: specification/requirements/loans.md#req-loan-002-rates
+withdraw, never declared again: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the record's withdrawn ids: ['REQ-LOAN-002']
+### wrote specification/requirements/notes.md (17 bytes)
+$ stdo record-names --definition stdo_default.json --write (every file it writes limited to 1024 bytes)
+{
+  "error": "record-names: stdo_default.names.json not written: File too large; it is as it was, and a rerun writes it",
+  "failed": "stdo_default.names.json",
+  "left_rewritten": [],
+  "not_written": [
+    "stdo_default.names.json"
+  ],
+  "own_links": [],
+  "restored": [],
+  "why": "File too large"
+}
+[exit=2]
+### the record is 2575 bytes
+$ stdo check-references --definition stdo_default.json
+invalid: stdo_default.names.json: the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/notes.md#notes; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the recovery the check's message names, run as written
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/notes.md#notes
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+### the record's withdrawn ids after it: ['REQ-LOAN-002']
+### wrote specification/requirements/loans.md (96 bytes)
+### REQ-LOAN-002, withdrawn, declared again for another requirement
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/loans.md#req-loan-002-penalties
+declared again though withdrawn: REQ-LOAN-002 at specification/requirements/loans.md:7; give each such element a new id
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=1]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/loans.md:7: double-declaration: REQ-LOAN-002: give this element a new id, one no page declares and the names record does not list: REQ-LOAN-002 was withdrawn, as the names record lists, and an id once withdrawn is never declared again
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 1, unlinked-citation 0
+[exit=1]

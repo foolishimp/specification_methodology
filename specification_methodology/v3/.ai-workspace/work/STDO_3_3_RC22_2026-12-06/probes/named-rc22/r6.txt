@@ -1,0 +1,17 @@
+$ stdo record-names --definition stdo_default.json --write
+add: build_tenants/default/design/adrs/ADR-001.md#adr-001-catalogue-store
+add: build_tenants/default/design/adrs/ADR-001.md#decision
+add: ADR-001
+add: DEC-001
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+drop, no longer kept: build_tenants/default/design/adrs/ADR-001.md: build_tenants/default/design/adrs/ADR-001.md is read as a superseded-record now, whose names the record does not keep
+drop, no longer kept: ADR-001: no page whose names the record keeps declares it now, and nothing outside a record cites it
+drop, no longer kept: DEC-001: no page whose names the record keeps declares it now, and nothing outside a record cites it
+withdraw, never declared again: ADR-001
+withdraw, never declared again: DEC-001
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 0 added, 3 dropped
+[exit=0]

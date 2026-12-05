@@ -1,0 +1,51 @@
+.FF.
+======================================================================
+FAIL: test_each_command_on_each_state (test_reference_scope.RecordStates.test_each_command_on_each_state) (state='readable, with withdrawn ids or none', command='an id to withdraw or a name to drop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 4100, in test_each_command_on_each_state
+    self.assertEqual(observed[column], want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the check: the names record is not current: it holds 1 i[1099 chars]ther' != 'the check: the record not current, naming `record-names [202 chars]ther'
++ the check: the record not current, naming `record-names --write` and the line written back; `record-names` lists the withdrawal and the drop and writes nothing; `--write` withdraws the id and drops the name; `retarget` of another page withdraws and drops neither
+- the check: the names record is not current: it holds 1 id that no page whose names it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo record-names --definition stdo_default.json --write` withdraws it; `record-names` exit 0: keep, no longer held and reported by the check: specification/requirements/loans.md#charges
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- drop, no longer kept: REQ-LOAN-003: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- withdraw, never declared again: REQ-LOAN-003
+- dry run: stdo_default.names.json not written; --write writes it
+- ; `--write` exit 0: keep, no longer held and reported by the check: specification/requirements/loans.md#charges
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- drop, no longer kept: REQ-LOAN-003: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- withdraw, never declared again: REQ-LOAN-003
+- stdo_default.names.json written: 0 added, 1 dropped
+- ; `retarget` of another page withdraws and drops neither
+
+
+======================================================================
+FAIL: test_each_command_on_each_state (test_reference_scope.RecordStates.test_each_command_on_each_state) (state='merged, with conflict marks or without', command='an id to withdraw or a name to drop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_scope.py", line 4100, in test_each_command_on_each_state
+    self.assertEqual(observed[column], want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the [106 chars]ite` kept them, then exit 0: keep, no longer h[1222 chars]ther' != 'the [106 chars]ite` repairs the record keeping both, and the [102 chars]ther'
++ the check: invalid, naming record-names to repair it; `record-names` lists both kept and writes nothing; `--write` repairs the record keeping both, and the next `--write` withdraws the id and drops the name; `retarget` of another page withdraws and drops neither
+- the check: invalid, naming record-names to repair it; `record-names` lists both kept and writes nothing; `--write` kept them, then exit 0: keep, no longer held and reported by the check: specification/requirements/loans.md#charges
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- drop, no longer kept: OPS-777: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- drop, no longer kept: REQ-LOAN-003: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- withdraw, never declared again: OPS-777
+- withdraw, never declared again: REQ-LOAN-003
+- stdo_default.names.json written: 0 added, 2 dropped
+- ; `retarget` of another page withdraws and drops neither / the check: invalid, naming record-names to repair it; `record-names` lists both kept and writes nothing; `--write` kept them, then exit 0: keep, no longer held and reported by the check: specification/requirements/loans.md#charges
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- drop, no longer kept: REQ-LOAN-003: no page whose names the record keeps declares it now, and nothing outside a record cites it
+- withdraw, never declared again: REQ-LOAN-003
+- stdo_default.names.json written: 0 added, 1 dropped
+- ; `retarget` of another page withdraws and drops neither
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.723s
+
+FAILED (failures=2)

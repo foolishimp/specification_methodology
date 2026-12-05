@@ -1,0 +1,62 @@
+codex paths in the earlier cut: 0
+== install-earlier: exit 127
+== verify-earlier: exit 127
+== setup-cite-removed-heading: exit 0
+== pin-before: exit 0
+== status-verify-before: exit 127
+fatal: '/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/cut-only.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fatal: ambiguous argument 'refs/tags/specification_methodology/v3.3.0-rc.22^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: invalid object name 'refs/tags/specification_methodology/v3.3.0-rc.22^{commit}'.
+fatal: Failed to resolve 'refs/tags/specification_methodology/v3.3.0-rc.22^{commit}' as a valid ref.
+== stand-in-repository: exit 0
+== step1-adopt-dry-run: exit 127
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; print(json.load(open(sys.argv[1]))['plan_sha256'])
+                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+== step1-adopt: exit 127
+== step1-sync: exit 127
+== step1-status-verify: exit 127
+== pin-after: exit 0
+== step2-check: exit 127
+== step2-check-json: exit 127
+{
+ "$schema": "urn:stdo:schema:product-definition:3",
+ "source": {
+  "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/rc10-repo.git"
+ },
+ "basis": {
+  "uri": "stdo://releases/v3.3.0-rc.10/",
+  "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e"
+ },
+ "selector": "stdo://channels/3.3.0",
+ "adopted": [
+  "reference-binding"
+ ]
+}
+env: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/install-1/manager/bin/stdo: No such file or directory
+env: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/install-1/manager/bin/stdo: No such file or directory
+env: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/install-1/manager/bin/stdo: No such file or directory
+env: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/install-1/manager/bin/stdo: No such file or directory
+env: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/reh2/rc.22/install-1/manager/bin/stdo: No such file or directory
+exit 0

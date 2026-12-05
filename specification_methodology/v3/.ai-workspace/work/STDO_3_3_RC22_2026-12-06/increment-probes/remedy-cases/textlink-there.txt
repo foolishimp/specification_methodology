@@ -1,0 +1,452 @@
+$ stdo --version
+stdo 3.3.0rc22
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/c.md#c
+add: specification/requirements/h.md#h
+add: specification/requirements/h.md#see-pmy-pondmd
+add: specification/requirements/my pond.md#my-pond
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/h.md:3: dead-citation: my pond.md: first keep the heading's anchor: write <a id="see-pmy-pondmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.22/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22/standards",
+    "read": true
+  },
+  "breach_count": 1,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "first keep the heading's anchor: write <a id=\"see-pmy-pondmd\"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing",
+      "kind": "dead-citation",
+      "line": 3,
+      "path": "specification/requirements/h.md",
+      "text": "my pond.md"
+    }
+  ],
+  "by_file": {
+    "specification/requirements/h.md": {
+      "content-digest": 0,
+      "dead-citation": 1,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 12,
+  "files_with_breaches": 1,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default",
+      "reason": "declared, not yet written"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md",
+      "specification/requirements/my pond.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 1,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=1]
+### the message at specification/requirements/h.md:3: first keep the heading's anchor: write <a id="see-pmy-pondmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+### applied: <a id="see-pmy-pondmd"></a> written on the line directly after specification/requirements/h.md:3
+### applied: [p](my pond.md) written as [p](<my pond.md>) at specification/requirements/h.md:3
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.22/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22/standards",
+    "read": true
+  },
+  "breach_count": 0,
+  "breaches": [],
+  "by_file": {},
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 12,
+  "files_with_breaches": 0,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [
+    {
+      "path": "stdo_default.names.json",
+      "reason": "the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/h.md#see-p; `stdo record-names --definition stdo_default.json --write` records them"
+    }
+  ],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "reason": "the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/h.md#see-p; `stdo record-names --definition stdo_default.json --write` records them",
+    "unrecorded": 1
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default",
+      "reason": "declared, not yet written"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md",
+      "specification/requirements/my pond.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=2]
+### the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 1
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/h.md#see-p
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.22/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22/store1/releases/v3.3.0-rc.22/standards",
+    "read": true
+  },
+  "breach_count": 0,
+  "breaches": [],
+  "by_file": {},
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 12,
+  "files_with_breaches": 0,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default",
+      "reason": "declared, not yet written"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/c.md",
+      "specification/requirements/h.md",
+      "specification/requirements/my pond.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/remedy-cases/w-textlink-there",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": true
+}
+[exit=0]
+### the heading's citer specification/requirements/c.md:3: resolves; breaches 0, invalid 0

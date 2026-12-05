@@ -1,0 +1,80 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p03.md#p03
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p03.html:2: dead-citation: gone-{x}.html: where the page moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{x}.html' <new page> --write` rewrites every citer of it: specification/requirements/gone-{x}.html, which the link's path names, does not exist
+specification/requirements/p03.md:3: dead-citation: gone-{lang}.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{lang}.md' <new page> --write` rewrites every citer of it: specification/requirements/gone-{lang}.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:5: dead-citation: gone.md?team={team}: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:7: dead-citation: water.md?team={team}#pond-weed: where the heading was renamed, write its earlier anchor as an alias, <a id="pond-weed"></a>, on the line directly after it in specification/requirements/water.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id pond-weed
+specification/requirements/p03.md:9: dead-citation: water.md#search-and-replace-with-regex: where the heading was renamed, write its earlier anchor as an alias, <a id="search-and-replace-with-regex"></a>, on the line directly after it in specification/requirements/water.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/water.md, the page the link's path names, which holds no heading, alias or id search-and-replace-with-regex
+specification/requirements/p03.md:11: dead-citation: gone.md#search-and-replace-with-regular-expressions: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:15: dead-citation: gone-{lang}.html: where the page moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{lang}.html' <new page> --write` rewrites every citer of it: specification/requirements/gone-{lang}.html, which the link's path names, does not exist
+specification/requirements/p03.md:17: dead-citation: gone-{size}.png: where the file moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{size}.png' <new page> --write` rewrites every citer of it: specification/requirements/gone-{size}.png, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+8 breaches in 2 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 8, double-declaration 0, unlinked-citation 0
+[exit=1]
+### --cited of the live heading whose anchor holds replace-with
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/water.md#search-and-replace-with-regular-expressions
+specification/requirements/p03.md:19: link: water.md#search-and-replace-with-regular-expressions
+1 citations of specification/requirements/water.md#search-and-replace-with-regular-expressions
+[exit=0]
+### move water.md to ponds.md, then the page move
+$ stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write
+change: specification/requirements/p03.md:19: water.md#search-and-replace-with-regular-expressions -> ponds.md#search-and-replace-with-regular-expressions
+not changed: specification/requirements/p03.md:7: water.md?team={team}#pond-weed: specification/requirements/ponds.md holds no heading, alias or id pond-weed
+not changed: specification/requirements/p03.md:9: water.md#search-and-replace-with-regex: specification/requirements/ponds.md holds no heading, alias or id search-and-replace-with-regex
+names record: refused: specification/requirements/water.md: still cited at specification/requirements/p03.md:7, specification/requirements/p03.md:9
+1 citations rewritten in 1 files
+[exit=1]
+### file specification/requirements/p03.md
+# P03
+
+[a](gone-{lang}.md)
+
+[b](gone.md?team={team})
+
+[c](water.md?team={team}#pond-weed)
+
+[d](water.md#search-and-replace-with-regex)
+
+[e](gone.md#search-and-replace-with-regular-expressions)
+
+[f](?{x})
+
+<a href="gone-{lang}.html">g</a>
+
+<img src="gone-{size}.png">
+
+[h](ponds.md#search-and-replace-with-regular-expressions)
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/ponds.md#pond-water
+add: specification/requirements/ponds.md#search-and-replace-with-regular-expressions
+add: specification/requirements/ponds.md#water
+keep, no longer held and reported by the check: specification/requirements/water.md
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p03.html:2: dead-citation: gone-{x}.html: where the page moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{x}.html' <new page> --write` rewrites every citer of it: specification/requirements/gone-{x}.html, which the link's path names, does not exist
+specification/requirements/p03.md:3: dead-citation: gone-{lang}.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{lang}.md' <new page> --write` rewrites every citer of it: specification/requirements/gone-{lang}.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:5: dead-citation: gone.md?team={team}: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:7: dead-citation: water.md?team={team}#pond-weed: correct the citation by hand: no page of the Product holds a heading, alias or id pond-weed, so no move of specification/requirements/water.md repairs it; specification/requirements/water.md, which the link's path names, does not exist
+specification/requirements/p03.md:9: dead-citation: water.md#search-and-replace-with-regex: correct the citation by hand: no page of the Product holds a heading, alias or id search-and-replace-with-regex, so no move of specification/requirements/water.md repairs it; specification/requirements/water.md, which the link's path names, does not exist
+specification/requirements/p03.md:11: dead-citation: gone.md#search-and-replace-with-regular-expressions: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/p03.md:15: dead-citation: gone-{lang}.html: where the page moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{lang}.html' <new page> --write` rewrites every citer of it: specification/requirements/gone-{lang}.html, which the link's path names, does not exist
+specification/requirements/p03.md:17: dead-citation: gone-{size}.png: where the file moved, `stdo retarget --definition stdo_default.json 'specification/requirements/gone-{size}.png' <new page> --write` rewrites every citer of it: specification/requirements/gone-{size}.png, which the link's path names, does not exist
+stdo_default.names.json:60: dead-citation: specification/requirements/water.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+9 breaches in 3 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 9, double-declaration 0, unlinked-citation 0
+[exit=1]

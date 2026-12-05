@@ -1,0 +1,22 @@
+..F..
+======================================================================
+FAIL: test_a_merged_record_keeps_the_basis_names_either_side_lists (test_reference_binding.BasisNamesAcrossAMove.test_a_merged_record_keeps_the_basis_names_either_side_lists)
+One side kept a name of the basis that the basis no longer holds; the merge left the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 4009, in test_a_merged_record_keeps_the_basis_names_either_side_lists
+    self.assertEqual(lines_of(report), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('stdo_default.names.json', 36, 'dead-citation', 'ACTIVATION#retired-step')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+('stdo_default.names.json', 36, 'dead-citation', 'ACTIVATION#retired-step')
+
+- [('stdo_default.names.json', 36, 'dead-citation', 'ACTIVATION#retired-step')]
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.807s
+
+FAILED (failures=1)

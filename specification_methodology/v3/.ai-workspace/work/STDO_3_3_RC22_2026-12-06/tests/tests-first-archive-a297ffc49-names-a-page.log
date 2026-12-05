@@ -1,0 +1,157 @@
+FFFFFF.F.FE
+======================================================================
+ERROR: test_the_reason_names_the_first_five_that_would_leave_and_how_many_more (test_reference_binding.NamesAPageNoLongerHolds.test_the_reason_names_the_first_five_that_would_leave_and_how_many_more)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8362, in test_the_reason_names_the_first_five_that_would_leave_and_how_many_more
+    reason = self.reasons(definition, check_as_found(definition))[0]
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_a_basis_name_nothing_cites_leaves_at_the_next_write (test_reference_binding.NamesAPageNoLongerHolds.test_a_basis_name_nothing_cites_leaves_at_the_next_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8481, in test_a_basis_name_nothing_cites_leaves_at_the_next_write
+    self.assertEqual(report["breaches"], [], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'stdo_default.names.json', 'line[511 chars]it"}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'path': 'stdo_default.names.json', 'line': 35, 'kind': 'dead-citation', 'text': 'ACTIVATION#admission-and-activation', 'in_code': False, 'instead': "cite the heading of ACTIVATION that now holds what its citers rely on, `--cited ACTIVATION#admission-and-activation` lists them, and drop it here with `stdo record-names --definition stdo_default.json --write --drop ACTIVATION#admission-and-activation`: the names record lists admission-and-activation, which the basis's ACTIVATION holds under no name, and its citers' words bind no shorter heading of it"}
+
+Diff is 712 characters long. Set self.maxDiff to None to see it. : stdo_default.names.json:35: dead-citation: ACTIVATION#admission-and-activation: cite the heading of ACTIVATION that now holds what its citers rely on, `--cited ACTIVATION#admission-and-activation` lists them, and drop it here with `stdo record-names --definition stdo_default.json --write --drop ACTIVATION#admission-and-activation`: the names record lists admission-and-activation, which the basis's ACTIVATION holds under no name, and its citers' words bind no shorter heading of it
+invalid: stdo_default.names.json: the names record is not current: 1 names the pages cite in the basis are not recorded, such as ACTIVATION#activation-of-admitted-work; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 9 checked files; checked files by place: authored 7, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+
+======================================================================
+FAIL: test_a_heading_removed_with_its_id_leaves_in_one_write (test_reference_binding.NamesAPageNoLongerHolds.test_a_heading_removed_with_its_id_leaves_in_one_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8331, in test_a_heading_removed_with_its_id_leaves_in_one_write
+    self.assertEqual(leaving, [f"{self.PAGE}#rates", f"{self.PAGE}#req-loan-002-rates"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['specification/requirements/loans.md#rate[56 chars]tes']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'specification/requirements/loans.md#rates'
+
+- []
++ ['specification/requirements/loans.md#rates',
++  'specification/requirements/loans.md#req-loan-002-rates']
+
+======================================================================
+FAIL: test_a_line_written_back_as_the_history_holds_it_keeps_the_name (test_reference_binding.NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8430, in test_a_line_written_back_as_the_history_holds_it_keeps_the_name
+    self.assertEqual(len(self.reasons(definition, check_as_found(definition))), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a_mention_keeps_no_name (test_reference_binding.NamesAPageNoLongerHolds.test_a_mention_keeps_no_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8420, in test_a_mention_keeps_no_name
+    self.assertEqual(result["kept"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['specification/requirements/loans.md#rate[56 chars]tes'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'specification/requirements/loans.md#rates'
+
++ []
+- ['specification/requirements/loans.md#rates',
+-  'specification/requirements/loans.md#req-loan-002-rates']
+
+======================================================================
+FAIL: test_a_merged_record_keeps_the_name_and_the_next_write_drops_it (test_reference_binding.NamesAPageNoLongerHolds.test_a_merged_record_keeps_the_name_and_the_next_write_drops_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8508, in test_a_merged_record_keeps_the_name_and_the_next_write_drops_it
+    self.assertEqual(report["breaches"], [], render_text(report))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'stdo_default.names.json', 'line[661 chars]me'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'path': 'stdo_default.names.json', 'line': 36, 'kind': 'dead-citation', 'text': 'specification/requirements/loans.md#rates', 'in_code': False, 'instead': 'where the heading was renamed, write its earlier anchor as an alias, <a id="rates"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#rates` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#rates`: the names record lists rates, which specification/requirements/loans.md holds under no name'}
+
+Diff is 898 characters long. Set self.maxDiff to None to see it. : stdo_default.names.json:36: dead-citation: specification/requirements/loans.md#rates: where the heading was renamed, write its earlier anchor as an alias, <a id="rates"></a>, on the line directly after it in specification/requirements/loans.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/loans.md#rates` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/loans.md#rates`: the names record lists rates, which specification/requirements/loans.md holds under no name
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed (test_reference_binding.NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8373, in test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed
+    self.assertEqual(result["kept"], [f"{self.PAGE}#req-loan-002-rates"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['spe[29 chars].md#rates', 'specification/requirements/loans.[18 chars]tes'] != ['spe[29 chars].md#req-loan-002-rates']
+
+First differing element 0:
+'specification/requirements/loans.md#rates'
+'specification/requirements/loans.md#req-loan-002-rates'
+
+First list contains 1 additional elements.
+First extra element 1:
+'specification/requirements/loans.md#req-loan-002-rates'
+
+- ['specification/requirements/loans.md#rates',
+-  'specification/requirements/loans.md#req-loan-002-rates']
+? ^
+
++ ['specification/requirements/loans.md#req-loan-002-rates']
+? ^
+
+
+======================================================================
+FAIL: test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites (test_reference_binding.NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8398, in test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites
+    self.assertEqual(sorted(item["name"] for item in result["released"]),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [f"{self.PAGE}#rates", f"{self.PAGE}#req-loan-002-rates"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['specification/requirements/loans.md#rate[56 chars]tes']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'specification/requirements/loans.md#rates'
+
+- []
++ ['specification/requirements/loans.md#rates',
++  'specification/requirements/loans.md#req-loan-002-rates']
+
+======================================================================
+FAIL: test_the_check_and_the_command_judge_by_one_predicate (test_reference_binding.NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate)
+The names the check's reason counts are the names the command drops unasked, on a page and in the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8462, in test_the_check_and_the_command_judge_by_one_predicate
+    self.assertEqual(leaving, [f"{self.PAGE}#rates"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['specification/requirements/loans.md#rates']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'specification/requirements/loans.md#rates'
+
+- []
++ ['specification/requirements/loans.md#rates']
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.963s
+
+FAILED (failures=8, errors=1)

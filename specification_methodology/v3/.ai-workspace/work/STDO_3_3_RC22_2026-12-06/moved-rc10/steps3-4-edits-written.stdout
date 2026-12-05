@@ -1,0 +1,30 @@
+{
+ "written": true,
+ "edits": 2,
+ "by_source": {
+  "message": 1,
+  "author": 1
+ },
+ "files": [
+  "specification/REFERENCE_FRAME_BASIS.md",
+  "specification/requirements/README.md"
+ ],
+ "edits_list": [
+  {
+   "file": "specification/REFERENCE_FRAME_BASIS.md",
+   "line": 50,
+   "breaches": "ordinal",
+   "source": "message",
+   "old": "Technical Triage And Promotion Policy below",
+   "new": "[Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy)"
+  },
+  {
+   "file": "specification/requirements/README.md",
+   "line": 26,
+   "breaches": "dead-citation",
+   "source": "author",
+   "old": "as PRODUCT_DEFINITION, Known limits says.",
+   "new": "as PRODUCT_DEFINITION, Reference check says."
+  }
+ ]
+}

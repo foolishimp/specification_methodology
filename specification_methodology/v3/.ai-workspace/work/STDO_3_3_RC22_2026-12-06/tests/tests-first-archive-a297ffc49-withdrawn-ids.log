@@ -1,0 +1,95 @@
+FFFF.F..F.F
+======================================================================
+FAIL: test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it (test_reference_binding.WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8194, in test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it
+    self.withdraw(root, definition)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7978, in withdraw
+    self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'req-loan-002-terms' unexpectedly found in ['loans', 'req-loan-001-fees', 'req-loan-002-terms']
+
+======================================================================
+FAIL: test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach (test_reference_binding.WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7994, in test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach
+    self.withdraw(root, definition)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7978, in withdraw
+    self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'req-loan-002-terms' unexpectedly found in ['loans', 'req-loan-001-fees', 'req-loan-002-penalties', 'req-loan-002-terms']
+
+======================================================================
+FAIL: test_a_merged_record_keeps_every_id_either_side_withdrew (test_reference_binding.WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8274, in test_a_merged_record_keeps_every_id_either_side_withdrew
+    self.withdraw(root, definition)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7978, in withdraw
+    self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'req-loan-002-terms' unexpectedly found in ['loans', 'req-loan-001-fees', 'req-loan-002-terms']
+
+======================================================================
+FAIL: test_a_record_without_the_withdrawn_set_reads_as_an_empty_set (test_reference_binding.WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8265, in test_a_record_without_the_withdrawn_set_reads_as_an_empty_set
+    self.withdraw(root, definition)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7978, in withdraw
+    self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'req-loan-002-terms' unexpectedly found in ['loans', 'req-loan-001-fees', 'req-loan-002-terms']
+
+======================================================================
+FAIL: test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write (test_reference_binding.WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write)
+The owner's decision of 6 December: removing a declaration withdraws the id in one step. An id no
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8036, in test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write
+    self.assertIn(f"drop, no longer kept: {REQUIREMENTS}/loans.md#req-loan-002-terms: its page no longer "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "holds it, and nothing outside a record cites it", output)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'drop, no longer kept: specification/requirements/loans.md#req-loan-002-terms: its page no longer holds it, and nothing outside a record cites it' not found in 'keep, no longer held and reported by the check: specification/requirements/loans.md#req-loan-002-terms\ndrop, no longer kept: REQ-LOAN-002: no page whose names the record keeps declares it now, and nothing outside a record cites it\nwithdraw, never declared again: REQ-LOAN-002\nstdo_default.names.json written: 0 added, 1 dropped\n'
+
+======================================================================
+FAIL: test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other (test_reference_binding.WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8234, in test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other
+    self.withdraw(root, definition)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 7978, in withdraw
+    self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'req-loan-002-terms' unexpectedly found in ['loans', 'req-loan-001-fees', 'req-loan-002-terms']
+
+======================================================================
+FAIL: test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current (test_reference_binding.WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current)
+Before the write, the check reads a record that holds an id `record-names` would withdraw as not
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/tf/a297ffc49/specification_methodology/v2/tests/test_reference_binding.py", line 8138, in test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current
+    self.assertRegex(reasons[0], r"\Athe names record is not current: it holds 1 id that no page whose names "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 r"it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo "
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 r"record-names --definition \S+ --write` withdraws it, or, where it was "
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 r"removed by mistake, writing its line back as the page's history holds it "
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 r"keeps it\Z")
+                                 ^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: "\\Athe names record is not current: it holds 1 id that no page whose names it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo record-names --definition \\S+ --write` withdraws it, or, where it was removed by mistake, writing its line back as the page's history holds it keeps it\\Z" not found in 'the names record is not current: it holds 1 id that no page whose names it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo record-names --definition stdo_default.json --write` withdraws it'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.501s
+
+FAILED (failures=7)

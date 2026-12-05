@@ -1,0 +1,115 @@
+$ stdo --version
+stdo 3.3.0rc22
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/policy.md#policy
+add: specification/requirements/a/policy.md#see-termsmd
+add: specification/requirements/a/policy.md#the-notes
+add: specification/requirements/a/terms.md#terms
+add: specification/requirements/dispatch.md#dispatch
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### a/policy.md moved by hand to b/policy.md
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/policy.md:3: dead-citation: notes.txt: where the file moved, `stdo retarget --definition stdo_default.json specification/requirements/b/notes.txt <new page> --write` rewrites every citer of it: specification/requirements/b/notes.txt, which the link's path names, does not exist
+specification/requirements/b/policy.md:7: dead-citation: terms.md: first keep the heading's anchor: write <a id="see-termsmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/b/terms.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/dispatch.md:3: dead-citation: a/policy.md#the-notes: write [the notes heading](b/policy.md#the-notes): the-notes is now in specification/requirements/b/policy.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/a/policy.md specification/requirements/b/policy.md --write` rewrites every citer of what moved from it; specification/requirements/a/policy.md, which the link's path names, does not exist
+specification/requirements/dispatch.md:3: dead-citation: a/policy.md#see-termsmd: write [the terms heading](b/policy.md#see-termsmd): see-termsmd is now in specification/requirements/b/policy.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/a/policy.md specification/requirements/b/policy.md --write` rewrites every citer of what moved from it; specification/requirements/a/policy.md, which the link's path names, does not exist
+stdo_default.names.json:48: dead-citation: specification/requirements/a/policy.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/a/policy.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/a/policy.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/a/policy.md`: the names record lists specification/requirements/a/policy.md, which no declared surface reads now
+invalid: stdo_default.names.json: the names record is not current: 3 names the pages hold are not recorded, such as specification/requirements/b/policy.md#policy; `stdo record-names --definition stdo_default.json --write` records them
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+5 breaches in 3 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 5, double-declaration 0, unlinked-citation 0
+[exit=2]
+### the command the message names at dispatch.md: stdo retarget --definition stdo_default.json specification/requirements/a/policy.md specification/requirements/b/policy.md --write
+### its dry run
+$ stdo retarget --definition stdo_default.json specification/requirements/a/policy.md specification/requirements/b/policy.md
+change: specification/requirements/b/policy.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/dispatch.md:3: a/policy.md#the-notes -> b/policy.md#the-notes
+change: specification/requirements/dispatch.md:3: a/policy.md#see-termsmd -> b/policy.md#see-termsmd
+not changed: specification/requirements/b/policy.md:7: terms.md: it stands in the words of a heading, whose anchor see-termsmd is made from it, and a rewrite would rename the anchor, so it is not changed; to rewrite it, rewrite the heading's line to read ## See <../a/terms.md>, whose anchor is then see-atermsmd, and write the earlier anchor as an alias, <a id="see-termsmd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/b/policy.md#see-termsmd specification/requirements/b/policy.md#<new anchor> --write`, which rewrites the heading's citers
+names record: would drop specification/requirements/a/policy.md
+names record: would record specification/requirements/b/policy.md, specification/requirements/b/policy.md#policy, specification/requirements/b/policy.md#see-termsmd, specification/requirements/b/policy.md#the-notes
+dry run: 3 citations in 2 files not rewritten; --write rewrites them
+[exit=1]
+### the command as written
+$ stdo retarget --definition stdo_default.json specification/requirements/a/policy.md specification/requirements/b/policy.md --write
+change: specification/requirements/b/policy.md:3: notes.txt -> ../a/notes.txt
+change: specification/requirements/dispatch.md:3: a/policy.md#the-notes -> b/policy.md#the-notes
+change: specification/requirements/dispatch.md:3: a/policy.md#see-termsmd -> b/policy.md#see-termsmd
+not changed: specification/requirements/b/policy.md:7: terms.md: it stands in the words of a heading, whose anchor see-termsmd is made from it, and a rewrite would rename the anchor, so it is not changed; to rewrite it, rewrite the heading's line to read ## See <../a/terms.md>, whose anchor is then see-atermsmd, and write the earlier anchor as an alias, <a id="see-termsmd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/b/policy.md#see-termsmd specification/requirements/b/policy.md#<new anchor> --write`, which rewrites the heading's citers
+names record: dropped specification/requirements/a/policy.md
+names record: recorded specification/requirements/b/policy.md, specification/requirements/b/policy.md#policy, specification/requirements/b/policy.md#see-termsmd, specification/requirements/b/policy.md#the-notes
+3 citations rewritten in 2 files
+[exit=1]
+### the pages' and the names record's diff across the write
+diff -ru --label before --label after /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.before/specification/requirements/b/policy.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.after/specification/requirements/b/policy.md
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ # Policy
+ 
+-## [the notes](notes.txt)
++## [the notes](../a/notes.txt)
+ 
+ Notes.
+ 
+diff -ru --label before --label after /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.before/specification/requirements/dispatch.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.after/specification/requirements/dispatch.md
+--- before
++++ after
+@@ -1,3 +1,3 @@
+ # Dispatch
+ 
+-See [the notes heading](a/policy.md#the-notes) and [the terms heading](a/policy.md#see-termsmd).
++See [the notes heading](b/policy.md#the-notes) and [the terms heading](b/policy.md#see-termsmd).
+diff -ru --label before --label after /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.before/stdo_default.names.json /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.22-work/cut/increment/heading-neighbours/own-link.after/stdo_default.names.json
+--- before
++++ after
+@@ -45,13 +45,13 @@
+       "project-requirements",
+       "rules"
+     ],
+-    "specification/requirements/a/policy.md": [
++    "specification/requirements/a/terms.md": [
++      "terms"
++    ],
++    "specification/requirements/b/policy.md": [
+       "policy",
+       "see-termsmd",
+       "the-notes"
+-    ],
+-    "specification/requirements/a/terms.md": [
+-      "terms"
+     ],
+     "specification/requirements/billing/fee rules.md": [
+       "fee-bands",
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/policy.md:7: dead-citation: terms.md: first keep the heading's anchor: write <a id="see-termsmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/b/terms.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/policy.md:7: dead-citation: terms.md: first keep the heading's anchor: write <a id="see-termsmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/b/terms.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
