@@ -739,13 +739,15 @@ A dead citation's message names the page it was resolved against and
 whether it exists; where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
 retarget command, unless the citation is corrected by hand. A remedy is
-written in the form of the place it is for, and each link and command it
-names resolves or runs as written; a path outside the Product's root, a
-gone page's fragment that no page holds and, for a page the definition
-declares, that the names record does not list under it, and a citation
-written as text in a heading's words, whose anchor a rewrite would rename,
-are corrected by hand; at a bare path or a path in angle brackets there the
-message gives the alias that keeps the heading's anchor. Every message of
+written in the form of the place it is for; applied as written, it turns no
+live citation dead and leaves the citation it stands at live, or says it
+cannot, and it names a page that is not there only where its words say the
+page is gone. A path outside the Product's root and a gone page's fragment
+that no page holds and, for a page the definition declares, that the names
+record does not list under it are corrected by hand. At a citation written
+as text in a heading's words, whose anchor an edit would rename, the remedy
+first gives the alias that keeps that anchor, then the correction by hand.
+Every message of
 the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the

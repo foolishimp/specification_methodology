@@ -477,12 +477,25 @@ listed with the reason. Changes in this cut an adopter can meet:
   exit unchanged; a bare path, a path in angle brackets, text written as a
   link and a plain form there, a moved page's own link written so among
   them, are listed as not changed, exit 1, each with the alias that keeps
-  the heading's anchor; the check's message at each names no command, and
-  at a bare path or a path in angle brackets gives that alias. A
+  the heading's anchor; the check's message at each names no command and
+  gives that alias first. A
   label that opens with the cited page's name is part of its citation, and
   no message lists it as a mention. The dry run lists what the write does:
   both read one plan, made from the pages as the rewrites leave them, before
   anything is written.
+- A remedy the check prints, applied as written, turns no live citation dead
+  and leaves the citation it stands at live, or says it cannot, and it names
+  a page that is not there only where its words say the page is gone. At a
+  citation written as text in a heading's words, a bare path, a path in
+  angle brackets, text written as a link, a plain form, an id and a lettered
+  label among them, the message first gives the alias that keeps the
+  heading's anchor, beside any alias already there, then the correction by
+  hand. Where a heading's anchor is made from a link's label, a link the
+  message writes keeps the label as written. Elsewhere, text written as a
+  link to a page not there is given that link's remedy, and a gone standard
+  of the method's own tree the `retarget` that rewrites its member's name
+  where it was renamed in its folder. `stdo retarget` gives each place it
+  keeps or does not change a `rule` in its data.
 - `--cited <id>` lists an id only where the check reads it as one: in the
   prose of a Markdown page, never in code, a comment, a link or a generated
   region, nor in a file that is no Markdown page; `--cited` of a heading or
@@ -623,8 +636,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 324,140 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 291,929 words, 67 files |
+| whole payload | 456,324 words, 77 files | 324,327 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 291,951 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
