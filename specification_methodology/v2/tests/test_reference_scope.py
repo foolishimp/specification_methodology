@@ -2219,6 +2219,42 @@ def row_71(b: Bench) -> dict:
     return out
 
 
+# a page the check reads and then reports: its anchor line stands a blank line below its heading
+ANCHOR_OUT_OF_PLACE = '# Other\n\n## Topic\n\n<a id="subject"></a>\n\nText.\n'
+
+
+def row_72(b: Bench) -> dict:
+    """Row 65's removal beside a page the check reads and then reports: the check lists citers over the pages as
+    `record-names` reads them, so the record is not current for the id and the anchor, on the whole Product and
+    on the two pages named, with no breach at the record's line, and one write takes both out."""
+    loans = b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Rates\n\nRates.\n")
+    other = b.page("other.md", ANCHOR_OUT_OF_PLACE)
+    b.page("r.md", "# R\n\nFees follow REQ-LOAN-001.\n")
+    b.names()
+    b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n")
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+    anchor = f"{loans}#req-loan-002-rates"
+    stale = b.stale()
+    whole = check_as_found(b.definition, store=b.store)
+    named = check_as_found(b.definition, [b.root / loans, b.root / other], store=b.store)
+    at_record = [item["text"] for report in (whole, named) for item in report["breaches"] if item["path"] == record]
+    reasons = [[item["reason"] for item in report["invalid"] if item["path"] == record] for report in (whole, named)]
+    reported = [sorted(item["path"] for item in report["invalid"] if item["path"] != record) for report in (whole, named)]
+    both = (all(len(found) == 1 and anchor in found[0] and WRITTEN_BACK.search(found[0]) for found in reasons)
+            and "REQ-LOAN-002" in reasons[0][0] and reported == [[other], [other]])
+    check = (stale + (", with no breach at the record's line" if not at_record else f", at the record {at_record}")
+             + (", on the whole Product and on the two pages named" if both else f", reasons {reasons}, reported {reported}"))
+    code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+    after = check_as_found(b.definition, store=b.store)
+    only = ("only the other page reported" if after["breaches"] == [] and [item["path"] for item in after["invalid"]] == [other]
+            else render_text(after))
+    names = ("the id withdrawn and the anchor dropped, listed, without `--drop`"
+             if code == 0 and "withdraw, never declared again: REQ-LOAN-002" in output and dropped_in(output, anchor)
+             and kept_withdrawn(b, "REQ-LOAN-002") else f"exit {code}: {output}")
+    return {"check-references": f"{check}; after the write, {only}", "--cited": "n/a", "retarget": "n/a",
+            "record-names": names}
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2260,7 +2296,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 72)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 73)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3595,7 +3631,7 @@ class RemedyLaw(unittest.TestCase):
         self.assertTrue({41, 42, 45, 46, 47, 48, 50, 51} <= set(applied), sorted(set(applied)))
         # rc.22, item 2: both ways the not-current reason gives, applied at each row whose record is not current for
         # an id to withdraw or a name to drop
-        self.assertTrue({56, 63, 65, 67, 69, 70} <= set(applied), sorted(set(applied)))
+        self.assertTrue({56, 63, 65, 67, 69, 70, 72} <= set(applied), sorted(set(applied)))
 
 
 
