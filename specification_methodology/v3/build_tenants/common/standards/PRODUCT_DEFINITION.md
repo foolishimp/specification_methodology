@@ -748,8 +748,9 @@ record does not list under it are corrected by hand. At a citation written
 as text in a heading's words, whose anchor an edit would rename, the remedy
 first gives the alias that keeps that anchor, then the correction by hand.
 An address a remedy proposes, an alias or a heading's new words, is checked
-first: where it would make two elements answer to one address or move one,
-the message gives the correction by hand and names the collision.
+first: where it would make two elements answer to one address, move one, or
+give a heading an earlier heading's words, the message gives the correction
+by hand and names the collision.
 Every message of
 the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the

@@ -498,11 +498,13 @@ listed with the reason. Changes in this cut an adopter can meet:
   keeps or does not change a `rule` in its data.
 - An address a remedy proposes is checked before it is printed: an alias,
   a heading's new words as a correction or `stdo retarget`'s rename writes
-  them, or any words where the remedy leaves them to the author. Where it
-  would make two elements answer to one address, or move an address to
+  them, or, where the remedy leaves them to the author, any words and each
+  path or id the correction may write that makes another element's address.
+  Where it would make two elements answer to one address, move an address to
   another element, as a rename of the first of two headings of the same
-  words moves the second's anchor, the message gives the correction by hand,
-  or `retarget` keeps a label with no rename, and names the collision. A
+  words moves the second's anchor, or give a heading an earlier heading's
+  words, the message gives the correction by hand, or `retarget` keeps a
+  label with no rename, and names the collision. A
   repeated heading's numbered anchor is not given as an alias where the page
   holds its words. A numbered heading whose words without the number
   another heading holds is named by words no other heading holds.
@@ -660,8 +662,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 324,743 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,082 words, 67 files |
+| whole payload | 456,324 words, 77 files | 324,771 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,089 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
