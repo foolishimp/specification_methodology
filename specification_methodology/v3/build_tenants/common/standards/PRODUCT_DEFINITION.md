@@ -747,6 +747,9 @@ that no page holds and, for a page the definition declares, that the names
 record does not list under it are corrected by hand. At a citation written
 as text in a heading's words, whose anchor an edit would rename, the remedy
 first gives the alias that keeps that anchor, then the correction by hand.
+An address a remedy proposes, an alias or a heading's new words, is checked
+first: where it would make two elements answer to one address or move one,
+the message gives the correction by hand and names the collision.
 Every message of
 the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
@@ -797,16 +800,21 @@ again keeps each such name until an alias restores it or
 `--drop <page>#<anchor>`, `--drop <standard>#<anchor>`, `--drop <page>` or
 `--drop <id>` drops one that nothing outside a record cites; a drop of a
 name still cited is refused with its citers, and nothing is written. An id
-dropped, or one no page whose names the record keeps declares now, is
-withdrawn: the record lists it as withdrawn, and it is never declared
-again. A page that declares it is reported, and the remedy is a new id; a
+dropped, or declared only on pages whose names the record does not keep,
+such as a superseded record, is withdrawn: the record lists it as
+withdrawn, and it is never declared again. An id whose declaration or page
+is removed stays held until it is dropped. A page that declares a withdrawn
+id is reported, and the remedy is a new id; a
 citation of it is dead, and its message names no command that would
 declare it. `--restore <id>` takes back an id dropped by mistake. A
-record a merge leaves unreadable is repaired by the same command, which
-keeps every name either side kept and every id either side withdrew. A predicate needs the record current:
+whole record a merge leaves unreadable is repaired by the same command, which
+keeps every name either side kept and every id either side withdrew. A
+record cut short or of another shape is refused, with its restore from
+version control; only `--rebuild-without-withdrawn` writes over it, listing
+the withdrawals it forgets. A predicate needs the record current:
 one absent, not written by the command, or lacking a name the pages hold or
-cite in the basis makes the report invalid, naming the command; a measure
-says so (P3, P5).
+cite in the basis makes the report invalid, naming the command, or the
+restore of one that cannot be read; a measure says so (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
@@ -837,7 +845,7 @@ move rewrites the links to the folder; a link into it is a dead citation
 whose message names its own move. Each rewrite is read back first: one that
 would change more than its path, or a plain citation whose words would bind
 another heading, stops the command, and nothing is written. It drops from
-the names record each name the new place now holds, and the old page,
+the names record, written last, each name the new place now holds, and the old page,
 unless a mention in a form the check does not read still names it: then it
 keeps the page and lists the mention. It records each page those names went
 to as the page stands and changes no other entry, so it withdraws no id; it
@@ -848,7 +856,9 @@ not changed or the names record keeps or refuses a name the move left; a
 citation kept in a record, or a label kept, does not change the exit.
 Without `--write` it is a dry run, which lists what the write does: both
 read one plan, made from the pages as its rewrites leave them before
-anything is written. A page the definition declares or locates moves with its fields;
+anything is written. Each file is written whole or not at all; where a
+write fails, each file replaced is restored, and the command exits 2,
+listing each file restored, left rewritten or not written. A page the definition declares or locates moves with its fields;
 where the new page holds no fragment the names record lists under the old,
 a citation's path alone is rewritten and the fragment is listed beside the
 change, which leaves the exit unchanged.

@@ -496,6 +496,16 @@ listed with the reason. Changes in this cut an adopter can meet:
   of the method's own tree the `retarget` that rewrites its member's name
   where it was renamed in its folder. `stdo retarget` gives each place it
   keeps or does not change a `rule` in its data.
+- An address a remedy proposes is checked before it is printed: an alias,
+  a heading's new words as a correction or `stdo retarget`'s rename writes
+  them, or any words where the remedy leaves them to the author. Where it
+  would make two elements answer to one address, or move an address to
+  another element, as a rename of the first of two headings of the same
+  words moves the second's anchor, the message gives the correction by hand,
+  or `retarget` keeps a label with no rename, and names the collision. A
+  repeated heading's numbered anchor is not given as an alias where the page
+  holds its words. A numbered heading whose words without the number
+  another heading holds is named by words no other heading holds.
 - `--cited <id>` lists an id only where the check reads it as one: in the
   prose of a Markdown page, never in code, a comment, a link or a generated
   region, nor in a file that is no Markdown page; `--cited` of a heading or
@@ -519,14 +529,28 @@ listed with the reason. Changes in this cut an adopter can meet:
   traceback on standard error.
 - The plain form of a standard the names record lists as gone is a dead
   citation, and `stdo retarget` moves it.
-- An id that leaves the names record, dropped or no longer declared by a
-  page whose names it keeps, is listed as withdrawn and never declared
-  again: a page that declares it is a `double-declaration`, whose remedy
+- An id that leaves the names record, dropped or declared only on pages
+  whose names it does not keep, such as a superseded record, is listed as
+  withdrawn and never declared again; an id whose declaration or page is
+  removed stays held until it is dropped. A page that declares a withdrawn
+  id is a `double-declaration`, whose remedy
   is a new id, `record-names` exits 1 while one does, and a citation of it
   is dead with no command named. `record-names --restore <id>` takes back
   an id dropped by mistake. An earlier manager writing the record leaves
   the withdrawn ids out, and an id dropped before this release is not
   known as withdrawn.
+- A names record cut short or of another shape, whose withdrawn ids cannot
+  be read, is never written over silently: the check is invalid and
+  `record-names` refuses it, exit 2, each naming its restore with `git
+  restore`; only `record-names --write --rebuild-without-withdrawn` writes a
+  new one, listing the withdrawals it forgets. A record a merge leaves
+  unreadable is read line by line only where it is whole.
+- `stdo retarget --write` and `record-names --write` write each file whole
+  or not at all, through a temporary file and one atomic rename that keeps
+  the file's mode, and never through a symbolic link. `retarget` writes the
+  names record after every page; where a write fails it restores each file
+  it replaced and exits 2, listing each file restored, left rewritten or not
+  written, so a rerun finishes the move.
 
 The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
 schema's own identity, which names no release. The manager resolves it to
@@ -636,8 +660,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 324,327 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 291,951 words, 67 files |
+| whole payload | 456,324 words, 77 files | 324,743 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,082 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,903 words, 15 frames |
 
 ## Distribution
