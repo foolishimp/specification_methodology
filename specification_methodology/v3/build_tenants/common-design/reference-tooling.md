@@ -210,7 +210,7 @@ The cases beside the reproduced one, each under both laws, `retarget` changes no
 | a folder moved, a heading holding a link to it whose label opens with the folder's name | destination rewritten, label kept, exit 0 | each anchor kept |
 | a heading renamed by hand, then `retarget <page>#<earlier anchor> <page>#<new anchor>`, while another heading's words hold a citation of the earlier anchor | a link's fragment rewritten; a bare path not changed, exit 1 | the renamed heading was renamed before the command, so the command changes no anchor |
 
-Tests: outcome rows 40 to 45; `RetargetLaws`.
+Tests: outcome rows 40 to 45; `RetargetLaws`; `LinkFormsByPlace` in `test_reference_binding`, its heading-text place, for each link form; `RemedyInAHeading`, each remedy followed as written.
 
 ## Withdrawn ids
 
