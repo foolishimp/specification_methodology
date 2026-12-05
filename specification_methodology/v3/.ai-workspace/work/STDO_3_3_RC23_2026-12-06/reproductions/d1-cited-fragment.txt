@@ -1,0 +1,5 @@
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/notes.txt#x
+{
+  "error": "--cited specification/requirements/notes.txt#x: specification/requirements/notes.txt is no Markdown or HTML page, so the check reads no fragment of it; --cited specification/requirements/notes.txt lists its citers"
+}
+[exit=2]

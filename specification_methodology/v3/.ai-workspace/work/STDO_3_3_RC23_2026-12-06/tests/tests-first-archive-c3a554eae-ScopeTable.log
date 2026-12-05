@@ -1,0 +1,19 @@
+F.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=80, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 2500, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unto[84 chars]itten / untouched, exit 0, those to the sectio[164 chars]each" != "unto[84 chars]itten, exit 0, those to the section's heading [64 chars]lves"
+- untouched, the links to the other heading and to the page, which name the old page; rewritten / untouched, exit 0, those to the section's heading and to the heading inside it, which name specification/requirements/a/Q.md / specification/requirements/a/P.md; then resolves / resolves / resolves / breach
+?                                                                                              ^^^^^^^^^^^^^                                                                                 ^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^               -------------------------------
++ untouched, the links to the other heading and to the page, which name the old page; rewritten, exit 0, those to the section's heading and to the heading inside it, which name the new page; then resolves
+?                                                                                              ^                                                                                 ^^^^^^^^ ^^^
+ : Markdown links in a section's own text to its own page: to another heading there, to the page whole, to the section's heading and to a heading inside the section; nothing citing the section, the section moved by hand to another page of its folder, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.761s
+
+FAILED (failures=1)

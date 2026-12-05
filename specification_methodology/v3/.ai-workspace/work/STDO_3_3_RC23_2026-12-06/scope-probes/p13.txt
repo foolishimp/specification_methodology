@@ -1,0 +1,41 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/NOTES.MD#intro
+add: specification/requirements/NOTES.MD#notes
+add: specification/requirements/p13.md#p13
+add: specification/requirements/page.markdown#page
+add: specification/requirements/page.markdown#part
+add: specification/requirements/water.md#pond-water
+add: specification/requirements/water.md#search-and-replace-with-regular-expressions
+add: specification/requirements/water.md#water
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 8 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p13.md:7: dead-citation: page.htm#nope: where the heading was renamed, write its earlier anchor as an alias, <a id="nope"></a>, on the line directly after it in specification/requirements/page.htm, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/page.htm, the page the link's path names, which holds no heading, alias or id nope
+specification/requirements/p13.md:11: dead-citation: Water.md#pond-water: write the name as the file system holds it, [e](water.md#pond-water): specification/requirements/Water.md, which the link's path names, does not exist as written; specification/requirements/water.md differs from it only in letter case, and a host that compares case serves no file by the name written
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/NOTES.MD#intro
+specification/requirements/p13.md:3: link: NOTES.MD#intro
+1 citations of specification/requirements/NOTES.MD#intro
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/NOTES.MD
+specification/requirements/p13.md:3: link: NOTES.MD#intro
+1 citations of specification/requirements/NOTES.MD
+[exit=0]
+### p13-outside.json removed
+$ stdo check-references --definition stdo_default.json
+specification/requirements/p13.md:7: dead-citation: page.htm#nope: where the heading was renamed, write its earlier anchor as an alias, <a id="nope"></a>, on the line directly after it in specification/requirements/page.htm, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/page.htm, the page the link's path names, which holds no heading, alias or id nope
+specification/requirements/p13.md:11: dead-citation: Water.md#pond-water: write the name as the file system holds it, [e](water.md#pond-water): specification/requirements/Water.md, which the link's path names, does not exist as written; specification/requirements/water.md differs from it only in letter case, and a host that compares case serves no file by the name written
+specification/requirements/p13.md:13: dead-citation: ../../../p13-outside.json: correct the path to the file meant: /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/scope/out-cut-w/p13-outside.json, which the link's path names, does not exist, and it lies outside the Product's root
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=1]
+### no command named for p13-outside.json

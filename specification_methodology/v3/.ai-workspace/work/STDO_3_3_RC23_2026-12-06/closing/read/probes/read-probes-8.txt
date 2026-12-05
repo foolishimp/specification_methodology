@@ -1,0 +1,8 @@
+== rule_other_tree: a citation in another Product's tree, below the root: kept, rule other-tree, the exit unchanged
+  items: [('kept', 'link', '../water.md', 'other-tree')] | exit 1
+== rule_form: a bare path moved to a path with a space: not changed, rule form, exit 1
+  items: [('not_changed', 'path', 'water.md', 'form')] | exit 1
+== rule_plain_form: a plain citation of the method's own standard moved to a name no plain form names: rule plain-form, exit 1
+  items: [('not_changed', 'plain', 'GLOSSARY, Defined terms', 'plain-form')] | exit 1
+== rule_unplaced: a citation whose text the split cannot place (the split made to fail): rule unplaced, exit 1
+  items: [('not_changed', 'link', 'water.md', 'unplaced')] | exit 1

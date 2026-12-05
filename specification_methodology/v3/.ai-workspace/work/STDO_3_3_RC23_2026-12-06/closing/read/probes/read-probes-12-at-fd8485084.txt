@@ -1,0 +1,54 @@
+== own_link_to_old_page: a moved section's own links to its old page, another heading and the page whole
+  before: breaches [('b/deep/Q.md', 7, 'dead-citation', 'P.md#keep'), ('b/deep/Q.md', 7, 'dead-citation', 'P.md')] invalid ['the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/b/deep/Q.md#sec, and it holds 1 name its ']
+  retarget: change: specification/requirements/b/deep/Q.md:7: P.md#keep -> ../../a/P.md#keep / change: specification/requirements/b/deep/Q.md:7: P.md -> ../../a/P.md / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#sec / 2 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['q', 'sec']
+  after: breaches [] invalid []
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [k](../../a/P.md#keep) and [w](../../a/P.md).\n'
+== sub_heading_names: a moved section's sub-heading: the old page's entry and the law on the names record
+  retarget: names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid ['the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#part; ']
+== sub_heading_cited: the same, the sub-heading cited from another page
+  retarget: names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [('c.md', 3, 'dead-citation', 'a/P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part')] invalid []
+== changed_while_read: a page changed between the plan's read and the write: the command stops and writes nothing
+  retarget: refused, exit 2
+  a.md now: '# A\n\nSee [b](b.md). Changed.\n'
+  record lists c.md: False
+== parses_by_cache: real parses per page in one check run, read from the parser's cache (cleared first), for a few pages
+  3 pages written, about 10 parsed texts: calls 522, real parses 26, cache size 26 of 512, 0.0 s
+== parses_by_cache_600: the same for 600 pages, more than the parser's cache holds
+  600 pages written, about 607 parsed texts: calls 26193, real parses 5483, cache size 512 of 512, 0.6 s
+== check_writes_nothing: the check, --cited and a dry run write nothing: every file's bytes and the tree before and after
+  tree unchanged: True
+== page_suffix_case: a page by .MD and .HTM in other letter case: its fragment is checked as a page's
+  check: breaches [('a.md', 3, 'dead-citation', 'B.MD#nothing'), ('a.md', 3, 'dead-citation', 'C.HTM#nothing')] invalid []
+== both_sets: an id both the record's ids and its withdrawn set list reads as withdrawn
+  read: problem  | in ids True | in withdrawn True
+  check: breaches [('a.md', 3, 'double-declaration', 'REQ-A-001'), ('c.md', 3, 'dead-citation', 'REQ-A-001')] invalid []
+== section_number_unread: a section number beside a member when the store does not hold the basis: a note
+  breaches [] notes [('section-number', 'SPEC_METHOD 9')] | basis read: stdo://releases/v1.0.0/
+== record_shape: the record's keys in order, with nothing withdrawn and with an id withdrawn
+  nothing withdrawn, keys: ['kind', 'generated', 'definition', 'pages', 'ids']
+  one withdrawn, keys: ['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids'] | withdrawn: ['REQ-A-002']
+== rule_other_tree: a citation in another Product's tree, below the root: kept, rule other-tree, the exit unchanged
+  items: [('kept', 'link', '../water.md', 'other-tree')] | exit 1
+  render: kept: specification/requirements/vendor/page.md:3: ../water.md: another Product's tree cites for that Product / names record: refused: specification/requirements/water.md: still cited at specification/requirements/vendor/page.md:3 / nothing to rewrite
+== rule_form: a bare path moved to a path with a space: not changed, rule form, exit 1
+  items: [('not_changed', 'path', 'water.md', 'form')] | exit 1
+== rule_plain_form: a plain citation of the method's own standard moved to a name no plain form names: rule plain-form, exit 1
+  items: [('not_changed', 'plain', 'GLOSSARY, Defined terms', 'plain-form')] | exit 1
+== rule_unplaced: a citation whose text the split cannot place (the split made to fail): rule unplaced, exit 1
+  items: [('not_changed', 'link', 'water.md', 'unplaced')] | exit 1
+== own_link_same_folder: a section moved within its folder: its own links to its old page, the moved heading, a carried sub-heading,
+another heading and the page whole
+  before: breaches [('a/Q.md', 7, 'dead-citation', 'P.md#sec'), ('a/Q.md', 7, 'dead-citation', 'P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part'), ('stdo_default.names.json', 35, 'dead-citation', 'specification/requirements/a/P.md#sec')] invalid ['the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/a/Q.md#part; `stdo record-names --definit']
+  retarget: change: specification/requirements/a/Q.md:7: P.md#sec -> #sec / change: specification/requirements/a/Q.md:7: P.md#part -> #part / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#sec / 2 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record a/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid ['the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#part; ']
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [s](#sec), [p](#part), [k](P.md#keep) and [w](P.md).\n\n### Part\n\nIn.\n'

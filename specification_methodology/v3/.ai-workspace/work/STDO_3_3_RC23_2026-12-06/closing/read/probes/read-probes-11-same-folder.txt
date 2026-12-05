@@ -1,0 +1,8 @@
+== own_link_same_folder: a section moved within its folder: its own links to its old page, the moved heading, a carried sub-heading,
+another heading and the page whole
+  before: breaches [('a/Q.md', 7, 'dead-citation', 'P.md#sec'), ('a/Q.md', 7, 'dead-citation', 'P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part'), ('stdo_default.names.json', 35, 'dead-citation', 'specification/requirements/a/P.md#sec')] invalid ['the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/a/Q.md#part; `stdo record-names --definit']
+  retarget: change: specification/requirements/a/Q.md:7: P.md#sec -> #sec / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#sec / 1 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record a/Q.md: ['part', 'q', 'sec']
+  after: breaches [('a/Q.md', 7, 'dead-citation', 'P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part')] invalid []
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [s](#sec), [p](P.md#part), [k](P.md#keep) and [w](P.md).\n\n### Part\n\nIn.\n'

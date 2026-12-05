@@ -1,0 +1,155 @@
+# rc.23 statement read, the design page, statements D162 to D363 (Operations, Laws)
+D162-D164 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once, ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error |
+D165 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D166 | probe | names_probe.py | the tests named exist
+D167-D168 | test | CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it, ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form, ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers |
+D169 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D170 | probe | names_probe.py |
+D171-D172 | test | ScopeTable.test_each_row_on_real_files, DeadLinksToAnyFile.test_each_form_to_each_kind_of_target, DeadIds.test_an_id_that_no_page_declares_is_a_dead_citation |
+D173 | test | SupersededRecords.test_a_superseded_record_keeps_its_history_and_an_active_one_is_checked, PlacesByKind.test_binding_places_and_release_records_hold_exact_values_not_positions |
+D174 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D175 | probe | names_probe.py |
+D176-D178 | test | EachKind.test_one_breach_of_each_kind_fails_with_exactly_those_lines, BreachesAndNotes.test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0, EvidenceByDeclaration.test_a_file_the_product_marks_as_evidence_keeps_exact_values_and_not_positions |
+D179 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D180 | probe | names_probe.py |
+D181 | test | CommandLine.test_text_by_default_json_by_flag_and_the_exit_states_the_verdict, ScopeFindings.test_f11_the_exit_status_and_the_rule_sentence_agree |
+D182 | test | NoSilencing.test_the_report_lists_what_it_did_not_read_and_why, NoSilencing.test_an_unreadable_page_and_a_symlinked_surface_make_the_report_invalid |
+D183 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once |
+D184 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D185 | test | WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current, NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate |
+D186 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D187 | probe | names_probe.py |
+D188-D189 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, LinkFormsByPlace.test_each_form_in_each_place |
+D190 | test | Messages.test_the_advice_fits_the_case, ScopeProperties.test_each_command_a_message_names_runs_as_written |
+D191 | test | RemedyInAHeading.test_the_alias_the_check_gives, RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command |
+D192 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row | outcome rows 46 to 51
+D193 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row |
+D194 | test | RemedyInAHeading.test_a_path_in_an_id_value_is_a_mention, RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row |
+D195 | test | WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it |
+D196 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row | outcome rows 52 to 61
+D197 | test | RecordStates.test_each_command_on_each_state |
+D198 | test | NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name, RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row |
+D199 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D200 | probe | names_probe.py |
+D201-D203 | test | CitedTargets.test_each_way_of_naming_a_target_and_the_errors, ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist |
+D204 | test | WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it |
+D205 | test | ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist | its "a path from the root that leaves it" part
+D206 | test | SeveralRenames.test_an_alias_line_after_the_alias_line_and_a_colliding_anchor_make_the_report_invalid | the listing says it is incomplete and exits 2
+D207 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D208 | probe | names_probe.py |
+D209-D210 | test | NamesRecord.test_a_predicate_needs_its_record_written_and_current, WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D211 | test | NamesRecord.test_a_drop_is_refused_where_the_citers_cannot_all_be_listed, RepairsTheMessagesName.test_drop_a_page_a_heading_and_an_id_removed_on_purpose |
+D212 | test | NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed, NamesAPageNoLongerHolds.test_a_basis_name_nothing_cites_leaves_at_the_next_write |
+D213 | test | NamesAPageNoLongerHolds.test_a_page_no_surface_reads_keeps_its_entry_and_its_ids_leave |
+D214 | test | WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write, WithdrawnIds.test_an_id_only_a_page_the_record_keeps_no_names_of_declares_is_withdrawn_unasked |
+D215 | test | WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed |
+D216 | test | WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write | without --write
+D217 | test | WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other |
+D218 | test | RecordStates.test_each_command_on_each_state |
+D219 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D220 | probe | names_probe.py |
+D221 | test | Retarget.test_it_refuses_what_it_cannot_do_soundly, Retarget.test_a_renamed_page_costs_one_command |
+D222 | test | RetargetLaws.test_retarget_rewrites_enough_over_every_move |
+D223 | unheld | own_link_to_old_page (read-probes-1.txt) | U3: a moved section's own link to another heading of its old page, or to the old page whole, is rewritten to name the page the section went to
+D224 | test | ScopeFindings.test_verify_refuses_a_rewrite_that_changes_more_than_its_path, ScopeFindings.test_the_plain_forms_member_name_edit_is_read_back |
+D225 | test | RetargetLaws.test_retarget_changes_no_anchor_over_every_move, RetargetLaws.test_the_reviewers_heading_link_on_another_page |
+D226 | unheld | sub_heading_names (read-probes-1.txt) | U4: a moved section's sub-heading anchor stays in the old page's entry
+D227 | test | RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move |
+D228 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced |
+D229 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, RemedyInAHeading.test_the_headings_own_move_retarget_gives |
+D230 | test | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists |
+D231 | probe | names_probe.py |
+D232-D233 | unheld | read: no report of the four operations carries a core value (grep of the modules for the five values: none) | U2
+D234 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once, SupersededRecords.test_a_superseded_record_keeps_its_history_and_an_active_one_is_checked | the domain outcome
+D235 | unheld | as D232 | U2
+D236 | test | ScopeTable.test_each_row_on_real_files |
+D237 | unheld | as D232 | U2
+D238 | test | BreachesAndNotes.test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0, ScopeFindings.test_f1_a_placeholder_is_a_whole_path_or_a_whole_fragment |
+D239 | unheld | as D232 | U2
+D240 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once |
+D241 | unheld | as D232 | U2
+D242 | test | ScopeTable.test_each_row_on_real_files | row 23
+D243 | unheld | as D232 | U2
+D244 | test | BreachesAndNotes.test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0 |
+D245 | unheld | as D232 | U2
+D246 | test | BreachesAndNotes.test_each_breach_kind_still_exits_1 |
+D247 | unheld | as D232 | U2
+D248 | test | Adoption.test_a_product_that_has_not_recorded_adoption_is_measured_on_any_basis |
+D249 | unheld | as D232 | U2
+D250 | test | UnderConstruction.test_a_run_that_reads_no_file_makes_the_report_invalid |
+D251 | unheld | as D232 | U2
+D252 | test | CitedTargets.test_each_way_of_naming_a_target_and_the_errors, ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist |
+D253 | unheld | as D232 | U2
+D254 | test | SeveralRenames.test_an_alias_line_after_the_alias_line_and_a_colliding_anchor_make_the_report_invalid |
+D255 | unheld | as D232 | U2
+D256 | test | CitedTargets.test_each_way_of_naming_a_target_and_the_errors |
+D257 | unheld | as D232 | U2
+D258 | test | NamesRecord.test_a_predicate_needs_its_record_written_and_current |
+D259 | unheld | as D232 | U2
+D260 | test | WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other, WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D261 | unheld | as D232 | U2
+D262 | test | RecordStates.test_each_command_on_each_state, WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced |
+D263 | unheld | as D232 | U2
+D264 | test | RetargetLaws.test_retarget_rewrites_enough_over_every_move, ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link, RetargetLaws.test_the_reviewers_heading_link_on_another_page |
+D265 | unheld | as D232 | U2
+D266 | test | RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command, ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names |
+D267 | unheld | as D232 | U2
+D268 | test | SameWordHeadingsAreTheAuthorsChoice.test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor |
+D269 | unheld | as D232 | U2
+D270 | test | Retarget.test_it_refuses_what_it_cannot_do_soundly, WriteFaults.test_the_command_line_exits_2_and_lists_each_file |
+D271 | unheld | as D232 | U2
+D272 | test | RetargetNamesRecord.test_each_change_is_listed_and_a_dry_run_lists_the_same |
+D273 | unheld | as D232 | U2
+D274 | test | ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names, RetargetNamesRecord.test_a_record_not_as_record_names_writes_it_is_left_as_it_is |
+D275 | unheld | as D232 | U2
+D276 | unheld | own_link_to_old_page (read-probes-1.txt) | U3: its own-link clause; the other transformations held by RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move, ScopeProperties.test_b_a_rewrite_changes_only_the_path, LinkSyntax.test_an_angle_bracket_link_is_one_citation_that_retarget_rewrites
+D277 | test | RetargetLaws.test_retarget_changes_no_anchor_over_every_move |
+D278 | test | NamesRecord.test_the_command_from_the_command_line |
+D279 | probe | check_writes_nothing (read-probes-4.txt); write_whole the only write call |
+D280-D281 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once, ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error, ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers |
+D282-D283 | probe | names_probe.py | the tests the law names
+D284 | test | ScopeProperties.test_b_a_rewrite_changes_only_the_path |
+D285 | probe | names_probe.py |
+D286-D291 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, ScopeProperties.test_each_command_a_message_names_runs_as_written, ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead |
+D292 | test | ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported |
+D293 | test | RetargetLaws.test_retarget_changes_no_anchor_over_every_move, ScopeTable.test_each_row_on_real_files | outcome rows 43 and 74
+D294-D295 | probe | names_probe.py |
+D296 | test | ScopeFindings.test_f3_the_message_and_retarget_decide_by_the_same_pages, RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command |
+D297-D298 | probe | names_probe.py |
+D299-D302 | test | RetargetLaws.test_retarget_changes_no_anchor_over_every_move, Retarget.test_it_refuses_what_it_cannot_do_soundly |
+D303-D304 | probe | names_probe.py |
+D305 | test | RetargetLaws.test_retarget_rewrites_enough_over_every_move |
+D306 | unheld | own_link_to_old_page (read-probes-1.txt) | U3; held for every other own link by RetargetLaws.test_retarget_rewrites_enough_over_every_move
+D307-D308 | probe | names_probe.py |
+D309-D311 | test | RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move; D311 by probe changed_while_read (read-probes-2.txt) | no test changes a page between the read and the write
+D312-D313 | probe | names_probe.py |
+D314-D315 | test | CitedTargets.test_each_way_of_naming_a_target_and_the_errors, ScopeTable.test_each_row_on_real_files, ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it |
+D316-D317 | probe | names_probe.py |
+D318 | test | NamesRecord.test_a_predicate_needs_its_record_written_and_current, NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed, NamesRecord.test_a_drop_is_refused_where_the_citers_cannot_all_be_listed, WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew |
+D319 | test | NamesAPageNoLongerHolds.test_retarget_drops_no_name_outside_the_pages_its_move_names, RetargetNamesRecord.test_an_unrelated_page_with_unrecorded_names_is_left_as_the_record_had_it |
+D320 | unheld | sub_heading_names, sub_heading_cited (read-probes-1.txt) | U4: "a name of the old page that the new place now holds" leaves only for a page move; a moved section's sub-heading anchors stay
+D321-D322 | test | RetargetNamesRecord.test_the_named_command_leaves_the_record_current_for_the_moved_names, RetargetNamesRecord.test_the_law_over_every_move_the_outcome_table_runs |
+D323-D324 | test | RetargetNamesRecord.test_the_withdrawn_set_is_byte_equal, RetargetNamesRecord.test_an_id_that_left_the_kept_pages_is_not_withdrawn, WithdrawnIds.test_retarget_withdraws_no_id |
+D325 | test | RetargetNamesRecord.test_a_record_not_as_record_names_writes_it_is_left_as_it_is, RetargetNamesRecord.test_where_there_is_no_names_record_none_is_written |
+D326 | test | RetargetNamesRecord.test_each_change_is_listed_and_a_dry_run_lists_the_same |
+D327-D328 | probe | names_probe.py |
+D329-D331 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach, WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write, WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed, WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current |
+D332 | test | WithdrawnIds.test_retarget_withdraws_no_id |
+D333 | test | WithdrawnIds.test_a_withdrawn_id_keeps_its_form_known, WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it, WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D334 | nonclaim | | a pointer to another section
+D335-D336 | probe | names_probe.py |
+D337-D338 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row | outcome rows 52 to 61
+D339-D340 | probe | names_probe.py |
+D341-D342 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced, WriteFaults.test_a_symbolic_link_is_never_written_through_or_replaced, WriteFaults.test_a_written_file_keeps_its_mode |
+D343-D344 | probe | names_probe.py |
+D345-D346 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced, WriteFaults.test_the_command_line_exits_2_and_lists_each_file |
+D347 | nonclaim | | a pointer to another section
+D348-D349 | probe | names_probe.py |
+D350-D352 | test | RecordStates.test_each_command_on_each_state, RecordStates.test_the_reviewers_cut_record_is_restored_by_the_printed_command, WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew |
+D353-D354 | probe | names_probe.py |
+D355 | test | NoSilencing.test_no_page_is_exempt_by_its_file_or_folder_name, DeclaredPlacesHideNoPage.test_a_record_root_or_check_fixtures_that_hold_a_declared_surface_make_the_report_invalid |
+D356-D357 | probe | names_probe.py |
+D358 | test | BreachesAndNotes.test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0, ScopeFindings.test_f11_the_exit_status_and_the_rule_sentence_agree |
+D359-D360 | probe | names_probe.py |
+D361 | test | RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move, Retarget.test_what_it_cannot_change_it_lists_and_exits_one; probe check_writes_nothing for the dry run |
+D362-D363 | probe | names_probe.py |

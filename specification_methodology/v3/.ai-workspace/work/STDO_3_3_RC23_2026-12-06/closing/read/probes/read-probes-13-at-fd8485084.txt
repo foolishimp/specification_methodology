@@ -1,0 +1,39 @@
+== core_values_absent: U2: the JSON output of the check, --cited, record-names and retarget, on a Product with a breach, a citation, a
+record to write and a move: does any key or string value name a core value of FOUNDATIONS, Results
+  check-references: exit 1, JSON keys and string values 86, core values named: none
+  check-references --cited: exit 0, JSON keys and string values 26, core values named: none
+  record-names (dry run): exit 0, JSON keys and string values 20, core values named: none
+  retarget (dry run): exit 0, JSON keys and string values 28, core values named: none
+  reference_binding.py: core value words in the source: {'satisfied': 0, 'falsified': 0, 'indeterminate': 0, 'out_of_frame': 0, 'invalid_basis': 0}
+  retarget.py: core value words in the source: {'satisfied': 0, 'falsified': 0, 'indeterminate': 0, 'out_of_frame': 0, 'invalid_basis': 0}
+== no_network: D024: the four operations run with every socket connection refused and counted; and the network modules the
+manager's reference modules import, by ast
+  exits of record-names --write, the check, --cited and retarget --write: [0, 1, 0, 0] | connections attempted: 0
+  reference_binding.py: imports from a network package: ['urllib.parse.unquote', 'urllib.parse.urlparse', 'urllib.parse.urlsplit'] | of them not urllib.parse (URL text only): none
+  retarget.py: imports from a network package: ['urllib.parse.unquote', 'urllib.parse.urlsplit'] | of them not urllib.parse (URL text only): none
+  commonmark.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+  util.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+  cli.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+== one_parser: D015: the parser the manager's pyproject.toml names, the parser modules the reference modules import, by ast,
+and the parser packages loaded after the four operations run
+  pyproject.toml [project] dependencies: ['jsonschema[format-nongpl]>=4.23,<5', 'markdown-it-py>=4.3,<5']
+  reference_binding.py: parser modules imported: none
+  retarget.py: parser modules imported: none
+  commonmark.py: parser modules imported: ['markdown_it']
+  util.py: parser modules imported: none
+  cli.py: parser modules imported: none
+  parser packages loaded after a run: ['markdown_it']
+== traceability_none: D003: the rows of the reference tooling page's traceability table whose requirement is none, and whether the
+citer listing, the names record's writing, retarget and the commands a message names are among them
+  columns: ['Requirement', 'Design element', 'Code unit', 'Test']
+  rows whose Requirement is none: 13 of 25
+  their design elements, first words: ['cited', 'names record', 'retarget', "retarget: the names record's entries of ", 'retarget changes no anchor: no rewrite i', 'retarget: the dry run predicts the write', "retarget: a moved text's own links, foun", 'message: the printed-remedy law; total o', 'retarget rewrites enough: every citation', 'message and move decide by one predicate', 'a proposed address is checked before it ', 'a write is whole or not at all; a failed', 'a name a page no longer holds leaves the']
+  a none row whose design element opens with 'cited': True
+  a none row whose design element opens with 'names record': True
+  a none row whose design element opens with 'retarget': True
+  a none row whose design element opens with 'message': True
+== region_not_compared: D403: a frame generator's region in its writer's place and form, holding text its writer would not write, and a
+bootstrap block holding text the template does not: every breach and note the check gives on those two files
+  build_tenants/main/src/standards/README.md: breaches [(7, 'dead-citation')] notes []
+  AGENTS.md: breaches [(3, 'dead-citation')] notes []
+  report keys: ['adoption_recorded', 'basis', 'basis_standards', 'breach_count', 'breaches', 'by_file', 'citations_unresolved', 'declared_ids', 'definition', 'destinations_not_checked', 'files_checked', 'files_with_breaches', 'files_with_notes', 'fixtures', 'invalid', 'kind', 'names_record', 'not_read', 'note_count', 'note_totals', 'notes', 'paths', 'places', 'root', 'standing', 'surfaces', 'totals', 'valid'] | breaches over the Product: [('AGENTS.md', 3, 'dead-citation'), ('build_tenants/main/src/standards/README.md', 7, 'dead-citation')]

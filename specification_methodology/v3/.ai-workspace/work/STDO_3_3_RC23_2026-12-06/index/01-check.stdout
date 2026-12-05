@@ -1,0 +1,30 @@
+[
+  {
+    "index_id": "stdo-sdlc-workflow",
+    "method": {
+      "uri": "stdo://releases/v3.3.0-rc.23/",
+      "manifest_sha256": "355aa39e7bcc5c678d0c67b7934fe5fd1e566947200d4170ded56e394f7e4adf"
+    },
+    "rules": 41,
+    "grounds": 76,
+    "refusals": [],
+    "marked_for_review": {},
+    "lock_entries_without_rule": [],
+    "accepted": [],
+    "status": "current"
+  },
+  {
+    "index_id": "stdo-python-pure-refactor",
+    "method": {
+      "uri": "stdo://releases/v3.3.0-rc.23/",
+      "manifest_sha256": "355aa39e7bcc5c678d0c67b7934fe5fd1e566947200d4170ded56e394f7e4adf"
+    },
+    "rules": 113,
+    "grounds": 256,
+    "refusals": [],
+    "marked_for_review": {},
+    "lock_entries_without_rule": [],
+    "accepted": [],
+    "status": "current"
+  }
+]

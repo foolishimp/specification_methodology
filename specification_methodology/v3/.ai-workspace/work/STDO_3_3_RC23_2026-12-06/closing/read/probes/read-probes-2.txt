@@ -1,0 +1,8 @@
+== changed_while_read: a page changed between the plan's read and the write: the command stops and writes nothing
+  retarget: refused, exit 2
+  a.md now: '# A\n\nSee [b](b.md). Changed.\n'
+  record lists c.md: False
+== parsed_once: how often the check and retarget parse each page in one run
+  check: parses per page {'# Agents': 43, '# Claude': 43, '# Design': 43, '# Goals': 43, '# Intent': 43, '# P0': 43, '# P1': 43, '# P2': 43, '# Product': 45, '# Release': 44, '# Requirements': 43, '# Water': 43, "print('hello')": 1, '{': 2}
+   retarget dry run raised StdoError retarget: specification/requirements/p2.md#part-1 names no heading, alias or id of specification/req
+  retarget dry run: parses per page {'# Agents': 12, '# Claude': 12, '# Design': 12, '# Goals': 12, '# Intent': 12, '# P0': 12, '# P1': 12, '# P2': 12, '# Product': 13, '# Release': 13, '# Requirements': 12, '# Water': 12}

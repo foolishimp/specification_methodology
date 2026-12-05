@@ -1,0 +1,3 @@
+== record_shape: the record's keys in order, with nothing withdrawn and with an id withdrawn
+  nothing withdrawn, keys: ['kind', 'generated', 'definition', 'pages', 'ids']
+  one withdrawn, keys: ['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids'] | withdrawn: ['REQ-A-002']

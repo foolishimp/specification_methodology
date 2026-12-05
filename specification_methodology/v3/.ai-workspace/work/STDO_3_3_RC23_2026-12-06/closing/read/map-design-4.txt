@@ -1,0 +1,4 @@
+# rc.23 statement read, the design page, statements D643 to D1058 (the outcome table's cells, the traceability table)
+D643-D982 | generated | ScopeTable.test_each_row_on_real_files | the outcome table: each operation cell asserted on real files; each Form → target cell the case its row builds
+D983 | nonclaim | | lead-in
+D984-D1058 | generated | DesignCodeUnits.test_every_code_unit_a_design_page_names_exists for each Code unit cell; names_probe.py for each Test cell; each Design element cell names an element stated and read above | the traceability table

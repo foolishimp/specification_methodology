@@ -1,0 +1,75 @@
+# rc.23 statement read, the design page, statements D364 to D640 (the sections after Laws)
+D364 | nonclaim | | lead-in
+D365-D368 | test | CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it, CommonMarkCode.test_a_position_in_code_is_not_reported_and_one_after_it_is, PositionsInCode.test_code_holds_domain_numbers_and_still_no_exact_value, ScopeTable.test_each_row_on_real_files, FourthColdReview.test_code_comments_are_code | outcome rows 26 to 30
+D369-D372 | test | InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing, ScopeTable.test_each_row_on_real_files |
+D373-D376 | test | ScopeTable.test_each_row_on_real_files | outcome row 23
+D377-D380 | test | ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form, NamesRecord.test_a_generated_region_names_nothing_the_record_keeps, ScopeTable.test_each_row_on_real_files | outcome rows 35 and 36
+D381-D384 | test | GeneratedByDeclaration.test_a_file_the_product_declares_generated_and_a_lock_file_are_records, CheckFixtures.test_a_breach_on_purpose_passes_only_where_the_definition_declares_check_fixtures, NoSilencing.test_the_report_lists_what_it_did_not_read_and_why |
+D385 | test | ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names, NamesAPageNoLongerHolds.test_a_mention_keeps_no_name |
+D386 | test | RetargetLaws.test_a_label_that_opens_with_the_pages_name_is_no_mention |
+D387 | unheld | as D232 | U2
+D388-D390 | nonclaim | | lead-in to the marker contract
+D391-D398 | test | ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form, GeneratedPlaces.test_the_bootstrap_block_passes_in_a_declared_target_only; probe names_probe for the units named | the writers' own refusals (frame generator, bootstrap) are those commands' behaviour, outside the reference tooling
+D399-D401 | test | ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form |
+D402 | test | ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form | the default place alone
+D403 | probe | read: the check reads no region's text against its writer | a stated limit
+D404 | nonclaim | | other commands' behaviour
+D405 | nonclaim | | the reason the limit stays
+D406-D407 | probe | names_probe.py |
+D408-D413 | test | ScopeFindings.test_a_declared_page_moved_by_hand_with_a_fragment_it_never_held_names_no_command, ScopeFindings.test_a_declared_page_moved_by_hand_with_a_recorded_fragment_names_retarget_which_rewrites_its_path, DeclaredPageMoves.test_the_product_page_moves_with_every_field_that_locates_it |
+D414-D415 | probe | names_probe.py |
+D416 | unheld | own_link_to_old_page (read-probes-1.txt) | U3; held for the links item 1 covers by RetargetLaws.test_retarget_rewrites_enough_over_every_move, outcome rows 73 to 78
+D417 | test | RetargetLaws.test_retarget_rewrites_enough_over_every_move, ScopeTable.test_each_row_on_real_files | outcome rows 73, 75 and 78
+D418 | test | ScopeTable.test_each_row_on_real_files | outcome row 77
+D419 | test | ScopeTable.test_each_row_on_real_files | outcome row 76
+D420-D421 | test | ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link, ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported |
+D422-D429 | test | ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link, ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported, ScopeFindings.test_f3_retarget_rewrites_only_the_moved_texts_own_links, RetargetLaws.test_retarget_rewrites_enough_over_every_move |
+D430-D435 | test | ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead, ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link, ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported |
+D436-D437 | probe | names_probe.py |
+D438 | nonclaim | | lead-in
+D439 | nonclaim | | history: rc.18's review
+D440 | test | RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command, ScopeFindings.test_f3_the_message_and_retarget_decide_by_the_same_pages |
+D441 | test | PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them, LinkSyntax.test_heading_anchors_of_the_shipped_pages_are_unchanged_by_the_reader |
+D442-D453 | test | LinkFormsByPlace.test_each_form_in_each_place, RetargetLaws.test_retarget_changes_no_anchor_over_every_move, ScopeTable.test_each_row_on_real_files | outcome rows 40 to 51 and 74
+D454-D455 | test | RemedyInAHeading.test_the_headings_own_move_retarget_gives, RemedyInAHeading.test_a_kept_labels_alias, RemedyInAHeading.test_the_alias_the_check_gives |
+D456-D464 | test | RemedyInAHeading.test_the_alias_the_check_gives, RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row |
+D465-D468 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, RemedyInAHeading.test_a_path_in_an_id_value_is_a_mention, ScopeTable.test_each_row_on_real_files | outcome rows 46 to 51
+D469 | nonclaim | | lead-in
+D470-D479 | test | RetargetLaws.test_retarget_changes_no_anchor_over_every_move, RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move, RetargetLaws.test_the_reviewers_heading_link_on_the_moved_page, ScopeTable.test_each_row_on_real_files | outcome rows 40 to 51
+D480 | probe | names_probe.py |
+D481-D482 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D483-D498 | test | WithdrawnIds (each of its eleven tests), ScopeTable.test_each_row_on_real_files | outcome rows 37 to 39, 62 to 72
+D499-D502 | test | WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write, WithdrawnIds.test_an_id_only_a_page_the_record_keeps_no_names_of_declares_is_withdrawn_unasked, WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current |
+D503 | test | NamesAPageNoLongerHolds.test_a_heading_removed_with_its_id_leaves_in_one_write |
+D504 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D505-D507 | test | NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name, WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other, RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row |
+D508-D510 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach | what the record cannot tell: a stated limit
+D511-D513 | test | WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other |
+D514-D516 | test | WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set; probe record_shape (read-probes-7.txt) for the set written before the pages |
+D517-D518 | nonclaim | | an earlier manager's behaviour, measured by rc.17's increment probe withdrawn-old-shape
+D519 | test | WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew; probe both_sets (read-probes-6.txt) |
+D520-D521 | test | NamesRecord.test_a_predicate_needs_its_record_written_and_current, BasisNamesAcrossAMove.test_the_record_lists_the_basis_names_its_citations_bind |
+D522-D529 | test | NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed, NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites, NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate |
+D530-D537 | test | NamesAPageNoLongerHolds (each of its eleven tests) |
+D538-D540 | test | NamesAPageNoLongerHolds.test_a_page_no_surface_reads_keeps_its_entry_and_its_ids_leave, ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported |
+D541-D543 | test | NamesAPageNoLongerHolds.test_the_reason_names_the_first_five_that_would_leave_and_how_many_more, NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name |
+D544-D545 | probe | names_probe.py |
+D546-D547 | test | RecordStates.test_each_command_on_each_state |
+D548 | test | RecordStates.test_each_command_on_each_state | its rows are read from the table
+D549-D578 | test | RecordStates.test_each_command_on_each_state | each cell of the Names-record states table, read from the page
+D579-D584 | test | RecordStates.test_each_command_on_each_state, RecordStates.test_a_record_cut_at_any_byte_is_never_read_as_merged, NamesAPageNoLongerHolds.test_a_merged_record_keeps_the_name_and_the_next_write_drops_it |
+D585-D587 | test | RecordStates.test_the_reviewers_cut_record_is_restored_by_the_printed_command, RecordStates.test_each_command_on_each_state |
+D588-D590 | test | RecordStates.test_each_command_on_each_state, NamesRecord.test_a_session_that_forgets_the_record_is_told_the_one_command |
+D591 | nonclaim | | lead-in
+D592-D603 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced, WriteFaults.test_a_restore_refused_too_leaves_every_file_whole_and_lists_each | the order, by the fault at each write in turn
+D604-D605 | test | WriteFaults.test_a_written_file_keeps_its_mode, WriteFaults.test_a_symbolic_link_is_never_written_through_or_replaced |
+D606 | test | NoSilencing.test_a_symlink_inside_a_declared_surface_is_not_read_and_not_followed, WriteFaults.test_a_symbolic_link_is_never_written_through_or_replaced |
+D607 | probe | changed_while_read (read-probes-2.txt) |
+D608 | nonclaim | | the reason for the order
+D609-D612 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced, WriteFaults.test_a_restore_refused_too_leaves_every_file_whole_and_lists_each, WriteFaults.test_the_command_line_exits_2_and_lists_each_file |
+D613-D619 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, ScopeTable.test_each_row_on_real_files | outcome rows 52 to 61
+D620-D638 | test | RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row, ScopeTable.test_each_row_on_real_files, RepairsTheMessagesName.test_a_numbered_anchor_by_the_present_anchor_the_message_names, RepairsTheMessagesName.test_a_numbered_alias_removed_as_the_message_says | outcome rows 52 to 61
+D639 | test | EachKind.test_a_numbered_anchor_is_judged_by_the_heading_it_names, FourthColdReview.test_a_link_to_the_first_of_same_word_headings_is_a_position |
+D640 | probe | names_probe.py |
+D641 | nonclaim | | lead-in
+D642 | test | ScopeTable.test_the_design_page_is_the_tables_one_source |

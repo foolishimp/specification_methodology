@@ -1,0 +1,4 @@
+== parses_by_cache: real parses per page in one check run, read from the parser's cache (cleared first), for a few pages
+  3 pages written, about 10 parsed texts: calls 522, real parses 26, cache size 26 of 512, 0.0 s
+== parses_by_cache_600: the same for 600 pages, more than the parser's cache holds
+  600 pages written, about 607 parsed texts: calls 26193, real parses 5483, cache size 512 of 512, 0.7 s

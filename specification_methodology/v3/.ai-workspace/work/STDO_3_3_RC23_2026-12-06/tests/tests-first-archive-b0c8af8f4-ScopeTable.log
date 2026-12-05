@@ -1,0 +1,19 @@
+F.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=79, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/b0c8af8f4/specification_methodology/v2/tests/test_reference_scope.py", line 2473, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "rewr[15 chars]then breach / resolves / resolves / resolves, [166 chars]page" != "rewr[15 chars]then resolves, the links to the other heading [109 chars]page"
+- rewritten, exit 0; then breach / resolves / resolves / resolves, the links to the other heading and to the page naming specification/requirements/b/deep/Q.md, and those to the section's heading and to the heading inside it the new page
+?                        -------------------------------                                                                 ^  -----------------------------------
++ rewritten, exit 0; then resolves, the links to the other heading and to the page naming the old page, and those to the section's heading and to the heading inside it the new page
+?                                                                                         ^^^^^^^^ ++
+ : Markdown links in a section's own text to its own page: to another heading there, to the page whole, to the section's heading and to a heading inside the section; nothing citing the section, the section moved by hand to a page in another folder, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.070s
+
+FAILED (failures=1)

@@ -1,0 +1,5 @@
+== both_sets: an id both the record's ids and its withdrawn set list reads as withdrawn
+  read: problem  | in ids True | in withdrawn True
+  check: breaches [('a.md', 3, 'double-declaration', 'REQ-A-001'), ('c.md', 3, 'dead-citation', 'REQ-A-001')] invalid []
+== section_number_unread: a section number beside a member when the store does not hold the basis: a note
+  breaches [] notes [('section-number', 'SPEC_METHOD 9')] | basis read: stdo://releases/v1.0.0/

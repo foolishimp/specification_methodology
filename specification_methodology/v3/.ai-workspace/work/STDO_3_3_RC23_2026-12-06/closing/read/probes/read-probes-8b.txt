@@ -1,0 +1,3 @@
+== rule_other_tree: a citation in another Product's tree, below the root: kept, rule other-tree, the exit unchanged
+  items: [('kept', 'link', '../water.md', 'other-tree')] | exit 1
+  render: kept: specification/requirements/vendor/page.md:3: ../water.md: another Product's tree cites for that Product / names record: refused: specification/requirements/water.md: still cited at specification/requirements/vendor/page.md:3 / nothing to rewrite

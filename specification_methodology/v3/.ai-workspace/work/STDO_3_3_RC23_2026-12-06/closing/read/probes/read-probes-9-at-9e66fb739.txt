@@ -1,0 +1,17 @@
+== own_link_to_old_page: a moved section's own links to its old page, another heading and the page whole
+  before: breaches [('b/deep/Q.md', 7, 'dead-citation', 'P.md#keep'), ('b/deep/Q.md', 7, 'dead-citation', 'P.md')] invalid ['the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/b/deep/Q.md#sec, and it holds 1 name its ']
+  retarget: change: specification/requirements/b/deep/Q.md:7: P.md#keep -> ../../a/P.md#keep / change: specification/requirements/b/deep/Q.md:7: P.md -> ../../a/P.md / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#sec / 2 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['q', 'sec']
+  after: breaches [] invalid []
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [k](../../a/P.md#keep) and [w](../../a/P.md).\n'
+== sub_heading_names: a moved section's sub-heading: the old page's entry and the law on the names record
+  retarget: names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid ['the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#part; ']
+== sub_heading_cited: the same, the sub-heading cited from another page
+  retarget: names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p', 'part']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [('c.md', 3, 'dead-citation', 'a/P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part')] invalid []

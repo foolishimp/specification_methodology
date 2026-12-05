@@ -1,0 +1,11 @@
+### M1 remedy: the headings the messages give
+$ stdo record-names --definition stdo_default.json --write
+add: SPEC_METHOD#evidence-of-claims
+add: TICKETS#ticket-rules
+declared, not yet written, so no names recorded: specification/GOALS.md, specification/INTENT.md
+stdo_default.names.json written: 2 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json specification/requirements/probes/M1-member-attribution.md
+0 breaches in 0 of 1 checked files; checked files by place: authored 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

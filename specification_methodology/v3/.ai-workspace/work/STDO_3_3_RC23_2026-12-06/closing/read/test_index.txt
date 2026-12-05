@@ -1,0 +1,446 @@
+test_reference_scope.ScopeFindings: Findings F1 to F13 of the rc.13 scope record, each as its reproduction, and the two repairs that read a rewrite back before writing it.
+  ScopeFindings.test_f1_a_placeholder_is_a_whole_path_or_a_whole_fragment: A placeholder is recognised only as the whole path or the whole fragment: a marker inside a heading's anchor, and a `{…}` in a query, are ordinary destinations.
+  ScopeFindings.test_f2_a_fragment_opening_a_slash_is_checked_on_a_page: 
+  ScopeFindings.test_f3_retarget_rewrites_only_the_moved_texts_own_links: 
+  ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported: Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead before the move is re-based like a live one, so it keeps naming the same missing target and stays reported; no link of the moved text comes to resolve to another page because the page moved. The printed-remedy 
+  ScopeFindings.test_f4_a_path_from_the_root_is_a_breach_and_moves_with_its_target: 
+  ScopeFindings.test_f3_a_fragment_dead_before_a_move_names_no_command: Ruling 6 after a page move: a citation whose fragment named nothing the page held when the names record was written is not repaired by `stdo retarget`, so its message names no such command; the citation that was live is moved by the command named.
+  ScopeFindings.test_f3_the_message_and_retarget_decide_by_the_same_pages: Ruling 6, one predicate: a gone page's citation whose fragment two other pages hold names `stdo retarget`, which rewrites it to the page given, though the names record never listed the fragment for the gone page.
+  ScopeFindings.test_f4_a_dead_path_from_the_root_names_no_dead_link: Ruling 6 on a link from `/` whose target is gone: the message names no link to the missing target, and the link it names resolves where pasted.
+  ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names: 
+  ScopeFindings.test_f5_a_placeholder_is_listed_in_every_form: 
+  ScopeFindings.test_f5_a_bare_paths_placeholder_fragment_is_listed: 
+  ScopeFindings.test_f4_retarget_drops_a_name_only_where_nothing_names_it: Ruling 5: the names record drops the old page only where no citation, mention or listed destination names it. A destination listed as not resolved that names the page is a citation of the page with a placeholder fragment, which is rewritten with the page; one listed as not checked has a scheme or a 
+  ScopeFindings.test_f6_the_command_a_message_names_runs_for_a_root_name_without_a_suffix: 
+  ScopeFindings.test_f7_a_link_a_message_writes_resolves_where_the_name_holds_a_question_mark: 
+  ScopeFindings.test_f8_a_message_writes_the_remedy_in_the_form_of_the_place: 
+  ScopeFindings.test_f9_a_page_suffix_in_capitals_is_a_markdown_page: 
+  ScopeFindings.test_f9_a_name_in_other_letter_case_is_dead: 
+  ScopeFindings.test_f10_a_target_outside_the_root_names_no_command: 
+  ScopeFindings.test_f11_the_exit_status_and_the_rule_sentence_agree: 
+  ScopeFindings.test_f12_an_htm_page_is_read_as_html: 
+  ScopeFindings.test_f13_a_definition_field_naming_a_file_of_any_kind_must_exist: 
+  ScopeFindings.test_the_plain_forms_member_name_edit_is_read_back: The member-name edit of the plain form is read back before it is written: where the new standard binds the citation's words to another heading, nothing is written.
+  ScopeFindings.test_verify_refuses_a_rewrite_that_changes_more_than_its_path: 
+  ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it: `--cited` lists an id where the check reads it as one: in the prose of a Markdown page, never in a code span, a code block, an HTML comment, a generated region or a code file (B1). A target held only there names nothing the check reads, an error. The generated region is the frame generator's, in its
+  ScopeFindings.test_a_declared_page_moved_by_hand_with_a_fragment_it_never_held_names_no_command: A page the definition declares, moved by hand: a citation of it with a fragment no page holds and the names record never listed under it names no command, and `stdo retarget` leaves it as the message says (B4, B6).
+  ScopeFindings.test_a_declared_page_moved_by_hand_with_a_recorded_fragment_names_retarget_which_rewrites_its_path: A page the definition declares, moved by hand, its heading renamed: a citation of it with a fragment the names record lists under it names `stdo retarget`, which, run as written, rewrites the citation's path alone, lists the fragment the new page does not hold and exits 0; the check then gives the f
+  ScopeFindings.test_an_error_other_than_the_managers_own_exits_2: An error inside a reference command that is not the manager's own is a defect of the manager: the command reports it and exits 2, the invalid report's status, never 1, which means a breach (B12).
+  ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form: The marker contract (rc.16, item 1): a pair of marker lines opens a generated region only where its writer places it and as its writer writes it. The frame generator's pairs count in the standards README beside `frames/FRAME_INPUTS.json`, each marker alone on its line, one start line then one end li
+  ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist: `--cited` of a target that does not exist lists the citations of it the check reads, each dead, and exits 0; it is an error only where nothing the check reads names it (rc.16, item 2). rc.15's aside first: a dead link to a gone file that is no page was reported by the check, and `--cited` of it exit
+  ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link: No command a message names turns a citation that resolves into a dead one (rc.16, item 3). rc.15's aside first: `x.md` and `notes.txt` moved together by hand, and `stdo retarget` of the page, which the message named, re-based the page's link to the file's old place, where it was dead. A page the nam
+test_reference_scope.Bench: One Product to run one row on: a page per case, and the four operations, each giving the outcome at a line in the table's words.
+test_reference_scope.ScopeTable: Each row of the table run on real files: every cell the row has a part in is asserted.
+  ScopeTable.test_each_row_on_real_files: 
+  ScopeTable.test_the_design_page_is_the_tables_one_source: The outcome table has one source, the design page: the rows run here are read from it, each with its six cells, and this module writes none of them.
+test_reference_scope.ScopeProperties: The two invariants. (a) Every destination the parser yields is classified exactly once: resolved, reported, or listed as not resolved or not checked with its reason; one that cannot be classified is a
+  ScopeProperties.test_a_every_destination_is_classified_exactly_once: 
+  ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error: 
+  ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers: The classification law across every reader: on one page holding each form and each region, each line of a form has exactly one outcome among all the check's readers and the citer listing of the id, and a line in code, a comment or a generated region has none.
+  ScopeProperties.test_b_a_rewrite_changes_only_the_path: 
+  ScopeProperties.test_b_the_reviewers_query_and_fragment_are_kept: 
+  ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead: The printed-remedy law for a command, against the state before the move as the names record witnesses it: after the move by hand and each command a message names, run as written, no citation that resolved before the move is dead, each read at its page's new place, and the count of dead citations on 
+  ScopeProperties.test_each_command_a_message_names_runs_as_written: Each move a message advises on: the command it names, run as written with the new place given, rewrites the citation, and the check passes it after.
+test_reference_scope.RetargetNamesRecord: The law on the names record, for `stdo retarget --write`: it changes the entries of the pages the move names and no other. The old page's entry loses each name the move carried, or leaves whole where 
+  RetargetNamesRecord.test_an_unrelated_page_with_unrecorded_names_is_left_as_the_record_had_it: rc.17's closing read: `retarget --write` wrote the record whole and recorded the names of a page the move did not name.
+  RetargetNamesRecord.test_an_id_that_left_the_kept_pages_is_not_withdrawn: A decision record superseded after the record was written: no page whose names the record keeps declares its ids now. `record-names --write` would withdraw them; `retarget` does not.
+  RetargetNamesRecord.test_the_withdrawn_set_is_byte_equal: 
+  RetargetNamesRecord.test_a_record_with_an_id_declared_again_is_not_rewritten_elsewhere: REQ-LOAN-002 withdrawn and declared again at another element, which `record-names` lists and refuses to restore: `retarget` changes only the moved page's entries, and the check and `record-names` still report the declaration.
+  RetargetNamesRecord.test_each_change_is_listed_and_a_dry_run_lists_the_same: 
+  RetargetNamesRecord.test_where_there_is_no_names_record_none_is_written: 
+  RetargetNamesRecord.test_a_record_not_as_record_names_writes_it_is_left_as_it_is: Its entries cannot be kept byte-equal while others change, so none is changed: the command lists why and exits 1, and `record-names` writes it again.
+  RetargetNamesRecord.test_the_named_command_leaves_the_record_current_for_the_moved_names: With the record current before the move, the command the check's message names, run as written and with no `record-names` after it, leaves no report that the record is not current: the moved page is recorded as it stands, a renamed heading included.
+  RetargetNamesRecord.test_the_law_over_every_move_the_outcome_table_runs: Each row of the outcome table whose retarget runs on a names record, run as `ScopeTable` runs it, with, at each `retarget --write`, a page the move does not name added unrecorded, a decision record become superseded, whose ids left the kept pages, and a withdrawn id: the dry run writes nothing and l
+test_reference_scope.WatchedBench: A bench whose `retarget` holds the law on the names record at every move it writes.
+test_reference_scope.LawBench: A bench whose every `retarget` runs first as a dry run, which must write nothing, then with `--write`, and holds one of two laws at it: `anchors`, `retarget` changes no anchor (every Markdown or HTML 
+test_reference_scope.RetargetLaws: rc.18's review: `retarget` rewrote a link's label inside a heading's words, so the heading's anchor changed and its citation, live before the command, turned dead; and with the heading on the moved pa
+  RetargetLaws.test_retarget_changes_no_anchor_over_every_move: 
+  RetargetLaws.test_retarget_rewrites_enough_over_every_move: 
+  RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move: 
+  RetargetLaws.test_the_reviewers_heading_link_on_another_page: The heading `## [policy.md](policy.md)` on a handbook page, cited by its anchor from a dispatch page; policy.md renamed by hand. The command the check names at the heading's link, run as written, rewrites the link's destination and keeps its label, so the dispatch link stays live, and the check pass
+  RetargetLaws.test_the_reviewers_heading_link_on_the_moved_page: The heading `## [policy.md](policy.md)` on policy.md itself, cited by its anchor from a dispatch page; policy.md renamed by hand. The dry run lists the names the write records, the heading's anchor among them, and the dispatch link resolves after the write.
+  RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command: A bare path, a path in angle brackets and text written as a link, each in a heading's words: after the page they cite is moved by hand, the check's message at each names no command and gives the heading's remedy, the alias first, the gone page's message lists each among the places to rewrite by hand
+  RetargetLaws.test_a_label_that_opens_with_the_pages_name_is_no_mention: A link's label that opens with the cited page's name belongs to its citation: the gone page's message lists it as no mention to rewrite by hand, and `retarget` relabels it in a paragraph, keeps it in a heading's words, and lists neither as a mention.
+test_reference_scope.RemedyInAHeading: The remedies the check and `retarget` give for a citation in a heading's words, each followed as written: the hand edit with the alias on the line directly after the heading, or the heading's own move
+  RemedyInAHeading.test_the_alias_the_check_gives: 
+  RemedyInAHeading.test_the_headings_own_move_retarget_gives: 
+  RemedyInAHeading.test_a_path_in_an_id_value_is_a_mention: No citation stands in an `id` or `name` value, which the check blanks; a path written there is a mention, which an anchor is made from but no heading's words hold: the gone page's message and `retarget` list it as any other mention, with no heading's alias.
+  RemedyInAHeading.test_a_kept_labels_alias: 
+test_reference_scope.RemedyBench: A bench that, at each line a row checks, applies each remedy the check prints there and at the names record, as written, each on its own copy of the Product, and holds the printed-remedy law: no citat
+test_reference_scope.RemedyLaw: The printed-remedy law over every row of the outcome table: at each line a row checks, each remedy the check prints there and at the names record, applied exactly as written, turns no live citation de
+  RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row: 
+test_reference_scope.Refused: A write or a rename the test refuses, as a full disk or a file-size limit does.
+test_reference_scope.FaultBench: A bench whose every `retarget --write` and names-record write is first run on copies, refused at each of its writes and each of its renames in turn. After each refusal every file is as it was read, no
+test_reference_scope.WriteFaults: rc.20's review: `retarget --write` left part of a page written when a write was refused, and its rerun and the check passed with the page's last paragraph gone. Each write of each command, refused par
+  WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced: 
+  WriteFaults.test_a_restore_refused_too_leaves_every_file_whole_and_lists_each: The boundary: from the names record's write on, every write refused, the restores among them. Every file is whole, as read or as planned; each left rewritten is listed, and the moved page's own link with the text it had, to write back before a rerun.
+  WriteFaults.test_the_command_line_exits_2_and_lists_each_file: 
+  WriteFaults.test_a_symbolic_link_is_never_written_through_or_replaced: 
+  WriteFaults.test_a_written_file_keeps_its_mode: 
+test_reference_scope.RecordStates: rc.20's review: a names record cut short by a refused write was rebuilt by the command the check's message named, the withdrawal it held was lost, and the withdrawn id was accepted for another require
+  RecordStates.test_each_command_on_each_state: 
+  RecordStates.test_a_record_cut_at_any_byte_is_never_read_as_merged: A record cut short at any byte is read as cut short, never as a merge read line by line, which would drop every name after the cut; and `record-names --write` writes over none of them.
+  RecordStates.test_the_reviewers_cut_record_is_restored_by_the_printed_command: The reviewer's case: a withdrawal, then the record cut short. `record-names --write` refuses and names the restore; run as printed, from the Product's root in a repository whose root is above it, the restore brings back the committed record, and the withdrawn id declared again is reported.
+test_reference_binding.NewProjectSteelThread: 
+  NewProjectSteelThread.test_a_new_project_from_lawful_templates_passes: 
+  NewProjectSteelThread.test_a_new_project_from_the_shipped_templates_inherits_only_their_breaches: Everything a new Product breaches comes from the page templates it copied.
+  NewProjectSteelThread.test_a_new_project_by_the_recipe_has_no_broken_link_and_no_dead_citation: A Product made by the New Project recipe from the shipped templates.
+  NewProjectSteelThread.test_the_guides_copy_and_basis_steps_alone_leave_no_dead_citation: A reader may run the check as soon as the guide names it, after its copy and basis steps.
+  NewProjectSteelThread.test_a_new_project_names_its_release_in_one_authored_place: The release, its cut and its manifest digest, is written once: the basis.
+  NewProjectSteelThread.test_a_schema_identity_the_basis_does_not_ship_fails_closed: 
+  NewProjectSteelThread.test_a_dry_run_reports_the_schema_identity_its_target_does_not_ship: A real adoption refuses a target whose definition schema has another identity; the dry run reports the same refusal, and neither installs nor writes.
+test_reference_binding.EachKind: 
+  EachKind.test_every_kind_has_a_case: 
+  EachKind.test_one_breach_of_each_kind_fails_with_exactly_those_lines: The new Product of the steel thread, with one breach of each kind added.
+  EachKind.test_the_nearest_lawful_text_passes: 
+  EachKind.test_a_numbered_anchor_is_judged_by_the_heading_it_names: 
+test_reference_binding.GeneratedPlaces: 
+  GeneratedPlaces.test_the_bootstrap_block_passes_in_a_declared_target_only: 
+  GeneratedPlaces.test_a_frame_manifest_exempts_nothing_by_its_kind_and_declared_frames_pass: A frame manifest's kind alone exempts no page it lists; the Product declares its generated frames, and the manifest the generator writes, by attribute. The frame generator's marked README regions stay generated.
+test_reference_binding.PlacesByKind: 
+  PlacesByKind.test_binding_places_and_release_records_hold_exact_values_not_positions: 
+  PlacesByKind.test_a_page_the_definition_locates_by_a_field_holds_exact_values_not_the_basis: A composition's contract and a frame basis hold the exact versions and digests of what they bind; never the method's release identity (a release URI or version name of the method, whichever cut it names, the basis's version or digest, or a digest beside a method release's name), a line name, a versi
+  PlacesByKind.test_a_dependency_page_holds_a_third_party_version_and_a_copy_elsewhere_counts: `what.dependencies` locates the binding place of a third party's exact version, two-part ones included; the same version on any other page is a copy, as is an example that equals it, while another example binds nothing. The basis's line and a line name stay breaches on the located page.
+  PlacesByKind.test_a_value_a_schema_fixes_is_a_protocol_id_and_other_versioned_names_are_not: 
+  PlacesByKind.test_only_a_subschema_fixes_an_id_and_a_release_version_is_never_one: The rule: a protocol or scheme identifier that a schema fixes is an id.
+  PlacesByKind.test_records_tenant_roots_and_undeclared_trees_are_not_walked: 
+  PlacesByKind.test_paths_narrow_the_check_and_must_lie_in_the_product: 
+test_reference_binding.ExamplesAndBindings: 
+  ExamplesAndBindings.test_an_example_of_a_form_is_not_a_copy_unless_it_equals_a_binding: A version, digest or versioned name shown as an example of a form ("such as", "for example", "for instance", "e.g.") binds nothing. The same value is a copy where it equals the basis or a value a binding place holds, or where no example introduces it.
+test_reference_binding.CheckFixtures: 
+  CheckFixtures.test_a_breach_on_purpose_passes_only_where_the_definition_declares_check_fixtures: 
+  CheckFixtures.test_check_fixtures_lie_inside_their_tenant_root: A tenant's fixtures are its own test inputs: a fixture that is the tenant root, or lies outside it, would exempt pages the tenant does not hold, and is refused.
+  CheckFixtures.test_a_definition_declaring_dependency_places_verifies_against_the_shipped_schema: 
+  CheckFixtures.test_a_definition_declaring_check_fixtures_verifies_against_the_shipped_schema: 
+test_reference_binding.GeneratedByDeclaration: 
+  GeneratedByDeclaration.test_a_file_the_product_declares_generated_and_a_lock_file_are_records: A file is a generated record where the Product's attribute files mark it `linguist-generated`, or where its name is a lock file's; the nearest attribute file and the last matching line decide, as for any attribute.
+test_reference_binding.EvidenceByDeclaration: 
+  EvidenceByDeclaration.test_a_file_the_product_marks_as_evidence_keeps_exact_values_and_not_positions: An evidence or disposition record that the Product's attribute files mark `stdo-evidence` holds the exact values it binds; a position in it still counts, an unmarked file counts in full, and the nearest attribute file and the last matching line decide, as for `linguist-generated`.
+test_reference_binding.EvidenceQuotations: 
+  EvidenceQuotations.test_a_quotation_an_evidence_record_binds_by_its_digest_is_kept_verbatim: An evidence record quotes its subject's text with the text's digest beside it (`text` and `text_sha256`, over the text alone or with its line end); that text is the subject's, kept verbatim, and is not checked. A quotation whose digest does not match, the record's own words and an unmarked file stil
+test_reference_binding.DeclaredIds: 
+  DeclaredIds.test_an_id_a_declaring_place_holds_keeps_its_name_and_an_undeclared_one_is_reported: An id is never renamed: an `id` or `*_id` value of a generated JSON record, such as an index catalog, may be cited by its name although it carries a version, as a whole token, in a link path or in a `urn:` name. A name the catalog does not declare, a longer token or file name containing a declared i
+  DeclaredIds.test_a_urn_a_binding_place_holds_is_an_id_unless_it_carries_the_basis_version: A frame basis the definition locates declares its own identity as a `urn:` name, which keeps the version it was given; a name that carries the basis's version names the basis and is no declared id.
+test_reference_binding.NoSilencing: The review's silencing cases: no file name, folder name, attribute on a page the definition declares as specification or design, or kind value alone exempts a page; an unreadable page and a declared s
+  NoSilencing.test_no_page_is_exempt_by_its_file_or_folder_name: 
+  NoSilencing.test_an_attribute_never_exempts_a_page_on_a_specification_or_design_surface: 
+  NoSilencing.test_a_text_page_on_a_specification_or_design_surface_is_never_exempt: The recheck's R-6: a name or an attribute exempts a JSON data record, and a page on an implementation surface, never another page on a declared specification or design surface, whatever its extension or none.
+  NoSilencing.test_a_kind_value_alone_makes_no_binding_place_and_no_frame_declaration: 
+  NoSilencing.test_a_declared_id_that_names_the_method_release_or_the_basis_is_not_exempt: 
+  NoSilencing.test_an_unreadable_page_and_a_symlinked_surface_make_the_report_invalid: 
+  NoSilencing.test_a_symlink_inside_a_declared_surface_is_not_read_and_not_followed: 
+  NoSilencing.test_the_report_lists_what_it_did_not_read_and_why: 
+test_reference_binding.UnderConstruction: A Product under construction declares surfaces it has not written yet, as a Product a builder has just set up declares its goals and its build tenant's design, code and tests. The report lists each am
+  UnderConstruction.test_a_product_just_set_up_is_checked_and_lists_what_is_not_yet_written: 
+  UnderConstruction.test_a_named_path_that_does_not_exist_makes_the_report_invalid: 
+  UnderConstruction.test_a_run_that_reads_no_file_makes_the_report_invalid: 
+test_reference_binding.DeclaredPlacesHideNoPage: The recheck's R-5: the definition's own declarations take no authored page out of the check unseen. A record root or check fixtures that equal or contain a declared goals, WHAT, common HOW, design or 
+  DeclaredPlacesHideNoPage.test_a_record_root_or_check_fixtures_that_hold_a_declared_surface_make_the_report_invalid: 
+  DeclaredPlacesHideNoPage.test_a_record_root_inside_a_surface_and_fixtures_inside_a_tenant_keep_the_report_valid: 
+  DeclaredPlacesHideNoPage.test_a_run_that_reads_only_the_definition_is_invalid_full_or_narrowed: 
+  DeclaredPlacesHideNoPage.test_the_text_names_each_declared_surface_not_yet_written_beside_its_summary: 
+test_reference_binding.MethodReleaseAtTheBasis: The method's release identity, its release URI, version name or manifest digest, is lawful only at the basis, `constitution.stdo`: a copy anywhere else is a breach whether or not it equals the current
+  MethodReleaseAtTheBasis.test_a_copy_in_a_dependency_page_stays_a_breach_after_the_basis_moves: 
+  MethodReleaseAtTheBasis.test_a_copy_in_the_definition_outside_the_basis_is_a_breach: 
+  MethodReleaseAtTheBasis.test_an_attribute_never_makes_the_definition_a_generated_record: `* linguist-generated` would otherwise exempt the Product Definition, the binding place of the basis, and with it a copy of the method's release outside the basis.
+  MethodReleaseAtTheBasis.test_an_override_named_relative_to_the_basis_verifies_against_the_shipped_schema: 
+test_reference_binding.Citations: A heading citation, a link with a fragment to a page of the Product, the plain form "MEMBER, Heading words" for a standard of the method, or a fragment in the definition, resolves against its page's p
+  Citations.test_renaming_a_cited_heading_yields_exactly_its_citers_as_dead_citations: 
+  Citations.test_a_citation_into_the_basis_resolves_only_where_the_store_holds_the_basis: 
+  Citations.test_the_listing_is_an_option_of_the_command_in_text_and_json: 
+  Citations.test_the_payload_citations_resolve: Every heading citation in the shipped standards resolves: the same verdict as the source tree's link check, and the plain form too.
+test_reference_binding.OverrideCitations: The recheck's R-1: in a local override, the `uri` carrying the local decision is the Product's and resolves against the Product's pages, with or without the basis in the store; only the overridden cla
+  OverrideCitations.test_the_overrides_own_uri_resolves_against_the_product_with_or_without_the_basis: 
+  OverrideCitations.test_an_overridden_clause_and_an_entrypoint_resolve_into_the_basis: 
+test_reference_binding.HeadingAliases: SPEC_METHOD, Reference binding: a renamed heading keeps each earlier name as an alias, an anchor element on the line directly after the heading, so nothing that cites it has to change. The check resol
+  HeadingAliases.test_a_rename_that_leaves_its_alias_changes_no_citer: 
+  HeadingAliases.test_a_rename_without_its_alias_reports_each_citer: 
+  HeadingAliases.test_a_dead_heading_citation_leads_with_the_alias: The message leads with the remedy that costs least: one alias line at the renamed heading of a page the Product owns; a standard of the installed basis, which the Product does not edit, is cited by a heading it holds now.
+  HeadingAliases.test_an_alias_that_names_another_heading_makes_the_report_invalid: 
+  HeadingAliases.test_the_plugin_reader_reads_a_member_with_an_alias_by_either_name: ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section. An alias line is neither a heading nor a refused HTML block, and the earlier heading words name the renamed section.
+test_reference_binding.PluginReader: ACTIVATION, Acquisition: the `spec` plugin's reader returns one owning section of a verified basis, and refuses a page whose section bounds an HTML block could hide. Of the lines that open with `<`, i
+  PluginReader.test_the_reader_reads_every_standard_and_frame_the_payload_ships: 
+  PluginReader.test_the_reader_and_the_check_find_the_same_headings_in_every_shipped_page: 
+  PluginReader.test_the_reader_gives_heading_words_the_anchor_the_check_gives_them: 
+  PluginReader.test_the_reader_refuses_words_two_headings_hold: 
+  PluginReader.test_the_reader_reads_anchor_elements_that_open_a_line_with_text_after_them: 
+  PluginReader.test_the_reader_reads_a_line_opening_with_an_angle_bracket_that_continues_a_paragraph: 
+  PluginReader.test_the_reader_refuses_an_html_block_of_a_kind_that_interrupts_a_paragraph: 
+  PluginReader.test_the_reader_refuses_a_div_block: 
+  PluginReader.test_the_reader_refuses_a_lone_tag_line_wherever_it_stands: One complete tag alone on its line opens an HTML block that runs to the next blank line wherever no paragraph holds it, so the reader refuses it in every place, a paragraph's next line included.
+  PluginReader.test_the_reader_refuses_a_lone_tag_that_opens_a_list_item_or_a_quote_and_would_hide_a_heading: CommonMark ends the item or the quote at the unmarked line, where the second tag opens an HTML block that holds the `#` line, so that line is no heading.
+  PluginReader.test_the_reader_refuses_a_line_opening_with_an_angle_bracket_after_a_list_or_quote_marker_it_adds: A list marker, or a quote marker the paragraph before lacks, opens a block of its own: the `<` line opens that block's paragraph and continues none.
+  PluginReader.test_the_reader_refuses_script_that_continues_a_paragraph: 
+  PluginReader.test_the_reader_refuses_an_anchor_line_alone_anywhere_but_directly_after_a_heading: 
+  PluginReader.test_the_reader_refuses_an_autolink_that_opens_a_paragraph: 
+  PluginReader.test_an_id_at_a_paragraph_opening_is_resolved_by_the_check_in_the_section_the_reader_reads: The check resolves a citation of an id at a paragraph's opening; the reader reads that page, takes the line for neither a heading nor an alias, and holds it in the same owning section as the check: the section of the heading before it.
+  PluginReader.test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager: The call ACTIVATION, Acquisition gives, on a basis the manager verifies, and its refusal of a basis that fails verification.
+test_reference_binding.CitationForms: SPEC_METHOD, Reference binding: one form each. A page of the Product is cited by a relative Markdown link; a standard of the method is cited in plain words, "SPEC_METHOD, Procedures", which names the 
+  CitationForms.test_the_plain_form_names_the_method_standard_and_each_dead_citation_says_why: 
+  CitationForms.test_the_method_source_cites_its_own_standards_in_plain_words: In the method's own source project, a tree on a declared surface whose `standards/` holds SPEC_METHOD.md is the method being built: its pages and the Product's other pages name its standards, whatever page of the same name is nearer.
+test_reference_binding.DeadIds: SPEC_METHOD, Reference binding: an element is cited by its id, and the check reports a citation that resolves to nothing. The check learns the ids the Product declares from its pages: an id that opens
+  DeadIds.test_an_id_that_no_page_declares_is_a_dead_citation: 
+test_reference_binding.OneDeclarationPerId: An id is declared once: a heading that opens with it, a table's Id column or a list item "- ID:". A list item "- ID," cites it, so a consumer list that names a family's rows reports a removed row. A s
+  OneDeclarationPerId.test_a_consumer_list_cites_and_a_second_declaration_is_reported: 
+  OneDeclarationPerId.test_a_copy_of_another_products_tree_declares_for_that_tree: A directory below the Product's root that holds its own `specification` directory holds another Product's tree, such as a test input that copies a workspace: an id it declares is that tree's, so the same id in the Product or in a second such tree is no second declaration.
+  OneDeclarationPerId.test_removing_a_row_reports_its_consumer_entry: 
+test_reference_binding.SamePageCitations: A page cites a heading of its own by a same-page link, which the check resolves and an alias keeps. A heading's words, or the words a paragraph opens with, followed by above or below are a position; a
+  SamePageCitations.test_each_plain_citation_of_the_page_itself_is_reported_with_its_link: 
+  SamePageCitations.test_the_nearest_lawful_text_passes: 
+  SamePageCitations.test_a_heading_named_by_the_earlier_name_its_alias_keeps_is_reported: The third cold review's 3i: after a rename that keeps the alias, the earlier words in parentheses or before a direction still cite the heading, and the link to write is the heading as it is now.
+test_reference_binding.OneRuleOnEachPage: F10: the shipped pages that contradicted the rule state it: a successor names its purpose, a frame's identity carries no version and its revision has one place, a heading is read without a number, a f
+  OneRuleOnEachPage.test_the_shipped_pages_state_the_rule_they_ship: 
+test_reference_binding.MissedForms: The cold review's F4 probes: forms the rule names that the check missed, and the single-part versions the rule now names.
+  MissedForms.test_each_probe_is_reported: 
+test_reference_binding.Messages: F11: each kind's message fits its case: a release address, a third party's version, a value a binding place of the Product holds.
+  Messages.test_the_advice_fits_the_case: 
+test_reference_binding.CitedTargets: F7: `--cited` takes a path from the Product's root, a page's name on a declared surface or a member's name, and resolves it to one target; a target that names nothing is an error, never "0 citations".
+  CitedTargets.test_each_way_of_naming_a_target_and_the_errors: 
+test_reference_binding.JudgedWithoutBasis: F8: a judged run that cannot resolve the citations into the basis, because the store does not hold the basis, is invalid; a measured run keeps its note.
+  JudgedWithoutBasis.test_a_judged_run_needs_the_basis_and_a_measure_notes_it: 
+test_reference_binding.PositionalPointer: F5: the definition names its bootstrap entrypoint by name, and the check reports a JSON Pointer that names an element of a list by its index in the definition's own references.
+  PositionalPointer.test_the_template_names_the_entrypoint_and_an_index_is_reported: 
+test_reference_binding.SupersededRecords: A design or decision record whose declared status is superseded is a record: the check reports no dead citation and no exact value in it, and its positions still count.
+  SupersededRecords.test_a_superseded_record_keeps_its_history_and_an_active_one_is_checked: 
+test_reference_binding.LetteredLabels: A letter or numeral written at an element, such as "(c)" at a premise, is the element's id: a citation of it is no position. One whose label the section holding it does not write at an element is a de
+  LetteredLabels.test_a_label_written_on_the_element_is_cited_as_an_id: 
+  LetteredLabels.test_a_label_the_section_does_not_write_is_a_dead_citation: 
+  LetteredLabels.test_a_count_from_the_top_is_still_a_position: 
+  LetteredLabels.test_the_shipped_lettered_citations_resolve: Every lettered citation in the shipped standards names a label its section writes.
+test_reference_binding.WrappedPositions: 
+  WrappedPositions.test_a_position_wrapped_across_a_line_is_found_and_table_rows_are_not_joined: Prose is read as its paragraph, so a citation that wraps is found at the line it starts on; the cells of two table rows are never read as one phrase.
+test_reference_binding.Adoption: SPEC_METHOD, Reference binding, Adoption: the Product records its adoption of the rule in its definition, at `constitution.stdo.adopted`; the check reads that fact and no version of the basis, and no 
+  Adoption.test_a_product_that_has_not_recorded_adoption_is_measured_on_any_basis: 
+  Adoption.test_a_product_that_records_adoption_is_a_predicate_on_any_basis: 
+  Adoption.test_the_caller_cannot_state_adoption_and_the_check_holds_no_version: 
+  Adoption.test_the_shipped_definition_template_records_adoption_and_the_schema_allows_only_the_rule: 
+test_reference_binding.CommandLine: 
+  CommandLine.test_text_by_default_json_by_flag_and_the_exit_states_the_verdict: 
+test_reference_binding.FilesThatMove: The second cold review's finding 2: a relative link to a page of the Product that does not exist is a dead citation, with or without a fragment; a heading or id that moved to another page is reported 
+  FilesThatMove.test_a_link_to_a_missing_page_is_dead_with_or_without_a_fragment: 
+  FilesThatMove.test_a_moved_heading_says_where_it_is_now_and_the_link_to_write: 
+  FilesThatMove.test_the_advised_link_names_the_page_it_now_cites: The third cold review's change 3f: a label that opens with the old page's name, as `[allocation, Tide windows]`, is advised with the new page's; any other label is kept.
+  FilesThatMove.test_cited_lists_the_id_a_heading_declares_and_every_citer_of_a_page: 
+test_reference_binding.SeveralRenames: The second cold review's finding 5: a heading renamed several times keeps every earlier name as an anchor on the one alias line directly after it. The check reads each as an alias, `--cited` lists the
+  SeveralRenames.test_three_renames_in_a_row_change_no_citer_and_the_listing_stays_complete: 
+  SeveralRenames.test_an_alias_line_after_the_alias_line_and_a_colliding_anchor_make_the_report_invalid: 
+test_reference_binding.EarlierHeadingMap: The second cold review's finding 9: where the basis ships the map from its predecessor's numbered headings to the present ones, the section-number and dead-citation messages name it; a link into a rel
+  EarlierHeadingMap.test_a_number_is_the_section_of_the_member_named_nearest_before_it: The fourth cold review's 1a: with two standards on one line, each number is the section of the standard its own text names, else of the one named nearest before it; the message never gives another standard's heading for it.
+  EarlierHeadingMap.test_a_number_after_a_member_the_basis_lists_is_a_section: The fourth cold review's 2c: the basis's member list decides, not the shape of the name: a one-part number after a member in capitals, and the plain form with a numbered heading's number, are section numbers; a name the basis lists as no member is none.
+  EarlierHeadingMap.test_a_map_of_five_columns_still_reads: A basis whose map has no present-page column, as a release before this one shipped.
+  EarlierHeadingMap.test_the_messages_name_the_map_the_basis_ships: 
+test_reference_binding.MethodTreeLinksAndWrappedWords: The rc.11 cut's moved rc.7 Product: a link written in the method's own tree, `../TICKETS.md` from a Product page, names a standard the Product holds no page of, so `stdo retarget` cannot apply: the me
+  MethodTreeLinksAndWrappedWords.test_a_link_to_a_standard_from_the_methods_tree_is_told_the_plain_form: 
+  MethodTreeLinksAndWrappedWords.test_a_section_numbers_words_that_wrap_name_the_heading: 
+  MethodTreeLinksAndWrappedWords.test_a_member_named_at_the_end_of_the_line_before_the_number_is_the_lines: 
+test_reference_binding.PositionsInCode: The second cold review's finding 7, its code part: a position kind is not reported inside a code span or a fenced block, where a citation is not resolved either; an exact value is.
+  PositionsInCode.test_code_holds_domain_numbers_and_still_no_exact_value: 
+test_reference_binding.MissedVersionForms: The second cold review's finding 6, the forms that are one pattern each: a one-part version with a leading `v`, one part before "or later", a file name with a two-part number and a line range written 
+  MissedVersionForms.test_each_form_is_reported_and_its_neighbour_is_not: 
+test_reference_binding.OneHeadingPerCitation: The independent review's rename finding: with headings Change record and Change record owner in one member, a plain citation binds to exactly one heading, the longest whose words it carries in full; `
+  OneHeadingPerCitation.test_a_plain_citation_is_listed_under_the_longest_heading_it_carries: 
+  OneHeadingPerCitation.test_a_renamed_heading_keeps_its_citation_by_its_alias: 
+  OneHeadingPerCitation.test_the_rule_is_stated: 
+  OneHeadingPerCitation.test_words_two_headings_hold_are_reported_not_bound_to_the_first: 
+test_reference_binding.BasisNamesAcrossAMove: The third cold review's 3i-B (REPAIR11 A3): the basis's next release renames a heading without its alias, and a plain citation of it would bind a shorter heading its words open with. The names record 
+  BasisNamesAcrossAMove.test_the_rule_is_stated: 
+  BasisNamesAcrossAMove.test_the_record_lists_the_basis_names_its_citations_bind: 
+  BasisNamesAcrossAMove.test_a_basis_heading_renamed_without_its_alias_is_reported_not_rebound: 
+  BasisNamesAcrossAMove.test_a_basis_heading_renamed_with_its_alias_keeps_its_citation: 
+  BasisNamesAcrossAMove.test_a_merged_record_keeps_the_basis_names_either_side_lists: One side kept a name of the basis that the basis no longer holds; the merge left the record unreadable; the command keeps that name, since its citers cannot all be listed while the record is merged; then, nothing citing it, the check reads the record as not current and the next write drops it.
+test_reference_binding.EveryHeadingOfTheStandards: The owner's independent review of rc.10, finding 1: a plain citation is resolved against the headings its member really holds, longest first, the heading's own punctuation included, never by a pattern
+  EveryHeadingOfTheStandards.test_every_heading_cited_as_written_binds_that_heading: 
+  EveryHeadingOfTheStandards.test_a_heading_with_a_colon_or_a_parenthesis_is_listed_by_cited: 
+  EveryHeadingOfTheStandards.test_text_after_a_member_that_opens_with_no_small_letter_binds_a_heading_or_cites_nothing: 
+test_reference_binding.InvisibleTargets: The independent review's finding: a target declared inside a fenced block, a code span or an HTML comment declares nothing. A link whose only target is such a heading, anchor, alias or id is a dead ci
+  InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing: 
+test_reference_binding.CommonMarkCode: The owner's independent review of rc.10, finding 2: code is read by CommonMark's rules, by every reader of the check and by --cited alike. A fence closes only on its own character, at least as long, w
+  CommonMarkCode.test_each_kind_of_code_hides_its_targets_and_not_the_targets_after_it: 
+  CommonMarkCode.test_a_position_in_code_is_not_reported_and_one_after_it_is: 
+test_reference_binding.LocatedOutsideSurfaces: The second cold review's finding 8: a page `what.dependencies` locates outside every declared surface is read as the binding place it is.
+  LocatedOutsideSurfaces.test_a_dependency_page_outside_the_surfaces_is_read: 
+  LocatedOutsideSurfaces.test_the_template_and_the_guides_show_the_field: 
+test_reference_binding.SmallMatters: The second cold review's finding 12, the parts this repair takes: the summary says the places are a count of files, and `stdo --help` names where the documentation is.
+  SmallMatters.test_the_summary_counts_files_by_place_and_help_names_the_documentation: 
+test_reference_binding.NamesRecord: The check's history: `stdo record-names` writes, beside the Product Definition, every heading anchor, alias and id attribute of the Product's pages and every id they declare. A name the record lists t
+  NamesRecord.test_a_predicate_needs_its_record_written_and_current: 
+  NamesRecord.test_a_generated_region_names_nothing_the_record_keeps: 
+  NamesRecord.test_a_measure_notes_a_missing_record: 
+  NamesRecord.test_a_rename_without_its_alias_is_reported_though_no_citation_shows_it: 
+  NamesRecord.test_the_last_id_of_a_shape_removed_is_reported_with_its_citer: 
+  NamesRecord.test_a_drop_is_refused_where_the_citers_cannot_all_be_listed: A page the check cannot read may cite the name: the drop fails closed.
+  NamesRecord.test_a_plain_citation_of_a_removed_longer_heading_does_not_rebind: In the method's own source project a plain citation names the source tree's standard; the shorter heading its words open with does not take it over.
+  NamesRecord.test_the_command_from_the_command_line: 
+  NamesRecord.test_a_session_that_forgets_the_record_is_told_the_one_command: REPAIR11 R-B1: a heading added and the record not written: the check's text names the one command to run, and running it is all the repair.
+  NamesRecord.test_a_merge_of_two_rewritten_records_is_repaired_by_the_command: REPAIR11 R-B1: two branches each edit pages and rewrite the record; their merge, conflicted or not, is repaired by running the command again, never by hand. A name one branch removed without its alias, which nothing cites, leaves the record (rc.22): by that branch's own write where the merge takes i
+test_reference_binding.ThePayloadAsAProduct: REPAIR11 A11, from the third cold review's self-check: the payload checked as a Product, standards as its WHAT and plugins and the release as its common HOW, on the basis of its own release. The metho
+  ThePayloadAsAProduct.test_the_payload_reports_none_of_its_own_marked_places: 
+  ThePayloadAsAProduct.test_the_shipped_payload_reports_nothing_as_common_pages_or_as_a_tenant: The rc.11 cut, item 4: the shipped standards, plugins and release checked as a Product a user declares, with the plugins and the release as common HOW pages or as a build tenant's implementation: the plugin's licence is the one its manifests declare, and the release note declares itself, so neither 
+  ThePayloadAsAProduct.test_another_products_manifest_and_an_unmarked_record_are_reported: 
+test_reference_binding.LabelsUnderAHeading: REPAIR11 A10, from the third cold review's label probe: "ID (x)" looks for the label in the section ID's heading opens and in each section under that heading, so a criterion under an Acceptance sub-he
+  LabelsUnderAHeading.test_a_label_under_a_sub_heading_resolves_and_the_message_says_where_it_looked: 
+test_reference_binding.Narrowing: REPAIR11 A12: `--cited` honours path narrowing, and narrowing to a located page, a binding place the definition locates, checks that page.
+  Narrowing.test_cited_lists_only_the_citers_under_the_paths: 
+  Narrowing.test_narrowing_to_a_located_page_checks_it: 
+test_reference_binding.DefinitionGaps: REPAIR11 A6: a template's placeholder is listed as not read, with its reason; a declared page that a mistyped path hides is reported at the names record once the record holds it, and listed by record-
+  DefinitionGaps.test_a_placeholder_is_listed_as_not_read: 
+  DefinitionGaps.test_a_basis_uri_without_a_fragment_cites_its_file: 
+  DefinitionGaps.test_a_mistyped_path_is_listed_when_recording_and_reported_after: 
+test_reference_binding.Retarget: A move costs one command: `stdo retarget` rewrites every citation the check reads of the old place, from the spans the check records as it reads, and lists what it cannot change. The check is the orac
+  Retarget.test_a_renamed_page_costs_one_command: 
+  Retarget.test_what_it_cannot_change_it_lists_and_exits_one: 
+  Retarget.test_a_split_page_costs_one_command_without_naming_the_new_page: The third cold review's change 3f: a section moved to a page in another directory; each citation goes to the one other page that holds its anchor, and the moved section's own links, which named their pages from the old place, are rewritten.
+  Retarget.test_a_moved_heading_and_the_heading_an_id_opens: 
+  Retarget.test_it_refuses_what_it_cannot_do_soundly: 
+test_reference_binding.RepairsTheMessagesName: The rc.11 cut's sweep: every repair a check message names, `stdo retarget`, `stdo record-names --write` with or without `--drop`, an alias line and the plain form, performed as the message writes it o
+  RepairsTheMessagesName.test_retarget_a_moved_page_from_the_links_message_and_from_the_records: 
+  RepairsTheMessagesName.test_the_commands_retarget_names_run_as_written: The rc.12 rehearsal: the commands `stdo retarget` names in its own reasons and errors lacked the `--definition` the command requires, so none ran as written. Each now names the definition and quotes a path a shell would split.
+  RepairsTheMessagesName.test_a_move_into_a_path_with_a_space_by_the_command_the_message_writes: The rc.12 rehearsal's defect: a command a message writes names a path with a space as one shell word, so the command runs as the message writes it, with no word for the author to add.
+  RepairsTheMessagesName.test_a_page_split_among_pages_by_the_messages_in_turn: Each heading of the gone page now in another page: a heading link's message names no new page, so its retarget sends each heading to the page that holds it and lists the link to the page alone, whose message asks the author which page it became.
+  RepairsTheMessagesName.test_retarget_a_section_moved_from_the_links_message_and_from_the_records: 
+  RepairsTheMessagesName.test_an_alias_from_the_links_message_and_from_the_records: 
+  RepairsTheMessagesName.test_record_names_from_the_reports_reason: 
+  RepairsTheMessagesName.test_drop_a_page_a_heading_and_an_id_removed_on_purpose: 
+  RepairsTheMessagesName.test_record_names_for_a_forgotten_and_an_unreadable_record: 
+  RepairsTheMessagesName.test_a_same_page_link_and_a_paragraph_id_as_the_message_writes_them: 
+  RepairsTheMessagesName.test_sync_from_the_reports_reason: 
+  RepairsTheMessagesName.test_the_plain_form_as_the_message_writes_it: 
+  RepairsTheMessagesName.test_a_link_that_renders_as_text_in_the_angle_form_the_message_writes: 
+  RepairsTheMessagesName.test_a_numbered_anchor_by_the_present_anchor_the_message_names: 
+  RepairsTheMessagesName.test_a_numbered_alias_removed_as_the_message_says: 
+  RepairsTheMessagesName.test_a_lost_id_declaration_restored_as_the_message_says: 
+  RepairsTheMessagesName.test_a_member_section_number_by_the_heading_the_message_gives: 
+  RepairsTheMessagesName.test_a_same_word_heading_by_the_authors_choice: The fifth review's second defect: the message lists the headings with these words and names none. The author chooses the one meant, here not the one the link's anchor has now, gives it an alias of its own in the form the message writes, and links that; an insert of a same-word section above leaves t
+test_reference_binding.DeclaredPageMoves: The rc.11 cut's stop: a page the Product Definition locates moves by the documented route. A field that locates a page cites it: `--cited` lists it, `stdo retarget <old> <new>` accepts a new place tha
+  DeclaredPageMoves.test_cited_lists_the_fields_that_locate_a_page: 
+  DeclaredPageMoves.test_a_located_page_moved_into_a_directory: 
+  DeclaredPageMoves.test_a_located_page_renamed_in_its_directory: 
+  DeclaredPageMoves.test_the_product_page_moves_with_every_field_that_locates_it: PRODUCT.md is a declared surface, both frame bases' authority, and the section a frame basis locates by a fragment; a page of the Product cites it too.
+  DeclaredPageMoves.test_the_names_record_tells_a_page_not_yet_written_from_one_gone: 
+  DeclaredPageMoves.test_a_moved_declared_page_is_retargeted_without_a_names_record: 
+  DeclaredPageMoves.test_it_refuses_a_new_place_no_surface_reads_or_that_does_not_exist: 
+test_reference_binding.LawfulTexts: The guard against the opposite failure: text the rule allows, each a page of a Product that has adopted the rule, is never reported. The cold reviewers' lawful probes (rc.10's L01 to L20, rc.9's r01, 
+  LawfulTexts.test_no_lawful_text_is_reported: 
+  LawfulTexts.test_no_domain_text_is_reported: 
+  LawfulTexts.test_the_nearest_lawful_text_of_the_rc11_repairs_is_not_reported: 
+test_reference_binding.DomainTextBesideBreaches: REPAIR11 A8: the narrowest test that separates domain text from a position or version of the Product or the method. Each lawful line stands beside the breaches nearest to it: a part or version whose s
+  DomainTextBesideBreaches.test_each_lawful_line_passes_and_each_breach_beside_it_is_reported: 
+test_reference_binding.PlacingWords: REPAIR11 A9, the positions the third cold review found missed, each one pattern beside the lawful text nearest to it.
+  PlacingWords.test_each_form_is_reported_and_its_nearest_lawful_text_is_not: 
+test_reference_binding.AnchorsByPlace: REPAIR11 A9: a link to the anchor a repeated heading has by its place among its namesakes, `#notes-1`, is a numbered anchor, and so, by the fourth cold review's 2a, is the first namesake's `#notes`, w
+  AnchorsByPlace.test_a_place_numbered_anchor_is_reported_and_its_lawful_neighbours_are_not: 
+  AnchorsByPlace.test_an_anchor_line_after_a_blank_line_under_a_heading_is_malformed: 
+test_reference_binding.MethodAddresses: REPAIR11 A9: an address of a file or folder in the method's repository at a revision, bare or as a link, names a revision the basis does not bind; the message gives the plain form with the heading the
+  MethodAddresses.test_an_address_at_a_revision_is_reported_and_the_repository_is_not: 
+test_reference_binding.IdsNearADeclaredForm: REPAIR11 A9: a token one letter from a declared form, in a part of three letters or more, is a dead citation whose message names the nearest declared id; a token of no declared form and near none, and
+  IdsNearADeclaredForm.test_a_near_form_is_reported_with_the_nearest_id: 
+test_reference_binding.NamedVersions: REPAIR11 A9: a two-part number directly after a name is that name's version, a copy outside the dependency's binding place, and the Product's name before a number names its release; a member's name be
+  NamedVersions.test_a_named_version_is_reported_and_its_lawful_neighbours_are_not: 
+  NamedVersions.test_a_release_word_with_a_one_part_number_names_a_release: REPAIR11 R-B2: "Release" with a capital before a one-part number names a release, as the Product's name does; the verb in small letters, the verb opening a sentence with its count and object (the cold review's L16), a measure after the number and a release that names its outside owner are lawful.
+test_reference_binding.PathsAnchorsAndSmallLetters: REPAIR11 A9: an HTML anchor and a bare path in prose that name a page of the Product are resolved, listed by --cited and dead where they name nothing; a path to no page of the Product, an address and 
+  PathsAnchorsAndSmallLetters.test_each_form_is_resolved_and_its_lawful_neighbours_are_not_read: 
+test_reference_binding.MemberNamesInSmallLetters: The rc.11 cut, item 1: the plain form with the member's name not in capitals, such as `spec_method, design records`, names no member as written: a dead citation whose message gives the member and the 
+  MemberNamesInSmallLetters.test_a_small_letter_member_name_is_dead_and_an_ordinary_word_is_not: 
+test_reference_binding.LabelsPlacedByAnotherPlace: The rc.11 cut, item 2: a lettered or roman label after point, item, clause or criterion, placed by "of" and a page or section of the Product or a member, such as `point (iii) of the safety page`, is a
+  LabelsPlacedByAnotherPlace.test_a_label_placed_by_a_page_is_a_position_and_one_of_an_outside_thing_is_not: 
+test_reference_binding.LicenceAndReleaseNoteByDeclaration: The rc.11 cut, item 4: on a surface where no name exempts a page, a file named as a licence or notice is third-party text where the package manifest of the package that holds it declares the package's
+  LicenceAndReleaseNoteByDeclaration.test_a_declared_licence_and_note_have_their_standing_and_the_others_do_not: 
+  LicenceAndReleaseNoteByDeclaration.test_a_declaration_on_a_what_page_and_a_second_declaring_page_are_not_the_record: 
+test_reference_binding.ShippedPagesKeepTheRule: The second cold review's findings 1, 3, 10, 11 and 12 on the shipped pages: the work loop names the check, no page shows a form the rule forbids, the interpreter is stated once, the rule's wording is 
+  ShippedPagesKeepTheRule.test_the_work_loop_names_the_check: 
+  ShippedPagesKeepTheRule.test_the_building_frames_read_citing_and_checking_first_within_the_limits: REPAIR11 B7 and R-B4: ticket-build and member-build-assess read SPEC_METHOD, Citing and checking first, and each stays within the limits the frame index states (20000 bytes read first, 44000 adopted alone), which are not raised.
+  ShippedPagesKeepTheRule.test_the_agent_route_keeps_the_alias_and_the_names_record: REPAIR11 B1 and R-B1: each route that tells an actor to edit pages and run the check says, in one sentence, that a renamed heading keeps its earlier anchor as an alias on the line after it, so no citer changes, and that `stdo retarget` rewrites the citers of a moved or renamed page; and each place t
+  ShippedPagesKeepTheRule.test_no_shipped_page_shows_a_forbidden_form: 
+  ShippedPagesKeepTheRule.test_the_interpreter_is_stated_once: 
+  ShippedPagesKeepTheRule.test_the_rule_wording_is_true: 
+  ShippedPagesKeepTheRule.test_the_small_matters: 
+  ShippedPagesKeepTheRule.test_the_reference_check_shows_each_forbidden_form_in_code: REPAIR11 B2 and the Executive's ruling on the section's shape: in PRODUCT_DEFINITION, Reference check, a forbidden form is described in words, and shown only in the one bounded part titled as the forms the check reports, there in a code span, never in running prose a model could copy.
+  ShippedPagesKeepTheRule.test_no_known_limit_remains_but_the_two_the_executive_accepted: REPAIR11 B4 and R-B2: what was stated as a known limit is built; the check's scope, code and data that are not prose, is stated once in present tense; the two things the check does not decide are stated in two sentences with what an author does instead, and in the release note in one; "Release 2" is
+  ShippedPagesKeepTheRule.test_the_release_note_and_the_plugin_licence_carry_their_standing: The rc.11 cut, item 4: the shipped release note declares itself the release's note, each plugin manifest declares the licence its package holds, and Reference check states both standings.
+  ShippedPagesKeepTheRule.test_the_heading_map_is_shipped_generated_and_current: Finding 9: the payload ships the map from the predecessor's numbered headings, marked generated, with how it is generated stated, and its generator finds it current.
+  ShippedPagesKeepTheRule.test_the_signature_clause_reference_names_the_present_anchor: The fourth cold review's 5, as the Executive ruled: the value TRAVERSAL_OCCURRENCE fixes for `calculus_signature_schema_clause_ref` ends with the anchor AXIOMATIC_CALCULUS's Signature heading has now, never the numbered anchor of the earlier release.
+  ShippedPagesKeepTheRule.test_fragments_in_the_shipped_pages_code_spans_resolve: The fourth cold review's 5: a code span that names a standard's heading, `MEMBER.md#anchor`, names one the standard holds; a numbered anchor in a code span stands only as the earlier release's anchor the heading map describes or as a form the part of Reference check that shows the forms the check re
+  ShippedPagesKeepTheRule.test_getting_started_lists_its_sections_in_their_order: The fourth cold review's smaller findings: the contents list of Getting Started names each of its sections, in the order the page holds them.
+  ShippedPagesKeepTheRule.test_the_bootstrap_block_names_the_two_commands_of_the_route: The fourth cold review's 7: the block bootstrap writes into AGENTS.md and CLAUDE.md names `stdo record-names --write`, then `stdo check-references`, and stays small.
+  ShippedPagesKeepTheRule.test_the_migration_names_the_selector_and_the_construction_basis_is_explained: The fourth cold review's smaller findings: the migration's first step gives the selector's literal value, in the form Getting Started's New Project binds, and the release note says what its construction basis means for a Product.
+test_reference_binding.LinkSyntax: The owner's independent reviewer's link findings: the check, `--cited`, `stdo retarget` and `stdo record-names` read links by one reader, by CommonMark's rules. A label that holds brackets, a destinat
+  LinkSyntax.test_a_label_with_brackets_cites_as_any_link: 
+  LinkSyntax.test_an_angle_bracket_link_is_one_citation_that_retarget_rewrites: 
+  LinkSyntax.test_a_move_to_a_path_with_a_space_is_written_as_a_link: 
+  LinkSyntax.test_text_written_as_a_link_that_renders_as_plain_text_is_reported: 
+  LinkSyntax.test_text_written_as_a_link_is_listed_and_moved_with_its_page: Text written as a link to a page is a citation of it, dead as written: `--cited` lists it and `stdo retarget` rewrites it, fragment and title kept, as a link that resolves.
+  LinkSyntax.test_heading_anchors_of_the_shipped_pages_are_unchanged_by_the_reader: The reader reads a heading's links as their text, as the frame generator's rule did: every heading anchor of every shipped page is the anchor the earlier pattern gave.
+test_reference_binding.FourthColdReview: The fourth cold review of rc.11: a repair the check names never changes meaning and then passes, an ordinary edit that breaks a citation is reported, and lawful text in a code file is not reported.
+  FourthColdReview.test_a_page_never_read_is_not_said_to_have_moved: 1b: a link to a page that never existed, whose fragment another page holds, is told what is known: the page is not there and the names record never listed it. No other page is given as where it went, and `stdo retarget` without a new page refuses to guess.
+  FourthColdReview.test_without_a_names_record_no_move_is_guessed: 1b, no record read: nothing says the page was ever read, so `stdo retarget` without a new page takes no page that holds the anchor as where it went.
+  FourthColdReview.test_a_numbered_anchor_is_never_offered_or_kept_as_an_alias: 1c: a dead numbered anchor is told to cite the heading by its present anchor, never to write the numbered one as an alias; an alias line that is a numbered anchor is reported; and the names record's leftover numbered name leads with a lawful repair.
+  FourthColdReview.test_a_number_with_a_letter_is_a_section_number_only_beside_the_words_without_it: A heading's words that open with a number and a letter, as "3D printing", keep a lawful rename alias; "5B. Notes" is a numbered heading, its alias beside "Notes" reported.
+  FourthColdReview.test_a_link_to_the_first_of_same_word_headings_is_a_position: 2a: a link to the anchor the first of two same-word headings has is reported, since an insert above gives it to another. The message names none of them (the fifth review); the alias the author gives the heading chosen, in the form the message writes, passes and keeps the link on its heading through 
+  FourthColdReview.test_every_reference_field_of_the_schema_locates_a_page_or_resolves_in_a_basis: 2b, the sweep: each field the shipped schema types as a reference is a field the check reads as locating a page of the Product, or one that resolves against a basis.
+  FourthColdReview.test_a_moved_page_is_rewritten_in_every_field_and_a_field_naming_no_page_is_reported: 2b: `stdo retarget` rewrites every field of the definition that names the moved page, the disambiguation's basis among them, as the shipped template writes it; a field other than a declared surface that names a page no file holds is reported.
+  FourthColdReview.test_record_names_reports_every_name_that_leaves_the_record: 6: a superseded record's names and id leave the names record, which keeps no record's names; `stdo record-names --write` names each as dropped, with why, and counts them.
+  FourthColdReview.test_code_comments_are_code: 4a: a comment in a code file is code, so no position, section number or line range is reported from it; an exact value, a commit's digest, still is.
+  FourthColdReview.test_a_list_item_id_message_names_the_declaring_form_and_a_revision_coordinate_passes: 4e: a list item that opens with an id but no colon is told the exact declaring form, which passes as written; 4d: the frame basis's revision coordinate holds `revision 1`.
+test_reference_binding.BreachesAndNotes: The Executive's ruling on rc.11: the check reports two classes. A breach resolves or does not, or is an exact value, and fails a predicate. A note rests on reading free prose: it is listed and counted
+  BreachesAndNotes.test_each_note_kind_is_listed_and_a_predicate_with_only_notes_exits_0: 
+  BreachesAndNotes.test_each_breach_kind_still_exits_1: 
+  BreachesAndNotes.test_a_measure_lists_both_classes_and_exits_0: 
+  BreachesAndNotes.test_the_cold_reviews_lawful_sentences_draw_no_breach_wrapped_or_not: 
+  BreachesAndNotes.test_a_section_number_after_a_member_is_a_breach_wrapped_or_not: 
+  BreachesAndNotes.test_a_json_pointer_with_an_index_in_the_definition_is_a_breach: 
+  BreachesAndNotes.test_the_command_line_exit_and_json_keep_the_classes_apart: 
+test_reference_binding.DefinitionsWhereCommonMarkReadsThem: The fifth review's first defect: a link reference definition stands wherever CommonMark lets it, inside a blockquote, in a list item and after a thematic break as at the top of a page. Each is a citat
+  DefinitionsWhereCommonMarkReadsThem.test_a_dead_definition_in_each_container_is_reported: 
+  DefinitionsWhereCommonMarkReadsThem.test_a_live_definition_in_each_container_is_listed_and_moved: 
+test_reference_binding.AnchorsWhereAPageRendersOne: The fifth review's third defect: an anchor exists only where a rendered page has one, a heading's, or the `id` of an HTML element outside code, or the `name` of an `a` element there, as PRODUCT_DEFINI
+  AnchorsWhereAPageRendersOne.test_escaped_html_code_and_data_id_declare_no_anchor: 
+  AnchorsWhereAPageRendersOne.test_an_id_on_an_element_outside_code_is_an_anchor: 
+test_reference_binding.SameWordHeadingsAreTheAuthorsChoice: The fifth review's second defect: a link to the anchor one of a page's same-word headings has is reported, and the repair is the author's: the message lists every heading with these words by its line 
+  SameWordHeadingsAreTheAuthorsChoice.test_each_message_lists_every_namesake_and_names_none: 
+  SameWordHeadingsAreTheAuthorsChoice.test_an_insert_above_never_turns_a_message_into_a_recommendation: 
+  SameWordHeadingsAreTheAuthorsChoice.test_retarget_guesses_no_move_while_the_page_still_holds_the_anchor: The rc.12 rehearsal's defect: another page holding a heading with the same words made `stdo retarget storage.md#acceptance` move the link there, though storage.md still holds #acceptance. A heading the old page still holds has not moved: retarget proposes nothing and says why.
+  SameWordHeadingsAreTheAuthorsChoice.test_the_listing_names_the_alias_chosen_not_a_position: The rc.12 rehearsal: after the author's alias and an insert above, `--cited` of the alias summed up its citations under the heading's anchor, #acceptance-1, a position among the same-word headings, which the check never offers. The listing names the alias asked.
+  SameWordHeadingsAreTheAuthorsChoice.test_a_namesake_at_the_top_of_the_page: 
+test_reference_binding.LinkFormsByPlace: The fifth review's table: each link form in each place a page can hold it. In a container a dead target is a breach at the line that writes the destination, and a live one is listed by --cited and mov
+  LinkFormsByPlace.test_each_form_in_each_place: 
+test_reference_binding.PlacesTheParserReads: Every reader takes a page's structure at the offsets the parser read, and the reading verifies each link's place against the page. Where the two disagree, the page is reported and no part of it is rea
+  PlacesTheParserReads.test_a_place_that_does_not_agree_is_reported_never_skipped: 
+test_reference_binding.DeadLinksToAnyFile: The rc.12 review's first defect: a Markdown link to a missing `delivery-instructions.json`, and one to a missing `.txt` file, passed the predicate with 0 breaches and 0 notes, and once the files exist
+  DeadLinksToAnyFile.test_the_reviewers_reproduction: 
+  DeadLinksToAnyFile.test_each_form_to_each_kind_of_target: 
+  DeadLinksToAnyFile.test_a_query_names_no_part_of_the_path: A link's query is no part of the path it names: `report.html?team=sales#summary` names report.html and its anchor; a fragment of a page is still read with a query before it.
+  DeadLinksToAnyFile.test_cited_refuses_a_fragment_the_check_does_not_read: A fragment of a file that is no Markdown or HTML page names nothing the check reads, so `--cited` of one is an error, never an empty list.
+test_reference_binding.RetargetChangesOnlyThePath: The rc.12 review's second defect: after a report moved, the `stdo retarget` the message named rewrote `report.html?team=sales#summary` without `?team=sales`, and both it and the next check exited 0. A
+  RetargetChangesOnlyThePath.test_each_part_of_a_destination_survives_a_move: 
+  RetargetChangesOnlyThePath.test_the_reviewers_reproduction: The report moved; the check names `stdo retarget`, which run as the message writes it keeps `?team=sales` and `#summary`, and the check after it is 0.
+  RetargetChangesOnlyThePath.test_a_moved_pages_own_link_keeps_its_query: A moved page's own relative link, which named its page from the old place, is rewritten from where the page now stands, its query and fragment kept.
+  RetargetChangesOnlyThePath.test_the_link_a_message_gives_keeps_its_query: A heading moved to another page: the message writes the link to it with the query the link wrote, and the command it names keeps the query too.
+test_reference_binding.RetargetMovesLinksToAnyFile: A link to a file of any kind, or to a folder, moves with it: the check's message names `stdo retarget`, which run as the message writes it rewrites the link's path and nothing else, and the check afte
+  RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes: 
+  RetargetMovesLinksToAnyFile.test_retarget_without_a_new_place_says_why: The names record lists Markdown pages only, so a file of another kind that is gone is no page it lists: retarget asks for the new place, by a command that runs as written.
+test_reference_binding.WithdrawnIds: SPEC_METHOD, Reference binding: an id is never renumbered or reused. The names record keeps each id that leaves its ids in a withdrawn set: one `--drop` names, or, unasked at the next write, one no pa
+  WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach: 
+  WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write: The owner's decision of 6 December: removing a declaration withdraws the id in one step. An id no page whose names the record keeps declares, and that nothing outside a record cites, is withdrawn at the next `record-names --write` and listed, with no `--drop`; without `--write` the same withdrawal i
+  WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed: Where something outside a record still cites the id, it is not withdrawn: where no page declares it, the citation is the dead citation the check reports, and the record's entry too; it is withdrawn at the first write after the citation is removed. Where its citers cannot all be listed, it is held. A
+  WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current: Before the write, the check reads a record that holds an id `record-names` would withdraw as not current: no breach at the record for it, the report invalid, exit 2, its reason naming the command, which, run as written, withdraws it.
+  WithdrawnIds.test_retarget_withdraws_no_id: `retarget` changes no id and no withdrawn id: a record holding an id to withdraw stays so, read as not current, until `record-names` writes it.
+  WithdrawnIds.test_an_id_only_a_page_the_record_keeps_no_names_of_declares_is_withdrawn_unasked: 
+  WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it: 
+  WithdrawnIds.test_a_withdrawn_id_keeps_its_form_known: 
+  WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other: 
+  WithdrawnIds.test_a_record_without_the_withdrawn_set_reads_as_an_empty_set: 
+  WithdrawnIds.test_a_merged_record_keeps_every_id_either_side_withdrew: 
+test_reference_binding.NamesAPageNoLongerHolds: The Executive's ruling of 6 December, extending the owner's one-step withdrawal from ids to every name the names record keeps: a name a read page no longer holds, a heading's anchor, an alias or anoth
+  NamesAPageNoLongerHolds.test_a_heading_removed_with_its_id_leaves_in_one_write: 
+  NamesAPageNoLongerHolds.test_the_reason_names_the_first_five_that_would_leave_and_how_many_more: 
+  NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed: 
+  NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites: 
+  NamesAPageNoLongerHolds.test_a_mention_keeps_no_name: 
+  NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name: 
+  NamesAPageNoLongerHolds.test_a_page_no_surface_reads_keeps_its_entry_and_its_ids_leave: 
+  NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate: The names the check's reason counts are the names the command drops unasked, on a page and in the basis, and a check of the chosen page alone reports no breach at the record for them.
+  NamesAPageNoLongerHolds.test_a_basis_name_nothing_cites_leaves_at_the_next_write: 
+  NamesAPageNoLongerHolds.test_a_merged_record_keeps_the_name_and_the_next_write_drops_it: 
+  NamesAPageNoLongerHolds.test_retarget_drops_no_name_outside_the_pages_its_move_names: 
+test_reference_binding.DesignCodeUnits: The source-line seam: every code unit a design page of the method names in a table's Code or Code unit column, by module and name, exists in the module it names, the plugin's reader or a module of thi
+  DesignCodeUnits.test_every_code_unit_a_design_page_names_exists: 

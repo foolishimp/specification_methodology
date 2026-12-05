@@ -1,0 +1,74 @@
+# rc.23 statement read: refinements that replace a range's mapping for single statements, each with the one method
+# that exercises it, and the Move items rules no test reaches, held by probes (rules-reached.json: the two modules'
+# 351 tests reach anchor-label, moved-with-text, record, anchor, anchor-text, mention and no-move only).
+D037 | test | DeadLinksToAnyFile.test_each_form_to_each_kind_of_target |
+D038 | test | RetargetMovesLinksToAnyFile.test_a_moved_file_image_and_folder_by_the_command_the_message_writes |
+D039 | test | ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist | outside the root
+D040 | test | CitationForms.test_the_plain_form_names_the_method_standard_and_each_dead_citation_says_why |
+D041 | test | DeadIds.test_an_id_that_no_page_declares_is_a_dead_citation, LetteredLabels.test_a_label_written_on_the_element_is_cited_as_an_id |
+D042 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once |
+D046 | test | LinkFormsByPlace.test_each_form_in_each_place, DefinitionsWhereCommonMarkReadsThem.test_a_live_definition_in_each_container_is_listed_and_moved |
+D047 | test | DeadLinksToAnyFile.test_each_form_to_each_kind_of_target | the HTML attributes
+D048 | test | ScopeProperties.test_a_every_destination_is_classified_exactly_once | the autolink listed as not checked
+D049 | test | LinkSyntax.test_an_angle_bracket_link_is_one_citation_that_retarget_rewrites |
+D050 | test | LinkSyntax.test_text_written_as_a_link_that_renders_as_plain_text_is_reported, LinkSyntax.test_text_written_as_a_link_is_listed_and_moved_with_its_page |
+D051 | test | PathsAnchorsAndSmallLetters.test_each_form_is_resolved_and_its_lawful_neighbours_are_not_read, ScopeFindings.test_f5_a_bare_paths_placeholder_fragment_is_listed |
+D052 | test | CitationForms.test_the_plain_form_names_the_method_standard_and_each_dead_citation_says_why, MemberNamesInSmallLetters.test_a_small_letter_member_name_is_dead_and_an_ordinary_word_is_not |
+D053 | test | LetteredLabels.test_a_label_written_on_the_element_is_cited_as_an_id |
+D054 | test | FourthColdReview.test_a_moved_page_is_rewritten_in_every_field_and_a_field_naming_no_page_is_reported |
+D055 | test | NamesAPageNoLongerHolds.test_a_mention_keeps_no_name, ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names |
+D129-D131 | probe | rule_other_tree (read-probes-8.txt, 8b) | kept, rule other-tree; the run exits 1 because the names record refuses the drop the other tree's citation still cites, as the Move items' last row states
+D141-D143 | probe | rule_form (read-probes-8.txt) | a bare path moved to a path with a space: not changed, rule form, exit 1
+D144-D146 | probe | rule_unplaced (read-probes-8.txt) | the split made to fail: not changed, rule unplaced, exit 1
+D153-D155 | probe | rule_plain_form (read-probes-8.txt) | not changed, rule plain-form, exit 1
+D126-D128 | test | Retarget.test_what_it_cannot_change_it_lists_and_exits_one | rule record, reached 20 times
+D365 | test | CommonMarkCode.test_a_position_in_code_is_not_reported_and_one_after_it_is |
+D366 | test | ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it |
+D367 | test | ScopeFindings.test_f4_retarget_keeps_a_name_a_mention_still_names |
+D368 | test | InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing |
+D369 | test | InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing |
+D370 | test | ScopeTable.test_each_row_on_real_files | outcome row 28
+D371 | test | ScopeTable.test_each_row_on_real_files | outcome row 28
+D372 | test | InvisibleTargets.test_a_target_inside_a_fence_a_code_span_or_a_comment_declares_nothing |
+D373-D376 | test | ScopeTable.test_each_row_on_real_files | outcome row 23, each cell asserted
+D377 | test | ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form |
+D378 | test | ScopeTable.test_each_row_on_real_files | outcome rows 35 and 36
+D379 | test | ScopeTable.test_each_row_on_real_files | outcome rows 35 and 36
+D380 | test | NamesRecord.test_a_generated_region_names_nothing_the_record_keeps |
+D381 | test | NoSilencing.test_the_report_lists_what_it_did_not_read_and_why, CheckFixtures.test_a_breach_on_purpose_passes_only_where_the_definition_declares_check_fixtures |
+D382 | test | GeneratedByDeclaration.test_a_file_the_product_declares_generated_and_a_lock_file_are_records |
+D383 | probe | check_writes_nothing (read-probes-4.txt); write_whole is called only on the plan's pages and the record |
+D384 | test | NamesRecord.test_a_generated_region_names_nothing_the_record_keeps |
+D483 | test | NamesRecord.test_a_predicate_needs_its_record_written_and_current |
+D484 | test | OneDeclarationPerId.test_a_consumer_list_cites_and_a_second_declaration_is_reported |
+D485 | test | DeadIds.test_an_id_that_no_page_declares_is_a_dead_citation |
+D486 | test | WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed |
+D487 | test | WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed |
+D488 | test | NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name |
+D489 | test | WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed, WithdrawnIds.test_an_id_only_a_page_the_record_keeps_no_names_of_declares_is_withdrawn_unasked |
+D490 | test | WithdrawnIds.test_an_id_still_cited_stays_held_until_its_citation_is_removed |
+D491 | test | WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write |
+D492 | test | NamesAPageNoLongerHolds.test_a_line_written_back_as_the_history_holds_it_keeps_the_name |
+D493 | nonclaim | | no citation exists in this state by its definition
+D494 | test | WithdrawnIds.test_an_id_no_kept_page_declares_and_nothing_cites_is_withdrawn_at_the_next_write, WithdrawnIds.test_the_check_reads_a_record_holding_an_id_to_withdraw_as_not_current |
+D495 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D496 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach |
+D497 | test | WithdrawnIds.test_a_citation_of_a_withdrawn_id_names_no_command_that_would_declare_it |
+D498 | test | WithdrawnIds.test_a_dropped_id_is_withdrawn_and_declaring_it_again_is_a_breach, WithdrawnIds.test_restore_takes_an_id_out_of_the_withdrawn_set_and_is_refused_for_any_other |
+D522 | test | NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed |
+D523 | test | HeadingAliases.test_a_dead_heading_citation_leads_with_the_alias |
+D524 | test | NamesRecord.test_a_drop_is_refused_where_the_citers_cannot_all_be_listed |
+D525 | test | NamesAPageNoLongerHolds.test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed |
+D526 | test | NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites |
+D527 | nonclaim | | no citation exists in this state by its definition
+D528 | test | NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites |
+D529 | test | NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate |
+D530 | test | NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate |
+D531 | test | NamesAPageNoLongerHolds.test_the_check_and_the_command_judge_by_one_predicate |
+D532 | test | NamesAPageNoLongerHolds.test_a_mention_keeps_no_name |
+D533 | test | NamesAPageNoLongerHolds.test_a_heading_removed_with_its_id_leaves_in_one_write |
+D534 | test | NamesAPageNoLongerHolds.test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites |
+D535 | test | RepairsTheMessagesName.test_drop_a_page_a_heading_and_an_id_removed_on_purpose |
+D536 | test | NamesAPageNoLongerHolds.test_a_merged_record_keeps_the_name_and_the_next_write_drops_it |
+D537 | test | NamesAPageNoLongerHolds.test_retarget_drops_no_name_outside_the_pages_its_move_names |
+D592-D603 | test | WriteFaults.test_every_write_is_whole_and_a_failure_restores_what_it_replaced | each write refused in turn: the order of the writes

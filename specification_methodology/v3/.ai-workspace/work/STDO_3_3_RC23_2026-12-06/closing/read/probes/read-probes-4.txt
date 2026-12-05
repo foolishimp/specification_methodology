@@ -1,0 +1,16 @@
+== check_writes_nothing: the check, --cited and a dry run write nothing: every file's bytes and the tree before and after
+  tree unchanged: True
+== page_suffix_case: a page by .MD and .HTM in other letter case: its fragment is checked as a page's
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/read/probes/run_probes.py", line 10, in <module>
+    case(read_probes.Bench(Path(t)))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/read/probes/read_probes.py", line 154, in page_suffix_case
+    b.file(f"{REQ}/B.MD", "# B\n\nText.\n")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 730, in file
+    path.write_bytes(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 640, in write_bytes
+    view = memoryview(data)
+TypeError: memoryview: a bytes-like object is required, not 'str'

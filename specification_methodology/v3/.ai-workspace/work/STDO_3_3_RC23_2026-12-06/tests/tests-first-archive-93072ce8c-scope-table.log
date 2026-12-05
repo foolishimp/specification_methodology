@@ -1,0 +1,43 @@
+FFF.
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=73, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/93072ce8c/specification_methodology/v2/tests/test_reference_scope.py", line 2439, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched, exit 0; then breach' != 'rewritten, exit 0; then resolves'
+- untouched, exit 0; then breach
++ rewritten, exit 0; then resolves
+ : Markdown link in a section's own text, nothing citing the section, the section moved by hand to a page in another folder, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=74, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/93072ce8c/specification_methodology/v2/tests/test_reference_scope.py", line 2439, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "the dead link untouched, the file's link untouched, the[139 chars]each" != "the dead link rewritten, the file's link kept, the path[136 chars]each"
+- the dead link untouched, the file's link untouched, the path in angle brackets untouched, exit 0; then the dead link is a breach, the file's link resolves, and the path in angle brackets is a breach
+?               ^ -------                  ^^ ------                             -  ^^           ^
++ the dead link rewritten, the file's link kept, the path in angle brackets not changed, exit 1; then the dead link is a breach, the file's link resolves, and the path in angle brackets is a breach
+?               ^^^^^^^^                   ^^^                               + ^  +++         ^
+ : A section's own text, nothing citing the section, moved by hand to a page in another folder with a file one of its links names: a Markdown link dead before the move, the link to that file, and a path in angle brackets in the words of a heading inside the section
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=78, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/93072ce8c/specification_methodology/v2/tests/test_reference_scope.py", line 2439, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched, exit 0; then breach' != 'rewritten, exit 0; then resolves'
+- untouched, exit 0; then breach
++ rewritten, exit 0; then resolves
+ : Markdown link in a section's own text, nothing citing the section, the section moved by hand to a page in another folder, and `retarget` naming no new place: of the section by its anchor, and of a page split by hand, the page removed
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.706s
+
+FAILED (failures=3)

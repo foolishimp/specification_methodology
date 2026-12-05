@@ -1,0 +1,42 @@
+...FF...
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move) (row=80, law='enough')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 3253, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 2455, in row_80
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 3061, in retarget
+    return self.enough(old, new)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 3218, in enough
+    self.test.assertIn(self.root / named, {citation.target for citation in found if citation.form == "link"},
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       f"the own link at {path}:{line} names from the new place another target than {named}"
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       f"\n{shown}")
+                       ^^^^^^^^^^^^^
+AssertionError: PosixPath('/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/t/tf/tmpp6b8584h/product/specification/requirements/a/Q.md') not found in {PosixPath('/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/t/tf/tmpp6b8584h/product/specification/requirements/a/P.md')} : the own link at specification/requirements/a/Q.md:15 names from the new place another target than specification/requirements/a/Q.md
+change: specification/requirements/a/Q.md:11: P.md#sec -> #sec
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#sec
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 3270, in test_retarget_rewrites_enough_over_every_move
+    self.over_every_move("enough")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.23-work/tf/c3a554eae/specification_methodology/v2/tests/test_reference_scope.py", line 3259, in over_every_move
+    self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79, 80} <= own, sorted(own))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [40, 43, 71, 73, 74, 75, 76, 77, 78, 79]
+
+----------------------------------------------------------------------
+Ran 7 tests in 25.277s
+
+FAILED (failures=2)
