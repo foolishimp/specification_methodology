@@ -598,7 +598,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     new place, or, where none is named, the one other page that holds the moved anchor now, each
     section of a split page so; a folder's move moves no page's text of its own. A moved section's
     link to its old page names the old page, save one to the moved heading or to a name the section
-    carried, which names the page the section went to."""
+    carried, which names the page the section went to, in the old page's folder too."""
     if move.old is None:
         return
     withheld = dict(_citing_pages(bound, pages))
@@ -618,7 +618,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if len(holders) == 1:
                 receivers.add(holders[0])
     for page in sorted(receivers):
-        if page.parent == move.old.parent or withheld.get(page, "not read") or page not in pages.texts:
+        # in the old page's folder a link names what it named, save a moved section's link to a name it carried
+        if ((page.parent == move.old.parent and move.kind != "heading") or withheld.get(page, "not read")
+                or page not in pages.texts):
             continue
         text = pages.texts[page]
         inside: set[int] | None = None  # None: the page moved whole
