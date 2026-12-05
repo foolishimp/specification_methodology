@@ -395,10 +395,22 @@ compared line by line with the cut's; the cut's equal rc.18's.
 
 ## The closing read
 
-`OPEN_FOR_OWNER.md`, "The closing read", gives it in full: no law is broken
-by the code's behaviour on the cases the tests and probes run; the
-names-record law's sentence on `record-names` is worded wider than the code
-(a citation kept in a record does not refuse a drop); and the check's
-messages at a plain form and at text written as a link in a heading's words
-give a remedy that does not hold there (`closing/plain_advice.txt`,
-`closing/textlink_advice.txt`).
+`OPEN_FOR_OWNER.md`, "The closing read", gives it in full. Two clauses of
+the reference tooling page's named-command law, and requirement item 4, are
+not held at two forms of citation in a heading's words, by the check's
+message there (`closing/plain_advice.txt`, `closing/textlink_advice.txt`,
+and the same messages on rc.18's source, `*.rc18.txt`):
+
+- at a plain form whose standard moved, the message names an alias to write
+  in the gone standard's page, where the law says to correct the citation
+  by hand;
+- at text written as a link whose page moved, the message names the link
+  `[p](<my pond.md>)` to the gone page, which does not resolve; followed, it
+  renames the heading's anchor from `see-pmy-pondmd` to `see-p`, and every
+  citation of the heading goes dead, the mechanism of rc.18's blocker
+  reached by a hand edit instead of `retarget`.
+
+The names-record law's sentence on `record-names` is worded wider than the
+code: a citation kept in a record does not refuse a drop. Every other law of
+the four pages holds on the code at the freeze. None of the three was
+repaired, as the brief asks; each is listed for the Executive.

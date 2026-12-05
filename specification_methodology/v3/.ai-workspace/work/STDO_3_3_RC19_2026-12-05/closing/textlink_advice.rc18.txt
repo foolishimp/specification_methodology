@@ -1,0 +1,10 @@
+3 where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the bare path names, does not exist
+
+7 where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites every citer of it: specification/requirements/water.md, which the link's path names, does not exist
+
+11 write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+
+RECORD specification/requirements/my pond.md :: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json 'specification/requirements/my pond.md' <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited 'specification/requirements/my pond.md'` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop 'specification/requirements/my pond.md'`: the names record lists specification/requirements/my pond.md, which no declared surface reads now
+
+RECORD specification/requirements/water.md :: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now
+

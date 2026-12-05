@@ -26,9 +26,9 @@ each:
   touched nothing under `builder/`. The Executive's plan puts it after rc.19.
 - **Withdrawn ids are kept; D285's wording is corrected**: removing a
   declaration from a kept page leaves the id held until it is withdrawn.
-  The method's code already does this (rc.18's
-  `increment-probes/withdrawn-reuse.txt`, carried below under rc.17's
-  choices, "Before a drop, nothing is detected"). D285 is Builder's wording;
+  The method's code already does this (this cut's
+  `increment-probes/withdrawn-reuse.txt`, equal to rc.18's; carried below
+  under rc.17's choices, "Before a drop, nothing is detected"). D285 is Builder's wording;
   not this increment's.
 - **The four requirement items are kept, the first three reworded, and the
   earlier Product's exclusion scoped to its own line.** The proposed wording,
@@ -88,9 +88,12 @@ each:
      destination is rewritten. Of the names record it changes only the
      entries of the pages the move names; it writes nothing in any other
      record, a generated region, another Product's tree or the basis. It
-     lists each place it did not change and exits 1 while any is left, and
-     without `--write` it lists exactly what the write would do. A move
-     then costs one command, and a hand edit only where it lists one.
+     lists each place it did not change or kept as written, and exits 1
+     while any is not changed or the names record keeps or refuses a name
+     the move left; a citation kept in a record, or a label kept, does not
+     change the exit. Without `--write` it lists exactly what the write
+     would do. A move then costs one command, and a hand edit only where it
+     lists a place as not changed.
   4. Kept as drafted: "Each remedy the check gives is written in the form
      of its place. Each command and link it names runs or resolves as
      written and repairs the citation it stands at; where no command does,
@@ -122,11 +125,14 @@ each:
     heading's words is listed as not changed and needs a hand edit, for
     which its listing gives the alias, or the heading's own move, that keeps
     the heading's citers (`retarget._in_heading`).
-  - Item 4 is not held in one case this increment found and did not start
-    (under "Found during this increment"): at a plain form in a heading's
-    words whose standard moved, the check's message gives an alias to write
-    in the gone standard's page, which does not exist, where the item says
-    the remedy is to correct the citation by hand.
+  - Item 4 is not held at two forms this increment found and did not
+    start (the closing read, below): at a plain form in a heading's words
+    whose standard moved, the check's message gives an alias to write in
+    the gone standard's page, which does not exist, where the item says the
+    remedy is to correct the citation by hand; and at text written as a
+    link in a heading's words whose page moved, the message names a link,
+    `[p](<my pond.md>)`, to the gone page, which does not resolve as
+    written. The wording of item 4 is kept; the code is what differs.
 
 - **The earlier Product's exclusion, scoped to its own line.** The earlier
   source line's `v2/specification/PRODUCT.md`, Exclusions, says "the bounded
@@ -191,11 +197,16 @@ Each design page was read once against its code, and every code unit and
 test a page names was checked to exist (`closing/names_exist.py`,
 `closing/names_exist.txt`: 127, 16, 2 and 26 names checked; the only misses
 are two file names and the basis reader page's naming convention
-`read_basis.function`). No law is broken by the code's behaviour on the
-cases the tests and probes run. One law is worded wider than the code, and
-two messages of the check give a remedy that does not hold where it stands.
-None was repaired: the increment's brief lists other findings without
-starting them, and the design text is outside the payload.
+`read_basis.function`). Two clauses of the reference tooling page's
+named-command law are not held, each at one form of citation in a heading's
+words, by the check's message there: "where no command rewrites the
+citation, the message says to correct it by hand" at a plain form, and
+"each link a message names resolves where it is pasted" at text written as
+a link. Requirement item 4 is not held at the same two forms. One sentence
+of the names-record law is worded wider than the code. None was repaired:
+the increment's brief lists other findings without starting them, and the
+design text is outside the payload. The read ran on the freeze; no design
+page changed after it.
 
 - **Reference tooling, "The names record changes only as its operation
   declares", its sentence on `record-names`.** It says `record-names
@@ -216,7 +227,7 @@ starting them, and the design text is outside the payload.
   by hand, then write the heading's own earlier anchor as an alias, or
   `retarget` the heading). The named-command law ("where no command rewrites
   the citation, the message says to correct it by hand") and requirement
-  item 4 are not held at this one form. Outcome row 42 holds `retarget`'s
+  item 4 are not held at this form. Outcome row 42 holds `retarget`'s
   side; no test holds the check's message there.
 - **The check's message at text written as a link in a heading's words**
   (`closing/textlink_advice.py`, `textlink_advice.txt`). For `## See [p](my
@@ -224,11 +235,14 @@ starting them, and the design text is outside the payload.
   "write the destination in angle brackets, [p](<my pond.md>)". Followed,
   it turns the text into a link, whose label alone the heading's anchor is
   then made from, so the anchor `see-pmy-pondmd` becomes `see-p` and every
-  citation of it goes dead; the message gives no alias, and names the old
-  destination, not the page's new place. No command is named, so the
-  named-command law is not broken; the law "retarget changes no anchor"
-  does not reach a hand edit. The names record's message for the gone page
-  does list the heading and asks for its earlier anchor as an alias.
+  citation of the heading goes dead: the mechanism of rc.18's blocker,
+  reached by a hand edit the message prints instead of by `retarget`. The
+  message gives no alias, and the link it names, `[p](<my pond.md>)`, names
+  the gone page, not its new place, so the named-command law's clause "each
+  link a message names resolves where it is pasted" and requirement item 4
+  are not held here. The law "`retarget` changes no anchor" does not reach a
+  hand edit. The names record's message for the gone page does list the
+  heading and asks for its earlier anchor as an alias.
 
 The other laws hold on the code at the freeze:
 
@@ -699,9 +713,18 @@ cell by cell.
 
 ## Found during this increment
 
-- **The two messages of the closing read** (above): at a plain form in a
-  heading's words whose standard moved, and at text written as a link in a
-  heading's words. Both stood before this increment; neither was started.
+- **Following the check's printed remedy at text written as a link in a
+  heading's words renames the heading's anchor.** For `## See [p](my
+  pond.md)` after `my pond.md` moved, the remedy `[p](<my pond.md>)` turns
+  the anchor `see-pmy-pondmd` into `see-p`, and every citation of the
+  heading goes dead: rc.18's blocker's mechanism, reached by a hand edit
+  instead of `retarget` (`closing/textlink_advice.txt`). With the message at
+  a plain form in a heading's words whose standard moved, which names an
+  alias in a page that no longer exists, it is the closing read's finding
+  above. Both messages stood before this increment: on rc.18's frozen
+  source the probes print the same two messages
+  (`closing/textlink_advice.rc18.txt`, `closing/plain_advice.rc18.txt`).
+  Neither was started.
 - **The converse of the anchor law is held only by named cases.** The
   property tests of "`retarget` changes no anchor" and "the dry run predicts
   the write" would also pass for a `retarget` that rewrote too little. That
