@@ -2436,6 +2436,33 @@ def row_79(b: Bench) -> dict:
     return out
 
 
+def row_80(b: Bench) -> dict:
+    """Row 79's section, moved by hand to another page of its own folder: the links to the other heading and to the
+    page name the old page as written; those to the section's heading and to the heading inside it are rewritten."""
+    old = b.page("P.md", f"# P\n\n{OWN_PAGE_SECTION}\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    new = b.page("Q.md", "# Q\n\nQ text.\n", folder=f"{REQ}/a")
+    b.names()
+    out = {"check-references": f"live: {same(*(b.check(old, line) for line in (5, 7, 9, 13)))}; after the move by hand: ",
+           "--cited": f"live: {same(*(b.cited(old, old, line) for line in (5, 7, 9, 13)))}; after the move by hand: ",
+           "record-names": b.recorded(old)}
+    b.page("P.md", "# P\n\n## Keep\n\nKept.\n", folder=f"{REQ}/a")
+    b.page("Q.md", f"# Q\n\nQ text.\n\n{OWN_PAGE_SECTION}", folder=f"{REQ}/a")
+    lines = (7, 9, 11, 15)
+    out["check-references"] += (f"{same(*(b.check(new, line) for line in lines[:2]))}, the links to the other heading and "
+                                f"to the page; {same(*(b.check(new, line) for line in lines[2:]))}, those to the "
+                                "section's heading and to the heading inside it")
+    out["--cited"] += same(*(b.cited(old, new, line) for line in lines))
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+    to_old = same(*(names_now(b, new, line) for line in lines[:2]))
+    to_new = same(*(names_now(b, new, line) for line in lines[2:]))
+    out["retarget"] = (f"{same(*(b.outcome(result, new, line) for line in lines[:2]))}, the links to the other heading "
+                       f"and to the page, which name {'the old page' if to_old == old else to_old}; "
+                       f"{same(*(b.outcome(result, new, line) for line in lines[2:]))}{b.status(result)}, those to the "
+                       "section's heading and to the heading inside it, which name "
+                       f"{'the new page' if to_new == new else to_new}; then {same(*(b.after(new, line) for line in lines))}")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -2477,7 +2504,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 80)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 81)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3229,7 +3256,7 @@ class RetargetLaws(unittest.TestCase):
                     own.add(number)
         if law == "enough":
             # rc.23, item 1: the moves whose moved text holds an own link, the six of rc.23 cited by nothing
-            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79} <= own, sorted(own))
+            self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79, 80} <= own, sorted(own))
         # every row that runs `retarget` but rows 5 and 8, which run the command a message names
         self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
                                               if expected[OPERATIONS.index("retarget")] != "n/a"
