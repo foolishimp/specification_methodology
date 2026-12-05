@@ -5781,7 +5781,7 @@ def record_names(
     the record lists that a read page no longer holds, kept while something outside a record
     cites it, so the check reports it until an alias restores it or `drop` names it, and dropped
     unasked where nothing does (`_droppable`); a page no declared surface reads is kept, its names
-    with it, until `drop` names it. A dropped name must be one the pages no longer hold and that no
+    with it, until `stdo retarget` moves it or `drop` names it. A dropped name must be one the pages no longer hold and that no
     citer outside a record still cites. Without `write` the same drops are listed. Writes the
     record only with `write`, and not where a drop or a restore is refused.
 
