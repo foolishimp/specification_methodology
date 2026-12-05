@@ -552,9 +552,9 @@ class NewProjectSteelThread(unittest.TestCase):
 
 def keep_names_current(definition: Path | str, store: Store | None = None) -> None:
     """What a Product that records adoption does before each check: `stdo record-names
-    --write`, which adds the names its pages hold and the basis names they cite, and keeps
-    every name they no longer hold. The class NamesRecord tests the record itself, with
-    `check_as_found`."""
+    --write`, which adds the names its pages hold and the basis names they cite, keeps each
+    name they no longer hold that something outside a record cites, and drops or withdraws the
+    rest. The class NamesRecord tests the record itself, with `check_as_found`."""
     try:
         document = json.loads(Path(definition).read_text(encoding="utf-8"))
         adopted = RULE in document["constitution"]["stdo"]["adopted"]
@@ -3990,7 +3990,9 @@ class BasisNamesAcrossAMove(unittest.TestCase):
 
     def test_a_merged_record_keeps_the_basis_names_either_side_lists(self) -> None:
         """One side kept a name of the basis that the basis no longer holds; the merge left the
-        record unreadable; the command keeps that name, and the check reports it."""
+        record unreadable; the command keeps that name, since its citers cannot all be listed while
+        the record is merged; then, nothing citing it, the check reads the record as not current and
+        the next write drops it."""
         with tempfile.TemporaryDirectory() as temporary:
             _, definition, store = self.project(Path(temporary))
             text = names_path(definition).read_text()
@@ -4003,10 +4005,12 @@ class BasisNamesAcrossAMove(unittest.TestCase):
             self.assertTrue(record_names(definition, write=True, store=store)["written"])
             basis = json.loads(names_path(definition).read_text())["basis"]
             self.assertEqual(basis["ACTIVATION"], ["admission", "admission-and-activation", "retired-step"])
-            self.assertEqual(
-                [(path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition, store=store))],
-                [("stdo_default.names.json", "dead-citation", "ACTIVATION#retired-step")],
-            )
+            report = check_as_found(definition, store=store)
+            self.assertEqual(lines_of(report), [])
+            self.assertIn("nothing outside a record cites, ACTIVATION#retired-step", report["invalid"][0]["reason"])
+            record_names(definition, write=True, store=store)
+            basis = json.loads(names_path(definition).read_text())["basis"]
+            self.assertEqual(basis["ACTIVATION"], ["admission", "admission-and-activation"])
 
 
 class EveryHeadingOfTheStandards(unittest.TestCase):
@@ -7966,11 +7970,12 @@ class WithdrawnIds(unittest.TestCase):
         return definition
 
     def withdraw(self, root: Path, definition: Path) -> dict:
-        """REQ-LOAN-002's element removed on purpose, and its id and heading dropped."""
+        """REQ-LOAN-002's element removed on purpose, its id dropped; its heading's anchor, which nothing
+        cites, leaves by the same write."""
         write(root / REQUIREMENTS / "loans.md", self.KEPT)
-        result = record_names(definition, write=True,
-                              drop=["REQ-LOAN-002", f"{REQUIREMENTS}/loans.md#req-loan-002-terms"])
+        result = record_names(definition, write=True, drop=["REQ-LOAN-002"])
         self.assertEqual(result["refused"], [])
+        self.assertNotIn("req-loan-002-terms", self.recorded(definition)["pages"][f"{REQUIREMENTS}/loans.md"])
         return result
 
     @staticmethod
@@ -8027,10 +8032,11 @@ class WithdrawnIds(unittest.TestCase):
             held = self.recorded(definition)
             self.assertEqual(held.get("withdrawn"), ["REQ-LOAN-002"])
             self.assertNotIn("REQ-LOAN-002", held["ids"])
-            # the heading that declared it held an anchor, which the record keeps as it keeps any heading's name
+            # the heading that declared it held an anchor, which nothing cites: it leaves by the same write
+            self.assertIn(f"drop, no longer kept: {REQUIREMENTS}/loans.md#req-loan-002-terms: its page no longer "
+                          "holds it, and nothing outside a record cites it", output)
             report = check_as_found(definition)
-            self.assertEqual([item["text"] for item in report["breaches"]],
-                             [f"{REQUIREMENTS}/loans.md#req-loan-002-terms"], render_text(report))
+            self.assertEqual((report["invalid"], report["breaches"]), ([], []), render_text(report))
         # its page removed: the id nothing cites is withdrawn, the one a page still cites is held
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -8053,14 +8059,15 @@ class WithdrawnIds(unittest.TestCase):
             held = self.recorded(definition)
             self.assertNotIn(f"{REQUIREMENTS}/loans.md", held["pages"])
             self.assertEqual(held["withdrawn"], ["REQ-LOAN-001", "REQ-LOAN-002"])
-        # `--drop <id>` stays the explicit form, and the id is listed once
+        # `--drop <id>` stays the explicit form, and the id is listed once; its heading's anchor leaves unasked
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = self.product(root)
             write(root / REQUIREMENTS / "loans.md", self.KEPT)
             result = record_names(definition, write=True, drop=["REQ-LOAN-002"])
-            self.assertEqual((result["refused"], result["dropped"], result["withdrawn"], result["released"]),
-                             ([], ["REQ-LOAN-002"], ["REQ-LOAN-002"], []))
+            self.assertEqual((result["refused"], result["dropped"], result["withdrawn"],
+                              [item["name"] for item in result["released"]]),
+                             ([], ["REQ-LOAN-002"], ["REQ-LOAN-002"], [f"{REQUIREMENTS}/loans.md#req-loan-002-terms"]))
             self.assertEqual(self.recorded(definition)["withdrawn"], ["REQ-LOAN-002"])
 
     def test_an_id_still_cited_stays_held_until_its_citation_is_removed(self) -> None:
@@ -8130,7 +8137,9 @@ class WithdrawnIds(unittest.TestCase):
             self.assertEqual(len(reasons), 1, render_text(report))
             self.assertRegex(reasons[0], r"\Athe names record is not current: it holds 1 id that no page whose names "
                                          r"it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo "
-                                         r"record-names --definition \S+ --write` withdraws it\Z")
+                                         r"record-names --definition \S+ --write` withdraws it, or, where it was "
+                                         r"removed by mistake, writing its line back as the page's history holds it "
+                                         r"keeps it\Z")
             self.assertEqual(exit_status(report), 2)
             code, output = run_main_as_found("record-names", "--definition", str(definition), "--write")
             self.assertEqual(code, 0, output)
@@ -8277,6 +8286,241 @@ class WithdrawnIds(unittest.TestCase):
             # each side still lists in its ids the id the other withdrew: withdrawn wins
             self.assertEqual(recorded.get("withdrawn"), ["OPS-001", "REQ-LOAN-002"])
             self.assertEqual(recorded["ids"], ["REQ-LOAN-001"])
+
+
+class NamesAPageNoLongerHolds(unittest.TestCase):
+    """The Executive's ruling of 6 December, extending the owner's one-step withdrawal from ids to every
+    name the names record keeps: a name a read page no longer holds, a heading's anchor, an alias or
+    another `id` or `name`, and a name of a standard of the basis that the basis no longer holds, leaves
+    the record at the next `record-names --write` where nothing outside a record cites it, listed, with
+    no `--drop`; without `--write` the same drops are listed and nothing is written. A name still cited
+    stays, and its citation is the dead citation the check reports. A mention keeps no name. Before the
+    write the check reads the record as not current, its reason naming the write and, for a removal made
+    by mistake, the line written back. A page no declared surface reads keeps its entry until a drop
+    names it. One predicate decides for the command and the check (`_droppable`)."""
+
+    LOANS = '# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Rates\n<a id="rates"></a>\n\nRates.\n'
+    KEPT = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n"
+    PAGE = f"{REQUIREMENTS}/loans.md"
+    LEFT = "its page no longer holds it, and nothing outside a record cites it"
+
+    def product(self, root: Path, citer: str = "") -> Path:
+        definition = product(root)
+        record_adoption(definition)
+        write(root / self.PAGE, self.LOANS)
+        write(root / REQUIREMENTS / "cite.md", "# Cite\n\nUnder REQ-LOAN-001.\n" + citer)
+        record_names(definition, write=True)
+        return definition
+
+    @staticmethod
+    def names(definition: Path, page: str) -> list[str]:
+        return json.loads(names_path(definition).read_text(encoding="utf-8"))["pages"].get(page, [])
+
+    @staticmethod
+    def reasons(definition: Path, report: dict) -> list[str]:
+        return [item["reason"] for item in report["invalid"] if item["path"] == names_path(definition).name]
+
+    def test_a_heading_removed_with_its_id_leaves_in_one_write(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            before = names_path(definition).read_bytes()
+            write(root / self.PAGE, self.KEPT)
+            dry = record_names(definition)
+            leaving = [item["name"] for item in dry["released"] if item["reason"] == self.LEFT]
+            self.assertEqual(leaving, [f"{self.PAGE}#rates", f"{self.PAGE}#req-loan-002-rates"])
+            self.assertEqual((dry["withdrawn"], dry["kept"], dry["written"]), (["REQ-LOAN-002"], [], False))
+            self.assertEqual(names_path(definition).read_bytes(), before)
+            # the check: no breach at the record, which is not current, its reason giving both ways
+            report = check_as_found(definition)
+            self.assertEqual(report["breaches"], [], render_text(report))
+            self.assertEqual(self.reasons(definition, report), [
+                "the names record is not current: it holds 1 id that no page whose names it keeps declares and "
+                "nothing outside a record cites, REQ-LOAN-002, and it holds 2 names their pages no longer hold and "
+                f"nothing outside a record cites, {self.PAGE}#rates and {self.PAGE}#req-loan-002-rates; `stdo "
+                "record-names --definition "
+                "stdo_default.json --write` withdraws the id and drops the names, or, where one was removed by "
+                "mistake, writing its line back as the page's history holds it keeps it"])
+            code, output = run_main_as_found("record-names", "--definition", str(definition), "--write")
+            self.assertEqual(code, 0, output)
+            self.assertIn(f"drop, no longer kept: {self.PAGE}#req-loan-002-rates: {self.LEFT}", output)
+            self.assertIn(f"drop, no longer kept: {self.PAGE}#rates: {self.LEFT}", output)
+            self.assertIn("withdraw, never declared again: REQ-LOAN-002", output)
+            self.assertNotIn("keep, no longer held", output)
+            self.assertEqual(self.names(definition, self.PAGE), ["loans", "req-loan-001-fees"])
+            report = check_as_found(definition)
+            self.assertEqual((report["invalid"], report["breaches"]), ([], []), render_text(report))
+
+    def test_the_reason_names_the_first_five_that_would_leave_and_how_many_more(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            many = "".join(f"\n## Part {letter}\n\nText.\n" for letter in "abcdef")
+            write(root / self.PAGE, self.LOANS + many)
+            record_names(definition, write=True)
+            write(root / self.PAGE, self.LOANS)
+            reason = self.reasons(definition, check_as_found(definition))[0]
+            shown = ", ".join(f"{self.PAGE}#part-{letter}" for letter in "abcde")
+            self.assertIn(f"it holds 6 names their pages no longer hold and nothing outside a record cites, {shown} "
+                          "and 1 more; `stdo record-names", reason)
+
+    def test_a_name_still_cited_stays_and_leaves_after_its_citation_is_removed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root, "\nSee [the rates](loans.md#req-loan-002-rates).\n")
+            write(root / self.PAGE, self.KEPT)
+            result = record_names(definition, write=True)
+            self.assertEqual(result["kept"], [f"{self.PAGE}#req-loan-002-rates"])
+            self.assertEqual([item["name"] for item in result["released"] if item["reason"] == self.LEFT],
+                             [f"{self.PAGE}#rates"])
+            self.assertIn("req-loan-002-rates", self.names(definition, self.PAGE))
+            refused = record_names(definition, write=True, drop=[f"{self.PAGE}#req-loan-002-rates"])
+            self.assertIn(f"still cited at {REQUIREMENTS}/cite.md:5", refused["refused"][0])
+            report = check_as_found(definition)
+            self.assertEqual(sorted((item["path"], item["kind"]) for item in report["breaches"]),
+                             [(f"{REQUIREMENTS}/cite.md", "dead-citation"), (names_path(definition).name, "dead-citation")],
+                             render_text(report))
+            self.assertEqual(self.reasons(definition, report), [])
+            write(root / REQUIREMENTS / "cite.md", "# Cite\n\nUnder REQ-LOAN-001.\n")
+            result = record_names(definition, write=True)
+            self.assertEqual([item["name"] for item in result["released"] if item["reason"] == self.LEFT],
+                             [f"{self.PAGE}#req-loan-002-rates"])
+            self.assertTrue(check_as_found(definition)["valid"])
+
+    def test_a_renamed_heading_records_its_new_anchor_and_drops_the_earlier_one_nothing_cites(self) -> None:
+        renamed = self.LOANS.replace("## REQ-LOAN-002 Rates", "## REQ-LOAN-002 Interest rates")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / self.PAGE, renamed.replace('<a id="rates"></a>\n', ""))
+            result = record_names(definition, write=True)
+            self.assertIn(f"{self.PAGE}#req-loan-002-interest-rates", result["added"])
+            self.assertEqual(sorted(item["name"] for item in result["released"]),
+                             [f"{self.PAGE}#rates", f"{self.PAGE}#req-loan-002-rates"])
+            self.assertEqual((result["kept"], result["withdrawn"]), ([], []))
+            report = check_as_found(definition)
+            self.assertEqual((report["invalid"], report["breaches"]), ([], []), render_text(report))
+        # cited, the earlier anchor stays, and the citation's message gives the alias
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root, "\nSee [the rates](loans.md#req-loan-002-rates).\n")
+            write(root / self.PAGE, renamed)
+            result = record_names(definition, write=True)
+            self.assertEqual(result["kept"], [f"{self.PAGE}#req-loan-002-rates"])
+            found = [item for item in check_as_found(definition)["breaches"] if item["path"] == f"{REQUIREMENTS}/cite.md"]
+            self.assertEqual(len(found), 1)
+            self.assertIn('<a id="req-loan-002-rates"></a>', found[0]["instead"])
+
+    def test_a_mention_keeps_no_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root, "\nThe rates were at `loans.md#req-loan-002-rates`.\n")
+            write(root / self.PAGE, self.KEPT)
+            result = record_names(definition, write=True)
+            self.assertEqual(result["kept"], [])
+            self.assertIn(f"{self.PAGE}#req-loan-002-rates", [item["name"] for item in result["released"]])
+            report = check_as_found(definition)
+            self.assertEqual((report["invalid"], report["breaches"]), ([], []), render_text(report))
+
+    def test_a_line_written_back_as_the_history_holds_it_keeps_the_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / self.PAGE, self.LOANS.replace('<a id="rates"></a>\n', ""))
+            self.assertEqual(len(self.reasons(definition, check_as_found(definition))), 1)
+            write(root / self.PAGE, self.LOANS)
+            report = check_as_found(definition)
+            self.assertEqual((report["invalid"], report["breaches"]), ([], []), render_text(report))
+            self.assertTrue(record_names(definition)["current"])
+
+    def test_a_page_no_surface_reads_keeps_its_entry_and_its_ids_leave(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            (root / self.PAGE).unlink()
+            write(root / REQUIREMENTS / "cite.md", "# Cite\n\nNone.\n")
+            result = record_names(definition, write=True)
+            self.assertEqual(result["withdrawn"], ["REQ-LOAN-001", "REQ-LOAN-002"])
+            self.assertEqual(result["kept"], [self.PAGE])
+            self.assertEqual(self.names(definition, self.PAGE),
+                             ["loans", "rates", "req-loan-001-fees", "req-loan-002-rates"])
+            report = check_as_found(definition)
+            self.assertEqual([(item["path"], item["text"]) for item in report["breaches"]],
+                             [(names_path(definition).name, self.PAGE)], render_text(report))
+            result = record_names(definition, write=True, drop=[self.PAGE])
+            self.assertEqual((result["refused"], result["dropped"]), ([], [self.PAGE]))
+
+    def test_the_check_and_the_command_judge_by_one_predicate(self) -> None:
+        """The names the check's reason counts are the names the command drops unasked, on a page and in the
+        basis, and a check of the chosen page alone reports no breach at the record for them."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root, "\nSee [the fees](loans.md#req-loan-001-fees).\n")
+            write(root / self.PAGE, "# Loans\n\n## REQ-LOAN-001 Charges\n\nFees.\n\n## REQ-LOAN-002 Rates\n\nRates.\n")
+            dry = record_names(definition)
+            leaving = sorted(item["name"] for item in dry["released"] if item["reason"] == self.LEFT)
+            self.assertEqual(leaving, [f"{self.PAGE}#rates"])
+            self.assertEqual(dry["kept"], [f"{self.PAGE}#req-loan-001-fees"])
+            reason = self.reasons(definition, check_as_found(definition))[0]
+            self.assertIn(f"it holds 1 name its page no longer holds and nothing outside a record cites, "
+                          f"{self.PAGE}#rates;", reason)
+            chosen = check_as_found(definition, [str(root / self.PAGE)])
+            self.assertEqual([item["text"] for item in chosen["breaches"] if item["path"] == names_path(definition).name],
+                             [f"{self.PAGE}#req-loan-001-fees"], render_text(chosen))
+
+    def test_a_basis_name_nothing_cites_leaves_at_the_next_write(self) -> None:
+        mover = BasisNamesAcrossAMove("test_the_rule_is_stated")
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = mover.project(Path(temporary))
+            mover.move(definition, store, "## Activation of admitted work\n")
+            # cited, it stays; its citation rewritten, it leaves unasked
+            self.assertIn("ACTIVATION#admission-and-activation", record_names(definition, store=store)["kept"])
+            write(project / "specification/requirements/start.md",
+                  mover.START.replace("Admission and activation", "Activation of admitted work"))
+            report = check_as_found(definition, store=store)
+            self.assertEqual(report["breaches"], [], render_text(report))
+            self.assertIn("it holds 1 name its page no longer holds and nothing outside a record cites, "
+                          "ACTIVATION#admission-and-activation", report["invalid"][0]["reason"])
+            # a name of the basis is no line of the Product's own pages to write back
+            self.assertNotIn("written back", report["invalid"][0]["reason"])
+            result = record_names(definition, write=True, store=store)
+            self.assertEqual([(item["name"], item["reason"]) for item in result["released"]], [
+                ("ACTIVATION#admission-and-activation", "the basis no longer holds it, and nothing outside a record "
+                                                        "cites it")])
+            self.assertTrue(check_as_found(definition, store=store)["valid"])
+            self.assertEqual(json.loads(names_path(definition).read_text())["basis"]["ACTIVATION"],
+                             ["activation-of-admitted-work", "admission"])
+
+    def test_a_merged_record_keeps_the_name_and_the_next_write_drops_it(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            text = names_path(definition).read_text(encoding="utf-8")
+            listed = '      "rates",\n'
+            self.assertEqual(text.count(listed), 1)
+            write(names_path(definition), text.replace(listed, f"<<<<<<< ours\n{listed}=======\n{listed}>>>>>>> theirs\n"))
+            write(root / self.PAGE, self.LOANS.replace('<a id="rates"></a>\n', ""))
+            result = record_names(definition, write=True)
+            self.assertTrue(result["written"], render_names(result))
+            self.assertIn(f"{self.PAGE}#rates", result["kept"])
+            self.assertIn("rates", self.names(definition, self.PAGE))
+            report = check_as_found(definition)
+            self.assertEqual(report["breaches"], [], render_text(report))
+            self.assertEqual(len(self.reasons(definition, report)), 1)
+            result = record_names(definition, write=True)
+            self.assertEqual([item["name"] for item in result["released"]], [f"{self.PAGE}#rates"])
+
+    def test_retarget_drops_no_name_outside_the_pages_its_move_names(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = self.product(root)
+            write(root / REQUIREMENTS / "notes.md", "# Notes\n\nSee [the citer](cite.md).\n")
+            record_names(definition, write=True)
+            write(root / self.PAGE, self.KEPT)
+            (root / REQUIREMENTS / "cite.md").rename(root / REQUIREMENTS / "moved.md")
+            retarget(definition, f"{REQUIREMENTS}/cite.md", f"{REQUIREMENTS}/moved.md", write=True)
+            self.assertIn("req-loan-002-rates", self.names(definition, self.PAGE))
+            self.assertEqual(len(self.reasons(definition, check_as_found(definition))), 1)
 
 
 class DesignCodeUnits(unittest.TestCase):

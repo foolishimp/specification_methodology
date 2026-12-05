@@ -695,6 +695,11 @@ class ScopeFindings(unittest.TestCase):
 
 REQ = REQUIREMENTS
 OPERATIONS = ("check-references", "--cited", "retarget", "record-names")
+# the second way the reason a names record is not current gives, for an id or a page's name removed by mistake
+WRITTEN_BACK = re.compile(r", or, where (?:it|one|the id|the name) was removed by mistake, writing its line back as "
+                          r"the page's history holds it keeps it\Z")
+# why `record-names` drops a name unasked
+LEFT = "its page no longer holds it, and nothing outside a record cites it"
 
 
 def same(*values: str) -> str:
@@ -817,6 +822,21 @@ class Bench:
     def after(self, path: str, line: int) -> str:
         keep_names_current(self.definition, self.store)
         return self.check(path, line)
+
+    def record_reasons(self) -> list[str]:
+        record = rb.names_path(self.definition).name
+        return [item["reason"] for item in check_as_found(self.definition, store=self.store)["invalid"]
+                if item["path"] == record]
+
+    def stale(self) -> str:
+        """How the check reads the names record, in the table's words: `the record not current, its reason
+        naming `record-names --write``, with `and the line written back` where the reason gives that way too."""
+        reasons = self.record_reasons()
+        if len(reasons) == 1 and reasons[0].startswith("the names record is not current: ") and re.search(
+                r"; `stdo record-names --definition \S+ --write` [^`;]*\Z", reasons[0]):
+            return ("the record not current, its reason naming `record-names --write`"
+                    + (" and the line written back" if WRITTEN_BACK.search(reasons[0]) else ""))
+        return f"reasons {reasons}"
 
     def recorded(self, page: str) -> str:
         record = json.loads(rb.names_path(self.definition).read_text())
@@ -1868,15 +1888,17 @@ def row_56(b: Bench) -> dict:
                                                                    "### Approval of travel\n<a id=\"travel"))
     report = check_as_found(b.definition, store=b.store)
     record = rb.names_path(b.definition).relative_to(b.root).as_posix()
-    gone = [item for item in report["breaches"] if item["path"] == record and item["text"] == f"{page}#approval-in-policy-1"]
-    advice = gone[0]["instead"] if gone else ""
+    name = f"{page}#approval-in-policy-1"
+    gone = [item for item in report["breaches"] if item["path"] == record and item["text"] == name]
     if gone:
         b.check(record, gone[0]["line"])
-    shown = ("its message repairing the citers by the alias each means and dropping it"
-             if advice.startswith("repair the citers") and "alias" in advice and "--drop" in advice
-             else "its message writing it as an alias" if RENAMED.match(advice) else f"its message: {advice}")
-    return {"check-references": f"after the rename by hand: {'breach at the record' if gone else 'no breach'}, {shown}",
-            "--cited": "n/a", "retarget": "n/a", "record-names": "n/a"}
+    shown = f"{'breach' if gone else 'no breach'} at the record, {b.stale()}"
+    code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+    names = json.loads(rb.names_path(b.definition).read_text())["pages"][page]
+    dropped = ("dropped and listed, without `--drop`" if code == 0 and f"drop, no longer kept: {name}: {LEFT}" in output
+               and "approval-in-policy-1" not in names else f"exit {code}: {output}")
+    return {"check-references": f"after the rename by hand: {shown}", "--cited": "n/a", "retarget": "n/a",
+            "record-names": dropped}
 
 
 def row_57(b: Bench) -> dict:
@@ -2008,12 +2030,8 @@ def row_63(b: Bench) -> dict:
     path = rb.names_path(b.definition)
     before = path.read_bytes()
     report = check_as_found(b.definition, store=b.store)
-    reasons = [item["reason"] for item in report["invalid"] if item["path"] == path.name]
     at_record = [item for item in report["breaches"] if item["text"] == "REQ-LOAN-002"]
-    stale = ("the record not current, its reason naming `record-names --write`"
-             if len(reasons) == 1 and reasons[0].startswith("the names record is not current: ") and not at_record
-             and re.search(r"`stdo record-names --definition \S+ --write` withdraws it\Z", reasons[0])
-             else f"reasons {reasons}, breaches at the record {at_record}")
+    stale = b.stale() if not at_record else f"breaches at the record {at_record}"
     dry = record_names(b.definition, store=b.store)
     listed = ("listed and nothing written" if dry["withdrawn"] == ["REQ-LOAN-002"] and path.read_bytes() == before
               else f"{dry['withdrawn']}, the record {'unchanged' if path.read_bytes() == before else 'written'}")
@@ -2044,6 +2062,160 @@ def row_64(b: Bench) -> dict:
     b.page("r.md", "# R\n\nThe ledger.\n")
     second = record_names(b.definition, write=True, store=b.store)
     out["record-names"] = f"{kept}; after the citation is removed, {withdrawn_after(b, 'DEC-001', second)}"
+    return out
+
+
+def stale_then_written(b: Bench) -> tuple[str, int, str]:
+    """The check's reading of the names record, then `record-names --write` run as the check names it: the
+    reading in the table's words, ending `after the write, no breach` where the check then passes clean."""
+    stale = b.stale()
+    code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+    after = check_as_found(b.definition, store=b.store)
+    clean = "no breach" if after["valid"] and after["breaches"] == [] and after["invalid"] == [] else render_text(after)
+    return f"{stale}; after the write, {clean}", code, output
+
+
+def dropped_in(output: str, *names: str) -> bool:
+    return all(f"drop, no longer kept: {name}: {LEFT}" in output for name in names)
+
+
+def row_65(b: Bench) -> dict:
+    loans = b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Rates\n\nRates.\n")
+    b.page("r.md", "# R\n\nFees follow REQ-LOAN-001.\n")
+    b.names()
+    b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n")
+    path = rb.names_path(b.definition)
+    before = path.read_bytes()
+    dry = record_names(b.definition, store=b.store)
+    anchor = f"{loans}#req-loan-002-rates"
+    listed = ("listed and nothing written" if dry["withdrawn"] == ["REQ-LOAN-002"] and path.read_bytes() == before
+              and [item["name"] for item in dry["released"] if item["reason"] == LEFT] == [anchor]
+              else f"{dry['withdrawn']}, {dry['released']}, the record {'unchanged' if path.read_bytes() == before else 'written'}")
+    check, code, output = stale_then_written(b)
+    names = ("the id withdrawn and the anchor dropped, listed, without `--drop`"
+             if code == 0 and "withdraw, never declared again: REQ-LOAN-002" in output and dropped_in(output, anchor)
+             and kept_withdrawn(b, "REQ-LOAN-002") else f"exit {code}: {output}")
+    return {"check-references": check, "--cited": "n/a", "retarget": "n/a",
+            "record-names": f"{names}; without `--write`, {listed}"}
+
+
+TRAVEL_EXPENSES = "# H\n\n## Travel\n\nTrips.\n\n## Expenses\n\nReceipts.\n"
+
+
+def row_66(b: Bench) -> dict:
+    page = b.page("h.md", TRAVEL_EXPENSES)
+    citer = b.page("c.md", "# C\n\nSee [t](h.md#travel).\n")
+    b.names()
+    b.page("h.md", "# H\n\n## Expenses\n\nReceipts.\n")
+    name = f"{page}#travel"
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+    at_record = [item for item in check_as_found(b.definition, store=b.store)["breaches"]
+                 if item["path"] == record and item["text"] == name]
+    judged = f"{b.judged(citer, 3)}, at the citation" + (" and at the record's line" if at_record else "")
+    cited = b.cited(name, citer, 3)
+    first = record_names(b.definition, write=True, store=b.store)
+    kept = "kept" if name in first["kept"] and "travel" in json.loads(rb.names_path(b.definition).read_text())["pages"][page] \
+        else f"not kept: {first['kept']}"
+    b.page("c.md", "# C\n\nNone.\n")
+    second = record_names(b.definition, write=True, store=b.store)
+    dropped = ("dropped and listed" if [item["name"] for item in second["released"] if item["reason"] == LEFT] == [name]
+               and "travel" not in json.loads(rb.names_path(b.definition).read_text())["pages"][page]
+               else f"not dropped: {second['released']}")
+    return {"check-references": judged, "--cited": cited, "retarget": "n/a",
+            "record-names": f"{kept}; after the citation is removed, {dropped}"}
+
+
+def row_67(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## Travel\n<a id=\"trips\"></a>\n\nTrips.\n")
+    b.names()
+    b.page("h.md", "# H\n\n## Journeys\n\nTrips.\n")
+    check, code, output = stale_then_written(b)
+    names = ("the new anchor recorded, the earlier anchor and the alias dropped and listed, without `--drop`"
+             if code == 0 and f"add: {page}#journeys" in output and dropped_in(output, f"{page}#travel", f"{page}#trips")
+             and json.loads(rb.names_path(b.definition).read_text())["pages"][page] == ["h", "journeys"]
+             else f"exit {code}: {output}")
+    return {"check-references": check, "--cited": "n/a", "retarget": "n/a", "record-names": names}
+
+
+def row_68(b: Bench) -> dict:
+    page = b.page("h.md", TRAVEL_EXPENSES)
+    citer = b.page("c.md", "# C\n\nSee [t](h.md#travel).\n")
+    b.names()
+    b.page("h.md", TRAVEL_EXPENSES.replace("## Travel", "## Journeys"))
+    name = f"{page}#travel"
+    report = check_as_found(b.definition, store=b.store)
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+    at_record = [item for item in report["breaches"] if item["path"] == record and item["text"] == name]
+    alias = [item for item in at(report["breaches"], citer, 3) if '<a id="travel"></a>' in item["instead"]]
+    judged = (f"{b.judged(citer, 3)}, at the citation" + (" and at the record's line" if at_record else "")
+              + (", its message giving the alias" if alias else ""))
+    cited = b.cited(name, citer, 3)
+    result = record_names(b.definition, write=True, store=b.store)
+    kept = "kept" if name in result["kept"] else f"not kept: {result['kept']}"
+    return {"check-references": judged, "--cited": cited, "retarget": "n/a", "record-names": kept}
+
+
+def row_69(b: Bench) -> dict:
+    page = b.page("h.md", TRAVEL_EXPENSES)
+    citer = b.page("c.md", "# C\n\nThe policy was at `h.md#travel`.\n")
+    b.names()
+    b.page("h.md", "# H\n\n## Expenses\n\nReceipts.\n")
+    cited = b.cited(f"{page}#travel", citer, 3)
+    check, code, output = stale_then_written(b)
+    names = ("dropped and listed, without `--drop`" if code == 0 and dropped_in(output, f"{page}#travel")
+             else f"exit {code}: {output}")
+    return {"check-references": check, "--cited": cited, "retarget": "n/a", "record-names": names}
+
+
+def row_70(b: Bench) -> dict:
+    loans = b.page("loans.md", "# Loans\n\nThe rates.\n\n- REQ-LOAN-009: rates.\n")
+    b.page("r.md", "# R\n\nNone.\n")
+    b.names()
+    b.remove(loans)
+    record = rb.names_path(b.definition).relative_to(b.root).as_posix()
+
+    def at_record() -> bool:
+        return any(item["path"] == record and item["text"] == loans
+                   for item in check_as_found(b.definition, store=b.store)["breaches"])
+
+    before = at_record()
+    stale = b.stale()
+    reasons = b.record_reasons()
+    for_id = (", the record not current for its id" if stale.startswith("the record not current")
+              and reasons and "REQ-LOAN-009" in reasons[0] else f", {stale}")
+    result = record_names(b.definition, write=True, store=b.store)
+    after = at_record() and b.record_reasons() == []
+    pages = json.loads(rb.names_path(b.definition).read_text())["pages"]
+    kept = ("the page kept until a drop names it; its id withdrawn" if loans in result["kept"] and loans in pages
+            and result["withdrawn"] == ["REQ-LOAN-009"] and kept_withdrawn(b, "REQ-LOAN-009")
+            else f"kept {result['kept']}, withdrawn {result['withdrawn']}")
+    here = "breach at the record's line"
+    return {"check-references": f"{here if before else 'no breach'}{for_id}; after the write, "
+                                f"{here if after else render_text(check_as_found(b.definition, store=b.store))}",
+            "--cited": "n/a", "retarget": "n/a", "record-names": kept}
+
+
+def row_71(b: Bench) -> dict:
+    """Two pages moved by hand together, the second (A) cited only by the first's (B) own link: A's entry
+    stays, so `retarget` of B keeps B's own link as written, live from the new place."""
+    docs, guide = f"{REQ}/docs", f"{REQ}/guide"
+    b.page("A.md", "# A\n\n## Annex\n\nText.\n", folder=docs)
+    b.page("B.md", "# B\n\n## Scope\n\nSee [the annex](A.md).\n", folder=docs)
+    b.page("c.md", "# C\n\nSee [the scope](docs/B.md#scope).\n")
+    b.names()
+    b.move(f"{docs}/A.md", f"{guide}/A.md")
+    b.move(f"{docs}/B.md", f"{guide}/B.md")
+    own = f"{guide}/B.md"
+    out = {"check-references": b.check(own, 5), "--cited": b.cited(f"{docs}/A.md", own, 5)}
+    result = record_names(b.definition, write=True, store=b.store)
+    pages = json.loads(rb.names_path(b.definition).read_text())["pages"]
+    out["record-names"] = ("the second page kept until `retarget` or a drop names it"
+                           if f"{docs}/A.md" in result["kept"] and f"{docs}/A.md" in pages else f"kept {result['kept']}")
+    text = (b.root / own).read_text(encoding="utf-8")
+    moved = b.retarget(f"{docs}/B.md", own)
+    kept = ("the own link kept as written" if (b.root / own).read_text(encoding="utf-8") == text
+            else f"the own link rewritten: {(b.root / own).read_text(encoding='utf-8')!r}")
+    out["retarget"] = f"{kept}{b.status(moved)}; then {b.after(own, 5)}"
     return out
 
 
@@ -2088,7 +2260,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 65)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 72)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3034,6 +3206,8 @@ class RemedyBench(Bench):
         self.by_hand: set[tuple[int, str]] = set()
         # each page's addresses when the names record was last written, which a name it keeps names
         self.at_record: dict = {}
+        # each page's text when the names record was last written: the page's history a line is written back from
+        self.texts: dict[str, str] = {}
 
     def move(self, old: str, new: str) -> None:
         super().move(old, new)
@@ -3042,6 +3216,58 @@ class RemedyBench(Bench):
     def names(self) -> None:
         super().names()
         self.at_record = product_addresses(self.root)
+        self.texts = {path.relative_to(self.root).as_posix(): path.read_text(encoding="utf-8")
+                      for path in self.root.rglob("*.md")}
+
+    def stale(self) -> str:
+        outcome = super().stale()
+        self.both_ways()
+        return outcome
+
+    def both_ways(self) -> None:
+        """Item 2 of rc.22: the reason a names record is not current for an id to withdraw or a name to drop
+        gives two ways, each applied as written on its own copy. The write it names leaves the record current;
+        the page written back as its history holds it, when the record was written, keeps each id and name that
+        was to leave, and the record is then current. Neither turns a live citation dead."""
+        reasons = self.record_reasons()
+        if len(reasons) != 1 or not WRITTEN_BACK.search(reasons[0]) or ("reason", 0, reasons[0]) in self.done:
+            return
+        self.done.add(("reason", 0, reasons[0]))
+        shown = f"row {self.number}: {reasons[0]}"
+        dry = record_names(self.definition, store=self.store)
+        leaving = set(dry["withdrawn"]) | {item["name"] for item in dry["released"] if item["reason"] == LEFT}
+        self.test.assertTrue(leaving, shown)
+        live = {(each, number) for each, number, _ in resolving(self.definition)}
+        command = self.command(COMMAND.search(reasons[0])[1])
+        self.test.assertEqual(command[0][0], "command", shown)
+        pages = {name.partition("#")[0] for name in leaving if "#" in name} | {
+            page for page, text in self.texts.items() for ident in leaving if "#" not in ident
+            and re.search(rf"(?<![\w-]){re.escape(ident)}(?![\w-])", text)}
+        self.test.assertTrue(pages <= set(self.texts), f"{shown}\nno history of {sorted(pages - set(self.texts))}")
+        for way in ("the write", "the line written back"):
+            with tempfile.TemporaryDirectory() as temporary:
+                copy = Path(temporary) / "product"
+                shutil.copytree(self.root, copy)
+                definition = copy / self.definition.relative_to(self.root)
+                if way == "the write":
+                    words = command[0][1]
+                    code, output = run_main_as_found(words[0], "--definition", str(definition), *words[3:])
+                    self.test.assertEqual(code, 0, f"{shown}\n{output}")
+                else:
+                    for page in pages:
+                        write(copy / page, self.texts[page])
+                    again = record_names(definition, store=self.store)
+                    still = set(again["withdrawn"]) | {item["name"] for item in again["released"] if item["reason"] == LEFT}
+                    self.test.assertEqual(leaving & still, set(), f"{shown}\n{way}: {rb.render_names(again)}")
+                after = check_as_found(definition, store=self.store)
+                record = rb.names_path(definition).name
+                self.test.assertEqual([item["reason"] for item in after["invalid"] if item["path"] == record], [],
+                                      f"{shown}\n{way}")
+                self.test.assertTrue(record_names(definition, store=self.store)["current"], f"{shown}\n{way}")
+                dead = {(each["path"], each["line"]) for each in after["breaches"]
+                        if each["kind"] == "dead-citation" and each["path"] != record}
+                self.test.assertEqual(live & dead, set(), f"{shown}\n{way}\n{render_text(after)}")
+                self.applied += 1
 
     def retarget(self, old: str, new: str | None) -> dict | str:
         """`retarget`, and each rename it proposes in a heading's words, applied as written on a copy: it makes
@@ -3309,17 +3535,15 @@ class RemedyLaw(unittest.TestCase):
     # Each remedy shape the test cannot apply as written: the rows that print it, and why.
     NOT_MECHANICAL: dict[str, tuple[tuple[int, ...], str]] = {
         "alias at a renamed heading": (
-            (2, 3, 7, 21, 24, 31, 32),
-            "the cited heading was never on the page, so no renamed heading is known to write the alias after; "
-            "the message gives the alias only where the heading was renamed"),
+            (2, 3, 7, 21, 24, 31, 32, 66),
+            "the cited heading was never on the page, or was removed, so no renamed heading is known to write the "
+            "alias after; the message gives the alias only where the heading was renamed"),
         "choice of what a page holds": (
             (26, 27, 33, 37, 39, 62),
             "the remedy is a choice among the ids, labels, headings or files a page holds, which the author makes"),
         "citers to repair": (
-            (56, 62),
-            "a repeated heading's numbered anchor the names record lists, gone where an earlier heading of its words "
-            "was renamed: its citers are repaired by the alias of the heading each means, which the author knows; an "
-            "id whose declaration is gone and which a page still cites: restoring it or repairing its citers is the "
+            (62,),
+            "an id whose declaration is gone and which a page still cites: restoring it or repairing its citers is the "
             "author's choice"),
         "correct by hand": (
             (6, 53, 54, 59, 60),
@@ -3340,7 +3564,7 @@ class RemedyLaw(unittest.TestCase):
             (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 44),
             "the row removed the page rather than moving it, so the branch for a moved page has no new place"),
         "mistyped or moved, its other branch": (
-            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 43, 44, 48, 50, 51),
+            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 43, 44, 48, 50, 51, 71),
             "the branch for a mistyped path or a page removed on purpose names the citers to repair by hand"),
         "moved": (
             (4, 13, 15, 16, 19, 22, 31, 43, 44),
@@ -3369,6 +3593,9 @@ class RemedyLaw(unittest.TestCase):
         listed = {(number, shape) for shape, (numbers, _) in self.NOT_MECHANICAL.items() for number in numbers}
         self.assertEqual(sorted(by_hand), sorted(listed))
         self.assertTrue({41, 42, 45, 46, 47, 48, 50, 51} <= set(applied), sorted(set(applied)))
+        # rc.22, item 2: both ways the not-current reason gives, applied at each row whose record is not current for
+        # an id to withdraw or a name to drop
+        self.assertTrue({56, 63, 65, 67, 69, 70} <= set(applied), sorted(set(applied)))
 
 
 
@@ -3621,7 +3848,8 @@ def state_rows(page: Path | None = None) -> list[tuple[str, ...]]:
 
 
 STATES = state_rows()
-STATE_COLUMNS = ("check-references", "--cited", "record-names", "rebuild", "retarget --write", "an id to withdraw")
+STATE_COLUMNS = ("check-references", "--cited", "record-names", "rebuild", "retarget --write",
+                 "an id to withdraw or a name to drop")
 LOANS_PAGE = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Terms\n\nTerms.\n\n## Spare\n\nSpare.\n"
 # a command that writes over the record, other than the one that names the loss
 WRITES_OVER = re.compile(r"`stdo record-names(?![^`]*--rebuild-without-withdrawn)[^`]*--write[^`]*`")
@@ -3652,11 +3880,11 @@ class RecordStates(unittest.TestCase):
 
     def product(self, root: Path) -> tuple[Bench, str]:
         """A Product whose names record holds a withdrawn id, REQ-LOAN-002, and a name gone from its page,
-        `#spare`, which nothing cites; and its text."""
+        `#spare`, which a link still cites, so the record keeps it; and its text."""
         root.mkdir(parents=True, exist_ok=True)
         b = Bench(root)
         b.page("loans.md", LOANS_PAGE)
-        b.page("c.md", "# C\n\nUnder REQ-LOAN-001; see [water](water.md#pond-water).\n")
+        b.page("c.md", "# C\n\nUnder REQ-LOAN-001; see [water](water.md#pond-water).\n\nSee [spare](loans.md#spare).\n")
         b.names()
         b.page("loans.md", "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n")
         result = record_names(b.definition, write=True, drop=["REQ-LOAN-002", f"{REQ}/loans.md#req-loan-002-terms"])
@@ -3667,61 +3895,72 @@ class RecordStates(unittest.TestCase):
         return b, text
 
     def product_to_withdraw(self, root: Path) -> tuple[Bench, str]:
-        """The same Product, its record also holding REQ-LOAN-003, whose declaration, a list item, was removed
-        after the record was written, and which nothing cites: the id the next write withdraws."""
+        """The same Product, its record also holding REQ-LOAN-003, whose declaration, a list item, and the
+        heading `## Charges` were removed after the record was written, and which nothing cites: the id the
+        next write withdraws and the name it drops."""
         b, _ = self.product(root)
         loans = b.root / REQ / "loans.md"
-        loans.write_text(loans.read_text(encoding="utf-8") + "\n- REQ-LOAN-003: rates.\n", encoding="utf-8")
+        added = "\n## Charges\n\n- REQ-LOAN-003: rates.\n"
+        loans.write_text(loans.read_text(encoding="utf-8") + added, encoding="utf-8")
         self.assertEqual(record_names(b.definition, write=True)["refused"], [])
-        loans.write_text(loans.read_text(encoding="utf-8").replace("\n- REQ-LOAN-003: rates.\n", ""), encoding="utf-8")
+        loans.write_text(loans.read_text(encoding="utf-8").replace(added, ""), encoding="utf-8")
         text = rb.names_path(b.definition).read_text(encoding="utf-8")
         self.assertIn("REQ-LOAN-003", json.loads(text)["ids"])
+        self.assertIn("charges", json.loads(text)["pages"][f"{REQ}/loans.md"])
         return b, text
 
     def withdrawal(self, base: Path, b: Bench, index: int, data: bytes | None) -> str:
-        """What each command does with REQ-LOAN-003 on one record of a state."""
-        ident = "REQ-LOAN-003"
+        """What each command does with REQ-LOAN-003 and the name `#charges` on one record of a state."""
+        ident, name = "REQ-LOAN-003", f"{REQ}/loans.md#charges"
+
+        def holds(record: dict) -> tuple[bool, bool]:
+            """Whether a record holds the id, and the name."""
+            return ident in record["ids"], "charges" in record["pages"].get(f"{REQ}/loans.md", [])
+
         written_definition, written_record = self.fresh(base, b, f"withdraw-write-{index}", data)
         code, output = run_main_as_found("record-names", "--definition", str(written_definition), "--write")
         after = written_record.read_bytes() if written_record.exists() else None
         if data is None:
             written = json.loads(after) if code == 0 and after else {}
-            return ("none held, so the first write withdraws none"
-                    if written and ident not in written["ids"] and written.get("withdrawn", []) == []
-                    else f"absent: exit {code}: {output}")
+            return ("none held, so the first write withdraws and drops none"
+                    if written and holds(written) == (False, False) and written.get("withdrawn", []) == []
+                    and not re.search(r"^(?:drop|withdraw)", output, re.M) else f"absent: exit {code}: {output}")
         if code == 2:
             definition, record = self.fresh(base, b, f"withdraw-dry-{index}", data)
             dry, said = run_main_as_found("record-names", "--definition", str(definition))
-            return ("refused before any id is judged; none withdrawn"
+            return ("refused before any id or name is judged; none withdrawn or dropped"
                     if after == data and dry == 2 and record.read_bytes() == data and ident not in said
-                    else f"refused: exit {dry}: {said}")
+                    and name not in said else f"refused: exit {dry}: {said}")
         written = json.loads(after)
         parts = []
         definition, record = self.fresh(base, b, f"withdraw-check-{index}", data)
         reasons = [item["reason"] for item in check_as_found(definition)["invalid"] if item["path"] == record.name]
         reason = reasons[0] if reasons else ""
         parts.append("the check: " + (
-            "the record not current, naming `record-names --write`" if reason.startswith(
-                "the names record is not current") and f"cites, {ident}; `stdo record-names" in reason
-            and reason.endswith("--write` withdraws it") else
+            "the record not current, naming `record-names --write` and the line written back" if reason.startswith(
+                "the names record is not current") and f"cites, {ident}, and it holds 1 name" in reason
+            and f"cites, {name}; `stdo record-names" in reason
+            and "--write` withdraws the id and drops the name" in reason and WRITTEN_BACK.search(reason) else
             "invalid, naming record-names to repair it" if "merge" in reason and WRITES_OVER.search(reason) else
             f"{reason or 'valid'}"))
         dry, said = run_main_as_found("record-names", "--definition", str(definition))
         unchanged = record.read_bytes() == data
-        parts.append("`record-names` lists its withdrawal and writes nothing"
-                     if dry == 0 and f"withdraw, never declared again: {ident}" in said and unchanged else
-                     "`record-names` lists it kept and writes nothing"
-                     if dry == 0 and f"keep, no longer held and reported by the check: {ident}" in said and unchanged
+        parts.append("`record-names` lists the withdrawal and the drop and writes nothing"
+                     if dry == 0 and f"withdraw, never declared again: {ident}" in said
+                     and f"drop, no longer kept: {name}: {LEFT}" in said and unchanged else
+                     "`record-names` lists both kept and writes nothing"
+                     if dry == 0 and f"keep, no longer held and reported by the check: {ident}" in said
+                     and f"keep, no longer held and reported by the check: {name}" in said and unchanged
                      else f"`record-names` exit {dry}: {said}")
-        if code == 0 and ident in written.get("withdrawn", []) and ident not in written["ids"]:
-            parts.append("`--write` withdraws it")
-        elif code == 0 and ident in written["ids"]:
-            # kept by a merged record's repair: the next write, on the record now readable, withdraws it
+        if code == 0 and ident in written.get("withdrawn", []) and holds(written) == (False, False):
+            parts.append("`--write` withdraws the id and drops the name")
+        elif code == 0 and holds(written) == (True, True):
+            # kept by a merged record's repair: the next write, on the record now readable, withdraws and drops them
             again, more = run_main_as_found("record-names", "--definition", str(written_definition), "--write")
             final = json.loads(written_record.read_bytes())
-            parts.append("`--write` repairs the record keeping it, and the next `--write` withdraws it"
-                         if again == 0 and ident in final.get("withdrawn", []) and ident not in final["ids"]
-                         else f"`--write` kept it, then exit {again}: {more}")
+            parts.append("`--write` repairs the record keeping both, and the next `--write` withdraws the id and "
+                         "drops the name" if again == 0 and ident in final.get("withdrawn", [])
+                         and holds(final) == (False, False) else f"`--write` kept them, then exit {again}: {more}")
         else:
             parts.append(f"`--write` exit {code}: {output}")
         definition, record = self.fresh(base, b, f"withdraw-retarget-{index}", data)
@@ -3731,7 +3970,9 @@ class RecordStates(unittest.TestCase):
         try:
             retarget(definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=True)
             moved = text_lists(record.read_bytes())
-            parts.append("`retarget` withdraws none" if moved == before else f"`retarget`: {before} then {moved}")
+            kept = '"charges"' in record.read_text(encoding="utf-8")
+            parts.append("`retarget` of another page withdraws and drops neither" if moved == before and kept
+                         else f"`retarget`: {before} then {moved}, the name {'kept' if kept else 'dropped'}")
         except StdoError as exc:
             parts.append(f"`retarget` refused: {exc}")
         return "; ".join(parts)
@@ -3845,7 +4086,7 @@ class RecordStates(unittest.TestCase):
                                                  f"{written}")
             b, text = self.product_to_withdraw(base / "to-withdraw")
             for index, (variant, data, withdrawn) in enumerate(self.variants(state, text)):
-                cells["an id to withdraw"].append(self.withdrawal(base, b, index, data))
+                cells["an id to withdraw or a name to drop"].append(self.withdrawal(base, b, index, data))
         return {column: same(*values) for column, values in cells.items()}
 
     def test_each_command_on_each_state(self) -> None:
