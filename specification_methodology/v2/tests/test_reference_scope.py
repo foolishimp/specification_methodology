@@ -1921,6 +1921,57 @@ def row_58(b: Bench) -> dict:
     return out
 
 
+
+# rc.21, ruling C's reverse direction: a citation in a heading's words whose correction writes words the check
+# does not know, the path to where the page is now, where another heading's words are those words with the new
+# path in them. With the later heading holding them, the correction moves its address to the corrected heading; with
+# the earlier holding them, its address becomes the anchor of one of two headings of the same words.
+LATER_HOLDS = ("# H\n\n## Travel\n\n### Approval in water.md\n\nBoard approval is required.\n\n## Expenses\n\n"
+               "### Approval in `ponds.md`\n\nAccounting approval is sufficient.\n")
+EARLIER_HOLDS = ("# H\n\n## Expenses\n\n### Approval in `ponds.md`\n\nAccounting approval is sufficient.\n\n"
+                 "## Travel\n\n### Approval in water.md\n\nBoard approval is required.\n")
+BY_WORDS = "# C\n\nSee [t](h.md#approval-in-watermd) and [e](h.md#approval-in-pondsmd).\n"
+
+
+def words_taken(b: Bench, text: str, line: int) -> dict:
+    page = b.page("h.md", text)
+    citer = b.page("c.md", BY_WORDS)
+    b.names()
+    out = {"check-references": f"live: {b.check(page, line)}; after the move by hand: ",
+           "--cited": b.cited(f"{REQ}/water.md", page, line), "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["check-references"] += f"{b.check(page, line)}, {correcting(b, page, line)}"
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    reason = [item["reason"] for item in (result["not_changed"] if isinstance(result, dict) else [])
+              if (item["path"], item["line"]) == (page, line)]
+    named_collision = ", its reason naming the collision" if reason and COLLISION in reason[0] else ""
+    out["retarget"] = (f"{b.outcome(result, page, line)}{b.status(result)}{named_collision}; then {b.after(page, line)}, "
+                       f"and each heading's citer {b.check(citer, 3)}")
+    return out
+
+
+def row_59(b: Bench) -> dict:
+    return words_taken(b, LATER_HOLDS, 5)
+
+
+def row_60(b: Bench) -> dict:
+    return words_taken(b, EARLIER_HOLDS, 11)
+
+
+def row_61(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## Approval\n\nAccounting approval is sufficient.\n\n## 2. Approval\n\n"
+                          "Board approval is required.\n")
+    b.page("c.md", "# C\n\nSee [e](h.md#approval).\n")
+    b.names()
+    judged = b.judged(page, 7)
+    found = [item for item in check_as_found(b.definition, store=b.store)["breaches"]
+             if (item["path"], item["line"], item["kind"]) == (page, 7, "numbered-heading")]
+    advice = found[0]["instead"] if found else ""
+    return {"check-references": f"{judged}, its advice " + ("naming the heading that holds the words"
+                                                            if COLLISION in advice else f"as written: {advice}"),
+            "--cited": "n/a", "retarget": "n/a", "record-names": "n/a"}
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -1962,7 +2013,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 59)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 62)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -3133,6 +3184,13 @@ class RemedyBench(Bench):
             dead = [(each["path"], each["line"]) for each in after["breaches"]
                     if each["kind"] == "dead-citation" and each["path"] != record]
             self.test.assertEqual({(page, placed(page, number)) for page, number in live} & set(dead), set(), shown)
+            # rc.21: nor does a live citation come to cite the anchor of one of two headings of the same words, a
+            # `numbered-anchor` breach, as a heading's new words that an earlier heading holds make it
+            numbered = {(each["path"], each["line"]) for each in report["breaches"] if each["kind"] == "numbered-anchor"}
+            repeated = [(each["path"], each["line"]) for each in after["breaches"]
+                        if each["kind"] == "numbered-anchor" and each["path"] != record]
+            self.test.assertEqual({(page, placed(page, number)) for page, number in live if (page, number) not in numbered}
+                                  & set(repeated), set(), shown)
             if complete and item["kind"] == "numbered-heading":
                 self.test.assertEqual([each for each in after["breaches"] if each["kind"] == "numbered-heading"
                                        and (each["path"], each["line"]) == (item["path"], item["line"])], [], shown)
@@ -3187,11 +3245,11 @@ class RemedyLaw(unittest.TestCase):
             "a repeated heading's numbered anchor the names record lists, gone where an earlier heading of its words "
             "was renamed: its citers are repaired by the alias of the heading each means, which the author knows"),
         "correct by hand": (
-            (6, 53, 54),
+            (6, 53, 54, 59, 60),
             "a path outside the Product's root: the file meant is the author's; in a heading's words, the alias or "
             "the new words would give an address to two elements or move one, so the correction is the author's"),
         "gone page named in other forms": (
-            (41, 42, 46, 49, 54, 58),
+            (41, 42, 46, 49, 54, 58, 59, 60),
             "the gone page's message names the places to rewrite by hand, each citation and mention in a heading's "
             "words among them, before its command"),
         "in a heading's words, then choice of what a page holds": (
@@ -3215,7 +3273,7 @@ class RemedyLaw(unittest.TestCase):
             "the branch for a target removed on purpose, or a standard moved out of its folder, names the correction "
             "by hand"),
         "numbered heading, its words by hand": (
-            (55,), "the words without the number are another heading's, so the section's words are the author's"),
+            (55, 61), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
             (1, 12, 13, 15, 30, 36, 40), "the names record never listed the page, so the page meant is the author's"),
         "never listed, its command": (
