@@ -3528,6 +3528,76 @@ class SectionMoves(unittest.TestCase):
                         and f"{old}#{cited_name}" not in reasons[0], reasons)
 
 
+# --- rc.24, U2: the core-value mapping, total over the code's declared outcomes ------------------
+
+CORE_VALUES = ("satisfied", "falsified", "indeterminate", "out_of_frame", "invalid_basis")
+
+
+def core_value_rows(page: Path | None = None) -> list[tuple[str, str, str]]:
+    """The rows of the design page's core-value mapping, its one source: each operation, the outcome as the code
+    names it, and the value, as the page writes them."""
+    text = (page or DESIGN_PAGE).read_text(encoding="utf-8")
+    table = text.split("\n### Core values\n", 1)[1].split("\n## ", 1)[0]
+    rows = []
+    for line in table.splitlines():
+        if line.startswith("| ") and not line.startswith("| Operation |"):
+            cells = [cell.strip() for cell in line.strip().strip("|").split(" | ")]
+            outcome = re.fullmatch(r"`([^`]+)`", cells[1])
+            rows.append((cells[0], outcome[1] if outcome else cells[1], cells[2]))
+    return rows
+
+
+def listed_at(result: dict, outcome: str) -> object:
+    """The list a result holds for an item outcome: `changes`, or `names_record.dropped`; None where it holds none."""
+    where, _, inner = outcome.split(",")[0].partition(".")
+    value = result.get(where)
+    return value.get(inner) if inner and isinstance(value, dict) else None if inner else value
+
+
+class CoreValues(unittest.TestCase):
+    """rc.24, U2: the design page maps the domain outcomes of the four operations into FOUNDATIONS, Results once, as a
+    total function a consumer applies; no result carries a core value."""
+
+    def test_the_mapping_is_total_over_the_declared_outcomes(self) -> None:
+        declared = {**rb.OUTCOMES, "retarget": rt.OUTCOMES}
+        rows = core_value_rows()
+        # every outcome the code declares has exactly one row, and no row names one it does not declare
+        named = [(operation, outcome) for operation, outcome, _ in rows]
+        self.assertEqual(len(named), len(set(named)), named)
+        self.assertEqual(sorted(named), sorted((operation, outcome) for operation, outcomes in declared.items()
+                                               for outcome in outcomes))
+        for operation, outcome, value in rows:
+            self.assertTrue(value.strip("`") in CORE_VALUES or value.startswith("none: "), (operation, outcome, value))
+        # each item outcome is a list the operation's result holds as the code emits it, and no result names a value
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("c.md", "# C\n\nSee [w](water.md#pond-water) and [g](gone.md).\n\n"
+                           "Copied from `specification/requirements/water.md`.\n")
+            b.names()
+            results = {"check-references": [check_as_found(b.definition, store=b.store)],
+                       "--cited": [cited_by(b.definition, f"{REQ}/water.md", store=b.store)],
+                       "record-names": [record_names(b.definition, write=False, store=b.store)]}
+            b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            results["retarget"] = [retarget(b.definition, f"{REQ}/water.md", f"{REQ}/ponds.md", store=b.store),
+                                   retarget(b.definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=True,
+                                            store=b.store)]
+            record = rb.names_path(b.definition)
+            write(record, record.read_text(encoding="utf-8").replace("\n", "\n\n", 1))
+            b.move(f"{REQ}/ponds.md", f"{REQ}/lakes.md")
+            results["retarget"].append(retarget(b.definition, f"{REQ}/ponds.md", f"{REQ}/lakes.md", store=b.store))
+        for operation, outcomes in declared.items():
+            for outcome in outcomes:
+                if outcome.startswith("exit "):
+                    continue  # a run's outcome: its exit status, and the field named beside it
+                held = [listed_at(result, outcome) for result in results[operation]]
+                held = [value for value in held if value is not None]
+                self.assertTrue(held and all(isinstance(value, list) for value in held), (operation, outcome))
+        for operation, found in results.items():
+            for result in found:
+                words = set(re.findall(r"[a-z_]+", json.dumps(result)))
+                self.assertEqual(words & set(CORE_VALUES), set(), operation)
+
+
 class RetargetLaws(unittest.TestCase):
     """rc.18's review: `retarget` rewrote a link's label inside a heading's words, so the heading's
     anchor changed and its citation, live before the command, turned dead; and with the heading on
