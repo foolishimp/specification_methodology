@@ -2672,44 +2672,63 @@ def _alias_line(anchor: str) -> str:
     return f'<a id="{anchor or "<earlier anchor>"}"></a>'
 
 
-def _lettered(text: str) -> tuple[set[str], list[tuple[int, str, str]]]:
+def _alias_remedy(anchor: str, place: str) -> str:
+    """Where a heading of `place` was renamed: its earlier anchor written as an alias on the line
+    directly after it, beside any alias already there, since an anchor line below the alias line is
+    no alias."""
+    return (f"write its earlier anchor as an alias, {_alias_line(anchor)}, on the line directly after it in {place}, "
+            "beside any alias already there")
+
+
+def _heading_remedy(reading: str, correction: str) -> str:
+    """The remedy at a dead citation in text an anchor is made from, at every form the check reads
+    there: the alias that keeps the heading's anchor, `reading`, whatever its words become, then the
+    correction by hand, since no command rewrites the citation there."""
+    return (f"first keep the heading's anchor: write {_alias_line(reading)} on the line directly after the heading, "
+            f"beside any alias already there, since the citation stands in its words and no command rewrites it; "
+            f"then {correction}")
+
+
+def _lettered(text: str, spans: bool = False) -> tuple[set[str], list[tuple[Any, ...]]]:
     """The labels a page writes at its elements, each as `<section anchor>(<letter>)`,
-    and its lettered citations, each as (line, text, the label it cites). A
-    citation cites the label in the section that holds it."""
+    and its lettered citations, each as (line, text, the label it cites), with `spans` the
+    offsets of its text after them. A citation cites the label in the section that holds it."""
     shown = _visible(text)
     sections = _section_anchors(text.split("\n"))
 
     def section(line: int) -> str:
         return sections[line - 1] if line <= len(sections) else ""
 
-    cited: list[tuple[int, str, list[str]]] = []
-    spans: list[tuple[int, int]] = []
+    cited: list[tuple[int, str, list[str], int]] = []
+    taken: list[tuple[int, int]] = []
     for match in _PREMISE_LABELS.finditer(shown):
-        spans.append(match.span())
+        taken.append(match.span())
         if not _ANOTHER_SECTION.match(shown, match.end()):
             rest = match.group(0).split(None, 1)[1]
-            cited.append((match.start(), match.group(0), re.findall(r"\b(?:[a-z]|[ivx]{2,4})\b", rest)))
+            cited.append((match.start(), match.group(0), re.findall(r"\b(?:[a-z]|[ivx]{2,4})\b", rest), match.end()))
     for match in _BY_LABELS.finditer(shown):
         start = shown.rfind("\n", 0, match.start()) + 1
         if shown[start:].lstrip().startswith("|"):
-            spans.append(match.span())
-            cited.append((match.start(), match.group(0), re.findall(r"\(([a-z]|[ivx]{2,4})\)", match.group(0))))
+            taken.append(match.span())
+            cited.append((match.start(), match.group(0), re.findall(r"\(([a-z]|[ivx]{2,4})\)", match.group(0)),
+                          match.end()))
     # "ID (x)" cites the label in the section ID opens; it writes no label here, nor does a label
     # placed by "of", such as "point (iii) of the safety page".
-    spans.extend(match.span() for match in _ID_LABEL.finditer(shown))
-    spans.extend(match.span() for match in _LABEL_OF.finditer(shown))
+    taken.extend(match.span() for match in _ID_LABEL.finditer(shown))
+    taken.extend(match.span() for match in _LABEL_OF.finditer(shown))
     labels = {
         f"{section(_line_at(shown, match.start()))}({match[1]})"
         for match in _LABEL.finditer(shown)
-        if not any(start <= match.start() < end for start, end in spans)
+        if not any(start <= match.start() < end for start, end in taken)
     }
-    citations = []
-    for offset, phrase, letters in sorted(cited):
+    citations: list[tuple[Any, ...]] = []
+    for offset, phrase, letters, end in sorted(cited):
         line = _line_at(shown, offset)
         phrase = " ".join(phrase.split())
         for letter in letters:
             label = f"{section(line)}({letter})"
-            citations.append((line, phrase if len(letters) == 1 else f"({letter}) in {phrase}", label))
+            citations.append((line, phrase if len(letters) == 1 else f"({letter}) in {phrase}", label)
+                             + (((offset, end),) if spans else ()))
     return labels, citations
 
 
@@ -3400,8 +3419,8 @@ def _page_citations(
             span=match.span(1),
         ))
     # A letter written at an element is its id; its citation names the label.
-    for line, cited, label in _lettered(text)[1]:
-        citations.append(Citation(page, line, "label", cited, page, (label,)))
+    for line, cited, label, span in _lettered(text, spans=True)[1]:
+        citations.append(Citation(page, line, "label", cited, page, (label,), span=span))
     citations.sort(key=lambda citation: citation.line)
     return citations, unresolved
 
@@ -3794,6 +3813,12 @@ def _dead_ids(
     shown = _visible(text)
     found: list[tuple[int, str, str]] = []
     labelled: set[int] = set()
+
+    def in_heading(span: tuple[int, int], line: int, advice: str) -> str:
+        # an id in text an anchor is made from: the heading's remedy, the alias first
+        reading = _anchor_reading(page, text, span, line)
+        return advice if reading is None else _heading_remedy(reading, advice)
+
     for match in _ID_LABEL.finditer(shown):
         line = _line_at(shown, match.start())
         ident, letter = match[1], match[2]
@@ -3814,12 +3839,12 @@ def _dead_ids(
         if len(writing) == 1:
             continue
         where = under[0] + (f" and the sections under its heading, {', '.join(under[1:])}," if under[1:] else "")
-        found.append((line, f"{ident} ({letter})", (
+        found.append((line, f"{ident} ({letter})", in_heading(match.span(), line, (
             f"cite a label the section {ident} opens writes, or the element's own id: {where} "
             f"{'write no' if len(under) > 1 else 'writes no'} label ({letter}) at an element"
             if not writing else
             f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
-            f"the sections {', '.join(writing)} each write ({letter})")))
+            f"the sections {', '.join(writing)} each write ({letter})"))))
     # An id inside a link is cited by the link, which the link check resolves.
     parsed = _md.parse(text)
     linked = [(link.start, link.end) for link in parsed.links]
@@ -3836,18 +3861,18 @@ def _dead_ids(
         if ident in withdrawn and (line, ident) in declaring:
             continue
         if ident in withdrawn:
-            found.append((line, ident, (
+            found.append((line, ident, in_heading(match.span(1), line, (
                 f"cite an id a page declares: {ident} was withdrawn, as the names record lists, and an id "
-                "once withdrawn is never declared again")))
+                "once withdrawn is never declared again"))))
             continue
         example = shapes.get(_id_shape(ident))
         if example is None:
             # a form whose every id is withdrawn names no nearest declared id
             near = _near_shape(ident, {shape: one for shape, one in shapes.items() if one not in withdrawn}, known)
             if near is not None:
-                found.append((line, ident, (
+                found.append((line, ident, in_heading(match.span(1), line, (
                     f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
-                    f"letter from a declared form; the nearest declared id is {near}")))
+                    f"letter from a declared form; the nearest declared id is {near}"))))
             continue
         block = items.get(line)
         opening = text[block.start : text.find("\n", block.start) % (len(text) + 1)] if block else ""
@@ -3856,14 +3881,14 @@ def _dead_ids(
             # a list item that opens with the id declares it only as `- ID: words`
             marker = text[text.rfind("\n", 0, block.start) + 1 : block.start]
             form = f"{marker}{ident}: {item[1].strip()}".rstrip()
-            found.append((line, ident, (
+            found.append((line, ident, in_heading(match.span(1), line, (
                 f"write the list item as `{form.strip()}`, the form that declares an id at a list item, its id "
                 f"followed by a colon; or cite an id a page declares: no page of this Product declares {ident}, "
-                f"an id of the form of {example}")))
+                f"an id of the form of {example}"))))
             continue
-        found.append((line, ident, (
+        found.append((line, ident, in_heading(match.span(1), line, (
             f"cite an id a page declares, or declare this one at its element, a heading, a list item "
-            f"or a table's Id column: no page of this Product declares {ident}, an id of the form of {example}")))
+            f"or a table's Id column: no page of this Product declares {ident}, an id of the form of {example}"))))
     found.sort()
     return found
 
@@ -4291,9 +4316,8 @@ def _alias_first(anchor: str, place: str, held: frozenset[str] | None = None) ->
             f"numbered anchor, and a numbered anchor is kept as no alias"
         )
     return (
-        f'where the heading was renamed, write its earlier anchor as an alias, <a id="{anchor}"></a>, '
-        f"on the line directly after it in {place}, and every citer resolves; otherwise cite a heading "
-        f"or id it holds now"
+        f"where the heading was renamed, {_alias_remedy(anchor, place)}, and every citer resolves; otherwise cite a "
+        f"heading or id it holds now"
     )
 
 
@@ -4417,17 +4441,27 @@ class _Moved:
 
     def anchor_reading(self, citation: Citation) -> str | None:
         """Where an anchor of the citing page is made from the citation's text, the anchor of the
-        heading that holds it: no command rewrites such a citation (`_anchor_reading`)."""
-        if citation.form not in {"link", "path", "plain"} or citation.rooted:
+        heading that holds it: no command rewrites such a citation (`_anchor_reading`). A field's
+        JSON holds no anchor, and a link's destination, from `/` or not, makes none."""
+        if citation.form == "field" or citation.rooted:
             return None
         return _anchor_reading(citation.page, self.pages.texts.get(citation.page), citation.span, citation.line)
+
+    def label_kept(self, citation: Citation) -> bool:
+        """Whether a link's label stands in text an anchor is made from: a link a message writes
+        keeps it as written, as `stdo retarget` does."""
+        text = self.pages.texts.get(citation.page)
+        return text is not None and citation.label_span is not None and _anchor_reads(
+            citation.page, text, citation.label_span)
 
     def unknown(self, target: Path) -> bool:
         """Whether a cited page is not there and the names record never listed it: it was never
         read, so nothing says it moved."""
         return not self.targets.exists(target) and target not in self.targets.missing and target not in self.recorded
 
-    def __call__(self, citation: Citation) -> str:
+    def __call__(self, citation: Citation, by_hand: bool = False) -> str:
+        """The link to where the anchor a dead citation names is now, in the citation's form; with
+        `by_hand`, at a citation in text an anchor is made from, the edit alone, with no command."""
         if citation.form not in {"link", "field", "path"} or not citation.anchors:
             return ""
         if self.unknown(citation.target):
@@ -4453,8 +4487,12 @@ class _Moved:
             relative = _shown(now, self.root)
         query = urlsplit(citation.text).query if citation.form in {"link", "field"} else ""
         path = _url_path(relative) if citation.form != "path" else relative
-        link = _in_form(citation, (f"{path}?{query}" if query else path) + f"#{written}",
-                        _relabel(citation.label, citation.target.stem, now.stem) or citation.label)
+        label = citation.label if self.label_kept(citation) else (
+            _relabel(citation.label, citation.target.stem, now.stem) or citation.label)
+        link = _in_form(citation, (f"{path}?{query}" if query else path) + f"#{written}", label)
+        if by_hand:
+            return (f"write {link}: {anchor} is now in {_shown(now, self.root)}"
+                    + (f" as {written}" if written != anchor else ""))
         # a gone page whose recorded names another page holds only where this heading is now moved
         # there whole: the retarget names that page, so its citations of the page alone move with
         # the rest; a page split among pages is named by none, and each citation of a heading goes
@@ -4732,6 +4770,19 @@ def _dead_advice(
     return advice + _MAP_NOTE + ", and holds no heading with this anchor"
 
 
+def _citation_remedy(
+    citation: Citation, targets: "_Targets", root: Path, basis_root: Path | None, moved: Any = None,
+    heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
+    """A dead citation's remedy, total over its form and its place: the correction its form and
+    target state ask, and, at a citation in text an anchor is made from, the heading's remedy, the
+    alias that keeps the heading's anchor, before it (`_heading_remedy`)."""
+    correction = (_ambiguous_advice(citation, targets.ambiguous(citation), root, basis_root)
+                  or _dead_advice(citation, root, basis_root, moved, heading_map))
+    reading = moved.anchor_reading(citation) if moved is not None else None
+    return correction if reading is None else _heading_remedy(reading, correction)
+
+
 def _ambiguous_advice(citation: Citation, held: tuple[str, ...], root: Path, basis_root: Path | None) -> str:
     """Why a plain citation whose words two or more headings hold cites none of them."""
     if not held:
@@ -4796,17 +4847,20 @@ def _dead_reason(
             return advice
         return advice + "; and from the Product's root it resolves to nothing: " + _dead_reason(
             replace(citation, rooted=False), root, basis_root, moved, heading_map)
-    where = moved(citation) if moved is not None else ""
-    if citation.advice:
-        return citation.advice
     # a citation an anchor of its page is made from: no command rewrites it, since a rewrite would
-    # rename the anchor, so a message that would name one gives the hand edit and the alias instead
-    reading = getattr(moved, "anchor_reading", lambda _: None)(citation)
-    in_heading = "" if reading is None else (
-        f"correct it by hand: it stands in the words of a heading, whose anchor{' ' + reading if reading else ''} is made from them, "
-        f"so no command rewrites it; where the words change, write the earlier anchor as an alias, "
-        f"{_alias_line(reading)}, on the line directly after the heading, and every citer of the heading resolves")
+    # rename the anchor, so its correction is the hand edit, which `_citation_remedy` gives after the
+    # alias that keeps the heading's anchor
+    by_hand = getattr(moved, "anchor_reading", lambda _: None)(citation) is not None
+    where = (moved(citation, True) if by_hand else moved(citation)) if moved is not None else ""
     target = citation.target
+    exists = targets.exists(target) if targets is not None else _exists(target, root)
+    if citation.advice:
+        if citation.shape != "written" or exists:
+            return citation.advice
+        # text written as a link to a page that is not there: the remedy of the link it is written as,
+        # whose printed link is a link and whose command writes one, never the gone page in angle brackets
+        return (_dead_reason(replace(citation, advice=""), root, basis_root, moved, heading_map) + "; "
+                + citation.advice.partition(": ")[2])
     if basis_root is not None and _within(target, basis_root):
         place = "the basis's " + target.relative_to(basis_root).as_posix()
     else:
@@ -4828,10 +4882,18 @@ def _dead_reason(
         )
         if installed:
             return f"cite a heading {place} holds now: " + reason
+        if not exists:
+            # a standard of the method's own tree, gone from it: its move rewrites the member's name,
+            # and an alias in the gone page would name a page that is not there
+            gone = f"{citation.label or place}, the method's standard of that name, does not exist"
+            if by_hand:
+                return "correct the member's name to the standard that holds the heading now, or remove the citation: " + gone
+            return (f"where the standard was renamed in its folder, `{getattr(moved, 'command', 'stdo retarget')} "
+                    f"{_path_word(place)} <new page> --write` rewrites the member's name in every citer of it; otherwise "
+                    "correct the member's name to the standard that holds the heading now: " + gone)
         words = citation.text.split(", ", 1)[1] if ", " in citation.text else citation.text
         return _alias_first(_anchor_slug(words), place) + ". " + reason[0].upper() + reason[1:]
     form = {"link": "the link's path", "path": "the bare path"}.get(citation.form, "the field's path")
-    exists = targets.exists(target) if targets is not None else _exists(target, root)
     if not exists:
         advice = f"{place}, which {form} names, does not exist"
         named = _as_named(target, root)
@@ -4856,6 +4918,9 @@ def _dead_reason(
         if standard is not None or (
             target.parent.name == "standards" and target.suffix == ".md"
             and re.fullmatch(r"[A-Z][A-Z0-9_]*", target.stem)
+            # a standard the names record lists was a page of the Product: it moved, and its move is
+            # the remedy, since the plain form would name the gone standard
+            and not (targets is not None and target in targets.missing)
         ):
             anchor = citation.anchors[0] if citation.anchors else ""
             mapped = (heading_map or {}).get((target.stem, anchor))
@@ -4873,8 +4938,6 @@ def _dead_reason(
                     + (f", as the basis's {HEADING_MAP} gives it" if mapped else "")
                 )
             return f"cite the standard of the method in plain words, such as {example}: " + advice
-        if in_heading:
-            return in_heading + ": " + advice
         if where:
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
@@ -4884,15 +4947,19 @@ def _dead_reason(
             # as written: no command is named
             return (f"correct the citation by hand: no page of the Product holds a heading, alias or id "
                     f"{citation.anchors[0]}, so no move of {place} repairs it; " + advice)
+        noun = ("page" if _page_target(target)
+                else "folder" if urlsplit(citation.text).path.endswith("/") else "file")
+        never = (moved is not None and moved.unknown(target) and moved.recorded_names and _markdown(target))
+        if by_hand:
+            # where the target went the check cannot know: no destination is named
+            return (f"correct the path to where the {noun} is now, or remove the citation: " + advice
+                    + (" and the names record never listed it, so it is no page that moved" if never else ""))
         # the names record lists Markdown pages only: of a file of another kind it says nothing
-        if (moved is not None and moved.unknown(target) and moved.recorded_names
-                and _markdown(target)):
+        if never:
             # the names record never listed the page: say what is known, and that a move is not
             advice += " and the names record never listed it, so it is no page that moved"
             return (f"correct the path to the page meant, or, where the page was moved since the names record was "
                     f"written, `{command} {_path_word(place)} <new page> --write` rewrites every citer of it: " + advice)
-        noun = ("page" if _page_target(target)
-                else "folder" if urlsplit(citation.text).path.endswith("/") else "file")
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "
@@ -4902,8 +4969,6 @@ def _dead_reason(
         return (f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites every citer of "
                 "it: " + advice)
     reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
-    if where and in_heading:
-        return in_heading + ". " + reason[0].upper() + reason[1:]
     if where:
         return where + "; " + reason
     if installed:
@@ -5299,10 +5364,10 @@ def _gone_advice(
         places = []
         if headings:
             places.append(
-                "each place that names it in the words of a heading, which no command rewrites since the heading's "
-                "anchor is made from them, " + ", ".join(headings[:5]) + ("…" if len(headings) > 5 else "")
-                + f", and write each such heading's earlier anchor as an alias, {_alias_line('')}, on the line "
-                "directly after it")
+                "each place that names it in the words of a heading, " + ", ".join(headings[:5])
+                + ("…" if len(headings) > 5 else "") + f", after writing that heading's anchor as an alias, "
+                f"{_alias_line('')}, on the line directly after it, beside any alias already there, since no command "
+                "rewrites the words an anchor is made from")
         if mentions:
             places.append("each place that names it in a form the check does not read, "
                           + ", ".join(mentions[:5]) + ("…" if len(mentions) > 5 else ""))
@@ -5354,8 +5419,8 @@ def _gone_advice(
             f"citers and drops it here: {name} is now in {now[0]}, and an alias names a place in its own page only"
         )
     return (
-        f'where the heading was renamed, write its earlier anchor as an alias, <a id="{name}"></a>, on the '
-        f"line directly after it in {page}, and every citer resolves; where it was removed on purpose, repair "
+        f"where the heading was renamed, {_alias_remedy(name, page)}, and every citer resolves; where it was removed "
+        "on purpose, repair "
         f"the citers `--cited {_word(page + '#' + name)}` lists and drop it here with {drop}: the names record lists "
         f"{name}, which {page} holds under no name"
     )
@@ -5765,8 +5830,7 @@ def check_references(
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
-                    _ambiguous_advice(citation, targets.ambiguous(citation), bound.root, basis_root)
-                    or _dead_advice(citation, bound.root, basis_root, moved, heading_map),
+                    _citation_remedy(citation, targets, bound.root, basis_root, moved, heading_map),
                 )
                 for citation in citations
                 if citation.rooted or not targets.resolves(citation)
@@ -5838,17 +5902,20 @@ def check_references(
             return lambda path: [citation.span for citation in citations_of(path) if citation.span is not None] + (
                 _label_spans(citations_of(path), old, pages.texts[path]))
 
-        def in_headings(old: Path) -> list[str]:
+        def in_headings(old: Path) -> list[tuple[Path, Citation]]:
             # each citation of `old` in text an anchor of its page is made from, which no command rewrites
-            return [f"{_shown(path, bound.root)}:{citation.line}" for path in _mention_pages(bound, pages)
-                    for citation in citations_of(path)
+            return [(path, citation) for path in _mention_pages(bound, pages) for citation in citations_of(path)
                     if citation.target == old and moved.anchor_reading(citation) is not None]
 
         def gone_page_advice(page: str) -> str:
             old = Path(os.path.normpath(bound.root / page))
+            mentions, headings = [], [(path, citation.line) for path, citation in in_headings(old)]
+            for path, match, line in _mention_matches(bound, pages, old, spans(old)):
+                # a mention in text an anchor is made from is rewritten by hand after the heading's alias
+                (headings if _anchor_reads(path, pages.texts[path], match.span()) else mentions).append((path, line))
             return _gone_advice(bound, holders, page, mentions=[
-                f"{_shown(path, bound.root)}:{line}" for path, _, line in _mention_matches(bound, pages, old, spans(old))
-            ], headings=in_headings(old))
+                f"{_shown(path, bound.root)}:{line}" for path, line in mentions
+            ], headings=[f"{_shown(path, bound.root)}:{line}" for path, line in sorted(headings)])
 
         found = [
             Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page))

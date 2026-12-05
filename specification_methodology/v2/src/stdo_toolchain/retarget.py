@@ -323,9 +323,19 @@ def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False) -> str
         f"{' ' + anchor if anchor else ''} is made from it, and a rewrite would rename the anchor, so it is "
         f"{'kept as written' if label else 'not changed'}; {'to rename it, edit' if label else 'rewrite it by hand in'} "
         f"the heading{' by hand' if label else ''}, then write the earlier anchor as an alias, {rb._alias_line(anchor)}, "
-        f"on the line directly after the heading, or run `{_command(bound)} {rb._word(shown + '#' + earlier)} "
+        f"on the line directly after the heading, beside any alias already there, or run `{_command(bound)} "
+        f"{rb._word(shown + '#' + earlier)} "
         f"{rb._word(shown)}#<new anchor> --write`, which rewrites the heading's citers"
     )
+
+
+# The rule of each item kept for its place, as the design page's Move items name it.
+_WITHHELD = {"a record keeps the history it cites": "record", "another Product's tree cites for that Product": "other-tree"}
+
+
+def _form_rule(why: str) -> str:
+    """The rule of a citation `_destination` cannot rewrite: its text not placed, or its form."""
+    return "unplaced" if why == "its text could not be placed" else "form"
 
 
 def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
@@ -358,19 +368,19 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
     def shown(path: Path) -> str:
         return rb._shown(path, root)
 
-    def destination_of(citation: Any, anchor: str | None) -> tuple[Path | None, str | None, str]:
-        """Where a citation of the old place goes, or why it cannot be said; with a place, what the
-        change leaves for the check to report."""
+    def destination_of(citation: Any, anchor: str | None) -> tuple[Path | None, str | None, str, str]:
+        """Where a citation of the old place goes, or why it cannot be said, with the rule it is not
+        changed under; with a place, what the change leaves for the check to report."""
         if move.kind == "id":
-            return move.new, move.new_anchor, ""
+            return move.new, move.new_anchor, "", ""
         if move.new is None and not move.known:
             return None, None, (
                 f"{move.unread}, so no move of it is known; correct the path, "
                 f"or name the page it became: `{_command(bound)} {rb._path_word(shown(move.old))} <new page> --write`"
-            )
+            ), "no-move"
         if move.kind == "heading":
             if move.new is not None:
-                return move.new, move.new_anchor, ""
+                return move.new, move.new_anchor, "", ""
             if old_alive and move.anchor in (targets.anchors(move.old) or ()):
                 # the old page still holds the anchor, so nothing shows the heading moved: another
                 # page's heading with the same words is never taken for it
@@ -378,18 +388,18 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     f"{shown(move.old)} still holds {move.anchor}, so the citation resolves where it is and no "
                     f"move of it is known; where the heading meant moved, name its new place: `{_command(bound)} "
                     f"{rb._word(shown(move.old) + '#' + (move.anchor or ''))} <new page>#<anchor> --write`"
-                )
+                ), "no-move"
             holders = moved.elsewhere(move.anchor or "", move.old)
             if len(holders) == 1:
-                return holders[0], move.anchor, ""
-            return None, None, f"{len(holders)} other pages hold {move.anchor}; name the new place"
+                return holders[0], move.anchor, "", ""
+            return None, None, f"{len(holders)} other pages hold {move.anchor}; name the new place", "anchor"
         # a page: a fragment keeps its anchor
         if old_alive and (anchor is None or anchor in (targets.anchors(move.old) or ())):
-            return None, None, ""  # it resolves where it is: no move
+            return None, None, "", ""  # it resolves where it is: no move
         if move.new is not None:
             if anchor is not None and anchor not in (targets.anchors(move.new) or ()):
                 if old_alive:
-                    return None, None, ""  # another section's move, not this one
+                    return None, None, "", ""  # another section's move, not this one
                 if move.old in moved.declared and not moved.left_as_written(move.old, anchor):
                     # a page the definition declares, moved by hand: the names record lists the anchor
                     # under it, so the page held it, and the message named this command; the path alone
@@ -397,18 +407,18 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     return move.new, anchor, (
                         f"{shown(move.new)} holds no heading, alias or id {anchor}, which the names record "
                         f"lists under {shown(move.old)}: the path alone is rewritten, and the check gives "
-                        "the fragment its remedy")
-                return None, None, f"{shown(move.new)} holds no heading, alias or id {anchor}"
-            return move.new, anchor, ""
+                        "the fragment its remedy"), ""
+                return None, None, f"{shown(move.new)} holds no heading, alias or id {anchor}", "anchor"
+            return move.new, anchor, "", ""
         if anchor is None:
             return None, None, (
                 f"name the page {shown(move.old)} became: `{_command(bound)} {rb._path_word(shown(move.old))} <new page> "
                 "--write`"
-            )
+            ), "no-move"
         holders = moved.elsewhere(anchor, move.old)
         if len(holders) == 1:
-            return holders[0], anchor, ""
-        return None, None, f"{len(holders)} other pages hold {anchor}; name the new place"
+            return holders[0], anchor, "", ""
+        return None, None, f"{len(holders)} other pages hold {anchor}; name the new place", "anchor"
 
     targets_of_names: set[str] = set()
     if move.kind == "heading" and move.old is not None and old_alive:
@@ -435,15 +445,15 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 continue
             elif move.kind == "heading" and anchor not in ({move.anchor} | targets_of_names):
                 continue
-            new_page, new_anchor, reason = destination_of(citation, anchor)
+            new_page, new_anchor, reason, rule = destination_of(citation, anchor)
             if new_page is None and not reason:
                 continue
             item = {"path": shown(path), "line": citation.line, "form": citation.form, "text": citation.text}
             if withheld:
-                plan.kept.append({**item, "reason": withheld})
+                plan.kept.append({**item, "reason": withheld, "rule": _WITHHELD[withheld]})
                 continue
             if new_page is None:
-                plan.not_changed.append({**item, "reason": reason})
+                plan.not_changed.append({**item, "reason": reason, "rule": rule})
                 continue
             plan.receivers.add(new_page)
             plan.moved.setdefault(new_page, set()).add(new_anchor or "")
@@ -453,19 +463,19 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 if not same_tree or not re.fullmatch(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*", new_page.stem):
                     plan.not_changed.append({**item, "reason": (
                         f"{shown(new_page)} is no standard of the method, which the plain form names; "
-                        "cite it by a relative link")})
+                        "cite it by a relative link"), "rule": "plain-form"})
                     continue
                 if new_anchor != anchor:
                     plan.not_changed.append({**item, "reason": (
                         "the plain form names a heading by its words; write the words of the heading "
-                        f"{new_anchor} of {new_page.stem}")})
+                        f"{new_anchor} of {new_page.stem}"), "rule": "plain-form"})
                     continue
                 if citation.span is None:
-                    plan.not_changed.append({**item, "reason": "its text could not be placed"})
+                    plan.not_changed.append({**item, "reason": "its text could not be placed", "rule": "unplaced"})
                     continue
                 reading = rb._anchor_reading(path, text, citation.span, citation.line)
                 if reading is not None:
-                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading)})
+                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading), "rule": "anchor-text"})
                     continue
                 _verify_plain(bound, citation, text, new_page, new_anchor, member, targets)
                 plan.edit(path, citation.span, new_page.stem)
@@ -475,13 +485,13 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 reading = rb._anchor_reading(path, text, citation.span, citation.line)
                 if reading is not None:
                     # a path written as text in a heading's words: its rewrite would rename the anchor
-                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading)})
+                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading), "rule": "anchor-text"})
                     continue
                 written = text[citation.span[0] : citation.span[1]] if citation.span else ""
                 value, why = (_destination(citation, written, new_page, new_anchor, root) if written
                               else (None, "its text could not be placed"))
                 if value is None:
-                    plan.not_changed.append({**item, "reason": why})
+                    plan.not_changed.append({**item, "reason": why, "rule": _form_rule(why)})
                     continue
                 plan.edit(path, citation.span, value)
                 change = {**item, "to": value, **({"note": reason} if reason else {})}
@@ -492,7 +502,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     if relabelled is not None and reading is not None:
                         # the label is in a heading's words: kept, and listed, so the anchor stays
                         plan.kept.append({**item, "form": "label", "text": label,
-                                          "reason": _in_heading(bound, path, reading, label=True)})
+                                          "reason": _in_heading(bound, path, reading, label=True),
+                                          "rule": "anchor-label"})
                     elif relabelled is not None:
                         plan.edit(path, citation.label_span, relabelled)
                         change["label"] = relabelled
@@ -568,18 +579,18 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 plan.kept.append({**item, "reason": (
                     f"{rb._shown(target, bound.root)}, which it named from the old place, is gone, and from the new "
                     f"place it names {rb._shown(citation.target, bound.root)}: left as written, as a target moved "
-                    "with the text")})
+                    "with the text"), "rule": "moved-with-text"})
                 continue
             reading = rb._anchor_reading(page, text, citation.span, citation.line)
             if reading is not None:
                 # a path in angle brackets or text written as a link in a heading's words: re-based, it
                 # would rename the anchor
-                plan.not_changed.append({**item, "reason": _in_heading(bound, page, reading)})
+                plan.not_changed.append({**item, "reason": _in_heading(bound, page, reading), "rule": "anchor-text"})
                 continue
             written = text[citation.span[0] : citation.span[1]]
             value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:
-                plan.not_changed.append({**item, "reason": why})
+                plan.not_changed.append({**item, "reason": why, "rule": _form_rule(why)})
                 continue
             plan.edit(page, citation.span, value)
             plan.changes.append({**item, "to": value})
@@ -600,9 +611,13 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
         if move.kind == "page" and old_alive and (len(match.groups()) < 2 or not match[2]
                                                    or match[2] in (rb._Targets().anchors(move.old) or ())):
             continue  # it names a place the old page still holds
+        # a mention in a heading's words: rewritten by hand, after the alias that keeps the heading's anchor
+        reading = rb._anchor_reading(path, pages.texts[path], match.span(), line)
         plan.not_changed.append({
             "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
-            "reason": "a form the check does not read, so not changed; rewrite it by hand where it names the old place",
+            "reason": ("a form the check does not read, so not changed; rewrite it by hand where it names the old place"
+                       if reading is None else "a form the check does not read; " + _in_heading(bound, path, reading)),
+            "rule": "mention",
         })
 
 
