@@ -3566,8 +3566,10 @@ class CoreValues(unittest.TestCase):
         self.assertEqual(len(named), len(set(named)), named)
         self.assertEqual(sorted(named), sorted((operation, outcome) for operation, outcomes in declared.items()
                                                for outcome in outcomes))
+        # each row's value is one core value, written as code: the function is total onto the core
         for operation, outcome, value in rows:
-            self.assertTrue(value.strip("`") in CORE_VALUES or value.startswith("none: "), (operation, outcome, value))
+            self.assertRegex(value, r"^`[a-z_]+`$", (operation, outcome))
+            self.assertIn(value.strip("`"), CORE_VALUES, (operation, outcome))
         # each item outcome is a list the operation's result holds as the code emits it, and no result names a value
         with tempfile.TemporaryDirectory() as temporary:
             b = Bench(Path(temporary))
