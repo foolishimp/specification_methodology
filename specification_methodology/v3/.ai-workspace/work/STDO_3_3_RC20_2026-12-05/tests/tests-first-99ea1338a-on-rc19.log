@@ -1,0 +1,257 @@
+FFFFFF.EFF
+======================================================================
+ERROR: test_a_path_in_an_id_value_is_a_mention (test_reference_scope.RemedyInAHeading.test_a_path_in_an_id_value_is_a_mention)
+No citation stands in an `id` or `name` value, which the check blanks; a path written there is
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2557, in test_a_path_in_an_id_value_is_a_mention
+    self.assertEqual((item["line"], item["form"], item["rule"]), (4, "mention", "mention"), rt.render(result))
+                                                  ~~~~^^^^^^^^
+KeyError: 'rule'
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2891, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1512, in row_42
+    out["check-references"] += f"{b.check(page, 3)}, {naming(b, page, 3)}"
+                                  ~~~~~~~^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2665, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2686, in remedies
+    for shape, steps in self.plans(item["instead"], item["path"], item["line"]):
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2712, in plans
+    self.test.assertTrue((self.root / renamed[3]).is_file(), f"the alias names a page not there: {advice}")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the alias names a page not there: where the heading was renamed, write its earlier anchor as an alias, <a id="defined-terms"></a>, on the line directly after it in build_tenants/main/payload/standards/GLOSSARY.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against the method's build_tenants/main/payload/standards/GLOSSARY.md, the method's standard of that name, which holds no heading, alias or id with these words
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=46)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2891, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1574, in row_46
+    out = {"check-references": f"page there: {b.check(page, 3)}, {naming(b, page, 3)}; after the move by hand: ",
+                                              ~~~~~~~^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2665, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2687, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2807, in apply
+    self.test.assertEqual({(page, placed(page, number)) for page, number in live} & set(dead), set(), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('specification/requirements/c.md', 3) : row 46, angle brackets: specification/requirements/h.md:3: write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+specification/requirements/c.md:3: dead-citation: h.md#see-pmy-pondmd: where the heading was renamed, write its earlier anchor as an alias, <a id="see-pmy-pondmd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/h.md, the page the link's path names, which holds no heading, alias or id see-pmy-pondmd
+stdo_default.names.json:37: dead-citation: specification/requirements/h.md#see-pmy-pondmd: where the heading was renamed, write its earlier anchor as an alias, <a id="see-pmy-pondmd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#see-pmy-pondmd` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#see-pmy-pondmd`: the names record lists see-pmy-pondmd, which specification/requirements/h.md holds under no name
+2 breaches in 2 of 14 checked files; checked files by place: authored 12, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=48)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2891, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1607, in row_48
+    out["check-references"] += (f"{b.check(page, 3)}, the link its message writes "
+                                   ~~~~~~~^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2665, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2687, in remedies
+    self.apply(shape, steps, item, live, report, record)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2807, in apply
+    self.test.assertEqual({(page, placed(page, number)) for page, number in live} & set(dead), set(), shown)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+('specification/requirements/c.md', 3) : row 48, moved heading: specification/requirements/h.md:3: write [ponds.md](ponds.md#pond-water): pond-water is now in specification/requirements/ponds.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json specification/requirements/water.md specification/requirements/ponds.md --write` rewrites every citer of what moved from it; specification/requirements/water.md, which the link's path names, does not exist
+specification/requirements/c.md:3: dead-citation: h.md#watermd: where the heading was renamed, write its earlier anchor as an alias, <a id="watermd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/h.md, the page the link's path names, which holds no heading, alias or id watermd
+stdo_default.names.json:37: dead-citation: specification/requirements/h.md#watermd: where the heading was renamed, write its earlier anchor as an alias, <a id="watermd"></a>, on the line directly after it in specification/requirements/h.md, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/h.md#watermd` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/h.md#watermd`: the names record lists watermd, which specification/requirements/h.md holds under no name
+stdo_default.names.json:44: dead-citation: specification/requirements/water.md: where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget --definition stdo_default.json specification/requirements/water.md <new page> --write` rewrites its citers, the definition's fields among them, and drops it here; where it was removed on purpose, repair the citers `--cited specification/requirements/water.md` lists and drop it with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/water.md`: the names record lists specification/requirements/water.md, which no declared surface reads now
+3 breaches in 2 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+basis: citations into the basis's standards are not resolved: no store was given
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=50)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2891, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1643, in row_50
+    out["check-references"] += same(*(f"{b.check(page, line)}, {naming(b, page, line)}" for line in (3, 5)))
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1643, in <genexpr>
+    out["check-references"] += same(*(f"{b.check(page, line)}, {naming(b, page, line)}" for line in (3, 5)))
+                                         ~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2665, in check
+    self.remedies(path, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2686, in remedies
+    for shape, steps in self.plans(item["instead"], item["path"], item["line"]):
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2712, in plans
+    self.test.assertTrue((self.root / renamed[3]).is_file(), f"the alias names a page not there: {advice}")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the alias names a page not there: where the heading was renamed, write its earlier anchor as an alias, <a id="defined-terms"></a>, on the line directly after it in build_tenants/main/payload/standards/GLOSSARY.md, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against the method's build_tenants/main/payload/standards/GLOSSARY.md, the method's standard of that name, which holds no heading, alias or id with these words
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row) (row=51)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2891, in test_each_printed_remedy_applied_as_written_over_every_row
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1656, in row_51
+    out["retarget"] = named(b, page, (3,), f"{REQ}/ponds2.md")
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 1454, in named
+    commands = {tuple(repair_from(advice_at(report, page, line), new_page=new)) for line in lines}
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_binding.py", line 5339, in repair_from
+    assert commands, advice
+           ^^^^^^^^
+AssertionError: write the destination in angle brackets, [p](<my pond.md>): as written it is no link, since a link's destination holds a space only inside angle brackets, so it renders as plain text and cites nothing
+
+======================================================================
+FAIL: test_each_printed_remedy_applied_as_written_over_every_row (test_reference_scope.RemedyLaw.test_each_printed_remedy_applied_as_written_over_every_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2895, in test_each_printed_remedy_applied_as_written_over_every_row
+    self.assertEqual(sorted(by_hand), sorted(listed))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(1, [1913 chars]41, 'correct by hand'), (41, 'gone page named [261 chars]ms')] != [(1, [1913 chars]41, 'gone page named in other forms'), (42, 'g[563 chars]ch')]
+
+First differing element 61:
+(41, 'correct by hand')
+(41, 'gone page named in other forms')
+
+Second list contains 5 additional elements.
+First extra element 71:
+(48, 'mistyped or moved, its other branch')
+
+  [(1, 'mistyped or moved'),
+   (1, 'mistyped or moved, its other branch'),
+   (1, 'never listed'),
+   (1, 'never listed, its command'),
+   (2, 'alias at a renamed heading'),
+   (2, 'mistyped or moved'),
+   (2, 'mistyped or moved, its other branch'),
+   (3, 'alias at a renamed heading'),
+   (3, 'mistyped or moved'),
+   (3, 'mistyped or moved, its other branch'),
+   (4, 'mistyped or moved'),
+   (4, 'mistyped or moved, its other branch'),
+   (4, 'moved'),
+   (6, 'correct by hand'),
+   (7, 'alias at a renamed heading'),
+   (7, 'mistyped or moved'),
+   (7, 'mistyped or moved, its other branch'),
+   (9, 'mistyped or moved'),
+   (9, 'mistyped or moved, its other branch'),
+   (12, 'never listed'),
+   (12, 'never listed, its command'),
+   (13, 'moved'),
+   (13, 'never listed'),
+   (13, 'never listed, its command'),
+   (15, 'mistyped or moved'),
+   (15, 'mistyped or moved, its other branch'),
+   (15, 'moved'),
+   (15, 'never listed'),
+   (15, 'never listed, its command'),
+   (16, 'mistyped or moved'),
+   (16, 'mistyped or moved, its other branch'),
+   (16, 'moved'),
+   (19, 'mistyped or moved'),
+   (19, 'mistyped or moved, its other branch'),
+   (19, 'moved'),
+   (21, 'alias at a renamed heading'),
+   (21, 'mistyped or moved'),
+   (21, 'mistyped or moved, its other branch'),
+   (22, 'mistyped or moved'),
+   (22, 'mistyped or moved, its other branch'),
+   (22, 'moved'),
+   (24, 'alias at a renamed heading'),
+   (24, 'mistyped or moved'),
+   (24, 'mistyped or moved, its other branch'),
+   (26, 'choice of what a page holds'),
+   (27, 'choice of what a page holds'),
+   (30, 'never listed'),
+   (30, 'never listed, its command'),
+   (31, 'alias at a renamed heading'),
+   (31, 'moved'),
+   (31, 'moved, its other branch'),
+   (32, 'alias at a renamed heading'),
+   (33, 'choice of what a page holds'),
+   (36, 'never listed'),
+   (36, 'never listed, its command'),
+   (37, 'choice of what a page holds'),
+   (39, 'choice of what a page holds'),
+   (40, 'mistyped or moved'),
+   (40, 'mistyped or moved, its other branch'),
+   (40, 'never listed'),
+   (40, 'never listed, its command'),
+-  (41, 'correct by hand'),
+   (41, 'gone page named in other forms'),
+-  (43, 'correct by hand'),
++  (42, 'gone page named in other forms'),
++  (43, "in a heading's words, then path corrected to where the row moved it"),
+   (43, 'mistyped or moved, its other branch'),
+   (43, 'moved'),
+   (44, 'mistyped or moved'),
+   (44, 'mistyped or moved, its other branch'),
+   (44, 'moved'),
+-  (47, 'choice of what a page holds'),
++  (46, 'gone page named in other forms'),
++  (47, "in a heading's words, then choice of what a page holds"),
++  (48, 'mistyped or moved, its other branch'),
+-  (49, 'gone page named in other forms')]
+?                                        ^
+
++  (49, 'gone page named in other forms'),
+?                                        ^
+
++  (50, 'mistyped or moved, its other branch'),
++  (50, 'moved, its other branch'),
++  (51, 'mistyped or moved, its other branch')]
+
+======================================================================
+FAIL: test_the_alias_the_check_gives (test_reference_scope.RemedyInAHeading.test_the_alias_the_check_gives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2510, in test_the_alias_the_check_gives
+    self.assertIn(f"first keep the heading's anchor: write {self.ALIAS} on the line directly after the "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "heading, beside any alias already there", advice)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'first keep the heading\'s anchor: write <a id="notes-on-watermd"></a> on the line directly after the heading, beside any alias already there' not found in 'correct it by hand: it stands in the words of a heading, whose anchor notes-on-watermd is made from them, so no command rewrites it; where the words change, write the earlier anchor as an alias, <a id="notes-on-watermd"></a>, on the line directly after the heading, and every citer of the heading resolves: specification/requirements/water.md, which the bare path names, does not exist'
+
+======================================================================
+FAIL: test_the_headings_own_move_retarget_gives (test_reference_scope.RemedyInAHeading.test_the_headings_own_move_retarget_gives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/tests/test_reference_scope.py", line 2529, in test_the_headings_own_move_retarget_gives
+    self.assertIn(f"then write the earlier anchor as an alias, {self.ALIAS}, on the line directly after "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "the heading, beside any alias already there, or run `stdo retarget", item["reason"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'then write the earlier anchor as an alias, <a id="notes-on-watermd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget' not found in 'it stands in the words of a heading, whose anchor notes-on-watermd is made from it, and a rewrite would rename the anchor, so it is not changed; rewrite it by hand in the heading, then write the earlier anchor as an alias, <a id="notes-on-watermd"></a>, on the line directly after the heading, or run `stdo retarget --definition stdo_default.json specification/requirements/h.md#notes-on-watermd specification/requirements/h.md#<new anchor> --write`, which rewrites the heading\'s citers'
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.898s
+
+FAILED (failures=8, errors=1)

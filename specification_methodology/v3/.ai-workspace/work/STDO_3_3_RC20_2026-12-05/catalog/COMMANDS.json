@@ -1,0 +1,82 @@
+[
+  {
+    "name": "export-rc19",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 5e229c23162bc01a07a03a7a5be06787538d6ce3 -- purpose_context ':(exclude,glob)**/comments/codex/**' | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19 && find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20",
+    "exit": 0
+  },
+  {
+    "name": "catalog-default-rc19",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "1ced413c48a52146c2c340ef8baa500cd41ff2f7beb42440c1ca5c7372b76a15"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19/purpose_context",
+    "exit": 0
+  },
+  {
+    "name": "catalog-stated-rc19",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "1ced413c48a52146c2c340ef8baa500cd41ff2f7beb42440c1ca5c7372b76a15",
+      "--response-bytes",
+      "131072"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc19/purpose_context",
+    "exit": 0
+  },
+  {
+    "name": "export-rc20",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "git -C /Users/jim/src/apps/specification_methodology-3.3 archive 2e76d9902a5da38e4f55f1fe684d719d93901cf3 -- purpose_context ':(exclude,glob)**/comments/codex/**' | tar -x -C /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20 && find /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20 -path '*/comments/codex' -prune -print | /usr/bin/wc -l"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20",
+    "exit": 0
+  },
+  {
+    "name": "catalog-default-rc20",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "9e87038f457436e00a3b0f3544186f2f3f5a8ed95b4b303d6859842e6b5ee44c"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20/purpose_context",
+    "exit": 0
+  },
+  {
+    "name": "catalog-stated-rc20",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20/purpose_context/skills/stdo-context/scripts/context.py",
+      "indexes",
+      "--public-manifest-sha256",
+      "9e87038f457436e00a3b0f3544186f2f3f5a8ed95b4b303d6859842e6b5ee44c",
+      "--response-bytes",
+      "131072"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/pad/catalog-rc20/purpose_context",
+    "exit": 0
+  }
+]

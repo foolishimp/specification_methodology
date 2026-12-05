@@ -1,0 +1,9 @@
+$ stdo retarget --definition stdo_default.json specification/requirements/sheds.md
+not changed: specification/requirements/probes/A21-dead-links.md:3: ../sheds.md#fees: the names record never listed specification/requirements/sheds.md, so no move of it is known; correct the path, or name the page it became: `stdo retarget --definition stdo_default.json specification/requirements/sheds.md <new page> --write`
+nothing to rewrite
+[exit=1]
+$ stdo retarget --definition stdo_default.json specification/requirements/ponds.md
+not changed: specification/requirements/probes/G1-guessed-move.md:3: ../ponds.md#concessions: the names record never listed specification/requirements/ponds.md, so no move of it is known; correct the path, or name the page it became: `stdo retarget --definition stdo_default.json specification/requirements/ponds.md <new page> --write`
+not changed: specification/requirements/probes/G1-guessed-move.md:3: ../ponds.md#water: the names record never listed specification/requirements/ponds.md, so no move of it is known; correct the path, or name the page it became: `stdo retarget --definition stdo_default.json specification/requirements/ponds.md <new page> --write`
+nothing to rewrite
+[exit=1]

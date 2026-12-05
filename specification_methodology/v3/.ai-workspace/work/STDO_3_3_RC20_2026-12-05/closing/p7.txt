@@ -1,0 +1,8 @@
+3 write [g](../../build_tenants/main/payload/standards/LEXICON.md#defined-terms): defined-terms is now in build_tenants/main/payload/standards/LEXICON.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json build_tenants/main/payload/standards/GLOSSARY.md build_tenants/main/payload/standards/LEXICON.md --write` rewrites every citer of what moved from it; build_tenants/main/payload/standards/GLOSSARY.md, which the link's path names, does not exist
+5 write [g](../../build_tenants/main/payload/standards/LEXICON.md#defined-terms): defined-terms is now in build_tenants/main/payload/standards/LEXICON.md; an alias names a place in its own page only, and `stdo retarget --definition stdo_default.json build_tenants/main/payload/standards/GLOSSARY.md build_tenants/main/payload/standards/LEXICON.md --write` rewrites every citer of what moved from it; build_tenants/main/payload/standards/GLOSSARY.md, which the link's path names, does not exist
+change: specification/requirements/h.md:3: ../../build_tenants/main/payload/standards/GLOSSARY.md#defined-terms -> ../../build_tenants/main/payload/standards/LEXICON.md#defined-terms
+change: specification/requirements/h.md:5: ../../build_tenants/main/payload/standards/GLOSSARY.md#defined-terms -> ../../build_tenants/main/payload/standards/LEXICON.md#defined-terms
+names record: dropped build_tenants/main/payload/standards/GLOSSARY.md
+names record: recorded build_tenants/main/payload/standards/LEXICON.md, build_tenants/main/payload/standards/LEXICON.md#defined-terms, build_tenants/main/payload/standards/LEXICON.md#glossary
+2 citations rewritten in 1 files
+[exit=0]

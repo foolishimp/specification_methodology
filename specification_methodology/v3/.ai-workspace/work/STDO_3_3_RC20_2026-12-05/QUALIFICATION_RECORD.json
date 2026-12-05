@@ -1,0 +1,34 @@
+{
+  "kind": "stdo.prepublication-qualified-subjects/1",
+  "version": "3.3.0-rc.20",
+  "status": "identity-and-operation-checks-passed-not-qualified",
+  "native": "1465ba6cb3e2d8b3711a621f9037006066a59862",
+  "tag_object": "637c985ce31d9f2811a9d67f227bc19e9695d8df",
+  "carrier": "2e76d9902a5da38e4f55f1fe684d719d93901cf3",
+  "expected_remote_main": "42ccfa23089e820e12b7126814fb76f3c3d11600",
+  "scope_record": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC20_2026-12-05/PREPUBLICATION.md",
+    "sha256": "327dede75065eeb395dfdd234a527caed39a2c295de1da7ffee3cb8effce17ad"
+  },
+  "dispositions_record": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC20_2026-12-05/PREDECESSOR_DISPOSITIONS.json",
+    "sha256": "217b16adf82314ecdadf990d7f509139165899a309db0ec2cfecd4035439ccc9"
+  },
+  "evidence": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC20_2026-12-05/PREPUBLICATION_QUALIFICATION.json",
+      "sha256": "6b9377f42f96bdf2967884927767386d5443628c2871d1ac2bb0d28755dd26fa"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC20_2026-12-05/COHORT_DRAFT.json",
+      "sha256": "8a0c6d8ea0bf023b5d91eb522d49481c84dcf7bdc292b3915eecc9d8a9c202fd"
+    }
+  ],
+  "decision": null,
+  "qualified_files": [],
+  "written_by": "releases/3.3.0-rc.20/tools/qualification_record.py",
+  "limits": [
+    "No decision record was given: the status supports only that the evidence files exist with these digests; prepare and the final cohort record refuse it.",
+    "expected_remote_main is the operator's reading of the remote main; prepare refuses when the remote main differs at prepare time."
+  ]
+}

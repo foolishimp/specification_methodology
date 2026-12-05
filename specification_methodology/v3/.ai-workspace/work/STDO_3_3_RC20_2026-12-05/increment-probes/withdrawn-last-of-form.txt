@@ -1,0 +1,38 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/cite.md#cite
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-terms
+add: specification/requirements/other.md#ops-001-only
+add: specification/requirements/other.md#other
+add: OPS-001
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 9 added, 0 dropped
+[exit=0]
+### OPS-001, the only id of its form, removed and dropped with its heading
+$ stdo record-names --definition stdo_default.json --write --drop OPS-001 --drop specification/requirements/other.md#ops-001-only
+drop: OPS-001
+drop: specification/requirements/other.md#ops-001-only
+withdraw, never declared again: OPS-001
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 0 added, 2 dropped
+[exit=0]
+### the names record: its keys, withdrawn ids and the probe's ids
+['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids', 'basis']
+withdrawn ['OPS-001']
+ids ['REQ-LOAN-001', 'REQ-LOAN-002']
+### expect two dead citations on cite.md line 3: OPS-001 as withdrawn, OPS-007 as an id no page declares; OPT-007 not read; exit 1
+$ stdo check-references --definition stdo_default.json
+specification/requirements/cite.md:3: dead-citation: OPS-001: cite an id a page declares: OPS-001 was withdrawn, as the names record lists, and an id once withdrawn is never declared again
+specification/requirements/cite.md:3: dead-citation: OPS-007: cite an id a page declares, or declare this one at its element, a heading, a list item or a table's Id column: no page of this Product declares OPS-007, an id of the form of OPS-001
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]

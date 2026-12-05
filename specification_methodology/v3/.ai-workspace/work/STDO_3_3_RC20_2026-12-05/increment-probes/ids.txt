@@ -1,0 +1,40 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/citer.md#citer
+add: specification/requirements/reqs.md#req-001-water
+add: specification/requirements/reqs.md#reqs
+add: REQ-001
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 4 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### the citers of REQ-001: expect citer.md lines 3 and 10, line 10 between frame markers that open no region on this page
+$ stdo check-references --definition stdo_default.json --cited REQ-001
+specification/requirements/citer.md:3: id: Prose cites REQ-001 here.
+specification/requirements/citer.md:10: id: Generated REQ-001.
+2 citations of REQ-001
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/reqs.md#req-001-water
+specification/requirements/citer.md:3: id: Prose cites REQ-001 here.
+specification/requirements/citer.md:10: id: Generated REQ-001.
+2 citations of specification/requirements/reqs.md#req-001-water
+[exit=0]
+$ stdo check-references --definition stdo_default.json --cited specification/requirements/reqs.md
+specification/requirements/citer.md:3: id: Prose cites REQ-001 here.
+specification/requirements/citer.md:10: id: Generated REQ-001.
+2 citations of specification/requirements/reqs.md
+[exit=0]
+### REQ-777 is held only in a code span: expect exit 2
+$ stdo check-references --definition stdo_default.json --cited REQ-777
+{
+  "error": "--cited REQ-777: no page declares or holds REQ-777"
+}
+[exit=2]

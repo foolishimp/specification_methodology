@@ -1,0 +1,12 @@
+messages: 3
+change: specification/requirements/h.md:3: my pond.md -> ponds2.md
+change: specification/requirements/h.md:3: my pond.md#fish -> ponds2.md#fish
+names record: dropped specification/requirements/my pond.md
+names record: recorded specification/requirements/ponds2.md, specification/requirements/ponds2.md#fish, specification/requirements/ponds2.md#my-pond
+2 citations rewritten in 1 files
+# H
+
+See [p](ponds2.md) and [q](ponds2.md#fish) here.
+
+after: True 0 [] []
+[exit=0]

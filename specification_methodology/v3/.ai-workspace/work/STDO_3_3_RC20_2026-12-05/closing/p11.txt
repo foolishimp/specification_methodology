@@ -1,0 +1,11 @@
+specification/requirements/h.md 3 dead-citation correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/my page.md' <new page> --write` rewrites every citer of it: specification/requirements/my page.md, which the link's path names, does not exist and the name
+specification/requirements/h.md 3 dead-citation correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json 'specification/requirements/my page.md' <new page> --write` rewrites every citer of it: specification/requirements/my page.md, which the link's path names, does not exist and the name
+change: specification/requirements/h.md:3: my%20page.md -> page2.md
+change: specification/requirements/h.md:3: my page.md -> page2.md
+2 citations rewritten in 1 files
+# H
+
+See [a](page2.md) and [b](page2.md) here.
+
+after: False 0 [] [{'path': 'stdo_default.names.json', 'reason': 'the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/page2.md#my-page; `stdo record-names --definition stdo_default.json --write` records them'}]
+[exit=0]

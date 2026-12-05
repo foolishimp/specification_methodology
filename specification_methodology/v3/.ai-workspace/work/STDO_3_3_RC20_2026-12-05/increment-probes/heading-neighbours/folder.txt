@@ -1,0 +1,68 @@
+$ stdo --version
+stdo 3.3.0rc20
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/dispatch.md#dispatch
+add: specification/requirements/handbook.md#assets-the-folder
+add: specification/requirements/handbook.md#handbook
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 3 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### assets/ renamed by hand to media/
+$ stdo check-references --definition stdo_default.json
+specification/requirements/handbook.md:3: dead-citation: ../../assets/: where the folder moved, `stdo retarget --definition stdo_default.json ./assets <new page> --write` rewrites every citer of it: assets, which the link's path names, does not exist
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+### the command the message names at handbook.md: stdo retarget --definition stdo_default.json ./assets media --write
+### its dry run
+$ stdo retarget --definition stdo_default.json ./assets media
+change: specification/requirements/handbook.md:3: ../../assets/ -> ../../media/
+kept: specification/requirements/handbook.md:3: assets, the folder: the label stands in the words of a heading, whose anchor assets-the-folder is made from it, and a rewrite would rename the anchor, so it is kept as written; to rename it, edit the heading by hand, then write the earlier anchor as an alias, <a id="assets-the-folder"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/handbook.md#assets-the-folder specification/requirements/handbook.md#<new anchor> --write`, which rewrites the heading's citers
+dry run: 1 citations in 1 files not rewritten; --write rewrites them
+[exit=0]
+### the command as written
+$ stdo retarget --definition stdo_default.json ./assets media --write
+change: specification/requirements/handbook.md:3: ../../assets/ -> ../../media/
+kept: specification/requirements/handbook.md:3: assets, the folder: the label stands in the words of a heading, whose anchor assets-the-folder is made from it, and a rewrite would rename the anchor, so it is kept as written; to rename it, edit the heading by hand, then write the earlier anchor as an alias, <a id="assets-the-folder"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/handbook.md#assets-the-folder specification/requirements/handbook.md#<new anchor> --write`, which rewrites the heading's citers
+1 citations rewritten in 1 files
+[exit=0]
+### the pages' and the names record's diff across the write
+diff -ru --label before --label after /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/increment/heading-neighbours/folder.before/specification/requirements/handbook.md /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.20-work/cut/increment/heading-neighbours/folder.after/specification/requirements/handbook.md
+--- before
++++ after
+@@ -1,5 +1,5 @@
+ # Handbook
+ 
+-## [assets, the folder](../../assets/)
++## [assets, the folder](../../media/)
+ 
+ The assets.
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+$ stdo record-names --definition stdo_default.json --write
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json is current
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

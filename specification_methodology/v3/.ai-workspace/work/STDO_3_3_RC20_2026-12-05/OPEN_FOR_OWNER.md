@@ -1,0 +1,1090 @@
+# 3.3.0-rc.20: open for the owner
+
+Only the Product owner can decide the items below. The build acted on none
+of them. Rules are cited by owning section in the cut's `standards/`. The
+designs are
+[the reference tooling design page](../../../build_tenants/common-design/reference-tooling.md),
+[the basis reader design page](../../../build_tenants/common-design/basis-reader.md),
+[the definition adoption design page](../../../build_tenants/common-design/definition-adoption.md)
+and [the source-line seam page](../../../build_tenants/common-design/source-line-seam.md).
+Every item rc.19's list held is carried below, under rc.19's own headings
+where rc.20 did not change it.
+
+## The Executive's findings on rc.19, and where this cut leaves each
+
+rc.19's closing read listed three laws its code did not hold, and the
+Executive's brief for this increment (T-009, the sixth increment) made them
+its three items. This cut's part in each:
+
+- **The check's printed remedies at a citation in a heading's words**
+  (blocking). Built as item 1 (`README.md`): at every citation written as
+  text in a heading's words the check's message first keeps the heading's
+  anchor, then gives the correction by hand, and a property test applies
+  every printed remedy over every row of the outcome table (`RemedyLaw`).
+  rc.19's two cases, and a third of the same kind, ran on installed rc.19
+  and on installed rc.20 with each remedy applied exactly as written; they
+  are in `increment-probes/remedy-cases/` (rc.19's in `before-rc19/`).
+- **The names-record sentence worded wider than the code.** Built as item
+  2: the design page's law now says a drop is refused unless the record
+  lists the name, the pages no longer hold it and nothing outside a record
+  cites it, as `reference_binding._drop_refusal` decides.
+- **The converse of the anchor law held only by named cases.** Built as
+  item 3: the law "`retarget` rewrites enough" with a property test over
+  every move of the outcome table, its kept and not-changed rules read from
+  the design page's Move items table.
+
+## The reviewer's positions on rc.18, carried from rc.19
+
+rc.20 leaves each where rc.19 left it, but the four requirement items, whose
+item 4 the code now meets (The pending requirement edit, above). The text is
+rc.19's: in it, "this cut", "this increment" and the items are rc.19's.
+
+The owner pasted his reviewer's report on rc.18 (T-009 row 12f): hold
+rc.18. The release-blocking defect, `retarget` renaming a heading's anchor
+when the heading's words hold a link to the moved page, is item 1 of this
+cut (`README.md`). The reviewer's other positions, and this cut's part in
+each:
+
+- **A schema without a `urn:` identity is a documented compatibility
+  limit.** Built as item 2: the definition adoption page states the law over
+  cuts whose schema has a `urn:` identity and the limit with its result; D1's
+  row no longer leaves it to the owner; the release note gives it one line.
+  No code changed.
+- **D284 is reopened in Builder** (bookkeeping that failed the record, and
+  three authored pages that landed in one commit). Builder's; this increment
+  touched nothing under `builder/`. The Executive's plan puts it after rc.19.
+- **Withdrawn ids are kept; D285's wording is corrected**: removing a
+  declaration from a kept page leaves the id held until it is withdrawn.
+  The method's code already does this (this cut's
+  `increment-probes/withdrawn-reuse.txt`, equal to rc.18's; rc.20's equals
+  rc.19's but the alias clause; carried below
+  under rc.17's choices, "Before a drop, nothing is detected"). D285 is Builder's wording;
+  not this increment's.
+- **The four requirement items are kept, the first three reworded, and the
+  earlier Product's exclusion scoped to its own line.** The proposed wording,
+  checked sentence by sentence against this cut's code, is in the next
+  section. No requirements file and no `PRODUCT.md` was edited.
+- **Eight dead citations in the method's own unshipped pages.** The four
+  into the untracked historical archive are corrected (item 3). The four on
+  the Product page, and one version name in a requirements page, are left
+  for the owner, with proposed text below.
+- **Outside assessment on the repaired successor.** Not started; carried
+  below.
+
+## The pending requirement edit
+
+- **C3: requirement authority for the reference tooling.** The owner
+  approved the four draft items of
+  `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.15-work/design/REQUIREMENT_PROPOSAL.md`
+  to be appended to the Reference Binding Requirement in
+  `specification/requirements/README.md`, and his reviewer's position on
+  rc.18 keeps the four items with the first three reworded. The edit is not
+  made: rc.16's attempt was refused by the permission system, and this
+  increment's brief forbids editing any requirements file. The reference
+  tooling page's `Implements:` line and its traceability rows marked "none"
+  stand. The requirements page is outside the installed payload, so the
+  edit needs no recut.
+
+  The proposed final wording follows, each sentence checked against rc.20's
+  code (the design page's laws and `PRODUCT_DEFINITION.md`, Reference
+  check, say the same). Items 1 to 3 are reworded; item 4 is kept as
+  drafted.
+
+  1. The toolchain manager lists, when asked, every citation of a heading,
+     id or page that the check reads, before the heading, id or page is
+     renamed, moved or removed and after it is gone, a withdrawn id's
+     included. When it moves a page or heading, it lists apart each place
+     that names the old place in text the check does not read, and changes
+     none of them.
+  2. The toolchain manager keeps a generated record of the names the
+     Product's pages hold, written only by its own commands, by which the
+     check tells a renamed or removed name from one never written. A name
+     the pages no longer hold stays recorded until a drop names it, and a
+     drop is refused while a citation outside a record names it. The names
+     of a page whose names the record no longer keeps leave it unasked. A
+     move by the manager changes only the entries of the pages the move
+     names. An id that leaves the record is kept as withdrawn, and a page
+     that declares it again is reported until the id is restored on
+     request.
+  3. After a page, file, folder or heading moves, the toolchain manager
+     rewrites, when asked, each citation of the old place that the check
+     reads: its path, its fragment only where the heading moved, a link's
+     label that opens with the old page's name, a plain citation's member
+     name and a definition field that locates the old page; and, in the
+     moved text alone, each relative link, so that it names what it named
+     before. It changes no text an anchor is made from: in a heading's
+     words a link's label is kept as written and listed, a citation written
+     as the words themselves is listed as not changed, and a link's
+     destination is rewritten. Of the names record it changes only the
+     entries of the pages the move names; it writes nothing in any other
+     record, a generated region, another Product's tree or the basis. It
+     lists each place it did not change or kept as written, and exits 1
+     while any is not changed or the names record keeps or refuses a name
+     the move left; a citation kept in a record, or a label kept, does not
+     change the exit. Without `--write` it lists exactly what the write
+     would do. A move then costs one command, and a hand edit only where it
+     lists a place as not changed.
+  4. Kept as drafted: "Each remedy the check gives is written in the form
+     of its place. Each command and link it names runs or resolves as
+     written and repairs the citation it stands at; where no command does,
+     the remedy says to correct the citation by hand."
+
+  What each rewording removes from the draft, against the code:
+  - Item 1's draft said the manager lists mentions before the move.
+    `--cited` lists no mention; `retarget` and the check's message for a
+    gone page list them after the move. `--cited` also lists the citations
+    of a target after it is gone (from rc.16) and of a withdrawn id (from
+    rc.17).
+  - Item 2's draft said the record is "written only by its own command" and
+    a name is dropped "only when asked". `retarget --write` writes the
+    entries of the pages a move names, and drops the names the move carried
+    unless a mention still names the old page; `record-names --write` drops,
+    unasked, the names of a page now read as one whose names the record does
+    not keep, such as a design record become superseded
+    (`probes/named-rc20/r6.txt`, "drop, no longer kept"). From rc.17 such an
+    id is kept as withdrawn. A declaration removed from a kept page leaves
+    the id held until a drop withdraws it, as the reviewer's position on
+    D285 states. An explicit drop is refused only while a citation outside a
+    record names the name; a mention does not refuse it (rc.18's closing
+    read, carried below).
+  - Item 3's draft said `retarget` changes only a citation's path and
+    fragment and writes no record, and that a move costs no hand edit. It
+    also rewrites the label, member name, definition field and own links
+    listed above, writes the names record's entries of the pages the move
+    names, and, from rc.19, keeps every anchor: a citation written as a
+    heading's words is listed as not changed and needs a hand edit, for
+    which its listing gives the alias, or the heading's own move, that keeps
+    the heading's citers (`retarget._in_heading`).
+  - Item 4 is now held at the two forms where rc.19's closing read found
+    it not held (item 1 of this cut). At a plain form in a heading's words
+    whose standard moved, the check's message keeps the heading's anchor
+    and then says to correct the member's name by hand, naming the gone
+    standard only as gone; it no longer asks for an alias in the gone
+    standard's page. At text written as a link in a heading's words whose
+    page moved, it keeps the anchor and then says to correct the path by
+    hand, and names no link to the gone page. Each remedy, applied as
+    written on installed rc.20, leaves the heading's citer live and ends at
+    a check with 0 breaches (`increment-probes/remedy-cases/`; rc.19's
+    results in `before-rc19/`). The wording of item 4 is kept as drafted.
+
+- **The earlier Product's exclusion, scoped to its own line.** The earlier
+  source line's `v2/specification/PRODUCT.md`, Exclusions, says "the bounded
+  toolchain manager executes only distribution, integrity, locator,
+  bootstrap, and explicitly selected basis and companion-update mechanics"
+  and that the line has "no ... semantic-conformance engine". Proposed text
+  for the owner, replacing that clause (a product_reprice of the earlier
+  line):
+
+  > the bounded toolchain manager, as this line governs it, executes only
+  > distribution, integrity, locator, bootstrap, and explicitly selected
+  > basis and companion-update mechanics; the shared manager's current
+  > scope, the reference tooling among it, is governed by the current
+  > method's Product
+
+  This is the second of the two ways the requirement proposal gave and the
+  first step of the seam settlement below. It changes one Product's text and
+  moves no file.
+
+## Dead citations on the Product page, for the owner
+
+The whole v3 Product, measured by this cut's installed manager against the
+store holding its basis 3.0.4, reports five breaches, all in pages this
+increment may not edit. Proposed replacement text for each, none applied:
+
+- `specification/PRODUCT.md:97`: the link
+  `../../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md` names
+  the repository root's `.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/`,
+  which git does not track (the folder exists, untracked, only in the main
+  checkout), the same class as the four links item 3 corrected. Proposed,
+  as item 3 wrote those: "The admitted cross-Product work (the untracked
+  record `.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md`)", a
+  name in a code span and no link; or the owner tracks the folder.
+- `specification/PRODUCT.md:293`: "SPEC_METHOD, Agentic Construction
+  Execution" and the rule id STDO-UP-020 name nothing the method's standards
+  hold now: no heading of `build_tenants/common/standards/` holds those
+  words, and no page there holds that id. The check's message offers an
+  alias in `SPEC_METHOD.md`, which would declare a heading's earlier anchor
+  that SPEC_METHOD no longer has. Proposed: the owner names the section
+  that governs the outcomes a coordinator can give a delegated result now,
+  and the sentence cites it by the plain form; or the sentence drops the
+  citation, since the grant it introduces is scoped to the historical C3
+  reconstruction.
+- `specification/PRODUCT.md:304` and `:306`: "REFERENCE_FRAME_METHOD,
+  Applicability And Required Results" and "REFERENCE_FRAME_METHOD, Result
+  Conjunction" name a standard the method's standards folder does not hold; the message gives
+  the nearest, REFERENCE_FRAME. Proposed: line 306 cites "REFERENCE_FRAME,
+  Result conjunction", a heading that standard holds; for line 304 no
+  heading of REFERENCE_FRAME holds "Applicability And Required Results", so
+  the owner names the governing section (ACTIVATION holds a heading
+  "Applicability"; whether it governs is the owner's reading).
+- `specification/requirements/A_C_DEPENDENCY.md:39`: the fixed theory's
+  "Cut: stdo://releases/v2.5.1-rc.2/" names a release in a requirements
+  page (`version-in-name`). Proposed: move the cut, manifest and digest
+  lines to the binding place the Product Definition locates for the
+  dependency, and write "the fixed theory's cut, bound in the Product
+  Definition" here.
+
+## The closing read
+
+The reference tooling page was read once, law by law, against its code at
+the freeze, and every code unit and test the four design pages name was
+checked to exist (`closing/names_exist.py`, `closing/names_exist.txt`: 133,
+26, 16 and 2 names checked; the only misses are two file names and the
+basis reader page's naming convention `read_basis.function`, as at rc.19).
+The read found no law of the reference tooling page that the code does not
+hold. No design page changed after it.
+
+- **Classification**, **A rewrite changes only the part asked**, **Citer
+  listing and check agree**, **An id, once withdrawn, is never declared
+  again**, **Places by kind**, **Exit and notes** and **Writes stay inside
+  their codomain**: rc.20 changed these code paths only where a lettered
+  label now carries its span, so a label in a heading's words is read
+  there (`_lettered`), and where a path in an `id` value is read as a
+  mention; `RemedyInAHeading` and `LinkFormsByPlace` hold both, and every
+  test these laws name passes in the whole suite on the freeze (572
+  tests).
+- **Printed remedy**: held by `RemedyLaw` over every row of the outcome
+  table, each printed remedy applied as written and the remedies that cannot
+  be listed by name with a reason, and on the installed cut by
+  `increment-probes/remedy-cases/`. The probes `closing/p6.py` to `p12.py`
+  ran on the freeze's source at forms the read wanted to see apart: outside
+  a heading's words, text written as a link to a moved page is given the
+  `retarget` that rewrites it into a live link (`p10`), and a plain form
+  whose standard moved the `retarget` that rewrites its member's name where
+  it was renamed in its folder (`p6`); a link to a gone standard of the
+  method's own tree, in prose and in a heading's words, is given a link to
+  the page that holds the fragment and its move, which rewrites both
+  destinations and keeps the heading's label (`p7`); text written as a link
+  in a heading's words while its page is there is given the heading's alias
+  first, then the angle brackets (`p8`); where the correction leaves the
+  heading's words as they are, the heading's anchor then stands both as its
+  own and as the alias, which the check accepts, and the heading's citer
+  resolves (`p9`); a page created after the names record and moved by hand
+  is given a `retarget` that runs as written and rewrites both forms (`p11`);
+  the heading's remedy at a setext heading, the alias written after the
+  underline, keeps the citer live (`p12`). The anchor law takes precedence
+  as the law states: the moved text's own path in angle brackets in a
+  heading's words stays listed as not changed
+  (`increment-probes/heading-neighbours/own-link.txt`).
+- **One decision for message and move**: at a citation in a heading's words
+  the message names no command and `retarget` lists the citation as not
+  changed under `anchor-text`; at a Markdown link's destination there, the
+  message names `retarget` and `retarget` rewrites the destination and
+  keeps the label; both decide by `_anchor_reads`, each through
+  `_anchor_reading`, and by `_Moved.left_as_written`.
+- **`retarget` changes no anchor**, **`retarget` rewrites enough** and **The
+  dry run predicts the write**: the property tests over every move of the
+  outcome table pass, the second reading its rules from the Move items
+  table; every kept and not-changed item carries a `rule` from that table.
+- **The names record changes only as its operation declares**: the sentence
+  on `record-names` now reads as `_drop_refusal` decides (item 2); where the
+  citers cannot all be listed, the drop is refused, which the sentence's
+  "unless … nothing outside a record cites it" covers. The `retarget` half
+  is as at rc.19.
+- **PRODUCT_DEFINITION, Reference check, and the release note**: their new
+  sentences say what the message and `retarget` do, read against the same
+  code and probes.
+- **Basis reader, definition adoption, source-line seam**: their pages and
+  code did not change since rc.19's closing read, which found their laws
+  held; this read checked again only that every unit they name exists, and
+  `DesignCodeUnits` passes in the whole suite on the freeze.
+
+## The seam between the two source lines
+
+[The source-line seam page](../../../build_tenants/common-design/source-line-seam.md)
+states the facts. The manager's code and tests live in the earlier line's
+tree and are declared by its Product Definition. The reference tooling's
+design lives on the current line's design surface, under the current
+line's requirement. The earlier line's `PRODUCT.md`, Exclusions, still
+excludes "semantic-conformance" tooling from the manager. This increment
+changed no definition.
+
+The smallest lawful settlement the build proposes, for the owner (a
+product_reprice of the earlier line, no requirement change on the current
+one), is the reviewer's position, the exclusion scoped to its own line:
+
+1. Replace the exclusion's clause with the text proposed under "The pending
+   requirement edit" above. It changes one Product's text and moves no file.
+2. Then, as a design_reframe when the owner wishes it, one definition
+   declares the manager's tests, so a Product Definition binds the test
+   surface the design pages name (the seam page's D3), and the manager's
+   design keeps the two homes the earlier line's `TOOLCHAIN_MANAGER.md`
+   already routes between, now declared (D2). The earlier line's `$schema`
+   locator (D4) is replaced by the schema's `urn:` identity when that
+   definition is next adopted onto a cut that ships one, as `stdo adopt`
+   does.
+
+## Design differences for the owner, carried
+
+- **Definition adoption, D1, the locator fallback, is now a documented
+  compatibility limit** (item 2), no longer the owner's to settle. Where the
+  definition does not name its schema by a `urn:` and the cut ships a schema
+  without a `urn:` identity, `stdo adopt` writes the locator
+  `<basis uri>standards/schemas/product-definition.schema.json` into
+  `$schema`, and its own check reports that value as `version-in-name`. The
+  law is stated over cuts whose schema has a `urn:` identity; every cut of
+  this line ships one, so only a cut built otherwise meets the limit. The
+  release note says so in its `$schema` paragraph.
+- **Basis reader, D5 and D6.** As at rc.18: "refusal over a guess" is held
+  case by case (D5); heading words with emphasis by `_`, a backslash escape,
+  a reference link or a code span holding a tag anchor otherwise than the
+  check, and no heading the payload ships holds them (D6).
+- **Source-line seam, D2 to D4.** Two homes for the manager's design (D2),
+  the manager's tests declared by no definition of the current line (D3),
+  and the earlier line's definition's `$schema` a `stdo:` locator (D4). Each
+  is the owner's, through the settlement above.
+
+## The Executive's rulings for this increment, built, for the owner to overrule
+
+They are the Executive's rulings (the sixth increment's brief), not the
+owner's.
+
+1. **The message operation is total over (citation form × place).** At every
+   form in a heading's words the remedy has one shape: keep the heading's
+   earlier anchor, then the correction. The design page states the text
+   exactly (Rewrites inside an anchor-bearing element).
+2. **No printed link, alias target or command argument names a page, file or
+   standard that is not there once the remedy is applied, unless the words
+   say so.** Where the destination cannot be known the remedy says to correct
+   by hand and names none.
+3. **The law covers every printed remedy**: "a remedy applied as written
+   turns no live citation dead and leaves the citation it stands at live or
+   says in words that it cannot". `RemedyLaw` applies the remedies over every
+   outcome row; the remedies it cannot apply as written are listed by name
+   with a reason, and the list is asserted exactly.
+4. **rc.19's exception clause is restated as the anchor law taking
+   precedence.**
+5. **The anchor-bearing elements are enumerated** (the design page's carrier
+   row, Anchor-bearing element).
+6. **PRODUCT_DEFINITION, Reference check is corrected within the frame byte
+   limits**, with one release-note bullet; the two cases are reproduced on
+   installed rc.19 and installed rc.20, each printed remedy applied exactly
+   as written, then the check run.
+7. **Item 2**: the names-record law matches `_drop_refusal`.
+8. **Item 3**: the property over every move row derives the kept rules from
+   the design's carrier.
+
+## This increment's choices, for the Executive or the owner to overrule
+
+- **The heading's remedy text.** At every citation written as text in a
+  heading's words the message reads: "first keep the heading's anchor: write
+  `<a id="X"></a>` on the line directly after the heading, beside any alias
+  already there, since the citation stands in its words and no command
+  rewrites it; then" the correction (`reference_binding._heading_remedy`).
+  X is the heading's anchor as it stands.
+- **The corrections by hand that follow it.** Where the cited page or file
+  is gone: "correct the path to where the page (file, folder) is now, or
+  remove the citation", naming no destination, since the check cannot know
+  it. Where a plain form's standard is gone: "correct the member's name to
+  the standard that holds the heading now, or remove the citation", naming
+  the gone standard by its path, with the words that it does not exist.
+  Where a gone page's fragment is held by one other page and a link the
+  message writes keeps a label the anchor is made from: "write {link}:
+  {anchor} is now in {page}", naming no command. Any other target state
+  takes the remedy it takes at any other place with no command: the alias
+  in the cited page, or a heading, id or label it holds, the form's own
+  spelling, the angle brackets of text written as a link.
+- **The alias stays where the correction keeps the heading's words.** Where
+  the correction leaves the heading's words as they are (the cited heading
+  renamed on another page), the heading's alias is still given first, so
+  the heading's anchor then stands both as its own and as the alias; the
+  check accepts the pair (`closing/p9.txt`). The message does not tell the
+  two cases apart; the alias is redundant there, not harmful.
+- **"Beside any alias already there" in every alias remedy.** The clause is
+  written in each alias the check, the names record's message and
+  `retarget` give, since an anchor line below an alias line is no alias and
+  makes the report invalid. It is the only difference of most probe outputs
+  from rc.19's (`rc.20-work/compare_dirs.py --alias`).
+- **What counts as a heading's words.** The heading's remedy is given only
+  where the citation's own text is what the anchor is made from: a bare
+  path, a path in angle brackets, text written as a link, a plain form, an
+  id, a lettered label and a mention. A Markdown link's destination in a
+  heading is not: there the message gives the link's remedy and `retarget`,
+  and the label is kept as written. An `id` or `name` value is not a
+  heading's words: no citation stands in one, since the check blanks those
+  values, and a path written there is a mention with a mention's remedy
+  (`test_a_path_in_an_id_value_is_a_mention`, `6035f9e67`, `ba9b2844c`).
+- **Text written as a link to a page not there.** Outside a heading's words
+  the message gives the gone page's remedy, the `retarget` that rewrites its
+  citers where the page moved, and adds that as written it is no link. rc.19
+  gave the link with its destination in angle brackets at the gone page,
+  `[p](<my pond.md>)`, which does not resolve (scope probe `p07` shows the
+  change for a page that never existed).
+- **A gone standard of the method's own tree.** Outside a heading's words
+  the message names `stdo retarget <standard> <new page> --write`, where the
+  standard was renamed in its folder, which rewrites the member's name in
+  every citer, and otherwise the correction by hand.
+- **The non-mechanical remedies, listed with reasons.** `RemedyLaw` applies
+  each printed remedy on its own copy of the Product; where a remedy names
+  nothing it can apply as written, the row and shape are listed in
+  `RemedyLaw.NOT_MECHANICAL` with the reason, and the list is asserted
+  exactly: 12 shapes over 76 (row, shape) pairs. They are: the alias at a
+  renamed heading where the cited heading was never on the page; a choice
+  among what a page holds; a path outside the Product's root; the gone
+  page's message naming the places in heading words to rewrite by hand; in
+  a heading's words, the alias applied and then the author's choice of id
+  or label (row 47); in a heading's words, the alias applied and then a
+  moved page's own path in angle brackets, which names from the new place a
+  page that was never there, so no move fills the correction (row 43); the
+  branch for a moved page where the row removed the page, and the branch
+  for a mistyped path or a page removed on purpose; "moved" where no new
+  place is known, and its other branch; and a page the names record never
+  listed, with its command.
+- **Corrections by hand filled from the row's move** (`99ea1338a`). "Correct
+  the path to where the page is now" and "correct the member's name to the
+  standard that holds the heading now" are applied with the place the row
+  moved the target to, as the author knows it; rows 41, 42 and 46 are then
+  applied with the heading's alias, and the heading's citer and the citation
+  are asserted after. Row 43 stays listed: its moved page's own path names,
+  from the new place, a page that was never there.
+- **The move rules are read from the design page.** `move_rules()` reads the
+  rule column of the Move items table; the test asserts the set is not
+  empty, not a count.
+- **`retarget` gives every kept and not-changed item a `rule`**, from the
+  Move items table (`retarget._form_rule`, `_WITHHELD`). Its JSON output
+  carries the new field; the text output is unchanged.
+- **Two test commits.** The tests were written first (`259939aeb`, 57
+  failures in 61 tests on rc.19's code); the advisor's review after the code
+  commit added a second test commit (`99ea1338a`: the corrections filled from
+  the row's move, the id-value mention), run first on `40e729bca` (2
+  failures) and on rc.19's code (8 failures, 1 error), then its code commit
+  (`ba9b2844c`).
+- **PRODUCT_DEFINITION's sentence on a gone page.** "It names a page that is
+  not there only where its words say the page is gone": the retarget command
+  names the old page as its first argument, under "where the page moved".
+- **The release-note bullet** stands after the `stdo retarget` bullet, whose
+  last clause now says the message gives the heading's alias first.
+- **The names-record law for `record-names`** says "unless the record lists
+  the name, the pages no longer hold it and nothing outside a record cites
+  it" (item 2); PRODUCT_DEFINITION's "a drop of a name still cited is
+  refused" was left, since it is narrower than the code but not false.
+- **A third remedy case.** `remedy_cases.py` runs, beside rc.19's two cases,
+  the text-link heading while its page is still there, which met the same
+  defect on rc.19 with no move at all. It was added after the rehearsal.
+- **`releases/3.3.0-rc.20/RELEASE.md`** says it selects the three Products
+  of 3.3.0-rc.20 and that 3.3.0-rc.1 to 3.3.0-rc.19 were never published.
+
+## Closed by this increment
+
+- **rc.19's closing finding at a plain form in a heading's words**: the
+  message asked for an alias in the gone standard's page. Closed by item 1
+  (`increment-probes/remedy-cases/plain-heading.txt`, before and after).
+- **rc.19's closing finding at text written as a link in a heading's
+  words**: the printed link named the gone page and, applied, renamed the
+  heading's anchor. Closed by item 1 (`textlink-heading.txt`, and
+  `textlink-there.txt` for the page still there).
+- **The names-record sentence worded wider than the code**: closed by item
+  2.
+- **The converse of the anchor law held only by named cases** (rc.19's
+  "Found during this increment"): closed by item 3.
+- **Requirement item 4's note**: the code now meets the item at both forms
+  (The pending requirement edit, above).
+
+## The Executive's rc.19 rulings, built, for the owner to overrule
+
+They are the Executive's rulings (T-009 row 12f), not the owner's. The text
+is rc.19's: in it, the items are rc.19's.
+
+1. **The defect is an undeclared input**, a rewritten span inside a
+   heading, which breaks two stated laws: a rewrite changes only the part
+   asked, and no named command turns a live citation dead.
+2. **`retarget` changes no anchor.** Each page holds the same anchors before
+   and after; a label inside a heading is kept as written and listed. Built
+   with a property test over every move row (item 1).
+3. **The dry run predicts the write.** The listed changes and the record
+   equal what `--write` produces. Built with a property test over every move
+   row (item 1).
+4. **Adoption's law over cuts whose schema has a `urn:`**, the rest a
+   documented compatibility limit (item 2).
+5. **The four dead links in unshipped pages that are not a Product page are
+   corrected** (item 3). The requirements page, any `PRODUCT.md` and the
+   four dead citations on the Product page are not done without the owner.
+
+## rc.19's choices, carried, for the Executive or the owner to overrule
+
+The text is rc.19's: in it, "this increment" and the items are rc.19's, and
+paths name rc.19's records, `../STDO_3_3_RC19_2026-12-05/`.
+
+- **The anchor law has no exception.** The ruling allowed "the moved names
+  apart"; the law states none, since `retarget` refuses a new anchor the new
+  page does not hold (`retarget._move`), so it renames no heading, and a
+  heading the move names was renamed by hand before the command.
+- **The named-command law gains one exception.** A moved text's own link
+  written in text an anchor is made from, as a path in angle brackets or text
+  written as a link, cannot be re-based without renaming that anchor, so
+  the hand move leaves it dead; `retarget` lists it as not changed, the
+  message gives the hand edit, and only such citations raise the count of
+  dead citations after the command (`heading-neighbours/own-link.txt`).
+  rc.20: restated as the anchor law taking precedence, under the law now
+  named "Printed remedy", which leaves each such citation out of the count
+  (ruling 4).
+- **The predicate for a span in angle brackets.** `_anchor_reads` writes its
+  probe letter before the closing `>` of a span written `<...>`, so a
+  destination in angle brackets in a heading's words is read as text an
+  anchor is made from, as CommonMark renders it. Written after the whole
+  suite failed `LinkFormsByPlace`'s heading cell on the first draft of the
+  code, which put the letter after the `>`.
+- **A test amended** (`7045af342`). `LinkFormsByPlace` had asserted that
+  `retarget` rewrites a path in angle brackets in a heading's words; it now
+  expects the path not changed, reported dead with the heading-words remedy,
+  and the names record keeping the page. The amended test fails on rc.18's
+  code (`tests/tests-first-7045af342.log`).
+- **A label in a heading's words is no mention.** A link's label that opens
+  with the old page's name, in a heading's words, is kept and listed as
+  kept, and no longer read as a mention that keeps the old page in the
+  names record (`RetargetLaws.test_a_label_that_opens_with_the_pages_name_is_no_mention`);
+  the names record's message for the gone page no longer lists it
+  (`heading-link/other-page.txt` against `before-rc18/`).
+- **The gone page's message lists each heading citer.** The names record's
+  dead citation for a gone page names each place in a heading's words, says
+  no command rewrites it there, and asks for each heading's earlier anchor
+  as an alias, `<a id="<earlier anchor>"></a>`, before the `retarget` the
+  message names. rc.20: it lists them "after writing that heading's anchor
+  as an alias, beside any alias already there", and a mention in an `id`
+  or `name` value is listed with the other mentions.
+- **The alias is claimed only where the message gives it** (`87a2f2793`).
+  PRODUCT_DEFINITION, the release note and the design page now say the
+  check's message gives the alias at a bare path or a path in angle
+  brackets in a heading's words; text written as a link keeps its form's
+  remedy and a plain form its standard's (the two findings of rc.19's
+  closing read). rc.20: the message gives the heading's remedy, the alias
+  first, at every form in a heading's words, and the three texts say so.
+- **Item 2's release-note line** is a sentence in the existing `$schema`
+  paragraph, not a bullet of its own.
+- **Item 3's links are rewritten as names.** Each dead link into the
+  untracked archive is now the file's name in a code span, with no link;
+  tracking the archive would add files the source project dropped.
+- **`releases/3.3.0-rc.19/RELEASE.md`** says it selects the three Products
+  of 3.3.0-rc.19 and that 3.3.0-rc.1 to 3.3.0-rc.18 were never published.
+
+## The Executive's rc.18 rulings, built, for the owner to overrule
+
+They are the Executive's rulings, not the owner's.
+
+1. **Item 1.** `retarget --write` changes, in the names record, only what
+   the move names. Every other entry, `ids` and `withdrawn` stay
+   byte-equal. `retarget` never withdraws or restores an id and never
+   repairs unrelated non-currency. The output lists every record change,
+   and a dry run lists the same changes and writes nothing. Where there is
+   no names record, none is created.
+2. **Item 2.** The basis reader's law "One anchor for heading words" is
+   restated over its real domain, the headings of the pages the payload
+   ships, and the guard compares every shipped heading. No code change
+   unless the guard finds a disagreement; it found none in 1,075 headings
+   on 67 pages.
+3. **The three statements** of what `retarget` writes to the names record
+   are settled by ruling 1 (above, under the pending requirement edit).
+
+## rc.18's choices, carried, for the Executive or the owner to overrule
+
+- **Where a carried name went.** A name the move carried went to the new
+  place, unless no new place is named or, for a gone page's name, the new
+  place does not hold it; then to the one other page that holds it now. A
+  name with no such page is dropped from the old entry and recorded
+  nowhere. The rule came from a prototype that failed
+  `RepairsTheMessagesName.test_a_page_split_among_pages_by_the_messages_in_turn`,
+  and entered the design page (`e8021e34c`) before the tests commit.
+- **A receiving page is recorded whole.** Each page a name went to has its
+  entry list every name it holds now, not only the carried ones, so a
+  heading added to that page by hand since the record was written is
+  recorded with the move. It is one of the pages the move names.
+- **A record not as `record-names` writes it is left as it is.** Byte
+  equality of every other entry is kept by writing the record only where
+  its text is the canonical rendering of what was read; any other record,
+  hand-edited or written by another tool, is left unchanged, the command
+  lists a refusal naming `record-names --write` and exits 1. Canonicalising
+  the record would change entries the move does not name.
+- **A refused drop records nothing.** Where a drop is refused, the new
+  place is not recorded either (`probes/named-rc18/a2.txt`): its names wait
+  for `record-names --write`, which then lists them as added.
+- **Non-currency is no longer repaired by `retarget`.** A Product that
+  relied on `retarget --write` to bring an out-of-date record up to date
+  now finds the check invalid (exit 2) until `record-names --write` runs
+  (`increment-probes/retarget-record/unrelated.txt`,
+  `declared-again.txt`). The check's message names that command. The
+  release note says what `retarget` changes in the record; it does not add
+  a step for this case.
+- **The dry run lists what the write does.** `_drop_refusal` takes the
+  citations the plan would rewrite and does not count them, so a dry run's
+  drops and records equal the write's. `RetargetNamesRecord` holds this.
+- **A test changed.** `Retarget.test_a_renamed_page_costs_one_command`
+  expects the names-record dicts with `would_record` and `recorded`; the
+  change is in the tests commit `d4119371f`, before the code.
+- **The Reference check section is 32,518 bytes against a 20 KB aim.** By
+  `STDO_3_3_RC13_2026-12-04/measure/section_bytes.py` it grew by 133 bytes
+  at rc.18, to 31,772, and by 746 at rc.19. SPEC_METHOD is unchanged, so
+  every frame keeps its size: the ticket-build adopt-alone set stays 43,918
+  bytes, 82 under its limit of 44,000, and the largest read-first set
+  19,766, 234 under its limit of 20,000.
+
+## The Executive's rc.17 rulings, built, for the owner to overrule
+
+1. The names record remembers a withdrawn id; a drop moves the id to a
+   withdrawn set and never forgets it.
+2. The shape change is compatible: a record without the set reads as an
+   empty set and is rewritten in the new shape at the next write; a merged
+   record keeps the union.
+3. Declaring a withdrawn id is a breach; the remedy is a new id for the
+   element; a withdrawn id keeps its form known.
+4. A dead citation of a withdrawn id says that it was withdrawn and names no
+   command that would declare it again; a citation of an id still held whose
+   declaration is gone keeps rc.16's remedy.
+5. The smallest restore path, with its reach stated.
+6. Part B: the named-command law is stated against the state before the
+   move, with no exception clause; the move-item row and the retarget
+   totality cell say what the code does; the codomain law says "a record
+   place".
+
+## rc.17's choices, carried, for the Executive or the owner to overrule
+
+- **The breach kind.** A declaration of a withdrawn id is reported under
+  the existing kind `double-declaration`, widened, not a new kind; the
+  message says the id was withdrawn and asks for a new id.
+- **Where the set is written.** `withdrawn` is written after `definition`
+  and before `pages`, and only when it holds an id. An earlier manager's
+  merge repair reads names line by line and would take a set written after
+  `ids` for more ids, bringing withdrawn ids back (rc.17's
+  `tests/compat-probe-on-3896f91b1.log`).
+- **An id released unasked is withdrawn.** An id that no page whose names
+  the record keeps declares any more, such as the ids of a design record
+  that became superseded, joins the withdrawn set without a drop, by
+  `record-names`. Install check 5's `r6.txt` shows it: ADR-001 and DEC-001
+  are listed "withdraw, never declared again". From rc.18 `retarget` does
+  not do this (item 1).
+- **Withdrawn wins.** An id both sets list, as a merge can leave, is
+  withdrawn. A withdrawn id is not known to the check even where a page
+  declares it again, so its citations stay dead until a restore.
+- **The declaration's message names no command.** It does not name
+  `--restore`, which would let the remedy declare the id again.
+- **The restore can reuse an id.** `record-names --restore <id>` takes an
+  id back for an element dropped by mistake, and can equally give it to
+  another element: the record keeps no identity of an element. Only the
+  command's line and the record's diff in version control show the restore
+  (`increment-probes/withdrawn-restore.txt`).
+- **Before a drop, nothing is detected.** An id whose declaration is gone
+  and not yet dropped is held; a declaration of it anywhere reads as its
+  element restored (`increment-probes/withdrawn-reuse.txt`).
+- **An earlier manager forgets.** An id dropped before rc.17 is not known
+  as withdrawn, and an earlier manager that writes the record leaves the set
+  out; the release note says so.
+- **Kept as written stays `satisfied`.** The design page's outcome row for
+  a moved text's link kept as written maps to `satisfied`; that it may be a
+  look-alike is stated in words, not as another core value.
+- **The named-command law counts dead citations on the Product's pages.**
+  A page moved by hand that no command followed is reported at the names
+  record and is not counted against the command; the property test excludes
+  the names record's own reports.
+- **Adoption D2 is class A, not built.** The ASCII escaping and layout of
+  the definition `stdo adopt` writes are left as the code writes them.
+- **The reader's anchor (D3) and the design code-unit test (seam D1)** were
+  built as class B: each is a few lines with a test.
+
+## The Executive's rc.16 rulings, built, for the owner to overrule
+
+1. **Generated-region markers.** A marker opens a generated region only
+   where its writer's contract places it and only as the writer writes it;
+   anywhere else, and in any other form, a marker line is ordinary text and
+   what follows it is read.
+2. **The citer listing for a gone target.** `--cited` of a target that does
+   not exist lists the dead citations of it that the check reports and
+   exits 0; it is an error only where the target does not exist and nothing
+   the check reads names it. The `--cited` sentences for a heading and a
+   page list the id's lines only where the check reads them.
+3. **Pages that moved together.** No single command a message names turns
+   a live citation dead, and after it the count of dead citations is no
+   higher than before it; from rc.17 stated against the state before the
+   move.
+
+## rc.16's choices, carried, for the Executive or the owner to overrule
+
+- **Look-alikes left as written.** A moved text's own link whose target is
+  gone from the old place and resolves from the new is left as written and
+  listed as kept with the old place it named. For a file that is no Markdown
+  page the names record holds no history, and for a page it lists, a page
+  removed rather than moved beside a namesake at the new place, so in both
+  cases a link dead before the move that now resolves to another file looks
+  like one moved with the text. The kept line names the old place for the
+  author to check; the exit is unchanged.
+- **Where the frame markers count.** The frame generator's README is a page
+  named `README.md` in a folder named `standards` that holds
+  `frames/FRAME_INPUTS.json`, the generator's default inputs; its `--inputs`
+  option can name inputs elsewhere, which the check does not honour. The
+  bootstrap block counts in a declared target only, each marker alone on its
+  line and each written once in the page's text, as `stdo bootstrap`
+  refuses otherwise. What a lawful region holds is not compared with what
+  its writer would write (`generate_frames.py --check` and `stdo bootstrap
+  --dry-run` report that).
+- **How a gone target is named.** A target that is not there is named by
+  its path from the Product's root, one that leaves the root included; a
+  name alone, `notes.txt`, still names no page and is an error. The listing
+  holds the citations the check reads, those in records included. A name at
+  the root with no suffix and no slash is read first as an id; where no page
+  declares or holds it, it is read as a path from the root.
+- **Tests changed at rc.16.** `test_reference_binding.InvisibleTargets` and
+  `CommonMarkCode` expect the listing of a heading a dead citation names, and
+  landed in rc.16's code commit; the gone-target test's case of a path
+  outside the root came after rc.16's code; in `test_reference_scope.py` the
+  id test of B1 and outcome row 35 use the frame generator's README.
+
+## rc.15's choices, carried, for the Executive or the owner to overrule
+
+- **Ruling 5, as the Executive amended it (C1).** `stdo retarget` re-bases a
+  moved page's or section's own relative links, a link dead before the move
+  included: each names from the new place what it named from the old. A
+  live link is re-based the same way: `terms.md` moved from `a/` to `b/` is
+  written `../a/terms.md` and keeps naming the file it named, though
+  `b/terms.md` exists (`increment-probes/own-links.txt`). From rc.16 a link
+  whose target moved with the text is left as written (the look-alike
+  entry above).
+- **B5's exit.** For a page the definition declares, where the new page
+  lacks a fragment the names record lists, `stdo retarget` rewrites the
+  path alone, lists the fragment beside the change and exits 0. The check
+  then reports the fragment with its own remedy.
+- **B12's reach.** The code catches errors in three commands,
+  `check-references`, `record-names` and `retarget`, since `--cited` is an
+  option of `check-references`. The test patches all four functions.
+- **The line-range cell** of PRODUCT_DEFINITION's kind table says "a page's
+  path with a line, or a line anchor, in a link or not", which is what the
+  code reads.
+
+## The Executive's rc.14 scope rulings, built, for the owner to overrule
+
+The Executive ruled eight points at rc.14, after rc.13's scope record
+(`STDO_3_3_RC13_2026-12-04/SCOPE.md`, findings F1 to F13). They are the
+Executive's rulings, not the owner's. The design page states the outcome
+cell by cell.
+
+1. **One classification, total.** Every destination of a link form and of
+   the definition's fields has one outcome: resolved, reported, or listed
+   with its reason. A destination listed as not checked prints after the
+   summary, and the JSON holds it as `destinations_not_checked`. A
+   destination the check cannot read is an error.
+2. **A path from `/` is a breach.** Where the target exists, its message
+   gives the relative path. `--cited` lists it, and `stdo retarget` writes
+   it relative.
+3. **A placeholder is the whole path or the whole fragment.** It is listed
+   in every form. A `{…}` inside a name or a query is read as any path.
+4. **A fragment opening `/` on a page is checked.**
+5. **`stdo retarget` rewrites only what a move asks**, as amended at rc.15
+   (above).
+   - It re-bases the moved text's own relative links so each names what it
+     named before the move, and rewrites no other link but a citation of
+     the moved place.
+   - It reads back the plain form's member-name edit.
+   - It keeps the old page in the names record while a mention names it,
+     and then exits 1. The check reports the kept name until the mention
+     is rewritten, so a predicate that rc.13 passed can fail.
+6. **F6 to F13.**
+   - Each message's command and link work as written, and the advice is in
+     the form of its place.
+   - Suffixes are compared in any letter case, and an `.htm` page is read
+     as HTML.
+   - The exit sentence agrees with the code.
+   - Definition fields that name a file of any kind are checked.
+7. **Rule text.** PRODUCT_DEFINITION, Reference check is corrected, and
+   SPEC_METHOD is unchanged. The release note has one line for each change
+   an adopter can meet.
+8. **The scope table is a test.** This ruling cannot be met as written for
+   five cells of the table, the ones with no destination (the design page,
+   Text with no destination): a path with no suffix in angle brackets; a
+   path in prose that names no page; code and an HTML comment; a file the
+   check reads no citation in; a generated region. There is nothing to
+   list. When such text names a page that moves, `stdo retarget` lists it as
+   a mention it did not change and exits 1.
+
+## rc.14's choices, carried, for the Executive or the owner to overrule
+
+- **Letter case.** Below the Product's root, a path must name each file as
+  the file system holds it, letter case included. A path outside the root is
+  checked by the file system alone.
+- **Exit status when a citation is kept.** A citation kept in a record gives
+  exit 0, since a record is history the command must not rewrite; the
+  sentence says "exits 1 while any is not changed or the names record keeps
+  or refuses a name the move left; a citation kept in a record does not
+  change the exit".
+- **Moving a folder.** `stdo retarget` on a folder rewrites only the links
+  to the folder itself. A link into the folder becomes a dead citation, and
+  its message names `stdo retarget` for that file.
+- **Text written as a link with no file suffix** (`[a](my notes)`) is not
+  read; any suffix counts.
+- **Ids in the definition's locating fields.** A locating field that names
+  an id the definition declares resolves; any other value with a scheme,
+  such as an undeclared `urn:`, is listed as not checked.
+- **A destination listed as not checked names no page of the Product.** It
+  has a scheme or a host; the check does not follow a `file:` URI.
+- **An HTML attribute's new path with a space** is written with `%20`.
+- **The plain form of a gone standard** is a dead citation, and `stdo
+  retarget` moves it.
+- **Message wording.** A dead citation's message names a file or a folder as
+  such ("where the file moved"); the placeholder in the command it names
+  stays `<new page>`; where a link from `/` names a target that is gone, the
+  message names no link to the missing target; where no move repairs a
+  citation, the message says to correct it by hand and names no command.
+- **What the single classifier does not see.** A bare path in prose, the
+  plain form, an id and a label are each read by their own rules; B9 tests
+  that each line has one outcome across all of them.
+- **A fragment of a file that is no Markdown or HTML page is not checked.**
+  The file must exist. `--cited` with a fragment after such a file is an
+  error (exit 2), and its message names the form without the fragment.
+- **A bare root name reads as an id.** `stdo retarget` and `--cited` read a
+  name at the Product's root that has no suffix and no slash, and names
+  nothing on disk, as an id, not as a path. A message that names such a
+  file writes `./` before it. From rc.16, `--cited` reads it as a path from
+  the root where no page declares or holds it as an id.
+- **Tests changed at rc.14 to follow the rulings.** In
+  `test_reference_binding.py`:
+  - `Retarget.test_what_it_cannot_change_it_lists_and_exits_one` expects the
+    names record to keep a page that a mention names;
+  - `LinkFormsByPlace` expects the same wherever a form leaves a mention;
+  - `FourthColdReview.test_a_moved_page_is_rewritten…` gives its
+    definition a composition file that exists, since a field that names a
+    file must name one that exists.
+- **A test fixture changed at rc.13.** The DeclaredIds fixture writes the
+  `RECORD.json` its design page links.
+
+## The Executive's earlier rulings, built, for the owner to overrule
+
+- **The contract value `#signature`.** TRAVERSAL_OCCURRENCE gives
+  `calculus_signature_schema_clause_ref` the value `#signature` in place of
+  `#2-signature` (`9e0293636`). The release note names it under Breaking
+  changes, and the disposition record proposes the TRAVERSAL_OCCURRENCE
+  claim on the closed profile's signature clause as superseded.
+- **Breaches and notes.** A breach is decided from form and fails a
+  predicate, while a note never changes the exit (`beaa1130c`, pages
+  `1933044eb`).
+- **The parser dependency.** The check, `--cited`, `retarget` and
+  `record-names` read Markdown with markdown-it-py 4.3.0 (CommonMark
+  preset) and mdurl 0.1.2, both MIT licensed and bundled in the manager's
+  runtime (rc.12's `runtime-additions/ADDED.json`).
+- **The `name` attribute on an `a` element declares an anchor.** This is a
+  Worker's reading of PRODUCT_DEFINITION, Reference check ("`id` and
+  `name` attributes"), for the Executive and the owner to confirm.
+- **The names record is kept** (T-009 row 11n).
+- **The release bar the Executive proposed for rc.12** holds unless the
+  owner says otherwise:
+  - an explicit reference in ordinary Markdown that is dead and passes
+    blocks the release;
+  - so does a named repair that makes things worse;
+  - everything else goes to the following release.
+
+  The build did not judge this cut against the bar.
+
+## Not built on this cut
+
+- Ids in a form that no page declares.
+- Stale link labels, where a link's text names a section other than its
+  destination, and id ranges ("REQ-001 to REQ-009").
+- Citations from code. A code comment is code, and a citation in one is
+  not judged; only the method's exact release value there is a breach.
+- External URLs, `mailto:` and other schemes. They are listed as not
+  checked and not followed.
+- A check that an id given to another element before its drop, or after a
+  restore, is a reuse: the record holds no element identity.
+- Builder's use of the names record: not this increment's; nothing under
+  `builder/` changed.
+
+## Found during this increment
+
+- **rc.19's defect reached without any move.** At `## See [p](my pond.md)`
+  with `my pond.md` still there, the text is a dead citation already, since
+  its destination holds a space outside angle brackets; rc.19's remedy, the
+  angle brackets, applied as written renamed the heading's anchor and turned
+  its citer dead (`increment-probes/remedy-cases/before-rc19/textlink-there.txt`).
+  rc.20 gives the alias first and the citer stays live. It is the same
+  defect as rc.19's text-link finding, and item 1 closes both.
+- **The scripts' earlier identities moved before each ran**, as at rc.19,
+  with four slips caught before the cut: `move_scripts.py` changed a body
+  comment in `increment_probes.sh` ("(rc.18, item 1)"), restored by hand;
+  `final-checks.sh` lost `rc.18` and `rc.18-work` from its list, re-added;
+  `compare_dirs.py`'s usage line had its folders swapped; and the tools port
+  was first given a short hash for the version commit, its output removed
+  and the port run again with the full hash.
+- **Three slips during the cut, none in a product output.** `step.sh` was
+  not executable, so the first `s0-setup` call was refused by the shell
+  before it ran anything; every step then ran as `/bin/bash step.sh`.
+  `write_qualification.py` ran once before `PREPUBLICATION.md` existed and
+  stopped with exit 1 before writing anything
+  (`rc.20-work/logs/cut/write-qualification.log`); it ran again after the
+  page was written. The comparison tools `compare_groups.py` and
+  `compare_qualification.py` still printed rc.18 and rc.19 as their labels
+  after the port; the labels were corrected, and `compare_groups.py` now
+  also writes the command names alike before it compares them.
+- **The cut's probe Products first landed in this directory again.**
+  `probes.sh` and `repros.sh` wrote their Product copies (`w-*`, `src/`)
+  under `probes/named-rc20/` and `reproductions/`; they were moved to
+  `rc.20-work/cut/probes-named-rc20/` and `rc.20-work/cut/reproductions/`,
+  and only the outputs kept here, as at rc.19. The scope and increment
+  probes ran into `rc.20-work/` from the start.
+- **The reproductions before the fix ran through rc.19's own wrapper.**
+  `rc.20-work/remedy-cases-rc19/` and `remedy-cases-rc19-b/` were written by
+  `rc.19/bin/stdo-private`, the installed rc.19, whose home and temporary
+  folder lie under rc.19's folders; the final group's
+  `earlier-candidates-unchanged` counts 0 for `rc.19` and `rc.19-work` since
+  18:29, before those runs.
+- **The commit trailer.** This increment's commits end with
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, as the brief
+  asks.
+
+## Found at rc.19, carried
+
+The text is rc.19's: in it, "this increment" and "this cut" are rc.19's, and
+paths name rc.19's records, `../STDO_3_3_RC19_2026-12-05/`, and rc.19's
+scratch.
+
+- **Following the check's printed remedy at text written as a link in a
+  heading's words renames the heading's anchor.** For `## See [p](my
+  pond.md)` after `my pond.md` moved, the remedy `[p](<my pond.md>)` turns
+  the anchor `see-pmy-pondmd` into `see-p`, and every citation of the
+  heading goes dead: rc.18's blocker's mechanism, reached by a hand edit
+  instead of `retarget` (`closing/textlink_advice.txt`). With the message at
+  a plain form in a heading's words whose standard moved, which names an
+  alias in a page that no longer exists, it is the closing read's finding
+  above. Both messages stood before this increment: on rc.18's frozen
+  source the probes print the same two messages
+  (`closing/textlink_advice.rc18.txt`, `closing/plain_advice.rc18.txt`).
+  Neither was started. Closed at rc.20 by item 1.
+- **The converse of the anchor law is held only by named cases.** The
+  property tests of "`retarget` changes no anchor" and "the dry run predicts
+  the write" would also pass for a `retarget` that rewrote too little. That
+  every destination is still rewritten, a link's destination in a heading's
+  words among them, is held by `LinkFormsByPlace`'s heading cells, outcome
+  rows 40 to 45 and the reviewer's two reproductions, not by a property over
+  every move. Closed at rc.20 by item 3.
+- **The reproductions before the fix ran through rc.18's own wrapper.**
+  `rc.19-work/repro/before-rc18/` and `neighbours-rc18/` were written by
+  `rc.18/bin/stdo-private`, the installed rc.18, whose home and temporary
+  folder lie under rc.18's folders; a check afterwards found nothing written
+  under `rc.18/`, and the final group's `earlier-candidates-unchanged`
+  counts 0 for `rc.18` and `rc.18-work` since this work's first file.
+- **The cut's probe Products first landed in this directory.** `probes.sh`
+  and `repros.sh` wrote their Product copies (`w-*`, `src/`) under
+  `probes/named-rc19/` and `reproductions/`; they were moved to
+  `rc.19-work/cut/probes-named-rc19/` and `rc.19-work/cut/reproductions/`,
+  and only the outputs kept here, the shape rc.18's records have. The scope
+  and increment probes ran into `rc.19-work/` from the start.
+- **rc.18's three slips did not recur.** The scripts' earlier identities
+  were moved before each ran: `s0` (its substitution patterns and leftover
+  checks), `s6b` (its leftover check now looks for rc.18's manifest, 0 left
+  on the first run), `s14`, `s17`, `p3` and `p5`; `final-checks.sh` keeps
+  `rc.17` and `rc.17-work` in its list and takes its reference from a stated
+  time. The rekey tool's move to rc.19 left its rc.18 history notes as they
+  were. The page edits ran through `run.py`.
+- **A mover slip, corrected before the run.** `move_scripts.py` changed a
+  body comment in `increment_probes.sh` ("# retarget-record (rc.18, item
+  1)"); it was restored before the rehearsal, and `withdrawn-old-shape.txt`
+  equals rc.18's. `probe_source.py`'s docstring still named rc.16 and rc.17
+  from two ports back; it was corrected before the cut.
+- **The commit trailer.** This increment's commits end with
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, as the brief
+  asks.
+
+## Carried
+
+- **Acceptance of the dispositions.** The owner accepts, by digest, the
+  successor dispositions in `PREDECESSOR_DISPOSITIONS.json`
+  (`217b16adf82314ecdadf990d7f509139165899a309db0ec2cfecd4035439ccc9`).
+  - 365 claims (98 superseded, 251 conserved, 16 intentionally removed) and
+    382 claims conserved by rule.
+  - They are T-009's proposals
+    (`T009_REFERENCE_BINDING_2026-12-01/closeup/PROPOSALS.json`), rekeyed on
+    this cut's tree by `rekey_proposals.py`, with one claim added on this
+    tree (`PRODUCT_BASIS.md`, Read A Member From That Basis, proposed
+    conserved).
+  - No disposition differs from rc.19's. 10 judgments differ in their
+    statements, which name this cut and, for the manager, this increment's
+    change to the check's message and to `retarget`; 16 more differ only in
+    their sources, loci or hunks.
+  - Each is proposed by the build, and none is accepted. Rule: RELEASE,
+    Successor baseline conservation, and EVALUATION, Acceptance.
+- **Seven predecessor-cohort claims rest on a fingerprint that was not
+  reproduced.** Carried from the Executive's list; this cut did not check it
+  again. They are the seven claims whose key begins "predecessor cohort:".
+- **The outside assessment has not started.** The reviewer's position asks
+  for it on the repaired successor. No assessor independent of the author
+  has reviewed this exact cut. Purpose Context's indexes are built on the
+  installed cut and unassessed. Against rc.19's build:
+  - `stdo-sdlc-workflow` has 41 rules, 38 equal and 3 changed only in their
+    source references (W01, W30, W34);
+  - `stdo-python-pure-refactor` has 113 rules, 111 equal and 2 changed only
+    in their source references (C11, C19).
+- **Builder and the handoff.** D284 reopened and D285's wording are
+  Builder's. This increment's brief excluded Builder and the handoff, and
+  nothing under `builder/` changed; when they run is the Executive's plan.
+- **Exact-cut acceptance.** After the outside review, the owner accepts the
+  exact immutable cut identity: native commit, tag object, manifest digest
+  and cohort record. Rule: RELEASE, Acceptance criteria.
+- **Self-adoption of the method's source project and of Purpose Context.**
+  Neither records adoption of the reference rule.
+  - The figures (13 and 9 lines to repair) and the 15 proposed `PRODUCT.md`
+    lines are from rc.11's part B
+    (`/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11-work/part-b/for-the-owner/PRODUCT-LINES.md`).
+    This cut did not measure them again.
+  - The method's source Product now has the five breaches above to repair,
+    all on the Product page and one requirements page.
+  - The build edits no `PRODUCT.md` or `INTENT.md`. A composed dependency's
+    method release has no binding field. The source project's basis also
+    has to be moved.
+- **What the check does not decide.** An ordinal before an arbitrary noun
+  ("the third alert kind") and prose that names a section's subject without
+  a citation form. An ordinal or direction in prose is reported as a note
+  and never fails; the check still cannot tell a cited place from a lawful
+  phrase.
+- **"Release 2" cannot be told from lawful text by form.** Carried; not
+  checked again on this cut.
+- **The token-savings claim is not measured.** The plan is
+  `/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.11-work/part-b/TOKEN_COMPARISON_PLAN.md`.
+- **The reader's ruling on a lone tag line.** The plugin reader refuses a
+  lone tag line wherever it stands: a Worker's reading, adopted by the
+  Executive, open for the owner's ruling.
+- **Adopting from 3.1.0-rc.3 leaves 27 judged breaches and 12 notes.** In
+  the bootstrap fixture's adopt case, the Product records its adoption
+  without repairing its pages. The check refuses with 27 breaches
+  (`bootstrap/`), the same lines as rc.19. Install check 3 shows that the
+  release note's five steps take a Product moved from rc.7 to a passing
+  check.
+- **Done-when 1.8 items 2, 8 and 9 are carried.**
+  - Item 2, the ACTIVATION section diff, was not measured again.
+  - Item 8 needs serve, refuse and recover trials of the context cache on
+    this cut's indexes; none ran.
+  - Item 9: no frame earned qualification.
+- **The purpose-named indexes are rebuilt in place.** The ids name no
+  release, so this cut's build replaced rc.19's in the source tree. rc.19's
+  build stays in its commit B, `5e229c231`, and each catalog entry binds
+  its cut.
+- **The carrier descends from the fetched public `main`.** The work branch
+  merged the fetched `origin/main` (`42ccfa230`) at `1c73cbb60`. Local
+  `main` is not merged. `QUALIFICATION_RECORD.json` names `42ccfa230` as
+  the expected remote main as last fetched, not read fresh.
+- **Stale folders for the owner to delete.** None was deleted. In
+  `/Users/jim/src/apps/specification_methodology-3.3-candidates/`:
+  - rc.19's list, carried: `rc.11-superseded-04e32fa1a/` and
+    `rc.11-stopped-3272432be/`; `rc.11-work/recut/`; `rc.11-work/recut2/`;
+    `rc.12-work/reh1/` and `rc.12-work/reh2/`; `rc.13-work/reh1/`;
+    `rc.14-work/reh1/` to `rc.14-work/reh5/`; `rc.15-work/reh1/`;
+    `rc.16-work/reh1/` and `rc.16-work/cut/pad/reh-export/`;
+    `rc.17-work/reh1/` and `rc.17-work/recheck-b/` (which this cut's
+    old-manager probe read); `rc.18-work/reh1/` (1.5 GB) and
+    `rc.18-work/recheck-tests/` (7.3 GB); `rc.19-work/reh1/` (1.5 GB) and
+    `rc.19-work/recheck-tests/` (7.4 GB);
+  - this cut's rehearsal, `rc.20-work/reh1/` (1.5 GB), labelled rc.20. Its
+    scratch clones hold rehearsal tags named
+    `specification_methodology/v3.3.0-rc.20` and, in `rc7-repo.git` and
+    `rc10-repo.git`, the stand-in selector `specification_methodology/v3.3.0`, in
+    scratch only;
+  - `rc.20-work/rc19-src/` and `rc.20-work/src-40e729bca/` (under 1 MB
+    each), the manager sources the tests-first runs read, and
+    `rc.20-work/remedy-cases-rc19/`, `remedy-cases-rc19-b/` and
+    `remedy-cases-reh1b/`, the remedy cases' Product copies.
+
+  `rc.11/` to `rc.19/` are held unchanged and are not on this list.
+- **Publication.** The owner gives the word to push, tag or publish.
+  - The word names the digest of each record it rests on. It authorises the
+    atomic ref transaction and the upload of the seven assets.
+  - Before it, the owner's prepublication decision is needed, and
+    `qualification_record.py` must be rerun with that decision and a fresh
+    remote main. `prepare` refuses the present not-qualified record.
+  - The stand-in selector tag `specification_methodology/v3.3.0` exists
+    only in this cut's private clones `D/rc7-cut-only.git` and
+    `D/r10-repo.git`.
+
+  Rule: FOUNDATIONS, Authority kinds, and RELEASE, Immutable RC publication.
