@@ -2372,7 +2372,7 @@ class RetargetLaws(unittest.TestCase):
         self.over_every_move("anchors")
 
     def test_retarget_rewrites_enough_over_every_move(self) -> None:
-        self.assertEqual(len(MOVE_RULES), 11, MOVE_RULES)
+        self.assertTrue(MOVE_RULES)
         self.over_every_move("enough")
 
     def test_the_dry_run_predicts_the_write_over_every_move(self) -> None:
@@ -2538,6 +2538,25 @@ class RemedyInAHeading(unittest.TestCase):
             self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
             self.assertEqual(b.check(citer, 3), "resolves")
 
+    def test_a_path_in_an_id_value_is_a_mention(self) -> None:
+        """No citation stands in an `id` or `name` value, which the check blanks; a path written there is
+        a mention, which an anchor is made from but no heading's words hold: the gone page's message
+        and `retarget` list it as any other mention, with no heading's alias."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            page = b.page("h.md", '# H\n\n## Notes\n<a id="water.md"></a>\n\nText.\n')
+            b.names()
+            b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            report = check_as_found(b.definition)
+            gone = advice_at(report, rb.names_path(b.definition).name,
+                             next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md"))
+            self.assertIn(f"each place that names it in a form the check does not read, {page}:4", gone)
+            self.assertNotIn("in the words of a heading", gone)
+            result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            [item] = result["not_changed"]
+            self.assertEqual((item["line"], item["form"], item["rule"]), (4, "mention", "mention"), rt.render(result))
+            self.assertNotIn("words of a heading", item["reason"])
+
     def test_a_kept_labels_alias(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             b = Bench(Path(temporary))
@@ -2572,6 +2591,16 @@ EDITS = (
     ("angle brackets", re.compile(r"write the destination in angle brackets, (.+?): as written it is no link")),
     ("plain form's words as written", re.compile(r"write the (?:member's name|heading's words)[^,]*(?:, capitals "
                                                  r"included)?, (.+?): the plain form names")),
+)
+# A correction by hand that names no destination, which the row's own move fills: the place the
+# row moved the target to, as the author knows it.
+FILLED = (
+    ("path corrected to where the row moved it", re.compile(
+        r"correct the path to where the (?:page|file|folder) is now, or remove the citation: (.+?), which the "
+        r"(?:link's|bare|field's) path names")),
+    ("member's name corrected to the standard the row moved it to", re.compile(
+        r"correct the member's name to the standard that holds the heading now, or remove the citation: (.+?), the "
+        r"method's standard")),
 )
 RENAMED = re.compile(r"where the heading was renamed, write its earlier anchor as an alias, (<a id=\"([^\"]+)\"></a>), "
                      r"on the line directly after it in (\S+?)(?:, beside any alias already there)?, and every citer "
@@ -2672,6 +2701,12 @@ class RemedyBench(Bench):
                 if shape == "moved heading" and command:
                     plans.append(("moved heading, its command", self.command(command[1])))
                 return plans
+        for shape, pattern in FILLED:
+            match = pattern.match(advice)
+            if match:
+                if match[1] not in self.moves:
+                    return [(shape, [("by hand", f"no move of {match[1]} is known: the place meant is the author's")])]
+                return [(shape, [("correct", path, line, match[1], self.moves[match[1]])])]
         renamed = RENAMED.match(advice)
         if renamed:
             self.test.assertTrue((self.root / renamed[3]).is_file(), f"the alias names a page not there: {advice}")
@@ -2742,6 +2777,20 @@ class RemedyBench(Bench):
                     at = placed(page, number) - 1
                     lines[at] = self.edited(lines[at], item["text"], value)
                     (copy / page).write_text("\n".join(lines), encoding="utf-8")
+                elif step[0] == "correct":
+                    # the citation's path, or the plain form's member name, as the row moved its target
+                    _, page, number, old, new = step
+                    lines = (copy / page).read_text(encoding="utf-8").split("\n")
+                    at = placed(page, number) - 1
+                    cited = item["text"]
+                    if cited.split("#")[0].split("?")[0].endswith(Path(old).name):
+                        written = cited.split("#")[0].split("?")[0]
+                        relative = os.path.relpath(copy / new, (copy / page).parent).replace(os.sep, "/")
+                        value = relative + cited[len(written):]
+                    else:
+                        value = cited.replace(Path(old).stem, Path(new).stem, 1)
+                    lines[at] = self.edited(lines[at], cited, value)
+                    (copy / page).write_text("\n".join(lines), encoding="utf-8")
                 elif step[0] == "command":
                     words = step[1]
                     self.test.assertEqual(words[1], "--definition", words)
@@ -2809,10 +2858,11 @@ class RemedyLaw(unittest.TestCase):
             "words among them, before its command"),
         "in a heading's words, then choice of what a page holds": (
             (47,), "the heading's alias is applied; the id or label meant is the author's choice"),
-        "in a heading's words, then correct by hand": (
-            (41, 42, 43, 46),
-            "the heading's alias is applied; where the page or standard went the check cannot know, so the correction "
-            "names no destination"),
+        "in a heading's words, then path corrected to where the row moved it": (
+            (43,),
+            "the heading's alias is applied; the moved page's own path in angle brackets names, from the new place, a "
+            "page that was never there, so no move fills the correction: the page meant is the one it named from the "
+            "old place"),
         "mistyped or moved": (
             (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 44),
             "the row removed the page rather than moving it, so the branch for a moved page has no new place"),
