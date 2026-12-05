@@ -2,11 +2,11 @@
   "artifacts": {
     "index": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/INDEX.json",
-      "sha256": "a7a663ad154d879a876ba500d29f55621d0fd9a5e502af0aa5b5f7e96503bb4a"
+      "sha256": "96d44ad096be343fc0c000e3f5ff7ad7c149de2ff5ac819c5c72018349d3ef1f"
     },
     "provenance": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PROVENANCE.json",
-      "sha256": "fd422043e69bb225c6563f9885bd15f9717df683a5f592cd5321976940443965"
+      "sha256": "2553b494165510669d637f167aa3166f1df123572946c0a035969a669d0a1a7f"
     },
     "purpose": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PURPOSE.json",
@@ -14,10 +14,10 @@
     },
     "sources": {
       "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/SOURCES.json",
-      "sha256": "bba80baac677db3c360d79951ead3a5d6ac5e7acb158c707953ec508f078da7a"
+      "sha256": "6010e46dc6dd08d64f3a30433885269da4b4f5dd47dea86f404add74b46db3e0"
     }
   },
-  "corpus_sha256": "8e23cc0864ee4f52e21886fab8be4f623d7545a7e15a3f0521783d58f50090e0",
+  "corpus_sha256": "fa865e2c0a2473a78f4539d02fd16d732c200c5f453ded4c22ca30eec4cc9ed7",
   "description": "Construct the applicable method constraints of the selected STDO release for a pure/local Python 3.12 realization refactor under adopted DESIGN_MODULE, including its conditional ODD and UX obligations. Preserve the original family of changes to realization structure within accepted design; the request authorizes no change to public semantics or admitted domains, authority, or effects. This purpose evaluates coverage of governing method constraints before construction, not whether a particular candidate has complied with them. Concrete Product meaning, accepted design, domains, authority grants and evidence must still be acquired and applied by the task; source-complete conditional proof obligations are not claims that their future predicates already hold. Missing applicable governing law or an undecided permission actually requested remains a coverage gap. No profile is excluded merely because the implementation is pure/local. Other Product-specific or separately adopted profile law must enter through the task's exact authority packet; this index neither substitutes for it nor qualifies all STDO or every undiscovered relation. The exact source closure and independently assessed query, not this description, bound a supported coverage claim.",
   "family_guard": {
     "all": [
@@ -86,8 +86,8 @@
   },
   "id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "84091e547c63ad881f9e42a79d666bbe5e12ca84164e2cd643e2ecec7c11509f",
-    "uri": "stdo://releases/v3.3.0-rc.22/"
+    "manifest_sha256": "355aa39e7bcc5c678d0c67b7934fe5fd1e566947200d4170ded56e394f7e4adf",
+    "uri": "stdo://releases/v3.3.0-rc.23/"
   },
   "purpose_id": "python-pure-refactor/2",
   "purpose_sha256": "a810fea5426f909d6482b0ed2ba8191358a9c1e4fe5c39c1020969ebfb6ef5e2",
@@ -159,5 +159,5 @@
   ],
   "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
   "subject_id": "urn:purpose-context:corpus:stdo:python-refactoring-closure",
-  "view_sha256": "7edbc02c3b984a90f95c791ebf4b507e5c8b0098d95cd236abc7f0382c2e74a3"
+  "view_sha256": "3a48d74d4a79e918794f41c6c508cffce7e811ea569a21de5614eb34f931caee"
 }
