@@ -41,6 +41,16 @@ _UNBRACKETED = (
     "line end, which a destination in angle brackets cannot carry as written; rewrite it by hand"
 )
 
+# The domain outcomes of `retarget`, each by the name its result or its exit gives it: an item by the list it stands
+# in, a mention, which stands among the items not changed, by its rule too, a names-record change by its list in
+# `names_record`, and a run by its exit status. The design page maps each to its value of FOUNDATIONS, Results
+# once, as a total function a consumer applies; a result states the domain outcome only.
+OUTCOMES: tuple[str, ...] = (
+    "changes", "kept", "not_changed", "not_changed, mention",
+    "names_record.dropped", "names_record.recorded", "names_record.would_drop", "names_record.would_record",
+    "names_record.kept", "names_record.refused",
+    "exit 0", "exit 1", "exit 2",
+)
 
 
 @dataclass
