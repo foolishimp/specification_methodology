@@ -179,6 +179,17 @@ it with the drops, `kept` leaves it out, and `check_references` leaves it
 out of the record's breaches and names it in the not-current reason; the
 predicate skips a run limited to paths, as the record's other names are.
 
+**Slips after the cut.** The probes' first run was started from zsh,
+which does not split an unquoted variable into words, so the wrappers were
+given missing arguments; those partial outputs were deleted and every probe
+was run again under `/bin/bash`, and the outputs here are from that run. A
+new test's first fixture removed a heading whose anchor the record keeps,
+which gave a second breach; it was changed to a list item in `619908b36`
+(above). Drafts of this section were copied into `closing/` by mistake and
+removed before any commit. The design text first named "the law on
+withdrawn ids below", which the check read as an ordinal note; `99f07a8b9`
+links the section instead.
+
 **Listed, not started.** A heading that declared a removed id keeps its
 anchor in the record, so removing an id declared at a heading still needs
 `--drop <page>#<anchor>`, or an alias, before the check passes; the
