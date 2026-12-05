@@ -1423,6 +1423,122 @@ def row_39(b: Bench) -> dict:
             "record-names": "n/a"}
 
 
+def kept_label(b: Bench, page: str, line: int, result: dict | str, citer: str) -> str:
+    """What `retarget` did with a link in a heading's words whose label opens with the moved place's
+    name, and what the check says after of the link and of the citation of the heading's anchor."""
+    kept = [item for item in (result["kept"] if isinstance(result, dict) else [])
+            if (item["path"], item["line"], item["form"]) == (page, line, "label")]
+    return (f"{b.outcome(result, page, line)}{', its label kept as written and listed' if kept else ''}"
+            f"{b.status(result)}; then {b.after(page, line)}, and the heading's citer {b.check(citer, 3)}")
+
+
+def naming(b: Bench, page: str, line: int) -> str:
+    advice = advice_at(check_as_found(b.definition, store=b.store), page, line)
+    return "its message naming no command" if "`stdo" not in advice else "its message naming a command"
+
+
+def row_40(b: Bench) -> dict:
+    other = b.page("h.md", "# H\n\n## [water.md](water.md)\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [the heading](h.md#watermd).\n")
+    pool = b.page("pool.md", "# Pool\n\n## [pool.md](pool.md)\n\nText.\n")
+    pool_citer = b.page("p.md", "# P\n\nSee [the heading](pool.md#poolmd).\n")
+    dead = b.page("d.md", "# D\n\n## [gone.md](gone.md)\n\nText.\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(other, 3), b.check(pool, 3))}; dead: {b.check(dead, 3)}",
+           "--cited": same(b.cited(f"{REQ}/water.md", other, 3), b.cited(pool, pool, 3)),
+           "record-names": same(b.recorded(f"{REQ}/water.md"), b.recorded(pool))}
+    b.remove(dead)
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    first = kept_label(b, other, 3, b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md"), citer)
+    b.move(pool, f"{REQ}/lake.md")
+    second = kept_label(b, f"{REQ}/lake.md", 3, b.retarget(pool, f"{REQ}/lake.md"), pool_citer)
+    out["retarget"] = same(first, second)
+    return out
+
+
+def row_41(b: Bench) -> dict:
+    bare = b.page("h.md", "# H\n\n## Notes on water.md\n\nText.\n")
+    angle = b.page("g.md", "# G\n\n## See <water.md>\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [b](h.md#notes-on-watermd) and [a](g.md#see-watermd).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(bare, 3), b.check(angle, 3))}; after the move by hand: ",
+           "--cited": same(b.cited(f"{REQ}/water.md", bare, 3), b.cited(f"{REQ}/water.md", angle, 3)),
+           "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["check-references"] += same(*(f"{b.check(page, 3)}, {naming(b, page, 3)}" for page in (bare, angle)))
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["retarget"] = (f"{same(b.outcome(result, bare, 3), b.outcome(result, angle, 3))}{b.status(result)}; then "
+                       f"{same(b.after(bare, 3), b.check(angle, 3))}, and the heading's citer {b.check(citer, 3)}")
+    return out
+
+
+def row_42(b: Bench) -> dict:
+    method_source(b)
+    page = b.page("h.md", "# H\n\n## Under GLOSSARY, Defined terms\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [h](h.md#under-glossary-defined-terms).\n")
+    b.names()
+    glossary = "build_tenants/main/payload/standards/GLOSSARY.md"
+    lexicon = "build_tenants/main/payload/standards/LEXICON.md"
+    out = {"check-references": f"live: {b.check(page, 3)}; after the move by hand: ",
+           "--cited": b.cited(f"{glossary}#defined-terms", page, 3), "record-names": b.recorded(glossary)}
+    b.move(glossary, lexicon)
+    out["check-references"] += f"{b.check(page, 3)}, {naming(b, page, 3)}"
+    result = b.retarget(glossary, lexicon)
+    out["retarget"] = (f"{b.outcome(result, page, 3)}{b.status(result)}; then {b.after(page, 3)}, and the heading's "
+                       f"citer {b.check(citer, 3)}")
+    return out
+
+
+def row_43(b: Bench) -> dict:
+    b.file(f"{REQ}/a/notes.txt")
+    b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+    page = b.page("x.md", "# X\n\n## [the notes](notes.txt)\n\nNotes.\n\n## See <terms.md>\n\nTerms.\n", folder=f"{REQ}/a")
+    citer = b.page("c.md", "# C\n\nSee [n](a/x.md#the-notes) and [t](a/x.md#see-termsmd).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(page, 3), b.check(page, 7))}; after the move by hand: ",
+           "--cited": same(b.cited(f"{REQ}/a/notes.txt", page, 3), b.cited(f"{REQ}/a/terms.md", page, 7)),
+           "record-names": b.recorded(page)}
+    moved = f"{REQ}/b/x.md"
+    b.move(page, moved)
+    out["check-references"] += same(b.check(moved, 3), b.check(moved, 7))
+    result = b.retarget(page, moved)
+    out["retarget"] = (f"the Markdown link {b.outcome(result, moved, 3)}, the path in angle brackets "
+                       f"{b.outcome(result, moved, 7)}{b.status(result)}; then the Markdown link {b.after(moved, 3)}, "
+                       f"the path in angle brackets is a {b.check(moved, 7)}, and each heading's citer {b.check(citer, 3)}")
+    return out
+
+
+def row_44(b: Bench) -> dict:
+    b.file(f"{REQ}/assets/logo.txt")
+    page = b.page("h.md", "# H\n\n## [assets, the folder](assets/)\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [h](h.md#assets-the-folder).\n")
+    dead = b.page("d.md", "# D\n\n## [gone, the folder](gone/)\n\nText.\n")
+    b.names()
+    out = {"check-references": f"live: {b.check(page, 3)}; dead: {b.check(dead, 3)}",
+           "--cited": b.cited(f"{REQ}/assets", page, 3), "record-names": b.recorded(f"{REQ}/assets")}
+    b.remove(dead)
+    b.move(f"{REQ}/assets", f"{REQ}/media")
+    out["retarget"] = kept_label(b, page, 3, b.retarget(f"{REQ}/assets", f"{REQ}/media"), citer)
+    return out
+
+
+def row_45(b: Bench) -> dict:
+    rules = b.page("h.md", "# H\n\n## Pond rules\n\nText.\n")
+    page = b.page("n.md", "# N\n\n## See [the rules](h.md#pond-rules)\n\nText.\n\n## On h.md#pond-rules\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [l](n.md#see-the-rules) and [b](n.md#on-hmdpond-rules).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(page, 3), b.check(page, 7))}; after the rename by hand: ",
+           "--cited": same(b.cited(f"{rules}#pond-rules", page, 3), b.cited(f"{rules}#pond-rules", page, 7)),
+           "record-names": b.recorded(rules)}
+    b.page("h.md", "# H\n\n## Lake rules\n\nText.\n")
+    out["check-references"] += same(b.check(page, 3), b.check(page, 7))
+    result = b.retarget(f"{rules}#pond-rules", f"{rules}#lake-rules")
+    out["retarget"] = (f"the Markdown link {b.outcome(result, page, 3)}, the bare path {b.outcome(result, page, 7)}"
+                       f"{b.status(result)}; then the Markdown link {b.after(page, 3)}, the bare path is a "
+                       f"{b.check(page, 7)}, and each heading's citer {b.check(citer, 3)}")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -1464,7 +1580,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 40)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 46)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -1651,12 +1767,19 @@ class ScopeProperties(unittest.TestCase):
         that no command followed is reported at the names record, by its own law. Each move of `MOVES`, and a page moved by
         hand together with a file and a page its links name, the case rc.15's aside found; the page
         moved holds, too, a link dead before the move to a page the record never listed, which a page
-        of that name beside the new place makes resolve after the hand move."""
-        moves = [(old, new, link, ()) for old, new, link in self.MOVES] + [
-            (f"{REQ}/a/x.md", f"{REQ}/b/x.md", "[x](a/x.md)", (f"{REQ}/a/notes.txt", f"{REQ}/a/terms.md")),
+        of that name beside the new place makes resolve after the hand move. And rc.18's review: a
+        heading whose words hold a link to the moved page, its label the page's name, cited by its
+        anchor, on another page and on the moved page itself; the message is read at the heading's
+        link."""
+        moves = [(old, new, link, (), {}, None) for old, new, link in self.MOVES] + [
+            (f"{REQ}/a/x.md", f"{REQ}/b/x.md", "[x](a/x.md)", (f"{REQ}/a/notes.txt", f"{REQ}/a/terms.md"), {}, None),
+            (f"{REQ}/water.md", f"{REQ}/ponds.md", "[h](h.md#watermd)", (),
+             {"h.md": "# H\n\n## [water.md](water.md)\n\nText.\n"}, (f"{REQ}/h.md", 3)),
+            (f"{REQ}/pool.md", f"{REQ}/lake.md", "[p](pool.md#poolmd)", (),
+             {"pool.md": "# Pool\n\n## [pool.md](pool.md)\n\nText.\n"}, (f"{REQ}/lake.md", 3)),
         ]
-        for old, new, link, together in moves:
-            with self.subTest(old=old, new=new), tempfile.TemporaryDirectory() as temporary:
+        for old, new, link, together, pages, read_at in moves:
+            with self.subTest(old=old, new=new, read_at=read_at), tempfile.TemporaryDirectory() as temporary:
                 b = Bench(Path(temporary))
                 b.file("ROADMAP")
                 b.file("assets/logo.txt")
@@ -1666,6 +1789,8 @@ class ScopeProperties(unittest.TestCase):
                 b.file(f"{REQ}/a/notes.txt")
                 b.page("a/terms.md", "# Terms\n\n## Words\n\nWords.\n")
                 b.page("b/lost.md", "# Lost\n\nAnother page of that name.\n")
+                for name, text in pages.items():
+                    b.page(name, text)
                 page = b.page("m.md", f"# M\n\nSee {link}.\n" if not link.startswith("[w]:") else
                               f"# M\n\nSee [w].\n\n{link}\n")
                 line = 5 if link.startswith("[w]:") else 3
@@ -1682,7 +1807,7 @@ class ScopeProperties(unittest.TestCase):
                 for each in together:
                     b.move(each, moved[each])
                 keep_names_current(b.definition)
-                advice = advice_at(check_as_found(b.definition), page, line)
+                advice = advice_at(check_as_found(b.definition), *(read_at or (page, line)))
                 code, text = run_named(b.definition, advice, new_page=new)
                 keep_names_current(b.definition)
                 after = check_as_found(b.definition)
@@ -1925,7 +2050,7 @@ class RetargetNamesRecord(unittest.TestCase):
                 watched.extend([number] * b.seen)
         # every row whose retarget writes on a names record: all but rows 5, 6, 8 and 37, which refuse or run
         # the command a message names
-        self.assertGreaterEqual(len(set(watched)), 31, watched)
+        self.assertGreaterEqual(len(set(watched)), 37, watched)
 
 
 class WatchedBench(Bench):
@@ -1970,3 +2095,213 @@ class WatchedBench(Bench):
         self.test.assertNotIn(unrelated, record_values(self).pages)
         self.seen += 1
         return result
+
+
+# --- rc.18's review: a rewrite inside a heading's words -----------------------------------------
+
+def listing(result: dict) -> dict:
+    """What `retarget` lists, the same for a dry run and a write: each change, each place not changed
+    or kept, each names-record change, the count of files and the exit."""
+    names = result["names_record"]
+    return {"changes": result["changes"], "not_changed": result["not_changed"], "kept": result["kept"],
+            "files": result["files"], "exit": exit_status(result),
+            "names": {"dropped": names.get("dropped", names.get("would_drop", [])),
+                      "recorded": names.get("recorded", names.get("would_record", [])),
+                      "refused": names.get("refused", []), "kept": names.get("kept", [])}}
+
+
+class LawBench(Bench):
+    """A bench whose every `retarget` runs first as a dry run, which must write nothing, then with
+    `--write`, and holds one of two laws at it: `anchors`, `retarget` changes no anchor (every
+    Markdown or HTML page holds the same anchors after as before); or `dry run`, the dry run predicts
+    the write (the two list the same, and the write changes exactly the pages and lines the changes
+    list and the names record by exactly the listed changes)."""
+
+    PAGES = {".md", ".markdown", ".html", ".htm"}
+
+    def __init__(self, root: Path, test: unittest.TestCase, law: str) -> None:
+        super().__init__(root)
+        self.test, self.law, self.seen = test, law, 0
+
+    def files(self) -> dict[str, bytes]:
+        return {path.relative_to(self.root).as_posix(): path.read_bytes()
+                for path in sorted(self.root.rglob("*")) if path.is_file()}
+
+    def anchors(self) -> dict[str, frozenset[str] | None]:
+        targets = rb._Targets()
+        return {name: targets.anchors(self.root / name) for name in self.files()
+                if Path(name).suffix.lower() in self.PAGES}
+
+    def retarget(self, old: str, new: str | None) -> dict | str:
+        before, anchors = self.files(), self.anchors()
+        record = rb.names_path(self.definition).relative_to(self.root).as_posix()
+        values = record_values(self) if record in before else None
+        try:
+            dry = retarget(self.definition, old, new, store=self.store)
+        except StdoError:
+            dry = None
+        self.test.assertEqual(self.files(), before, "the dry run wrote")
+        result = super().retarget(old, new)
+        self.seen += 1
+        shown = rt.render(result) if isinstance(result, dict) else result
+        if self.law == "anchors":
+            self.test.assertEqual(self.anchors(), anchors, shown)
+            return result
+        if isinstance(result, str):
+            self.test.assertIsNone(dry, shown)
+            self.test.assertEqual(self.files(), before, shown)
+            return result
+        self.test.assertIsNotNone(dry, shown)
+        self.test.assertEqual(listing(dry), listing(result), shown)
+        after = self.files()
+        lines: dict[str, set[int]] = {}
+        for item in result["changes"]:
+            lines.setdefault(item["path"], set()).add(item["line"])
+        changed = {name for name in set(before) | set(after) if before.get(name) != after.get(name)} - {record}
+        self.test.assertEqual(changed, set(lines), shown)
+        for name in changed:
+            old_lines, new_lines = before[name].decode().split("\n"), after[name].decode().split("\n")
+            self.test.assertEqual(len(old_lines), len(new_lines), shown)
+            self.test.assertEqual({number for number, (one, other) in enumerate(zip(old_lines, new_lines), 1)
+                                   if one != other}, lines[name], shown)
+        names = result["names_record"]
+        if values is None or values.problem or not (names.get("dropped") or names.get("recorded")):
+            self.test.assertEqual(after.get(record), before.get(record), shown)
+        else:
+            self.test.assertEqual(after[record].decode(), rendered(self, with_changes(values, names), values), shown)
+        return result
+
+
+class RetargetLaws(unittest.TestCase):
+    """rc.18's review: `retarget` rewrote a link's label inside a heading's words, so the heading's
+    anchor changed and its citation, live before the command, turned dead; and with the heading on
+    the moved page, the dry run listed one anchor for the names record and the write recorded
+    another. The two laws, `retarget` changes no anchor and the dry run predicts the write, over every
+    move of the outcome table; the two reproductions; and the one decision the check's message and
+    `retarget` share for a citation an anchor is made from."""
+
+    maxDiff = None
+
+    def over_every_move(self, law: str) -> None:
+        seen = []
+        for number, form, *expected in ROWS:
+            if expected[OPERATIONS.index("retarget")] == "n/a":
+                continue
+            with self.subTest(row=number, law=law), tempfile.TemporaryDirectory() as temporary:
+                b = LawBench(Path(temporary), self, law)
+                globals()[f"row_{number}"](b)
+                seen.extend([number] * b.seen)
+        # every row that runs `retarget` but rows 5 and 8, which run the command a message names
+        self.assertEqual(sorted(set(seen)), [number for number, _, *expected in ROWS
+                                              if expected[OPERATIONS.index("retarget")] != "n/a"
+                                              and number not in (5, 8)])
+
+    def test_retarget_changes_no_anchor_over_every_move(self) -> None:
+        self.over_every_move("anchors")
+
+    def test_the_dry_run_predicts_the_write_over_every_move(self) -> None:
+        self.over_every_move("dry run")
+
+    def test_the_reviewers_heading_link_on_another_page(self) -> None:
+        """The heading `## [policy.md](policy.md)` on a handbook page, cited by its anchor from a
+        dispatch page; policy.md renamed by hand. The command the check names at the heading's link,
+        run as written, rewrites the link's destination and keeps its label, so the dispatch link stays
+        live, and the check passes with the record as the command leaves it."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("policy.md", "# Policy\n\nRules.\n")
+            handbook = b.page("handbook.md", "# Handbook\n\n## [policy.md](policy.md)\n\nThe policy.\n")
+            dispatch = b.page("dispatch.md", "# Dispatch\n\nSee [the policy heading](handbook.md#policymd).\n")
+            b.names()
+            b.move(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            self.assertEqual(b.check(dispatch, 3), "resolves")
+            advice = advice_at(check_as_found(b.definition), handbook, 3)
+            self.assertIn("`stdo retarget", advice)
+            code, text = run_named(b.definition, advice, new_page=f"{REQ}/governance.md")
+            self.assertEqual(code, 0, text)
+            self.assertEqual((b.root / handbook).read_text(),
+                             "# Handbook\n\n## [policy.md](governance.md)\n\nThe policy.\n", text)
+            self.assertIn(f"kept: {handbook}:3: policy.md: ", text)
+            self.assertNotIn("not changed", text)
+            report = check_as_found(b.definition)
+            self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
+            keep_names_current(b.definition)
+            self.assertEqual(b.check(dispatch, 3), "resolves")
+
+    def test_the_reviewers_heading_link_on_the_moved_page(self) -> None:
+        """The heading `## [policy.md](policy.md)` on policy.md itself, cited by its anchor from a
+        dispatch page; policy.md renamed by hand. The dry run lists the names the write records, the
+        heading's anchor among them, and the dispatch link resolves after the write."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("policy.md", "# Policy\n\n## [policy.md](policy.md)\n\nRules.\n")
+            dispatch = b.page("dispatch.md", "# Dispatch\n\nSee [the policy heading](policy.md#policymd).\n")
+            b.names()
+            b.move(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            old, new = f"{REQ}/policy.md", f"{REQ}/governance.md"
+            dry = retarget(b.definition, old, new)
+            done = retarget(b.definition, old, new, write=True)
+            self.assertEqual(listing(dry), listing(done), rt.render(done))
+            self.assertEqual(done["names_record"]["recorded"], [new, f"{new}#policy", f"{new}#policymd"], rt.render(done))
+            self.assertEqual((b.root / new).read_text(), "# Policy\n\n## [policy.md](governance.md)\n\nRules.\n")
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            report = check_as_found(b.definition)
+            self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
+            self.assertEqual(b.check(dispatch, 3), "resolves")
+
+    def test_a_citation_an_anchor_is_made_from_names_no_command(self) -> None:
+        """A bare path, a path in angle brackets and text written as a link, each in a heading's words:
+        after the page they cite is moved by hand, the check's message at each names no command, at
+        a bare path and a path in angle brackets it gives the alias (text written as a link keeps the
+        remedy of its form), the gone page's message lists each among the places to rewrite by hand,
+        and `retarget` lists each as not changed and changes no anchor; the same path in a paragraph is
+        named `retarget` and rewritten. One decision, `reference_binding._anchor_reads`, for both."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("my pond.md", "# My pond\n\nStill.\n")
+            page = b.page("h.md", "# H\n\n## Notes on water.md\n\nText.\n\n## See <water.md>\n\nText.\n\n"
+                                  "## See [p](my pond.md)\n\nText.\n\nSee water.md here.\n")
+            b.names()
+            anchors = rb._Targets().anchors(b.root / page)
+            b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            b.move(f"{REQ}/my pond.md", f"{REQ}/ponds2.md")
+            report = check_as_found(b.definition)
+            for line, anchor in ((3, "notes-on-watermd"), (7, "see-watermd"), (11, None)):
+                with self.subTest(line=line):
+                    advice = advice_at(report, page, line)
+                    self.assertNotIn("`stdo", advice)
+                    if anchor:
+                        self.assertIn(f'<a id="{anchor}"></a>', advice)
+            self.assertIn("`stdo retarget", advice_at(report, page, 15))
+            gone = advice_at(report, rb.names_path(b.definition).name,
+                             next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md"))
+            self.assertIn(f"{page}:3, {page}:7", gone)
+            result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            self.assertEqual([(item["line"], item["form"]) for item in result["not_changed"]],
+                             [(3, "path"), (7, "link")], rt.render(result))
+            self.assertEqual([item["line"] for item in result["changes"]], [15], rt.render(result))
+            written = b.retarget(f"{REQ}/my pond.md", f"{REQ}/ponds2.md")
+            self.assertEqual([item["line"] for item in written["not_changed"]], [11], rt.render(written))
+            self.assertEqual(exit_status(written), 1)
+            self.assertEqual(rb._Targets().anchors(b.root / page), anchors)
+
+    def test_a_label_that_opens_with_the_pages_name_is_no_mention(self) -> None:
+        """A link's label that opens with the cited page's name belongs to its citation: the gone page's
+        message lists it as no mention to rewrite by hand, and `retarget` relabels it in a paragraph,
+        keeps it in a heading's words, and lists neither as a mention."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("policy.md", "# Policy\n\nRules.\n")
+            page = b.page("r.md", "# R\n\n## [policy.md](policy.md)\n\nSee [policy.md](policy.md).\n")
+            b.names()
+            b.move(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            report = check_as_found(b.definition)
+            record = rb.names_path(b.definition).name
+            gone = [item for item in report["breaches"] if item["path"] == record]
+            self.assertEqual(len(gone), 1, render_text(report))
+            self.assertNotIn("in a form the check does not read", gone[0]["instead"])
+            result = b.retarget(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            self.assertEqual((result["not_changed"], exit_status(result)), ([], 0), rt.render(result))
+            self.assertEqual((b.root / page).read_text(),
+                             "# R\n\n## [policy.md](governance.md)\n\nSee [governance.md](governance.md).\n")
+            self.assertEqual([(item["line"], item["form"]) for item in result["kept"]], [(3, "label")])
