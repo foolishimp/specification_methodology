@@ -2,11 +2,11 @@
   "artifacts": {
     "index": {
       "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/INDEX.json",
-      "sha256": "fa65508a7d7c4ea4db498160a75a2aac1d6eac65cdbfe15d7521e21269a13245"
+      "sha256": "fb0ad4b3c60c7d6eab48c4fe29b40a63f4e4974367f8b131e199807d5edeba4e"
     },
     "provenance": {
       "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PROVENANCE.json",
-      "sha256": "ac50a267ce66a484799f972cde270a0fa64c0f7815a232b757e300bbdde00497"
+      "sha256": "a5c3e3a62293adec3d12f0e1f4f7dc67f2392d24bf31ade6be24d8af9fdf12df"
     },
     "purpose": {
       "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PURPOSE.json",
@@ -14,10 +14,10 @@
     },
     "sources": {
       "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/SOURCES.json",
-      "sha256": "0151d378b946609d345a81c27b9c559bdaa5e5c92dc777c2bb879dddfe505b46"
+      "sha256": "710b3030b8f9804c8d3e194ee31c063645e0d70f98331bd04cf3dcf1ddead6aa"
     }
   },
-  "corpus_sha256": "876966b4e2f47651cf9c5ecaa4a10f482e1f3f0b1401cfadb5d5663497eaaec9",
+  "corpus_sha256": "5ca9d467981d12bbd63a23a44e1e7761c7f87408daf8a4531a48a4b68cbc8af3",
   "description": "Retain the selected governing source constraints for ordinary SDLC work and incremental QA, evidence-led causal triage and lawful owner re-entry, bounded repair verification and conditional rechecks, named boundary decisions, drift and valid evidence reuse. This is predecision method-workflow constraint coverage over the stated source closure, not proof of task admission, technical design correctness, repair success, performed/independent assessment or boundary acceptance. Technical specialist and Product-specific law remains an explicit task acquisition obligation. The selected guidance belongs to the exact native method release this index binds; the caller binds its complete operative constitution and actual Product adoption. An index is not a partial constitution or an adoption decision. Exact source, purpose, index and query bind any external assessment.",
   "family_guard": {
     "all": [
@@ -67,8 +67,8 @@
   },
   "id": "stdo-sdlc-workflow",
   "method": {
-    "manifest_sha256": "9895cfdfa8140b7a34b2aab4ce6f1c72657853a98a4fb1fe9ba0e3dedd8a8918",
-    "uri": "stdo://releases/v3.3.0-rc.19/"
+    "manifest_sha256": "e02ca9b0693cb1d3fc77f6b177873eb6a2eaf1152a0458b37d1e7c21b6c99a93",
+    "uri": "stdo://releases/v3.3.0-rc.20/"
   },
   "purpose_id": "sdlc-workflow/1",
   "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -87,7 +87,7 @@
     },
     {
       "id": "PRODUCT_DEFINITION",
-      "sha256": "e6635c1d50071914e6c6fdb99e97bbf1c9395532682392d75386afcd7f1091cd"
+      "sha256": "1d818540adebbd547fcdf556d7ff783e02cf8a24066f23f0a96c84a81030e37e"
     },
     {
       "id": "IDENTITY",
@@ -124,5 +124,5 @@
   ],
   "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
   "subject_id": "urn:purpose-context:corpus:stdo:sdlc-workflow",
-  "view_sha256": "27b6bb95785f195036cbd172989498949cbd9bed9c70df9aa2c2b0bad43fd76f"
+  "view_sha256": "ce2bb52ac88c534e52ac0a0cae1e4d3205a5fab1253a0d74681b3049ed6a886a"
 }
