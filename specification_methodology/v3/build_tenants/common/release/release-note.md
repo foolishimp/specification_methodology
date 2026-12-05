@@ -471,6 +471,17 @@ listed with the reason. Changes in this cut an adopter can meet:
   page and withdraws or restores no id, lists each change, and its dry run
   lists the same; a record not as `record-names` writes it is left as it
   is, and the command exits 1.
+- `stdo retarget` renames no anchor. In a heading's words, which its anchor
+  is made from, a link's label that opens with the old page's name is kept
+  as written and listed as kept, its destination still rewritten and the
+  exit unchanged; a bare path, a path in angle brackets, text written as a
+  link and a plain form there, a moved page's own link written so among
+  them, are listed as not changed, exit 1, and the check's message at each
+  names no command and gives the alias that keeps the heading's anchor. A
+  label that opens with the cited page's name is part of its citation, and
+  no message lists it as a mention. The dry run lists what the write does:
+  both read one plan, made from the pages as the rewrites leave them, before
+  anything is written.
 - `--cited <id>` lists an id only where the check reads it as one: in the
   prose of a Markdown page, never in code, a comment, a link or a generated
   region, nor in a file that is no Markdown page; `--cited` of a heading or
@@ -513,7 +524,14 @@ locator must still name the basis's cut. `stdo adopt` and cohort update
 leave an identity alone and replace a locator with the identity of the
 schema the target ships, since a definition names its schema by its
 identity and the method's release only at the basis; the adoption plan
-names the `$schema` it writes. `stdo adopt --dry-run` refuses a target whose
+names the `$schema` it writes. A target whose definition schema has no
+`urn:` identity is a compatibility limit: there `stdo adopt` writes the
+locator `<basis uri>standards/schemas/product-definition.schema.json`, which
+the check reports as `version-in-name` at the `$schema` line, in the measure
+of a Product that has not recorded adoption of the reference rule and as a
+breach for one that has. Every release that ships the definition schema
+gives it a `urn:` identity, so only a cut built otherwise meets this limit.
+`stdo adopt --dry-run` refuses a target whose
 definition schema has another identity than the one a definition names, as
 `stdo adopt` does, before anything is installed.
 

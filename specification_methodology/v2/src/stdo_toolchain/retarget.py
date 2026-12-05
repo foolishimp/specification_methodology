@@ -9,6 +9,7 @@ never into a record, a generated region, another Product's tree or the basis.
 
 from __future__ import annotations
 
+import dataclasses
 import html
 import json
 import os
@@ -312,6 +313,21 @@ def _verify(citation: Any, decode: Any, written: str, value: str, page: Path, an
     )
 
 
+def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False) -> str:
+    """Why a rewrite in text an anchor of its page is made from is not made, and the remedy: the
+    rewrite would rename the heading's anchor and turn each citation of it dead."""
+    shown = rb._shown(path, bound.root)
+    earlier = anchor or "<earlier anchor>"
+    return (
+        f"{'the label' if label else 'it'} stands in the words of a heading, whose anchor"
+        f"{' ' + anchor if anchor else ''} is made from it, and a rewrite would rename the anchor, so it is "
+        f"{'kept as written' if label else 'not changed'}; {'to rename it, edit' if label else 'rewrite it by hand in'} "
+        f"the heading{' by hand' if label else ''}, then write the earlier anchor as an alias, {rb._alias_line(anchor)}, "
+        f"on the line directly after the heading, or run `{_command(bound)} {rb._word(shown + '#' + earlier)} "
+        f"{rb._word(shown)}#<new anchor> --write`, which rewrites the heading's citers"
+    )
+
+
 def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
     """Each page the check reads citations in, with why a rewrite there is not made: a record
     keeps the history it cites; another Product's tree is that Product's."""
@@ -400,7 +416,9 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
     for path, withheld in _citing_pages(bound, pages):
         text = pages.texts[path]
         citations, _ = rb._citations(bound, pages, path, basis_root, member, targets)
-        plan.cited[path] = [citation.span for citation in citations if citation.span is not None]
+        # a label that opens with the old place's name is part of its citation, and no mention of it
+        plan.cited[path] = [citation.span for citation in citations if citation.span is not None] + (
+            rb._label_spans(citations, move.old, text) if move.old is not None else [])
         for citation in citations:
             if citation.form not in {"link", "field", "plain", "path"}:
                 continue
@@ -445,11 +463,20 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 if citation.span is None:
                     plan.not_changed.append({**item, "reason": "its text could not be placed"})
                     continue
+                reading = rb._anchor_reading(path, text, citation.span, citation.line)
+                if reading is not None:
+                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading)})
+                    continue
                 _verify_plain(bound, citation, text, new_page, new_anchor, member, targets)
                 plan.edit(path, citation.span, new_page.stem)
                 plan.changes.append({**item, "to": f"{new_page.stem}, {citation.text.split(', ', 1)[-1]}",
                                      **({"note": reason} if reason else {})})
             else:
+                reading = rb._anchor_reading(path, text, citation.span, citation.line)
+                if reading is not None:
+                    # a path written as text in a heading's words: its rewrite would rename the anchor
+                    plan.not_changed.append({**item, "reason": _in_heading(bound, path, reading)})
+                    continue
                 written = text[citation.span[0] : citation.span[1]] if citation.span else ""
                 value, why = (_destination(citation, written, new_page, new_anchor, root) if written
                               else (None, "its text could not be placed"))
@@ -461,7 +488,12 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 if citation.label_span is not None and citation.target != new_page:
                     label = text[citation.label_span[0] : citation.label_span[1]]
                     relabelled = rb._relabel(label, citation.target.stem, new_page.stem)
-                    if relabelled is not None:
+                    reading = rb._anchor_reading(path, text, citation.label_span, citation.line)
+                    if relabelled is not None and reading is not None:
+                        # the label is in a heading's words: kept, and listed, so the anchor stays
+                        plan.kept.append({**item, "form": "label", "text": label,
+                                          "reason": _in_heading(bound, path, reading, label=True)})
+                    elif relabelled is not None:
                         plan.edit(path, citation.label_span, relabelled)
                         change["label"] = relabelled
                 plan.changes.append(change)
@@ -538,6 +570,12 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                     f"place it names {rb._shown(citation.target, bound.root)}: left as written, as a target moved "
                     "with the text")})
                 continue
+            reading = rb._anchor_reading(page, text, citation.span, citation.line)
+            if reading is not None:
+                # a path in angle brackets or text written as a link in a heading's words: re-based, it
+                # would rename the anchor
+                plan.not_changed.append({**item, "reason": _in_heading(bound, page, reading)})
+                continue
             written = text[citation.span[0] : citation.span[1]]
             value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:
@@ -587,12 +625,10 @@ def _verify_plain(bound: Any, citation: Any, text: str, new_page: Path, new_anch
         )
 
 
-def _apply(plan: _Plan, pages: Any) -> list[Path]:
-    """Write every planned edit, each file only if it is as it was read."""
-    for path in plan.edits:
-        if rb._read_text(path) != pages.texts[path]:
-            raise StdoError(f"retarget: {path} changed while it was read; run the command again")
-    written = []
+def _planned(plan: _Plan, pages: Any) -> dict[Path, str]:
+    """Each page the plan edits, as its edits leave it: the one text the dry run and the write both
+    read, for the names record and for the anchors."""
+    after: dict[Path, str] = {}
     for path, edits in sorted(plan.edits.items()):
         text = pages.texts[path]
         ordered = sorted(set(edits), reverse=True)
@@ -601,21 +637,46 @@ def _apply(plan: _Plan, pages: Any) -> list[Path]:
                 raise StdoError(f"retarget: two rewrites overlap in {path}")
         for start, end, value in ordered:
             text = text[:start] + value + text[end:]
+        after[path] = text
+    return after
+
+
+def _verify_anchors(bound: Any, pages: Any, after: dict[Path, str]) -> None:
+    """The rewrites read back as the check reads anchors: each page they edit holds, as they leave
+    it, the anchors it held. Where one does not, the command stops before it writes anything."""
+    for path, text in sorted(after.items()):
+        before, now = rb._text_anchors(path, pages.texts[path]), rb._text_anchors(path, text)
+        if before != now:
+            raise StdoError(
+                f"retarget: the rewrites of {rb._shown(path, bound.root)} would change its anchors "
+                f"({', '.join(sorted(before - now))} to {', '.join(sorted(now - before))}); nothing is written"
+            )
+
+
+def _apply(after: dict[Path, str], pages: Any) -> list[Path]:
+    """Write every planned page, each file only if it is as it was read."""
+    for path in after:
+        if rb._read_text(path) != pages.texts[path]:
+            raise StdoError(f"retarget: {path} changed while it was read; run the command again")
+    written = []
+    for path, text in sorted(after.items()):
         path.write_bytes(text.encode("utf-8"))
         written.append(path)
     return written
 
 
 def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_keys: set[str], move: _Move,
-                    moved: Any, plan: _Plan, store: Any, write: bool) -> dict[str, Any]:
+                    moved: Any, plan: _Plan, store: Any, write: bool,
+                    after: dict[Path, str]) -> tuple[dict[str, Any], str | None]:
     """What a move changes in the names record, and nothing else: each name of `drops`, which the move
     carried, leaves the old page's entry, or, for a page, the entry leaves whole; each page those names
     went to then lists every name it holds now. Every other page's entry, the ids, the withdrawn ids
     and the basis's names are written back as read, byte for byte, which the record's rendering keeps
     only for a record as `record-names` writes it: any other is left as it is, and so is the record
-    where a drop is refused, as `record-names` refuses one. With `write` the rewrite is on disk and
-    the record is written; a dry run does not count the citations the plan rewrites, so it lists the
-    changes the write makes."""
+    where a drop is refused, as `record-names` refuses one. It reads the pages before anything is
+    written, the citations the plan rewrites not counted and the pages it edits as `after` holds
+    them, in a dry run and a write alike, so the dry run lists the changes the write makes; with
+    `write` it returns the record's new text, which `retarget` writes after the pages."""
     root = bound.root
     shown_definition = rb._shown(bound.definition, root)
     done, would = ("dropped", "recorded") if write else ("would_drop", "would_record")
@@ -623,11 +684,14 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
     if rb._names_document(shown_definition, record.pages, record.ids, record.basis, record.withdrawn) != text:
         return {done: [], would: [], "refused": [
             f"{rb._shown(record.path, root)} is not as stdo record-names writes it, so none of its entries is "
-            f"changed; `stdo record-names --definition {rb._word(shown_definition)} --write` writes it again"]}
-    rewritten = set() if write else {(item["path"], item["line"], item["form"], item["text"]) for item in plan.changes}
+            f"changed; `stdo record-names --definition {rb._word(shown_definition)} --write` writes it again"]}, None
+    # a citation the plan rewrites is not counted, save where another the plan does not change reads the
+    # same (path, line, form, text), which still cites the name
+    rewritten = ({(item["path"], item["line"], item["form"], item["text"]) for item in plan.changes}
+                 - {(item["path"], item["line"], item["form"], item["text"]) for item in plan.not_changed})
     refused = [reason for key in drops if (reason := rb._drop_refusal(bound, pages, key, gone_keys, store, rewritten))]
     if refused:
-        return {done: [], would: [], "refused": refused}
+        return {done: [], would: [], "refused": refused}, None
     entries = {page: set(names) for page, names in record.pages.items()}
     receivers: set[str] = set()
     for key in drops:
@@ -647,7 +711,7 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
             holders = moved.elsewhere(each, Path(os.path.normpath(root / page)))
             if (move.new is None or move.new not in holders) and len(holders) == 1:
                 receivers.add(rb._shown(holders[0], root))
-    held, _ = rb._held_names(bound, pages, rb._Targets())
+    held, _ = rb._held_names(bound, dataclasses.replace(pages, texts={**pages.texts, **after}), rb._Targets(texts=after))
     recorded: list[str] = []
     for page in sorted(receivers):
         if page not in held:
@@ -657,11 +721,8 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
             recorded.append(page)
         recorded.extend(f"{page}#{name}" for name in sorted(held[page] - (listed or set())))
         entries[page] = (listed or set()) | held[page]
-    if write:
-        after = rb._names_document(shown_definition, entries, record.ids, record.basis, record.withdrawn)
-        if after != text:
-            record.path.write_text(after, encoding="utf-8")
-    return {done: list(drops), would: recorded, "refused": []}
+    document = rb._names_document(shown_definition, entries, record.ids, record.basis, record.withdrawn)
+    return {done: list(drops), would: recorded, "refused": []}, (document if write and document != text else None)
 
 
 def retarget(
@@ -738,13 +799,20 @@ def retarget(
             if old_shown in gone_keys:
                 kept_names.append({"name": old_shown, "reason": "still named, in a form the check does not read, at "
                                    + ", ".join(naming)})
-    if write and plan.edits:
-        written = _apply(plan, pages)
+    # one plan, read by the dry run and the write alike: the pages as the rewrites leave them, read
+    # back for their anchors, and the names record's changes from them, before anything is written
+    after = _planned(plan, pages)
+    _verify_anchors(bound, pages, after)
     # the names record drops a name the move left behind once nothing cites it, and records the
     # pages it went to as they stand; no other entry changes
     drops = sorted(plan.drops & gone_keys)
+    document = None
     if drops and record is not None:
-        names = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write)
+        names, document = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write, after)
+    if write and after:
+        written = _apply(after, pages)
+    if write and document is not None:
+        record.path.write_text(document, encoding="utf-8")
     if kept_names:
         names["kept"] = kept_names
     return {

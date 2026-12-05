@@ -738,11 +738,14 @@ another are lawful.
 A dead citation's message names the page it was resolved against and
 whether it exists; where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
-retarget command. A remedy is written in the form of the place it is for,
-and each link and command it names resolves or runs as written; a path
-outside the Product's root, and a gone page's fragment that no page holds
-and, for a page the definition declares, that the names record does not
-list under it, are corrected by hand. Every message of the check leads with the remedy that
+retarget command, unless the citation is corrected by hand. A remedy is
+written in the form of the place it is for, and each link and command it
+names resolves or runs as written; a path outside the Product's root, a
+gone page's fragment that no page holds and, for a page the definition
+declares, that the names record does not list under it, and a citation
+written as text in a heading's words, whose anchor a rewrite would rename,
+are corrected by hand, the last with the alias that keeps the heading's
+anchor. Every message of the check leads with the remedy that
 costs least: the alias to write on the line after a renamed heading of the
 Product; a heading the installed basis holds now, for a standard, which the
 Product does not edit; the link to a heading another page holds now; and
@@ -821,7 +824,12 @@ text, is left as written and listed as kept with the old place it named,
 for the author to check, since a target removed rather than moved, beside
 a namesake at the new place, looks the same; a gone page the names record
 never listed is re-based and stays reported; no link in text that did
-not move is rewritten, but a citation of the moved place. A folder's
+not move is rewritten, but a citation of the moved place. No rewrite
+renames an anchor: in a heading's words, which its anchor is made from, a
+link's label is kept as written and listed as kept, and a bare path, a path
+in angle brackets, text written as a link and a plain form are listed as
+not changed, each with the alias, or the heading's own move, that keeps the
+heading's citers once the words are edited by hand. A folder's
 move rewrites the links to the folder; a link into it is a dead citation
 whose message names its own move. Each rewrite is read back first: one that
 would change more than its path, or a plain citation whose words would bind
@@ -834,8 +842,10 @@ lists each change. It writes nothing in a record, a
 generated region, another Product's tree or the basis, lists those
 citations as kept and each mention as not changed, and exits 1 while any is
 not changed or the names record keeps or refuses a name the move left; a
-citation kept in a record does not change the exit. Without `--write` it is
-a dry run. A page the definition declares or locates moves with its fields;
+citation kept in a record, or a label kept, does not change the exit.
+Without `--write` it is a dry run, which lists what the write does: both
+read one plan, made from the pages as its rewrites leave them before
+anything is written. A page the definition declares or locates moves with its fields;
 where the new page holds no fragment the names record lists under the old,
 a citation's path alone is rewritten and the fragment is listed beside the
 change, which leaves the exit unchanged.

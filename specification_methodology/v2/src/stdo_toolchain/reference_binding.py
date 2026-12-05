@@ -2637,6 +2637,41 @@ def _section_anchors(lines: list[str]) -> list[str]:
     return anchors
 
 
+@functools.lru_cache(maxsize=1024)
+def _text_anchors(page: Path, text: str) -> frozenset[str]:
+    """The anchors a page holds when it reads as `text`, as `_Targets.anchors` reads them from disk."""
+    return _Targets(texts={page: text}).anchors(page) or frozenset()
+
+
+def _anchor_reads(page: Path, text: str, span: tuple[int, int]) -> bool:
+    """Whether an anchor of the page is made from the text at `span`: the rewrite position of a
+    span. A letter written at the end of its text, inside the angle brackets a link's destination
+    may be written in, is read through the check's own anchor function; where the page's anchors
+    then differ, a rewrite of the span would rename an anchor. A heading's words, a link's or an
+    image's label among them, make its anchor; a destination, an HTML tag and any text outside a
+    heading make none."""
+    start, end = span
+    at = end - 1 if end - start >= 2 and text[start] == "<" and text[end - 1] == ">" else end
+    return _text_anchors(page, text[:at] + "z" + text[at:]) != _text_anchors(page, text)
+
+
+def _anchor_reading(page: Path, text: str | None, span: tuple[int, int] | None, line: int) -> str | None:
+    """Where an anchor of the page is made from the text at `span`, the anchor of the heading whose
+    words hold it ("" where no heading's lines hold it); None where no anchor is made from it."""
+    if text is None or span is None or not _anchor_reads(page, text, span):
+        return None
+    lines = text.splitlines()
+    for heading, (_, anchor, _) in zip(_md.parse("\n".join(lines)).headings, _heading_names(lines)):
+        if heading.line <= line <= heading.last:
+            return anchor
+    return ""
+
+
+def _alias_line(anchor: str) -> str:
+    """The alias that keeps a heading's earlier anchor, as a message writes it."""
+    return f'<a id="{anchor or "<earlier anchor>"}"></a>'
+
+
 def _lettered(text: str) -> tuple[set[str], list[tuple[int, str, str]]]:
     """The labels a page writes at its elements, each as `<section anchor>(<letter>)`,
     and its lettered citations, each as (line, text, the label it cites). A
@@ -2741,6 +2776,9 @@ class _Targets:
     missing: frozenset[Path] = frozenset()
     # each folder's names as written, read once a run
     listings: dict[Path, frozenset[str]] = field(default_factory=dict)
+    # pages read as these texts rather than from disk: `stdo retarget` reads the pages as its
+    # rewrites leave them before it writes, so its dry run and its write read the same text
+    texts: dict[Path, str] = field(default_factory=dict)
 
     def exists(self, path: Path) -> bool:
         """Whether a file or folder is there by its name as written (`_exists`)."""
@@ -2754,7 +2792,10 @@ class _Targets:
         if page not in self.cache:
             found: set[str] | None = None
             repeated: dict[str, tuple[str, ...]] = {}
-            text = _read_text(page) if page.is_file() and self.exists(page) else None
+            if page in self.texts:
+                text = self.texts[page]
+            else:
+                text = _read_text(page) if page.is_file() and self.exists(page) else None
             if text is not None:
                 # an anchor exists where a rendered page has one: an `id`, or an `a` element's
                 # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
@@ -2816,7 +2857,8 @@ class _Targets:
         alias or an `id` or `name` attribute, as its anchor alone."""
         if page not in self.headings:
             names: list[tuple[tuple[str, ...], str]] = []
-            text = _read_text(page) if page.is_file() and _markdown(page) else None
+            text = (self.texts.get(page) if page in self.texts else _read_text(page) if page.is_file() else None) if (
+                _markdown(page)) else None
             if text is not None:
                 seen: dict[str, int] = {}
                 for _, title in _headings(text.splitlines()):
@@ -2837,7 +2879,8 @@ class _Targets:
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
         """The heading an anchor or alias names in `page`, and all of its names: its
         anchor and each alias written at it. A name no heading holds names itself."""
-        text = _read_text(page) if page.is_file() and _markdown(page) else None
+        text = (self.texts.get(page) if page in self.texts else _read_text(page) if page.is_file() else None) if (
+            _markdown(page)) else None
         for _, heading, aliases in _heading_names(text.splitlines()) if text is not None else []:
             if anchor == heading or anchor in aliases:
                 return heading, frozenset({heading, *aliases})
@@ -4304,10 +4347,24 @@ def _relabel(label: str, old: str, new: str) -> str | None:
     """A link's label for the page a citation now names: where the label opens with the
     page's name it cited before a comma, as `[allocation, Tide windows]`, or is its file name,
     the name of the page it now cites; None where it names no page so, as a word of prose."""
-    opening = re.match(r"(`?)" + re.escape(old) + r"(\.md`?(?=,\s|$)|`?(?=,\s))", label)
+    opening = _label_opening(label, old)
     if opening is None or old == new:
         return None
     return opening[1] + new + opening[2] + label[opening.end():]
+
+
+def _label_opening(label: str, old: str) -> re.Match[str] | None:
+    """Where a link's label opens with the name `old` of the page it cites, before a comma, or is
+    its file name: the label is part of its citation, which `_relabel` rewrites with it."""
+    return re.match(r"(`?)" + re.escape(old) + r"(\.md`?(?=,\s|$)|`?(?=,\s))", label)
+
+
+def _label_spans(citations: Iterable[Citation], old: Path, text: str) -> list[tuple[int, int]]:
+    """The labels of the citations of `old` that open with its name: part of their citations, so
+    neither the check's message nor `stdo retarget` lists one as a mention of `old`."""
+    return [citation.label_span for citation in citations
+            if citation.label_span is not None and citation.target == old
+            and _label_opening(text[citation.label_span[0] : citation.label_span[1]], old.stem) is not None]
 
 
 class _Moved:
@@ -4357,6 +4414,13 @@ class _Moved:
         path to the new place even where that page does not hold the anchor."""
         return not self.elsewhere(anchor, page) and (
             page not in self.declared or anchor not in self.recorded.get(page, ()))
+
+    def anchor_reading(self, citation: Citation) -> str | None:
+        """Where an anchor of the citing page is made from the citation's text, the anchor of the
+        heading that holds it: no command rewrites such a citation (`_anchor_reading`)."""
+        if citation.form not in {"link", "path", "plain"} or citation.rooted:
+            return None
+        return _anchor_reading(citation.page, self.pages.texts.get(citation.page), citation.span, citation.line)
 
     def unknown(self, target: Path) -> bool:
         """Whether a cited page is not there and the names record never listed it: it was never
@@ -4735,6 +4799,13 @@ def _dead_reason(
     where = moved(citation) if moved is not None else ""
     if citation.advice:
         return citation.advice
+    # a citation an anchor of its page is made from: no command rewrites it, since a rewrite would
+    # rename the anchor, so a message that would name one gives the hand edit and the alias instead
+    reading = getattr(moved, "anchor_reading", lambda _: None)(citation)
+    in_heading = "" if reading is None else (
+        f"correct it by hand: it stands in the words of a heading, whose anchor{' ' + reading if reading else ''} is made from them, "
+        f"so no command rewrites it; where the words change, write the earlier anchor as an alias, "
+        f"{_alias_line(reading)}, on the line directly after the heading, and every citer of the heading resolves")
     target = citation.target
     if basis_root is not None and _within(target, basis_root):
         place = "the basis's " + target.relative_to(basis_root).as_posix()
@@ -4802,6 +4873,8 @@ def _dead_reason(
                     + (f", as the basis's {HEADING_MAP} gives it" if mapped else "")
                 )
             return f"cite the standard of the method in plain words, such as {example}: " + advice
+        if in_heading:
+            return in_heading + ": " + advice
         if where:
             return where + "; " + advice
         command = getattr(moved, "command", "stdo retarget")
@@ -4829,6 +4902,8 @@ def _dead_reason(
         return (f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites every citer of "
                 "it: " + advice)
     reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
+    if where and in_heading:
+        return in_heading + ". " + reason[0].upper() + reason[1:]
     if where:
         return where + "; " + reason
     if installed:
@@ -5173,12 +5248,9 @@ def _mention_matches(
         pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name}|)#{re.escape(anchor or '')}(?![\w-])")
     else:
         pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name})(?:#([\w-]+))?(?![\w-])")
-    trees = _Trees(bound.root)
     found: list[tuple[Path, re.Match[str], int]] = []
-    for path, text in sorted(pages.texts.items()):
-        place = pages.place_of[path]
-        if place in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[place] or trees(path) != trees.root:
-            continue
+    for path in _mention_pages(bound, pages):
+        text = pages.texts[path]
         skip = _skip_lines(bound, path, text.splitlines())
         cited = spans(path)
         for match in pattern.finditer(text):
@@ -5199,6 +5271,15 @@ def _mention_matches(
     return found
 
 
+def _mention_pages(bound: Surfaces, pages: "_Pages") -> list[Path]:
+    """The pages a mention of a gone place is looked for in, in order: not a record, which keeps its
+    history, nor a page of another Product's tree."""
+    trees = _Trees(bound.root)
+    return [path for path in sorted(pages.texts)
+            if pages.place_of[path] not in SKIPPED_PLACES and "dead-citation" not in PLACE_EXEMPTIONS[pages.place_of[path]]
+            and trees(path) == trees.root]
+
+
 def _word(value: str) -> str:
     """A path or name as one word of a command a message writes: quoted for a shell where it
     holds a space or another character a shell reads, so the command runs as written."""
@@ -5207,16 +5288,26 @@ def _word(value: str) -> str:
 
 def _gone_advice(
     bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "",
-    mentions: list[str] | None = None,
+    mentions: list[str] | None = None, headings: list[str] | None = None,
 ) -> str:
     """The remedy that costs least for a name the record lists and the pages no longer hold."""
     definition = _word(_shown(bound.definition, bound.root))
-    if not name and not ident and mentions:
-        # a page that pages still name in forms the check does not read: `stdo retarget` keeps it
-        # here until they are rewritten by hand, so the message names them first
+    if not name and not ident and (mentions or headings):
+        # a page that pages still name in forms the check does not read, or in text an anchor is made
+        # from, which no command rewrites: `stdo retarget` keeps it here until they are rewritten by
+        # hand, so the message names them first
+        places = []
+        if headings:
+            places.append(
+                "each place that names it in the words of a heading, which no command rewrites since the heading's "
+                "anchor is made from them, " + ", ".join(headings[:5]) + ("…" if len(headings) > 5 else "")
+                + f", and write each such heading's earlier anchor as an alias, {_alias_line('')}, on the line "
+                "directly after it")
+        if mentions:
+            places.append("each place that names it in a form the check does not read, "
+                          + ", ".join(mentions[:5]) + ("…" if len(mentions) > 5 else ""))
         return (
-            f"rewrite by hand each place that names it in a form the check does not read, "
-            + ", ".join(mentions[:5]) + ("…" if len(mentions) > 5 else "")
+            "rewrite by hand " + "; and ".join(places)
             + f"; then, where the page moved, `stdo retarget --definition {definition} {_path_word(page)} <new page> "
             f"--write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names "
             f"--definition {definition} --write --drop {_path_word(page)}` drops it: the names record lists {page}, "
@@ -5565,8 +5656,8 @@ def check_references(
     unresolved: list[dict[str, Any]] = []
     # Each destination with a scheme or a host, listed with why it is not checked.
     unchecked: list[dict[str, Any]] = []
-    # Where each page's citations stand, which a mention of a gone page is not.
-    cited_spans: dict[Path, list[tuple[int, int]]] = {}
+    # Each page's citations, whose places a mention of a gone page is not.
+    cited: dict[Path, list[Citation]] = {}
     # The citations in plain words that name a standard of the basis the store does not hold.
     wanting = 0
     # An id citation is checked only where it has the shape of an id the Product declares;
@@ -5666,7 +5757,7 @@ def check_references(
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
-            cited_spans[path] = [citation.span for citation in citations if citation.span is not None]
+            cited[path] = citations
             for standard, names in _cited_basis(citations, targets, basis_root).items():
                 cited_basis.setdefault(standard, set()).update(names)
             # each citation once: a dead citation, a link from `/` among them, or a breach of the
@@ -5736,18 +5827,31 @@ def check_references(
                 for name in targets.anchors(path) or ():
                     holders.setdefault(name, []).append(_shown(path, bound.root))
 
-        def spans(path: Path) -> list[tuple[int, int]]:
-            if path not in cited_spans:
-                cited_spans[path] = [citation.span for citation in
-                                     _citations(bound, pages, path, basis_root, member, targets)[0]
-                                     if citation.span is not None]
-            return cited_spans[path]
+        def citations_of(path: Path) -> list[Citation]:
+            if path not in cited:
+                cited[path] = _citations(bound, pages, path, basis_root, member, targets)[0]
+            return cited[path]
+
+        def spans(old: Path) -> Any:
+            # where a page's citations stand, and the labels of its citations of `old` that open with
+            # its name: a mention of `old` is neither
+            return lambda path: [citation.span for citation in citations_of(path) if citation.span is not None] + (
+                _label_spans(citations_of(path), old, pages.texts[path]))
+
+        def in_headings(old: Path) -> list[str]:
+            # each citation of `old` in text an anchor of its page is made from, which no command rewrites
+            return [f"{_shown(path, bound.root)}:{citation.line}" for path in _mention_pages(bound, pages)
+                    for citation in citations_of(path)
+                    if citation.target == old and moved.anchor_reading(citation) is not None]
+
+        def gone_page_advice(page: str) -> str:
+            old = Path(os.path.normpath(bound.root / page))
+            return _gone_advice(bound, holders, page, mentions=[
+                f"{_shown(path, bound.root)}:{line}" for path, _, line in _mention_matches(bound, pages, old, spans(old))
+            ], headings=in_headings(old))
 
         found = [
-            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False,
-                   _gone_advice(bound, holders, page, mentions=[
-                       f"{_shown(path, bound.root)}:{line}" for path, _, line in
-                       _mention_matches(bound, pages, Path(os.path.normpath(bound.root / page)), spans)]))
+            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page))
             for page in gone.pages if chosen(Path(os.path.normpath(bound.root / page)))
         ] + [
             Breach(record_shown, record.lines.get((page, name), 1), "dead-citation", f"{page}#{name}", False,
