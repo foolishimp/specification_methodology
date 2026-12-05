@@ -3517,6 +3517,15 @@ class SectionMoves(unittest.TestCase):
         self.assertNotIn("sec", listed[old], shown)
         self.assertEqual(exit_status(result), 1, shown)
         self.assertEqual(b.check(citer, 3), "breach", shown)
+        # the check after it: the record's line dead where the name left is cited, the record not current where not
+        record = rb.names_path(b.definition).name
+        report = check_as_found(b.definition, store=b.store)
+        self.assertEqual([item["text"] for item in report["breaches"] if item["path"] == record],
+                         [f"{old}#{cited_name}"], shown)
+        reasons = [item["reason"] for item in report["invalid"] if item["path"] == record]
+        self.assertEqual(len(reasons), 1, reasons)
+        self.assertTrue(reasons[0].startswith("the names record is not current: ") and f"{old}#{rest_name}" in reasons[0]
+                        and f"{old}#{cited_name}" not in reasons[0], reasons)
 
 
 class RetargetLaws(unittest.TestCase):
@@ -4159,7 +4168,7 @@ class RemedyLaw(unittest.TestCase):
     # Each remedy shape the test cannot apply as written: the rows that print it, and why.
     NOT_MECHANICAL: dict[str, tuple[tuple[int, ...], str]] = {
         "alias at a renamed heading": (
-            (2, 3, 7, 21, 24, 31, 32, 66),
+            (2, 3, 7, 21, 24, 31, 32, 66, 81, 85),
             "the cited heading was never on the page, or was removed, so no renamed heading is known to write the "
             "alias after; the message gives the alias only where the heading was renamed"),
         "choice of what a page holds": (
@@ -4200,9 +4209,11 @@ class RemedyLaw(unittest.TestCase):
         "numbered heading, its words by hand": (
             (55, 61), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
-            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79), "the names record never listed the page, so the page meant is the author's"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79, 82),
+            "the names record never listed the page, so the page meant is the author's"),
         "never listed, its command": (
-            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79), "no move of a page the names record never listed is known"),
+            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79, 82),
+            "no move of a page the names record never listed is known"),
     }
 
     def test_each_printed_remedy_applied_as_written_over_every_row(self) -> None:
