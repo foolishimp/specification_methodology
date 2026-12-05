@@ -1,4 +1,4 @@
-# STDO 3.3.0-rc.23
+# STDO 3.3.0-rc.24
 
 Kind: release note
 
