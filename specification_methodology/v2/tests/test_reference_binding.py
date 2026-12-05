@@ -8103,15 +8103,15 @@ class WithdrawnIds(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             definition = self.product(root)
-            write(root / REQUIREMENTS / "loans.md", self.KEPT + "\n- REQ-LOAN-002: the terms.\n")
+            write(root / REQUIREMENTS / "loans.md", self.LOANS + "\n- REQ-LOAN-003: the charges.\n")
             record_names(definition, write=True)
-            write(root / REQUIREMENTS / "loans.md", self.KEPT)
+            write(root / REQUIREMENTS / "loans.md", self.LOANS)
             report = check_as_found(definition)
             self.assertEqual(report["breaches"], [], render_text(report))
             reasons = [item["reason"] for item in report["invalid"] if item["path"] == names_path(definition).name]
             self.assertEqual(len(reasons), 1, render_text(report))
             self.assertRegex(reasons[0], r"\Athe names record is not current: it holds 1 id that no page whose names "
-                                         r"it keeps declares and nothing outside a record cites, REQ-LOAN-002; `stdo "
+                                         r"it keeps declares and nothing outside a record cites, REQ-LOAN-003; `stdo "
                                          r"record-names --definition \S+ --write` withdraws it\Z")
             self.assertEqual(exit_status(report), 2)
             code, output = run_main_as_found("record-names", "--definition", str(definition), "--write")
@@ -8211,13 +8211,17 @@ class WithdrawnIds(unittest.TestCase):
             self.assertEqual(code, 1, output)
             self.assertIn("refused: REQ-LOAN-001: the names record lists no withdrawn id of that name", output)
             self.assertEqual(names_path(definition).read_bytes(), before)
-            # restored, an id no page declares is held, and reported at the record until a page declares it
+            # restored, an id no page declares and nothing cites is held, and the check reads the record as not
+            # current, since the next write withdraws it again, until a page declares it
             result = record_names(definition, write=True, restore=["REQ-LOAN-002"])
             self.assertEqual((result["restored"], result["refused"]), (["REQ-LOAN-002"], []))
             self.assertNotIn("withdrawn", self.recorded(definition))
             self.assertIn("REQ-LOAN-002", self.recorded(definition)["ids"])
-            found = [(item["path"], item["text"]) for item in check_as_found(definition)["breaches"]]
-            self.assertEqual(found, [("stdo_default.names.json", "REQ-LOAN-002")])
+            report = check_as_found(definition)
+            self.assertEqual(report["breaches"], [], render_text(report))
+            self.assertEqual([item["reason"].split(";")[0] for item in report["invalid"]],
+                             ["the names record is not current: it holds 1 id that no page whose names it keeps "
+                              "declares and nothing outside a record cites, REQ-LOAN-002"])
             # declared again at its element, it resolves
             write(root / REQUIREMENTS / "loans.md", self.LOANS)
             self.assertEqual(check_references(definition)["breaches"], [])
