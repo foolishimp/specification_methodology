@@ -802,9 +802,9 @@ a name or id leaves at the next write, listed, with no `--drop`: the name is
 dropped; the id is withdrawn, as after its declaration or its page is
 removed or its page becomes a superseded record, and never declared again.
 A page no declared surface reads keeps its entry until `stdo retarget` moves
-it or `--drop <page>` drops it. `--drop` also takes `<page>#<anchor>`,
-`<standard>#<anchor>` and `<id>`; a drop of one still cited is refused
-with its citers, and nothing is written. A page that declares a withdrawn id
+it or `--drop <page>` drops it. `--drop <page>#<anchor>`,
+`--drop <standard>#<anchor>` and `--drop <id>` drop a name or id at once;
+a drop of one still cited is refused with its citers, and nothing is written. A page that declares a withdrawn id
 is reported, and the remedy is a new id; a citation of it is dead, and its
 message names no command that would declare it. `--restore <id>` takes back
 an id withdrawn by mistake, its declaration written back. A
