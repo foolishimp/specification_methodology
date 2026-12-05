@@ -2305,3 +2305,80 @@ class RetargetLaws(unittest.TestCase):
             self.assertEqual((b.root / page).read_text(),
                              "# R\n\n## [policy.md](governance.md)\n\nSee [governance.md](governance.md).\n")
             self.assertEqual([(item["line"], item["form"]) for item in result["kept"]], [(3, "label")])
+
+
+class RemedyInAHeading(unittest.TestCase):
+    """The remedies the check and `retarget` give for a citation in a heading's words, each followed
+    as written: the hand edit with the alias on the line directly after the heading, or the
+    heading's own move. Every citer of the heading resolves after each step, and the check passes at
+    the end."""
+
+    ALIAS = '<a id="notes-on-watermd"></a>'
+
+    def gone_page_command(self, b: Bench) -> None:
+        """The command the gone page's message names, run as written, then the names record written."""
+        report = check_as_found(b.definition)
+        record = rb.names_path(b.definition).name
+        line = next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md")
+        code, text = run_named(b.definition, advice_at(report, record, line), new_page=f"{REQ}/ponds.md")
+        self.assertEqual(code, 0, text)
+        keep_names_current(b.definition)
+
+    def test_the_alias_the_check_gives(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            page = b.page("h.md", "# H\n\n## Notes on water.md\n\nText.\n")
+            citer = b.page("c.md", "# C\n\nSee [the notes](h.md#notes-on-watermd).\n")
+            b.names()
+            b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            advice = advice_at(check_as_found(b.definition), page, 3)
+            self.assertIn(f"write the earlier anchor as an alias, {self.ALIAS}, on the line directly after the "
+                          "heading, and every citer of the heading resolves", advice)
+            b.page("h.md", f"# H\n\n## Notes on ponds.md\n{self.ALIAS}\n\nText.\n")
+            self.assertEqual(b.check(citer, 3), "resolves")
+            self.gone_page_command(b)
+            report = check_as_found(b.definition)
+            self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
+            self.assertEqual(b.check(citer, 3), "resolves")
+
+    def test_the_headings_own_move_retarget_gives(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            page = b.page("h.md", "# H\n\n## Notes on water.md\n\nText.\n")
+            citer = b.page("c.md", "# C\n\nSee [the notes](h.md#notes-on-watermd).\n")
+            b.names()
+            b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+            [item] = result["not_changed"]
+            self.assertEqual((item["path"], item["line"]), (page, 3), rt.render(result))
+            self.assertIn(f"then write the earlier anchor as an alias, {self.ALIAS}, on the line directly after "
+                          "the heading, or run `stdo retarget", item["reason"])
+            b.page("h.md", "# H\n\n## Notes on ponds.md\n\nText.\n")
+            code, text = run_named(b.definition, item["reason"], new_anchor="notes-on-pondsmd")
+            self.assertEqual(code, 0, text)
+            self.assertEqual((b.root / citer).read_text(), "# C\n\nSee [the notes](h.md#notes-on-pondsmd).\n", text)
+            self.assertEqual(b.check(citer, 3), "resolves")
+            self.gone_page_command(b)
+            report = check_as_found(b.definition)
+            self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
+            self.assertEqual(b.check(citer, 3), "resolves")
+
+    def test_a_kept_labels_alias(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("policy.md", "# Policy\n\nRules.\n")
+            b.page("handbook.md", "# Handbook\n\n## [policy.md](policy.md)\n\nThe policy.\n")
+            dispatch = b.page("dispatch.md", "# Dispatch\n\nSee [the policy heading](handbook.md#policymd).\n")
+            b.names()
+            b.move(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            result = b.retarget(f"{REQ}/policy.md", f"{REQ}/governance.md")
+            [item] = result["kept"]
+            alias = '<a id="policymd"></a>'
+            self.assertIn(f"to rename it, edit the heading by hand, then write the earlier anchor as an alias, {alias}, "
+                          "on the line directly after the heading", item["reason"])
+            b.page("handbook.md", f"# Handbook\n\n## [governance.md](governance.md)\n{alias}\n\nThe policy.\n")
+            self.assertEqual(b.check(dispatch, 3), "resolves")
+            keep_names_current(b.definition)
+            report = check_as_found(b.definition)
+            self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
+            self.assertEqual(b.check(dispatch, 3), "resolves")
