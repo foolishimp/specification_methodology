@@ -4340,12 +4340,16 @@ class NamesRecord(unittest.TestCase):
             record_names(definition, write=True)
             page = root / "specification/requirements/STOCK.md"
             page.write_text(page.read_text().split("| Id |")[0])
-            found = sorted((path, kind, text) for path, _, kind, text in lines_of(check_as_found(definition)))
+            report = check_as_found(definition)
+            found = sorted((path, kind, text) for path, _, kind, text in lines_of(report))
+            # AK-2, still cited, is held and reported with its citer; AK-1, which nothing cites, is withdrawn at the
+            # next write, so the record is read as not current until then (the owner's decision of 6 December)
             self.assertEqual(found, [
                 ("specification/requirements/SHOPPING.md", "dead-citation", "AK-2"),
-                ("stdo_default.names.json", "dead-citation", "AK-1"),
                 ("stdo_default.names.json", "dead-citation", "AK-2"),
             ])
+            reasons = [item["reason"] for item in report["invalid"] if item["path"] == "stdo_default.names.json"]
+            self.assertEqual([reason.split(";")[0].rsplit(", ", 1)[-1] for reason in reasons], ["AK-1"])
             # a drop is refused while a citer remains, and takes the name once none does
             refused = record_names(definition, write=True, drop=["AK-1", "AK-2"])
             self.assertEqual((refused["written"], [item.split(":")[0] for item in refused["refused"]]), (False, ["AK-2"]))
@@ -5119,9 +5123,12 @@ class RepairsTheMessagesName(unittest.TestCase):
             write(requirements / "safety.md", "# Safety\n\nFees and rates follow the harbour's tariff.\n")
             messages = self.messages(definition)
             records = [text for (path, _), text in messages.items() if path == "stdo_default.names.json"]
-            self.assertEqual(len(records), 2, messages)  # the page, whose names go with it, and the id it declared
+            # the page, whose names go with it, and the record read as not current for the id it declared, which
+            # nothing cites and the next write withdraws (the owner's decision of 6 December)
+            self.assertEqual(len(records), 2, messages)
             for advice in records:
-                self.perform(definition, repair_from(advice.split("where it was removed on purpose")[1]))
+                self.perform(definition, repair_from(advice.split("where it was removed on purpose")[1]
+                                                     if "where it was removed on purpose" in advice else advice))
             self.passes(definition)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -5131,9 +5138,10 @@ class RepairsTheMessagesName(unittest.TestCase):
             write(requirements / "safety.md", "# Safety\n\nFees follow [the bands](billing.md#fee-bands).\n")
             messages = self.messages(definition)
             records = sorted(text for (path, _), text in messages.items() if path == "stdo_default.names.json")
-            self.assertEqual(len(records), 3, messages)  # two headings and the id
+            self.assertEqual(len(records), 3, messages)  # two headings, and the record not current for the id
             for advice in records:
-                self.perform(definition, repair_from(advice.split("where it was removed on purpose")[1]))
+                self.perform(definition, repair_from(advice.split("where it was removed on purpose")[1]
+                                                     if "where it was removed on purpose" in advice else advice))
             self.passes(definition)
 
     def test_record_names_for_a_forgotten_and_an_unreadable_record(self) -> None:
@@ -5265,6 +5273,9 @@ class RepairsTheMessagesName(unittest.TestCase):
             definition = self.project(root)
             page = root / "specification/requirements/billing.md"
             original = page.read_text()
+            # cited, the id is held and the record's message says to restore its declaration
+            safety = root / "specification/requirements/safety.md"
+            write(safety, self.SAFETY + "\nA day follows RATE-001.\n")
             write(page, original.replace("### RATE-001 Day rate\n\nA day.\n", ""))
             advice = next(text for (path, _), text in self.messages(definition).items()
                           if path == "stdo_default.names.json" and "RATE-001" in text and "restore" in text)
@@ -5272,6 +5283,13 @@ class RepairsTheMessagesName(unittest.TestCase):
                                               "page's history holds it, at the element it declared"), advice)
             self.assertNotIn("again at its element", advice)
             write(page, original)  # the line as the page's history holds it
+            self.passes(definition)
+            # nothing citing it, the record is read as not current, naming the id the next write would withdraw
+            # (the owner's decision of 6 December); the line restored before any write, the check passes
+            write(safety, self.SAFETY)
+            write(page, original.replace("### RATE-001 Day rate\n\nA day.\n", ""))
+            self.assertIn("RATE-001; `stdo record-names", self.messages(definition)[("stdo_default.names.json", 0)])
+            write(page, original)
             self.passes(definition)
 
     def test_a_member_section_number_by_the_heading_the_message_gives(self) -> None:
