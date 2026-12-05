@@ -2732,9 +2732,11 @@ def _address_change(lines: list[str], line: int, new_line: str | None = None,
     """What a remedy at `line`, in a heading's words, does to the page's addresses: the line
     rewritten as `new_line`, or, where it is None, the heading's words changed to any words, and
     `alias` written on the line directly after the heading, beside any alias already there. Returns
-    the collision, "" where none: each address that would name two elements, and each that would
-    name another element than it names now, with the elements by their lines now; and the heading's
-    anchor after the remedy."""
+    the collision, "" where none: each address that would name two elements, each that would name
+    another element than it names now, and the address of a heading whose words the remedy gives
+    the heading too, which then names the first of two headings of the same words and so no element
+    a citation can rely on (`numbered-anchor`), with the elements by their lines now; and the
+    heading's anchor after the remedy."""
     page = _md.parse("\n".join(lines))
     heading = next((found for found in page.headings if found.line <= line <= found.last), None)
     if heading is None:
@@ -2767,7 +2769,81 @@ def _address_change(lines: list[str], line: int, new_line: str | None = None,
         elif len(before.get(address, ())) == 1 and elements != before[address]:
             found.append(f"{address}, the address of {element(next(iter(before[address])))}, would name "
                          f"{element(next(iter(elements)))}")
+    # the heading given the words an earlier heading holds: that heading's address stays, but names the first of
+    # two headings of the same words, which no citation can rely on
+    words = [_anchor_slug(found_heading.title) for found_heading in _md.parse("\n".join(edited)).headings]
+    held_before = [_anchor_slug(found_heading.title) for found_heading in page.headings]
+    if index < len(words):
+        base = words[index]
+        first = words.index(base)
+        if first != index and words.count(base) > held_before.count(base) and base in before:
+            found.append(f"{base}, the address of {element(('heading', first))}, would name the first of "
+                         f"{words.count(base)} headings of the same words, with {element(('heading', index))}")
     return "; ".join(found), anchor
+
+
+def _of_form(cited: str, middle: str) -> bool:
+    """Whether `middle`, the part of an anchor a correction would write where `cited` stands, is of
+    the citation's form: for a path with a suffix, a text that ends, as an anchor reads it, with that
+    suffix and what follows the path; for an id, an id; any text for any other."""
+    path = re.split(r"[#?]", cited, maxsplit=1)[0]
+    suffix = os.path.splitext(path.rstrip("/"))[1]
+    if suffix:
+        ending = _md.slug(suffix + cited[len(path):])
+        return middle.endswith(ending) and len(middle) > len(ending)
+    if re.fullmatch(r"(?:[A-Z][A-Z0-9]*-)+[A-Z0-9]+", cited):
+        return re.fullmatch(r"(?:[a-z][a-z0-9]*-)+[a-z0-9]+", middle) is not None
+    return True
+
+
+def _written_collisions(lines: list[str], line: int, cited: str, alias: str | None = None) -> str:
+    """Where a correction writes words the check does not know, as the path to where a page is now:
+    the collisions of each correction that writes, where the citation's text `cited` stands in the
+    heading's words, a text that makes another element's address, the words around it kept. Each
+    other heading whose anchor, by its words, is the heading's words with another text there, and
+    each alias or other element whose name is, is one; each is checked as `_address_change` checks a
+    known line, the alias written too, and named with the text the correction would write. The text
+    is one of the citation's form (`_of_form`): a path's correction is a path of its suffix, what
+    follows the path kept, and an id's is an id. A text equal to `cited` writes no correction, and a
+    heading of the same words now is `_address_change`'s case of any words."""
+    page = _md.parse("\n".join(lines))
+    heading = next((found for found in page.headings if found.line <= line <= found.last), None)
+    if heading is None or not cited:
+        return ""
+    words = _md.plain(heading.title)
+    first, last = words.find(cited), words.rfind(cited)
+    if first < 0:
+        return ""
+    prefix, suffix = words[:first], words[last + len(cited):]
+    head, tail, own = _md.slug(prefix), _md.slug(suffix), _md.slug(words[first:last + len(cited)])
+    index = page.headings.index(heading)
+    names = _heading_names(lines)
+    candidates: list[tuple[str, str]] = []
+    for other_index, (other, (_, _, aliases)) in enumerate(zip(page.headings, names)):
+        if other_index == index:
+            continue
+        other_words = _md.plain(other.title)
+        written = (other_words[len(prefix):len(other_words) - len(suffix)]
+                   if other_words.lower().startswith(prefix.lower()) and other_words.lower().endswith(suffix.lower())
+                   and len(other_words) > len(prefix) + len(suffix) else None)
+        candidates.append((_anchor_slug(other.title), written or ""))
+        candidates.extend((name, "") for name in aliases)
+    held, _ = _addresses(lines)
+    candidates.extend((name, "") for name, elements in held.items() if any(kind == "element" for kind, _ in elements))
+    opening = re.match(r"^[ ]{0,3}#{1,6}(?:[ \t]+|$)", lines[heading.line - 1])
+    found: dict[str, str] = {}
+    for address, written in candidates:
+        middle = address[len(head):len(address) - len(tail)]
+        if (not address.startswith(head) or not address.endswith(tail) or len(address) <= len(head) + len(tail)
+                or middle == own or not _of_form(cited, middle)):
+            continue
+        text = written or middle
+        if text in found:
+            continue
+        change, _ = _address_change(lines, heading.line, (opening[0] if opening else "") + prefix + text + suffix, alias)
+        if change:
+            found[text] = f"where the correction writes {text}, {change}"
+    return "; ".join(found.values())
 
 
 # The corrections that write a citation's new text, each with that text: the words the heading's line
@@ -2808,17 +2884,22 @@ def _heading_remedy(reading: str, correction: str, text: str | None = None, line
     there: the alias that keeps the heading's anchor, `reading`, whatever its words become, then the
     correction by hand, since no command rewrites the citation there. The address it proposes is
     checked first, on the page's `text`: the alias, and the heading's words as the correction writes
-    them, or any words where it writes none. Where either would take an address, the remedy is the
-    correction by hand, naming the collision and the correction the citation needs."""
+    them, or any words where it writes none, and then each text the correction may write that makes
+    another element's address (`_written_collisions`). Where either would take an address, the remedy
+    is the correction by hand, naming the collision and the correction the citation needs."""
     if text is not None and line:
         lines = text.splitlines()
         value = next((match[1] for pattern in _WRITTEN_VALUE if (match := pattern.match(correction))), None)
         new_line = _edited_line(lines[line - 1], cited, value) if value and cited and line <= len(lines) else None
         change, _ = _address_change(lines, line, new_line, reading)
+        words = "as the correction writes them" if new_line is not None else "whatever they become"
+        if not change and new_line is None:
+            # words the check does not know, as the path to where the page is now: each text the correction may
+            # write that makes another element's address
+            change, words = _written_collisions(lines, line, cited, reading), "as the correction may write them"
         if change:
             return (f"correct it by hand, keeping every address: the heading's remedy, the alias {_alias_line(reading)} "
-                    f"and then the correction, written as it reads, would change the heading's words "
-                    f"{'as the correction writes them' if new_line is not None else 'whatever they become'}, and then "
+                    f"and then the correction, written as it reads, would change the heading's words {words}, and then "
                     f"{change}; keep the words the heading's anchor is made from, as a link whose label is those words "
                     f"does, or choose words no heading of the page holds and check again; the correction the citation "
                     f"needs: {correction}")
@@ -5601,7 +5682,7 @@ def _gone_advice(
                 "rewrites the words an anchor is made from")
         if colliding:
             places.append(
-                "each heading whose words name it where any rewrite of those words would take or move an address, "
+                "each heading whose words name it where a rewrite of those words would take or move an address, "
                 "keeping the words its anchor is made from, as a link whose label is those words does: "
                 + "; ".join(colliding[:5]) + ("…" if len(colliding) > 5 else ""))
         if mentions:
@@ -6188,22 +6269,27 @@ def check_references(
         def gone_page_advice(page: str) -> str:
             old = Path(os.path.normpath(bound.root / page))
             mentions = []
-            headings = [(path, citation.line, moved.anchor_reading(citation)) for path, citation in in_headings(old)]
+            headings: dict[tuple[Path, int, str], str] = {}
+            for path, citation in in_headings(old):
+                headings.setdefault((path, citation.line, moved.anchor_reading(citation)), citation.text)
             for path, match, line in _mention_matches(bound, pages, old, spans(old)):
                 # a mention in a heading's words is rewritten by hand after the heading's alias; one in an
                 # `id` or `name` value, which no heading's words hold, is any other mention
                 reading = _anchor_reading(path, pages.texts[path], match.span(), line)
                 if reading:
-                    headings.append((path, line, reading))
+                    headings.setdefault((path, line, reading), match[0])
                 else:
                     mentions.append((path, line))
-            # a heading whose words, rewritten in any words with its anchor as an alias, would take or move
-            # an address is listed apart, the collision named
+            # a heading whose words, rewritten in any words with its anchor as an alias, or in the words the
+            # correction may write, would take or move an address is listed apart, the collision named
             clean, colliding = [], []
-            for path, line, reading in sorted(set(headings)):
-                change, _ = _address_change(pages.texts[path].splitlines(), line, None, reading)
+            for (path, line, reading), written in sorted(headings.items()):
+                lines = pages.texts[path].splitlines()
+                change, _ = _address_change(lines, line, None, reading)
+                change = change or _written_collisions(lines, line, written, reading)
                 place = f"{_shown(path, bound.root)}:{line}"
-                (colliding if change else clean).append(f"{place}, where {change}" if change else place)
+                (colliding if change else clean).append(
+                    place if not change else f"{place}, {change}" if change.startswith("where ") else f"{place}, where {change}")
             return _gone_advice(bound, holders, page, mentions=[
                 f"{_shown(path, bound.root)}:{line}" for path, line in mentions
             ], headings=clean, colliding=colliding)

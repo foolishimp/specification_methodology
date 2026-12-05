@@ -340,12 +340,14 @@ def _line_edited(text: str, line: int, edits: list[tuple[int, int, str]]) -> str
 
 
 def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False, text: str | None = None, line: int = 0,
-                edits: list[tuple[int, int, str]] | None = None) -> str:
+                edits: list[tuple[int, int, str]] | None = None, cited: str = "") -> str:
     """Why a rewrite in text an anchor of its page is made from is not made, and the remedy: the
     rewrite would rename the heading's anchor and turn each citation of it dead. The rename it
     proposes is checked first, on the page's `text`: the heading's line as `edits`, the move's
     rewrites there, would leave it, or any words where none are known, and the earlier anchor as an
-    alias (`rb._address_change`). Where the rename keeps every address and its words are known, it is
+    alias (`rb._address_change`), and where none are known, each text written where `cited` stands that
+    makes another element's address (`rb._written_collisions`). Where the rename keeps every address
+    and its words are known, it is
     written with its words and their anchor; where it would take or move an address, no rename is
     proposed, a label is kept with its destination naming the new place, and any other is corrected
     by hand, each naming the collision."""
@@ -361,13 +363,16 @@ def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False, text: 
     lines = text.splitlines() if text is not None and anchor and line else None
     new_line = _line_edited(text, line, edits) if lines is not None and edits else None
     change, renamed = rb._address_change(lines, line, new_line, anchor) if lines is not None else ("", "")
+    written = False
+    if lines is not None and new_line is None and not change:
+        change, written = rb._written_collisions(lines, line, cited, anchor), True
     if change and label:
         return (f"{opening}, the destination naming the new place; it is not renamed, since renamed as the move "
                 f"would rename it, with the earlier anchor as an alias, {change}")
     if change:
         return (f"{opening}; rewrite it by hand, keeping the words the anchor is made from, as a link whose label is "
                 f"those words does, since the heading rewritten "
-                f"{'as the move would leave it' if new_line is not None else 'in any words'}, with the earlier anchor "
+                f"{'as the move would leave it' if new_line is not None else 'in the words a correction may write' if written else 'in any words'}, with the earlier anchor "
                 f"as an alias, {change}")
     if new_line is not None:
         return (f"{opening}; {'to rename it' if label else 'to rewrite it'}, rewrite the heading's line to read "
@@ -538,8 +543,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     value = _heading_value(citation, written, new_page, new_anchor, root)
                     plan.not_changed.append({**item, "reason": _in_heading(
                         bound, path, reading, text=text, line=citation.line,
-                        edits=[(citation.span[0], citation.span[1], value)] if value is not None else None),
-                        "rule": "anchor-text"})
+                        edits=[(citation.span[0], citation.span[1], value)] if value is not None else None,
+                        cited=written), "rule": "anchor-text"})
                     continue
                 value, why = (_destination(citation, written, new_page, new_anchor, root) if written
                               else (None, "its text could not be placed"))
@@ -646,8 +651,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 value = _heading_value(citation, written, target, _cited_anchor(citation))
                 plan.not_changed.append({**item, "reason": _in_heading(
                     bound, page, reading, text=text, line=citation.line,
-                    edits=[(citation.span[0], citation.span[1], value)] if value is not None else None),
-                    "rule": "anchor-text"})
+                    edits=[(citation.span[0], citation.span[1], value)] if value is not None else None,
+                    cited=written), "rule": "anchor-text"})
                 continue
             value, why = _destination(citation, written, target, _cited_anchor(citation))
             if value is None:
@@ -679,7 +684,7 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
         plan.not_changed.append({
             "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
             "reason": ("a form the check does not read; " + _in_heading(bound, path, reading, text=pages.texts[path],
-                                                                        line=line) if reading else
+                                                                        line=line, cited=match[0]) if reading else
                        "a form the check does not read, so not changed; rewrite it by hand where it names the old place"),
             "rule": "mention",
         })
