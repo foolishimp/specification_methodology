@@ -1,0 +1,39 @@
+.FF.
+======================================================================
+FAIL: test_each_command_on_each_state (test_reference_scope.RecordStates.test_each_command_on_each_state) (state='readable, with withdrawn ids or none', command='an id to withdraw')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/5f6ca9bfa-cut-src/specification_methodology/v2/tests/test_reference_scope.py", line 3859, in test_each_command_on_each_state
+    self.assertEqual(observed[column], want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the check: valid; `record-names` lists it kept and w[259 chars]none' != 'the check: the record not current, naming `record-na[115 chars]none'
++ the check: the record not current, naming `record-names --write`; `record-names` lists its withdrawal and writes nothing; `--write` withdraws it; `retarget` withdraws none
+- the check: valid; `record-names` lists it kept and writes nothing; `--write` kept it, then exit 0: keep, no longer held and reported by the check: REQ-LOAN-003
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- stdo_default.names.json is current
+- ; `retarget` withdraws none
+
+
+======================================================================
+FAIL: test_each_command_on_each_state (test_reference_scope.RecordStates.test_each_command_on_each_state) (state='merged, with conflict marks or without', command='an id to withdraw')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/tf/5f6ca9bfa-cut-src/specification_methodology/v2/tests/test_reference_scope.py", line 3859, in test_each_command_on_each_state
+    self.assertEqual(observed[column], want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the [104 chars]ite` kept it, then exit 0: keep, no longer hel[604 chars]none' != 'the [104 chars]ite` repairs the record keeping it, and the ne[48 chars]none'
++ the check: invalid, naming record-names to repair it; `record-names` lists it kept and writes nothing; `--write` repairs the record keeping it, and the next `--write` withdraws it; `retarget` withdraws none
+- the check: invalid, naming record-names to repair it; `record-names` lists it kept and writes nothing; `--write` kept it, then exit 0: keep, no longer held and reported by the check: OPS-777
+- keep, no longer held and reported by the check: REQ-LOAN-003
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- stdo_default.names.json is current
+- ; `retarget` withdraws none / the check: invalid, naming record-names to repair it; `record-names` lists it kept and writes nothing; `--write` kept it, then exit 0: keep, no longer held and reported by the check: REQ-LOAN-003
+- keep, no longer held and reported by the check: specification/requirements/loans.md#spare
+- stdo_default.names.json is current
+- ; `retarget` withdraws none
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.525s
+
+FAILED (failures=2)

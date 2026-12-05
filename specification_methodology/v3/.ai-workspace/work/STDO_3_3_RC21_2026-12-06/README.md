@@ -197,14 +197,19 @@ after the records, uncut:
 - `9335a0c0c`: three earlier tests that asserted rc.21's rule, brought to
   the owner's; `99f07a8b9`: one phrase of the design page the check read as
   an ordinal.
+- `6cbae38e0`, `40adcd5bd`, `5f6ca9bfa`, `eb61b3472`: ruling B's
+  Names-record states table gains a column for an id to withdraw, its
+  merged cell corrected to the code (the repair keeps the id; the next
+  write withdraws it), and `RecordStates` deriving it; no code changed.
 
 The probes are in `increment-probes/withdraw-one-step/`: `before-rc20/` and
 `before-rc21/` through the installed wrappers, `after-source-619908b36/`
 through the source manager of `619908b36` from a `git archive`, a source
-run. The checks after the change, by the source manager of the final
-commit, are in `after-cut/`: the manager suite, 584 tests, OK on
-`5a8c8c37b`; the frame tests, checks and sizes; the 46 tool tests; the
-payload check; the v3 design pages, names record and whole Product.
+run. The checks after the change, by the source manager, are in
+`after-cut/`: the manager suite, 584 tests, OK on `5a8c8c37b` and again on
+`eb61b3472`; the frame tests, checks and sizes; the 46 tool tests; the
+payload check and proof record; the v3 design pages, names record and whole
+Product.
 `OPEN_FOR_OWNER.md` opens with the change, its cost, the checks run after
 it and what is left.
 

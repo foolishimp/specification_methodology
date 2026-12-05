@@ -64,6 +64,20 @@ What was built, design first, then failing tests, then code:
 - `9335a0c0c`, three earlier tests brought to the owner's rule (the
   checks below), and `99f07a8b9`, one phrase of the design page that the
   check read as an ordinal.
+- Ruling B's carrier, the Names-record states table, gains a column, "an
+  id no page whose names the record keeps declares and nothing outside a
+  record cites", with a cell for each state: `6cbae38e0` the design,
+  `40adcd5bd` its merged cell corrected (below, Against ruling B),
+  `5f6ca9bfa` `RecordStates` deriving the column, and `eb61b3472` one
+  phrase the check read as an ordinal. No code changed for it: the source
+  is byte-equal to `619908b36`'s (`git diff --stat 619908b36 eb61b3472 --
+  specification_methodology/v2/src` prints nothing). Run from a `git
+  archive` of `5f6ca9bfa` with the cut's source (`480ef08e9`'s
+  `v2/src`) in place of its own (`rc.21-work/tf/5f6ca9bfa-cut-src/`), `RecordStates` fails in the new column
+  for the readable and merged states, 2 failures: there the record holding
+  the id gives no not-current reason, the id being a breach at the record,
+  and `--write` keeps it (`tests/tests-first-archive-5f6ca9bfa-on-cut-record-states.log`);
+  on the source of `619908b36` it passes.
 
 What the check prints for a removed id that nothing cites, before the
 record is written (`after-source-619908b36/removed-uncited-item.txt`):
@@ -82,17 +96,24 @@ passes. Where both a new name and an id to withdraw are pending, the reason
 names both and the command "records the names and withdraws the ids".
 
 **The cost the owner was told**, as the Executive's message states it: "a
-mistyped rename of an uncited id is withdrawn without a breach, visible
-only in the command's output and the record's diff". Run
+mistyped rename of an uncited id is withdrawn without a breach, visible only
+in the command's output and the record's diff". Run
 (`mistyped-rename-item.txt`): `- REQ-LOAN-002: rates.` rewritten as
 `- REQ-LAON-002: rates.`; after `record-names --write` the record holds
 `REQ-LAON-002` and withdraws `REQ-LOAN-002`, and the check passes, exit 0;
 on rc.20 and rc.21 the same check reports `REQ-LOAN-002` at the record,
-exit 1. Before the write, the check's not-current reason also names the id.
-At a heading the removal is not silent: the heading's anchor stays in the
-record, as any heading's name does, and the check reports it at the record
-until an alias restores it or `--drop` names it (`mistyped-rename.txt`,
-`removed-uncited.txt`, exit 1 after the write).
+exit 1. Before the write, the check's not-current reason also names the id. The
+same holds for an uncited id deleted by mistake: before the write, the check
+no longer says to restore the line, as rc.21's message at the record did; it
+reads the record as not current, and the remedy it names is the write that
+withdraws the id. The restore message is given only for an id still cited:
+`9335a0c0c` gave the id a citer to keep that test's restore message. Writing
+the line back before any write still passes the check, and after the write,
+`--restore` with the line written back takes the id back
+(`mistaken-removal.txt`). At a heading the removal is not silent: the
+heading's anchor stays in the record, as any heading's name does, and the
+check reports it at the record until an alias restores it or `--drop` names
+it (`mistyped-rename.txt`, `removed-uncited.txt`, exit 1 after the write).
 
 **One rule where rc.21 had two.** The Executive's message calls the
 superseded record's withdrawal the same rule. On rc.21 it was not: a
@@ -127,12 +148,23 @@ section are. The last exits of each:
 | `retarget` with an id to withdraw | ids and withdrawn unchanged; check 1 | ids and withdrawn unchanged; check 2, not current |
 | removed, then declared again for another requirement | write 0, held; declared again: write 0, read as its element restored; check 1, the heading's anchor only | write 0, withdrawn; declared again: write 1; check 1, a double declaration |
 
-**Against ruling B.** An unasked withdrawal is a change `record-names`
-makes to a record it can read, readable or merged. A record of another
-shape or cut short is refused before any id is judged, so no withdrawal
-writes over it, and the rebuild writes a first record, which withdraws
-none; an absent record holds no id and withdraws none on its first write.
-`RecordStates` passes unchanged in its rows.
+**Against ruling B.** An unasked withdrawal is a change `record-names` makes
+to a readable record. A record of another shape or cut short is refused
+before any id is judged, so no withdrawal writes over it, and the rebuild
+writes a first record, which withdraws none; an absent record holds no id
+and withdraws none on its first write. A merged record's repair keeps the
+id, as ruling B's repair keeps every name either side kept: while the record
+is merged, `cited_by` does not read the names it lists as gone, so the id's
+citers cannot all be listed and the predicate holds it
+(`after-cut/probe-merged.txt`: on the merged record, `cited_by` of the id
+stops with "no page declares or holds REQ-LOAN-003"). The repaired record is
+readable; the check then reads it as not current, and the next
+`record-names --write` withdraws the id. Two writes on a merged record, not
+one, is a choice for the Executive or the owner to overrule; the design
+first said the repair withdraws it, and deriving the new column found that
+the code does not (`40adcd5bd` corrects the design). The states table's
+earlier five columns are unchanged, and `RecordStates` derives the new one
+from the commands it runs.
 
 **Requirement item 2.** Its sentence "A name the pages no longer hold stays
 recorded until a drop names it" is untrue for an id now. The pending
@@ -149,10 +181,12 @@ check, which names `build_tenants/common` and so does not judge the record,
 has 0 breaches and 0 notes in 79 files (`after-cut/payload.txt`).
 
 **Checks after the change**, each run unless marked: the manager suite, 584
-tests, OK, on `5a8c8c37b` (`after-cut/whole-suite-5a8c8c37b.log`); it was
-581 at the cut: four `WithdrawnIds` tests added, one removed. Its first run
-on `619908b36` failed three tests that asserted rc.21's rule, a removed id
-nothing cites reported at the record
+tests, OK, on `5a8c8c37b` (`after-cut/whole-suite-5a8c8c37b.log`) and again
+on `eb61b3472`, after the states column
+(`after-cut/whole-suite-eb61b3472.log`); it was 581 at the cut: four
+`WithdrawnIds` tests added, one removed. Its first run on `619908b36` failed
+three tests that asserted rc.21's rule, a removed id nothing cites reported
+at the record
 (`NamesRecord.test_the_last_id_of_a_shape_removed_is_reported_with_its_citer`,
 `RepairsTheMessagesName.test_drop_a_page_a_heading_and_an_id_removed_on_purpose`,
 `RepairsTheMessagesName.test_a_lost_id_declaration_restored_as_the_message_says`);
@@ -167,11 +201,20 @@ design pages: 0 breaches, and the one note the new wording made, removed by
 `99f07a8b9`, after which the design pages were checked again
 (`after-cut/v3-design-pages-2.txt`) and `DesignCodeUnits`, `ScopeTable` and
 `RecordStates` run again (`after-cut/design-tests-after-fix.log`). The v3
-names record is current. The whole v3: 5 breaches, as at rc.21. Read, not
-run: of the code, the change touches `record_names`, `check_references` and
-the new `_withdrawable` alone; `retarget.py`, `_drop_refusal`,
-`_citers_outside_records` and `cited_by` are unchanged, so `retarget`
-withdraws no id by construction, and
+names record is current. The whole v3: 5 breaches, as at rc.21. After the
+states column (`eb61b3472`): `DesignCodeUnits`, `WithdrawnIds`,
+`ScopeTable`, `RecordStates` and `RemedyLaw`, 18 tests, pass
+(`after-cut/design-tests-after-states.log`); the v3 design pages 0 breaches
+and 0 notes, the names record current, the whole v3 5 breaches and 8 notes,
+its breach lines equal to the run before (`after-cut/v3-*-3.txt`).
+PRODUCT_DEFINITION's Reference check section is 33,612 bytes, 186 more than
+rc.21's 33,426 (`after-cut/section-bytes.txt`, by rc.13's
+`section_bytes.py`), and the payload's `proof.py record` resolves 6,724
+references with 0 unresolved, as at the cut (`after-cut/proof-after.txt`).
+Read, not run: of the code, the change touches `record_names`,
+`check_references` and the new `_withdrawable` alone; `retarget.py`,
+`_drop_refusal`, `_citers_outside_records` and `cited_by` are unchanged, so
+`retarget` withdraws no id by construction, and
 `WithdrawnIds.test_retarget_withdraws_no_id` runs it. The law on withdrawn
 ids, the `record-names` row and the check row were read against the code:
 `_withdrawable` is the only place an id leaves unasked, `record_names` takes
@@ -188,7 +231,17 @@ which gave a second breach; it was changed to a list item in `619908b36`
 (above). Drafts of this section were copied into `closing/` by mistake and
 removed before any commit. The design text first named "the law on
 withdrawn ids below", which the check read as an ordinal note; `99f07a8b9`
-links the section instead.
+links the section instead, and `eb61b3472` did the same for "the last
+column". The first archive for the states test,
+`rc.21-work/tf/5f6ca9bfa-on-cut/` (14 GB), was made from the whole tree,
+so it holds copies of the v2 and v3 `comments/codex` directories, against
+the brief's rule to exclude them on the input side. Nothing in them was
+read or listed; their presence was checked by path alone. The folder is
+left untouched, since removing it writes in those copies: the Executive or
+the owner removes it. The test was run again from
+`rc.21-work/tf/5f6ca9bfa-cut-src/`, made with those directories excluded
+in the archive's pathspec, with the same two failures; the log in
+`tests/` is from that run.
 
 **Listed, not started.** A heading that declared a removed id keeps its
 anchor in the record, so removing an id declared at a heading still needs
@@ -1727,9 +1780,11 @@ scratch.
     rc.20 and on the source manager; `rc.21-work/probe/`, `probe-bp-1/` to
     `probe-bp-4/`, `probe-hc-1/` and `probe-hc-2/` (under 100 KB each), the
     source-manager probes of ruling C; `rc.21-work/rekey-dry/` (under 1 MB);
-    `rc.21-work/tf/` (30 MB), the four `git archive` copies the tests-first
-    classes were rerun from after the cut, two of them for the one-step
-    withdrawal; `rc.21-work/d1/` (2.7 MB), that withdrawal's probe copies
+    `rc.21-work/tf/`, the `git archive` copies the tests-first classes were
+    rerun from after the cut (about 30 MB, and 62 MB for
+    `5f6ca9bfa-cut-src/`), and `tf/5f6ca9bfa-on-cut/` (14 GB), which holds
+    copies of the `comments/codex` directories and which this Worker did
+    not remove (Slips after the cut); `rc.21-work/d1/` (2.7 MB), that withdrawal's probe copies
     and source wrapper, and `rc.21-work/d2/` (124 KB), the checks after it,
     both copied into the records but for the probe copies.
 

@@ -1,0 +1,14 @@
+======================================================================
+ERROR: runTest (__main__.P.runTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.21-work/d2/probe_merged.py", line 14, in runTest
+    listing = cited_by(definition, "REQ-LOAN-003")
+  File "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v2/src/stdo_toolchain/reference_binding.py", line 6781, in cited_by
+    raise StdoError(absent)
+stdo_toolchain.errors.StdoError: --cited REQ-LOAN-003: no page declares or holds REQ-LOAN-003
+
+----------------------------------------------------------------------
+Ran 1 test in 0.051s
+
+FAILED (errors=1)
