@@ -51,7 +51,7 @@ use does not require a visual representation or Lean installation.
 
 The former `build_tenants/common-tools` family is preserved intact in the
 historical constructor archive of the 2026-11-12 Purpose Context alignment work,
-with its [exact inventory](../.ai-workspace/work/PURPOSE_CONTEXT_ALIGNMENT_2026-11-12/archive/COMMON-TOOLS.json).
+which version control does not hold, with its exact inventory, `COMMON-TOOLS.json`.
 It constructs/checks the original five-Product distribution and proof bundles;
 it is no longer a current source implementation. Historical launchers and
 receipts retain their original coordinates and hashes. Use the original exact
