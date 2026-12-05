@@ -7564,6 +7564,53 @@ class PlacesTheParserReads(unittest.TestCase):
             self.assertEqual(check_as_found(definition)["invalid"], [])
 
 
+class ParsedOnce(unittest.TestCase):
+    """rc.23's statement read (U1): the parser kept 512 texts, so a check over more pages parsed some of them
+    again. Each page's text is parsed once per process, one command: a check over more Markdown pages than that
+    cache held, and more HTML pages than the HTML page cache held, parses each text it reads once, counted at the
+    parser itself, not at its cache."""
+
+    def test_each_page_text_is_parsed_once_per_process(self) -> None:
+        import collections
+        from unittest import mock
+        from stdo_toolchain import commonmark
+
+        markdown: collections.Counter[str] = collections.Counter()
+        html: collections.Counter[str] = collections.Counter()
+        read, places = commonmark._Reader.read, commonmark._html_places
+
+        def reading(reader, text, *args, **kwargs):
+            markdown[text] += 1
+            return read(reader, text, *args, **kwargs)
+
+        def placing(text, at, *args, **kwargs):
+            if not isinstance(at, commonmark._Placer):
+                html[text] += 1  # an HTML page's own parse, which `html_page` makes; a block's is the Markdown page's
+            return places(text, at, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            for n in range(600):
+                write(root / f"{REQUIREMENTS}/p{n}.md", f"# P{n}\n\nSee [the next](p{(n + 1) % 600}.md#p{(n + 1) % 600}).\n")
+            for n in range(80):
+                write(root / f"{REQUIREMENTS}/h{n}.html",
+                      f'<html><body>\n<p id="h{n}"><a href="p{n}.md#p{n}">p</a></p>\n</body></html>\n')
+            record_names(definition, write=True)
+            commonmark.parse.cache_clear()
+            commonmark.html_page.cache_clear()
+            with mock.patch.object(commonmark._Reader, "read", reading), \
+                    mock.patch.object(commonmark, "_html_places", placing):
+                report = check_as_found(definition)
+        self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+        self.assertGreater(len(markdown), 600)
+        self.assertGreaterEqual(len(html), 80)
+        # each text the check parsed, parsed once: a text parsed twice is named by its opening
+        self.assertEqual({text[:80] for text, count in markdown.items() if count > 1}, set())
+        self.assertEqual({text[:80] for text, count in html.items() if count > 1}, set())
+
+
 REQUIREMENTS = "specification/requirements"
 # a binary file: a PNG's signature, which holds a NUL byte
 PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
