@@ -3571,20 +3571,25 @@ class CoreValues(unittest.TestCase):
         # each item outcome is a list the operation's result holds as the code emits it, and no result names a value
         with tempfile.TemporaryDirectory() as temporary:
             b = Bench(Path(temporary))
-            b.page("c.md", "# C\n\nSee [w](water.md#pond-water) and [g](gone.md).\n\n"
-                           "Copied from `specification/requirements/water.md`.\n")
+            b.page("lake.md", "# Lake\n\nStill.\n")
+            b.page("c.md", "# C\n\nSee [w](water.md#pond-water) and [g](gone.md).\n\nSee [l](lake.md).\n\n"
+                           "Copied from `specification/requirements/lake.md`.\n")
             b.names()
             results = {"check-references": [check_as_found(b.definition, store=b.store)],
                        "--cited": [cited_by(b.definition, f"{REQ}/water.md", store=b.store)],
                        "record-names": [record_names(b.definition, write=False, store=b.store)]}
+            # names to drop and record, a dry run and a write; then a page a mention keeps
             b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
-            results["retarget"] = [retarget(b.definition, f"{REQ}/water.md", f"{REQ}/ponds.md", store=b.store),
-                                   retarget(b.definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=True,
-                                            store=b.store)]
+            results["retarget"] = [retarget(b.definition, f"{REQ}/water.md", f"{REQ}/ponds.md", write=written,
+                                            store=b.store) for written in (False, True)]
+            b.move(f"{REQ}/lake.md", f"{REQ}/lakes.md")
+            results["retarget"].append(retarget(b.definition, f"{REQ}/lake.md", f"{REQ}/lakes.md", write=True,
+                                                store=b.store))
+            # a record not as `record-names` writes it: a drop refused
             record = rb.names_path(b.definition)
             write(record, record.read_text(encoding="utf-8").replace("\n", "\n\n", 1))
-            b.move(f"{REQ}/ponds.md", f"{REQ}/lakes.md")
-            results["retarget"].append(retarget(b.definition, f"{REQ}/ponds.md", f"{REQ}/lakes.md", store=b.store))
+            b.move(f"{REQ}/ponds.md", f"{REQ}/pools.md")
+            results["retarget"].append(retarget(b.definition, f"{REQ}/ponds.md", f"{REQ}/pools.md", store=b.store))
         for operation, outcomes in declared.items():
             for outcome in outcomes:
                 if outcome.startswith("exit "):
