@@ -7567,8 +7567,8 @@ class PlacesTheParserReads(unittest.TestCase):
 class ParsedOnce(unittest.TestCase):
     """rc.23's statement read (U1): the parser kept 512 texts, so a check over more pages parsed some of them
     again. Each page's text is parsed once per process, one command: a check over more Markdown pages than that
-    cache held, and more HTML pages than the HTML page cache held, parses each text it reads once, counted at the
-    parser itself, not at its cache."""
+    cache held, and more HTML pages than the HTML page cache held, each HTML page cited by its anchor, parses each
+    text it reads once, counted at the parser itself, not at its cache."""
 
     def test_each_page_text_is_parsed_once_per_process(self) -> None:
         import collections
@@ -7593,7 +7593,10 @@ class ParsedOnce(unittest.TestCase):
             definition = product(root)
             record_adoption(definition)
             for n in range(600):
-                write(root / f"{REQUIREMENTS}/p{n}.md", f"# P{n}\n\nSee [the next](p{(n + 1) % 600}.md#p{(n + 1) % 600}).\n")
+                # each page cites the next page's heading and an HTML page's element, whose anchors the check reads
+                # from the HTML page's text again where it resolves the citation
+                write(root / f"{REQUIREMENTS}/p{n}.md", f"# P{n}\n\nSee [the next](p{(n + 1) % 600}.md#p{(n + 1) % 600}) "
+                                                         f"and [its page](h{n % 80}.html#h{n % 80}).\n")
             for n in range(80):
                 write(root / f"{REQUIREMENTS}/h{n}.html",
                       f'<html><body>\n<p id="h{n}"><a href="p{n}.md#p{n}">p</a></p>\n</body></html>\n')
