@@ -18,6 +18,7 @@ import io
 import json
 import os
 import re
+import shlex
 import shutil
 import tempfile
 import unittest
@@ -184,7 +185,7 @@ class ScopeFindings(unittest.TestCase):
         """Ruling 5 as the Executive amended it (C1): a moved page's own relative link that was dead
         before the move is re-based like a live one, so it keeps naming the same missing target and
         stays reported; no link of the moved text comes to resolve to another page because the page
-        moved. The named-command law, stated against the state before the move, holds here:
+        moved. The printed-remedy law, stated against the state before the move, holds here:
         `lost.md`, a page the names record never listed, was dead before the move, resolves after
         the hand move only by an accident of it, to `b/lost.md`, and is dead again after the command
         the message names, as before the move."""
@@ -1432,9 +1433,31 @@ def kept_label(b: Bench, page: str, line: int, result: dict | str, citer: str) -
             f"{b.status(result)}; then {b.after(page, line)}, and the heading's citer {b.check(citer, 3)}")
 
 
+# The heading's remedy, as the design page writes it: the alias that keeps the heading's anchor, then
+# the correction by hand.
+HEADING_REMEDY = re.compile(
+    r"first keep the heading's anchor: write (<a id=\"([^\"]+)\"></a>) on the line directly after the heading, "
+    r"beside any alias already there, since the citation stands in its words and no command rewrites it; then (.+)\Z",
+    re.S)
+
+
 def naming(b: Bench, page: str, line: int) -> str:
     advice = advice_at(check_as_found(b.definition, store=b.store), page, line)
-    return "its message naming no command" if "`stdo" not in advice else "its message naming a command"
+    kept = "keeping the heading's anchor and " if HEADING_REMEDY.match(advice) else ""
+    return f"its message {kept}naming {'no command' if '`stdo' not in advice else 'a command'}"
+
+
+def named(b: Bench, page: str, lines: tuple[int, ...], new: str) -> str:
+    """`retarget` as the message at each line names it, the new place given, run once where every line
+    names the same command; what it did at each line, and what the check says after."""
+    report = check_as_found(b.definition, store=b.store)
+    commands = {tuple(repair_from(advice_at(report, page, line), new_page=new)) for line in lines}
+    if len(commands) != 1:
+        return f"{len(commands)} commands"
+    words = [word for word in next(iter(commands))[3:] if not word.startswith("--")]
+    result = b.retarget(words[0], words[1])
+    return (f"by the command the message names: {same(*(b.outcome(result, page, line) for line in lines))}"
+            f"{b.status(result)}; then {same(*(b.after(page, line) for line in lines))}")
 
 
 def row_40(b: Bench) -> dict:
@@ -1458,17 +1481,21 @@ def row_40(b: Bench) -> dict:
 
 def row_41(b: Bench) -> dict:
     bare = b.page("h.md", "# H\n\n## Notes on water.md\n\nText.\n")
-    angle = b.page("g.md", "# G\n\n## See <water.md>\n\nText.\n")
-    citer = b.page("c.md", "# C\n\nSee [b](h.md#notes-on-watermd) and [a](g.md#see-watermd).\n")
+    angle = b.page("g.md", '# G\n\n## See <water.md>\n<a id="older-see"></a>\n\nText.\n')
+    fragment = b.page("f.md", "# F\n\n## Notes on water.md#pond-water\n\nText.\n")
+    pages = (bare, angle, fragment)
+    citer = b.page("c.md", "# C\n\nSee [b](h.md#notes-on-watermd), [a](g.md#see-watermd), [o](g.md#older-see) and "
+                           "[f](f.md#notes-on-watermdpond-water).\n")
     b.names()
-    out = {"check-references": f"live: {same(b.check(bare, 3), b.check(angle, 3))}; after the move by hand: ",
-           "--cited": same(b.cited(f"{REQ}/water.md", bare, 3), b.cited(f"{REQ}/water.md", angle, 3)),
+    out = {"check-references": f"live: {same(*(b.check(page, 3) for page in pages))}; after the move by hand: ",
+           "--cited": same(*(b.cited(f"{REQ}/water.md", page, 3) for page in pages)),
            "record-names": b.recorded(f"{REQ}/water.md")}
     b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
-    out["check-references"] += same(*(f"{b.check(page, 3)}, {naming(b, page, 3)}" for page in (bare, angle)))
+    out["check-references"] += same(*(f"{b.check(page, 3)}, {naming(b, page, 3)}" for page in pages))
     result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
-    out["retarget"] = (f"{same(b.outcome(result, bare, 3), b.outcome(result, angle, 3))}{b.status(result)}; then "
-                       f"{same(b.after(bare, 3), b.check(angle, 3))}, and the heading's citer {b.check(citer, 3)}")
+    out["retarget"] = (f"{same(*(b.outcome(result, page, 3) for page in pages))}{b.status(result)}; then "
+                       f"{same(b.after(bare, 3), b.check(angle, 3), b.check(fragment, 3))}, and the heading's citer "
+                       f"{b.check(citer, 3)}")
     return out
 
 
@@ -1539,6 +1566,97 @@ def row_45(b: Bench) -> dict:
     return out
 
 
+def row_46(b: Bench) -> dict:
+    pond = b.page("my pond.md", "# My pond\n\nStill.\n")
+    page = b.page("h.md", "# H\n\n## See [p](my pond.md)\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [h](h.md#see-pmy-pondmd).\n")
+    b.names()
+    out = {"check-references": f"page there: {b.check(page, 3)}, {naming(b, page, 3)}; after the move by hand: ",
+           "--cited": b.cited(pond, page, 3), "record-names": b.recorded(pond)}
+    b.move(pond, f"{REQ}/ponds2.md")
+    out["check-references"] += f"{b.check(page, 3)}, {naming(b, page, 3)}"
+    result = b.retarget(pond, f"{REQ}/ponds2.md")
+    out["retarget"] = (f"{b.outcome(result, page, 3)}{b.status(result)}; then {b.after(page, 3)}, and the heading's "
+                       f"citer {b.check(citer, 3)}")
+    return out
+
+
+def row_47(b: Bench) -> dict:
+    b.page("fees.md", "# Fees\n\n## REQ-001 Fees\n\nPay.\n")
+    page = b.page("h.md", "# H\n\n## Under REQ-001 rules\n\nText.\n\n## By premise (a)\n\n"
+                          "Its premises are: (a) one outcome.\n")
+    dead = b.page("d.md", "# D\n\n## Under REQ-999 rules\n\nText.\n\n## By premise (c)\n\n"
+                          "Its premises are: (a) one outcome.\n")
+    b.page("c.md", "# C\n\nSee [i](d.md#under-req-999-rules) and [l](d.md#by-premise-c).\n")
+    b.names()
+    return {"check-references": (f"live: {same(b.judged(page, 3), b.judged(page, 7))}; dead: "
+                                 f"{same(b.judged(dead, 3), b.judged(dead, 7))}, "
+                                 f"{same(naming(b, dead, 3), naming(b, dead, 7))}"),
+            "--cited": b.cited("REQ-001", page, 3), "retarget": "n/a", "record-names": "n/a"}
+
+
+def row_48(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## [water.md](water.md#pond-water)\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [h](h.md#watermd).\n")
+    b.names()
+    out = {"check-references": f"live: {b.check(page, 3)}; after the move by hand: ",
+           "--cited": b.cited(f"{REQ}/water.md#pond-water", page, 3), "record-names": b.recorded(f"{REQ}/water.md")}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    advice = advice_at(check_as_found(b.definition, store=b.store), page, 3)
+    printed = re.match(r"write \[([^\]]*)\]\(", advice)
+    out["check-references"] += (f"{b.check(page, 3)}, the link its message writes "
+                                f"{'keeping the label as written' if printed and printed[1] == 'water.md' else 'relabelled'}")
+    out["retarget"] = kept_label(b, page, 3, b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md"), citer)
+    return out
+
+
+def row_49(b: Bench) -> dict:
+    page = b.page("h.md", "# H\n\n## Notes on `water.md`\n\nText.\n")
+    citer = b.page("c.md", "# C\n\nSee [h](h.md#notes-on-watermd).\n")
+    b.names()
+    out = {"check-references": f"{b.check(page, 3)}; after the move by hand, ",
+           "--cited": b.cited(f"{REQ}/water.md", page, 3), "record-names": "n/a"}
+    b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    report = check_as_found(b.definition, store=b.store)
+    record = rb.names_path(b.definition).name
+    gone = advice_at(report, record, next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md"))
+    headings = re.search(r"each place that names it in the words of a heading, (.*?), after writing that heading's "
+                         r"anchor as an alias", gone)
+    out["check-references"] += ("listed by the gone page's message with the heading's alias"
+                                if headings and f"{page}:3" in headings[1].split(", ") else "listed as a mention")
+    result = b.retarget(f"{REQ}/water.md", f"{REQ}/ponds.md")
+    out["retarget"] = f"{b.outcome(result, page, 3)}{b.status(result)}, and the heading's citer {b.check(citer, 3)}"
+    return out
+
+
+def row_50(b: Bench) -> dict:
+    method_source(b)
+    glossary = "build_tenants/main/payload/standards/GLOSSARY.md"
+    lexicon = "build_tenants/main/payload/standards/LEXICON.md"
+    page = b.page("r.md", "# R\n\nUnder GLOSSARY, Defined terms apply.\n\n"
+                          "See [the terms](../../build_tenants/main/payload/standards/GLOSSARY.md#defined-terms).\n")
+    b.names()
+    out = {"check-references": f"live: {same(b.check(page, 3), b.check(page, 5))}; after the move by hand: ",
+           "--cited": same(b.cited(f"{glossary}#defined-terms", page, 3), b.cited(f"{glossary}#defined-terms", page, 5)),
+           "record-names": b.recorded(glossary)}
+    b.move(glossary, lexicon)
+    out["check-references"] += same(*(f"{b.check(page, line)}, {naming(b, page, line)}" for line in (3, 5)))
+    out["retarget"] = named(b, page, (3, 5), lexicon)
+    return out
+
+
+def row_51(b: Bench) -> dict:
+    pond = b.page("my pond.md", "# My pond\n\nStill.\n")
+    page = b.page("r.md", "# R\n\nSee [p](my pond.md) here.\n")
+    b.names()
+    out = {"check-references": f"page there: {b.check(page, 3)}, {naming(b, page, 3)}; after the move by hand: ",
+           "--cited": b.cited(pond, page, 3), "record-names": b.recorded(pond)}
+    b.move(pond, f"{REQ}/ponds2.md")
+    out["check-references"] += f"{b.check(page, 3)}, {naming(b, page, 3)}"
+    out["retarget"] = named(b, page, (3,), f"{REQ}/ponds2.md")
+    return out
+
+
 def observe(number: int) -> dict:
     with tempfile.TemporaryDirectory() as temporary:
         return globals()[f"row_{number}"](Bench(Path(temporary)))
@@ -1580,7 +1698,7 @@ class ScopeTable(unittest.TestCase):
     def test_the_design_page_is_the_tables_one_source(self) -> None:
         """The outcome table has one source, the design page: the rows run here are read from it,
         each with its six cells, and this module writes none of them."""
-        self.assertEqual([row[0] for row in ROWS], list(range(1, 46)))
+        self.assertEqual([row[0] for row in ROWS], list(range(1, 52)))
         self.assertTrue(all(len(row) == 6 for row in ROWS), ROWS)
         source = Path(__file__).read_text(encoding="utf-8")
         self.assertEqual([form for _, form, *_ in ROWS if form in source], [])
@@ -1760,7 +1878,7 @@ class ScopeProperties(unittest.TestCase):
     ]
 
     def test_no_command_a_message_names_turns_a_live_citation_dead(self) -> None:
-        """The named-command law, against the state before the move as the names record witnesses
+        """The printed-remedy law for a command, against the state before the move as the names record witnesses
         it: after the move by hand and each command a message names, run as written, no citation
         that resolved before the move is dead, each read at its page's new place, and the count of
         dead citations on the Product's pages is no higher than before the move; a page moved by hand
@@ -2133,6 +2251,8 @@ class LawBench(Bench):
                 if Path(name).suffix.lower() in self.PAGES}
 
     def retarget(self, old: str, new: str | None) -> dict | str:
+        if self.law == "enough":
+            return self.enough(old, new)
         before, anchors = self.files(), self.anchors()
         record = rb.names_path(self.definition).relative_to(self.root).as_posix()
         values = record_values(self) if record in before else None
@@ -2172,6 +2292,58 @@ class LawBench(Bench):
         return result
 
 
+    def enough(self, old: str, new: str | None) -> dict | str:
+        """`retarget` rewrites enough: each citation of the old place the check reads before the
+        command, as `--cited` of the old place lists it, names after the write the new place, or, where
+        none is named, resolves; unless the command lists it as kept or not changed under a rule the
+        design page's Move items declare. Each item kept or not changed carries such a rule."""
+        try:
+            citers = {(item["path"], item["line"]) for item in cited_by(self.definition, old, store=self.store)["citations"]}
+        except StdoError:
+            citers = set()
+        result = super().retarget(old, new)
+        self.seen += 1
+        if isinstance(result, str):
+            return result
+        shown = rt.render(result)
+        rules = MOVE_RULES
+        listed = set()
+        for item in result["kept"] + result["not_changed"]:
+            self.test.assertIn(item.get("rule"), rules, f"{item}\n{shown}")
+            listed.add((item["path"], item["line"]))
+
+        def at_new(path: str) -> str:
+            # a citer on the moved page, or under a moved folder, is read at its new place
+            return new + path[len(old):] if new and (path == old or path.startswith(old.rstrip("/") + "/")) else path
+
+        if new is not None:
+            try:
+                naming = {(item["path"], item["line"]) for item in cited_by(self.definition, new, store=self.store)["citations"]}
+            except StdoError:
+                naming = set()
+        report = check_as_found(self.definition, store=self.store)
+        dead = {(item["path"], item["line"]) for item in report["breaches"] if item["kind"] == "dead-citation"}
+        for path, line in sorted(citers):
+            place = (at_new(path), line)
+            if (path, line) in listed or place in listed:
+                continue
+            if new is not None:
+                self.test.assertIn(place, naming, f"{path}:{line} names no new place\n{shown}")
+            else:
+                self.test.assertNotIn(place, dead, f"{path}:{line} is dead\n{shown}")
+        return result
+
+
+def move_rules(page: Path | None = None) -> set[str]:
+    """The rules the design page's Move items declare for an item kept or not changed."""
+    text = (page or DESIGN_PAGE).read_text(encoding="utf-8")
+    table = text.split("\n### Move items\n", 1)[1].split("\n## ", 1)[0]
+    return {match[1] for match in re.finditer(r"^\|[^|\n]*\| `([a-z-]+)` \| (?:kept|not changed)", table, re.M)}
+
+
+MOVE_RULES = move_rules()
+
+
 class RetargetLaws(unittest.TestCase):
     """rc.18's review: `retarget` rewrote a link's label inside a heading's words, so the heading's
     anchor changed and its citation, live before the command, turned dead; and with the heading on
@@ -2198,6 +2370,10 @@ class RetargetLaws(unittest.TestCase):
 
     def test_retarget_changes_no_anchor_over_every_move(self) -> None:
         self.over_every_move("anchors")
+
+    def test_retarget_rewrites_enough_over_every_move(self) -> None:
+        self.assertEqual(len(MOVE_RULES), 11, MOVE_RULES)
+        self.over_every_move("enough")
 
     def test_the_dry_run_predicts_the_write_over_every_move(self) -> None:
         self.over_every_move("dry run")
@@ -2251,9 +2427,9 @@ class RetargetLaws(unittest.TestCase):
 
     def test_a_citation_an_anchor_is_made_from_names_no_command(self) -> None:
         """A bare path, a path in angle brackets and text written as a link, each in a heading's words:
-        after the page they cite is moved by hand, the check's message at each names no command, at
-        a bare path and a path in angle brackets it gives the alias (text written as a link keeps the
-        remedy of its form), the gone page's message lists each among the places to rewrite by hand,
+        after the page they cite is moved by hand, the check's message at each names no command and
+        gives the heading's remedy, the alias first, the gone page's message lists each among the
+        places to rewrite by hand,
         and `retarget` lists each as not changed and changes no anchor; the same path in a paragraph is
         named `retarget` and rewritten. One decision, `reference_binding._anchor_reads`, for both."""
         with tempfile.TemporaryDirectory() as temporary:
@@ -2266,12 +2442,11 @@ class RetargetLaws(unittest.TestCase):
             b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
             b.move(f"{REQ}/my pond.md", f"{REQ}/ponds2.md")
             report = check_as_found(b.definition)
-            for line, anchor in ((3, "notes-on-watermd"), (7, "see-watermd"), (11, None)):
+            for line, anchor in ((3, "notes-on-watermd"), (7, "see-watermd"), (11, "see-pmy-pondmd")):
                 with self.subTest(line=line):
                     advice = advice_at(report, page, line)
                     self.assertNotIn("`stdo", advice)
-                    if anchor:
-                        self.assertIn(f'<a id="{anchor}"></a>', advice)
+                    self.assertRegex(advice, f'^first keep the heading\'s anchor: write <a id="{anchor}"></a>')
             self.assertIn("`stdo retarget", advice_at(report, page, 15))
             gone = advice_at(report, rb.names_path(b.definition).name,
                              next(item["line"] for item in report["breaches"] if item["text"] == f"{REQ}/water.md"))
@@ -2332,8 +2507,8 @@ class RemedyInAHeading(unittest.TestCase):
             b.names()
             b.move(f"{REQ}/water.md", f"{REQ}/ponds.md")
             advice = advice_at(check_as_found(b.definition), page, 3)
-            self.assertIn(f"write the earlier anchor as an alias, {self.ALIAS}, on the line directly after the "
-                          "heading, and every citer of the heading resolves", advice)
+            self.assertIn(f"first keep the heading's anchor: write {self.ALIAS} on the line directly after the "
+                          "heading, beside any alias already there", advice)
             b.page("h.md", f"# H\n\n## Notes on ponds.md\n{self.ALIAS}\n\nText.\n")
             self.assertEqual(b.check(citer, 3), "resolves")
             self.gone_page_command(b)
@@ -2352,7 +2527,7 @@ class RemedyInAHeading(unittest.TestCase):
             [item] = result["not_changed"]
             self.assertEqual((item["path"], item["line"]), (page, 3), rt.render(result))
             self.assertIn(f"then write the earlier anchor as an alias, {self.ALIAS}, on the line directly after "
-                          "the heading, or run `stdo retarget", item["reason"])
+                          "the heading, beside any alias already there, or run `stdo retarget", item["reason"])
             b.page("h.md", "# H\n\n## Notes on ponds.md\n\nText.\n")
             code, text = run_named(b.definition, item["reason"], new_anchor="notes-on-pondsmd")
             self.assertEqual(code, 0, text)
@@ -2382,3 +2557,290 @@ class RemedyInAHeading(unittest.TestCase):
             report = check_as_found(b.definition)
             self.assertEqual((report["valid"], report["breaches"]), (True, []), render_text(report))
             self.assertEqual(b.check(dispatch, 3), "resolves")
+
+
+# --- rc.19's review: every printed remedy, applied as written ------------------------------------
+
+COMMAND = re.compile(r"`(stdo (?:retarget|record-names) [^`]*)`")
+# The remedy shapes the check prints, each matched from the remedy's opening; a remedy no shape
+# matches fails the test. Each is applied as written: an edit at the place, an alias at a heading or a
+# command; or it names none to apply, and is listed by name with why (`RemedyLaw.NOT_MECHANICAL`).
+EDITS = (
+    ("moved heading", re.compile(r"write (.+?): \S+ is now in \S+")),
+    ("letter case", re.compile(r"write the name as the file system holds it, (.+?): \S.* names, does not exist as written")),
+    ("path from this page", re.compile(r"write the path from this page, (.+?): a path that opens with /")),
+    ("angle brackets", re.compile(r"write the destination in angle brackets, (.+?): as written it is no link")),
+    ("plain form's words as written", re.compile(r"write the (?:member's name|heading's words)[^,]*(?:, capitals "
+                                                 r"included)?, (.+?): the plain form names")),
+)
+RENAMED = re.compile(r"where the heading was renamed, write its earlier anchor as an alias, (<a id=\"([^\"]+)\"></a>), "
+                     r"on the line directly after it in (\S+?)(?:, beside any alias already there)?, and every citer "
+                     r"resolves")
+BY_HAND = (
+    ("rooted, no file", re.compile(r"write the path from this page, not from /: ")),
+    ("never listed", re.compile(r"correct the path to the page meant, or, where the page was moved since the names record")),
+    ("correct by hand", re.compile(r"correct ")),
+    ("choice of what a page holds", re.compile(r"cite |link the anchor of the heading meant|give each label |"
+                                               r"name a file the basis holds")),
+    ("list item", re.compile(r"write the list item as ")),
+    ("gone page named in other forms", re.compile(r"rewrite by hand ")),
+    ("citers to repair", re.compile(r"repair the citers |where its declaration was deleted by mistake")),
+)
+CAUSED = (
+    ("moved", re.compile(r"where the (?:page|file|folder|standard) (?:moved|was renamed in its folder), `")),
+    ("mistyped or moved", re.compile(r"where the definition's path to it is mistyped, correct it; where the page moved, `")),
+    ("named move", re.compile(r"`stdo retarget [^`]*` rewrites its citers and drops it here")),
+)
+
+
+class RemedyBench(Bench):
+    """A bench that, at each line a row checks, applies each remedy the check prints there and at the
+    names record, as written, each on its own copy of the Product, and holds the printed-remedy law:
+    no citation live before turns dead, the report stays valid, and the citation the remedy stands at
+    is live after, or the remedy says in words that it cannot. The bench knows what the row did by
+    hand: each move, each removal and each heading renamed, which fill a command's `<new page>` and
+    `<new anchor>` and place an alias at a renamed heading."""
+
+    def __init__(self, root: Path, test: unittest.TestCase, number: int) -> None:
+        super().__init__(root)
+        self.test, self.number = test, number
+        self.moves: dict[str, str] = {}
+        self.renamed: dict[str, dict[str, tuple[int, str]]] = {}
+        self.done: set[tuple[str, int, str]] = set()
+        self.applied = 0
+        self.by_hand: set[tuple[int, str]] = set()
+
+    def move(self, old: str, new: str) -> None:
+        super().move(old, new)
+        self.moves[old] = new
+
+    def page(self, name: str, text: str, folder: str = REQ) -> str:
+        path = self.root / folder / name
+        before = path.read_text(encoding="utf-8") if path.is_file() else None
+        shown = super().page(name, text, folder)
+        if before is not None:
+            old, new = self.headings(before), self.headings(text)
+            if len(old) == len(new):
+                for (_, title), (line, now) in zip(old, new):
+                    if title != now:
+                        self.renamed.setdefault(shown, {})[rb._anchor_slug(title)] = (line, rb._anchor_slug(now))
+        return shown
+
+    @staticmethod
+    def headings(text: str) -> list[tuple[int, str]]:
+        return [(number, match[1]) for number, line in enumerate(text.splitlines(), 1)
+                if (match := re.match(r"#{1,6} (.+?)\s*$", line))]
+
+    def check(self, path: str, line: int) -> str:
+        outcome = super().check(path, line)
+        self.remedies(path, line)
+        return outcome
+
+    def judged(self, path: str, line: int) -> str:
+        outcome = super().judged(path, line)
+        self.remedies(path, line)
+        return outcome
+
+    def remedies(self, path: str, line: int) -> None:
+        report = check_as_found(self.definition, store=self.store)
+        record = rb.names_path(self.definition).relative_to(self.root).as_posix()
+        found = [item for item in report["breaches"] if item["kind"] == "dead-citation"
+                 and ((item["path"], item["line"]) == (path, line) or item["path"] == record)]
+        if not found:
+            return
+        live = {(each, number) for each, number, _ in resolving(self.definition)}
+        for item in found:
+            key = (item["path"], item["line"], item["instead"])
+            if key in self.done:
+                continue
+            self.done.add(key)
+            for shape, steps in self.plans(item["instead"], item["path"], item["line"]):
+                self.apply(shape, steps, item, live, report, record)
+
+    def plans(self, advice: str, path: str, line: int) -> list[tuple[str, list[tuple]]]:
+        """Each way the remedy is applied as written, by its shape: a list of steps, the last of them
+        `("by hand", why)` where the remedy names nothing to apply."""
+        heading = HEADING_REMEDY.match(advice)
+        if heading:
+            return [(f"in a heading's words, then {shape}", [("alias", path, line, heading[1])] + steps)
+                    for shape, steps in self.plans(heading[3], path, line)]
+        for shape, pattern in EDITS:
+            match = pattern.match(advice)
+            if match:
+                plans = [(shape, [("edit", path, line, match[1])])]
+                command = COMMAND.search(advice)
+                if shape == "moved heading" and command:
+                    plans.append(("moved heading, its command", self.command(command[1])))
+                return plans
+        renamed = RENAMED.match(advice)
+        if renamed:
+            self.test.assertTrue((self.root / renamed[3]).is_file(), f"the alias names a page not there: {advice}")
+            at = self.renamed.get(renamed[3], {}).get(renamed[2])
+            if at is None:
+                return [("alias at a renamed heading", [("by hand", "the message cannot know which heading was renamed")])]
+            return [("alias at a renamed heading", [("alias", renamed[3], at[0], renamed[1])])]
+        for shape, pattern in CAUSED:
+            if pattern.match(advice):
+                plans = [(shape, self.command(COMMAND.search(advice)[1]))]
+                if shape == "mistyped or moved" or "where it was removed on purpose" in advice or "otherwise" in advice:
+                    plans.append((f"{shape}, its other branch", [("by hand", "the branch names no edit to apply")]))
+                return plans
+        for shape, pattern in BY_HAND:
+            if pattern.match(advice):
+                command = COMMAND.search(advice)
+                plans = [(shape, [("by hand", "the remedy names the correction, not its text")])]
+                if shape == "never listed" and command:
+                    plans.append(("never listed, its command", self.command(command[1])))
+                return plans
+        self.test.fail(f"row {self.number}: a remedy of no declared shape: {advice}")
+
+    def command(self, written: str) -> list[tuple]:
+        """The command as written, its placeholders filled by what the row did by hand; or why it
+        cannot be run as written."""
+        old = re.match(r"stdo \S+ --definition \S+ ('[^']*'|\S+)", written)
+        place = shlex.split(old[1])[0].removeprefix("./") if old else ""
+        page, _, anchor = place.partition("#")
+        values = {}
+        if "<new page>" in written:
+            if page not in self.moves:
+                return [("by hand", f"no move of {page} is known: the new place is the author's")]
+            values["new_page"] = self.moves[page]
+        if "<new anchor>" in written:
+            if anchor not in self.renamed.get(page, {}):
+                return [("by hand", f"no rename of {place} is known: the new anchor is the author's")]
+            values["new_anchor"] = self.renamed[page][anchor][1]
+        return [("command", repair_from(f"`{written}`", **values))]
+
+    def apply(self, shape: str, steps: list[tuple], item: dict, live: set, report: dict, record: str) -> None:
+        if steps[0][0] == "by hand":
+            self.by_hand.add((self.number, shape))
+            return
+        with tempfile.TemporaryDirectory() as temporary:
+            copy = Path(temporary) / "product"
+            shutil.copytree(self.root, copy)
+            definition = copy / self.definition.relative_to(self.root)
+            inserted: dict[str, int] = {}
+
+            def placed(page: str, number: int) -> int:
+                return number + (page in inserted and number > inserted[page])
+
+            complete = True
+            for step in steps:
+                if step[0] == "alias":
+                    _, page, heading, alias = step
+                    lines = (copy / page).read_text(encoding="utf-8").split("\n")
+                    at = placed(page, heading)
+                    if at < len(lines) and rb._ALIAS_LINE.match(lines[at]):
+                        lines[at] = lines[at].rstrip() + alias
+                    else:
+                        lines.insert(at, alias)
+                        inserted[page] = heading
+                    (copy / page).write_text("\n".join(lines), encoding="utf-8")
+                elif step[0] == "edit":
+                    _, page, number, value = step
+                    lines = (copy / page).read_text(encoding="utf-8").split("\n")
+                    at = placed(page, number) - 1
+                    lines[at] = self.edited(lines[at], item["text"], value)
+                    (copy / page).write_text("\n".join(lines), encoding="utf-8")
+                elif step[0] == "command":
+                    words = step[1]
+                    self.test.assertEqual(words[1], "--definition", words)
+                    run_main_as_found(words[0], "--definition", str(definition), *words[3:])
+                else:
+                    complete = False
+                    self.by_hand.add((self.number, shape))
+            keep_names_current(definition, self.store)
+            after = check_as_found(definition, store=self.store)
+            shown = f"row {self.number}, {shape}: {item['path']}:{item['line']}: {item['instead']}\n{render_text(after)}"
+            self.test.assertEqual(after["invalid"], [], shown)
+            dead = [(each["path"], each["line"]) for each in after["breaches"]
+                    if each["kind"] == "dead-citation" and each["path"] != record]
+            self.test.assertEqual({(page, placed(page, number)) for page, number in live} & set(dead), set(), shown)
+            if complete:
+                if item["path"] == record:
+                    self.test.assertNotIn(item["text"], [each["text"] for each in after["breaches"]
+                                                         if each["path"] == record], shown)
+                else:
+                    before = sum(1 for each in report["breaches"] if each["kind"] == "dead-citation"
+                                 and (each["path"], each["line"]) == (item["path"], item["line"]))
+                    self.test.assertLess(dead.count((item["path"], placed(item["path"], item["line"]))), before, shown)
+            self.applied += 1
+
+    def edited(self, line: str, cited: str, value: str) -> str:
+        """The line with the citation as written replaced by the remedy's text, in its form."""
+        if re.match(r"!?\[[^\]]*\]\(", value):
+            pattern = r"!?\[[^\]]*\]\([^)\n]*\)"
+        elif re.match(r"\[[^\]]+\]: ", value):
+            pattern = r"\[[^\]]+\]:[ \t]*\S+"
+        elif value.startswith("<"):
+            pattern = r"<[^<>\n]+>"
+        elif re.match(r"[\w-]+=\"", value):
+            pattern = r"[\w-]+=\"[^\"]*\""
+        else:
+            pattern = re.escape(cited)
+        spans = [match.span() for match in re.finditer(pattern, line) if cited in match[0]]
+        self.test.assertEqual(len(spans), 1, f"row {self.number}: {cited} placed {len(spans)} times in {line!r}")
+        start, end = spans[0]
+        return line[:start] + value + line[end:]
+
+
+class RemedyLaw(unittest.TestCase):
+    """The printed-remedy law over every row of the outcome table: at each line a row checks, each
+    remedy the check prints there and at the names record, applied exactly as written, turns no live
+    citation dead and leaves the citation it stands at live, or says in words that it cannot. A remedy
+    that names nothing to apply as written is listed here by its row and shape, with why, and the list
+    is asserted exactly."""
+
+    maxDiff = None
+
+    # Each remedy shape the test cannot apply as written: the rows that print it, and why.
+    NOT_MECHANICAL: dict[str, tuple[tuple[int, ...], str]] = {
+        "alias at a renamed heading": (
+            (2, 3, 7, 21, 24, 31, 32),
+            "the cited heading was never on the page, so no renamed heading is known to write the alias after; "
+            "the message gives the alias only where the heading was renamed"),
+        "choice of what a page holds": (
+            (26, 27, 33, 37, 39),
+            "the remedy is a choice among the ids, labels, headings or files a page holds, which the author makes"),
+        "correct by hand": ((6,), "a path outside the Product's root: the file meant is the author's"),
+        "gone page named in other forms": (
+            (41, 42, 46, 49),
+            "the gone page's message names the places to rewrite by hand, each citation and mention in a heading's "
+            "words among them, before its command"),
+        "in a heading's words, then choice of what a page holds": (
+            (47,), "the heading's alias is applied; the id or label meant is the author's choice"),
+        "in a heading's words, then correct by hand": (
+            (41, 42, 43, 46),
+            "the heading's alias is applied; where the page or standard went the check cannot know, so the correction "
+            "names no destination"),
+        "mistyped or moved": (
+            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 44),
+            "the row removed the page rather than moving it, so the branch for a moved page has no new place"),
+        "mistyped or moved, its other branch": (
+            (1, 2, 3, 4, 7, 9, 15, 16, 19, 21, 22, 24, 40, 43, 44, 48, 50, 51),
+            "the branch for a mistyped path or a page removed on purpose names the citers to repair by hand"),
+        "moved": (
+            (4, 13, 15, 16, 19, 22, 31, 43, 44),
+            "the file, page or folder was never there or was removed, so no new place is known"),
+        "moved, its other branch": (
+            (31, 50),
+            "the branch for a target removed on purpose, or a standard moved out of its folder, names the correction "
+            "by hand"),
+        "never listed": (
+            (1, 12, 13, 15, 30, 36, 40), "the names record never listed the page, so the page meant is the author's"),
+        "never listed, its command": (
+            (1, 12, 13, 15, 30, 36, 40), "no move of a page the names record never listed is known"),
+    }
+
+    def test_each_printed_remedy_applied_as_written_over_every_row(self) -> None:
+        by_hand: set[tuple[int, str]] = set()
+        applied = []
+        for number, form, *expected in ROWS:
+            with self.subTest(row=number), tempfile.TemporaryDirectory() as temporary:
+                b = RemedyBench(Path(temporary), self, number)
+                globals()[f"row_{number}"](b)
+                by_hand |= b.by_hand
+                applied.extend([number] * b.applied)
+        listed = {(number, shape) for shape, (numbers, _) in self.NOT_MECHANICAL.items() for number in numbers}
+        self.assertEqual(sorted(by_hand), sorted(listed))
+        self.assertTrue({41, 42, 45, 46, 47, 48, 50, 51} <= set(applied), sorted(set(applied)))

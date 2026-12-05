@@ -7448,9 +7448,10 @@ class LinkFormsByPlace(unittest.TestCase):
                 keep_names_current(definition)
                 after = check_as_found(definition)
                 # a path written as a heading's words stays as written: it is reported dead at its line,
-                # with the hand correction and the alias, and no anchor of the heading is renamed
+                # with the heading's remedy, the alias first, and no anchor of the heading is renamed
                 unwritten = [item for item in after["breaches"] if item["path"] in worded
-                             and item["kind"] == "dead-citation" and "the words of a heading" in item["instead"]]
+                             and item["kind"] == "dead-citation"
+                             and item["instead"].startswith("first keep the heading's anchor: write <a id=")]
                 # a mention, or a path left in a heading's words, leaves the page in the names record,
                 # reported until it is rewritten by hand
                 kept = [item for item in after["breaches"] if item["path"] == "stdo_default.names.json"
