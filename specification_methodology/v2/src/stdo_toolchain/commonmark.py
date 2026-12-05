@@ -423,7 +423,8 @@ def _html_places(content: str, at: Any, line_of: Any) -> tuple[list[Anchor], lis
     return anchors, hrefs
 
 
-@functools.lru_cache(maxsize=64)
+# each HTML page's text is parsed once per process, one command: the cache keeps every text it parsed
+@functools.lru_cache(maxsize=None)
 def html_page(text: str) -> tuple[tuple[Anchor, ...], tuple[Href, ...]]:
     """The anchors and hrefs of an HTML page, which is HTML throughout: a comment declares
     nothing."""
@@ -481,7 +482,9 @@ def slug(words: str) -> str:
 _FRONT_MATTER = re.compile(r"\A---[ \t]*\n(?:.*\n)*?(?:---|\.\.\.)[ \t]*(?:\n|\Z)")
 
 
-@functools.lru_cache(maxsize=512)
+# each text is parsed once per process, one command: the cache keeps every text it parsed, so a run over more
+# pages than any bound would hold parses none of them again; its memory grows with the texts the command reads
+@functools.lru_cache(maxsize=None)
 def parse(text: str) -> Page:
     """The Markdown structure of one text. Front matter is read as no Markdown: blank lines to
     the parser, neither code nor HTML to the check."""
