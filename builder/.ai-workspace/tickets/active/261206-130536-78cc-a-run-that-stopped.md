@@ -22,3 +22,4 @@ Open for the build session:
 - Where the identities are kept until the step's commit, an answer and a run after a session that changed nothing outside its step read the record as kept; the cases of D227 and D260 say what they did before and pass as they did, or change only where the new rule changes what they show, each named.
 - framework: left release-prep/builder-3.3
 - framework: ruled yes on what changed at induct-ticket: .ai-workspace/tickets/active/261206-130536-78cc-a-run-that-stopped.md#words 4375b5667d0618daf234f84f5e8140fa6d4fceb5; .ai-workspace/tickets/active/261206-130536-78cc-a-run-that-stopped.md#triage 65f12ccedfd9d9c59d83c951340220dec3b57131; .ai-workspace/tickets/active/261206-130536-78cc-a-run-that-stopped.md#framework 3a22ff6b9f2b4bd7f545e26c3494d02610dfe3bb
+- framework: delivered induct-ticket for the user's decision at c18d6df0153c1f27efbeca7834aac12dbc7560fb (2026-12-06T02:22:32.957Z)
