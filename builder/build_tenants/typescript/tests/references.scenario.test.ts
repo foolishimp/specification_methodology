@@ -548,6 +548,36 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
     for (const c of made.filter((m) => m.subject.endsWith(NAMES_RECORD))) expect(ws.git(["show", `${c.commit}:${record}`])).not.toBe(byHand)
   }, 300_000)
 
+  it("D287: a names record the user cut short by hand is the user's change by hand; the manager refuses to write over it and writes nothing, so the check of the step cannot be run and the run stops; what the checks found gives the manager's words, which name the record's restore from git, and the framework never asks for the rebuild", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    const { second } = await toSpecification(ws)
+    expect(second.out).toContain("waits for your answer on write-specification")
+    // The user cuts the record short by hand, as a stop part way through a write by another tool leaves it, and commits nothing.
+    const record = namesRecordOf(definitionOf(ws))
+    const branch = branchOf(ws)
+    const cut = ws.git(["show", `${branch}:${record}`]).slice(0, 120)
+    writeFileSync(ws.path(record), cut)
+    await ws.answer("yes")
+    const before = ws.git(["rev-parse", branch]).trim()
+    const third = await ws.run("")
+    expect(third.out.split("\n")[0] ?? "", third.out).toMatch(/^This run first committed/)
+    expect(third.out, third.out).toContain("a check of write-specification could not be run")
+    // The manager wrote nothing over the record: the folder holds the user's text, and no commit of the framework's holds the record.
+    expect(readFileSync(ws.path(record), "utf8")).toBe(cut)
+    const made = madeSince(ws, before, branch)
+    expect(made.filter((m) => m.subject.endsWith(NAMES_RECORD)), JSON.stringify(made)).toEqual([])
+    // What the checks found gives the manager's refusal, which names the restore from git; the framework asked for no rebuild.
+    const found = ws.read(".stdo-builder", "local", "found", "write-specification.md") ?? ""
+    expect(found).toContain(`record-names --definition ${definitionOf(ws)} --write exited with 2`)
+    expect(found).toContain(`git restore --source=<commit> -- ${record}`)
+    expect(stand.calls().filter((c) => c.includes("--rebuild-without-withdrawn"))).toEqual([])
+  }, 300_000)
+
   it("REQ-ALG-008, D284: a working session that rewrites the names record by hand is named to the user before any reading has the manager write it again; on the user's yes, the record the ticket's branch ends with is the manager's, committed alone", async () => {
     const ws = new Workspace(cli)
     await ws.setup()
