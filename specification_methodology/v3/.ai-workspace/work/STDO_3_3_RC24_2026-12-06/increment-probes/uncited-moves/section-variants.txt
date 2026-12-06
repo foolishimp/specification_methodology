@@ -1,0 +1,67 @@
+$ stdo --version
+stdo 3.3.0rc24
+[exit=0]
+### wrote specification/requirements/a/notes.txt: 'Notes.\n'
+### wrote specification/requirements/other/x.md: '# X\n\nText.\n'
+### wrote specification/requirements/a/P.md: '# P\n\n## Sec\n\nSee [g](gone.md).\n\nSee [n](notes.txt).\n\nSee [x](../other/x.md).\n\n### See <../other/x.md>\n\nT.\n\n## Keep\n\nKept.\n'
+### wrote specification/requirements/b/deep/Q.md: '# Q\n\nQ text.\n'
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/P.md#keep
+add: specification/requirements/a/P.md#p
+add: specification/requirements/a/P.md#sec
+add: specification/requirements/a/P.md#see-otherxmd
+add: specification/requirements/b/deep/Q.md#q
+add: specification/requirements/other/x.md#x
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+specification/requirements/a/P.md:5: dead-citation: gone.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/gone.md <new page> --write` rewrites every citer of it: specification/requirements/a/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=1]
+### wrote specification/requirements/a/P.md: '# P\n\n## Keep\n\nKept.\n'
+### moved by hand: specification/requirements/a/notes.txt -> specification/requirements/b/deep/notes.txt
+### wrote specification/requirements/b/deep/Q.md: '# Q\n\nQ text.\n\n## Sec\n\nSee [g](gone.md).\n\nSee [n](notes.txt).\n\nSee [x](../other/x.md).\n\n### See <../other/x.md>\n\nT.\n'
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/deep/Q.md:7: dead-citation: gone.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/deep/gone.md <new page> --write` rewrites every citer of it: specification/requirements/b/deep/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/b/deep/Q.md:11: dead-citation: ../other/x.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/other/x.md <new page> --write` rewrites every citer of it: specification/requirements/b/other/x.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/b/deep/Q.md:13: dead-citation: ../other/x.md: first keep the heading's anchor: write <a id="see-otherxmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/b/other/x.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+invalid: stdo_default.names.json: the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/b/deep/Q.md#sec, and it holds 2 names their pages no longer hold and nothing outside a record cites, specification/requirements/a/P.md#sec and specification/requirements/a/P.md#see-otherxmd; `stdo record-names --definition stdo_default.json --write` records the names and drops the names, or, where one was removed by mistake, writing its line back as the page's history holds it keeps it
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+3 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 3, double-declaration 0, unlinked-citation 0
+[exit=2]
+$ stdo retarget --definition stdo_default.json 'specification/requirements/a/P.md#sec' 'specification/requirements/b/deep/Q.md#sec'
+change: specification/requirements/b/deep/Q.md:7: gone.md -> ../../a/gone.md
+change: specification/requirements/b/deep/Q.md:11: ../other/x.md -> ../../other/x.md
+not changed: specification/requirements/b/deep/Q.md:13: ../other/x.md: it stands in the words of a heading, whose anchor see-otherxmd is made from it, and a rewrite would rename the anchor, so it is not changed; to rewrite it, rewrite the heading's line to read ### See <../../other/x.md>, whose anchor is then see-otherxmd, and write the earlier anchor as an alias, <a id="see-otherxmd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/b/deep/Q.md#see-otherxmd specification/requirements/b/deep/Q.md#<new anchor> --write`, which rewrites the heading's citers
+kept: specification/requirements/b/deep/Q.md:9: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/deep/notes.txt: left as written, as a target moved with the text
+names record: would drop specification/requirements/a/P.md#sec, specification/requirements/a/P.md#see-otherxmd
+names record: would record specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-otherxmd
+dry run: 2 citations in 1 files not rewritten; --write rewrites them
+[exit=1]
+$ stdo retarget --definition stdo_default.json 'specification/requirements/a/P.md#sec' 'specification/requirements/b/deep/Q.md#sec' --write
+change: specification/requirements/b/deep/Q.md:7: gone.md -> ../../a/gone.md
+change: specification/requirements/b/deep/Q.md:11: ../other/x.md -> ../../other/x.md
+not changed: specification/requirements/b/deep/Q.md:13: ../other/x.md: it stands in the words of a heading, whose anchor see-otherxmd is made from it, and a rewrite would rename the anchor, so it is not changed; to rewrite it, rewrite the heading's line to read ### See <../../other/x.md>, whose anchor is then see-otherxmd, and write the earlier anchor as an alias, <a id="see-otherxmd"></a>, on the line directly after the heading, beside any alias already there, or run `stdo retarget --definition stdo_default.json specification/requirements/b/deep/Q.md#see-otherxmd specification/requirements/b/deep/Q.md#<new anchor> --write`, which rewrites the heading's citers
+kept: specification/requirements/b/deep/Q.md:9: notes.txt: specification/requirements/a/notes.txt, which it named from the old place, is gone, and from the new place it names specification/requirements/b/deep/notes.txt: left as written, as a target moved with the text
+names record: dropped specification/requirements/a/P.md#sec, specification/requirements/a/P.md#see-otherxmd
+names record: recorded specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-otherxmd
+2 citations rewritten in 1 files
+[exit=1]
+### specification/requirements/b/deep/Q.md now reads: '# Q\n\nQ text.\n\n## Sec\n\nSee [g](../../a/gone.md).\n\nSee [n](notes.txt).\n\nSee [x](../../other/x.md).\n\n### See <../other/x.md>\n\nT.\n'
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/deep/Q.md:7: dead-citation: ../../a/gone.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/a/gone.md <new page> --write` rewrites every citer of it: specification/requirements/a/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+specification/requirements/b/deep/Q.md:13: dead-citation: ../other/x.md: first keep the heading's anchor: write <a id="see-otherxmd"></a> on the line directly after the heading, beside any alias already there, since the citation stands in its words and no command rewrites it; then correct the path to where the page is now, or remove the citation: specification/requirements/b/other/x.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+2 breaches in 1 of 13 checked files; checked files by place: authored 11, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 2, double-declaration 0, unlinked-citation 0
+[exit=1]

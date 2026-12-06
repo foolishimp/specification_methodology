@@ -1,0 +1,632 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF....FFFFF............
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'holds', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'holds', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : change: specification/requirements/b/deep/Q.md:9: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'numbers them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part-1, specification/requirements/b/deep/Q.md#rest-1, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'numbers them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : change: specification/requirements/b/deep/Q.md:17: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest-1, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x-1
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'old numbered them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'named', 'old numbered them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : change: specification/requirements/b/deep/Q.md:9: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'holds', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'holds', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : change: specification/requirements/b/deep/Q.md:9: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'numbers them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part-1, specification/requirements/b/deep/Q.md#rest-1, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'numbers them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : change: specification/requirements/b/deep/Q.md:17: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest-1, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x-1
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'old numbered them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('other folder', 'found', 'old numbered them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : change: specification/requirements/b/deep/Q.md:9: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'holds', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'holds', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'numbers them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part-1, specification/requirements/a/Q.md#rest-1, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'numbers them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest-1, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x-1
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'old numbered them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'named', 'old numbered them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'holds', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'holds', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3502, in one_move
+    self.assertEqual(b.outcome(result, citer, 3), "rewritten", shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched' != 'rewritten'
+- untouched
++ rewritten
+ : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'numbers them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part-1, specification/requirements/a/Q.md#rest-1, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'numbers them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest-1, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x-1
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'old numbered them', 'plain'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_a_section_move_carries_its_sub_headings (test_reference_scope.SectionMoves.test_a_section_move_carries_its_sub_headings) (case=('same folder', 'found', 'old numbered them', 'a link'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3456, in test_a_section_move_carries_its_sub_headings
+    self.one_move(Bench(Path(temporary)), *case)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3513, in one_move
+    self.assertEqual([item["rule"] for item in items], ["anchor"], shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['anchor']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'anchor'
+
+- []
++ ['anchor'] : names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/a/Q.md#rest, specification/requirements/a/Q.md#sec, specification/requirements/a/Q.md#see-x
+nothing to rewrite
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=81, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2624, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched, exit 0; then breach, and the n[941 chars]t\']' != 'rewritten, exit 0; then resolves, and the[61 chars]mand'
+- untouched, exit 0; then breach, and the names record: reasons ["the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#rest; `stdo record-names --definition stdo_default.json --write` drops it, or, where it was removed by mistake, writing its line back as the page's history holds it keeps it"], breaches at it ['specification/requirements/a/P.md#part'] / untouched, exit 0; then breach, and the names record: reasons ["the names record is not current: it holds 2 names their pages no longer hold and nothing outside a record cites, specification/requirements/a/P.md#rest and specification/requirements/s/P.md#rest; `stdo record-names --definition stdo_default.json --write` drops them, or, where one was removed by mistake, writing its line back as the page's history holds it keeps it"], breaches at it ['specification/requirements/a/P.md#part', 'specification/requirements/s/P.md#part']
++ rewritten, exit 0; then resolves, and the names record is current with no `record-names` after the command
+ : Markdown link from another page → a heading inside a section, beside a heading inside it that nothing cites; the section moved by hand to a page in another folder, and to another page of its own folder, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=82, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2624, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "untouched / rewritten, exit 0; then breac[40 chars]line" != "not changed, exit 1; the names record kee[63 chars]line"
+- untouched / rewritten, exit 0; then breach, at each citation and at the record's line
++ not changed, exit 1; the names record keeps the name; then breach, at each citation and at the record's line
+ : Markdown link from another page, and a section's own link, → a heading inside the section; the section moved by hand to a page in another folder that holds a heading of the same words before it, which numbers the moved heading there, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=83, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2624, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "untouched, exit 0, the link in the headin[150 chars]-x']" != "rewritten, exit 0, the link in the headin[132 chars]mand"
+- untouched, exit 0, the link in the heading's words re-based; then breach, the heading's link resolves, and the names record: reasons [], breaches at it ['specification/requirements/a/P.md#see-x']
++ rewritten, exit 0, the link in the heading's words re-based; then resolves, the heading's link resolves, and the names record is current with no `record-names` after the command
+ : Markdown link from another page → a heading inside a section whose words hold a Markdown link to a page of another folder; the section moved by hand to a page in another folder, and `retarget <page>#<anchor> <new page>#<anchor>`
+
+======================================================================
+FAIL: test_each_row_on_real_files (test_reference_scope.ScopeTable.test_each_row_on_real_files) (row=84, operation='retarget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2624, in test_each_row_on_real_files
+    self.assertEqual(observed[operation], want, form)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'untouched, exit 0; then breach, and the n[400 chars]t\']' != 'rewritten, exit 0; then resolves, and the[61 chars]mand'
+- untouched, exit 0; then breach, and the names record: reasons ["the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#rest; `stdo record-names --definition stdo_default.json --write` drops it, or, where it was removed by mistake, writing its line back as the page's history holds it keeps it"], breaches at it ['specification/requirements/a/P.md#part']
++ rewritten, exit 0; then resolves, and the names record is current with no `record-names` after the command
+ : Markdown link from another page → a heading inside a section; the section moved by hand to a page in another folder, and `retarget <page>#<anchor>` naming no new place, one other page holding the section's heading
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move) (row=81, law='enough')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3540, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2519, in row_81
+    return sub_heading_moves(b, [(f"{REQ}/a/P.md", f"{REQ}/b/deep/Q.md", "c.md", True),
+                                 (f"{REQ}/s/P.md", f"{REQ}/s/Q.md", "d.md", True)])
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2511, in sub_heading_moves
+    result = b.retarget(f"{old}#sec", f"{new}#sec" if named else None)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3185, in retarget
+    return self.enough(old, new)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3420, in enough
+    self.test.assertIn((path, line), naming_it, f"{path}:{line} does not name {section_page}#{name}\n{shown}")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('specification/requirements/c.md', 3) not found in set() : specification/requirements/c.md:3 does not name specification/requirements/b/deep/Q.md#part
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move) (row=82, law='enough')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3540, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2537, in row_82
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3185, in retarget
+    return self.enough(old, new)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3413, in enough
+    self.test.assertIn((path, line), listed, f"{path}:{line} cites {name}, which the section carried and "
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       f"{section_page} holds under another anchor, and is not listed\n{shown}")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('specification/requirements/c.md', 3) not found in set() : specification/requirements/c.md:3 cites part, which the section carried and specification/requirements/b/deep/Q.md holds under another anchor, and is not listed
+change: specification/requirements/b/deep/Q.md:9: P.md#part -> #part
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part-1, specification/requirements/b/deep/Q.md#sec
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move) (row=83, law='enough')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3540, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2557, in row_83
+    result = b.retarget(f"{old}#sec", f"{new}#sec")
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3185, in retarget
+    return self.enough(old, new)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3420, in enough
+    self.test.assertIn((path, line), naming_it, f"{path}:{line} does not name {section_page}#{name}\n{shown}")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('specification/requirements/c.md', 3) not found in set() : specification/requirements/c.md:3 does not name specification/requirements/b/deep/Q.md#see-x
+change: specification/requirements/b/deep/Q.md:9: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#sec, specification/requirements/b/deep/Q.md#see-x
+1 citations rewritten in 1 files
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move) (row=84, law='enough')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3540, in over_every_move
+    globals()[f"row_{number}"](b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2566, in row_84
+    return sub_heading_moves(b, [(f"{REQ}/a/P.md", f"{REQ}/b/deep/Q.md", "c.md", False)])
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 2511, in sub_heading_moves
+    result = b.retarget(f"{old}#sec", f"{new}#sec" if named else None)
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3185, in retarget
+    return self.enough(old, new)
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3420, in enough
+    self.test.assertIn((path, line), naming_it, f"{path}:{line} does not name {section_page}#{name}\n{shown}")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('specification/requirements/c.md', 3) not found in set() : specification/requirements/c.md:3 does not name specification/requirements/b/deep/Q.md#part
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#rest, specification/requirements/b/deep/Q.md#sec
+nothing to rewrite
+
+======================================================================
+FAIL: test_retarget_rewrites_enough_over_every_move (test_reference_scope.RetargetLaws.test_retarget_rewrites_enough_over_every_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3559, in test_retarget_rewrites_enough_over_every_move
+    self.over_every_move("enough")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/76ba5de3721f831c792cdea4a07ef0082654456a/specification_methodology/v2/tests/test_reference_scope.py", line 3548, in over_every_move
+    self.assertTrue({43, 71, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83} <= own, sorted(own))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [40, 43, 71, 73, 74, 75, 76, 77, 78, 79, 80]
+
+----------------------------------------------------------------------
+Ran 19 tests in 50.028s
+
+FAILED (failures=33)

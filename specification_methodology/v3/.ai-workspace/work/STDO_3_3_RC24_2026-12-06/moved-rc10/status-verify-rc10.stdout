@@ -1,0 +1,30 @@
+{
+  "basis": "stdo://releases/v3.3.0-rc.10/",
+  "cut": "v3.3.0-rc.10",
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/moved-rc10/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:recipe-product",
+  "failures": [],
+  "installed": true,
+  "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
+  "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store-rc10/releases/v3.3.0-rc.10",
+  "release": {
+    "commit": "0c8a976f0d2eb42900314e29e6450b43bcc7b56e",
+    "cut": "v3.3.0-rc.10",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "a5c562811d1287b6770f13e9c70717986841c4ac",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.0-rc.10",
+    "standards_tree": "c6dc177de436db9f3212d02092c5c2285ba1233c",
+    "tag_object": "c8cd1c13b702f6802d701709d671f119763d1469",
+    "tree": "0c2cd66845f8405c356d954fae30253ccbfd31fd"
+  },
+  "schema": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store-rc10/releases/v3.3.0-rc.10/standards/schemas/product-definition.schema.json",
+  "selector": "stdo://channels/3.3.0",
+  "standards": {
+    "installed_root": "standards",
+    "member_count": 74,
+    "member_set_sha256": "a23e06b53ac76661d56a830ff85436eaee0ccbc5eb033c523f371d551f4508d8",
+    "source_root": "specification/standards"
+  },
+  "valid": true
+}

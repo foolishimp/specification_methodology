@@ -1,0 +1,54 @@
+$ stdo --version
+stdo 3.3.0rc24
+[exit=0]
+### wrote specification/requirements/other/x.md: '# X\n\nText.\n'
+### wrote specification/requirements/a/P.md: '# P\n\n## Sec\n\nSee [x](../other/x.md).\n\n## Keep\n\nKept.\n'
+### wrote specification/requirements/b/deep/Q.md: '# Q\n\nQ text.\n'
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/a/P.md#keep
+add: specification/requirements/a/P.md#p
+add: specification/requirements/a/P.md#sec
+add: specification/requirements/b/deep/Q.md#q
+add: specification/requirements/other/x.md#x
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 5 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### wrote specification/requirements/a/P.md: '# P\n\n## Keep\n\nKept.\n'
+### wrote specification/requirements/b/deep/Q.md: '# Q\n\nQ text.\n\n## Sec\n\nSee [x](../other/x.md).\n'
+### the section Sec moved by hand from a/P.md to specification/requirements/b/deep/Q.md, its own links as written
+$ stdo check-references --definition stdo_default.json
+specification/requirements/b/deep/Q.md:7: dead-citation: ../other/x.md: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/b/other/x.md <new page> --write` rewrites every citer of it: specification/requirements/b/other/x.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved
+invalid: stdo_default.names.json: the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/b/deep/Q.md#sec, and it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#sec; `stdo record-names --definition stdo_default.json --write` records the names and drops the name, or, where the name was removed by mistake, writing its line back as the page's history holds it keeps it
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+1 breaches in 1 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 1, double-declaration 0, unlinked-citation 0
+[exit=2]
+$ stdo retarget --definition stdo_default.json 'specification/requirements/a/P.md#sec'
+change: specification/requirements/b/deep/Q.md:7: ../other/x.md -> ../../other/x.md
+names record: would drop specification/requirements/a/P.md#sec
+names record: would record specification/requirements/b/deep/Q.md#sec
+dry run: 1 citations in 1 files not rewritten; --write rewrites them
+[exit=0]
+$ stdo retarget --definition stdo_default.json 'specification/requirements/a/P.md#sec' --write
+change: specification/requirements/b/deep/Q.md:7: ../other/x.md -> ../../other/x.md
+names record: dropped specification/requirements/a/P.md#sec
+names record: recorded specification/requirements/b/deep/Q.md#sec
+1 citations rewritten in 1 files
+[exit=0]
+### specification/requirements/b/deep/Q.md now reads: '# Q\n\nQ text.\n\n## Sec\n\nSee [x](../../other/x.md).\n'
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 12 checked files; checked files by place: authored 10, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]

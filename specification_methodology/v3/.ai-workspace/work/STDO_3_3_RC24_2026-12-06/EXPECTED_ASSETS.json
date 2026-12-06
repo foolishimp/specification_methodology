@@ -1,0 +1,44 @@
+{
+  "kind": "stdo.expected-public-assets/1",
+  "version": "3.3.0-rc.24",
+  "standing": "draft; a pending asset is bound by name only until it is built",
+  "derived_by": "releases/3.3.0-rc.24/tools/expected_assets.py draft",
+  "assets": [
+    {
+      "name": "stdo-v3.3.0-rc.24-manifest.json",
+      "bytes": 16072,
+      "sha256": "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6"
+    },
+    {
+      "name": "stdo_toolchain-3.3.0rc24-py3-none-any.whl",
+      "bytes": 194713,
+      "sha256": "1a378b688f922370c6aacc45b6028e523052b5521238e4e3c03ecb13e84a23b6"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.0-rc.24-python313.txt",
+      "bytes": 389,
+      "sha256": "8c2b01c27d202ffc253656cc892dd74a39bd3efc607c7e4f8b413edfb2f5127f"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.0-rc.24-macos-arm64-cp313.zip",
+      "bytes": 3234829,
+      "sha256": "f2bfd1852085e2334ae7cbab5977f8531b8e050c11f9001a2454d7620079fc49"
+    },
+    {
+      "name": "stdo-purpose-context-v3.3.0-rc.24.zip",
+      "bytes": 361319,
+      "sha256": "748899c19088c717f9e9a3b7f351d7f4ce8eb16fba3d92abcbe5f5f4f51c5e00"
+    },
+    {
+      "name": "stdo-skills-v3.3.0-rc.24.zip",
+      "bytes": 55820,
+      "sha256": "d87efa30a07d43f1a974634be6b0015ff819da049dbf23fb84d78a2976dce964"
+    },
+    {
+      "name": "cohort-release-v3.3.0-rc.24.json",
+      "bytes": null,
+      "sha256": null,
+      "bound_by": "tools/cohort_record.py final, after the Product owner's publication decision"
+    }
+  ]
+}

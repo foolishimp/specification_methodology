@@ -1,0 +1,27 @@
+{
+  "changed": true,
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/moved-rc7/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:line-count-fixture",
+  "definition_sha256": "96a2a50d694f4f7609a2af06dcf5966e4633c0b73c86b805c827097eda10a61c",
+  "dry_run": true,
+  "from": {
+    "basis": "stdo://releases/v3.3.0-rc.7/",
+    "manifest_sha256": "dd07f9fc03c3ad5cd512df51040cd2fcb0b0f4adb645db1ac1fbce5fab86a1d9",
+    "schema": "stdo://releases/v3.3.0-rc.7/standards/schemas/product-definition.schema.json"
+  },
+  "install_path": null,
+  "install_status": "would_install",
+  "kind": "stdo.adoption-plan",
+  "plan_sha256": "ac6562da0d64d336407b4bb472fd5486018f3663d2063771466e14116da0f30c",
+  "schema_version": 1,
+  "selector": "stdo://channels/3.3.0",
+  "to": {
+    "basis": "stdo://releases/v3.3.0-rc.24/",
+    "commit": "77698d58e679e2d32d369aa203f2e8a0aed47b64",
+    "cut": "v3.3.0-rc.24",
+    "manifest_sha256": "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6",
+    "schema": "urn:stdo:schema:product-definition:3",
+    "tag_object": "8495cb119d73c8e26c4131a9f89b765e6ddf8cfb",
+    "tree": "c713e9fac9d52e0c3542db7fe2c69015b78ae576"
+  }
+}

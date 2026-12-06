@@ -1,0 +1,458 @@
+[
+  {
+    "name": "verify-cut",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "verify",
+      "v3.3.0-rc.24",
+      "--manifest-sha256",
+      "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "verify-uri",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.24/",
+      "--manifest-sha256",
+      "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "verify-uri-wrong-digest",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.24/",
+      "--manifest-sha256",
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 1
+  },
+  {
+    "name": "verify-uri-member-refused",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "verify",
+      "stdo://releases/v3.3.0-rc.24/standards/README.md"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 2
+  },
+  {
+    "name": "verify-same-report",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "-c",
+      "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); print('same report' if a==b else 'reports differ'); sys.exit(a!=b)",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC24_2026-12-06/repairs/verify-cut.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC24_2026-12-06/repairs/verify-uri.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "getting-started-status",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "stdo() { /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private \"$@\"; }; STDO_DEFINITION='/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json'; stdo status --definition \"$STDO_DEFINITION\" --verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-minimal-evaluation-result",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "Minimal evaluation result"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-minimal-frame-declaration",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "Minimal frame declaration"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-activation-packet",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--member",
+      "standards/REFERENCE_FRAME.md",
+      "--heading",
+      "The activation packet"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-every-installed-member",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/scripts/reader_every_member.py",
+      "/opt/homebrew/bin/python3.13",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "system-python3-version",
+    "argv": [
+      "/usr/bin/python3",
+      "--version"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-check-system-python",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "check",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-list-headings-system-python",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--member",
+      "standards/PRODUCT_DEFINITION.md",
+      "--list-headings"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-list-headings-cut-python",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-B",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/plugins/spec/scripts/read_basis.py",
+      "read",
+      "--stdo",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--member",
+      "standards/PRODUCT_DEFINITION.md",
+      "--list-headings"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "reader-system-python-same-headings",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json,sys; a=json.load(open(sys.argv[1]))['headings']; b=json.load(open(sys.argv[2]))['headings']; print('same headings' if a==b else 'headings differ', len(a)); sys.exit(a!=b)",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC24_2026-12-06/repairs/reader-list-headings-system-python.stdout",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC24_2026-12-06/repairs/reader-list-headings-cut-python.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "installed-release-equals-freeze-payload",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "/usr/bin/diff -rq /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24 /Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/build_tenants/common; true"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "payload-check-references-installed-manager",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo",
+      "--store",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store304",
+      "check-references",
+      "--definition",
+      "stdo_3.json",
+      "--json",
+      "build_tenants/common"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "STDO_STORE",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "payload-check-references-installed-manager-summary",
+    "argv": [
+      "/opt/homebrew/bin/python3.13",
+      "-I",
+      "-c",
+      "import json,sys; r=json.load(open(sys.argv[1])); print('breaches', len(r['breaches']), 'notes', r.get('note_count'), 'invalid', r.get('invalid'), 'valid', r.get('valid'))",
+      "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC24_2026-12-06/repairs/payload-check-references-installed-manager.stdout"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  },
+  {
+    "name": "acquisition-root",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "status",
+      "--definition",
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json",
+      "--verify"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-valid",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json --member standards/ACTIVATION.md --heading 'Acquisition'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-numbered",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json --member standards/ACTIVATION.md --heading 'Context construction under an envelope'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-list-headings",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis/stdo_default.json --member standards/ACTIVATION.md --list-headings"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24",
+    "exit": 0,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-call-failed-basis",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "python3 -B plugins/spec/scripts/read_basis.py read --stdo /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/install-1/manager/bin/stdo --store /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1 --definition /Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/basis-wrong-digest/stdo_default.json --member standards/ACTIVATION.md --heading 'Acquisition'"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24",
+    "exit": 1,
+    "environment": {
+      "mode": "complete replacement (env -i)",
+      "keys": [
+        "HOME",
+        "PATH",
+        "TMPDIR"
+      ]
+    }
+  },
+  {
+    "name": "acquisition-verify-after",
+    "argv": [
+      "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/bin/stdo-private",
+      "verify",
+      "v3.3.0-rc.24",
+      "--manifest-sha256",
+      "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6"
+    ],
+    "cwd": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24",
+    "exit": 0
+  }
+]

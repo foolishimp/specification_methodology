@@ -1,0 +1,179 @@
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/p02.md#p02
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 1 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json --json
+{
+  "adoption_recorded": true,
+  "basis": "stdo://releases/v3.3.0-rc.24/",
+  "basis_standards": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/store1/releases/v3.3.0-rc.24/standards",
+    "read": true
+  },
+  "breach_count": 4,
+  "breaches": [
+    {
+      "in_code": false,
+      "instead": "write the path from this page, not from /: a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file; and from the Product's root it resolves to nothing: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone.md <new page> --write` rewrites every citer of it: specification/requirements/gone.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved",
+      "kind": "dead-citation",
+      "line": 3,
+      "path": "specification/requirements/p02.md",
+      "text": "/specification/requirements/gone.md"
+    },
+    {
+      "in_code": false,
+      "instead": "write the path from this page, not from /: a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file; and from the Product's root it resolves to nothing: where the file moved, `stdo retarget --definition stdo_default.json gone.png <new page> --write` rewrites every citer of it: gone.png, which the link's path names, does not exist",
+      "kind": "dead-citation",
+      "line": 5,
+      "path": "specification/requirements/p02.md",
+      "text": "/gone.png"
+    },
+    {
+      "in_code": false,
+      "instead": "write the path from this page, not from /: a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file; and from the Product's root it resolves to nothing: where the page moved, `stdo retarget --definition stdo_default.json gone.html <new page> --write` rewrites every citer of it: gone.html, which the link's path names, does not exist",
+      "kind": "dead-citation",
+      "line": 7,
+      "path": "specification/requirements/p02.md",
+      "text": "/gone.html"
+    },
+    {
+      "in_code": false,
+      "instead": "write the path from this page, not from /: a path that opens with / names the root of the host that serves the page, not the Product's root, so no host resolves it to this Product's file; and from the Product's root it resolves to nothing: correct the path to the page meant, or, where the page was moved since the names record was written, `stdo retarget --definition stdo_default.json specification/requirements/gone-too.md <new page> --write` rewrites every citer of it: specification/requirements/gone-too.md, which the link's path names, does not exist and the names record never listed it, so it is no page that moved",
+      "kind": "dead-citation",
+      "line": 11,
+      "path": "specification/requirements/p02.md",
+      "text": "/specification/requirements/gone-too.md"
+    }
+  ],
+  "by_file": {
+    "specification/requirements/p02.md": {
+      "content-digest": 0,
+      "dead-citation": 4,
+      "double-declaration": 0,
+      "line-range": 0,
+      "numbered-anchor": 0,
+      "numbered-heading": 0,
+      "ordinal": 0,
+      "release-version": 0,
+      "section-number": 0,
+      "unlinked-citation": 0,
+      "version-in-name": 0
+    }
+  },
+  "citations_unresolved": [],
+  "declared_ids": [],
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/scope/out-cut-w/p02/stdo_default.json",
+  "destinations_not_checked": [],
+  "files_checked": 10,
+  "files_with_breaches": 1,
+  "files_with_notes": 0,
+  "fixtures": [],
+  "invalid": [],
+  "kind": "stdo.reference-binding-check",
+  "names_record": {
+    "gone": 0,
+    "path": "stdo_default.names.json",
+    "read": true,
+    "unrecorded": 0
+  },
+  "not_read": [
+    {
+      "path": "build_tenants/default",
+      "reason": "declared, not yet written"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "reason": "declared, not yet written"
+    }
+  ],
+  "note_count": 0,
+  "note_totals": {
+    "content-digest": 0,
+    "dead-citation": 0,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "notes": [],
+  "paths": [],
+  "places": {
+    "authored": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specification/GOALS.md",
+      "specification/INTENT.md",
+      "specification/PRODUCT.md",
+      "specification/requirements/README.md",
+      "specification/requirements/billing/fee rules.md",
+      "specification/requirements/p02.md"
+    ],
+    "binding-place": [
+      "stdo_default.json"
+    ],
+    "located-binding-place": [
+      "specification/frames/REFERENCE_FRAME_BASIS.md"
+    ]
+  },
+  "root": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/scope/out-cut-w/p02",
+  "standing": "predicate",
+  "surfaces": [
+    {
+      "path": "specification/GOALS.md",
+      "surface": "goals"
+    },
+    {
+      "path": "specification/INTENT.md",
+      "surface": "intent"
+    },
+    {
+      "path": "specification/PRODUCT.md",
+      "surface": "product"
+    },
+    {
+      "path": "specification/requirements",
+      "surface": "specification"
+    },
+    {
+      "path": "build_tenants/default/design",
+      "surface": "design"
+    },
+    {
+      "path": "build_tenants/default",
+      "surface": "implementation"
+    },
+    {
+      "path": "specification/frames/REFERENCE_FRAME_BASIS.md",
+      "surface": "reference-frame-basis"
+    },
+    {
+      "path": "AGENTS.md",
+      "surface": "agent-bootstrap"
+    },
+    {
+      "path": "CLAUDE.md",
+      "surface": "agent-bootstrap"
+    }
+  ],
+  "totals": {
+    "content-digest": 0,
+    "dead-citation": 4,
+    "double-declaration": 0,
+    "line-range": 0,
+    "numbered-anchor": 0,
+    "numbered-heading": 0,
+    "ordinal": 0,
+    "release-version": 0,
+    "section-number": 0,
+    "unlinked-citation": 0,
+    "version-in-name": 0
+  },
+  "valid": false
+}
+[exit=1]

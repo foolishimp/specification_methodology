@@ -1,0 +1,126 @@
+== own_link_to_old_page: a moved section's own links to its old page, another heading and the page whole
+  before: breaches [('b/deep/Q.md', 7, 'dead-citation', 'P.md#keep'), ('b/deep/Q.md', 7, 'dead-citation', 'P.md')] invalid ['the names record is not current: 1 names the pages hold are not recorded, such as specification/requirements/b/deep/Q.md#sec, and it holds 1 name its ']
+  retarget: change: specification/requirements/b/deep/Q.md:7: P.md#keep -> ../../a/P.md#keep / change: specification/requirements/b/deep/Q.md:7: P.md -> ../../a/P.md / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#sec / 2 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['q', 'sec']
+  after: breaches [] invalid []
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [k](../../a/P.md#keep) and [w](../../a/P.md).\n'
+== sub_heading_names: a moved section's sub-heading: the old page's entry and the law on the names record
+  retarget: names record: dropped specification/requirements/a/P.md#part, specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid []
+== sub_heading_cited: the same, the sub-heading cited from another page
+  retarget: change: specification/requirements/c.md:3: a/P.md#part -> b/deep/Q.md#part / names record: dropped specification/requirements/a/P.md#part, specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / 1 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid []
+== sub_heading_collision: rc.24, U4: the page the section goes to holds a heading of the sub-heading's words before it, so the sub-heading
+is numbered there: its citation, from another page and from the section, and its name
+  retarget: not changed: specification/requirements/b/deep/Q.md:9: P.md#part: the section carried part to specification/requirements/b/deep/Q.md, where the heading that made it holds part-1: left as written, for the check to report; give the heading meant an alias of its own, <a id="<alias>"></a> on the line directly after it, and link that alias / not changed: specification/requirements/c.md:3: a/P.md#part: the section carried part to specification/requirements/b/deep/Q.md, where the heading that made it holds part-1: left as written, for the check to report; give the heading meant an alias of its own, <a id="<alias>"></a> on the line directly after it, and link that alias / names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part-1, specification/requirements/b/deep/Q.md#sec / names record: kept specification/requirements/a/P.md#part: the section carried it to specification/requirements/b/deep/Q.md, where the heading that made it holds part-1; kept, so the check reports what still names it / nothing to rewrite | exit 1
+  record a/P.md: ['keep', 'p', 'part']
+  record b/deep/Q.md: ['part', 'part-1', 'q', 'sec']
+  after: breaches [('b/deep/Q.md', 9, 'dead-citation', 'P.md#part'), ('c.md', 3, 'dead-citation', 'a/P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part')] invalid []
+== sub_heading_found: rc.24, U4: no new place named, one other page holding the moved heading: the sub-heading's citation and name
+  retarget: change: specification/requirements/c.md:3: a/P.md#part -> b/deep/Q.md#part / names record: dropped specification/requirements/a/P.md#part, specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#part, specification/requirements/b/deep/Q.md#sec / 1 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record b/deep/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid []
+== sub_heading_renamed: rc.24, U4: a sub-heading renamed in the move, Part to Piece, its old anchor cited from another page: whether the
+section carries the old name, what retarget lists, what the old page's entry keeps, and what the check then says
+  Part, cited from c.md, renamed Piece; Rest, cited by nothing, renamed Remainder
+  retarget: names record: dropped specification/requirements/a/P.md#sec / names record: recorded specification/requirements/b/deep/Q.md#piece, specification/requirements/b/deep/Q.md#remainder, specification/requirements/b/deep/Q.md#sec / nothing to rewrite | exit 0
+  record a/P.md: ['keep', 'p', 'part', 'rest']
+  record b/deep/Q.md: ['piece', 'q', 'remainder', 'sec']
+  after: breaches [('c.md', 3, 'dead-citation', 'a/P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part')] invalid ['the names record is not current: it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/a/P.md#rest; ']
+  at c.md:3: {'instead': 'where the heading was renamed, write its earlier anchor as an alias, <a id="part"></a>, on the line directly after it in specification/requirements/a/P.md, beside any alias already there, and every citer resolves; otherwise cite a heading or id it holds now. Resolved against specification/requirements/a/P.md, the page the link\'s path names, which holds no heading, alias or id part'}
+  at stdo_default.names.json:34: {'instead': 'where the heading was renamed, write its earlier anchor as an alias, <a id="part"></a>, on the line directly after it in specification/requirements/a/P.md, beside any alias already there, and every citer resolves; where it was removed on purpose, repair the citers `--cited specification/requirements/a/P.md#part` lists and drop it here with `stdo record-names --definition stdo_default.json --write --drop specification/requirements/a/P.md#part`: the names record lists part, which spec
+  c.md now: '# C\n\nSee [p](a/P.md#part).\n'
+== no_record_carries_nothing: rc.24, U4 (D467): the section moved with no names record read: its sub-heading's citation and the old page
+  names record present: False
+  retarget: nothing to rewrite | exit 0
+  c.md now: '# C\n\nSee [p](a/P.md#part).\n'
+== resolved_not_listed: rc.24, U2 (D244): a link that resolves and text with no destination: does any list of the check's report hold
+them
+  lists of the report: ['breaches', 'citations_unresolved', 'declared_ids', 'destinations_not_checked', 'fixtures', 'invalid', 'not_read', 'notes', 'paths', 'surfaces']
+  entries naming c.md: {}
+== changed_while_read: a page changed between the plan's read and the write: the command stops and writes nothing
+  retarget: refused, exit 2
+  a.md now: '# A\n\nSee [b](b.md). Changed.\n'
+  record lists c.md: False
+== parsed_once: how often the check and retarget parse each page in one run
+  check: parses per page {'# Agents': 43, '# Claude': 43, '# Design': 43, '# Goals': 43, '# Intent': 43, '# P0': 43, '# P1': 43, '# P2': 43, '# Product': 45, '# Release': 44, '# Requirements': 43, '# Water': 43, "print('hello')": 1, '{': 2}
+   retarget dry run raised StdoError retarget: specification/requirements/p2.md#part-1 names no heading, alias or id of specification/req
+  retarget dry run: parses per page {'# Agents': 12, '# Claude': 12, '# Design': 12, '# Goals': 12, '# Intent': 12, '# P0': 12, '# P1': 12, '# P2': 12, '# Product': 13, '# Release': 13, '# Requirements': 12, '# Water': 12}
+== parses_by_cache: real parses per page in one check run, read from the parser's cache (cleared first), for a few pages
+  3 pages written, about 10 parsed texts: calls 522, real parses 26, cache size 26 of None, 0.0 s
+== parses_by_cache_600: the same for 600 pages, more than the parser's cache holds
+  600 pages written, about 607 parsed texts: calls 26193, real parses 1220, cache size 1220 of None, 0.3 s
+== check_writes_nothing: the check, --cited and a dry run write nothing: every file's bytes and the tree before and after
+  tree unchanged: True
+== page_suffix_case: a page by .MD and .HTM in other letter case: its fragment is checked as a page's
+  check: breaches [('a.md', 3, 'dead-citation', 'B.MD#nothing'), ('a.md', 3, 'dead-citation', 'C.HTM#nothing')] invalid []
+== both_sets: an id both the record's ids and its withdrawn set list reads as withdrawn
+  read: problem  | in ids True | in withdrawn True
+  check: breaches [('a.md', 3, 'double-declaration', 'REQ-A-001'), ('c.md', 3, 'dead-citation', 'REQ-A-001')] invalid []
+== section_number_unread: a section number beside a member when the store does not hold the basis: a note
+  breaches [] notes [('section-number', 'SPEC_METHOD 9')] | basis read: stdo://releases/v1.0.0/
+== record_shape: the record's keys in order, with nothing withdrawn and with an id withdrawn
+  nothing withdrawn, keys: ['kind', 'generated', 'definition', 'pages', 'ids']
+  one withdrawn, keys: ['kind', 'generated', 'definition', 'withdrawn', 'pages', 'ids'] | withdrawn: ['REQ-A-002']
+== rule_other_tree: a citation in another Product's tree, below the root: kept, rule other-tree, the exit unchanged
+  items: [('kept', 'link', '../water.md', 'other-tree')] | exit 1
+  render: kept: specification/requirements/vendor/page.md:3: ../water.md: another Product's tree cites for that Product / names record: refused: specification/requirements/water.md: still cited at specification/requirements/vendor/page.md:3 / nothing to rewrite
+== rule_form: a bare path moved to a path with a space: not changed, rule form, exit 1
+  items: [('not_changed', 'path', 'water.md', 'form')] | exit 1
+== rule_plain_form: a plain citation of the method's own standard moved to a name no plain form names: rule plain-form, exit 1
+  items: [('not_changed', 'plain', 'GLOSSARY, Defined terms', 'plain-form')] | exit 1
+== rule_unplaced: a citation whose text the split cannot place (the split made to fail): rule unplaced, exit 1
+  items: [('not_changed', 'link', 'water.md', 'unplaced')] | exit 1
+== own_link_same_folder: a section moved within its folder: its own links to its old page, the moved heading, a carried sub-heading,
+another heading and the page whole
+  before: breaches [('a/Q.md', 7, 'dead-citation', 'P.md#sec'), ('a/Q.md', 7, 'dead-citation', 'P.md#part'), ('stdo_default.names.json', 34, 'dead-citation', 'specification/requirements/a/P.md#part'), ('stdo_default.names.json', 35, 'dead-citation', 'specification/requirements/a/P.md#sec')] invalid ['the names record is not current: 2 names the pages hold are not recorded, such as specification/requirements/a/Q.md#part; `stdo record-names --definit']
+  retarget: change: specification/requirements/a/Q.md:7: P.md#sec -> #sec / change: specification/requirements/a/Q.md:7: P.md#part -> #part / names record: dropped specification/requirements/a/P.md#part, specification/requirements/a/P.md#sec / names record: recorded specification/requirements/a/Q.md#part, specification/requirements/a/Q.md#sec / 2 citations rewritten in 1 files | exit 0
+  record a/P.md: ['keep', 'p']
+  record a/Q.md: ['part', 'q', 'sec']
+  after: breaches [] invalid []
+  Q now: '# Q\n\nQ text.\n\n## Sec\n\nSee [s](#sec), [p](#part), [k](P.md#keep) and [w](P.md).\n\n### Part\n\nIn.\n'
+== core_values_absent: U2: the JSON output of the check, --cited, record-names and retarget, on a Product with a breach, a citation, a
+record to write and a move: does any key or string value name a core value of FOUNDATIONS, Results
+  check-references: exit 1, JSON keys and string values 86, core values named: none
+  check-references --cited: exit 0, JSON keys and string values 26, core values named: none
+  record-names (dry run): exit 0, JSON keys and string values 20, core values named: none
+  retarget (dry run): exit 0, JSON keys and string values 28, core values named: none
+  reference_binding.py: core value words in the source: {'satisfied': 0, 'falsified': 0, 'indeterminate': 0, 'out_of_frame': 0, 'invalid_basis': 0}
+  retarget.py: core value words in the source: {'satisfied': 0, 'falsified': 0, 'indeterminate': 0, 'out_of_frame': 0, 'invalid_basis': 0}
+== no_network: D024: the four operations run with every socket connection refused and counted; and the network modules the
+manager's reference modules import, by ast
+  exits of record-names --write, the check, --cited and retarget --write: [0, 1, 0, 0] | connections attempted: 0
+  reference_binding.py: imports from a network package: ['urllib.parse.unquote', 'urllib.parse.urlparse', 'urllib.parse.urlsplit'] | of them not urllib.parse (URL text only): none
+  retarget.py: imports from a network package: ['urllib.parse.unquote', 'urllib.parse.urlsplit'] | of them not urllib.parse (URL text only): none
+  commonmark.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+  util.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+  cli.py: imports from a network package: none | of them not urllib.parse (URL text only): none
+== one_parser: D015: the parser the manager's pyproject.toml names, the parser modules the reference modules import, by ast,
+and the parser packages loaded after the four operations run
+  pyproject.toml [project] dependencies: ['jsonschema[format-nongpl]>=4.23,<5', 'markdown-it-py>=4.3,<5']
+  reference_binding.py: parser modules imported: none
+  retarget.py: parser modules imported: none
+  commonmark.py: parser modules imported: ['markdown_it']
+  util.py: parser modules imported: none
+  cli.py: parser modules imported: none
+  parser packages loaded after a run: ['markdown_it']
+== traceability_none: D003: the rows of the reference tooling page's traceability table whose requirement is none, and whether the
+citer listing, the names record's writing, retarget and the commands a message names are among them
+  columns: ['Requirement', 'Design element', 'Code unit', 'Test']
+  rows whose Requirement is none: 15 of 27
+  their design elements, first words: ['cited', 'names record', 'retarget', "retarget: the names record's entries of ", 'retarget changes no anchor: no rewrite i', 'retarget: the dry run predicts the write', "retarget: a moved text's own links, foun", 'the core value of each domain outcome of', 'retarget: the names a moved section carr', 'message: the printed-remedy law; total o', 'retarget rewrites enough: every citation', 'message and move decide by one predicate', 'a proposed address is checked before it ', 'a write is whole or not at all; a failed', 'a name a page no longer holds leaves the']
+  a none row whose design element opens with 'cited': True
+  a none row whose design element opens with 'names record': True
+  a none row whose design element opens with 'retarget': True
+  a none row whose design element opens with 'message': True
+== region_not_compared: D403: a frame generator's region in its writer's place and form, holding text its writer would not write, and a
+bootstrap block holding text the template does not: every breach and note the check gives on those two files
+  build_tenants/main/src/standards/README.md: breaches [(7, 'dead-citation')] notes []
+  AGENTS.md: breaches [(3, 'dead-citation')] notes []
+  report keys: ['adoption_recorded', 'basis', 'basis_standards', 'breach_count', 'breaches', 'by_file', 'citations_unresolved', 'declared_ids', 'definition', 'destinations_not_checked', 'files_checked', 'files_with_breaches', 'files_with_notes', 'fixtures', 'invalid', 'kind', 'names_record', 'not_read', 'note_count', 'note_totals', 'notes', 'paths', 'places', 'root', 'standing', 'surfaces', 'totals', 'valid'] | breaches over the Product: [('AGENTS.md', 3, 'dead-citation'), ('build_tenants/main/src/standards/README.md', 7, 'dead-citation')]

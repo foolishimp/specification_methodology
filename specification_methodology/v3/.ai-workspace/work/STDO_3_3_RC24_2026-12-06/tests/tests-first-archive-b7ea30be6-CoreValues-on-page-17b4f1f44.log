@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_the_mapping_is_total_over_the_declared_outcomes (test_reference_scope.CoreValues.test_the_mapping_is_total_over_the_declared_outcomes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/b7ea30be6-page-17b4f1f44/specification_methodology/v2/tests/test_reference_scope.py", line 3571, in test_the_mapping_is_total_over_the_declared_outcomes
+    self.assertRegex(value, r"^`[a-z_]+`$", (operation, outcome))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^`[a-z_]+`$' not found in 'none: a mention opens no evaluation of a citation' : ('retarget', 'not_changed, mention')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

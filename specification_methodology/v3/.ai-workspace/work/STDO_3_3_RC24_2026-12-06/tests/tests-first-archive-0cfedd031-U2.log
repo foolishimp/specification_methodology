@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_the_mapping_is_total_over_the_declared_outcomes (test_reference_scope.CoreValues.test_the_mapping_is_total_over_the_declared_outcomes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24-work/tf/0cfedd0313debb10bafa00e728bd469aaf5d18ff/specification_methodology/v2/tests/test_reference_scope.py", line 3562, in test_the_mapping_is_total_over_the_declared_outcomes
+    declared = {**rb.OUTCOMES, "retarget": rt.OUTCOMES}
+                  ^^^^^^^^^^^
+AttributeError: module 'stdo_toolchain.reference_binding' has no attribute 'OUTCOMES'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

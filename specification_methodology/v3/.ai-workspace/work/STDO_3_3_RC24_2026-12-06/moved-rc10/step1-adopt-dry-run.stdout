@@ -1,0 +1,27 @@
+{
+  "changed": true,
+  "definition": "/Users/jim/src/apps/specification_methodology-3.3-candidates/rc.24/cases/moved-rc10/stdo_default.json",
+  "definition_id": "urn:stdo:product-definition:recipe-product",
+  "definition_sha256": "c6e0e1ad2c62444375e795252c521532d095e264ad785470a5a70fbac990b0fe",
+  "dry_run": true,
+  "from": {
+    "basis": "stdo://releases/v3.3.0-rc.10/",
+    "manifest_sha256": "67b8c4f9e26bb38bc7362409d8a2ec03a0a1127cf16cd18dff8dab99bbb69d3e",
+    "schema": "urn:stdo:schema:product-definition:3"
+  },
+  "install_path": null,
+  "install_status": "would_install",
+  "kind": "stdo.adoption-plan",
+  "plan_sha256": "fde732197a2004024a3bccde9c13152fecfe5e822775a93db93f367cb1e9b489",
+  "schema_version": 1,
+  "selector": "stdo://channels/3.3.0",
+  "to": {
+    "basis": "stdo://releases/v3.3.0-rc.24/",
+    "commit": "77698d58e679e2d32d369aa203f2e8a0aed47b64",
+    "cut": "v3.3.0-rc.24",
+    "manifest_sha256": "0828e33043378bab8fb7c8f25723eaef5665e337bc08ff3b4b24d3057916ebd6",
+    "schema": "urn:stdo:schema:product-definition:3",
+    "tag_object": "8495cb119d73c8e26c4131a9f89b765e6ddf8cfb",
+    "tree": "c713e9fac9d52e0c3542db7fe2c69015b78ae576"
+  }
+}

@@ -1,0 +1,40 @@
+$ stdo --version
+stdo 3.3.0rc24
+[exit=0]
+### wrote specification/requirements/loans.md: '# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Rates\n\nRates.\n'
+### wrote specification/requirements/c.md: '# C\n\nFees follow REQ-LOAN-001.\n'
+$ stdo record-names --definition stdo_default.json --write
+add: specification/requirements/c.md#c
+add: specification/requirements/loans.md#loans
+add: specification/requirements/loans.md#req-loan-001-fees
+add: specification/requirements/loans.md#req-loan-002-rates
+add: REQ-LOAN-001
+add: REQ-LOAN-002
+declared, not yet written, so no names recorded: build_tenants/default, build_tenants/default/design
+stdo_default.names.json written: 6 added, 0 dropped
+[exit=0]
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
+### wrote specification/requirements/loans.md: '# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n'
+$ stdo check-references --definition stdo_default.json
+invalid: stdo_default.names.json: the names record is not current: it holds 1 id that no page whose names it keeps declares and nothing outside a record cites, REQ-LOAN-002, and it holds 1 name its page no longer holds and nothing outside a record cites, specification/requirements/loans.md#req-loan-002-rates; `stdo record-names --definition stdo_default.json --write` withdraws the id and drops the name, or, where one was removed by mistake, writing its line back as the page's history holds it keeps it
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 1 invalid; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=2]
+### wrote specification/requirements/loans.md: '# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Rates\n\nRates.\n'
+### the heading written back as the page's history holds it
+$ stdo check-references --definition stdo_default.json
+not read: build_tenants/default: declared, not yet written
+not read: build_tenants/default/design: declared, not yet written
+0 breaches in 0 of 11 checked files; checked files by place: authored 9, binding-place 1, located-binding-place 1; 2 not read
+declared, not yet written, so not read: build_tenants/default, build_tenants/default/design
+by kind: release-version 0, content-digest 0, version-in-name 0, section-number 0, numbered-anchor 0, numbered-heading 0, ordinal 0, line-range 0, dead-citation 0, double-declaration 0, unlinked-citation 0
+[exit=0]
