@@ -623,10 +623,14 @@ const refusedAsItWas = (on: On, v: Vector, gap: Extract<Gap, { gap: "no" }>, sta
 export const step = (on: On, v: Vector, state: RunState): Flow<Stepped, Fault> =>
   decide(gather(on.ws, on.here, v.name, true as const), (s): Flow<Stepped, Fault> => {
     const p = passes(on.ws.graph, v, s)
-    // A check that cannot be run stops the run (REQ-FLOW-005). A verdict that says it cannot judge is made again (D90).
+    // A check that cannot be run stops the run (REQ-FLOW-005), and what the checks found is written, the command's last lines among it, as after a
+    // session, so the user reads what the command said (D287). A verdict that says it cannot judge is made again (D90).
     const cannot = cannotRun(p)
     if (cannot.length > 0) {
-      return end({ end: { step: "stopped", why: `a check of ${v.name} could not be run: ${cannot.map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}` }, state })
+      const found = foundPath(v.name)
+      return sequence(
+        using(Files, (files) => files.write(at(on.here.folder, found), foundText(v, s, p.outcomes))),
+        end({ end: { step: "stopped" as const, why: `a check of ${v.name} could not be run: ${cannot.map((o) => `${o.name} (${o.found ?? ""})`).join("; ")}; what it found is kept at ${found}` }, state }))
     }
     // Where a gap is known, the step starts with a working session; otherwise with judgement (REQ-FLOW-005-S1).
     const gap = gapAt(on.ws.graph, v, s, p)

@@ -109,11 +109,20 @@ named to you. A record the manager wrote that a stopped run left is committed
 alone when the next run starts, also within a merge you made by hand, never as
 your change by hand; a change you make to the file yourself is your change by
 hand. On main the run writes no record, and where the definition file records
-no adoption the file has no standing of its own. Where a page declares again
+no adoption the file has no standing of its own. Where a page no longer
+declares an id, or holds a heading name, and nothing cites it, the manager
+withdraws the id, or drops the name, in that same write; an id withdrawn is
+never declared again. Where a page declares again
 an id the record lists as withdrawn, the manager writes the record all the
 same and exits 1: the run takes that as the record written, and the check
 names the page's line as a `double-declaration`, which the next session meets
-by giving the element a new id. Where the command fails otherwise, or runs
+by giving the element a new id. Where the manager cannot read the record, cut
+short or of another shape, it writes nothing over it, and the run stops: a
+check of the step could not be run, and what the checks found, at the place
+the run names, gives the manager's words, which say how to restore the record
+from git, or, where no earlier record exists, to rebuild it, which forgets
+every id it withdrew. The run never restores or rebuilds it for you; do one,
+commit it, and start a run again. Where the command fails otherwise, or runs
 over, after it changed the file, the run takes the file as the manager wrote
 it, commits it alone all the same, and stops: a check of the step could not
 be run. Where the run cannot keep its own note of the record, because git or
