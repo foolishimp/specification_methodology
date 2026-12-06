@@ -34,11 +34,13 @@ P4 = (DECISION + "T-008, decision P4 (Skills and Purpose Context released with t
       "(30 Nov: everything on 3.3 released) and row 'owner, 1 Dec' (both companions ship)")
 QUAL = (DECISION + "T-008, row B7c and row 'owner, 1 Dec' (one rerun of the frame qualification and no further "
         'round, whatever it shows); the rerun was not met, so no frame is qualified in this form')
+REMOVED = (DECISION + 'T-008, decision P4 (visual and research tools stay separately available) and T-008, '
+           "Consumers (Representation Tools, STDO Representation and Axiom Indexer stay separately available, pinned "
+           "to their earlier release or re-pointed: their owner's choice)")
 NOTE = (P1A + '; ' + P1D.removeprefix(DECISION) + "; T-009, owner rulings 3 and 4 (the reference rule and its tools "
         'in 3.3.0, the method brought to its own rule)')
 VERSION = FACT + 'only the version string differs, to the version T-008, decision P1-d sets; every other byte is equal'
 BYTES = FACT + 'each member is byte-identical (equal SHA-256 on both sides)'
-HEADINGS = FACT + 'only headings are inserted; every predecessor line is byte-identical, in the same order'
 
 
 def owner(part):
@@ -50,6 +52,7 @@ PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or
     ('frame excerpt', 'superseded', None, P1A),
     ('frame task', 'superseded', None, P1A),
     ('frame qualification', 'intentionally_removed', None, QUAL),
+    ('cohort member', 'intentionally_removed', None, REMOVED),
     ('cohort member', None, None, P4),
     ('cohort asset', None, None, P4),
     ('cohort relation', None, None, P4),
@@ -135,8 +138,8 @@ KEYS = {
     P + 'COORDINATED_HANDOFF.md, Compact Source Acquisition': CONS + '; SPEC_METHOD, Reference binding',
     P + 'GETTING_STARTED.md, Use The Selected Native Skills': CONS,
     P + 'PRODUCT_BASIS.md, Read A Member From That Basis': RB,
-    S + 'ACTIVATION.md, Totality and refinement': HEADINGS,
-    S + 'SDLC_DEFAULTS.md, Work reference, context and continuation': HEADINGS,
+    S + 'ACTIVATION.md, Totality and refinement': RB,
+    S + 'SDLC_DEFAULTS.md, Work reference, context and continuation': RB,
     **{S + k: RB for k in (
         'AXIOMATIC_CALCULUS.md, Derivation provenance', 'AXIOMATIC_CALCULUS.md, Typed records',
         'DESIGN_MODULE.md, Invariant reconstruction sufficiency (UP-018)', 'EVALUATION.md, Declared Product acceptance gates',
@@ -159,7 +162,8 @@ RULES = {('SPEC_METHOD', 'Reference binding'), ('SPEC_METHOD', 'Citing and check
          ('ACTIVATION', 'Transition evidence'), ('EVALUATION', 'Independent assessment')}
 PLACES = {  # ticket -> words that locate each cited owner decision in it
     'T-008': ['| P1-a |', '| P1-d |', '| P1-e |', '| P4 |', '| B6 |', 'everything on 3.3 released', '| B7c |',
-              '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |'],
+              '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |',
+              'They stay separately available, pinned'],
     'T-009': ['| owner ruling 3 |', '| owner ruling 4 |', '| 12p. ', 'the section reader'],
 }
 
@@ -170,8 +174,9 @@ def authority(claim, judgment):
     for kind, disposition, pattern, value in PATTERNS:
         if ((kind is None or claim['kind'] == kind) and (disposition is None or judgment['disposition'] == disposition)
                 and (pattern is None or re.search(pattern, text))):
-            if value is BYTES and any(a['sha256'] != b['sha256'] for a, b in
-                                      zip(claim.get('predecessor_sources', []), claim.get('successor_sources', []))):
+            before, after = claim.get('predecessor_sources', []), claim.get('successor_sources', [])
+            if value is BYTES and (not before or len(before) != len(after)
+                                   or any(a['sha256'] != b['sha256'] for a, b in zip(before, after))):
                 return None
             return value
     if claim['claim'] in KEYS:

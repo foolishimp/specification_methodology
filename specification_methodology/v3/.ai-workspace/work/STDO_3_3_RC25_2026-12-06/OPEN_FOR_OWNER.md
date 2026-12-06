@@ -5,7 +5,7 @@ Only items that need the owner's decision now.
 ## Dispositions that no rule or recorded decision covers
 
 Each judged disposition now names the authority it stands on (`claim_authority.py`, beside `derive_dispositions.py`):
-283 rest on a rule of the method, 61 on a recorded owner decision of T-008 or T-009, 8 on a mechanical fact.
+285 rest on a rule of the method, 61 on a recorded owner decision of T-008 or T-009, 6 on a mechanical fact.
 The 13 below change meaning, and no rule or owner decision covers the part named. Each is `superseded`.
 
 1. `GETTING_STARTED.md`, Get Ready To Work: the added Prerequisites (one CPython, how to get it, `STDO_PYTHON`, the guard that stops without it).
