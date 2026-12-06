@@ -20,10 +20,12 @@ which, copied from rc.23, pin rc.23's; it matched nothing (its log printed
 definitions refused for the digest (`cases/`: 2, `bootstrap/`: 6 `new-*`
 commands, `repairs/`: 13 of `s12`'s and `s12b`'s), and phase a stopped at `s12b-reader-call`, whose
 summary could not parse a refusal. The step now replaces rc.23's digest,
-`355aa39e…4adf`; no other identity the port left differs from rc.23's
-scripts but fixed ones (the predecessor 3.1.0-rc.3's native commit and
-manifest, rc.7's and rc.10's manifests, the fetched origin/main and its
-merge, the stopped rc.11's folder name). `rc.24-work/cut/rerun-cases.sh` moved the first run aside, kept in
+`355aa39e…4adf`. A sweep of every token of 9 to 64 hex characters on a
+non-comment line of the cut scripts found each other token equal to
+rc.23's same script a fixed one (the predecessor 3.1.0-rc.3's native
+commit and manifest, rc.7's and rc.10's manifests, the fetched origin/main
+and its merge, the stopped rc.11's folder name), and each token that
+differs from it moved on to rc.23's or this cut's identities. `rc.24-work/cut/rerun-cases.sh` moved the first run aside, kept in
 `rc.24-work/logs/cut-first-run/` (the three groups' records, the five step
 logs and the case state `s7` and `s8` wrote, `store-older` among it), and
 ran `s6b`, `s7`, `s8`, `s12` and `s12b` again in phase order; `phase.sh

@@ -379,10 +379,11 @@ increment).
   rc.23, pin rc.23's; it matched nothing, and its `; true` let the step
   exit 0. Every later command that verifies those definitions refused for
   the digest, and phase a stopped at `s12b-reader-call`. The step now
-  replaces rc.23's digest. A sweep of every hex identity on a non-comment
-  line of the cut scripts against rc.23's same script found no other
-  leftover: those kept are fixed (the predecessor 3.1.0-rc.3, rc.7's and
-  rc.10's manifests, origin/main and its merge, the stopped rc.11). The
+  replaces rc.23's digest. A sweep of every token of 9 to 64 hex
+  characters on a non-comment line of the cut scripts against rc.23's same
+  script found no other leftover: those equal to rc.23's are fixed (the
+  predecessor 3.1.0-rc.3, rc.7's and rc.10's manifests, origin/main and its
+  merge, the stopped rc.11). The
   first run of `cases/`, `bootstrap/` and `repairs/` is kept in
   `rc.24-work/logs/cut-first-run/`; `rc.24-work/cut/rerun-cases.sh` ran
   `s6b`, `s7`, `s8`, `s12` and `s12b` again on the same freeze, native
@@ -399,6 +400,25 @@ increment).
   (`compare_renamed.txt`): the two `compare` listings differ by
   `standards/PRODUCT_DEFINITION.md` alone, the rest are equal. rc.23's
   records used the same tool and described `compare` directly.
+- **A search walked folders the brief excludes.** To find rc.13's
+  `section_bytes.py`, a `find` ran from the candidates folder to depth 4
+  with `-not -path` filters for `rc.21-work/`, `rc.22-work/`,
+  `comments/codex` and `*-independent-review-*`. Such filters act on what
+  `find` prints, not on where it walks, so it entered those folders,
+  though it printed, read and copied nothing from them. The brief asks
+  for exclusion on the input side, which only `-prune` gives. The folders
+  were not opened again to check.
+- **The first records commit ran under zsh.** `d24f1bed6c041d82004659f48b53db20a7c3d36e`'s `git commit`
+  ran in the session's zsh; its staging, by an explicit path list, ran
+  under `/bin/bash`. The brief asks for `/bin/bash`. The content is as
+  staged.
+- **Two short names `fullnames.py` did not write in full.** It leaves a
+  token with no letter, so rc.23's design commit of outcome row 80, written
+  short as nine digits, stayed short in this file and in
+  `closing/statement-read.md`; it was written in full by hand
+  (`99086471774a37711495bf52cd8a361e4f7fcfcd`);
+  this file's path to the read's probe run named the commit short, which
+  the file's own name does not, and was corrected.
 - **rc.23's tests-first runner printed the wrong exit.** rc.23's
   `run-from-archive.sh` printed the exit of `basename`, always 0, in its
   summary line; each log's own unittest summary was right. rc.24's copy
