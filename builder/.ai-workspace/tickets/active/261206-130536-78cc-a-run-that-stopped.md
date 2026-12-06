@@ -26,3 +26,6 @@ Open for the build session:
 - framework: resolved user yes at induct-ticket on c18d6df0153c1f27efbeca7834aac12dbc7560fb
 - framework: ruling on c18d6df0153c1f27efbeca7834aac12dbc7560fb: No word of the intent, the product definition or the requirements changes. A session that finds the work needs such a change stops and names the sentence; it does not write it.
 - framework: delivered write-specification for the user's decision at 220f36fa67bdf7229e3b7694514b26d173ee676b (2026-12-06T02:25:02.399Z)
+- framework: resolved user yes at intent on 220f36fa67bdf7229e3b7694514b26d173ee676b
+- framework: resolved user yes at product on 220f36fa67bdf7229e3b7694514b26d173ee676b
+- framework: resolved user yes at requirements on 220f36fa67bdf7229e3b7694514b26d173ee676b
