@@ -18,3 +18,4 @@ Not for now. It is taken up when the product owner says.
   release is kept.
 - Whether Builder's releases are managed by STDO's own tool or by one of its
   own that follows the same pattern.
+- framework: left release-prep/builder-3.3
