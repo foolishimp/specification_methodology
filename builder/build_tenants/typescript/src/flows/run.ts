@@ -90,7 +90,7 @@ import { gather, hereOf } from "./gather.js"
 import { leave, pull, placedOf, takeUp } from "./branch.js"
 import { atMost, changedQuestion, recordOf, resultPaths, settle, standing, stoodIn, type Started } from "./changed.js"
 import { fromTop, mergeIntoMain, resolveWhere, takeMainIn } from "./merge.js"
-import { faultEnding, heldCommitted, minutesReached, namesCommitted, steps, type Ending, type RunState } from "./step.js"
+import { faultEnding, heldCommitted, minutesReached, namesCommitted, steps, wroteCommitted, type Ending, type RunState } from "./step.js"
 import { writeSimplest } from "./ticket.js"
 import { at, boardAt, boardOf, builds, frameworkPart, holdOf, MANAGER, markOf, open, openWorkspace, PLACES, recordedIn, REFERENCE_BINDING, releaseWords, running, ticketPath, vectors, type Fault, type Opened, type Workspace } from "./workspace.js"
 
@@ -394,7 +394,8 @@ const runOpened = (root: string, on: string | undefined, within: string, named: 
         decide(each(board.active.map((t) => t.name), (t) =>
           decide(hold.left(holdOf(notes, t)), (left) => decide(left === undefined ? end(undefined) : recordOf(found, t), (r): Flow<Cut, Fault> =>
             end(left === undefined ? { said: [], cut: [] } : {
-              said: r !== undefined && "kept" in r ? [`A run was cut off on the ticket ${t} while its session on ${r.kept.vector} worked: the framework cannot tell what changed then among the repository's branches, tags and stash${within === "" ? "" : ", nor outside the workspace's folder"}.`] : [],
+              // A record its session's comparison marked `returned` says the run was cut off after that session was over (D288).
+              said: r !== undefined && "kept" in r && r.kept.returned !== "yes" ? [`A run was cut off on the ticket ${t} while its session on ${r.kept.vector} worked: the framework cannot tell what changed then among the repository's branches, tags and stash${within === "" ? "" : ", nor outside the workspace's folder"}.`] : [],
               cut: r !== undefined && "settled" in r ? [] : [t]
             })))), (all) => end({ said: all.flatMap((c) => c.said), cut: all.flatMap((c) => c.cut) })))
       // Then, where a run cut off on an active ticket left its hold, the run notes that it was cut off, before it compares, whether it then waits, is refused or goes on; it takes the hold and lets it go, so the cut-off is noted once, and neither `build` nor a later run finds that hold left (REQ-FLOW-007, D232).
@@ -503,6 +504,8 @@ const told = (ws: Workspace, ticket: string | undefined, cut: readonly string[],
         const result = (k: Started, said: readonly string[]): Flow<Told, Fault> => sequence(
           decide(there(resultPaths(ws, k, here.ticket)), (paths) => paths.length === 0 ? end(undefined) : decide(committed({ folder: ws.root, line: here.line }, `the result of the step on ${k.vector}`, paths), (commit) =>
             commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: `the result of the step on ${k.vector}` }))),
+          // The names record the manager wrote while the identities were kept, as they witness it, is committed alone (D288).
+          wroteCommitted(ws, ws.root, here.line, run, ticket, k),
           settle(ws, ticket, k),
           byHand(said)
         )

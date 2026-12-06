@@ -96,7 +96,7 @@ import { withPath } from "../kit/path_in_command.js"
 import { BY_HAND, committed, committedText } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
-import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
+import { afterSession, changedQuestion, keptFor, noteNow, notedWords, returned, settle, take, type Started } from "./changed.js"
 import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
 import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
@@ -348,8 +348,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }
-                      // Nothing differs on which no yes was given: the identities are no longer kept (D227).
-                      return sequence(said, changed.length === 0 ? settle(ws, ticket, kept) : end(undefined), end({ ran, noted }))
+                      // Nothing differs on which no yes was given: the record says so, and the identities are kept until the step's result is committed (D288).
+                      return sequence(said, changed.length === 0 ? returned(ws, ticket, kept) : end(undefined), end({ ran, noted }))
                     })
                 }))))
               return decide(outcome(rest), (o) => end("fault" in o ? { ran: { faulted: o.fault }, state: placed } : { ran: o.value.ran, state: o.value.noted.length === 0 ? placed : { ...placed, noted: [...(placed.noted ?? []), ...o.value.noted] } }))
@@ -410,12 +410,34 @@ const heldTaken = (ws: Workspace, folder: string, line: string, run: string, tic
 export const heldCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string): Flow<void, Fault> =>
   !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main ? end(undefined) : decide(heldTaken(ws, folder, line, run, ticket), () => end(undefined))
 
-/** The step's result committed, after the names record the manager wrote in the step, alone (D284). */
+/**
+ * The names record the manager wrote while the record from a session's start on the ticket was kept, as that record witnesses it, committed
+ * alone at a run's start, before the user's change by hand (D288): where the folder holds at the record's place what the manager wrote, the
+ * line's tip does not, the place is not unmerged and git holds the text. Anything else at the place is left as it is.
+ */
+export const wroteCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string, kept: Started): Flow<void, Fault> => {
+  const record = namesRecordOf(ws.settings.definition)
+  const identity = kept.wrote?.[record]
+  if (identity === undefined || !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main) return end(undefined)
+  return using(Files, (files) => using(Git, (git) =>
+    decide(files.read(at(folder, record)), (text): Flow<void, Fault> => text === undefined ? end(undefined) :
+      decide(git.identityOfText(folder, text), (now): Flow<void, Fault> => now !== identity ? end(undefined) :
+        decide(git.underCommit(folder, line, [record]), (held): Flow<void, Fault> => held?.get(record) === identity ? end(undefined) :
+          decide(git.unmerged(folder, [record]), (unmerged): Flow<void, Fault> => unmerged.length > 0 ? end(undefined) :
+            decide(committedText({ folder, line }, NAMES_RECORD, record, text), (commit) =>
+              commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: NAMES_RECORD }))))))))
+}
+
+/**
+ * The step's result committed, after the names record the manager wrote in the step, alone (D284); then the record kept from the session's
+ * start, which its comparison marked `returned`, is settled: the step's result is committed (REQ-ALG-008, D288).
+ */
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>
   sequence(
     namesCommitted(on.ws, on.here.folder, on.here.line, on.run, on.ticket, v.name),
     decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
-      commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` }))
+      commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` })),
+    decide(keptFor(on.ws, on.ticket), (kept) => kept?.returned === "yes" ? settle(on.ws, on.ticket, kept) : end(undefined))
   )
 
 /**

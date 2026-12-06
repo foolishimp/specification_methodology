@@ -79,6 +79,8 @@ const REAL = "real"
 const UNNOTED = "unnoted"
 /** A file in the stand-in's folder while which, once the manager first on the path before it wrote the names record, it exits with 2 (D286). */
 const FAILS = "fails"
+/** The stand-in's switch: once the manager has written the names record, it ends the run that started it with the kill signal (D288). */
+const KILLS = "kills"
 /** Where the framework notes what the manager wrote, from the workspace's folder (D284). */
 const NOTE = ".stdo-builder/local/names.json"
 /** Why the framework commits the method's names record alone, as its commits say (D283). */
@@ -95,7 +97,7 @@ const NAMES_RECORD = "the method's names record"
  * `NOTED` is listed as a note, apart from the breaches, and changes no exit. While `CANNOT` is in its folder, its check gives no report and
  * exits with 3; while `REAL` is, its check is that of the manager first on the path before it. Once that manager has written the names
  * record, while `UNNOTED` is in its folder it puts a folder at the framework's note in the folder it was run in, and while `FAILS` is, it
- * exits with 2. Each call is kept, one per line.
+ * exits with 2; while `KILLS` is, it ends the run that started it with the kill signal, once. Each call is kept, one per line.
  */
 function manager(env: NodeJS.ProcessEnv, mode: Mode, unread: readonly { readonly path: string; readonly reason: string; readonly present?: boolean }[] = [], names = true): { readonly bin: string; readonly calls: () => readonly (readonly string[])[] } {
   const real = spawnSync("/bin/sh", ["-c", "command -v stdo"], { env, encoding: "utf8" }).stdout.trim()
@@ -116,6 +118,7 @@ if (args[0] !== "check-references") {
     fs.mkdirSync(note, { recursive: true })
   }
   if (args[0] === "record-names" && args.includes("--write") && fs.existsSync(${JSON.stringify(join(bin, FAILS))})) process.exit(2)
+  if (args[0] === "record-names" && args.includes("--write") && fs.existsSync(${JSON.stringify(join(bin, KILLS))})) { fs.rmSync(${JSON.stringify(join(bin, KILLS))}); process.kill(process.ppid, "SIGKILL") }
   process.exit(status)
 }
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
@@ -448,6 +451,117 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
 
   it("D286: a record command that exits with 2 after it wrote the record: the framework notes the write and commits it alone, before the step's own commit, which holds the pages the session wrote and not the record; the check of the step could not be run", async () => {
     expect(await aloneAtTheStop(FAILS)).toContain("is noted")
+  }, 300_000)
+
+  /** The commits on `branch` since `from`, each with its subject and the files it changes, as one text for a failure's words. */
+  const seenSince = (ws: Workspace, from: string, branch: string): string =>
+    JSON.stringify(madeSince(ws, from, branch).map((c) => ({ subject: c.subject, files: changedBy(ws, c.commit) })))
+
+  /**
+   * A folder holding a `git`, to put first on the framework's path: it passes every call to the git the user's path finds but, once, the
+   * `commit-tree` whose message is `message`, which it refuses, or where `kill` is set, ends the run that called it with the kill signal (D288).
+   */
+  const gitOnce = (ws: Workspace, message: string, kill: boolean): string => {
+    const real = execFileSync("/bin/sh", ["-c", "command -v git"], { env: ws.env, encoding: "utf8" }).trim()
+    const bin = temporary("stdo-references-git-once-")
+    const done = join(bin, "done")
+    write(join(bin, "git"), [
+      "#!/bin/sh",
+      `case "$*" in *"commit-tree "*"-m ${message}") if [ ! -e "${done}" ]; then : > "${done}"; ${kill ? "kill -9 $PPID; exit 137" : `echo "fatal: the stand-in refuses this commit" >&2; exit 128`}; fi ;; esac`,
+      `exec "${real}" "$@"`,
+      ""
+    ].join("\n"))
+    chmodSync(join(bin, "git"), 0o755)
+    return bin
+  }
+
+  /**
+   * S1 to the run that writes the specification, with the stand-in manager given `mode` where one is named, and a `git` first on the path
+   * that refuses, or kills the run at, the commit whose message is `message`. Then, with git and the manager as they are and the folder put at
+   * the note's place removed, the next run: it commits the session's pages as the step's result and the names record alone, commits nothing as
+   * the user's change by hand, asks nothing on what changed, and asks the user on the specification (REQ-ALG-008, REQ-FLOW-003-S1, D288).
+   */
+  async function stoppedBeforeTheStep(mode: typeof UNNOTED | undefined, message: string, kill: boolean): Promise<{ readonly stopped: Said; readonly next: Said }> {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    const path = ws.env.PATH
+    ws.env.PATH = `${stand.bin}:${path}`
+    fixtureAgent(ws, S1_FIXTURES)
+    await ws.ticket(S1_TICKET)
+    expect((await ws.run("")).out).toContain("waits for your answer on induct-ticket")
+    await ws.answer("yes")
+    if (mode !== undefined) writeFileSync(join(stand.bin, mode), "")
+    ws.env.PATH = `${gitOnce(ws, message, kill)}:${stand.bin}:${path}`
+    const branch = branchOf(ws)
+    const before = ws.git(["rev-parse", branch]).trim()
+    const stopped = await ws.run("")
+    ws.env.PATH = `${stand.bin}:${path}`
+    if (mode !== undefined) rmSync(join(stand.bin, mode))
+    rmSync(ws.path(NOTE), { recursive: true, force: true })
+    const record = namesRecordOf(definitionOf(ws))
+    const left = ws.git(["status", "--porcelain", "--untracked-files=all"])
+    expect(left, `${stopped.out}\n${seenSince(ws, before, branch)}`).toContain(PAGE)
+    const next = await ws.run("")
+    const first = next.out.split("\n")[0] ?? ""
+    expect(first, next.out).not.toMatch(/^This run first committed/)
+    const made = madeSince(ws, before, branch)
+    const seen = JSON.stringify(made.map((c) => ({ subject: c.subject, files: changedBy(ws, c.commit) })))
+    expect(made.map((c) => c.subject), seen).not.toContain(BY_HAND)
+    const holding = made.filter((c) => changedBy(ws, c.commit).includes(record))
+    expect(holding.length, seen).toBeGreaterThan(0)
+    for (const c of holding) expect(changedBy(ws, c.commit), seen).toEqual([record])
+    const result = made.find((c) => c.subject === "the result of the step on write-specification")
+    expect(result, seen).toBeDefined()
+    expect(changedBy(ws, result?.commit ?? "")).toContain(PAGE)
+    expect(changedBy(ws, result?.commit ?? "")).not.toContain(record)
+    expect(next.out).not.toContain("While the session on")
+    expect(next.out).toContain("waits for your answer on write-specification")
+    expect(ws.git(["status", "--porcelain", "--", record]).trim()).toBe("")
+    return { stopped, next }
+  }
+
+  // D284's limit: a kill between the manager's exit and the framework's witness of the write (D288).
+  it("REQ-ALG-008, REQ-FLOW-003-S1, D288: the run is killed as the manager's record command ends, before the framework witnesses what it wrote; the next run asks the user on the names record alone, and commits neither it nor the session's pages as the user's change by hand", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    await ws.ticket(S1_TICKET)
+    expect((await ws.run("")).out).toContain("waits for your answer on induct-ticket")
+    await ws.answer("yes")
+    writeFileSync(join(stand.bin, KILLS), "")
+    const branch = branchOf(ws)
+    const before = ws.git(["rev-parse", branch]).trim()
+    await ws.run("")
+    const record = namesRecordOf(definitionOf(ws))
+    expect(ws.git(["status", "--porcelain", "--untracked-files=all"])).toContain(record)
+    const next = await ws.run("")
+    expect(next.out.split("\n")[0] ?? "", next.out).not.toMatch(/^This run first committed/)
+    expect(next.out).toContain(`- ${record} (added)`)
+    expect(next.out).not.toContain(`- ${PAGE}`)
+    expect(madeSince(ws, before, branch).map((c) => c.subject), seenSince(ws, before, branch)).not.toContain(BY_HAND)
+    expect(ws.git(["status", "--porcelain", "--untracked-files=all"])).toContain(PAGE)
+  }, 300_000)
+
+  // The user's three cases of a run that stopped after its session wrote pages and before the step was committed (D288).
+  it("REQ-ALG-008, REQ-FLOW-003-S1, D288: the run is killed after the manager wrote the names record and the run's note of it was refused; the next run commits the session's pages as the step's result and the record alone, and nothing as the user's change by hand", async () => {
+    const { next } = await stoppedBeforeTheStep(UNNOTED, `step write-specification: ${NAMES_RECORD}`, true)
+    // The kill came after the session returned and was compared, so the run says nothing of a session cut off while it worked.
+    expect(next.out).not.toContain("A run was cut off on the ticket")
+  }, 300_000)
+
+  it("REQ-ALG-008, REQ-FLOW-003-S1, D288: git refuses the step's own commit; the next run commits the session's pages as the step's result, and nothing as the user's change by hand", async () => {
+    const { stopped } = await stoppedBeforeTheStep(undefined, "step write-specification: the user is asked", false)
+    expect(stopped.out).toContain("the stand-in refuses this commit")
+  }, 300_000)
+
+  it("REQ-ALG-008, REQ-FLOW-003-S1, D288: the file refuses the note of the names record and git refuses the commit of the note held for the run as well; the next run commits the session's pages as the step's result and the record alone, and nothing as the user's change by hand", async () => {
+    const { stopped } = await stoppedBeforeTheStep(UNNOTED, `step write-specification: ${NAMES_RECORD}`, false)
+    expect(stopped.out).toContain("the stand-in refuses this commit")
   }, 300_000)
 
   it("REQ-FLOW-003-S1, D284: the names record the manager wrote, which a run stopped before its commit left, is committed alone when the next run starts, before main, which moved, is taken in, and never as the user's change by hand", async () => {

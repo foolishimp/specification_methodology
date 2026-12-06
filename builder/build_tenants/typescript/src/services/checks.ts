@@ -30,7 +30,9 @@
  * but those that declare the record written, a write that changed the
  * record's place across the call is noted as well, and a note git or the
  * file refuses is held for the run, which commits the record alone from it
- * (D286). The notes a report
+ * (D286). Where a record from a session's start is kept on the ticket, the
+ * write is witnessed in it too, before the note, so it outlasts the run until
+ * the step's result is committed (D288). The notes a report
  * lists apart from its lines are counted and given apart, never as a
  * failure (D283).
  *
@@ -86,8 +88,15 @@ export interface Site {
    * The method's names record, by its path from the folder; the place, from the folder, where the framework notes what the manager wrote
    * there; and the line the folder is on, which the note names (D284).
    */
-  readonly names: { readonly record: string; readonly note: string; readonly line: string }
+  readonly names: { readonly record: string; readonly note: string; readonly line: string; readonly kept?: string }
 }
+
+/**
+ * The key of the record kept from a session's start under which the framework witnesses each names record the manager wrote while that
+ * record is kept: the record's path, with the identity git gives what the manager wrote. Only a record that is not settled takes it, so the
+ * witness lasts until the step's result is committed and outlasts a run that stops before (REQ-ALG-008, D288).
+ */
+export const WROTE = "wrote"
 
 /**
  * What the framework notes of the names record the manager wrote in a reading: the line the folder was on, the record's path from the
@@ -318,6 +327,15 @@ export const checksLive: Layer.Layer<Checks, never, Files | Git | ChildProcessSp
               // is told from any other write at its place, and committed alone as the manager wrote it (D284), on any outcome that wrote it (D286).
               const noted = yield* Effect.gen(function*() {
                 const identity = yield* git.stored(site.folder, at)
+                // Where a record from a session's start is kept on the ticket, the write is witnessed there first, so it outlasts the run
+                // until the step's result is committed, whatever becomes of the note; a witness the file refuses leaves the note as D286 gives it (D288).
+                const kept = site.names.kept === undefined ? undefined : yield* files.read(site.names.kept)
+                const started = kept === undefined ? undefined : read(anything, kept)
+                const value = started !== undefined && "value" in started && typeof started.value === "object" && started.value !== null && !Array.isArray(started.value) ? (started.value as Record<string, unknown>) : undefined
+                if (site.names.kept !== undefined && value !== undefined && value["settled"] !== "yes") {
+                  const wrote = typeof value[WROTE] === "object" && value[WROTE] !== null ? (value[WROTE] as Record<string, unknown>) : {}
+                  yield* files.write(site.names.kept, `${written(anything, { ...value, [WROTE]: { ...wrote, [at]: identity } })}\n`).pipe(Effect.ignore)
+                }
                 const held = yield* git.underCommit(site.folder, line, [at])
                 yield* files.write(`${site.folder}/${note}`, written(NamesNoteShape, { line, record: at, identity, before: held?.get(at) ?? "" }))
               }).pipe(Effect.match({ onFailure: (e) => e.why, onSuccess: () => undefined }))

@@ -92,6 +92,8 @@ export const LINES = "stdo"
 /** A ticket's branch. */
 export const lineOf = (ticket: string): string => `${LINES}/${ticket}`
 export const ticketPath = (lane: Lane, ticket: string): string => `${PLACES.lanes[lane]}/${ticket}.md`
+/** Where the identities from a session's start on a ticket are kept, among the workspace's notes `notes`, under git's own directory for its folder (REQ-FLOW-001, D245). */
+export const startedIn = (notes: string, ticket: string): string => `${notes}/started/${ticket}.json`
 /** The framework's folder under git's own directory: where every workspace keeps its own notes (D245). */
 export const NOTES = "stdo-builder"
 /**
