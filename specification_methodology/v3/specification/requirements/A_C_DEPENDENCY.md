@@ -36,7 +36,7 @@ The dependent claim is then withheld and returned to its actual owner for verifi
 
 ## Fixed Theory
 
-- Cut: stdo://releases/v2.5.1-rc.2/
+- Cut: the method's release whose manifest has the SHA256 below
 - Manifest SHA256: 3d860ff4c1746f06ac25295a9e205cffb8e7725869615ac77cf2304b70ff2782
 - AXIOMATIC_CALCULUS.md SHA256: cbe2edb928d3e75e23446f6d525baea664966e8d5920e6fa389cbaa4af8f1f8d
 
