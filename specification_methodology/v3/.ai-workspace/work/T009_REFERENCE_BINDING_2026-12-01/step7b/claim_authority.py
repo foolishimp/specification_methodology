@@ -1,0 +1,194 @@
+"""The authority each judged successor disposition stands on (T-009, row 12p: each names its deciding rule or prior
+ruling and stands on it; only a change of meaning that traces to neither goes to the owner).
+
+An authority is one of four kinds, written as the opening words of the claim's `authority`:
+1. "rule of the method: MEMBER, Heading": a rule of the method, cited by standard and section name;
+2. "owner decision: ...": a recorded owner decision, cited by ticket and decision id or row (T-008, T-009);
+3. "mechanical fact: ...": a fact that needs no judgment, stated as such;
+4. "no rule or recorded decision found: for the owner; not covered: ...", naming the part no rule or decision covers.
+
+The table is read in order: PATTERNS over the claim's kind, disposition and comparison first, then KEYS by claim key.
+A claim neither reaches has no authority, and derive_dispositions.py refuses it, as it refuses a missing judgment.
+RULES lists every rule a kind 1 authority cites and PLACES the words that locate each owner decision in its ticket;
+check() verifies both and returns the failures."""
+import re
+from pathlib import Path
+
+RULE, DECISION, FACT = 'rule of the method: ', 'owner decision: ', 'mechanical fact: '
+OWNER = 'no rule or recorded decision found: for the owner'
+
+RB = RULE + 'SPEC_METHOD, Reference binding'
+CC = RULE + 'SPEC_METHOD, Citing and checking'
+CONS = RULE + 'RELEASE, Successor baseline conservation'
+ENTRY = RULE + 'README, Reference frames; SPEC_METHOD, Procedures'
+BOOT = ENTRY + '; SPEC_METHOD, Citing and checking'
+TE = RULE + 'ACTIVATION, Transition evidence'
+IA = RULE + 'EVALUATION, Independent assessment'
+SENSES = RULE + 'README, Reference frames; EVALUATION, Independent assessment'
+P1A = (DECISION + "T-008, decision P1-a (each frame ships as a declaration and its copied sections are no longer "
+       "shipped), started on the owner's authority of 29 Nov (T-008, Start)")
+P1AE = P1A + '; T-008, decision P1-e (which declarations stay: all 13)'
+P1D = DECISION + "T-008, decision P1-d (version 3.3, in the owner's words)"
+P4 = (DECISION + "T-008, decision P4 (Skills and Purpose Context released with the constitution, each separately "
+      "packaged; visual and research tools stay separately available), in the owner's words at T-008, row B6 "
+      "(30 Nov: everything on 3.3 released) and row 'owner, 1 Dec' (both companions ship)")
+QUAL = (DECISION + "T-008, row B7c and row 'owner, 1 Dec' (one rerun of the frame qualification and no further "
+        'round, whatever it shows); the rerun was not met, so no frame is qualified in this form')
+NOTE = (P1A + '; ' + P1D.removeprefix(DECISION) + "; T-009, owner rulings 3 and 4 (the reference rule and its tools "
+        'in 3.3.0, the method brought to its own rule)')
+VERSION = FACT + 'only the version string differs, to the version T-008, decision P1-d sets; every other byte is equal'
+BYTES = FACT + 'each member is byte-identical (equal SHA-256 on both sides)'
+HEADINGS = FACT + 'only headings are inserted; every predecessor line is byte-identical, in the same order'
+
+
+def owner(part):
+    return f'{OWNER}; not covered: {part}'
+
+
+PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or None, authority)
+    ('byte-equal members', 'conserved', None, BYTES),
+    ('frame excerpt', 'superseded', None, P1A),
+    ('frame task', 'superseded', None, P1A),
+    ('frame qualification', 'intentionally_removed', None, QUAL),
+    ('cohort member', None, None, P4),
+    ('cohort asset', None, None, P4),
+    ('cohort relation', None, None, P4),
+    (None, None, r'Rule: SPEC_METHOD, Reference binding \(T-009', RB),
+    ('changed section', 'conserved', r'^At the close-up the [^.]{0,120}\. In the rc\.11 repair \(REPAIR11, T-009', RB),
+]
+
+S, P, D = 'standards/', 'plugins/spec/references/', 'plugins/spec/skills/'
+KEYS = {
+    # members
+    'plugins/spec/.claude-plugin/plugin.json': VERSION,
+    'plugins/spec/.codex-plugin/plugin.json': VERSION,
+    'plugins/spec/scripts/read_basis.py': RB + " (a renamed heading's alias anchor; T-009, Parts, item 3: the section "
+                                               'reader among the consumers repaired)',
+    'standards/documentation/index.html': P4 + '; ' + P1D.removeprefix(DECISION),
+    'standards/frames/FRAME_INPUTS.json': owner('the read-first limit of 20000 bytes and the adopt-alone limit of 44000 '
+                                                "bytes, the Executive's figures (T-008, row B9); the declaration form "
+                                                'itself is T-008, decision P1-a'),
+    'manager stdo_toolchain': owner('what `stdo verify` accepts and prints and what `stdo status --verify` prints; the '
+                                    'version lines are T-008, decision P1-d, and check-references, record-names, '
+                                    'retarget, the `urn:` schema and the bootstrap block from the basis are T-009, '
+                                    'owner rulings 3 and 4'),
+    # sections whose meaning changes
+    P + 'COORDINATED_HANDOFF.md, Review Flow From The Selected Basis': RB + ' (the skill release named in the '
+                                                                          'prohibition leaves the text)',
+    P + 'GETTING_STARTED.md, Using STDO': RB + '; ' + P4.removeprefix(DECISION),
+    P + 'GETTING_STARTED.md, Get Ready To Work': owner('the added Prerequisites: one CPython, how to get it, '
+                                                       '`STDO_PYTHON` and the guard that stops without it'),
+    P + 'GETTING_STARTED.md, Existing STDO-Governed Project': owner('read-only verification by `read_basis.py check` '
+                                                                    'in place of `stdo status --verify`, so the member '
+                                                                    'inventory no longer enters the actor context'),
+    P + 'GETTING_STARTED.md, Install Current Host Bindings': P4,
+    P + 'GETTING_STARTED.md, Choose And Consume Task Context': RB,
+    P + 'GETTING_STARTED.md, New Project': owner('the recipe beyond the seven assets of T-008, decision P4: the '
+                                                 '`STDO_PYTHON` guard, `STDO_PRODUCT_DIR` and the one-transaction copy'),
+    P + 'GETTING_STARTED.md, Read The Installed Documentation': P4,
+    P + 'GETTING_STARTED.md, Owning References': P1A,
+    P + 'PRODUCT_BASIS.md, Procedure': owner('read-only verification by the compact source reader and `"status": '
+                                             '"checked"` in place of `stdo status --verify`'),
+    P + 'REFRESH.md, Owner And Task Entries': P1AE,
+    D + 'stdo-help/SKILL.md, Establish The Basis': owner('a complete basis its Product owner has not accepted is a '
+                                                         'draft: return it and stop for ratification; the frame entry '
+                                                         'is README, Reference frames'),
+    D + 'stdo-help/SKILL.md, Return': owner("where the only next step is an owner's decision, the Return names that "
+                                            'decision and its owner'),
+    D + 'stdo-work/SKILL.md, Acquire The Deciding Owners': ENTRY,
+    D + 'stdo-work/SKILL.md, Construct And Prove': CC,
+    D + 'stdo-work/SKILL.md, Return': TE,
+    'release/release-note.md, STDO 3.1.0-rc.3': P1D,
+    'release/release-note.md, Corrected method': NOTE,
+    'release/release-note.md, Distribution': P4,
+    'release/release-note.md, Evidence boundaries': owner('the boundaries other than the frame qualification (T-008, '
+                                                          'row B7c): what package identity and the checks show, '
+                                                          'indexes of an earlier cut, the host versions inspected, '
+                                                          'and the installation effects'),
+    S + 'ACTIVATION.md, Context construction under an envelope': owner('the fit step records its measure on the durable '
+                                                                       'surface, lookups count toward it, a fit claim '
+                                                                       "states the step's judgment, and an owning "
+                                                                       "section's extent (T-008, row B7b, the "
+                                                                       "Executive's repair)"),
+    S + 'ACTIVATION.md, Transition evidence': IA,
+    S + 'EVALUATION.md, Independent assessment': owner("where the assessor records its expectations: the admitted "
+                                                       "contract's durable result and evidence surface (T-008, row "
+                                                       "B7b, the Executive's repair)"),
+    S + 'GLOSSARY.md, Labels with several senses': SENSES,
+    S + 'PRODUCT_DEFINITION.md, Local constitutional binding': RB,
+    S + 'PRODUCT_DEFINITION.md, One constitutional surface and version boundary': P1A,
+    S + 'README.md, Routes': P1A,
+    S + 'README.md, Documents': P1A,
+    S + 'README.md, Library and installed basis': P1A,
+    S + 'RELEASE.md, Source freeze and stable cohort construction': P1A,
+    S + 'SDLC_DEFAULTS.md, Verification and stopping': CC,
+    S + 'TICKETS.md, Recommended shapes': owner('each shape carries the `title` field in its level-one heading'),
+    S + 'TRAVERSAL_OCCURRENCE.md, Closed profile signature': RB,
+    S + 'documentation/README.md, Read and use STDO 3.1': RB,
+    S + 'documentation/README.md, Work and context': P4,
+    S + 'documentation/README.md, Optional visual documentation': P4,
+    S + 'templates/AGENTS_TEMPLATE.md, STDO Bootstrap': BOOT,
+    S + 'templates/CLAUDE_TEMPLATE.md, STDO Bootstrap': BOOT,
+    S + 'templates/README.md, Standards Templates': owner('the added table of every template and where it goes (REPAIR11 '
+                                                          'part B)'),
+    # sections conserved
+    P + 'COORDINATED_HANDOFF.md, Compact Source Acquisition': CONS + '; SPEC_METHOD, Reference binding',
+    P + 'GETTING_STARTED.md, Use The Selected Native Skills': CONS,
+    P + 'PRODUCT_BASIS.md, Read A Member From That Basis': RB,
+    S + 'ACTIVATION.md, Totality and refinement': HEADINGS,
+    S + 'SDLC_DEFAULTS.md, Work reference, context and continuation': HEADINGS,
+    **{S + k: RB for k in (
+        'AXIOMATIC_CALCULUS.md, Derivation provenance', 'AXIOMATIC_CALCULUS.md, Typed records',
+        'DESIGN_MODULE.md, Invariant reconstruction sufficiency (UP-018)', 'EVALUATION.md, Declared Product acceptance gates',
+        'EXECUTIVE_BASELINE.md, Complete engagement transition', 'FOUNDATIONS.md, Accounts of a construction',
+        'FOUNDATIONS.md, Imports between members', 'FOUNDATIONS.md, Results', 'ODD.md, Foundation to law',
+        'PRODUCT_DEFINITION.md, Explicit complete consumer update', 'PRODUCT_DEFINITION.md, Product composition contract',
+        'README.md, STDO V3', 'SPEC_METHOD.md, Ambiguity governance and lifecycle', 'SPEC_METHOD.md, Fundamental migration',
+        'WORLD_MODEL.md, Markov-object overlay construction', 'examples/DETERMINISTIC_CONTRACTS.md, Operations and permissions',
+        'templates/build_tenants/common/design/adrs/ADR_TEMPLATE.md, Notes',
+        'templates/build_tenants/variant/design/adrs/ADR_TEMPLATE.md, Notes')},
+}
+KEY_PREFIXES = {  # claim keys too long to write whole, by their unique opening words
+    S + 'TRAVERSAL_OCCURRENCE.md, Closed constraint, judgment, residual and stop k': RB,
+    S + 'TRAVERSAL_OCCURRENCE.md, Exact profile identity': RB,
+    S + 'templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Coverage And Residua': RB,
+}
+
+RULES = {('SPEC_METHOD', 'Reference binding'), ('SPEC_METHOD', 'Citing and checking'), ('SPEC_METHOD', 'Procedures'),
+         ('RELEASE', 'Successor baseline conservation'), ('README', 'Reference frames'),
+         ('ACTIVATION', 'Transition evidence'), ('EVALUATION', 'Independent assessment')}
+PLACES = {  # ticket -> words that locate each cited owner decision in it
+    'T-008': ['| P1-a |', '| P1-d |', '| P1-e |', '| P4 |', '| B6 |', 'everything on 3.3 released', '| B7c |',
+              '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |'],
+    'T-009': ['| owner ruling 3 |', '| owner ruling 4 |', '| 12p. ', 'the section reader'],
+}
+
+
+def authority(claim, judgment):
+    """The authority of one claim, or None where the table gives none."""
+    text = judgment['semantic_comparison']
+    for kind, disposition, pattern, value in PATTERNS:
+        if ((kind is None or claim['kind'] == kind) and (disposition is None or judgment['disposition'] == disposition)
+                and (pattern is None or re.search(pattern, text))):
+            if value is BYTES and any(a['sha256'] != b['sha256'] for a, b in
+                                      zip(claim.get('predecessor_sources', []), claim.get('successor_sources', []))):
+                return None
+            return value
+    if claim['claim'] in KEYS:
+        return KEYS[claim['claim']]
+    found = [v for k, v in KEY_PREFIXES.items() if claim['claim'].startswith(k)]
+    return found[0] if len(found) == 1 else None
+
+
+def check(standards, tickets):
+    """Failures: a cited rule with no such heading in the standards, or a decision's words not in its ticket."""
+    failures = []
+    for member, heading in sorted(RULES):
+        titles = [re.sub(r'\s*\([^)]*\)\s*$', '', m.group(1)).strip().lower() for m in
+                  re.finditer(r'^#{1,6}\s+(.+?)\s*$', (Path(standards) / f'{member}.md').read_text(), re.M)]
+        if heading.lower() not in titles:
+            failures.append(f'no heading {member}, {heading}')
+    for ticket, words in PLACES.items():
+        text = ''.join(p.read_text() for p in Path(tickets).glob(f'{ticket}-*.md'))
+        failures += [f'{ticket} does not hold {w!r}' for w in words if w not in text]
+    return failures

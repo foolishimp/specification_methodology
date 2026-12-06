@@ -56,8 +56,9 @@ listed apart, with both records' digests (--conserved-out); it needs no judgment
 successor fingerprint (its successor sources without positions), as JSON; --claims-out writes the
 claims whole. Otherwise every derived
 claim needs a judgment in --judgments, keyed by claim key, and every judgment a derived claim: a
-missing or extra judgment refuses. A judgment is a proposal of the build; no Product-owner
-acceptance is recorded.
+missing or extra judgment refuses. Each claim carries the authority claim_authority.py gives it: a
+rule of the method, a recorded owner decision, a mechanical fact, or none found, for the owner; a
+claim the table gives none refuses. No Product-owner acceptance is recorded.
 """
 import argparse
 import difflib
@@ -68,7 +69,6 @@ from pathlib import Path
 import re
 import sys
 
-AUTHORITY = 'proposed by the build; awaiting Product-owner acceptance'
 HEADING = re.compile(rb'^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 FENCE = re.compile(rb'^[ ]{0,3}(`{3,}|~{3,})')
 NUMBERED = re.compile(r'^(\d+(?:\.\d+)*[A-Z]?)[.)]?\s+(.*)$')
@@ -181,6 +181,13 @@ def markdown_claims(rel, before, after):
 
 
 TOKEN = re.compile(r'⟦([^#⟧|?]+)#(\d+)\|')
+
+
+def _authority_module():
+    spec = importlib.util.spec_from_file_location('claim_authority', Path(__file__).resolve().parent / 'claim_authority.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _proof_module():
@@ -435,8 +442,13 @@ def main():
         print(f'refused: judgments missing for {sorted(missing)}, without a claim for {sorted(extra)}')
         return 2
     out = []
+    table = _authority_module()
     for c in claims:
         j = judgments[c['claim']]
+        authority = table.authority(c, j)
+        if authority is None:
+            print(f'refused: {c["claim"]} has no authority in claim_authority.py')
+            return 2
         if j['disposition'] not in ('conserved', 'superseded', 'intentionally_removed', 'not_applicable'):
             print(f'refused: {c["claim"]} has no lawful disposition')
             return 2
@@ -446,7 +458,7 @@ def main():
         first = c['predecessor_sources'][0]
         out.append({'claim': c['claim'], 'title': c['key'], 'kind': c['kind'], 'disposition': j['disposition'],
                     'semantic_comparison': j['semantic_comparison'], 'successor_locus': j['successor_locus'],
-                    'authority': AUTHORITY, 'predecessor_sha256': first.get('sha256'),
+                    'authority': authority, 'predecessor_sha256': first.get('sha256'),
                     'predecessor_start_line': first.get('start_line'),
                     **{k: c[k] for k in ('predecessor_sources', 'successor_sources', 'hunks', 'only_headings_inserted',
                                          'source_difference', 'predecessor_task_kept_as_qualification_task')
@@ -460,9 +472,12 @@ def main():
                            'tag_object': native['tag_object'], 'source_commit': native['source_commit'],
                            'inventory_sha256': native['inventory_sha256']},
              'source_candidate': native['inventory_sha256'],
-             'standing': 'Writer comparison for independent assessment and Product-owner acceptance; '
-                         'each disposition is ' + AUTHORITY + '; no acceptance is recorded',
+             'standing': 'Writer comparison for independent assessment; each claim stands on the authority it '
+                         'names: a rule of the method, a recorded owner decision or a mechanical fact; only a '
+                         'claim whose authority opens "' + table.OWNER + '" awaits the owner; '
+                         'no acceptance is recorded',
              'derivation': {'tool': 'derive_dispositions.py', 'tool_sha256': sha(Path(__file__).read_bytes()),
+                            'authority_table_sha256': sha((Path(__file__).resolve().parent / 'claim_authority.py').read_bytes()),
                             'judgments': str(args.judgments), 'judgments_sha256': sha(args.judgments.read_bytes()),
                             'rule': __doc__.split('DIR is an exported')[1].strip()},
              'claims': out,
