@@ -56,6 +56,11 @@ release binding the gate stays as it is. One independent assessment is made, at 
 candidate that goes to final review. This amends D265, and a Builder ticket for it cannot
 close under the rule it changes, so it would be made once outside Builder.
 
+It changes a requirement, so it is the owner's: Builder's REQ-ALG-007-A15 says of the
+real-provider cases that the full check "fails where a group of them is skipped or not
+found". The Executive's ruling of 8 Dec that the stopgap was a design choice was wrong and
+is withdrawn.
+
 ## Not verified
 
 "Bound to the digests of the index, the corpus and the query" is taken from Builder's
