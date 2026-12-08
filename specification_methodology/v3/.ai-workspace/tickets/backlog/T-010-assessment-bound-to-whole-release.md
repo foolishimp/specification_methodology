@@ -5,9 +5,9 @@
 | id | T-010 |
 | title | An assessment of a context query is voided by every release, affected or not |
 | type | bug |
-| status | backlog; triaged 8 Dec 2026; not scheduled |
+| status | backlog; triaged 8 Dec 2026; scheduled first after 3.3.0 |
 | severity | high for operating cost, none for correctness: no wrong result is accepted, a right one is thrown away |
-| priority | after 3.3.0 (proposed; the owner sets it) |
+| priority | first ticket after 3.3.0; not in 3.3.0 (the owner, 8 Dec 2026, T-009 row 12v) |
 | owner | Jim |
 | assigned | none |
 | change_class | `design_reframe` in Purpose Context and in Builder (proposed) |
