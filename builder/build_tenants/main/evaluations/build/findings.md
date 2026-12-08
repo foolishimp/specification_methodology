@@ -1,149 +1,147 @@
 # Findings on the build, ticket 261206-130536-78cc-a-run-that-stopped
 
-Verdict: no.
+Verdict: yes.
+
+Both grounds for no in the last findings are met. No new ground was found.
+The tests pass.
 
 ## What was judged, and against what
 
-- Judged: the design, tests and code as they stand in this folder. The
-  branch's lines since e312faf5 cover 19 files; two of them,
-  `design/DECISIONS.md` and `tests/s10.scenario.test.ts`, are not committed.
-  No file is untracked.
+- Judged: the design, tests and code as they stand in this folder.
+  - Since the last evaluation (commit 648e33ba), seven files changed and none
+    is committed: `design/CALCULUS.md`, `design/DECISIONS.md`,
+    `design/NAMES_RECORD.md`, `packaging/INSTRUCTIONS.md`,
+    `src/flows/changed.ts`, `src/flows/step.ts` and
+    `tests/references.scenario.test.ts`. The trees at HEAD are the ones the
+    packet names as they were: design `b4aacc13`, tests `b82609f0`, src
+    `9cbcbfa4` and packaging `9039babc`.
+  - Since e312faf5, the branch changes 20 files. No file is untracked.
+    `scripts` is unchanged.
 - The meaning was judged against:
-  - REQ-ALG-008 (identities kept "until the result of its step is
-    committed");
+  - REQ-ALG-008, including L1 (missing identities: the framework asks);
   - REQ-FLOW-001: the row on the framework's own files, and the sentence at
-    `specification/requirements/FLOWS.md:78-82` on what an unfound process
+    `specification/requirements/FLOWS.md:73-82` on what an unfound process
     writes, as the owner amended it on 8 December 2026;
-  - REQ-FLOW-003-S1, REQ-FLOW-003-L3, REQ-FLOW-005-S7 and REQ-FLOW-007-L2;
+  - REQ-FLOW-003-S1 (`FLOWS.md:444-467`), REQ-FLOW-003-L3 and
+    REQ-FLOW-007-L2;
   - REQ-METHOD-007;
-  - the ticket's triage and its rulings.
-- Checks of form: every `REQ-[A-Z]+-[0-9]+` that the requirements state and
-  do not defer is named in the design, in the tests and in the code, and
-  none of the three names one the requirements do not state. These are
-  checks of form only.
-- Test run: `sh build_tenants/typescript/tests/run.sh`, run in this folder,
-  exited with 0. The check "the tests pass" says yes.
-  - The typecheck passed.
-  - The main group: 84 files, 1134 tests passed and 1 was skipped, in
-    849 s.
-  - S4: 9 tests passed.
-  - The cuts: 10 files, 126 tests passed. The 17 real-provider cases were
-    reported as not run, as D289 gives on a pre-release binding.
-  - The scale test passed, and the compliance check found "no break".
-  - Afterwards `git status` showed only the two files that differed at the
-    start, and the findings and the verdict.
-- The grounds for no below do not rest on the test run.
+  - the ticket's triage and its rulings;
+  - the grounds for no in the last findings.
+- Checks of form:
+  - Every `REQ-[A-Z]+-[0-9]+` that the requirements state and do not defer
+    is named in the design, in the tests and in the code.
+  - None of the three names one the requirements do not state.
+  - Three names are each missing from one asset, and each section's
+    `**Status**` line says `Deferred`:
+    - REQ-ALG-013 and REQ-VERIFY-003 are not in the code;
+    - REQ-FLOW-009 is not in the tests.
+  - These are checks of form only.
+
+## The last grounds for no, as they stand now
+
+1. **The calculus.** It now states D288's rule in the flows every lawful flow
+   goes through:
+   - `session` marks the record `returned` and settles nothing
+     (`design/CALCULUS.md:341`).
+   - Before the brief, `session` compares a `returned` record again, before
+     the next session takes its own (`:324`).
+   - `commit-step` is each commit of what a step left (`:307-319`):
+     - it compares again first, ending waiting where a file differs;
+     - where the identities are missing, the start commit stands in;
+     - then it commits the names record alone, then the step's result;
+     - then it settles the record.
+   - `step` and `session` now call `commit-step` where they called `commit`.
+   - `run'` commits the record the witness names alone, between the step's
+     result and the settle, and the note's record after it, before the user's
+     change by hand (`:199-203`).
+   - Each term matches the code:
+     - `commitStep` and `stillReturned`, and the order in `session`, in
+       `src/flows/step.ts`;
+     - `told` in `src/flows/run.ts`.
+   - The event-log text (`:562-568`) and the table of changes (`:625`) say
+     the same. The ground is met.
+2. **NAMES_RECORD.md.** Each cell the last findings named now has a case in
+   `tests/references.scenario.test.ts`:
+   - line 84, the commit-alone cell at a step's first reading where git
+     refuses the commit;
+   - line 112, the by-hand cell of a kill between the manager's exit and the
+     note at a step's first reading;
+   - the path cell "before main is taken in or the ticket merged", split into
+     two rows, one for the merge and one for a take-in after main moved during
+     the steps;
+   - the path cell "at the end of a run's steps".
+
+   The law "Committed alone" now states its one exception, D284's limit,
+   where no record from a session's start is kept. "Open for the owner" lists
+   that limit again, says why the accepted requirements do not close it
+   (REQ-FLOW-003-S1's "and by nothing else"), and names the two cases. That
+   was one of the two remedies the last findings offered. The ground is met.
 
 ## What meets the ticket
 
-- D288 keeps the record from a session's start until the step's result is
-  committed. This matches REQ-ALG-008 and REQ-FLOW-003-S1. The details:
-  - a clean comparison after the session marks the record `returned`;
-  - `commitStep` and `told` settle it;
-  - the manager's write is witnessed as an identity in that record, under
-    `wrote`, which follows D230's `own`;
-  - `told` commits the step's result, then the witnessed record alone, and
-    only then the user's change by hand.
-  Nothing is read from the event log.
-- `stillReturned` compares again before the step's commit and before the
-  next session takes its own record. This meets the amended sentence of
-  REQ-FLOW-001.
-- `tests/references.scenario.test.ts` holds the user's three cases, a fourth
-  for a kill between the manager's exit and the witness, and a fifth for a
-  file written after the session's comparison. Each names its requirements
-  and asserts:
-  - no commit as the user's change by hand;
-  - the record in a commit alone;
-  - the pages in the step's result.
-  That each of the three fails on the earlier code was reasoned from that
-  code, not run on it. That code settled the record at the session's
-  comparison, so the next run's first commit is the user's change by hand,
-  and the case's first assertion fails.
-- The cases of D227 and D260 in `tests/changed_process.scenario.test.ts`
-  and `tests/session_result.scenario.test.ts` are unchanged.
-- `packaging/INSTRUCTIONS.md` says what the next run commits after a run
-  that stopped before the step's commit.
+- REQ-ALG-008 and REQ-FLOW-003-S1: under D288, the record from a session's
+  start is kept until the step's result is committed.
+  - The manager's write is witnessed in it as `wrote`, an identity under
+    git's own directory.
+  - At a run's start, `told` commits in this order: the step's result, the
+    witnessed record alone, then the user's change by hand.
+  - Nothing is read from the event log (REQ-FLOW-003-L3, REQ-FLOW-007-L2).
+- The amended REQ-FLOW-001 sentence: a file a process writes after the
+  session's comparison and before the step's commit is put to the user.
+  `stillReturned` makes that comparison before the step's commit and before
+  the next session takes its own record.
+- REQ-ALG-008-L1: the last findings noted that `stillReturned` raised a
+  `GitRefused` where the identities were missing. It now stands in:
+  - the start commit stands in, with nothing counted as what the step writes
+    (`stoodIn`, D246, D255);
+  - each file that differs is put to the user;
+  - the witness goes with the stand-in;
+  - the words no longer say that git refused.
 
-## Grounds for no
-
-1. **The calculus still states the rule this ticket repairs.**
-   - `design/CALCULUS.md` holds the flows that, by the owner's rule on that
-     page, every lawful flow goes through. D260 and D284 updated its terms;
-     D288 did not.
-   - `design/CALCULUS.md:322` still says that a clean comparison after the
-     session settles the identities kept. The code now marks them
-     `returned` and keeps them, and the old rule falls short of REQ-ALG-008
-     and of the amended sentence at `FLOWS.md:78-82`.
-   - The ticket names "D227's 'Settled'", and this term cites D227 for the
-     settle: it is the same rule in a second place. So the change of D227's
-     Settled that the ticket asks for includes it.
-   - Three other terms lack what D288 adds:
-     - `design/CALCULUS.md:199`, at a run's start, has no commit of the
-       witnessed record alone between the step's result and the settle;
-     - `design/CALCULUS.md:296-302`, the step's commit, does not compare
-       again before it, cannot end waiting there, and does not settle after
-       it;
-     - `design/CALCULUS.md:304-310`, the start of `session`, does not
-       compare a `returned` record again before the new record is taken.
-   - Needed: the terms of `session`, of the step's commit and of the run's
-     start written for D288.
-
-2. **NAMES_RECORD.md leaves cells the ticket names without a case, and
-   drops the limit from the owner's list.**
-   - The ticket's triage asks that these items each be closed by a rule and
-     a case:
-     - the by-hand cell of a run killed between the manager's exit and the
-       note;
-     - the commit-alone cell where git refuses the commit of a held note;
-     - the path cells;
-     - the open items "A write the framework could not note" and "D284's
-       limit".
-   - Read plainly, "the path cells" are every path cell. Two still say
-     there is no case:
-     - `design/NAMES_RECORD.md:99`, before main is taken in or the ticket
-       merged;
-     - `design/NAMES_RECORD.md:101`, at the end of a run's steps, which is
-       the path of D286's held note.
-   - The design splits each cell. The branch where no record from a
-     session's start is kept, as at a step's first reading, still says
-     "no case": `design/NAMES_RECORD.md:84` and
-     `design/NAMES_RECORD.md:112`.
-   - In that branch the next run still commits the record the manager wrote
-     as the user's change by hand. The page itself says so.
-   - Yet "Open for the owner" (`design/NAMES_RECORD.md:127` on) no longer
-     lists the limit.
-   - The law "Committed alone" (`design/NAMES_RECORD.md:51`) now says the
-     witness in the kept record serves at the next run's start. That holds
-     only where a record is kept. The page states the law for every path,
-     and its own cells at lines 84 and 112 break it.
-   - Needed:
-     - a case for each of the two cells at lines 84 and 112, which the
-       stand-in manager's `KILLS` or `UNNOTED` and `gitOnce` allow at a
-       step's first reading;
-     - a case for each of the path cells at lines 99 and 101;
-     - the law stating its exception, with the limit kept under "Open for
-       the owner", or a rule that closes it.
+  The lines are those the last findings named. They are D288's own code.
+- The user's three cases, and the two the last session added, are unchanged.
+  That each of the three fails on the earlier code was not run in this
+  session. D288 states it, and the last findings reasoned it from that code.
+  The cases of D227 and D260 in `tests/changed_process.scenario.test.ts` and
+  `tests/session_result.scenario.test.ts` are unchanged.
+- `packaging/INSTRUCTIONS.md` now also says what the next run commits where
+  no record from a session's start is kept.
 
 ## Noted, not by itself a ground for no
 
-- `src/flows/step.ts:447`: where the identities are missing at the
-  comparison made again, the code raises a `GitRefused`. The run's ending
-  then reads "git refused: …", though git refused nothing, which falls short
-  of REQ-FLOW-003-L2's plain words. No case covers this path.
+- The stand-in in `stillReturned` has no case. The law "A stand-in keeps the
+  witness" (`design/NAMES_RECORD.md`) and D288 both say so.
+- The case "D286: where the file refuses the note of the names record the
+  manager wrote at a step's first reading, …" names no requirement in its own
+  title. It sits under the describe "REQ-METHOD-007 the framework runs the
+  reference check of what a session writes", as the two D286 cases that main
+  holds do.
+- The five cases added for the names record's cells were not written to fail
+  on the earlier code, and D288 says so. They show cells; none was a defect.
+- `src/flows/run.ts:480-481`, a comment the branch did not change, still says
+  that the note's record is committed "first". Where a record is kept, it now
+  follows the step's result and the witnessed record.
 
 ## Lines changed outside the ticket's named scope
 
-- D293, the PATH order in seven test files, is required. On this machine:
-  - `stdo` in `~/.local/bin` exits 2 when it resolves the bound release;
-  - the `stdo` first on the path exits 0;
-  - with the old order the tests would run the former, so set-up would
-    fail. This was reasoned from the two exits, not run with the old order.
-  The files are `tests/bundle.test.ts`, `tests/context_inputs.test.ts`,
-  `tests/context_provider.scenario.test.ts`, `tests/cut_changed.test.ts`,
-  `tests/cut_fails.test.ts`, `tests/method.test.ts` and
-  `tests/scenario_driver.ts`.
-- D294, the guards of `tests/s10.scenario.test.ts`: these lines answer the
-  full check's failure that D294 records. They change no product behaviour.
-  Whether S10's first hook still runs past 180 s under the main group's
-  load was not measured here: the run's output gives no time per file. S10
-  passed within the new guards.
+These are unchanged since the last evaluation, which found them required.
+They change no product behaviour.
+
+- D293, the PATH order in seven test files. That it is required rests on the
+  exits the last evaluation observed. This run shows that the new order
+  works; the old order was not run here.
+- D294, the 300 s guards of `tests/s10.scenario.test.ts`.
+
+## Test run
+
+`sh build_tenants/typescript/tests/run.sh`, run in this folder, exited with
+0. The check "the tests pass" says yes.
+
+- The typecheck passed.
+- The main group: 84 files, 1139 tests passed and 1 was skipped, in 835 s.
+- S4: 9 tests passed.
+- The cuts: 10 files, 126 tests passed. The 17 real-provider cases were
+  reported as not run, as D289 gives on a pre-release binding.
+- The scale test: 2 passed. The compliance check found "no break".
+- Afterwards, `git status --porcelain --ignored` matched the state before
+  the run. The only difference was these findings.

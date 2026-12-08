@@ -185,7 +185,7 @@ export interface StartedFrom {
  * commit, which that commit does not hold, are kept as its own. The record it replaces, where one reads, gives the
  * vector and the kind; else `vector` does.
  */
-export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation", from?: StartedFrom): Flow<Started, Fault> =>
+export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation", from?: StartedFrom, wrote?: Started["wrote"]): Flow<Started, Fault> =>
   using(Git, (git) =>
     decide(from?.commit === undefined ? end(undefined) : git.tipOf(ws.root, from.commit), (started) =>
       decide(git.folderTreeAt(ws.root, started ?? "HEAD"), (tree) =>
@@ -193,7 +193,8 @@ export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "wo
           decide(commit === undefined ? end(undefined) : git.textAt(ws.root, commit, ticketPath("active", ticket)), (held) =>
             decide(held === undefined ? end(new Map<string, string>()) : partsOfText(ws.root, ticketPath("active", ticket), held), (parts) => {
               const own = started === undefined ? [] : from?.own ?? []
-              const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: started === undefined ? "yes" : "start", ...(commit === undefined ? {} : { commit }), ...(own.length === 0 ? {} : { own }) }
+              // The witness of a names record the manager wrote while the record it replaces was kept goes with the stand-in (D288).
+              const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: started === undefined ? "yes" : "start", ...(commit === undefined ? {} : { commit }), ...(own.length === 0 ? {} : { own }), ...(wrote === undefined ? {} : { [WROTE]: wrote }) }
               return using(Files, (files) => decide(files.write(startedAt(ws, ticket), `${write(StartedShape, stood)}\n`), () => end(stood)))
             }))))))
 
@@ -429,8 +430,8 @@ const cannotCompare = (ws: Workspace, vector: string, stood: Started["stood"]): 
  * be compared, the framework cannot tell what changed, and goes no further:
  * the flow fails.
  */
-export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from?: StartedFrom): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
-  decide(standIn(ws, ticket, vector, kind, from), (kept) =>
+export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from?: StartedFrom, wrote?: Started["wrote"]): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
+  decide(standIn(ws, ticket, vector, kind, from, wrote), (kept) =>
     decide(compare(ws, here, kept), (c) =>
       "missing" in c
         ? fault(cannotCompare(ws, vector, kept.stood))

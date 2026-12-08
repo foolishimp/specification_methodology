@@ -133,7 +133,11 @@ Where a record from a session's start is kept, the run also notes there
 what the manager wrote, so where a run stops after the session and before
 the step's own commit, because it is killed or git refuses a commit, the
 next run commits the record alone and what the session wrote as the step's
-result, never as your change by hand.
+result, never as your change by hand. Where none is kept, as when the run
+stops at a step's first reading, before any session, and git refuses that
+commit too or the run is killed as the manager's command ends, the next run
+commits the record alone as your change by hand and names it first; no
+session's work lies with it.
 
 The check also lists each place under the pages it was given that it did not
 read, with its reason, such as a generated record or a symbolic link. The run

@@ -81,14 +81,14 @@ import { next } from "../algorithms/next.js"
 import { asksUser, cannotRun, gapAt, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Gap, type Outcome } from "../algorithms/passes.js"
 import { progress } from "../algorithms/progress.js"
 import { AS_IT_WAS } from "../algorithms/stands.js"
-import { namesRecordOf } from "../algorithms/trespass.js"
+import { namesRecordOf, type Changed } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
 import { now as clock } from "../kit/clock.js"
 import { Checks, NamesNoteShape } from "../services/checks.js"
 import { Files } from "../services/files.js"
-import { Git, GitRefused } from "../services/git.js"
+import { Git } from "../services/git.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow, Services } from "../services/services.js"
 import { read as readValue, write } from "../kit/lossless_encoding.js"
@@ -96,7 +96,7 @@ import { withPath } from "../kit/path_in_command.js"
 import { BY_HAND, committed, committedText } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
-import { afterSession, changedQuestion, compare, keptFor, noteNow, notedWords, returned, settle, take, type Started } from "./changed.js"
+import { afterSession, changedQuestion, compare, keptFor, noteNow, notedWords, returned, settle, stoodIn, take, type Started } from "./changed.js"
 import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
 import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, rulingOwed, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
@@ -307,7 +307,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
         // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007), which the run carries to the comparison after the session, where it stands in for identities that cannot serve (REQ-ALG-008, D255).
         using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) => sequence(
           note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }),
-        // The identities of both folders are taken and kept at the session's start, until its result is committed or ruled on (D227).
+        // The identities of both folders are taken and kept at the session's start, until the step's result is committed (D227, D288).
         decide(noteNow(ws, ticket), (notedBefore) =>
         decide(take(ws, here, ticket, v, kind), () =>
           decide(stamp, (stampBefore) =>
@@ -438,17 +438,20 @@ export const wroteCommitted = (ws: Workspace, folder: string, line: string, run:
  * record, it is compared again: a file that differs since, in the folder or on main, outside what the step writes and on which no yes was
  * given, as a process the framework does not find may write it until the step's result is committed, is put to the user; the run ends
  * waiting and nothing of the step is committed (REQ-FLOW-001, REQ-ALG-008, REQ-FLOW-005-S3, D288). Where the identities are missing by
- * then, the framework cannot tell what changed, so it goes no further: the run stops, nothing of the step is committed, and the next run
- * stands in for them and asks (REQ-ALG-008-L1).
+ * then, the framework cannot tell what changed, so it asks: the commit the session started from stands in for them, as after a session,
+ * with nothing counted as what the step writes, and each file that differs is put to the user (`stoodIn`, REQ-ALG-008-L1, D246, D255).
  */
 const stillReturned = (on: On): Flow<void, Fault> =>
   decide(keptFor(on.ws, on.ticket), (kept): Flow<void, Fault> => kept === undefined || kept.returned !== "yes" || kept.settled === "yes" ? end(undefined) :
-    decide(compare(on.ws, on.here, kept), (c): Flow<void, Fault> => "missing" in c
-      ? fault(new GitRefused(on.ws.root, `the identities kept from the start of the session on ${kept.vector} are no longer held, so the framework cannot tell what changed since; nothing of the step is committed, and the next run puts each file that differs to you`))
-      : c.changed.length === 0 ? end(undefined) :
-      sequence(
-        note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: kept.vector, why: "what changed while a session worked", named: c.changed.length }),
-        fault(rulingOwed(changedQuestion(kept.vector, c.changed, kept.stood, on.ws.main, on.ticket), c.changed.length)))))
+    decide(compare(on.ws, on.here, kept), (c): Flow<void, Fault> => {
+      const asked = (k: Started, changed: readonly Changed[]): Flow<void, Fault> => sequence(
+        note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: k.vector, why: "what changed while a session worked", named: changed.length }),
+        fault(rulingOwed(changedQuestion(k.vector, changed, k.stood, on.ws.main, on.ticket), changed.length)))
+      if (!("missing" in c)) return c.changed.length === 0 ? end(undefined) : asked(kept, c.changed)
+      // The stand-in that finds nothing differing is marked as the record it replaces was, so the step's commit lets it go.
+      const from = kept.stood === "yes" ? undefined : { ...(kept.commit === undefined ? {} : { commit: kept.commit }), ...(kept.own === undefined ? {} : { own: kept.own }) }
+      return decide(stoodIn(on.ws, on.here, on.ticket, kept.vector, kept.kind, from, kept.wrote), (s) => s.changed.length === 0 ? returned(on.ws, on.ticket, s.kept) : asked(s.kept, s.changed))
+    }))
 
 /**
  * The step's result committed, after the names record the manager wrote in the step, alone (D284); then the record kept from the session's

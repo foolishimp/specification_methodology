@@ -196,7 +196,10 @@ run'     = read the record in main's settings >> read what is running (D197)
                             yes → compare, the folder and main as it is now, before main is taken in (D257) >> decide(what differs, on which no yes was given) {
                               files → note(user asked, how many) >> end waiting, with the question, which says first, where the commit stood in, that the identities are missing (D246), and names the files changed on main apart (D257); nothing of main taken in
                               none  → nothing }
-                                  >> commit what the step writes, with, where the record is an evaluating session's, what the working session of that vector writes (D260), and each file of the folder the user said yes to, as the step's result, none of those changed on main >> settle (D227, D241, D257) }
+                                  >> commit what the step writes, with, where the record is an evaluating session's, what the working session of that vector writes (D260), and each file of the folder the user said yes to, as the step's result, none of those changed on main
+                                  >> commit alone the names record the record's witness names, `wrote`, where the folder holds there what the manager wrote, the tip does not, the place is not unmerged and git holds the text (D288)
+                                  >> settle (D227, D241, D257, D288) }
+                          >> commit alone, on a ticket's branch, the names record the note names, where the tip still holds there what it held when the manager wrote, within a merge in progress too (D283, D284)
                           >> commit what is still not committed, as the user's change by hand, completing a merge in progress where the folder is the repository's top, whosever it is (D47), and below the top only where it is the take-in's, leaving the user's own there as it is (D201, D240)
                              >> decide(unresolved, anywhere in the repository while the take-in's merge is in progress, else under the folder) {
                                files → decide(a ticket is active) {
@@ -283,28 +286,44 @@ step(v)  = read snapshot(v), the step's first, with main's content where the bra
                           a workflow → steps(it) >> decide(how they ended) { ended → end } }
                         >> read snapshot(v) >> decide(every node v writes is as it was at the session's start, each is there and no check says no) {
                              yes → decide(why the gap) {
-                                     a no under t → commit >> note(vector left open) >> end stopped, naming where the no's findings or the user's reason and what the session printed are kept
+                                     a no under t → commit-step(v) >> note(vector left open) >> end stopped, naming where the no's findings or the user's reason and what the session printed are kept
                                      nothing delivered → judged as it stands, the packet or the question saying so } }
                 none  → judged as it stands }
            >> decide(v declares an evaluation, and no resolution of one stands for the content as it is, or the one that stands says cannot) {
                 yes → decide(v's asset is there, D97; and each check of v's nodes says yes, D173) {
                            yes → session(evaluation, v) >> read whether it wrote the verdict >> decide(it did) {
                                    yes → note(verdict read) >> decide(it says yes or no) {
-                                           yes → commit >> at each node the verdict is recorded at, add its resolution to t >> commit (D164, D203) }
+                                           yes → commit-step(v) >> at each node the verdict is recorded at, add its resolution to t >> commit (D164, D203) }
                                    no  → note(verdict not written) }}}
            >> read snapshot(v) >> write what the checks found >> each check it did: note(check run)
            >> decide(passes, asks the user) {
-                a check it did cannot be run → commit >> note(vector left open) >> end stopped
-                the verdict says cannot → commit >> note(vector left open) >> end stopped (D90)
-                closed → commit >> add `delivered` to t's checklist >> commit (D202) >> note(vector closed) >> end closed
-                ask    → commit >> add `delivered for the user's decision` to t's checklist >> commit >> note(user asked)
+                a check it did cannot be run → commit-step(v) >> note(vector left open) >> end stopped
+                the verdict says cannot → commit-step(v) >> note(vector left open) >> end stopped (D90)
+                closed → commit-step(v) >> add `delivered` to t's checklist >> commit (D202) >> note(vector closed) >> end closed
+                ask    → commit-step(v) >> add `delivered for the user's decision` to t's checklist >> commit >> note(user asked)
                          >> end asks, with the question; no file holds it (D204)
-                open   → commit >> note(vector left open) >> end open }
+                open   → commit-step(v) >> note(vector left open) >> end open }
 
-session(k, v) = decide(a limit of the run is reached) { yes → commit, where a part of the step ran before it >> end stopped }
+commit-step(v) = decide(the record from a session's start on t is kept and marked returned) {
+                   yes → compare it again, the folder and main as they are now (D288) >> decide(what differs, on which no yes was given) {
+                           files   → note(user asked, with how many files, naming the record's vector) >> end waiting, with the question; nothing of the step committed, the names record among it, and the record kept, marked returned
+                           missing → the commit the session started from stands in, kept as that session's, with nothing counted as what its step writes (D246, D255)
+                                     >> decide(what differs) {
+                                          files → note(user asked, with how many files, naming the record's vector) >> end waiting, with the question, which says first that the identities are missing
+                                          none  → mark the stand-in returned }
+                           none    → nothing } }
+                 >> commit alone the names record a note held for the run, else the note, names, where the tip still holds there what it held when the manager wrote (D284, D286)
+                 >> commit what the folder holds, as the step's result
+                 >> decide(the record is kept and marked returned) { yes → settle: the step's result is committed (D288) }
+
+Every commit of what a step left is `commit-step`: in `step`, and in `session` where a limit stops it, where a session failed, and before the binding of a working session to a stretch (`commitStep`, `flows/step.ts`). A commit of lines of t's checklist or of a resolution is a plain `commit`. So a record from a session's start is kept until the step's result is committed (REQ-ALG-008), and what a process the framework does not find writes until then is put to the user (REQ-FLOW-001).
+
+session(k, v) = decide(a limit of the run is reached) { yes → commit-step(v), where a part of the step ran before it >> end stopped }
            >> read the ticket's words and, for a working session, the last findings >> read where the work starts (D261)
            >> decide(the settings bind a context for the session's frame) { yes → the provider's public select and check >> keep what they print under the local folder (D261) }
-           >> write the brief >> decide(a working session bound to a stretch) { yes → add the binding to t's checklist >> commit (D204) }
+           >> decide(the record from a session's start on t is kept and marked returned) { yes → compare it again, as `commit-step` does, before this session takes its own: files → end waiting, with the question (D288) }
+           >> write the brief >> decide(a working session bound to a stretch) { yes → commit-step(v) >> add the binding to t's checklist >> commit (D204) }
+           >> commit alone the names record the note names, where it is not committed yet, so the session finds none changed (D283, D284)
            >> note(session started) >> read, held by the run alone, the branches, tags and stash, and, inside a larger repository, what git lists outside the folder and the commit the folder is on (D228, D243)
            >> take and keep the identities of the folder, with the commit main is on (D227, D257)
            >> session(k), the processes it knows to be of it ended at its end, and those it cannot place looked for (D213, D222, D223)
@@ -319,8 +338,8 @@ session(k, v) = decide(a limit of the run is reached) { yes → commit, where a 
                 no → the commit the session started from, which `note(session started)` named, stands in, kept as that session's, with nothing counted as what its step writes; where git does not hold it, the stand-in cannot be compared, and the flow fails, with nothing written (D246, D255) }
            >> decide(trespass, its outcome) {
                 files, in the folder or changed on main → note(user asked, with how many files) >> end asks the user to rule; nothing committed, judged or read, and nothing of main taken in (D226, D257)
-                none   → settle the identities kept (D227)
-                failed → commit >> end failed }
+                none   → mark the record returned, letting nothing go: it is kept until the step's result is committed (D288)
+                failed → commit-step(v) >> end failed }
 
 answer   = open >> read main >> decide(well_formed) { no → end refused }
            >> decide(the answer is no, with no reason) { yes → end refused }
@@ -539,7 +558,14 @@ it is not committed yet: the first `commit made` of `take-in`, of `last` and
 of `merge` where there are two (D283). So is it before a session starts, as a
 `commit made` of `step`, before a step's own commit, as one more `commit made`
 of `judged`, and at a run's start, within a merge in progress too, as the
-second of the three `commit made` of `run` after `user asked` (D284).
+second of the three `commit made` of `run` after `user asked` (D284). Where
+a record from a session's start is kept, the record its witness names is
+committed alone at a run's start after the step's result, as that second
+`commit made`, and the note's commit then finds it committed, so the two
+are never both made (D288). Before a step's own commit, and before the next
+session of the step takes its own record, a record marked returned is
+compared again (`commit-step`); where a file differs, `user asked`, naming
+the vector, is the step's `judged`, with no `commit made` after it (D288).
 
 Where the log a run was adding to is gone when the run next adds to it, the
 run starts a new one whose first entry is that run's `new log started`, with
@@ -596,6 +622,7 @@ answer.
 | `round` | The term moved the ticket to the done lane before it looked at the other working trees. The code looks first, and where main is checked out in another, moves nothing and merges nothing, so main and both working trees are as they were (REQ-FLOW-008, D240) | The page |
 | `take-in` | A file git could not merge outside the workspace's folder was named by its path from the repository's top with no word saying so, where every other path the run gives is from the folder (D49) | Both. The code: C13 gives each file from the repository's top, and the run names one outside the folder from there and says so, as for a refusal (D240). The page: `take-in`'s conflict says how each file is named |
 | `session` | The term did not show the note the run holds before and after each session, of the branches, tags and stash and of what lies outside the folder, which the code takes (D228) | The page: `session` reads it before and after, and names what differs and what was committed outside the folder (D256) |
+| `session`, `step`, `run'` | D227 and D260 settled the record kept from a session's start once the comparison after the session found nothing on which no yes was given, before the step's commit, and `session` said so. A run stopped between the two left the session's pages to the next run as the user's change by hand, which REQ-ALG-008 rules out: it keeps the identities until the step's result is committed | Both (D288). The code marks the record `returned`, settles it in the step's commit or at a run's start, compares it again before either and before the next session takes its own, and commits the names record its witness names at a run's start. The page: `session`, `commit-step` and `run'` say so |
 | `build` | The round that takes main in again reads no limit of the run. A run whose round goes again with no session passes the minutes the settings set (REQ-PARAM-003) | The code: the round is bounded by the run's limit of minutes, read before it goes again ("The flows as effect terms"). L6 holds for it |
 | `steps` | Its `repeat` carried neither the bound nor the measure the term named. It ended only through `vector`'s decisions and the limits `session` reads, and a round that closes a vector spends no attempt | Both. The term leaves the measure out (K7) and names the bound `rounds(w)`. The code gives the `repeat` of `steps` that bound, so L6 holds for it |
 | `vector` | Inner terms run inside a step, as parts of its work, not in its place (D65); a failed session is tried again by the bound alone (D51) | The page; K7's measure may be left out |
