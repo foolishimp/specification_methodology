@@ -1,0 +1,2946 @@
+{
+  "kind": "stdo.prepublication-qualified-subjects/1",
+  "status": "identity-and-operation-checks-passed-not-qualified",
+  "native": "97350ec2757630f930a9242088bee1994e5c74be",
+  "tag_object": "b973012f46568be0dce2fbd07278eac290fb3659",
+  "source": "49439ac73544102ab4d1de4194a2fd1008629953",
+  "expected_remote_main": null,
+  "scope_record": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/PREPUBLICATION.md",
+    "sha256": "e3d2dc483661a411cae44996b4ca6e52ed4a083d1bb6c006262a7e941a447e0e"
+  },
+  "dispositions_record": {
+    "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/PREDECESSOR_DISPOSITIONS.json",
+    "sha256": "3e615454b0308d151aa271cdbd14eabc2e1931f70763887ef544f58bc8d5b0ad"
+  },
+  "qualified_files": [],
+  "records_checked": [
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/PREDECESSOR_DISPOSITIONS.json",
+      "sha256": "3e615454b0308d151aa271cdbd14eabc2e1931f70763887ef544f58bc8d5b0ad"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/INSTALLS.json",
+      "sha256": "352219ad1d85f6f316919283c384369beec0e1f98b6627c26555abc21ef972b0"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/ASSETS.json",
+      "sha256": "1995475e53f5d6a3bd3a84a7ee35d7a4319d12bfc6920bb373f691578aa9878f"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native/NATIVE.json",
+      "sha256": "9e3eedc644d9deb2463009a8e65f738bc98ca068bf689f24b6426dff4c43326b"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/NATIVE_READY_INVENTORY.json",
+      "sha256": "bae988845d4d21b1cd32c523feb4fcf471e9d28477fb0ff3a5719ab996c71253"
+    },
+    {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/PACKAGE_CHECK.json",
+      "sha256": "d4ca72512a9025b147eb59cc6bb8034815a59a8813a10ffcf1c489ef113cd810"
+    }
+  ],
+  "checks": [
+    {
+      "group": "method",
+      "name": "freeze",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/freeze.stdout",
+        "sha256": "ceb0d999f5a25bc1e7b53d2e7118fbd81816a6532416e857dc5581afc4955dab"
+      }
+    },
+    {
+      "group": "method",
+      "name": "package-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/package-check.stdout",
+        "sha256": "7c1e61a600877811960a8f2990c1bbdedbc4cb270a59083ef0f0fdcdcafe257b"
+      }
+    },
+    {
+      "group": "method",
+      "name": "frame-tests",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/frame-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "method",
+      "name": "check-frames",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/check-frames.stdout",
+        "sha256": "0333c9105784fdacd9e85abc0992b5988a091086fff09ae28985c6fc65053eeb"
+      }
+    },
+    {
+      "group": "method",
+      "name": "check-links",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/check-links.stdout",
+        "sha256": "a4f9d213eed37f97731750f6ba98850fa4d40db2ce3a5d786708d6be2a65e330"
+      }
+    },
+    {
+      "group": "method",
+      "name": "cohort-tool-tests",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/cohort-tool-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "method",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/method/COMMANDS.json",
+        "sha256": "8f9299f974723b1a07f57d120f13ef20daddbc1fc62463e8f6b883ff437bc795"
+      }
+    },
+    {
+      "group": "close",
+      "name": "install-construction-basis",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/install-construction-basis.stdout",
+        "sha256": "112d1ff267b235fec29818cd1cad783e909a40c22ec0a6ae0c9046038d88445d"
+      }
+    },
+    {
+      "group": "close",
+      "name": "payload-check-references",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/payload-check-references.stdout",
+        "sha256": "3031f8bfa0d7f1879ca1783072c3fe6466c033a649fe524e85f76cfa2a3a9434"
+      }
+    },
+    {
+      "group": "close",
+      "name": "generate-frames-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/generate-frames-check.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "close",
+      "name": "frame-sizes",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/frame-sizes.stdout",
+        "sha256": "81fdb57a059470c1795dc1faabae7a0d46a0e43b4a73aa122aa86eb4f72b6f66"
+      }
+    },
+    {
+      "group": "close",
+      "name": "proof-record",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/proof-record.stdout",
+        "sha256": "d3894ebc595e14457b8141c3e43ce653a84b32ecb18f98dd91b456f41daef58d"
+      }
+    },
+    {
+      "group": "close",
+      "name": "new-project-predicate",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/new-project-predicate.stdout",
+        "sha256": "4134bcba30fd22d5aff51042ef7b66f827a8263a46bd3e7122964b33d96525ff"
+      }
+    },
+    {
+      "group": "close",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/close/COMMANDS.json",
+        "sha256": "5f357ec521f1227b11af24f28326949edceff9d4eaf46267e997dceda38e9900"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "test-requirements",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/test-requirements.stdout",
+        "sha256": "e72e34f40b1fdf6360eaa558f6342f93139ead2c2a7048342745005cceacc89c"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "venv",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/venv.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "install-test-dependencies",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/install-test-dependencies.stdout",
+        "sha256": "eac5ad2116948f22f58759db6fd7f795d7b002d8db2ad746b65c28e0f045a0ce"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "pip-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/pip-check.stdout",
+        "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "test-toolchain",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/test-toolchain.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "test-repository-dogfood",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/test-repository-dogfood.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "name": "test-v3-package",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/test-v3-package.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager-tests",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager-tests/COMMANDS.json",
+        "sha256": "ce7ad403127be40c640eef9e48c0060c189400b99623cf60a42da40019bae8b2"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "clone",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/clone.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "fetch-predecessor",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/fetch-predecessor.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "remove-remote",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/remove-remote.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut.stdout",
+        "sha256": "2f5d47a990764758e02b5512fb967bfc8f4ca51b6c37bd8016341a40665c7e3c"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-init",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-init.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-fetch",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-fetch.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-refs",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-refs.stdout",
+        "sha256": "d5f514a24def59f9e66a6c41f326455ddc7779d715186b26e2f5f164fda50091"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-commits",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-commits.stdout",
+        "sha256": "270dade1cc1667a4c55a0797abdf87bea7190dcb47cdabfd9b24456919cdd2db"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-tip",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-tip.stdout",
+        "sha256": "3ef075371e8796250ca33ad130158c33e62a3524137f208070e5b4e861b5c104"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "cut-repo-tag",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/cut-repo-tag.stdout",
+        "sha256": "be55e4b2825b3d262be3249361c3251560c0fc4a44503d25a0f174b2eb9db221"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "export-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/export-cut.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "codex-paths-in-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/codex-paths-in-cut.stdout",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "codex-paths-in-export",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/codex-paths-in-export.stdout",
+        "sha256": "4eff2db4bada317fd099671a040fa9fe488186f2b7729f52463202065730cd78"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "check-frames",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/check-frames.stdout",
+        "sha256": "0333c9105784fdacd9e85abc0992b5988a091086fff09ae28985c6fc65053eeb"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "check-links",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/check-links.stdout",
+        "sha256": "a4f9d213eed37f97731750f6ba98850fa4d40db2ce3a5d786708d6be2a65e330"
+      }
+    },
+    {
+      "group": "native-commands",
+      "name": "copy-native-records",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/copy-native-records.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "native-commands",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/native-commands/COMMANDS.json",
+        "sha256": "57ef7b24d2df1e3f7e365d681c99f00fc61cb47420ad5544a48ad3e146e01e44"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "export-source",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/export-source.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "codex-paths-in-source-export",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/codex-paths-in-source-export.stdout",
+        "sha256": "4eff2db4bada317fd099671a040fa9fe488186f2b7729f52463202065730cd78"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "venv",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/venv.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "install-build-dependencies",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/install-build-dependencies.stdout",
+        "sha256": "0fbca2a8f200aa2c91c14e2fe17fcbf34e300fa3b90b5941619d881906887bc8"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "wheel",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/wheel.stdout",
+        "sha256": "047e34f8202ca936e1d545d5ffaca7900c0b28ff1e77cba64615ac6044acf49d"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "copy-wheel-asset",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/copy-wheel-asset.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "runtime",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/runtime.stdout",
+        "sha256": "42f9ee58eeed3cbe12aadf5af26951f5e780089af2c6c9c27816f0b175034a97"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "wheel-content-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/wheel-content-check.stdout",
+        "sha256": "fe93962bc82f009caba06ef69cf9ec7a3173fb7580b162200d43759ec9bb48da"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "copy-runtime-asset",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/copy-runtime-asset.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "copy-constraints-asset",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/copy-constraints-asset.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "name": "copy-manifest-asset",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/copy-manifest-asset.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "manager",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/manager/COMMANDS.json",
+        "sha256": "d139e73ee7b5cc0ec1a8140ddf5c8dc4de97bcfc17c1e6637affd787735c89b6"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "extract-runtime",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/extract-runtime.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "venv",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/venv.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "offline-install",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/offline-install.stdout",
+        "sha256": "d0dcb985d93908683c157bcf6ae1dd22d58b43c29f7577def3a0284d68890a16"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "pip-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/pip-check.stdout",
+        "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "version",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/version.stdout",
+        "sha256": "c806ac9ca99adc6476f1f9140f2858d6ba297cd003dcb3b82811c41afc3cba96"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "store-probe",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/store-probe.stdout",
+        "sha256": "d5c419b04d129593c6846c1d40374090a5cdd30ec00f490d97b80988b652f4c9"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "manifest",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/manifest.stdout",
+        "sha256": "aeea14ec0e30f425e898042e7a608ea68e337775210d8939bd1d2e72a1be2dc0"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "install",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/install.stdout",
+        "sha256": "d83cae7e1ec8d6374193ca80b7ba9ad471943ae6a9bde5fce5b661c13e845d31"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/verify.stdout",
+        "sha256": "e0322f4837bf7e22de05cf3fcec309e5aba4a37adea3181f3c752ab5d6e49d54"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "check-links-installed",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/check-links-installed.stdout",
+        "sha256": "a4f9d213eed37f97731750f6ba98850fa4d40db2ce3a5d786708d6be2a65e330"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "check-frames-installed",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/check-frames-installed.stdout",
+        "sha256": "0333c9105784fdacd9e85abc0992b5988a091086fff09ae28985c6fc65053eeb"
+      }
+    },
+    {
+      "group": "install-1",
+      "name": "frame-tests-installed",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/frame-tests-installed.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "install-1",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-1/COMMANDS.json",
+        "sha256": "8f02df8f073c61dbd128ccca70995931f989ef44b73e694601560e3c60c1755f"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "extract-runtime",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/extract-runtime.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "venv",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/venv.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "offline-install",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/offline-install.stdout",
+        "sha256": "76db76eb6c3aa4c13f77ea7c52d3ca05bdce502ed26b3353e449fc7dda8e29ec"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "pip-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/pip-check.stdout",
+        "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "version",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/version.stdout",
+        "sha256": "c806ac9ca99adc6476f1f9140f2858d6ba297cd003dcb3b82811c41afc3cba96"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "store-probe",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/store-probe.stdout",
+        "sha256": "da47f4f6bec493094fc1556c4f6db8bf9f41d1b4682e20378a3f670deb6aad9c"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "manifest",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/manifest.stdout",
+        "sha256": "aeea14ec0e30f425e898042e7a608ea68e337775210d8939bd1d2e72a1be2dc0"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "install",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/install.stdout",
+        "sha256": "a2710dc867a6ea62abe22d851aef25b42e5a3aefed7cf13ccce9c71ec0420b8e"
+      }
+    },
+    {
+      "group": "install-2",
+      "name": "verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/verify.stdout",
+        "sha256": "ffb1780f54a544a2a49391d824a76e90ec106a87a7fd851ffb4329a28bf2cff9"
+      }
+    },
+    {
+      "group": "install-2",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/install-2/COMMANDS.json",
+        "sha256": "f3d9c013e4cacc4da0f13c0556b1f5951bd999782e7d17e1ecda44a16672a47a"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "make-copy-scripts",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/make-copy-scripts.stdout",
+        "sha256": "8e68b2de7bca1851334dafa3d8cdd98b753484c17b1c819013d19ac45e6e9603"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "setup-templates",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/setup-templates.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "copied-modes",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/copied-modes.stdout",
+        "sha256": "e297c33b675515d26df19d4369a4414a48349882899c18813e1d96266a9070e7"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "copied-bytes",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/copied-bytes.stdout",
+        "sha256": "e43e115ea1a35fb7d7a6c992355b42ce450aa7363e7c9884b864b1de961367bd"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "basis-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/basis-check.stdout",
+        "sha256": "d0833073da492606de17d48aba8896e8a6a4d876ab14dc7e91e2e5c8b607581a"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "status-verify-for-size",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/status-verify-for-size.stdout",
+        "sha256": "044d15e18b3ee299dae92fd46702724feb5701fd7d0400250df2d9f3e59ae477"
+      }
+    },
+    {
+      "group": "cases",
+      "name": "basis-check-wrong-digest",
+      "exit": 1,
+      "outcome": "refused as intended: a wrong manifest digest is refused",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/basis-check-wrong-digest.stdout",
+        "sha256": "29ec2d9406c4c4f8f55b9bce6b210e9d63a9cd39db4d4164c8052963a77658cf"
+      }
+    },
+    {
+      "group": "cases",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/cases/COMMANDS.json",
+        "sha256": "bfb7a0ebc5ebc583d8b8015a17e07c98e555b1276aaa8b0a09b95a10075882e8"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "00-make-recipe",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/00-make-recipe.stdout",
+        "sha256": "6f8f17cdd07d5e2cceb3e3b501675ca213c3d2ac171fb0d0c80629766f7b10eb"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "11-home-empty",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/11-home-empty.stdout",
+        "sha256": "45fd2f9df187bc411dc80df5c4c4844ac00f4dd69bc69453f1893a5d143433d6"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "11-interpreters-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/11-interpreters-home-1.stdout",
+        "sha256": "cbc8efccd19bd560b79ab4a9dac21794dcaf5f8ec0c6d0de7bfaa9af149e7a23"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "21-recipe-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/21-recipe-home-1.stdout",
+        "sha256": "0f317a09541593282b2e52aee4072bbf4dab3892e05f0a28cb42f02bf3080a4a"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "12-home-empty",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/12-home-empty.stdout",
+        "sha256": "45fd2f9df187bc411dc80df5c4c4844ac00f4dd69bc69453f1893a5d143433d6"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "12-interpreters-home-2",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/12-interpreters-home-2.stdout",
+        "sha256": "9ed8d61d475e6915d5458a431ca0f588ac117c9ea544986f9bcc7c07a85bc22c"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "22-recipe-home-2",
+      "exit": 1,
+      "outcome": "known difference, established by 23-recipe-home-3: a finding of where the recipe stops, not a pass: with PATH=/usr/bin:/bin, the tools of a stock Mac, on a home checked empty (12-home-empty), the first line Prerequisites runs stops the recipe because no python3.13 is on PATH, with a message that names CPython 3.13 and where to get it (the python.org installer, Homebrew, uv or pyenv), before any download or install; the same recipe completes when only python3.13 is added to PATH (23-recipe-home-3)",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/22-recipe-home-2.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "13-home-empty",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/13-home-empty.stdout",
+        "sha256": "45fd2f9df187bc411dc80df5c4c4844ac00f4dd69bc69453f1893a5d143433d6"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "13-interpreters-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/13-interpreters-home-3.stdout",
+        "sha256": "96ef13b817162f4e015822d8a28361b4b04545d9c764c41099417249c95e3e11"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "23-recipe-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/23-recipe-home-3.stdout",
+        "sha256": "38af5335e3b5879cb7e77cbc74d9e0258927f25a59cf00573fd7ef00830b980c"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "31-check-references-summary-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/31-check-references-summary-home-1.stdout",
+        "sha256": "cecaca18a258dc16872d16181679f1874ee765d85066898ebd101dc857887ffa"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "31-check-references-after-copy-and-basis-summary-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/31-check-references-after-copy-and-basis-summary-home-1.stdout",
+        "sha256": "75e4dd38f7456e721bfb22181d021cd165ac0446cb76b4007059d249363438c5"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "31-check-references-before-bootstrap-summary-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/31-check-references-before-bootstrap-summary-home-1.stdout",
+        "sha256": "6977ed5e2ccb53e9ca1b1cba940b1c6d7df81de4a672ce7bbf1765f4995e4a09"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "41-compare-bootstrap-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/41-compare-bootstrap-home-1.stdout",
+        "sha256": "9cc22bcd7fc534f0f3b82b01bdbce91f5b1b957090cfea71baa610975487b8b0"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "51-products-extracted-home-1",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/51-products-extracted-home-1.stdout",
+        "sha256": "932bd9b62938b65dc406a356ce0c6367c7c7897b58756467a49913bbcce9434b"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "33-check-references-summary-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/33-check-references-summary-home-3.stdout",
+        "sha256": "cecaca18a258dc16872d16181679f1874ee765d85066898ebd101dc857887ffa"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "33-check-references-after-copy-and-basis-summary-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/33-check-references-after-copy-and-basis-summary-home-3.stdout",
+        "sha256": "75e4dd38f7456e721bfb22181d021cd165ac0446cb76b4007059d249363438c5"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "33-check-references-before-bootstrap-summary-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/33-check-references-before-bootstrap-summary-home-3.stdout",
+        "sha256": "6977ed5e2ccb53e9ca1b1cba940b1c6d7df81de4a672ce7bbf1765f4995e4a09"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "43-compare-bootstrap-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/43-compare-bootstrap-home-3.stdout",
+        "sha256": "9cc22bcd7fc534f0f3b82b01bdbce91f5b1b957090cfea71baa610975487b8b0"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "53-products-extracted-home-3",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/53-products-extracted-home-3.stdout",
+        "sha256": "932bd9b62938b65dc406a356ce0c6367c7c7897b58756467a49913bbcce9434b"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "60-new-case-check-references",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/60-new-case-check-references.stdout",
+        "sha256": "5206c48287e43b38d9d4d9f08aa3660525297b3a6a244b206e55bd504298a78a"
+      }
+    },
+    {
+      "group": "recipe",
+      "name": "61-new-case-check-references-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/61-new-case-check-references-summary.stdout",
+        "sha256": "2cf86cdf983406982416d93265de7593280fa859c4ed96527c9fd27d11e897c4"
+      }
+    },
+    {
+      "group": "recipe",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe/COMMANDS.json",
+        "sha256": "37f05b4118746360628fed6f37370fe078ab7a8e24bba9bf6ae0f6e35dcd0227"
+      }
+    },
+    {
+      "group": "recipe-python",
+      "name": "system-python3-version",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python/system-python3-version.stdout",
+        "sha256": "fd0fd4290ad100adc37e4a82e45f821faeacbecae70f4d3eba08e85be138c632"
+      }
+    },
+    {
+      "group": "recipe-python",
+      "name": "system-python3-zip-strict",
+      "exit": 1,
+      "outcome": "known difference, established by copy-and-basis-blocks-system-python: the system Python 3.9.6 lacks zip(..., strict=True), as at rc.8; this cut's template-copy block does not use it, and the template-copy and basis blocks run under /usr/bin/python3",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python/system-python3-zip-strict.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "recipe-python",
+      "name": "copy-and-basis-blocks-system-python",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python/copy-and-basis-blocks-system-python.stdout",
+        "sha256": "fd0fd4290ad100adc37e4a82e45f821faeacbecae70f4d3eba08e85be138c632"
+      }
+    },
+    {
+      "group": "recipe-python",
+      "name": "copied-bytes-system-python",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python/copied-bytes-system-python.stdout",
+        "sha256": "d993c3dc1e157061ffe728fb90e6487222b13a0953d1d3d21321608c934dd363"
+      }
+    },
+    {
+      "group": "recipe-python",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python/COMMANDS.json",
+        "sha256": "f6bf553ac52dbee0aff6469482a5a9c277fe38a7e71ecd321a287344bcbeb3cf"
+      }
+    },
+    {
+      "group": "recipe-python-manager",
+      "name": "extract-runtime",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python-manager/extract-runtime.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "recipe-python-manager",
+      "name": "venv",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python-manager/venv.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "recipe-python-manager",
+      "name": "venv-python-version",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python-manager/venv-python-version.stdout",
+        "sha256": "fd0fd4290ad100adc37e4a82e45f821faeacbecae70f4d3eba08e85be138c632"
+      }
+    },
+    {
+      "group": "recipe-python-manager",
+      "name": "offline-install",
+      "exit": 1,
+      "outcome": "known difference, established by venv-python-version: under the system Python 3.9.6 the manager runtime's offline install by hash refuses, \"No matching distribution found for rpds-py==2026.9.1\": the environment is the system Python's (venv-python-version) and the runtime holds CPython 3.13 wheels, as Prerequisites says; only the template-copy and basis blocks run under the system Python (recipe-python)",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python-manager/offline-install.stdout",
+        "sha256": "5235c43d717a4b61a8617da9ffa5ff19ac349eaa5d4702f2a83efefdd10b5894"
+      }
+    },
+    {
+      "group": "recipe-python-manager",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/recipe-python-manager/COMMANDS.json",
+        "sha256": "7d4cbde49e61b5e0e6846d5342936f6ce33a3b22523e1fc9e150f29d73df3e82"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-setup-templates",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-setup-templates.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-fill-definition",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-fill-definition.stdout",
+        "sha256": "64a887b228d8b1231394a86dbdea76f5b848c531eb4c1727273c68c537bf2fc7"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-agent-files-absent",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-agent-files-absent.stdout",
+        "sha256": "2f1234f3ec1091822f94d2e0877bd9f5e71a611b1c3c10e9efe3d8f86569cc7f"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-sync",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-sync.stdout",
+        "sha256": "c6f5d6b9d198caeb7de25d16461927cb06b3d75f18afb446a6c1d44d26ad83b1"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-status-verify.stdout",
+        "sha256": "01b190c6dce3a8329351d31cc54d4c75794b58b42a42995ba216208cbabf2051"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-bootstrap-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-bootstrap-dry-run.stdout",
+        "sha256": "81ec51bfcd77266237cffed02d1347ccc2401747b7229973cb140f96711f331a"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-bootstrap",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-bootstrap.stdout",
+        "sha256": "e5dc12825fd516d95e6a05d66a5981b8a16526e22bab2403092acc28ba908d07"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-record-names.stdout",
+        "sha256": "1aaa134d4d407c0b5725ff96fda85649fa686c469e2b9f975a2a97c7bf4126f9"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "new-compare",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/new-compare.stdout",
+        "sha256": "9cc22bcd7fc534f0f3b82b01bdbce91f5b1b957090cfea71baa610975487b8b0"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-install-predecessor",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-install-predecessor.stdout",
+        "sha256": "553026f3c6ec12a919d82cb019f7410dbad64e98eb8c2ba0211aaed3e5cbd9ef"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-verify-predecessor",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-verify-predecessor.stdout",
+        "sha256": "15739a226238a36b6da44a435de2f9c1443c2c9d70657354a9a8563210262e5e"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-setup-templates",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-setup-templates.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-fill-definition",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-fill-definition.stdout",
+        "sha256": "64a887b228d8b1231394a86dbdea76f5b848c531eb4c1727273c68c537bf2fc7"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-agent-files",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-agent-files.stdout",
+        "sha256": "49c850f395d2e6fbce58b521a8e177aae81cfc304b05c896504c1b50c69adc51"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-sync",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-sync.stdout",
+        "sha256": "a2f7c60aad2d427f3f4f5a49185a5f44a126c65622a86bb01796b61ffdb575ed"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-status-verify.stdout",
+        "sha256": "7384b9a1afb82f84d0ef4298b3f6640f9432b5058faca72d367c65c6ddc11020"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-state-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-state-before.stdout",
+        "sha256": "87e02e385f24d38bddb099eddceecc55d849bb60830b756d5dbbba306eda48fd"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-bootstrap-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-bootstrap-dry-run.stdout",
+        "sha256": "793e8611a5017f98bcac87b94051684d51d905cbbaf53b697d8e3c7b82845ffc"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-state-after-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-state-after-dry-run.stdout",
+        "sha256": "87e02e385f24d38bddb099eddceecc55d849bb60830b756d5dbbba306eda48fd"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-bootstrap",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-bootstrap.stdout",
+        "sha256": "3215359c8773b795b37e6bd1e1bd43afc36705be49030853fd39a0369efe1ee2"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-state-after-bootstrap",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-state-after-bootstrap.stdout",
+        "sha256": "87e02e385f24d38bddb099eddceecc55d849bb60830b756d5dbbba306eda48fd"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "older-compare",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/older-compare.stdout",
+        "sha256": "63b2faee5f2b16c7912e6f83fc2c6c4b3b765f3e5f449f88f41169c91cce1e4a"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-repin",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-repin.stdout",
+        "sha256": "1742d9c544631b10860ff7ed85fc0f828d1c8339a31b9d32d5a812d11792aa1a"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-sync",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-sync.stdout",
+        "sha256": "dc61de5620f8c094a3be473c49149de02bba412fb6bad7b6fcbbdead21174787"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-status-verify.stdout",
+        "sha256": "37d5d669dc77b050811fc0f5b9e1abf87bbebc36b4463331579e6c196e308b02"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-measured",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-measured.stdout",
+        "sha256": "cb07ba3c24dd7654e3ef38764e3ba829fce1aae898f4e89b89e2c8ca7471ed2f"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-measured-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-measured-summary.stdout",
+        "sha256": "247e5a62681a569b8b03ce86d0c746dccc1d815bc08bf300ba807e50566132b6"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-bootstrap-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-bootstrap-dry-run.stdout",
+        "sha256": "006b06e62b9092656b2c05c48285ffc41e932bbb37b263c683403a4e4fd9def1"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-state-after-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-state-after-dry-run.stdout",
+        "sha256": "87e02e385f24d38bddb099eddceecc55d849bb60830b756d5dbbba306eda48fd"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-bootstrap",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-bootstrap.stdout",
+        "sha256": "507b6f8ebade4192cca738d1318f4aabb798042ab849a45b0473704770bae7ed"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-compare",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-compare.stdout",
+        "sha256": "7c315282162763f67aa8ff6926c83c186a76522c7faa324f8b70d6cdfd0499dc"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-record-adoption",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-record-adoption.stdout",
+        "sha256": "23e5f2f8bb5b58f3722a3b5d0295ac8dc2e3169c4ae285a9f7e0fd152a8b4bf4"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-before-names-record",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-before-names-record.stdout",
+        "sha256": "bd3eada7615d1ea180bc12572324a3f94f228df13f3155eda4cb6b048d520e49"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-record-names.stdout",
+        "sha256": "a4ff9067a9211b526f4a68d328b8560cd65ab92a1e23946acae4f9bee1764f70"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-status-verify-after-adoption",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-status-verify-after-adoption.stdout",
+        "sha256": "37d5d669dc77b050811fc0f5b9e1abf87bbebc36b4463331579e6c196e308b02"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-judged",
+      "exit": 1,
+      "outcome": "refused as intended: the predicate refuses the fixture's unrepaired pages",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-judged.stdout",
+        "sha256": "c16fb0ab2718c9f1c302f8d1ecc5931162cc554d596274255039cb2cbefb3d03"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-judged-text",
+      "exit": 1,
+      "outcome": "refused as intended: the predicate refuses the fixture's unrepaired pages",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-judged-text.stdout",
+        "sha256": "cd373c4b4cd77f6794c6dd9a4b03277de244ac881620beb2b69db29723bc01b8"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "name": "adopt-check-references-judged-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/adopt-check-references-judged-summary.stdout",
+        "sha256": "ecd2e1efdae79a8a2ea32f1744500f54b30284695ac0f52d0fdb0e5dbc98202f"
+      }
+    },
+    {
+      "group": "bootstrap",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/bootstrap/COMMANDS.json",
+        "sha256": "a233ca0ed30ca0b431412417d211487f3fdd0e8d45c482df7a05d69bf8088b57"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "codex-paths-in-rc7-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/codex-paths-in-rc7-cut.stdout",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "install-rc7",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/install-rc7.stdout",
+        "sha256": "049d1946f97a62cde689effdee5f26e67642a9f2459d03a0b117cf276864ff2a"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "verify-rc7",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/verify-rc7.stdout",
+        "sha256": "d16a45dcdb6ad077ceccc0ddf7d4caeb42e6b3aba7edbb53bf5ee8ab2677adf6"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "state-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/state-before.stdout",
+        "sha256": "a8b17728e664095afababcfca6ec00f14b564a8723541e98782b640a5c33bb6f"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "pin-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/pin-before.stdout",
+        "sha256": "00979278afcc1d61c85540360e775981601f86fb583ca86ba71eece4181b8cb2"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "status-verify-rc7",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/status-verify-rc7.stdout",
+        "sha256": "00166b8c81beba0af087afe851a015da34da711ebc3a1503ef19d1b84046023c"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "publication-stand-in-tag",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/publication-stand-in-tag.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "publication-stand-in-selector",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/publication-stand-in-selector.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "publication-stand-in-refs",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/publication-stand-in-refs.stdout",
+        "sha256": "5b12afa7fbc6cfc8a0b71a141a66ce87dd9e7a690ebcaf10cfc2223e09c23629"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "publication-stand-in-repository",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/publication-stand-in-repository.stdout",
+        "sha256": "79ac36144e79b6eb6e5a705da9838a05967b7912adccfd99e34bc408364b9b87"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step1-adopt-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step1-adopt-dry-run.stdout",
+        "sha256": "132c4d855555dbe22f49727c3ad4150273c77572d3a937c521dd23a7f7f72fe0"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step1-adopt",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step1-adopt.stdout",
+        "sha256": "33010342987cc4f14b7e198bc162005fbc74cdaeac8b3ccbdc8e64f9f0e3a878"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step1-sync",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step1-sync.stdout",
+        "sha256": "02e258e4216ac3951dae6067543a182467570774b12303d01edb57f8fce1e6ab"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step1-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step1-status-verify.stdout",
+        "sha256": "cfff07a5fe9f7ffedec32f67f053b734c1a7ae3af45538cc9a935120fee7c6d7"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step1-pin-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step1-pin-after.stdout",
+        "sha256": "1a909abc91b53806b68a28b7abd2e6aa0d52d444c30d96909309f449200c67e7"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step2-check-references-measured",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step2-check-references-measured.stdout",
+        "sha256": "120d755fd0d312222c8dbcfff4d9d0e51a7514f6cd42701fe7d9860a0b6fe524"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step2-check-references-measured-text",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step2-check-references-measured-text.stdout",
+        "sha256": "a8334166b13d681331b50d1115e8103802c985ee7a0b9b3a9a49916a9d858eb9"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step2-check-references-measured-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step2-check-references-measured-summary.stdout",
+        "sha256": "2f263f5d5fa0b9845572400e67084a5042b302165039a1df90a7b0967fc0ce43"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step3-heading-map-lines",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step3-heading-map-lines.stdout",
+        "sha256": "742a137d20cadcd482fe5f88a97f1571fb863e21855f969c179fbbee16f8195c"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "steps3-4-edits-checked",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/steps3-4-edits-checked.stdout",
+        "sha256": "74b232c5bc53f8558c624a5768ac081df4170abab64e4fcc7e6f13e55c411406"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "steps3-4-edits-written",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/steps3-4-edits-written.stdout",
+        "sha256": "7796dfa1a931d5dbfab959f695780f24b3c55331b0b2f4814733073331bd4a22"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "steps3-4-check-references-measured-after-edits",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/steps3-4-check-references-measured-after-edits.stdout",
+        "sha256": "68c4042263ce8fa6fe20d52fd4599691f235e6b5dbe3432663a115e722570d77"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-record-adoption",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-record-adoption.stdout",
+        "sha256": "6a643a04ddc2a76cb408a004dd71947b94f1aa8f8b7cea7c7094724c97238b13"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-check-references-before-names-record",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-check-references-before-names-record.stdout",
+        "sha256": "bdc9ae7d4d570f08fa11aa9814c91bdb70b4a73cd5d74c6eca8a5e9d552dc707"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-record-names.stdout",
+        "sha256": "298ba118d91c4d7dbfa0e65ec8adc67a2a7e91e7f4736410dac24c18c8382f6c"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-check-references",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-check-references.stdout",
+        "sha256": "fcbdb1505a0dff500470bff52f82771bd42dce8df239e3ca8f356b8810a75d90"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-check-references-text",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-check-references-text.stdout",
+        "sha256": "606cabf7a7f538361d2e57d86615a9660474bcce0a578aad3235faa5f3013517"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "step5-check-references-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/step5-check-references-summary.stdout",
+        "sha256": "f82c28588774888b07994a302c798687f0b1254f47f3e4e136af35c655f2b8a1"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "status-verify-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/status-verify-after.stdout",
+        "sha256": "cfff07a5fe9f7ffedec32f67f053b734c1a7ae3af45538cc9a935120fee7c6d7"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "state-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/state-after.stdout",
+        "sha256": "a8b17728e664095afababcfca6ec00f14b564a8723541e98782b640a5c33bb6f"
+      }
+    },
+    {
+      "group": "moved",
+      "name": "changed-files",
+      "exit": 1,
+      "outcome": "listed: diff -rq exits 1 when it lists differences: the files the move changed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/changed-files.stdout",
+        "sha256": "499831ae469ed1d0a366283a5f16236fb5f116c08f842081db117264f5dfde6b"
+      }
+    },
+    {
+      "group": "moved",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved/COMMANDS.json",
+        "sha256": "7a54640f878dac0ca89bf75ca944944e52052e3632be45dd463d584286985521"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "copy-rc10-product",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/copy-rc10-product.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "codex-paths-in-rc10-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/codex-paths-in-rc10-cut.stdout",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "install-rc10",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/install-rc10.stdout",
+        "sha256": "708366b38b0f8ef46ba839056b24526ad93d9c379c0519ed102b43eef0cab6f7"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "verify-rc10",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/verify-rc10.stdout",
+        "sha256": "bc0dd3c85302910143e2305f6e9142d4c524ca50c5f4f70bb5b7a42d9e8bbdce"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "state-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/state-before.stdout",
+        "sha256": "34c46a9990b1ff7e2c3148ca4828b771eef0b723d925d210cd16c82e34ab430b"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "setup-cite-removed-heading",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/setup-cite-removed-heading.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "pin-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/pin-before.stdout",
+        "sha256": "bd2e22abf24fd72ba17acba99f9f8d9477183ffdf597bfcf79b409d9356e64ca"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "status-verify-rc10",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/status-verify-rc10.stdout",
+        "sha256": "3fe8b3907ea5a1dbeb114fd1b48c1c7136868a8a75cb80b3daa34dccffbf1e3d"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "publication-stand-in-tag",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/publication-stand-in-tag.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "publication-stand-in-selector",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/publication-stand-in-selector.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "publication-stand-in-refs",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/publication-stand-in-refs.stdout",
+        "sha256": "49746ccdc57c06e78f46ad9fd6658a9fd31b978ecc1a243e67fbcb4539c29915"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "publication-stand-in-repository",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/publication-stand-in-repository.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step1-adopt-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step1-adopt-dry-run.stdout",
+        "sha256": "5a042e40d30c33a7a8069f0ece99bd91041f49ba73e59445ad21ad8a2040cd4a"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step1-adopt",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step1-adopt.stdout",
+        "sha256": "272ccf821230d0a2528e963425501fa2a6e2e649533f4181da50eb9292a04d34"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step1-sync",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step1-sync.stdout",
+        "sha256": "3a4c7f15ab5ada96c12e3c953d45ca7d1eac19af4fa075c2608c0249244d8302"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step1-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step1-status-verify.stdout",
+        "sha256": "84488a5ee10281be15e86fec72448bb7f27ec611508c7f2350bd0aec3031f310"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step1-pin-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step1-pin-after.stdout",
+        "sha256": "ccb229d79e62467bac3b56509bd5cdc77aab912c91ffe58108417bf3f6660895"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step2-check-references-measured",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says; the Product records adoption already",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step2-check-references-measured.stdout",
+        "sha256": "7c0f88fad2f69942959127ec5a71a40803c19550a118c1c97d4348f776055d5f"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step2-check-references-measured-text",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says; the Product records adoption already",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step2-check-references-measured-text.stdout",
+        "sha256": "710c2400e7671cbc655a7493e8cb1fa5c7086f2c29c73d0c3cf2c4b197761675"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "steps3-4-edits-checked",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/steps3-4-edits-checked.stdout",
+        "sha256": "3116c42a471cd4a46f438aa22dd379ed0501b15487b50582056dd0b2a1085bf3"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "steps3-4-edits-written",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/steps3-4-edits-written.stdout",
+        "sha256": "041cbbb511576745cc0e91f16ee38f98d911ca502ce7b280ab26b9a18550366d"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "steps3-4-check-references-after-edits",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says; the Product records adoption already",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/steps3-4-check-references-after-edits.stdout",
+        "sha256": "c4c86bc6cd2590213d045ebb6272272d0fe69b1f0a431dfbf4cf2a3e2b01c7ad"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step5-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step5-record-names.stdout",
+        "sha256": "020e1958d67b35a160a493cdfa7da5e04e075a1af537c07a684594834e5d08f4"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step5-check-references",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step5-check-references.stdout",
+        "sha256": "f5b4dd6fef516ddc38379fe860f8ca6337325e4128667005acee64a3d74159a8"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step5-check-references-text",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step5-check-references-text.stdout",
+        "sha256": "26ea5690f7c3ea3f6b634738c379ae93b28a3216ef124cef28e312a5e913e69d"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "step5-check-references-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/step5-check-references-summary.stdout",
+        "sha256": "cecaca18a258dc16872d16181679f1874ee765d85066898ebd101dc857887ffa"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "status-verify-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/status-verify-after.stdout",
+        "sha256": "84488a5ee10281be15e86fec72448bb7f27ec611508c7f2350bd0aec3031f310"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "state-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/state-after.stdout",
+        "sha256": "34c46a9990b1ff7e2c3148ca4828b771eef0b723d925d210cd16c82e34ab430b"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "name": "changed-files",
+      "exit": 1,
+      "outcome": "listed: diff -rq exits 1 when it lists differences: the files the move changed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/changed-files.stdout",
+        "sha256": "dfc9926af303e89fb86ddcaf2160062963d8a34cbe3f2fadb0a7d1331786999f"
+      }
+    },
+    {
+      "group": "moved-rc10",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/moved-rc10/COMMANDS.json",
+        "sha256": "de9efd51e1f996758d452cd12fd9dab6b99662dc516305e5274b0a9bcff87594"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "00-check-before",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/00-check-before.stdout",
+        "sha256": "26ea5690f7c3ea3f6b634738c379ae93b28a3216ef124cef28e312a5e913e69d"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "10-rename-cited",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/10-rename-cited.stdout",
+        "sha256": "6dd551ee4bc66b6ae90b170bdfabb821892a38fcca2efb69d616e50bd2aaba5f"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "11-rename-edits",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/11-rename-edits.stdout",
+        "sha256": "5a4ac8a8478570236013450c3affab6019c4c825f82a6e27b3607a759b5afcff"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "12-rename-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/12-rename-record-names.stdout",
+        "sha256": "15b9a11e266f0baf8d96c6f2747ff5fe8db3651d78b3a08fbfe26f5d0702e0de"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "13-rename-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/13-rename-check.stdout",
+        "sha256": "26ea5690f7c3ea3f6b634738c379ae93b28a3216ef124cef28e312a5e913e69d"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "20-move-located-cited",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/20-move-located-cited.stdout",
+        "sha256": "a0dbb6f7fa91a9b8a2f88cf6a35298369dd5f97ff34b153b89dc0fb65682c323"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "21-move-located-edit",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/21-move-located-edit.stdout",
+        "sha256": "bb706d701740d63a3922cb93c4aa91e636ec3df33509994969936817262232cc"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "22-move-located-check",
+      "exit": 1,
+      "outcome": "refused as intended: the predicate reports the moved page's citers, the definition's fields among them, and names `stdo retarget`",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/22-move-located-check.stdout",
+        "sha256": "d95a4542440fca8be8677139a3ebd559427d9a46e7b428b7a5afe38c6488bda8"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "23-move-located-command-named",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/23-move-located-command-named.stdout",
+        "sha256": "348a410c7b29bbca032abeb449a0b87800fd4bf1353e99c9ff9c5bb585cda86d"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "24-move-located-retarget-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/24-move-located-retarget-dry-run.stdout",
+        "sha256": "1ea18919d57d479b85cecd96fc83e0a01f6b2edba2349fe6a8da143ae818686f"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "25-move-located-retarget",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/25-move-located-retarget.stdout",
+        "sha256": "5a5c43b7b4c8ff7d4a7f9d90872cb9a1a8879e01f4f37ff908e475cca1640fcf"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "26-move-located-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/26-move-located-record-names.stdout",
+        "sha256": "db26d0ef25d9e9474caa0bbe203598bb67e6bae745627c5e961ceda7066f7913"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "27-move-located-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/27-move-located-check.stdout",
+        "sha256": "26ea5690f7c3ea3f6b634738c379ae93b28a3216ef124cef28e312a5e913e69d"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "30-add-cited-edits",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/30-add-cited-edits.stdout",
+        "sha256": "f8e88b6dbd017962930023fdac4a43966602b655b3f08e701b56b86575028015"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "31-add-cited-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/31-add-cited-record-names.stdout",
+        "sha256": "a3b84bf2f798089681b947a8e0988fd297bfae78cb18d32789703d1e95f0b058"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "32-add-cited-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/32-add-cited-check.stdout",
+        "sha256": "02c31985296934ee7ae4bcdea35feeb674b5bc5baecd096803cfb83e81c751eb"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "33-move-cited-cited",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/33-move-cited-cited.stdout",
+        "sha256": "a93fe5e563143910e87ec470d0c5096df2caada5403d6c7c909ee83b7dfeff42"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "34-move-cited-edit",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/34-move-cited-edit.stdout",
+        "sha256": "b214177ad63d1968a4aa78fcf8d68c8ffc43661d27ea285fe31f9bcb8e1b8f1a"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "35-move-cited-check",
+      "exit": 2,
+      "outcome": "refused as intended: the predicate reports the moved page's citers and names `stdo retarget`; the report is invalid because the names record does not yet hold the moved page's names, and it names `stdo record-names ... --write`",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/35-move-cited-check.stdout",
+        "sha256": "0deb45568a88c0a4ddcb693f11db0054b00143c52a3aa4e5e1a5876a55cd9120"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "36-move-cited-command-named",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/36-move-cited-command-named.stdout",
+        "sha256": "5a0756fb6d61e2dd9b3f0f6688fe893fe676ce344d6f0f15756e2851dc01b942"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "37-move-cited-retarget-dry-run",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/37-move-cited-retarget-dry-run.stdout",
+        "sha256": "89eb2a1efd33bf610ef11806d639f55aefa410c9447667cdb4086c424103f0a1"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "38-move-cited-retarget",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/38-move-cited-retarget.stdout",
+        "sha256": "b0f492c6fb95bffaef7302e8d39facb25a83d856781486438ada074dbc8d4b6f"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "39-move-cited-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/39-move-cited-record-names.stdout",
+        "sha256": "db26d0ef25d9e9474caa0bbe203598bb67e6bae745627c5e961ceda7066f7913"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "40-move-cited-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/40-move-cited-check.stdout",
+        "sha256": "02c31985296934ee7ae4bcdea35feeb674b5bc5baecd096803cfb83e81c751eb"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "50-add-edit",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/50-add-edit.stdout",
+        "sha256": "cf964db7374d23f9e4d9a7287206f24c7bee2db3c7db47f053bcd83c224f2afd"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "51-add-check-names-record-forgotten",
+      "exit": 2,
+      "outcome": "refused as intended: a predicate with no names record stops (exit 2) and names `stdo record-names ... --write`, as PRODUCT_DEFINITION, Reference check says",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/51-add-check-names-record-forgotten.stdout",
+        "sha256": "4562fd89011fe973b3a29f62fa646c15c7da33c4ce5b4658b63a51859841b01a"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "52-add-command-named",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/52-add-command-named.stdout",
+        "sha256": "79522534164fb57917941d85a8e3c078739deaf57f1330e84176f4a11430e908"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "53-add-record-names",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/53-add-record-names.stdout",
+        "sha256": "ddaf2e1b289c02c9aef0466a518e70efa6b5498208e25ae869f8426d5b142f19"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "54-add-check",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/54-add-check.stdout",
+        "sha256": "02c31985296934ee7ae4bcdea35feeb674b5bc5baecd096803cfb83e81c751eb"
+      }
+    },
+    {
+      "group": "agent-route",
+      "name": "60-status-verify",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/60-status-verify.stdout",
+        "sha256": "43f479616703ef0f2627ec0d00eea2e4f360a3abeb82ab0a10d05f554aea7c54"
+      }
+    },
+    {
+      "group": "agent-route",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/agent-route/COMMANDS.json",
+        "sha256": "e0dee519fe676c183aed6572d186add6d93177612e313ff4f31d478cbf293988"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "verify-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/verify-cut.stdout",
+        "sha256": "e0322f4837bf7e22de05cf3fcec309e5aba4a37adea3181f3c752ab5d6e49d54"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "verify-uri",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/verify-uri.stdout",
+        "sha256": "e0322f4837bf7e22de05cf3fcec309e5aba4a37adea3181f3c752ab5d6e49d54"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "verify-uri-wrong-digest",
+      "exit": 1,
+      "outcome": "refused as intended: a wrong manifest digest is refused",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/verify-uri-wrong-digest.stdout",
+        "sha256": "ae76fae2cdb3934e216a49ceae3127fc9528d8f62794fdc18de118242c0ca446"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "verify-uri-member-refused",
+      "exit": 2,
+      "outcome": "refused as intended: a basis URI that names a member, not a release root, is refused",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/verify-uri-member-refused.stdout",
+        "sha256": "e8828b51cec6cc801430783ab6633ae4a9d85ec47caf804f7ad10f0759748851"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "verify-same-report",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/verify-same-report.stdout",
+        "sha256": "46d57218862d563329457cfc757ce581a868756278773bbe267881f581d3b020"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "getting-started-status",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/getting-started-status.stdout",
+        "sha256": "044d15e18b3ee299dae92fd46702724feb5701fd7d0400250df2d9f3e59ae477"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-minimal-evaluation-result",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-minimal-evaluation-result.stdout",
+        "sha256": "ebbe90768c0d3d25bb73d1e9ff42f211d45afb69a6efb77486737926a44e640d"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-minimal-frame-declaration",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-minimal-frame-declaration.stdout",
+        "sha256": "134c31bfd2e8b387de0e5e3a9c5417b542ce951ce8a40648ef2a0f8fe8dbbc44"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-activation-packet",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-activation-packet.stdout",
+        "sha256": "24a9d1862318317ca10332428eeef47489b7c2ed9cd4037f02e7d01037a0aba1"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-every-installed-member",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-every-installed-member.stdout",
+        "sha256": "aab3362de3905f18eced94c1c7fc3a61a60dffc10f1ebb31751281e9adc1a75d"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "system-python3-version",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/system-python3-version.stdout",
+        "sha256": "fd0fd4290ad100adc37e4a82e45f821faeacbecae70f4d3eba08e85be138c632"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-check-system-python",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-check-system-python.stdout",
+        "sha256": "d0833073da492606de17d48aba8896e8a6a4d876ab14dc7e91e2e5c8b607581a"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-list-headings-system-python",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-list-headings-system-python.stdout",
+        "sha256": "2ffe67ee889111bc5a27c57eb703c3eba37c27c87342e44b253a65a7107f5a44"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-list-headings-cut-python",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-list-headings-cut-python.stdout",
+        "sha256": "2ffe67ee889111bc5a27c57eb703c3eba37c27c87342e44b253a65a7107f5a44"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "reader-system-python-same-headings",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/reader-system-python-same-headings.stdout",
+        "sha256": "2877a9bc82d9b72848d398cad6a32c617969627139bc2bee4b636fb79382449e"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "installed-release-equals-freeze-payload",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/installed-release-equals-freeze-payload.stdout",
+        "sha256": "6f879a19852aa7c38351743194071c18fb5e1ad158dffec01794bf2a8a0d8589"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "payload-check-references-installed-manager",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/payload-check-references-installed-manager.stdout",
+        "sha256": "9b2fc5668ba60f207ef6cf63aa3ab992a17b14f17f5dee0c2090e3779e332e37"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "payload-check-references-installed-manager-summary",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/payload-check-references-installed-manager-summary.stdout",
+        "sha256": "537e9248f67c6e4384ec9a0af25698a6f1ef67bef20bb6adf13d2ba69b623f97"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-root",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-root.stdout",
+        "sha256": "044d15e18b3ee299dae92fd46702724feb5701fd7d0400250df2d9f3e59ae477"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-call-valid",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-call-valid.stdout",
+        "sha256": "1acf536e95d08112beed3499b2a2276b25bfe809475c86df7e851bdaf6b2ef16"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-call-numbered",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-call-numbered.stdout",
+        "sha256": "aefe369a9667db429516ededb940e494565cfdeb06830b3207e72a1958d9f7f6"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-call-list-headings",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-call-list-headings.stdout",
+        "sha256": "2a68ca44fca21c04324341d9313583237c7aaed0183e401d71c01cd7e18a7154"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-call-failed-basis",
+      "exit": 1,
+      "outcome": "refused as intended: the reader refuses a basis that fails verification and returns no section",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-call-failed-basis.stdout",
+        "sha256": "e671b862fc0114e2d81c21831fbf17d4006393d9380901c158bddc956dc9b95e"
+      }
+    },
+    {
+      "group": "repairs",
+      "name": "acquisition-verify-after",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/acquisition-verify-after.stdout",
+        "sha256": "e0322f4837bf7e22de05cf3fcec309e5aba4a37adea3181f3c752ab5d6e49d54"
+      }
+    },
+    {
+      "group": "repairs",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/repairs/COMMANDS.json",
+        "sha256": "24ece8be4453a65250ef446cf1cec4beb4b3adcad5cb143bfb2145c82281fb3a"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "copy-freeze-keys",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/copy-freeze-keys.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "proof-record-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/proof-record-cut.stdout",
+        "sha256": "d3894ebc595e14457b8141c3e43ce653a84b32ecb18f98dd91b456f41daef58d"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "list-on-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/list-on-cut.stdout",
+        "sha256": "2357bc1de329d76764fbe5831e5830ac53659f3732c430d955bcb67477f5cde0"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "keys-equal-freeze",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/keys-equal-freeze.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "conserved-equal-freeze",
+      "exit": 1,
+      "outcome": "known difference, established by conserved-equal-but-proof-record: the two conserved-by-rule records differ only where each names the proof record of its own tree, whose contents differ only in their root path (proof-records-equal-but-root)",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/conserved-equal-freeze.stdout",
+        "sha256": "1db5d96c058fdf37c9899b63ff1cadb7767d904777889a1e30071673b8e7d488"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "conserved-equal-but-proof-record",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/conserved-equal-but-proof-record.stdout",
+        "sha256": "d700caa7c5ed9d74d7be5d781369ddd6ace25c83878ad3e8fc5a420787b0709c"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "proof-records-equal-but-root",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/proof-records-equal-but-root.stdout",
+        "sha256": "2ea153db243bbcc8f14218daa2f598eabadc0fec42d220191f8dad1d1df7e97a"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "rekey-on-cut",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/rekey-on-cut.stdout",
+        "sha256": "26f232509823909f789da4dd74e2df560f82e55f80ac0f13bf29e79fac933e6e"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "derive",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/derive.stdout",
+        "sha256": "03c6bce62d94f560e1c145ff2644042bbb6fbb6964b5310caef3ae48d4eb541f"
+      }
+    },
+    {
+      "group": "dispositions",
+      "name": "derive-refuses-missing-judgment",
+      "exit": 2,
+      "outcome": "refused as intended: a derivation with one judgment missing is refused and writes nothing",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/derive-refuses-missing-judgment.stdout",
+        "sha256": "7e19f379d0109798009a64fc828f8a0e0fdaed691c41df3708e24e313280dbbc"
+      }
+    },
+    {
+      "group": "dispositions",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/dispositions/COMMANDS.json",
+        "sha256": "c8763420a58f8451f54fc0d7e45e42c2204f6db7a0ddb741d2012b9a6d046481"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "export-predecessor",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/export-predecessor.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-predecessor-whole",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-predecessor-whole.stdout",
+        "sha256": "a0a87556b85efa854fce0460442cfb2aa7b02b7db5c3db4d41a3d3df67f4edbc"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-predecessor-standards",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-predecessor-standards.stdout",
+        "sha256": "61ba8b321b9d80f00cbbe956091e6689f1fb363cc66541d964e22e9766cb2e81"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-predecessor-frames",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-predecessor-frames.stdout",
+        "sha256": "86c82fb2e119c48e9b787a583e55f708d8c460c505a9d529b8bfb548b5d2ecff"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-candidate-whole",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-candidate-whole.stdout",
+        "sha256": "6f4c7712b6fd19fd24215cab490658866fe21f165b18be837f9887c1d6742734"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-candidate-standards",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-candidate-standards.stdout",
+        "sha256": "e21f5294e5d11afe694d1d66a37a43166438e90574b84e9a4a5f2a8e6e250e2f"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "words-candidate-frames",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/words-candidate-frames.stdout",
+        "sha256": "dd1d035e39eaa58871bd414a8279cd5a50ec672422a83868d3d256ee51e5e563"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "frame-words",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/frame-words.stdout",
+        "sha256": "2219e90141b776b8a4270afae6baabdb08499fbcc3d05d0b5590176c0671e7b2"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "frame-bytes",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/frame-bytes.stdout",
+        "sha256": "e906d45c413b6000aa155a5d30de5b86075923dec4c7cdad16e1f6fc59921b4d"
+      }
+    },
+    {
+      "group": "measures",
+      "name": "codex-paths-in-predecessor-export",
+      "exit": 0,
+      "outcome": "passed",
+      "stdout": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/codex-paths-in-predecessor-export.stdout",
+        "sha256": "4eff2db4bada317fd099671a040fa9fe488186f2b7729f52463202065730cd78"
+      }
+    },
+    {
+      "group": "measures",
+      "commands": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC27_2026-12-09/measures/COMMANDS.json",
+        "sha256": "6a1009b122b055c43200737db527c2140a06f3eaec0c0b8bc08aea025f78e61f"
+      }
+    }
+  ],
+  "not_qualified": [
+    "Frame qualification under EVALUATION, Frame qualification: every declaration stands \"not qualified in this form\" in the frame index.",
+    "Any context index: the Purpose Context indexes of this cut are built on the installed cut and frozen in commit B, unassessed; this record does not check them.",
+    "Any platform other than macOS arm64 with CPython 3.13, and the manager on any other interpreter.",
+    "Network publication, the atomic ref transaction and public readback: none ran.",
+    "The successor dispositions: each is proposed by the build; no Product-owner acceptance is recorded.",
+    "Independent review of this exact cut.",
+    "The companion archives of Purpose Context and STDO Skills: packaged from commit B; this record does not check them, and the final mode of the cohort tool binds them by digest.",
+    "The Products moved from rc.7 and rc.10, and the Product the agent route changed: copies in this cut's directory, moved by the recorded hand edits and commands; no other Product is moved.",
+    "Whole-method qualification, human exact-cut acceptance and consumer adoption."
+  ],
+  "limits": [
+    "The status supports only that the listed checks ran with the listed outcomes; it is not qualified-for-declared-prepublication-claims.",
+    "expected_remote_main is null: the ref transaction carries main to commit B, and the remote main it leases is read immediately before prepare (releases/3.3.0-rc.27/tools/ref_transaction.py)."
+  ]
+}
