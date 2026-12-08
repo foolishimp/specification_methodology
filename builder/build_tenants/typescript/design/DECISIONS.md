@@ -1205,6 +1205,14 @@ By a working session on the ticket `261206-130536-78cc-a-run-that-stopped`, 8 De
 
 - D293. The tests put `.local/bin` of the user's home after the path they are given, never before it: `tests/scenario_driver.ts`, `tests/method.test.ts`, `tests/bundle.test.ts`, `tests/context_inputs.test.ts`, `tests/context_provider.scenario.test.ts`, `tests/cut_changed.test.ts` and `tests/cut_fails.test.ts`. So the manager the user's path names is the one the tests run, as the framework runs it, and a manager there only is still found (REQ-VERIFY-002, REQ-FLOW-002). The product is not changed.
 
+## Scenario S10's guards
+
+By a working session on the ticket `261206-130536-78cc-a-run-that-stopped`, 8 December 2026, for the finding that the full check did not pass: in the main group, the first `beforeAll` of `tests/s10.scenario.test.ts`, which holds S1 whole and then a run, an answer and a run, ran past its 180 s. No requirement changes.
+
+- D294. Both hooks of `tests/s10.scenario.test.ts` have a guard of 300 s, as `tests/redeclared.scenario.test.ts`, whose hook also holds S1 whole and then more runs (REQ-VERIFY-002). The second hook, REQ-PARAM-003's, did not fail, but holds a set-up, two rounds of a run and an answer, and a run of three sessions under the same load, so it has the same guard. The product is not changed.
+  - **The cause.** Measured on 8 December 2026 on the owner's machine: alone, the file took 65 s, and 64 s with D288's comparison before the step's commit (`stillReturned`) taken out. The comparison does not slow it; the main group's load does, about three times (D290). A guard of 300 s holds that with room.
+  - **Why not apart.** Its hooks hold one scenario and a few runs, as the other scenario files of the group whose guards are 240 s to 480 s; S4 runs apart for a hook of about 25 runs (D290).
+
 ## Ruled by the product owner (ticket `261119-4e03-first-build-library-and-command-line`)
 
 - D44: accepted.
