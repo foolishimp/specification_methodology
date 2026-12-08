@@ -2319,11 +2319,11 @@
       "artifacts": {
         "index": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/INDEX.json",
-          "sha256": "400043442880a90742038b083ba2e1242697c169c55f98a88db0af062faa55f3"
+          "sha256": "872285b44c15b13c220beaa12abcf1c14331387c845c4e41e0330a2a9883eabc"
         },
         "provenance": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PROVENANCE.json",
-          "sha256": "00c1dc8066484f394fd7c756910175bd967c6d071788e2ff7a2a8e9ed14ba1c2"
+          "sha256": "850fb86f5bbab5503bd0938f6c0a445cddc807d2f0dc4b9339ec02ba2dd8ac45"
         },
         "purpose": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/PURPOSE.json",
@@ -2331,10 +2331,10 @@
         },
         "sources": {
           "path": "skills/stdo-context/indexes/stdo-python-pure-refactor/SOURCES.json",
-          "sha256": "8018784fe6e71197485d22e9ab105a994016cad5d94cc85c228ee631f5067f5b"
+          "sha256": "8aff568a9b1f9f5fa16d5a93972c4ad61a65be0ea3fc6167002cc30a465c4682"
         }
       },
-      "corpus_sha256": "cd68af5a8bb3884afac2bfe8736c0e44cae7f7b3ef8016b52d3034bceeb5d4bf",
+      "corpus_sha256": "2d3067e0e6c8f37af8f10d1bb7331a84d31f770bbdffadbfc42b5a95b06a4078",
       "description": "Construct the applicable method constraints of the selected STDO release for a pure/local Python 3.12 realization refactor under adopted DESIGN_MODULE, including its conditional ODD and UX obligations. Preserve the original family of changes to realization structure within accepted design; the request authorizes no change to public semantics or admitted domains, authority, or effects. This purpose evaluates coverage of governing method constraints before construction, not whether a particular candidate has complied with them. Concrete Product meaning, accepted design, domains, authority grants and evidence must still be acquired and applied by the task; source-complete conditional proof obligations are not claims that their future predicates already hold. Missing applicable governing law or an undecided permission actually requested remains a coverage gap. No profile is excluded merely because the implementation is pure/local. Other Product-specific or separately adopted profile law must enter through the task's exact authority packet; this index neither substitutes for it nor qualifies all STDO or every undiscovered relation. The exact source closure and independently assessed query, not this description, bound a supported coverage claim.",
       "family_guard": {
         "all": [
@@ -2403,8 +2403,8 @@
       },
       "id": "stdo-python-pure-refactor",
       "method": {
-        "manifest_sha256": "f73c9ede18eac3985c8687355d0cceb309b822f79c92b79cb1352fbcbba556ca",
-        "uri": "stdo://releases/v3.3.0-rc.26/"
+        "manifest_sha256": "c56a04174acf9d52d6fe94bae412618283a3f23d35f7ee2172fce355376c46ab",
+        "uri": "stdo://releases/v3.3.0-rc.27/"
       },
       "purpose_id": "python-pure-refactor/2",
       "purpose_sha256": "a810fea5426f909d6482b0ed2ba8191358a9c1e4fe5c39c1020969ebfb6ef5e2",
@@ -2476,17 +2476,17 @@
       ],
       "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
       "subject_id": "urn:purpose-context:corpus:stdo:python-refactoring-closure",
-      "view_sha256": "7b03262c828ec1a1c7cefa999487c97b7f1499bcb6bc6ac5932ed7dcba71f9a3"
+      "view_sha256": "d0a52d31b936dfa279cfddef6e8b300966624424ac5f63cc7848c9c280730546"
     },
     {
       "artifacts": {
         "index": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/INDEX.json",
-          "sha256": "c41c805a7f0affe5cea0e5171e18ef3591d6fb930f5761586c80cfbab4ec882e"
+          "sha256": "5d0877ab17711cce13be547d9a70f1b9219872068a085c44286e93d397f7087d"
         },
         "provenance": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PROVENANCE.json",
-          "sha256": "2fb454fd68f7d176f81e1e837df2ba101a25fe25f97d3086bcdb2da3fbce843d"
+          "sha256": "fbc972edcab7795fd72225ea7489788fa415d6af1d9450243689c41a82f5ac2e"
         },
         "purpose": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/PURPOSE.json",
@@ -2494,10 +2494,10 @@
         },
         "sources": {
           "path": "skills/stdo-context/indexes/stdo-sdlc-workflow/SOURCES.json",
-          "sha256": "0104c7d1d268d3fbf16f67b5b5a5160ada02beb4e6b26c082fc889890e59d362"
+          "sha256": "cef5a5233be71389e0fbd5a043fa35bd8f59793adace061568c4e176145c5975"
         }
       },
-      "corpus_sha256": "3fc9d9f0a5cdaa7b8d88bcf3f6068aac03a85d6139a436b5ef47ffcf2799c9ae",
+      "corpus_sha256": "d992119b1dbdb3caf542252b6bc7285ecbbea69421d537cb979fdd8dffebb43b",
       "description": "Retain the selected governing source constraints for ordinary SDLC work and incremental QA, evidence-led causal triage and lawful owner re-entry, bounded repair verification and conditional rechecks, named boundary decisions, drift and valid evidence reuse. This is predecision method-workflow constraint coverage over the stated source closure, not proof of task admission, technical design correctness, repair success, performed/independent assessment or boundary acceptance. Technical specialist and Product-specific law remains an explicit task acquisition obligation. The selected guidance belongs to the exact native method release this index binds; the caller binds its complete operative constitution and actual Product adoption. An index is not a partial constitution or an adoption decision. Exact source, purpose, index and query bind any external assessment.",
       "family_guard": {
         "all": [
@@ -2547,8 +2547,8 @@
       },
       "id": "stdo-sdlc-workflow",
       "method": {
-        "manifest_sha256": "f73c9ede18eac3985c8687355d0cceb309b822f79c92b79cb1352fbcbba556ca",
-        "uri": "stdo://releases/v3.3.0-rc.26/"
+        "manifest_sha256": "c56a04174acf9d52d6fe94bae412618283a3f23d35f7ee2172fce355376c46ab",
+        "uri": "stdo://releases/v3.3.0-rc.27/"
       },
       "purpose_id": "sdlc-workflow/1",
       "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -2604,7 +2604,7 @@
       ],
       "standing": "Constraint index over the selected method source; external exact-query assessment required for covered standing.",
       "subject_id": "urn:purpose-context:corpus:stdo:sdlc-workflow",
-      "view_sha256": "14a9bd51ea2ed528f56b6ccfc37481efb3fdfd2b3a737be694c4819a7bdd3c55"
+      "view_sha256": "8cdf6f0bd68f65bc908c7eb6fe5e27af176540cb41285b8da6f0f5cadb35db53"
     }
   ],
   "profile": "purpose-context.index-catalog/1"
