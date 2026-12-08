@@ -13,8 +13,9 @@ authorized adoption. An existing Product that moves its basis to this release
 is measured by `stdo check-references`, repairs its breaches and reads its
 notes once under its own work item, and then records its adoption of SPEC_METHOD, Reference binding, in
 its Product Definition, at `constitution.stdo.adopted`; from then on, after
-editing pages, it runs `stdo record-names --write`, then `stdo
-check-references`. From another version line it first sets
+editing pages, it runs `stdo record-names --definition <definition> --write`,
+then `stdo check-references --definition <definition>`. From another version
+line it first sets
 `constitution.stdo.selector` to this line by hand, since `adopt` resolves
 within the selector's line, and it rewrites each citation of a numbered
 anchor of its earlier release, which keeps no alias, to the heading that the

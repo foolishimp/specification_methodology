@@ -120,7 +120,8 @@ Product records it, the reference check measures that Product's pages and
 is no predicate over them. A Product that records adoption keeps a names
 record beside its Product Definition, which the check judges a renamed or
 removed heading, page or id by: after editing pages, it runs
-`stdo record-names --write`, then `stdo check-references`, and until it
+`stdo record-names --definition <definition> --write`, then
+`stdo check-references --definition <definition>`, and until it
 writes the record the check's report is invalid and names that command. A
 predicate run on a store that does not hold its basis is invalid where its
 pages cite the method's standards in plain words, and names `stdo sync`,
