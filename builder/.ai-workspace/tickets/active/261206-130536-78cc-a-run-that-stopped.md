@@ -34,3 +34,6 @@ Open for the build session:
 - framework: resolved user yes at product on 260858225a522e1c537fdd22cd0b4f014e60bb19
 - framework: resolved user yes at requirements on 260858225a522e1c537fdd22cd0b4f014e60bb19
 - framework: ruling on 260858225a522e1c537fdd22cd0b4f014e60bb19: The owner approved on 8 Dec 2026 the amendment of the sentence in FLOWS.md on what an unfound process writes: it is put to the user until the step's result is committed (D288). No other word of the intent, the product definition or the requirements changes on this ticket.
+- framework: resolved evaluation no at design on 648e33bad211ee82101a250219d97ff38c193115; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
+- framework: resolved evaluation no at tests on 648e33bad211ee82101a250219d97ff38c193115; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
+- framework: resolved evaluation no at code on 648e33bad211ee82101a250219d97ff38c193115; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
