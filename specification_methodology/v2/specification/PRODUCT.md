@@ -405,8 +405,8 @@ this live Product surface.
 
 - no executable frame, ticket, schema, composition, build-tenancy,
   semantic-resolution, or semantic-conformance engine; the bounded toolchain
-  manager executes only distribution, integrity, locator, bootstrap, and
-  explicitly selected basis and companion-update mechanics;
+  manager executes only mechanics whose results follow from bytes, names and
+  declared identities, and decides no meaning;
 - no prohibition on lawful term reuse across bounded contexts and no mandatory
   repeated qualifier where an enclosing context resolves one meaning uniquely;
 - no required third-party package manager, registry vendor, runtime, scoring
