@@ -185,7 +185,7 @@ describe("REQ-INTERFACE-004 one command cuts the whole release: the release of t
 
   it("the bundle holds the release of the standards set-up installs where the user names none, as the method keeps it, and its note names that release", () => {
     expect(sha256(readFileSync(join(given.bundle, "standards", "manifest.json")))).toBe(RELEASE.manifest)
-    const kept = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH: `${join(process.env.HOME ?? "", ".local", "bin")}:${process.env.PATH ?? ""}` } })) as { path: string }).path
+    const kept = (JSON.parse(execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH: `${process.env.PATH ?? ""}:${join(process.env.HOME ?? "", ".local", "bin")}` } })) as { path: string }).path
     expect(filesUnder(join(given.bundle, "standards"))).toEqual(filesUnder(kept))
     for (const f of filesUnder(kept)) expect(sha256(readFileSync(join(given.bundle, "standards", f))), f).toBe(sha256(readFileSync(join(kept, f))))
     expect(note(given.bundle)).toContain(RELEASE.uri)

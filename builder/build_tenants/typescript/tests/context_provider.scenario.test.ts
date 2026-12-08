@@ -68,7 +68,7 @@ interface Inputs {
 /** The inputs, provided under a temporary folder; where one cannot be, the script's diagnostic, and the cases fail. */
 function provided(): Inputs {
   const out = temporary("stdo-builder-provider-")
-  const said = spawnSync(process.execPath, [join(tenant, "scripts", "context_inputs.mjs"), out], { encoding: "utf8", env: { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env["PATH"] ?? ""}` } })
+  const said = spawnSync(process.execPath, [join(tenant, "scripts", "context_inputs.mjs"), out], { encoding: "utf8", env: { ...process.env, PATH: `${process.env["PATH"] ?? ""}:${join(homedir(), ".local", "bin")}` } })
   if (said.status !== 0) throw new Error(`the inputs of the real-provider cases are not provided, so they fail:\n${said.stderr}`)
   return JSON.parse(said.stdout) as Inputs
 }

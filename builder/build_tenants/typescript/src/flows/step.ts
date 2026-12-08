@@ -88,7 +88,7 @@ import { decide, each, end, fault, outcome, repeat, sequence, using, type Round 
 import { now as clock } from "../kit/clock.js"
 import { Checks, NamesNoteShape } from "../services/checks.js"
 import { Files } from "../services/files.js"
-import { Git } from "../services/git.js"
+import { Git, GitRefused } from "../services/git.js"
 import { Sessions } from "../services/sessions.js"
 import type { Flow, Services } from "../services/services.js"
 import { read as readValue, write } from "../kit/lossless_encoding.js"
@@ -96,10 +96,10 @@ import { withPath } from "../kit/path_in_command.js"
 import { BY_HAND, committed, committedText } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
-import { afterSession, changedQuestion, keptFor, noteNow, notedWords, returned, settle, take, type Started } from "./changed.js"
+import { afterSession, changedQuestion, compare, keptFor, noteNow, notedWords, returned, settle, take, type Started } from "./changed.js"
 import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, rulingOwed, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -185,6 +185,7 @@ export interface AsWas {
 
 /** What a fault says in plain words: what failed, then what the user does next. */
 const faultWhy = (root: string, f: Fault): string => {
+  if (f._tag === "RulingOwed") return f.question
   const first = f._tag === "GitRefused" ? (f.why.split("\n")[0] ?? "") : ""
   const what = f._tag === "GitRefused"
     ? `git refused: ${first.endsWith(".") ? first.slice(0, -1) : first}`
@@ -194,6 +195,8 @@ const faultWhy = (root: string, f: Fault): string => {
 
 /** The ending a fault gives: stopped, naming the vector, where the state names one; refused where it names none (D75). */
 export const faultEnding = (root: string, f: Fault, ticket: string | undefined, vector: string | undefined): Ending => {
+  // A ruling owed before the step's commit ends the run waiting, as after a session (D288).
+  if (f._tag === "RulingOwed" && ticket !== undefined && vector !== undefined) return { ending: "waiting", ticket, vector, question: f.question, ruling: f.count }
   const why = faultWhy(root, f)
   return ticket !== undefined && vector !== undefined ? { ending: "stopped", ticket, vector, why } : { ending: "refused", why: "fault", fault: why }
 }
@@ -294,6 +297,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       const named = sessions.agentOf(agent.name)
       const stamp = verdict === undefined ? end(undefined) : files.stamp(verdict)
       return sequence(
+        // A record an earlier session of the step left `returned` is compared again before this session takes its own (D288).
+        stillReturned(on),
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
         // The method's names record the step's readings had the manager write is committed alone before the session starts, so it finds none
@@ -429,11 +434,30 @@ export const wroteCommitted = (ws: Workspace, folder: string, line: string, run:
 }
 
 /**
+ * Before a record from a session's start that its comparison marked `returned` is let go, by the step's commit or by the next session's own
+ * record, it is compared again: a file that differs since, in the folder or on main, outside what the step writes and on which no yes was
+ * given, as a process the framework does not find may write it until the step's result is committed, is put to the user; the run ends
+ * waiting and nothing of the step is committed (REQ-FLOW-001, REQ-ALG-008, REQ-FLOW-005-S3, D288). Where the identities are missing by
+ * then, the framework cannot tell what changed, so it goes no further: the run stops, nothing of the step is committed, and the next run
+ * stands in for them and asks (REQ-ALG-008-L1).
+ */
+const stillReturned = (on: On): Flow<void, Fault> =>
+  decide(keptFor(on.ws, on.ticket), (kept): Flow<void, Fault> => kept === undefined || kept.returned !== "yes" || kept.settled === "yes" ? end(undefined) :
+    decide(compare(on.ws, on.here, kept), (c): Flow<void, Fault> => "missing" in c
+      ? fault(new GitRefused(on.ws.root, `the identities kept from the start of the session on ${kept.vector} are no longer held, so the framework cannot tell what changed since; nothing of the step is committed, and the next run puts each file that differs to you`))
+      : c.changed.length === 0 ? end(undefined) :
+      sequence(
+        note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: kept.vector, why: "what changed while a session worked", named: c.changed.length }),
+        fault(rulingOwed(changedQuestion(kept.vector, c.changed, kept.stood, on.ws.main, on.ticket), c.changed.length)))))
+
+/**
  * The step's result committed, after the names record the manager wrote in the step, alone (D284); then the record kept from the session's
- * start, which its comparison marked `returned`, is settled: the step's result is committed (REQ-ALG-008, D288).
+ * start, which its comparison marked `returned`, is settled: the step's result is committed (REQ-ALG-008, D288). Before either, that record
+ * is compared again (`stillReturned`).
  */
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>
   sequence(
+    stillReturned(on),
     namesCommitted(on.ws, on.here.folder, on.here.line, on.run, on.ticket, v.name),
     decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
       commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` })),

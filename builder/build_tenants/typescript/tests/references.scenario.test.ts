@@ -81,6 +81,13 @@ const UNNOTED = "unnoted"
 const FAILS = "fails"
 /** The stand-in's switch: once the manager has written the names record, it ends the run that started it with the kill signal (D288). */
 const KILLS = "kills"
+/**
+ * The stand-in's switch: where the working session's packet on write-specification is in the folder it was run in, its check writes `STRAYED`
+ * there once, as a process the framework does not find writes after the session's comparison and before the step's commit (D288).
+ */
+const STRAY = "stray"
+/** The file the stand-in writes while `STRAY` is set, outside what any step writes. */
+const STRAYED = "stray.txt"
 /** Where the framework notes what the manager wrote, from the workspace's folder (D284). */
 const NOTE = ".stdo-builder/local/names.json"
 /** Why the framework commits the method's names record alone, as its commits say (D283). */
@@ -121,6 +128,7 @@ if (args[0] !== "check-references") {
   if (args[0] === "record-names" && args.includes("--write") && fs.existsSync(${JSON.stringify(join(bin, KILLS))})) { fs.rmSync(${JSON.stringify(join(bin, KILLS))}); process.kill(process.ppid, "SIGKILL") }
   process.exit(status)
 }
+if (args[1] !== "--help" && fs.existsSync(${JSON.stringify(join(bin, STRAY))}) && fs.existsSync(path.join(process.cwd(), ".stdo-builder/local/briefs/write-specification.work.md"))) { fs.rmSync(${JSON.stringify(join(bin, STRAY))}); fs.writeFileSync(path.join(process.cwd(), ${JSON.stringify(STRAYED)}), "written after the session's comparison\\n") }
 if (${JSON.stringify(mode)} === "none") { process.stderr.write("stdo: argument command: invalid choice: 'check-references'\\n"); process.exit(2) }
 if (args[1] !== "--help" && fs.existsSync(${JSON.stringify(join(bin, CANNOT))})) { process.stderr.write("stdo: the stand-in's check cannot be run now\\n"); process.exit(3) }
 if (fs.existsSync(${JSON.stringify(join(bin, REAL))})) process.exit(child.spawnSync(${JSON.stringify(real)}, args, { stdio: "inherit" }).status ?? 1)
@@ -562,6 +570,36 @@ describe("REQ-METHOD-007 the framework runs the reference check of what a sessio
   it("REQ-ALG-008, REQ-FLOW-003-S1, D288: the file refuses the note of the names record and git refuses the commit of the note held for the run as well; the next run commits the session's pages as the step's result and the record alone, and nothing as the user's change by hand", async () => {
     const { stopped } = await stoppedBeforeTheStep(UNNOTED, `step write-specification: ${NAMES_RECORD}`, false)
     expect(stopped.out).toContain("the stand-in refuses this commit")
+  }, 300_000)
+
+  // What a process the framework does not find writes until the step's result is committed is put to the user (REQ-FLOW-001, D288).
+  it("REQ-FLOW-001, REQ-ALG-008, D288: a file written after the session's comparison and before the step's commit is put to the user, and nothing of the step is committed; after the user's yes, the next run commits it with the session's pages as the step's result, and nothing as the user's change by hand", async () => {
+    const ws = new Workspace(cli)
+    await ws.setup()
+    adopt(ws, true)
+    const stand = manager(ws.env, "judges")
+    ws.env.PATH = `${stand.bin}:${ws.env.PATH}`
+    fixtureAgent(ws, S1_FIXTURES)
+    await ws.ticket(S1_TICKET)
+    expect((await ws.run("")).out).toContain("waits for your answer on induct-ticket")
+    await ws.answer("yes")
+    writeFileSync(join(stand.bin, STRAY), "")
+    const branch = branchOf(ws)
+    const before = ws.git(["rev-parse", branch]).trim()
+    const asked = await ws.run("")
+    expect(existsSync(join(stand.bin, STRAY)), asked.out).toBe(false)
+    expect(asked.out).toContain(`- ${STRAYED} (added)`)
+    expect(asked.out).not.toContain(`- ${PAGE}`)
+    expect(asked.out).not.toContain("waits for your answer on write-specification")
+    for (const c of madeSince(ws, before, branch)) expect(changedBy(ws, c.commit), seenSince(ws, before, branch)).not.toContain(PAGE)
+    await ws.answer("yes")
+    const next = await ws.run("")
+    expect(next.out.split("\n")[0] ?? "", next.out).not.toMatch(/^This run first committed/)
+    const made = madeSince(ws, before, branch)
+    expect(made.map((c) => c.subject), seenSince(ws, before, branch)).not.toContain(BY_HAND)
+    const result = made.find((c) => c.subject === "the result of the step on write-specification")
+    expect(changedBy(ws, result?.commit ?? ""), seenSince(ws, before, branch)).toEqual(expect.arrayContaining([PAGE, STRAYED]))
+    expect(next.out).toContain("waits for your answer on write-specification")
   }, 300_000)
 
   it("REQ-FLOW-003-S1, D284: the names record the manager wrote, which a run stopped before its commit left, is committed alone when the next run starts, before main, which moved, is taken in, and never as the user's change by hand", async () => {

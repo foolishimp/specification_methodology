@@ -386,9 +386,11 @@ left its parent, is in no group with a process of the session, and shows an
 environment without the mark, wherever it works, or shows none and works
 outside the workspace's folder. Nothing the system gives a program without
 privileges finds it, and the framework cannot tell it from a job of your own.
-What it writes in the folder before the session's comparison is put to you,
-as "What changed while a session worked" says; what it writes after the
-step's result is committed, the next run takes as your change by hand.
+What it writes in the folder until the step's result is committed is put to
+you, as "What changed while a session worked" says: the run compares again
+before it commits the step's result, and before the step's next session
+starts; what it writes after the step's result is committed, the next run
+takes as your change by hand.
 
 A command of STDO Builder given from inside a session it started, on that
 session's workspace or a folder inside it, is refused and changes nothing:

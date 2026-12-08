@@ -94,6 +94,7 @@ Each row is one cell of an operation: its inputs, the result, and the case that 
 | commit alone | git no longer holds the noted text | nothing | no case |
 | path | before a session starts | as commit alone | "REQ-METHOD-007, D283: with a manager whose check judges, in a product that records adoption, the framework has the manager write the names record once a reading" (the session finds the record committed); `session_result.scenario.test.ts`, "REQ-ALG-008, D283" |
 | path | before a step's own commit | as commit alone; the step's commit never holds the record | "REQ-FLOW-001, D284: each commit on the ticket's branch" |
+| path | before a step's own commit, the record from the session's start compared again finds a file on which no yes was given | the run ends waiting before the record's commit and the step's; the witness serves at the next run's start, after the step's result (D288) | "REQ-FLOW-001, REQ-ALG-008, D288: a file written after the session's comparison and before the step's commit" |
 | path | git refuses the step's own commit, after the record's | the record kept from the session's start stays; the next run commits what the session wrote as the step's result, and the record is committed already | "D288: git refuses the step's own commit" |
 | path | before main is taken in or the ticket merged | as commit alone | no case isolates it |
 | path | at a run's start | as commit alone, then the user's change by hand | "REQ-FLOW-003-S1, D284: the names record the manager wrote, which a run stopped before its commit left" |

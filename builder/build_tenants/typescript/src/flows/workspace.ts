@@ -82,8 +82,21 @@ export type Lane = keyof typeof PLACES.lanes
 /** What git keeps out of the history: the framework's local folder. */
 export const IGNORE = "local/\n"
 
-/** Every error a flow can meet that is no ending of its own: the workspace could not be read or written. */
-export type Fault = FileRefused | GitRefused | LogRefused
+/**
+ * The user's ruling on what changed is owed before the step's result is committed: the identities kept from a session's start, which its
+ * comparison marked `returned`, compared again before the step's commit or before the next session takes its own, give a file that differs
+ * on which no yes was given, as a process the framework does not find may have written it. The run ends waiting, with the question, and
+ * nothing of the step is committed (REQ-FLOW-001, REQ-ALG-008, D288).
+ */
+export interface RulingOwed {
+  readonly _tag: "RulingOwed"
+  readonly question: string
+  readonly count: number
+}
+export const rulingOwed = (question: string, count: number): RulingOwed => ({ _tag: "RulingOwed", question, count })
+
+/** Every error a flow can meet that is no ending of its own: the workspace could not be read or written; and a ruling owed before a step's commit, which ends the run waiting (D288). */
+export type Fault = FileRefused | GitRefused | LogRefused | RulingOwed
 
 export const at = (folder: string, path: string): string => `${folder}/${path}`
 
