@@ -55,9 +55,18 @@ state; check invalidators and reopen only affected support. Reconcile uncertain
 effects before repeating dependent work. Losing or replacing an agent's context
 does not erase completed work or make an unobserved effect safe to repeat.
 
-The owning rules are the selected method's `TICKETS.md` sections 1, 2, 5 and 7
-and `ACTIVATION.md` sections 2, 5 and 7. Purpose Context helps acquire constraints;
-the ticket and its linked authoritative state support continuity.
+The owning rules are these sections of the selected method:
+
+- TICKETS, Work carriers
+- TICKETS, Layout and authority
+- TICKETS, From carrier to execution
+- TICKETS, Authority, judgment, closure and state
+- ACTIVATION, Context construction under an envelope
+- ACTIVATION, Work state and restart
+- ACTIVATION, Closed result and reuse
+
+Purpose Context helps acquire constraints; the ticket and its linked
+authoritative state support continuity.
 
 ## Install and confirm the path
 
