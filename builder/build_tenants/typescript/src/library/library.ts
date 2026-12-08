@@ -81,7 +81,7 @@ const layerOf = (options: Options): Layer.Layer<Services> => {
 }
 
 const faultWords = (e: Fault): string =>
-  e._tag === "FileRefused" ? `The file ${e.path} could not be read or written: ${e.why}` : e._tag === "GitRefused" ? `git refused in ${e.folder}: ${e.why}` : `The event log could not be added to: ${e.why}`
+  e._tag === "RulingOwed" ? e.question : e._tag === "FileRefused" ? `The file ${e.path} could not be read or written: ${e.why}` : e._tag === "GitRefused" ? `git refused in ${e.folder}: ${e.why}` : `The event log could not be added to: ${e.why}`
 
 type Program<A> = Effect.Effect<Said<A>, Fault, Services | Path.Path>
 

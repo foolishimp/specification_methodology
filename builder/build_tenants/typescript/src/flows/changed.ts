@@ -9,10 +9,13 @@
  * branch's ticket. It keeps them, with the vector, the kind of session and
  * the branch's tip, in a file of its own, `started/<ticket>.json` among the
  * workspace's notes, under git's own directory for its folder, which git's
- * cleaning and stashing do not reach (D245), until the comparison after the
- * session finds no file that differs on which the user has given no yes, or
- * the step's result is committed at a run's start; an answer leaves them kept
- * (D260). Where they are missing,
+ * cleaning and stashing do not reach (D245), until the step's result is
+ * committed: in the step's own commit, or at a run's start; an answer leaves
+ * them kept (D260). A comparison after the session that finds no file that
+ * differs on which the user has given no yes marks them `returned`, and lets
+ * nothing go; while they are kept, each names record the method's manager
+ * writes is witnessed in them, `wrote`, as what the framework itself wrote
+ * (D288). Where they are missing,
  * cannot be read, name a step the graph does not hold or name what git no
  * longer holds, after every session and at the start of a run, the tree of
  * the commit the session started from stands in their place, kept as that
@@ -48,15 +51,15 @@ import type { Vector } from "../graph/terms.js"
 import { difference } from "../kit/map_difference.js"
 import { covers } from "../kit/place_containment.js"
 import { LEFT, PART, TRIAGE, trespass, WORDS, writes, type Changed } from "../algorithms/trespass.js"
+import { WROTE } from "../services/checks.js"
 import { Files } from "../services/files.js"
 import { Git, GitRefused, type Happened } from "../services/git.js"
 import type { Flow } from "../services/services.js"
 import { identitiesIn, type Here } from "./gather.js"
-import { at, frameworkPart, frameworkPlaces, LOCAL, PLACES, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
+import { at, frameworkPart, frameworkPlaces, LOCAL, PLACES, startedIn, ticketPath, vectors, type Fault, type Workspace } from "./workspace.js"
 
 /** Where the identities from a session's start on a ticket are kept: among the workspace's notes, under git's own directory for its folder (REQ-FLOW-001, D245). */
 export const startedAt = (ws: Workspace, ticket: string): string => startedIn(ws.notes, ticket)
-const startedIn = (notes: string, ticket: string): string => `${notes}/started/${ticket}.json`
 /** Where the framework notes the identity of a ticket the user wrote with the product's command, in the workspace's own folder (D227). */
 export const writtenPath = (name: string): string => `${LOCAL}/written/${name}`
 
@@ -75,6 +78,10 @@ const StartedShape = record({
   yes: optional(names(text)),
   /** The tree of a commit stands in for identities that were missing: nothing counts as what the step writes. `start`, the commit the session started from; `yes`, the commit the folder was on (D241, D246, D255). */
   stood: optional(oneOf([literal("yes"), literal("start")])),
+  /** The comparison after the session found no file that differs on which no yes was given; the step's result is not yet committed (D288). */
+  returned: optional(literal("yes")),
+  /** Each names record the method's manager wrote while the record is kept, by its path in the workspace, with the identity git gives what it wrote: what the framework itself wrote, which the comparison does not return (REQ-ALG-008, D288). */
+  [WROTE]: optional(names(text)),
   settled: optional(literal("yes"))
 })
 export type Started = typeof StartedShape.Type
@@ -178,7 +185,7 @@ export interface StartedFrom {
  * commit, which that commit does not hold, are kept as its own. The record it replaces, where one reads, gives the
  * vector and the kind; else `vector` does.
  */
-export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation", from?: StartedFrom): Flow<Started, Fault> =>
+export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "work" | "evaluation", from?: StartedFrom, wrote?: Started["wrote"]): Flow<Started, Fault> =>
   using(Git, (git) =>
     decide(from?.commit === undefined ? end(undefined) : git.tipOf(ws.root, from.commit), (started) =>
       decide(git.folderTreeAt(ws.root, started ?? "HEAD"), (tree) =>
@@ -186,7 +193,8 @@ export const standIn = (ws: Workspace, ticket: string, vector: string, kind: "wo
           decide(commit === undefined ? end(undefined) : git.textAt(ws.root, commit, ticketPath("active", ticket)), (held) =>
             decide(held === undefined ? end(new Map<string, string>()) : partsOfText(ws.root, ticketPath("active", ticket), held), (parts) => {
               const own = started === undefined ? [] : from?.own ?? []
-              const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: started === undefined ? "yes" : "start", ...(commit === undefined ? {} : { commit }), ...(own.length === 0 ? {} : { own }) }
+              // The witness of a names record the manager wrote while the record it replaces was kept goes with the stand-in (D288).
+              const stood: Started = { vector, kind, tree, parts: Object.fromEntries(parts), stood: started === undefined ? "yes" : "start", ...(commit === undefined ? {} : { commit }), ...(own.length === 0 ? {} : { own }), ...(wrote === undefined ? {} : { [WROTE]: wrote }) }
               return using(Files, (files) => decide(files.write(startedAt(ws, ticket), `${write(StartedShape, stood)}\n`), () => end(stood)))
             }))))))
 
@@ -223,7 +231,11 @@ export const owedIn = (notes: string): Flow<readonly string[], Fault> =>
 export const keptFor = (ws: Workspace, ticket: string): Flow<Started | undefined, Fault> =>
   decide(recordOf(ws, ticket), (r) => end("kept" in r ? r.kept : undefined))
 
-/** The record is settled: after the session nothing differs on which no yes was given, or the step's result is committed; an answer never settles it (D227, D260). */
+/** The session returned and nothing differs on which no yes was given: the record is marked so, and kept until the step's result is committed (REQ-ALG-008, D288). */
+export const returned = (ws: Workspace, ticket: string, kept: Started): Flow<void, Fault> =>
+  using(Files, (files) => files.write(startedAt(ws, ticket), `${write(StartedShape, { ...kept, returned: "yes" })}\n`))
+
+/** The record is settled once the step's result is committed, in the step's own commit or at a run's start; an answer never settles it (D227, D260, D288). */
 export const settle = (ws: Workspace, ticket: string, kept: Started): Flow<void, Fault> =>
   using(Files, (files) => files.write(startedAt(ws, ticket), `${write(StartedShape, { ...kept, settled: "yes" })}\n`))
 
@@ -322,6 +334,8 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
           decide(writtenByCommand(ws), (framework) =>
             decide(here.ticket === undefined ? end(undefined) : files.read(at(ws.root, here.ticket)), (written): Flow<Compared, Fault> => {
               if (d === undefined || v === undefined) return end({ missing: true })
+              // Each names record the manager wrote while the record is kept is what the framework itself wrote, at the identity it left (D288).
+              const wrote = new Map([...framework, ...Object.entries(kept[WROTE] ?? {})])
               return decide(mainSince(ws, here, kept), (main) => {
                 const start = new Map([...d.start, ...Object.entries(kept.parts)])
                 const now = new Map([...d.end, ...parts])
@@ -334,7 +348,7 @@ export const compare = (ws: Workspace, here: Here, kept: Started): Flow<Compared
                   ...(kept.stood !== undefined ? { stood: true as const } : {}),
                   start,
                   end: now,
-                  framework,
+                  framework: wrote,
                   main
                 }
                 const got = trespass({ ...session, yes: yesCounted(kept, written ?? "") })
@@ -416,8 +430,8 @@ const cannotCompare = (ws: Workspace, vector: string, stood: Started["stood"]): 
  * be compared, the framework cannot tell what changed, and goes no further:
  * the flow fails.
  */
-export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from?: StartedFrom): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
-  decide(standIn(ws, ticket, vector, kind, from), (kept) =>
+export const stoodIn = (ws: Workspace, here: Here, ticket: string, vector: string, kind: Started["kind"], from?: StartedFrom, wrote?: Started["wrote"]): Flow<{ readonly kept: Started; readonly changed: readonly Changed[]; readonly now: ReadonlyMap<string, string> }, Fault> =>
+  decide(standIn(ws, ticket, vector, kind, from, wrote), (kept) =>
     decide(compare(ws, here, kept), (c) =>
       "missing" in c
         ? fault(cannotCompare(ws, vector, kept.stood))

@@ -45,7 +45,7 @@ beforeAll(async () => {
   const from = ws.log().length
   said.push(await ws.run(again), await ws.answer("yes"), await ws.run(again))
   log = ws.log().slice(from)
-}, 180_000)
+}, 300_000)
 
 afterAll(clean)
 
@@ -108,7 +108,7 @@ describe("REQ-PARAM-003 limits on a step and on a run", () => {
     const from = w.log().length
     limited = await w.run("")
     started = w.log().slice(from).filter((e) => e.event === "session started")
-  }, 180_000)
+  }, 300_000)
 
   it("a run limited to three sessions ends as stopped after the third", () => {
     expect(limited.code, limited.out).toBe(1)

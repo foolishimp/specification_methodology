@@ -50,7 +50,7 @@ interface Ran {
 
 /** The script at `script` run with no input named but those given here. */
 function inputsOf(script: string, named: Readonly<Record<string, string>>, args: readonly string[]): Ran {
-  const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env["PATH"] ?? ""}` }
+  const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${process.env["PATH"] ?? ""}:${join(homedir(), ".local", "bin")}` }
   for (const name of ["STDO_CONTEXT_PROVIDER", "STDO_CONTEXT_TRIAL", "STDO_CONTEXT_PRODUCTS"]) delete env[name]
   const said = spawnSync(process.execPath, [script, ...args], { encoding: "utf8", env: { ...env, ...named } })
   return { code: said.status, out: said.stdout, err: said.stderr }

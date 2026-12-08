@@ -76,7 +76,7 @@ an environment without the mark, wherever its current folder is, or shows no
 environment and has its current folder outside the workspace's folder.
 Nothing the system gives a program without privileges finds it, and the
 framework cannot tell it from a job of the user's own. What it writes in the
-folder before its step is settled, by the comparison at the session's end and
+folder until the step's result is committed, by the comparison and
 the user's ruling where one is asked (REQ-FLOW-005-S3), is put to the
 user; what it writes after that is taken at the next run as the user's change
 by hand (REQ-FLOW-003-S1).

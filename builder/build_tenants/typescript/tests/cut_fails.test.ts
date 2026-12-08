@@ -25,7 +25,7 @@ import { clean, committed, CUT, cut, temporary, tenantCopy } from "./scenario_dr
 // The store's copy is made writable as it is made, so that it is removed with the other folders.
 afterAll(clean)
 
-const PATH = `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`
+const PATH = `${process.env.PATH ?? ""}:${join(homedir(), ".local", "bin")}`
 
 /** A cut that failed at `step`, named as the cut names it, and left nothing in its folder. */
 const failedAt = (r: { status: number | null; said: string }, out: string, step: string): void => {

@@ -229,7 +229,7 @@ export interface Cut {
  * on the path, and the store `store` where one is given (STDO_STORE).
  */
 export function cut(args: readonly string[], options: { readonly from?: string; readonly store?: string } = {}): Cut {
-  const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}` }
+  const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${process.env.PATH ?? ""}:${join(homedir(), ".local", "bin")}` }
   if (options.store !== undefined) env.STDO_STORE = options.store
   const r = spawnSync(process.execPath, [join(options.from ?? tenant, "scripts", "release.mjs"), ...args], { env, encoding: "utf8", timeout: 240_000 })
   return { status: r.status, said: `${r.stdout ?? ""}${r.stderr ?? ""}` }
@@ -278,7 +278,7 @@ function environment(bin?: string): NodeJS.ProcessEnv {
   writeFileSync(config, "")
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    PATH: `${bin === undefined ? "" : `${bin}:${dirname(process.execPath)}:`}${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}`,
+    PATH: `${bin === undefined ? "" : `${bin}:${dirname(process.execPath)}:`}${process.env.PATH ?? ""}:${join(homedir(), ".local", "bin")}`,
     GIT_CONFIG_GLOBAL: config,
     GIT_CONFIG_NOSYSTEM: "1"
   }

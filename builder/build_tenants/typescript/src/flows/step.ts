@@ -81,7 +81,7 @@ import { next } from "../algorithms/next.js"
 import { asksUser, cannotRun, gapAt, identitiesAt, isDone, overturned, passes, recordsOf, standsFor, type Gap, type Outcome } from "../algorithms/passes.js"
 import { progress } from "../algorithms/progress.js"
 import { AS_IT_WAS } from "../algorithms/stands.js"
-import { namesRecordOf } from "../algorithms/trespass.js"
+import { namesRecordOf, type Changed } from "../algorithms/trespass.js"
 import { declaredAt, placedOf, type Reason, type WellFormed } from "../algorithms/well_formed.js"
 import { within } from "../kit/bounded_loop.js"
 import { decide, each, end, fault, outcome, repeat, sequence, using, type Round } from "../kit/calculus.js"
@@ -96,10 +96,10 @@ import { withPath } from "../kit/path_in_command.js"
 import { BY_HAND, committed, committedText } from "./commit.js"
 import { logOf, note } from "./events.js"
 import { gather, type Here } from "./gather.js"
-import { afterSession, changedQuestion, noteNow, notedWords, settle, take } from "./changed.js"
+import { afterSession, changedQuestion, compare, keptFor, noteNow, notedWords, returned, settle, stoodIn, take, type Started } from "./changed.js"
 import { contextFor, startOf } from "./context.js"
 import { linesChanged, questionFor } from "./question.js"
-import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
+import { addLines, agentFor, at, foundPath, frameworkPlaces, markOf, nodes, PLACES, REFERENCE_BINDING, rulingOwed, VerdictShape, printedPath, reported, userPart, type Builder, type BuilderRecord, type Fault, type Workspace } from "./workspace.js"
 
 /** How a run ends: in exactly one of four ways (REQ-FLOW-003). */
 export type Ending =
@@ -185,6 +185,7 @@ export interface AsWas {
 
 /** What a fault says in plain words: what failed, then what the user does next. */
 const faultWhy = (root: string, f: Fault): string => {
+  if (f._tag === "RulingOwed") return f.question
   const first = f._tag === "GitRefused" ? (f.why.split("\n")[0] ?? "") : ""
   const what = f._tag === "GitRefused"
     ? `git refused: ${first.endsWith(".") ? first.slice(0, -1) : first}`
@@ -194,6 +195,8 @@ const faultWhy = (root: string, f: Fault): string => {
 
 /** The ending a fault gives: stopped, naming the vector, where the state names one; refused where it names none (D75). */
 export const faultEnding = (root: string, f: Fault, ticket: string | undefined, vector: string | undefined): Ending => {
+  // A ruling owed before the step's commit ends the run waiting, as after a session (D288).
+  if (f._tag === "RulingOwed" && ticket !== undefined && vector !== undefined) return { ending: "waiting", ticket, vector, question: f.question, ruling: f.count }
   const why = faultWhy(root, f)
   return ticket !== undefined && vector !== undefined ? { ending: "stopped", ticket, vector, why } : { ending: "refused", why: "fault", fault: why }
 }
@@ -294,6 +297,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
       const named = sessions.agentOf(agent.name)
       const stamp = verdict === undefined ? end(undefined) : files.stamp(verdict)
       return sequence(
+        // A record an earlier session of the step left `returned` is compared again before this session takes its own (D288).
+        stillReturned(on),
         files.write(at(here.folder, briefFile), `${lines(b).join("\n")}\n`),
         binding,
         // The method's names record the step's readings had the manager write is committed alone before the session starts, so it finds none
@@ -302,7 +307,7 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
         // The agent's command as it is run, and the commit the session starts from (REQ-FLOW-007), which the run carries to the comparison after the session, where it stands in for identities that cannot serve (REQ-ALG-008, D255).
         using(Git, (git) => decide(git.tipOf(here.folder, here.line), (from) => sequence(
           note(ws.root, { event: "session started", run, ticket, vector: v.name, kind, agent: named, path: briefFile, command: withPath(agent.command, at(here.folder, briefFile)), ...(from === undefined ? {} : { commit: from }) }),
-        // The identities of both folders are taken and kept at the session's start, until its result is committed or ruled on (D227).
+        // The identities of both folders are taken and kept at the session's start, until the step's result is committed (D227, D288).
         decide(noteNow(ws, ticket), (notedBefore) =>
         decide(take(ws, here, ticket, v, kind), () =>
           decide(stamp, (stampBefore) =>
@@ -348,8 +353,8 @@ const session = (on: On, v: Vector, kind: "work" | "evaluation", s: Snapshot, st
                         : ended.ended === "failed"
                         ? { failed: ended.why }
                         : { returned: true, wroteVerdict: wrote }
-                      // Nothing differs on which no yes was given: the identities are no longer kept (D227).
-                      return sequence(said, changed.length === 0 ? settle(ws, ticket, kept) : end(undefined), end({ ran, noted }))
+                      // Nothing differs on which no yes was given: the record says so, and the identities are kept until the step's result is committed (D288).
+                      return sequence(said, changed.length === 0 ? returned(ws, ticket, kept) : end(undefined), end({ ran, noted }))
                     })
                 }))))
               return decide(outcome(rest), (o) => end("fault" in o ? { ran: { faulted: o.fault }, state: placed } : { ran: o.value.ran, state: o.value.noted.length === 0 ? placed : { ...placed, noted: [...(placed.noted ?? []), ...o.value.noted] } }))
@@ -410,12 +415,56 @@ const heldTaken = (ws: Workspace, folder: string, line: string, run: string, tic
 export const heldCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string): Flow<void, Fault> =>
   !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main ? end(undefined) : decide(heldTaken(ws, folder, line, run, ticket), () => end(undefined))
 
-/** The step's result committed, after the names record the manager wrote in the step, alone (D284). */
+/**
+ * The names record the manager wrote while the record from a session's start on the ticket was kept, as that record witnesses it, committed
+ * alone at a run's start, before the user's change by hand (D288): where the folder holds at the record's place what the manager wrote, the
+ * line's tip does not, the place is not unmerged and git holds the text. Anything else at the place is left as it is.
+ */
+export const wroteCommitted = (ws: Workspace, folder: string, line: string, run: string, ticket: string, kept: Started): Flow<void, Fault> => {
+  const record = namesRecordOf(ws.settings.definition)
+  const identity = kept.wrote?.[record]
+  if (identity === undefined || !(ws.adopted ?? []).includes(REFERENCE_BINDING) || line === ws.main) return end(undefined)
+  return using(Files, (files) => using(Git, (git) =>
+    decide(files.read(at(folder, record)), (text): Flow<void, Fault> => text === undefined ? end(undefined) :
+      decide(git.identityOfText(folder, text), (now): Flow<void, Fault> => now !== identity ? end(undefined) :
+        decide(git.underCommit(folder, line, [record]), (held): Flow<void, Fault> => held?.get(record) === identity ? end(undefined) :
+          decide(git.unmerged(folder, [record]), (unmerged): Flow<void, Fault> => unmerged.length > 0 ? end(undefined) :
+            decide(committedText({ folder, line }, NAMES_RECORD, record, text), (commit) =>
+              commit === undefined ? end(undefined) : note(ws.root, { event: "commit made", run, ticket, commit, why: NAMES_RECORD }))))))))
+}
+
+/**
+ * Before a record from a session's start that its comparison marked `returned` is let go, by the step's commit or by the next session's own
+ * record, it is compared again: a file that differs since, in the folder or on main, outside what the step writes and on which no yes was
+ * given, as a process the framework does not find may write it until the step's result is committed, is put to the user; the run ends
+ * waiting and nothing of the step is committed (REQ-FLOW-001, REQ-ALG-008, REQ-FLOW-005-S3, D288). Where the identities are missing by
+ * then, the framework cannot tell what changed, so it asks: the commit the session started from stands in for them, as after a session,
+ * with nothing counted as what the step writes, and each file that differs is put to the user (`stoodIn`, REQ-ALG-008-L1, D246, D255).
+ */
+const stillReturned = (on: On): Flow<void, Fault> =>
+  decide(keptFor(on.ws, on.ticket), (kept): Flow<void, Fault> => kept === undefined || kept.returned !== "yes" || kept.settled === "yes" ? end(undefined) :
+    decide(compare(on.ws, on.here, kept), (c): Flow<void, Fault> => {
+      const asked = (k: Started, changed: readonly Changed[]): Flow<void, Fault> => sequence(
+        note(on.ws.root, { event: "user asked", run: on.run, ticket: on.ticket, vector: k.vector, why: "what changed while a session worked", named: changed.length }),
+        fault(rulingOwed(changedQuestion(k.vector, changed, k.stood, on.ws.main, on.ticket), changed.length)))
+      if (!("missing" in c)) return c.changed.length === 0 ? end(undefined) : asked(kept, c.changed)
+      // The stand-in that finds nothing differing is marked as the record it replaces was, so the step's commit lets it go.
+      const from = kept.stood === "yes" ? undefined : { ...(kept.commit === undefined ? {} : { commit: kept.commit }), ...(kept.own === undefined ? {} : { own: kept.own }) }
+      return decide(stoodIn(on.ws, on.here, on.ticket, kept.vector, kept.kind, from, kept.wrote), (s) => s.changed.length === 0 ? returned(on.ws, on.ticket, s.kept) : asked(s.kept, s.changed))
+    }))
+
+/**
+ * The step's result committed, after the names record the manager wrote in the step, alone (D284); then the record kept from the session's
+ * start, which its comparison marked `returned`, is settled: the step's result is committed (REQ-ALG-008, D288). Before either, that record
+ * is compared again (`stillReturned`).
+ */
 const commitStep = (on: On, v: Vector, how: string): Flow<void, Fault> =>
   sequence(
+    stillReturned(on),
     namesCommitted(on.ws, on.here.folder, on.here.line, on.run, on.ticket, v.name),
     decide(committed({ folder: on.here.folder, line: on.here.line }, `step ${v.name}: ${how}`), (commit) =>
-      commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` }))
+      commit === undefined ? end(undefined) : note(on.ws.root, { event: "commit made", run: on.run, ticket: on.ticket, vector: v.name, commit, why: `the result of the step: ${how}` })),
+    decide(keptFor(on.ws, on.ticket), (kept) => kept?.returned === "yes" ? settle(on.ws, on.ticket, kept) : end(undefined))
   )
 
 /**

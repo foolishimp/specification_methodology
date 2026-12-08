@@ -83,7 +83,7 @@ describe("REQ-METHOD-001 the method's graph", () => {
 
 /** Where the method keeps the release set-up selects, as its manager says. */
 const installedRelease = (): string => {
-  const said = execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH: `${join(homedir(), ".local", "bin")}:${process.env.PATH ?? ""}` } })
+  const said = execFileSync("stdo", ["resolve", RELEASE.uri], { encoding: "utf8", env: { ...process.env, PATH: `${process.env.PATH ?? ""}:${join(homedir(), ".local", "bin")}` } })
   return (JSON.parse(said) as { path: string }).path
 }
 
