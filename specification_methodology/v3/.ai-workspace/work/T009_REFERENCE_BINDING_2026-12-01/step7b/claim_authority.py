@@ -6,7 +6,13 @@ An authority is one of four kinds, written as the opening words of the claim's `
 2. "owner decision: ...": a recorded owner decision, cited by ticket and decision id or row (T-008, T-009);
 3. "mechanical fact: ...": a fact that needs no judgment, stated as such;
 4. "no rule or recorded decision found: for the owner; not covered: ...", naming the part no rule or decision covers.
-   No claim stands on kind 4 now: the owner accepted the 13 it named (T-009, row 12v), and each cites that row.
+   The owner accepted the 13 claims kind 4 named at 3.3.0-rc.25 (T-009, row 12v), and each cites that row.
+   Where a section that stands on kind 1 or 2 later holds a further change of meaning that no rule, recorded decision
+   or accepted part covers, its authority is kind 4 by its opening words, names exactly that part after
+   "; not covered: ", and then gives the section's earlier authority, byte for byte, after "; the rest stands on: ",
+   so what the owner accepted or decided for the section stays visible and is not extended (further()). At
+   3.3.0-rc.27 four claims stand on kind 4 so: Getting Started's New Project, repaired after the clean-machine check
+   of 3.3.0-rc.26, the two sections that give its launcher as the manager, and the release note's sentence on it.
 
 The table is read in order: PATTERNS over the claim's kind, disposition and comparison first, then KEYS by claim key.
 A claim neither reaches has no authority, and derive_dispositions.py refuses it, as it refuses a missing judgment.
@@ -51,6 +57,15 @@ def accepted(part):
     return f'{ACCEPTED}; accepted: {part}'
 
 
+REST = '; the rest stands on: '
+
+
+def further(part, earlier):
+    """A further change of meaning in a section that stands on `earlier`, which no rule, recorded decision or accepted
+    part covers: kind 4, naming the part, with the earlier authority kept byte for byte after REST."""
+    return f'{OWNER}; not covered: {part}{REST}{earlier}'
+
+
 PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or None, authority)
     ('byte-equal members', 'conserved', None, BYTES),
     ('frame excerpt', 'superseded', None, P1A),
@@ -85,13 +100,23 @@ KEYS = {
     P + 'GETTING_STARTED.md, Using STDO': RB + '; ' + P4.removeprefix(DECISION),
     P + 'GETTING_STARTED.md, Get Ready To Work': accepted('the added Prerequisites: one CPython, how to get it, '
                                                        '`STDO_PYTHON` and the guard that stops without it'),
-    P + 'GETTING_STARTED.md, Existing STDO-Governed Project': accepted('read-only verification by `read_basis.py check` '
-                                                                    'in place of `stdo status --verify`, so the member '
-                                                                    'inventory no longer enters the actor context'),
-    P + 'GETTING_STARTED.md, Install Current Host Bindings': P4,
+    P + 'GETTING_STARTED.md, Existing STDO-Governed Project': further(
+        'for an install that New Project made, New Project\'s block that reaches the install run first and the '
+        'launcher New Project writes, `"$STDO_LAUNCHER"`, given to `read_basis.py check` as the manager, without '
+        '`--store`',
+        accepted('read-only verification by `read_basis.py check` in place of `stdo status --verify`, so the member '
+                 'inventory no longer enters the actor context')),
+    P + 'GETTING_STARTED.md, Install Current Host Bindings': further(
+        'for an install that New Project made, the launcher New Project writes, `"$STDO_LAUNCHER"`, as the manager '
+        'the Skills installer binds', P4),
     P + 'GETTING_STARTED.md, Choose And Consume Task Context': RB,
-    P + 'GETTING_STARTED.md, New Project': accepted('the recipe beyond the seven assets of T-008, decision P4: the '
-                                                 '`STDO_PYTHON` guard, `STDO_PRODUCT_DIR` and the one-transaction copy'),
+    P + 'GETTING_STARTED.md, New Project': further(
+        '`STDO_VERSION` set by hand from the version in the release note\'s title, the plugin\'s manifest read only '
+        'where the plugin is at hand; the recipe run in a subshell; its stop, with a message, before any download '
+        'where the manager environment or the companion directory exists; the launcher the recipe writes; and the '
+        'block after the recipe by which that shell and each later shell reach the install',
+        accepted('the recipe beyond the seven assets of T-008, decision P4: the `STDO_PYTHON` guard, '
+                 '`STDO_PRODUCT_DIR` and the one-transaction copy')),
     P + 'GETTING_STARTED.md, Read The Installed Documentation': P4,
     P + 'GETTING_STARTED.md, Owning References': P1A,
     P + 'PRODUCT_BASIS.md, Procedure': accepted('read-only verification by the compact source reader and `"status": '
@@ -106,7 +131,9 @@ KEYS = {
     D + 'stdo-work/SKILL.md, Construct And Prove': CC,
     D + 'stdo-work/SKILL.md, Return': TE,
     'release/release-note.md, STDO 3.1.0-rc.3': P1D,
-    'release/release-note.md, Corrected method': NOTE,
+    'release/release-note.md, Corrected method': further(
+        'the sentence of Changes to the plugin that states New Project\'s recipe in a subshell, the launcher it '
+        'writes and the block by which a later shell reaches the install', NOTE),
     'release/release-note.md, Distribution': P4,
     'release/release-note.md, Evidence boundaries': accepted('the boundaries other than the frame qualification (T-008, '
                                                           'row B7c): what package identity and the checks show, '
