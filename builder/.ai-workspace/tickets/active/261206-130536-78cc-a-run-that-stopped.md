@@ -41,3 +41,4 @@ Open for the build session:
 - framework: resolved evaluation yes at tests on fb08086ab3cb0a59abe7a6d5c538fec55e396dcc; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
 - framework: resolved evaluation yes at code on fb08086ab3cb0a59abe7a6d5c538fec55e396dcc; verdict build_tenants/main/evaluations/build/verdict.json; findings build_tenants/main/evaluations/build/findings.md
 - framework: delivered write-build for the user's decision at 59bd6af894e455766352d331f789c0bf9372080b (2026-12-08T06:21:30.275Z)
+- framework: resolved user yes at code on 59bd6af894e455766352d331f789c0bf9372080b
