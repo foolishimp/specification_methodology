@@ -13,9 +13,12 @@ Use Python 3.11+ and absolute paths. Before installation, obtain:
 - An existing target Product Definition and its verified, complete native STDO
   installation. A new project uses that method's Getting Started/templates to
   establish these first.
-- The exact STDO manager that resolves that installation. For a private/custom
-  store, use its existing launcher so `status` and the installer use the same
-  store. A default global `stdo` is not interchangeable with that launcher.
+- The exact STDO manager that resolves that installation. For a store other
+  than the manager's default, use the launcher that fixes that store, so
+  `status` and the installer use the same store; the native Getting Started,
+  New Project, writes one for the store it installs and names it
+  `STDO_LAUNCHER`. A default global `stdo` is not interchangeable with that
+  launcher.
 - The matching independent Purpose Context distribution selected by this Skills
   package's `specification/composition/DEPENDENCIES.json`. Verification checks
   its pinned public manifest and every listed member; no visual runtime is needed.

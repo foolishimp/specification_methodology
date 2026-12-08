@@ -348,7 +348,10 @@ admitted work item, in this order:
   step with `"$STDO_PYTHON"`; it works from the Product's own directory, `STDO_PRODUCT_DIR`, binds
   the basis with its manifest digest and the version line's selector by a
   stated step, and names `standards/README.md` as the installed cut's entry
-  page.
+  page. The recipe runs in a subshell, so a failed step leaves the reader's
+  shell open, and writes a launcher that runs the manager on the recipe's
+  store; a later shell reaches the install through it by the block that
+  follows the recipe, and the Skills installer takes it as the manager.
 
 Three requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame

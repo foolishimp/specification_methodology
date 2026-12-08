@@ -235,6 +235,11 @@ python3 -B <plugin-root>/scripts/read_basis.py check \
 ```
 
 `<plugin-root>` is the root of the `spec` plugin that holds this guide.
+`<existing-manager>` and `<selected-store>` are the manager and the store
+that hold the selected cut, and `stdo` below is that same manager. For an
+install that [New Project](#new-project) made, first run its block that
+reaches the install; `<existing-manager>` is then `"$STDO_LAUNCHER"`, which
+fixes the store, so leave out `--store <selected-store>`.
 Require `"status": "checked"`, as the verification step of
 [Product Basis Selection](PRODUCT_BASIS.md#procedure) states; the [compact source reader](COORDINATED_HANDOFF.md#compact-source-acquisition)
 prints the verified identities and not the basis's member inventory.
@@ -323,6 +328,8 @@ first-use guide.
 
 The Skills installer binds the selected Product Definition, actual native
 method root, manager/store, interpreter and Purpose Context public manifest.
+For an install that [New Project](#new-project) made, the manager is the
+launcher it writes, `"$STDO_LAUNCHER"`, which fixes the store.
 Use its `plan`, then `install` with the same selected inputs for `codex` or
 `claude`, retaining the returned receipt path and digest. Its receipt owns
 subsequent verification/removal; use that exact installer and receipt. The
@@ -340,7 +347,8 @@ Existing historical installs keep their original receipts and owner tools.
 ### Use The Selected Native Skills
 
 Resolve the plugin from the **verified Product basis**, substituting its exact
-URI in this section's commands. Preserve the complete release layout and the plugin's relative
+URI in this section's commands, in a shell where `stdo` reaches the store that
+holds it, as [New Project](#new-project) shows. Preserve the complete release layout and the plugin's relative
 references:
 
 ```sh
@@ -433,34 +441,43 @@ manager and acquires the separate Purpose Context and STDO Skills
 distributions. Existing Products use their actual basis and an explicit
 migration plan.
 
-The plugin that holds this guide carries the cut's version in its manifest,
-the `version` of `<plugin-root>/.claude-plugin/plugin.json`, written
-`<version>-rc.<n>` or `<version>` as the release's tag writes it after `v`;
-the [release note](../../../release/release-note.md) names the same cut in
-its title. Set `STDO_VERSION` from the manifest; the recipe derives every
-name from it:
+Set `STDO_VERSION` to the version of the release to install, as its tag
+`specification_methodology/v<release-version>` writes it after `v`: for
+version line `<line>`, a candidate is `<line>-rc.<n>` and the release is
+`<line>`. The recipe derives every name from it. With nothing installed,
+read the version in the title of the
+[release note](../../../release/release-note.md) and set it by hand, as
+`STDO_VERSION='<release-version>'`. Where the plugin that holds this guide is
+at hand, such as in a checkout of the release's tag, its manifest holds the
+same version, the `version` of `<plugin-root>/.claude-plugin/plugin.json`,
+and this line reads it:
 
 ```sh
 STDO_VERSION="$("${STDO_PYTHON:?set STDO_PYTHON to the CPython the release note names under Distribution, as Prerequisites says; get it from the python.org installer, Homebrew, uv or pyenv}" -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' <plugin-root>/.claude-plugin/plugin.json)"
 ```
 
 The assets carry that version, and the Python manager spells an RC in PEP 440
-form, `<version>rc<n>`. The release ships seven assets: the native manifest, the manager wheel, its
+form, `<line>rc<n>`. The release ships seven assets: the native manifest, the manager wheel, its
 constraints, its offline runtime for macOS arm64 and the CPython of
 [Prerequisites](#prerequisites), one archive each for Purpose Context and STDO
 Skills, and the cohort record. The following manager recipe selects Git,
 macOS arm64 and that CPython, and runs every Python step with
 `"$STDO_PYTHON"`. The runtime's and the constraints' names carry that
 CPython's tag, which the recipe derives from `"$STDO_PYTHON"`, so another
-CPython finds no asset of that name and the download stops. It creates a new explicit environment, store
-and directory for the two companion Products. Other platforms use the
+CPython finds no asset of that name and the download stops. It creates a new explicit environment, store,
+launcher and directory for the two companion Products. Other platforms use the
 exact constraints with their own compatible wheel acquisition and
 verification; the listed runtime does not qualify them.
 
+The recipe runs in a subshell, between `(` and `)`, under `set -eu`: a
+failed step stops the recipe and leaves your shell open, and nothing the
+recipe sets stays in your shell. Paste it whole into bash or zsh:
+
 ```sh
+(
 set -eu
 : "${STDO_PYTHON:?set STDO_PYTHON to the CPython the release note names under Distribution, as Prerequisites says; get it from the python.org installer, Homebrew, uv or pyenv}"
-: "${STDO_VERSION:?set STDO_VERSION to the cut version the plugin manifest holds}"
+: "${STDO_VERSION:?set STDO_VERSION to the version the release note names in its title, as New Project says}"
 STDO_CUT="v$STDO_VERSION"
 STDO_WHEEL_VERSION="$(printf '%s\n' "$STDO_VERSION" | sed 's/-rc\./rc/')"
 STDO_PYTHON_TAG="$("$STDO_PYTHON" -c 'import sys; print(*sys.version_info[:2], sep="")')"
@@ -468,6 +485,10 @@ STDO_ASSETS="https://github.com/foolishimp/specification_methodology/releases/do
 STDO_MANAGER_ENV="$HOME/.local/share/stdo-toolchain-$STDO_VERSION"
 STDO_STORE_ROOT="$HOME/.local/share/stdo-store-$STDO_VERSION"
 STDO_PRODUCTS_ROOT="$HOME/.local/share/stdo-products-$STDO_VERSION"
+if test -e "$STDO_MANAGER_ENV" || test -L "$STDO_MANAGER_ENV" || test -e "$STDO_PRODUCTS_ROOT" || test -L "$STDO_PRODUCTS_ROOT"; then
+  echo "$STDO_MANAGER_ENV or $STDO_PRODUCTS_ROOT exists; if an earlier run of this recipe stopped before its end, remove both and run it again" >&2
+  exit 1
+fi
 STDO_DOWNLOAD_DIR="$(mktemp -d)"
 curl --fail --location --output "$STDO_DOWNLOAD_DIR/release.json" \
   "https://api.github.com/repos/foolishimp/specification_methodology/releases/tags/specification_methodology%2F$STDO_CUT"
@@ -493,19 +514,20 @@ for asset in assets:
     if len(raw) != asset['size'] or asset.get('digest') != 'sha256:' + hashlib.sha256(raw).hexdigest():
         raise SystemExit('release asset checksum mismatch: ' + asset['name'])
 PYVERIFY
-test ! -e "$STDO_MANAGER_ENV" && test ! -L "$STDO_MANAGER_ENV"
-test ! -e "$STDO_PRODUCTS_ROOT" && test ! -L "$STDO_PRODUCTS_ROOT"
 "$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-manager-runtime-$STDO_CUT-macos-arm64-cp$STDO_PYTHON_TAG.zip" "$STDO_DOWNLOAD_DIR/runtime"
 "$STDO_PYTHON" -m venv "$STDO_MANAGER_ENV"
 "$STDO_MANAGER_ENV/bin/python" -m pip install --no-index --find-links "$STDO_DOWNLOAD_DIR/runtime/wheels" --require-hashes --no-deps -r "$STDO_DOWNLOAD_DIR/runtime/requirements-macos-arm64-cp$STDO_PYTHON_TAG.txt"
 "$STDO_MANAGER_ENV/bin/python" -m pip check
-stdo() { "$STDO_MANAGER_ENV/bin/stdo" --store "$STDO_STORE_ROOT" "$@"; }
+printf '#!/bin/sh\nexec "%s" --store "%s" "$@"\n' "$STDO_MANAGER_ENV/bin/stdo" "$STDO_STORE_ROOT" > "$STDO_MANAGER_ENV/stdo-launcher"
+chmod +x "$STDO_MANAGER_ENV/stdo-launcher"
+stdo() { "$STDO_MANAGER_ENV/stdo-launcher" "$@"; }
 stdo --version
 STDO_MANIFEST="$("$STDO_PYTHON" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$STDO_DOWNLOAD_DIR/stdo-$STDO_CUT-manifest.json")"
 stdo install "$STDO_CUT" --repository https://github.com/foolishimp/specification_methodology.git --manifest-sha256 "$STDO_MANIFEST"
 stdo verify "$STDO_CUT" --manifest-sha256 "$STDO_MANIFEST"
 "$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-purpose-context-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
 "$STDO_PYTHON" -m zipfile -e "$STDO_DOWNLOAD_DIR/stdo-skills-$STDO_CUT.zip" "$STDO_PRODUCTS_ROOT"
+)
 ```
 
 A failed download, checksum, dependency installation or exact-cut verification
@@ -515,6 +537,34 @@ Product membership and dependency graph and binds each companion archive by
 its bytes and digest. Its inventories, and the public manifest in the
 extracted `purpose_context/`, bind the exact selected bytes; follow the
 Skills installation guide before host installation.
+
+A run that finds the manager environment or the companion directory already
+there stops before it downloads anything and names both. When an earlier
+run stopped before its end, remove both and run the recipe again; the store
+keeps a cut that an earlier run installed, and `stdo install` reports it as
+already installed. The launcher the recipe writes, `stdo-launcher` in the
+manager environment, runs the manager with `--store` set to the recipe's
+store, so each command through it uses that store.
+
+Reach the install with the next block: in this shell now, and in each later
+shell after setting `STDO_PYTHON` as [Prerequisites](#prerequisites) says and
+`STDO_VERSION` as this section says. It sets `STDO_LAUNCHER`, `STDO_CUT`,
+`STDO_PRODUCTS_ROOT` and `STDO_MANIFEST`, the digest of the installed cut's
+manifest, and defines `stdo` as a shell function that runs the launcher; in
+that shell, the function hides any other `stdo` command.
+
+```sh
+: "${STDO_PYTHON:?set STDO_PYTHON as Prerequisites says}"
+: "${STDO_VERSION:?set STDO_VERSION as New Project says}"
+STDO_LAUNCHER="$HOME/.local/share/stdo-toolchain-$STDO_VERSION/stdo-launcher"
+STDO_CUT="v$STDO_VERSION"
+STDO_PRODUCTS_ROOT="$HOME/.local/share/stdo-products-$STDO_VERSION"
+stdo() { "$STDO_LAUNCHER" "$@"; }
+STDO_MANIFEST="$(stdo verify "$STDO_CUT" | "$STDO_PYTHON" -c 'import json, sys; r = json.load(sys.stdin); print(r["manifest_sha256"]) if r["valid"] else sys.exit("the installed cut does not verify")')"
+```
+
+`"$STDO_LAUNCHER"` is the manager to give the Skills installer as `--stdo`,
+and `read_basis.py` as `--stdo` without `--store`.
 
 Each archive holds one Product directory, `purpose_context/` or
 `stdo_skills/`, and the two extract side by side. Keep this extracted source
@@ -678,8 +728,8 @@ PY
 ```
 
 Bind the basis the recipe installed: the cut, its manifest digest, and the
-version line's selector, which is `stdo://channels/<version>` for a
-candidate `<version>-rc.<n>` and for a release `<version>` alike:
+version line's selector, which is `stdo://channels/<line>` for a
+candidate `<line>-rc.<n>` and for a release `<line>` alike:
 
 ```sh
 "$STDO_PYTHON" - ./stdo_default.json "$STDO_CUT" "${STDO_VERSION%%-rc.*}" "$STDO_MANIFEST" <<'PYBASIS'
@@ -992,8 +1042,8 @@ or apply disposition.
 
 The [installed reading page](../../../standards/documentation/index.html)
 and [reading guide](../../../standards/documentation/README.md) route this
-exact native method, default and independent Product setup. Resolve the page,
-with `STDO_VERSION` set as for [New Project](#new-project):
+exact native method, default and independent Product setup. Resolve the page
+in a shell that reaches the install as [New Project](#new-project) shows:
 
 ```sh
 stdo resolve "stdo://releases/v$STDO_VERSION/standards/documentation/index.html"
