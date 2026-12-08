@@ -48,7 +48,7 @@ import { chmodSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { BY_HAND } from "../src/flows/commit.js"
-import { fixtureAgent, killAll, scriptAgent, type Agent } from "./script_agent.js"
+import { fixtureAgent, scriptAgent, type Agent } from "./script_agent.js"
 import { build, clean, S1_FIXTURES, S1_TICKET, temporary, until, Workspace, write, type LogEntry, type Said } from "./scenario_driver.js"
 
 /** The words that say a run committed what lay uncommitted as the user's change by hand. */
@@ -225,7 +225,7 @@ beforeAll(async () => {
       agent.gate(AT)
       const running = ws.start(["run", ws.root])
       await until(() => agent.waiting(AT), 60)
-      process.kill(running.pid, "SIGINT")
+      running.signal("SIGINT")
       interrupted = { ws, ticket, ran: await running.ended, tipBefore }
     })(),
     (async () => {
@@ -266,7 +266,7 @@ beforeAll(async () => {
 }, 600_000)
 
 afterAll(() => {
-  for (const a of agents) killAll([...a.agents(), ...a.further(), ...a.chain()])
+  for (const a of agents) a.kill()
   clean()
 })
 

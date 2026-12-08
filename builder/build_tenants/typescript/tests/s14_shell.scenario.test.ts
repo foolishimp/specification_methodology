@@ -18,15 +18,15 @@
 import { chmodSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
-import { alive, killAll, scriptAgent, strayLines, type Agent } from "./script_agent.js"
+import { alive, killOwned, scriptAgent, startsOf, strayLines, type Agent, type Owned } from "./script_agent.js"
 import { build, clean, S1_TICKET, temporary, until, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 const cli = build()
 const agents: Agent[] = []
-const strays: number[] = []
+const strays: Owned[] = []
 afterAll(() => {
-  for (const a of agents) killAll([...a.agents(), ...a.further()])
-  killAll(strays)
+  for (const a of agents) a.kill()
+  killOwned(strays)
   clean()
 })
 
@@ -53,7 +53,7 @@ describe("S14-C8, S14-C9 and S14-C10: the further process is a shell", () => {
     agent.does("shell-wait")
     const running = ws.start(["run", ws.root])
     await until(() => agent.further().length === 1 && strayLines(ws.path()).size === 1, 60)
-    process.kill(running.pid, "SIGINT")
+    running.signal("SIGINT")
     const ran: Said = await running.ended
     const log = ws.log()
     expect(ran.code, ran.out).toBe(130)
@@ -113,7 +113,6 @@ describe("S14-C8, S14-C9 and S14-C10: the further process is a shell", () => {
     agent.does("shell-place,fail")
     const first = await ws.run("")
     const shell = agent.further()[0] ?? -1
-    strays.push(shell)
     const named = `the process ${shell}, started `
     expect(first.code, first.out).toBe(1)
     expect(first.out).toContain(named)
@@ -143,7 +142,7 @@ describe("S14-C8, S14-C9 and S14-C10: the further process is a shell", () => {
     expect(alive(shell)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
     // The user ends the shell; the run they start goes on: it notes that the run was cut off (REQ-FLOW-007), names what the shell wrote into the workspace's folder, and judges and commits nothing of the step before the user has ruled (S14).
-    killAll([shell])
+    agent.kill([shell])
     await until(() => !alive(shell), 30)
     const from3 = ws.log().length
     const third = await ws.run("")
@@ -181,9 +180,10 @@ describe("S14-C8, S14-C9 and S14-C10: the further process is a shell", () => {
     const running = ws.start(["run", ws.root])
     await until(() => strayLines(ws.path()).size === 1, 60)
     const pids = [pidIn("agent.pid"), pidIn("further.pid")]
-    strays.push(...pids)
+    // Each waits until it is ended, and nothing has ended it yet, so each number is still its own (D292).
+    strays.push(...startsOf(pids))
     for (const pid of pids) expect(alive(pid), `process ${pid}`).toBe(true)
-    process.kill(running.pid, "SIGTERM")
+    running.signal("SIGTERM")
     const ran: Said = await running.ended
     expect(ran.code, ran.out).toBe(143)
     for (const pid of pids) expect(alive(pid), `process ${pid}`).toBe(false)

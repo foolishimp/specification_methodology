@@ -14,13 +14,13 @@ import { chmodSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
 import { processNames } from "../src/kit/supervised_child.js"
-import { alive, fixtureTable, killAll, scriptAgent, type Agent } from "./script_agent.js"
+import { alive, fixtureTable, scriptAgent, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, temporary, until, Workspace, write } from "./scenario_driver.js"
 
 const cli = build()
 const agents: Agent[] = []
 afterAll(() => {
-  for (const a of agents) killAll([...a.agents(), ...a.further()])
+  for (const a of agents) a.kill()
   clean()
 })
 
@@ -103,7 +103,7 @@ printf '%s\n' '800001 1 800001 S Sun Nov 29 12:00:00 2026' '800002 1 800002 S Su
     expect(log).not.toContain(fragment)
     expect(log).not.toContain(marker)
     expect(log).not.toContain("MARKER_N")
-    killAll([further])
+    agent.kill([further])
     await until(() => !alive(further), 30)
   }, 180_000)
 
@@ -134,7 +134,7 @@ printf '%s\n' '800001 1 800001 S Sun Nov 29 12:00:00 2026' '800002 1 800002 S Su
       expect(output).not.toContain("CC=cc")
       expect(output).not.toContain(marker)
     }
-    killAll([further])
+    agent.kill([further])
     await until(() => !alive(further), 30)
   }, 180_000)
 

@@ -120,7 +120,7 @@ interface Cut { readonly c: Case; readonly cut: Said; readonly next: Said; reado
 async function cutOff(c: Case, how: "SIGINT" | "kill"): Promise<Cut> {
   const g = await atGate(c, "git clean -fdx -q\n", trio)
   if (how === "kill") g.running.kill()
-  else process.kill(g.running.pid, "SIGINT")
+  else g.running.signal("SIGINT")
   const cut = await g.running.ended
   const from = c.ws.log().length
   const next = await c.ws.run("")

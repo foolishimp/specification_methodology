@@ -3,7 +3,9 @@
 `sh build_tenants/typescript/tests/run.sh`, run from the top of the product's folder, runs every check of
 the tenant: the compiler, the tests and the compliance checks. It exits with 0 only when all pass. The cases
 of REQ-ALG-007 with a real provider of the context run on every full check. Where their inputs cannot be
-provided, the check stops; where a group of those cases is skipped or not found, it fails (D262).
+provided, the check stops; where a group of those cases is skipped or not found, it fails (D262). While the
+product is bound to a pre-release of the method and no assessment of the query is accepted, those cases are
+reported by name as not run, and the check's result rests on the others (D289).
 
 ## What it needs
 
@@ -20,8 +22,9 @@ It needs nothing beside the product's folder: no other checkout, no notes and no
 
 Until the method release the library binds is published, neither it nor its Purpose Context archive can be
 fetched: the release is installed from a private copy of the method's repository, and the archive is named
-or put in the cache as [Offline](#offline) says. The independent assessment of the query is pending, so the
-check stops until it is supplied (D265, D266).
+or put in the cache as [Offline](#offline) says. No independent assessment of the query is accepted yet: on a
+pre-release, the real-provider cases are reported not run; on any other binding, the check stops until one is
+(D265, D266, D289).
 
 ## A clean set-up
 
@@ -91,6 +94,23 @@ run.sh: the real-provider cases of tests/context_provider.scenario.test.ts: 17 p
 
 Where that line gives any case skipped, not run or failed, or a group with none passed, the check exits
 with 1.
+
+While the product is bound to a pre-release of the method and no assessment of the query is accepted, the
+check prints, before the tests:
+
+```
+run.sh: the real-provider cases are not run, no assessment accepted, while the product is bound to a pre-release of the method; the check rests on the others
+```
+
+and, after the cuts' tests, the count by group, a line for each case, and the same words:
+
+```
+run.sh: not run: no assessment accepted: <group> > <case>
+```
+
+Then the check fails where a group is not found, or a case ran or failed; otherwise its exit rests on the
+other checks (D289). Whether the release is a pre-release is read from the version of the release
+`binding.method_release` names: one with a pre-release tag, such as `-rc.1`, is.
 
 ## The baseline
 
