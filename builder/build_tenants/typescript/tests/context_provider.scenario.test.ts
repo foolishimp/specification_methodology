@@ -9,6 +9,10 @@
  * by `STDO_CONTEXT_TRIAL`, or else `tests/fixtures/context`; and the method
  * release, as its manager resolves and verifies it. Where an input cannot be
  * provided, every case here fails: none is skipped, and `run.sh` counts them.
+ * While the product is bound to a pre-release of the method and no assessment
+ * of the query is accepted, the script says the cases are not run, and why;
+ * then nothing is prepared, each case is skipped, and `run.sh` names each as
+ * not run (REQ-ALG-007-A15; D289).
  *
  * The query asks which workflow constraints apply to a working session on the
  * HelloCli ticket for the option --name. Its assessment covers that ticket and
@@ -48,16 +52,17 @@ import { createHash } from "node:crypto"
 import { chmodSync, cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 import { fixtureAgent, type Fixed } from "./script_agent.js"
 import { clean, installed, productBinding, revisionOf, S1_FIXTURES, S1_TICKET, temporary, tenant, Workspace, type Said } from "./scenario_driver.js"
 
-/** The provider's program, the pin of its public manifest, the folder of the query and its assessment, and the method release's folder, as `scripts/context_inputs.mjs` provides and verifies them (D262). */
+/** The provider's program, the pin of its public manifest, the folder of the query and its assessment, and the method release's folder, as `scripts/context_inputs.mjs` provides and verifies them (D262); and why the cases are not run, where they are not (D289). */
 interface Inputs {
   readonly provider: string
   readonly pin: string
   readonly trial: string
   readonly method: { readonly root: string }
+  readonly notRun?: string
 }
 
 /** The inputs, provided under a temporary folder; where one cannot be, the script's diagnostic, and the cases fail. */
@@ -252,6 +257,8 @@ let fresh: { p: Product; brief?: string | undefined }
 describe("with a real provider of the context and the trial, as the full check provides them (REQ-ALG-007)", () => {
   beforeAll(async () => {
     inputs = provided()
+    // Not run, as the script says: nothing is prepared, and each case is skipped (D289).
+    if (inputs.notRun !== undefined) return
     // The product as the user installs it: the release cut from this source and installed as its instructions say.
     const cli = installed()
     const p = prepare()
@@ -341,6 +348,11 @@ describe("with a real provider of the context and the trial, as the full check p
       })()
     ])
   }, 1_500_000)
+
+  // Each case, where the script says the cases are not run, is skipped, so the report lists it by its name; run.sh counts it apart (D289).
+  beforeEach((context) => {
+    if (inputs.notRun !== undefined) context.skip(`not run: ${inputs.notRun}`)
+  })
 
   afterAll(clean)
 

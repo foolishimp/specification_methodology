@@ -523,10 +523,13 @@ Acceptance:
   held with the tests or fetched by the check, not by the product, each pinned
   by its identity and verified before it is used. The check's result counts
   those cases apart, and it fails where a group of them is skipped or not
-  found. An input the person running the check names explicitly is used where
-  it is valid; where it is missing or not valid, the check stops with a
-  diagnostic that names that input and how to supply it, and no default input
-  stands in for it.
+  found. While the product is bound to a method release that is a
+  pre-release candidate, and no assessment is accepted for the query, those
+  cases are reported as not run and the check's result rests on the others;
+  on any other binding the check fails as stated. An input the person running
+  the check names explicitly is used where it is valid; where it is missing or
+  not valid, the check stops with a diagnostic that names that input and how
+  to supply it, and no default input stands in for it.
 - REQ-ALG-007-A16: With an answer supported for its question and a material question it does
   not cover, the brief names the answer as standing for that question alone,
   and the owners of what lies outside it, each by place.
