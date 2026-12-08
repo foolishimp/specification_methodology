@@ -287,9 +287,12 @@ function environment(bin?: string): NodeJS.ProcessEnv {
 }
 
 export interface Running {
+  /** The program's number, for the words that name it; it is signalled only through its handle. */
   readonly pid: number
   readonly ended: Promise<Said>
+  /** The kill signal, and `signal` any other, sent through the program's handle, which sends nothing once its process has ended and been reaped, so a number that may have come round to another process is never signalled (D292). */
   kill(): void
+  signal(s: NodeJS.Signals): void
 }
 
 export class Workspace {
@@ -318,7 +321,7 @@ export class Workspace {
     child.stdout.on("data", (d: Buffer) => (out += d.toString()))
     child.stderr.on("data", (d: Buffer) => (out += d.toString()))
     const ended = new Promise<Said>((done) => child.on("close", (code, signal) => done({ code: code ?? (signal === null ? -1 : 128), out })))
-    return { pid: child.pid ?? -1, ended, kill: () => child.kill("SIGKILL") }
+    return { pid: child.pid ?? -1, ended, kill: () => child.kill("SIGKILL"), signal: (s) => child.kill(s) }
   }
 
   command(args: readonly string[]): Promise<Said> {
