@@ -6,7 +6,9 @@
 //                                                     them as one JSON object
 //        node scripts/context_inputs.mjs --count <report>   reads vitest's JSON report, prints the real-provider
 //                                                     cases' counts by group, and fails where a group of them is
-//                                                     missing, or a case of it did not pass
+//                                                     missing, or a case of it did not pass; while the cases are
+//                                                     not run, it names each case not run, and fails where a
+//                                                     group is missing or a case ran
 //
 // The inputs, each pinned by its identity and verified before it is used:
 //   the provider   STDO_CONTEXT_PROVIDER, the path of a provider's context.py, where it is named; else the canonical
@@ -19,9 +21,14 @@
 //   the trial      STDO_CONTEXT_TRIAL, a folder whose hello/query.json and hello/assessment.json are the query and its
 //                  independent assessment, where it is named; else tests/fixtures/context. Each file is taken only
 //                  with the sha256 TRIAL gives. While no assessment of the query is accepted, no sha256 is given for it,
-//                  and the check stops (D265).
+//                  and the check stops (D265); but while the product is bound to a pre-release of the method, the
+//                  tests' own trial is taken without it, and the cases are not run (D289).
 //   the method     the release the provider's verified manifest names as its own (release.native_method), which its
 //                  index is bound to, as the method's release manager, stdo, verifies and resolves it.
+// While the product is bound to a pre-release of the method and no assessment of the query is accepted, the
+// real-provider cases are not run: the inputs are provided and verified as on any binding, the tests' own trial
+// without its assessment, and the script prints them with `notRun`, why; `--count` names each case not run, and
+// the check rests on the others (REQ-ALG-007-A15; D289). On any other binding, the check is as D262 gives it.
 // An input the person running the check names is used where it is valid. Where it is missing or not valid, the
 // script stops, exit 2, with a diagnostic that names it and how to supply it, and no default stands in for it: it is
 // checked before any default is looked at, and nothing is fetched or written. A default that cannot be provided
@@ -34,12 +41,13 @@ import { createHash } from "node:crypto"
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
-import { bindingAt } from "./binding.mjs"
+import { bindingAt, preRelease } from "./binding.mjs"
 
 const tenant = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 
-/** What the product binds for the full check's context (D271). */
-const BOUND = bindingAt(tenant).context
+/** What the product binds (D271): the method release the library gives, and the full check's context. */
+const BINDING = bindingAt(tenant)
+const BOUND = BINDING.context
 /** The Purpose Context archive the method release ships, one Product under its single root purpose_context/: its name, the place the release publishes it and its sha256. Until the release is published it is found only where it is named or kept in the cache (D266). */
 const PRODUCTS = BOUND.archive
 /** The sha256 of each provider's PUBLIC_MANIFEST.json the check accepts, and what it is. */
@@ -49,6 +57,14 @@ const PINS = {
 }
 /** The sha256 of each file of the trial the check accepts; the assessment's is pending until the owner accepts an independent assessor's file (D265). */
 const TRIAL = Object.fromEntries(Object.entries(BOUND.trial).map(([path, sha]) => [path, sha ?? "pending: no independent assessment of the query is accepted yet (D265)"]))
+/** The trial's file of the assessment, to which the binding gives a sha256 once the owner accepts one (D265). */
+const ASSESSMENT = "hello/assessment.json"
+/**
+ * Why the real-provider cases are not run, where they are not: the product is bound to a pre-release of the method,
+ * and no assessment of the query is accepted, so the binding gives no sha256 for it (REQ-ALG-007-A15; D289). On any
+ * other binding, none, and the check is as D262 gives it.
+ */
+const NOT_RUN = preRelease(BINDING.method_release.uri) && BOUND.trial[ASSESSMENT] === null ? "no assessment accepted" : undefined
 const ENTRY = join("skills", "stdo-context", "scripts", "context.py")
 const FILE = "tests/context_provider.scenario.test.ts"
 /** The groups of that file, each by its title under the file's own. */
@@ -90,10 +106,11 @@ function verifyProvider(program) {
   return { pin, native: manifest.release?.native_method }
 }
 
-/** The trial folder, where each file has its sha256; else what fails. */
-function verifyTrial(folder) {
+/** The trial folder, where each file has its sha256; else what fails. `unassessed`: the assessment, which the binding pins none for, may be absent (D289). */
+function verifyTrial(folder, unassessed = false) {
   for (const [path, want] of Object.entries(TRIAL)) {
     const at = join(folder, path)
+    if (!isFile(at) && unassessed && BOUND.trial[path] === null) continue
     if (!isFile(at)) return { fails: `a folder with no ${path}, at ${at}` }
     if (sha256(at) !== want) return { fails: `a folder whose ${path} has sha256 ${sha256(at)}, not the ${want} of the query and the assessment the check accepts` }
   }
@@ -214,14 +231,20 @@ async function provide(out) {
     if (v.pin === undefined) throw new Stop(1, `the provider the Purpose Context archive holds is ${v.fails}`)
     provider = { provider: at, pin: v.pin, native: v.native, zip, provided: `${PINS[v.pin]}, from ${provided}` }
   }
+  // The tests' own trial, where none is named; while the cases are not run, without its assessment (D289). A trial named is
+  // verified above, whole: while no assessment is accepted, none it holds is one the check accepts.
   const t = trial !== undefined && trial !== "" ? resolve(trial) : join(tenant, "tests", "fixtures", "context")
-  const fixture = verifyTrial(t)
+  const fixture = verifyTrial(t, NOT_RUN !== undefined)
   if (fixture.fails !== undefined) throw new Stop(1, `the trial of the tests is ${fixture.fails}`)
   const { native, ...chosen } = provider
-  return { ...chosen, trial: t, trialProvided: trial !== undefined && trial !== "" ? `named by STDO_CONTEXT_TRIAL, ${t}` : `the tests' own, ${t}`, method: method(native) }
+  return { ...chosen, trial: t, trialProvided: trial !== undefined && trial !== "" ? `named by STDO_CONTEXT_TRIAL, ${t}` : `the tests' own, ${t}`, method: method(native), ...(NOT_RUN === undefined ? {} : { notRun: NOT_RUN }) }
 }
 
-/** The counts of the real-provider cases in vitest's JSON report, by group; and what fails. */
+/**
+ * The counts of the real-provider cases in vitest's JSON report, by group; and what fails. While the cases are not run
+ * (D289), each case is named as not run, and the count fails where the file or a group is not found, a case ran, or the
+ * file did not pass; else it holds, and the check rests on the others.
+ */
 function count(report) {
   let data
   try {
@@ -242,17 +265,25 @@ function count(report) {
   })
   const missing = groups.filter((x) => x.n === 0 || x.passed !== x.n)
   const line = `the real-provider cases of ${FILE}: ${passed} passed, ${skipped} skipped or not run, ${failed} failed; by group: ${groups.map((x) => `"${x.g}" ${x.passed} of ${x.n}`).join(", ")}`
-  return { line, fails: cases.length === 0 || passed !== cases.length || missing.length > 0 || file.status !== "passed" }
+  if (NOT_RUN === undefined) return { line, fails: cases.length === 0 || passed !== cases.length || missing.length > 0 || file.status !== "passed" }
+  const notRun = cases.map((c) => `not run: ${NOT_RUN}: ${[...(c.ancestorTitles ?? []).slice(1), c.title].join(" > ")}`)
+  return { line, notRun, fails: cases.length === 0 || passed + failed > 0 || groups.some((x) => x.n === 0) || file.status !== "passed" }
 }
 
 const args = process.argv.slice(2)
 if (args[0] === "--count" && args[1] !== undefined) {
   const c = count(args[1])
   console.log(`run.sh: ${c.line}`)
+  for (const l of c.notRun ?? []) console.log(`run.sh: ${l}`)
+  if (c.fails && c.notRun !== undefined) {
+    console.error(`run.sh: the real-provider cases are not run, ${NOT_RUN}, and a group of them is missing, or a case of them ran or the file did not pass, so the full check fails`)
+    process.exit(1)
+  }
   if (c.fails) {
     console.error("run.sh: a group of the real-provider cases is missing, skipped or not passed, so the full check fails")
     process.exit(1)
   }
+  if (c.notRun !== undefined) console.log(`run.sh: the real-provider cases are not run, ${NOT_RUN}, while the product is bound to a pre-release of the method; the check rests on the others`)
 } else if (args.length === 1 && !args[0].startsWith("--")) {
   try {
     console.log(JSON.stringify(await provide(resolve(args[0]))))

@@ -24,19 +24,14 @@ import { join } from "node:path"
 import { afterAll, describe, expect, it, vi } from "vitest"
 import { endMarked, marked, processNames, startKey, type Sought } from "../src/kit/supervised_child.js"
 import { clean, temporary, until } from "./scenario_driver.js"
+import { killOwned, startsOf, type Owned } from "./script_agent.js"
 
 const started: ChildProcess[] = []
-const kin: number[] = []
+const kin: Owned[] = []
 
 afterAll(() => {
   for (const c of started) c.kill("SIGKILL")
-  for (const pid of kin) {
-    try {
-      process.kill(pid, "SIGKILL")
-    } catch {
-      // It ended.
-    }
-  }
+  killOwned(kin)
   clean()
 })
 
@@ -69,11 +64,11 @@ const alive = (pid: number): boolean => {
   }
 }
 
-/** The number a file holds, once it holds one. */
+/** The number a file holds, once it holds one; and when its process started, noted at once, for the end of the tests: each process that writes one waits until it is ended, and none is ended before this reads it, so the number is still its own (D292). */
 const numberIn = async (file: string): Promise<number> => {
   await until(() => existsSync(file) && /^[0-9]+\s*$/.test(readFileSync(file, "utf8")), 30)
   const pid = Number(readFileSync(file, "utf8"))
-  kin.push(pid)
+  kin.push(...startsOf([pid]))
   return pid
 }
 

@@ -34,14 +34,14 @@
 import { join } from "node:path"
 import { spawn, type ChildProcess } from "node:child_process"
 import { afterAll, describe, expect, it } from "vitest"
-import { alive, fixtureTable, killAll, scriptAgent, type Agent } from "./script_agent.js"
+import { alive, fixtureTable, scriptAgent, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, temporary, until, write, Workspace, type LogEntry } from "./scenario_driver.js"
 
 const cli = build()
 const agents: Agent[] = []
 const others: ChildProcess[] = []
 afterAll(() => {
-  for (const a of agents) killAll([...a.agents(), ...a.further(), ...a.chain()])
+  for (const a of agents) a.kill()
   for (const c of others) c.kill("SIGKILL")
   clean()
 })
@@ -95,7 +95,7 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(next.map((e) => e.event)).toEqual(["run started", "session processes ended", "run ended"])
     expect(tip(ws, ticket)).toBe(from)
     // The user ends the chain; the next run goes on, and notes that the run was cut off.
-    killAll(agent.chain())
+    agent.kill(agent.chain())
     await until(() => agent.chain().every((p) => !alive(p)), 30)
     const from3 = ws.log().length
     const third = await ws.run("")
@@ -222,7 +222,7 @@ describe("a session whose processes cannot all be ended is not over", () => {
     expect(alive(further)).toBe(true)
     expect(tip(ws, ticket)).toBe(from)
     // The user ends it; the next run goes on, and notes that the run was cut off.
-    killAll([further])
+    agent.kill([further])
     await until(() => !alive(further), 30)
     agent.present()
     const from3 = ws.log().length

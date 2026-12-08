@@ -12,7 +12,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { alive, killAll, scriptAgent, strayLines, type Agent } from "./script_agent.js"
+import { alive, scriptAgent, strayLines, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 let ws: Workspace
@@ -41,7 +41,7 @@ beforeAll(async () => {
 }, 240_000)
 
 afterAll(() => {
-  if (agent !== undefined) killAll([...agent.agents(), ...agent.further()])
+  if (agent !== undefined) agent.kill()
   clean()
 })
 

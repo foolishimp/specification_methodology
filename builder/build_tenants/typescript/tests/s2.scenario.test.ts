@@ -5,8 +5,9 @@
  * working session is a process of its own, apart from the framework's: the
  * agent the settings name for it is a script that writes the stand-in's files
  * for that step and then waits. The driver places a marker beside the files
- * the session has written, kills the framework and the session, each by the
- * number of its process, and the user starts a run.
+ * the session has written, kills the framework through its handle and the
+ * session by the number of its process, only while that number is still the
+ * session's (D292), and the user starts a run.
  *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-FLOW-003 REQ-FLOW-005 REQ-FLOW-007 REQ-METHOD-006
@@ -16,6 +17,7 @@ import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { existsSync } from "node:fs"
 import { answersOf, resolvedOnMain, build, clean, gated, onMain, S1_ASKED, S1_ASSETS, s1ToRequirements, temporary, testsPass, until, Workspace, write, wroteAll, type LogEntry, type Said } from "./scenario_driver.js"
+import { killOwned, startsOf } from "./script_agent.js"
 
 const MARKER = "build_tenants/main/code/MARKER"
 let ws: Workspace
@@ -50,11 +52,13 @@ beforeAll(async () => {
   ticket = before.ticket
   const running = ws.start(["run", ws.root])
   // The kill waits until the session has written every file it writes.
-  await until(() => wroteAll(fixtures, "write-build", "work", ws.path()) && existsSync(join(state, "pid")), 60)
+  await until(() => wroteAll(fixtures, "write-build", "work", ws.path()) && existsSync(join(state, "pid")) && /^[0-9]+$/.test(readFileSync(join(state, "pid"), "utf8")), 60)
+  // The session waits until it is ended, and nothing has ended it yet, so its number is still its own (D292).
+  const session = startsOf([Number(readFileSync(join(state, "pid"), "utf8"))])
   write(ws.path(MARKER), "placed by the driver\n")
   running.kill()
   await running.ended
-  process.kill(Number(readFileSync(join(state, "pid"), "utf8")), "SIGKILL")
+  killOwned(session)
   killedAt = ws.log().length
   rmSync(join(fixtures, "write-build", "work", "gate"))
   said.push(await ws.run(fixtures), await ws.answer("yes"), await ws.run(fixtures))

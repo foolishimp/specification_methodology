@@ -30,23 +30,100 @@
  * workspace's folder, and the script returns. The script and its
  * further processes write their numbers to the state folder, outside the
  * workspace, so the driver ends nothing by a pattern and judges by those
- * numbers alone.
+ * numbers alone. Before each number is written, the process that holds it,
+ * itself or its parent before it is reaped, notes in the state folder's
+ * ledger when the process of that number started; the driver kills a process
+ * of the script's only where the live process of its number started then
+ * (D292).
  *
  * @uses C14
  * @is REQ-VERIFY-002 REQ-FLOW-001 REQ-FLOW-005
  */
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { chmodSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { temporary, Workspace, write } from "./scenario_driver.js"
+
+/** One process a test started: its number, and when it started, as `/bin/ps -o lstart=` gives it in the C locale, its spaces made single (D292). */
+export interface Owned {
+  readonly pid: number
+  readonly start: string
+}
+
+/** The ledger's file in a stand-in's state folder: a line for each process, as `/bin/ps -o pid=,lstart=` gives it in the C locale (D292). */
+export const LEDGER = "owned"
+
+/**
+ * JavaScript for a stand-in, of any module kind: `note(ledger, pids)` adds to
+ * the ledger when each process of these numbers started. It is called by the
+ * process that holds each number, its own or that of a child it has not
+ * reaped, before the number is written anywhere, so a number in the ledger
+ * names the process it was noted for (D292). `ps` writes into the ledger
+ * itself, so a line is not lost with the caller.
+ */
+export const NOTE_JS = `const note = (ledger, pids) => {
+  const own = pids.filter((p) => Number.isInteger(p) && p > 1)
+  if (own.length === 0) return
+  const fs = process.getBuiltinModule("node:fs")
+  const fd = fs.openSync(ledger, "a")
+  try { process.getBuiltinModule("node:child_process").spawnSync("/bin/ps", ["-o", "pid=,lstart=", "-p", own.join(",")], { stdio: ["ignore", fd, "ignore"], env: { LC_ALL: "C" } }) } finally { fs.closeSync(fd) }
+}`
+
+const ROW = /^\s*(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s*$/
+
+/** The processes of lines as `/bin/ps -o pid=,lstart=` gives them. */
+const rowsOf = (text: string): readonly Owned[] =>
+  text.split("\n").flatMap((l) => {
+    const m = ROW.exec(l)
+    return m === null ? [] : [{ pid: Number(m[1]), start: (m[2] ?? "").split(/\s+/).join(" ") }]
+  })
+
+/**
+ * When the processes of these numbers started, each as a record: of those
+ * alive, or ended and not yet reaped. A test takes it only while each number
+ * can be no other process's: its own child it has not reaped, or a process
+ * that waits until it is ended and that nothing has ended yet (D292).
+ */
+export function startsOf(pids: readonly number[]): readonly Owned[] {
+  const own = [...new Set(pids)].filter((p) => Number.isInteger(p) && p > 1)
+  if (own.length === 0) return []
+  const r = spawnSync("/bin/ps", ["-o", "pid=,lstart=", "-p", own.join(",")], { encoding: "utf8", env: { LC_ALL: "C" } })
+  return rowsOf(typeof r.stdout === "string" ? r.stdout : "")
+}
+
+/** The processes a ledger notes; none where it is not there. */
+export function noted(ledger: string): readonly Owned[] {
+  return existsSync(ledger) ? rowsOf(readFileSync(ledger, "utf8")) : []
+}
+
+/**
+ * Kills each of these processes whose number is still its own: the live
+ * process of that number started when the record says. A number that has come
+ * round to another process since gives another start, to the second, and is
+ * passed over (D292). The processes it signalled.
+ */
+export function killOwned(owned: readonly Owned[]): readonly Owned[] {
+  const now = new Map(startsOf(owned.map((p) => p.pid)).map((p) => [p.pid, p.start]))
+  const hit = [...new Map(owned.filter((p) => now.get(p.pid) === p.start).map((p) => [`${p.pid} ${p.start}`, p])).values()]
+  for (const p of hit) {
+    try {
+      process.kill(p.pid, "SIGKILL")
+    } catch {
+      // It ended.
+    }
+  }
+  return hit
+}
 
 const SCRIPT = `
 import { spawn, execFileSync } from "node:child_process"
 import { appendFileSync, cpSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+${NOTE_JS}
 const [state, cli] = process.argv.slice(2)
 let n = 1
 while (existsSync(join(state, "agent." + n + ".pid"))) n++
+note(join(state, "${LEDGER}"), [process.pid])
 writeFileSync(join(state, "agent." + n + ".pid"), String(process.pid) + "\\n")
 const list = readFileSync(join(state, "case"), "utf8").trim().split(",")
 const how = list[Math.min(n, list.length) - 1]
@@ -59,6 +136,7 @@ const further = shell
   : perl
   ? spawn("/usr/bin/perl", how === "retitle" ? ["-e", '$0 = "retitled-by-itself"; sleep 300', "one", "two", "three"] : ["-e", "sleep 300", "CC=cc", "two"], { detached: true, stdio: "ignore", env: synthetic() })
   : spawn(process.execPath, how === "survive" ? [join(state, "survivor.cjs"), join(state, "chain")] : how === "reexec" ? [join(state, "reexec.cjs"), "0"] : ["-e", loop], { detached: true, stdio: ["ignore", "inherit", "inherit"] })
+note(join(state, "${LEDGER}"), [further.pid])
 writeFileSync(join(state, "further." + n + ".pid"), String(further.pid) + "\\n")
 further.unref()
 console.log("the script started its further process " + further.pid)
@@ -99,15 +177,21 @@ else if (how === "inside") {
 }
 `
 
-/** The further process of `survive`: at each terminate signal it starts one more in its place, which inherits its environment, and ends; each notes its number. */
+/** The further process of `survive`: at each terminate signal it starts one more in its place, which inherits its environment, notes in the ledger when that one started, and ends; each notes its number. */
 const SURVIVOR = `
 const { spawn } = require("node:child_process")
 const { appendFileSync } = require("node:fs")
+const { dirname, join } = require("node:path")
+${NOTE_JS}
 const chain = process.argv[2]
 appendFileSync(chain, process.pid + "\\n")
 process.on("SIGTERM", () => {
   const g = Number(process.env.STDO_TEST_GENERATION || "0")
-  if (g < 200) spawn(process.execPath, [__filename, chain], { detached: true, stdio: "ignore", env: { ...process.env, STDO_TEST_GENERATION: String(g + 1) } }).unref()
+  if (g < 200) {
+    const next = spawn(process.execPath, [__filename, chain], { detached: true, stdio: "ignore", env: { ...process.env, STDO_TEST_GENERATION: String(g + 1) } })
+    note(join(dirname(chain), "${LEDGER}"), [next.pid])
+    next.unref()
+  }
   process.exit(0)
 })
 setInterval(() => {}, 1000)
@@ -167,11 +251,14 @@ export function fixtureTable(state: string, identityReader = "/bin/ps"): string 
   return bin
 }
 
-/** The agent of the other workspace of `inside`: it starts a further process that stays behind, notes its number and returns. */
+/** The agent of the other workspace of `inside`: it starts a further process that stays behind, notes in the ledger when it started, notes its number and returns. */
 const INNER = `
 const { spawn } = require("node:child_process")
 const { appendFileSync } = require("node:fs")
+const { dirname, join } = require("node:path")
+${NOTE_JS}
 const c = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { detached: true, stdio: "ignore" })
+note(join(dirname(process.argv[2]), "${LEDGER}"), [c.pid])
 c.unref()
 appendFileSync(process.argv[2], c.pid + "\\n")
 `
@@ -195,6 +282,8 @@ export interface Agent {
   readonly present: (way?: "unplaced" | "known" | "retitled" | "fragment" | "ordinary" | "visible", mark?: string) => void
   /** Sets the synthetic marker in the environment of the further process of `retitle` and `ordinary`. */
   readonly marker: (value: string) => void
+  /** Kills, of the processes the ledger notes, those of these numbers, or every one, whose number is still their own (D292); the processes it signalled. */
+  readonly kill: (pids?: readonly number[]) => readonly Owned[]
 }
 
 /**
@@ -239,7 +328,8 @@ export function scriptAgent(ws: Workspace, unwatched = false): Agent {
       else write(join(state, "present"), `${way}\n`)
       write(join(state, "mark"), `${mark ?? ""}\n`)
     },
-    marker: (value) => write(join(state, "marker"), `${value}\n`)
+    marker: (value) => write(join(state, "marker"), `${value}\n`),
+    kill: (only) => killOwned(noted(join(state, LEDGER)).filter((p) => only === undefined || only.includes(p.pid)))
   }
 }
 
@@ -334,17 +424,6 @@ export function fixtureAgent(ws: Workspace, fixtures: string): Fixed {
     open: (at) => write(join(state, `open.${at}`), ""),
     sessions: () => (read("sessions") ?? "").split("\n").filter((l) => l !== ""),
     brief: (at) => read(`brief.${at}.md`)
-  }
-}
-
-/** Kills each process of these numbers that is alive. */
-export function killAll(pids: readonly number[]): void {
-  for (const pid of pids) {
-    try {
-      process.kill(pid, "SIGKILL")
-    } catch {
-      // It ended.
-    }
   }
 }
 

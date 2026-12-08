@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
-import { alive, killAll, scriptAgent, strayLines, type Agent } from "./script_agent.js"
+import { alive, scriptAgent, strayLines, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, until, Workspace, type LogEntry, type Said } from "./scenario_driver.js"
 
 const cli = build()
@@ -83,7 +83,7 @@ describe("S14 a session is over when the framework has ended it", () => {
           expect(refused.out).toContain(String(running.pid))
         }
       }
-      process.kill(running.pid, signal)
+      running.signal(signal)
       const ran: Said = await running.ended
       const log = ws.log()
       expect(ran.code, ran.out).toBe(code)
@@ -104,7 +104,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     agent.does("ignore")
     const running = ws.start(["run", ws.root])
     await until(() => agent.agents().length === 1 && agent.further().length === 1 && !alive(agent.agents()[0] ?? -1) && alive(agent.further()[0] ?? -1), 60)
-    process.kill(running.pid, "SIGINT")
+    running.signal("SIGINT")
     const ran: Said = await running.ended
     const log = ws.log()
     expect(ran.code, ran.out).toBe(130)
@@ -209,7 +209,7 @@ describe("S14 a session is over when the framework has ended it", () => {
     running.kill()
     await running.ended
     const left = [...agent.agents(), ...agent.further()]
-    killAll(left)
+    agent.kill(left)
     await until(() => left.every((pid) => !alive(pid)), 30)
     agent.does("fail")
     const yes = await ws.answer("yes")

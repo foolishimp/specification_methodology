@@ -14,6 +14,9 @@
  * alone. A session the framework should not start finds no fixed files, fails,
  * and shows in the log.
  *
+ * The full check runs this file alone, after the other tests: its one hook is
+ * the whole scenario, and their load slows it past its guard (D290).
+ *
  * @uses C14 C5 C6
  * @is REQ-VERIFY-002 REQ-VERIFY-003 REQ-FLOW-004 REQ-FLOW-005 REQ-ALG-005 REQ-ALG-012
  */

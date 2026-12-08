@@ -16,7 +16,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { alive, killAll, scriptAgent, type Agent } from "./script_agent.js"
+import { alive, scriptAgent, type Agent } from "./script_agent.js"
 import { build, clean, S1_TICKET, temporary, Workspace, write } from "./scenario_driver.js"
 
 let given: { readonly args: readonly string[]; readonly code: number; readonly out: string }[] = []
@@ -64,7 +64,7 @@ beforeAll(async () => {
 }, 240_000)
 
 afterAll(() => {
-  killAll([...agent.agents(), ...agent.further(), ...agent.inner()])
+  agent.kill()
   clean()
 })
 
