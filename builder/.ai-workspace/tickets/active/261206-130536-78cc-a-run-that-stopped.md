@@ -30,3 +30,7 @@ Open for the build session:
 - framework: resolved user yes at product on 220f36fa67bdf7229e3b7694514b26d173ee676b
 - framework: resolved user yes at requirements on 220f36fa67bdf7229e3b7694514b26d173ee676b
 - framework: delivered write-specification for the user's decision at 260858225a522e1c537fdd22cd0b4f014e60bb19 (2026-12-08T03:05:58.215Z)
+- framework: resolved user yes at intent on 260858225a522e1c537fdd22cd0b4f014e60bb19
+- framework: resolved user yes at product on 260858225a522e1c537fdd22cd0b4f014e60bb19
+- framework: resolved user yes at requirements on 260858225a522e1c537fdd22cd0b4f014e60bb19
+- framework: ruling on 260858225a522e1c537fdd22cd0b4f014e60bb19: The owner approved on 8 Dec 2026 the amendment of the sentence in FLOWS.md on what an unfound process writes: it is put to the user until the step's result is committed (D288). No other word of the intent, the product definition or the requirements changes on this ticket.
