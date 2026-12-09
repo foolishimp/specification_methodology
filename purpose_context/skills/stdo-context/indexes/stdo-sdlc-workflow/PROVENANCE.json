@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "2559ec6f1595c56aa0aa70a85aa3856a4804705c10e40f35114df0d0d83dc5df",
-    "INDEX.json": "7ee7f17f1ac563b29ef7459bb00555fd3999caa21eaf48f6e61f4c9f0dccd8a0",
+    "GROUNDS.json": "0a72872e7240998c5e457e5c835b8a664517177a17975ce1cd0e92e40defb0e3",
+    "INDEX.json": "47df22912a684ec1ef631d93870e0551580bcc6f162b2751371d7e0ff1f06936",
     "PURPOSE.json": "11fae2a74430e29c23efff844ace052c26b0ff6f2d3c5bd06be03feb21781a2e",
     "SOURCE-DELTA.json": "0fc3fb84f2d62c4d31ec7f06fba89a0eee2b16290a84f8509a75703f771fc22b",
-    "SOURCES.json": "8803c734b917a874d4d5e07a8d87e01579037d730a211a42ce159fb268586c21"
+    "SOURCES.json": "c593cfec57983e737b94e8759418ac67af6f82769726b8d50c2c29f27d04b171"
   },
   "index_id": "stdo-sdlc-workflow",
   "inputs": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "4f45312556cd8938e8939245a3445acb5d5fc153fb80e2b0ae80a1752bcb2fcf",
-    "index_sha256": "11cd4cd3b7317c0dd873b3585c618a9724a375d9c2a877909db9def3856e5366",
+    "corpus_sha256": "160a774252c4ea14cdb87d87dbf9a3005e254d61afad1ed45936a7b072e36003",
+    "index_sha256": "2d3083b5d1d69d6f8a1f090df3f5b1d9486a1a35926f051812ea9f974bc1062f",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 41,
     "semantic_coverage": "unassessed",
@@ -49,8 +49,8 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "a63699cb0df06e45c102d9f6a15435304875664dcf0bf8bfad4372382c1f9b07",
-    "uri": "stdo://releases/v3.3.0-rc.28/"
+    "manifest_sha256": "df8322254d7f9e925c6368eaf0551aebed1cbf6f7f88cd03e2348e161d4cb566",
+    "uri": "stdo://releases/v3.3.0-rc.29/"
   },
   "profile": "purpose-context.grounded-provenance/1",
   "semantic_coverage": "unassessed"
