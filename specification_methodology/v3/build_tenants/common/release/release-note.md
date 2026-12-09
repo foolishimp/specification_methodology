@@ -293,7 +293,11 @@ admitted work item, in this order:
   semantic sufficiency.
 - The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
   their bootstrap block's entrypoint item, as
-  [How an actor reads the method, since 3.1.0](#how-an-actor-reads-the-method-since-310) states. The Product Definition
+  [How an actor reads the method, since 3.1.0](#how-an-actor-reads-the-method-since-310) states. Their block gains
+  an item: after an edit to the Product's pages, run
+  `stdo record-names --definition <definition> --write`, then
+  `stdo check-references --definition <definition>`, and commit when the
+  check reports no breach. The Product Definition
   template names its schema by identity, as
   [Changes to the manager](#changes-to-the-manager) states.
 
@@ -355,6 +359,9 @@ admitted work item, in this order:
   shell open, and writes a launcher that runs the manager on the recipe's
   store; a later shell reaches the install through it by the block that
   follows the recipe, and the Skills installer takes it as the manager.
+  The recipe stops before it downloads anything where an earlier run's
+  manager environment or companion directory exists, and a reader with
+  nothing installed sets the version from this release note's title.
 
 Three requirements of this method's source project change. SDLC-08 requires
 each shipped frame to be a declaration with the parts of the minimal frame
@@ -635,8 +642,12 @@ templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
 into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this
 release receives its block, with the new entrypoint item: where its two
 files carry the block of 3.1.0, `stdo bootstrap --dry-run` reports that it
-would update both. A Product on an earlier basis receives that release's
-block, and this release's wording only when it adopts this release. On
+would update both. That block also gains an item that tells the actor,
+after an edit to the Product's pages, to run
+`stdo record-names --definition <definition> --write`, then
+`stdo check-references --definition <definition>`, and to commit when the
+check reports no breach. A Product on an earlier basis receives that
+release's block, and this release's wording only when it adopts this release. On
 3.1.0, where the files hold the block the 3.1.0 manager wrote, which is that
 release's block, the dry run reports both files unchanged. Some 2.4 and 2.5
 releases, among them v2.5.0-rc.4, carry an earlier block: where a Product on

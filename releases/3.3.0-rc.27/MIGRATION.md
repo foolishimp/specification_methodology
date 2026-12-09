@@ -23,8 +23,12 @@ run reports that it would update both files where they hold the block the
 3.1.0 manager wrote. After the Product adopts this cut, the dry run reports
 that it would update both files, because the block's entrypoint item
 changed; `stdo bootstrap` replaces only the text between the block's
-markers. The manager refuses to bootstrap from a basis that is not
-installed and verified, so run `stdo sync --definition <definition>` first.
+markers. The block also gains an item: after an edit to the Product's
+pages, run `stdo record-names --definition <definition> --write`, then
+`stdo check-references --definition <definition>`, and commit when the
+check reports no breach. The manager refuses to bootstrap from a basis
+that is not installed and verified, so run
+`stdo sync --definition <definition>` first.
 
 A heading's anchor no longer starts with its number. Reference binding
 applies to a Product's pages once the Product records its adoption at
