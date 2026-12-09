@@ -10,18 +10,24 @@ An authority is one of four kinds, written as the opening words of the claim's `
    Where a section that stands on kind 1 or 2 later holds a further change of meaning that no rule, recorded decision
    or accepted part covers, its authority is kind 4 by its opening words, names exactly that part after
    "; not covered: ", and then gives the section's earlier authority, byte for byte, after "; the rest stands on: ",
-   so what the owner accepted or decided for the section stays visible and is not extended (further()). At
-   3.3.0-rc.27 four claims stand on kind 4 so: Getting Started's New Project, repaired after the clean-machine check
-   of 3.3.0-rc.26, the two sections that give its launcher as the manager, and the release note's sentence on it.
-   At 3.3.0-rc.28, after an independent review of 3.3.0-rc.27 and a reading of each frame task against the
-   predecessor's (rc.28-work/frame-task-reading.txt), thirteen claims stand on kind 4 so: those four, the release
-   note's part extended by its sentence on New Project's stop before any download and the version taken from the
-   note's title (the earlier part kept as written, then the new part); COORDINATED_HANDOFF's Review Flow From The
-   Selected Basis, whose prohibition is widened; and eight frame tasks whose successor task drops, adds or reattaches
-   words beyond the change of mood that REFERENCE_FRAME, Minimal frame declaration gives an Evaluation Family
-   (questions, predicates and a closed result algebra). The other five frame tasks change mood only and stand on
-   P1-a with that rule. stdo-review's Evaluate and stdo-ticket's Procedure, conserved at 3.3.0-rc.27 on Reference
-   binding, are superseded on SPEC_METHOD, Citing and checking, the rule of the reference check each now applies.
+   so what the owner accepted or decided for the section stays visible and is not extended. At 3.3.0-rc.27 four
+   claims stood on kind 4 so: Getting Started's New Project, repaired after the clean-machine check of 3.3.0-rc.26,
+   the two sections that give its launcher as the manager, and the release note's sentence on it. At 3.3.0-rc.28,
+   after an independent review of 3.3.0-rc.27 and a reading of each frame task against the predecessor's
+   (rc.28-work/frame-task-reading.txt), thirteen claims stood on kind 4 so: those four, the release note's part
+   extended by its sentence on New Project's stop before any download and the version taken from the note's title
+   (the earlier part kept as written, then the new part); COORDINATED_HANDOFF's Review Flow From The Selected Basis,
+   whose prohibition is widened; and eight frame tasks whose successor task drops, adds or reattaches words beyond
+   the change of mood that REFERENCE_FRAME, Minimal frame declaration gives an Evaluation Family (questions,
+   predicates and a closed result algebra). The other five frame tasks change mood only and stand on P1-a with that
+   rule. stdo-review's Evaluate and stdo-ticket's Procedure, conserved at 3.3.0-rc.27 on Reference binding, are
+   superseded on SPEC_METHOD, Citing and checking, the rule of the reference check each now applies.
+   The owner settled those thirteen on 9 Dec 2026 (T-009, row 12y). Twelve are accepted, and each cites that row:
+   the part that was not covered follows "; accepted: " as written, and the section's earlier authority follows
+   "; the rest stands on: " byte for byte (accepted_further()). The thirteenth, frame member-build-assess's task, was
+   re-entered: the task states again, as the predecessor's did, that the assessment is made "without self-review
+   standing in for independent review", so it changes mood only and stands on P1-a with Minimal frame declaration.
+   No claim stands on kind 4 now.
 
 The table is read in order: PATTERNS over the claim's kind, disposition and comparison first, then KEYS by claim key.
 At 3.3.0-rc.28 the pattern that gave every frame task P1-a is replaced by the 13 frame tasks' keys.
@@ -35,6 +41,8 @@ RULE, DECISION, FACT = 'rule of the method: ', 'owner decision: ', 'mechanical f
 OWNER = 'no rule or recorded decision found: for the owner'
 ACCEPTED = DECISION + 'T-009, row 12v (8 Dec, "accept all": the 13 changes of meaning no rule or earlier '\
     'decision covered)'
+ACCEPTED_12Y = DECISION + 'T-009, row 12y (9 Dec, "go with the recommendations": 12 of the 13 changes of meaning no '\
+    'rule, earlier decision or accepted part covered at 3.3.0-rc.28)'
 
 RB = RULE + 'SPEC_METHOD, Reference binding'
 CC = RULE + 'SPEC_METHOD, Citing and checking'
@@ -71,10 +79,11 @@ def accepted(part):
 REST = '; the rest stands on: '
 
 
-def further(part, earlier):
+def accepted_further(part, earlier):
     """A further change of meaning in a section that stands on `earlier`, which no rule, recorded decision or accepted
-    part covers: kind 4, naming the part, with the earlier authority kept byte for byte after REST."""
-    return f'{OWNER}; not covered: {part}{REST}{earlier}'
+    part covered, accepted by the owner on 9 Dec 2026: the part, with the earlier authority kept byte for byte after
+    REST."""
+    return f'{ACCEPTED_12Y}; accepted: {part}{REST}{earlier}'
 
 
 PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or None, authority)
@@ -96,8 +105,6 @@ FRAME_FURTHER = {  # a frame task whose successor drops, adds or reattaches word
                  'the core result values", which the successor task does not ask, and its "what the step may and may '
                  'not do before its contract is admitted", which the successor task narrows to whether an admitted '
                  'contract activates entry',
-    'member-build-assess': 'the predecessor task\'s "without self-review standing in for independent review", which '
-                           'the successor task does not state',
     'stale-summary': 'the predecessor task\'s resumption sources, "the selected ticket, sprint entry or run contract", '
                      'which the successor task does not name',
     'ac-task-a': 'two tests the successor task names and the predecessor, which asked to write both records, did not: '
@@ -130,7 +137,7 @@ KEYS = {
                                     'retarget, the `urn:` schema and the bootstrap block from the basis are T-009, '
                                     'owner rulings 3 and 4'),
     # sections whose meaning changes
-    P + 'COORDINATED_HANDOFF.md, Review Flow From The Selected Basis': further(
+    P + 'COORDINATED_HANDOFF.md, Review Flow From The Selected Basis': accepted_further(
         'the prohibition widened from "a 3.0.4 skill" to any loaded skill, from "an older Product-selected method" to '
         'the method the Product selects, including one older than the skill\'s own release, and from "the '
         'candidate\'s" review cadence or optional priority policy to "a candidate method\'s"',
@@ -138,17 +145,17 @@ KEYS = {
     P + 'GETTING_STARTED.md, Using STDO': RB + '; ' + P4.removeprefix(DECISION),
     P + 'GETTING_STARTED.md, Get Ready To Work': accepted('the added Prerequisites: one CPython, how to get it, '
                                                        '`STDO_PYTHON` and the guard that stops without it'),
-    P + 'GETTING_STARTED.md, Existing STDO-Governed Project': further(
+    P + 'GETTING_STARTED.md, Existing STDO-Governed Project': accepted_further(
         'for an install that New Project made, New Project\'s block that reaches the install run first and the '
         'launcher New Project writes, `"$STDO_LAUNCHER"`, given to `read_basis.py check` as the manager, without '
         '`--store`',
         accepted('read-only verification by `read_basis.py check` in place of `stdo status --verify`, so the member '
                  'inventory no longer enters the actor context')),
-    P + 'GETTING_STARTED.md, Install Current Host Bindings': further(
+    P + 'GETTING_STARTED.md, Install Current Host Bindings': accepted_further(
         'for an install that New Project made, the launcher New Project writes, `"$STDO_LAUNCHER"`, as the manager '
         'the Skills installer binds', P4),
     P + 'GETTING_STARTED.md, Choose And Consume Task Context': RB,
-    P + 'GETTING_STARTED.md, New Project': further(
+    P + 'GETTING_STARTED.md, New Project': accepted_further(
         '`STDO_VERSION` set by hand from the version in the release note\'s title, the plugin\'s manifest read only '
         'where the plugin is at hand; the recipe run in a subshell; its stop, with a message, before any download '
         'where the manager environment or the companion directory exists; the launcher the recipe writes; and the '
@@ -171,7 +178,7 @@ KEYS = {
     D + 'stdo-work/SKILL.md, Construct And Prove': CC,
     D + 'stdo-work/SKILL.md, Return': TE,
     'release/release-note.md, STDO 3.1.0-rc.3': P1D,
-    'release/release-note.md, Corrected method': further(
+    'release/release-note.md, Corrected method': accepted_further(
         'the sentence of Changes to the plugin that states New Project\'s recipe in a subshell, the launcher it '
         'writes and the block by which a later shell reaches the install; and the sentence after it, which states '
         'that the recipe stops before it downloads anything where an earlier run\'s manager environment or '
@@ -207,7 +214,7 @@ KEYS = {
     S + 'templates/AGENTS_TEMPLATE.md, STDO Bootstrap': BOOT,
     S + 'templates/CLAUDE_TEMPLATE.md, STDO Bootstrap': BOOT,
     # frame tasks
-    **{f'frame {f}: task': (further(FRAME_FURTHER[f], P1A) if f in FRAME_FURTHER else MOOD) for f in (
+    **{f'frame {f}: task': (accepted_further(FRAME_FURTHER[f], P1A) if f in FRAME_FURTHER else MOOD) for f in (
         'ac-task-a', 'acceptance-release', 'binding', 'bootstrap', 'configuration', 'dm-task-d', 'eb-task-d',
         'member-build-assess', 'product-composition', 'rf-task-a', 'rf-task-b', 'stale-summary', 'traversal-task-f')},
     S + 'templates/README.md, Standards Templates': accepted('the added table of every template and where it goes (REPAIR11 '
@@ -243,7 +250,8 @@ PLACES = {  # ticket -> words that locate each cited owner decision in it
     'T-008': ['| P1-a |', '| P1-d |', '| P1-e |', '| P4 |', '| B6 |', 'everything on 3.3 released', '| B7c |',
               '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |',
               'They stay separately available, pinned'],
-    'T-009': ['| owner ruling 3 |', '| owner ruling 4 |', '| 12p. ', '| 12v. ', '"accept all"', 'the section reader'],
+    'T-009': ['| owner ruling 3 |', '| owner ruling 4 |', '| 12p. ', '| 12v. ', '"accept all"', '| 12y. ',
+              '"go with the recommendations"', 'the section reader'],
 }
 
 
