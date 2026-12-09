@@ -58,7 +58,10 @@ claims whole. Otherwise every derived
 claim needs a judgment in --judgments, keyed by claim key, and every judgment a derived claim: a
 missing or extra judgment refuses. Each claim carries the authority claim_authority.py gives it: a
 rule of the method, a recorded owner decision, a mechanical fact, or none found, for the owner; a
-claim the table gives none refuses. No Product-owner acceptance is recorded.
+claim the table gives none refuses. Before it writes --out, byte_claims.py tests every sentence of the
+statements that says bytes, lines, text, fields or files are the same against the two trees and the
+manager's assets, and refuses where one fails or names its lines only in prose. No Product-owner
+acceptance is recorded.
 """
 import argparse
 import difflib
@@ -185,6 +188,13 @@ TOKEN = re.compile(r'⟦([^#⟧|?]+)#(\d+)\|')
 
 def _authority_module():
     spec = importlib.util.spec_from_file_location('claim_authority', Path(__file__).resolve().parent / 'claim_authority.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _byte_claims_module():
+    spec = importlib.util.spec_from_file_location('byte_claims', Path(__file__).resolve().parent / 'byte_claims.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -463,6 +473,12 @@ def main():
                     **{k: c[k] for k in ('predecessor_sources', 'successor_sources', 'hunks', 'only_headings_inserted',
                                          'source_difference', 'predecessor_task_kept_as_qualification_task')
                        if k in c}})
+    byte_claims = _byte_claims_module()
+    checked = byte_claims.check(out, pred, succ, manager, args.predecessor_assets, conserved)
+    if checked['failures']:
+        print(byte_claims.report(checked))
+        print(f'refused: {len(checked["failures"])} byte claims fail (byte_claims.py)')
+        return 2
     value = {'kind': 'stdo.successor-dispositions/2',
              'predecessor': {'cut': 'specification_methodology/v3.1.0-rc.3',
                              'tag_object': '61344ea9035ecdce5dbd544b212eebc487c1edff',
@@ -478,6 +494,11 @@ def main():
                          'no acceptance is recorded',
              'derivation': {'tool': 'derive_dispositions.py', 'tool_sha256': sha(Path(__file__).read_bytes()),
                             'authority_table_sha256': sha((Path(__file__).resolve().parent / 'claim_authority.py').read_bytes()),
+                            'byte_claims_sha256': sha((Path(__file__).resolve().parent / 'byte_claims.py').read_bytes()),
+                            'byte_claims': {'candidates': len(checked['rows']),
+                                            'tested': sum(1 for r in checked['rows'] if r['result'] == 'holds'),
+                                            'declared': sum(1 for r in checked['rows'] if r['result'] == 'declared'),
+                                            'failing': 0},
                             'judgments': str(args.judgments), 'judgments_sha256': sha(args.judgments.read_bytes()),
                             'rule': __doc__.split('DIR is an exported')[1].strip()},
              'claims': out,
