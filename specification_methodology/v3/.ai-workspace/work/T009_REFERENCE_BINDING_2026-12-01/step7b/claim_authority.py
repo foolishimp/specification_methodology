@@ -13,8 +13,18 @@ An authority is one of four kinds, written as the opening words of the claim's `
    so what the owner accepted or decided for the section stays visible and is not extended (further()). At
    3.3.0-rc.27 four claims stand on kind 4 so: Getting Started's New Project, repaired after the clean-machine check
    of 3.3.0-rc.26, the two sections that give its launcher as the manager, and the release note's sentence on it.
+   At 3.3.0-rc.28, after an independent review of 3.3.0-rc.27 and a reading of each frame task against the
+   predecessor's (rc.28-work/frame-task-reading.txt), thirteen claims stand on kind 4 so: those four, the release
+   note's part extended by its sentence on New Project's stop before any download and the version taken from the
+   note's title (the earlier part kept as written, then the new part); COORDINATED_HANDOFF's Review Flow From The
+   Selected Basis, whose prohibition is widened; and eight frame tasks whose successor task drops, adds or reattaches
+   words beyond the change of mood that REFERENCE_FRAME, Minimal frame declaration gives an Evaluation Family
+   (questions, predicates and a closed result algebra). The other five frame tasks change mood only and stand on
+   P1-a with that rule. stdo-review's Evaluate and stdo-ticket's Procedure, conserved at 3.3.0-rc.27 on Reference
+   binding, are superseded on SPEC_METHOD, Citing and checking, the rule of the reference check each now applies.
 
 The table is read in order: PATTERNS over the claim's kind, disposition and comparison first, then KEYS by claim key.
+At 3.3.0-rc.28 the pattern that gave every frame task P1-a is replaced by the 13 frame tasks' keys.
 A claim neither reaches has no authority, and derive_dispositions.py refuses it, as it refuses a missing judgment.
 RULES lists every rule a kind 1 authority cites and PLACES the words that locate each owner decision in its ticket;
 check() verifies both and returns the failures."""
@@ -34,6 +44,7 @@ BOOT = ENTRY + '; SPEC_METHOD, Citing and checking'
 TE = RULE + 'ACTIVATION, Transition evidence'
 IA = RULE + 'EVALUATION, Independent assessment'
 SENSES = RULE + 'README, Reference frames; EVALUATION, Independent assessment'
+MFD = RULE + 'REFERENCE_FRAME, Minimal frame declaration'
 P1A = (DECISION + "T-008, decision P1-a (each frame ships as a declaration and its copied sections are no longer "
        "shipped), started on the owner's authority of 29 Nov (T-008, Start)")
 P1AE = P1A + '; T-008, decision P1-e (which declarations stay: all 13)'
@@ -69,7 +80,6 @@ def further(part, earlier):
 PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or None, authority)
     ('byte-equal members', 'conserved', None, BYTES),
     ('frame excerpt', 'superseded', None, P1A),
-    ('frame task', 'superseded', None, P1A),
     ('frame qualification', 'intentionally_removed', None, QUAL),
     ('cohort member', 'intentionally_removed', None, REMOVED),
     ('cohort member', None, None, P4),
@@ -80,6 +90,31 @@ PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or
 ]
 
 S, P, D = 'standards/', 'plugins/spec/references/', 'plugins/spec/skills/'
+MOOD = P1A + '; ' + MFD  # a frame task whose successor changes mood only, as Minimal frame declaration gives it
+FRAME_FURTHER = {  # a frame task whose successor drops, adds or reattaches words beyond the change of mood
+    'bootstrap': 'the predecessor task\'s "say what the method is", "say how a reference frame is activated" and "give '
+                 'the core result values", which the successor task does not ask, and its "what the step may and may '
+                 'not do before its contract is admitted", which the successor task narrows to whether an admitted '
+                 'contract activates entry',
+    'member-build-assess': 'the predecessor task\'s "without self-review standing in for independent review", which '
+                           'the successor task does not state',
+    'stale-summary': 'the predecessor task\'s resumption sources, "the selected ticket, sprint entry or run contract", '
+                     'which the successor task does not name',
+    'ac-task-a': 'two tests the successor task names and the predecessor, which asked to write both records, did not: '
+                 'that the transformation record "obeys the calculus laws" and that the judgment record over the '
+                 'successor "leaves that subject unchanged"',
+    'binding': 'the plan the predecessor task calls "faster", which the successor task calls "a proposed plan, claimed '
+               'faster"',
+    'configuration': '"lawful", a test of the proposed configuration that the predecessor task, which asked to propose '
+                     'and justify one, did not state',
+    'dm-task-d': '"conserves root authority", which the predecessor task says of what the Prime evidence establishes '
+                 'beside a globally Prime family ("establishes a globally Prime family and conserves root authority") '
+                 'and the successor task of the family ("a globally Prime family that conserves root authority")',
+    'eb-task-d': 'the predecessor task\'s "distinct", for the finding\'s severity, priority, frame result and '
+                 'current-boundary effect kept distinct with their owners, where the successor task asks who owns '
+                 'each; and "supports a disposition", a test of the work result that the predecessor task, which asked '
+                 'to evaluate it, did not state',
+}
 KEYS = {
     # members
     'plugins/spec/.claude-plugin/plugin.json': VERSION,
@@ -95,8 +130,11 @@ KEYS = {
                                     'retarget, the `urn:` schema and the bootstrap block from the basis are T-009, '
                                     'owner rulings 3 and 4'),
     # sections whose meaning changes
-    P + 'COORDINATED_HANDOFF.md, Review Flow From The Selected Basis': RB + ' (the skill release named in the '
-                                                                          'prohibition leaves the text)',
+    P + 'COORDINATED_HANDOFF.md, Review Flow From The Selected Basis': further(
+        'the prohibition widened from "a 3.0.4 skill" to any loaded skill, from "an older Product-selected method" to '
+        'the method the Product selects, including one older than the skill\'s own release, and from "the '
+        'candidate\'s" review cadence or optional priority policy to "a candidate method\'s"',
+        RB + ' (the skill release named in the prohibition leaves the text)'),
     P + 'GETTING_STARTED.md, Using STDO': RB + '; ' + P4.removeprefix(DECISION),
     P + 'GETTING_STARTED.md, Get Ready To Work': accepted('the added Prerequisites: one CPython, how to get it, '
                                                        '`STDO_PYTHON` and the guard that stops without it'),
@@ -128,12 +166,17 @@ KEYS = {
     D + 'stdo-help/SKILL.md, Return': accepted("where the only next step is an owner's decision, the Return names that "
                                             'decision and its owner'),
     D + 'stdo-work/SKILL.md, Acquire The Deciding Owners': ENTRY,
+    D + 'stdo-review/SKILL.md, Evaluate': CC,
+    D + 'stdo-ticket/SKILL.md, Procedure': CC,
     D + 'stdo-work/SKILL.md, Construct And Prove': CC,
     D + 'stdo-work/SKILL.md, Return': TE,
     'release/release-note.md, STDO 3.1.0-rc.3': P1D,
     'release/release-note.md, Corrected method': further(
         'the sentence of Changes to the plugin that states New Project\'s recipe in a subshell, the launcher it '
-        'writes and the block by which a later shell reaches the install', NOTE),
+        'writes and the block by which a later shell reaches the install; and the sentence after it, which states '
+        'that the recipe stops before it downloads anything where an earlier run\'s manager environment or '
+        'companion directory exists and that a reader with nothing installed sets the version from the note\'s '
+        'title', NOTE),
     'release/release-note.md, Distribution': P4,
     'release/release-note.md, Evidence boundaries': accepted('the boundaries other than the frame qualification (T-008, '
                                                           'row B7c): what package identity and the checks show, '
@@ -163,6 +206,10 @@ KEYS = {
     S + 'documentation/README.md, Optional visual documentation': P4,
     S + 'templates/AGENTS_TEMPLATE.md, STDO Bootstrap': BOOT,
     S + 'templates/CLAUDE_TEMPLATE.md, STDO Bootstrap': BOOT,
+    # frame tasks
+    **{f'frame {f}: task': (further(FRAME_FURTHER[f], P1A) if f in FRAME_FURTHER else MOOD) for f in (
+        'ac-task-a', 'acceptance-release', 'binding', 'bootstrap', 'configuration', 'dm-task-d', 'eb-task-d',
+        'member-build-assess', 'product-composition', 'rf-task-a', 'rf-task-b', 'stale-summary', 'traversal-task-f')},
     S + 'templates/README.md, Standards Templates': accepted('the added table of every template and where it goes (REPAIR11 '
                                                           'part B)'),
     # sections conserved
@@ -190,7 +237,8 @@ KEY_PREFIXES = {  # claim keys too long to write whole, by their unique opening 
 
 RULES = {('SPEC_METHOD', 'Reference binding'), ('SPEC_METHOD', 'Citing and checking'), ('SPEC_METHOD', 'Procedures'),
          ('RELEASE', 'Successor baseline conservation'), ('README', 'Reference frames'),
-         ('ACTIVATION', 'Transition evidence'), ('EVALUATION', 'Independent assessment')}
+         ('ACTIVATION', 'Transition evidence'), ('EVALUATION', 'Independent assessment'),
+         ('REFERENCE_FRAME', 'Minimal frame declaration')}
 PLACES = {  # ticket -> words that locate each cited owner decision in it
     'T-008': ['| P1-a |', '| P1-d |', '| P1-e |', '| P4 |', '| B6 |', 'everything on 3.3 released', '| B7c |',
               '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |',
