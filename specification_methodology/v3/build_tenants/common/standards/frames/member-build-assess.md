@@ -4,7 +4,7 @@ Form: [REFERENCE_FRAME, Minimal frame declaration](../REFERENCE_FRAME.md#minimal
 
 ## Evaluation Family
 
-For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.
+For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators, without self-review standing in for independent review.
 
 Result: the member with its family table, and its assessment against the discriminators ([FOUNDATIONS, Foundation to law](../FOUNDATIONS.md#foundation-to-law); [CONFORMANCE, Discriminator coverage](../CONFORMANCE.md#discriminator-coverage); [EVALUATION, Return of a reconstruction](../EVALUATION.md#return-of-a-reconstruction)).
 

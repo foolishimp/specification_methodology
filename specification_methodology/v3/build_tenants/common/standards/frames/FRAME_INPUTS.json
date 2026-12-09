@@ -486,7 +486,7 @@
         {
           "owner": "standards/README.md",
           "anchor": "frame-index",
-          "section_sha256": "545e16e2a5a558fc8e9ef7fd4ae8d15552569f8866ac135c32eaee5397cdd777"
+          "section_sha256": "da0e7b70a97d9b1bf13776853fceb4b4fa7692e03c312d3cd6343e954b7fc74c"
         },
         {
           "owner": "standards/ACTIVATION.md",
@@ -4880,9 +4880,9 @@
     {
       "id": "member-build-assess",
       "path": "standards/frames/member-build-assess.md",
-      "bytes": 5087,
-      "sha256": "53cf9c7347463f8ab31260c7551b71c3cfae57f95622f975a0768ea9061fb382",
-      "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators.",
+      "bytes": 5143,
+      "sha256": "e223741846b3f59426d7e98bc107e4e84a7954a56781d9f16ab7f427c5f786b5",
+      "task": "For one member of this corpus, built or assessed: whether its family table has the required format with premises, consequences, choices and pillars; whether each rule has one owner, with rivals referring or refining; whether each predecessor claim has its disposition; and which result the member takes against the local CONFORMANCE discriminators, without self-review standing in for independent review.",
       "qualification_task": "Build or assess one member of this corpus: state its family table in the required format with premises, consequences, choices and pillars, keep one owner per rule with rivals referring or refining, dispose its predecessor claims, and assess it against the local CONFORMANCE discriminators without self-review standing in for independent review.",
       "scope": "The owning sections for the foundation-to-law table format and family index, authority kinds, imports between members, the core result algebra, independent assessment and review results, successor dispositions, and the coverage of the common conformance discriminators.",
       "qualification": "not qualified in this form",
@@ -4967,7 +4967,7 @@
         "routes_bytes": 264007,
         "read_first_bytes": 17804,
         "binds_outside_routes_bytes": 46237,
-        "adopt_alone_bytes": 38288
+        "adopt_alone_bytes": 38344
       },
       "result": {
         "text": "the member with its family table, and its assessment against the discriminators",
