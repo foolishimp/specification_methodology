@@ -171,12 +171,17 @@ The method keeps the rule in its own payload:
 A Product governed on an earlier basis moves to this release under its own
 admitted work item, in this order:
 
-1. From another version line, set `constitution.stdo.selector` to this
-   line's selector, `stdo://channels/3.3.0`, by hand, as
+1. First run `stdo sync --definition <definition>`: where the selected
+   store does not hold the Product's current basis, as a fresh store does
+   not, it installs that basis, which `stdo adopt` reads and refuses when
+   it is not installed. From another version line, set
+   `constitution.stdo.selector` to this line's selector,
+   `stdo://channels/3.3.0`, by hand, as
    [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
-   binds it, since `stdo adopt` resolves within the selector's line; then
+   binds it, since `stdo adopt` resolves within the selector's line. Then
    `stdo adopt --definition <definition> --dry-run`,
-   `stdo adopt --definition <definition>` with the plan's digest and
+   `stdo adopt --definition <definition> --accept-plan-sha256 <digest>`,
+   where `<digest>` is the `plan_sha256` the dry run printed, and
    `stdo sync --definition <definition>` move and install the basis.
 2. Run `stdo check-references --definition <definition>`. Until the
    Product records adoption it measures the pages, lists each breach and
@@ -192,10 +197,17 @@ admitted work item, in this order:
    the line names after it, or the one the map gives; a number on a line
    that names no member is told to name one.
 4. Repair every other breach by name: the basis is called the basis, and
-   an exact identity moves to its one binding place. Read each note once;
-   where one is a real citation, write the heading, row or id it stands
-   for, as its message says.
-5. Record the adoption at `constitution.stdo.adopted`, run
+   an exact identity moves to its one binding place. A definition made
+   from the 3.1.0 template holds
+   `"entrypoint": "#/constitution/entrypoints/0"` under
+   `constitution.agent_bootstrap`, a JSON Pointer to the member's index,
+   which the check reports as an `ordinal` breach: name the member by its
+   `uri`, `"entrypoint": "standards/frames/bootstrap.md"`, as this
+   release's template does. Read each note once; where one is a real
+   citation, write the heading, row or id it stands for, as its message
+   says.
+5. Record the adoption, `"adopted": ["reference-binding"]` in
+   `constitution.stdo`, run
    `stdo record-names --definition <definition> --write`, then
    `stdo check-references --definition <definition>`, which is now a
    predicate over the pages. The move is done when it reports 0 breaches;
@@ -712,7 +724,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 325,830 words, 80 files |
+| whole payload | 456,324 words, 77 files | 325,917 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 292,148 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,910 words, 15 frames |
 

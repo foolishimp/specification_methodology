@@ -5,7 +5,9 @@ Existing installations and receipts are preserved; install this candidate in
 a fresh, explicitly selected store.
 
 The entry point `standards/frames/bootstrap.md` keeps its path, so a Product
-Definition that names it needs no change of entry point. A frame file now
+Definition that names it by its `uri` needs no change of entry point; one
+that names it by its index in `constitution.entrypoints`, as a definition
+made from the 3.1.0 template does, is repaired in step 4. A frame file now
 holds a declaration, not the text of its sections. A consumer, tool or index
 that read section text out of a frame file must follow the frame's routes to
 the owning sections of the same cut. Adopt a frame in the senses that the
@@ -36,10 +38,16 @@ applies to a Product's pages once the Product records its adoption at
 under its own admitted work item, as the release note's section "Moving an
 existing Product" gives it:
 
-1. Move and install the basis: from another version line, set
-   `constitution.stdo.selector` by hand; then
-   `stdo adopt --definition <definition> --dry-run`,
-   `stdo adopt --definition <definition>` with the plan's digest, and
+1. Move and install the basis. First run
+   `stdo sync --definition <definition>`: where the selected store does
+   not hold the Product's current basis, as a fresh store does not, it
+   installs that basis, which `stdo adopt` reads and refuses when it is
+   not installed. From another version line, set
+   `constitution.stdo.selector` by hand to this line's selector,
+   `stdo://channels/3.3.0`. Then run
+   `stdo adopt --definition <definition> --dry-run`, then
+   `stdo adopt --definition <definition> --accept-plan-sha256 <digest>`,
+   where `<digest>` is the `plan_sha256` the dry run printed, and
    `stdo sync --definition <definition>`.
 2. Run `stdo check-references --definition <definition>`. Until the
    Product records adoption it measures the pages, lists each breach and
@@ -51,8 +59,14 @@ existing Product" gives it:
    plugin pages, to the page, heading and anchor that hold its section now.
    The check's messages give that heading; a section number on a line that
    names no member is told to name one.
-4. Repair every other breach by name.
-5. Record the adoption at `constitution.stdo.adopted`, run
+4. Repair every other breach by name. A definition made from the 3.1.0
+   template holds `"entrypoint": "#/constitution/entrypoints/0"` under
+   `constitution.agent_bootstrap`, a JSON Pointer to the member's index,
+   which the check reports as an `ordinal` breach: name the member by its
+   `uri`, `"entrypoint": "standards/frames/bootstrap.md"`, as this
+   release's template does.
+5. Record the adoption, `"adopted": ["reference-binding"]` in
+   `constitution.stdo`, run
    `stdo record-names --definition <definition> --write`, then
    `stdo check-references --definition <definition>`, which is now
    a predicate over the pages and passes with no breach. After editing
