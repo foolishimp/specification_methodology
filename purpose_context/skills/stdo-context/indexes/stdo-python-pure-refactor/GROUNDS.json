@@ -1,8 +1,8 @@
 {
   "index_id": "stdo-python-pure-refactor",
   "method": {
-    "manifest_sha256": "c56a04174acf9d52d6fe94bae412618283a3f23d35f7ee2172fce355376c46ab",
-    "uri": "stdo://releases/v3.3.0-rc.27/"
+    "manifest_sha256": "a63699cb0df06e45c102d9f6a15435304875664dcf0bf8bfad4372382c1f9b07",
+    "uri": "stdo://releases/v3.3.0-rc.28/"
   },
   "profile": "purpose-context.grounds/1",
   "rules": {
@@ -368,18 +368,18 @@
         "start_line": 1245
       },
       {
-        "end_line": 997,
+        "end_line": 1000,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 949
+        "start_line": 952
       },
       {
-        "end_line": 1031,
+        "end_line": 1034,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 999
+        "start_line": 1002
       }
     ],
     "C10": [
@@ -1583,11 +1583,11 @@
         "start_line": 717
       },
       {
-        "end_line": 882,
+        "end_line": 885,
         "heading": "Outcome conservation",
         "sha256": "52362032880bde17fc001474ce009ecf0009fb351e817a38d2676390a9826a24",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 795
+        "start_line": 798
       }
     ],
     "O05": [
@@ -1781,45 +1781,45 @@
     ],
     "S02": [
       {
-        "end_line": 997,
+        "end_line": 1000,
         "heading": "Universal intake triage",
         "sha256": "8a15844c7fed8773ecd159027d851af6ed91eef26a5a54f4ad47cd3205c391f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 949
+        "start_line": 952
       },
       {
-        "end_line": 1031,
+        "end_line": 1034,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 999
+        "start_line": 1002
       }
     ],
     "S03": [
       {
-        "end_line": 1031,
+        "end_line": 1034,
         "heading": "Change classes",
         "sha256": "256cc8a17e59652d2fed08a8da511e1c650523306f8a876ef3ceb614947b52f2",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 999
+        "start_line": 1002
       }
     ],
     "S04": [
       {
-        "end_line": 1138,
+        "end_line": 1141,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1033
+        "start_line": 1036
       }
     ],
     "S05": [
       {
-        "end_line": 1138,
+        "end_line": 1141,
         "heading": "Computed classification and treatment",
         "sha256": "e5ab838ac2dec3dc2b289bf6534d0f66049606cbd40473e0987314791eb0b4f9",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1033
+        "start_line": 1036
       }
     ],
     "S06": [
@@ -1831,11 +1831,11 @@
         "start_line": 566
       },
       {
-        "end_line": 1169,
+        "end_line": 1172,
         "heading": "Consistency gate",
         "sha256": "d925e8c3c1172788786c6262628364d820b6117e39dfe0b6b60cee98e38fefe3",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1140
+        "start_line": 1143
       }
     ],
     "S07": [
@@ -1858,11 +1858,11 @@
     ],
     "S09": [
       {
-        "end_line": 1368,
+        "end_line": 1371,
         "heading": "Ambiguity governance and lifecycle",
         "sha256": "91aecfef21a44df8257933bdc319eb11a7a8db4f556447c2c55618fd8fbb0e99",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1302
+        "start_line": 1305
       }
     ],
     "S10": [
@@ -1876,29 +1876,29 @@
     ],
     "S14": [
       {
-        "end_line": 1749,
+        "end_line": 1752,
         "heading": "Transformation wave",
         "sha256": "80dc38bcaaf913275be28b29d3d7fb7f14b542af5817e16b975efec49db10e04",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1726
+        "start_line": 1729
       }
     ],
     "S15": [
       {
-        "end_line": 1652,
+        "end_line": 1655,
         "heading": "Closure criterion",
         "sha256": "a49c1b8397824ecd08813b76e85cdb652d956d5e51e0445c633f0cd3fab5d5d7",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1627
+        "start_line": 1630
       }
     ],
     "S16": [
       {
-        "end_line": 1818,
+        "end_line": 1821,
         "heading": "Bounded execution in this method",
         "sha256": "38ec73a0de66fad6b0afbb185d72debc958b9e07474b61152214e6e22fe12529",
         "source": "standards/SPEC_METHOD.md",
-        "start_line": 1751
+        "start_line": 1754
       }
     ],
     "U01": [

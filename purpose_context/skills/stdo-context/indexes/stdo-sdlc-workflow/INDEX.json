@@ -1,6 +1,6 @@
 {
-  "corpus_sha256": "d992119b1dbdb3caf542252b6bc7285ecbbea69421d537cb979fdd8dffebb43b",
-  "input_view_sha256": "8cdf6f0bd68f65bc908c7eb6fe5e27af176540cb41285b8da6f0f5cadb35db53",
+  "corpus_sha256": "4f45312556cd8938e8939245a3445acb5d5fc153fb80e2b0ae80a1752bcb2fcf",
+  "input_view_sha256": "46e31b146a80734594589aa02ff043b5618ac1ebda22dd1f1bbed63d85c420f0",
   "profile": "stdo.context-index/1",
   "purpose_id": "sdlc-workflow/1",
   "purpose_sha256": "7dbd6bf85382e847d5f854452955c9a0836abd817a366fcba6f6e7f252f90381",
@@ -233,9 +233,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 997,
+          "end_line": 1000,
           "source_id": "SPEC_METHOD",
-          "start_line": 949
+          "start_line": 952
         }
       ],
       "text": "Triage every substantive discrepancy through the same intake: determine whether it is change, affected Product/scope, lawful change class and re-entry point, downstream surfaces/evidence needing repricing and release-scope impact. A bug, feature, regression or release-blocker label does not license going straight to code, tests or upstream edits. Diagnose across the smallest sufficient applicable frames over the same exact subject/basis; repeating the same analysis under another name adds no causal evidence.",
@@ -297,9 +297,9 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 1031,
+          "end_line": 1034,
           "source_id": "SPEC_METHOD",
-          "start_line": 999
+          "start_line": 1002
         },
         {
           "end_line": 64,
@@ -400,7 +400,7 @@
           "start_line": 190
         },
         {
-          "end_line": 193,
+          "end_line": 195,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 143
         }
@@ -1015,7 +1015,7 @@
           "start_line": 1206
         },
         {
-          "end_line": 193,
+          "end_line": 195,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 143
         }
@@ -1294,17 +1294,17 @@
       "precedence": [],
       "source_refs": [
         {
-          "end_line": 193,
+          "end_line": 195,
           "source_id": "SDLC_DEFAULTS",
           "start_line": 143
         },
         {
-          "end_line": 690,
+          "end_line": 693,
           "source_id": "SPEC_METHOD",
           "start_line": 672
         }
       ],
-      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --write`, then `stdo check-references`, repair each breach and read each note once; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
+      "text": "Before renaming, moving or removing a page, heading or id that a page cites, list its citers with `stdo check-references --definition <definition> --cited`, naming the page, the page and heading, or the id. A renamed heading keeps its earlier anchor as an alias on the line directly after it, so no citer changes; `stdo retarget` rewrites the citers of a moved or renamed page. After editing pages and before closing the work, run `stdo record-names --definition <definition> --write`, then `stdo check-references --definition <definition>`, repair each breach and read each note once; the names record that `stdo record-names` writes is the history by which the check judges a heading, page or id renamed or removed.",
       "unknowns": [],
       "when": {
         "all": [],
