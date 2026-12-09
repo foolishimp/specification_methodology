@@ -175,10 +175,12 @@ admitted work item, in this order:
    line's selector, `stdo://channels/3.3.0`, by hand, as
    [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
    binds it, since `stdo adopt` resolves within the selector's line; then
-   `stdo adopt --dry-run`, `stdo adopt` with the plan's digest and
-   `stdo sync` move and install the basis.
-2. Run `stdo check-references`. Until the Product records adoption it
-   measures the pages, lists each breach and each note and exits 0.
+   `stdo adopt --definition <definition> --dry-run`,
+   `stdo adopt --definition <definition>` with the plan's digest and
+   `stdo sync --definition <definition>` move and install the basis.
+2. Run `stdo check-references --definition <definition>`. Until the
+   Product records adoption it measures the pages, lists each breach and
+   each note and exits 0.
 3. Rewrite each citation of a numbered heading or anchor of the earlier
    release to the heading that
    [the heading map](../plugins/spec/references/HEADING_MAP.md) gives: a
@@ -194,7 +196,8 @@ admitted work item, in this order:
    where one is a real citation, write the heading, row or id it stands
    for, as its message says.
 5. Record the adoption at `constitution.stdo.adopted`, run
-   `stdo record-names --write`, then `stdo check-references`, which is now a
+   `stdo record-names --definition <definition> --write`, then
+   `stdo check-references --definition <definition>`, which is now a
    predicate over the pages. The move is done when it reports 0 breaches;
    notes do not fail it.
 
@@ -642,7 +645,8 @@ that it would update both files, and `stdo bootstrap` writes that release's
 block. A basis whose setup templates carry no block, a release before
 2.4.3-rc.2, receives the block of 3.1.0, which the 3.1.0 manager wrote for
 every basis. `stdo bootstrap` refuses a basis that is not installed or does
-not verify, so run `stdo sync` first, as Getting Started does; it also
+not verify, so run `stdo sync --definition <definition>` first, as Getting
+Started does; it also
 refuses setup templates with malformed markers or two different blocks. It
 still replaces only the text between the block's markers, and its result
 names the block's source and digest.

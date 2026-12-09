@@ -680,13 +680,16 @@ included, such as SPEC_METHOD, Procedures. An element, such as a
 requirement, a decision or a table row, is cited by its id.
 
 Before renaming, moving or removing a page, heading or id that a page
-cites, list its citers with `stdo check-references --cited`, naming the
+cites, list its citers with
+`stdo check-references --definition <definition> --cited`, naming the
 page, the page and heading, or the id. A renamed heading keeps each
 earlier name as an alias, an anchor on the one line directly after the
 heading, such as `<a id="units-of-measure"></a><a id="measurement-units"></a>`
 after `## Units and quantities`; each rename adds one. After editing pages
-and before closing the work, run `stdo record-names --write` and `stdo
-check-references`, repair each breach and read each note once; `stdo
+and before closing the work, run
+`stdo record-names --definition <definition> --write` and
+`stdo check-references --definition <definition>`, repair each breach and
+read each note once; `stdo
 retarget` rewrites the citers of a moved page or section (P3, P5).
 
 #### What the rule binds

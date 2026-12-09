@@ -452,7 +452,7 @@ class BootstrapBlockTests(unittest.TestCase):
             )
             definition.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
             empty = Store(root / "empty-store")
-            with self.assertRaisesRegex(StdoError, "run stdo sync first"):
+            with self.assertRaisesRegex(StdoError, "run stdo sync --definition <definition> first"):
                 install_bootstrap(definition, empty)
             self.assertFalse((project / "AGENTS.md").exists())
 

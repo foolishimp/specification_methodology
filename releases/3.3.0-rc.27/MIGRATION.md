@@ -24,7 +24,7 @@ run reports that it would update both files where they hold the block the
 that it would update both files, because the block's entrypoint item
 changed; `stdo bootstrap` replaces only the text between the block's
 markers. The manager refuses to bootstrap from a basis that is not
-installed and verified, so run `stdo sync` first.
+installed and verified, so run `stdo sync --definition <definition>` first.
 
 A heading's anchor no longer starts with its number. Reference binding
 applies to a Product's pages once the Product records its adoption at
@@ -33,10 +33,13 @@ under its own admitted work item, as the release note's section "Moving an
 existing Product" gives it:
 
 1. Move and install the basis: from another version line, set
-   `constitution.stdo.selector` by hand; then `stdo adopt --dry-run`,
-   `stdo adopt` with the plan's digest, and `stdo sync`.
-2. Run `stdo check-references`. Until the Product records adoption it
-   measures the pages, lists each breach and exits 0.
+   `constitution.stdo.selector` by hand; then
+   `stdo adopt --definition <definition> --dry-run`,
+   `stdo adopt --definition <definition>` with the plan's digest, and
+   `stdo sync --definition <definition>`.
+2. Run `stdo check-references --definition <definition>`. Until the
+   Product records adoption it measures the pages, lists each breach and
+   exits 0.
 3. Rewrite each citation of a numbered heading or anchor of 3.1.0 to the
    heading that the heading map, `plugins/spec/references/HEADING_MAP.md`
    in the installed cut, gives: a generated table from each numbered
@@ -46,7 +49,8 @@ existing Product" gives it:
    names no member is told to name one.
 4. Repair every other breach by name.
 5. Record the adoption at `constitution.stdo.adopted`, run
-   `stdo record-names --write`, then `stdo check-references`, which is now
+   `stdo record-names --definition <definition> --write`, then
+   `stdo check-references --definition <definition>`, which is now
    a predicate over the pages and passes with no breach. After editing
    pages, run the same two commands again.
 

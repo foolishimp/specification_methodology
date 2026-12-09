@@ -782,7 +782,7 @@ def _basis_bootstrap_section(
     except StdoError as exc:
         raise StdoError(
             f"Agent bootstrap requires the Product Definition basis {binding.cut} "
-            f"installed and verified; run stdo sync first: {exc}"
+            f"installed and verified; run stdo sync --definition <definition> first: {exc}"
         ) from exc
     if not report["valid"]:
         raise StdoError(

@@ -52,10 +52,12 @@ def _parser() -> argparse.ArgumentParser:
         epilog=(
             "Documentation: an installed release's entry page is standards/README.md, and "
             "plugins/spec/references/GETTING_STARTED.md is its guide to installing and using it; "
-            "`stdo resolve stdo://releases/<cut>/standards/README.md` prints where it is. A Product's "
-            "pages cite places as standards/SPEC_METHOD.md, Citing and checking states: before a rename "
-            "or move, `stdo check-references --cited` lists the citers; after editing pages, "
-            "`stdo record-names --write`, then `stdo check-references`."
+            "`stdo resolve stdo://releases/<cut>/standards/README.md` prints where it is. "
+            "standards/SPEC_METHOD.md, Citing and checking, states how a Product's pages cite places and "
+            "what to run: before a rename or move, "
+            "`stdo check-references --definition <definition> --cited <target>` lists the citers; after "
+            "editing pages, `stdo record-names --definition <definition> --write`, then "
+            "`stdo check-references --definition <definition>`."
         ),
     )
     parser.add_argument(

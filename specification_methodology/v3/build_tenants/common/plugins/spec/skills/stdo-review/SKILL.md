@@ -126,9 +126,11 @@ cannot replace the governing source, ticket's admitted claim or current evidence
   observation. If complexity or repeated failure exceeds the frame's fit,
   return the capability/evidence gap through REFERENCE_FRAME, Diagnostic
   order. Do not prescribe unsupported code or specification changes.
-- Where the candidate edits pages, run `stdo check-references` and bind each
+- Where the candidate edits pages, run
+  `stdo check-references --definition <definition>` and bind each
   breach as a finding; for each page, heading or id it renamed, moved or
-  removed, list the citers with `stdo check-references --cited` and confirm
+  removed, list the citers with
+  `stdo check-references --definition <definition> --cited` and confirm
   each still resolves (SPEC_METHOD, Citing and checking).
 - Check satisfied closure conditions; your review event cannot establish them
   or create an additional closing ceremony.

@@ -97,8 +97,10 @@ uncertainty; a generated context or summary cannot silently change that state.
    `non_closure_conditions`, and `proof_surface`. Record the affected boundary,
    governing authority, dependencies, source ticket, or build tenant where
    applicable. Where the work edits pages, its criteria include that
-   `stdo check-references` reports no breach and that each citer
-   `stdo check-references --cited` listed before a page, heading or id was
+   `stdo check-references --definition <definition>` reports no breach and
+   that each citer
+   `stdo check-references --definition <definition> --cited` listed before
+   a page, heading or id was
    renamed, moved or removed still resolves (SPEC_METHOD, Citing and
    checking).
 
