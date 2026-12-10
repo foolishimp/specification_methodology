@@ -14,7 +14,13 @@ WORDINGS matches it; each candidate must match one of CLASSES, the first that ma
   of the section", "the lead paragraph is byte-identical"), which no comparison can test as written: it fails, and the
   statement is to say "N of the section's M predecessor lines are byte-identical in the successor, in the same
   order" (tested by the longest common subsequence of the two line lists), or quote the part;
-- a candidate no class matches fails, so a new wording of identity cannot pass untested.
+- a candidate no class matches fails, so a new wording of identity cannot pass untested;
+- the class "cited element text" fails a sentence that states the text of an element or part a citation names
+  ("the cited elements and their text are unchanged", "the cited text is the same" or "is unchanged", "the cited
+  elements are the same elements", "their text differs by the ids they gained"): that text lies outside the citing
+  claim's ranges and this tool does not read it. A statement says what happened to the citation, and that what
+  changed in a cited element or part is stated by the claim of the section that holds it, which that claim's own
+  statement and ranges carry (the review of 3.3.0-rc.30, finding A3).
 
 Lines are the lines of a claim's predecessor range and of its successor ranges, in order; a section claim without a
 range is read whole. derive_dispositions.py runs check() on the claims it derives, before it writes the record, and
@@ -50,6 +56,7 @@ WORDINGS = [  # (name, regex): a sentence that matches any is a byte claim candi
     ('a quotation or sentence kept', r'"[^"]+" (?:is|are) kept\b|\bsentence (?:is|are) kept\b'),
     ("in the predecessor's words", r"\bin the predecessor's words\b"),
     ('a predecessor frame copies', r'^The predecessor frame copies\b'),
+    ('cited element or part', r'\bcited (?:elements?|text|parts?)\b|\btheir text differs\b'),
 ]
 
 COUNT = re.compile(r"(\d+) of (?:the |its |the section's |the block's )?(\d+) predecessor lines (?:is|are) "
@@ -377,6 +384,12 @@ def t_manager(ctx, claim, sentence, m):
         f'byte-identical: {ca == cb}, keep each predecessor line: {kept}, add {new}')
 
 
+def t_cited_text(ctx, claim, sentence, m):
+    return False, ('states the text of a cited element or part, which lies outside this claim\'s ranges: say what '
+                   'happened to the citation, and that what changed in a cited element is stated by the claim of the '
+                   'section that holds it')
+
+
 def t_task_kept(ctx, claim, sentence, m):
     frame = claim['predecessor_sources'][0].get('frame')
     old = claim['predecessor_sources'][0].get('text')
@@ -389,6 +402,9 @@ def t_task_kept(ctx, claim, sentence, m):
 
 
 CLASSES = [  # (name, regex, test or None, reason when declared); the first match decides
+    ('cited element text', r'\bcited (?:elements and their text are unchanged|text is unchanged|text is the same|'
+                           r'elements are the same elements)\b|\b[Tt]he cited text is the same\b|'
+                           r'\btheir text differs by the ids they gained\b', t_cited_text, None),
     ('all lines', r'^Every predecessor line of the (?:section|block) is byte-identical in the successor, in the same '
                   r'order\b', t_all_lines, None),
     ('only subheadings', r'^Only subheadings are inserted\b', t_only_subheadings, None),
@@ -423,9 +439,10 @@ CLASSES = [  # (name, regex, test or None, reason when declared); the first matc
      'claims a difference bounded to the form of citations, not an identity of bytes'),
     ('declared: citation referent', r'is now "[^"]+": the same text\b', None,
      'says the new words cite the same text the old words cited, a claim of reference'),
-    ('declared: cited element', r'\bcited (?:elements and their text are unchanged|text is unchanged|text is the same)',
-     None, 'names the text of the cited element, which lies outside this claim\'s ranges; doubtful, for the owner: '
-           'a cited row or list item that gained an id differs from the predecessor in that id'),
+    ('declared: cited element left to its section', r'\b[Ww]hat changed in (?:a|the) cited (?:element|part) is '
+                                                    r'stated by the claim of the section that holds it\b', None,
+     'states no identity of a cited element or part; what changed in it is stated by the claim of the section that '
+     'holds it'),
     ('untestable', r'\b[Ee]very other (?:predecessor )?(?:line|row|field)|\b[Ee]very predecessor row\b|\b[Tt]he rest of '
                    r'the\b|\bother [\w ]+ (?:rules|lines) (?:is|are) byte-identical|\b(?:paragraph|sentence|'
                    r'prohibitions?|row|text)\b[^.;]* (?:is|are) (?:byte-identical|unchanged|kept)\b|\btext unchanged\b'

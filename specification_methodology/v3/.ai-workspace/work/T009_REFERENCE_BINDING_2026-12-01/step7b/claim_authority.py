@@ -28,8 +28,16 @@ An authority is one of four kinds, written as the opening words of the claim's `
    re-entered: the task states again, as the predecessor's did, that the assessment is made "without self-review
    standing in for independent review", so it changes mood only and stands on P1-a with Minimal frame declaration.
    No claim stands on kind 4 now.
+   After the review of 3.3.0-rc.30 (finding A3), six changed citations were put to the owner, because a reading could
+   not settle that each names the element its predecessor named (rc.31-repair-work/s05_resolve.txt). On 10 Dec 2026
+   he ruled (T-009, row 12ab, "yes") that three name the same element as before: IDENTITY, Boundaries and sufficiency
+   claims; DESIGN_MODULE, Foundation to law (F17-R24); TICKETS, Upward propagation check. Each of those three cites
+   that row: the citation follows "; ruled the same element: " and the section's earlier authority follows
+   "; the rest stands on: " byte for byte (ruled_same()). The other three have the dropped citations restored by name
+   in the payload, so they stand on Reference binding as before.
 
-The table is read in order: PATTERNS over the claim's kind, disposition and comparison first, then KEYS by claim key.
+The table is read in order: RULED by claim key first, then PATTERNS over the claim's kind, disposition and comparison,
+then KEYS by claim key.
 At 3.3.0-rc.28 the pattern that gave every frame task P1-a is replaced by the 13 frame tasks' keys.
 A claim neither reaches has no authority, and derive_dispositions.py refuses it, as it refuses a missing judgment.
 RULES lists every rule a kind 1 authority cites and PLACES the words that locate each owner decision in its ticket;
@@ -43,6 +51,7 @@ ACCEPTED = DECISION + 'T-009, row 12v (8 Dec, "accept all": the 13 changes of me
     'decision covered)'
 ACCEPTED_12Y = DECISION + 'T-009, row 12y (9 Dec, "go with the recommendations": 12 of the 13 changes of meaning no '\
     'rule, earlier decision or accepted part covered at 3.3.0-rc.28)'
+RULED_12AB = DECISION + 'T-009, row 12ab (10 Dec, "yes": three changed citations name the same element as before)'
 
 RB = RULE + 'SPEC_METHOD, Reference binding'
 CC = RULE + 'SPEC_METHOD, Citing and checking'
@@ -84,6 +93,12 @@ def accepted_further(part, earlier):
     part covered, accepted by the owner on 9 Dec 2026: the part, with the earlier authority kept byte for byte after
     REST."""
     return f'{ACCEPTED_12Y}; accepted: {part}{REST}{earlier}'
+
+
+def ruled_same(citation, earlier):
+    """A changed citation that the owner ruled on 10 Dec 2026 names the same element as before, in a section that
+    stands on `earlier`: the citation, with the earlier authority kept byte for byte after REST."""
+    return f'{RULED_12AB}; ruled the same element: {citation}{REST}{earlier}'
 
 
 PATTERNS = [  # (kind of claim or None, disposition or None, comparison regex or None, authority)
@@ -241,6 +256,16 @@ KEY_PREFIXES = {  # claim keys too long to write whole, by their unique opening 
     S + 'TRAVERSAL_OCCURRENCE.md, Exact profile identity': RB,
     S + 'templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md, Coverage And Residua': RB,
 }
+RULED = {  # read before PATTERNS: a section with a changed citation the owner ruled names the same element (row 12ab)
+    S + 'IDENTITY.md, Boundaries and sufficiency claims': ruled_same(
+        '"the common single ownership requirement, item 8, requires" is now "the common single ownership requirement '
+        'requires"', RB),
+    S + 'DESIGN_MODULE.md, Foundation to law': ruled_same(
+        'in F17-R24, "review checks the rules above for the boundary" is now "review checks the other F17 rules for '
+        'the boundary"', RB),
+    S + 'TICKETS.md, Upward propagation check': ruled_same(
+        '"with the paragraph after the four steps:" is now "with its rule:"', RB),
+}
 
 RULES = {('SPEC_METHOD', 'Reference binding'), ('SPEC_METHOD', 'Citing and checking'), ('SPEC_METHOD', 'Procedures'),
          ('RELEASE', 'Successor baseline conservation'), ('README', 'Reference frames'),
@@ -251,13 +276,15 @@ PLACES = {  # ticket -> words that locate each cited owner decision in it
               '| owner, 1 Dec |', 'both companions ship', 'giving you authority to start stdo 3.3', '| B7b |', '| B9 |',
               'They stay separately available, pinned'],
     'T-009': ['| owner ruling 3 |', '| owner ruling 4 |', '| 12p. ', '| 12v. ', '"accept all"', '| 12y. ',
-              '"go with the recommendations"', 'the section reader'],
+              '"go with the recommendations"', '| 12ab. ', '"yes"', 'the section reader'],
 }
 
 
 def authority(claim, judgment):
     """The authority of one claim, or None where the table gives none."""
     text = judgment['semantic_comparison']
+    if claim['claim'] in RULED:
+        return RULED[claim['claim']]
     for kind, disposition, pattern, value in PATTERNS:
         if ((kind is None or claim['kind'] == kind) and (disposition is None or judgment['disposition'] == disposition)
                 and (pattern is None or re.search(pattern, text))):

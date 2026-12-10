@@ -420,7 +420,7 @@ def main():
             if rule.conserved(c):
                 conserved.append({'key': c['key'], 'kind': c['kind'], 'disposition': 'conserved',
                                   'rule': 'conserved by rule: only the citation form, a heading number or an '
-                                          'added row or Pillar id differs; the masked words are equal',
+                                          'added row, Pillar or list-item id differs; the masked words are equal',
                                   'proof': proof, 'predecessor_sources': c['predecessor_sources'],
                                   'successor_sources': c['successor_sources']})
             else:
