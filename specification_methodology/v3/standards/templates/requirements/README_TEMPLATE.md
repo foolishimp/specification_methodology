@@ -7,13 +7,18 @@ the applicable Product Definition when writing or revising these files.
 
 ## Rules
 
-- Write requirement families as separate `*.md` files.
+- Write each requirement family in a `*.md` file of its own. A family that
+  outgrows its file continues in another file whose header names the same
+  `Family`; its requirements keep their ids, and a citation of an id
+  needs no change.
 - Every requirement family must declare `Family`, `Status`, and `Category`
   metadata in the header.
-- `Status` must use the lifecycle vocabulary from `SPEC_METHOD.md`:
-  `Active`, `Deferred`, `Superseded`, or `Orphaned`.
-- `Category` must use the requirement-category vocabulary from
-  `SPEC_METHOD.md`: `Capability`, `Constraint / Guarantee`, `Governance`, or
-  `Verification`.
+- `Status` must use the lifecycle vocabulary of SPEC_METHOD, Requirement
+  categories and classification: `Active`, `Deferred`, `Superseded`, or
+  `Orphaned`.
+- `Category` must use the requirement-category vocabulary of SPEC_METHOD,
+  Requirement categories and classification: `Capability`,
+  `Constraint / Guarantee`, `Governance`, or `Verification`.
 - Use deterministic REQ headers in the form `### REQ-...`.
-- Replace `00-starter.md` with real project requirement families as the project becomes concrete.
+- Replace the starter family, `REQ-PROJ-STARTER-*`, with real project
+  requirement families as the project becomes concrete.

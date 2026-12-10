@@ -35,4 +35,4 @@ List the alternatives that were on the table, with one or two sentences on why e
 
 ## Notes
 
-Optional. Use for cross-references, related ADRs in tenant-local `design/adrs/` directories, or implementation hints that do not belong in the constitutional sections above. Do not put new requirements here: ADRs are durable design memory, not a second requirement surface.
+Optional. Use for cross-references, related ADRs in tenant-local `design/adrs/` directories, or implementation hints that do not belong in this record's constitutional sections. Do not put new requirements here: ADRs are durable design memory, not a second requirement surface.

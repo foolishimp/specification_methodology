@@ -154,6 +154,10 @@
         },
         "specification": {
           "$ref": "#/$defs/nonEmptyReferences"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/references",
+          "description": "Dependency binding places: the pages, each with an optional fragment naming one section, that hold the exact versions of the third-party tools and libraries the Product depends on, such as the least version of a tool it runs. The reference check reads each as the binding place of those versions; a copy elsewhere counts."
         }
       },
       "additionalProperties": false
@@ -335,6 +339,16 @@
             }
           },
           "additionalProperties": false
+        },
+        "adopted": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reference-binding"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "The rules of the basis with an adoption clause that this Product has adopted, each by its name: reference-binding is the Spec Method's Reference binding. The reference check is a predicate over the Product's pages only where this names that rule, and a measure otherwise."
         }
       },
       "additionalProperties": false
@@ -434,6 +448,10 @@
       "properties": {
         "uri": {
           "$ref": "#/$defs/referenceUri"
+        },
+        "basis": {
+          "$ref": "#/$defs/referenceUri",
+          "description": "Reference to the constitutional basis against which each overridden clause resolves, as an entrypoint's does: `#/constitution/stdo/basis` for a clause of the method, so the override names the clause relative to the basis and never the release's address."
         },
         "overrides": {
           "$ref": "#/$defs/nonEmptyReferences"
@@ -536,6 +554,10 @@
         },
         "implementation": {
           "$ref": "#/$defs/nonEmptyReferences"
+        },
+        "fixtures": {
+          "$ref": "#/$defs/references",
+          "description": "Check fixtures: the files or directories of test inputs that hold a reference-binding breach on purpose, each inside the tenant's root and not the root itself. The reference check lists them and does not read them as authored pages."
         }
       },
       "additionalProperties": false

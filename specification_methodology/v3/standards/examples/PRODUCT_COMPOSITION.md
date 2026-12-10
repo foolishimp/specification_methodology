@@ -1,6 +1,6 @@
 # Recursive Product composition example
 
-This finite worked example applies [PRODUCT_DEFINITION §9](../PRODUCT_DEFINITION.md#product-composition-contract). Its synthetic contracts and expected deductions are not installed Products or executed qualification evidence (P6).
+This finite worked example applies [PRODUCT_DEFINITION, Product composition contract](../PRODUCT_DEFINITION.md#product-composition-contract). Its synthetic contracts and expected deductions are not installed Products or executed qualification evidence (P6).
 
 ## Boundaries and concrete contracts
 
@@ -76,7 +76,7 @@ For this example, the relevant source owners grant these separate uses:
 
 The D acquisition can be deduplicated as bytes only if its separate uses retain
 purpose, authority and applicability coordinates. Reaching D by two routes does
-not merge their permissions. The named owners and synthetic grants above are
+not merge their permissions. The example's named owners and synthetic grants are
 premises of the example, not real grants conferred by this file.
 
 Three acquisitions discriminate permission, information eligibility and exposure:

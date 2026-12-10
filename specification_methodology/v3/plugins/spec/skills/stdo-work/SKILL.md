@@ -22,20 +22,22 @@ host boundary before relying on excluded information staying unavailable.
 
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before the general
-discovery, classification or subject reads below. After validation, use this
+discovery, classification or subject reads this skill makes. After validation, use this
 skill's ordinary procedure within that packet; return its closed work result
 through the named surface and consumer, then stop.
 
 If the active frame coordinates this work across a material boundary, use
 [Issue](../../references/COORDINATED_HANDOFF.md#issue). Select the authorized
 unit from its existing carrier, bind the Worker additions of
-`EXECUTIVE_BASELINE` §19 and dispatch a recipient of this same skill. The
+EXECUTIVE_BASELINE, Baseline-specific basis and activation additions and dispatch a recipient of this same skill. The
 issuer consumes [the return](../../references/COORDINATED_HANDOFF.md#evaluate-the-return)
-under §12 steps 3–4 and determines required review; it does not fall through
+under EXECUTIVE_BASELINE, Complete engagement transition, Worker returns to
+Executive and Executive evaluates the work result, and determines required review; it does not fall through
 into construction in its Executive frame. If the grant requires another
 actor, a same-actor role change is insufficient.
 
-Otherwise follow the direct path below. A sufficient direct Writer invocation
+Otherwise follow the direct path, from Select The Product Basis to Return.
+A sufficient direct Writer invocation
 needs no added coordinator, Worker, ticket or review. The accepted frame basis
 and actual authority decide; the requested mode alone grants nothing.
 
@@ -62,14 +64,22 @@ the skill and any guide only project them.
 
 ## Acquire The Deciding Owners
 
-Enter through the verified definition's declared bootstrap entrypoint. Then
-acquire what this work needs under the selected basis's `ACTIVATION.md`
-section 2, Acquisition: a derived surface whose sources are current where one
-serves the task, such as a verbatim frame of the cut, and otherwise the owning
-sections that decide the task's questions. Acquire only from the exact
+Enter through the verified definition's declared bootstrap entrypoint, or,
+when the packet names the frame to adopt on an exact basis its assigning
+authority verified, through that frame, unless the procedure governing the
+work requires the declared entrypoint, as the selected basis's
+SPEC_METHOD, Procedures, does when bootstrapping a project or
+repricing a requirement surface. Adopt the frame entered in the senses of the
+selected basis's standards README, Reference frames: read what it marks
+to read first, and acquire each other route when the task makes it material. Then acquire what this work needs
+under the selected basis's ACTIVATION, Acquisition: a derived
+surface whose sources are current where one serves the task, and otherwise
+the owning sections that decide the task's questions, which a frame
+declaration's routes name. Acquire only from the exact
 selected basis; a candidate source, a version-line selector or another basis
 is no substitute. Acquisition is read-only and grants no role, operation or
-decision; effectful work still needs the admitted contract below. Before
+decision; effectful work still needs the admitted contract of
+Establish The Work Basis. Before
 dependent action, return a missing binding (no available frame declaring what
 the evaluation needs, or an absent or unverifiable basis) with the outcome
 that section names.
@@ -77,7 +87,7 @@ that section names.
 ## Classify From The Available Evidence
 
 Apply the selected basis's intake and agentic-construction rules
-(`SPEC_METHOD.md` sections 4 and 8, `ACTIVATION.md` section 1). Use declared source/workspace/proof tools to compute the affected owner
+(SPEC_METHOD, Change management, SPEC_METHOD, Bounded execution in this method and ACTIVATION, The step). Use declared source/workspace/proof tools to compute the affected owner
 and authority-layer routes, the complete relevant Public serialized membership
 and value delta, and accepted-design trace coverage. Bind their exact inputs,
 producer, output and freshness. A file diff alone is not a Public comparison;
@@ -98,10 +108,10 @@ inside the existing grant. Re-enter the requirement owner when the selected
 outcome needs changed governing meaning. Candidate bytes cannot choose that
 outcome or enlarge the grant.
 
-Diagnose discrepancies against the four causes in `ACTIVATION` feedback and
+Diagnose discrepancies against the four causes of ACTIVATION, Construction relation, Feedback and
 diagnosis: defective realisation, inadequate requirement/design, inaccurate
 predictive model, or insufficient observation. Repeated repairs or growing
-complexity also require `REFERENCE_FRAME` diagnostic order, including frame,
+complexity also require REFERENCE_FRAME, Diagnostic order, including frame,
 basis, capability and evidence. Re-enter the supported cause's owner; retain
 uncertain alternatives and the next bounded discriminator. A changed outcome
 or scope needs its owner and updated admission before dependent effects.
@@ -166,7 +176,7 @@ evaluations, including those required by an affected owner. A known false
 condition omits that evaluation; an unknown condition is unresolved, not
 false: it needs a bounded resolution or an explicit residual, and the claim
 that depends on it is withheld until evidence or the owning decision
-resolves it (ACTIVATION §1 Applicability). Missing required
+resolves it (ACTIVATION, Applicability). Missing required
 results cannot count as satisfied. Availability of a frame does not require activating it.
 
 When that basis permits direct Writer use and one sufficient context/grant
@@ -185,7 +195,16 @@ a new activation or wholesale rehash. Refresh bindings on material change.
    access grant; narrow write territory is not a narrower reasoning boundary.
    Return cross-territory repairs to their owner.
    Preserve solution space where variation cannot change a governed property.
-2. Implement and self-review the bounded change.
+2. Implement and self-review the bounded change. Before renaming, moving or
+   removing a page, heading or id that a page cites, list its citers with
+   `stdo check-references --definition <definition> --cited`. A renamed
+   heading keeps its earlier
+   anchor as an alias on the line directly after it, so no citer changes;
+   `stdo retarget` rewrites the citers of a moved or renamed page. After
+   editing pages, run `stdo record-names --definition <definition> --write`,
+   then `stdo check-references --definition <definition>`, repair each
+   breach and read each note once
+   (SPEC_METHOD, Citing and checking).
 3. Derive tests through:
 
    ```text
@@ -225,7 +244,7 @@ Keep reusable judgments and owner rulings in the existing carrier: exact
 question, subject/basis, supporting computed evidence, actor and authority,
 conclusion, scope, uncertainty and revising observation. Preserve the original
 owner ruling separately from interpretation. Invalidate the affected claim
-when one of the invalidators of `ACTIVATION.md` section 7 occurs; retain
+when one of the invalidators of ACTIVATION, Closed result and reuse occurs; retain
 unrelated valid results. Reuse does not
 manufacture an owner ruling or satisfy required independent assessment.
 
@@ -245,7 +264,8 @@ consumer adoption retain their separate conditions.
 
 ## Return
 
-Return the exact candidate/checkpoint, changed paths, affected authority,
+Return the exact candidate/checkpoint and its authors, adopted contributions
+included, changed paths, affected authority,
 execution-contract admission mechanism/result/evidence, focused and broader
 proof, non-changes, residuals, and closed or withheld work result. Do not
 claim acceptance beyond the grant, discard a surviving obligation, or silently

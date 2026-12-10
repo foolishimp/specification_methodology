@@ -23,5 +23,5 @@ not new law, Product policy or actual-use evidence.
 
 For a real trial, fix expectations from the governing sources before candidate
 exposure, retain the exact input/output and actor limits, and distinguish the
-observed result from the expected result above. Successful wording lookup,
+observed result from the case's expected result. Successful wording lookup,
 schema validation or a template copy alone establishes no behavioral coverage.

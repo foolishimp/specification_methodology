@@ -33,7 +33,7 @@ asking for a choice. If a material choice remains, put the concise question
 first and explain the dependent action it holds. Continue already-authorized
 independent work while waiting; do not treat time or silence as an answer.
 Do not execute installation, setup or ticket mutations from this read-only
-skill (`ACTIVATION` §1 Roles and delegation and §7).
+skill (ACTIVATION, Roles and delegation and ACTIVATION, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -59,8 +59,18 @@ guidance. This skill remains read-only.
 1. Resolve the verified definition's bootstrap entrypoint and accepted Project
    Reference-Frame Basis.
    Fail closed on a missing, ambiguous, damaged, or placeholder basis.
-   A fresh actor enters on that entrypoint. Acquire any further owning
-   section under the selected basis's `ACTIVATION.md` section 2,
+   A complete basis that its Product owner has not yet accepted is a draft:
+   as [New Project](../../references/GETTING_STARTED.md#new-project) states,
+   return that exact draft and stop for the Product owner's ratification.
+   A fresh actor enters on that entrypoint, or on the frame its packet
+   names on an exact basis its assigning authority verified, unless the
+   procedure governing its work requires the declared entrypoint, as the
+   selected basis's SPEC_METHOD, Procedures, does when
+   bootstrapping a project or repricing a requirement surface. It adopts the
+   frame it enters on in the senses of the selected basis's standards
+   README, Reference frames: it reads what that frame marks to read
+   first and acquires each other route when the task makes it material. Acquire any further owning
+   section under the selected basis's ACTIVATION, Context construction under an envelope,
    Acquisition, from that exact basis only.
 2. Read the smallest relevant project surface: Goals, Intent, Product, affected
    requirements, accepted design, work carrier, then the owning standard.
@@ -93,7 +103,9 @@ next action; preserve direct work and any already sufficient ruling.
 
 Answer directly. For re-entry, include definition identity, immutable cut and
 manifest, current outcome, work carrier and re-entry point, role/grant, proof
-boundary, unresolved gaps, and one next already-authorized action.
+boundary, unresolved gaps, and one next already-authorized action. Where the
+only next step is an owner's decision, such as ratifying a draft basis, return
+that decision and its owner as the next step.
 
 Stop when the basis cannot be reconstructed. Do not substitute mutable method
 source, conversation memory, a moving selector, or a nearby Product.

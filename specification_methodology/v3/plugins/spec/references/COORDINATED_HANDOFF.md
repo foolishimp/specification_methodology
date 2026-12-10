@@ -7,9 +7,9 @@ writing “Executive”, “Worker” or “receive” in a prompt grants nothin
 
 Start with your own [Control Intake](#control-intake), then resolve only the
 needed owner sections through [Product Basis Selection](PRODUCT_BASIS.md)
-on the Product's exact basis. `REFERENCE_FRAME` §11 owns the packet;
-`ACTIVATION` §1–3, §5 and §7 own admission, acquisition, effects and reuse;
-`EXECUTIVE_BASELINE` §6, §12–13 and §19 apply where that profile is adopted.
+on the Product's exact basis. REFERENCE_FRAME, The activation packet owns the packet;
+ACTIVATION, The step, Context construction under an envelope, Step results and disposition, Work state and restart, and Closed result and reuse own admission, acquisition, effects and reuse;
+EXECUTIVE_BASELINE, Executive attention, evaluation and action, Complete engagement transition, Handoff projection, and Baseline-specific basis and activation additions apply where that profile is adopted.
 This reference supplies their interaction route, not replacement authority.
 A missing owner route is unresolved; do not substitute a neighbouring cut.
 
@@ -19,7 +19,7 @@ This is the first path for **issuer, recipient and direct work**. The issuer's
 access is its own grant, not the Worker's. A coordinator cannot inspect the
 subject merely because its Worker may do so.
 
-1. Read the exact own contract/intake named in the request first. Bind its
+1. CI-1: Read the exact own contract/intake named in the request first. Bind its
    role, allowed control inputs, excluded information, operations and return
    route. Do not begin with directory listings, recursive discovery, memory
    search or neighbouring files. If the request supplies only a packet, its
@@ -27,13 +27,13 @@ subject merely because its Worker may do so.
    authoritative grant before dependent acquisition. If no exact control
    route is supplied, use only the request's authorized discovery boundary;
    an unresolved boundary returns for clarification rather than being guessed.
-2. Read the named Product Definition, accepted frame basis and applicable
+2. CI-2: Read the named Product Definition, accepted frame basis and applicable
    grant/admission through those control routes. An exact definition path
    removes the need to inventory surrounding directories. Verify it with the
    [compact source reader](#compact-source-acquisition) or the already-declared
    equivalent tool; do not print the manager's complete member inventory into
    the actor context. Retain the actual verification identity/result.
-3. Check the active host binding before relying on an acquisition exclusion:
+3. CI-3: Check the active host binding before relying on an acquisition exclusion:
    what context is already supplied, which tools and scopes are actually
    enabled, how new reads are confined or supervised, and how results return.
    Use exposed capabilities and the admitted run binding, not exploration of
@@ -41,15 +41,15 @@ subject merely because its Worker may do so.
    required capability is absent, unknown or already violated, stop the
    dependent activation with its cause; do not claim a clean frame and
    continue. The [host binding](#host-binding) states the specific limits.
-4. Enter only the branch required by that bound role. Issuer follows Issue;
+4. CI-4: Enter only the branch required by that bound role. Issuer follows Issue;
    recipient follows Receive; a sufficient direct task uses the ordinary
    skill. Read additional sources only for a material question and through
    the admitted routes. The skill's general workflow never widens this intake.
 
 ## Work Carrier And Context Continuity
 
-Apply the selected basis's [TICKETS carrier-to-execution law](../../../standards/TICKETS.md#5-from-carrier-to-execution)
-and [ACTIVATION context/restart law](../../../standards/ACTIVATION.md#2-context-construction-under-an-envelope).
+Apply the selected basis's TICKETS, From carrier to execution, and
+ACTIVATION, Context construction under an envelope.
 After your own control intake, bind the current ticket or other sufficient
 authorized work carrier, admitted contract, exact subject/basis and result route.
 The ticket owns its unit's durable work state; its linked governing sources and
@@ -72,7 +72,7 @@ next authorized action/owner. A Reviewer writes only its granted assessment;
 no universal new artifact or per-command ticket update follows.
 
 On resumption, reacquire relevant current state, check invalidators and reopen
-only affected support under [ACTIVATION work state and restart](../../../standards/ACTIVATION.md#5-work-state-and-restart).
+only affected support under ACTIVATION, Work state and restart.
 A lost private context resets no work. Reconcile uncertain effects before retry
 or dependent action; a missing chat record is no evidence of an absent effect.
 Reuse a sufficient sprint/run carrier when that is what the selected work law
@@ -91,8 +91,8 @@ admits. This reference adds no ticket, write authority or workflow gate.
    apply the relation the selected operation requires, not an automatic
    execution contract for every question.
 2. **Project the admitted unit.** The packet is a reference/verbatim projection
-   of that unit, not a rewritten operating procedure. Use the compact bindings
-   below or their equivalent in the existing carrier. Each binding points to
+   of that unit, not a rewritten operating procedure. Use the bindings of the Binding
+   table or their equivalent in the existing carrier. Each binding points to
    an exact admitted source clause; any inlined grant or condition is quoted
    verbatim with its origin. The recipient applies the same skill to those
    bindings. Do not rewrite the skill or derive a new decision algorithm.
@@ -160,7 +160,7 @@ unperformed; its consumer still checks the exact intake before using it.
 The issuer remains in its coordinating frame. It acquires no mutation grant
 by arranging the work. Where one same-actor role transition is sufficient and
 permitted, bind and record that transition explicitly; do not pretend it
-cleared information already acquired (`EXECUTIVE_BASELINE` §6 and §17).
+cleared information already acquired (EXECUTIVE_BASELINE, Executive attention, evaluation and action and EXECUTIVE_BASELINE, Actor binding and independence).
 
 ## Receive
 
@@ -181,7 +181,7 @@ reads while activation is being checked; it does not validate itself.
    referenced digests/currentness and predecessor validity. Check commands
    and inline material against the same recipient boundary as the issuer.
    A known mismatch returns `activation_refusal` with its cause and the core
-   result prescribed by `ACTIVATION` §3; do not manufacture a Worker result
+   result prescribed by ACTIVATION, Step results and disposition; do not manufacture a Worker result
    for an activation that never occurred. Keep an unresolved required binding
    unresolved and return the owning missing-input/capability re-entry.
 3. On a valid binding, run this skill's ordinary procedure within the packet's
@@ -206,7 +206,7 @@ only the return projection its own frame permits; a link to a full artifact
 does not authorize reading it. A digest authenticates bytes, not their claims.
 
 Reconcile an effect whose completion or end remains unknown before retry or
-any dependent action (`ACTIVATION` §3 Effects and §5). A timeout, missing
+any dependent action (ACTIVATION, Effects and ACTIVATION, Work state and restart). A timeout, missing
 message or lost context is not evidence that no effect occurred. Retain valid
 progress; do not replay a step merely because its actor changed.
 
@@ -214,7 +214,7 @@ Apply the governing result/disposition relation and determine whether the
 exact candidate requires independent review. Issue `stdo-review` separately
 where required. Reviewer severity remains its technical assessment; the
 decision owner assigns priority and boundary effect within its grant
-(`EXECUTIVE_BASELINE` §12 steps 4–7). Do not turn a closed result into implicit
+(EXECUTIVE_BASELINE, Complete engagement transition: Executive evaluates the work result, Candidate does not require independent review, Candidate requires independent review, Reviewer returns to Executive, and Executive disposes and checkpoints). Do not turn a closed result into implicit
 authority to repair, accept, publish or start the next stage.
 
 A proposed next action is not an executable activation. Before calling it
@@ -227,7 +227,7 @@ For an admitted sequence, each continuation uses the previous closed result
 and current bindings. Retain the boundaries the contract actually declares:
 neither a new human check-in at every pass nor review only at the end is a
 universal rule. Refresh affected bindings on material change, not every
-unchanged status observation (`ACTIVATION` §1 Roles and delegation; §7).
+unchanged status observation (ACTIVATION, Roles and delegation; ACTIVATION, Closed result and reuse).
 
 ## Review Flow From The Selected Basis
 
@@ -236,13 +236,14 @@ selection. When it selects `standards/SDLC_DEFAULTS.md`, acquire that exact
 projection and its material deciding owners; check its identity and freshness.
 Keep incremental QA, a bounded repair verification and a named acceptance or
 release assessment as separate claims. If an older selected cut has no such
-projection, use its actual owning clauses below; the skill supplies no adoption
+projection, use its actual owning clauses, acquired as this section states; the skill supplies no adoption
 or amendment. A separately admitted projection still cannot change those laws.
 
-Acquire the selected basis's `EVALUATION` §5, `TICKETS` §4 and §7, and, where
-adopted, `EXECUTIVE_BASELINE` §5 and §12. Use their actual clauses. A loaded
-3.0.4 skill cannot amend an older Product-selected method or silently adopt
-the candidate's review cadence or optional priority policy.
+Acquire the selected basis's EVALUATION, Acceptance, TICKETS, Ticket rules and TICKETS, Authority, judgment, closure and state, and, where
+adopted, EXECUTIVE_BASELINE, Profile terms and EXECUTIVE_BASELINE, Complete engagement transition. Use their actual clauses. A loaded
+skill cannot amend the method the Product selects, including one older than
+the skill's own release, or silently adopt a candidate method's review
+cadence or optional priority policy.
 
 Where that basis contains **Landing, closure and release**, **Declared Product
 acceptance gates**, **QA cadence and repair rechecks**, and **Review findings
@@ -275,10 +276,10 @@ and bug items**, route the next decision as follows:
    valid work. If a policy or boundary decision is genuinely missing, return
    that material choice rather than inventing numeric meanings or a gate.
 
-For a discrepancy, use `ACTIVATION` feedback/diagnosis and `SPEC_METHOD`
-universal intake: distinguish defective realisation, inadequate requirement or
+For a discrepancy, use ACTIVATION, Construction relation, Feedback and diagnosis, and
+SPEC_METHOD, Universal intake triage: distinguish defective realisation, inadequate requirement or
 design, inaccurate predictive model and insufficient observation. Repeated
-failure or unbounded context growth also enters `REFERENCE_FRAME` diagnostic
+failure or unbounded context growth also enters REFERENCE_FRAME, Diagnostic
 order, including capability and evidence before inventing another frame.
 Return the supported cause to its owner and the smallest lawful re-entry;
 retain unresolved alternatives. Changed scope needs its owning admission, and
@@ -329,7 +330,7 @@ limits. Tool availability alone grants no operation.
   in the issuer's context.
 
 Neither host's fresh context alone proves information-flow enforcement or
-independent assessment. Independence additionally uses `EVALUATION` §3's
+independent assessment. Independence additionally uses EVALUATION, Independent assessment's
 authorship and evidence conditions and the Product's actor-family policy.
 Do not broaden permissions, change host configuration or install a runtime
 to make a dispatch work without the existing authority for those effects.
@@ -338,7 +339,8 @@ to make a dispatch work without the existing authority for those effects.
 
 Use the bundled [read_basis.py](../scripts/read_basis.py) with the exact manager,
 store and definition already selected by the control intake. It calls the
-existing manager's read-only `status --verify` and `resolve`, checks manifest
+existing manager's read-only `status --definition <exact-definition> --verify`
+and `resolve`, checks manifest
 and member digests, and returns identities plus only requested source sections.
 It performs no discovery, admission, access-policy decision or dispatch.
 
@@ -353,13 +355,16 @@ python3 -B <plugin-root>/scripts/read_basis.py read \
 python3 -B <plugin-root>/scripts/read_basis.py read \
   --stdo <existing-manager> --store <selected-store> \
   --definition <exact-definition> \
-  --member standards/REFERENCE_FRAME.md --heading '11. The activation packet'
+  --member standards/REFERENCE_FRAME.md --heading 'The activation packet'
 ```
 
 Replace the placeholders with the named routes; do not discover a different
 manager/store when one fails. The default store may be used only when the
-control binding selects it explicitly. Python 3.11+ is the helper's runtime;
-its absence is an unavailable capability, not permission to install it.
+control binding selects it explicitly. The helper runs on the system Python 3
+of macOS or on the CPython that
+[Getting Started, Prerequisites](GETTING_STARTED.md#prerequisites) names;
+the absence of both is an unavailable capability, not permission to install
+one.
 `checked` verifies that source projection, not the work. `refused` and
 `incomplete` supply no positive verification; retain the reason and re-enter
 only the affected route. A missing or ambiguous heading has no guessed fallback.
@@ -372,14 +377,25 @@ permitted. The policy binding should expose its actual approved catalog/read
 commands and source routes to the actor, so it need not invent commands.
 
 The reader supports column-zero ATX headings, comment openers and fenced examples.
-Quoted/list/indented heading or fence containers, unsupported HTML/setext
-structures and unfinished comments/fences refuse the entire projection. This
-closed selector domain is not a general Markdown parser. Refusal supplies no
-partial section; an alternative exact verified route still needs its own grant.
+Of the lines that open with `<`, after any quote or list marker, it reads three
+forms: anchor elements alone on the line directly after a heading, which are
+that heading's alias; anchor elements with text after them, such as a lead-in's
+id; and a line that continues a paragraph, such as a wrapped code span, unless
+it opens an HTML block that interrupts a paragraph, such as `<div>` or
+`<script>`, or is one tag alone. A line continues a paragraph when the line
+before it is the paragraph's and it adds no list marker and no quote marker the
+paragraph lacks. Every other line that opens with `<` refuses the entire
+projection: one that opens a paragraph, such as an autolink after a blank line;
+one tag alone on its line, such as `<span>`, wherever it stands; and anchor
+elements alone anywhere but directly after a heading. So do quoted/list/indented
+heading or fence containers, setext headings and unfinished comments/fences.
+This closed selector domain is not a general Markdown parser. Refusal supplies
+no partial section; an alternative exact verified route still needs its own
+grant.
 
-For a handoff, begin with the packet section above. Acquire `EXECUTIVE_BASELINE`
-§12's particular activation/return subsection only when its decision is needed.
-For recovery, select `ACTIVATION`'s applicable Effects or work-state subsection.
+For a handoff, begin with REFERENCE_FRAME, The activation packet. Acquire the particular activation/return subsection of EXECUTIVE_BASELINE,
+Complete engagement transition, only when its decision is needed.
+For recovery, select ACTIVATION, Effects, or ACTIVATION, Work state and restart, as it applies.
 Do not load whole owners or whole frames merely because their names appear in
 this reference. An already-verified applicable fact need not be rederived for
 each skill name. Use other exact source routes only when the question requires

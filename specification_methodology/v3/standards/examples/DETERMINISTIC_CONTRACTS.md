@@ -1,13 +1,13 @@
 # Deterministic contracts and sufficient observations
 
 These self-contained finite examples apply
-[AXIOMATIC_CALCULUS §5](../AXIOMATIC_CALCULUS.md#5-traversals-and-functor-kinds),
+[AXIOMATIC_CALCULUS, Traversals and functor kinds](../AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
 [FOUNDATIONS observation sufficiency](../FOUNDATIONS.md#assertions-and-observation)
-and [ACTIVATION results](../ACTIVATION.md#3-step-results-and-disposition).
+and [ACTIVATION results](../ACTIVATION.md#step-results-and-disposition).
 They select no runtime or mandatory representation. Each fixture's finite
-domain, policy and oracle below are its basis Γ. The companion
+domain, policy and oracle, which its table states, are its basis Γ. The companion
 [Python program](deterministic_contracts.py) exhausts the computational
-domains identified below using
+domains this page identifies using
 only the standard library. Authority, witness-log permission and the
 unperformed-assessment case are source-first logical-review cases, not
 executable permission proofs. Run `python3 -I deterministic_contracts.py` in
@@ -19,14 +19,14 @@ independent review nor whole-method qualification.
 The examples' reads are their arguments, their model state is explicit, and
 their only returned effects are values. Their functions read no clock,
 filesystem or mutable global state. The executable harness prints a report;
-that reporting effect is outside the modeled functions. The finite bounds
-below prove termination independently of observing a successful run.
+that reporting effect is outside the modeled functions. The finite bounds of the
+Exact traversal table prove termination independently of observing a successful run.
 
 | Exact traversal | Domain, permission and termination | Complete oracle |
 |---|---|---|
 | `v_double` | `n∈{0,1,2}`; construction-only grant; one multiplication | Return respectively `{n:0,double:0}`, `{n:1,double:2}`, `{n:2,double:4}`. The value's availability grants no assessment, admission or closure. |
 | `v_sorted_full` | Lists of length at most three over `{0,1,2}`; unchanged-subject evaluation; at most two adjacent comparisons | Satisfied iff all adjacent pairs are nondecreasing. Otherwise falsified with the first inversion `{index,left,right}`. `[2,1]` gives `{index:0,left:2,right:1}`. Return a separate witness; an optional witness-log grant may persist it without changing the subject. |
-| `v_put_A` | Explicit modeled state `absent/A/B` and grant `allow/deny`; one table lookup | The six cells below specify the returned next state and request/refusal. No physical write is executed. |
+| `v_put_A` | Explicit modeled state `absent/A/B` and grant `allow/deny`; one table lookup | The input-state table specifies the returned next state and request/refusal. No physical write is executed. |
 
 | Input state | Allow: next state / decision | Deny: next state / decision |
 |---|---|---|
@@ -80,7 +80,7 @@ without inspecting a pair. An observed inversion falsifies sortedness even
 when later pairs remain unexamined. No result is inferred from a planned
 invocation. These are distinct bounded traversals, not totality proofs for
 an unbounded operation. The setup-before-invocation row is a logical-review
-case under ACTIVATION §3, not a result of the executable example.
+case under [ACTIVATION, Step results and disposition](../ACTIVATION.md#step-results-and-disposition), not a result of the executable example.
 
 ## Continuation-sensitive sufficiency
 
@@ -103,8 +103,8 @@ assessment and follow its declared continuation.
 
 Define `alpha(U)=(subject,basis,null)` and
 `alpha(s)=(subject,basis,s)` for s in `{S,F,I}`, with those subject and basis
-fixed by Γ. Define `delta_hat` and `T_hat` by the complete rule above on
-these records. Every state/input satisfies
+fixed by Γ. Define `delta_hat` and `T_hat` by Γ's complete transition and decision rule
+on these records. Every state/input satisfies
 `delta=delta_hat o alpha` (with the unchanged input supplied) and
 `alpha(T(s,u))=T_hat(alpha(s),u)`. The readouts “satisfied exists”, exact
 standing, permitted first assessment and advance decision are preserved.
@@ -125,7 +125,7 @@ For this fixture a complete assessed record carries subject, basis,
 standing, producer, obligation/version, authority and invalidators. Exact
 local keys `report:S`, `report:F`, `report:I` resolve those records. An
 independent copy preserves all required fields and the preceding policy
-readout. The pointer `candidate-v1` alone maps every report to the same
+readout. The pointer `candidate` alone maps every report to the same
 bytes/identity; S and I then require different continuations, falsifying
 its sufficiency for that consumer. Adding a type name alone cannot repair
 missing standing.
@@ -190,7 +190,7 @@ tables do not replace those obligations or discharge unresolved H1.
 The five declared traversals `v_double`, `v_sorted_full`, `v_put_A`,
 `v_copy` and `v_sorted` have explicit closed dependencies, bounded operation
 arguments and declared outcomes. Their finite proofs establish the eligibility
-conditions of RELEASE's first row within their exact domains and profiles;
+conditions of DM-1 of [RELEASE, Deterministic-kind migration](../RELEASE.md#deterministic-kind-migration) within their exact domains and profiles;
 this is author evidence, not independent acceptance. The transition and
 reference-acquisition functions are finite mathematical fixtures, not additional
 adopted a_c operations. An old evaluator with an undeclared clock dependency or missing
@@ -205,5 +205,5 @@ record, an equivalent qualified reference, and the insufficient candidate
 pointer. Vary retained, absent and stale counterexamples separately, hold
 substantive information/access fixed when claiming representation benefit,
 and count acquisition, rendering, reasoning, repair and assurance costs at
-declared boundaries. The finite examples above test correctness; they supply
+declared boundaries. This page's finite examples test correctness; they supply
 no measured architecture or retention benefit.

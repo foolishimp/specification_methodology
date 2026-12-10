@@ -1,14 +1,15 @@
 # Project Reference-Frame Basis
 
 This starter projects
-`PRODUCT_DEFINITION.md#7-collective-reference-frame-basis`. It is not
+PRODUCT_DEFINITION, Collective reference-frame basis. It is not
 authority. Replace every placeholder and admit the completed declaration
 through the existing Product, requirement, Goals, accepted-design, identity,
 work, or release authorities that own its decisions.
 
 ## Declaration And Authority
 
-- declaration identity and revision: `<stable project identity>`
+- declaration identity, which carries no version: `<stable project identity>`
+- declaration revision coordinate, which this declaration alone holds: `<revision>`
 - Product Definition and governed scopes: `<exact identities>`
 - owning and admitting authorities: `<exact source references>`
 - governed workspace and outcome: `<exact scope and outcome>`
@@ -16,34 +17,37 @@ work, or release authorities that own its decisions.
 
 ## Exact Method And Optional Profile Basis
 
-- complete selected STDO cut and inventory: `<immutable identity>`
-- REFERENCE_FRAME member identity: `<exact member identity>`
+- complete selected STDO cut and inventory: the basis the Product
+  Definition binds, and the installed release's manifest
+- REFERENCE_FRAME member identity: its entry in that manifest
 - adopted optional profile or project-defined configuration:
   `<identity or explicit none>`
 - source-acquisition and basis-verification route: `<exact route>`
 
 Availability does not establish adoption. Adoption does not activate a frame.
-The authorities above own this concrete basis; the selected methods and
+The authorities [Declaration And Authority](#declaration-and-authority) names own
+this concrete basis; the selected methods and
 profiles retain their own meaning.
 
 ## SDLC Default Selection
 
 Proposed selection for an ordinary software Product: adopt
-[SDLC_DEFAULTS](../SDLC_DEFAULTS.md#selected-default-flow), the existing-law
+SDLC_DEFAULTS, Selected default flow, the existing-law
 projection from the current work reference through bounded context,
 incremental QA, causal triage, owner/carrier re-entry, bounded verification and
 durable continuation. Completing and admitting this declaration selects that
-default unless the adopting authority records an explicit alternative below;
+default unless the adopting authority records an explicit alternative in this section;
 an unadmitted template selects nothing. It requires no new Product-local
 workflow law and does not itself select the optional Executive configuration.
 
-- selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis
-  above, or `<exact separately admitted projection and digest>`;
+- selected projection: `standards/SDLC_DEFAULTS.md` in the exact method basis of
+  [Exact Method And Optional Profile Basis](#exact-method-and-optional-profile-basis), or `<separately admitted projection, by name; its digest in the
+  admitting record>`;
 - existing-law owners: the projection's exact linked owners in that basis;
 - alternative or refinement, if selected: `<identity, owner and affected scope,
   or none; retain the default otherwise>`;
 - Product-specific policy values and explicit gates: bind only those this
-  Product selects in Technical Triage And Promotion Policy below;
+  Product selects in [Technical Triage And Promotion Policy](#technical-triage-and-promotion-policy);
 - direct Writer use: permitted when one capable context and admitted grant
   suffice and no applicable independence/coordination condition requires more;
 - disposition owner and authorized return surface: `<existing Product owner
@@ -73,7 +77,7 @@ do not merge these roles or create a composition edge.
 ## Work Reference And Continuation
 
 - selected ticket, sprint entry or run contract, its exact identity, lifetime
-  and authoritative binding: `<existing carrier under TICKETS §5>`;
+  and authoritative binding: `<existing carrier under TICKETS, From carrier to execution>`;
 - current admitted work and original owner instruction, subject/basis, grant
   and surviving obligations: `<exact references>`;
 - durable result and evidence surface, retained closed results and their
@@ -85,11 +89,11 @@ do not merge these roles or create a composition edge.
 - resumption acquisition and uncertain-effect reconciliation routes:
   `<current material subject and evidence references>`.
 
-These bindings apply [TICKETS §5](../TICKETS.md#carrier-selection) and
-[§7 continuity](../TICKETS.md#recorded-judgment-and-owner-ruling-continuity),
-and [ACTIVATION §2](../ACTIVATION.md#2-context-construction-under-an-envelope),
-[§5](../ACTIVATION.md#5-work-state-and-restart) and
-[§7](../ACTIVATION.md#7-closed-result-and-reuse). The selected ticket retains
+These bindings apply TICKETS, Carrier selection and
+TICKETS, Recorded judgment and owner-ruling continuity,
+and ACTIVATION, Context construction under an envelope,
+ACTIVATION, Work state and restart and
+ACTIVATION, Closed result and reuse. The selected ticket retains
 its work-state authority; current material evidence corrects a retained
 account. Record the result and facts needed for lawful continuation through
 the granted surface before return. No prior private conversation is required.
@@ -107,9 +111,9 @@ per-tool record, effect grant or mandatory coordination.
 - capability envelope, measured acquisition boundary and unresolved fit:
 
 Acquire the current subject before relying on a retained account, under
-`ACTIVATION.md` §5 and §7. Select sufficient attention under §2; excluded
+ACTIVATION, Work state and restart and ACTIVATION, Closed result and reuse. Select sufficient attention under ACTIVATION, Context construction under an envelope; excluded
 work remains recorded with its standing. Where the Executive profile is
-adopted, its §6 attention cycle governs the selected Product view. Under
+adopted, its attention cycle (EXECUTIVE_BASELINE, Attention cycle) governs the selected Product view. Under
 another configuration, bind its own admitted coordination and decision owner.
 
 ## Evaluation Inventory
@@ -128,7 +132,7 @@ For every known material evaluation record:
 - required-result identity and current satisfied/missing/invalid evidence:
 
 Determine applicable evaluations from their owners, not only a caller's list,
-under `ACTIVATION.md` section 1, Applicability, which states what a false or
+under ACTIVATION, Applicability, which states what a false or
 unknown predicate does. Retain every required constraining result in the
 declared conjunction. Frame availability alone does not activate it.
 
@@ -136,7 +140,8 @@ declared conjunction. Frame availability alone does not activate it.
 
 For each available project frame record:
 
-- frame identity and revision:
+- frame identity, which carries no version:
+- frame revision coordinate, which this declaration alone holds:
 - evaluation family:
 - material manifold, coordinates, equality, and invariants:
 - semantic, evaluation, operation where material, and decision authority:
@@ -153,8 +158,8 @@ frames only where every authority and independence condition remains valid.
 
 - exact current Product and MVP or release mandate:
 - Product-selected severity scale, direction, and evidence criteria:
-- for the selected review flow: bind EXECUTIVE_BASELINE §5's 1 highest–5 lowest
-  convention and Product-specific consequence criteria, or identify the retained
+- for the selected review flow: bind the 1 highest–5 lowest convention of
+  EXECUTIVE_BASELINE, Profile terms, and Product-specific consequence criteria, or identify the retained
   alternative scale; preserve historical grades and any explicit translation:
 - severity-3 downstream/blast-radius evidence, containment, disposition reason
   and responsible owner under that convention:
@@ -162,12 +167,12 @@ frames only where every authority and independence condition remains valid.
 - current-boundary decision cutoff and the decision owner's required
   disposition (the Executive where the executive profile is adopted):
 - the authority, safety, integrity, and retained-claim hard stops this Product
-  binds, under `ACTIVATION.md` section 4, Hard stops, which owns them:
+  binds, under ACTIVATION, Hard stops, which owns them:
 - claim-relative release-blocking and scope-narrowing rule:
 - required Reviewer technical-triage fields and capability envelope:
 - unsupported or indeterminate technical-assessment return route:
 - selected response policy and its authority (optional P0–P5 example only
-  when expressly adopted from EXECUTIVE_BASELINE §5):
+  when expressly adopted from EXECUTIVE_BASELINE, Profile terms):
 - separate landing, work-closure and release conditions:
 - review size and rationale; a review-to-work ratio only if selected:
 - finding-report effect/visibility bindings and the reviewed work item's
@@ -181,24 +186,25 @@ assessment where supportable, blast radius, workaround, repair complexity,
 regression risk, confidence, and residual uncertainty. Under the executive
 profile, Executive assigns priority and determines promotion-boundary effect against the complete Product
 view and current mandate. Severity, priority, frame result, boundary effect,
-and disposition under [ACTIVATION §3](../ACTIVATION.md#disposition) remain distinct.
+and disposition under ACTIVATION, Disposition remain distinct.
 
 This template does not silently select or translate a scale. A project may bind `S0..Sn`
 and `P0..Pn`, including a `P2` decision cutoff, only by defining their exact
 direction and effect here. When a finding blocks promotion, and that a
 cutoff cannot waive a hard stop or turn an out-of-claim observation into a
-blocker, is decided by `EVALUATION.md` section 5, When a finding blocks
+blocker, is decided by EVALUATION, When a finding blocks
 promotion.
 
 Pending review alone is not a landing hold. Required review and declared
-acceptance gates retain their closure/release effects under EVALUATION §5.
+acceptance gates retain their closure/release effects under EVALUATION, Acceptance.
 Keep downstream provisional dependencies and invalidation routes explicit.
 No numeric ratio, extra capture landing hold or particular Product gate is
 selected by leaving these fields blank.
 
 ## Executive Attention, Evaluation, And Action
 
-This section, and the Executive steps of the topology below, bind the
+This section, and the Executive steps of
+[Activation And Return Topology](#activation-and-return-topology), bind the
 executive configuration of `EXECUTIVE_BASELINE.md`. They apply only when the
 Product adopts that profile. Under another configuration, replace them with the
 coordination the applicable configuration selects:
@@ -241,7 +247,7 @@ existing authority
 
 No child result, tool output, model response, shared actor, or lateral handoff
 activates another frame or authorizes continuation by itself
-(`ACTIVATION.md` section 1, Admission).
+(ACTIVATION, Admission).
 
 Executive performs no file or Git mutation. The same actor may construct only
 after entering a separately bound Writer activation with the inherited exact
@@ -259,20 +265,21 @@ grant. Changing roles does not create authority or independent assessment.
 
 Coverage is complete only when every mandatory material evaluation and
 interaction is closed, or governing authority explicitly retains its residual
-consistently with the claim (`REFERENCE_FRAME.md` section 8, Operational full
+consistently with the claim (REFERENCE_FRAME, Operational full
 coverage). Record each material row's status in the values of that section's
 Coverage ledger. A `residual` row is
 `excluded_by_authority` where governing authority explicitly retains its
 residual consistently with the claim, and otherwise `conditionally_covered` or
 `uncovered`. A `non_material` row is no material evaluation and takes no
-coverage status; its non-material evidence stays in the inventory above.
+coverage status; its non-material evidence stays in
+[Evaluation Inventory](#evaluation-inventory).
 Available frame count and coordinator visibility are not coverage.
 
 Reuse a valid result after checking its question, subject/basis, evidence and
 invalidators. Record reusable judgments and original owner rulings through the
 existing work carrier under TICKETS, separately from interpretation.
 Changed material premises invalidate affected claims under the invalidators
-of `ACTIVATION.md` section 7; a new role or session alone does not. Required independent assessments still supply their own
+of ACTIVATION, Closed result and reuse; a new role or session alone does not. Required independent assessments still supply their own
 judgment. Closure requires satisfied applicable obligations, valid evidence,
 required judgments/rulings and no active non-closure condition; review is not
 itself the closing event.
@@ -296,8 +303,8 @@ List every method, Product, outcome, subject, checkpoint, candidate,
 dependency, composition contract, actor, capability, evidence, authority,
 workspace, or topology change that invalidates this basis or its derived
 activations, results, conjunctions, and coverage claims, each as a named
-instance of a material input change or a changed basis (`ACTIVATION.md`
-section 7).
+instance of a material input change or a changed basis
+(ACTIVATION, Closed result and reuse).
 
 Exact review checkpoints and released Products remain immutable under their
 own lifecycle law. Their immutability does not make the Source Project building
@@ -312,6 +319,6 @@ invalidates every affected prior result.
 - ambiguous, missing, stale, or substituted-source refusal:
 
 Prompts, summaries, symbolic maps, compressions, and other projections are
-derived surfaces under `ACTIVATION.md` section 2, Acquisition and Staleness of
+derived surfaces under ACTIVATION, Acquisition and ACTIVATION, Staleness of
 derived surfaces, which state when one may be used and when the owning sources
 are acquired instead. None replaces this accepted binding.

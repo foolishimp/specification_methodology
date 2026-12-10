@@ -1,51 +1,784 @@
-# STDO 3.1.0-rc.3
+# STDO 3.3.0-rc.31
 
-This corrective cut belongs to public line **STDO 3.1.0**. The immutable tag is
-`specification_methodology/v3.1.0-rc.3`; the logical cut is
-`stdo://releases/v3.1.0-rc.3/`. Its exact native predecessor is RC2,
-`21a9d4b93c5adef1e84a369360a99176b98793c5`. Earlier releases remain immutable.
+Kind: release note
 
-## Corrected method
+This release belongs to public line **STDO 3.3.0**; the title names the
+version of its immutable cut. The release record of the cut names its tag,
+commit and manifest digest and each asset with its digest. Its exact native
+predecessor is the immutable cut `specification_methodology/v3.1.0-rc.3`
+(commit `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line
+selector `specification_methodology/v3.1.0` names. Earlier releases remain
+immutable.
 
-Every normative tier, including optional profiles, defines its terms and rules
-within STDO. Downstream product names and installation folders no longer supply
-method meaning. ODD retains graph terms, ownership, authority and evidence rules.
-Tracking obligations, decisions, progress and unresolved matters, conserving
-needed step-produced facts, and reconciling with the authoritative mutable
-workspace remain required. A generic register is an optional example tool.
-Equivalent LLM or other mechanisms may provide this functionality. No immutable
-ledger, event-log architecture, fixed evaluator API or universal replay design
-is imposed by ODD. Declared Product-specific evidence obligations still apply.
+## Frames are declarations
 
-Product defines the intended product and end state, including capabilities still
-to be built. Goals hold the current epics or work wave. The owning specification
-method, templates, guides and generated frames now express the same distinction.
+Each frame under `standards/frames/` is the declaration of one reference
+frame, in the form of REFERENCE_FRAME's
+[minimal frame declaration](../standards/REFERENCE_FRAME.md#minimal-frame-declaration):
+its twelve parts, in that order, are each filled by links to the owning
+sections. A declaration copies no section and states no rule; the owning
+sections decide. The manifest `standards/frames/FRAME_INPUTS.json` records
+the path, digest and size of each section a declaration routes to, binds or
+links, and no digest of a whole member, so an edit outside every named
+section leaves every declaration current. Every page is generated from it.
+
+The release ships 15 frames. The 13 frames of 3.1.0 remain, each as a
+declaration. Two are added, as slices over existing sections with no new
+rule: [`ticket-build`](../standards/frames/ticket-build.md), for building
+one admitted ticket, and
+[`candidate-evaluate`](../standards/frames/candidate-evaluate.md), for
+evaluating one claim about one exact candidate. The entry frame keeps its
+path, [`standards/frames/bootstrap.md`](../standards/frames/bootstrap.md),
+with a short orientation above its parts; a product definition that names
+this entry point needs no change.
+
+The standards' `README.md` has a new section,
+[Reference frames](../standards/README.md#reference-frames). It opens with
+the rule for a frame whose selected context does not fit the actor's
+capacity: silent omission to fit is never a remedy, and the remedies are
+those of the common Over capacity line, which [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
+Fit, owns. It says what it is to adopt a frame: an actor's
+selection of a frame for one piece of work, which grants no authority and
+is not Product adoption. Its subsection
+[Common parts of every shipped declaration](../standards/README.md#common-parts-of-every-shipped-declaration)
+is the only part of the README an actor reads to adopt a frame. It gives
+the terms read first, acquire when material, routes, named rows and sizes;
+it states once the lines that every declaration shares, and each
+declaration points there; and it lists the 14 routes common to every frame,
+each with what its section decides. Its generated
+[frame index](../standards/README.md#frame-index) lists each declaration
+with its task, the size of its read-first set, its total size, the bytes to
+adopt it alone and its qualification standing, and states what adopting
+`candidate-evaluate` adds to `ticket-build` and the reverse.
+
+## How an actor reads the method, since 3.1.0
+
+- A frame of 3.1.0 held the copied text of its sections, and an actor read
+  the frame. A frame of this release is a page of routes. To adopt one, an
+  actor reads the README common parts once, then the frame's page and the
+  routes it marks to read first, and acquires each other route only when
+  the task makes it material. The manifest bounds each read-first set at
+  20,000 bytes and the bytes to adopt a frame alone at 44,000; the frame
+  index gives each frame's figures.
+- The bootstrap block's item that loads the bootstrap entrypoint, in the setup templates
+  [`AGENTS_TEMPLATE.md`](../standards/templates/AGENTS_TEMPLATE.md) and
+  [`CLAUDE_TEMPLATE.md`](../standards/templates/CLAUDE_TEMPLATE.md), which
+  `stdo bootstrap` writes into the `AGENTS.md` and `CLAUDE.md` of a Product
+  that pins this release, now ends: "when your packet names the frame to adopt
+  on an exact basis its assigning authority verified, adopt that frame
+  instead of the entrypoint, unless the procedure that governs your work
+  requires the entrypoint, as [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures) does when
+  bootstrapping a project or repricing a requirement surface". In 3.1.0
+  every actor loaded the entrypoint first. The README common parts say the
+  same, link
+  [SPEC_METHOD, Procedures](../standards/SPEC_METHOD.md#procedures), and
+  say that the actor still binds that basis; the skills `stdo-help` and
+  `stdo-work` and Getting Started name the same alternative and the same
+  exception.
+- Each frame names its own read-first set. `ticket-build` reads first the
+  default flow, recording before return, evaluation criteria and
+  non-closure conditions, test case authority, construction availability,
+  transition evidence, core values, the work result, and citing and
+  checking pages; `candidate-evaluate` reads first [EVALUATION, Separation](../standards/EVALUATION.md#separation), [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) and [EVALUATION, Review results](../standards/EVALUATION.md#review-results), RF-007, the
+  minimal evaluation result, recording before return and core values.
+- There are two ways to cite a place, and an element is cited by its id: a
+  page cites a section of its own Product by a relative Markdown link, such
+  as `[PRODUCT, Product Terms](../PRODUCT.md#product-terms)`, and a standard
+  of the method in plain words, the member's name and the heading's words
+  as written, capitals included, such as SPEC_METHOD, Procedures;
+  SPEC_METHOD, Citing and checking, states them. Headings carry no numbers, and no page of the release
+  cites a section by number, a part by its position or a line by its
+  number.
+
+## Pages bind by name
+
+[SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
+is new law for every authored page of a governed Product. A page depends on
+a stable name, never on a release version, a content digest or a position:
+it cites a member or page by its name, a section by its heading and an
+element by its id. The Product Definition binds the basis once, at
+`constitution.stdo.basis`, and every other page calls it the basis. Each
+other exact identity the Product depends on has one binding place that the
+definition holds or locates, such as a package manifest. Exact values
+appear otherwise only in records a tool generates, in evidence and in a
+release's record. An id is never renumbered or reused, and a repetition a
+reader needs is generated from its binding place. A cited heading that is renamed keeps
+its earlier anchor as an alias on the line directly after it, so a rename
+changes no citation, and the names record makes the check report a rename
+that leaves no alias, in the Product's pages or in a cited standard of a
+basis it moves to; a design record whose status is superseded keeps the
+identities and citations it was decided with.
+
+Adoption: a Product records that it has adopted the rule in its Product
+Definition, at `constitution.stdo.adopted`. The definition template records
+it, so a Product made from that template keeps the rule from its first
+page. A Product governed on an earlier basis moves its basis to this
+release, is measured by the reference check, repairs its pages under its
+own admitted work item, and then records its adoption, in the order
+[Moving an existing Product](#moving-an-existing-product) gives; until a
+Product records it, the reference check measures that Product's pages and
+is no predicate over them. A Product that records adoption keeps a names
+record beside its Product Definition, which the check judges a renamed or
+removed heading, page or id by: after editing pages, it runs
+`stdo record-names --definition <definition> --write`, then
+`stdo check-references --definition <definition>`, and until it
+writes the record the check's report is invalid and names that command. A
+predicate run on a store that does not hold its basis is invalid where its
+pages cite the method's standards in plain words, and names `stdo sync`,
+which installs it. The bootstrapping procedure, the routes
+for writing a specification artifact, the `bootstrap`, `ticket-build` and `member-build-assess` frames
+and Getting Started's New Project route to the rule.
+
+The check reports two classes. A breach, decided from the form of the text
+alone, such as a dead citation, a numbered heading or a copied release,
+fails a predicate. A note rests on what prose means, such as an ordinal, a
+direction or a version that copies no binding: the report lists and counts
+it apart, its message says what to write where it is a real citation, and
+it never fails the check.
+
+The check does not decide two things that only meaning tells apart from
+domain prose, an ordinal before a noun that names neither a part of a page
+nor an element kind and prose that names a section's subject without a
+citation form; an author cites such a thing by its id or by a link, as
+[PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check)
+states.
+
+The method keeps the rule in its own payload:
+
+- Headings lose their numbers, and every section reference of the
+  standards, the plugin and the templates names the heading: by a link
+  within its own page, and with the member's name where it cites
+  another.
+  SPEC_METHOD's section Evidence is retitled Evidence of claims and keeps
+  `evidence` as its alias, so a citation of the earlier heading still
+  resolves.
+- Each row of a family table carries an id in a first Id column, and its
+  consumers cite the row by that id. CONFORMANCE's discriminators are cited
+  by their ids, and the pillar contributions take ids of their own, which
+  FOUNDATIONS, Foundation to law lists.
+- The templates ask for the binding, not a copied value: the frame-basis
+  template names the basis the Product Definition binds and the member's
+  entry in the installed release's manifest, and the composition contract
+  template names the binding that holds the selected basis.
+- Getting Started's New Project recipe takes the release from one variable,
+  `STDO_VERSION`, set to the version this note's title names, and derives
+  the tag, the asset names and the directories from it. The documentation
+  pages, HOST_BINDING, IDENTITY and RELEASE name no exact release; IDENTITY's
+  and RELEASE's examples use placeholders.
+
+## Moving an existing Product
+
+A Product governed on an earlier basis moves to this release under its own
+admitted work item, in this order:
+
+1. First run `stdo sync --definition <definition>`: where the selected
+   store does not hold the Product's current basis, as a fresh store does
+   not, it installs that basis, which `stdo adopt` reads and refuses when
+   it is not installed. From another version line, set
+   `constitution.stdo.selector` to this line's selector,
+   `stdo://channels/3.3.0`, by hand, as
+   [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
+   binds it, since `stdo adopt` resolves within the selector's line. Then
+   `stdo adopt --definition <definition> --dry-run`,
+   `stdo adopt --definition <definition> --accept-plan-sha256 <digest>`,
+   where `<digest>` is the `plan_sha256` the dry run printed, and
+   `stdo sync --definition <definition>` move and install the basis.
+2. Run `stdo check-references --definition <definition>`. Until the
+   Product records adoption it measures the pages, lists each breach and
+   each note and exits 0.
+3. Rewrite each citation of a numbered heading or anchor of the earlier
+   release to the heading that
+   [the heading map](../plugins/spec/references/HEADING_MAP.md) gives: a
+   generated table from each numbered heading of 3.1.0, at every level of
+   its standards, frame pages and plugin pages, to the page, heading and
+   anchor that hold its section in this release. A numbered anchor keeps no
+   alias, so its citation is reported as dead, with the place the map gives;
+   a section number on a line that names the member is given the heading
+   the line names after it, or the one the map gives; a number on a line
+   that names no member is told to name one.
+4. Repair every other breach by name: the basis is called the basis, and
+   an exact identity moves to its one binding place. A definition made
+   from the 3.1.0 template holds
+   `"entrypoint": "#/constitution/entrypoints/0"` under
+   `constitution.agent_bootstrap`, a JSON Pointer to the member's index,
+   which the check reports as an `ordinal` breach: name the member by its
+   `uri`, `"entrypoint": "standards/frames/bootstrap.md"`, as this
+   release's template does. Read each note once; where one is a real
+   citation, write the heading, row or id it stands for, as its message
+   says.
+5. Record the adoption, `"adopted": ["reference-binding"]` in
+   `constitution.stdo`, run
+   `stdo record-names --definition <definition> --write`, then
+   `stdo check-references --definition <definition>`, which is now a
+   predicate over the pages. The move is done when it reports 0 breaches;
+   notes do not fail it.
+
+## Breaking changes
+
+- A frame file no longer contains the text of the sections it names. A
+  consumer, tool or index that read section text out of a frame file must
+  follow the frame's routes to the owning sections of the same cut. No
+  compatibility copy is shipped. A frame's earlier qualification does not
+  carry over to its declaration.
+- A heading's anchor no longer starts with its number. A link or tool that
+  named a section of 3.1.0 by a numbered anchor must name it by the anchor
+  of its heading, and one that cited a family-table row, discriminator or
+  list item by its position must cite its id. A numbered anchor is kept as
+  no alias; the reference check reports each citation of one as dead.
+- The value that
+  [TRAVERSAL_OCCURRENCE, Closed profile signature](../standards/TRAVERSAL_OCCURRENCE.md#closed-profile-signature)
+  fixes for `calculus_signature_schema_clause_ref` is the calculus member's
+  URI plus `#signature`, the anchor of
+  [AXIOMATIC_CALCULUS, Signature](../standards/AXIOMATIC_CALCULUS.md#signature).
+  It named the numbered anchor of that heading in 3.1.0. A profile basis
+  record that holds the earlier value fails that clause, and the record's
+  identity, a digest of its canonical bytes, changes when it is built again.
+
+## Changes to the standards
+
+- [PRODUCT_DEFINITION, One constitutional surface and version boundary](../standards/PRODUCT_DEFINITION.md#one-constitutional-surface-and-version-boundary)
+  names the frame declarations among the derived surfaces it governs and
+  gains a staleness clause: "a frame declaration carries, in the manifest
+  `frames/FRAME_INPUTS.json`, the path and section digest of each section
+  it routes to or binds. A change to any of those digests is the source
+  change that makes it stale under that law, as is a route or bind that no
+  longer resolves, and it must be regenerated or explicitly re-accepted
+  before an installation treats it as current."
+- [PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check)
+  is new: it states the manager's check of
+  [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding).
+- [FOUNDATIONS, Results](../standards/FOUNDATIONS.md#results) gains five
+  subheadings, from [Core values](../standards/FOUNDATIONS.md#core-values)
+  to the foundation-to-law table.
+  [ACTIVATION, Context construction under an envelope](../standards/ACTIVATION.md#context-construction-under-an-envelope)
+  gains eight, from Qualified-reference guidance to Joined laws, and
+  [ACTIVATION, Totality and refinement](../standards/ACTIVATION.md#totality-and-refinement) gains
+  [Hard stops](../standards/ACTIVATION.md#hard-stops) and Reconfiguration, and
+  [ACTIVATION, Cost and proportionality](../standards/ACTIVATION.md#cost-and-proportionality)
+  gains [Proportionality relation](../standards/ACTIVATION.md#proportionality-relation)
+  and Proportion in design, execution and cost.
+  [SDLC_DEFAULTS](../standards/SDLC_DEFAULTS.md) gains two,
+  [Recording before return](../standards/SDLC_DEFAULTS.md#recording-before-return)
+  and [Resuming work](../standards/SDLC_DEFAULTS.md#resuming-work); a
+  declaration routes to these parts.
+- [ACTIVATION, Construction steps](../standards/ACTIVATION.md#construction-steps),
+  Fit, records the fit measurement, the capacity and the comparison
+  before the read on the durable result and evidence surface the admitted
+  contract names. Output read to locate material, such as a heading listing
+  or a search result, counts toward the measured boundary at the bytes
+  returned unless that boundary excludes it. A result that states a fit
+  claim for a measured boundary states the step's fit judgment beside it.
+- [ACTIVATION, Acquisition](../standards/ACTIVATION.md#acquisition) states
+  the extent of an owning section: from its heading to the next heading at
+  its own level or shallower, where a line inside a fenced code block is
+  never a heading. It gives the call, from the installed release root, of
+  the plugin's reader `plugins/spec/scripts/read_basis.py read --heading`,
+  which returns one section of a verified basis by that rule and refuses a
+  basis that fails verification. Where the named basis fails
+  verification, the actor may read the members installed under its URI
+  only to word the refusal.
+- [ACTIVATION, Transition evidence](../standards/ACTIVATION.md#transition-evidence)
+  adds the candidate's authors, adopted contributions included, to what a
+  reviewable transition identifies, so that an assigning authority can tell
+  who may not assess the candidate independently.
+- [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment) has
+  the assessor record its expectations on the durable result and evidence
+  surface of its admitted contract before it opens the candidate.
+- [SPEC_METHOD, Reference binding](../standards/SPEC_METHOD.md#reference-binding)
+  is new, as [Pages bind by name](#pages-bind-by-name) states.
+- [RELEASE, Coordinated release-matched asset cohorts](../standards/RELEASE.md#coordinated-release-matched-asset-cohorts)
+  says that generated frame declarations route to their exact owners and
+  are not independent semantic authorities.
+- [TICKETS, Recommended shapes](../standards/TICKETS.md#recommended-shapes) says that each
+  recommended shape carries the `title` field in its level-one heading.
+- [GLOSSARY, Labels with several senses](../standards/GLOSSARY.md#labels-with-several-senses)
+  gains two rows for senses of adoption: an actor's selection of a frame for
+  one piece of work, not Product adoption, owned by the README's Reference
+  frames; and a contribution adopted into a realised subject, which is
+  authorship of it, owned by [EVALUATION, Independent assessment](../standards/EVALUATION.md#independent-assessment).
+- The standards' `README.md` lists the SDLC default first among its routes;
+  its routes table sends an actor that adopts frames to Reference frames and
+  the frame index; its list of installed members describes frame
+  declarations, which link each task's routes and binds to their owning
+  sections and copy none; and its Product composition frame routes to
+  [PRODUCT_DEFINITION, Recursive discovery and explicit composition](../standards/PRODUCT_DEFINITION.md#recursive-discovery-and-explicit-composition) and is a declaration, not automatic permission or
+  semantic sufficiency.
+- The setup templates `AGENTS_TEMPLATE.md` and `CLAUDE_TEMPLATE.md` change
+  their bootstrap block's entrypoint item, as
+  [How an actor reads the method, since 3.1.0](#how-an-actor-reads-the-method-since-310) states. Their block gains
+  an item: after an edit to the Product's pages, run
+  `stdo record-names --definition <definition> --write`, then
+  `stdo check-references --definition <definition>`, and commit when the
+  check reports no breach. The Product Definition
+  template names its schema by identity, as
+  [Changes to the manager](#changes-to-the-manager) states.
+
+## Changes to the plugin
+
+- The skills `stdo-help` and `stdo-work` tell an actor to enter on the
+  entry frame, or on the frame its packet names on an exact basis its
+  assigning authority verified unless the procedure governing the work
+  requires the declared entrypoint, and to adopt it in the README's sense:
+  read what it marks to read first, and acquire each other route when the
+  task makes it material. `stdo-help` treats a complete basis that its Product
+  owner has not accepted as a draft: it returns the draft for ratification
+  and names that decision and its owner as the next step. `stdo-work`
+  returns the candidate's authors, adopted contributions included, as
+  ACTIVATION, Transition evidence asks.
+- `references/REFRESH.md` lists all 15 frames in its registry and says how
+  to adopt a loaded declaration.
+- `references/HEADING_MAP.md` is new and generated: a table from each
+  numbered heading of the predecessor's standards, frame pages and plugin
+  pages, at every level, to the page, heading and anchor that hold its
+  section now, which the reference check reads for its messages. The page
+  states how it is generated.
+- `references/PRODUCT_BASIS.md` verifies the selected definition with
+  the compact source reader, `scripts/read_basis.py check`, and requires its
+  `"status": "checked"`; the reader prints the verified identities and not
+  the basis's member inventory. [GETTING_STARTED, Get Ready To Work](../plugins/spec/references/GETTING_STARTED.md#get-ready-to-work)
+  gives the same command, before and after `stdo sync`, and its list of
+  what to resolve before acting names the frame a packet names beside the
+  entrypoint, with the same exception.
+- `references/COORDINATED_HANDOFF.md` states, with no version name, that a
+  loaded skill cannot amend the method its Product selects.
+- `scripts/read_basis.py` reads a renamed heading's alias, an id at the
+  opening of a paragraph and a paragraph's line that opens with `<`, such as
+  a wrapped code span, and still refuses a member where an HTML block could
+  hide a heading;
+  [COORDINATED_HANDOFF, Compact Source Acquisition](../plugins/spec/references/COORDINATED_HANDOFF.md#compact-source-acquisition)
+  states each form it reads and each it refuses. It gives an earlier
+  name the anchor the check gives it where the words hold an inline link,
+  an image, an autolink or an entity, or letters not composed.
+- `references/GETTING_STARTED.md` and `references/COORDINATED_HANDOFF.md`
+  give the `status` command with the `--definition` argument it requires.
+- `references/GETTING_STARTED.md` describes frames as declarations. Its New
+  Project bootstrap installs the assets listed under Distribution, extracting
+  the Purpose Context and STDO Skills archives side by side where 3.1.0
+  extracted one archive of five Products, and its template copy writes
+  owner-writable copies and copies the Product page with the definition and
+  the frame basis, since the definition's bounded context cites that page's
+  Product Terms heading. Its host-binding section asks for a Skills
+  distribution that binds the selected cut. Its context section selects the
+  `sdlc-workflow/1` entry that binds the native source of the selected cut,
+  where 3.1.0 named its own cut. Its visual route says that the
+  `stdo-project` route comes from a Skills distribution only where that
+  distribution binds the selected cut. Its New Project recipe states
+  the interpreter it needs once, under Prerequisites, and runs every Python
+  step with `"$STDO_PYTHON"`; it works from the Product's own directory, `STDO_PRODUCT_DIR`, binds
+  the basis with its manifest digest and the version line's selector by a
+  stated step, and names `standards/README.md` as the installed cut's entry
+  page. The recipe runs in a subshell, so a failed step leaves the reader's
+  shell open, and writes a launcher that runs the manager on the recipe's
+  store; a later shell reaches the install through it by the block that
+  follows the recipe, and the Skills installer takes it as the manager.
+  The recipe stops before it downloads anything where an earlier run's
+  manager environment or companion directory exists, and a reader with
+  nothing installed sets the version from this release note's title.
+
+Three requirements of this method's source project change. SDLC-08 requires
+each shipped frame to be a declaration with the parts of the minimal frame
+declaration, whose every route, bind and link resolves to an owning section
+of the same release, which copies none, and whose recorded digests and
+sizes match the frame manifest. QF-08 says that the skills project the
+single owners and that the generated frames are declarations routing to
+them. The new Reference Binding Requirement asks the method to state at one
+owning section how an authored page refers to what it depends on, and to
+keep that rule in its own payload.
+
+## Changes to the manager
+
+`stdo check-references --definition <definition> [--json] [--cited <target>] [<path> ...]`
+is new, stated at
+[PRODUCT_DEFINITION, Reference check](../standards/PRODUCT_DEFINITION.md#reference-check).
+It reports each breach of Reference binding in the authored pages of one
+Product, one line each with what the rule asks instead, then a summary by
+kind; `--json` gives the same report as data. It writes nothing, and reads
+the store only to find the basis's standards. It learns what to read from
+the Product Definition and from properties of the files, and keeps no list
+of waived files: a build tenant's `fixtures` locate the test inputs that
+hold a breach on purpose; an installed-release manifest and a lock file,
+each a JSON record by its kind, are generated records, and so is a file the
+Product's `.gitattributes` mark `linguist-generated`: a JSON data record
+anywhere, and any page on an implementation surface, where a licence's name
+and a release note's name apply to a page too. No file name, folder name or
+attribute exempts any other page on a declared goals, WHAT, design, common
+HOW, frame-basis or bootstrap surface; a licence that its package manifest
+declares in a `license` field is third-party text there too, and the one
+page that declares `Kind: release note` near its top, on a common HOW or
+implementation surface, is the release's record. A value
+that "such as" or "for example" introduces is an example of a form unless
+it equals a value the basis or a binding place holds. The method's release
+identity is lawful only at the basis. A declared surface or located page
+that is a symlink, a record root or check fixtures that equal or contain
+a declared goals, WHAT, common HOW, design or frame-basis surface or a
+located page, a page that is not text, a named path
+that does not exist and a run that reads no authored page, only the
+definition or nothing, make the report invalid, with exit 2; the report
+lists each file it did not read with the reason, a symlink inside a
+declared surface among them, and names each declared surface not yet
+written beside its summary. It resolves each heading citation, in the forms
+the Reference check names, against the cited page's present headings, an
+override's own `uri` against the Product's pages, and reports one that
+resolves to nothing as a dead citation, as it reports a cited id that no
+page of the Product and no standard of the basis declares, such as
+`REQ-LOAN-099` beside a declared `REQ-LOAN-001`, and a link or image to a
+page, to a file of any other kind or to a folder that does not exist, with
+or without a fragment, its query no part of the path; it checks no fragment
+of a file that is no Markdown or HTML page. Where another page of the
+Product now holds a heading a link names, the message gives the link to
+write. `--cited` lists what cites a page, another file, a folder, a heading
+or an id, a heading's citers by the id it opens with too and a page's by
+each field of the Product Definition that locates it, so an author sees a
+rename's or a move's citers before making it; `stdo retarget` moves a page
+the definition locates with those fields, and rewrites only the path of
+each citation it moves, and the fragment where it names a moved heading,
+keeping a query, title, angle brackets, escapes and percent-encoding as
+written. A plain citation binds the longest heading
+whose words it carries; words that two headings of one member hold cite
+neither and are reported. A heading, anchor, alias, id or row inside a
+fenced block, a code span or an HTML comment declares nothing. It reads a
+Markdown page as CommonMark renders it, by the bundled parser
+markdown-it-py, so a link or definition inside a blockquote or a list item
+counts and escaped HTML declares no anchor. A page that
+`what.dependencies` locates is read wherever it lies. The report is a predicate where the Product Definition
+records adoption of the rule, and a measure otherwise: it lists every
+breach, states "measure: this Product has not recorded adoption of the
+reference rule", and exits 0 for them.
+
+Each destination the check reads has one outcome: resolved, reported, or
+listed with the reason. Changes in this cut an adopter can meet:
+
+- A link whose path opens with `/` is a dead citation. Its message gives
+  the relative path where the target exists, and `stdo retarget` writes
+  it relative.
+- A destination with a scheme or a host is listed as not checked, after the
+  summary and as `destinations_not_checked`.
+- A placeholder is a whole path or a whole fragment, listed in every form;
+  `{…}` inside a name or a query, and `replace-with` inside a heading's
+  anchor, are read as any destination.
+- A page's fragment that opens with `/` is checked.
+- An HTML element's `src`, a `srcset` candidate, an `object`'s `data` and a
+  `video`'s `poster` are read; an `.htm` page is read as HTML; a page's
+  suffix counts in any letter case.
+- A path that differs from the file's name only in letter case is a dead
+  citation, whose message gives the name as the file system holds it.
+- A path in angle brackets outside a link and text written as a link are
+  read with any file suffix.
+- A field of the Product Definition that names a file of any kind must
+  name one that exists, and a page's fragment there must name an anchor.
+- A message writes its remedy in the form of the place, and each command it
+  names runs as written: `./` before a root name with no suffix, `%3F` for
+  a `?` in a name. A path outside the Product's root, and a gone page's
+  fragment that no page holds, name no command.
+- A page the definition declares, moved by hand: a citation of it with a
+  fragment that no page holds and the names record does not list under it
+  names no command; with a fragment the record lists, the message names
+  `stdo retarget`, which rewrites the citation's path alone where the new
+  page lacks the fragment, lists the fragment beside the change and exits
+  0, and the check then gives the fragment its remedy.
+- `stdo retarget` rewrites, of the links in text that did not move, only a
+  citation of the moved place. It re-bases the moved page's or section's
+  own relative links, so each names from the new place what it named from
+  the old: a link dead before the move keeps naming the same missing target
+  and stays reported. A link whose target is gone from the old place and
+  resolves from the new, a file or a page the names record lists moved by
+  hand with the page, is left as written and listed as kept with the old
+  place it named, for the author to check: a target removed rather than
+  moved, beside a namesake at the new place, looks the same. A link to a
+  gone page the names record never listed is re-based and stays reported.
+  It reads every rewrite
+  back before writing, and keeps the old page in the names record while a
+  mention still names it, exiting 1;
+  the check then reports the kept name, with the mention, until the mention
+  is rewritten.
+- `stdo retarget` finds the moved text by the move, whether or not anything
+  cites it: the page or section at the new place, or, where none is named,
+  at the one other page that holds its anchor now, each section of a split
+  page so. A moved section's own link to its old page keeps naming the old
+  page, save one to the moved heading or a heading the section carried.
+- `stdo retarget --write` changes, in the names record, only the entries of
+  the pages a move names: each name the move carried leaves the old page,
+  and each page it went to is recorded as it stands. It records no other
+  page and withdraws or restores no id, lists each change, and its dry run
+  lists the same; a record not as `record-names` writes it is left as it
+  is, and the command exits 1.
+- `stdo retarget` of a section carries the headings inside it: each
+  citation of a name such a heading makes is rewritten to the page the
+  section went to where that page holds the name, and `--write` drops the
+  name from the old page's entry in the names record, so the check after
+  the move reads the record as current. A carried name the page holds
+  under another anchor, as where the heading's words repeat an earlier
+  heading's there, stays in the record, and its citations are left as
+  written and listed, exit 1, each naming its remedy: an alias of its own
+  for the heading meant. Where no new place is named and two other pages,
+  or none, hold the section's anchor, nothing is carried.
+- `stdo retarget` renames no anchor. In a heading's words, which its anchor
+  is made from, a link's label that opens with the old page's name is kept
+  as written and listed as kept, its destination still rewritten and the
+  exit unchanged; a bare path, a path in angle brackets, text written as a
+  link and a plain form there, a moved page's own link written so among
+  them, are listed as not changed, exit 1, each with the alias that keeps
+  the heading's anchor; the check's message at each names no command and
+  gives that alias first. A
+  label that opens with the cited page's name is part of its citation, and
+  no message lists it as a mention. The dry run lists what the write does:
+  both read one plan, made from the pages as the rewrites leave them, before
+  anything is written.
+- A remedy the check prints, applied as written, turns no live citation dead
+  and leaves the citation it stands at live, or says it cannot, and it names
+  a page that is not there only where its words say the page is gone. At a
+  citation written as text in a heading's words, a bare path, a path in
+  angle brackets, text written as a link, a plain form, an id and a lettered
+  label among them, the message first gives the alias that keeps the
+  heading's anchor, beside any alias already there, then the correction by
+  hand. Where a heading's anchor is made from a link's label, a link the
+  message writes keeps the label as written. Elsewhere, text written as a
+  link to a page not there is given that link's remedy, and a gone standard
+  of the method's own tree the `retarget` that rewrites its member's name
+  where it was renamed in its folder. `stdo retarget` gives each place it
+  keeps or does not change a `rule` in its data.
+- An address a remedy proposes is checked before it is printed: an alias,
+  a heading's new words as a correction or `stdo retarget`'s rename writes
+  them, or, where the remedy leaves them to the author, any words and each
+  path or id the correction may write that makes another element's address.
+  Where it would make two elements answer to one address, move an address to
+  another element, as a rename of the first of two headings of the same
+  words moves the second's anchor, or give a heading an earlier heading's
+  words, the message gives the correction by hand, or `retarget` keeps a
+  label with no rename, and names the collision. A
+  repeated heading's numbered anchor is not given as an alias where the page
+  holds its words. A numbered heading whose words without the number
+  another heading holds is named by words no other heading holds.
+- `--cited <id>` lists an id only where the check reads it as one: in the
+  prose of a Markdown page, never in code, a comment, a link or a generated
+  region, nor in a file that is no Markdown page; `--cited` of a heading or
+  a page lists the id it opens with or declares the same way. An id held
+  only where the check reads none is refused, exit 2, as an id no page
+  declares or holds.
+- `--cited` of a target that does not exist, a page, file or folder not
+  there, named by its path from the Product's root, or a heading, alias or
+  id its page does not hold, lists the dead citations of it the check
+  reports, and exits 0; it is an error, exit 2, only where no citation the
+  check reads names it.
+- A marker line opens a generated region only where its writer places it
+  and as its writer writes it: the frame generator's pairs in
+  `standards/README.md` beside `frames/FRAME_INPUTS.json`, and the
+  bootstrap block in a declared target, each marker alone on its line, one
+  pair. Elsewhere, or with spaces or text beside it, the lines after it are
+  read, and a dead citation there is reported.
+- An error inside `check-references`, `record-names` or `retarget` that is
+  not the manager's own exits 2, as an invalid report does, never 1, which
+  means a breach; it names itself a defect of the manager and prints its
+  traceback on standard error.
+- The plain form of a standard the names record lists as gone is a dead
+  citation, and `stdo retarget` moves it.
+- An id or a name leaves the names record in one step. It leaves by
+  `--drop`, or at the next `record-names --write` without one where nothing
+  outside a record cites it: an id no page whose names the record keeps
+  declares, its declaration or its page removed or its page a superseded
+  record, is withdrawn, listed as withdrawn and never declared again; a
+  heading's anchor, an alias or another name a read page no longer holds,
+  as after a heading is removed or renamed by hand, and a name the basis no
+  longer holds, is dropped. One still cited stays, its citation the dead
+  citation the check reports. A page no declared surface reads keeps its
+  entry until `retarget` or `--drop`. Until that write the check reads the
+  record as not current, naming the ids and names that would leave, the
+  command and, for one removed by mistake, the line written back. A
+  mistyped rename of an id or a heading nothing cites withdraws or drops
+  the old name with no breach once written: the command's output and the record's diff
+  show it. A page that declares a withdrawn id is a `double-declaration`, whose
+  remedy is a new id, `record-names` exits 1 while one does, and a citation
+  of it is dead with no command named. `record-names --restore <id>` takes
+  back an id withdrawn by mistake. An earlier manager writing the record leaves
+  the withdrawn ids out, and an id dropped before this release is not
+  known as withdrawn.
+- A names record cut short or of another shape, whose withdrawn ids cannot
+  be read, is never written over silently: the check is invalid and
+  `record-names` refuses it, exit 2, each naming its restore with `git
+  restore`; only `record-names --write --rebuild-without-withdrawn` writes a
+  new one, listing the withdrawals it forgets. A record a merge leaves
+  unreadable is read line by line only where it is whole.
+- `stdo retarget --write` and `record-names --write` write each file whole
+  or not at all, through a temporary file and one atomic rename that keeps
+  the file's mode, and never through a symbolic link. `retarget` writes the
+  names record after every page; where a write fails it restores each file
+  it replaced and exits 2, listing each file restored, left rewritten or not
+  written, so a rerun finishes the move.
+- `check-references`, `--cited`, `record-names` and `retarget` parse each
+  page's text once per command, however many pages they read.
+- A report of `check-references`, `--cited`, `record-names` or `retarget`
+  states the domain outcome only, and the command's exit status carries
+  the run's value. The design of the reference tooling maps each outcome
+  to one core value of FOUNDATIONS, Results, once.
+
+The template's `$schema` is now `urn:stdo:schema:product-definition:3`, the
+schema's own identity, which names no release. The manager resolves it to
+the definition schema of the basis the definition binds and refuses the
+definition when that schema's `$id` differs, in validation, composition
+and cohort update. Existing definitions keep verifying: a
+`stdo://releases/<cut>/standards/schemas/product-definition.schema.json`
+locator must still name the basis's cut. `stdo adopt` and cohort update
+leave an identity alone and replace a locator with the identity of the
+schema the target ships, since a definition names its schema by its
+identity and the method's release only at the basis; the adoption plan
+names the `$schema` it writes. A target whose definition schema has no
+`urn:` identity is a compatibility limit: there `stdo adopt` writes the
+locator `<basis uri>standards/schemas/product-definition.schema.json`, which
+the check reports as `version-in-name` at the `$schema` line, in the measure
+of a Product that has not recorded adoption of the reference rule and as a
+breach for one that has. Every release that ships the definition schema
+gives it a `urn:` identity, so only a cut built otherwise meets this limit.
+`stdo adopt --dry-run` refuses a target whose
+definition schema has another identity than the one a definition names, as
+`stdo adopt` does, before anything is installed.
+
+The schema gains four optional fields: `what.dependencies`, which locates
+the pages that hold the exact versions of the Product's third-party
+dependencies; a build tenant's `fixtures`; `constitution.stdo.adopted`,
+which records the rules of the basis the Product has adopted; and an
+override's `basis`, against which its overridden clauses resolve, so an
+override names a clause of the method relative to the basis. Its identity,
+`urn:stdo:schema:product-definition:3`, is unchanged while its content
+gained these fields. That is lawful because no field is removed, narrowed
+or made required, so every definition valid under the schema of 3.1.0 is
+valid under this one, and because the identity names no cut: under
+[PRODUCT_DEFINITION, Shared installed release basis and toolchain manager](../standards/PRODUCT_DEFINITION.md#shared-installed-release-basis-and-toolchain-manager)
+the manager reads the schema of the basis a definition binds, and no cache
+or registry entry may replace it. A validator outside the manager that
+keeps schemas by `$id` alone must also key them by the basis.
+
+`stdo bootstrap` takes the bootstrap block from the Product's own basis. It
+verifies the installed release that the Product Definition pins against the
+definition's manifest digest, then writes the block of that release's setup
+templates, `templates/AGENTS_TEMPLATE.md` and `templates/CLAUDE_TEMPLATE.md`,
+into the Product's `AGENTS.md` and `CLAUDE.md`. A Product that pins this
+release receives its block, with the new entrypoint item: where its two
+files carry the block of 3.1.0, `stdo bootstrap --dry-run` reports that it
+would update both. That block also gains an item that tells the actor,
+after an edit to the Product's pages, to run
+`stdo record-names --definition <definition> --write`, then
+`stdo check-references --definition <definition>`, and to commit when the
+check reports no breach. A Product on an earlier basis receives that
+release's block, and this release's wording only when it adopts this release. On
+3.1.0, where the files hold the block the 3.1.0 manager wrote, which is that
+release's block, the dry run reports both files unchanged. Some 2.4 and 2.5
+releases, among them v2.5.0-rc.4, carry an earlier block: where a Product on
+such a basis holds the block the 3.1.0 manager wrote, the dry run reports
+that it would update both files, and `stdo bootstrap` writes that release's
+block. A basis whose setup templates carry no block, a release before
+2.4.3-rc.2, receives the block of 3.1.0, which the 3.1.0 manager wrote for
+every basis. `stdo bootstrap` refuses a basis that is not installed or does
+not verify, so run `stdo sync --definition <definition>` first, as Getting
+Started does; it also
+refuses setup templates with malformed markers or two different blocks. It
+still replaces only the text between the block's markers, and its result
+names the block's source and digest.
+
+`stdo verify` accepts the release URI, `stdo://releases/<cut>/`, as
+`stdo resolve` does, beside the cut name, and reports the same result for
+both. It refuses a URI that names a member below the release root or
+carries a query or fragment; a Product Definition whose basis URI carries a
+query or fragment is refused too. It prints the cut's identity, validity,
+release and a summary of its standards, their count and the digest of their
+member set, as `stdo install` does; `--manifest` adds the installed
+manifest.
+
+`stdo --help` and `stdo check-references --help` name SPEC_METHOD, Citing
+and checking, and the commands to run before a rename and after editing
+pages.
+
+`stdo status --verify` prints the basis and a summary of its standards:
+their count, the digest of their member set and their roots;
+`--members` adds each standard's path and digest.
+
+## Purpose Context indexes ground by heading
+
+Purpose Context's indexes of this release name each rule's grounds by
+source member and heading words, and hold a rule's standing in a generated
+review lock: an edit outside a rule's grounds changes no standing, and an
+edit inside one marks exactly the rules resting on it for review. Their
+index ids state purpose and no release: `stdo-sdlc-workflow`, for the
+purpose `sdlc-workflow/1`, and `stdo-python-pure-refactor`, for
+`python-pure-refactor/2`. The method release binds them through the method
+source the build selects and appears only in their generated records.
+Earlier indexes keep their ids and recipes.
+
+## Changes to the documentation
+
+- `standards/documentation/README.md` is retitled "Read and use STDO",
+  so its heading anchor changes from `read-and-use-stdo-31` to
+  `read-and-use-stdo`. It routes to the Purpose Context and STDO Skills
+  archives of this release, named under Distribution, where 3.1.0 linked one Product archive, and it
+  says that Representation Tools, STDO Representation and Axiom Indexer stay
+  separately available from the 3.1.0 release. Its visual route carries the
+  same qualification as the guide's.
+- `standards/documentation/index.html` replaces its table of six Products
+  with a table of what this release ships, and says that the release
+  distributes the native manifest, the manager assets, one archive for each
+  companion Product and the cohort record.
+
+## Size
+
+Markdown words of the payload, counted with
+`find <root> -type f -name '*.md' -print0 | LC_ALL=C sort -z | xargs -0 cat | LC_ALL=C wc -w`:
+
+| Tree | 3.1.0, `b2e21ad0a` | This release |
+|---|---|---|
+| whole payload | 456,324 words, 77 files | 325,943 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,174 words, 67 files |
+| `standards/frames/` | 173,168 words, 13 frames | 8,910 words, 15 frames |
 
 ## Distribution
 
-Six separately owned Products retain the existing 3.1 relation: Specification
-Methodology, Purpose Context, STDO Skills, Representation Tools, STDO
-Representation and Axiom Indexer. Versions use `3.1.0-rc.3`; the manager uses
-PEP 440 `3.1.0rc3`. The manager's behavior and locked third-party dependency
-bytes are conserved. The method's construction basis remains STDO 3.0.4.
-Derived indexes and visual source bindings are refreshed against the actual
-native cut. Historical entries and assessments retain their exact identities.
+The release holds the standards, templates, default guidance, frame
+declarations, the [reading page](../standards/documentation/index.html) and
+the workflow plugin `plugins/spec` with its five skills. It ships seven
+assets, each named with the version of this note's title, `<version>`, and
+listed with its digest in the release record: the native manifest
+`stdo-v<version>-manifest.json`; the manager wheel
+`stdo_toolchain-<wheel version>-py3-none-any.whl`, where `<wheel version>`
+spells a candidate's `-rc.<n>` as `rc<n>`; its constraints
+`stdo-manager-constraints-v<version>-python313.txt`; its offline runtime
+`stdo-manager-runtime-v<version>-macos-arm64-cp313.zip`; the Purpose Context
+archive `stdo-purpose-context-v<version>.zip`; the STDO Skills archive
+`stdo-skills-v<version>.zip`; and the cohort record
+`cohort-release-v<version>.json`. The manager behaves as in 3.1.0 under its
+own version, the wheel version, except as Changes to the manager says; its
+third-party wheels and constraints are those of 3.1.0 with two added, which
+the reference check reads Markdown with: markdown-it-py 4.3.0 and mdurl
+0.1.2, each under the MIT licence.
 
-The [cohort record](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.1.0-rc.3/cohort-release-v3.1.0-rc.3.json)
-binds actual Product subjects, assets, predecessor dispositions and evidence.
-The [Product archive](https://github.com/foolishimp/specification_methodology/releases/download/specification_methodology%2Fv3.1.0-rc.3/stdo-products-v3.1.0-rc.3.zip)
-contains Context, Skills and optional visual Products. Follow
+The manager, its offline runtime and its constraints are for CPython 3.13,
+whose tag their names carry as `cp313` and `python313`. Getting Started's
+Prerequisites cites this paragraph for that interpreter and says how to get
+it, and its New Project recipe derives the tag from the interpreter it runs. Three steps of the New Project recipe run on the system Python 3
+of macOS as well: the template copy, the reads of the paths `stdo resolve`
+prints, and the basis bind; so does the plugin's `scripts/read_basis.py`.
+Downloading and verifying the assets, the manager's environment and the
+manager itself need that CPython.
+
+Purpose Context and STDO Skills ship with this release, each in its own
+archive, where 3.1.0 shipped one archive of five Products; the cohort record
+binds each to this cut. Representation Tools, STDO Representation and Axiom
+Indexer stay separately available from the 3.1.0 release. Combined tooling,
+generated explorers, the ABI example, Lean sources, the proof reader, results
+and original receipts remain on the historical cut
+`specification_methodology/v3.0.5-rc.1`. The method's construction basis remains STDO 3.0.4: the
+method's own source project follows that release's rules while it builds
+this one, and a Product that adopts this release binds this release alone. Follow
 [Getting Started](../plugins/spec/references/GETTING_STARTED.md#new-project)
-for native acquisition and separately selected host installation.
+for the installation.
 
 ## Evidence boundaries
 
-Source correction received separate Claude-family assessment before owner
-approval. Release evidence separately binds changed meanings, source-grounded
-index coverage, package identity, installed host checks and public acquisition.
-The reviewer is independent of Codex construction, not of the earlier Claude
-architectural recommendation. No whole-method qualification, universal query
-coverage, automatic host pickup or future task correctness follows.
-Human exact-cut acceptance and existing consumer adoption remain separate.
-Publishing changes no global installation or existing consumer selection.
-The [licence](../LICENSE) and third-party notices apply.
+Package identity and the frame, link and reference checks that the release
+record names show that this cut operates; they qualify neither the method
+nor any frame. No frame is qualified; the frame index states each as not
+qualified in this form. Indexes and summaries built on an earlier cut
+transfer no coverage to this one. Human exact-cut acceptance and existing
+consumer adoption remain separate. The session controls that
+`plugins/spec/references/HOST_BINDING.md` describes were inspected on Claude
+Code 2.1.306 and Codex 0.164.0. Installing the release changes no global
+installation or existing consumer selection.
+The [licence](../LICENSE) applies, and so does each third-party package's
+own licence, which the offline runtime's `THIRD_PARTY_NOTICES.md` lists.

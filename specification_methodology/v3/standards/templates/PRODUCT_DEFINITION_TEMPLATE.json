@@ -1,5 +1,5 @@
 {
-  "$schema": "stdo://releases/REPLACE_WITH_IMMUTABLE_CUT/standards/schemas/product-definition.schema.json",
+  "$schema": "urn:stdo:schema:product-definition:3",
   "kind": "stdo.product-definition",
   "product": {
     "definition_id": "urn:stdo:product-definition:replace-me",
@@ -19,7 +19,10 @@
       "basis": {
         "uri": "stdo://releases/REPLACE_WITH_IMMUTABLE_CUT/",
         "manifest_sha256": "REPLACE_WITH_64_LOWERCASE_HEX_SHA256"
-      }
+      },
+      "adopted": [
+        "reference-binding"
+      ]
     },
     "additional_authorities": [],
     "entrypoints": [
@@ -41,7 +44,7 @@
       }
     ],
     "agent_bootstrap": {
-      "entrypoint": "#/constitution/entrypoints/0",
+      "entrypoint": "standards/frames/bootstrap.md",
       "targets": [
         "./AGENTS.md",
         "./CLAUDE.md"
@@ -90,7 +93,8 @@
     "product": "./specification/PRODUCT.md",
     "specification": [
       "./specification/requirements/"
-    ]
+    ],
+    "dependencies": []
   },
   "how": {
     "common": [],

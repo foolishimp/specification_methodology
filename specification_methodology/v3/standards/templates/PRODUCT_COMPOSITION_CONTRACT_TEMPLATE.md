@@ -2,7 +2,7 @@
 
 Template only. Replace each bracketed selection with the actual owner-controlled
 binding or an exact source reference. The single owner is
-[PRODUCT_DEFINITION §9](../PRODUCT_DEFINITION.md#product-composition-contract).
+PRODUCT_DEFINITION, Product composition contract.
 This template grants no authority and creates no acceptance standing (P6).
 
 ## Identity and capability
@@ -10,7 +10,7 @@ This template grants no authority and creates no acceptance standing (P6).
 - Relation identity and revision: [identity].
 - Source and target Product identities/roles: [exact definitions].
 - Consumed contracts: [resolvable interface/capability/data/evidence references].
-- Selected exact or moving basis: [actual bytes/version and advancement policy].
+- Selected exact or moving basis: [the binding that holds it, such as the target definition's basis, and advancement policy].
 - Local and composed outcomes; standalone entry/environment: [scope].
 - Material joins and encapsulated dependencies: [reliance and adequate boundary].
 

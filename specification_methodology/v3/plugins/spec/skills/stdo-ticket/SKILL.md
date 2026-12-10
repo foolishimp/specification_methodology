@@ -22,7 +22,7 @@ host boundary before relying on excluded information staying unavailable.
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before general
 discovery or ticket reads, then perform only its authorized carrier operation
-using the procedure below. Ticket-state authority is distinct from admission
+using the Procedure steps. Ticket-state authority is distinct from admission
 of the implementation the ticket describes.
 
 A coordinating issuer uses [Issue](../../references/COORDINATED_HANDOFF.md#issue)
@@ -34,7 +34,7 @@ result; do not infer semantic closure from metadata. Unavailable sufficient
 evidence withholds the dependent operation. Evaluate
 [the return](../../references/COORDINATED_HANDOFF.md#evaluate-the-return)
 and stop at the declared boundary. A sufficient permitted direct Writer uses
-the ordinary procedure below.
+the ordinary Procedure steps.
 
 Before requesting admission or an owner choice, check the exact existing
 instruction, standing ruling or admitted grant and its applicability. If it
@@ -42,7 +42,7 @@ already covers the operation, record that binding instead of asking again.
 For a missing material choice, lead with the concrete decision needed: the
 carrier/contract identity and digest where applicable, bounded effect and
 unresolved choice. Ask through the owning admission mechanism; no universal
-human phrase or additional approval round is required (`ACTIVATION` §1 and §7).
+human phrase or additional approval round is required (ACTIVATION, The step and ACTIVATION, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -62,8 +62,8 @@ uncertainty; a generated context or summary cannot silently change that state.
 1. From the verified definition and installed basis, read Goals, Intent,
    Product, affected requirements, accepted design, ticket bindings, and
    relevant existing work. Acquire owning sections under the selected basis's
-   `ACTIVATION.md` section 2, Acquisition; intake triage and change classes
-   are `SPEC_METHOD.md` section 4, ticket fields `TICKETS.md` section 4.
+   ACTIVATION, Acquisition; intake triage and change classes
+   are SPEC_METHOD, Change management, ticket fields TICKETS, Ticket rules.
 2. Confirm explicit authority to create or update ticket state. Without it,
    return proposed triage and stop without writing.
 3. Create or update a durable ticket only when the work or an open obligation
@@ -96,7 +96,13 @@ uncertainty; a generated context or summary cannot silently change that state.
    `superseded_truth`, `closure_law`, `evaluation_criteria`,
    `non_closure_conditions`, and `proof_surface`. Record the affected boundary,
    governing authority, dependencies, source ticket, or build tenant where
-   applicable.
+   applicable. Where the work edits pages, its criteria include that
+   `stdo check-references --definition <definition>` reports no breach and
+   that each citer
+   `stdo check-references --definition <definition> --cited` listed before
+   a page, heading or id was
+   renamed, moved or removed still resolves (SPEC_METHOD, Citing and
+   checking).
 
 8. Treat the ticket as an execution-contract source candidate, never as its own
    admission evidence. Report the derived execution-contract state as `drafted`
@@ -125,7 +131,7 @@ required; occurrence of review is not the closing event. Record reusable
 judgments with their question, subject/basis, support, actor/authority,
 conclusion, uncertainty and revising observation. Preserve an owner's original
 ruling separately from interpretation and invalidate only affected support,
-under the invalidators of `ACTIVATION.md` section 7.
+under the invalidators of ACTIVATION, Closed result and reuse.
 Use this ticket's existing proof/result routes; do not create a judgment registry.
 When repricing, give each affected obligation a retained, superseded, deferred
 or withdrawn disposition with its owner and applicable evidence. Preserve

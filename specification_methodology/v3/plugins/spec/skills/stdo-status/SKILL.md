@@ -23,7 +23,7 @@ host boundary before relying on excluded information staying unavailable.
 
 If receiving a coordinated packet, apply
 [Receive](../../references/COORDINATED_HANDOFF.md#receive) before general
-discovery or evidence reads. Execute the procedure below only inside that
+discovery or evidence reads. Execute the Procedure steps only inside that
 read-only frame and return the permitted status/evidence projection.
 
 When the coordinating frame cannot acquire required evidence itself, use
@@ -33,14 +33,14 @@ observation task to an actor allowed to acquire it. Evaluate
 without opening sources excluded from the issuer's own frame. If producing
 the evidence requires execution or mutation, route that operation through
 `stdo-work` under its existing grant; this status skill does not grant it.
-Otherwise report directly using the procedure below.
+Otherwise report directly using the Procedure steps.
 
 For work produced outside the admitted process, establish its identity,
 provenance, grants and retained obligations from permitted metadata and
 evidence. Separate proposed reuse, preservation, repair or discard from an
 authorized disposition. Metadata alone does not establish semantic adequacy;
 do not delete work or change its status through this read-only skill
-(`ACTIVATION` §5 and §7).
+(ACTIVATION, Work state and restart and ACTIVATION, Closed result and reuse).
 
 ## Select The Product Basis
 
@@ -55,8 +55,8 @@ read-only.
    exact checkpoint/workspace,
    accepted design, proof, and exact review results. Comments and dashboards
    are projections. Acquire owning sections under the selected basis's
-   `ACTIVATION.md` section 2, Acquisition; work state and resumption are its
-   section 5.
+   ACTIVATION, Acquisition; work state and resumption are its
+   Work state and restart.
    Resolve each reported ticket to its unique current authoritative carrier,
    including a referenced peer ticket. A historical link, predecessor section
    or another ticket's summary cannot establish its current lane or admission.
@@ -87,7 +87,7 @@ read-only.
 
 For an interrupted or refused operation, report the requested outcome,
 observed effect state and the effect owner's retry rule separately, as the
-reconciliation of uncertain external effects in ACTIVATION §5 requires. No observed
+reconciliation of uncertain external effects in ACTIVATION, Work state and restart requires. No observed
 effect alone does not mean the request is complete or that retry is needed.
 Keep unknown effects unknown and withhold repetition until its rule permits it.
 For completion, evaluate satisfied obligations, current evidence, required
@@ -107,4 +107,4 @@ since the comparison point, current work/evidence, blockers/findings, proposed
 triage or decisions, and one next already-authorized action. State stale,
 missing, or unverified evidence. Keep adjacent observations from becoming
 automatic release blockers; when a finding blocks promotion is decided by
-EVALUATION §5 When a finding blocks promotion.
+EVALUATION, When a finding blocks promotion.
