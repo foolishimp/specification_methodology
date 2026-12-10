@@ -10,9 +10,9 @@
 | priority | after 3.3.0, behind T-010 (proposed; the owner sets it) |
 | owner | Jim |
 | assigned | none |
-| change_class | `realization_refactor` for items 1, 2, 5, 6 and 8 to 11; `design_reframe` for items 3, 4 and 7 (proposed) |
+| change_class | `realization_refactor` for items 1, 2, 5, 6 and 8 to 12; `design_reframe` for items 3, 4 and 7 (proposed) |
 | re_entry_point | per item, below |
-| intake_source | The independent reviews of the private candidates 3.3.0-rc.27 on 9 Dec 2026 (T-009, row 12x; items 1 to 6) and 3.3.0-rc.29 on 10 Dec 2026 (items 7 to 11), their findings graded below "breaks a user" and "states something false"; and the repair of those reviews' findings |
+| intake_source | The independent reviews of the private candidates 3.3.0-rc.27 on 9 Dec 2026 (T-009, row 12x; items 1 to 6) and 3.3.0-rc.29, rc.30 and rc.31 on 10 Dec 2026 (items 7 to 12), their findings graded below "breaks a user" and "states something false"; and the repair of those reviews' findings |
 | parent | T-009 |
 
 ## Items
@@ -28,7 +28,9 @@
 8. Three entries of the disposition record are incomplete, with no meaning hidden: the statement for PRODUCT_DEFINITION_TEMPLATE.json omits the entrypoint and `what.dependencies` changes; Cost and proportionality omits its two inserted subheadings; New Project's authority does not name the reference rule behind two parts added after row 12v. Re-entry: the judgments.
 9. Getting Started's Monitor block fails on a clean Mac: `rg` is not installed there, and `git status` exits 128 because New Project never runs `git init`. Re-entry: the payload page.
 10. Thirty-four claims cite "T-008, decision P1-a" where the owner's covering word is the row "owner, 1 Dec". Re-entry: `claim_authority.py`.
-11. Forty-three statements about elements cited by id or name say, since rc.30, that the elements are the same and differ by their gained ids and the form of citations inside them. That sentence is declared, not tested. A census (candidate folder `rc.30-repair-work/a2b/`) found 176 of 489 id-cited elements differ by the id alone; the rest also carry rewritten citations, and about 111 elements are cited by name or description. A tested class needs the inverse of each id tool and a name resolver, and a decision on how to state a paragraph cited by description. Five of the statements show no citation by position their opening clause applies to. Re-entry: `byte_claims.py` and the judgments.
+11. A statement about an element cited by id or name says, since rc.31, what happened to the citation and leaves what changed in the cited element to the claim of the section that holds it. The recheck of rc.31 (`rc.31-recheck/REVIEW.md`) found that honest in substance and left five lesser findings: (a) UX, Review questions says only ids and citation forms differ, and its heading also lost its number; (b) COORDINATED_HANDOFF, Evaluate The Return relies on a holder (EXECUTIVE_BASELINE, Executive disposes and checkpoints) that is silent on eight section-sign citations now named; (c) a numbered list that became bulleted with ids is called "an added list-item id" by the conserved-by-rule text and "numbered, now bulleted" by four claims; (d) 112 of 227 positional targets are held by conserved-by-rule entries, which carry no claim, and no citing claim points to its holder; (e) 71 claims whose heading lost its number do not say so. A tested class needs the inverse of each id tool, a name resolver and a pointer from a citing claim to its holder. Re-entry: `byte_claims.py`, `derive_dispositions.py` and the judgments.
+
+12. The recheck of rc.30 (`rc.30-recheck/REVIEW.md`) left two more: two "At the close-up … byte-identical" sentences describe a tree other than the candidate's and two rest on run records, all four declared and untested; and a cut's `MIGRATION.md` is edited in place in the previous candidate's release folder, so that folder then disagrees with its own installed note. Re-entry: the judgments; the cut procedure.
 
 ## Not in this ticket
 
