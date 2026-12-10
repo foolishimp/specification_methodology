@@ -46,7 +46,7 @@ Acquire when material:
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12, F3-R13 and F3-R17 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [DESIGN_MODULE, Foundation to law](../DESIGN_MODULE.md#foundation-to-law): 44750; family-table rows F17-R5, F17-R6, F17-R7, F17-R8, F17-R10, F17-R11, F17-R13, F17-R14, F17-R22, F17-R24 and F17-R25 of 26.
-- [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19911; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
+- [SPEC_METHOD, Foundation to law: change management and ambiguity](../SPEC_METHOD.md#foundation-to-law-change-management-and-ambiguity): 19943; family-table rows F11-R1, F11-R3 and F11-R5 of 10.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
@@ -81,7 +81,7 @@ Read first also, once, on first adopting any shipped frame: the [common parts](.
 
 ## Capability Envelope
 
-Bytes: routes 241639; read first 15133; bound outside the routes 45020.
+Bytes: routes 241671; read first 15133; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 

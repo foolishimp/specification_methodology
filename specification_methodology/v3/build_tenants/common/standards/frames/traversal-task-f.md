@@ -44,7 +44,7 @@ Acquire when material:
 - [FOUNDATIONS, Results](../FOUNDATIONS.md#results): 42100; family-table rows F3-R2, F3-R9, F3-R10, F3-R11, F3-R12 and F3-R13 of 18.
 - [FOUNDATIONS, Conjunction of results](../FOUNDATIONS.md#conjunction-of-results): 7031.
 - [AXIOMATIC_CALCULUS, Foundation to law](../AXIOMATIC_CALCULUS.md#foundation-to-law): 27163; family-table rows F9-R3, F9-R4, F9-R6, F9-R9 and F9-R18 of 19.
-- [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13679; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
+- [TRAVERSAL_OCCURRENCE, Foundation to law](../TRAVERSAL_OCCURRENCE.md#foundation-to-law): 13737; family-table rows F19-R1, F19-R2, F19-R4, F19-R5, F19-R6, F19-R7, F19-R8 and F19-R9 of 9.
 - [FOUNDATIONS, Authority kinds](../FOUNDATIONS.md#authority-kinds): 3611.
 - [EVALUATION, Separation](../EVALUATION.md#separation): 3006.
 - [ACTIVATION, Closed result and reuse](../ACTIVATION.md#closed-result-and-reuse): 5608.
@@ -77,7 +77,7 @@ Occurrence identity binds only facts available before the occurrence is admitted
 
 ## Capability Envelope
 
-Bytes: routes 213547; read first 9308; bound outside the routes 45020.
+Bytes: routes 213605; read first 9308; bound outside the routes 45020.
 
 [Common lines](../README.md#capability-envelope).
 
