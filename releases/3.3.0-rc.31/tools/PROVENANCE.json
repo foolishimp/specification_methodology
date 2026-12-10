@@ -1,0 +1,114 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.0-rc.31",
+  "predecessor_source": "ed90e976f2709a7c4c404c5a42eedd5ba4f22e60",
+  "predecessor_tools": "releases/3.3.0-rc.30/tools",
+  "relation": "The 3.3.0-rc.30 tools with the version set to 3.3.0-rc.31 and the manager to 3.3.0rc31. ref_transaction.py refuses a published RC31 or higher of the line, comparing ordinals as integers; its test publishes rc.32 as the future RC. No other change; no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "e6830277739b3f3f266117cc836eb0fbf9c250fc18a64e3f3bf245ff0355ba94",
+      "predecessor": "3.3.0-rc.30/tools/cohort_record.py",
+      "predecessor_sha256": "69d2a1c70766562fa2918846ba8928e390ea225a06587eb6aa9d0611aa614b83",
+      "byte_equal": false
+    },
+    {
+      "path": "companion_archive.py",
+      "sha256": "a1cb463d6819c854fabe9b2ac52af0cfee4902df84c9f7e7f1b2b529c843bbb4",
+      "predecessor": "3.3.0-rc.30/tools/companion_archive.py",
+      "predecessor_sha256": "ab3167ac9c755e16e706cd2ed6d396e3099d7fcafb4820dd586ed55b3446b4ff",
+      "byte_equal": false
+    },
+    {
+      "path": "expected_assets.py",
+      "sha256": "f6a5b4fb57efb50d50eb9d40e69367f07659249872b7a61d2ffce25f5fbb9a62",
+      "predecessor": "3.3.0-rc.30/tools/expected_assets.py",
+      "predecessor_sha256": "36d7d811d8de89446cd6e68b930b16eb5c481ee439a8b3ee331c54fad1ecaee2",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "91dfee64b72886867dbebd0d0b1a16aef699c606db8708729ae1830f20b0a3ac",
+      "predecessor": "3.3.0-rc.30/tools/native_cut.py",
+      "predecessor_sha256": "41074169c2b0c49a9a6e73f1172d999f2b352d9830467fe47f73664ba85b6855",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor": "3.3.0-rc.30/tools/package_tools.py",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "public_readback.py",
+      "sha256": "ead9d572d2667c4efaef044d8abce2c7baa7d253846fef3de2ebb37b64d0415a",
+      "predecessor": "3.3.0-rc.30/tools/public_readback.py",
+      "predecessor_sha256": "112d878a59f2db959fd9e7a76e4574e3e5a3714e8b7b8f665455973e0607aa57",
+      "byte_equal": false
+    },
+    {
+      "path": "qualification_record.py",
+      "sha256": "73f31fd5231c5a406516bcdf3e1ed43534717348a012461dd7c0f6f1e19edc7e",
+      "predecessor": "3.3.0-rc.30/tools/qualification_record.py",
+      "predecessor_sha256": "1a5e91e1e6cf756be85676562166a7ad217c6922456b950fb9cfbb2627787763",
+      "byte_equal": false
+    },
+    {
+      "path": "ref_transaction.py",
+      "sha256": "b5183d9fcfa30691e39c25a4700259f41fcde0457fb1acb5fb790033cec45864",
+      "predecessor": "3.3.0-rc.30/tools/ref_transaction.py",
+      "predecessor_sha256": "54958d671321e286288cc8022c519e2322555da1b524693a5d01bd047a864585",
+      "byte_equal": false
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "07a1a1ddb33691eba5020fcc71455bd10d9d5d7bd550f9b836d4d95795b54cb0",
+      "predecessor": "3.3.0-rc.30/tools/runtime_bundle.py",
+      "predecessor_sha256": "297a780a250757e3d4909600e8512b1633c83306173475645bfbc8e84d99611c",
+      "byte_equal": false
+    },
+    {
+      "path": "test_cohort_record.py",
+      "sha256": "36986388621f13c22633295158d9023bbeb78754477ca8b770c48fb5f1693980",
+      "predecessor": "3.3.0-rc.30/tools/test_cohort_record.py",
+      "predecessor_sha256": "076c89a0b77ddf8276f37a1ebf3ce4d527b3957a4ab2ed3cd61b75444b4511b6",
+      "byte_equal": false
+    },
+    {
+      "path": "test_companion_archive.py",
+      "sha256": "88751390850d779c19badb54cb7fede4a05ec72bac28691f7f6eb0e43833ed56",
+      "predecessor": "3.3.0-rc.30/tools/test_companion_archive.py",
+      "predecessor_sha256": "c21a4be7e3664085aa65994b1e58a9ac6b563ce51690279f5ce7a5f55fb72ece",
+      "byte_equal": false
+    },
+    {
+      "path": "test_expected_assets.py",
+      "sha256": "522379776420ab445465561168626536a687d41f52f0121bd397018da86765ef",
+      "predecessor": "3.3.0-rc.30/tools/test_expected_assets.py",
+      "predecessor_sha256": "2ba2d9c59fc75aeaf8b9f92662adee68e3eb4b7efab9631ea8393117408ad190",
+      "byte_equal": false
+    },
+    {
+      "path": "test_public_readback.py",
+      "sha256": "21b46dba71f161b3848795e1479b1696521287f0a50a64fa69d9f8ce6b217b34",
+      "predecessor": "3.3.0-rc.30/tools/test_public_readback.py",
+      "predecessor_sha256": "74444689439300ebccffc56f1fdc73e506dd4835588f5e574c89a0d6e760b560",
+      "byte_equal": false
+    },
+    {
+      "path": "test_qualification_record.py",
+      "sha256": "5d1ef6b290749a33ee16bac2ecc88489871bf69e3fc8bec6d8a135b5c07da491",
+      "predecessor": "3.3.0-rc.30/tools/test_qualification_record.py",
+      "predecessor_sha256": "d07d5133626e503fbe8e167c73cf98254a114109797b5b263aae7ab938bf83a4",
+      "byte_equal": false
+    },
+    {
+      "path": "test_ref_transaction.py",
+      "sha256": "e2cb18ca71bdcfb7089d68b2c8b0fa762d1a8a0601b8cd46eb2484ecc2252024",
+      "predecessor": "3.3.0-rc.30/tools/test_ref_transaction.py",
+      "predecessor_sha256": "83264f3e65c3458752f05b42ef3a54a469bae147d1dca42f7b82aff5d27b4cda",
+      "byte_equal": false
+    }
+  ]
+}
