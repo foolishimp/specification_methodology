@@ -90,8 +90,10 @@ Procedure differences from rc.30:
   statements and authorities below. Its conserved-by-rule records differed
   from rc.30's only in the rule text and in naming the dry run's proof
   record (`logs/compare-dispositions-dry*.log`).
-- Two first runs stopped and wrote nothing. Each log is kept beside the
-  run that followed:
+- Two first runs stopped and wrote nothing. The second one's log is kept
+  beside the run that followed; the first one's failure (an AssertionError
+  in `port_rekey.py`) went to `logs/port-rekey.log`, which the rerun
+  overwrote, so the log named for it shows only the step before it:
   - `prep-b.sh` stopped at `port_rekey.py`'s check of the docstring's last
     sentence, which rc.30's tool wraps across two lines. The check was
     narrowed, the one written file (`READ_AT.json`) was removed, and the
