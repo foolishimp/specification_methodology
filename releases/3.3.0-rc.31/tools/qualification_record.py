@@ -3,7 +3,8 @@
 final read.
 
 usage: qualification_record.py --repository <repo> --native <commit A> --carrier <commit B>
-           --expected-remote-main <commit> --scope-record <file> --dispositions <file>
+           --expected-remote-main <commit> --scope-record <file>
+           (--dispositions <file> | --dispositions-commit <commit> --dispositions-path <repository path>)
            [--evidence <file> ...] [--decision <file>] --out <file>
 
 RELEASE section 7, Two-commit construction, step 5: prepublication qualification evaluates commit B against the
@@ -11,8 +12,11 @@ exact local native tag before the child tags exist. This tool owns the record of
 stdo.prepublication-qualified-subjects/1. It binds the subjects the ref transaction needs: the native commit,
 the peel of the local annotated cut tag specification_methodology/v3.3.0-rc.31 in the repository; the carrier,
 commit B; and the remote main the carrier is qualified to advance, which must be an ancestor of the carrier.
-The operator supplies the remote main as read from a fresh fetch; this tool reads no remote. The scope record,
-the disposition record and each evidence file are bound by path and SHA-256.
+The operator supplies the remote main as read from a fresh fetch; this tool reads no remote. The scope record and
+each evidence file are bound by path and SHA-256. The disposition record is bound either by path and SHA-256
+(--dispositions) or, as cohort_record.py final requires, by the commit and repository path that hold it and its
+SHA-256 (--dispositions-commit, --dispositions-path): it is then read with `git cat-file blob <commit>:<path>` in the
+repository, the commit must be an ancestor of the carrier, and the record names no path on the building machine.
 
 The tool decides no qualification. Without --decision the status is
 identity-and-operation-checks-passed-not-qualified and qualified_files is empty. The status
@@ -85,6 +89,24 @@ def subjects(args):
     return native, tag_object, carrier, remote_main
 
 
+def committed_dispositions(repository, name, path, carrier):
+    """({commit, path, sha256}, bytes) of the disposition record at name:path, where the commit `name` is an ancestor
+    of the carrier, or a Refusal."""
+    record_commit = commit(repository, name, 'disposition record commit')
+    require(isinstance(path, str) and path and not path.startswith('/') and '\\' not in path
+            and all(part not in ('', '.', '..') for part in path.split('/')),
+            f'disposition record path {path!r} is not a relative repository path')
+    code, _ = git(repository, 'merge-base', '--is-ancestor', record_commit, carrier)
+    require(code == 0, f'the disposition record commit {record_commit} is not an ancestor of the carrier {carrier}')
+    code, kind = git(repository, 'cat-file', '-t', f'{record_commit}:{path}')
+    require(code == 0 and kind == 'blob', f'{path} is not a file at the disposition record commit {record_commit}')
+    proc = subprocess.run(['git', '-C', str(repository), 'cat-file', 'blob', f'{record_commit}:{path}'],
+                          capture_output=True)
+    require(proc.returncode == 0, f'git cannot read {record_commit}:{path}')
+    return ({'commit': record_commit, 'path': path, 'sha256': hashlib.sha256(proc.stdout).hexdigest()},
+            proc.stdout)
+
+
 def decided_status(decision_path, native, carrier, remote_main, evidence, dispositions):
     """PASSED with the decision row, or a Refusal; NOT_QUALIFIED when no decision is given."""
     if decision_path is None:
@@ -116,7 +138,9 @@ def main(argv=None):
     parser.add_argument('--carrier', required=True)
     parser.add_argument('--expected-remote-main', required=True)
     parser.add_argument('--scope-record', type=Path, required=True)
-    parser.add_argument('--dispositions', type=Path, required=True)
+    parser.add_argument('--dispositions', type=Path)
+    parser.add_argument('--dispositions-commit')
+    parser.add_argument('--dispositions-path')
     parser.add_argument('--evidence', type=Path, action='append', default=[])
     parser.add_argument('--decision', type=Path)
     parser.add_argument('--out', type=Path, required=True)
@@ -125,7 +149,17 @@ def main(argv=None):
         require(not args.out.exists() and not args.out.is_symlink(), f'output exists: {args.out}')
         native, tag_object, carrier, remote_main = subjects(args)
         scope, _ = bound_file(args.scope_record, 'scope record')
-        dispositions, raw = bound_file(args.dispositions, 'disposition record')
+        by_commit = args.dispositions_commit is not None or args.dispositions_path is not None
+        require(by_commit != (args.dispositions is not None),
+                'give the disposition record either as a file (--dispositions) or by commit and repository path '
+                '(--dispositions-commit, --dispositions-path), not both and not neither')
+        if by_commit:
+            require(args.dispositions_commit is not None and args.dispositions_path is not None,
+                    'the disposition record by commit needs both --dispositions-commit and --dispositions-path')
+            dispositions, raw = committed_dispositions(args.repository, args.dispositions_commit,
+                                                       args.dispositions_path, carrier)
+        else:
+            dispositions, raw = bound_file(args.dispositions, 'disposition record')
         require(json.loads(raw).get('kind') == 'stdo.successor-dispositions/2', 'disposition record has the wrong kind')
         evidence = [bound_file(p, 'evidence file')[0] for p in args.evidence]
         require(len({e['path'] for e in evidence}) == len(evidence), 'an evidence file is given twice')

@@ -9,8 +9,11 @@ characters, must exist in the repository that holds the prepared refs, must be a
 name for a tag ref and a commit for a branch ref, must peel to the planned commit, and must be what the
 planned local ref resolves to. Every ref of a Product targets that Product's planned commit; the carrier
 targets the plan's carrier commit. A companion archive is bound by digest with every member under its
-Product directory, is pending only in the draft, and is required by the final mode. The repository is a
-temporary one built by setUpModule with an isolated Git configuration.
+Product directory, is pending only in the draft, and is required by the final mode. The final mode reads the
+disposition record from a commit that is an ancestor of the plan's carrier and names it by that commit, its
+repository path and its SHA-256, which must be the digest the qualification (naming the same commit and path) and
+the decision bind; it carries the decision record itself. The repository is a temporary one built by setUpModule
+with an isolated Git configuration.
 
 Run: python3 -I -B releases/3.3.0-rc.31/tools/test_cohort_record.py
 """
@@ -75,6 +78,17 @@ def setUpModule():
 def tearDownModule():
     REPOSITORY.cleanup()
 
+
+def commit_record(data, parent, path=None):
+    """A commit over `parent` whose tree holds `data` at `path` (DISPOSITIONS_PATH), and a carrier commit over it:
+    (record commit, carrier)."""
+    folder, name = (path or DISPOSITIONS_PATH).rsplit('/', 1)
+    blob = git('hash-object', '-w', '--stdin', data=data.decode())
+    inner = git('mktree', data=f'100644 blob {blob}\t{name}\n')
+    outer = git('mktree', data=f'040000 tree {inner}\t{folder}\n')
+    record = git('commit-tree', outer, '-p', parent, '-m', 'records')
+    return record, git('commit-tree', outer, '-p', record, '-m', 'carrier')
+
 MANIFEST = 'd' * 64
 AWAITING = ('Writer comparison for independent assessment and Product-owner acceptance; each disposition is '
             'proposed by the build; awaiting Product-owner acceptance; no acceptance is recorded')
@@ -126,8 +140,10 @@ class Final(unittest.TestCase):
         self.decision = None
 
     def qualify(self):
-        """Name the current disposition record by digest in the qualification record."""
-        self.qualification['dispositions_record'] = {'path': DISPOSITIONS_PATH,
+        """Commit the current disposition record at DISPOSITIONS_PATH with a carrier over it, make that the plan's
+        carrier, and name the record by commit, path and digest in the qualification record."""
+        self.record_commit, self.plan['carrier'] = commit_record(raw(self.dispositions), OTHER)
+        self.qualification['dispositions_record'] = {'commit': self.record_commit, 'path': DISPOSITIONS_PATH,
                                                      'sha256': sha(raw(self.dispositions))}
 
     def decide(self, **change):
@@ -140,11 +156,10 @@ class Final(unittest.TestCase):
         value.update(change)
         return value
 
-    def run_final(self, decision):
+    def run_final(self, decision, path=DISPOSITIONS_PATH):
         return cr.final_contract(NATIVE, MANIFEST, self.plan, raw(self.plan), self.remote, raw(self.remote),
-                                 self.dispositions, raw(self.dispositions), self.qualification,
-                                 raw(self.qualification), decision, raw(decision), DISPOSITIONS_PATH,
-                                 DECISION_PATH, REPO)
+                                 self.record_commit, path, self.qualification, raw(self.qualification), decision,
+                                 raw(decision), DECISION_PATH, REPO)
 
     def refused(self, decision, words):
         with self.assertRaises(cr.Refusal) as caught:
@@ -237,6 +252,7 @@ class Final(unittest.TestCase):
 
     def test_dispositions_need_lawful_values(self):
         self.dispositions['claims'][0]['disposition'] = 'proposed'
+        self.qualify()
         self.refused(self.decide(), 'no lawful disposition')
 
     def test_dispositions_are_read_in_the_kind_the_derivation_writes(self):
@@ -268,7 +284,7 @@ class Final(unittest.TestCase):
         self.assertEqual(got['acceptance'], {'decided_by': 'the owner', 'decision': decided,
                                              'accepts_dispositions_sha256': sha(raw(self.dispositions))})
         self.assertEqual(got['sha256'], sha(raw(self.dispositions)))
-        self.assertEqual(got['path'], str(Path(DISPOSITIONS_PATH).resolve()))
+        self.assertEqual((got['commit'], got['path']), (self.record_commit, DISPOSITIONS_PATH))
         self.assertTrue(got['standing'].startswith('accepted by the publication decision of the owner, '
                                                    + decided['path'] + ', SHA-256 ' + decided['sha256']))
 
@@ -291,6 +307,55 @@ class Final(unittest.TestCase):
         got = self.run_final(decision)['publication_contract']
         self.assertEqual(got['decision'], {'path': str(Path(DECISION_PATH).resolve()), 'sha256': sha(raw(decision))})
         self.assertEqual(got['decision_sha256'], sha(raw(decision)))
+
+    def test_final_record_names_the_disposition_record_by_commit_and_path_and_carries_the_decision(self):
+        decision = self.decide()
+        got = self.run_final(decision)
+        entry = got['successor_dispositions']
+        self.assertEqual({k: entry[k] for k in ('commit', 'path', 'sha256')},
+                         {'commit': self.record_commit, 'path': DISPOSITIONS_PATH, 'sha256': sha(raw(self.dispositions))})
+        shown = subprocess.run(['git', '-C', str(REPO), 'show', f'{self.record_commit}:{DISPOSITIONS_PATH}'],
+                               capture_output=True, check=True).stdout
+        self.assertEqual(sha(shown), entry['sha256'])
+        self.assertNotIn(str(Path(DISPOSITIONS_PATH).resolve()), json.dumps(got))
+        self.assertEqual(got['publication_contract']['decision_record'], decision)
+
+    def test_disposition_record_must_lie_in_the_carrier_history_with_the_qualified_digest(self):
+        qualified = copy.deepcopy(self.qualification)
+        carrier = self.plan['carrier']
+        self.plan['carrier'] = OTHER  # the record commit's parent: the record is not in its history
+        self.refused(self.decide(), f'{self.record_commit} is not an ancestor of the carrier {OTHER}')
+        del self.plan['carrier']
+        self.refused(self.decide(), 'names no carrier commit')
+        self.plan['carrier'] = carrier
+        with self.assertRaises(cr.Refusal) as caught:
+            self.run_final(self.decide(), path='records/ABSENT.json')
+        self.assertIn('records/ABSENT.json is not a file at', str(caught.exception))
+        for path in ('/' + DISPOSITIONS_PATH, str(Path(DISPOSITIONS_PATH).resolve()), 'records/../x.json', ''):
+            with self.subTest(path=path):
+                with self.assertRaises(cr.Refusal) as caught:
+                    self.run_final(self.decide(), path=path)
+                self.assertIn('is not a relative repository path', str(caught.exception))
+        record_commit = self.record_commit
+        for value in (self.record_commit[:12], self.record_commit.upper(), 'f' * 40):
+            with self.subTest(commit=value):
+                self.record_commit = value
+                self.refused(self.decide(), 'disposition record\'s commit')
+        self.record_commit = record_commit
+        # Other bytes at a commit in the carrier's history than the digest the qualification and decision bind.
+        changed = dict(self.dispositions, standing='changed after qualification')
+        self.record_commit, self.plan['carrier'] = commit_record(raw(changed), OTHER)
+        self.qualification['dispositions_record']['commit'] = self.record_commit
+        self.refused(self.decide(), 'not the given record ' + sha(raw(changed)))
+        # The qualification names the record by a path on the building machine, or at another commit.
+        self.record_commit, self.plan['carrier'] = commit_record(raw(self.dispositions), OTHER)
+        for record in ({'path': str(Path(DISPOSITIONS_PATH).resolve()), 'sha256': sha(raw(self.dispositions))},
+                       {**qualified['dispositions_record'], 'commit': OTHER}):
+            with self.subTest(record=record):
+                self.qualification = dict(qualified, dispositions_record=record)
+                self.refused(self.decide(), 'qualification names the disposition record at')
+        self.qualification = qualified
+        self.run_final(self.decide())
 
     def test_plan_must_carry_the_version_line_selector(self):
         plan = copy.deepcopy(self.plan)
@@ -348,6 +413,28 @@ class Final(unittest.TestCase):
             self.assertIn('needs the repository that holds the prepared refs', printed.getvalue())
             self.assertFalse(out.exists())
 
+    def test_cli_names_the_disposition_record_by_commit_in_final_and_by_file_in_draft(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / 'out.json'
+            common = [x for name in ['root', 'native', 'assets', 'installs', 'qualification', 'plan']
+                      for x in (f'--{name}', scratch)] + ['--out', str(out)]
+            final = ['final'] + common + [x for name in ['expected-remote', 'decision', 'repository']
+                                          for x in (f'--{name}', scratch)]
+            by_commit = ['--dispositions-commit', COMMIT, '--dispositions-path', DISPOSITIONS_PATH]
+            cases = [(final, 'names the disposition record by the commit and repository path'),
+                     (final + ['--dispositions-commit', COMMIT], 'names the disposition record by the commit'),
+                     (final + by_commit + ['--dispositions', scratch], 'takes no --dispositions file'),
+                     (['draft'] + common, 'the draft needs the disposition record file'),
+                     (['draft'] + common + ['--dispositions', scratch] + by_commit,
+                      'takes the disposition record as a file')]
+            for args, words in cases:
+                with self.subTest(words=words):
+                    printed = io.StringIO()
+                    with contextlib.redirect_stdout(printed):
+                        self.assertEqual(cr.main(args), 2)
+                    self.assertIn(words, printed.getvalue())
+                    self.assertFalse(out.exists())
+
     def test_plan_objects_must_exist_and_peel_in_the_repository(self):
         plan = copy.deepcopy(self.plan)
         cases = [(2, 'f' * 40, 'does not exist in'),
@@ -399,8 +486,10 @@ class Final(unittest.TestCase):
         self.refused(self.decide(), 'does not target the planned commit of specification_methodology, the native')
 
     def test_carrier_targets_the_plan_carrier_commit(self):
-        self.plan['carrier'] = OTHER
-        self.plan['refs'].append({'destination': 'refs/heads/main', 'object': OTHER, 'commit': OTHER,
+        carrier = self.plan['carrier']
+        git('update-ref', 'refs/heads/main', carrier)
+        self.addCleanup(git, 'update-ref', 'refs/heads/main', OTHER)
+        self.plan['refs'].append({'destination': 'refs/heads/main', 'object': carrier, 'commit': carrier,
                                   'immutable': False, 'expected_remote': 'e' * 40})
         self.remote['refs']['refs/heads/main'] = 'e' * 40
         plan = copy.deepcopy(self.plan)

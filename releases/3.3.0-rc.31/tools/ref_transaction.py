@@ -22,16 +22,30 @@ carrier commit for the cohort record.
            and writes the plan. The native cut tag already exists locally (native_cut.py) and is verified.
   check    re-runs the local and remote checks over the written plan: every annotated tag object and
            peel, every target commit and Product tree, the exact ref set, the bound remote object or
-           absence of every destination, and the qualified files.
-  publish  checks, then pushes the complete set in one `git push --atomic` with a per-ref lease
-           (absence for every immutable tag); there is no sequential fallback. It then reads the remote
-           back and refuses on any ref, peel or protected predecessor that differs.
+           absence of every destination, and the qualified files. Given --assets and
+           --expected-assets, it also makes the publication checks below.
+  publish  checks, makes the publication checks, then pushes the complete set in one `git push --atomic`
+           with a per-ref lease (absence for every immutable tag); there is no sequential fallback. It then
+           reads the remote back and refuses on any ref, peel or protected predecessor that differs.
+
+The order of publication: prepare; check; the remote refs fetched before the push; the Product owner's
+publication decision; cohort_record.py final, which writes the final cohort record into the asset directory;
+expected_assets.py final, which writes the complete asset list; then publish. The publication checks refuse,
+before any push, unless --assets names the directory of every selected asset and --expected-assets the list
+expected_assets.py final wrote: the list's rows must equal the rows expected_assets.py derives in its final mode
+from the files (every asset present with its size and SHA-256, and the cohort record the final record that binds
+the same bytes of the other assets). The cohort record must carry the publication decision
+(publication_contract.decision_record: decision publish, decided_by, who is the contract's authority), and agree
+with the plan: the decision's and the record's native commit are the plan's native commit, the record's refs and
+protected predecessor refs are the plan's and its carrier row targets the plan's carrier, the decision's and the
+record's manifest digest are the manifest asset's, and the decision's ref-plan digest is the plan file's.
 
 The commit role native-A targets the native commit; source-B targets the carrier commit B. A refusal prints
 one JSON line {"status": "refused", ...} to stderr and exits 2; it prints no traceback.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -45,6 +59,18 @@ PREDECESSOR = '3.1.0-rc.3'
 CARRIER = 'refs/heads/main'
 QUALIFICATION_KIND = 'stdo.prepublication-qualified-subjects/1'
 PASSED = 'qualified-for-declared-prepublication-claims'
+DECISION_KIND = 'stdo.publication-decision/1'
+EXPECTED_ASSETS_KIND = 'stdo.expected-public-assets/1'
+NATIVE = 'specification_methodology'
+HERE = Path(__file__).resolve().parent
+
+
+def sibling(name):
+    """A tool of this directory, loaded by its path (python3 -I puts no script directory on sys.path)."""
+    spec = importlib.util.spec_from_file_location(name, HERE / (name + '.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def git(root, *args):
@@ -193,6 +219,67 @@ def qualified_subjects(root, qualification, args, remote):
         raise ValueError('Carrier does not descend from the remote main')
 
 
+def publication_inputs(root, plan, plan_raw, assets, expected_path):
+    """Refuse, before any push, unless the final cohort record that cohort_record.py final wrote and the complete
+    asset list that expected_assets.py final wrote are given and agree with the files and the plan. Returns a summary
+    for the result."""
+    if assets is None or expected_path is None:
+        raise ValueError('Publication needs the final cohort record and the complete asset list: give --assets, the '
+                         'directory of the selected assets with the record cohort_record.py final wrote, and '
+                         '--expected-assets, the list expected_assets.py final wrote')
+    ea, cr = sibling('expected_assets'), sibling('cohort_record')
+    selection = json.loads((root / f'releases/{VERSION}/COHORT_INPUTS.json').read_text())
+    try:
+        rows = ea.derive(selection, assets, True)
+    except ea.Refusal as refusal:
+        raise ValueError(f'Asset inventory refused (expected_assets.py final): {refusal}')
+    expected = json.loads(expected_path.read_text())
+    if not isinstance(expected, dict) or expected.get('kind') != EXPECTED_ASSETS_KIND or \
+            expected.get('version') != VERSION:
+        raise ValueError(f'The expected-asset list is not of kind {EXPECTED_ASSETS_KIND} for {VERSION}')
+    if expected.get('assets') != rows:
+        listed = expected.get('assets') if isinstance(expected.get('assets'), list) else []
+        differing = [r['name'] for r in rows if r not in listed] + [r.get('name') for r in listed
+                                                                    if isinstance(r, dict) and r not in rows]
+        raise ValueError('The expected-asset list differs from the rows expected_assets.py final derives from the '
+                         'asset files: ' + ', '.join(sorted({str(n) for n in differing})))
+    cohort_raw = (assets / ea.COHORT).read_bytes()
+    cohort = json.loads(cohort_raw)
+    contract = cohort.get('publication_contract')
+    decision = contract.get('decision_record') if isinstance(contract, dict) else None
+    if not isinstance(decision, dict) or decision.get('kind') != DECISION_KIND:
+        raise ValueError(f'{ea.COHORT} carries no publication decision of kind {DECISION_KIND}')
+    if decision.get('decision') != 'publish':
+        raise ValueError(f'The publication decision is {decision.get("decision")!r}, not \'publish\'')
+    decided_by = decision.get('decided_by')
+    if not isinstance(decided_by, str) or not decided_by.strip() or contract.get('authority') != decided_by:
+        raise ValueError('The publication decision names no deciding authority, or not the record\'s authority')
+    if decision.get('version') != VERSION:
+        raise ValueError('The publication decision names another version')
+    natives = [p.get('commit') for p in plan['products'] if p.get('namespace') == NATIVE]
+    native = (cohort.get('native_cut') or {}).get('native_commit')
+    if natives != [native] or decision.get('native_commit') != native:
+        raise ValueError(f'Native commit differs: plan {natives}, cohort record {native!r}, '
+                         f'decision {decision.get("native_commit")!r}')
+    if cohort.get('refs') != plan['refs'] or \
+            cohort.get('protected_predecessor_refs') != plan['protected_predecessor_refs'] or \
+            cohort.get('ref_graph_sha256') != cr.sha(cr.canonical({k: plan[k] for k in
+                                                                   ['refs', 'protected_predecessor_refs']})):
+        raise ValueError('The cohort record binds another ref graph than the plan')
+    carrier = [r.get('commit') for r in cohort['refs'] if r.get('destination') == CARRIER]
+    if carrier != [plan['carrier']]:
+        raise ValueError(f'Carrier differs: plan {plan["carrier"]}, cohort record {carrier}')
+    manifest = [r['sha256'] for r in rows if r['name'] == f'stdo-v{VERSION}-manifest.json']
+    if manifest != [cohort.get('native_manifest_sha256')] or decision.get('manifest_sha256') != manifest[0]:
+        raise ValueError(f'Manifest digest differs: asset {manifest}, cohort record '
+                         f'{cohort.get("native_manifest_sha256")!r}, decision {decision.get("manifest_sha256")!r}')
+    if decision.get('ref_plan_sha256') != hashlib.sha256(plan_raw).hexdigest():
+        raise ValueError(f'The publication decision binds ref plan {decision.get("ref_plan_sha256")!r}, not this '
+                         f'plan {hashlib.sha256(plan_raw).hexdigest()}')
+    return {'cohort_record_sha256': hashlib.sha256(cohort_raw).hexdigest(), 'decided_by': decided_by,
+            'expected_assets_sha256': hashlib.sha256(expected_path.read_bytes()).hexdigest(), 'assets': len(rows)}
+
+
 def prepare(root, args, remote):
     inputs = json.loads((root / f'releases/{VERSION}/COHORT_INPUTS.json').read_text())
     namespaces = names(inputs)
@@ -258,11 +345,15 @@ def main(argv=None):
     parser.add_argument('--carrier')
     parser.add_argument('--native')
     parser.add_argument('--qualification', type=Path)
+    parser.add_argument('--assets', type=Path, help='check, publish: the directory of every selected asset, the '
+                                                    'final cohort record among them')
+    parser.add_argument('--expected-assets', type=Path, help='check, publish: the list expected_assets.py final '
+                                                             'wrote')
     parser.add_argument('--result', type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         run(args)
-    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.CalledProcessError) as error:
         reason = str(error) if not isinstance(error, KeyError) else 'Missing field ' + str(error)
         print(json.dumps({'status': 'refused', 'mode': args.mode, 'reason': reason}), file=sys.stderr)
         raise SystemExit(2)
@@ -270,6 +361,9 @@ def main(argv=None):
 
 def run(args):
     root = args.root
+    publication_given = args.assets is not None or args.expected_assets is not None
+    if args.mode == 'prepare' and publication_given:
+        raise ValueError('prepare takes no --assets or --expected-assets: the final cohort record needs the plan')
     if args.mode == 'prepare' and args.plan.exists():
         raise FileExistsError(f'Plan exists: {args.plan}')
     remote = remote_refs(root)
@@ -277,10 +371,13 @@ def run(args):
         namespaces = prepare(root, args, remote)
     else:
         namespaces = names(json.loads((root / f'releases/{VERSION}/COHORT_INPUTS.json').read_text()))
-    plan = json.loads(args.plan.read_text())
+    plan_raw = args.plan.read_bytes()
+    plan = json.loads(plan_raw)
     check(root, plan, remote, namespaces)
     result = {'mode': args.mode, 'local_graph_valid': True, 'remote_expectations_match': True,
-              'plan_sha256': hashlib.sha256(args.plan.read_bytes()).hexdigest(), 'refs': len(plan['refs'])}
+              'plan_sha256': hashlib.sha256(plan_raw).hexdigest(), 'refs': len(plan['refs'])}
+    if args.mode == 'publish' or publication_given:
+        result['publication_inputs'] = publication_inputs(root, plan, plan_raw, args.assets, args.expected_assets)
     if args.mode == 'publish':
         argv = ['git', '-C', str(root), 'push', '--atomic']
         argv += [f'--force-with-lease={r["destination"]}:{r["expected_remote"]}' for r in plan['refs']]

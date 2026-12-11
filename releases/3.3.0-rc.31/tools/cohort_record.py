@@ -35,7 +35,20 @@ Two modes:
          decided, and the decision by path and digest. It refuses a
          disposition record whose standing still says it awaits acceptance
          unless the decision accepts that exact record by digest, and it never
-         copies such a standing into the asset.
+         copies such a standing into the asset. It carries the decision record
+         itself in publication_contract.decision_record, which
+         ref_transaction.py check and publish read.
+         The final mode names the disposition record by the commit and
+         repository path that hold it (--dispositions-commit,
+         --dispositions-path) and its SHA-256, and by no path on the building
+         machine. It reads the record with `git cat-file blob <commit>:<path>`
+         in --repository and refuses unless that commit is an ancestor of the
+         ref plan's carrier, so the published history holds the record, and
+         unless those bytes have exactly the SHA-256 that the qualification
+         record identifies (by the same commit and path) and the decision
+         accepts. A recipient of the carrier verifies the record with
+         `git show <commit>:<path> | shasum -a 256`. The draft takes the
+         record as a file (--dispositions) and binds it by path and digest.
          The final mode creates no ref, pushes nothing and reads no network.
 
 In both modes the ref plan must carry the version-line selector
@@ -247,9 +260,49 @@ def cut_entry(native, final):
     return {('native_cut' if final else 'native_local_cut'): {k: native[k] for k in CUT_FIELDS}}
 
 
-def accepted_dispositions(dispositions, dispositions_path, dispositions_raw, decision, decision_path, decision_raw):
-    """The successor-dispositions entry of the final record with the owner's acceptance, or a Refusal."""
+def is_repository_path(value):
+    """A relative repository path: no leading slash, no empty, '.' or '..' part, no backslash."""
+    return (isinstance(value, str) and value != '' and not value.startswith('/') and '\\' not in value
+            and all(part not in ('', '.', '..') for part in value.split('/')))
+
+
+def committed_dispositions(repository, commit, path, carrier):
+    """The disposition record as the carrier's history holds it: (value, bytes, {commit, path, sha256}), or a
+    Refusal. The commit must be a commit in the repository and an ancestor of the carrier, and the path a file at
+    that commit, so that `git show <commit>:<path>` gives a recipient of the carrier the same bytes."""
+    require(repository is not None and Path(repository).is_dir(),
+            f'the final mode reads the disposition record from the repository that holds the prepared refs, '
+            f'and {repository} is not a directory')
+    require(is_object_name(commit), f'the disposition record\'s commit {commit!r} is not 40 lowercase hexadecimal '
+                                    f'characters')
+    require(is_repository_path(path), f'the disposition record\'s path {path!r} is not a relative repository path')
+    require(git_text(repository, 'cat-file', '-t', commit) == 'commit',
+            f'the disposition record\'s commit {commit} is not a commit in {repository}')
+    require(is_object_name(carrier), 'the ref plan names no carrier commit, of which the disposition record\'s '
+                                     'commit must be an ancestor')
+    ancestor = subprocess.run(['git', '-C', str(repository), 'merge-base', '--is-ancestor', commit, carrier],
+                              capture_output=True)
+    require(ancestor.returncode == 0, f'the disposition record\'s commit {commit} is not an ancestor of the carrier '
+                                      f'{carrier}, so the published history would not hold the record')
+    require(git_text(repository, 'cat-file', '-t', f'{commit}:{path}') == 'blob',
+            f'{path} is not a file at the disposition record\'s commit {commit}')
+    shown = subprocess.run(['git', '-C', str(repository), 'cat-file', 'blob', f'{commit}:{path}'], capture_output=True)
+    require(shown.returncode == 0, f'git cannot read {commit}:{path} in {repository}')
+    raw = shown.stdout
+    try:
+        value = json.loads(raw)
+    except ValueError as exc:
+        raise Refusal(f'disposition record {commit}:{path} is not JSON: {exc}')
+    require(isinstance(value, dict), f'disposition record {commit}:{path} is not a JSON object')
+    return value, raw, {'commit': commit, 'path': path, 'sha256': sha(raw)}
+
+
+def accepted_dispositions(dispositions, source, dispositions_raw, decision, decision_path, decision_raw):
+    """The successor-dispositions entry of the final record with the owner's acceptance, or a Refusal. `source` is
+    the record's {commit, path, sha256} in the carrier's history; the entry names no path on the building machine."""
     digest = sha(dispositions_raw)
+    require(source.get('sha256') == digest, f'the disposition record\'s bytes have SHA-256 {digest}, not the '
+                                            f'{source.get("sha256")} its source names')
     accepts = decision.get('accepts_dispositions_sha256') == digest
     standing = dispositions.get('standing') or ''
     if any(word in standing.lower() for word in AWAITING):
@@ -257,7 +310,8 @@ def accepted_dispositions(dispositions, dispositions_path, dispositions_raw, dec
                          'accept that exact record by digest')
     require(accepts, 'the publication decision does not accept this disposition record')
     decided = {'path': str(Path(decision_path).resolve()), 'sha256': sha(decision_raw)}
-    return {**record_ref(dispositions_path, dispositions_raw), 'claims': len(dispositions['claims']),
+    return {'commit': source['commit'], 'path': source['path'], 'sha256': digest,
+            'claims': len(dispositions['claims']),
             'conserved_by_rule': len(dispositions.get('conserved_by_rule', [])),
             'standing': f'accepted by the publication decision of {decision["decided_by"]}, {decided["path"]}, '
                         f'SHA-256 {decided["sha256"]}, which accepts this record by its digest; each disposition '
@@ -275,9 +329,10 @@ def is_object_name(value):
     return isinstance(value, str) and len(value) == 40 and all(c in '0123456789abcdef' for c in value)
 
 
-def check_qualified_evidence(qualification, dispositions_raw):
+def check_qualified_evidence(qualification, dispositions_raw, source=None):
     """A passed qualification names its evidence files by path and digest, each present with those bytes, and
-    identifies by digest the disposition record the final mode is given, or a Refusal."""
+    identifies by digest the disposition record the final mode is given, or a Refusal. Given the record's `source`
+    ({commit, path, sha256} in the carrier's history), the qualification must name it by that commit and path."""
     files = qualification.get('qualified_files')
     require(isinstance(files, list) and files, 'qualification record names no qualified files')
     for row in files:
@@ -292,12 +347,16 @@ def check_qualified_evidence(qualification, dispositions_raw):
     require(record['sha256'] == sha(dispositions_raw),
             f'qualification identifies disposition record {record["sha256"]}, not the given record '
             f'{sha(dispositions_raw)}')
+    if source is not None:
+        require(record.get('commit') == source['commit'] and record.get('path') == source['path'],
+                f'qualification names the disposition record at {record.get("commit")!r}:{record.get("path")!r}, '
+                f'not at {source["commit"]}:{source["path"]} in the carrier\'s history')
 
 
-def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions, dispositions_raw,
-                   qualification, qualification_raw, decision, decision_raw, dispositions_path, decision_path,
-                   repository):
-    """The publication binding of the final record, or a Refusal. Every input is required."""
+def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions_commit, dispositions_path,
+                   qualification, qualification_raw, decision, decision_raw, decision_path, repository):
+    """The publication binding of the final record, or a Refusal. Every input is required. The disposition record
+    is read as `dispositions_commit:dispositions_path` from the repository (committed_dispositions)."""
     check_plan(plan, native, True)
     check_plan_objects(plan, repository)
     require(remote.get('kind') == 'stdo.expected-remote-refs/1', 'expected remote refs have the wrong kind')
@@ -308,13 +367,15 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     for destination, oid in planned.items():
         require(observed[destination] == oid, f'{destination}: fetched remote {observed[destination]!r} '
                                                f'differs from the plan {oid!r}')
+    dispositions, dispositions_raw, source = committed_dispositions(repository, dispositions_commit,
+                                                                    dispositions_path, plan.get('carrier'))
     check_dispositions(dispositions)
     require(qualification.get('kind') == 'stdo.prepublication-qualified-subjects/1',
             'qualification record has the wrong kind')
     require(qualification.get('status') == PASSED,
             f'prepublication qualification is {qualification.get("status")!r}, not {PASSED!r}')
     require(qualification.get('native') == native['native_commit'], 'qualification binds another native commit')
-    check_qualified_evidence(qualification, dispositions_raw)
+    check_qualified_evidence(qualification, dispositions_raw, source)
     require(decision.get('kind') == 'stdo.publication-decision/1', 'publication decision has the wrong kind')
     require(decision.get('decision') == 'publish', 'the publication decision does not decide to publish')
     require(isinstance(decision.get('decided_by'), str) and decision['decided_by'].strip(),
@@ -327,7 +388,7 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     for key, value in bound.items():
         require(decision.get(key) == value, f'the publication decision binds {key} {decision.get(key)!r}, '
                                             f'not {value!r}')
-    successor_dispositions = accepted_dispositions(dispositions, dispositions_path, dispositions_raw, decision,
+    successor_dispositions = accepted_dispositions(dispositions, source, dispositions_raw, decision,
                                                    decision_path, decision_raw)
     graph = {k: plan[k] for k in ['refs', 'protected_predecessor_refs'] if k in plan}
     return {'successor_dispositions': successor_dispositions,
@@ -340,7 +401,8 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
                                      'atomic_refs': len(plan['refs']), 'immutable_tags_create_only': True,
                                      'mutable_destinations_explicit_leases': True,
                                      'github_normal_release': bool(decision.get('github_normal_release')),
-                                     'existing_consumers_adopted': False}}
+                                     'existing_consumers_adopted': False,
+                                     'decision_record': decision}}
 
 
 def companion_rows(selection, assets_dir, plan, native, final):
@@ -403,8 +465,12 @@ def dependency_edges(selection, products, manifest_sha):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('mode', choices=['draft', 'final'])
-    for name in ['root', 'native', 'assets', 'installs', 'dispositions', 'qualification', 'plan', 'out']:
+    for name in ['root', 'native', 'assets', 'installs', 'qualification', 'plan', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--dispositions', type=Path, help='draft: the disposition record file')
+    p.add_argument('--dispositions-commit', help='final: the commit, an ancestor of the carrier, that holds the '
+                                                 'disposition record')
+    p.add_argument('--dispositions-path', help='final: the repository path of the disposition record at that commit')
     p.add_argument('--repository', type=Path, help='final: the local repository that holds the prepared refs')
     p.add_argument('--expected-remote', type=Path, help='final: the remote refs fetched before the push')
     p.add_argument('--decision', type=Path, help="final: the Product owner's explicit publication decision")
@@ -424,6 +490,15 @@ def build(args):
         require(args.expected_remote is not None, 'the final mode needs an explicit --expected-remote input')
         require(args.repository is not None, 'the final mode needs the repository that holds the prepared refs '
                                              '(--repository)')
+        require(args.dispositions_commit is not None and args.dispositions_path is not None,
+                'the final mode names the disposition record by the commit and repository path that hold it '
+                '(--dispositions-commit, --dispositions-path)')
+        require(args.dispositions is None, 'the final mode reads the disposition record from the carrier\'s history '
+                                           'and takes no --dispositions file')
+    else:
+        require(args.dispositions is not None, 'the draft needs the disposition record file (--dispositions)')
+        require(args.dispositions_commit is None and args.dispositions_path is None,
+                'the draft takes the disposition record as a file (--dispositions), not by commit and path')
     require(not args.out.exists(), f'{args.out} exists')
 
     def git(*argv): return subprocess.check_output(['git', '-C', str(root), *argv])
@@ -492,8 +567,12 @@ def build(args):
     products += companion_rows(selection, args.assets, plan, native, final)
     edges = dependency_edges(selection, products, manifest_sha)
 
-    dispositions, dispositions_raw = load(args.dispositions, 'disposition record')
-    check_dispositions(dispositions)
+    dispositions_entry = None  # the final mode's entry comes from final_contract, in this place
+    if not final:
+        dispositions, dispositions_raw = load(args.dispositions, 'disposition record')
+        check_dispositions(dispositions)
+        dispositions_entry = {**record_ref(args.dispositions, dispositions_raw), 'claims': len(dispositions['claims']),
+                              'standing': dispositions.get('standing')}
     qualification, qualification_raw = load(args.qualification, 'qualification record')
     require(qualification.get('native') == native['native_commit'], 'qualification binds another native commit')
 
@@ -513,9 +592,7 @@ def build(args):
              'asset_digest_policy': 'This asset is excluded from its own digest inventory; the expected-asset list '
                                     'and the publication metadata bind its final bytes.',
              'private_installs': installs,
-             'successor_dispositions': {**record_ref(args.dispositions, dispositions_raw),
-                                        'claims': len(dispositions['claims']),
-                                        'standing': dispositions.get('standing')},
+             'successor_dispositions': dispositions_entry,
              'qualification': {'prepublication': {**record_ref(args.qualification, qualification_raw),
                                                   'status': qualification.get('status')}},
              'limits': ['Finite declared claims only; no whole-method qualification or arbitrary-query coverage.',
@@ -526,16 +603,16 @@ def build(args):
     if final:
         remote, remote_raw = load(args.expected_remote, 'expected remote refs')
         decision, decision_raw = load(args.decision, 'publication decision')
-        binding = final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dispositions,
-                                 dispositions_raw, qualification, qualification_raw, decision, decision_raw,
-                                 args.dispositions, args.decision, args.repository)
+        binding = final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, args.dispositions_commit,
+                                 args.dispositions_path, qualification, qualification_raw, decision, decision_raw,
+                                 args.decision, args.repository)
         value['qualification']['prepublication'] = {**value['qualification']['prepublication'],
                                                     'record': qualification}
         value['qualification']['public_verification'] = ('Recorded separately after actual public acquisition '
                                                           'and fresh installation; not supplied by this asset.')
         value.update(binding)
     else:
-        value['ref_plan'] = {**record_ref(args.plan, plan_raw), 'standing': 'draft; objects and remote '
+        value['ref_plan'] ={**record_ref(args.plan, plan_raw), 'standing': 'draft; objects and remote '
                              'expectations are bound by the final mode'}
         value['refs'] = [{'ref': 'refs/tags/' + native['tag'], 'object': native['tag_object'],
                           'peels_to': native['native_commit'],
@@ -548,7 +625,7 @@ def build(args):
                       'bytes': args.out.stat().st_size, 'products': len(products),
                       'companions_pending': sum(1 for p in products if p['distribution'].get('pending')),
                       'assets_bound': len(assets),
-                      'dispositions': len(dispositions['claims']), 'refs': len(value['refs'])}))
+                      'dispositions': value['successor_dispositions']['claims'], 'refs': len(value['refs'])}))
     return 0
 
 

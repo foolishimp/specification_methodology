@@ -58,14 +58,48 @@ Context's release indexes and both companions' source changes are derived
 on that installed cut and frozen in commit B, from which their archives are
 packaged; prepublication qualification evaluates commit B against the local
 tag; then the child tags, selectors, RC and release branches are prepared
-and checked, and one atomic transaction publishes them with the carrier.
-The carrier must descend from the remote `main`; the branch merged the
-fetched `origin/main` (`42ccfa230`) at `1c73cbb60`, never local `main`.
+and checked; the remote refs are fetched, the Product owner decides
+publication, `tools/cohort_record.py final` writes the cohort record from
+that decision and `tools/expected_assets.py final` the list of the seven
+assets; and one atomic transaction publishes the refs with the carrier.
+`tools/ref_transaction.py publish` refuses to push without that cohort
+record and every listed asset. The carrier must descend from the remote
+`main`; the branch merged the fetched `origin/main` (`42ccfa230`) at
+`1c73cbb60`, never local `main`. It must also descend from the commit that
+holds the disposition record, which the cohort record names by that
+commit, its repository path and its SHA-256.
 
 ## Tools
 
-The tools of 3.3.0-rc.30 with the version set to 3.3.0-rc.31 and the
-manager to 3.3.0rc31; `ref_transaction.py` refuses a published RC31 or
-higher of the line, comparing ordinals as integers. `tools/PROVENANCE.json` lists each tool against
-its 3.3.0-rc.30 file and every change. What each tool does is stated in
-[3.3.0-rc.7's record](../3.3.0-rc.7/RELEASE.md#tools).
+At the freeze of the private cut the tools were those of 3.3.0-rc.30 with
+the version set to 3.3.0-rc.31 and the manager to 3.3.0rc31;
+`ref_transaction.py` refuses a published RC31 or higher of the line,
+comparing ordinals as integers. After the cut an outside review held
+publication, and three tools and their tests changed. The tools that built
+the native cut, its manifest and the six built assets did not change, and
+those identities are unchanged.
+
+- `tools/ref_transaction.py`: `publish` refuses before any push unless it
+  is given the asset directory (`--assets`), which holds the final cohort
+  record, and the list `expected_assets.py final` wrote
+  (`--expected-assets`). The list must equal what that tool's final mode
+  derives from the files. The cohort record must carry the publication
+  decision (`decision: publish`, `decided_by`) and agree with the plan on
+  the native commit, the carrier, the manifest digest and the ref-plan
+  digest. `check` makes the same checks when given the same inputs.
+- `tools/cohort_record.py`: `final` carries the decision record in
+  `publication_contract.decision_record`. It names the disposition record
+  by the commit and repository path that hold it and its SHA-256
+  (`--dispositions-commit`, `--dispositions-path`), with no path on the
+  building machine, and refuses unless that commit is an ancestor of the
+  plan's carrier and the bytes at that commit and path have the digest the
+  qualification and the decision bind. A recipient of the carrier checks
+  the record with `git show <commit>:<path> | shasum -a 256`.
+- `tools/qualification_record.py`: binds the disposition record by commit
+  and repository path in the same way when given them, which
+  `cohort_record.py final` requires.
+
+The cut's 46 tool tests ran on the freeze's tools; the 51 tests of these
+tools pass. `tools/PROVENANCE.json` lists each tool against its
+3.3.0-rc.30 file and states the changes after the freeze. What the other
+tools do is stated in [3.3.0-rc.7's record](../3.3.0-rc.7/RELEASE.md#tools).

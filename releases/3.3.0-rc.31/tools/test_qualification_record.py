@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """qualification_record.py: without a decision it writes the not-qualified status with the subjects prepare
 needs; it writes the passing status only from a decision record that binds the exact evidence, dispositions and
-subjects; every other input refuses and writes nothing. The records it writes are judged by the two consumers:
-ref_transaction.py's qualified_subjects and cohort_record.py's check_qualified_evidence.
+subjects; every other input refuses and writes nothing. The disposition record is bound by file, or by a commit
+that is an ancestor of the carrier and a repository path, with no path on the building machine. The records it
+writes are judged by the two consumers: ref_transaction.py's qualified_subjects and cohort_record.py's
+check_qualified_evidence.
 
 Git runs with an isolated configuration in a temporary directory; no remote is read.
 Run: python3 -I -B releases/3.3.0-rc.31/tools/test_qualification_record.py
@@ -86,7 +88,7 @@ class QualificationRecord(unittest.TestCase):
                 '--expected-remote-main': self.old, '--scope-record': self.scope,
                 '--dispositions': self.dispositions, '--out': self.base / out}
         argv.update(change)
-        flat = [str(x) for k, v in argv.items() for x in (k, v)]
+        flat = [str(x) for k, v in argv.items() if v is not None for x in (k, v)]
         for path in self.evidence if evidence is None else evidence:
             flat += ['--evidence', str(path)]
         if decision is not None:
@@ -142,6 +144,45 @@ class QualificationRecord(unittest.TestCase):
         for reason, decision, extra in cases:
             with self.subTest(reason=reason):
                 code, out, stderr = self.run_tool(decision=decision, **extra)
+                self.assertEqual(code, 2)
+                self.assertIn(reason, stderr)
+                self.assertFalse(out.exists())
+
+    def record_commit(self, branch):
+        """A commit on `branch` that holds the disposition record at records/dispositions.json."""
+        self.git('checkout', '-q', branch)
+        (self.repo / 'records').mkdir(exist_ok=True)
+        (self.repo / 'records/dispositions.json').write_bytes(self.dispositions.read_bytes())
+        self.git('add', 'records/dispositions.json')
+        return self.commit('records on ' + branch)
+
+    def test_the_disposition_record_by_commit_and_repository_path(self):
+        path = 'records/dispositions.json'
+        held = self.record_commit('main')
+        self.carrier = self.commit('carrier over the records')
+        by_commit = {'--dispositions': None, '--dispositions-commit': held, '--dispositions-path': path}
+        code, out, stderr = self.run_tool(decision=self.decision(), **by_commit)
+        self.assertEqual(code, 0, stderr)
+        record = json.loads(out.read_text())
+        self.assertEqual(record['status'], qr.PASSED)
+        source = {'commit': held, 'path': path, 'sha256': sha(self.dispositions)}
+        self.assertEqual(record['dispositions_record'], source)
+        self.assertNotIn(str(self.base), json.dumps(record['dispositions_record']))
+        cr.check_qualified_evidence(record, self.dispositions.read_bytes(), source)
+        code, out, _ = self.run_tool(out='by-file.json', decision=self.decision())
+        with self.assertRaisesRegex(cr.Refusal, 'qualification names the disposition record at'):
+            cr.check_qualified_evidence(json.loads(out.read_text()), self.dispositions.read_bytes(), source)
+        side = self.record_commit('side')
+        cases = [('not an ancestor of the carrier', {**by_commit, '--dispositions-commit': side}),
+                 ('is not a file at', {**by_commit, '--dispositions-path': 'records/absent.json'}),
+                 ('not a relative repository path', {**by_commit, '--dispositions-path': str(self.dispositions)}),
+                 ('not a full object name', {**by_commit, '--dispositions-commit': held[:12]}),
+                 ('not both and not neither', {**by_commit, '--dispositions': self.dispositions}),
+                 ('not both and not neither', {'--dispositions': None}),
+                 ('needs both', {'--dispositions': None, '--dispositions-commit': held})]
+        for reason, change in cases:
+            with self.subTest(reason=reason):
+                code, out, stderr = self.run_tool(out='refused.json', decision=self.decision(), **change)
                 self.assertEqual(code, 2)
                 self.assertIn(reason, stderr)
                 self.assertFalse(out.exists())

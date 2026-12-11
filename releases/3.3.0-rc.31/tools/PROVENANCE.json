@@ -3,11 +3,11 @@
   "version": "3.3.0-rc.31",
   "predecessor_source": "ed90e976f2709a7c4c404c5a42eedd5ba4f22e60",
   "predecessor_tools": "releases/3.3.0-rc.30/tools",
-  "relation": "The 3.3.0-rc.30 tools with the version set to 3.3.0-rc.31 and the manager to 3.3.0rc31. ref_transaction.py refuses a published RC31 or higher of the line, comparing ordinals as integers; its test publishes rc.32 as the future RC. No other change; no historical gate is activated.",
+  "relation": "At the freeze of the private cut (8772eee24) these were the 3.3.0-rc.30 tools with the version set to 3.3.0-rc.31 and the manager to 3.3.0rc31; ref_transaction.py refuses a published RC31 or higher of the line, comparing ordinals as integers, and its test publishes rc.32 as the future RC. After the cut, an outside review held publication on two findings that concern these tools, and six files changed (after_freeze): ref_transaction.py check and publish refuse before any push without the final cohort record and the complete asset list that expected_assets.py final derives, and require the record to carry the publication decision and agree with the plan on the native commit, the carrier, the manifest digest and the ref-plan digest; cohort_record.py final carries the decision record and names the disposition record by the commit, an ancestor of the carrier, and the repository path that hold it and by its SHA-256, with no path on the building machine; qualification_record.py binds the disposition record the same way when given commit and path; the three test files test these. native_cut.py, runtime_bundle.py, companion_archive.py, package_tools.py, expected_assets.py and public_readback.py and their tests are the freeze's. The cut's 46 tool tests ran on the freeze's tools; the 51 tests of these tools pass. No historical gate is activated.",
   "tools": [
     {
       "path": "cohort_record.py",
-      "sha256": "e6830277739b3f3f266117cc836eb0fbf9c250fc18a64e3f3bf245ff0355ba94",
+      "sha256": "20e942e1b8162d0c0893fd962b576d1d825906d77b9e37a0051138f62fb39071",
       "predecessor": "3.3.0-rc.30/tools/cohort_record.py",
       "predecessor_sha256": "69d2a1c70766562fa2918846ba8928e390ea225a06587eb6aa9d0611aa614b83",
       "byte_equal": false
@@ -49,14 +49,14 @@
     },
     {
       "path": "qualification_record.py",
-      "sha256": "73f31fd5231c5a406516bcdf3e1ed43534717348a012461dd7c0f6f1e19edc7e",
+      "sha256": "91f8ad18838b6114caedb3ce107356e18dc5cc456ba42f74ca257ab96e977c79",
       "predecessor": "3.3.0-rc.30/tools/qualification_record.py",
       "predecessor_sha256": "1a5e91e1e6cf756be85676562166a7ad217c6922456b950fb9cfbb2627787763",
       "byte_equal": false
     },
     {
       "path": "ref_transaction.py",
-      "sha256": "b5183d9fcfa30691e39c25a4700259f41fcde0457fb1acb5fb790033cec45864",
+      "sha256": "eeb69a7ef474aaf589f110b08497c9593f0a0d5d0fcd47ce2a115ff0d5eb0840",
       "predecessor": "3.3.0-rc.30/tools/ref_transaction.py",
       "predecessor_sha256": "54958d671321e286288cc8022c519e2322555da1b524693a5d01bd047a864585",
       "byte_equal": false
@@ -70,7 +70,7 @@
     },
     {
       "path": "test_cohort_record.py",
-      "sha256": "36986388621f13c22633295158d9023bbeb78754477ca8b770c48fb5f1693980",
+      "sha256": "0edcbd210717ea41ec8b0134196a05324a8e2950f17871a3dc6ad3fcb1e55f0b",
       "predecessor": "3.3.0-rc.30/tools/test_cohort_record.py",
       "predecessor_sha256": "076c89a0b77ddf8276f37a1ebf3ce4d527b3957a4ab2ed3cd61b75444b4511b6",
       "byte_equal": false
@@ -98,17 +98,29 @@
     },
     {
       "path": "test_qualification_record.py",
-      "sha256": "5d1ef6b290749a33ee16bac2ecc88489871bf69e3fc8bec6d8a135b5c07da491",
+      "sha256": "106ca2f398edb8f2bf4fd48cf4f7431a8fdd0254644019d5b9d288189d4f1552",
       "predecessor": "3.3.0-rc.30/tools/test_qualification_record.py",
       "predecessor_sha256": "d07d5133626e503fbe8e167c73cf98254a114109797b5b263aae7ab938bf83a4",
       "byte_equal": false
     },
     {
       "path": "test_ref_transaction.py",
-      "sha256": "e2cb18ca71bdcfb7089d68b2c8b0fa762d1a8a0601b8cd46eb2484ecc2252024",
+      "sha256": "93f79375a019298ca309619fe69597aaa3d2441b19b9146a7bba92189032f1c5",
       "predecessor": "3.3.0-rc.30/tools/test_ref_transaction.py",
       "predecessor_sha256": "83264f3e65c3458752f05b42ef3a54a469bae147d1dca42f7b82aff5d27b4cda",
       "byte_equal": false
     }
-  ]
+  ],
+  "after_freeze": {
+    "freeze": "8772eee24d3eaeee6a776993982f37b7dbb28718",
+    "reason": "An outside review of the private candidate held publication: (1) ref_transaction.py publish checked only the qualification record, so the refs could move before the publication decision and the final cohort record existed; (2) the cohort record named the disposition record by a path on the building machine, and the commit that holds it was not in the history the public main moves to.",
+    "freeze_sha256": {
+      "cohort_record.py": "e6830277739b3f3f266117cc836eb0fbf9c250fc18a64e3f3bf245ff0355ba94",
+      "qualification_record.py": "73f31fd5231c5a406516bcdf3e1ed43534717348a012461dd7c0f6f1e19edc7e",
+      "ref_transaction.py": "b5183d9fcfa30691e39c25a4700259f41fcde0457fb1acb5fb790033cec45864",
+      "test_cohort_record.py": "36986388621f13c22633295158d9023bbeb78754477ca8b770c48fb5f1693980",
+      "test_qualification_record.py": "5d1ef6b290749a33ee16bac2ecc88489871bf69e3fc8bec6d8a135b5c07da491",
+      "test_ref_transaction.py": "e2cb18ca71bdcfb7089d68b2c8b0fa762d1a8a0601b8cd46eb2484ecc2252024"
+    }
+  }
 }
