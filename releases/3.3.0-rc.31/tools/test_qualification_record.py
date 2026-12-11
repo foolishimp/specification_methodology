@@ -4,7 +4,8 @@ needs; it writes the passing status only from a decision record that binds the e
 subjects; every other input refuses and writes nothing. The disposition record is bound by file, or by a commit
 that is an ancestor of the carrier and a repository path, with no path on the building machine. The records it
 writes are judged by the two consumers: ref_transaction.py's qualified_subjects and cohort_record.py's
-check_qualified_evidence.
+check_qualified_evidence. A replace ref changes neither the ancestry this tool, qualified_subjects and
+cohort_record.py's committed_dispositions decide nor the record bytes they read.
 
 Git runs with an isolated configuration in a temporary directory; no remote is read.
 Run: python3 -I -B releases/3.3.0-rc.31/tools/test_qualification_record.py
@@ -186,6 +187,46 @@ class QualificationRecord(unittest.TestCase):
                 self.assertEqual(code, 2)
                 self.assertIn(reason, stderr)
                 self.assertFalse(out.exists())
+
+    def test_replace_refs_change_neither_ancestry_nor_the_record_read(self):
+        """The carrier grafted (git replace --graft) onto a side commit that holds the record, and the record commit
+        on main replaced by a commit with other bytes: plain git sees the side commits as ancestors of the carrier
+        and the other bytes. This tool, ref_transaction.py's qualified_subjects and cohort_record.py's
+        committed_dispositions see neither."""
+        path = 'records/dispositions.json'
+        held = self.record_commit('main')
+        self.carrier = self.commit('carrier over the records')
+        side_record = self.record_commit('side')
+        self.git('checkout', '-q', '-b', 'replacement', self.old)
+        (self.repo / 'records').mkdir(exist_ok=True)
+        (self.repo / path).write_text(json.dumps({'kind': 'stdo.successor-dispositions/2', 'claims': [],
+                                                  'standing': 'fixture: the bytes of a replacement commit'}))
+        self.git('add', path)
+        replacement = self.commit('fixture replacement record')
+        self.git('replace', held, replacement)
+        self.git('replace', '--graft', self.carrier, held, side_record)
+        for ancestor in (self.side, side_record):  # plain git: the graft makes both ancestors of the carrier
+            self.git('merge-base', '--is-ancestor', ancestor, self.carrier)
+        self.assertNotEqual(self.git('show', f'{held}:{path}'), self.dispositions.read_text().strip())
+        by_commit = {'--dispositions': None, '--dispositions-commit': held, '--dispositions-path': path}
+        code, out, stderr = self.run_tool(decision=self.decision(), **by_commit)
+        self.assertEqual(code, 0, stderr)
+        record = json.loads(out.read_text())
+        self.assertEqual(record['dispositions_record']['sha256'], sha(self.dispositions))
+        for reason, change in [('not an ancestor of the carrier', {**by_commit, '--dispositions-commit': side_record}),
+                               ('does not descend', {'--expected-remote-main': self.side})]:
+            with self.subTest(reason=reason):
+                code, out, stderr = self.run_tool(out='refused.json', **change)
+                self.assertEqual(code, 2)
+                self.assertIn(reason, stderr)
+                self.assertFalse(out.exists())
+        with self.assertRaisesRegex(ValueError, 'Carrier does not descend from the remote main'):
+            rt.qualified_subjects(self.repo, dict(record, expected_remote_main=self.side), self.args(),
+                                  {'refs/heads/main': self.side})
+        with self.assertRaisesRegex(cr.Refusal, 'is not an ancestor of the carrier'):
+            cr.committed_dispositions(self.repo, side_record, path, self.carrier)
+        self.assertEqual(cr.committed_dispositions(self.repo, held, path, self.carrier)[2]['sha256'],
+                         sha(self.dispositions))
 
     def test_wrong_subjects_and_existing_output_refuse(self):
         cases = [

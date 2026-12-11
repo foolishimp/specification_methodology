@@ -26,7 +26,8 @@ Two modes:
          planned local ref that does not resolve to the planned object. The
          decision must name the digest of each
          record it rests on, accepts the disposition record by digest, and the
-         qualification record states a passed prepublication qualification,
+         qualification record states a passed prepublication qualification of
+         the ref plan's carrier (its carrier is the plan's carrier),
          lists at least one qualified file by path and SHA-256, each present
          with those bytes, and names in dispositions_record the SHA-256 of the
          same disposition record, so qualification, decision and dispositions
@@ -51,6 +52,10 @@ Two modes:
          record as a file (--dispositions) and binds it by path and digest.
          The final mode creates no ref, pushes nothing and reads no network.
 
+Every git call of this tool runs as `git --no-replace-objects`, so a
+replace ref (git replace, including --graft) changes no ancestry it decides
+and no object it reads, the disposition record's bytes among them.
+
 In both modes the ref plan must carry the version-line selector
 refs/tags/<project>/v<public version> of every Product it names (RELEASE
 section 3: an RC publication advances its selector); every ref under a
@@ -73,6 +78,7 @@ DISPOSITIONS = {'conserved', 'superseded', 'intentionally_removed', 'not_applica
 AWAITING = ('awaiting', 'awaits', 'no acceptance is recorded')
 CUT_FIELDS = ['native_commit', 'native_tree', 'tag', 'tag_object', 'predecessor', 'source_commit', 'source_path',
               'source_tree', 'subtree', 'subtree_tree', 'file_count', 'inventory_sha256', 'source_record_sha256']
+GIT = ['git', '--no-replace-objects']  # replace refs change no ancestry and no object these calls read
 
 
 class Refusal(Exception):
@@ -206,7 +212,7 @@ def check_plan(plan, native, final):
 
 def git_text(repository, *argv):
     """Stripped stdout of a git command in the repository, or None when it fails."""
-    result = subprocess.run(['git', '-C', str(repository), *argv], capture_output=True, text=True)
+    result = subprocess.run([*GIT, '-C', str(repository), *argv], capture_output=True, text=True)
     return result.stdout.strip() if result.returncode == 0 else None
 
 
@@ -280,13 +286,13 @@ def committed_dispositions(repository, commit, path, carrier):
             f'the disposition record\'s commit {commit} is not a commit in {repository}')
     require(is_object_name(carrier), 'the ref plan names no carrier commit, of which the disposition record\'s '
                                      'commit must be an ancestor')
-    ancestor = subprocess.run(['git', '-C', str(repository), 'merge-base', '--is-ancestor', commit, carrier],
+    ancestor = subprocess.run([*GIT, '-C', str(repository), 'merge-base', '--is-ancestor', commit, carrier],
                               capture_output=True)
     require(ancestor.returncode == 0, f'the disposition record\'s commit {commit} is not an ancestor of the carrier '
                                       f'{carrier}, so the published history would not hold the record')
     require(git_text(repository, 'cat-file', '-t', f'{commit}:{path}') == 'blob',
             f'{path} is not a file at the disposition record\'s commit {commit}')
-    shown = subprocess.run(['git', '-C', str(repository), 'cat-file', 'blob', f'{commit}:{path}'], capture_output=True)
+    shown = subprocess.run([*GIT, '-C', str(repository), 'cat-file', 'blob', f'{commit}:{path}'], capture_output=True)
     require(shown.returncode == 0, f'git cannot read {commit}:{path} in {repository}')
     raw = shown.stdout
     try:
@@ -375,6 +381,9 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     require(qualification.get('status') == PASSED,
             f'prepublication qualification is {qualification.get("status")!r}, not {PASSED!r}')
     require(qualification.get('native') == native['native_commit'], 'qualification binds another native commit')
+    require(qualification.get('carrier') == plan.get('carrier'),
+            f'the qualification record qualifies carrier {qualification.get("carrier")!r}, not the ref plan\'s '
+            f'carrier {plan.get("carrier")!r}')
     check_qualified_evidence(qualification, dispositions_raw, source)
     require(decision.get('kind') == 'stdo.publication-decision/1', 'publication decision has the wrong kind')
     require(decision.get('decision') == 'publish', 'the publication decision does not decide to publish')
@@ -501,7 +510,7 @@ def build(args):
                 'the draft takes the disposition record as a file (--dispositions), not by commit and path')
     require(not args.out.exists(), f'{args.out} exists')
 
-    def git(*argv): return subprocess.check_output(['git', '-C', str(root), *argv])
+    def git(*argv): return subprocess.check_output([*GIT, '-C', str(root), *argv])
 
     selection_path = root / f'releases/{VERSION}/COHORT_INPUTS.json'
     selection = json.loads(selection_path.read_text())

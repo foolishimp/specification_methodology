@@ -25,8 +25,10 @@ carrier commit for the cohort record.
            absence of every destination, and the qualified files. Given --assets and
            --expected-assets, it also makes the publication checks below.
   publish  checks, makes the publication checks, then pushes the complete set in one `git push --atomic`
-           with a per-ref lease (absence for every immutable tag); there is no sequential fallback. It then
-           reads the remote back and refuses on any ref, peel or protected predecessor that differs.
+           with a per-ref lease (absence for every immutable tag); there is no sequential fallback. Each
+           refspec is the planned object and its destination, not a local ref name, so a local ref that moves
+           after the checks changes nothing that is pushed, and each tag arrives as its planned tag object. It
+           then reads the remote back and refuses on any ref, peel or protected predecessor that differs.
 
 The order of publication: prepare; check; the remote refs fetched before the push; the Product owner's
 publication decision; cohort_record.py final, which writes the final cohort record into the asset directory;
@@ -38,7 +40,14 @@ the same bytes of the other assets). The cohort record must carry the publicatio
 (publication_contract.decision_record: decision publish, decided_by, who is the contract's authority), and agree
 with the plan: the decision's and the record's native commit are the plan's native commit, the record's refs and
 protected predecessor refs are the plan's and its carrier row targets the plan's carrier, the decision's and the
-record's manifest digest are the manifest asset's, and the decision's ref-plan digest is the plan file's.
+record's manifest digest are the manifest asset's, and the decision's ref-plan digest is the plan file's. The
+record's successor_dispositions is read again from the repository with cohort_record.py's committed_dispositions:
+it must name a full commit, an ancestor of the plan's carrier, and a relative repository path whose blob at that
+commit has the SHA-256 it names, and the decision's dispositions_sha256 and accepts_dispositions_sha256 must be
+that SHA-256.
+
+Every git call of this tool runs as `git --no-replace-objects`, so a replace ref (git replace, including
+--graft) changes no ancestry it decides and no object it reads.
 
 The commit role native-A targets the native commit; source-B targets the carrier commit B. A refusal prints
 one JSON line {"status": "refused", ...} to stderr and exits 2; it prints no traceback.
@@ -63,6 +72,7 @@ DECISION_KIND = 'stdo.publication-decision/1'
 EXPECTED_ASSETS_KIND = 'stdo.expected-public-assets/1'
 NATIVE = 'specification_methodology'
 HERE = Path(__file__).resolve().parent
+GIT = ['git', '--no-replace-objects']  # replace refs change no ancestry and no object these calls read
 
 
 def sibling(name):
@@ -74,7 +84,7 @@ def sibling(name):
 
 
 def git(root, *args):
-    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
+    return subprocess.check_output([*GIT, '-C', str(root), *args], text=True).strip()
 
 
 def remote_refs(root):
@@ -140,7 +150,7 @@ def predecessor_graph(inputs, remote, namespaces):
 def tag_object(root, name, commit, message):
     tagger = git(root, 'var', 'GIT_COMMITTER_IDENT')
     body = f'object {commit}\ntype commit\ntag {name}\ntagger {tagger}\n\n{message}'
-    return subprocess.check_output(['git', '-C', str(root), 'mktag'], input=body, text=True).strip()
+    return subprocess.check_output([*GIT, '-C', str(root), 'mktag'], input=body, text=True).strip()
 
 
 def check(root, plan, remote, namespaces):
@@ -213,7 +223,7 @@ def qualified_subjects(root, qualification, args, remote):
         raise ValueError('Remote main absent')
     if remote[CARRIER] != qualification['expected_remote_main']:
         raise ValueError('Remote main changed')
-    ancestor = subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', remote[CARRIER], args.carrier],
+    ancestor = subprocess.run([*GIT, '-C', str(root), 'merge-base', '--is-ancestor', remote[CARRIER], args.carrier],
                               capture_output=True)
     if ancestor.returncode != 0:
         raise ValueError('Carrier does not descend from the remote main')
@@ -276,6 +286,21 @@ def publication_inputs(root, plan, plan_raw, assets, expected_path):
     if decision.get('ref_plan_sha256') != hashlib.sha256(plan_raw).hexdigest():
         raise ValueError(f'The publication decision binds ref plan {decision.get("ref_plan_sha256")!r}, not this '
                          f'plan {hashlib.sha256(plan_raw).hexdigest()}')
+    entry = cohort.get('successor_dispositions')
+    if not isinstance(entry, dict):
+        raise ValueError(f'{ea.COHORT} names no successor disposition record')
+    try:
+        _, _, source = cr.committed_dispositions(root, entry.get('commit'), entry.get('path'), plan['carrier'])
+    except cr.Refusal as refusal:
+        raise ValueError(f'The cohort record\'s disposition record does not verify in the carrier\'s history: '
+                         f'{refusal}')
+    if entry.get('sha256') != source['sha256']:
+        raise ValueError(f'The cohort record names disposition record SHA-256 {entry.get("sha256")!r}, but '
+                         f'{source["commit"]}:{source["path"]} has SHA-256 {source["sha256"]}')
+    for key in ['dispositions_sha256', 'accepts_dispositions_sha256']:
+        if decision.get(key) != source['sha256']:
+            raise ValueError(f'The publication decision binds {key} {decision.get(key)!r}, not the disposition '
+                             f'record {source["sha256"]}')
     return {'cohort_record_sha256': hashlib.sha256(cohort_raw).hexdigest(), 'decided_by': decided_by,
             'expected_assets_sha256': hashlib.sha256(expected_path.read_bytes()).hexdigest(), 'assets': len(rows)}
 
@@ -326,7 +351,7 @@ def prepare(root, args, remote):
             rows.append({'destination': ref, 'source': ref, 'object': commit, 'commit': commit,
                          'immutable': False, 'expected_remote': previous})
     updates.extend(['prepare', 'commit'])
-    subprocess.run(['git', '-C', str(root), 'update-ref', '--stdin'], input='\n'.join(updates) + '\n', text=True,
+    subprocess.run([*GIT, '-C', str(root), 'update-ref', '--stdin'], input='\n'.join(updates) + '\n', text=True,
                    capture_output=True, check=True)
     plan = {'kind': 'stdo.atomic-ref-transaction/1', 'version': VERSION, 'carrier': args.carrier,
             'products': products, 'refs': rows, 'protected_predecessor_refs': protected,
@@ -379,9 +404,9 @@ def run(args):
     if args.mode == 'publish' or publication_given:
         result['publication_inputs'] = publication_inputs(root, plan, plan_raw, args.assets, args.expected_assets)
     if args.mode == 'publish':
-        argv = ['git', '-C', str(root), 'push', '--atomic']
+        argv = [*GIT, '-C', str(root), 'push', '--atomic']
         argv += [f'--force-with-lease={r["destination"]}:{r["expected_remote"]}' for r in plan['refs']]
-        argv += ['origin'] + [r['source'] + ':' + r['destination'] for r in plan['refs']]
+        argv += ['origin'] + [r['object'] + ':' + r['destination'] for r in plan['refs']]  # planned objects
         proc = subprocess.run(argv, capture_output=True, text=True)
         result.update({'argv': argv, 'exit': proc.returncode, 'stdout': proc.stdout, 'stderr': proc.stderr})
         write(args.result, result)

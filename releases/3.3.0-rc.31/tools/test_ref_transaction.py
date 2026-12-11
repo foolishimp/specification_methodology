@@ -15,12 +15,19 @@ same repository. Publication follows the final cohort record: the fixture writes
 from a fixture publication decision, and the asset list with expected_assets.py final; publish refuses, before
 any push and with the remote unchanged, without them, with a record that carries no decision or another
 decision, plan or manifest, with a missing or altered asset, and with a list that differs from the files.
+check and publish read the final record's disposition binding again: a record edited by hand to name the
+disposition record by an abbreviated commit, an absolute path, another digest or a commit outside the carrier's
+history, also when a replace ref grafts that commit into it, or with a decision that does not bind the record,
+refuses before any push. publish pushes the planned objects: a local branch and a local tag moved after the
+checks change nothing that arrives, and each tag arrives as its planned tag object.
 Git runs with an isolated configuration; nothing outside the temporary directory is read or written.
 
 Run: python3 -I -B releases/3.3.0-rc.31/tools/test_ref_transaction.py
 """
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -29,6 +36,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 HERE = Path(__file__).resolve().parent
@@ -453,6 +461,93 @@ class Transaction(unittest.TestCase):
         cohort = json.loads((self.assets / COHORT).read_text())
         self.assertEqual({k: cohort['successor_dispositions'][k] for k in ('commit', 'path', 'sha256')},
                          {'commit': self.carrier, 'path': RECORD, 'sha256': sha(shown)})
+
+    def test_check_and_publish_read_the_disposition_binding_of_the_final_record_again(self):
+        """A final record edited by hand after cohort_record.py final, its list derived again so that only the edit
+        differs, is refused by check and by publish before any push; the unedited record passes check."""
+        self.build_fixture()
+        self.assertEqual(self.cli('prepare').returncode, 0)
+        self.finalize()
+        initial = self.remote_refs()
+        # The carrier's tree, so the same record bytes, on a commit off the predecessor: outside the carrier's history.
+        outside = self.git('commit-tree', self.git('rev-parse', self.carrier + '^{tree}'), '-p', self.old, '-m',
+                           'fixture: the record outside the carrier history')
+        binding = json.loads((self.assets / COHORT).read_text())['successor_dispositions']
+
+        def refused(words, assets, expected):
+            for mode in ['check', 'publish']:
+                proc = self.cli(mode, assets, expected)
+                self.assertEqual(proc.returncode, 2, proc.stdout)
+                self.assertIn(words, proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+                self.assertEqual(self.remote_refs(), initial)
+                self.assertFalse((self.base / 'publish.json').exists())
+
+        def edit(**change):
+            return lambda record: record['successor_dispositions'].update(change)
+
+        def decision(**change):
+            return lambda record: record['publication_contract']['decision_record'].update(change)
+
+        def without(record):
+            del record['successor_dispositions']
+
+        cases = [('is not 40 lowercase hexadecimal characters', edit(commit=binding['commit'][:12])),
+                 ('is not a relative repository path', edit(path=str(self.repo / RECORD))),
+                 ('names disposition record SHA-256 ' + repr('0' * 64), edit(sha256='0' * 64)),
+                 (f'{outside} is not an ancestor of the carrier', edit(commit=outside)),
+                 ('binds dispositions_sha256', decision(dispositions_sha256='0' * 64)),
+                 ('binds accepts_dispositions_sha256', decision(accepts_dispositions_sha256='0' * 64)),
+                 ('names no successor disposition record', without)]
+        for index, (words, change) in enumerate(cases):
+            with self.subTest(words=words):
+                refused(words, *self.variant(f'edited-{index}', cohort=change))
+        assets, expected = self.variant('grafted', cohort=edit(commit=outside))
+        parent = self.git('rev-parse', self.carrier + '^')
+        self.git('replace', '--graft', self.carrier, parent, outside)
+        self.git('merge-base', '--is-ancestor', outside, self.carrier)  # plain git: the graft makes it an ancestor
+        refused(f'{outside} is not an ancestor of the carrier', assets, expected)
+        self.git('replace', '-d', self.carrier)
+        proc = self.cli('check', self.assets, self.expected)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_a_local_ref_moved_after_the_checks_changes_nothing_pushed(self):
+        """A local branch and a local tag moved after every check passed, by a hook on publication_inputs, the last
+        step before the push, change nothing that arrives: each ref arrives as its planned object and each tag as
+        its planned tag object, which peels to the planned commit."""
+        self.build_fixture()
+        self.assertEqual(self.cli('prepare').returncode, 0)
+        self.finalize()
+        plan = json.loads(self.plan.read_text())
+        branch, selector = 'refs/heads/rc/stdo_skills/3.3.0', 'refs/tags/stdo_skills/v3.3.0'
+        other_tag = self.git('rev-parse', 'refs/tags/specification_methodology/v3.3.0-rc.31')
+        checked = rt.publication_inputs
+
+        def then_move(*argv):
+            summary = checked(*argv)
+            self.git('update-ref', branch, self.native)
+            self.git('update-ref', selector, other_tag)
+            return summary
+
+        argv = ['publish', '--root', str(self.repo), '--plan', str(self.plan), '--result',
+                str(self.base / 'publish.json'), '--assets', str(self.assets), '--expected-assets', str(self.expected)]
+        stderr = io.StringIO()
+        with mock.patch.object(rt, 'publication_inputs', then_move), \
+                mock.patch.dict(os.environ, self.env, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+            try:
+                rt.main(argv)
+            except SystemExit as stop:
+                self.fail(f'publish stopped with {stop.code}: {stderr.getvalue()}')
+        self.assertEqual((self.git('rev-parse', branch), self.git('rev-parse', selector)), (self.native, other_tag))
+        self.assertTrue(json.loads((self.base / 'publish.json').read_text())['remote_readback_valid'])
+        after = self.remote_refs()
+        for row in plan['refs']:
+            with self.subTest(destination=row['destination']):
+                self.assertEqual(after[row['destination']], row['object'])
+                if row['destination'].startswith('refs/tags/'):
+                    self.assertEqual(after[row['destination'] + '^{}'], row['commit'])
+                    self.assertEqual(self.remote_git('cat-file', '-t', row['destination']), 'tag')
 
     def test_line_state_admits_absence_or_a_lower_rc(self):
         remote = {}

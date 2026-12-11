@@ -1,4 +1,4 @@
-# STDO 3.3.0 RC31 local candidate
+# STDO 3.3.0 RC31 candidate
 
 This record selects candidate cut `3.3.0-rc.31` on public line `3.3.0`. It
 follows the private candidate 3.3.0-rc.30 and carries, under ticket T-009,
@@ -15,8 +15,10 @@ cited element left to the claim of the section that holds it; and the
 pages and Purpose Context's indexes to match. The
 [release note](../../specification_methodology/v3/build_tenants/common/release/release-note.md)
 states what 3.3 changes for a consumer. This candidate is built locally
-from the branch `release-prep/stdo-3.3`; nothing is pushed or published.
-The Product owner decides the cut and its publication.
+from the branch `release-prep/stdo-3.3`. The Product owner decides the cut
+and its publication. This page records neither decision: the public tags
+and the GitHub release, not this page, show whether the candidate is
+published.
 
 The exact predecessor is the immutable cut
 `specification_methodology/v3.1.0-rc.3`: tag object
@@ -55,13 +57,20 @@ explains the change.
 applies, as it did to 3.3.0-rc.30: commit A is the native freeze; the
 annotated cut tag is created locally over the native commit; Purpose
 Context's release indexes and both companions' source changes are derived
-on that installed cut and frozen in commit B, from which their archives are
-packaged; prepublication qualification evaluates commit B against the local
-tag; then the child tags, selectors, RC and release branches are prepared
-and checked; the remote refs are fetched, the Product owner decides
-publication, `tools/cohort_record.py final` writes the cohort record from
-that decision and `tools/expected_assets.py final` the list of the seven
-assets; and one atomic transaction publishes the refs with the carrier.
+on that installed cut and committed, and the companions' archives are
+packaged from the committed trees, `purpose_context/` tree
+`56461c21a3526753254a761f403c6d784a8e4057` and `stdo_skills/` tree
+`010ef72a8ec1830d677ea3863bb73190f00379df`; prepublication qualification
+evaluates the carrier against the local tag; then the child tags,
+selectors, RC and release branches are prepared and checked; the remote
+refs are fetched, the Product owner decides publication,
+`tools/cohort_record.py final` writes the cohort record from that decision
+and `tools/expected_assets.py final` the list of the seven assets; and one
+atomic transaction publishes the refs with the carrier. The GitHub release
+of the cut must be a normal release, neither draft nor pre-release: the
+recipe of
+[Using STDO, New Project](../../specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#new-project)
+refuses a release marked either.
 `tools/ref_transaction.py publish` refuses to push without that cohort
 record and every listed asset. The carrier must descend from the remote
 `main`; the branch merged the fetched `origin/main` (`42ccfa230`) at
@@ -75,31 +84,43 @@ At the freeze of the private cut the tools were those of 3.3.0-rc.30 with
 the version set to 3.3.0-rc.31 and the manager to 3.3.0rc31;
 `ref_transaction.py` refuses a published RC31 or higher of the line,
 comparing ordinals as integers. After the cut an outside review held
-publication, and three tools and their tests changed. The tools that built
-the native cut, its manifest and the six built assets did not change, and
-those identities are unchanged.
+publication, and three tools and their tests changed; after a recheck of
+that repair, the same six files changed again. The tools that built the native
+cut, its manifest and the six built assets did not change, and those
+identities are unchanged.
 
 - `tools/ref_transaction.py`: `publish` refuses before any push unless it
   is given the asset directory (`--assets`), which holds the final cohort
   record, and the list `expected_assets.py final` wrote
   (`--expected-assets`). The list must equal what that tool's final mode
   derives from the files. The cohort record must carry the publication
-  decision (`decision: publish`, `decided_by`) and agree with the plan on
-  the native commit, the carrier, the manifest digest and the ref-plan
-  digest. `check` makes the same checks when given the same inputs.
+  decision (`decision: publish`, `decided_by`). The record and the decision
+  must name the plan's native commit and bind the SHA-256 of the manifest
+  asset; the record must hold the plan's refs, protected predecessor refs
+  and carrier; the decision must bind the SHA-256 of the plan file. The
+  disposition record that the cohort record names is read again from the
+  repository: its commit must be an ancestor of the plan's carrier, the
+  bytes at that commit and path must have the SHA-256 the cohort record
+  names, and the decision must bind and accept that SHA-256. `check` makes
+  the same checks when given the same inputs. `publish` pushes each
+  planned object to its destination, not a local ref, so a local ref moved
+  after the checks changes nothing that is pushed.
 - `tools/cohort_record.py`: `final` carries the decision record in
   `publication_contract.decision_record`. It names the disposition record
   by the commit and repository path that hold it and its SHA-256
   (`--dispositions-commit`, `--dispositions-path`), with no path on the
   building machine, and refuses unless that commit is an ancestor of the
   plan's carrier and the bytes at that commit and path have the digest the
-  qualification and the decision bind. A recipient of the carrier checks
-  the record with `git show <commit>:<path> | shasum -a 256`.
+  qualification and the decision bind. It refuses a qualification record
+  whose carrier is not the plan's carrier. A recipient of the carrier
+  checks the record with `git show <commit>:<path> | shasum -a 256`.
 - `tools/qualification_record.py`: binds the disposition record by commit
   and repository path in the same way when given them, which
   `cohort_record.py final` requires.
 
-The cut's 46 tool tests ran on the freeze's tools; the 51 tests of these
-tools pass. `tools/PROVENANCE.json` lists each tool against its
+In these three tools every git call runs as `git --no-replace-objects`, so
+a replace ref changes no ancestry they decide and no object they read. The
+cut's 46 tool tests ran on the freeze's tools; the 56 tests of these tools
+pass. `tools/PROVENANCE.json` lists each tool against its
 3.3.0-rc.30 file and states the changes after the freeze. What the other
 tools do is stated in [3.3.0-rc.7's record](../3.3.0-rc.7/RELEASE.md#tools).

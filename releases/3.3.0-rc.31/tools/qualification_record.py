@@ -16,7 +16,12 @@ The operator supplies the remote main as read from a fresh fetch; this tool read
 each evidence file are bound by path and SHA-256. The disposition record is bound either by path and SHA-256
 (--dispositions) or, as cohort_record.py final requires, by the commit and repository path that hold it and its
 SHA-256 (--dispositions-commit, --dispositions-path): it is then read with `git cat-file blob <commit>:<path>` in the
-repository, the commit must be an ancestor of the carrier, and the record names no path on the building machine.
+repository, the commit must be an ancestor of the carrier, and the record's dispositions_record holds only that
+commit, path and SHA-256, no path on the building machine. The scope record, the evidence files and the decision
+record are bound by their paths on the building machine either way.
+
+Every git call of this tool runs as `git --no-replace-objects`, so a replace ref (git replace, including --graft)
+changes no ancestry it decides and no object it reads, the disposition record's bytes among them.
 
 The tool decides no qualification. Without --decision the status is
 identity-and-operation-checks-passed-not-qualified and qualified_files is empty. The status
@@ -40,6 +45,7 @@ DECISION_KIND = 'stdo.prepublication-qualification-decision/1'
 PASSED = 'qualified-for-declared-prepublication-claims'
 NOT_QUALIFIED = 'identity-and-operation-checks-passed-not-qualified'
 NATIVE_TAG = 'refs/tags/specification_methodology/v' + VERSION
+GIT = ['git', '--no-replace-objects']  # replace refs change no ancestry and no object these calls read
 
 
 class Refusal(Exception):
@@ -56,7 +62,7 @@ def is_object_name(value):
 
 
 def git(repository, *argv):
-    proc = subprocess.run(['git', '-C', str(repository), *argv], capture_output=True, text=True)
+    proc = subprocess.run([*GIT, '-C', str(repository), *argv], capture_output=True, text=True)
     return proc.returncode, proc.stdout.strip()
 
 
@@ -100,7 +106,7 @@ def committed_dispositions(repository, name, path, carrier):
     require(code == 0, f'the disposition record commit {record_commit} is not an ancestor of the carrier {carrier}')
     code, kind = git(repository, 'cat-file', '-t', f'{record_commit}:{path}')
     require(code == 0 and kind == 'blob', f'{path} is not a file at the disposition record commit {record_commit}')
-    proc = subprocess.run(['git', '-C', str(repository), 'cat-file', 'blob', f'{record_commit}:{path}'],
+    proc = subprocess.run([*GIT, '-C', str(repository), 'cat-file', 'blob', f'{record_commit}:{path}'],
                           capture_output=True)
     require(proc.returncode == 0, f'git cannot read {record_commit}:{path}')
     return ({'commit': record_commit, 'path': path, 'sha256': hashlib.sha256(proc.stdout).hexdigest()},

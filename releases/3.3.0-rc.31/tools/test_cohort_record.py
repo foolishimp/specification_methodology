@@ -12,8 +12,9 @@ targets the plan's carrier commit. A companion archive is bound by digest with e
 Product directory, is pending only in the draft, and is required by the final mode. The final mode reads the
 disposition record from a commit that is an ancestor of the plan's carrier and names it by that commit, its
 repository path and its SHA-256, which must be the digest the qualification (naming the same commit and path) and
-the decision bind; it carries the decision record itself. The repository is a temporary one built by setUpModule
-with an isolated Git configuration.
+the decision bind; it carries the decision record itself. The qualification must be of the plan's carrier. A
+replace ref changes neither the ancestry the final mode decides nor the record bytes it reads. The repository is a
+temporary one built by setUpModule with an isolated Git configuration.
 
 Run: python3 -I -B releases/3.3.0-rc.31/tools/test_cohort_record.py
 """
@@ -141,8 +142,10 @@ class Final(unittest.TestCase):
 
     def qualify(self):
         """Commit the current disposition record at DISPOSITIONS_PATH with a carrier over it, make that the plan's
-        carrier, and name the record by commit, path and digest in the qualification record."""
+        carrier and the qualification's, and name the record by commit, path and digest in the qualification
+        record."""
         self.record_commit, self.plan['carrier'] = commit_record(raw(self.dispositions), OTHER)
+        self.qualification['carrier'] = self.plan['carrier']
         self.qualification['dispositions_record'] = {'commit': self.record_commit, 'path': DISPOSITIONS_PATH,
                                                      'sha256': sha(raw(self.dispositions))}
 
@@ -346,6 +349,7 @@ class Final(unittest.TestCase):
         changed = dict(self.dispositions, standing='changed after qualification')
         self.record_commit, self.plan['carrier'] = commit_record(raw(changed), OTHER)
         self.qualification['dispositions_record']['commit'] = self.record_commit
+        self.qualification['carrier'] = self.plan['carrier']
         self.refused(self.decide(), 'not the given record ' + sha(raw(changed)))
         # The qualification names the record by a path on the building machine, or at another commit.
         self.record_commit, self.plan['carrier'] = commit_record(raw(self.dispositions), OTHER)
@@ -356,6 +360,37 @@ class Final(unittest.TestCase):
                 self.refused(self.decide(), 'qualification names the disposition record at')
         self.qualification = qualified
         self.run_final(self.decide())
+
+    def test_qualification_must_qualify_the_plan_carrier(self):
+        """The embedded qualification is of the plan's carrier: one of another carrier, or of none, refuses although
+        the decision binds its digest."""
+        carrier = self.plan['carrier']
+        for value in (OTHER, None):
+            with self.subTest(carrier=value):
+                self.qualification['carrier'] = value
+                self.refused(self.decide(), f'qualifies carrier {value!r}, not the ref plan\'s carrier {carrier!r}')
+        self.qualification['carrier'] = carrier
+        self.run_final(self.decide())
+
+    def test_replace_refs_change_neither_ancestry_nor_the_record_read(self):
+        """A record commit replaced by another commit still gives its own bytes, and a record commit grafted into the
+        carrier's ancestry (git replace --graft) is still not an ancestor. Plain git, which honours replace refs,
+        sees both replacements in this repository first."""
+        carrier, held = self.plan['carrier'], self.record_commit
+        changed = dict(self.dispositions, standing='the bytes of a replacement commit')
+        replacement, _ = commit_record(raw(changed), OTHER)
+        git('replace', held, replacement)
+        self.addCleanup(git, 'replace', '-d', held)
+        self.assertEqual(git('show', f'{held}:{DISPOSITIONS_PATH}'), raw(changed).decode().strip())
+        got = self.run_final(self.decide())['successor_dispositions']
+        self.assertEqual((got['commit'], got['sha256']), (held, sha(raw(self.dispositions))))
+        outside, _ = commit_record(raw(self.dispositions), COMMIT)  # off the native commit: no carrier ancestor
+        git('replace', '--graft', carrier, held, outside)
+        self.addCleanup(git, 'replace', '-d', carrier)
+        git('merge-base', '--is-ancestor', outside, carrier)  # plain git: the graft makes it an ancestor
+        self.record_commit = outside
+        self.qualification['dispositions_record']['commit'] = outside
+        self.refused(self.decide(), f'{outside} is not an ancestor of the carrier {carrier}')
 
     def test_plan_must_carry_the_version_line_selector(self):
         plan = copy.deepcopy(self.plan)
