@@ -13,17 +13,20 @@ says what 3.3 changes for a consumer. The [release scope](releases/3.3.0-rc.31/R
 and [migration guide](releases/3.3.0-rc.31/MIGRATION.md) describe the cut and
 how an existing Product moves to it.
 
-Install it as [Using STDO, New Project](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#new-project)
+The install recipe selects macOS arm64 and CPython 3.13, the platform of the
+offline runtime. Other platforms are not qualified for this cut; New Project
+says they use the exact constraints with their own compatible wheel
+acquisition and verification. Install it as [Using STDO, New Project](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#new-project)
 says:
 
-1. Get the CPython that the release note names under
+1. Get CPython 3.13, the version the release note names under
    [Distribution](specification_methodology/v3/build_tenants/common/release/release-note.md#distribution),
-   3.13, as [Prerequisites](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#prerequisites)
+   as [Prerequisites](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#prerequisites)
    says, and set `STDO_PYTHON` to it in the shell that runs the recipe:
 
    ```sh
-   STDO_PYTHON="$(command -v python<version>)"
-   "${STDO_PYTHON:?python<version> is not on PATH; get CPython <version> as Prerequisites says, from the python.org installer, Homebrew (brew install python@<version>), uv or pyenv}" --version
+   STDO_PYTHON="$(command -v python3.13)"
+   "${STDO_PYTHON:?python3.13 is not on PATH; get CPython 3.13 as Prerequisites says, from the python.org installer, Homebrew (brew install python@3.13), uv or pyenv}" --version
    ```
 
 2. Set `STDO_VERSION` to the version in the title of the release note, as
@@ -34,16 +37,13 @@ says:
    verifies the native cut in its own store, and extracts Purpose Context and
    STDO Skills side by side.
 4. The recipe runs in a subshell, so nothing it sets stays in your shell.
-   Reach the install with the block that follows the recipe: in this shell
-   now, and in each later shell after setting `STDO_PYTHON` and
-   `STDO_VERSION` as in steps 1 and 2. That block sets `STDO_PRODUCTS_ROOT`,
-   the directory the two archives are extracted into:
-
-   ```sh
-   STDO_PRODUCTS_ROOT="$HOME/.local/share/stdo-products-$STDO_VERSION"
-   ```
-
-   Then read `$STDO_PRODUCTS_ROOT/stdo_skills/scripts/INSTALLATION.md` and
+   Reach the install by pasting the block that follows the recipe in New
+   Project, whole, as that page shows it: in this shell now, and in each
+   later shell after setting `STDO_PYTHON` and `STDO_VERSION` as in steps 1
+   and 2. Among others, that block sets `STDO_PRODUCTS_ROOT`, the directory
+   the two archives are extracted into, and `STDO_LAUNCHER`, the manager to
+   give the Skills installer. Then read
+   `$STDO_PRODUCTS_ROOT/stdo_skills/scripts/INSTALLATION.md` and
    `$STDO_PRODUCTS_ROOT/stdo_skills/GETTING_STARTED.md`, and follow the
    [host binding setup](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings).
 
@@ -108,7 +108,7 @@ owns application through the work carrier; [ACTIVATION](specification_methodolog
 owns context construction and restart. Default frames project those owners,
 Skills apply them, and guides explain their use.
 
-| Purpose | Current release index | Native source |
+| Purpose | 3.1.0-rc.3 release index | Native source |
 |---|---|---|
 | Pure/local Python 3.12 refactoring | `stdo-3.1.0-rc.3-python-pure-refactor-v2` | Exact native 3.1.0-rc.3 |
 | Work, QA, triage, repair verification, boundaries and evidence reuse | `stdo-3.1.0-rc.3-sdlc-workflow-v1` | Exact native 3.1.0-rc.3 |
@@ -128,6 +128,8 @@ Existing Product construction bases and consumer installations are unchanged by
 publication. The 3.0.4 construction basis does not select the indexed corpus.
 
 For source work, read [DEVELOPMENT.md](DEVELOPMENT.md), select a Product Definition
-and follow its local AGENTS.md. The repository root coordinates six independently
-owned Products; it owns no seventh Product. The [historical five-Product descriptor](stack_release.json)
+and follow its local AGENTS.md. The Product table above lists seven Products,
+each with its own Product Definition; the repository root is not a Product.
+[DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six of them, all
+but STDO Builder. The [historical five-Product descriptor](stack_release.json)
 remains preserved and is not the 3.1 distribution contract.

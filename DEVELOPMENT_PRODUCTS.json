@@ -1,6 +1,6 @@
 {
   "kind": "stdo.development-product-navigation/1",
-  "standing": "source navigation for selected STDO3.1.0-rc.2 cohort; exact release inventory and qualification are external",
+  "standing": "source navigation for selected STDO 3.3.0-rc.31 cohort; exact release inventory and qualification are external",
   "products": [
     {
       "name": "Specification Methodology",
@@ -28,23 +28,23 @@
       "purposes": [
         {
           "purpose_id": "python-pure-refactor/2",
-          "index_id": "stdo-3.1.0-rc.2-python-pure-refactor-v2",
+          "index_id": "stdo-python-pure-refactor",
           "source_kind": "installed-release",
           "indexed_method": {
-            "uri": "stdo://releases/v3.1.0-rc.2/",
-            "public_version_line": "3.1.0",
-            "manifest_sha256": "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4"
+            "uri": "stdo://releases/v3.3.0-rc.31/",
+            "public_version_line": "3.3.0",
+            "manifest_sha256": "24e5de0ca070ac721d71b7cc10baf3a739a08e3c1b571bc700bc3050c7e74d6e"
           },
           "standing": "Exact current native source; applicable assessments bind exact purpose/query independently."
         },
         {
           "purpose_id": "sdlc-workflow/1",
-          "index_id": "stdo-3.1.0-rc.2-sdlc-workflow-v1",
+          "index_id": "stdo-sdlc-workflow",
           "source_kind": "installed-release",
           "indexed_method": {
-            "uri": "stdo://releases/v3.1.0-rc.2/",
-            "public_version_line": "3.1.0",
-            "manifest_sha256": "b691b0249c82ff39033ae636c4eaa0ab44bafee3732c79a227eb9409d53776c4"
+            "uri": "stdo://releases/v3.3.0-rc.31/",
+            "public_version_line": "3.3.0",
+            "manifest_sha256": "24e5de0ca070ac721d71b7cc10baf3a739a08e3c1b571bc700bc3050c7e74d6e"
           },
           "standing": "Exact current native source; applicable assessments bind exact purpose/query independently."
         }
@@ -89,5 +89,5 @@
     }
   ],
   "historical_release_descriptor": "stack_release.json",
-  "current_release_scope": "releases/3.1.0-rc.2/RELEASE.md"
+  "current_release_scope": "releases/3.3.0-rc.31/RELEASE.md"
 }
