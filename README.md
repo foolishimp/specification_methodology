@@ -1,4 +1,57 @@
-# STDO 3.2
+# STDO
+
+## STDO 3.3.0: the method, Purpose Context and STDO Skills
+
+STDO supplies rules for the software development lifecycle. Exact cut:
+**3.3.0-rc.31**; public version line: **3.3.0**. The
+[exact release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.31)
+ships seven assets: the native manifest, the manager wheel, its constraints,
+its offline runtime for macOS arm64 and CPython 3.13, one archive each for
+Purpose Context and STDO Skills, and the cohort record. The
+[release note](specification_methodology/v3/build_tenants/common/release/release-note.md)
+says what 3.3 changes for a consumer. The [release scope](releases/3.3.0-rc.31/RELEASE.md)
+and [migration guide](releases/3.3.0-rc.31/MIGRATION.md) describe the cut and
+how an existing Product moves to it.
+
+Install it as [Using STDO, New Project](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#new-project)
+says:
+
+1. Get the CPython that the release note names under
+   [Distribution](specification_methodology/v3/build_tenants/common/release/release-note.md#distribution),
+   3.13, as [Prerequisites](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#prerequisites)
+   says, and set `STDO_PYTHON` to it in the shell that runs the recipe:
+
+   ```sh
+   STDO_PYTHON="$(command -v python<version>)"
+   "${STDO_PYTHON:?python<version> is not on PATH; get CPython <version> as Prerequisites says, from the python.org installer, Homebrew (brew install python@<version>), uv or pyenv}" --version
+   ```
+
+2. Set `STDO_VERSION` to the version in the title of the release note, as
+   `STDO_VERSION='<release-version>'`.
+3. Paste the manager recipe of New Project whole into bash or zsh. It
+   downloads the seven assets, checks each against the release's size and
+   SHA-256, installs the manager in its own environment, installs and
+   verifies the native cut in its own store, and extracts Purpose Context and
+   STDO Skills side by side.
+4. The recipe runs in a subshell, so nothing it sets stays in your shell.
+   Reach the install with the block that follows the recipe: in this shell
+   now, and in each later shell after setting `STDO_PYTHON` and
+   `STDO_VERSION` as in steps 1 and 2. That block sets `STDO_PRODUCTS_ROOT`,
+   the directory the two archives are extracted into:
+
+   ```sh
+   STDO_PRODUCTS_ROOT="$HOME/.local/share/stdo-products-$STDO_VERSION"
+   ```
+
+   Then read `$STDO_PRODUCTS_ROOT/stdo_skills/scripts/INSTALLATION.md` and
+   `$STDO_PRODUCTS_ROOT/stdo_skills/GETTING_STARTED.md`, and follow the
+   [host binding setup](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings).
+
+An existing Product keeps its basis until its own adoption. The release
+note's [Moving an existing Product](specification_methodology/v3/build_tenants/common/release/release-note.md#moving-an-existing-product)
+gives the order of that work.
+
+## STDO Builder kit 3.2.1, with the 3.1.0-rc.3 standards
 
 STDO 3.2 is one release of two parts: the STDO standards, and STDO Builder, a
 framework that builds a product to its specification under those standards.
@@ -26,9 +79,8 @@ Purpose Context, default QA and causal triage, and ticket-based context continui
 together in an explicit six-Product release. Exact cut: **3.1.0-rc.3**; public
 version line: **3.1.0**.
 
-Start with [Using STDO](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md)
-for the method and published assets, then [Skills Getting Started](stdo_skills/GETTING_STARTED.md)
-for Purpose Context and Codex/Claude bindings. The [release scope](releases/3.1.0-rc.3/RELEASE.md)
+Start with `builder/GETTING_STARTED.md` in the unpacked 3.2.1 folder, as the
+section above says. The [release scope](releases/3.1.0-rc.3/RELEASE.md)
 and [migration guide](releases/3.1.0-rc.3/MIGRATION.md) describe the changed Product
 boundaries. The [exact release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.1.0-rc.3)
 provides the native manifest, manager, companion Products and cohort inventory.
@@ -51,8 +103,8 @@ design, model or observation repair rather than another implementation patch.
 
 The ticket is the durable reference for its unit of work. Construct task context
 from that current record and its linked governing sources and evidence; record
-results and the next authorized step there. [TICKETS](specification_methodology/v3/build_tenants/common/standards/TICKETS.md#5-from-carrier-to-execution)
-owns application through the work carrier; [ACTIVATION](specification_methodology/v3/build_tenants/common/standards/ACTIVATION.md#2-context-construction-under-an-envelope)
+results and the next authorized step there. [TICKETS](specification_methodology/v3/build_tenants/common/standards/TICKETS.md#from-carrier-to-execution)
+owns application through the work carrier; [ACTIVATION](specification_methodology/v3/build_tenants/common/standards/ACTIVATION.md#context-construction-under-an-envelope)
 owns context construction and restart. Default frames project those owners,
 Skills apply them, and guides explain their use.
 
