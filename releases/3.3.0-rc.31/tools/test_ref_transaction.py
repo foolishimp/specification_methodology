@@ -212,7 +212,7 @@ class Transaction(unittest.TestCase):
                     'manifest_sha256': manifest, 'ref_plan_sha256': sha(self.plan.read_bytes()),
                     'expected_remote_sha256': sha((self.base / 'remote.json').read_bytes()),
                     'dispositions_sha256': sha(record), 'accepts_dispositions_sha256': sha(record),
-                    'qualification_sha256': sha(self.qualification.read_bytes())}
+                    'qualification_sha256': sha(self.qualification.read_bytes()), 'github_normal_release': True}
         (self.base / 'publication-decision.json').write_text(json.dumps(decision))
         self.tool('cohort_record.py', 'final', '--root', self.repo, '--native', self.base / 'native.json',
                   '--assets', self.assets, '--installs', self.base / 'installs.json',

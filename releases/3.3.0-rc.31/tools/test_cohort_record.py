@@ -12,7 +12,8 @@ targets the plan's carrier commit. A companion archive is bound by digest with e
 Product directory, is pending only in the draft, and is required by the final mode. The final mode reads the
 disposition record from a commit that is an ancestor of the plan's carrier and names it by that commit, its
 repository path and its SHA-256, which must be the digest the qualification (naming the same commit and path) and
-the decision bind; it carries the decision record itself. The qualification must be of the plan's carrier. A
+the decision bind; it carries the decision record itself. The qualification must be of the plan's carrier. The
+decision must carry github_normal_release as JSON true, and the record then states true. A
 replace ref changes neither the ancestry the final mode decides nor the record bytes it reads. The repository is a
 temporary one built by setUpModule with an isolated Git configuration.
 
@@ -155,7 +156,7 @@ class Final(unittest.TestCase):
                  'ref_plan_sha256': sha(raw(self.plan)), 'expected_remote_sha256': sha(raw(self.remote)),
                  'dispositions_sha256': sha(raw(self.dispositions)),
                  'qualification_sha256': sha(raw(self.qualification)),
-                 'accepts_dispositions_sha256': sha(raw(self.dispositions))}
+                 'accepts_dispositions_sha256': sha(raw(self.dispositions)), 'github_normal_release': True}
         value.update(change)
         return value
 
@@ -188,6 +189,23 @@ class Final(unittest.TestCase):
         self.refused(self.decide(decided_by=' '), 'names no deciding authority')
         self.refused(self.decide(accepts_dispositions_sha256=None), 'decision does not accept')
         self.refused(self.decide(kind='other'), 'wrong kind')
+
+    def test_decision_without_github_normal_release_refuses(self):
+        decision = self.decide()
+        del decision['github_normal_release']
+        self.refused(decision, 'does not carry github_normal_release as JSON true')
+
+    def test_decision_with_github_normal_release_other_than_true_refuses(self):
+        for value in (False, 'true', 1, None):
+            with self.subTest(value=value):
+                self.refused(self.decide(github_normal_release=value),
+                             'does not carry github_normal_release as JSON true')
+
+    def test_record_states_github_normal_release_true(self):
+        decision = self.decide()
+        self.assertIn('"github_normal_release": true', raw(decision).decode())
+        written = json.loads(json.dumps(self.run_final(decision)))
+        self.assertIs(written['publication_contract']['github_normal_release'], True)
 
     def test_qualification_must_have_passed(self):
         self.qualification['status'] = 'identity-and-operation-checks-passed-not-qualified'

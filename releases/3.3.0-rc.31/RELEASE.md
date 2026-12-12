@@ -70,7 +70,9 @@ atomic transaction publishes the refs with the carrier. The GitHub release
 of the cut must be a normal release, neither draft nor pre-release: the
 recipe of
 [Using STDO, New Project](../../specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#new-project)
-refuses a release marked either.
+refuses a release marked either. The publication decision states this as
+`"github_normal_release": true`, which `tools/cohort_record.py final`
+requires.
 `tools/ref_transaction.py publish` refuses to push without that cohort
 record and every listed asset. The carrier must descend from the remote
 `main`; the branch merged the fetched `origin/main` (`42ccfa230`) at
@@ -112,7 +114,9 @@ identities are unchanged.
   building machine, and refuses unless that commit is an ancestor of the
   plan's carrier and the bytes at that commit and path have the digest the
   qualification and the decision bind. It refuses a qualification record
-  whose carrier is not the plan's carrier. A recipient of the carrier
+  whose carrier is not the plan's carrier, and a publication decision that
+  does not carry `github_normal_release` as JSON `true`; the record then
+  states `true`. A recipient of the carrier
   checks the record with `git show <commit>:<path> | shasum -a 256`.
 - `tools/qualification_record.py`: binds the disposition record by commit
   and repository path in the same way when given them, which
@@ -120,7 +124,11 @@ identities are unchanged.
 
 In these three tools every git call runs as `git --no-replace-objects`, so
 a replace ref changes no ancestry they decide and no object they read. The
-cut's 46 tool tests ran on the freeze's tools; the 56 tests of these tools
-pass. `tools/PROVENANCE.json` lists each tool against its
+six test files of `tools/` hold 59 tests, and all pass:
+`test_cohort_record.py` 35, `test_companion_archive.py` 3,
+`test_expected_assets.py` 4, `test_public_readback.py` 5,
+`test_qualification_record.py` 6 and `test_ref_transaction.py` 6. At the
+freeze the same six files held 46 tests (27, 3, 4, 5, 4 and 3), and the cut
+ran them. `tools/PROVENANCE.json` lists each tool against its
 3.3.0-rc.30 file and states the changes after the freeze. What the other
 tools do is stated in [3.3.0-rc.7's record](../3.3.0-rc.7/RELEASE.md#tools).

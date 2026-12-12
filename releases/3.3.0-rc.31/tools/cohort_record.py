@@ -38,7 +38,10 @@ Two modes:
          unless the decision accepts that exact record by digest, and it never
          copies such a standing into the asset. It carries the decision record
          itself in publication_contract.decision_record, which
-         ref_transaction.py check and publish read.
+         ref_transaction.py check and publish read. The GitHub release of
+         the cut must be a normal release, neither draft nor pre-release: the
+         final mode refuses a decision that does not carry
+         github_normal_release as JSON true, and the record states true.
          The final mode names the disposition record by the commit and
          repository path that hold it (--dispositions-commit,
          --dispositions-path) and its SHA-256, and by no path on the building
@@ -390,6 +393,9 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
     require(isinstance(decision.get('decided_by'), str) and decision['decided_by'].strip(),
             'the publication decision names no deciding authority')
     require(decision.get('version') == VERSION, 'the publication decision names another version')
+    require(decision.get('github_normal_release') is True,
+            'the publication decision does not carry github_normal_release as JSON true: the GitHub release of the '
+            'cut must be a normal release, neither draft nor pre-release')
     bound = {'native_commit': native['native_commit'], 'tag_object': native['tag_object'],
              'manifest_sha256': manifest_sha, 'ref_plan_sha256': sha(plan_raw),
              'expected_remote_sha256': sha(remote_raw), 'dispositions_sha256': sha(dispositions_raw),
@@ -409,7 +415,7 @@ def final_contract(native, manifest_sha, plan, plan_raw, remote, remote_raw, dis
                                      'decision': successor_dispositions['acceptance']['decision'],
                                      'atomic_refs': len(plan['refs']), 'immutable_tags_create_only': True,
                                      'mutable_destinations_explicit_leases': True,
-                                     'github_normal_release': bool(decision.get('github_normal_release')),
+                                     'github_normal_release': True,
                                      'existing_consumers_adopted': False,
                                      'decision_record': decision}}
 
