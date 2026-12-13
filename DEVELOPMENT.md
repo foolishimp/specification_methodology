@@ -60,7 +60,8 @@ public-acquisition evidence. Counts and digests alone do not supply those claims
 
 The unchanged [stack_release.json](stack_release.json) and archived five-Product
 constructors describe historical 3.0.5. Reproduce them from their original frozen
-checkout and dependencies. The manager's cohort updater accepts only the
-historical upstream cohort kind `specification-stack.release-matched-cohort`, so
-it does not migrate the selected cohort. Existing installed/global releases and
+checkout and dependencies. The manager's cohort updater accepts only an
+upstream cohort of kind `specification-stack.release-matched-cohort` at schema
+version 1, so it migrates neither stack_release.json, at schema version 2, nor
+the selected cohort. Existing installed/global releases and
 registrations remain separate from this repository's publication.
