@@ -177,7 +177,10 @@ lines, counts its line ends, parses it, numbers its headings or finds its
 generated regions for itself; each takes these from the page.
 
 Reading. A command reads each file once (`page.reading`), and every later
-request for that file in the same command gets the same value. The value is a
+request for that file in the same command gets the same value. Two reads lie
+outside the reading: `retarget` reads each file it writes again just before the
+write, to refuse one that changed since the command read it, and the store
+reads each basis file for its digest when it verifies the basis. The value is a
 `Page`, or a `NotAPage` that holds its reason:
 
 - a folder: not a page;
