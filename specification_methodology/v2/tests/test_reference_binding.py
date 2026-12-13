@@ -8890,6 +8890,39 @@ class PageModel(unittest.TestCase):
         self.assertEqual([kind for _, _, kind, _ in self.repeated("notes")], ["numbered-anchor"])
         self.assertEqual([kind for _, _, kind, _ in self.repeated("notes-2")], ["dead-citation"])
 
+    def test_the_first_of_same_word_headings_holds_the_anchor_the_page_gives_it(self) -> None:
+        """T-012, the close review's A2: `Notes`, `Notes`, `Notes 1`, `Notes 1` hold notes, notes-1, notes-1-1 and
+        notes-1-2. The first `Notes 1`, whose words the second holds, holds notes-1-1, not its words' anchor notes-1,
+        which the second `Notes` holds by its place. The check took the words' anchor for the first heading's, so a
+        link to notes-1-1 passed and one to notes-1 was reported twice. Each of the four links is reported once, and
+        the first `Notes 1`'s message names its two headings. The remedy printer reads the first heading's address
+        the same way: the numbered heading `2. Notes 1`, written without its number, makes notes-1-1, the first
+        `Notes 1`'s address, name the first of two headings of the same words."""
+        product_page = ("# Product\n\n## Notes\n\nA.\n\n## Notes\n\nB.\n\n"
+                        "## Notes 1\n\nC.\n\n## Notes 1\n\nD.\n")  # the headings at lines 3, 7, 11 and 15
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/PRODUCT.md", product_page)
+            for fragment in ("notes", "notes-1", "notes-1-1", "notes-1-2"):
+                with self.subTest(fragment=fragment):
+                    write(root / "specification/INTENT.md", f"# Intent\n\nSee [the notes](PRODUCT.md#{fragment}).\n")
+                    found = [item for item in reports_of(check_references(definition))
+                             if item["path"] == "specification/INTENT.md"]
+                    self.assertEqual([(item["line"], item["kind"]) for item in found], [(3, "numbered-anchor")])
+                    if fragment == "notes-1-1":
+                        self.assertIn("#notes-1-1 is the anchor of the first of the 2 headings", found[0]["instead"])
+                        self.assertIn('none of the 2 headings of specification/PRODUCT.md with these words: "Notes 1" '
+                                      'at line 11, under "Product"; "Notes 1" at line 15, under "Product".',
+                                      found[0]["instead"])
+            write(root / "specification/PRODUCT.md", product_page.replace("## Notes 1\n\nD.", "## 2. Notes 1\n\nD."))
+            write(root / "specification/INTENT.md", "# Intent\n\nWhy.\n")
+            advice = [item["instead"] for item in reports_of(check_references(definition))
+                      if item["kind"] == "numbered-heading"]
+            self.assertEqual(len(advice), 1, advice)
+            self.assertIn("as Notes 1, notes-1-1, the address of the heading at line 11, would name the first of 2 "
+                          "headings of the same words, with the heading at line 15", advice[0])
+
     def test_a_label_belongs_to_its_own_section_among_repeated_headings(self) -> None:
         """F9: a lettered citation in the second of two sections of the same words cites the label in
         that section, notes-1, not in the first."""

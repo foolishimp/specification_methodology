@@ -2710,14 +2710,16 @@ def _address_change(page: "_page.Page", line: int, new_line: str | None = None,
             found.append(f"{address}, the address of {element(next(iter(before[address])))}, would name "
                          f"{element(next(iter(elements)))}")
     # the heading given the words an earlier heading holds: that heading's address stays, but names the first of
-    # two headings of the same words, which no citation can rely on
+    # two headings of the same words, which no citation can rely on. Its address is the anchor the page gives it
+    # (`page.Heading.anchor`), which is not their words' anchor where another heading holds that one.
     words = [found_heading.base for found_heading in now]
     held_before = [found_heading.base for found_heading in page.headings]
     if index < len(words):
         base = words[index]
         first = words.index(base)
-        if first != index and words.count(base) > held_before.count(base) and base in before:
-            found.append(f"{base}, the address of {element(('heading', first))}, would name the first of "
+        address = now[first].anchor
+        if first != index and words.count(base) > held_before.count(base) and address in before:
+            found.append(f"{address}, the address of {element(('heading', first))}, would name the first of "
                          f"{words.count(base)} headings of the same words, with {element(('heading', index))}")
     return "; ".join(found), anchor
 
@@ -2945,10 +2947,13 @@ class _Targets:
     # For each page, each anchor that a heading has only by its place among the headings
     # whose words it repeats, such as `notes-1` for the second Notes, with those words.
     placed: dict[Path, dict[str, str]] = field(default_factory=dict)
-    # For each page, each anchor that the first of two or more headings with the same words has,
-    # such as `notes` where a later heading is `notes-1`, with no id or alias that writes it: an
-    # insert or a reorder above the heading gives it to another of them, so it too is a place.
-    first: dict[Path, frozenset[str]] = field(default_factory=dict)
+    # For each page, each anchor that the first of two or more headings with the same words has, with
+    # no id or alias that writes it, mapped to those words' anchor: an insert or a reorder above the
+    # heading gives it to another of them, so it too is a place. It is the anchor the page gives the
+    # heading, such as `notes` where a later heading is `notes-1`, and not the words' anchor where
+    # another heading holds that one: `Notes`, `Notes`, `Notes 1`, `Notes 1` give the first `Notes 1`
+    # `notes-1-1`, since the second `Notes` holds `notes-1`.
+    first: dict[Path, dict[str, str]] = field(default_factory=dict)
     # The Product's root and its pages, with each page the names record lists that is gone:
     # a bare path in prose is a citation only where it names one of them.
     root: Path | None = None
@@ -3031,9 +3036,12 @@ class _Targets:
                         anchor: base for base, held in repeated.items() for anchor in held[1:] if anchor not in attributes
                     }
                     aliases = {alias for heading in read.headings for alias in heading.aliases}
-                    self.first[page] = frozenset(
-                        base for base in repeated if base not in attributes and base not in aliases
-                    )
+                    # the anchor the page gives the first of them (`page.Heading.anchor`), never their words'
+                    # anchor where another heading holds it
+                    self.first[page] = {
+                        held[0]: base for base, held in repeated.items()
+                        if held[0] not in attributes and held[0] not in aliases
+                    }
             self.cache[page] = None if found is None else frozenset(found)
             self.repeated[page] = repeated
         return self.cache[page]
@@ -5241,11 +5249,13 @@ def _namesake_advice(citation: Citation, root: Path, base: str, why: str) -> str
 
 
 def _first_namesake_advice(citation: Citation, root: Path, targets: "_Targets") -> str:
-    """The remedy for a link to the anchor the first of a page's same-word headings has."""
+    """The remedy for a link to the anchor the first of a page's same-word headings has, which is
+    their words' anchor only where no other heading holds that one."""
     anchor = citation.anchors[0]
-    count = len(targets.repeated.get(citation.target, {}).get(anchor, ()))
+    base = targets.first[citation.target][anchor]
+    count = len(targets.repeated[citation.target][base])
     return _namesake_advice(
-        citation, root, anchor,
+        citation, root, base,
         f"#{anchor} is the anchor of the first of the {count} headings of {_shown(citation.target, root)} with these "
         "words, and an insert or a reorder above it gives the anchor to another of them",
     )
@@ -6338,7 +6348,7 @@ def check_references(
                        _first_namesake_advice(citation, bound.root, targets))
                 for citation in citations
                 if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
-                and citation.anchors[0] in targets.first.get(citation.target, frozenset())
+                and citation.anchors[0] in targets.first.get(citation.target, {})
             )
             unresolved.extend(
                 {"path": shown, "line": item["line"], "text": item["text"], "reason": item["reason"]}
