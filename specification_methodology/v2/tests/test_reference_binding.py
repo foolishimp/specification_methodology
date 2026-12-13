@@ -6167,7 +6167,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def section(relative: str, anchor: str) -> str:
         read = page_model.of((SOURCE / relative).read_text(encoding="utf-8"))
         lines = read.lines
-        inside = reference_binding._section_lines(read, {anchor})
+        inside = read.sections({anchor})
         return " ".join(" ".join(line for number, line in enumerate(lines, 1) if number in inside).split())
 
     def test_the_work_loop_names_the_check(self) -> None:
@@ -6413,7 +6413,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         for page in sorted(SOURCE.rglob("*.md")):
             relative = page.relative_to(SOURCE).as_posix()
             text = page.read_text(encoding="utf-8")
-            forms = (reference_binding._section_lines(page_model.of(text), {"forms-the-check-reports"})
+            forms = (page_model.of(text).sections({"forms-the-check-reports"})
                      if relative == "standards/PRODUCT_DEFINITION.md" else set())
             for match in re.finditer(r"`([^`\n]*#[A-Za-z0-9][\w.-]*)`", text):
                 line = text.count("\n", 0, match.start()) + 1
@@ -6433,7 +6433,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         each of its sections, in the order the page holds them."""
         read = page_model.of((SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text(encoding="utf-8"))
         lines = read.lines
-        contents = reference_binding._section_lines(read, {"contents"})
+        contents = read.sections({"contents"})
         listed = [anchor for number in sorted(contents) for anchor in re.findall(r"\]\(#([\w-]+)\)", lines[number - 1])]
         at = {anchor: number for number, anchor, _ in reference_binding._heading_names(read)}
         self.assertEqual(listed, sorted(listed, key=lambda anchor: at[anchor]))

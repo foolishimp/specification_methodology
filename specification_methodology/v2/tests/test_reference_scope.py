@@ -3256,7 +3256,7 @@ class LawBench(Bench):
             if not rb._markdown(self.root / page) or not (self.root / page).is_file():
                 continue
             text = (self.root / page).read_text(encoding="utf-8")
-            found.append((page, None if name is None else rb._section_lines(page_model.of(text), {name})))
+            found.append((page, None if name is None else page_model.of(text).sections({name})))
         return found
 
     def carried(self, old: str, new: str | None) -> tuple[str, set[str], set[str]]:

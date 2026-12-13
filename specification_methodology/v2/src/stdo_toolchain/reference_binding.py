@@ -2375,11 +2375,6 @@ def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, s
     return found
 
 
-def _section_lines(page: "_page.Page", fragments: set[str]) -> set[int]:
-    """The lines of the sections whose heading anchors are `fragments`."""
-    return page.sections(fragments)
-
-
 def _own_revision(kind: str, value: str) -> bool:
     """A declaration's revision coordinate, such as `revision 1`, which a located binding
     place, such as a frame basis, holds for the declaration it is: a whole number, never a
@@ -4457,13 +4452,6 @@ class _Trees:
 _DEFINITION_FILE = re.compile(r"stdo_[a-z0-9][a-z0-9_-]*\.json")
 
 
-def _marked_region(page: "_page.Page", start: str, end: str, once: bool = False) -> set[int]:
-    """The lines of the one region a writer marks, its start line through its end line, by the
-    page's one line model (`page.Page.region`); with `once`, also where the text holds each marker
-    once, as `stdo bootstrap` counts them."""
-    return page.region(start, end, once)
-
-
 def _skip_lines(bound: Surfaces, path: Path, page: "_page.Page") -> set[int]:
     """The lines of a page's generated regions, by the marker contract: each pair of the frame
     generator in its README, and the bootstrap block in a declared bootstrap target, each only in
@@ -4471,9 +4459,9 @@ def _skip_lines(bound: Surfaces, path: Path, page: "_page.Page") -> set[int]:
     skip: set[int] = set()
     if _frame_readme(path):
         for start, end in GENERATED_REGION_MARKERS:
-            skip |= _marked_region(page, start, end)
+            skip |= page.region(start, end)
     if path in bound.bootstrap_targets:
-        skip |= _marked_region(page, BOOTSTRAP_START, BOOTSTRAP_END, once=True)
+        skip |= page.region(BOOTSTRAP_START, BOOTSTRAP_END, once=True)
     return skip
 
 
