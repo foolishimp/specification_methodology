@@ -5,11 +5,11 @@
   },
   "covered": false,
   "generated": {
-    "GROUNDS.json": "4b646df8a49a2d06e91360180cefea28c242c2b60a192e2db4961301c5034865",
-    "INDEX.json": "502039d8f6b1ad72da9dd642f074488b51eb2929328bac9b4267b44a8e522241",
+    "GROUNDS.json": "e747bcdecfc66cc526daa51bde2ac105c5eaa43590b89d0c44f84e963b0c062c",
+    "INDEX.json": "87fd43aec27be18190b25ac1f1f9f5aeb6955c3ff1ffd70972d1e22fc98b2146",
     "PURPOSE.json": "4c3c149f5838c23e38343d486a1d64a9c0a22fa98b6cc4edb53195ef0f40d5e6",
-    "SOURCE-DELTA.json": "b169411c648c1a773b8eea34411adba0db115135717cea882182b88136f6c7f8",
-    "SOURCES.json": "1ecb758157d2681aa2f6b52fa742fa60ed9f0aaca4a93899f4d96afa209ce586"
+    "SOURCE-DELTA.json": "ac31f49ac654951bb64cf7eb2bfa632e613f3b71c88a8c20bb3ae80e382b8571",
+    "SOURCES.json": "a127fb7cea87a38f4a0cc1d69e3b8cc06308b3bb9b5bd4da15542d91cdee5c55"
   },
   "index_id": "stdo-python-pure-refactor",
   "inputs": [
@@ -31,7 +31,7 @@
     },
     {
       "path": "scripts/grounds.py",
-      "sha256": "c386317e25c0664bc4501d11f380163c084ebf743a0b2a53209d93e618ba20b4"
+      "sha256": "1e52a5a371c4ad0b1043aeb78517272792b125fe0a7e122f4d69dc7d732ac558"
     }
   ],
   "limits": [
@@ -40,8 +40,8 @@
     "No implicit adoption, global installation or all-method compatibility is supplied."
   ],
   "mechanical_validation": {
-    "corpus_sha256": "f9d549128b9fe8ffdeae39d60b6ef86fcedb762604cb1dcfa59adb53fd996d85",
-    "index_sha256": "0699d0cd3a424c523030086fd1ac5619ff9e21a63be1b8e173b6adc770d220b6",
+    "corpus_sha256": "5e220ab9deb72f11793028fae7bb4235f79497cf9222fec7d0871461459c42fc",
+    "index_sha256": "b7e6c11e0b4a2e139f8c7075e5e8134a18bdf7be5964fbe9d873284759d76aa6",
     "limit": "Processing accounting, source intervals and declared relations do not detect omitted source meaning.",
     "rules": 113,
     "semantic_coverage": "unassessed",
@@ -49,8 +49,8 @@
     "status": "mechanically_valid"
   },
   "method": {
-    "manifest_sha256": "24e5de0ca070ac721d71b7cc10baf3a739a08e3c1b571bc700bc3050c7e74d6e",
-    "uri": "stdo://releases/v3.3.0-rc.31/"
+    "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+    "uri": "stdo://releases/v3.3.1-rc.1/"
   },
   "profile": "purpose-context.grounded-provenance/1",
   "semantic_coverage": "unassessed"
