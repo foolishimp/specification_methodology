@@ -1,0 +1,114 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.1-rc.1",
+  "predecessor_source": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+  "predecessor_tools": "releases/3.3.0-rc.31/tools",
+  "relation": "The tools of the published cut 3.3.0-rc.31, as the carrier of its publication holds them, with the version set to 3.3.1-rc.1, the manager to 3.3.1rc1 and the version line to 3.3.1. ref_transaction.py refuses a published RC1 or higher of the line 3.3.1, comparing ordinals as integers, and its test publishes rc.2 as the future RC. Its protected predecessor refs are, for each Product, the exact predecessor cut v3.3.0-rc.31 and its peel, the line 3.3.0's selector and its peel and its RC and release branches, and the earlier published cut v3.1.0-rc.3 and its peel; prepare refuses unless the cut, the selector and both branches name the predecessor commit of the Product's commit role and the earlier cut exists, and check refuses unless the plan protects exactly those 24 refs, none is a destination, and each holds the value prepare read. Its test publishes the earlier cut and the predecessor line in the fixture and tests each refusal. No other change; no historical gate is activated.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "d42b6f06cb66319cc7ca34afb5363ea2c1589fdf323769a23538939685565934",
+      "predecessor": "3.3.0-rc.31/tools/cohort_record.py",
+      "predecessor_sha256": "1240070deca12e1a09170636d76f1ed96fffeda25cb24e4fe3802673d1be5356",
+      "byte_equal": false
+    },
+    {
+      "path": "companion_archive.py",
+      "sha256": "f1530de14c9d15d40e1ffb9d8f43f7e92135f4eeb93f983223fe4b7ddaa45ebb",
+      "predecessor": "3.3.0-rc.31/tools/companion_archive.py",
+      "predecessor_sha256": "a1cb463d6819c854fabe9b2ac52af0cfee4902df84c9f7e7f1b2b529c843bbb4",
+      "byte_equal": false
+    },
+    {
+      "path": "expected_assets.py",
+      "sha256": "b6f073cbb15c4a95ee53687f83128df19840b3d46e42a18eed05bcf83e81a718",
+      "predecessor": "3.3.0-rc.31/tools/expected_assets.py",
+      "predecessor_sha256": "f6a5b4fb57efb50d50eb9d40e69367f07659249872b7a61d2ffce25f5fbb9a62",
+      "byte_equal": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "fa59500c7ee72ddbec031217084dfedd4692c44540f2d2aeb69268b46f890009",
+      "predecessor": "3.3.0-rc.31/tools/native_cut.py",
+      "predecessor_sha256": "91dfee64b72886867dbebd0d0b1a16aef699c606db8708729ae1830f20b0a3ac",
+      "byte_equal": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor": "3.3.0-rc.31/tools/package_tools.py",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal": true
+    },
+    {
+      "path": "public_readback.py",
+      "sha256": "b61ab35ce7ed902c9e61fa4ff364cb6ba9140f08005de2cd6f627f4f3a47462d",
+      "predecessor": "3.3.0-rc.31/tools/public_readback.py",
+      "predecessor_sha256": "ead9d572d2667c4efaef044d8abce2c7baa7d253846fef3de2ebb37b64d0415a",
+      "byte_equal": false
+    },
+    {
+      "path": "qualification_record.py",
+      "sha256": "c4edac925d90f4815bb404a6839b5a53328f6a3e252f3a8c014f2f6ac4eb58cd",
+      "predecessor": "3.3.0-rc.31/tools/qualification_record.py",
+      "predecessor_sha256": "ef5eed06bdbb9e6890ace36176e3cb25a47229193749bda716da03e2df59fea9",
+      "byte_equal": false
+    },
+    {
+      "path": "ref_transaction.py",
+      "sha256": "7818a629a5b2c02361788508c4e873a46305e4af5ba18da2b925a37bef62cc22",
+      "predecessor": "3.3.0-rc.31/tools/ref_transaction.py",
+      "predecessor_sha256": "057d8c457c2a1d0a923853eac562f92b2a5723fabecb9fd754b448b6e4bcbd9e",
+      "byte_equal": false
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "1e6ec28316ec28cb08465d26ce1e998d018c56f90cd82cd1954a19cf6983f27d",
+      "predecessor": "3.3.0-rc.31/tools/runtime_bundle.py",
+      "predecessor_sha256": "07a1a1ddb33691eba5020fcc71455bd10d9d5d7bd550f9b836d4d95795b54cb0",
+      "byte_equal": false
+    },
+    {
+      "path": "test_cohort_record.py",
+      "sha256": "b79df90c850c2404faa69a10aae21b7521541a1a7305696c3f6b89a4ba315ed3",
+      "predecessor": "3.3.0-rc.31/tools/test_cohort_record.py",
+      "predecessor_sha256": "e6f654b62d43381495f8d78ce84f76ef049792bb14a7eac25199e9f5a2f11b66",
+      "byte_equal": false
+    },
+    {
+      "path": "test_companion_archive.py",
+      "sha256": "0cdd695d5b040f3832089736c177b32d2b12b4aeb338f8e9c0271cbf124f4af8",
+      "predecessor": "3.3.0-rc.31/tools/test_companion_archive.py",
+      "predecessor_sha256": "88751390850d779c19badb54cb7fede4a05ec72bac28691f7f6eb0e43833ed56",
+      "byte_equal": false
+    },
+    {
+      "path": "test_expected_assets.py",
+      "sha256": "7933066f45812eced2988e0f3034099d9d7b4fd4448fc2a143bbb2b13ee79d86",
+      "predecessor": "3.3.0-rc.31/tools/test_expected_assets.py",
+      "predecessor_sha256": "522379776420ab445465561168626536a687d41f52f0121bd397018da86765ef",
+      "byte_equal": false
+    },
+    {
+      "path": "test_public_readback.py",
+      "sha256": "d2296200cebb266cc4d26905f4345d37be7debaacbbcd9f1cc65ccb79440a3fe",
+      "predecessor": "3.3.0-rc.31/tools/test_public_readback.py",
+      "predecessor_sha256": "21b46dba71f161b3848795e1479b1696521287f0a50a64fa69d9f8ce6b217b34",
+      "byte_equal": false
+    },
+    {
+      "path": "test_qualification_record.py",
+      "sha256": "31006fdd7bade5734e2bf83a7326998fb153cd0f4f8bc027536bca85ed20ed74",
+      "predecessor": "3.3.0-rc.31/tools/test_qualification_record.py",
+      "predecessor_sha256": "eac39755865c11c01e8156156479c6bad147d629425047bea804d9aaa7f7fdf6",
+      "byte_equal": false
+    },
+    {
+      "path": "test_ref_transaction.py",
+      "sha256": "a5bbe66828eaccfd2125e3f5a24e76b2b23423a9ef5dbd019aa4b989ce289f5c",
+      "predecessor": "3.3.0-rc.31/tools/test_ref_transaction.py",
+      "predecessor_sha256": "0e6be1b00305af8a6ec84eb63c1c8f5387309533ccf8f6efd1862a6bf565ab50",
+      "byte_equal": false
+    }
+  ]
+}
