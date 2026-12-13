@@ -6147,7 +6147,8 @@ def check_references(
     for value in selected:
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
-    absent = [value for value in selected if not os.path.lexists(value)]
+    # a named path is there by its names as written (`_exists`), as a declared surface is
+    absent = [value for value in selected if not _exists(value, bound.root)]
 
     def chosen(path: Path) -> bool:
         return not selected or any(_within(path, value) for value in selected)
@@ -6750,7 +6751,7 @@ def cited_by(
     for value in selected:
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
-        if not os.path.lexists(value):
+        if not _exists(value, bound.root):
             raise StdoError(f"--cited: {NAMED_ABSENT}: {value}")
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)

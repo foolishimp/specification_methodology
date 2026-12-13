@@ -8661,6 +8661,19 @@ class PathsBelowTheRoot(unittest.TestCase):
             self.assertEqual((lines_of(report), report["invalid"]), ([], []))
             self.assertIn({"path": "Specification/Requirements", "reason": NOT_YET}, report["not_read"])
 
+    def test_a_miscased_named_path_does_not_exist(self) -> None:
+        """F4: a path the caller names is found as a declared surface is, by its names as written: a
+        miscased path is absent on every host, for the check and for --cited."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            named = root / "Specification/Requirements/README.md"
+            report = check_references(definition, [named])
+            self.assertIn({"path": "Specification/Requirements/README.md", "reason": reference_binding.NAMED_ABSENT},
+                          report["invalid"])
+            with self.assertRaisesRegex(StdoError, reference_binding.NAMED_ABSENT):
+                cited_by(definition, "specification/INTENT.md", paths=[named])
+
     def cite(self, intent: str, setup: Any) -> dict:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
