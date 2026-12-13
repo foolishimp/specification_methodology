@@ -1637,27 +1637,36 @@ def _declared_licence(path: Path) -> bool:
     """Whether the package manifest of the package that holds a file named as a licence or
     notice declares the package's licence in a `license` field: a `package.json`,
     `pyproject.toml` or `Cargo.toml` beside it, or a plugin manifest in the `.claude-plugin` or
-    `.codex-plugin` directory beside it."""
+    `.codex-plugin` directory beside it. Each manifest is read as the command reads every file,
+    once (`page.read`); one that cannot be read, or is no text page, declares nothing."""
     directory = path.parent
 
     def declared(value: Any) -> bool:
         return bool(value) and isinstance(value, (str, dict))
 
+    def read(manifest: Path) -> str | None:
+        try:
+            return _read_text(manifest) if manifest.is_file() else None
+        except OSError:
+            return None
+
     for manifest in (directory / "package.json", *(directory / name / "plugin.json" for name in sorted(_PLUGIN_DIRECTORIES))):
-        if manifest.is_file():
+        text = read(manifest)
+        if text is not None:
             try:
-                document = json.loads(manifest.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
+                document = json.loads(text)
+            except ValueError:
                 continue
             if isinstance(document, dict) and declared(document.get("license")):
                 return True
     for manifest, table in ((directory / "pyproject.toml", "project"), (directory / "Cargo.toml", "package")):
-        if manifest.is_file():
+        text = read(manifest)
+        if text is not None:
             import tomllib
 
             try:
-                section = tomllib.loads(manifest.read_text(encoding="utf-8")).get(table)
-            except (OSError, ValueError):
+                section = tomllib.loads(text).get(table)
+            except ValueError:
                 continue
             if isinstance(section, dict) and (declared(section.get("license")) or declared(section.get("license-file"))):
                 return True

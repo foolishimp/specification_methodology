@@ -8953,17 +8953,23 @@ class PageModel(unittest.TestCase):
 
     def test_each_page_is_read_once_and_each_text_parsed_once(self) -> None:
         """F10: a check read each cited page again from disk and parsed a page twice, once rejoined
-        from its lines. Each file a check reads is read once, and each text parsed is a page's own."""
+        from its lines. Each file a check reads is read once, and each text parsed is a page's own.
+        The close review's A3: the package manifest beside a file named as a licence or notice was read
+        again for each such file, outside the command's reading; it is read once, through it."""
         from unittest import mock
         from stdo_toolchain import commonmark
 
         reads: collections.Counter[str] = collections.Counter()
         parsed: collections.Counter[str] = collections.Counter()
-        read_bytes, reading = Path.read_bytes, commonmark._Reader.read
+        read_bytes, read_text, reading = Path.read_bytes, Path.read_text, commonmark._Reader.read
 
         def counted_read(path: Path) -> bytes:
             reads[str(path)] += 1
             return read_bytes(path)
+
+        def counted_text(path: Path, *arguments: Any, **keywords: Any) -> str:
+            reads[str(path)] += 1
+            return read_text(path, *arguments, **keywords)
 
         def counted_parse(reader: Any, text: str) -> Any:
             parsed[text] += 1
@@ -8976,13 +8982,26 @@ class PageModel(unittest.TestCase):
             for n in range(5):
                 write(root / f"{REQUIREMENTS}/p{n}.md",
                       f"# P{n}\n\nSee [the next](p{(n + 1) % 5}.md#p{(n + 1) % 5}) and [the product](../PRODUCT.md#frames).\n")
+            # two vendored packages, each with a licence and a notice, whose manifest declares the licence
+            design = root / "build_tenants/main/design"
+            for folder, manifest, text in (("vendor", "package.json", '{"name": "vendor", "license": "MIT"}\n'),
+                                           ("vendor-py", "pyproject.toml", '[project]\nname = "vendor-py"\nlicense = "MIT"\n')):
+                write(design / folder / "LICENSE", "MIT License\n\nCopyright.\n")
+                write(design / folder / "NOTICE", "Notice.\n")
+                write(design / folder / manifest, text)
             record_names(definition, write=True)
             commonmark.parse.cache_clear()
-            with mock.patch.object(Path, "read_bytes", counted_read), \
+            with mock.patch.object(Path, "read_bytes", counted_read), mock.patch.object(Path, "read_text", counted_text), \
                     mock.patch.object(commonmark._Reader, "read", counted_parse):
                 report = check_as_found(definition)
             texts = {path.read_text(encoding="utf-8") for path in root.rglob("*") if path.is_file()}
         self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+        self.assertEqual(sorted((item["path"], item["reason"]) for item in report["not_read"]),
+                         sorted((f"build_tenants/main/design/{folder}/{name}",
+                                 "third-party text: the licence its package manifest declares")
+                                for folder in ("vendor", "vendor-py") for name in ("LICENSE", "NOTICE")))
+        self.assertEqual(reads[str(design / "vendor/package.json")], 1)
+        self.assertEqual(reads[str(design / "vendor-py/pyproject.toml")], 1)
         self.assertEqual([path for path, count in reads.items() if count > 1], [])
         self.assertEqual([text[:40] for text, count in parsed.items() if count > 1], [])
         self.assertEqual([text[:40] for text in parsed if text not in texts], [])
