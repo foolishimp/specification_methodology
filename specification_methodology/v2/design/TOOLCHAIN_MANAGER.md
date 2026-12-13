@@ -322,10 +322,13 @@ naming the page and its reason, as a page that is not UTF-8 does.
   them, is restored, the last first, to the bytes the command read, by the
   same writer, compared just before its rename with the bytes this run wrote.
   A file whose write stopped before its rename, another hand's change among
-  the causes, is not restored: the command names it as it was where it holds
-  the bytes the command read, as one it cannot read again, with the error,
-  where reading it again fails, and otherwise as the other hand left it, and
-  lists it nowhere else. A file another hand changed since this run wrote it
+  the causes, is not restored. Where the write stopped because the file had
+  changed since the command read it, the command names it as the other hand
+  left it, and lists it once more, among the files it cannot read again, where
+  reading it again fails. Where the write stopped for another reason, the
+  command names it as it was where it holds the bytes the command read, as one
+  it cannot read again, with the error, where reading it again fails, and
+  otherwise as the other hand left it, and lists it nowhere else. A file another hand changed since this run wrote it
   is left as that hand left it and listed as changed since; a file whose
   restore fails before its rename, for any other reason, is listed as left
   rewritten, with the text each own link the run re-based there had, and one
