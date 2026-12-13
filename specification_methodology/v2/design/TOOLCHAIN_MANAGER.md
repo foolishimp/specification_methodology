@@ -163,8 +163,104 @@ exact basis.
   `commonmark.py` and the operations `check-references`, `record-names` and
   `retarget`, is designed in the method's
   [reference tooling design](../../v3/build_tenants/common-design/reference-tooling.md).
+- `page.py` owns what the reference tooling knows of one file it reads: the
+  [page model](#page-model) below.
 - `cli.py` exposes singular and fleet operations without creating another
   authority surface.
+
+## Page model
+
+The reference tooling, `check-references`, `check-references --cited`,
+`record-names` and `retarget`, reads every file through one value made once
+from the file's bytes. `page.py` owns that value. No reader splits a page into
+lines, counts its line ends, parses it, numbers its headings or finds its
+generated regions for itself; each takes these from the page.
+
+Reading. A command reads each file once (`page.reading`), and every later
+request for that file in the same command gets the same value. The value is a
+`Page`, or a `NotAPage` that holds its reason:
+
+- a folder: not a page;
+- a file that holds a NUL byte: not UTF-8 text;
+- bytes that do not decode as UTF-8: not UTF-8 text.
+
+A UTF-8 byte order mark that opens the bytes is removed before any reader sees
+the text. The page records that it held one, so a writer that rewrites the page
+writes it back. Offsets name the text without the mark.
+
+Lines. A line ends at a line feed, at a carriage return followed by a line
+feed, or at a carriage return alone. This is CommonMark's line ending, and
+markdown-it-py's normalizer, which the parser runs first, ends lines at the
+same three. No other character ends a line: U+2028, U+2029, U+0085, a vertical
+tab, a form feed and U+001C to U+001E are characters within a line, as a
+Markdown host renders them. A final line end opens no line. `Page.lines` and
+`Page.line_at` are the one numbering of a page: every set of lines (a generated
+region, a section, code, a heading's lines, the lines a reader skips) and every
+citation's line come from them. The parser reads the text with the carriage
+return of each CR LF pair as a space and each lone carriage return as a line
+feed, so each of its offsets and lines is the page's own.
+
+Front matter. A Markdown page opens with front matter where its first line is
+`---`, a later line is `---` or `...`, and each line between is one of these:
+
+- a mapping entry, opening with a key of letters, digits, `_` and `-`, then
+  `:`, then nothing, or white space and a value that is quoted whole or holds
+  no `: `;
+- a line indented under an entry, or an item opening `- `;
+- a comment opening `#`;
+- a blank line.
+
+The region from the first line through the closing line is read as a code
+block is read: it holds no Markdown, no heading, link, anchor, position or
+citation, and only the exact values the check reports in code. Any other first
+`---` is what CommonMark reads it as, a thematic break, and the lines after it
+are Markdown. The parser and the pattern readers take this one decision from
+`commonmark.parse`.
+
+Structure. A page's text is parsed once per command (`commonmark.parse`). The
+parse gives the page's code, HTML, headings, links, definitions, autolinks and
+the anchors HTML elements declare, each at offsets of the page. An HTML page is
+read once by the HTML reader (`commonmark.html_page`).
+
+Headings. `Page.headings` holds each heading the parser reads, with its first
+and last line, its level, its words as written, its base anchor and its anchor.
+The base anchor is the frame generator's slug of the words as rendered
+(`commonmark.slug` of `commonmark.plain`). One function numbers a page's
+headings in page order (`page.numbered`): a count is kept for each base anchor,
+and each anchor a heading takes is held; a heading whose base anchor is not
+held takes it, and any other takes its base anchor, a hyphen and the count of
+that base anchor stepped until the anchor is not held. Headings `Notes`, `Notes`
+and `Notes 1` hold `notes`, `notes-1` and `notes-1-1`. A heading's aliases are
+the anchors on the alias line, the one line directly after its last line where
+that line holds anchor elements only.
+
+Generated regions. `Page.region` gives the lines of the one region a pair of
+marker lines encloses, each marker alone on its line as its writer writes it;
+which markers apply to a page is the check's decision by the page's path and
+the Product Definition.
+
+Markdown beyond CommonMark. The check reads CommonMark and, beyond it, front
+matter as Front matter defines it, and nothing else. A GitHub footnote is read as
+CommonMark reads it: `[^1]: text` is a link reference definition and `[^1]` a
+reference link.
+
+Paths below the Product's root. `reference_binding._exists` alone decides
+whether a path below the root exists: each name as written, letter case
+included, against its folder's listing. A declared surface, an entry the walker
+lists and a citation's target are each found by it, so a miscased declared
+surface is not yet written on every host. No symlink below the root is followed
+or read: the walker lists one as not read, a declared surface or located page
+that is one makes the report invalid, and a citation of a path through one is
+listed as not resolved, with that reason. This follows PRODUCT_DEFINITION,
+Reference check: "a symlink inside a surface … not read", and "Each destination
+the check reads is resolved, reported, or listed with the reason: as not
+resolved".
+
+A cited target is absent, a folder, a file that is no page, a readable page or
+a page that cannot be read. A citation without a fragment resolves where the
+target is any but absent. A fragment of a folder or of a file that is no page is
+not checked. A fragment of a page that cannot be read makes the report invalid,
+naming the page and its reason, as a page that is not UTF-8 does.
 
 ## Standalone V3 Package
 
