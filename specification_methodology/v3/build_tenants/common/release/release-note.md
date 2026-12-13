@@ -1,13 +1,13 @@
-# STDO 3.3.0-rc.31
+# STDO 3.3.1-rc.1
 
 Kind: release note
 
-This release belongs to public line **STDO 3.3.0**; the title names the
+This release belongs to public line **STDO 3.3.1**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
 commit and manifest digest and each asset with its digest. Its exact native
-predecessor is the immutable cut `specification_methodology/v3.1.0-rc.3`
-(commit `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line
-selector `specification_methodology/v3.1.0` names. Earlier releases remain
+predecessor is the immutable cut `specification_methodology/v3.3.0-rc.31`
+(commit `1e5e757717b4e301b30ee3b955d0307d5cfff627`), which the version-line
+selector `specification_methodology/v3.3.0` names. Earlier releases remain
 immutable.
 
 ## Frames are declarations
@@ -176,7 +176,7 @@ admitted work item, in this order:
    not, it installs that basis, which `stdo adopt` reads and refuses when
    it is not installed. From another version line, set
    `constitution.stdo.selector` to this line's selector,
-   `stdo://channels/3.3.0`, by hand, as
+   `stdo://channels/3.3.1`, by hand, as
    [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
    binds it, since `stdo adopt` resolves within the selector's line. Then
    `stdo adopt --definition <definition> --dry-run`,
