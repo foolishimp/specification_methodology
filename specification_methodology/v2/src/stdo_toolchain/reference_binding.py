@@ -144,6 +144,7 @@ from .constants import (
     PRODUCT_DEFINITION_KIND,
 )
 from . import commonmark as _md
+from . import page as _page
 from .errors import StdoError
 from .product_definition import basis_cut
 from .util import write_whole
@@ -1063,11 +1064,14 @@ def definition_surfaces(path: Path | str, moved: tuple[Path, Path] | None = None
     old page and its new place, as it declares them once each field that locates the old page
     names the new one."""
     definition = Path(path).resolve()
+    read = _page.read(definition)
+    if isinstance(read, _page.NotAPage) and read.why == _page.ABSENT:
+        raise StdoError(f"Product Definition does not exist: {definition}")
     try:
-        document = json.loads(definition.read_bytes())
-    except FileNotFoundError as exc:
-        raise StdoError(f"Product Definition does not exist: {definition}") from exc
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        if not isinstance(read, _page.Page):
+            raise ValueError(_not_a_page_reason(read, True)[0])
+        document = json.loads(read.text)
+    except ValueError as exc:
         raise StdoError(f"Invalid Product Definition JSON at {definition}: {exc}") from exc
     if not isinstance(document, dict) or document.get("kind") != PRODUCT_DEFINITION_KIND:
         raise StdoError(f"Not an STDO Product Definition: {definition}")
@@ -1346,7 +1350,7 @@ class _Attributes:
             rules: list[tuple[re.Pattern[str], bool, str, bool | None]] = []
             path = directory / _ATTRIBUTES_FILE
             text = _read_text(path) if path.is_file() and not path.is_symlink() else None
-            for line in (text or "").splitlines():
+            for line in _page.lines(text or ""):
                 fields = line.split()
                 if not fields or fields[0].startswith("#") or fields[0].startswith("!"):
                     continue
@@ -1385,13 +1389,10 @@ class _Attributes:
 
 
 def _read_text(path: Path) -> str | None:
-    data = path.read_bytes()
-    if b"\x00" in data:
-        return None
-    try:
-        return data.decode("utf-8")
-    except UnicodeDecodeError:
-        return None
+    """A file's text as its page holds it (`page.read`), read once in a command; None where it is
+    no readable text page."""
+    read = _page.read(path)
+    return read.text if isinstance(read, _page.Page) else None
 
 
 def _read_page(path: Path) -> tuple[str | None, str, bool]:
@@ -1399,16 +1400,21 @@ def _read_page(path: Path) -> tuple[str | None, str, bool]:
     reason and whether that makes the report invalid. A page by its extension,
     or any file without a NUL byte, that is not UTF-8 text is invalid; any other
     file with a NUL byte is a binary file, not a page, and is not read."""
-    data = path.read_bytes()
-    page = path.suffix.lower() in _PAGE_SUFFIXES
-    if b"\x00" in data:
-        if page:
-            return None, "page is not UTF-8 text: it holds a NUL byte", True
-        return None, "binary file, not a page", False
-    try:
-        return data.decode("utf-8"), "", False
-    except UnicodeDecodeError:
-        return None, "page is not UTF-8 text", True
+    read = _page.read(path)
+    if isinstance(read, _page.Page):
+        return read.text, "", False
+    return None, *_not_a_page_reason(read, path.suffix.lower() in _PAGE_SUFFIXES)
+
+
+def _not_a_page_reason(read: "_page.NotAPage", page: bool) -> tuple[str, bool]:
+    """Why a file is no page the check reads, and whether that makes the report invalid."""
+    if read.why == _page.NUL:
+        return ("page is not UTF-8 text: it holds a NUL byte", True) if page else ("binary file, not a page", False)
+    if read.why == _page.NOT_UTF8:
+        return "page is not UTF-8 text", True
+    if read.why == _page.FOLDER:
+        return "not a regular file or directory", True
+    return "not found", True
 
 
 def _json_document(path: Path, text: str) -> Any:
@@ -1466,58 +1472,51 @@ class Breach:
 # blanked, every offset and line kept, so a place a pattern finds is a place of the page.
 
 
-def _code_lines(lines: list[str], markdown: bool = True) -> frozenset[int]:
+def _code_lines(page: "_page.Page", markdown: bool = True) -> frozenset[int]:
     """The 1-based lines a fenced or, in Markdown, an indented code block holds."""
-    page = _md.parse("\n".join(lines))
-    return page.code_lines if markdown else page.fence_lines
+    return page.structure.code_lines if markdown else page.structure.fence_lines
 
 
-def _html_ranges(text: str, page: "_md.Page") -> list[tuple[int, int]]:
+def _line_ranges(page: "_page.Page", numbers: Iterable[int]) -> list[tuple[int, int]]:
+    """The offsets of each of a page's lines named, its line end excluded."""
+    starts = page.starts()
+    return [(starts[number - 1], starts[number - 1] + len(page.lines[number - 1]))
+            for number in sorted(numbers) if 1 <= number <= len(page.lines)]
+
+
+def _html_ranges(page: "_page.Page") -> list[tuple[int, int]]:
     """The offsets of what the parser read as HTML: each HTML block's lines and each piece of
     inline HTML, an HTML comment included."""
-    ranges = list(page.html_spans)
-    if page.html_lines:
-        offset = 0
-        for number, line in enumerate(text.split("\n"), 1):
-            if number in page.html_lines:
-                ranges.append((offset, offset + len(line)))
-            offset += len(line) + 1
-    return ranges
+    return list(page.structure.html_spans) + _line_ranges(page, page.structure.html_lines)
 
 
-def _prose_lines(lines: list[str]) -> list[str]:
-    """Each line of a Markdown page with its code spans masked and its HTML blanked: code and
-    HTML hold no position."""
-    text = "\n".join(lines)
-    page = _md.parse(text)
-    if not page.code_spans and not page.html_spans and not page.html_lines:
-        return list(lines)
-    shown = _md.blanked(text, _html_ranges(text, page))
-    return _md.blanked(shown, page.code_spans, _MASK).split("\n")
+def _prose_text(page: "_page.Page") -> str:
+    """A Markdown page's text with its code spans masked and its HTML blanked, every offset and
+    line kept: code and HTML hold no position."""
+    structure = page.structure
+    if not structure.code_spans and not structure.html_spans and not structure.html_lines:
+        return page.text
+    return _md.blanked(_md.blanked(page.text, _html_ranges(page)), structure.code_spans, _MASK)
 
 
+def _prose_lines(page: "_page.Page") -> list[str]:
+    """Each line of a Markdown page with its code spans masked and its HTML blanked."""
+    return _page.lines(_prose_text(page))
+
+
+@functools.lru_cache(maxsize=1024)
 def _visible(text: str, spans: bool = False) -> str:
     """The text with code blocks, HTML and code spans blanked, every offset and line kept;
     with `spans`, code spans are kept."""
-    page = _md.parse(text)
-    ranges = _html_ranges(text, page) + ([] if spans else list(page.code_spans))
-    if page.code_lines:
-        offset = 0
-        for number, line in enumerate(text.split("\n"), 1):
-            if number in page.code_lines:
-                ranges.append((offset, offset + len(line)))
-            offset += len(line) + 1
-    return _md.blanked(text, ranges)
+    page = _page.of(text)
+    ranges = _html_ranges(page) + ([] if spans else list(page.structure.code_spans))
+    return _md.blanked(text, ranges + _line_ranges(page, page.structure.code_lines))
 
 
-def _heading_lines(lines: list[str]) -> dict[int, "_md.Heading"]:
+def _heading_lines(page: "_page.Page") -> dict[int, "_page.Heading"]:
     """Each heading by every line it holds: an ATX heading's one line, a setext heading's words
     and underline."""
-    return {
-        number: heading
-        for heading in _md.parse("\n".join(lines)).headings
-        for number in range(heading.line, heading.last + 1)
-    }
+    return page.heading_lines
 
 
 @dataclass
@@ -1527,16 +1526,11 @@ class _Anchors:
     def titles(self, path: Path) -> dict[str, str] | None:
         if path not in self.cache:
             titles: dict[str, str] | None = None
-            if path.is_file() and _markdown(path):
-                text = _read_text(path)
-                if text is not None:
-                    titles = {}
-                    seen: dict[str, int] = {}
-                    for _, title in _headings(text.splitlines()):
-                        base = _anchor_slug(title)
-                        count = seen.get(base, 0)
-                        seen[base] = count + 1
-                        titles.setdefault(base if count == 0 else f"{base}-{count}", title)
+            read = _page.read(path) if _markdown(path) else None
+            if isinstance(read, _page.Page):
+                titles = {}
+                for heading in read.headings:
+                    titles.setdefault(heading.anchor, heading.title)
             self.cache[path] = titles
         return self.cache[path]
 
@@ -1549,51 +1543,35 @@ class _Anchors:
         return bool(re.match(r"^\d{1,3}-", fragment))
 
 
-def _headings(lines: list[str]) -> Iterable[tuple[int, str]]:
+def _headings(page: "_page.Page") -> list[tuple[int, str]]:
     """(line, words as written) of each heading the parser reads: a heading written inside
     code, an HTML block or an HTML comment is none."""
-    return [(heading.line, heading.title) for heading in _md.parse("\n".join(lines)).headings]
+    return [(heading.line, heading.title) for heading in page.headings]
 
 
-# A heading's alias: an anchor element on the line directly after the heading that keeps
-# the anchor of a name the heading had, such as `<a id="evidence"></a>` after
-# `## Evidence of claims`. The line holds anchor elements only; it lies inside the
-# heading's own section, so leaving an alias changes no other section's text. The pattern
-# states the line's form, which the rule names; the anchors are the parser's.
-_ALIAS_LINE = re.compile(r"""^[ ]{0,3}(?:<a\s+(?:id|name)\s*=\s*["'][^"']+["']\s*>\s*</a>[ \t]*)+$""", re.I)
+# A heading's alias line (`page.ALIAS_LINE`): it lies inside the heading's own section, so leaving
+# an alias changes no other section's text.
+_ALIAS_LINE = _page.ALIAS_LINE
 
 
-def _anchors_by_line(lines: list[str]) -> dict[int, list[str]]:
+def _anchors_by_line(page: "_page.Page") -> dict[int, list[str]]:
     """The anchors HTML elements outside code declare, by line."""
-    found: dict[int, list[str]] = {}
-    for anchor in _md.parse("\n".join(lines)).anchors:
-        found.setdefault(anchor.line, []).append(anchor.name)
-    return found
+    return {line: list(names) for line, names in page.anchors_by_line.items()}
 
 
-def _heading_names(lines: list[str]) -> list[tuple[int, str, list[str]]]:
-    """(line, anchor, aliases) for each heading: its anchor by the frame generator's rule, with
-    the `-N` suffix of a repeated heading, and the aliases written on the line directly after
-    it."""
-    found: list[tuple[int, str, list[str]]] = []
-    seen: dict[str, int] = {}
-    anchors = _anchors_by_line(lines)
-    for heading in _md.parse("\n".join(lines)).headings:
-        base = _anchor_slug(heading.title)
-        count = seen.get(base, 0)
-        seen[base] = count + 1
-        following = lines[heading.last] if heading.last < len(lines) else ""
-        aliases = list(anchors.get(heading.last + 1, [])) if _ALIAS_LINE.match(following) else []
-        found.append((heading.line, base if count == 0 else f"{base}-{count}", aliases))
-    return found
+def _heading_names(page: "_page.Page") -> list[tuple[int, str, list[str]]]:
+    """(line, anchor, aliases) for each heading: its anchor as the page numbers its headings
+    (`page.numbered`), and the aliases written on the line directly after it."""
+    return [(heading.line, heading.anchor, list(heading.aliases)) for heading in page.headings]
 
 
-def _alias_collisions(lines: list[str]) -> list[str]:
+def _alias_collisions(page: "_page.Page") -> list[str]:
     """Each alias that is another heading's anchor or alias in the same page; each anchor line
     directly after a heading's alias line, which no reader takes as an alias; and each id
     outside code and alias lines that is a heading's anchor or alias."""
-    names = _heading_names(lines)
-    last = {heading.line: heading.last for heading in _md.parse("\n".join(lines)).headings}
+    lines = page.lines
+    names = _heading_names(page)
+    last = {heading.line: heading.last for heading in page.headings}
     anchors: dict[str, int] = {}
     for number, anchor, _ in names:
         anchors.setdefault(anchor, number)
@@ -1630,7 +1608,7 @@ def _alias_collisions(lines: list[str]) -> list[str]:
             elif alias in aliased and aliased[alias] != number:
                 found.append(f"alias {alias} at line {end + 1} is the alias of the heading at line {aliased[alias]}")
             aliased.setdefault(alias, number)
-    for index, idents in sorted(_anchors_by_line(lines).items()):
+    for index, idents in sorted(_anchors_by_line(page).items()):
         if index in alias_lines:
             continue
         for ident in idents:
@@ -1643,14 +1621,14 @@ def _alias_collisions(lines: list[str]) -> list[str]:
 
 def _declares_superseded(text: str) -> bool:
     """Whether a page declares its status superseded near its top."""
-    head = "\n".join(text.splitlines()[:_STATUS_LINES])
+    head = "\n".join(_page.of(text).lines[:_STATUS_LINES])
     match = _DECLARED_STATUS.search(head)
     return bool(match) and match[1].lower() == "superseded"
 
 
 def _declares_release_note(text: str) -> bool:
     """Whether a page declares near its top, outside code, that it is a release's note."""
-    head = "\n".join(_visible(text).splitlines()[:_STATUS_LINES])
+    head = "\n".join(_page.lines(_visible(text))[:_STATUS_LINES])
     match = _DECLARED_KIND.search(head)
     return bool(match) and " ".join(match[1].lower().split()) == RELEASE_NOTE_KIND
 
@@ -1691,21 +1669,6 @@ def _frame_readme(path: Path) -> bool:
     `standards/README.md` beside the generator's inputs, `standards/frames/FRAME_INPUTS.json`."""
     return (path.name == "README.md" and path.parent.name == "standards"
             and (path.parent / "frames" / "FRAME_INPUTS.json").is_file())
-
-
-def _marked_region(lines: list[str], start: str, end: str, once_in: str | None = None) -> set[int]:
-    """The lines of the one region a writer marks, its start line through its end line, where
-    the page holds one start line and one end line, the start first, each the marker alone on
-    its line as the writer writes it; with `once_in`, the page's text, also where that text holds
-    each marker once, as `stdo bootstrap` counts them. Otherwise none: a marker line is an HTML
-    comment, and the lines after it are read."""
-    starts = [number for number, line in enumerate(lines, 1) if line == start]
-    ends = [number for number, line in enumerate(lines, 1) if line == end]
-    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
-        return set()
-    if once_in is not None and (once_in.count(start) != 1 or once_in.count(end) != 1):
-        return set()
-    return set(range(starts[0], ends[0] + 1))
 
 
 def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
@@ -2024,7 +1987,8 @@ def scan_page(
     held = basis_values if held is None else held
     skip = skip_lines or set()
     anchors = anchors or _Anchors()
-    lines = text.splitlines()
+    read = _page.of(text)
+    lines = read.lines
     is_json = page is not None and page.suffix == ".json"
     # the method's own package manifest, in its payload, is the binding place of the method's
     # own version, as any Product's package manifest is of its own
@@ -2040,11 +2004,11 @@ def scan_page(
             for number, path, value in tokens:
                 strings.setdefault(number, []).append((path, value))
     breaches: list[Breach] = []
-    code = _code_lines(lines, is_markdown)
-    shown_lines = _prose_lines(lines) if is_markdown else lines
-    titles = {heading.line: heading.title for heading in _md.parse("\n".join(lines)).headings} if is_markdown else {}
+    code = _code_lines(read, is_markdown)
+    shown_lines = _prose_lines(read) if is_markdown else lines
+    titles = {heading.line: heading.title for heading in read.headings} if is_markdown else {}
     numbered = {} if is_code else _numbered_anchors(
-        lines, shown_lines, code if is_markdown else frozenset(), page, anchors, is_markdown
+        read, code if is_markdown else frozenset(), page, anchors, is_markdown
     )
     for number, line in enumerate(lines, 1):
         in_code = number in code
@@ -2125,20 +2089,20 @@ def scan_page(
             if not allowed:
                 breaches.append(Breach(
                     shown, number, kind, value, in_code,
-                    (_numbered_heading_advice(lines, number) if kind == "numbered-heading" else "")
+                    (_numbered_heading_advice(read, number) if kind == "numbered-heading" else "")
                     or _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
                     note,
                 ))
     if not is_json and not is_code:
         breaches.extend(
             Breach(shown, number, kind, value, False, _position_advice(kind, value), note)
-            for number, kind, value, note in _wrapped_positions(lines, skip, code=is_markdown, domain=domain)
+            for number, kind, value, note in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
         # a page cites its own headings and lead-ins by a same-page link; a position another
         # pattern reports on the same line is reported once
-        for number, kind, value, advice in _own_citations(lines, skip):
+        for number, kind, value, advice in _own_citations(read, skip):
             if kind in exempt or any(
                 breach.line == number and breach.kind == kind and (breach.text in value or value in breach.text)
                 for breach in breaches
@@ -2161,14 +2125,12 @@ def scan_page(
 
 
 def _numbered_anchors(
-    lines: list[str], prose: list[str], code: frozenset[int], page: Path | None, anchors: _Anchors,
-    markdown: bool = False,
+    text: "_page.Page", code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False,
 ) -> dict[int, list[str]]:
     """For each line, each numbered anchor it names: in a link's destination, as the parser reads
     it, outside a link a page's anchor written bare in prose, such as `PAGE.md#7-scope`, and in a
     Markdown page an alias that is one, which a heading never keeps."""
-    text = "\n".join(lines)
-    read = _md.parse(text).links
+    read = text.structure.links
     found: dict[int, list[str]] = {}
     for link in read:
         if link.span is None:
@@ -2178,17 +2140,17 @@ def _numbered_anchors(
         if hashed and re.match(r"\d", fragment) and (
             page is None or anchors.numbered(page, target, fragment)
         ):
-            found.setdefault(_line_at(text, link.span[0]), []).append(link.destination)
-    reading = "\n".join(" " * len(line) if number in code else line for number, line in enumerate(prose, 1))
-    bare = _md.blanked(reading, [(link.start, link.end) for link in read])
+            found.setdefault(text.line_at(link.span[0]), []).append(link.destination)
+    prose = _prose_text(text) if markdown else text.text
+    bare = _md.blanked(prose, _line_ranges(text, code) + [(link.start, link.end) for link in read])
     for match in _BARE_ANCHOR.finditer(bare):
         if page is None or anchors.numbered(page, match.group(1), match.group(2)):
-            found.setdefault(_line_at(bare, match.start()), []).append(match.group(0))
+            found.setdefault(text.line_at(match.start()), []).append(match.group(0))
     if markdown:
-        for number, own, aliases in _heading_names(lines):
-            for alias in aliases:
-                if _numbered_anchor(alias, (own,)):
-                    found.setdefault(_heading_lines(lines)[number].last + 1, []).append(f'<a id="{alias}"></a>')
+        for heading in text.headings:
+            for alias in heading.aliases:
+                if _numbered_anchor(alias, (heading.anchor,)):
+                    found.setdefault(heading.last + 1, []).append(f'<a id="{alias}"></a>')
     return found
 
 
@@ -2210,7 +2172,7 @@ _POSITIONS = (
 
 
 def _wrapped_positions(
-    lines: list[str], skip: set[int], code: bool = True, domain: _Domain | None = None
+    page: "_page.Page", skip: set[int], code: bool = True, domain: _Domain | None = None
 ) -> list[tuple[int, str, str, bool]]:
     """(line, kind, text, note) for each positional citation that wraps across a line of a
     prose paragraph; a table row, a heading, a code block and a skipped line
@@ -2219,9 +2181,10 @@ def _wrapped_positions(
     section number is a breach, as on one line; every other position is a note."""
     found: list[tuple[int, str, str, bool]] = []
     paragraph: list[tuple[int, str]] = []
-    blocks = _code_lines(lines, code)
-    prose = _prose_lines(lines) if code else lines
-    headings = _heading_lines(lines) if code else {}
+    lines = page.lines
+    blocks = _code_lines(page, code)
+    prose = _prose_lines(page) if code else lines
+    headings = _heading_lines(page) if code else {}
 
     def close() -> None:
         if len(paragraph) > 1:
@@ -2288,16 +2251,17 @@ def _wrapped_positions(
     return found
 
 
-def _destinations_masked(lines: list[str], prose: list[str], code: frozenset[int]) -> list[str]:
+def _destinations_masked(page: "_page.Page", code: frozenset[int]) -> list[str]:
     """The prose lines with what stands between each inline link's parentheses, as the parser
     reads the page's links, masked: a destination's words, a space in angle brackets or a
     parenthesis included, are no prose, and a link stays one word that holds `](`."""
-    ranges = [(link.text[1] + 2, link.end - 1) for link in _md.parse("\n".join(lines)).links
+    prose = _prose_text(page)
+    ranges = [(link.text[1] + 2, link.end - 1) for link in page.structure.links
               if link.form == "inline" and link.end - 1 > link.text[1] + 2]
     if not ranges:
-        return prose
-    masked = _md.blanked("\n".join(prose), ranges, "x").split("\n")
-    return [line if number in code else masked[number - 1] for number, line in enumerate(prose, 1)]
+        return _page.lines(prose)
+    masked = _page.lines(_md.blanked(prose, ranges, "x"))
+    return [line if number in code else masked[number - 1] for number, line in enumerate(_page.lines(prose), 1)]
 
 
 # A direction after a name, unless an object follows it, which makes it a preposition.
@@ -2309,30 +2273,28 @@ _LEAD_IN_END = re.compile(r"[.,:;(]|\s[—–-]\s")
 _OPENING_MARKS = "([\"'“‘*_"
 
 
-def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str, str]]:
+def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, str, str]]:
     """(line, kind, text, advice) for each plain-word citation a Markdown page makes of a
     heading of its own, or of the words one of its paragraphs or list items opens with: those
     words followed by above or below are a position, and a heading's words alone in parentheses
     are a citation that no rename keeps; each is cited by a same-page link instead."""
-    blocks = _code_lines(lines)
-    prose = _destinations_masked(lines, _prose_lines(lines), blocks)
-    titles = list(_headings(lines))
-    headings = _heading_lines(lines)
+    lines = page.lines
+    blocks = _code_lines(page)
+    prose = _destinations_masked(page, blocks)
+    headings = _heading_lines(page)
     # where each paragraph's or list item's text opens, as the parser reads its blocks
     openings = {}
-    offsets = [0]
-    for line in lines:
-        offsets.append(offsets[-1] + len(line) + 1)
-    for block in _md.parse("\n".join(lines)).blocks:
+    offsets = page.starts()
+    for block in page.structure.blocks:
         if not block.heading:
             openings.setdefault(block.line, block.start - offsets[block.line - 1])
     names: dict[tuple[str, ...], tuple[str, bool]] = {}
     # An earlier name a heading's alias keeps cites that heading, as it is now.
     earlier: dict[str, tuple[str, str]] = {}
-    for (_, title), (_, anchor, aliases) in zip(titles, _heading_names(lines)):
-        names.setdefault(tuple(_plain_words(title)), (anchor, True))
-        for alias in aliases:
-            earlier.setdefault(alias, (title, anchor))
+    for heading in page.headings:
+        names.setdefault(tuple(_plain_words(heading.title)), (heading.anchor, True))
+        for alias in heading.aliases:
+            earlier.setdefault(alias, (heading.title, heading.anchor))
     # The words a paragraph or list item opens with, up to its first mark, are its lead-in.
     for number, column in sorted(openings.items()):
         if number in blocks or number > len(prose):
@@ -2413,22 +2375,9 @@ def _own_citations(lines: list[str], skip: set[int]) -> list[tuple[int, str, str
     return found
 
 
-def _section_lines(lines: list[str], fragments: set[str]) -> set[int]:
+def _section_lines(page: "_page.Page", fragments: set[str]) -> set[int]:
     """The lines of the sections whose heading anchors are `fragments`."""
-    heads: list[tuple[int, int, str]] = []
-    seen: dict[str, int] = {}
-    for heading in _md.parse("\n".join(lines)).headings:
-        number, level = heading.line, heading.level
-        base = _anchor_slug(heading.title)
-        count = seen.get(base, 0)
-        seen[base] = count + 1
-        heads.append((number, level, base if count == 0 else f"{base}-{count}"))
-    inside: set[int] = set()
-    for index, (number, level, slug) in enumerate(heads):
-        if slug in fragments:
-            end = next((n for n, deeper, _ in heads[index + 1 :] if deeper <= level), len(lines) + 1)
-            inside.update(range(number, end))
-    return inside
+    return page.sections(fragments)
 
 
 def _own_revision(kind: str, value: str) -> bool:
@@ -2627,27 +2576,14 @@ _SMALL_MEMBER_CITATION = re.compile(
 BASIS_REFERENCE = "#/constitution/stdo/basis"
 
 
-def _anchor_slug(title: str) -> str:
-    """A heading's anchor: its words as the parser renders them (links and images as their text,
-    code as its content, entities and escapes decoded, tags and emphasis marks dropped), then the
-    frame generator's slug rule."""
-    return _md.slug(_md.plain(title))
+# A heading's anchor from its words (`page.anchor_slug`): the page numbers its headings.
+_anchor_slug = _page.anchor_slug
 
 
-def _section_anchors(lines: list[str]) -> list[str]:
+def _section_anchors(page: "_page.Page") -> list[str]:
     """For each line, the anchor of the section that holds it, from its heading to
     the next heading of any level; "" before the first heading."""
-    heads = dict(_headings(lines))
-    seen: dict[str, int] = {}
-    current, anchors = "", []
-    for number in range(1, len(lines) + 1):
-        if number in heads:
-            base = _anchor_slug(heads[number])
-            count = seen.get(base, 0)
-            seen[base] = count + 1
-            current = base if count == 0 else f"{base}-{count}"
-        anchors.append(current)
-    return anchors
+    return list(page.section_anchors)
 
 
 @functools.lru_cache(maxsize=1024)
@@ -2673,11 +2609,8 @@ def _anchor_reading(page: Path, text: str | None, span: tuple[int, int] | None, 
     words hold it ("" where no heading's lines hold it); None where no anchor is made from it."""
     if text is None or span is None or not _anchor_reads(page, text, span):
         return None
-    lines = text.splitlines()
-    for heading, (_, anchor, _) in zip(_md.parse("\n".join(lines)).headings, _heading_names(lines)):
-        if heading.line <= line <= heading.last:
-            return anchor
-    return ""
+    heading = _page.of(text).heading_lines.get(line)
+    return heading.anchor if heading is not None else ""
 
 
 def _alias_line(anchor: str) -> str:
@@ -2693,40 +2626,39 @@ def _alias_remedy(anchor: str, place: str) -> str:
             "beside any alias already there")
 
 
-def _numbered_heading_advice(lines: list[str], line: int) -> str:
+def _numbered_heading_advice(page: "_page.Page", line: int) -> str:
     """At a numbered heading: where its words without the number would take or move an address, as
     where another heading of the page holds those words, the section is named by words no other
     heading holds, naming the heading that holds them; "" where they would not, and the rule's advice
     stands as written."""
-    title = next((heading.title for heading in _md.parse("\n".join(lines)).headings if heading.line == line), None)
-    if title is None or line > len(lines) or title not in lines[line - 1]:
+    title = next((heading.title for heading in page.headings if heading.line == line), None)
+    if title is None or title not in page.line(line):
         return ""
     bare = _NUMBERED_TITLE.sub("", title, count=1).lstrip()
     if not bare or bare == title:
         return ""
-    change, _ = _address_change(lines, line, lines[line - 1].replace(title, bare, 1))
+    change, _ = _address_change(page, line, page.line(line).replace(title, bare, 1))
     if not change:
         return ""
     return (f"{KINDS['numbered-heading']}, in words no other heading of the page holds: written without its number, "
             f"as {bare}, {change}")
 
 
-def _addresses(lines: list[str]) -> tuple[dict[str, frozenset[tuple[str, int]]], dict[tuple[str, int], int]]:
+def _addresses(page: "_page.Page") -> tuple[dict[str, frozenset[tuple[str, int]]], dict[tuple[str, int], int]]:
     """Each address a page holds, with the elements that answer to it, and each element's line: a
     heading, by its place among the page's headings, under its anchor, with the number of a repeated
     heading's words, and under each alias; any other element with an `id` or `name` outside code, by
     its place among those. An alias equal to its own heading's anchor names one element twice."""
-    page = _md.parse("\n".join(lines))
     held: dict[str, set[tuple[str, int]]] = {}
     where: dict[tuple[str, int], int] = {}
     alias_lines: set[int] = set()
-    for index, (heading, (line, anchor, aliases)) in enumerate(zip(page.headings, _heading_names(lines))):
-        where[("heading", index)] = line
-        for address in [anchor, *aliases]:
+    for index, heading in enumerate(page.headings):
+        where[("heading", index)] = heading.line
+        for address in [heading.anchor, *heading.aliases]:
             held.setdefault(address, set()).add(("heading", index))
-        if aliases:
+        if heading.aliases:
             alias_lines.add(heading.last + 1)
-    others = [anchor for anchor in page.anchors if anchor.line not in alias_lines]
+    others = [anchor for anchor in page.structure.anchors if anchor.line not in alias_lines]
     for index, anchor in enumerate(others):
         where[("element", index)] = anchor.line
         held.setdefault(anchor.name, set()).add(("element", index))
@@ -2738,7 +2670,7 @@ def _addresses(lines: list[str]) -> tuple[dict[str, frozenset[tuple[str, int]]],
 _ANY_WORDS = "words no other heading holds 0e1f"
 
 
-def _address_change(lines: list[str], line: int, new_line: str | None = None,
+def _address_change(page: "_page.Page", line: int, new_line: str | None = None,
                     alias: str | None = None) -> tuple[str, str]:
     """What a remedy at `line`, in a heading's words, does to the page's addresses: the line
     rewritten as `new_line`, or, where it is None, the heading's words changed to any words, and
@@ -2748,10 +2680,10 @@ def _address_change(lines: list[str], line: int, new_line: str | None = None,
     the heading too, which then names the first of two headings of the same words and so no element
     a citation can rely on (`numbered-anchor`), with the elements by their lines now; and the
     heading's anchor after the remedy."""
-    page = _md.parse("\n".join(lines))
-    heading = next((found for found in page.headings if found.line <= line <= found.last), None)
+    heading = page.heading_lines.get(line)
     if heading is None:
         return "", ""
+    lines = page.lines
     edited = list(lines)
     if new_line is not None:
         edited[line - 1] = new_line
@@ -2764,10 +2696,12 @@ def _address_change(lines: list[str], line: int, new_line: str | None = None,
             edited[at] = edited[at].rstrip() + " " + _alias_line(alias)
         else:
             edited.insert(at, _alias_line(alias))
-    (before, where), (after, _) = _addresses(lines), _addresses(edited)
+    # the page as the remedy would leave it, a text of its own
+    edited_page = _page.of("\n".join(edited))
+    (before, where), (after, _) = _addresses(page), _addresses(edited_page)
     index = page.headings.index(heading)
-    now = _heading_names(edited)
-    anchor = now[index][1] if index < len(now) else ""
+    now = edited_page.headings
+    anchor = now[index].anchor if index < len(now) else ""
 
     def element(key: tuple[str, int]) -> str:
         return f"the {'heading' if key[0] == 'heading' else 'element'} at line {where.get(key, line)}"
@@ -2782,8 +2716,8 @@ def _address_change(lines: list[str], line: int, new_line: str | None = None,
                          f"{element(next(iter(elements)))}")
     # the heading given the words an earlier heading holds: that heading's address stays, but names the first of
     # two headings of the same words, which no citation can rely on
-    words = [_anchor_slug(found_heading.title) for found_heading in _md.parse("\n".join(edited)).headings]
-    held_before = [_anchor_slug(found_heading.title) for found_heading in page.headings]
+    words = [found_heading.base for found_heading in now]
+    held_before = [found_heading.base for found_heading in page.headings]
     if index < len(words):
         base = words[index]
         first = words.index(base)
@@ -2807,7 +2741,7 @@ def _of_form(cited: str, middle: str) -> bool:
     return True
 
 
-def _written_collisions(lines: list[str], line: int, cited: str, alias: str | None = None) -> str:
+def _written_collisions(page: "_page.Page", line: int, cited: str, alias: str | None = None) -> str:
     """Where a correction writes words the check does not know, as the path to where a page is now:
     the collisions of each correction that writes, where the citation's text `cited` stands in the
     heading's words, a text that makes another element's address, the words around it kept. Each
@@ -2817,8 +2751,7 @@ def _written_collisions(lines: list[str], line: int, cited: str, alias: str | No
     is one of the citation's form (`_of_form`): a path's correction is a path of its suffix, what
     follows the path kept, and an id's is an id. A text equal to `cited` writes no correction, and a
     heading of the same words now is `_address_change`'s case of any words."""
-    page = _md.parse("\n".join(lines))
-    heading = next((found for found in page.headings if found.line <= line <= found.last), None)
+    heading = page.heading_lines.get(line)
     if heading is None or not cited:
         return ""
     words = _md.plain(heading.title)
@@ -2828,20 +2761,19 @@ def _written_collisions(lines: list[str], line: int, cited: str, alias: str | No
     prefix, suffix = words[:first], words[last + len(cited):]
     head, tail, own = _md.slug(prefix), _md.slug(suffix), _md.slug(words[first:last + len(cited)])
     index = page.headings.index(heading)
-    names = _heading_names(lines)
     candidates: list[tuple[str, str]] = []
-    for other_index, (other, (_, _, aliases)) in enumerate(zip(page.headings, names)):
+    for other_index, other in enumerate(page.headings):
         if other_index == index:
             continue
         other_words = _md.plain(other.title)
         written = (other_words[len(prefix):len(other_words) - len(suffix)]
                    if other_words.lower().startswith(prefix.lower()) and other_words.lower().endswith(suffix.lower())
                    and len(other_words) > len(prefix) + len(suffix) else None)
-        candidates.append((_anchor_slug(other.title), written or ""))
-        candidates.extend((name, "") for name in aliases)
-    held, _ = _addresses(lines)
+        candidates.append((other.base, written or ""))
+        candidates.extend((name, "") for name in other.aliases)
+    held, _ = _addresses(page)
     candidates.extend((name, "") for name, elements in held.items() if any(kind == "element" for kind, _ in elements))
-    opening = re.match(r"^[ ]{0,3}#{1,6}(?:[ \t]+|$)", lines[heading.line - 1])
+    opening = re.match(r"^[ ]{0,3}#{1,6}(?:[ \t]+|$)", page.line(heading.line))
     found: dict[str, str] = {}
     for address, written in candidates:
         middle = address[len(head):len(address) - len(tail)]
@@ -2851,7 +2783,7 @@ def _written_collisions(lines: list[str], line: int, cited: str, alias: str | No
         text = written or middle
         if text in found:
             continue
-        change, _ = _address_change(lines, heading.line, (opening[0] if opening else "") + prefix + text + suffix, alias)
+        change, _ = _address_change(page, heading.line, (opening[0] if opening else "") + prefix + text + suffix, alias)
         if change:
             found[text] = f"where the correction writes {text}, {change}"
     return "; ".join(found.values())
@@ -2899,15 +2831,15 @@ def _heading_remedy(reading: str, correction: str, text: str | None = None, line
     another element's address (`_written_collisions`). Where either would take an address, the remedy
     is the correction by hand, naming the collision and the correction the citation needs."""
     if text is not None and line:
-        lines = text.splitlines()
+        page = _page.of(text)
         value = next((match[1] for pattern in _WRITTEN_VALUE if (match := pattern.match(correction))), None)
-        new_line = _edited_line(lines[line - 1], cited, value) if value and cited and line <= len(lines) else None
-        change, _ = _address_change(lines, line, new_line, reading)
+        new_line = _edited_line(page.line(line), cited, value) if value and cited and line <= len(page.lines) else None
+        change, _ = _address_change(page, line, new_line, reading)
         words = "as the correction writes them" if new_line is not None else "whatever they become"
         if not change and new_line is None:
             # words the check does not know, as the path to where the page is now: each text the correction may
             # write that makes another element's address
-            change, words = _written_collisions(lines, line, cited, reading), "as the correction may write them"
+            change, words = _written_collisions(page, line, cited, reading), "as the correction may write them"
         if change:
             return (f"correct it by hand, keeping every address: the heading's remedy, the alias {_alias_line(reading)} "
                     f"and then the correction, written as it reads, would change the heading's words {words}, and then "
@@ -2924,7 +2856,7 @@ def _lettered(text: str, spans: bool = False) -> tuple[set[str], list[tuple[Any,
     and its lettered citations, each as (line, text, the label it cites), with `spans` the
     offsets of its text after them. A citation cites the label in the section that holds it."""
     shown = _visible(text)
-    sections = _section_anchors(text.split("\n"))
+    sections = _page.of(text).section_anchors
 
     def section(line: int) -> str:
         return sections[line - 1] if line <= len(sections) else ""
@@ -3033,6 +2965,16 @@ class _Targets:
         """Whether a file or folder is there by its name as written (`_exists`)."""
         return _exists(path, self.root, self.listings)
 
+    def page(self, path: Path) -> "_page.Page | None":
+        """A Markdown or HTML page as the run reads it: the text `texts` holds for it, or its file,
+        read once in the command; None where it is no readable page there."""
+        if path in self.texts:
+            return _page.of(self.texts[path])
+        if not self.exists(path):
+            return None
+        read = _page.read(path)
+        return read if isinstance(read, _page.Page) else None
+
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache and _whole(page):
             # a file that is no Markdown or HTML page, or a folder: there where it exists, unread,
@@ -3041,37 +2983,29 @@ class _Targets:
         if page not in self.cache:
             found: set[str] | None = None
             repeated: dict[str, tuple[str, ...]] = {}
-            if page in self.texts:
-                text = self.texts[page]
-            else:
-                text = _read_text(page) if page.is_file() and self.exists(page) else None
-            if text is not None:
+            read = self.page(page)
+            if read is not None:
                 # an anchor exists where a rendered page has one: an `id`, or an `a` element's
                 # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
                 # comment, and any other attribute declare nothing
                 markdown = _markdown(page)
                 attributes = (
-                    {anchor.name for anchor in _md.parse("\n".join(text.splitlines())).anchors} if markdown
-                    else {anchor.name for anchor in _md.html_page(text)[0]}
+                    {anchor.name for anchor in read.structure.anchors} if markdown
+                    else {anchor.name for anchor in _md.html_page(read.text)[0]}
                 )
                 found = set(attributes)
                 if markdown:
-                    found |= _lettered(text)[0]
-                    seen: dict[str, int] = {}
-                    for _, title in _headings(text.splitlines()):
-                        base = _anchor_slug(title)
-                        count = seen.get(base, 0)
-                        seen[base] = count + 1
-                        found.add(base if count == 0 else f"{base}-{count}")
-                    repeated = {
-                        base: tuple(base if n == 0 else f"{base}-{n}" for n in range(count))
-                        for base, count in seen.items() if count > 1
-                    }
+                    found |= _lettered(read.text)[0]
+                    found |= {heading.anchor for heading in read.headings}
+                    groups: dict[str, list[str]] = {}
+                    for heading in read.headings:
+                        groups.setdefault(heading.base, []).append(heading.anchor)
+                    repeated = {base: tuple(held) for base, held in groups.items() if len(held) > 1}
+                    # each anchor a heading holds only by its place among the headings of its words
                     self.placed[page] = {
-                        f"{base}-{n}": base for base, count in seen.items() for n in range(1, count)
-                        if f"{base}-{n}" not in attributes and f"{base}-{n}" not in seen
+                        anchor: base for base, held in repeated.items() for anchor in held[1:] if anchor not in attributes
                     }
-                    aliases = {alias for _, _, written in _heading_names(text.splitlines()) for alias in written}
+                    aliases = {alias for heading in read.headings for alias in heading.aliases}
                     self.first[page] = frozenset(
                         base for base in repeated if base not in attributes and base not in aliases
                     )
@@ -3106,15 +3040,9 @@ class _Targets:
         alias or an `id` or `name` attribute, as its anchor alone."""
         if page not in self.headings:
             names: list[tuple[tuple[str, ...], str]] = []
-            text = (self.texts.get(page) if page in self.texts else _read_text(page) if page.is_file() else None) if (
-                _markdown(page)) else None
-            if text is not None:
-                seen: dict[str, int] = {}
-                for _, title in _headings(text.splitlines()):
-                    base = _anchor_slug(title)
-                    count = seen.get(base, 0)
-                    seen[base] = count + 1
-                    names.append((tuple(_plain_words(title)), base if count == 0 else f"{base}-{count}"))
+            read = self.page(page) if _markdown(page) else None
+            if read is not None:
+                names = [(tuple(_plain_words(heading.title)), heading.anchor) for heading in read.headings]
                 names.sort(key=lambda name: -len(name[0]))
                 held = {anchor for _, anchor in names}
                 names += [((), anchor) for anchor in sorted((self.anchors(page) or frozenset()) - held)]
@@ -3128,16 +3056,15 @@ class _Targets:
     def names(self, page: Path, anchor: str) -> tuple[str, frozenset[str]]:
         """The heading an anchor or alias names in `page`, and all of its names: its
         anchor and each alias written at it. A name no heading holds names itself."""
-        text = (self.texts.get(page) if page in self.texts else _read_text(page) if page.is_file() else None) if (
-            _markdown(page)) else None
-        for _, heading, aliases in _heading_names(text.splitlines()) if text is not None else []:
-            if anchor == heading or anchor in aliases:
-                return heading, frozenset({heading, *aliases})
+        read = self.page(page) if _markdown(page) else None
+        for heading in read.headings if read is not None else ():
+            if anchor == heading.anchor or anchor in heading.aliases:
+                return heading.anchor, frozenset({heading.anchor, *heading.aliases})
         return anchor, frozenset({anchor})
 
 
-def _line_at(text: str, offset: int) -> int:
-    return text.count("\n", 0, offset) + 1
+# The line of an offset, by the one line model (`page.line_at`).
+_line_at = _page.line_at
 
 
 def _listing(directory: Path) -> frozenset[str]:
@@ -3475,7 +3402,7 @@ def _page_citations(
     if suffix not in _MARKDOWN_SUFFIXES:
         return citations, unresolved
     shown = _visible(text)
-    parsed = _md.parse(text)
+    parsed = _page.of(text).structure
     # Each link, as the parser reads it: an inline link cites at its destination, a reference
     # link at its definition, wherever CommonMark lets the definition stand, which holds the
     # destination; a link's label is its own.
@@ -3613,8 +3540,7 @@ def _page_citations(
         run, anchor, end = named
         if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
             continue  # one word that prose goes on from
-        lines = ((_read_text(target) if target.is_file() else None) or "").splitlines()
-        titles = {_anchor_slug(title): title for _, title in _headings(lines)}
+        titles = _standard_titles(target)
         written = titles.get(anchor, run)
         citations.append(Citation(
             page, _line_at(shown, start), "plain", f"{match[1]}, {run}", target, ("",), label=reason,
@@ -3639,8 +3565,7 @@ def _page_citations(
         run, anchor, end = named
         if len(run.split()) == 1 and re.match(r"[ \t]*[A-Za-z]", shown[end : end + 3]):
             continue  # one word that prose goes on from
-        lines = ((_read_text(target) if target.is_file() else None) or "").splitlines()
-        titles = {_anchor_slug(title): title for _, title in _headings(lines)}
+        titles = _standard_titles(target)
         written = titles.get(anchor, run)
         citations.append(Citation(
             page, _line_at(shown, start), "plain", f"{name}, {run}", target, ("",), label=reason,
@@ -3937,10 +3862,10 @@ def _declarations(text: str) -> list[tuple[int, str, bool]]:
     declares at an element: a heading, a list item or a row of an Id column."""
     found: list[tuple[int, str, bool]] = []
     visible = _visible(text)
-    shown = visible.split("\n")
+    shown = _page.lines(visible)
     # each heading's and list item's text as the parser reads it, its code spans blanked: an id
     # written in code declares nothing
-    blocks = _md.parse(text).blocks
+    blocks = _page.of(text).structure.blocks
     headings = {block.line: visible[block.start : block.end] for block in blocks if block.heading}
     items = {block.line: visible[block.start : block.end] for block in blocks if block.item}
     in_column = False
@@ -3980,11 +3905,11 @@ def _element_ids(text: str) -> dict[str, int]:
     return found
 
 
-def _sections_under(lines: list[str], heading: int) -> list[str]:
+def _sections_under(page: "_page.Page", heading: int) -> list[str]:
     """The anchor of the section the heading at line `heading` opens, then the anchor of each
     section under it, to the next heading of the same or a higher level."""
-    anchors = _section_anchors(lines)
-    headings = _md.parse("\n".join(lines)).headings
+    anchors = page.section_anchors
+    headings = page.headings
     level = next((found.level for found in headings if found.line == heading), 6)
     under = [anchors[heading - 1]]
     for found in headings:
@@ -4058,12 +3983,12 @@ def _dead_ids(
         holder, heading = elements[ident]
         if not heading:
             continue
-        lines = (_read_text(holder) or "").splitlines()
-        if heading > len(lines):
+        read = _page.read(holder)
+        if not isinstance(read, _page.Page) or heading > len(read.lines):
             continue
         # the label is looked for in the section ID's heading opens and in each section under
         # that heading, to the next heading of the same or a higher level
-        under = _sections_under(lines, heading)
+        under = _sections_under(read, heading)
         anchors = targets.anchors(holder) or frozenset()
         writing = [anchor for anchor in under if f"{anchor}({letter})" in anchors]
         if len(writing) == 1:
@@ -4076,7 +4001,7 @@ def _dead_ids(
             f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
             f"the sections {', '.join(writing)} each write ({letter})"))))
     # An id inside a link is cited by the link, which the link check resolves.
-    parsed = _md.parse(text)
+    parsed = _page.of(text).structure
     linked = [(link.start, link.end) for link in parsed.links]
     items = {block.line: block for block in parsed.blocks if block.item}
     # a declaration of a withdrawn id is reported as a double declaration, not as a citation
@@ -4134,7 +4059,7 @@ def _id_lines(text: str, token: re.Pattern[str], skip: set[int]) -> list[int]:
     `_dead_ids` reads one: in the page's prose, outside code, HTML, an HTML comment, a link and the
     lines `skip` holds, a generated region's."""
     shown = _visible(text)
-    linked = [(link.start, link.end) for link in _md.parse(text).links]
+    linked = [(link.start, link.end) for link in _page.of(text).structure.links]
     return sorted({
         _line_at(shown, match.start()) for match in token.finditer(shown)
         if not any(start <= match.start() < end for start, end in linked)
@@ -4286,14 +4211,14 @@ def _held_values(text: str, two_part: bool = False) -> set[str]:
     return held | {match.group(0) for match in _HELD_DIGEST.finditer(text)}
 
 
-def _two_part_lines(lines: list[str], page: Path, dependencies: tuple[tuple[Path, str], ...]) -> set[int]:
+def _two_part_lines(read: "_page.Page", page: Path, dependencies: tuple[tuple[Path, str], ...]) -> set[int]:
     """The lines of `page` that a third-party dependency's binding place covers."""
     fragments = {fragment for located, fragment in dependencies if located == page}
     if not fragments:
         return set()
     if "" in fragments:
-        return set(range(1, len(lines) + 1))
-    return _section_lines(lines, fragments)
+        return set(range(1, len(read.lines) + 1))
+    return read.sections(fragments)
 
 
 def _shown(path: Path, root: Path) -> str:
@@ -4383,8 +4308,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
             # and the reading verified against the page. Where a place does not agree, the page is
             # reported and none of it is read: no citation is skipped and none is rewritten.
             try:
-                _md.parse(text)
-                _md.parse("\n".join(text.splitlines()))
+                _page.of(text).structure
             except StdoError as error:
                 invalid[path] = (
                     f"the check reads the page as CommonMark and could not place what it read ({error}), so it "
@@ -4426,14 +4350,15 @@ def _read_pages(bound: Surfaces) -> _Pages:
                 held |= _held_values(text)
             elif place == "located-binding-place":
                 fragments = {fragment for page, fragment in bound.located if page == path}
-                lines = text.splitlines()
-                inside = None if "" in fragments else _section_lines(lines, fragments)
+                read = _page.of(text)
+                lines = read.lines
+                inside = None if "" in fragments else read.sections(fragments)
                 section = "\n".join(
                     line for number, line in enumerate(lines, 1) if inside is None or number in inside
                 )
                 held |= _held_values(section)
                 declared |= _declared_ids(document, section, place, bound.basis_values)
-                depends = _two_part_lines(lines, path, bound.dependencies)
+                depends = _two_part_lines(read, path, bound.dependencies)
                 held |= _held_values(
                     "\n".join(line for number, line in enumerate(lines, 1) if number in depends), two_part=True
                 )
@@ -4448,7 +4373,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
                 if ident not in elements or (heading and not elements[ident][1]):
                     elements[ident] = (path, heading)
             if "double-declaration" not in PLACE_EXEMPTIONS[place_of[path]]:
-                skip = _skip_lines(bound, path, text.splitlines())
+                skip = _skip_lines(bound, path, _page.of(text))
                 for number, ident, _ in _declarations(text):
                     if number not in skip:
                         declarations.setdefault(ident, []).append((path, number))
@@ -4491,16 +4416,23 @@ class _Trees:
 _DEFINITION_FILE = re.compile(r"stdo_[a-z0-9][a-z0-9_-]*\.json")
 
 
-def _skip_lines(bound: Surfaces, path: Path, lines: list[str]) -> set[int]:
+def _marked_region(page: "_page.Page", start: str, end: str, once: bool = False) -> set[int]:
+    """The lines of the one region a writer marks, its start line through its end line, by the
+    page's one line model (`page.Page.region`); with `once`, also where the text holds each marker
+    once, as `stdo bootstrap` counts them."""
+    return page.region(start, end, once)
+
+
+def _skip_lines(bound: Surfaces, path: Path, page: "_page.Page") -> set[int]:
     """The lines of a page's generated regions, by the marker contract: each pair of the frame
     generator in its README, and the bootstrap block in a declared bootstrap target, each only in
     the form its writer writes."""
     skip: set[int] = set()
     if _frame_readme(path):
         for start, end in GENERATED_REGION_MARKERS:
-            skip |= _marked_region(lines, start, end)
+            skip |= _marked_region(page, start, end)
     if path in bound.bootstrap_targets:
-        skip |= _marked_region(lines, BOOTSTRAP_START, BOOTSTRAP_END, "\n".join(lines))
+        skip |= _marked_region(page, BOOTSTRAP_START, BOOTSTRAP_END, once=True)
     return skip
 
 
@@ -4510,7 +4442,7 @@ def _citations(
 ) -> tuple[list[Citation], list[dict[str, Any]]]:
     """The citations one read page makes outside its generated regions."""
     text = pages.texts[path]
-    skip = _skip_lines(bound, path, text.splitlines())
+    skip = _skip_lines(bound, path, _page.of(text))
     if targets is not None and targets.root is None:
         targets.root = bound.root
         targets.product_pages = frozenset(
@@ -4722,9 +4654,9 @@ class _Moved:
             for ident, (holder, heading) in sorted(self.pages.elements.items()):
                 slug = _anchor_slug(ident)
                 if heading and holder != citation.target and (anchor == slug or anchor.startswith(slug + "-")):
-                    lines = (self.pages.texts.get(holder) or "").splitlines()
-                    if heading <= len(lines):
-                        now, written = holder, _section_anchors(lines)[heading - 1]
+                    read = _page.of(self.pages.texts.get(holder) or "")
+                    if heading <= len(read.lines):
+                        now, written = holder, read.section_anchors[heading - 1]
                         break
         if now is None:
             return ""
@@ -4782,7 +4714,7 @@ def _product_domain(bound: Surfaces, pages: Any) -> _Domain:
     name = _owner_words(product["name"]) if isinstance(product, dict) and isinstance(product.get("name"), str) else ""
     for path, text in pages.texts.items():
         if path.suffix.lower() in _MARKDOWN_SUFFIXES:
-            names.update(_owner_words(title) for _, title in _headings(text.splitlines()))
+            names.update(_owner_words(heading.title) for heading in _page.of(text).headings)
     names.discard("")
     return _Domain(frozenset(names), name)
 
@@ -4800,7 +4732,7 @@ def _heading_map(basis_root: Path | None) -> dict[tuple[str, str], tuple[str, st
     if text is None:
         return None
     rows: dict[tuple[str, str], tuple[str, str]] = {}
-    for line in text.splitlines():
+    for line in _page.lines(text):
         cells = [cell.strip().strip("`").strip().replace("\\|", "|")
                  for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if (len(cells) not in (5, 6) or not line.lstrip().startswith("|") or cells[0] in ("Member", "Page")
@@ -4841,21 +4773,22 @@ def _mapped_number(heading_map: dict[tuple[str, str], tuple[str, str]], member: 
     return None
 
 
-def _paragraph_before(lines: list[str], number: int) -> str:
+def _paragraph_before(page: "_page.Page", number: int) -> str:
     """The line before line `number` where line `number` continues its paragraph, else ""."""
+    lines = page.lines
     if number < 2 or number > len(lines):
         return ""
     line, before = lines[number - 1], lines[number - 2]
-    if not before.strip() or not line.strip() or _PARAGRAPH_END.match("\n" + line) or number - 1 in _heading_lines(lines):
+    if not before.strip() or not line.strip() or _PARAGRAPH_END.match("\n" + line) or number - 1 in page.heading_lines:
         return ""
     return before
 
 
-def _paragraph_after(lines: list[str], number: int) -> str:
+def _paragraph_after(page: "_page.Page", number: int) -> str:
     """The lines of a paragraph after line `number`, to its end: a blank line or a line that
     opens a list item, a quotation, a table row or a heading."""
     following: list[str] = []
-    for line in lines[number : number + 6]:
+    for line in page.lines[number : number + 6]:
         if not line.strip() or _PARAGRAPH_END.match("\n" + line):
             break
         following.append(line)
@@ -4870,7 +4803,7 @@ def _named_subsection(line: str, after: int, member: str, basis_root: Path | Non
     if not text:
         return ""
     rest = line[after:]
-    for title in sorted({title for _, title in _headings(text.splitlines())}, key=len, reverse=True):
+    for title in sorted({heading.title for heading in _page.of(text).headings}, key=len, reverse=True):
         # the words may wrap across a line of the paragraph
         words = r"\s+".join(re.escape(word) for word in title.split())
         if re.match(r"[\s,:;.)\]]*(?:the\s+)?" + words + r"(?![\w-])", rest, re.IGNORECASE):
@@ -4976,10 +4909,7 @@ def _located_advice(
         member = re.search(r"/standards/([A-Z][A-Z0-9_]*)\.md(?:#([\w-]+))?", breach.text)
         heading = "<heading words>"
         if member and member[2] and basis_root is not None:
-            page = basis_root / "standards" / f"{member[1]}.md"
-            text = _read_text(page) if page.is_file() else None
-            titles = {_anchor_slug(title): title for _, title in _headings(text.splitlines())} if text else {}
-            heading = titles.get(member[2], heading)
+            heading = _standard_titles(basis_root / "standards" / f"{member[1]}.md").get(member[2], heading)
         cite = f"{member[1]}, {heading}" if member else "<MEMBER>, <heading words>"
         return replace(breach, advice=(
             "a link into the method's repository names a revision of it that the basis does not bind, and "
@@ -5064,9 +4994,9 @@ def _named_standard(target: Path, basis_root: Path | None, moved: Any = None) ->
 
 
 def _standard_titles(page: Path | None) -> dict[str, str]:
-    """Each heading anchor of a standard, with the heading's words."""
-    text = _read_text(page) if page is not None and page.is_file() else None
-    return {_anchor_slug(title): title for _, title in _headings(text.splitlines())} if text else {}
+    """Each anchor a heading's words make in a standard, with the heading's words."""
+    read = _page.read(page) if page is not None else None
+    return {heading.base: heading.title for heading in read.headings} if isinstance(read, _page.Page) else {}
 
 
 def _rooted_advice(citation: Citation, resolves: bool) -> str:
@@ -5233,7 +5163,8 @@ def _namesakes(page: Path, base: str) -> list[tuple[int, str, str]]:
     higher level, and one at the top of the page has none."""
     found: list[tuple[int, str, str]] = []
     above: list[tuple[int, str]] = []
-    for heading in _md.parse("\n".join((_read_text(page) or "").splitlines())).headings:
+    read = _page.read(page)
+    for heading in read.structure.headings if isinstance(read, _page.Page) else ():
         if _anchor_slug(heading.title) == base:
             parent = next((words for depth, words in reversed(above) if depth < heading.level), "")
             found.append((heading.line, heading.words, parent))
@@ -5343,7 +5274,7 @@ def _withdrawn_in_text(text: str) -> list[str]:
     writes them, as far as the text goes."""
     found: list[str] = []
     inside = False
-    for line in text.splitlines():
+    for line in _page.lines(text):
         if line.startswith('  "withdrawn": ['):
             inside = True
             found.extend(json.loads(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"', line[len('  "withdrawn": ['):]))
@@ -5371,7 +5302,7 @@ def _merged_names(
     each side, the lines outside a conflict with that side's lines, ends with the closing `}` line
     alone. A record cut short at any byte lacks that line, so it is never read so, which would lose
     every name after the cut."""
-    lines = text.splitlines()
+    lines = _page.lines(text)
     head = {line.strip().rstrip(",") for line in lines[:6]}
     if not {
         f'"kind": {json.dumps(NAMES_KIND)}', f'"generated": {json.dumps(NAMES_MARK)}',
@@ -5394,7 +5325,7 @@ def _merged_names(
     ids: list[str] = []
     withdrawn: list[str] = []
     page, section, ancestor = None, "", False
-    for line in text.splitlines():
+    for line in _page.lines(text):
         if _MERGE_MARK.match(line):
             # the common ancestor's side (diff3) lists what both sides started from
             ancestor = line.startswith("|||||||")
@@ -5477,7 +5408,7 @@ def _read_names(bound: Surfaces) -> _Names | None:
     record.withdrawn = tuple(document.get("withdrawn", []))
     # the line of each entry, as the command writes one name to a line
     page, section = "", ""
-    for number, line in enumerate((text or "").splitlines(), 1):
+    for number, line in enumerate(_page.lines(text or ""), 1):
         if line.startswith('  "pages"'):
             section = "pages"
         elif line.startswith('  "ids"'):
@@ -5539,17 +5470,10 @@ def _held_names(bound: Surfaces, pages: "_Pages", targets: "_Targets") -> tuple[
             continue
         # a name a generated region holds, such as the bootstrap block's heading, is the
         # generator's, which renames it with the region: it is not recorded
-        lines = pages.texts[path].splitlines()
-        skip = _skip_lines(bound, path, lines)
-        hidden: set[str] = set()
-        seen: dict[str, int] = {}
-        for number, title in _headings(lines):
-            base = _anchor_slug(title)
-            count = seen.get(base, 0)
-            seen[base] = count + 1
-            if number in skip:
-                hidden.add(base if count == 0 else f"{base}-{count}")
-        declared = _anchors_by_line(lines)
+        read = _page.of(pages.texts[path])
+        skip = _skip_lines(bound, path, read)
+        hidden = {heading.anchor for heading in read.headings if heading.line in skip}
+        declared = _anchors_by_line(read)
         hidden |= {name for number in skip for name in declared.get(number, ())}
         hidden -= {name for number, names in declared.items() if number not in skip for name in names}
         held[_shown(path, bound.root)] = {
@@ -5636,7 +5560,7 @@ def _mention_matches(
     found: list[tuple[Path, re.Match[str], int]] = []
     for path in _mention_pages(bound, pages):
         text = pages.texts[path]
-        skip = _skip_lines(bound, path, text.splitlines())
+        skip = _skip_lines(bound, path, _page.of(text))
         cited = spans(path)
         for match in pattern.finditer(text):
             if any(start <= match.start() < end or match.start() <= start < match.end() for start, end in cited):
@@ -5784,6 +5708,7 @@ def _names_document(
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
+@_page.one_reading
 def record_names(
     definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None,
     restore: Iterable[str] = (), rebuild: bool = False,
@@ -6152,6 +6077,7 @@ def _basis_standing(basis_root: Path | None, reason: str) -> dict[str, Any]:
     return {"read": True, "path": str(basis_root / "standards")}
 
 
+@_page.one_reading
 def check_references(
     definition: Path | str, paths: Iterable[Path | str] = (), store: Any = None
 ) -> dict[str, Any]:
@@ -6266,19 +6192,20 @@ def check_references(
         places.setdefault(place, []).append(shown)
         if place in SKIPPED_PLACES:
             continue
-        lines = text.splitlines()
+        read = _page.of(text)
+        lines = read.lines
         if path.suffix.lower() in _MARKDOWN_SUFFIXES:
             # an alias that is another heading's name leaves a citation of it two headings
-            collisions = _alias_collisions(lines)
+            collisions = _alias_collisions(read)
             if collisions:
                 invalid.setdefault(path, "; ".join(collisions))
-        skip = _skip_lines(bound, path, lines)
+        skip = _skip_lines(bound, path, read)
         binding_lines = None
         two_part_lines: set[int] = set()
         if place == "located-binding-place":
             fragments = {fragment for page, fragment in bound.located if page == path}
-            binding_lines = None if "" in fragments else _section_lines(lines, fragments)
-            two_part_lines = _two_part_lines(lines, path, bound.dependencies)
+            binding_lines = None if "" in fragments else read.sections(fragments)
+            two_part_lines = _two_part_lines(read, path, bound.dependencies)
         found = scan_page(
                 text,
                 page=path,
@@ -6353,7 +6280,7 @@ def check_references(
         found = [
             _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
                             heading_map, bound.method_repository, basis_root, path, moved,
-                            _paragraph_after(lines, breach.line), _paragraph_before(lines, breach.line))
+                            _paragraph_after(read, breach.line), _paragraph_before(read, breach.line))
             for breach in found
         ]
         found.sort(key=lambda breach: breach.line)
@@ -6402,9 +6329,9 @@ def check_references(
             # correction may write, would take or move an address is listed apart, the collision named
             clean, colliding = [], []
             for (path, line, reading), written in sorted(headings.items()):
-                lines = pages.texts[path].splitlines()
-                change, _ = _address_change(lines, line, None, reading)
-                change = change or _written_collisions(lines, line, written, reading)
+                read = _page.of(pages.texts[path])
+                change, _ = _address_change(read, line, None, reading)
+                change = change or _written_collisions(read, line, written, reading)
                 place = f"{_shown(path, bound.root)}:{line}"
                 (colliding if change else clean).append(
                     place if not change else f"{place}, {change}" if change.startswith("where ") else f"{place}, where {change}")
@@ -6666,7 +6593,7 @@ def _cited_target(
         if target not in pages.elements and target not in pages.declared and target not in gone.ids and (
             target not in gone.withdrawn
         ) and not any(
-            _id_lines(text, token, _skip_lines(bound, path, text.splitlines()))
+            _id_lines(text, token, _skip_lines(bound, path, _page.of(text)))
             for path, text in pages.texts.items()
             if pages.place_of[path] not in SKIPPED_PLACES and path.suffix.lower() in _MARKDOWN_SUFFIXES
         ):
@@ -6751,6 +6678,7 @@ def _cited_page(
     return page, shown, ""
 
 
+@_page.one_reading
 def cited_by(
     definition: Path | str, target: str, store: Any = None, paths: Iterable[Path | str] = ()
 ) -> dict[str, Any]:
@@ -6786,10 +6714,8 @@ def cited_by(
     )
     # where the cited page's names collide or an alias line is misplaced, the listing is
     # incomplete: it says so, and the command exits 2
-    collisions = (
-        _alias_collisions((_read_text(page) or "").splitlines())
-        if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES and page.is_file() else []
-    )
+    read = _page.read(page) if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES else None
+    collisions = _alias_collisions(read) if isinstance(read, _page.Page) else []
     names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
     idents: set[str] = set()
     shown_anchor: str | None = None
@@ -6801,9 +6727,10 @@ def cited_by(
         # it, and by the id it opens with
         asked = anchor
         anchor, names = _Targets().names(page, anchor)
-        lines = (_read_text(page) or "").splitlines() if _markdown(page) else []
-        titles = {found.line: found.title for found in _md.parse("\n".join(lines)).headings}
-        for number, heading, _ in _heading_names(lines):
+        read = _page.read(page) if _markdown(page) else None
+        headings = read.headings if isinstance(read, _page.Page) else ()
+        titles = {found.line: found.title for found in headings}
+        for number, heading in ((found.line, found.anchor) for found in headings):
             opens = _ID_HEADING.match(titles.get(number, "")) if heading == anchor else None
             if opens:
                 idents.add(opens[1])
@@ -6854,10 +6781,10 @@ def cited_by(
             # in code, a comment, a link or a generated region; a line that declares it is not a
             # citation of it, by the check's own reading
             declaring = {number for number, ident, _ in _declarations(text) if ident in idents}
-            lines = text.split("\n")
+            read = _page.of(text)
             listed.extend(
-                {"path": shown, "line": number, "form": "id", "text": lines[number - 1].strip()}
-                for number in _id_lines(text, token, _skip_lines(bound, path, text.splitlines()))
+                {"path": shown, "line": number, "form": "id", "text": read.line(number).strip()}
+                for number in _id_lines(text, token, _skip_lines(bound, path, read))
                 if number not in seen and number not in declaring
             )
         found.extend(sorted(listed, key=lambda item: item["line"]))

@@ -22,8 +22,9 @@ with container markers and indentation removed: each of its lines is the tail of
 so each recorded place maps to an offset of the page. Where a mapped place does not hold what the
 parser read there, the reading stops with an error; no link is passed over in silence.
 
-Offsets and lines name the text as given. A carriage return is read as a space, so a page with
-CRLF line ends keeps its offsets and its lines as `text.split("\\n")` counts them.
+Offsets and lines name the text as given. A line ends where CommonMark and the parser end one, at
+LF, CR LF or a CR alone (`LINE_END`, the parser's own rule): the parser reads the CR of a CR LF as a
+space and a CR alone as LF, so each offset and each line it gives is the page's (`page.line_at`).
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ from markdown_it import MarkdownIt
 from markdown_it import helpers as _helpers
 from markdown_it.common.utils import MD_TRIM_CHARS, unescapeAll
 from markdown_it.rules_block import reference as _reference_rule
+from markdown_it.rules_core.normalize import NEWLINES_RE
 from markdown_it.rules_inline import autolink as _autolink_rule
 from markdown_it.rules_inline import backtick as _backtick_rule
 from markdown_it.rules_inline import html_inline as _html_inline_rule
@@ -48,6 +50,17 @@ from markdown_it.rules_inline import image as _image_rule
 from markdown_it.rules_inline import link as _link_rule
 
 from .errors import StdoError
+
+
+# A line end, as CommonMark and the parser's normalizer read one: LF, CR LF, or a CR alone. No
+# other character ends a line.
+LINE_END = NEWLINES_RE
+
+
+def _source(text: str) -> str:
+    """The text as the parser reads it, every offset kept: the CR of each CR LF a space, each CR
+    alone a LF."""
+    return text.replace("\r\n", " \n").replace("\r", "\n") if "\r" in text else text
 
 
 @dataclass(frozen=True)
@@ -429,10 +442,12 @@ def html_page(text: str) -> tuple[tuple[Anchor, ...], tuple[Href, ...]]:
     """The anchors and hrefs of an HTML page, which is HTML throughout: a comment declares
     nothing."""
 
-    def line_of(offset: int) -> int:
-        return text.count("\n", 0, offset) + 1
+    source = _source(text)
 
-    anchors, hrefs = _html_places(text, lambda offset: offset, line_of)
+    def line_of(offset: int) -> int:
+        return source.count("\n", 0, offset) + 1
+
+    anchors, hrefs = _html_places(source, lambda offset: offset, line_of)
     return tuple(anchors), tuple(hrefs)
 
 
@@ -477,25 +492,46 @@ def slug(words: str) -> str:
     return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
 
 
-# YAML front matter, which CommonMark does not define and a page's renderer shows as data, not
-# as Markdown: a page's first line `---` and the next line that is `---` or `...`.
-_FRONT_MATTER = re.compile(r"\A---[ \t]*\n(?:.*\n)*?(?:---|\.\.\.)[ \t]*(?:\n|\Z)")
+# Each line front matter holds between its first line `---` and its closing line, as the toolchain
+# manager design's Page model declares it: a mapping entry, whose value is quoted whole or holds no
+# `: `; a line indented under an entry; an item; a comment; a blank line.
+_FRONT_LINE = re.compile(
+    r"[A-Za-z0-9_-]+:(?:[ \t]*|[ \t]+(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^']|'')*')[ \t]*|[ \t]+(?:(?!: ).)*)"
+    r"|[ \t]+\S.*|- .*|#.*|[ \t]*"
+)
+
+
+def front_matter(text: str) -> int:
+    """The number of lines a page's front matter holds, its first and closing lines included; 0
+    where the page opens with none, and its first `---` is a thematic break."""
+    lines = LINE_END.split(text)
+    if lines[0] != "---":
+        return 0
+    entry = False
+    for number, line in enumerate(lines[1:], 2):
+        if line in ("---", "..."):
+            return number
+        if not _FRONT_LINE.fullmatch(line) or (line[:1] in " \t" and line.strip() and not entry):
+            return 0
+        entry = entry or bool(line.strip()) and line[0] not in " \t#"
+    return 0
 
 
 # each text is parsed once per process, one command: the cache keeps every text it parsed, so a run over more
 # pages than any bound would hold parses none of them again; its memory grows with the texts the command reads
 @functools.lru_cache(maxsize=None)
 def parse(text: str) -> Page:
-    """The Markdown structure of one text. Front matter is read as no Markdown: blank lines to
-    the parser, neither code nor HTML to the check."""
-    source = text.replace("\r", " ")
-    front = _FRONT_MATTER.match(source)
-    if front:
-        source = re.sub(r"[^\n]", " ", source[: front.end()]) + source[front.end():]
+    """The Markdown structure of one text. Front matter (`front_matter`) is read as a code block
+    is read: blank lines to the parser, code lines to the check."""
+    source = _source(text)
     lines = source.split("\n")
     starts = [0]
     for line in lines[:-1]:
         starts.append(starts[-1] + len(line) + 1)
+    front = front_matter(text)
+    if front:
+        end = starts[front] if front < len(starts) else len(source)
+        source = re.sub(r"[^\n]", " ", source[:end]) + source[end:]
 
     def line_of(offset: int) -> int:
         return source.count("\n", 0, offset) + 1
@@ -511,6 +547,7 @@ def parse(text: str) -> Page:
     anchors: list[Anchor] = []
     hrefs: list[Href] = []
     blocks: list[Block] = []
+    code.update(range(1, front + 1))
     tokens = _reader().read(source)
     for index, token in enumerate(tokens):
         if token.type in {"fence", "code_block"} and token.map:
@@ -606,7 +643,7 @@ def blanked(text: str, ranges: list[tuple[int, int]] | tuple[tuple[int, int], ..
         if end <= start:
             continue
         parts.append(text[at:start])
-        parts.append(re.sub(r"[^\n]", mark, text[start:end]))
+        parts.append(re.sub(r"[^\r\n]", mark, text[start:end]))
         at = end
     parts.append(text[at:])
     return "".join(parts)

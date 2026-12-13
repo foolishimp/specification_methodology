@@ -20,6 +20,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 from . import commonmark as _md
+from . import page as _page_model
 from . import reference_binding as rb
 from .errors import StdoError
 from .util import write_whole
@@ -126,20 +127,21 @@ def _carried(bound: Any, pages: Any, targets: Any, move: _Move, moved: Any, reco
     if page == move.old or page not in pages.texts or not rb._markdown(page) or not at:
         return _Carried()
     gone = set(record.pages.get(rb._shown(move.old, bound.root), ())) - set(targets.anchors(move.old) or ())
-    lines = pages.texts[page].splitlines()
-    inside = rb._section_lines(lines, {targets.names(page, at)[0]})
+    read = _page_model.of(pages.texts[page])
+    inside = read.sections({targets.names(page, at)[0]})
     if not inside:
         return _Carried()
-    headings = [(line, anchor, aliases) for line, anchor, aliases in rb._heading_names(lines) if line in inside]
-    there = {name for _, anchor, aliases in headings for name in (anchor, *aliases)}
-    there |= {name for line, names in rb._anchors_by_line(lines).items() if line in inside for name in names}
+    headings = [heading for heading in read.headings if heading.line in inside]
+    there = {name for heading in headings for name in (heading.anchor, *heading.aliases)}
+    there |= {name for line, names in read.anchors_by_line.items() if line in inside for name in names}
     held = (there & gone) - {move.anchor}
-    anchors = {line: anchor for line, anchor, _ in headings}
+    anchors = {heading.line: heading.anchor for heading in headings}
     lacking: dict[str, str] = {}
-    for line, title in rb._headings(lines):
+    for heading in read.headings:
+        line = heading.line
         if line not in anchors or line == min(inside):
             continue  # outside the section, or the moved heading, whose citations the move places
-        base = rb._anchor_slug(title)
+        base = heading.base
         for name in sorted(gone - held - there - {move.anchor}):
             if name != anchors[line] and (name == base or re.fullmatch(re.escape(base) + r"-\d+", name)):
                 lacking.setdefault(name, anchors[line])
@@ -220,7 +222,7 @@ def _move(bound: Any, pages: Any, targets: Any, old: str, new: str | None) -> _M
         holder, line = pages.elements.get(old, (None, 0))
         if holder is None or not line:
             raise StdoError(f"retarget: {old} opens no heading of the Product, so no link names it by an anchor")
-        anchor = rb._section_anchors(pages.texts[holder].splitlines())[line - 1]
+        anchor = _page_model.of(pages.texts[holder]).section_anchors[line - 1]
         return _Move("id", new=holder, new_anchor=anchor, ident=old)
     path, hashed, fragment = old.partition("#")
     move = _Move("heading" if hashed else "page", old=_page(bound, pages, path.removeprefix("./"), "the old place", False))
@@ -404,11 +406,10 @@ def _heading_value(citation: Any, written: str, page: Path, anchor: str | None, 
         return None
 
 
-def _line_edited(text: str, line: int, edits: list[tuple[int, int, str]]) -> str:
+def _line_edited(page: Any, line: int, edits: list[tuple[int, int, str]]) -> str:
     """The text of `line` with each edit, by its offsets in the page, that lies inside it applied."""
-    lines = text.splitlines(keepends=True)
-    start = sum(len(each) for each in lines[: line - 1])
-    current = lines[line - 1].rstrip("\r\n") if line <= len(lines) else ""
+    start = page.starts()[line - 1] if line <= len(page.lines) else 0
+    current = page.line(line)
     for begin, end, value in sorted(edits, reverse=True):
         if start <= begin and end <= start + len(current):
             current = current[: begin - start] + value + current[end - start:]
@@ -436,12 +437,12 @@ def _in_heading(bound: Any, path: Path, anchor: str, label: bool = False, text: 
                "which rewrites the heading's citers")
     alias = f"write the earlier anchor as an alias, {rb._alias_line(anchor)}, on the line directly after the heading, " \
             "beside any alias already there"
-    lines = text.splitlines() if text is not None and anchor and line else None
-    new_line = _line_edited(text, line, edits) if lines is not None and edits else None
-    change, renamed = rb._address_change(lines, line, new_line, anchor) if lines is not None else ("", "")
+    read = _page_model.of(text) if text is not None and anchor and line else None
+    new_line = _line_edited(read, line, edits) if read is not None and edits else None
+    change, renamed = rb._address_change(read, line, new_line, anchor) if read is not None else ("", "")
     written = False
-    if lines is not None and new_line is None and not change:
-        change, written = rb._written_collisions(lines, line, cited, anchor), True
+    if read is not None and new_line is None and not change:
+        change, written = rb._written_collisions(read, line, cited, anchor), True
     if change and label:
         return (f"{opening}, the destination naming the new place; it is not renamed, since renamed as the move "
                 f"would rename it, with the earlier anchor as an alias, {change}")
@@ -717,7 +718,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             elif move.new is None and record is not None:
                 # a page split: each section the old page held, wherever it went
                 anchors |= set(record.pages.get(rb._shown(move.old, bound.root), ()))
-            inside = rb._section_lines(text.splitlines(), {targets.names(page, anchor)[0] for anchor in anchors if anchor})
+            inside = _page_model.of(text).sections({targets.names(page, anchor)[0] for anchor in anchors if anchor})
             if not inside:
                 continue
         citations, _ = rb._citations(bound, pages, page, basis_root, member, targets)
@@ -874,14 +875,17 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
                             "replaced; nothing is written")
     read: dict[Path, bytes] = {}
     for path, _ in files:
+        # read from the disk again, not from the command's reading: a file changed since is refused
         data = path.read_bytes()
-        if rb._read_text(path) != expected[path]:
+        now = _page_model.decode(data)
+        if not isinstance(now, _page_model.Page) or now.text != expected[path]:
             raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; run the "
                             "command again")
         read[path] = data
     done: list[tuple[Path, bytes]] = []
     for index, (path, text) in enumerate(files):
-        data = text.encode("utf-8")
+        # the page's byte order mark, where it held one, is written back
+        data = _page_model.encode(_page_model.decode(read[path]), text)
         try:
             write_whole(path, data)
         except OSError as exc:
@@ -994,6 +998,7 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
     return {done: list(drops), would: recorded, "refused": []}, (document if write and document != text else None)
 
 
+@_page_model.one_reading
 def retarget(
     definition: Path | str, old: str, new: str | None = None, write: bool = False, store: Any = None
 ) -> dict[str, Any]:

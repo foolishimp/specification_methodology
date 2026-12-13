@@ -7,6 +7,7 @@ block and pages, and the places exempt by kind.
 
 from __future__ import annotations
 
+import collections
 import contextlib
 import hashlib
 import importlib.util
@@ -24,6 +25,7 @@ from pathlib import Path
 from stdo_toolchain.cli import main
 from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
 from stdo_toolchain.errors import StdoError
+from stdo_toolchain import page as page_model
 from stdo_toolchain import reference_binding
 from stdo_toolchain.product_definition import install_bootstrap
 from stdo_toolchain.errors import StdoError
@@ -2560,7 +2562,7 @@ class PluginReader(unittest.TestCase):
             with self.subTest(page=page.relative_to(SOURCE).as_posix()):
                 found = reader.headings(text)
                 self.assertEqual([(index + 1, title) for index, _, title in found],
-                                 list(reference_binding._headings(text.split("\n"))))
+                                 list(reference_binding._headings(page_model.of(text))))
                 # and the anchor of each heading's words, by which an earlier name is read
                 self.assertEqual([reader.anchor(title) for _, _, title in found],
                                  [reference_binding._anchor_slug(title) for _, _, title in found])
@@ -2685,7 +2687,7 @@ class PluginReader(unittest.TestCase):
         owner = [title for index, _, title in parsed if index < line][-1]
         section = reader.sections(member, [owner])[0]
         self.assertIn('<a id="scope"></a>Scope.', section["text"])
-        self.assertEqual(reference_binding._section_anchors(member.split("\n"))[line], reader.anchor(owner))
+        self.assertEqual(reference_binding._section_anchors(page_model.of(member))[line], reader.anchor(owner))
 
     def test_the_reader_reads_a_section_of_a_verified_basis_through_the_manager(self) -> None:
         """The call ACTIVATION, Acquisition gives, on a basis the manager verifies, and its refusal
@@ -4029,7 +4031,7 @@ class EveryHeadingOfTheStandards(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             write(standards / page.name, text)
             seen: dict[str, int] = {}
-            for _, title in reference_binding._headings(text.splitlines()):
+            for _, title in reference_binding._headings(page_model.of(text)):
                 base = reference_binding._anchor_slug(title)
                 seen[base] = seen.get(base, 0) + 1
                 lines.append(f"See {page.stem}, {title}.")
@@ -6162,8 +6164,9 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
 
     @staticmethod
     def section(relative: str, anchor: str) -> str:
-        lines = (SOURCE / relative).read_text(encoding="utf-8").splitlines()
-        inside = reference_binding._section_lines(lines, {anchor})
+        read = page_model.of((SOURCE / relative).read_text(encoding="utf-8"))
+        lines = read.lines
+        inside = reference_binding._section_lines(read, {anchor})
         return " ".join(" ".join(line for number, line in enumerate(lines, 1) if number in inside).split())
 
     def test_the_work_loop_names_the_check(self) -> None:
@@ -6312,7 +6315,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         in the release note in one; "Release 2" is reported."""
         guide = SOURCE / "standards/PRODUCT_DEFINITION.md"
         self.assertNotIn("known-limits", {
-            reference_binding._anchor_slug(title) for _, title in reference_binding._headings(guide.read_text().splitlines())
+            reference_binding._anchor_slug(title) for _, title in reference_binding._headings(page_model.of(guide.read_text()))
         })
         check = self.section("standards/PRODUCT_DEFINITION.md", "reference-check")
         note = self.words("release/release-note.md")
@@ -6409,8 +6412,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         for page in sorted(SOURCE.rglob("*.md")):
             relative = page.relative_to(SOURCE).as_posix()
             text = page.read_text(encoding="utf-8")
-            lines = text.splitlines()
-            forms = (reference_binding._section_lines(lines, {"forms-the-check-reports"})
+            forms = (reference_binding._section_lines(page_model.of(text), {"forms-the-check-reports"})
                      if relative == "standards/PRODUCT_DEFINITION.md" else set())
             for match in re.finditer(r"`([^`\n]*#[A-Za-z0-9][\w.-]*)`", text):
                 line = text.count("\n", 0, match.start()) + 1
@@ -6428,12 +6430,13 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
     def test_getting_started_lists_its_sections_in_their_order(self) -> None:
         """The fourth cold review's smaller findings: the contents list of Getting Started names
         each of its sections, in the order the page holds them."""
-        lines = (SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text(encoding="utf-8").splitlines()
-        contents = reference_binding._section_lines(lines, {"contents"})
+        read = page_model.of((SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text(encoding="utf-8"))
+        lines = read.lines
+        contents = reference_binding._section_lines(read, {"contents"})
         listed = [anchor for number in sorted(contents) for anchor in re.findall(r"\]\(#([\w-]+)\)", lines[number - 1])]
-        at = {anchor: number for number, anchor, _ in reference_binding._heading_names(lines)}
+        at = {anchor: number for number, anchor, _ in reference_binding._heading_names(read)}
         self.assertEqual(listed, sorted(listed, key=lambda anchor: at[anchor]))
-        top = [anchor for number, anchor, _ in reference_binding._heading_names(lines)
+        top = [anchor for number, anchor, _ in reference_binding._heading_names(read)
                if lines[number - 1].startswith("## ") and anchor != "contents"]
         self.assertEqual([anchor for anchor in listed if anchor in top], top)
 
@@ -6592,8 +6595,7 @@ class LinkSyntax(unittest.TestCase):
 
         count = 0
         for page in sorted(SOURCE.rglob("*.md")):
-            lines = page.read_text(encoding="utf-8").splitlines()
-            for _, title in reference_binding._headings(lines):
+            for _, title in reference_binding._headings(page_model.of(page.read_text(encoding="utf-8"))):
                 count += 1
                 self.assertEqual(reference_binding._anchor_slug(title), before(title), (page, title))
         self.assertGreater(count, 1000)
@@ -8635,6 +8637,223 @@ class DesignCodeUnits(unittest.TestCase):
                         self.assertIsNotNone(value)
                     named += 1
         self.assertGreater(named, 100)
+
+
+class FrontMatter(unittest.TestCase):
+    """T-012, package A, F2: front matter as the toolchain manager design's Page model declares it,
+    read as a code block is read; any other first `---` is a thematic break, as CommonMark reads it.
+    Each case is a reproduction of the rc.31 code review."""
+
+    def report(self, page: str, intent: str = "# Intent\n\nWhy.\n") -> list[tuple[str, int, str, str]]:
+        """The report on a Product whose requirements page is `page` and whose intent is `intent`."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / f"{REQUIREMENTS}/README.md").write_bytes(page.encode("utf-8"))
+            write(root / "specification/INTENT.md", intent)
+            return lines_of(check_references(definition))
+
+    def test_a_first_rule_over_prose_is_a_thematic_break(self) -> None:
+        """r01: a page opening with `---`, prose and another `---` blanked its prose, so a dead link in it
+        passed and a live citation of its heading was reported dead."""
+        page = ("---\n\n## Scope\n\nThe scope cites [a missing page](missing.md) and [nothing](#no-such-heading).\n\n"
+                "---\n\nMore text.\n")
+        self.assertEqual(self.report(page, "# Intent\n\nSee [the scope](requirements/README.md#scope).\n"), [
+            ("specification/requirements/README.md", 5, "dead-citation", "missing.md"),
+            ("specification/requirements/README.md", 5, "dead-citation", "#no-such-heading"),
+        ])
+
+    def test_lines_no_mapping_holds_are_markdown(self) -> None:
+        """r01b: `a: b: c` is no mapping entry, so the first `---` is a thematic break and `## Scope` a heading."""
+        page = "---\na: b: c\n\n## Scope\n\nThe scope cites [nothing](#no-such-heading).\n\n---\n\nMore text.\n"
+        self.assertEqual(self.report(page, "# Intent\n\nSee [the scope](requirements/README.md#scope).\n"),
+                         [("specification/requirements/README.md", 6, "dead-citation", "#no-such-heading")])
+
+    def test_front_matter_holds_no_markdown(self) -> None:
+        """r02: a link written in a value of front matter is no link and no text written as a link; the
+        heading after it holds its anchor. A front matter closes at `---` or at `...`."""
+        for closing in ("---", "..."):
+            with self.subTest(closing=closing):
+                page = (f"---\ntitle: Requirements\nrelated: \"[the gone page](gone.md)\"\nnotes:\n  - [a list](gone.md)\n"
+                        f"# a comment\n\n{closing}\n# Requirements\n\nNone yet.\n")
+                self.assertEqual(self.report(page, "# Intent\n\nSee [the requirements](requirements/README.md#requirements).\n"), [])
+
+    def test_a_skill_page_opens_with_front_matter(self) -> None:
+        """The method's own skill pages: a name and a description, then the page."""
+        page = ("---\nname: stdo-help\ndescription: Explain the next lawful step. Use when entering a project; "
+                "see [the gone page](gone.md).\n---\n\n# Requirements\n\nNone yet.\n")
+        self.assertEqual(self.report(page, "# Intent\n\nSee [the requirements](requirements/README.md#requirements).\n"), [])
+
+
+class PageModel(unittest.TestCase):
+    """T-012, package A: every reader takes a page from one value made once from its bytes (the
+    toolchain manager design's Page model). A line ends at LF, CR LF or a CR alone and nowhere else;
+    a byte order mark is no text; repeated headings are numbered past a held anchor; each command
+    reads a file once and parses a text once. Each test is a reproduction of the rc.31 code review."""
+
+    # each character `str.splitlines` breaks at that ends no line, by CommonMark and the parser
+    NO_LINE_ENDS = ("\u2028", "\u2029", "\x85", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e")
+
+    def agents_check(self, pasted: str) -> list[tuple[str, int, str, str]]:
+        """A dead link on the line after the bootstrap block of a declared target, and one inside the
+        block, under a sentence that holds `pasted`."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / "AGENTS.md").write_bytes((
+                f"# Agents\n\nOwned text{pasted}with a character pasted in.\n\n{BOOTSTRAP_START}\n"
+                f"Read [the block's page](gone-in-the-block.md).\n{BOOTSTRAP_END}\n"
+                "See [the missing page](missing.md).\n").encode("utf-8"))
+            return [item for item in lines_of(check_references(definition)) if item[0] == "AGENTS.md"]
+
+    def test_a_character_that_ends_no_line_moves_no_line(self) -> None:
+        """F1, r04: a U+2028 above the block shifted the region one line down, and the dead link after
+        it passed. Each character `splitlines` breaks at, and CommonMark does not, leaves every line."""
+        for character in self.NO_LINE_ENDS:
+            with self.subTest(character=hex(ord(character))):
+                self.assertEqual(self.agents_check(character),
+                                 [("AGENTS.md", 8, "dead-citation", "missing.md")])
+
+    def test_a_carriage_return_alone_ends_a_line(self) -> None:
+        """F1, r18: a lone CR is a line end, to CommonMark and to the parser, so the block and the link
+        after it are each one line further down, and the block's own link stays unread."""
+        self.assertEqual(self.agents_check("\r"), [("AGENTS.md", 9, "dead-citation", "missing.md")])
+        self.assertEqual(self.agents_check("\r\n"), [("AGENTS.md", 9, "dead-citation", "missing.md")])
+
+    def test_a_link_on_a_line_after_a_lone_carriage_return_is_read(self) -> None:
+        """A link on the line a lone CR opens is a link, at its own line: a CR is no space."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / "specification/INTENT.md").write_bytes(b"# Intent\r\rWhy.\r[gone](gone.md)\r")
+            self.assertEqual(lines_of(check_references(definition)),
+                             [("specification/INTENT.md", 4, "dead-citation", "gone.md")])
+
+    def moved(self, pasted: str) -> tuple[dict, str, str]:
+        """r10: retarget of a page a link inside the bootstrap block cites, two `pasted` characters
+        above the block; and r09: a section moved by hand into a page whose older link sits below
+        two `pasted` characters. Returns the bootstrap move's result and both pages after the writes."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            agents = (f"# Agents\n\nOwned{pasted}text{pasted}pasted.\n{BOOTSTRAP_START}\n"
+                      f"Read [the fees](specification/requirements/fees.md) first.\n{BOOTSTRAP_END}\n")
+            write(root / "AGENTS.md", agents)
+            write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nFees.\n\n## Night fees\n\nSee [the index](README.md).\n")
+            write(root / "specification/INTENT.md", "# Intent\n\nSee [fees](requirements/fees.md#night-fees).\n")
+            write(root / f"{REQUIREMENTS}/archive/README.md", "# Archive\n\nOld.\n")
+            charges = (f"# Charges\n\nA sentence{pasted}that{pasted}wraps.\n\n## Other\n\nSee [index](README.md).\n")
+            write(root / f"{REQUIREMENTS}/archive/charges.md", charges)
+            record_adoption(definition)
+            record_names(definition, write=True)
+            # the section moves by hand, below the page's own older link
+            write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nFees.\n")
+            write(root / f"{REQUIREMENTS}/archive/charges.md",
+                  charges + "\n## Night fees\n\nSee [the index](README.md).\n")
+            retarget(definition, f"{REQUIREMENTS}/fees.md#night-fees", f"{REQUIREMENTS}/archive/charges.md#night-fees",
+                     write=True)
+            section = (root / f"{REQUIREMENTS}/archive/charges.md").read_text(encoding="utf-8")
+            (root / f"{REQUIREMENTS}/fees.md").rename(root / f"{REQUIREMENTS}/charges.md")
+            result = retarget(definition, f"{REQUIREMENTS}/fees.md", f"{REQUIREMENTS}/charges.md", write=True)
+            return result, (root / "AGENTS.md").read_text(encoding="utf-8"), section
+
+    def test_retarget_rewrites_only_what_the_move_touched(self) -> None:
+        """F1, r09 and r10: a U+2028 above a section or a generated region shifted retarget's section
+        and region lines, so it re-based a link the move never touched and wrote inside the bootstrap
+        block. Every character that ends no line, and a lone CR, leaves both untouched."""
+        for character in (*self.NO_LINE_ENDS, "\r"):
+            with self.subTest(character=hex(ord(character))):
+                result, agents, section = self.moved(character)
+                self.assertNotIn("AGENTS.md", result["written"])
+                self.assertIn("Read [the fees](specification/requirements/fees.md) first.", agents)
+                # the page's own older link under Other names archive/README.md, as before the move; the moved
+                # section's link is re-based to the index it named from its old place
+                self.assertIn("## Other\n\nSee [index](README.md).", section)
+                self.assertIn("## Night fees\n\nSee [the index](../README.md).", section)
+
+    REPEATED = "# Product\n\n## Notes\n\nFirst notes.\n\n## Notes\n\nSecond notes.\n\n## Notes 1\n\nThe last heading.\n"
+
+    def repeated(self, fragment: str) -> list[tuple[str, int, str, str]]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/PRODUCT.md", self.REPEATED)
+            write(root / "specification/INTENT.md", f"# Intent\n\nSee [the notes](PRODUCT.md#{fragment}).\n")
+            return [item for item in lines_of(check_references(definition)) if item[0] == "specification/INTENT.md"]
+
+    def test_a_repeated_heading_is_numbered_past_a_held_anchor(self) -> None:
+        """F3, r03: Notes, Notes, Notes 1 hold notes, notes-1 and notes-1-1. The second Notes holds
+        notes-1 by its place, a numbered anchor; notes-1-1 is the anchor of Notes 1, whose words no other
+        heading holds; the first Notes' notes names the first of two headings of the same words."""
+        self.assertEqual(self.repeated("notes-1"),
+                         [("specification/INTENT.md", 3, "numbered-anchor", "PRODUCT.md#notes-1")])
+        self.assertEqual(self.repeated("notes-1-1"), [])
+        self.assertEqual([kind for _, _, kind, _ in self.repeated("notes")], ["numbered-anchor"])
+        self.assertEqual([kind for _, _, kind, _ in self.repeated("notes-2")], ["dead-citation"])
+
+    def test_a_label_belongs_to_its_own_section_among_repeated_headings(self) -> None:
+        """F9: a lettered citation in the second of two sections of the same words cites the label in
+        that section, notes-1, not in the first."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / f"{REQUIREMENTS}/README.md",
+                  "# Requirements\n\n## Family\n\nIts premises are: (a) one; (b) two.\n\n"
+                  "## Family\n\nHere it rests on premise a.\n")
+            self.assertIn((f"{REQUIREMENTS}/README.md", 9, "dead-citation", "premise a"),
+                          lines_of(check_references(definition)))
+
+    def test_a_byte_order_mark_is_no_text(self) -> None:
+        """F6, r06: a byte order mark hid the first heading. It opens no text a reader sees, and a
+        rewrite writes it back."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / "specification/PRODUCT.md").write_bytes(b"\xef\xbb\xbf# Product\n\n## Frames\n\nSee [fees](requirements/fees.md).\n")
+            write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nFees.\n")
+            write(root / "specification/INTENT.md", "# Intent\n\nSee [the product](PRODUCT.md#product).\n")
+            report = check_references(definition)
+            self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+            (root / f"{REQUIREMENTS}/fees.md").rename(root / f"{REQUIREMENTS}/charges.md")
+            retarget(definition, f"{REQUIREMENTS}/fees.md", f"{REQUIREMENTS}/charges.md", write=True)
+            self.assertEqual((root / "specification/PRODUCT.md").read_bytes(),
+                             b"\xef\xbb\xbf# Product\n\n## Frames\n\nSee [fees](requirements/charges.md).\n")
+
+    def test_each_page_is_read_once_and_each_text_parsed_once(self) -> None:
+        """F10: a check read each cited page again from disk and parsed a page twice, once rejoined
+        from its lines. Each file a check reads is read once, and each text parsed is a page's own."""
+        from unittest import mock
+        from stdo_toolchain import commonmark
+
+        reads: collections.Counter[str] = collections.Counter()
+        parsed: collections.Counter[str] = collections.Counter()
+        read_bytes, reading = Path.read_bytes, commonmark._Reader.read
+
+        def counted_read(path: Path) -> bytes:
+            reads[str(path)] += 1
+            return read_bytes(path)
+
+        def counted_parse(reader: Any, text: str) -> Any:
+            parsed[text] += 1
+            return reading(reader, text)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            for n in range(5):
+                write(root / f"{REQUIREMENTS}/p{n}.md",
+                      f"# P{n}\n\nSee [the next](p{(n + 1) % 5}.md#p{(n + 1) % 5}) and [the product](../PRODUCT.md#frames).\n")
+            record_names(definition, write=True)
+            commonmark.parse.cache_clear()
+            with mock.patch.object(Path, "read_bytes", counted_read), \
+                    mock.patch.object(commonmark._Reader, "read", counted_parse):
+                report = check_as_found(definition)
+            texts = {path.read_text(encoding="utf-8") for path in root.rglob("*") if path.is_file()}
+        self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+        self.assertEqual([path for path, count in reads.items() if count > 1], [])
+        self.assertEqual([text[:40] for text, count in parsed.items() if count > 1], [])
+        self.assertEqual([text[:40] for text in parsed if text not in texts], [])
 
 
 if __name__ == "__main__":

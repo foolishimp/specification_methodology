@@ -31,6 +31,7 @@ from unittest import mock
 from urllib.parse import unquote, urlsplit
 
 from stdo_toolchain import commonmark
+from stdo_toolchain import page as page_model
 from stdo_toolchain import reference_binding as rb
 from stdo_toolchain import retarget as rt
 from stdo_toolchain.errors import StdoError
@@ -1699,10 +1700,11 @@ def page_addresses(text: str) -> dict[str, frozenset[tuple[str, int]]]:
     addresses reads them: a heading by its place among the page's headings, with its aliases; any other
     element with an `id` or `name`, by its place among those. Headings and aliases are read as the check
     reads them (`_heading_names`)."""
-    lines = text.split("\n")
+    read = page_model.of(text)
+    lines = list(read.lines)
     held: dict[str, set[tuple[str, int]]] = {}
     alias_lines = set()
-    for index, (line, anchor, aliases) in enumerate(rb._heading_names(lines)):
+    for index, (line, anchor, aliases) in enumerate(rb._heading_names(read)):
         held.setdefault(anchor, set()).add(("heading", index))
         for alias in aliases:
             held.setdefault(alias, set()).add(("heading", index))
@@ -3254,7 +3256,7 @@ class LawBench(Bench):
             if not rb._markdown(self.root / page) or not (self.root / page).is_file():
                 continue
             text = (self.root / page).read_text(encoding="utf-8")
-            found.append((page, None if name is None else rb._section_lines(text.splitlines(), {name})))
+            found.append((page, None if name is None else rb._section_lines(page_model.of(text), {name})))
         return found
 
     def carried(self, old: str, new: str | None) -> tuple[str, set[str], set[str]]:
