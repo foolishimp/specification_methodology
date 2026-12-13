@@ -54,6 +54,18 @@ class FileChanged(StdoError):
     """A file that does not hold the bytes its writer expected there: another hand changed it."""
 
 
+class _NoFile:
+    """What a writer expects where it read no file: nothing at the path."""
+
+    __slots__ = ()
+
+    def __repr__(self) -> str:
+        return "NO_FILE"
+
+
+NO_FILE = _NoFile()
+
+
 def file_bytes(path: Path) -> bytes | None:
     """A file's bytes as they stand, never read through a symbolic link: None where the path is a
     symbolic link, absent or no file."""
@@ -65,14 +77,15 @@ def file_bytes(path: Path) -> bytes | None:
         return None
 
 
-def write_whole(path: Path, data: bytes, expected: bytes | None = None) -> None:
+def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None) -> None:
     """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
     and synced, given the file's mode, or for a new file the mode the process's umask gives, then
     put in its place by one atomic rename. On any failure the temporary file is removed and the file
     is as it was. A symbolic link is never written through or replaced. With `expected`, the file
-    must hold exactly those bytes: they are compared after the temporary file is synced and just
-    before the rename, so only that comparison and the rename lie between them; a file that holds
-    other bytes, or has become a symbolic link, is not written (`FileChanged`)."""
+    must hold exactly those bytes, or, with `NO_FILE`, nothing may be at the path: they are compared
+    after the temporary file is synced and just before the rename, so only that comparison and the
+    rename lie between them; a file that holds other bytes, has become a symbolic link, or is there
+    where none was, is not written (`FileChanged`)."""
     if path.is_symlink():
         if expected is not None:
             raise FileChanged(f"{path} is a symbolic link now, so another hand changed it")
@@ -91,7 +104,10 @@ def write_whole(path: Path, data: bytes, expected: bytes | None = None) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         os.chmod(temporary, mode)
-        if expected is not None and file_bytes(path) != expected:
+        if expected is NO_FILE:
+            if os.path.lexists(path):
+                raise FileChanged(f"{path} is there now, where its writer read no file, so another hand wrote it")
+        elif expected is not None and file_bytes(path) != expected:
             raise FileChanged(f"{path} does not hold the bytes its writer read, so another hand changed it")
         os.replace(temporary, path)
     finally:

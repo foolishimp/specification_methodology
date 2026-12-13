@@ -147,7 +147,7 @@ from . import commonmark as _md
 from . import page as _page
 from .errors import StdoError
 from .product_definition import basis_cut
-from .util import write_whole
+from .util import NO_FILE, FileChanged, file_bytes, write_whole
 
 REPORT_KIND = "stdo.reference-binding-check"
 CITATIONS_KIND = "stdo.reference-citations"
@@ -5743,6 +5743,19 @@ def _names_document(
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
+def _record_as_read(path: Path) -> bytes | object | None:
+    """The bytes the names record held when the command read it (`page.read`), its byte order mark
+    included, which its one write compares it with (`util.write_whole`): `NO_FILE` where there was
+    none, and None where it was a symbolic link, which is never written, or a folder."""
+    if path.is_symlink():
+        return None
+    held = _page.read(path)
+    if isinstance(held, _page.Page):
+        return _page.encode(held, held.text)
+    # a record that is no text page holds no text, so its bytes are read once here
+    return NO_FILE if held.why == _page.ABSENT else file_bytes(path)
+
+
 @_page.one_reading
 def record_names(
     definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None,
@@ -5767,8 +5780,9 @@ def record_names(
     A record of another shape or cut short is refused, its restore named, since the ids it withdrew
     cannot be read from it; `rebuild` alone writes over it, as a first record, and lists the ids its
     text still shows as forgotten. A merged record is read line by line, every name either side kept.
-    The record is written whole or not at all; a failed write raises `WriteFailure`, the record as it
-    was.
+    The record is written whole or not at all, and only where it holds the bytes the command read, or
+    is still absent where the command read none; a failed write, or a record another hand changed or
+    wrote, raises `WriteFailure`, the record as it was or as the other hand left it.
 
     It lists, too, each name of a standard of the basis that a plain citation binds, where
     `store` holds the basis, and keeps or drops one the basis no longer holds as it does a page's;
@@ -5776,6 +5790,7 @@ def record_names(
     bound = definition_surfaces(definition)
     record = _read_names(bound)
     path = names_path(bound.definition)
+    as_read = _record_as_read(path)
     if rebuild and (record is None or not record.unreadable):
         raise StdoError(
             f"record-names: --rebuild-without-withdrawn writes over only a names record that cannot be read, and "
@@ -5784,7 +5799,8 @@ def record_names(
             + "; nothing written")
     if record is not None and record.unreadable and not rebuild:
         raise StdoError(f"record-names: {_unreadable_record(bound, record.problem)}; nothing written")
-    forgotten = _withdrawn_in_text(path.read_bytes().decode("utf-8", "replace")) if rebuild and record is not None else []
+    forgotten = (_withdrawn_in_text(as_read.decode("utf-8", "replace"))
+                 if rebuild and record is not None and isinstance(as_read, bytes) else [])
     pages = _read_pages(bound)
     targets = _Targets()
     held, ids = _held_names(bound, pages, targets)
@@ -5901,12 +5917,18 @@ def record_names(
     if write and not refused and not current:
         shown = _shown(path, bound.root)
         try:
-            write_whole(path, text.encode("utf-8"))
+            write_whole(path, text.encode("utf-8"), expected=as_read)
+        except FileChanged as exc:
+            why = "changed since this run read it"
+            raise WriteFailure(f"record-names: {shown} {why}, so it is not written; it is as the other hand left it; "
+                               "run the command again once the other hand is done",
+                               {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
+                                "changed_since": [], "not_written": [shown], "own_links": []}) from exc
         except OSError as exc:
             why = exc.strerror or str(exc)
             raise WriteFailure(f"record-names: {shown} not written: {why}; it is as it was, and a rerun writes it",
                                {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
-                                "not_written": [shown], "own_links": []}) from exc
+                                "changed_since": [], "not_written": [shown], "own_links": []}) from exc
         written = True
     return {
         "kind": RECORD_NAMES_KIND,

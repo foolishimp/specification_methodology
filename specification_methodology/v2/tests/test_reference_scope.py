@@ -4560,6 +4560,47 @@ class WriteFaults(unittest.TestCase):
                 self.assertEqual(differing(before, every_file(b.root)), [])
                 self.assertTrue(record.is_symlink())
 
+    def test_record_names_never_writes_over_another_hands_record(self) -> None:
+        """T-012, package E: `record-names --write` wrote the names record with no bytes to compare it with, so an edit
+        another hand made to the record while the command ran was written over, and the command returned success. Its
+        one write compares the record with the bytes the command read, or, where it read none, with no record: a record
+        another hand edited, or wrote where none was, is not written over, the failure names it, exit 2, and the other
+        hand's record stands."""
+        real = rb.write_whole
+        for case in ("edited", "written where none was"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                record = rb.names_path(b.definition)
+                if case == "edited":
+                    b.names()
+                    b.page("lake.md", "# Lake\n\nStill.\n")  # a name the record lacks, so the command writes it
+                elif record.exists():
+                    record.unlink()
+
+                def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                    # another hand, after the command read the record and planned, before the writer compares it
+                    if case == "edited":
+                        edit(path)
+                    else:
+                        path.write_text(AN_EDIT, encoding="utf-8")
+                    return real(path, data, *arguments, **keywords)
+
+                held = record.read_bytes() if record.exists() else b""
+                raised = None
+                with mock.patch.object(rb, "write_whole", hand):
+                    try:
+                        record_names(b.definition, write=True)
+                    except Exception as exc:
+                        raised = exc
+                self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+                listing = raised.listing
+                shown = rb._shown(record, b.root)
+                self.assertEqual((listing["failed"], listing["why"], listing["not_written"]),
+                                 (shown, "changed since this run read it", [shown]))
+                self.assertIn(f"{shown} changed since this run read it, so it is not written", str(raised))
+                self.assertEqual(record.read_bytes(), held + AN_EDIT.encode())
+                self.assertEqual(sorted(path.name for path in record.parent.iterdir() if path.name.endswith(".tmp")), [])
+
     def test_a_written_file_keeps_its_mode(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             b, old, new = moved_product(Path(temporary))

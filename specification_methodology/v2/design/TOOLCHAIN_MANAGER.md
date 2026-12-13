@@ -177,11 +177,13 @@ lines, counts its line ends, parses it, numbers its headings or finds its
 generated regions for itself; each takes these from the page.
 
 Reading. A command reads each file once (`page.reading`), and every later
-request for that file in the same command gets the same value. Two reads lie
-outside the reading: `retarget` reads each file it writes again, before any
-write and at each write, to refuse one that changed since the command read it
-([Retarget's writes](#retargets-writes)), and the store reads each basis file
-for its digest when it verifies the basis. The value is a
+request for that file in the same command gets the same value. Three reads lie
+outside the reading: each writer reads each file it writes again, `retarget`
+before any write and at each write and `record-names` at its one write, to
+refuse one that changed since the command read it
+([Retarget's writes](#retargets-writes)); `record-names` reads the bytes of a
+names record that is no text page, which the value does not hold, once; and the
+store reads each basis file for its digest when it verifies the basis. The value is a
 `Page`, or a `NotAPage` that holds its reason:
 
 - a folder: not a page;
@@ -295,6 +297,14 @@ naming the page and its reason, as a page that is not UTF-8 does.
   rewritten, with the text each own link the run re-based there had. Nothing
   more is written, and the command exits 2 (`reference_binding.WriteFailure`),
   naming the file that stopped it and why.
+
+`record-names --write` writes its one file, the names record, by the same
+writer. `write_whole` is given the record's bytes as the command read it, or,
+where the command found no record, `util.NO_FILE`, which only a path that holds
+nothing matches (`reference_binding._record_as_read`). A record another hand
+changed, or wrote where none was, is not written: the command exits 2
+(`reference_binding.WriteFailure`), naming it, and the other hand's record
+stands. It replaces no other file, so nothing is restored.
 
 The window left lies between the comparison's read and the rename: one read of
 the file and one rename, with the new bytes already synced, and no planning or
