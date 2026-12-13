@@ -237,21 +237,66 @@ def ungrounded_remainder(text: str, extents: list[tuple[int, int]]) -> list[str]
     return [line.rstrip("\r\n") for n, line in enumerate(physical_lines(text), 1) if n not in inside and line.strip()]
 
 
+def ground_extent(lines: list[str], start_line: int, end_line: int) -> dict[str, Any]:
+    """The exact text of a member's physical lines start_line..end_line (from 1, inclusive) and its
+    SHA-256. A ground's digest has this one owner: the build records it, delivery recomputes it."""
+    body = "".join(lines[start_line - 1:end_line]).encode("utf-8")
+    return {"text": body.decode("utf-8"), "sha256": raw_digest(body), "bytes": len(body)}
+
+
+def delivered_grounds(index: dict[str, Any], grounds: Any, texts: dict[str, str]) -> dict[str, list[dict[str, Any]]]:
+    """The generated grounds of the delivered index, held to that index and to the delivered text:
+    each rule's extents are its source intervals and each ground's digest is recomputed from the
+    text. A record of another index or another text refuses, naming each stale rule or ground."""
+    need(isinstance(grounds, dict) and isinstance(grounds.get("rules"), dict) and isinstance(grounds.get("index_id"), str),
+         "the index's grounds record is malformed")
+    rules = {rule["id"]: rule for rule in index["rules"]}
+    need(set(grounds["rules"]) == set(rules), "the index's grounds name other rules than the index: "
+         + ", ".join(sorted(set(grounds["rules"]) ^ set(rules))))
+    lines = {ident: physical_lines(text) for ident, text in texts.items()}
+    stale: list[dict[str, str]] = []
+    for ident, rows in grounds["rules"].items():
+        need(isinstance(rows, list) and bool(rows), "the index's grounds of a rule are malformed: " + ident)
+        refs: list[dict[str, Any]] = []
+        for row in rows:
+            need(isinstance(row, dict) and isinstance(row.get("heading"), str) and row.get("source") in lines
+                 and type(row.get("start_line")) is int and type(row.get("end_line")) is int
+                 and 1 <= row["start_line"] <= row["end_line"] <= len(lines[row["source"]]),
+                 "a ground of the index is malformed or outside the delivered source: " + ident)
+            _sha(row.get("sha256"), "ground digest of " + ident)
+            ref = {"source_id": row["source"], "start_line": row["start_line"], "end_line": row["end_line"]}
+            if ref not in refs:
+                refs.append(ref)
+            if ground_extent(lines[row["source"]], row["start_line"], row["end_line"])["sha256"] != row["sha256"]:
+                stale.append({"rule": ident, "ground": ground_name(row), "what": "digest"})
+        if refs != rules[ident]["source_refs"]:
+            stale.append({"rule": ident, "what": "extents"})
+    need(not stale, "the index's grounds are stale against the delivered index and text: " + canonical(stale).decode())
+    return grounds["rules"]
+
+
+def scoped_complete(closure: list[str], covered: list[str]) -> bool:
+    """A scoped claim is complete only when it covers every closure member (PC-G08)."""
+    return set(covered) == set(closure)
+
+
 def scoped_subject(index: dict[str, Any], grounds: dict[str, Any], closure: list[dict[str, Any]], texts: dict[str, str],
                    purpose: dict[str, Any], query: dict[str, Any], selected: list[str], gaps: list[dict[str, Any]],
                    members: list[str] | None = None) -> dict[str, Any]:
     """The scoped claim one built index gives for one query: `closure` is its members' IDs and
     paths, `texts` their text by ID, `selected` and `gaps` what the core selects for the query,
-    and `members` the covered members, by default each holding a selected rule's ground."""
+    and `members` the covered members, by default each holding a selected rule's ground. Every
+    ground digest is the one recomputed from `texts`, never the generated record's alone."""
     rules = {rule["id"]: rule for rule in index["rules"]}
     ids = [row["id"] for row in closure]
-    need(all(ident in grounds["rules"] for ident in selected), "the index's grounds omit a selected rule")
-    held = {row["source"] for ident in selected for row in grounds["rules"][ident]}
+    resolved = delivered_grounds(index, grounds, texts)
+    need(all(ident in resolved for ident in selected), "the index's grounds omit a selected rule")
+    held = {row["source"] for ident in selected for row in resolved[ident]}
     covered = [ident for ident in ids if ident in held] if members is None else list(members)
     need(bool(covered) and len(set(covered)) == len(covered) and set(covered) <= set(ids),
          "covered members must be distinct closure members: " + ", ".join(sorted(set(covered) - set(ids))))
     extents: dict[str, list[tuple[int, int]]] = {}
-    for rows in grounds["rules"].values():
+    for rows in resolved.values():
         for row in rows:
             extents.setdefault(row["source"], []).append((row["start_line"], row["end_line"]))
     return {"profile": SCOPED_CLAIM_PROFILE, "index_id": grounds["index_id"],
@@ -259,11 +304,11 @@ def scoped_subject(index: dict[str, Any], grounds: dict[str, Any], closure: list
             "purpose_sha256": digest(purpose), "query": copy.deepcopy(query), "query_sha256": digest(query),
             "selection": {"selected": list(selected), "gaps": copy.deepcopy(gaps)},
             "rules": {ident: {"content_sha256": digest({k: v for k, v in rules[ident].items() if k != "source_refs"}),
-                              "grounds": {ground_name(row): row["sha256"] for row in grounds["rules"][ident]}}
+                              "grounds": {ground_name(row): row["sha256"] for row in resolved[ident]}}
                       for ident in selected},
             "covered_members": covered,
             "remainders": {ident: digest(ungrounded_remainder(texts[ident], extents.get(ident, []))) for ident in covered},
-            "complete": set(covered) == set(ids), "limits": list(SCOPED_CLAIM_LIMITS)}
+            "complete": scoped_complete(ids, covered), "limits": list(SCOPED_CLAIM_LIMITS)}
 
 
 def scoped_changes(claim: dict[str, Any], now: dict[str, Any]) -> list[dict[str, Any]]:
@@ -296,7 +341,19 @@ def checked_scoped_claim(claim: Any) -> dict[str, Any]:
                     "rules", "covered_members", "remainders", "complete", "limits"}, "scoped claim")
     need(claim["profile"] == SCOPED_CLAIM_PROFILE, "not a scoped claim")
     need(digest(claim["query"]) == claim["query_sha256"], "scoped claim query differs from its digest")
-    need(set(claim["remainders"]) == set(claim["covered_members"]), "scoped claim remainders differ from its covered members")
+    need(isinstance(claim["closure"], list) and bool(claim["closure"]), "scoped claim closure is malformed")
+    for row in claim["closure"]:
+        _object(row, {"id", "path"}, "scoped claim closure member")
+        _text(row["id"], "scoped claim closure member")
+    _strings(claim["covered_members"], "scoped claim covered members")
+    need(isinstance(claim["remainders"], dict) and set(claim["remainders"]) == set(claim["covered_members"]),
+         "scoped claim remainders differ from its covered members")
+    # Completeness is computed from the closure the claim binds; a record whose flag says otherwise
+    # is no scoped claim (PC-G08).
+    closure = [row["id"] for row in claim["closure"]]
+    need(type(claim["complete"]) is bool and claim["complete"] == scoped_complete(closure, claim["covered_members"]),
+         "scoped claim reports complete " + json.dumps(claim["complete"]) + " but covers "
+         + str(len(set(claim["covered_members"]) & set(closure))) + " of " + str(len(set(closure))) + " closure members")
     # Every rule the claim selects has its evidence in the record, and no other rule does (PC-G06).
     need(isinstance(claim["selection"], dict) and isinstance(claim["selection"].get("selected"), list)
          and isinstance(claim["rules"], dict), "scoped claim selection or rules are malformed")
@@ -320,7 +377,8 @@ def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, 
                      selected: list[str], gaps: list[dict[str, Any]]) -> dict[str, Any]:
     """A judgment of a scoped claim, read only where the claim stands against the delivered index,
     its grounds and the delivered corpus (PC-G10); the claim's values are recomputed here, never
-    read from the claim. Whether the claim is complete (PC-G08) is recorded with the judgment."""
+    read from the claim. Whether the claim is complete (PC-G08) is computed from the delivered
+    closure and recorded with the judgment."""
     _object(assessment, SCOPED_JUDGMENT_FIELDS, "scoped judgment")
     need(scoped is not None, "a judgment of a scoped claim needs the claim and the delivered index's grounds and sources")
     claim, grounds, sources = scoped["claim"], scoped["grounds"], scoped["sources"]
@@ -335,8 +393,8 @@ def _scoped_judgment(assessment: dict[str, Any], scoped: dict[str, Any] | None, 
     changes = scoped_changes(claim, now)
     need(not changes, "scoped claim void on the delivered index: " + canonical(changes).decode())
     return {"status": assessment["status"], "assessment": copy.deepcopy(assessment),
-            "scoped_claim": {"claim_sha256": assessment["claim_sha256"], "covered_members": list(claim["covered_members"]),
-                             "complete": claim["complete"], "standing": "stands"}}
+            "scoped_claim": {"claim_sha256": assessment["claim_sha256"], "covered_members": list(now["covered_members"]),
+                             "complete": now["complete"], "standing": "stands"}}
 
 
 def validate_index(index: dict[str, Any], manifest: dict[str, Any] | str | Path,

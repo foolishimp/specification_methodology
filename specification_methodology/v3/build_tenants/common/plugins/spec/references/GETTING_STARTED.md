@@ -210,6 +210,10 @@ names. Get it once:
 - on Linux, from the distribution's package of that version where it has one,
   or with `uv python install <version>` or `pyenv install <version>`.
 
+Git must also be on the path: `stdo install` fetches the cut with it, and
+[New Project](#new-project) and [Monitor And Help Triage](#monitor-and-help-triage)
+run it in the Product's directory.
+
 Set `STDO_PYTHON` to that interpreter in the shell that runs the recipe, and
 check that it prints the version the release note names; where no such
 interpreter is on the path, the block stops first and names it:
@@ -582,7 +586,8 @@ names every standard and frame. `stdo resolve
 
 The Product lives in its own source project directory, an existing
 repository or a new one; set `STDO_PRODUCT_DIR` to it. In the same shell,
-work from there, then resolve and copy the Product Definition, Product and
+work from there, make it a Git repository unless it is in one already, then
+resolve and copy the Product Definition, Product and
 Project Reference-Frame Basis templates from the installed cut. The
 definition's bounded context cites the Product page's Product Terms heading,
 so that page exists before the first reference check:
@@ -591,6 +596,7 @@ so that page exists before the first reference check:
 : "${STDO_PRODUCT_DIR:?set STDO_PRODUCT_DIR to the source project directory of the Product}"
 mkdir -p "$STDO_PRODUCT_DIR"
 cd "$STDO_PRODUCT_DIR"
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init
 STDO_TEMPLATE_PATH="$(
   stdo resolve \
     "stdo://releases/${STDO_CUT}/standards/templates/PRODUCT_DEFINITION_TEMPLATE.json" |
@@ -1004,11 +1010,12 @@ recording the actual outcome and any surviving obligation under the existing
 grant; do not lose that obligation when a session ends.
 
 Default commands apply only when the Product Definition binds the default
-layout:
+layout. Run them in the Product's directory, in a shell that reaches the
+install as [New Project](#new-project) shows:
 
 ```sh
 stdo status --definition stdo_default.json --verify
-rg --files .ai-workspace/tickets/active .ai-workspace/tickets/backlog
+"$STDO_PYTHON" -c 'import pathlib, sys; [print(p) for a in sys.argv[1:] for p in sorted(pathlib.Path(a).rglob("*")) if p.is_file()]' .ai-workspace/tickets/active .ai-workspace/tickets/backlog
 git status --short --branch
 ```
 

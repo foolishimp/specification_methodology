@@ -264,8 +264,8 @@ delivery also uses under PC-G10. It takes the build's method source.
 pending re-entry and nothing is built. Otherwise the index is built into a
 temporary directory and the claim is computed from that build: the core's
 `compile_context` over the claim's query gives the selection and gaps,
-`GROUNDS.json` gives each selected ground's digest by name and every rule's
-extents, and each covered member's remainder is its non-blank lines, without
+`GROUNDS.json` gives each ground's name and every rule's extents, and each
+covered member's remainder is its non-blank lines, without
 line numbers, outside the union of all those extents. Remainders take every
 rule's extents, not only the selected rules', so an edit inside an unselected
 ground never reaches a covered member's remainder; that edit marks its own
@@ -273,13 +273,18 @@ rule, and once the rule is accepted the claim stands again. A rule's content is
 bound without `source_refs`, because an accepted re-entry or a moved line
 rewrites intervals without changing what the rule says. The claim binds no
 index, corpus or method digest, so a new cut whose grounds and covered
-remainders are unchanged keeps it standing.
+remainders are unchanged keeps it standing. The core does not trust the
+generated record: each rule's extents in `GROUNDS.json` must equal its
+intervals in the index, and each ground's digest is recomputed from the text
+read with the index and must equal the recorded one; otherwise it refuses,
+naming each stale rule or ground.
 
 `verify` recomputes the claim with its own query and covered members and
 compares every bound value, naming each difference. It first refuses a claim
 whose rules differ from its selection, a selected rule without its evidence or
-evidence of a rule it does not select, naming each such rule, since PC-G06
-makes such a record no scoped claim. The claim is the subject of
+evidence of a rule it does not select, naming each such rule, or whose
+`complete` differs from whether its covered members are its whole closure,
+since PC-G06 and PC-G08 make such a record no scoped claim. The claim is the subject of
 an external judgment, which binds it by digest outside this Product; the tool
 writes and simulates no judgment, and its controls mark their fixtures as
 fixtures. `bind --all-members` covers every closure member, which makes the
@@ -293,8 +298,9 @@ beside it (for a catalog index, read through the public manifest's pins) and
 the delivered corpus, refuses the judgment unless every bound value is
 unchanged, naming each change, and otherwise reads its status as it reads a
 whole-index assessment's; `semantic_coverage` records the claim's digest, its
-covered members and whether it is complete. The runtime holds the owner, so the
+covered members and whether it is complete, computed from the delivered
+closure. The runtime holds the owner, so the
 portable package needs nothing from `scripts/`; `scripts/grounds.py` takes a
-ground's name and a member's physical lines from the core.
+ground's name, a member's physical lines and a ground's text digest from the core.
 `scripts/test_scoped_claim.py` runs the controls of PC-G09 and PC-G10 on a copy of the
 selected method source and authored sources.

@@ -206,6 +206,28 @@ class ScopedClaims(ClaimFixture):
                 self.assertEqual(code, 2)
                 self.assertIn(selected[-1], json.loads(errors.getvalue())["reason"])
 
+    def test_a_temporary_root_under_a_symlink_binds_and_a_symlinked_method_source_refuses(self):
+        """The tool resolves its own temporary build directory (macOS TMPDIR lies under /var, a
+        symlink to /private/var); the method source the caller selects keeps the symlink refusal."""
+        (self.root / "tmp").mkdir()
+        (self.root / "tmp-link").symlink_to(self.root / "tmp")
+        saved = tempfile.tempdir
+        tempfile.tempdir = str(self.root / "tmp-link")
+        self.addCleanup(setattr, tempfile, "tempdir", saved)
+        _, claim = self.bind()
+        self.assertEqual(claim["index_id"], INDEX)
+        (self.root / "method-link").symlink_to(self.root / "method")
+        linked = ["--development-root", str(self.root / "method-link"), *SOURCE]
+        for command in (["bind", "--index", INDEX, "--query", str(QUERY), "--out", str(self.root / "linked.json")],
+                        ["verify", "--claim", str(self.root / f"claim-{self.serial}.json")]):
+            with self.subTest(command=command[0]):
+                errors = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
+                    code = scoped.main([command[0], *linked, *command[1:]])
+                self.assertEqual(code, 2)
+                self.assertIn("symlink", json.loads(errors.getvalue())["reason"])
+        self.assertFalse((self.root / "linked.json").exists())
+
     def test_unchanged_source_stands(self):
         path, _ = self.bind()
         code, result = self.verify(path)
@@ -418,6 +440,60 @@ class ScopedDelivery(ClaimFixture):
                           "complete": False, "standing": "stands"})
         sys.stderr.write(f"\n  delivery: paragraph at {member} line {number}, a member the claim does not cover; "
                          "the partial claim's judgment is read\n")
+
+    def test_a_stale_grounds_record_beside_the_delivered_index_is_refused_naming_the_ground(self):
+        """Delivery recomputes each ground's digest from the delivered text and holds each rule's
+        extents to the delivered index's intervals. The previous build's GROUNDS.json beside a later
+        index cannot keep a claim standing over an edited selected ground: it is refused, naming the
+        stale ground, as is a record whose extents lines moved since."""
+        path, claim = self.complete_claim()
+        first, _ = self.built()
+        rules = self.grounds()
+        ident, row, number = next((ident, row, number) for ident in claim["selection"]["selected"] for row in rules[ident]
+                                  for number in [self.prose_line(row["source"], [(row["start_line"], row["end_line"])], [])]
+                                  if number)
+        self.edit_line(row["source"], number)
+        self.accept_marked()
+        later = self.built()
+        with self.assertRaisesRegex(core.Refusal, "scoped claim void on the delivered index"):
+            self.deliver(claim, self.judgment(claim), later)  # control: the later build's own record
+        shutil.copyfile(first / "GROUNDS.json", later[0] / "GROUNDS.json")
+        with self.assertRaisesRegex(core.Refusal, "grounds are stale") as refused:
+            self.deliver(claim, self.judgment(claim), later)
+        stale = json.loads(str(refused.exception).split(": ", 1)[1])
+        self.assertIn({"rule": ident, "ground": core.ground_name(row), "what": "digest"}, stale)
+        self.assertEqual({entry["what"] for entry in stale}, {"digest"})
+        # lines moved by a paragraph outside every ground: the earlier record's extents are stale
+        before, _ = self.built()
+        self.insert_outside_grounds(row["source"], self.grounds())
+        moved = self.built()
+        shutil.copyfile(before / "GROUNDS.json", moved[0] / "GROUNDS.json")
+        with self.assertRaisesRegex(core.Refusal, "grounds are stale") as refused:
+            self.deliver(claim, self.judgment(claim), moved)
+        self.assertIn('"what":"extents"', str(refused.exception))
+        sys.stderr.write(f"\n  stale grounds: {row['source']} line {number} in {ident}'s ground; the earlier GROUNDS.json "
+                         "is refused, naming the ground\n")
+
+    def test_a_claim_whose_complete_flag_disagrees_with_its_closure_is_refused(self):
+        """Completeness is computed from the closure the claim binds and recorded from the delivered
+        closure, never copied from the record: a partial claim marked complete, or a complete claim
+        marked partial, is no scoped claim, at delivery and at verify."""
+        members = [row["id"] for row in build.authored(INDEX)["rules"]["members"]]
+        partial_path, partial = self.bind(*members[:-1])
+        complete_path, complete = self.complete_claim()
+        self.assertEqual((partial["complete"], complete["complete"]), (False, True))
+        for path, claim, flag in ((partial_path, partial, True), (complete_path, complete, False), (partial_path, partial, "yes")):
+            altered = {**claim, "complete": flag}
+            with self.subTest(complete=flag):
+                with self.assertRaisesRegex(core.Refusal, "reports complete"):
+                    self.deliver(altered, self.judgment(altered))
+                path.write_bytes(build.encoded(altered))
+                errors = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
+                    code = scoped.main(["verify", *self.method, "--claim", str(path)])
+                self.assertEqual(code, 2)
+                self.assertIn("reports complete", json.loads(errors.getvalue())["reason"])
+        sys.stderr.write(f"\n  completeness: a claim over {len(members) - 1} of {len(members)} members marked complete is refused\n")
 
     def test_another_claim_another_query_or_a_missing_claim_is_refused(self):
         _, partial = self.bind()
