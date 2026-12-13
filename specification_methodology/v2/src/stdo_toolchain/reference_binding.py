@@ -5987,13 +5987,16 @@ def record_names(
                 raise
             why = exc.strerror or str(exc)
             # the write stopped before its rename: the record holds what the command read, or another hand's bytes;
-            # one this run cannot read now another hand changed
+            # one this run cannot read now is named so, with why, and as no other hand's
+            unread = ""
             try:
                 kept = not os.path.lexists(path) if as_read is NO_FILE else file_bytes(path) == as_read
-            except OSError:
-                kept = False
+            except OSError as reread:
+                kept, unread = False, reread.strerror or str(reread)
             raise WriteFailure(f"record-names: {shown} not written: {why}; " + (
                 "it is as it was, and a rerun writes it" if kept else
+                f"it cannot be read again: {unread}, so this run cannot say what it holds; run the command again "
+                "once it can be read" if unread else
                 "another hand changed it since this run read it, and it is as the other hand left it; run the command "
                 "again once the other hand is done"),
                                {"failed": shown, "why": why, "restored": [], "left_rewritten": [],

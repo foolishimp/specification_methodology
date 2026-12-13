@@ -4893,6 +4893,34 @@ class WriteFaults(unittest.TestCase):
             report = check_as_found(b.definition)
             self.assertEqual((report["breaches"], report["invalid"]), ([], []))
 
+    def test_a_run_another_hand_stopped_names_the_check_after_a_failed_restore_too(self) -> None:
+        """T-012's third recheck, N3: where another hand stopped the run and a restore failed too, the message
+        ended with the own links to write back before a rerun and named no check. It names the check there too,
+        after the files left rewritten and their own links, as wherever another hand stopped the run."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            record = rb.names_path(b.definition)
+
+            def refuse(_: Path) -> None:
+                raise StdoError("refused by the test")
+
+            # renames: 1 c1.md, 2 c2.md, 3 c/d/x.md, after which another hand edits the names record, so its write
+            # stops; the restores, the last first: 4 c/d/x.md refused, 5 c2.md, 6 c1.md
+            with another_hand(before={4: refuse}, after={3: lambda _: edit(record)}), \
+                    self.assertRaises(rb.WriteFailure) as failure:
+                retarget(b.definition, old, new, write=True)
+            message, listing = str(failure.exception), failure.exception.listing
+            self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"]),
+                             (record.name, [f"{REQ}/c2.md", f"{REQ}/c1.md"], [f"{REQ}/c/d/x.md"]))
+            definition = rb._shown(b.definition, b.root)
+            self.assertTrue(message.startswith(f"retarget: {record.name} changed since this run read it"), message)
+            self.assertIn(f"; a restore failed too, so left as this run wrote it, each whole: {REQ}/c/d/x.md; before a "
+                          "rerun, which would re-base them again, write back each own link this run re-based as it "
+                          f"read: {REQ}/c/d/x.md:3 terms.md; once the other hand is done, run `stdo check-references "
+                          f"--definition {definition}` to see the Product's state before any rerun, since a rerun of a "
+                          "move another run completed re-bases the moved page's own links again", message)
+            self.assertTrue(message.endswith("re-bases the moved page's own links again"), message)
+
     def test_a_restore_that_fails_lists_exactly_the_files_left_rewritten(self) -> None:
         """F15: where a restore fails too, for any reason, the failure lists exactly the files it left as this run
         wrote them, each whole, and every other file replaced is restored."""
@@ -4916,6 +4944,9 @@ class WriteFaults(unittest.TestCase):
                              (f"{REQ}/c/d/x.md", [f"{REQ}/c1.md"], [f"{REQ}/c2.md"], []))
             self.assertEqual(listing["not_written"], [rb.names_path(b.definition).name])
             self.assertIn(f"a restore failed too, so left as this run wrote it, each whole: {REQ}/c2.md", str(raised))
+            # one writer: no other hand acted, so the message names none and no check for its sake
+            self.assertNotIn("other hand", str(raised))
+            self.assertNotIn("check-references", str(raised))
             after = every_file(b.root)
             self.assertEqual([name for name in sorted(set(before) | set(after)) if before.get(name) != after.get(name)],
                              [f"{REQ}/c2.md"])
@@ -5000,7 +5031,9 @@ class WriteFaults(unittest.TestCase):
         before the command, and the rerun it advised re-based the moved page's own links twice. The failure says
         so only of bytes the files hold: the file the hand changed is as the other hand left it, and no run is
         called a first run while a file of the plan holds other bytes than the command read. A file the hand made
-        unreadable is no file the command read."""
+        unreadable is no file the command read; the third recheck, N2: nor is it called another hand's, since the
+        command cannot read who made it so, but one it cannot read again, with why, and the check comes before
+        any rerun."""
         real = rt.write_whole
         for what, at, changes in (("the moved page, as this run would write it", 3, 3),
                                   ("a middle file, with an edit", 2, 2), ("a later file, while an earlier fails", 1, 2),
@@ -5040,15 +5073,26 @@ class WriteFaults(unittest.TestCase):
                 self.assertEqual((raised.listing["failed"], raised.listing["restored"], raised.listing["left_rewritten"]),
                                  (failed, order[:at - 1][::-1], []))
                 self.assertNotIn("the Product is as before the command", message)
-                self.assertIn("; this run leaves no file as it wrote it; once the other hand is done, run `stdo "
-                              "check-references --definition ", message)
-                if changed == failed:
+                if not changes:
                     self.assertTrue(message.startswith(
-                        f"retarget: the write of {failed} failed: No space left on device, and another hand changed it "
-                        "since this run read it; it is as the other hand left it;"), message)
+                        f"retarget: the write of {failed} failed: No space left on device, and it cannot be read "
+                        "again: Permission denied;"), message)
+                    self.assertTrue(message.endswith("; this run leaves no file as it wrote it; run `stdo "
+                                                     "check-references --definition stdo_default.json` to see the "
+                                                     "Product's state before any rerun"), message)
+                    self.assertNotIn("other hand", message)
+                    self.assertNotIn("as it was", message)
                 else:
-                    self.assertTrue(message.startswith(
-                        f"retarget: the write of {failed} failed: No space left on device; it is as it was;"), message)
+                    self.assertIn("; this run leaves no file as it wrote it; once the other hand is done, run `stdo "
+                                  "check-references --definition ", message)
+                    if changed == failed:
+                        self.assertTrue(message.startswith(
+                            f"retarget: the write of {failed} failed: No space left on device, and another hand "
+                            "changed it since this run read it; it is as the other hand left it;"), message)
+                    else:
+                        self.assertTrue(message.startswith(
+                            f"retarget: the write of {failed} failed: No space left on device; it is as it was;"),
+                            message)
                 after = every_file(b.root)
                 self.assertEqual(after.pop(changed), end[changed] if changes == 3 else
                                  before[changed] + AN_EDIT.encode() if changes else before[changed])
@@ -5106,6 +5150,13 @@ class WriteFaults(unittest.TestCase):
                 if case == "as read":
                     self.assertEqual(str(failure.exception), f"record-names: {shown} not written: No space left on "
                                                              "device; it is as it was, and a rerun writes it")
+                    self.assertEqual(record.read_bytes(), held)
+                elif case.startswith("made unreadable"):
+                    # the third recheck, N2: a record this run cannot read again is named so, with why, and as no
+                    # other hand's, since the command cannot read who made it so
+                    self.assertEqual(str(failure.exception), f"record-names: {shown} not written: No space left on "
+                                     "device; it cannot be read again: Permission denied, so this run cannot say what "
+                                     "it holds; run the command again once it can be read")
                     self.assertEqual(record.read_bytes(), held)
                 elif raised is rb.WriteFailure:
                     self.assertEqual(str(failure.exception), f"record-names: {shown} not written: No space left on "

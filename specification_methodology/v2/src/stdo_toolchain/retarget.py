@@ -918,11 +918,14 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
     return [path for path, _ in renames if path in after]
 
 
-def _check_first(bound: Any, plan: _Plan) -> str:
+def _check_first(bound: Any, plan: _Plan, hand: bool = True) -> str:
     """The advice of a run another hand stopped: the other hand may be another run of this move, whose
     completed move this run's restore can leave half-made, so the check, which shows the Product's state,
-    comes before any rerun."""
+    comes before any rerun. Without `hand`, the advice of a run that cannot read a file of its plan again,
+    which says nothing of another hand."""
     check = f"`stdo check-references --definition {rb._word(rb._shown(bound.definition, bound.root))}`"
+    if not hand:
+        return f"run {check} to see the Product's state before any rerun"
     return (f"once the other hand is done, run {check} to see the Product's state before any rerun" + (
         ", since a rerun of a move another run completed re-bases the moved page's own links again"
         if plan.rebased else ""))
@@ -936,8 +939,10 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
     reason before its rename is left as this run wrote it, while one whose restore's rename happened is
     restored, whatever followed it (`util.renamed`); then `WriteFailure`, listing what was done. What it
     says of each file of the plan it says of the bytes the file holds then: the file that stopped the run
-    is as it was only where it holds the bytes the command read, and the Product is as before the command
-    only where every file of the plan does."""
+    is as it was only where it holds the bytes the command read, a file it cannot read again is named so, with
+    why, and as no other hand's, and the Product is as before the command only where every file of the plan
+    does. The check comes before any rerun wherever another hand acted or a file cannot be read again, a
+    failed restore included."""
     restored: list[str] = []
     left: list[Path] = []
     changed: list[str] = []
@@ -954,14 +959,18 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
             else:
                 left.append(path)
     # each file of the plan that holds the bytes the command read, after the restore; one this run cannot read now
-    # is not among them
+    # is not among them, and is named with why, as no other hand's
     as_read: set[Path] = set()
+    unreadable: dict[Path, str] = {}
     for path in read:
         try:
             if file_bytes(path) == read[path]:
                 as_read.add(path)
-        except OSError:
-            pass
+        except OSError as exc:
+            unreadable[path] = exc.strerror or str(exc)
+    # another hand acted during the run: a file it changed, or a file of the plan that holds other bytes than the
+    # command read, but one left as this run wrote it
+    hand = bool(changed or isinstance(error, FileChanged) or set(read) - as_read - set(unreadable) - set(left))
     if isinstance(error, FileChanged):
         why = "changed since this run read it"
     elif isinstance(error, OSError):
@@ -972,6 +981,7 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
         why = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
     own_links = [{"at": f"{shown[path]}:{line}", "text": text}
                  for path in sorted(left) for line, text in plan.rebased.get(path, [])]
+    named = None  # the file the first clause names as one this run cannot read again
     if isinstance(error, FileChanged):
         first = (f"retarget: {shown[failed]} changed since this run read it, so it is not written and the run stops; "
                  "it is as the other hand left it")
@@ -979,6 +989,9 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
         first = f"retarget: the write of {shown[failed]} failed: {why}; it is as it was"
     elif failed in left or shown[failed] in changed:
         first = f"retarget: the write of {shown[failed]} failed: {why}"  # listed below with what became of it
+    elif failed in unreadable:
+        first = f"retarget: the write of {shown[failed]} failed: {why}, and it cannot be read again: {unreadable[failed]}"
+        named = failed
     else:
         # this run's rename never replaced it, so the bytes it holds are another hand's
         first = (f"retarget: the write of {shown[failed]} failed: {why}, and another hand changed it since this run "
@@ -990,18 +1003,24 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
         message.append("changed by another hand since this run wrote it, so left as it is: " + ", ".join(changed))
     if not_written:
         message.append("not written: " + ", ".join(not_written))
+    unread = sorted(f"{shown[path]} ({reason})" for path, reason in unreadable.items() if path != named)
+    if unread:
+        message.append("cannot be read again, so this run cannot say what each holds: " + ", ".join(unread))
     if left:
         message.append("a restore failed too, so left as this run wrote it, each whole: "
                        + ", ".join(sorted(shown[path] for path in left)))
     if own_links:
         message.append("before a rerun, which would re-base them again, write back each own link this run "
                        "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
-    if not left and (changed or isinstance(error, FileChanged) or as_read != set(read)):
-        # another hand acted during the run, so a file this run did not write may hold that hand's change: what
-        # holds is that no file is left as this run wrote it
-        message.append("this run leaves no file as it wrote it; " + _check_first(bound, plan))
+    if not left and (hand or unreadable):
+        # another hand acted during the run, so a file this run did not write may hold that hand's change, or a file
+        # cannot be read: what holds is that no file is left as this run wrote it
+        message.append("this run leaves no file as it wrote it; " + _check_first(bound, plan, hand))
     elif not left:
         message.append("the Product is as before the command, and a rerun is a first run")
+    elif hand or unreadable:
+        # a restore failed too: after the own links to write back, the check comes before any rerun all the same
+        message.append(_check_first(bound, plan, hand))
     raise rb.WriteFailure("; ".join(message), {
         "failed": shown[failed], "why": why, "restored": restored,
         "left_rewritten": sorted(shown[path] for path in left), "changed_since": changed,

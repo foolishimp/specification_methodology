@@ -318,7 +318,8 @@ naming the page and its reason, as a page that is not UTF-8 does.
   same writer, compared just before its rename with the bytes this run wrote.
   A file whose write stopped before its rename, another hand's change among
   the causes, is not restored: the command names it as it was where it holds
-  the bytes the command read, and otherwise as the other hand left it, and
+  the bytes the command read, as one it cannot read again, with the error,
+  where reading it again fails, and otherwise as the other hand left it, and
   lists it nowhere else. A file another hand changed since this run wrote it
   is left as that hand left it and listed as changed since; a file whose
   restore fails before its rename, for any other reason, is listed as left
@@ -328,11 +329,15 @@ naming the page and its reason, as a page that is not UTF-8 does.
   (`reference_binding.WriteFailure`), naming the file that stopped it and why.
   It says that the Product is as before the command, and a rerun a first run,
   only where every file of the plan holds the bytes the command read, read
-  again after the restore; where one does not and none is left rewritten, it
-  says that no file is left as this run wrote it, and, once the other hand is
+  again after the restore; it names each file it cannot read again, with the
+  error, and says nothing of another hand on that ground. Where one does not
+  hold those bytes and none is left rewritten, it says that no file is left as
+  this run wrote it. Where another hand acted, a failed restore included, it
+  ends, after any own links to write back, by saying, once the other hand is
   done, to run `check-references` to see the Product's state before any rerun,
   since, where the plan re-based a moved page's own links, a rerun of a move
-  another run completed re-bases them again.
+  another run completed re-bases them again; where a file cannot be read
+  again and no other hand acted, to run `check-references` before any rerun.
 
 These outcomes hold for one writer of a Product at a time, the reference
 tooling design's operating assumption. Where another run of the same move
@@ -351,7 +356,8 @@ stands. Its writer records the rename before it makes it, and the command
 decides by the temporary file, as `retarget` does (`util.renamed`): a write
 that an OSError stops before its rename leaves the record as it was, or, where
 another hand changed it meanwhile, as that hand left it, and the command reads
-the record again to say which; any other exception, an interrupt among them,
+the record again to say which, or, where that read fails, that it cannot read
+the record again, with the error, naming no other hand; any other exception, an interrupt among them,
 and one after the rename reach the caller as they are, the record as it was or
 as this run wrote it. It replaces no other file, so nothing is restored.
 
@@ -369,7 +375,8 @@ writer records each rename before it makes it, and no temporary file, save in
 one window inside `tempfile.mkstemp`, after the temporary file is created and
 before its name is returned: an interrupt that lands there leaves that
 temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
-file of the Product. What the comparisons remove is the loss of an edit made
+file of the Product; the command's message does not know of that file, and
+names none. What the comparisons remove is the loss of an edit made
 at any other moment of the run, which lasts from seconds to a minute on a
 large Product. A comparison finds an edit by the bytes it changes, so a write
 of the very bytes a file holds is no edit it can find.
