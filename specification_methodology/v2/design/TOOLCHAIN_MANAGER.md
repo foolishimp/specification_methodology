@@ -178,9 +178,10 @@ generated regions for itself; each takes these from the page.
 
 Reading. A command reads each file once (`page.reading`), and every later
 request for that file in the same command gets the same value. Two reads lie
-outside the reading: `retarget` reads each file it writes again just before the
-write, to refuse one that changed since the command read it, and the store
-reads each basis file for its digest when it verifies the basis. The value is a
+outside the reading: `retarget` reads each file it writes again, before any
+write and at each write, to refuse one that changed since the command read it
+([Retarget's writes](#retargets-writes)), and the store reads each basis file
+for its digest when it verifies the basis. The value is a
 `Page`, or a `NotAPage` that holds its reason:
 
 - a folder: not a page;
@@ -264,6 +265,47 @@ a page that cannot be read. A citation without a fragment resolves where the
 target is any but absent. A fragment of a folder or of a file that is no page is
 not checked. A fragment of a page that cannot be read makes the report invalid,
 naming the page and its reason, as a page that is not UTF-8 does.
+
+## Retarget's writes
+
+`retarget --write` writes through one path, `retarget._apply`, and one writer,
+`util.write_whole`. The other writer, `util.atomic_write`, which the store,
+`adopt` and `cohort-update` use, is not on it.
+
+- Before any write, each file the plan edits, the names record among them,
+  must be no symlink and hold the bytes the command read, from which the plan
+  was computed: the command's reading of the file (`page.read`), its byte order
+  mark included. Otherwise the command refuses, exit 2, naming the file, and
+  writes nothing.
+- Each write compares again. `write_whole`, given the bytes the command read
+  (`expected`), writes the new bytes to a temporary file in the file's folder,
+  flushes and syncs it and gives it the file's mode; it then reads the file,
+  compares it with those bytes, and only then renames the temporary file over
+  it. A file that holds other bytes, or is a symlink now, is not written
+  (`util.FileChanged`): the run stops there.
+- One restore, `retarget._restore`, is taken on every exception inside the
+  writes: a file another hand changed, a failed write, a refusal, an interrupt
+  and a defect of the manager alike. Each file this run replaced is restored,
+  the last first, to the bytes the command read, by the same writer, compared
+  just before its rename with the bytes this run wrote. A file another hand
+  changed since this run wrote it is left as that hand left it and listed as
+  changed since; a file whose restore fails, for any reason, is listed as left
+  rewritten, with the text each own link the run re-based there had. Nothing
+  more is written, and the command exits 2 (`reference_binding.WriteFailure`),
+  naming the file that stopped it and why.
+
+The window left lies between the comparison's read and the rename: one read of
+the file and one rename, with the new bytes already synced, and no planning or
+parsing between them. An edit that lands in it is replaced unseen, and no read
+after the rename can find it, since the rename removed the file that held it.
+Closing it needs a lock that every writer of the Product takes, which editors
+and Git do not, or an atomic exchange of two names (Linux `renameat2` with
+`RENAME_EXCHANGE`, macOS `renamex_np` with `RENAME_SWAP`), which Python's
+standard library does not offer. The design takes neither. The reference
+tooling design's operating assumption, that one process writes a Product at a
+time, covers the window. What the comparisons remove is the loss of an edit
+made at any other moment of the run, which lasts from seconds to a minute on a
+large Product.
 
 ## Standalone V3 Package
 

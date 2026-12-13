@@ -23,7 +23,7 @@ from . import commonmark as _md
 from . import page as _page_model
 from . import reference_binding as rb
 from .errors import StdoError
-from .util import write_whole
+from .util import FileChanged, file_bytes, write_whole
 
 RETARGET_KIND = "stdo.retarget"
 
@@ -856,11 +856,15 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
            document: str | None) -> list[Path]:
     """Write the plan, each file whole (`util.write_whole`): the pages whose citations alone change,
     then the pages whose own links it re-bases, then the names record, each set by path. Before any
-    write, each file must be no symbolic link and hold what was read, whose bytes are kept. Where a
-    write fails, each file replaced is restored, the last first, where it holds exactly what this run
-    wrote, so a rerun is a first run; `WriteFailure` lists the file that failed and why, each file
-    restored, each not written, and, where a restore fails too, each left as this run wrote it with the
-    text of each own link the run re-based there, which a rerun would re-base again."""
+    write, each file must be no symbolic link and hold the bytes the command read, from which the plan
+    was computed; otherwise nothing is written. Each write compares the file with those bytes again
+    just before its rename, and one that differs is not written. Every exception inside the writes,
+    a file another hand changed, a failed write, a refusal, an interrupt or a defect alike, takes the
+    one restore (`_restore`): each file replaced is restored, the last first, where it holds exactly
+    what this run wrote, so a rerun is a first run; `WriteFailure` lists the file that stopped the run
+    and why, each file restored, each not written, each another hand changed since this run wrote it,
+    and, where a restore fails too, each left as this run wrote it with the text of each own link the
+    run re-based there, which a rerun would re-base again."""
     files = [(path, after[path]) for path in sorted(after) if path not in plan.rebased]
     files += [(path, after[path]) for path in sorted(after) if path in plan.rebased]
     expected = {path: pages.texts[path] for path in after}
@@ -873,47 +877,61 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         if path.is_symlink():
             raise StdoError(f"retarget: {shown[path]} is a symbolic link, which is never written through or "
                             "replaced; nothing is written")
+    # the bytes each file held when the command read it, from which the plan was computed: the command's
+    # reading of the file (`page.read`), its byte order mark included
+    held = {path: _page_model.read(path) for path, _ in files}
     read: dict[Path, bytes] = {}
     for path, _ in files:
-        # read from the disk again, not from the command's reading: a file changed since is refused
-        data = path.read_bytes()
-        now = _page_model.decode(data)
-        if not isinstance(now, _page_model.Page) or now.text != expected[path]:
+        page = held[path]
+        if isinstance(page, _page_model.Page) and page.text == expected[path]:
+            read[path] = _page_model.encode(page, page.text)
+        if read.get(path) is None or file_bytes(path) != read[path]:
             raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; run the "
                             "command again")
-        read[path] = data
     done: list[tuple[Path, bytes]] = []
-    for index, (path, text) in enumerate(files):
-        # the page's byte order mark, where it held one, is written back
-        data = _page_model.encode(_page_model.decode(read[path]), text)
-        try:
-            write_whole(path, data)
-        except OSError as exc:
-            _restore(bound, plan, done, read, shown, path, exc, [shown[other] for other, _ in files[index + 1:]])
-        done.append((path, data))
+    index = 0
+    try:
+        for index, (path, text) in enumerate(files):
+            # the page's byte order mark, where it held one, is written back
+            data = _page_model.encode(held[path], text)
+            write_whole(path, data, expected=read[path])
+            done.append((path, data))
+    except BaseException as error:
+        _restore(bound, plan, done, read, shown, files[index][0], error,
+                 [shown[other] for other, _ in files[index + 1:]])
     return [path for path, _ in done if path in after]
 
 
 def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict[Path, bytes],
-             shown: dict[Path, str], failed: Path, error: OSError, not_written: list[str]) -> None:
-    """After a failed write: each file this run replaced restored, the last first, with the bytes read,
-    where it holds exactly what this run wrote; then `WriteFailure`, listing what was done."""
+             shown: dict[Path, str], failed: Path, error: BaseException, not_written: list[str]) -> None:
+    """After any exception inside the writes: each file this run replaced restored, the last first, to the
+    bytes the command read, by the same writer, where it holds exactly what this run wrote, compared just
+    before the rename; one another hand changed since is left as it is, and one whose restore fails for any
+    reason is left as this run wrote it; then `WriteFailure`, listing what was done."""
     restored: list[str] = []
     left: list[Path] = []
     changed: list[str] = []
     for path, data in reversed(done):
         try:
-            if path.read_bytes() != data:
-                changed.append(shown[path])
-                continue
-            write_whole(path, read[path])
+            write_whole(path, read[path], expected=data)
             restored.append(shown[path])
-        except OSError:
+        except FileChanged:
+            changed.append(shown[path])
+        except BaseException:
             left.append(path)
-    why = error.strerror or str(error)
+    if isinstance(error, FileChanged):
+        why = "changed since this run read it"
+    elif isinstance(error, OSError):
+        why = error.strerror or str(error)
+    elif isinstance(error, StdoError):
+        why = str(error)
+    else:
+        why = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
     own_links = [{"at": f"{shown[path]}:{line}", "text": text}
                  for path in sorted(left) for line, text in plan.rebased.get(path, [])]
-    message = [f"retarget: the write of {shown[failed]} failed: {why}; it is as it was"]
+    message = [f"retarget: {shown[failed]} changed since this run read it, so it is not written and the run stops; "
+               "it is as the other hand left it" if isinstance(error, FileChanged) else
+               f"retarget: the write of {shown[failed]} failed: {why}; it is as it was"]
     if restored:
         message.append("restored as read: " + ", ".join(restored))
     if changed:
@@ -926,7 +944,9 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
     if own_links:
         message.append("before a rerun, which would re-base them again, write back each own link this run "
                        "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
-    if not left:
+    if not left and (changed or isinstance(error, FileChanged)):
+        message.append("every other file is as before the command; run the command again once the other hand is done")
+    elif not left:
         message.append("the Product is as before the command, and a rerun is a first run")
     raise rb.WriteFailure("; ".join(message), {
         "failed": shown[failed], "why": why, "restored": restored,

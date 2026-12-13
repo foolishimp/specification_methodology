@@ -50,12 +50,32 @@ def atomic_write(path: Path, data: bytes, *, mode: int = 0o644) -> None:
             temporary_path.unlink()
 
 
-def write_whole(path: Path, data: bytes) -> None:
+class FileChanged(StdoError):
+    """A file that does not hold the bytes its writer expected there: another hand changed it."""
+
+
+def file_bytes(path: Path) -> bytes | None:
+    """A file's bytes as they stand, never read through a symbolic link: None where the path is a
+    symbolic link, absent or no file."""
+    if path.is_symlink():
+        return None
+    try:
+        return path.read_bytes()
+    except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
+        return None
+
+
+def write_whole(path: Path, data: bytes, expected: bytes | None = None) -> None:
     """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
     and synced, given the file's mode, or for a new file the mode the process's umask gives, then
     put in its place by one atomic rename. On any failure the temporary file is removed and the file
-    is as it was. A symbolic link is never written through or replaced."""
+    is as it was. A symbolic link is never written through or replaced. With `expected`, the file
+    must hold exactly those bytes: they are compared after the temporary file is synced and just
+    before the rename, so only that comparison and the rename lie between them; a file that holds
+    other bytes, or has become a symbolic link, is not written (`FileChanged`)."""
     if path.is_symlink():
+        if expected is not None:
+            raise FileChanged(f"{path} is a symbolic link now, so another hand changed it")
         raise StdoError(f"{path} is a symbolic link, which is never written through or replaced")
     try:
         mode = stat.S_IMODE(path.stat().st_mode)
@@ -71,6 +91,8 @@ def write_whole(path: Path, data: bytes) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         os.chmod(temporary, mode)
+        if expected is not None and file_bytes(path) != expected:
+            raise FileChanged(f"{path} does not hold the bytes its writer read, so another hand changed it")
         os.replace(temporary, path)
     finally:
         if temporary.exists():
