@@ -210,7 +210,9 @@ names. Get it once:
 - on Linux, from the distribution's package of that version where it has one,
   or with `uv python install <version>` or `pyenv install <version>`.
 
-The manager also needs Git on the path; `stdo install` fetches the cut with it.
+Git must also be on the path: `stdo install` fetches the cut with it, and
+[New Project](#new-project) and [Monitor And Help Triage](#monitor-and-help-triage)
+run it in the Product's directory.
 
 Set `STDO_PYTHON` to that interpreter in the shell that runs the recipe, and
 check that it prints the version the release note names; where no such
