@@ -179,8 +179,11 @@ generated regions for itself; each takes these from the page.
 Reading. A command reads each file once (`page.reading`), and every later
 request for that file in the same command gets the same value. Three reads lie
 outside the reading: each writer reads each file it writes again, `retarget`
-before any write and at each write and `record-names` at its one write, to
-refuse one that changed since the command read it
+before any write and at each write, a restore among them, and `record-names` at
+its one write, to refuse one that changed since the command read it, and once
+more to say what a file holds after a failure: `retarget`, where its writes
+stop, each file of its plan, and `record-names`, where an OSError stops its
+write before the rename, its record
 ([Retarget's writes](#retargets-writes)); `record-names` reads the bytes of a
 names record that is no text page, which the value does not hold, once; and the
 store, which verifies the basis once in a command (`page.basis`), reads its
@@ -294,26 +297,36 @@ naming the page and its reason, as a page that is not UTF-8 does.
   flushes and syncs it and gives it the file's mode; it then reads the file,
   compares it with those bytes, and only then renames the temporary file over
   it. A file that holds other bytes, or is a symlink now, is not written
-  (`util.FileChanged`): the run stops there. The writer reports each file its
-  rename replaced (`replaced`), one an exception reached after the rename
-  among them, save the window named below: the rename moves the temporary
-  file, so where that file is gone the rename happened. A write stopped before
-  its rename replaced nothing, whatever bytes the file holds, and no reader
-  infers a rename from them.
+  (`util.FileChanged`): the run stops there. Just before the rename the writer
+  records the file and the name of its temporary file (`renames`), which only
+  it knows. After any exception the run decides from that temporary file alone
+  which renames happened (`util.renamed`): gone, the rename put it in place,
+  an interrupt after the rename among them; still there, the rename did not
+  happen, and the temporary file is removed. A write stopped before that
+  record replaced nothing, whatever bytes the file holds; the writer removes
+  its temporary file itself, and no reader infers a rename from a file's
+  bytes.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
-  and a defect of the manager alike. Each file this run replaced is restored,
-  as the writer reported it, one an interrupt reached after its rename among
-  them, the last first, to the bytes the command read, by the same writer,
-  compared just before its rename with the bytes this run wrote. A file whose
-  write stopped before its rename, another hand's change among the causes, is
-  not restored: the command names it as that hand left it, or as it was, and
+  and a defect of the manager alike. Each file this run's rename replaced, as
+  its temporary file shows it, one an interrupt reached after its rename among
+  them, is restored, the last first, to the bytes the command read, by the
+  same writer, compared just before its rename with the bytes this run wrote.
+  A file whose write stopped before its rename, another hand's change among
+  the causes, is not restored: the command names it as it was where it holds
+  the bytes the command read, and otherwise as the other hand left it, and
   lists it nowhere else. A file another hand changed since this run wrote it
   is left as that hand left it and listed as changed since; a file whose
-  restore fails, for any reason, is listed as left rewritten, with the text
-  each own link the run re-based there had. Nothing more is written, and the
-  command exits 2 (`reference_binding.WriteFailure`), naming the file that
-  stopped it and why.
+  restore fails before its rename, for any reason, is listed as left
+  rewritten, with the text each own link the run re-based there had, and one
+  whose restore's rename happened is listed as restored, whatever followed
+  it. Nothing more is written, and the command exits 2
+  (`reference_binding.WriteFailure`), naming the file that stopped it and why.
+  It says that the Product is as before the command, and a rerun a first run,
+  only where every file of the plan holds the bytes the command read, read
+  again after the restore; where one does not and none is left rewritten, it
+  says that no file is left as this run wrote it, and to run the command again
+  once the other hand is done.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,
@@ -321,7 +334,13 @@ where the command found no record, `util.NO_FILE`, which only a path that holds
 nothing matches (`reference_binding._record_as_read`). A record another hand
 changed, or wrote where none was, is not written: the command exits 2
 (`reference_binding.WriteFailure`), naming it, and the other hand's record
-stands. It replaces no other file, so nothing is restored.
+stands. Its writer records the rename before it makes it, and the command
+decides by the temporary file, as `retarget` does (`util.renamed`): a write
+that an OSError stops before its rename leaves the record as it was, or, where
+another hand changed it meanwhile, as that hand left it, and the command reads
+the record again to say which; any other exception, an interrupt among them,
+and one after the rename reach the caller as they are, the record as it was or
+as this run wrote it. It replaces no other file, so nothing is restored.
 
 The window left lies between the comparison's read and the rename: one read of
 the file and one rename, with the new bytes already synced, and no planning or
@@ -332,11 +351,12 @@ and Git do not, or an atomic exchange of two names (Linux `renameat2` with
 `RENAME_EXCHANGE`, macOS `renamex_np` with `RENAME_SWAP`), which Python's
 standard library does not offer. The design takes neither. The reference
 tooling design's operating assumption, that one process writes a Product at a
-time, covers the window. An interrupt has a second window, between the rename
-and the writer's report of it: one that lands there leaves that file as this
-run wrote it, neither restored nor listed, and no Python code closes it, since
-an interrupt can land between any two statements. What the comparisons remove
-is the loss of an edit made at any other moment of the run, which lasts from
+time, covers the window. An interrupt leaves no rename undecided, since the
+writer records each rename before it makes it, and no temporary file, save in
+one window inside `tempfile.mkstemp`, after the temporary file is created and
+before its name is returned: an interrupt that lands there leaves that
+temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
+file of the Product. What the comparisons remove is the loss of an edit made at any other moment of the run, which lasts from
 seconds to a minute on a large Product. A comparison finds an edit by the
 bytes it changes, so a write of the very bytes a file holds is no edit it can
 find.

@@ -147,7 +147,7 @@ from . import commonmark as _md
 from . import page as _page
 from .errors import StdoError
 from .product_definition import basis_cut
-from .util import NO_FILE, FileChanged, file_bytes, write_whole
+from .util import NO_FILE, FileChanged, file_bytes, renamed, write_whole
 
 REPORT_KIND = "stdo.reference-binding-check"
 CITATIONS_KIND = "stdo.reference-citations"
@@ -5961,17 +5961,31 @@ def record_names(
     written = False
     if write and not refused and not current:
         shown = _shown(path, bound.root)
+        renames: list[tuple[Path, Path]] = []
         try:
-            write_whole(path, text.encode("utf-8"), expected=as_read)
+            write_whole(path, text.encode("utf-8"), expected=as_read, renames=renames)
         except FileChanged as exc:
             why = "changed since this run read it"
             raise WriteFailure(f"record-names: {shown} {why}, so it is not written; it is as the other hand left it; "
                                "run the command again once the other hand is done",
                                {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
                                 "changed_since": [], "not_written": [shown], "own_links": []}) from exc
-        except OSError as exc:
+        except BaseException as exc:
+            # the writer's temporary file shows whether its rename happened (`util.renamed`): any exception but an
+            # OSError, and one after the rename, reaches the caller as it is
+            if renamed(renames) or not isinstance(exc, OSError):
+                raise
             why = exc.strerror or str(exc)
-            raise WriteFailure(f"record-names: {shown} not written: {why}; it is as it was, and a rerun writes it",
+            # the write stopped before its rename: the record holds what the command read, or another hand's bytes;
+            # one this run cannot read now another hand changed
+            try:
+                kept = not os.path.lexists(path) if as_read is NO_FILE else file_bytes(path) == as_read
+            except OSError:
+                kept = False
+            raise WriteFailure(f"record-names: {shown} not written: {why}; " + (
+                "it is as it was, and a rerun writes it" if kept else
+                "another hand changed it since this run read it, and it is as the other hand left it; run the command "
+                "again once the other hand is done"),
                                {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
                                 "changed_since": [], "not_written": [shown], "own_links": []}) from exc
         written = True

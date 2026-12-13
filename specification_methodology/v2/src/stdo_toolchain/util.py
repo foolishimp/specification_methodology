@@ -78,22 +78,25 @@ def file_bytes(path: Path) -> bytes | None:
 
 
 def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None,
-                replaced: list[Path] | None = None) -> None:
+                renames: list[tuple[Path, Path]] | None = None) -> None:
     """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
     and synced, given the file's mode, or for a new file the mode the process's umask gives, then
-    put in its place by one atomic rename. On any failure before the rename the temporary file is
-    removed and the file is as it was. A symbolic link is never written through or replaced. With
-    `expected`, the file must hold exactly those bytes, or, with `NO_FILE`, nothing may be at the
-    path: they are compared after the temporary file is synced and just before the rename, so only
-    that comparison and the rename lie between them; a file that holds other bytes, has become a
-    symbolic link, or is there where none was, is not written (`FileChanged`). With `replaced`, the
-    writer appends `path` to it once its rename has put the new file in place, also where an
-    exception follows the rename, and never where it stopped before the rename: the rename moves
-    the temporary file, whose name only this writer knows, so where that file is gone the rename
-    happened, and the writer records it in its `finally`. A caller learns from the writer which
-    files it replaced, never from the bytes a file holds. An interrupt that lands inside that
-    `finally`, after the rename and before the append, goes unreported: no Python code closes that
-    window, since an interrupt can land between any two statements."""
+    put in its place by one atomic rename. A symbolic link is never written through or replaced.
+    With `expected`, the file must hold exactly those bytes, or, with `NO_FILE`, nothing may be at
+    the path: they are compared after the temporary file is synced and just before the rename, so
+    only that comparison and the rename lie between them; a file that holds other bytes, has become
+    a symbolic link, or is there where none was, is not written (`FileChanged`).
+
+    With `renames`, the writer records there, just before the rename, the path and the name of its
+    temporary file, which only it knows; whether the rename happened is then a fact about that
+    file alone, which `renamed` reads after any exception: gone, the rename put it in place; still
+    there, it did not, and `renamed` removes it. So a caller learns which files the writer replaced,
+    an interrupt after the rename among them, without reading what any file holds. On any failure
+    before that record, or, without `renames`, before the rename, the writer removes its temporary
+    file itself and leaves the file untouched.
+    One window stays open: an interrupt that lands inside `tempfile.mkstemp`, after it creates the
+    temporary file and before it returns the name, leaves that file in the folder; no other file
+    changes."""
     if path.is_symlink():
         if expected is not None:
             raise FileChanged(f"{path} is a symbolic link now, so another hand changed it")
@@ -104,27 +107,44 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
         mask = os.umask(0)
         os.umask(mask)
         mode = 0o666 & ~mask
-    descriptor, temporary_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    temporary = Path(temporary_name)
-    renaming = False
+    name = None
+    record = None
     try:
+        # one statement binds the name once `mkstemp` returns it
+        descriptor, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
         with os.fdopen(descriptor, "wb") as handle:
             handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
-        os.chmod(temporary, mode)
+        os.chmod(name, mode)
         if expected is NO_FILE:
             if os.path.lexists(path):
                 raise FileChanged(f"{path} is there now, where its writer read no file, so another hand wrote it")
         elif expected is not None and file_bytes(path) != expected:
             raise FileChanged(f"{path} does not hold the bytes its writer read, so another hand changed it")
-        renaming = True
-        os.replace(temporary, path)
-    finally:
+        record = (path, Path(name))
+        if renames is not None:
+            renames.append(record)
+        os.replace(name, path)
+    except BaseException:
+        # once recorded, the temporary file is the caller's to decide by (`renamed`); before, this writer's to remove
+        if name is not None and not (renames is not None and any(item is record for item in renames)) \
+                and os.path.lexists(name):
+            os.unlink(name)
+        raise
+
+
+def renamed(renames: list[tuple[Path, Path]]) -> list[Path]:
+    """After any exception from `write_whole`, read once of the list it recorded in: each path whose
+    rename happened, its temporary file gone; each temporary file still there, which no rename
+    moved, removed."""
+    done: list[Path] = []
+    for path, temporary in renames:
         if os.path.lexists(temporary):
             temporary.unlink()
-        elif renaming and replaced is not None:
-            replaced.append(path)
+        else:
+            done.append(path)
+    return done
 
 
 def ensure_relative_member(path: str) -> str:

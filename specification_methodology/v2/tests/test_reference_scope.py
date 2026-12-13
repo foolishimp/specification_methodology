@@ -25,6 +25,7 @@ import shlex
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -4893,6 +4894,206 @@ class WriteFaults(unittest.TestCase):
             self.assertIn(b"(c/d/x.md)", after.pop(f"{REQ}/c1.md"))
             before.pop(f"{REQ}/c1.md")
             self.assertEqual(differing(before, after), [])
+
+    # T-012's recheck, R1 and R4: the writer records its rename before it makes it, and the run decides by its
+    # temporary file alone (`util.renamed`); what the failure says of a file it says of the bytes the file holds.
+
+    def test_an_interrupt_at_any_line_of_the_writer_leaves_no_temporary_file_and_is_decided_as_the_disk_holds(
+            self) -> None:
+        """R1: an interrupt that landed after the writer's rename and before its report left the file rewritten
+        and unreported; R4: one that landed between the temporary file's creation and the writer's guard left the
+        temporary file in the folder. Raised at each line of the writer in turn, an interrupt leaves no temporary
+        file, and the caller's decision (`util.renamed`) says the file was renamed exactly where it was."""
+        from stdo_toolchain import util
+
+        code, lines = util.write_whole.__code__, set()
+        for k in itertools.count(1):
+            seen, where = [0], []
+
+            def local(frame, event, arg):
+                if event == "line" and frame.f_code is code:
+                    seen[0] += 1
+                    if seen[0] == k:
+                        where.append(frame.f_lineno)
+                        raise KeyboardInterrupt
+                return local
+
+            with self.subTest(event=k), tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / "page.md"
+                path.write_bytes(b"as read\n")
+                renames: list = []
+                sys.settrace(lambda frame, event, arg: local if frame.f_code is code else None)
+                try:
+                    util.write_whole(path, b"as planned\n", expected=b"as read\n", renames=renames)
+                    interrupted = False
+                except KeyboardInterrupt:
+                    interrupted = True
+                finally:
+                    sys.settrace(None)
+                if not where:
+                    break
+                lines.add(where[0])
+                self.assertTrue(interrupted)
+                decided = util.renamed(renames)
+                self.assertEqual(path in decided, path.read_bytes() == b"as planned\n", f"line {where[0]}")
+                self.assertEqual(sorted(item.name for item in Path(temporary).iterdir()), ["page.md"], f"line {where[0]}")
+        self.assertGreater(len(lines), 10)
+
+    def test_a_failed_write_says_a_file_is_as_it_was_only_where_it_holds_what_the_command_read(self) -> None:
+        """R1's second trigger and its general form: another hand wrote a file, exactly as this run would or
+        otherwise, and this run's own write of that file then failed before its rename, or the write of an earlier
+        file failed while the hand changed a later one; the failure said the file was as it was and the Product as
+        before the command, and the rerun it advised re-based the moved page's own links twice. The failure says
+        so only of bytes the files hold: the file the hand changed is as the other hand left it, and no run is
+        called a first run while a file of the plan holds other bytes than the command read. A file the hand made
+        unreadable is no file the command read."""
+        real = rt.write_whole
+        for what, at, changes in (("the moved page, as this run would write it", 3, 3),
+                                  ("a middle file, with an edit", 2, 2), ("a later file, while an earlier fails", 1, 2),
+                                  ("a middle file, made unreadable", 2, 0)):
+            if not changes and os.geteuid() == 0:
+                continue  # the superuser reads every file
+            with self.subTest(case=what), tempfile.TemporaryDirectory() as temporary:
+                b, old, new = moved_product(Path(temporary))
+                order = [f"{REQ}/c1.md", f"{REQ}/c2.md", f"{REQ}/c/d/x.md", rb.names_path(b.definition).name]
+                before, end = every_file(b.root), self.unfailed(b, old, new)
+                calls: list[Path] = []
+                changed = order[(changes or at) - 1]
+                mode = (b.root / changed).stat().st_mode
+
+                def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                    calls.append(path)
+                    if len(calls) == at:
+                        # another hand writes a file before this run's write of `at` fails short of its rename
+                        if changes == 3:
+                            (b.root / changed).write_bytes(end[changed])
+                        elif changes:
+                            edit(b.root / changed)
+                        else:
+                            os.chmod(b.root / changed, 0)
+                        raise Refused(errno.ENOSPC, "No space left on device")
+                    return real(path, data, *arguments, **keywords)
+
+                raised = None
+                with mock.patch.object(rt, "write_whole", hand):
+                    try:
+                        retarget(b.definition, old, new, write=True)
+                    except Exception as exc:
+                        raised = exc
+                os.chmod(b.root / changed, mode)
+                self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+                message, failed = str(raised), order[at - 1]
+                self.assertEqual((raised.listing["failed"], raised.listing["restored"], raised.listing["left_rewritten"]),
+                                 (failed, order[:at - 1][::-1], []))
+                self.assertNotIn("the Product is as before the command", message)
+                self.assertTrue(message.endswith(
+                    "this run leaves no file as it wrote it; run the command again once the other hand is done"), message)
+                if changed == failed:
+                    self.assertTrue(message.startswith(
+                        f"retarget: the write of {failed} failed: No space left on device, and another hand changed it "
+                        "since this run read it; it is as the other hand left it;"), message)
+                else:
+                    self.assertTrue(message.startswith(
+                        f"retarget: the write of {failed} failed: No space left on device; it is as it was;"), message)
+                after = every_file(b.root)
+                self.assertEqual(after.pop(changed), end[changed] if changes == 3 else
+                                 before[changed] + AN_EDIT.encode() if changes else before[changed])
+                before.pop(changed)
+                self.assertEqual(differing(before, after), [])
+
+    def test_record_names_says_its_record_is_as_it_was_only_where_it_is(self) -> None:
+        """The same for `record-names`: a write that fails before its rename leaves the record as it was, unless
+        another hand changed it meanwhile; then the record is as that hand left it, and the failure says so. Its
+        writer's temporary file decides whether the rename happened (`util.renamed`): an exception after it, or an
+        interrupt, reaches the caller as it is, the record as this run wrote it or as it was, and no temporary
+        file is left."""
+        from stdo_toolchain import util
+
+        real = util.os.replace
+
+        def after(*arguments) -> None:
+            real(*arguments)
+            raise Refused(errno.EIO, "Input/output error")
+
+        def interrupt(*arguments) -> None:
+            raise KeyboardInterrupt
+
+        for case, raised in (("as read", rb.WriteFailure), ("edited by another hand", rb.WriteFailure),
+                             ("made unreadable by another hand", rb.WriteFailure),
+                             ("an OSError after the rename", Refused), ("an interrupt before the rename", KeyboardInterrupt)):
+            if case.startswith("made unreadable") and os.geteuid() == 0:
+                continue  # the superuser reads every file
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                record = rb.names_path(b.definition)
+                b.names()
+                b.page("lake.md", "# Lake\n\nStill.\n")  # a name the record lacks, so the command writes it
+                held = record.read_bytes()
+
+                mode = record.stat().st_mode
+
+                def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                    if case.startswith("made unreadable"):
+                        os.chmod(path, 0)
+                    elif case != "as read":
+                        edit(path)
+                    raise Refused(errno.ENOSPC, "No space left on device")
+
+                with contextlib.ExitStack() as stack:
+                    if raised is rb.WriteFailure:
+                        stack.enter_context(mock.patch.object(rb, "write_whole", hand))
+                    else:
+                        stack.enter_context(mock.patch.object(util.os, "replace",
+                                                              after if raised is Refused else interrupt))
+                    failure = stack.enter_context(self.assertRaises(raised))
+                    record_names(b.definition, write=True)
+                os.chmod(record, mode)
+                shown = rb._shown(record, b.root)
+                if case == "as read":
+                    self.assertEqual(str(failure.exception), f"record-names: {shown} not written: No space left on "
+                                                             "device; it is as it was, and a rerun writes it")
+                    self.assertEqual(record.read_bytes(), held)
+                elif raised is rb.WriteFailure:
+                    self.assertEqual(str(failure.exception), f"record-names: {shown} not written: No space left on "
+                                     "device; another hand changed it since this run read it, and it is as the other "
+                                     "hand left it; run the command again once the other hand is done")
+                    self.assertEqual(record.read_bytes(), held + AN_EDIT.encode() if case.startswith("edited") else held)
+                else:
+                    self.assertEqual(record.read_bytes() == held, raised is KeyboardInterrupt)
+                    if raised is Refused:
+                        self.assertIn(b"lake.md", record.read_bytes())
+                self.assertEqual([item.name for item in record.parent.iterdir() if item.name.endswith(".tmp")], [])
+
+    def test_a_restore_whose_rename_happened_is_listed_as_restored(self) -> None:
+        """The previous repair's first leftover: an interrupt that landed in a restore after its rename listed the
+        file as left as this run wrote it, while the restore had put back the bytes the command read. The restore's
+        temporary file decides it, as for every write: that file is listed as restored, and the Product is as
+        before the command."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+
+            def refuse(_: Path) -> None:
+                raise StdoError("refused by the test")
+
+            def interrupt(_: Path) -> None:
+                raise KeyboardInterrupt
+
+            raised = None
+            # renames: 1 c1.md, 2 c2.md, 3 c/d/x.md refused; the restores, the last first: 4 c2.md, interrupted after
+            # its rename, 5 c1.md
+            with another_hand(before={3: refuse}, after={4: interrupt}) as renames:
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except BaseException as exc:
+                    raised = exc
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing = raised.listing
+            self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"]),
+                             (f"{REQ}/c/d/x.md", [f"{REQ}/c2.md", f"{REQ}/c1.md"], []))
+            self.assertTrue(str(raised).endswith("the Product is as before the command, and a rerun is a first run"))
+            self.assertEqual(len(renames), 5)
+            self.assertEqual(differing(before, every_file(b.root)), [])
 
 
 # --- rc.20's review: an unreadable names record ---------------------------------------------------
