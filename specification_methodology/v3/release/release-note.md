@@ -1,14 +1,133 @@
-# STDO 3.3.0-rc.31
+# STDO 3.3.1-rc.1
 
 Kind: release note
 
-This release belongs to public line **STDO 3.3.0**; the title names the
+This release belongs to public line **STDO 3.3.1**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
 commit and manifest digest and each asset with its digest. Its exact native
-predecessor is the immutable cut `specification_methodology/v3.1.0-rc.3`
-(commit `b2e21ad0a2bab04e59afd5246b990da992417047`), which the version-line
-selector `specification_methodology/v3.1.0` names. Earlier releases remain
+predecessor is the immutable cut `specification_methodology/v3.3.0-rc.31`
+(commit `1e5e757717b4e301b30ee3b955d0307d5cfff627`), which the version-line
+selector `specification_methodology/v3.3.0` names. Earlier releases remain
 immutable.
+
+Repairs since 3.3.0-rc.31 states what this release repairs since
+3.3.0-rc.31. Every other section of this note states what 3.3 changes
+since 3.1.0, for a Product that arrives from a 3.1 release.
+
+## Repairs since 3.3.0-rc.31
+
+This release repairs the manager, Purpose Context and Getting Started of
+3.3.0-rc.31 and changes no standard and no frame. In the manager's
+`check-references`, `record-names` and `retarget`:
+
+- A line ends only at a line feed, a carriage return and a line feed, or a
+  lone carriage return, so a citation after U+2028 or another Unicode
+  separator is checked and reported at the line a text editor shows.
+- A page opens with front matter only where its first line is `---` and
+  each line up to a closing `---` or `...` is a YAML entry, a line indented
+  under one, an item, a comment or a blank line; any other opening `---`
+  is a thematic break, and the citations after it are checked.
+- Where two headings read `Notes`, the second holds the anchor `notes-1`, as
+  GitHub gives it, and a citation of `#notes-1` is a `numbered-anchor`
+  breach.
+- A byte order mark that opens a page is no part of its first line, so the
+  page's anchors resolve, and `retarget` writes the mark back.
+- A package manifest that opens with a byte order mark is read, so the
+  licence it declares makes the licence or notice file beside it
+  third-party text, which the check lists and does not check; 3.3.0-rc.31
+  could not parse that manifest and checked the file as the Product's own.
+- A package manifest that is a symlink below the Product's root, or lies
+  below one, is not read and declares no licence, so the licence or notice
+  file beside it is checked; 3.3.0-rc.31 read the manifest through the
+  symlink and, where the manifest it points to declares a licence, did not
+  check that file.
+- The frame generator's inputs, `standards/frames/FRAME_INPUTS.json`, and
+  the method's member `standards/SPEC_METHOD.md` decide nothing where they
+  are a symlink below the Product's root or lie below one: the README of
+  that `standards` folder has its marked regions checked, and neither the
+  tree that holds the member nor a plugin manifest beside it is taken for
+  the method's own payload. 3.3.0-rc.31 followed the symlink, so its
+  verdict there can differ.
+- A declared surface, and a path a command names, is found only by its
+  names as written, letter case included, on a case-insensitive volume too.
+- A citation of a folder, of a file that is no page or of a page that is
+  not UTF-8 text resolves where it names no fragment, where 3.3.0-rc.31
+  stopped with a defect of the manager; a fragment of a page that cannot
+  be read makes the report invalid, naming the page.
+- A citation whose path runs through a symlink below the Product's root is
+  listed as not resolved, with that reason, and `retarget` lists it as not
+  changed, under the rule `symlink`.
+- `retarget --write` compares each file with the bytes it read just before
+  it replaces it and stops at a file another hand changed, which it leaves
+  as that hand left it. On that and on every other exception inside its
+  writes, an interrupt among them, it decides from the writer's own
+  temporary file which renames happened, restores each file it replaced
+  that still holds what it wrote, lists any whose restore fails too, and
+  exits 2. Its message says that a file is as it was only where the file
+  holds the bytes the command read, and that the Product is as before the
+  command only where every file of its plan does. It names each file it
+  cannot read again so, with the error, and does not take a failed read
+  for another hand's change.
+- `record-names --write` exits 2 and writes nothing where another hand
+  changed the names record after the command read it. Where a failed write
+  leaves a record it cannot read again, it says so, with the error.
+
+In Purpose Context:
+
+- A scoped claim stands on ground digests recomputed from the delivered
+  text, so a stale `GROUNDS.json` refuses the claim.
+- A scoped claim whose record marks it complete over fewer members than its
+  closure is refused.
+- The scoped-claim command runs under the default temporary folder of
+  macOS, which lies under the symlink `/var`.
+- The archive of Purpose Context holds no per-release target of an earlier
+  cut.
+
+In Getting Started,
+[Prerequisites](../plugins/spec/references/GETTING_STARTED.md#prerequisites)
+state that Git must be on the path,
+[New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
+makes the Product's folder a Git repository where it is not one, and the
+block of
+[Monitor And Help Triage](../plugins/spec/references/GETTING_STARTED.md#monitor-and-help-triage)
+lists the tickets with `$STDO_PYTHON`, so it runs on a Mac without `rg`,
+which 3.3.0-rc.31 called.
+
+Known and not repaired in this release:
+
+- A GitHub footnote is read as CommonMark reads it: `[^1]: Ibid.` is a link
+  reference definition, and the check reports it as a dead citation of the
+  file `Ibid.`.
+- `retarget` reads and parses the whole Product before it plans a move,
+  and its time and memory grow with the citations of the page it moves as
+  well, so a dry run that moves a much-cited page can take several times
+  as long as the whole check and hold several times its memory.
+- An edit another process makes between `retarget`'s last comparison of a
+  file and its rename of the new bytes over it is replaced unseen. An
+  interrupt that lands inside the creation of a writer's temporary file
+  leaves that temporary file, `.<name>.<random>.tmp`, in the folder of the
+  file it was to replace, and the command's message does not name it; no
+  other file changes.
+- `retarget`'s write outcomes hold for one writer of a Product at a time.
+  Two runs of one move at once can leave the Product half-moved, its names
+  record recording a move the pages do not hold, which `check-references`
+  reports. A run another hand stopped, one whose restore failed too
+  included, names `stdo check-references --definition <definition>` to run
+  before any rerun, since a rerun of a move another run completed can
+  re-base the moved page's own links again.
+- Five reads still follow a symlink below the Product's root: the reads of
+  a member file inside a `standards` folder that is no symlink, of the
+  names record, and of a `specification` folder or a definition file when
+  one tree is told from another, and `retarget`'s tests of a new place and
+  of a declared move. A names record that is a symlink is read through it,
+  so what it points to decides whether the record is current, and with it
+  the check's verdict.
+- On a very large Product `check-references` can run for hours, and
+  3.3.0-rc.31's manager is no faster; in a three-second sample of one such
+  run, 2513 of 2530 samples were in regular-expression search.
+- A citation whose path runs through a symlink cites no page for the names
+  record, so `record-names` and `retarget` drop a page's names that only
+  such a citation still names.
 
 ## Frames are declarations
 
@@ -176,7 +295,7 @@ admitted work item, in this order:
    not, it installs that basis, which `stdo adopt` reads and refuses when
    it is not installed. From another version line, set
    `constitution.stdo.selector` to this line's selector,
-   `stdo://channels/3.3.0`, by hand, as
+   `stdo://channels/3.3.1`, by hand, as
    [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
    binds it, since `stdo adopt` resolves within the selector's line. Then
    `stdo adopt --definition <definition> --dry-run`,
@@ -724,7 +843,7 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 325,943 words, 80 files |
+| whole payload | 456,324 words, 77 files | 327,193 words, 80 files |
 | `standards/` | 438,528 words, 65 files | 292,174 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,910 words, 15 frames |
 
