@@ -77,15 +77,20 @@ def file_bytes(path: Path) -> bytes | None:
         return None
 
 
-def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None) -> None:
+def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None,
+                replaced: list[Path] | None = None) -> None:
     """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
     and synced, given the file's mode, or for a new file the mode the process's umask gives, then
-    put in its place by one atomic rename. On any failure the temporary file is removed and the file
-    is as it was. A symbolic link is never written through or replaced. With `expected`, the file
-    must hold exactly those bytes, or, with `NO_FILE`, nothing may be at the path: they are compared
-    after the temporary file is synced and just before the rename, so only that comparison and the
-    rename lie between them; a file that holds other bytes, has become a symbolic link, or is there
-    where none was, is not written (`FileChanged`)."""
+    put in its place by one atomic rename. On any failure before the rename the temporary file is
+    removed and the file is as it was. A symbolic link is never written through or replaced. With
+    `expected`, the file must hold exactly those bytes, or, with `NO_FILE`, nothing may be at the
+    path: they are compared after the temporary file is synced and just before the rename, so only
+    that comparison and the rename lie between them; a file that holds other bytes, has become a
+    symbolic link, or is there where none was, is not written (`FileChanged`). With `replaced`, the
+    writer appends `path` to it once its rename has put the new file in place, an exception raised
+    after the rename included, and never where it stopped before the rename: the rename moves the
+    temporary file, whose name only this writer knows, so where it is gone the rename happened. A
+    caller learns from the writer which files it replaced, never from the bytes a file holds."""
     if path.is_symlink():
         if expected is not None:
             raise FileChanged(f"{path} is a symbolic link now, so another hand changed it")
@@ -98,6 +103,7 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
         mode = 0o666 & ~mask
     descriptor, temporary_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     temporary = Path(temporary_name)
+    renaming = False
     try:
         with os.fdopen(descriptor, "wb") as handle:
             handle.write(data)
@@ -109,10 +115,13 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
                 raise FileChanged(f"{path} is there now, where its writer read no file, so another hand wrote it")
         elif expected is not None and file_bytes(path) != expected:
             raise FileChanged(f"{path} does not hold the bytes its writer read, so another hand changed it")
+        renaming = True
         os.replace(temporary, path)
     finally:
-        if temporary.exists():
+        if os.path.lexists(temporary):
             temporary.unlink()
+        elif renaming and replaced is not None:
+            replaced.append(path)
 
 
 def ensure_relative_member(path: str) -> str:

@@ -870,11 +870,12 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
     was computed; otherwise nothing is written. Each write compares the file with those bytes again
     just before its rename, and one that differs is not written. Every exception inside the writes,
     a file another hand changed, a failed write, a refusal, an interrupt or a defect alike, takes the
-    one restore (`_restore`): each file replaced is restored, the last first, where it holds exactly
-    what this run wrote, so a rerun is a first run; `WriteFailure` lists the file that stopped the run
-    and why, each file restored, each not written, each another hand changed since this run wrote it,
-    and, where a restore fails too, each left as this run wrote it with the text of each own link the
-    run re-based there, which a rerun would re-base again."""
+    one restore (`_restore`): each file this run's own rename replaced, as the writer reports it, is
+    restored, the last first, where it holds exactly what this run wrote, so a rerun is a first run;
+    a file whose write stopped before its rename is never restored, whatever it holds. `WriteFailure`
+    lists the file that stopped the run and why, each file restored, each not written, each another
+    hand changed since this run wrote it, and, where a restore fails too, each left as this run wrote
+    it with the text of each own link the run re-based there, which a rerun would re-base again."""
     files = [(path, after[path]) for path in sorted(after) if path not in plan.rebased]
     files += [(path, after[path]) for path in sorted(after) if path in plan.rebased]
     expected = {path: pages.texts[path] for path in after}
@@ -898,27 +899,21 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         if read.get(path) is None or file_bytes(path) != read[path]:
             raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; run the "
                             "command again")
-    done: list[tuple[Path, bytes]] = []
+    written: dict[Path, bytes] = {}
+    # each file this run's own rename replaced, as the writer reports it (`util.write_whole`), one an interrupt
+    # reached after its rename among them; a write stopped before its rename replaced nothing, whatever the file
+    # holds, a file another hand changed among them
+    replaced: list[Path] = []
     index = 0
     try:
         for index, (path, text) in enumerate(files):
             # the page's byte order mark, where it held one, is written back
-            data = _page_model.encode(held[path], text)
-            write_whole(path, data, expected=read[path])
-            done.append((path, data))
+            written[path] = _page_model.encode(held[path], text)
+            write_whole(path, written[path], expected=read[path], replaced=replaced)
     except BaseException as error:
-        path = files[index][0]
-        if len(done) == index:
-            # an interrupt that landed after the rename: the file holds what this run wrote, and is restored too
-            planned = _page_model.encode(held[path], files[index][1])
-            try:
-                replaced = planned != read[path] and file_bytes(path) == planned
-            except OSError:
-                replaced = False
-            if replaced:
-                done.append((path, planned))
-        _restore(bound, plan, done, read, shown, path, error, [shown[other] for other, _ in files[index + 1:]])
-    return [path for path, _ in done if path in after]
+        _restore(bound, plan, [(path, written[path]) for path in replaced], read, shown, files[index][0], error,
+                 [shown[other] for other, _ in files[index + 1:]])
+    return [path for path in replaced if path in after]
 
 
 def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict[Path, bytes],
@@ -964,7 +959,9 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
         message.append("before a rerun, which would re-base them again, write back each own link this run "
                        "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
     if not left and (changed or isinstance(error, FileChanged)):
-        message.append("every other file is as before the command; run the command again once the other hand is done")
+        # another hand acted during the run, so a file this run did not write may hold that hand's change: what
+        # holds is that no file is left as this run wrote it
+        message.append("this run leaves no file as it wrote it; run the command again once the other hand is done")
     elif not left:
         message.append("the Product is as before the command, and a rerun is a first run")
     raise rb.WriteFailure("; ".join(message), {

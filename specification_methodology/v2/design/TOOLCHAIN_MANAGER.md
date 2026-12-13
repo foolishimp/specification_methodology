@@ -289,19 +289,25 @@ naming the page and its reason, as a page that is not UTF-8 does.
   flushes and syncs it and gives it the file's mode; it then reads the file,
   compares it with those bytes, and only then renames the temporary file over
   it. A file that holds other bytes, or is a symlink now, is not written
-  (`util.FileChanged`): the run stops there.
+  (`util.FileChanged`): the run stops there. The writer reports each file its
+  rename replaced (`replaced`), one an exception reached after the rename
+  among them: the rename moves the temporary file, so where that file is gone
+  the rename happened. A write stopped before its rename replaced nothing,
+  whatever bytes the file holds, and no reader infers a rename from them.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
   and a defect of the manager alike. Each file this run replaced is restored,
-  one an interrupt reached after its rename among them, found by holding the
-  bytes this run wrote there, the last first, to the bytes the command read,
-  by the same writer, compared
-  just before its rename with the bytes this run wrote. A file another hand
-  changed since this run wrote it is left as that hand left it and listed as
-  changed since; a file whose restore fails, for any reason, is listed as left
-  rewritten, with the text each own link the run re-based there had. Nothing
-  more is written, and the command exits 2 (`reference_binding.WriteFailure`),
-  naming the file that stopped it and why.
+  as the writer reported it, one an interrupt reached after its rename among
+  them, the last first, to the bytes the command read, by the same writer,
+  compared just before its rename with the bytes this run wrote. A file whose
+  write stopped before its rename, another hand's change among the causes, is
+  not restored: the command names it as that hand left it, or as it was, and
+  lists it nowhere else. A file another hand changed since this run wrote it
+  is left as that hand left it and listed as changed since; a file whose
+  restore fails, for any reason, is listed as left rewritten, with the text
+  each own link the run re-based there had. Nothing more is written, and the
+  command exits 2 (`reference_binding.WriteFailure`), naming the file that
+  stopped it and why.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,
@@ -322,7 +328,8 @@ standard library does not offer. The design takes neither. The reference
 tooling design's operating assumption, that one process writes a Product at a
 time, covers the window. What the comparisons remove is the loss of an edit
 made at any other moment of the run, which lasts from seconds to a minute on a
-large Product.
+large Product. A comparison finds an edit by the bytes it changes, so a write
+of the very bytes a file holds is no edit it can find.
 
 ## Standalone V3 Package
 

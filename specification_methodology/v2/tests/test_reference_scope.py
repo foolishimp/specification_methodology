@@ -14,6 +14,7 @@ rewrite changes only what it is asked to change.
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import errno
 import io
 import itertools
@@ -4743,6 +4744,99 @@ class WriteFaults(unittest.TestCase):
                              (f"{REQ}/c2.md", [f"{REQ}/c2.md", f"{REQ}/c1.md"], []))
             self.assertEqual(differing(before, every_file(b.root)), [])
             self.assertEqual(len(renames), 4)  # c1.md, c2.md, then both restored, the last first
+
+    # T-012, the close review's A1: the restore takes only what the writer reports its own rename replaced.
+
+    @staticmethod
+    def unfailed(b: Bench, old: str, new: str) -> dict[str, bytes]:
+        """Every file as an unfailed run of the move leaves it, run on a copy."""
+        with tempfile.TemporaryDirectory() as other:
+            copy = Path(other) / "product"
+            shutil.copytree(b.root, copy)
+            retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
+            return every_file(copy)
+
+    def test_a_file_another_hand_wrote_as_this_run_would_is_never_restored(self) -> None:
+        """A write stopped by a file another hand changed took the file for one this run replaced where that hand
+        had written exactly the bytes this run planned there: the restore wrote the bytes the command read over the
+        other hand's edit, and the message said it was left as that hand left it. Only a file this run's own rename
+        replaced, as the writer reports it, is restored; a write stopped before its rename, by a file another hand
+        changed or by any other failure, never marks the file written, whatever it holds. The file is named once,
+        as the other hand left it; each file before it is restored, each after it is not written."""
+        real = rt.write_whole
+        for what, at, refuse in (("the first file", 1, False), ("a middle file", 2, False),
+                                 ("the names record", 4, False), ("a middle file, then a refusal", 2, True)):
+            with self.subTest(file=what), tempfile.TemporaryDirectory() as temporary:
+                b, old, new = moved_product(Path(temporary))
+                order = [f"{REQ}/c1.md", f"{REQ}/c2.md", f"{REQ}/c/d/x.md", rb.names_path(b.definition).name]
+                before, end = every_file(b.root), self.unfailed(b, old, new)
+                calls: list[Path] = []
+
+                def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                    calls.append(path)
+                    if len(calls) == at:
+                        # another hand writes there exactly what this run would, before the writer compares it
+                        path.write_bytes(end[path.relative_to(b.root).as_posix()])
+                        if refuse:
+                            raise StdoError("refused by the test")
+                    return real(path, data, *arguments, **keywords)
+
+                raised = None
+                with mock.patch.object(rt, "write_whole", hand):
+                    try:
+                        retarget(b.definition, old, new, write=True)
+                    except Exception as exc:
+                        raised = exc
+                self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+                listing, shown = raised.listing, order[at - 1]
+                self.assertEqual(
+                    (listing["failed"], listing["restored"], listing["not_written"], listing["changed_since"],
+                     listing["left_rewritten"]),
+                    (shown, order[:at - 1][::-1], order[at:], [], []))
+                self.assertEqual(str(raised).count(shown), 1, str(raised))
+                if not refuse:
+                    self.assertTrue(str(raised).startswith(
+                        f"retarget: {shown} changed since this run read it, so it is not written and the run stops; "
+                        "it is as the other hand left it;"), str(raised))
+                    self.assertIn("this run leaves no file as it wrote it", str(raised))
+                after = every_file(b.root)
+                self.assertEqual(after.pop(shown), end[shown])
+                before.pop(shown)
+                self.assertEqual(differing(before, after), [])
+
+    def test_a_second_run_of_the_same_move_leaves_the_first_runs_writes(self) -> None:
+        """Two runs of the same move, the second's first write after the first run has ended: the second run found
+        its first file holding the bytes it would write, took it for its own write and restored it over the first
+        run's, and the Product was left with that file cited the old page. The second run stops at that file and
+        writes nothing; the first run's writes stand, and the check after both passes."""
+        real = rt.write_whole
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            end = self.unfailed(b, old, new)
+            calls: list[Path] = []
+
+            def second(path: Path, data: bytes, *arguments, **keywords) -> None:
+                calls.append(path)
+                if len(calls) == 1:
+                    # the first run, to its end, in a command of its own, with the writer as it is
+                    with mock.patch.object(rt, "write_whole", real):
+                        contextvars.Context().run(retarget, b.definition, old, new, write=True)
+                return real(path, data, *arguments, **keywords)
+
+            raised = None
+            with mock.patch.object(rt, "write_whole", second):
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except Exception as exc:
+                    raised = exc
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing = raised.listing
+            self.assertEqual(
+                (listing["failed"], listing["restored"], listing["not_written"], listing["changed_since"]),
+                (f"{REQ}/c1.md", [], [f"{REQ}/c2.md", f"{REQ}/c/d/x.md", rb.names_path(b.definition).name], []))
+            self.assertEqual(differing(end, every_file(b.root)), [])
+            report = check_as_found(b.definition)
+            self.assertEqual((report["breaches"], report["invalid"]), ([], []))
 
     def test_a_restore_that_fails_lists_exactly_the_files_left_rewritten(self) -> None:
         """F15: where a restore fails too, for any reason, the failure lists exactly the files it left as this run
