@@ -35,8 +35,8 @@ Separately granted Writers perform exact scoped file/Git effects. Existing owner
 authorization persists; routines do not require repeated approval. Reviewers
 assess exact closed subjects without repairing their own assessment targets.
 
-The selected successor cohort is STDO 3.3.0-rc.31 (public line 3.3.0; predecessor
-3.1.0-rc.3). Read releases/3.3.0-rc.31/RELEASE.md for its scope and the exact release record
+The selected successor cohort is STDO 3.3.1-rc.1 (public line 3.3.1; predecessor
+3.3.0-rc.31). Read releases/3.3.1-rc.1/RELEASE.md for its scope and the exact release record
 for qualification/publication standing; version selection alone supplies neither. The root
 stack_release.json and archived five-Product constructor/test families are
 historical contracts only. Preserve immutable releases, original evidence,

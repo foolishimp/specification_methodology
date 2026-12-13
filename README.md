@@ -1,16 +1,16 @@
 # STDO
 
-## STDO 3.3.0: the method, Purpose Context and STDO Skills
+## STDO 3.3.1: the method, Purpose Context and STDO Skills
 
 STDO supplies rules for the software development lifecycle. This release is
-the selected cohort. Exact cut: **3.3.0-rc.31**; public version line: **3.3.0**. The
-[exact release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.31)
+the selected cohort. Exact cut: **3.3.1-rc.1**; public version line: **3.3.1**. The
+[exact release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.1-rc.1)
 ships seven assets: the native manifest, the manager wheel, its constraints,
 its offline runtime for macOS arm64 and CPython 3.13, one archive each for
 Purpose Context and STDO Skills, and the cohort record. The
 [release note](specification_methodology/v3/build_tenants/common/release/release-note.md)
-says what 3.3 changes for a consumer. The [release scope](releases/3.3.0-rc.31/RELEASE.md)
-and [migration guide](releases/3.3.0-rc.31/MIGRATION.md) describe the cut and
+says what 3.3 changes for a consumer. The [release scope](releases/3.3.1-rc.1/RELEASE.md)
+and [migration guide](releases/3.3.1-rc.1/MIGRATION.md) describe the cut and
 how an existing Product moves to it.
 
 The install recipe selects macOS arm64 and CPython 3.13, the platform of the
