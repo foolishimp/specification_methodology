@@ -25,16 +25,15 @@ words, so a ground named before a rename still resolves.
 """
 from __future__ import annotations
 
-import hashlib
 from pathlib import Path
 import re
 import sys
 from typing import Any
 
-# A ground's name and a member's physical lines have one owner, the runtime core, which
-# delivery uses to recompute a scoped claim (GROUNDS PC-G10).
+# A ground's name, a member's physical lines and a ground's text digest have one owner, the
+# runtime core, which delivery uses to recompute a scoped claim (GROUNDS PC-G10).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/stdo-context/scripts"))
-from context_core import ground_name, physical_lines  # noqa: E402
+from context_core import ground_extent, ground_name, physical_lines  # noqa: E402
 
 FIELDS = {"source", "heading", "under", "part", "item"}
 PARTS = {"lead"}
@@ -193,9 +192,7 @@ def resolve(text: str, ground: dict[str, str]) -> dict[str, Any]:
         first, last = _item(lines, first + 1, last, ground["item"])
     while last > first + 1 and not lines[last - 1].strip():
         last -= 1
-    body = "".join(lines[first:last]).encode("utf-8")
-    return {"start_line": first + 1, "end_line": last, "sha256": hashlib.sha256(body).hexdigest(),
-            "bytes": len(body), "text": body.decode("utf-8")}
+    return {"start_line": first + 1, "end_line": last, **ground_extent(lines, first + 1, last)}
 
 
 name_of = ground_name
