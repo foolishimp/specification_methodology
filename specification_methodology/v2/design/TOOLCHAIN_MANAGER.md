@@ -266,15 +266,15 @@ that is one makes the report invalid, a package manifest that is one or lies
 below one declares no licence for the file beside it
 (`reference_binding._declared_licence`), the frame generator's inputs or the
 method's member SPEC_METHOD that is one or lies below one makes no README the
-generator's, whose marked regions are skipped, and no tree or plugin manifest
-the method's payload (`_frame_readme`, `_method_trees`, `_method_package`),
-and a citation of a path through one is listed as not resolved, with that
-reason. This follows PRODUCT_DEFINITION,
-Reference check: "a symlink inside a surface … not read", and "Each destination
-the check reads is resolved, reported, or listed with the reason: as not
-resolved". `retarget` lists each such citation it would otherwise change, and
-each own link of moved text whose path from the new place runs through one,
-under the rule `symlink`, not changed (`reference_binding._citations_through`
+generator's, so the README's marked regions are checked, and no tree or plugin
+manifest the method's payload (`_frame_readme`, `_method_trees`,
+`_method_package`), and a citation of a path through one is listed as not
+resolved, with that reason. This follows PRODUCT_DEFINITION, Reference check:
+"a symlink inside a surface … not read", and "Each destination the check reads
+is resolved, reported, or listed with the reason: as not resolved". `retarget`
+lists each such citation it would otherwise change, and each own link of moved
+text whose path from the new place runs through one, under the rule `symlink`,
+not changed (`reference_binding._citations_through`
 hands them back); no reader takes one for a mention. For the names record such a
 citation cites nothing: the standard does not say whether it still cites the
 page, and the reference tooling design states this as a limit.
@@ -357,9 +357,10 @@ decides by the temporary file, as `retarget` does (`util.renamed`): a write
 that an OSError stops before its rename leaves the record as it was, or, where
 another hand changed it meanwhile, as that hand left it, and the command reads
 the record again to say which, or, where that read fails, that it cannot read
-the record again, with the error, naming no other hand; any other exception, an interrupt among them,
-and one after the rename reach the caller as they are, the record as it was or
-as this run wrote it. It replaces no other file, so nothing is restored.
+the record again, with the error, naming no other hand; any other exception,
+an interrupt among them, and one after the rename reach the caller as they
+are, the record as it was or as this run wrote it. It replaces no other file,
+so nothing is restored.
 
 The window left lies between the comparison's read and the rename: one read of
 the file and one rename, with the new bytes already synced, and no planning or
@@ -376,9 +377,9 @@ one window inside `tempfile.mkstemp`, after the temporary file is created and
 before its name is returned: an interrupt that lands there leaves that
 temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
 file of the Product; the command's message does not know of that file, and
-names none. What the comparisons remove is the loss of an edit made
-at any other moment of the run, which lasts from seconds to a minute on a
-large Product. A comparison finds an edit by the bytes it changes, so a write
+names none. What the comparisons remove is the loss of an edit made at any
+other moment of the run, which lasts from seconds to a minute on a large
+Product. A comparison finds an edit by the bytes it changes, so a write
 of the very bytes a file holds is no edit it can find.
 
 ## Standalone V3 Package
