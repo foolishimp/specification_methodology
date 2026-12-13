@@ -87,10 +87,13 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
     path: they are compared after the temporary file is synced and just before the rename, so only
     that comparison and the rename lie between them; a file that holds other bytes, has become a
     symbolic link, or is there where none was, is not written (`FileChanged`). With `replaced`, the
-    writer appends `path` to it once its rename has put the new file in place, an exception raised
-    after the rename included, and never where it stopped before the rename: the rename moves the
-    temporary file, whose name only this writer knows, so where it is gone the rename happened. A
-    caller learns from the writer which files it replaced, never from the bytes a file holds."""
+    writer appends `path` to it once its rename has put the new file in place, also where an
+    exception follows the rename, and never where it stopped before the rename: the rename moves
+    the temporary file, whose name only this writer knows, so where that file is gone the rename
+    happened, and the writer records it in its `finally`. A caller learns from the writer which
+    files it replaced, never from the bytes a file holds. An interrupt that lands inside that
+    `finally`, after the rename and before the append, goes unreported: no Python code closes that
+    window, since an interrupt can land between any two statements."""
     if path.is_symlink():
         if expected is not None:
             raise FileChanged(f"{path} is a symbolic link now, so another hand changed it")

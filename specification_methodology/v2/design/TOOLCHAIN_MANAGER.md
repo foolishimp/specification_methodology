@@ -291,9 +291,10 @@ naming the page and its reason, as a page that is not UTF-8 does.
   it. A file that holds other bytes, or is a symlink now, is not written
   (`util.FileChanged`): the run stops there. The writer reports each file its
   rename replaced (`replaced`), one an exception reached after the rename
-  among them: the rename moves the temporary file, so where that file is gone
-  the rename happened. A write stopped before its rename replaced nothing,
-  whatever bytes the file holds, and no reader infers a rename from them.
+  among them, save the window named below: the rename moves the temporary
+  file, so where that file is gone the rename happened. A write stopped before
+  its rename replaced nothing, whatever bytes the file holds, and no reader
+  infers a rename from them.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
   and a defect of the manager alike. Each file this run replaced is restored,
@@ -326,10 +327,14 @@ and Git do not, or an atomic exchange of two names (Linux `renameat2` with
 `RENAME_EXCHANGE`, macOS `renamex_np` with `RENAME_SWAP`), which Python's
 standard library does not offer. The design takes neither. The reference
 tooling design's operating assumption, that one process writes a Product at a
-time, covers the window. What the comparisons remove is the loss of an edit
-made at any other moment of the run, which lasts from seconds to a minute on a
-large Product. A comparison finds an edit by the bytes it changes, so a write
-of the very bytes a file holds is no edit it can find.
+time, covers the window. An interrupt has a second window, between the rename
+and the writer's report of it: one that lands there leaves that file as this
+run wrote it, neither restored nor listed, and no Python code closes it, since
+an interrupt can land between any two statements. What the comparisons remove
+is the loss of an edit made at any other moment of the run, which lasts from
+seconds to a minute on a large Product. A comparison finds an edit by the
+bytes it changes, so a write of the very bytes a file holds is no edit it can
+find.
 
 ## Standalone V3 Package
 
