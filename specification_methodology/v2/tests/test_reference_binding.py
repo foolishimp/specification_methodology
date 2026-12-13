@@ -923,6 +923,30 @@ class GeneratedPlaces(unittest.TestCase):
             )
 
 
+    def test_generator_inputs_through_a_symlink_make_no_generated_region(self) -> None:
+        """T-012's third recheck, N1: a `standards/frames` folder that was a symlink below the root made the
+        README beside it the generator's, by a stat through the symlink, so its marked regions were skipped while
+        the report listed `frames` as not read. Inputs through a symlink, out of the root or in it, are no inputs:
+        the README's regions are checked, as where no `frames` folder is."""
+        readme = ("# Standards\n\n<!-- frame-common:start -->\nSee §4.\n<!-- frame-common:end -->\n"
+                  "Outside, see §5.\n")
+        for case in ("out of the root", "in the root"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                definition = product(root)
+                inputs = Path(temporary) / "elsewhere" if case == "out of the root" else root / "build_tenants/inputs"
+                write(inputs / "FRAME_INPUTS.json", "{}\n")
+                write(root / "build_tenants/main/design/standards/README.md", readme)
+                (root / "build_tenants/main/design/standards/frames").symlink_to(inputs)
+                report = check_references(definition)
+                self.assertIn({"path": "build_tenants/main/design/standards/frames", "reason": "symlink"},
+                              report["not_read"])
+                self.assertEqual([(path, line, text) for path, line, _, text in lines_of(report)
+                                  if path.endswith("standards/README.md")],
+                                 [("build_tenants/main/design/standards/README.md", 4, "§4"),
+                                  ("build_tenants/main/design/standards/README.md", 6, "§5")])
+
+
 class PlacesByKind(unittest.TestCase):
     def test_binding_places_and_release_records_hold_exact_values_not_positions(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -4605,6 +4629,40 @@ class ThePayloadAsAProduct(unittest.TestCase):
                 ("payload/plugins/spec/vendor/x/.claude-plugin/plugin.json", "release-version"),
                 ("payload/standards/frames/FRAME_INPUTS.json", "content-digest"),
             ])
+
+
+    def test_a_standards_folder_through_a_symlink_holds_no_payload(self) -> None:
+        """T-012's third recheck, N1's other stats: a `standards` folder that is a symlink below the root, holding
+        SPEC_METHOD, made the surface beside it the method's payload tree and a plugin manifest beside it the
+        method's own, each by a stat through the symlink, so the method's version in that manifest was exempt and
+        a member citation was taken for one of the payload's standards, through the symlink. Such a folder holds no payload: the report is as where
+        no `standards` folder is, but for listing the symlink as not read; a real folder still holds it."""
+        def report_of(layout: str) -> dict:
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                definition = product(root)
+                design = root / "build_tenants/main/design"
+                write(design / "notes.md", "# Notes\n\nAs SPEC_METHOD, No such section requires.\n")
+                write(design / "plugins/p/.claude-plugin/plugin.json",
+                      json.dumps({"name": "p", "version": "1.0.0"}, indent=2) + "\n")
+                member = "# Spec Method\n\n## Reference binding\n\nThe rule.\n"
+                if layout == "symlink":
+                    write(Path(temporary) / "elsewhere/SPEC_METHOD.md", member)
+                    (design / "standards").symlink_to(Path(temporary) / "elsewhere")
+                elif layout == "folder":
+                    write(design / "standards/SPEC_METHOD.md", member)
+                record_names(definition, write=True)
+                return check_references(definition)
+
+        none, linked, folder = report_of("none"), report_of("symlink"), report_of("folder")
+        self.assertIn(("build_tenants/main/design/plugins/p/.claude-plugin/plugin.json", "release-version"),
+                      [(path, kind) for path, _, kind, _ in lines_of(none)])
+        self.assertNotIn(("build_tenants/main/design/plugins/p/.claude-plugin/plugin.json", "release-version"),
+                         [(path, kind) for path, _, kind, _ in lines_of(folder)])
+        self.assertEqual(linked["not_read"], none["not_read"] + [
+            {"path": "build_tenants/main/design/standards", "reason": "symlink"}])
+        self.assertEqual((lines_of(linked), linked["invalid"], linked["citations_unresolved"]),
+                         (lines_of(none), none["invalid"], none["citations_unresolved"]))
 
 
 class LabelsUnderAHeading(unittest.TestCase):

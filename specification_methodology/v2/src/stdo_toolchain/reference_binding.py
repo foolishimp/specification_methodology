@@ -1677,11 +1677,14 @@ def _declared_licence(path: Path, root: Path | None) -> bool:
     return False
 
 
-def _frame_readme(path: Path) -> bool:
+def _frame_readme(path: Path, root: Path | None) -> bool:
     """Whether a page is the frame generator's README, where it writes its marked regions:
-    `standards/README.md` beside the generator's inputs, `standards/frames/FRAME_INPUTS.json`."""
+    `standards/README.md` beside the generator's inputs, `standards/frames/FRAME_INPUTS.json`.
+    Inputs that are a symlink below the Product's root, or lie below one, are no inputs, since no
+    reader follows it (`_through_symlink`)."""
+    inputs = path.parent / "frames" / "FRAME_INPUTS.json"
     return (path.name == "README.md" and path.parent.name == "standards"
-            and (path.parent / "frames" / "FRAME_INPUTS.json").is_file())
+            and not _through_symlink(inputs, root) and inputs.is_file())
 
 
 def _copies_held(kind: str, value: str, held: frozenset[str]) -> bool:
@@ -1958,14 +1961,16 @@ def _method_paths(line: str, repository: str) -> list[str]:
     return [match.group(0) for match in re.finditer(pattern, line)]
 
 
-def _method_package(page: Path) -> bool:
+def _method_package(page: Path, root: Path | None = None) -> bool:
     """Whether a package manifest is a plugin's of the method's own payload,
     `plugins/<plugin>/.claude-plugin/plugin.json` or `.codex-plugin`, beside the `standards/`
-    that holds the method's member SPEC_METHOD."""
+    that holds the method's member SPEC_METHOD, which no symlink below the Product's root gives
+    (`_through_symlink`)."""
     if not (page.name == "plugin.json" and page.parent.name in _PLUGIN_DIRECTORIES):
         return False
     plugins = page.parent.parent.parent
-    return plugins.name == "plugins" and (plugins.parent / "standards" / METHOD_MEMBER).is_file()
+    member = plugins.parent / "standards" / METHOD_MEMBER
+    return plugins.name == "plugins" and not _through_symlink(member, root) and member.is_file()
 
 
 def scan_page(
@@ -1986,6 +1991,7 @@ def scan_page(
     definition: bool = False,
     domain: _Domain | None = None,
     repository: str = "",
+    root: Path | None = None,
 ) -> list[Breach]:
     """Every breach in one page's text, after its place's exemptions.
 
@@ -1994,7 +2000,8 @@ def scan_page(
     place the method's release identity is a breach except at the basis, which
     only a Product Definition (`definition`) holds. With a `domain`, domain text is not
     reported, and a JSON string that is a one-part `v` and a number alone, such as `"v1"`, is
-    a token unless its key's words name a version.
+    a token unless its key's words name a version. `root`, the Product's root, is where no
+    symlink below it is followed.
     """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
@@ -2005,7 +2012,7 @@ def scan_page(
     is_json = page is not None and page.suffix == ".json"
     # the method's own package manifest, in its payload, is the binding place of the method's
     # own version, as any Product's package manifest is of its own
-    method_package = place == "binding-place" and page is not None and _method_package(page)
+    method_package = place == "binding-place" and page is not None and _method_package(page, root)
     is_markdown = page is None or _markdown(page)
     # a code file, its comments included, is code: only exact values are reported in it
     is_code = page is not None and page.suffix.lower() in _CODE_SUFFIXES
@@ -3638,10 +3645,13 @@ def _page_citations(
 
 def _method_trees(bound: Surfaces | None) -> list[Path]:
     """The trees on the declared surfaces that hold the method's payload, each a
-    directory whose `standards/` holds SPEC_METHOD.md: the method's own source project."""
+    directory whose `standards/` holds SPEC_METHOD.md, which no symlink below the Product's root
+    gives (`_through_symlink`): the method's own source project."""
     trees: list[Path] = []
     for _, path in bound.surfaces if bound is not None else ():
-        if path.is_dir() and (path / "standards" / METHOD_MEMBER).is_file() and path not in trees:
+        member = path / "standards" / METHOD_MEMBER
+        if (path.is_dir() and not _through_symlink(member, bound.root) and member.is_file()
+                and path not in trees):
             trees.append(path)
     return trees
 
@@ -4485,7 +4495,7 @@ def _skip_lines(bound: Surfaces, path: Path, page: "_page.Page") -> set[int]:
     generator in its README, and the bootstrap block in a declared bootstrap target, each only in
     the form its writer writes."""
     skip: set[int] = set()
-    if _frame_readme(path):
+    if _frame_readme(path, bound.root):
         for start, end in GENERATED_REGION_MARKERS:
             skip |= page.region(start, end)
     if path in bound.bootstrap_targets:
@@ -6344,6 +6354,7 @@ def check_references(
                 definition=path in bound.definitions,
                 domain=domain,
                 repository=bound.method_repository,
+                root=bound.root,
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             every, ambiguous, linked = _citations_through(bound, pages, path, basis_root, member, targets)

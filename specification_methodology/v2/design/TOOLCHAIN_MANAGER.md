@@ -264,8 +264,12 @@ surface is not yet written on every host. No symlink below the root is followed
 or read: the walker lists one as not read, a declared surface or located page
 that is one makes the report invalid, a package manifest that is one or lies
 below one declares no licence for the file beside it
-(`reference_binding._declared_licence`), and a citation of a path through one
-is listed as not resolved, with that reason. This follows PRODUCT_DEFINITION,
+(`reference_binding._declared_licence`), the frame generator's inputs or the
+method's member SPEC_METHOD that is one or lies below one makes no README the
+generator's, whose marked regions are skipped, and no tree or plugin manifest
+the method's payload (`_frame_readme`, `_method_trees`, `_method_package`),
+and a citation of a path through one is listed as not resolved, with that
+reason. This follows PRODUCT_DEFINITION,
 Reference check: "a symlink inside a surface … not read", and "Each destination
 the check reads is resolved, reported, or listed with the reason: as not
 resolved". `retarget` lists each such citation it would otherwise change, and
