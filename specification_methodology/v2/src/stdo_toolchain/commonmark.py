@@ -29,6 +29,7 @@ space and a CR alone as LF, so each offset and each line it gives is the page's 
 
 from __future__ import annotations
 
+import bisect
 import functools
 import html
 import re
@@ -329,6 +330,7 @@ class _Placer:
                                 f"{number + 1}")
             self.pieces.append((at, starts[number] + column, len(part)))
             at += len(part) + 1
+        self.starts = [piece[0] for piece in self.pieces]
 
     @staticmethod
     def _column(line: str, part: str, trimmed: bool, heading: bool) -> int | None:
@@ -345,7 +347,11 @@ class _Placer:
         return None
 
     def __call__(self, offset: int) -> int:
-        for at, page, length in self.pieces:
+        # the pieces stand in order and apart, each a line of the block: the one that can hold the
+        # offset is the last that opens at or before it
+        index = bisect.bisect_right(self.starts, offset) - 1
+        if index >= 0:
+            at, page, length = self.pieces[index]
             if at <= offset <= at + length:
                 return page + max(0, offset - at)
         raise StdoError("markdown: an offset of a block could not be placed")

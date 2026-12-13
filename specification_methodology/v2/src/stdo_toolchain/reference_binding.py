@@ -123,6 +123,7 @@ find the basis's standards.
 
 from __future__ import annotations
 
+import bisect
 import difflib
 import functools
 import hashlib
@@ -417,12 +418,34 @@ _IDENTIFIER_WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+")
 # ("such as `git version 2.50.1`") and an opening quote before the value; in a list
 # of examples in code spans, each one ("such as `Python 3.13`, `SQLite 3.45` or
 # `Larder 1.0`").
+_EXAMPLE_WORDS = r"(?:\bsuch as|\bfor example,?|\bfor instance,?|\be\.g\.,?)"
 _EXAMPLE_BEFORE = re.compile(
-    r"(?:\bsuch as|\bfor example,?|\bfor instance,?|\be\.g\.,?)\s+"
+    _EXAMPLE_WORDS + r"\s+"
     r"(?:`[^`\n]+`(?:,\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+))*"
     r"(?:[`'\"(]?[\w./:-]+\s+){0,2}[`'\"(]?$",
     re.IGNORECASE,
 )
+# Where an example of a form may open: each place its introducing words stand.
+_EXAMPLE_OPENING = re.compile(r"(?=" + _EXAMPLE_WORDS + r")", re.IGNORECASE)
+
+
+@functools.lru_cache(maxsize=1024)
+def _example_openings(text: str) -> tuple[int, ...]:
+    """Each place in `text` where the words that introduce an example stand, in order."""
+    return tuple(match.start() for match in _EXAMPLE_OPENING.finditer(text))
+
+
+def _example_before(text: str, end: int) -> bool:
+    """Whether an example of a form ends at `end`: `_EXAMPLE_BEFORE.search(text[:end])`. A match opens where
+    its introducing words stand, so only those places are tried, each with `end` as the text's end; the
+    character before each is read as before, and no copy of the text is made."""
+    openings = _example_openings(text)
+    for index in range(bisect.bisect_right(openings, end) - 1, -1, -1):
+        if _EXAMPLE_BEFORE.match(text, openings[index], end):
+            return True
+    return False
+
+
 # The exact values a binding place holds, for telling an example from a copy.
 _HELD_VERSION = re.compile(r"(?<![\w.])v?(\d+\.\d+\.\d+(?:-rc\.\d+)?)(?![\w]|\.\d)")
 _HELD_DIGEST = re.compile(r"(?<![0-9a-fA-F])(?:[0-9a-f]{64}|[0-9a-f]{40})(?![0-9a-fA-F])")
@@ -869,6 +892,23 @@ def _owner_before(before: str, version: bool, having: bool = True) -> str | None
     return None
 
 
+_SPACE = re.compile(r"\s")
+
+
+def _words_before(text: str, end: int, count: int = 8) -> int:
+    """Where `_owner_before` may start reading the text before `end` and find the words it finds in
+    `text[:end]`: after white space, with `count` words or more after it, or the text's start. No word of
+    `_WORD_TOKEN` holds white space, so the words after white space are the text's last words, and the
+    owner is read from the last five."""
+    start = max(0, end - 64 * count)
+    while start:
+        space = _SPACE.search(text, start, end)
+        if space is not None and len(_WORD_TOKEN.findall(text, space.end(), end)) >= count:
+            return space.end()
+        start = max(0, start - (end - start))
+    return 0
+
+
 def _appositive_owner(text: str, start: int, end: int) -> str | None:
     """A version's owner set off by commas: "the harbour bylaws of 2019, revision 3,"."""
     if not re.match(r"\s*,", text[end:]):
@@ -881,9 +921,28 @@ def _appositive_owner(text: str, start: int, end: int) -> str | None:
     return owner["owner"] if owner else None
 
 
+_SENTENCE_END = re.compile(r"[.!?](?:\s+|$)")
+
+
+def _sentence_start(text: str, end: int) -> int:
+    """Where the last sentence of `text[:end]` opens: the last piece `_SENTENCE_END` splits `text[:end]`
+    into is `text[_sentence_start(text, end):end]`. A sentence's end opens with a mark no white space it
+    holds can be, so each end a window finds is the text's own, and the last of them is the text's last."""
+    start = end
+    while True:
+        start = max(0, start - 256 if start == end else 2 * start - end)
+        last = None
+        for last in _SENTENCE_END.finditer(text, start, end):
+            pass
+        if last is not None:
+            return last.end()
+        if start == 0:
+            return 0
+
+
 def _counted(text: str, start: int, part: str) -> bool:
     """Whether the sentence before a numbered part counts parts of its name: "in two steps"."""
-    sentence = re.split(r"[.!?](?:\s+|$)", text[:start])[-1]
+    sentence = text[_sentence_start(text, start):start]
     name = part.lower()
     return re.search(
         r"(?i)\b(?:\d+|" + "|".join(sorted(_NUMBER_WORDS)) + r")\s+" + re.escape(name) + r"s\b", sentence
@@ -981,7 +1040,7 @@ def _domain_text(pattern: re.Pattern[str], text: str, match: re.Match[str], doma
     if owner == "":
         return False
     if owner is None:
-        owner = _owner_before(text[:start], version)
+        owner = _owner_before(text[_words_before(text, start):start], version)
     if owner is None and version:
         owner = _appositive_owner(text, start, end)
     if owner is None:
@@ -1722,13 +1781,39 @@ _MEMBER_BEFORE = re.compile(r"(?<![\w./#-])`?([A-Z][A-Z0-9_]+)(?:\.md)?`?(?:['â€
 _METHOD_BEFORE = re.compile(r"(?i)(?:(?<![A-Za-z0-9])stdo(?:%2F|/|[-_ ])|\bbasis[ \t]+)v?$")
 
 
+def _method_before(text: str, end: int) -> bool:
+    """Whether the method is named directly before `end`: `_METHOD_BEFORE.search(text[:end])`. A match ends
+    at `end`, or before a line end there, and holds at most eight characters, or the word basis, a run of
+    spaces and tabs and one more character: the search starts where the longest could, with `end` as the
+    text's end, and reads the character before each place as before."""
+    start = end - 1 if end and text[end - 1] == "\n" else end
+    start = max(0, start - 1)
+    while start and text[start - 1] in " \t":
+        start -= 1
+    return _METHOD_BEFORE.search(text, max(0, start - 8), end) is not None
+
+
 # A member's name after the word section and its number, "section 9 of SPEC_METHOD".
 _MEMBER_AFTER = re.compile(r"[ \t]+of[ \t]+`?([A-Z][A-Z0-9_]+)(?:\.md)?`?(?![\w-])")
 
 
-def _listed_member_before(before: str, domain: _Domain | None) -> bool:
-    """Whether a member the basis lists stands directly before a section's number or word."""
-    match = _MEMBER_BEFORE.search(before)
+# Every character a match of `_MEMBER_BEFORE` holds.
+_MEMBER_BEFORE_HOLDS = frozenset("`ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.md'â€™s, \t")
+
+
+def _member_before(text: str, end: int) -> re.Match[str] | None:
+    """`_MEMBER_BEFORE.search(text[:end])`, the same match: a match ends at `end`, or before a line end there,
+    and holds only `_MEMBER_BEFORE_HOLDS`, so the search starts where the run of those characters before it
+    starts, with `end` as the text's end, and reads the character before each place as before."""
+    start = end - 1 if end and text[end - 1] == "\n" else end
+    while start and text[start - 1] in _MEMBER_BEFORE_HOLDS:
+        start -= 1
+    return _MEMBER_BEFORE.search(text, start, end)
+
+
+def _listed_member_before(text: str, end: int, domain: _Domain | None) -> bool:
+    """Whether a member the basis lists stands directly before `end`, a section's number or word."""
+    match = _member_before(text, end)
     return bool(match) and domain is not None and domain.members is not None and match[1] in domain.members
 
 
@@ -1754,9 +1839,9 @@ def _copies_exactly(value: str, held: frozenset[str]) -> bool:
 def _version_note(value: str, text: str, start: int, held: frozenset[str]) -> bool:
     """Whether a version is a note: it names no release of the method and copies no value a
     binding place holds, so whose version it is rests on what the words mean."""
-    if _METHOD_VERSION_NAME.match(value) or _METHOD_BEFORE.search(text[:start]):
+    if _METHOD_VERSION_NAME.match(value) or _method_before(text, start):
         return False
-    named = {_release_version(match[1]) for match in _METHOD_RELEASE_VERSION.finditer(text)}
+    named = _method_versions(text)
     if _release_version(value) in named or any(_release_version(found) in named for found in re.findall(
             r"\d+[._]\d+(?:[._]\d+)?(?:-?rc[._]?\d+)?", value)):
         return False
@@ -1849,6 +1934,7 @@ def _scan_found(
             version(match.group("value"), match.start("value"))
     masked =_UUID.sub(lambda match: "-" * len(match.group(0)), text)
     long_digests = [match.span() for match in _DIGEST64.finditer(masked)]
+    digest_starts = [start for start, _ in long_digests]
     for match in _DIGEST64.finditer(masked):
         found.append(("content-digest", match.group(0), match.start(), False))
     for match in _COMMIT40.finditer(masked):
@@ -1859,7 +1945,7 @@ def _scan_found(
         if (
             re.search(r"\d", value)
             and re.search(r"[a-f]", value)
-            and not any(start <= match.start() < end for start, end in long_digests)
+            and not _in_spans(long_digests, digest_starts, match.start())
         ):
             # a short one is a digest by its form only where it opens a held value or its line
             # names a method release
@@ -1869,7 +1955,7 @@ def _scan_found(
         for match in pattern.finditer(text):
             if not _domain_text(pattern, text, match, domain):
                 found.append(("section-number", match.group(0), match.start(),
-                              not (_listed_member_before(named[: match.start()], domain)
+                              not (_listed_member_before(named, match.start(), domain)
                                    or _listed_member_after(named, match.end(), domain))))
     for match in _BARE_SECTION.finditer(text):
         found.append(("section-number", match.group("position"), match.start("position"), True))
@@ -1908,10 +1994,17 @@ def _scan_found(
         for kind, value, start, note in found
         if not (
             kind in EXACT_VALUE_KINDS
-            and _EXAMPLE_BEFORE.search(text[:start])
+            and _example_before(text, start)
             and not _copies_held(kind, value, held)
         )
     ]
+
+
+def _in_spans(spans: list[tuple[int, int]], starts: list[int], position: int) -> bool:
+    """Whether `position` falls inside one of `spans`, which stand apart and in order, `starts` their
+    starts: `any(start <= position < end for start, end in spans)`."""
+    index = bisect.bisect_right(starts, position) - 1
+    return index >= 0 and position < spans[index][1]
 
 
 def _named_version(
@@ -2132,12 +2225,10 @@ def scan_page(
             breaches.append(Breach(shown, number, kind, value, False, advice, True))
     # a note that a breach repeats at its line, as a member's section number the line alone reads
     # without its member, is reported once, as the breach
+    repeated = {(other.line, other.kind, other.text) for other in breaches if not other.note}
     breaches = [
         breach for breach in breaches
-        if not (breach.note and any(
-            not other.note and other.line == breach.line and other.kind == breach.kind and other.text == breach.text
-            for other in breaches
-        ))
+        if not (breach.note and (breach.line, breach.kind, breach.text) in repeated)
     ]
     if not is_json:
         breaches.sort(key=lambda breach: breach.line)
@@ -2245,7 +2336,7 @@ def _wrapped_positions(
                     else:
                         named = written if len(written) == len(joined) else joined
                         note = not (pattern is _SECTION_WORD
-                                    and _listed_member_before(named[: match.start()], domain))
+                                    and _listed_member_before(named, match.start(), domain))
                         if note and pattern is _SECTION_WORD and _listed_member_after(named, match.end(), domain):
                             # "section 9 of" and the member, which may open the next line
                             note = False
@@ -2253,7 +2344,7 @@ def _wrapped_positions(
                             last = max(number for offset, number in starts if offset < after.end())
                         elif not note:
                             # the member that names the section may end the line before
-                            before = _MEMBER_BEFORE.search(named[: match.start()])
+                            before = _member_before(named, match.start())
                             first = max(number for offset, number in starts if offset <= before.start(1))
                     if first != last:
                         at = max(number for offset, number in starts if offset <= match.start(group))
@@ -3753,6 +3844,13 @@ def _release_version(value: str) -> str:
     return re.sub(r"-?rc[._]?(\d+)$", r"-rc.\1", value.removeprefix("v").replace("_", "."))
 
 
+@functools.lru_cache(maxsize=1024)
+def _method_versions(text: str) -> frozenset[str]:
+    """The versions of the method's releases a text names (`_METHOD_RELEASE_VERSION`), as
+    `_release_version` writes them: one reading of the text, which each value found in it asks."""
+    return frozenset(_release_version(match[1]) for match in _METHOD_RELEASE_VERSION.finditer(text))
+
+
 # The advice for an exact value, by whose value it is: the method's release, a value a
 # binding place of this Product holds, or a version of a third party or of this Product
 # that no binding place holds yet.
@@ -3790,7 +3888,7 @@ def _method_release(kind: str, value: str, segment: str, basis_values: frozenset
     digest that equals the basis's or stands in a segment naming a method release."""
     if kind == "version-in-name":
         return bool(_METHOD_RELEASE_NAME.search(value))
-    named = {_release_version(match[1]) for match in _METHOD_RELEASE_VERSION.finditer(segment)}
+    named = _method_versions(segment)
     if kind == "release-version":
         version = _release_version(value)
         return version in basis_values or version in named
@@ -6420,12 +6518,17 @@ def check_references(
                     for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets, withdrawn)
                 )
         found.extend(Breach(shown, *item) for item in doubles.get(path, ()))
-        found = [
-            _located_advice(breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
-                            heading_map, bound.method_repository, basis_root, path, moved,
-                            _paragraph_after(read, breach.line), _paragraph_before(read, breach.line))
-            for breach in found
-        ]
+        # the paragraph around a line, read once for each line a breach stands on: a long line holds
+        # many breaches, and each read copies the line
+        around: dict[int, tuple[str, str]] = {}
+        located: list[Breach] = []
+        for breach in found:
+            if breach.line not in around:
+                around[breach.line] = (_paragraph_after(read, breach.line), _paragraph_before(read, breach.line))
+            located.append(_located_advice(
+                breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
+                heading_map, bound.method_repository, basis_root, path, moved, *around[breach.line]))
+        found = located
         found.sort(key=lambda breach: breach.line)
         breaches.extend(found)
 

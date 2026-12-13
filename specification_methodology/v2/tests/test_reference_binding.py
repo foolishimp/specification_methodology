@@ -9136,5 +9136,89 @@ class PageModel(unittest.TestCase):
             self.assertEqual((report["breaches"], report["invalid"]), ([], []))
 
 
+class LongPagesInTime(unittest.TestCase):
+    """T-013, item 1: the check did not finish on a Product of 612 Markdown pages whose generated pages hold a JSON
+    file of a million lines in one paragraph and an HTML page with a line of 17.6 million characters.
+    Readings grew with the square of a page: placing each inline item of a paragraph, keeping a note no
+    breach repeats, reading the text before each value found on a line, and reading the paragraph around
+    each breach. Each test reads a small page of that shape, which took seconds before the repair and
+    takes a fraction of one after; the bound stands far from both."""
+
+    BOUND = 2.0  # seconds
+
+    def timed(self, call: Any) -> tuple[float, Any]:
+        import time
+        start = time.perf_counter()
+        result = call()
+        return time.perf_counter() - start, result
+
+    def test_each_inline_item_of_a_long_paragraph_is_placed_by_search(self) -> None:
+        """A paragraph of 8,000 lines, each with a link and a code span: each item's offset was placed
+        by walking the paragraph's lines from its first."""
+        from stdo_toolchain import commonmark
+        text = "A paragraph opens.\n" + "".join(f"See [a{n}](b{n}.md) and `c{n}` here.\n" for n in range(8000))
+        commonmark.parse.cache_clear()
+        took, page = self.timed(lambda: commonmark.parse(text))
+        last = page.links[-1]
+        self.assertEqual((len(page.links), len(page.code_spans)), (8000, 8000))
+        self.assertEqual(text[last.span[0]:last.span[1]], "b7999.md")
+        self.assertLess(took, self.BOUND)
+
+    def test_notes_no_breach_repeats_are_kept_by_one_reading(self) -> None:
+        """16,000 notes on one line: each note was compared with every report of the page."""
+        took, found = self.timed(lambda: scan_page("Read the first row, " * 16000 + "\n"))
+        self.assertEqual((len(found), all(breach.note for breach in found)), (16000, True))
+        self.assertLess(took, self.BOUND)
+
+    def test_the_text_before_each_value_on_a_long_line_is_read_by_search(self) -> None:
+        """A long line of versions and section numbers of a listed member, one of numbered parts a
+        sentence counts, and one of digests and short hexadecimal words: for each value, the text before
+        it on its line was copied and searched from its start, for the method's name, an example's words,
+        a member's name, the owner's words and the sentence it stands in, and each short word was compared
+        with every digest of its line."""
+        domain = reference_binding._Domain(names=frozenset({"harbour guide"}), product="Larder",
+                                           members=frozenset({"SPEC_METHOD"}))
+        lines = {
+            "versions": ("The method 3.0.4, 3.0.5 and v1.2.3 in SPEC_METHOD § 3 and SPEC_METHOD section 4. " * 1800,
+                         "release-version", 5400),
+            "counted parts": ("In two steps, step 5 ends. " * 10000, "ordinal", 0),
+            "digests": (("0123456789abcdef" * 4 + " ") * 4000 + "1a2b3c4 " * 32000, "content-digest", 36000),
+        }
+        for name, (line, kind, reported) in lines.items():
+            with self.subTest(line=name):
+                text = "# Long\n\n" + line + "\n"
+                took, found = self.timed(lambda: scan_page(text, page=Path("long.md"), domain=domain))
+                self.assertEqual(sum(breach.kind == kind for breach in found), reported)
+                self.assertLess(took, self.BOUND)
+
+    def test_the_paragraph_around_a_line_is_read_once_for_its_breaches(self) -> None:
+        """Each breach's advice read the paragraph around its line, which copies the line: on the HTML
+        page, 143,000 breaches on a line of 17.6 million characters each copied it. On a page this small
+        the copies stay in the processor's cache and take little time, so the readings are counted: one
+        for each line a breach stands on."""
+        from unittest import mock
+        readings: collections.Counter[tuple[str, int]] = collections.Counter()
+
+        def counted(name: str) -> Any:
+            read = getattr(reference_binding, name)
+
+            def reading(page: Any, number: int) -> str:
+                readings[(name, number)] += 1
+                return read(page, number)
+            return reading
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / f"{REQUIREMENTS}/digests.md", "# Digests\n\nThe values follow.\n"
+                  + ("0123456789abcdef" * 4 + " 1a2b3c4 ") * 2000 + "\nThe end.\n")
+            with mock.patch.object(reference_binding, "_paragraph_before", counted("_paragraph_before")), \
+                    mock.patch.object(reference_binding, "_paragraph_after", counted("_paragraph_after")):
+                took, report = self.timed(lambda: check_as_found(definition))
+        self.assertEqual((report["breach_count"], report["note_count"]), (2000, 2000))
+        self.assertEqual(readings, {("_paragraph_before", 4): 1, ("_paragraph_after", 4): 1})
+        self.assertLess(took, self.BOUND)
+
+
 if __name__ == "__main__":
     unittest.main()
