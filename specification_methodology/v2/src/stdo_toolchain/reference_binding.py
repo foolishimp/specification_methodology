@@ -2928,6 +2928,10 @@ class Citation:
     rooted: bool = False
 
 
+# a cited target's states beside those `page` names: a readable page, a file that is no page
+_PAGE, _FILE = "page", "file"
+
+
 @dataclass
 class _Targets:
     """The anchors of cited pages: each heading's anchor, each declared id (an
@@ -2960,6 +2964,8 @@ class _Targets:
     # pages read as these texts rather than from disk: `stdo retarget` reads the pages as its
     # rewrites leave them before it writes, so its dry run and its write read the same text
     texts: dict[Path, str] = field(default_factory=dict)
+    # each cited target's state (`state`), decided once a run
+    states: dict[Path, str] = field(default_factory=dict)
 
     def exists(self, path: Path) -> bool:
         """Whether a file or folder is there by its name as written (`_exists`)."""
@@ -2975,15 +2981,29 @@ class _Targets:
         read = _page.read(path)
         return read if isinstance(read, _page.Page) else None
 
+    def state(self, path: Path) -> str:
+        """What a cited target is, decided once a run: absent (a path through a symlink below the
+        root among them, which is not followed), a folder, a file that is no page, a readable page,
+        or the reason a page that is there cannot be read."""
+        if path not in self.states:
+            if path in self.texts:
+                state = _PAGE
+            elif not self.exists(path) or _through_symlink(path, self.root):
+                state = _page.ABSENT
+            elif not _page_target(path):
+                state = _page.FOLDER if path.is_dir() else _FILE
+            else:
+                read = _page.read(path)
+                state = (_PAGE if isinstance(read, _page.Page) else read.why if read.why in (_page.FOLDER, _page.ABSENT)
+                         else _not_a_page_reason(read, True)[0])
+            self.states[path] = state
+        return self.states[path]
+
     def unreadable(self, path: Path) -> str | None:
         """Why a page that is there cannot be read: not UTF-8 text, or a NUL byte; None for any
         other target, absent, a folder, a file that is no page or a readable page."""
-        if path in self.texts or not _page_target(path) or not self.exists(path):
-            return None
-        read = _page.read(path)
-        if isinstance(read, _page.NotAPage) and read.why in (_page.NUL, _page.NOT_UTF8):
-            return _not_a_page_reason(read, True)[0]
-        return None
+        state = self.state(path)
+        return None if state in (_page.ABSENT, _page.FOLDER, _FILE, _PAGE) else state
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache and _whole(page):
@@ -3042,10 +3062,9 @@ class _Targets:
         there, a folder, a file that is no page, a page, readable or not. A fragment of a folder is
         not checked, and one of a page that cannot be read is judged nowhere: the page makes the
         report invalid (`unreadable`)."""
-        target = citation.target
-        if not citation.anchors or (target not in self.texts and self.exists(target)
-                                    and (target.is_dir() or self.unreadable(target) is not None)):
-            return target in self.texts or self.exists(target)
+        state = self.state(citation.target)
+        if not citation.anchors or state not in (_PAGE, _FILE, _page.ABSENT):
+            return state != _page.ABSENT
         return self.bound(citation) is not None and not self.ambiguous(citation)
 
     def plain(self, page: Path) -> tuple[tuple[tuple[str, ...], str], ...]:
@@ -3116,12 +3135,7 @@ def _through_symlink(path: Path, root: Path | None) -> bool:
     """Whether a path below the Product's root is a symlink or lies below one: no reader follows it."""
     if root is None or path == root or not _within(path, root):
         return False
-    current = root
-    for part in path.relative_to(root).parts:
-        current = current / part
-        if _page.linked(current):
-            return True
-    return False
+    return _page.linked(path, root)
 
 
 def _as_named(path: Path, root: Path) -> Path | None:

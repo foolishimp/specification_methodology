@@ -280,14 +280,16 @@ def one_reading(command: Callable[..., T]) -> Callable[..., T]:
     return read_once
 
 
-def linked(path: Path) -> bool:
-    """Whether a path is a symlink, asked once in a command (`reading`); outside one, asked now."""
+def linked(path: Path, root: Path) -> bool:
+    """Whether a path below `root` is a symlink or lies below one: each path asked once in a command
+    (`reading`), so the paths below one folder ask of it once."""
     held = _READ.get()
-    if held is None:
-        return path.is_symlink()
-    if path not in held.links:
-        held.links[path] = path.is_symlink()
-    return held.links[path]
+    memo = held.links if held is not None else {}
+    found = memo.get(path)
+    if found is None:
+        found = path != root and (path.is_symlink() or (path.parent not in (root, path) and linked(path.parent, root)))
+        memo[path] = found
+    return found
 
 
 def read(path: Path) -> Page | NotAPage:
