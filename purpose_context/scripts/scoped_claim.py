@@ -117,7 +117,10 @@ def main(argv=None) -> int:
             ident, query, members = claim["index_id"], claim["query"], claim["covered_members"]
             core.need(ident in build.INDEX_IDS, "scoped claim names no grounded index: " + str(ident))
         with tempfile.TemporaryDirectory(prefix="scoped-claim-") as temporary:
-            report, built = current(args, ident, Path(temporary))
+            # The tool's own build directory is resolved: a host temporary root may lie under a
+            # symlink (macOS /var -> /private/var). The selected method source is never resolved,
+            # so a symlink in its path still refuses.
+            report, built = current(args, ident, Path(temporary).resolve())
             if built is None:
                 result = {"status": "refused" if report["status"] == "refused" else "pending re-entry", "index_id": ident,
                           "marked_for_review": report["marked_for_review"], "refusals": report["refusals"]}

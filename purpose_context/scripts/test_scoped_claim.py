@@ -206,6 +206,28 @@ class ScopedClaims(ClaimFixture):
                 self.assertEqual(code, 2)
                 self.assertIn(selected[-1], json.loads(errors.getvalue())["reason"])
 
+    def test_a_temporary_root_under_a_symlink_binds_and_a_symlinked_method_source_refuses(self):
+        """The tool resolves its own temporary build directory (macOS TMPDIR lies under /var, a
+        symlink to /private/var); the method source the caller selects keeps the symlink refusal."""
+        (self.root / "tmp").mkdir()
+        (self.root / "tmp-link").symlink_to(self.root / "tmp")
+        saved = tempfile.tempdir
+        tempfile.tempdir = str(self.root / "tmp-link")
+        self.addCleanup(setattr, tempfile, "tempdir", saved)
+        _, claim = self.bind()
+        self.assertEqual(claim["index_id"], INDEX)
+        (self.root / "method-link").symlink_to(self.root / "method")
+        linked = ["--development-root", str(self.root / "method-link"), *SOURCE]
+        for command in (["bind", "--index", INDEX, "--query", str(QUERY), "--out", str(self.root / "linked.json")],
+                        ["verify", "--claim", str(self.root / f"claim-{self.serial}.json")]):
+            with self.subTest(command=command[0]):
+                errors = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
+                    code = scoped.main([command[0], *linked, *command[1:]])
+                self.assertEqual(code, 2)
+                self.assertIn("symlink", json.loads(errors.getvalue())["reason"])
+        self.assertFalse((self.root / "linked.json").exists())
+
     def test_unchanged_source_stands(self):
         path, _ = self.bind()
         code, result = self.verify(path)
