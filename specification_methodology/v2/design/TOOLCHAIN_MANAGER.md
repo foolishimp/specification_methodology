@@ -179,18 +179,18 @@ generated regions for itself; each takes these from the page.
 Reading. A command reads each file once (`page.reading`), and every later
 request for that file in the same command gets the same value. Three reads lie
 outside the reading: each writer reads each file it writes again, `retarget`
-before any write and at each write, a restore among them, and `record-names` at
-its one write, to refuse one that changed since the command read it, and once
-more to say what a file holds after a failure: `retarget`, where its writes
-stop, each file of its plan, and `record-names`, where an OSError stops its
-write before the rename, its record
-([Retarget's writes](#retargets-writes)); `record-names` reads the bytes of a
-names record that is no text page, which the value does not hold, once; and the
-store, which verifies the basis once in a command (`page.basis`), reads its
-registry once, or twice where it does not hold the basis, the release's manifest
-twice, parsed and then digested, and each file the manifest lists once, for its
-digest, a standard the command also reads as a page among them. The value is a
-`Page`, or a `NotAPage` that holds its reason:
+before any write and at each write, and `record-names` at its one write, to
+refuse one that changed since the command read it, and `retarget` at each
+restore, to refuse one that changed since this run wrote it, and once more to
+say what a file holds after a failure: `retarget`, where its writes stop, each
+file of its plan, and `record-names`, where an OSError stops its write before
+the rename, its record ([Retarget's writes](#retargets-writes)); `record-names`
+reads the bytes of a names record that is no text page, which the value does not
+hold, once; and the store, which verifies the basis once in a command
+(`page.basis`), reads its registry once, or twice where it does not hold the
+basis, the release's manifest twice, parsed and then digested, and each file the
+manifest lists once, for its digest, a standard the command also reads as a page
+among them. The value is a `Page`, or a `NotAPage` that holds its reason:
 
 - a folder: not a page;
 - a file that holds a NUL byte: not UTF-8 text;
@@ -304,8 +304,8 @@ naming the page and its reason, as a page that is not UTF-8 does.
   an interrupt after the rename among them; still there, the rename did not
   happen, and the temporary file is removed. A write stopped before that
   record replaced nothing, whatever bytes the file holds; the writer removes
-  its temporary file itself, and no reader infers a rename from a file's
-  bytes.
+  its temporary file itself, save in the window named below, and no reader
+  infers a rename from a file's bytes.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
   and a defect of the manager alike. Each file this run's rename replaced, as
@@ -317,7 +317,7 @@ naming the page and its reason, as a page that is not UTF-8 does.
   the bytes the command read, and otherwise as the other hand left it, and
   lists it nowhere else. A file another hand changed since this run wrote it
   is left as that hand left it and listed as changed since; a file whose
-  restore fails before its rename, for any reason, is listed as left
+  restore fails before its rename, for any other reason, is listed as left
   rewritten, with the text each own link the run re-based there had, and one
   whose restore's rename happened is listed as restored, whatever followed
   it. Nothing more is written, and the command exits 2
@@ -325,8 +325,17 @@ naming the page and its reason, as a page that is not UTF-8 does.
   It says that the Product is as before the command, and a rerun a first run,
   only where every file of the plan holds the bytes the command read, read
   again after the restore; where one does not and none is left rewritten, it
-  says that no file is left as this run wrote it, and to run the command again
-  once the other hand is done.
+  says that no file is left as this run wrote it, and, once the other hand is
+  done, to run `check-references` to see the Product's state before any rerun,
+  since, where the plan re-based a moved page's own links, a rerun of a move
+  another run completed re-bases them again.
+
+These outcomes hold for one writer of a Product at a time, the reference
+tooling design's operating assumption. Where another run of the same move
+writes during this one, a run the other stops restores the files it wrote,
+which the other run's completed move may rely on: the Product can be left
+half-moved, its names record recording a move the pages do not hold, which
+`check-references` reports, and a rerun is no first run.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,
@@ -356,10 +365,10 @@ writer records each rename before it makes it, and no temporary file, save in
 one window inside `tempfile.mkstemp`, after the temporary file is created and
 before its name is returned: an interrupt that lands there leaves that
 temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
-file of the Product. What the comparisons remove is the loss of an edit made at any other moment of the run, which lasts from
-seconds to a minute on a large Product. A comparison finds an edit by the
-bytes it changes, so a write of the very bytes a file holds is no edit it can
-find.
+file of the Product. What the comparisons remove is the loss of an edit made
+at any other moment of the run, which lasts from seconds to a minute on a
+large Product. A comparison finds an edit by the bytes it changes, so a write
+of the very bytes a file holds is no edit it can find.
 
 ## Standalone V3 Package
 

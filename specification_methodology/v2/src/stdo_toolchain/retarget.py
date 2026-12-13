@@ -872,11 +872,11 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
     a file another hand changed, a failed write, a refusal, an interrupt or a defect alike, takes the
     one restore (`_restore`): each file this run's own rename replaced, as the writer's temporary
     file shows it (`util.renamed`), an interrupt after the rename among them, is restored, the last
-    first, where it holds exactly what this run wrote, so a rerun is a first run; a file whose write
-    stopped before its rename is never restored, whatever it holds. `WriteFailure` lists the file
-    that stopped the run and why, each file restored, each not written, each another hand changed
-    since this run wrote it, and, where a restore fails too, each left as this run wrote it with the
-    text of each own link the run re-based there, which a rerun would re-base again."""
+    first, where it holds exactly what this run wrote, so, for one writer, a rerun is a first run; a
+    file whose write stopped before its rename is never restored, whatever it holds. `WriteFailure`
+    lists the file that stopped the run and why, each file restored, each not written, each another
+    hand changed since this run wrote it, and, where a restore fails too, each left as this run wrote
+    it with the text of each own link the run re-based there, which a rerun would re-base again."""
     files = [(path, after[path]) for path in sorted(after) if path not in plan.rebased]
     files += [(path, after[path]) for path in sorted(after) if path in plan.rebased]
     expected = {path: pages.texts[path] for path in after}
@@ -898,8 +898,8 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         if isinstance(page, _page_model.Page) and page.text == expected[path]:
             read[path] = _page_model.encode(page, page.text)
         if read.get(path) is None or file_bytes(path) != read[path]:
-            raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; run the "
-                            "command again")
+            raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; "
+                            + _check_first(bound, plan))
     written: dict[Path, bytes] = {}
     # each rename the writer was about to make, with its temporary file, recorded before the rename
     # (`util.write_whole`): after any exception, each file whose temporary file is gone is one this run's own
@@ -916,6 +916,16 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         _restore(bound, plan, [(path, written[path]) for path in renamed(renames)], read, shown, files[index][0],
                  error, [shown[other] for other, _ in files[index + 1:]])
     return [path for path, _ in renames if path in after]
+
+
+def _check_first(bound: Any, plan: _Plan) -> str:
+    """The advice of a run another hand stopped: the other hand may be another run of this move, whose
+    completed move this run's restore can leave half-made, so the check, which shows the Product's state,
+    comes before any rerun."""
+    check = f"`stdo check-references --definition {rb._word(rb._shown(bound.definition, bound.root))}`"
+    return (f"once the other hand is done, run {check} to see the Product's state before any rerun" + (
+        ", since a rerun of a move another run completed re-bases the moved page's own links again"
+        if plan.rebased else ""))
 
 
 def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict[Path, bytes],
@@ -989,7 +999,7 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
     if not left and (changed or isinstance(error, FileChanged) or as_read != set(read)):
         # another hand acted during the run, so a file this run did not write may hold that hand's change: what
         # holds is that no file is left as this run wrote it
-        message.append("this run leaves no file as it wrote it; run the command again once the other hand is done")
+        message.append("this run leaves no file as it wrote it; " + _check_first(bound, plan))
     elif not left:
         message.append("the Product is as before the command, and a rerun is a first run")
     raise rb.WriteFailure("; ".join(message), {

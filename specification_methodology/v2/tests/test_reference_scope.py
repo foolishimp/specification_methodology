@@ -4839,6 +4839,60 @@ class WriteFaults(unittest.TestCase):
             report = check_as_found(b.definition)
             self.assertEqual((report["breaches"], report["invalid"]), ([], []))
 
+    def test_a_run_stopped_by_another_run_of_its_move_advises_the_check_before_any_rerun(self) -> None:
+        """The recheck's R5: a second run of the same move, between the first run's first and second writes, runs to
+        its end; the first run then stops at a file the second wrote and restores the file it wrote, which the second
+        run's completed move relies on, so the Product is half-moved: the names record records the move, and that
+        file cites the old place. The outcomes of the design hold for one writer, and the first run's message said to
+        run the command again, which would re-base the moved page's own links a second time. It says what is true
+        of the disk and names the check, which shows the Product's state, before any rerun."""
+        real = rt.write_whole
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            calls: list[Path] = []
+
+            def first(path: Path, data: bytes, *arguments, **keywords) -> None:
+                calls.append(path)
+                if len(calls) == 2:
+                    # the second run, to its end, in a command of its own, with the writer as it is
+                    with mock.patch.object(rt, "write_whole", real):
+                        contextvars.Context().run(retarget, b.definition, old, new, write=True)
+                return real(path, data, *arguments, **keywords)
+
+            with mock.patch.object(rt, "write_whole", first), self.assertRaises(rb.WriteFailure) as failure:
+                retarget(b.definition, old, new, write=True)
+            definition = rb._shown(b.definition, b.root)
+            self.assertEqual(str(failure.exception), (
+                f"retarget: {REQ}/c2.md changed since this run read it, so it is not written and the run stops; it is "
+                f"as the other hand left it; restored as read: {REQ}/c1.md; not written: {REQ}/c/d/x.md, "
+                f"{rb.names_path(b.definition).name}; this run leaves no file as it wrote it; once the other hand is "
+                f"done, run `stdo check-references --definition {definition}` to see the Product's state before any "
+                "rerun, since a rerun of a move another run completed re-bases the moved page's own links again"))
+            # the half-moved Product the message points to: the check reports the citer the restore put back
+            report = check_as_found(b.definition)
+            self.assertEqual([(item["path"], item["kind"]) for item in report["breaches"]],
+                             [(f"{REQ}/c1.md", "dead-citation")])
+        # the second run completes the move after this run's plan and before its first write: this run writes
+        # nothing, the move stands, and a rerun would re-base the moved page's own links again
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            verify = rt._verify_anchors
+
+            def planned(*arguments):
+                with mock.patch.object(rt, "_verify_anchors", verify):
+                    contextvars.Context().run(retarget, b.definition, old, new, write=True)
+                return verify(*arguments)
+
+            with mock.patch.object(rt, "_verify_anchors", planned), self.assertRaises(StdoError) as refusal:
+                retarget(b.definition, old, new, write=True)
+            definition = rb._shown(b.definition, b.root)
+            self.assertEqual(str(refusal.exception), (
+                f"retarget: {REQ}/c1.md changed while it was read; nothing is written; once the other hand is done, "
+                f"run `stdo check-references --definition {definition}` to see the Product's state before any rerun, "
+                "since a rerun of a move another run completed re-bases the moved page's own links again"))
+            report = check_as_found(b.definition)
+            self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+
     def test_a_restore_that_fails_lists_exactly_the_files_left_rewritten(self) -> None:
         """F15: where a restore fails too, for any reason, the failure lists exactly the files it left as this run
         wrote them, each whole, and every other file replaced is restored."""
@@ -4986,8 +5040,8 @@ class WriteFaults(unittest.TestCase):
                 self.assertEqual((raised.listing["failed"], raised.listing["restored"], raised.listing["left_rewritten"]),
                                  (failed, order[:at - 1][::-1], []))
                 self.assertNotIn("the Product is as before the command", message)
-                self.assertTrue(message.endswith(
-                    "this run leaves no file as it wrote it; run the command again once the other hand is done"), message)
+                self.assertIn("; this run leaves no file as it wrote it; once the other hand is done, run `stdo "
+                              "check-references --definition ", message)
                 if changed == failed:
                     self.assertTrue(message.startswith(
                         f"retarget: the write of {failed} failed: No space left on device, and another hand changed it "
