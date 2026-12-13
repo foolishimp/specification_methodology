@@ -3714,9 +3714,14 @@ def _members(
 
 def _basis_root(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
     """The installed basis the store holds, verified against the definition's
-    manifest digest, or the reason its standards are not read."""
+    manifest digest, or the reason its standards are not read: verified once in a
+    command (`page.basis`), whichever of its parts asks."""
     if store is None:
         return None, "no store was given"
+    return _page.basis((bound.definition, getattr(store, "root", store)), lambda: _verified_basis(bound, store))
+
+
+def _verified_basis(bound: Surfaces, store: Any) -> tuple[Path | None, str]:
     definition = _read_text(bound.definition)
     cut = None
     try:

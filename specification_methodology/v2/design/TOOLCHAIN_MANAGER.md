@@ -183,7 +183,10 @@ before any write and at each write and `record-names` at its one write, to
 refuse one that changed since the command read it
 ([Retarget's writes](#retargets-writes)); `record-names` reads the bytes of a
 names record that is no text page, which the value does not hold, once; and the
-store reads each basis file for its digest when it verifies the basis. The value is a
+store, which verifies the basis once in a command (`page.basis`), reads its
+registry once, or twice where it does not hold the basis, the release's manifest
+twice, parsed and then digested, and each file the manifest lists once, for its
+digest, a standard the command also reads as a page among them. The value is a
 `Page`, or a `NotAPage` that holds its reason:
 
 - a folder: not a page;

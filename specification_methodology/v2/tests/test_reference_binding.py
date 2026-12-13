@@ -9034,6 +9034,49 @@ class PageModel(unittest.TestCase):
         self.assertEqual([text[:40] for text, count in parsed.items() if count > 1], [])
         self.assertEqual([text[:40] for text in parsed if text not in texts], [])
 
+    def test_each_command_verifies_the_basis_once(self) -> None:
+        """T-012's recheck, R3: `retarget` verified the basis itself and again in each listing of a name's citers
+        (`cited_by`), so the store read its registry and the release's manifest again and digested each file of the
+        release again, and so did the check and `record-names` for each name to drop. A command verifies the basis
+        once (`page.basis`), however many of its parts list citers."""
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), dict(BASIS_STANDARDS))
+            record_adoption(definition)
+            fees = write(project / f"{REQUIREMENTS}/fees.md", "# Fees\n\n## Night\n\nAt night.\n\n## Day\n\nBy day.\n")
+            write(project / f"{REQUIREMENTS}/cites.md", "# Cites\n\nSee [the fees](fees.md).\n")
+            record_names(definition, write=True, store=store)
+            verified, listed = [], []
+            real_verify, real_cited = Store.verify, reference_binding.cited_by
+
+            def verify(self: Store, *arguments: Any, **keywords: Any) -> Any:
+                verified.append(self.root)
+                return real_verify(self, *arguments, **keywords)
+
+            def cited(*arguments: Any, **keywords: Any) -> Any:
+                listed.append(arguments[1])
+                return real_cited(*arguments, **keywords)
+
+            def run(command: Any) -> tuple[int, int]:
+                verified.clear()
+                listed.clear()
+                with mock.patch.object(Store, "verify", verify), mock.patch.object(reference_binding, "cited_by", cited):
+                    command()
+                return len(verified), len(listed)
+
+            # two headings removed and nothing citing them: the record is not current, and record-names drops both
+            fees.write_text("# Fees\n\nNone.\n", encoding="utf-8")
+            self.assertEqual(run(lambda: check_as_found(definition, store=store)), (1, 2))
+            self.assertEqual(run(lambda: record_names(definition, write=True, store=store)), (1, 2))
+            # the page moved by hand: retarget verifies the basis itself and lists the citers of the page it drops
+            write(project / f"{REQUIREMENTS}/money/fees.md", fees.read_text(encoding="utf-8"))
+            fees.unlink()
+            moved = (f"{REQUIREMENTS}/fees.md", f"{REQUIREMENTS}/money/fees.md")
+            self.assertEqual(run(lambda: retarget(definition, *moved, write=True, store=store)), (1, 1))
+            report = check_as_found(definition, store=store)
+            self.assertEqual((report["breaches"], report["invalid"]), ([], []))
+
 
 if __name__ == "__main__":
     unittest.main()

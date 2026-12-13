@@ -246,12 +246,13 @@ def encode(page: Page, text: str) -> bytes:
 @dataclass
 class _Reading:
     """What one command has read: each file, read once, so every later request for a file in the
-    command gets the same value and a page edited while a command runs is read in one version; and
-    each text's page, made once."""
+    command gets the same value and a page edited while a command runs is read in one version;
+    each text's page, made once; and the store's verification of each basis, made once."""
 
     files: dict[Path, Page | NotAPage] = field(default_factory=dict)
     texts: dict[tuple[str, bool], Page] = field(default_factory=dict)
     links: dict[Path, bool] = field(default_factory=dict)
+    basis: dict[tuple[Path, Any], Any] = field(default_factory=dict)
 
 
 _READ: contextvars.ContextVar[_Reading | None] = contextvars.ContextVar("_READ", default=None)
@@ -290,6 +291,17 @@ def linked(path: Path, root: Path) -> bool:
         found = path != root and (path.is_symlink() or (path.parent not in (root, path) and linked(path.parent, root)))
         memo[path] = found
     return found
+
+
+def basis(key: tuple[Path, Any], verify: Callable[[], T]) -> T:
+    """The store's verification of a definition's basis, made once in a command (`reading`), so
+    the store reads its files once in the command; outside one, made now."""
+    held = _READ.get()
+    if held is None:
+        return verify()
+    if key not in held.basis:
+        held.basis[key] = verify()
+    return held.basis[key]
 
 
 def read(path: Path) -> Page | NotAPage:
