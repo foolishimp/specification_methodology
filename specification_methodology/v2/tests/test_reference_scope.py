@@ -4554,13 +4554,18 @@ class WriteFaults(unittest.TestCase):
             record.rename(kept)
             record.symlink_to(kept.name)
             before = every_file(b.root)
-            for run in (lambda: retarget(b.definition, old, new, write=True),
-                        lambda: record_names(b.definition, write=True)):
-                with self.assertRaises(StdoError) as refusal:
-                    run()
-                self.assertIn("symbolic link", str(refusal.exception))
-                self.assertEqual(differing(before, every_file(b.root)), [])
-                self.assertTrue(record.is_symlink())
+            # T-013: a names record that is a symlink is not read, so `retarget` plans no change to it and writes the
+            # pages alone, as for a record of another shape; `record-names` refuses before it plans
+            result = retarget(b.definition, old, new, write=True)
+            self.assertTrue(result["written"])
+            self.assertNotIn(record.name, result["written"])
+            with self.assertRaises(StdoError) as refusal:
+                record_names(b.definition, write=True)
+            self.assertIn(rb.NAMES_SYMLINK, str(refusal.exception))
+            after = every_file(b.root)
+            self.assertEqual([(after[name], name) for name in (record.name, kept.name)],
+                             [(before[name], name) for name in (record.name, kept.name)])
+            self.assertTrue(record.is_symlink())
 
     def test_record_names_never_writes_over_another_hands_record(self) -> None:
         """T-012, package E: `record-names --write` wrote the names record with no bytes to compare it with, so an edit
@@ -5248,6 +5253,10 @@ LOANS_PAGE = "# Loans\n\n## REQ-LOAN-001 Fees\n\nFees.\n\n## REQ-LOAN-002 Terms\
 WRITES_OVER = re.compile(r"`stdo record-names(?![^`]*--rebuild-without-withdrawn)[^`]*--write[^`]*`")
 
 
+class Linked(bytes):
+    """A names record that is a symlink, outside the Product's root, to a file holding these bytes."""
+
+
 def text_lists(data: bytes) -> tuple[list[str], list[str]]:
     """A record's ids and withdrawn ids as its text holds them, line by line, conflict marks or not."""
     text = data.decode("utf-8", "replace")
@@ -5394,6 +5403,10 @@ class RecordStates(unittest.TestCase):
             other = text.replace(json.dumps(definition), json.dumps("other.json"), 1)
             return [("of another kind", b'{"kind": "another-tool", "pages": {}}\n', ["REQ-LOAN-002"]),
                     ("of another definition", other.encode(), ["REQ-LOAN-002"])]
+        if state.startswith("a symlink"):
+            # what it leads to decides nothing: the record whole, or cut short
+            return [("to the record", Linked(text.encode()), ["REQ-LOAN-002"]),
+                    ("to a record cut short", Linked(text.encode()[: len(text) // 2]), ["REQ-LOAN-002"])]
         return [("cut at half", text.encode()[: len(text) // 2], ["REQ-LOAN-002"]),
                 ("cut at 100 bytes", text.encode()[:100], ["REQ-LOAN-002"]),
                 ("not UTF-8", b"\xff\xfe" + text.encode()[2:], ["REQ-LOAN-002"])]
@@ -5405,6 +5418,11 @@ class RecordStates(unittest.TestCase):
         record = rb.names_path(definition)
         if data is None:
             record.unlink()
+        elif isinstance(data, Linked):
+            target = base / f"{name}.record.json"
+            target.write_bytes(data)
+            record.unlink()
+            record.symlink_to(target)
         else:
             record.write_bytes(data)
         return definition, record
@@ -5424,7 +5442,10 @@ class RecordStates(unittest.TestCase):
                     "invalid, naming record-names to write it" if reason.startswith("no names record") and WRITES_OVER.search(reason) else
                     "invalid, naming record-names to repair it" if "merge" in reason and WRITES_OVER.search(reason) else
                     "invalid, naming its restore and no command that writes over it"
-                    if "git restore" in reason and not WRITES_OVER.search(reason) else f"invalid: {reason}")
+                    if "git restore" in reason and not WRITES_OVER.search(reason) else
+                    "invalid, naming the symlink and no command that writes through it"
+                    if rb.NAMES_SYMLINK in reason and "git restore" not in reason and not WRITES_OVER.search(reason)
+                    else f"invalid: {reason}")
                 try:
                     listing = cited_by(definition, f"{REQ}/water.md")["citations"]
                     cells["--cited"].append("listed" if [item for item in listing if item["path"] == f"{REQ}/c.md"] else "not listed")
@@ -5440,7 +5461,10 @@ class RecordStates(unittest.TestCase):
                         whole = after == data
                         runs.append("refused, exit 2, naming its restore and the rebuild; nothing written"
                                     if whole and "git restore" in output and "--rebuild-without-withdrawn" in output
-                                    and "not yet committed" in output else f"refused: {output}")
+                                    and "not yet committed" in output else
+                                    "refused, exit 2, naming the symlink; nothing written"
+                                    if whole and rb.NAMES_SYMLINK in output and "git restore" not in output
+                                    else f"refused: {output}")
                     elif extra == ["--write"]:
                         kept = json.loads(after).get("withdrawn", [])
                         runs.append("runs; " + ("no withdrawn id known" if state.startswith("absent") and kept == [] else
@@ -5485,7 +5509,7 @@ class RecordStates(unittest.TestCase):
     def test_each_command_on_each_state(self) -> None:
         self.assertEqual([row[0] for row in STATES], ["absent", "readable, with withdrawn ids or none",
                                                        "merged, with conflict marks or without", "another shape",
-                                                       "cut short or not parseable"])
+                                                       "cut short or not parseable", "a symlink, whatever it leads to"])
         for state, *expected in STATES:
             observed = self.observe(state)
             for column, want in zip(STATE_COLUMNS, expected):
@@ -5607,3 +5631,340 @@ class ThroughASymlink(unittest.TestCase):
                 [(item["path"], item["line"], item["text"], item["rule"], item["reason"]) for item in result["not_changed"]],
                 [(f"{REQ}/c/d/x.md", 3, "sub/t.md", "symlink", rb.SYMLINK_NOT_FOLLOWED)])
             self.assertEqual(rt.exit_status(result), 1)
+
+
+def _outside(temporary: str, name: str, files: dict[str, str]) -> Path:
+    """A folder beside the Product, outside its root, holding `files`: what a symlink below the root leads to."""
+    place = Path(temporary) / name
+    place.mkdir()
+    for relative, text in files.items():
+        write(place / relative, text)
+    return place
+
+
+class NoSymlinkDecides(unittest.TestCase):
+    """T-013's item: no symlink below a Product's root decides what a reference command reports or writes. Each read
+    below is run on two Products that differ only in what a symlink leads to, the file there or none; before the
+    repair each pair gave two outcomes, after it one: the symlink is not read, and is listed with that reason where
+    it is named."""
+
+    def pair(self, build: object) -> list[object]:
+        """`build(temporary, place)` on a symlink target that holds its files and on one that holds none."""
+        found = []
+        for holds in (True, False):
+            with tempfile.TemporaryDirectory() as temporary:
+                found.append(build(temporary, holds))
+        return found
+
+    def test_exists_lists_no_folder_that_is_a_symlink(self) -> None:
+        def build(temporary: str, holds: bool) -> tuple[bool, bool]:
+            root = Path(temporary) / "product"
+            root.mkdir()
+            place = _outside(temporary, "place", {"x.md": "# X\n"} if holds else {})
+            (root / "sym").symlink_to(place)
+            return rb._exists(root / "sym" / "x.md", root), rb._exists(root / "sym", root)
+        self.assertEqual(self.pair(build), [(False, True), (False, True)])
+
+    def test_as_named_names_no_path_through_a_symlink(self) -> None:
+        def build(temporary: str, holds: bool) -> Path | None:
+            root = Path(temporary) / "product"
+            root.mkdir()
+            (root / "sym").symlink_to(_outside(temporary, "place", {"x.md": "# X\n"} if holds else {}))
+            return rb._as_named(root / "sym" / "x.md", root)
+        self.assertEqual(self.pair(build), [None, None])
+
+    def test_the_names_record_through_a_symlink_is_not_read(self) -> None:
+        for stale in (False, True):
+            with self.subTest(stale=stale), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                b.page("c.md", "# C\n\n## Fees\n\nText.\n")
+                b.names()
+                record = rb.names_path(b.definition)
+                target = Path(temporary) / "record.json"
+                shutil.copyfile(record, target)
+                if stale:
+                    b.page("c.md", "# C\n\n## Fees\n\nText.\n\n## Costs\n\nMore.\n")
+                record.unlink()
+                record.symlink_to(target)
+                reason = rb._linked_record(rb.definition_surfaces(b.definition))
+                self.assertIn("is not read: it is a symlink, which no reader follows", reason)
+                report = check_as_found(b.definition, store=b.store)
+                self.assertEqual([(item["path"], item["reason"]) for item in report["invalid"]], [(record.name, reason)])
+                before, held = every_file(b.root), target.read_bytes()
+                for extra in ([], ["--write"], ["--write", "--rebuild-without-withdrawn"]):
+                    code, output = run_main_as_found("record-names", "--definition", str(b.definition), *extra)
+                    self.assertEqual(code, 2, output)
+                    self.assertIn(f"record-names: {reason}; nothing written", output)
+                self.assertEqual((every_file(b.root), target.read_bytes()), (before, held))
+
+    def test_a_standards_member_that_is_a_symlink_is_the_member_by_its_name(self) -> None:
+        release = ('# Release\n\n## REQ-LOAN-009 Naming\n<a id="terms"></a>\n\nThe rule.\n\n## Terms\n\nText.\n')
+        design = "build_tenants/main/design"
+
+        def build(temporary: str, holds: bool) -> list[object]:
+            b = Bench(Path(temporary))
+            b.page("SPEC_METHOD.md", "# Spec Method\n\n## Reference binding\n\nThe rule.\n", folder=f"{design}/standards")
+            b.page("notes.md", "# Notes\n\nAs RELEASE, Naming requires.\n\nUnder REQ-LOAN-009 the fees.\n", folder=design)
+            place = _outside(temporary, "place", {"RELEASE.md": release} if holds else {})
+            (b.root / design / "standards/RELEASE.md").symlink_to(place / "RELEASE.md")
+            b.names()
+            report = check_as_found(b.definition, store=b.store)
+            found: list[object] = [sorted((item["path"], item["line"], item["reason"])
+                                          for item in report["citations_unresolved"])]
+            for target in ("RELEASE", "RELEASE#req-loan-009-naming", "RELEASE#other"):
+                try:
+                    listing = cited_by(b.definition, target, store=b.store)
+                    found.append((target, listing["count"], listing["invalid"]))
+                except StdoError as exc:
+                    found.append((target, str(exc)))
+            return found
+        holds, dangles = self.pair(build)
+        self.assertEqual(holds, dangles)
+        self.assertEqual(holds, [
+            [(f"{design}/notes.md", 3, rb.SYMLINK_NOT_FOLLOWED)],
+            ("RELEASE", 1, []), ("RELEASE#req-loan-009-naming", 0, []), ("RELEASE#other", 0, [])])
+
+    def test_a_specification_folder_or_definition_that_is_a_symlink_tells_no_tree(self) -> None:
+        for kind in ("specification", "stdo_x.json"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                b.page("a.md", "# A\n\n- REQ-ONE-001: one.\n")
+                b.page("b.md", "# B\n\n- REQ-ONE-001: again.\n", folder=f"{REQ}/sub")
+                place = _outside(temporary, "place", {"specification/README.md": "# S\n", "stdo_x.json": "{}\n"})
+                (b.root / REQ / "sub" / kind).symlink_to(place / kind)
+                b.names()
+                report = check_as_found(b.definition, store=b.store)
+                self.assertEqual([(item["path"], item["kind"]) for item in report["breaches"]],
+                                 [(f"{REQ}/sub/b.md", "double-declaration")])
+
+    def test_retarget_refuses_a_new_place_through_a_symlink(self) -> None:
+        def build(temporary: str, holds: bool) -> list[str]:
+            b = Bench(Path(temporary))
+            b.page("c.md", "# C\n\nSee [data](old.csv) and [old](old.md).\n")
+            place = _outside(temporary, "place", {"data.csv": "a\n", "new.md": "# New\n"} if holds else {})
+            (b.root / REQ / "sym").symlink_to(place)
+            before, said = every_file(b.root), []
+            for old, new in (("old.csv", "sym/data.csv"), ("old.md", "sym/new.md")):
+                with self.assertRaises(StdoError) as raised:
+                    retarget(b.definition, f"{REQ}/{old}", f"{REQ}/{new}", write=True, store=b.store)
+                said.append(str(raised.exception))
+            self.assertEqual(every_file(b.root), before)
+            return said
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [f"retarget: the new place {REQ}/{new}: {rb.SYMLINK_NOT_FOLLOWED}, so the check would not "
+                                 "read the text there; move the text to a place that runs through no symlink, then "
+                                 "retarget its citers" for new in ("sym/data.csv", "sym/new.md")])
+
+    def test_a_declared_page_or_new_place_through_a_symlink_is_no_declared_move(self) -> None:
+        def build(temporary: str, holds: bool) -> list[str]:
+            b = Bench(Path(temporary))
+            place = _outside(temporary, "place", {"INTENT.md": "# Intent\n\nWhy.\n"} if holds else {})
+            said = []
+            # the new place below a symlink: refused as a new place, never declared
+            (b.root / "specification/INTENT.md").unlink()
+            (b.root / "specification/sym").symlink_to(place)
+            with self.assertRaises(StdoError) as raised:
+                retarget(b.definition, "specification/INTENT.md", "specification/sym/INTENT.md", write=True)
+            said.append(str(raised.exception))
+            # the declared page below a symlink: the check cannot read it, so no move is planned
+            document = json.loads(b.definition.read_text())
+            document["what"]["intent"] = "./specification/sym/INTENT.md"
+            write(b.definition, json.dumps(document, indent=2) + "\n")
+            write(b.root / "specification/INTENT2.md", "# Intent\n\nWhy.\n")
+            with self.assertRaises(StdoError) as raised:
+                retarget(b.definition, "specification/sym/INTENT.md", "specification/INTENT2.md", write=True)
+            said.append(str(raised.exception))
+            return said
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertIn(f"the new place specification/sym/INTENT.md: {rb.SYMLINK_NOT_FOLLOWED}", holds[0])
+        self.assertIn("the check cannot read every page", holds[1])
+        self.assertIn("specification/sym: symlink", holds[1])
+
+    def test_an_old_place_through_a_symlink_is_not_there(self) -> None:
+        def build(temporary: str, holds: bool) -> list[object]:
+            b = Bench(Path(temporary))
+            b.page("c.md", "# C\n\nSee [data](old.csv) and [old](old.md).\n\nThe page old.md held it.\n")
+            b.page("new.md", "# New\n\nText.\n")
+            b.file(f"{REQ}/new.csv")
+            place = _outside(temporary, "place", {"old.csv": "a\n", "old.md": "# Old\n\nText.\n"} if holds else {})
+            for name in ("old.csv", "old.md"):
+                (b.root / REQ / name).symlink_to(place / name)
+            found = []
+            for old, new in (("old.csv", "new.csv"), ("old.md", "new.md")):
+                result = retarget(b.definition, f"{REQ}/{old}", f"{REQ}/{new}", store=b.store)
+                found.append(([(item["line"], item["text"], item["rule"]) for item in result["not_changed"]],
+                              result["changes"], exit_status(result)))
+            return found
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [([(3, "old.csv", "symlink")], [], 1),
+                                 ([(3, "old.md", "symlink"), (5, "old.md", "symlink")], [], 1)])
+
+    def test_a_moved_sections_old_page_through_a_symlink_holds_no_name(self) -> None:
+        page = "# Old\n\n## Fees\n\nText.\n\n### Rates\n\nMore.\n"
+
+        def build(temporary: str, holds: bool) -> list[tuple[int, str, str]]:
+            b = Bench(Path(temporary))
+            b.page("old.md", page, folder=f"{REQ}/sym")
+            b.page("c.md", "# C\n\nSee [fees](sym/old.md#fees) and [rates](sym/old.md#rates).\n")
+            b.names()
+            shutil.rmtree(b.root / REQ / "sym")
+            (b.root / REQ / "sym").symlink_to(_outside(temporary, "place", {"old.md": page} if holds else {}))
+            b.page("new.md", page.replace("# Old", "# New"))
+            result = retarget(b.definition, f"{REQ}/sym/old.md#fees", f"{REQ}/new.md#fees", store=b.store)
+            return [(item["line"], item["text"], item["rule"]) for item in result["not_changed"]]
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [(3, "sym/old.md#fees", "symlink"), (3, "sym/old.md#rates", "symlink")])
+
+    def test_a_moved_pages_own_link_through_a_symlink_from_the_old_place(self) -> None:
+        def build(temporary: str, holds: bool) -> tuple[list[object], bytes]:
+            b = Bench(Path(temporary))
+            b.page("new.md", "# New\n\nSee [x](sym/x.csv).\n", folder=f"{REQ}/sub")
+            b.file(f"{REQ}/sub/sym/x.csv")
+            b.page("c.md", "# C\n\nSee [old](old.md).\n")
+            (b.root / REQ / "sym").symlink_to(_outside(temporary, "place", {"x.csv": "a\n"} if holds else {}))
+            result = retarget(b.definition, f"{REQ}/old.md", f"{REQ}/sub/new.md", write=True, store=b.store)
+            return ([(item["path"], item["line"], item["rule"]) for item in result["not_changed"]] + result["kept"],
+                    (b.root / REQ / "sub/new.md").read_bytes())
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, ([(f"{REQ}/sub/new.md", 3, "symlink")], b"# New\n\nSee [x](sym/x.csv).\n"))
+
+    def test_cited_of_a_path_through_a_symlink_names_the_symlink(self) -> None:
+        def build(temporary: str, holds: bool) -> list[str]:
+            b = Bench(Path(temporary))
+            b.page("c.md", "# C\n\nText.\n")
+            place = _outside(temporary, "place", {"data": "a\n", "x.md": "# X\n"} if holds else {})
+            (b.root / REQ / "sym").symlink_to(place)
+            (b.root / REQ / "x.md").symlink_to(place / "x.md")
+            said = []
+            for target in (f"{REQ}/sym/data", f"{REQ}/x.md"):
+                with self.assertRaises(StdoError) as raised:
+                    cited_by(b.definition, target)
+                said.append(str(raised.exception))
+            # a citation the check reads that names it from the root, a dead one, is listed instead
+            b.page("r.md", f"# R\n\nSee [x](/{REQ}/x.md).\n")
+            listing = cited_by(b.definition, f"{REQ}/x.md")
+            said.append([(item["path"], item["line"], item["text"]) for item in listing["citations"]])
+            return said
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [f"--cited {path}: {path}: {rb.SYMLINK_NOT_FOLLOWED}, and no citation the check reads "
+                                 f"names {path} from the Product's root" for path in (f"{REQ}/sym/data", f"{REQ}/x.md")]
+                         + [[(f"{REQ}/r.md", 3, f"/{REQ}/x.md")]])
+
+    def test_a_numbered_looking_fragment_through_a_symlink_is_judged_by_its_form(self) -> None:
+        def build(temporary: str, holds: bool) -> list[tuple[str, int, str]]:
+            b = Bench(Path(temporary))
+            b.page("c.md", "# C\n\nSee [printing](sym/p.md#3-d-printing).\n")
+            (b.root / REQ / "sym").symlink_to(
+                _outside(temporary, "place", {"p.md": "# P\n\n## 3-D Printing\n\nText.\n"} if holds else {}))
+            b.names()
+            report = check_as_found(b.definition, store=b.store)
+            return [(item["path"], item["line"], item["kind"]) for item in report["breaches"]]
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [(f"{REQ}/c.md", 3, "numbered-anchor")])
+
+    def test_a_numbered_anchor_into_a_standard_through_a_symlink_is_advised_as_one_not_held(self) -> None:
+        from test_reference_binding import BASIS_STANDARDS, lawful_templates, new_project
+
+        def build(temporary: str, holds: bool) -> list[tuple[str, int, str, str]]:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), BASIS_STANDARDS)
+            write(project / REQ / "README.md", "# Requirements\n\nSee [scope](sym/SPEC_METHOD.md#3-scope).\n")
+            (project / REQ / "sym").symlink_to(
+                _outside(temporary, "place", {"SPEC_METHOD.md": "# Spec\n\n## 3. Scope\n"} if holds else {}))
+            report = check_as_found(definition, store=store)
+            return [(item["path"], item["line"], item["kind"], item["instead"]) for item in report["breaches"]]
+        holds, lacks = self.pair(build)
+        self.assertEqual(holds, lacks)
+        self.assertEqual(holds, [(f"{REQ}/README.md", 3, "numbered-anchor", (
+            "cite the standard in plain words, SPEC_METHOD, <heading words>: the link names SPEC_METHOD.md, a "
+            "standard of the method, from a place the Product does not hold"))])
+
+    def test_a_declared_place_through_a_symlink_is_not_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            # a declared design surface that is a symlink to a folder inside the root: invalid, and not walked
+            b.page("notes.md", "# Notes\n\n## Fees\n\nSee [gone](gone.md).\n", folder="elsewhere")
+            shutil.rmtree(b.root / "build_tenants/main/design")
+            (b.root / "build_tenants/main/design").symlink_to("../../elsewhere")
+            b.names()
+            report = check_as_found(b.definition, store=b.store)
+            self.assertIn(("build_tenants/main/design", "symlink"),
+                          [(item["path"], item["reason"]) for item in report["invalid"]])
+            self.assertEqual(report["breaches"], [])
+            self.assertNotIn("elsewhere/notes.md", rb.names_path(b.definition).read_text())
+            # a record root declared through a symlink exempts nothing
+            b.page("notes.md", "# Notes\n\nSee [gone](gone.md).\n", folder=f"{REQ}/real")
+            (b.root / REQ / "sym").symlink_to("real")
+            document = json.loads(b.definition.read_text())
+            document["ticketing"]["tickets"] = {"root": f"./{REQ}/sym"}
+            write(b.definition, json.dumps(document, indent=2) + "\n")
+            bound = rb.definition_surfaces(b.definition)
+            self.assertIn(b.root.resolve() / REQ / "sym", bound.records)
+            b.names()
+            report = check_as_found(b.definition, store=b.store)
+            self.assertIn((f"{REQ}/real/notes.md", "dead-citation"),
+                          [(item["path"], item["kind"]) for item in report["breaches"]])
+        with tempfile.TemporaryDirectory() as temporary:
+            # a check fixture declared through a symlink exempts nothing either
+            b = Bench(Path(temporary))
+            design = "build_tenants/main/design"
+            b.page("notes.md", "# Notes\n\nSee [gone](gone.md).\n", folder=f"{design}/fixreal")
+            (b.root / design / "fixlink").symlink_to("fixreal")
+            document = json.loads(b.definition.read_text())
+            document["how"]["build_tenants"][0]["fixtures"] = [f"./{design}/fixlink/"]
+            write(b.definition, json.dumps(document, indent=2) + "\n")
+            b.names()
+            report = check_as_found(b.definition, store=b.store)
+            self.assertIn((f"{design}/fixreal/notes.md", "dead-citation"),
+                          [(item["path"], item["kind"]) for item in report["breaches"]])
+            self.assertIn({"path": f"{design}/fixlink", "reason": "symlink"}, report["not_read"])
+
+    def test_a_composed_definition_through_a_symlink_is_not_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            write(b.root / "other/stdo_y.json", "{}\n")
+            (b.root / "sub").mkdir()
+            (b.root / "sub/stdo_x.json").symlink_to("../other/stdo_y.json")
+            document = json.loads(b.definition.read_text())
+            document["composition"] = [{"product_definition": "./sub/stdo_x.json"}]
+            write(b.definition, json.dumps(document, indent=2) + "\n")
+            definitions = rb.definition_surfaces(b.definition).definitions
+            self.assertIn(b.root.resolve() / "sub/stdo_x.json", definitions)
+            self.assertNotIn(b.root.resolve() / "other/stdo_y.json", definitions)
+
+    def test_a_named_path_through_a_symlink_is_not_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("notes.md", "# Notes\n\nSee [gone](gone.md).\n", folder=f"{REQ}/real")
+            (b.root / REQ / "sym").symlink_to("real")
+            b.names()
+            # the path as given, under the temporary folder, which may itself lie through a symlink above the root
+            report = check_as_found(b.definition, [b.root / REQ / "sym"], store=b.store)
+            self.assertEqual(([(item["path"], item["reason"]) for item in report["invalid"]], report["breaches"]),
+                             ([(f"{REQ}/sym", "symlink")], []))
+            with self.assertRaises(StdoError) as raised:
+                cited_by(b.definition, f"{REQ}/real/notes.md", paths=[b.root / REQ / "sym"])
+            self.assertIn(rb.SYMLINK_NOT_FOLLOWED, str(raised.exception))
+            # a path that runs through none is read as before
+            report = check_as_found(b.definition, [b.root / REQ / "real"], store=b.store)
+            self.assertEqual([(item["path"], item["kind"]) for item in report["breaches"]],
+                             [(f"{REQ}/real/notes.md", "dead-citation")])
+
+    def test_without_the_root_no_page_is_the_methods_package_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write(root / "standards/SPEC_METHOD.md", "# Spec Method\n")
+            page = root / "plugins/p/.claude-plugin/plugin.json"
+            text = json.dumps({"name": "p", "version": "1.0.0"}) + "\n"
+            # the method's release, the basis's version, is a breach in a binding place but the method's own manifest
+            held = frozenset({"1.0.0", "v1.0.0"})
+            found = [(item.kind, item.text) for item in rb.scan_page(text, page=page, place="binding-place",
+                                                                     basis_values=held)]
+            self.assertEqual(found, [("release-version", "1.0.0")])
+            self.assertEqual(rb.scan_page(text, page=page, place="binding-place", basis_values=held, root=root), [])

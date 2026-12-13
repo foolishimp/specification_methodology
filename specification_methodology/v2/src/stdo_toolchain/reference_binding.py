@@ -1091,6 +1091,10 @@ def _local_reference(reference: Any, root: Path, where: str) -> Path | None:
     candidate = Path(value)
     if candidate.is_absolute():
         raise StdoError(f"Product Definition {where} must be relative: {reference!r}")
+    lexical = Path(os.path.normpath(root / candidate))
+    if _within(lexical, root) and _through_symlink(lexical, root):
+        # a symlink below the root is not followed: the path is the one written, which no reader reads
+        return lexical
     resolved = (root / candidate).resolve()
     try:
         resolved.relative_to(root)
@@ -1240,7 +1244,9 @@ def definition_surfaces(path: Path | str, moved: tuple[Path, Path] | None = None
         target = relation.get("product_definition") if isinstance(relation, dict) else None
         parsed_target = urlparse(target) if isinstance(target, str) else None
         if parsed_target is not None and not parsed_target.scheme and not parsed_target.netloc:
-            candidate = (root / unquote(parsed_target.path)).resolve()
+            candidate = Path(os.path.normpath(root / unquote(parsed_target.path)))
+            if not _through_symlink(candidate, root):
+                candidate = candidate.resolve()
             if _within(candidate, root):
                 definitions.add(candidate)
     # The basis is bound once, at the definition: its version and digest are
@@ -1593,10 +1599,11 @@ class _Anchors:
             self.cache[path] = titles
         return self.cache[path]
 
-    def numbered(self, page: Path, target: str, fragment: str) -> bool:
-        """Whether a link's fragment names a numbered heading."""
-        destination = page if not target else (page.parent / unquote(target)).resolve()
-        titles = self.titles(destination)
+    def numbered(self, page: Path, target: str, fragment: str, root: Path | None = None) -> bool:
+        """Whether a link's fragment names a numbered heading: by the heading's words where the page it
+        names is read, a page through a symlink below the root never so, else by the fragment's form."""
+        destination = page if not target else Path(os.path.normpath(page.parent / unquote(target)))
+        titles = None if _through_symlink(destination, root) else self.titles(destination.resolve())
         if titles is not None and fragment in titles:
             return bool(_NUMBERED_TITLE.match(titles[fragment]))
         return bool(re.match(r"^\d{1,3}-", fragment))
@@ -2054,7 +2061,7 @@ def _method_paths(line: str, repository: str) -> list[str]:
     return [match.group(0) for match in re.finditer(pattern, line)]
 
 
-def _method_package(page: Path, root: Path | None = None) -> bool:
+def _method_package(page: Path, root: Path) -> bool:
     """Whether a package manifest is a plugin's of the method's own payload,
     `plugins/<plugin>/.claude-plugin/plugin.json` or `.codex-plugin`, beside the `standards/`
     that holds the method's member SPEC_METHOD, which no symlink below the Product's root gives
@@ -2094,7 +2101,7 @@ def scan_page(
     only a Product Definition (`definition`) holds. With a `domain`, domain text is not
     reported, and a JSON string that is a one-part `v` and a number alone, such as `"v1"`, is
     a token unless its key's words name a version. `root`, the Product's root, is where no
-    symlink below it is followed.
+    symlink below it is followed; without it, no page is the method's own package manifest.
     """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
@@ -2105,7 +2112,8 @@ def scan_page(
     is_json = page is not None and page.suffix == ".json"
     # the method's own package manifest, in its payload, is the binding place of the method's
     # own version, as any Product's package manifest is of its own
-    method_package = place == "binding-place" and page is not None and _method_package(page, root)
+    # without the Product's root no symlink below it can be told apart, so no page is the method's own
+    method_package = place == "binding-place" and page is not None and root is not None and _method_package(page, root)
     is_markdown = page is None or _markdown(page)
     # a code file, its comments included, is code: only exact values are reported in it
     is_code = page is not None and page.suffix.lower() in _CODE_SUFFIXES
@@ -2121,7 +2129,7 @@ def scan_page(
     shown_lines = _prose_lines(read) if is_markdown else lines
     titles = {heading.line: heading.title for heading in read.headings} if is_markdown else {}
     numbered = {} if is_code else _numbered_anchors(
-        read, code if is_markdown else frozenset(), page, anchors, is_markdown
+        read, code if is_markdown else frozenset(), page, anchors, is_markdown, root
     )
     for number, line in enumerate(lines, 1):
         in_code = number in code
@@ -2237,6 +2245,7 @@ def scan_page(
 
 def _numbered_anchors(
     text: "_page.Page", code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False,
+    root: Path | None = None,
 ) -> dict[int, list[str]]:
     """For each line, each numbered anchor it names: in a link's destination, as the parser reads
     it, outside a link a page's anchor written bare in prose, such as `PAGE.md#7-scope`, and in a
@@ -2249,13 +2258,13 @@ def _numbered_anchors(
         target, hashed, fragment = link.destination.partition("#")
         target = target.partition("?")[0]
         if hashed and re.match(r"\d", fragment) and (
-            page is None or anchors.numbered(page, target, fragment)
+            page is None or anchors.numbered(page, target, fragment, root)
         ):
             found.setdefault(text.line_at(link.span[0]), []).append(link.destination)
     prose = _prose_text(text) if markdown else text.text
     bare = _md.blanked(prose, _line_ranges(text, code) + [(link.start, link.end) for link in read])
     for match in _BARE_ANCHOR.finditer(bare):
-        if page is None or anchors.numbered(page, match.group(1), match.group(2)):
+        if page is None or anchors.numbered(page, match.group(1), match.group(2), root):
             found.setdefault(text.line_at(match.start()), []).append(match.group(0))
     if markdown:
         for heading in text.headings:
@@ -3227,13 +3236,14 @@ def _exists(path: Path, root: Path | None, listings: dict[Path, frozenset[str]] 
     """Whether a file or folder is there by its name as written. Below the Product's root each
     part of the path is compared with the name its folder holds, letter case included, which a
     case-insensitive file system does not compare: a host that compares case serves no other.
-    Elsewhere the file system decides."""
-    if not os.path.lexists(path):
-        return False
+    No folder that is a symlink is listed, so nothing below a symlink below the root is there
+    (`_through_symlink`). Elsewhere the file system decides."""
     if root is None or path == root or not _within(path, root):
-        return True
+        return os.path.lexists(path)
     current = root
     for part in path.relative_to(root).parts:
+        if current != root and current.is_symlink():
+            return False
         names = listings.get(current) if listings is not None else None
         if names is None:
             names = _listing(current)
@@ -3252,10 +3262,23 @@ def _through_symlink(path: Path, root: Path | None) -> bool:
     return _page.linked(path, root)
 
 
+def _named(value: Path | str, root: Path) -> Path:
+    """A path the command is given, as it reads it: resolved, save where a part of it below the
+    Product's root is a symlink, which is not followed: then as written, from the root."""
+    written = Path(os.path.abspath(value))
+    for above in (*reversed(written.parents), written):
+        if above.resolve() == root:
+            lexical = Path(os.path.normpath(root / written.relative_to(above)))
+            if _through_symlink(lexical, root):
+                return lexical
+            break
+    return Path(value).resolve()
+
+
 def _as_named(path: Path, root: Path) -> Path | None:
     """The path as the file system names it, where `path` names a file or folder below the
-    Product's root in other letter case; None otherwise."""
-    if _exists(path, root) or not os.path.lexists(path) or not _within(path, root):
+    Product's root in other letter case; None otherwise, and for a path through a symlink."""
+    if _exists(path, root) or not _within(path, root) or _through_symlink(path, root) or not os.path.lexists(path):
         return None
     current = root
     for part in path.relative_to(root).parts:
@@ -3794,7 +3817,9 @@ def _members(
             standards, where, owner = basis, "the basis's standards", "the basis"
         else:
             return None, BASIS_WANTED, ""
-        if (standards / f"{name}.md").is_file() or (
+        # a member is there by its name: one that is a symlink is the member, never followed, and a
+        # citation of it is listed as not resolved (`_citations_through`)
+        if (standards / f"{name}.md").is_symlink() or (standards / f"{name}.md").is_file() or (
             tree is not None and targets is not None and standards / f"{name}.md" in targets.missing
         ):
             return standards / f"{name}.md", f"{where}/{name}.md", ""
@@ -4557,7 +4582,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
 class _Trees:
     """The tree of the Product an id declared on a page belongs to: a directory below the
     Product's root that holds its own `specification` directory, or a Product Definition,
-    holds another Product's tree, such as a test input that copies a workspace; every
+    neither a symlink, holds another Product's tree, such as a test input that copies a workspace; every
     other page is the Product's own."""
 
     def __init__(self, root: Path) -> None:
@@ -4573,8 +4598,11 @@ class _Trees:
                 tree = self.known[directory]
                 break
             seen.append(directory)
-            if (directory / "specification").is_dir() or any(
-                _DEFINITION_FILE.fullmatch(entry.name) for entry in directory.glob("stdo_*.json")
+            # a `specification` folder or a definition file that is a symlink tells no tree: it is not followed
+            if (not _through_symlink(directory / "specification", self.root)
+                    and (directory / "specification").is_dir()) or any(
+                _DEFINITION_FILE.fullmatch(entry.name) and not _through_symlink(entry, self.root)
+                for entry in directory.glob("stdo_*.json")
             ):
                 tree = directory
                 break
@@ -5067,9 +5095,11 @@ def _located_advice(
         written, _, fragment = breach.text.strip("<>").partition("#")
         written = written.partition("?")[0]
         target = Path(os.path.normpath(page.parent / unquote(written))) if page is not None and written else None
+        # a target through a symlink below the root is not there, as the check reads it (`_Targets.state`)
         standard = (
             _named_standard(target, basis_root, moved)
-            if target is not None and not target.exists() and not urlparse(written).scheme else None
+            if target is not None and (not target.exists() or _through_symlink(target, getattr(moved, "root", None)))
+            and not urlparse(written).scheme else None
         )
         if standard is not None:
             # a link that named a standard from the method's own tree, where the Product holds no such page
@@ -5442,6 +5472,18 @@ class _Names:
         return bool(self.problem) and not self.merged
 
 
+# A names record that is a symlink below the Product's root: not read, and never written through.
+NAMES_SYMLINK = "it is a symlink, which no reader follows"
+
+
+def _linked_record(bound: Surfaces) -> str:
+    """The message at a names record that is a symlink below the root: the check prints it as its
+    reason, `record-names` as its refusal."""
+    record = _shown(names_path(bound.definition), bound.root)
+    return (f"the names record {record} is not read: {NAMES_SYMLINK}, and record-names writes no record "
+            "through a symlink; replace the symlink with the record it names")
+
+
 def _unreadable_record(bound: Surfaces, why: str) -> str:
     """The message at a names record of another shape or cut short, whose withdrawn ids cannot be
     read: its restore from version control, and the one command that writes over it, which says
@@ -5547,8 +5589,11 @@ def _merged_names(
 
 
 def _read_names(bound: Surfaces) -> _Names | None:
-    """The Product's names record, None where there is none."""
+    """The Product's names record, None where there is none; one that is a symlink below the root
+    is not read (`NAMES_SYMLINK`)."""
     path = names_path(bound.definition)
+    if _through_symlink(path, bound.root):
+        return _Names(path, problem=NAMES_SYMLINK)
     if not path.is_file():
         return None
     record = _Names(path)
@@ -5942,6 +5987,8 @@ def record_names(
     a run that cannot read the basis keeps the record's basis names as they are."""
     bound = definition_surfaces(definition)
     record = _read_names(bound)
+    if record is not None and record.problem == NAMES_SYMLINK:
+        raise StdoError(f"record-names: {_linked_record(bound)}; nothing written")
     path = names_path(bound.definition)
     as_read = _record_as_read(path)
     if rebuild and (record is None or not record.unreadable):
@@ -6323,12 +6370,14 @@ def check_references(
     the basis's standards resolves where `store` holds the basis.
     """
     bound = definition_surfaces(definition)
-    selected = [Path(value).resolve() for value in paths]
+    selected = [_named(value, bound.root) for value in paths]
     for value in selected:
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
+    # a named path through a symlink below the root is not followed: the report is invalid, naming it
+    named_through = [value for value in selected if _through_symlink(value, bound.root)]
     # a named path is there by its names as written (`_exists`), as a declared surface is
-    absent = [value for value in selected if not _exists(value, bound.root)]
+    absent = [value for value in selected if value not in named_through and not _exists(value, bound.root)]
 
     def chosen(path: Path) -> bool:
         return not selected or any(_within(path, value) for value in selected)
@@ -6344,7 +6393,7 @@ def check_references(
     protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
     texts = {path: text for path, text in pages.texts.items() if chosen(path)}
     documents, place_of = pages.documents, pages.place_of
-    if selected and not absent and not texts and not any(chosen(path) for path in labels) and not bound.problems:
+    if selected and not absent and not named_through and not texts and not any(chosen(path) for path in labels) and not bound.problems:
         # a definition whose declarations make the report invalid is reported as such
         raise StdoError("No authored surface of the Product Definition lies under the checked paths")
     basis_root, basis_reason = _basis_root(bound, store)
@@ -6631,6 +6680,8 @@ def check_references(
             names_standing["reason"] = _not_current(bound, unrecorded + uncited, bool(uncited), bool(unrecorded),
                                                     withdrawable, droppable,
                                                     {f"{standard}#{name}" for standard, name in gone.basis})
+    elif record is not None and record.problem == NAMES_SYMLINK:
+        names_standing.update(read=False, reason=_linked_record(bound))
     elif record is not None and record.unreadable:
         names_standing.update(read=False, reason=_unreadable_record(bound, record.problem))
     elif record is not None:
@@ -6668,6 +6719,8 @@ def check_references(
     # narrowed one.
     for value in absent:
         invalid.setdefault(value, NAMED_ABSENT)
+    for value in named_through:
+        invalid.setdefault(value, "symlink")
     # A predicate whose pages cite the method's standards in plain words, run on a store
     # that does not hold the basis or holds it failing verification, cannot resolve those
     # citations, so it judges none of them: the report is invalid. A measure keeps the note.
@@ -6869,7 +6922,7 @@ def _cited_target(
     if (_basis_standard(page, basis_root), anchor) in set(gone.basis):
         # a name of the basis the names record lists and the basis no longer holds
         return page, anchor, shown, ""
-    anchors = _Targets().anchors(page)
+    anchors = None if _through_symlink(page, bound.root) else _Targets().anchors(page)
     if not absent and _page_target(page) and anchors is not None and anchor not in anchors:
         # a heading, alias or id the page does not hold: its citers are dead citations
         absent = (
@@ -6898,6 +6951,11 @@ def _cited_page(
     standard, where, advice = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", "")
     if standard is not None and advice:
         standard = None
+    if _through_symlink(direct, bound.root):
+        # not followed: absent, listed by the citations of it the check reads, else an error
+        return direct, _shown(direct, bound.root), (
+            f"--cited {target}: {path}: {SYMLINK_NOT_FOLLOWED}, and no citation the check reads names {path} from "
+            "the Product's root")
     if _exists(direct, bound.root):
         page, shown = direct, _shown(direct, bound.root)
     elif Path(path).suffix and len(named) == 1:
@@ -6941,10 +6999,12 @@ def cited_by(
     names is an error. `paths` narrows the listing to the citers under them, as it narrows
     the check, and not what names a target that does not exist."""
     bound = definition_surfaces(definition)
-    selected = [Path(value).resolve() for value in paths]
+    selected = [_named(value, bound.root) for value in paths]
     for value in selected:
         if not _within(value, bound.root):
             raise StdoError(f"Checked path is outside product.source_project: {value}")
+        if _through_symlink(value, bound.root):
+            raise StdoError(f"--cited: {value}: {SYMLINK_NOT_FOLLOWED}")
         if not _exists(value, bound.root):
             raise StdoError(f"--cited: {NAMED_ABSENT}: {value}")
     pages = _read_pages(bound)
@@ -6964,7 +7024,8 @@ def cited_by(
     )
     # where the cited page's names collide or an alias line is misplaced, the listing is
     # incomplete: it says so, and the command exits 2
-    read = _page.read(page) if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES else None
+    read = _page.read(page) if page is not None and page.suffix.lower() in _MARKDOWN_SUFFIXES and not _through_symlink(
+        page, bound.root) else None
     collisions = _alias_collisions(read) if isinstance(read, _page.Page) else []
     names: frozenset[str] = frozenset({anchor}) if anchor is not None else frozenset()
     idents: set[str] = set()
@@ -6976,8 +7037,9 @@ def cited_by(
         # a heading is cited under any of its names: its anchor and each alias written at
         # it, and by the id it opens with
         asked = anchor
-        anchor, names = _Targets().names(page, anchor)
-        read = _page.read(page) if _markdown(page) else None
+        linked = _through_symlink(page, bound.root)
+        anchor, names = (anchor, frozenset({anchor})) if linked else _Targets().names(page, anchor)
+        read = _page.read(page) if _markdown(page) and not linked else None
         headings = read.headings if isinstance(read, _page.Page) else ()
         titles = {found.line: found.title for found in headings}
         for number, heading in ((found.line, found.anchor) for found in headings):

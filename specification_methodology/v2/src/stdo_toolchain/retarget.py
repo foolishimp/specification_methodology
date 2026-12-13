@@ -126,7 +126,9 @@ def _carried(bound: Any, pages: Any, targets: Any, move: _Move, moved: Any, reco
         page, at = holders[0], move.anchor or ""
     if page == move.old or page not in pages.texts or not rb._markdown(page) or not at:
         return _Carried()
-    gone = set(record.pages.get(rb._shown(move.old, bound.root), ())) - set(targets.anchors(move.old) or ())
+    # an old page through a symlink is not read: it holds none of the names the record lists
+    held = None if rb._through_symlink(move.old, bound.root) else targets.anchors(move.old)
+    gone = set(record.pages.get(rb._shown(move.old, bound.root), ())) - set(held or ())
     read = _page_model.of(pages.texts[page])
     inside = read.sections({targets.names(page, at)[0]})
     if not inside:
@@ -168,6 +170,10 @@ def _page(bound: Any, pages: Any, value: str, what: str, exists: bool) -> Path:
     page = Path(os.path.normpath(bound.root / value))
     if not value or not rb._within(page, bound.root):
         raise StdoError(f"retarget: {what} {value!r} is no path from the Product's root")
+    if exists and rb._through_symlink(page, bound.root):
+        # the check reads nothing through it, so a citation of the new place would resolve to nothing
+        raise StdoError(f"retarget: {what} {value}: {rb.SYMLINK_NOT_FOLLOWED}, so the check would not read the "
+                        "text there; move the text to a place that runs through no symlink, then retarget its citers")
     named = rb._as_named(page, bound.root)
     if exists and named is not None:
         # a citation written with the name given would name no file on a host that compares case
@@ -196,9 +202,12 @@ def _declared_move(bound: Any, old: str, new: str | None) -> tuple[Path, Path] |
     root = bound.root
     old_page = Path(os.path.normpath(root / old.removeprefix("./")))
     new_page = Path(os.path.normpath(root / new.removeprefix("./")))
-    if not rb._within(old_page, root) or not rb._within(new_page, root) or rb._exists(old_page, root):
+    # a page the definition declares through a symlink makes the check invalid, whatever the symlink leads to, and
+    # a new place through one is no move the definition can declare
+    if not rb._within(old_page, root) or not rb._within(new_page, root) or rb._exists(old_page, root) or (
+            rb._through_symlink(old_page, root)):
         return None
-    if not new_page.is_file() or new_page.is_symlink():
+    if rb._through_symlink(new_page, root) or not new_page.is_file():
         return None
     declared = {path for _, path in bound.surfaces} | {page for page, _ in bound.located}
     return (old_page, new_page) if old_page in declared else None
@@ -495,7 +504,9 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
     plan = _Plan()
     # a file of another kind or a folder is there where it exists, read or not
     root = bound.root
-    old_alive = move.old is not None and (move.old in pages.texts or (rb._whole(move.old) and rb._exists(move.old, root)))
+    # an old place through a symlink is not there, as the check reads it (`_Targets.state`)
+    old_alive = move.old is not None and (move.old in pages.texts or (
+        rb._whole(move.old) and rb._exists(move.old, root) and not rb._through_symlink(move.old, root)))
 
     def shown(path: Path) -> str:
         return rb._shown(path, root)
@@ -754,9 +765,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 continue  # it names from here what it named from the old place
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
                 continue
-            if citation in linked:
-                # its path runs through a symlink from the new place, which no reader follows, so nothing says
-                # whether it names there what it named from the old: not changed
+            if citation in linked or rb._through_symlink(target, bound.root):
+                # its path runs through a symlink from the new place or from the old, which no reader follows, so
+                # nothing says whether it names there what it named from the old: not changed
                 plan.not_changed.append({**item, "reason": rb.SYMLINK_NOT_FOLLOWED, "rule": "symlink"})
                 continue
             if (not targets.exists(target) and targets.resolves(citation)
@@ -1124,7 +1135,10 @@ def retarget(
         rb._note_gone(targets, bound.root, gone)
         gone_keys = {f"{page}#{name}" for page, name in gone.names} | set(gone.pages)
     move = _move(bound, pages, targets, old, new)
-    if move.old is not None and not rb._exists(move.old, bound.root):
+    # the old place is gone where it is not there, or runs through a symlink, which no reader follows
+    gone_old = move.old is not None and (
+        not rb._exists(move.old, bound.root) or rb._through_symlink(move.old, bound.root))
+    if gone_old:
         if record is None or record.problem:
             move.known, move.unread = False, f"no names record is read to list {rb._shown(move.old, bound.root)}"
         elif rb._shown(move.old, bound.root) not in record.pages and not rb._markdown(move.old):
@@ -1132,7 +1146,7 @@ def retarget(
                 f"{rb._shown(move.old, bound.root)} is no Markdown page, which alone the names record lists")
         elif rb._shown(move.old, bound.root) not in record.pages:
             move.known, move.unread = False, f"the names record never listed {rb._shown(move.old, bound.root)}"
-    if move.old is not None and not rb._exists(move.old, bound.root):
+    if gone_old:
         # the text moved: a field that still names the old page cites it, with or without a record
         targets.missing = targets.missing | {move.old}
     # each gone page's names as the names record lists them, as the check reads them

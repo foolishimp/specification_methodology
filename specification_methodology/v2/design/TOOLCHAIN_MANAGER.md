@@ -258,29 +258,45 @@ reference link.
 
 Paths below the Product's root. `reference_binding._exists` alone decides
 whether a path below the root exists: each name as written, letter case
-included, against its folder's listing. A declared surface, an entry the walker
+included, against its folder's listing, and no folder that is a symlink is
+listed, so nothing below one is there. A declared surface, an entry the walker
 lists and a citation's target are each found by it, so a miscased declared
-surface is not yet written on every host. Save at the five reads this paragraph
-names, no symlink below the root is followed or read: the walker lists one as not read, a declared surface or located page
-that is one makes the report invalid, a package manifest that is one or lies
-below one declares no licence for the file beside it
-(`reference_binding._declared_licence`), the frame generator's inputs or the
+surface is not yet written on every host. No symlink below the root is followed
+or read, and what one leads to decides no verdict: the walker lists one as not
+read; a declared surface or located page that is one or lies below one makes
+the report invalid and is not walked, and a record root or check fixture
+declared through one is taken as written, so it exempts nothing the symlink
+leads to (`reference_binding._local_reference`); a package manifest that is one
+or lies below one declares no licence for the file beside it
+(`reference_binding._declared_licence`); the frame generator's inputs or the
 method's member SPEC_METHOD that is one or lies below one makes no README the
 generator's, so the README's marked regions are checked, and no tree or plugin
 manifest the method's payload (`_frame_readme`, `_method_trees`,
-`_method_package`), and a citation of a path through one is listed as not
-resolved, with that reason. Five reads still follow one, and each can decide
-a verdict: a member file inside a `standards` folder that is no symlink
-(`_members`), the names record (`_read_names`), a `specification` folder or a
-definition file when a tree is told from another (`_Trees`), and `retarget`'s
-tests of a new place and of a declared move (`retarget._exists`,
-`_declared_move`). The rule follows PRODUCT_DEFINITION, Reference check:
-"a symlink inside a surface … not read", and "Each destination the check reads
-is resolved, reported, or listed with the reason: as not resolved". `retarget`
-lists each such citation it would otherwise change, and each own link of moved
-text whose path from the new place runs through one, under the rule `symlink`,
-not changed (`reference_binding._citations_through`
-hands them back); no reader takes one for a mention. For the names record such a
+`_method_package`); a member of a `standards` folder is there by its name, so
+one that is a symlink is the member, never read (`_members`); a
+`specification` folder or a definition file that is one tells no tree from
+another (`_Trees`); a names record that is one is not read: the report is
+invalid, naming it, and `record-names` refuses, writing nothing
+(`_read_names`); a path the caller names that runs through one makes the
+report invalid, naming it, and `--cited` refuses it (`_named`); `--cited` of a
+target whose path runs through one lists the citations the check reads that
+name it from the root, and, as for a target that is not there, is an error
+where none does (`_cited_page`); a link's fragment that names a page through
+one is a numbered anchor by its form alone (`_Anchors.numbered`), and a
+numbered anchor in a link to a standard's name through one is advised as one
+to a standard the Product does not hold (`_located_advice`); and a citation
+of a path through one is listed as not resolved, with that reason. The rule follows
+PRODUCT_DEFINITION, Reference check: "a symlink inside a surface … not read",
+and "Each destination the check reads is resolved, reported, or listed with the
+reason: as not resolved". `retarget` refuses a new place that runs through one
+(`retarget._page`), and a page the definition declares makes no declared move
+where its old place or its new runs through one (`retarget._declared_move`).
+It takes an old place that runs through one for gone, and lists under the rule
+`symlink`, not changed, each citation it would otherwise change through one,
+each bare path of such an old place, and each own link of moved text whose
+path from the new place or from the old runs through one
+(`reference_binding._citations_through` hands them back); no reader takes one
+for a mention. For the names record such a
 citation cites nothing: the standard does not say whether it still cites the
 page, and the reference tooling design states this as a limit.
 
