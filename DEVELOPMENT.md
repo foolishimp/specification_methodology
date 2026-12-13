@@ -1,8 +1,15 @@
 # Developing the STDO Products
 
-[DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six independently
-owned Products. It is not a release inventory. Product Definitions and their
-selected installed methodology bases retain authority.
+This repository holds seven Products, each with its own Product Definition, a
+file of kind `stdo.product-definition` at its source root: Specification
+Methodology, which has two, one for each source version line,
+`specification_methodology/v2` and `specification_methodology/v3`; Purpose
+Context; STDO Skills; Representation Tools (`a_c`); STDO Representation; Axiom
+Indexer; and STDO Builder. The repository root is not a Product. The selected
+cohort ships three of them: Specification Methodology, Purpose Context and STDO
+Skills. [DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six,
+all but STDO Builder. It is not a release inventory. Product Definitions and
+their selected installed methodology bases retain authority.
 
 The selected successor is [STDO 3.3.0-rc.31](releases/3.3.0-rc.31/RELEASE.md), public
 line 3.3.0; its predecessor is 3.1.0-rc.3. Its two Purpose Context indexes bind the
@@ -53,6 +60,7 @@ public-acquisition evidence. Counts and digests alone do not supply those claims
 
 The unchanged [stack_release.json](stack_release.json) and archived five-Product
 constructors describe historical 3.0.5. Reproduce them from their original frozen
-checkout and dependencies. The manager's historical cohort updater does not
-migrate the new six-Product distribution. Existing installed/global releases and
+checkout and dependencies. The manager's cohort updater accepts only the
+historical upstream cohort kind `specification-stack.release-matched-cohort`, so
+it does not migrate the selected cohort. Existing installed/global releases and
 registrations remain separate from this repository's publication.

@@ -2,8 +2,8 @@
 
 ## STDO 3.3.0: the method, Purpose Context and STDO Skills
 
-STDO supplies rules for the software development lifecycle. Exact cut:
-**3.3.0-rc.31**; public version line: **3.3.0**. The
+STDO supplies rules for the software development lifecycle. This release is
+the selected cohort. Exact cut: **3.3.0-rc.31**; public version line: **3.3.0**. The
 [exact release](https://github.com/foolishimp/specification_methodology/releases/tag/specification_methodology%2Fv3.3.0-rc.31)
 ships seven assets: the native manifest, the manager wheel, its constraints,
 its offline runtime for macOS arm64 and CPython 3.13, one archive each for
@@ -128,8 +128,13 @@ Existing Product construction bases and consumer installations are unchanged by
 publication. The 3.0.4 construction basis does not select the indexed corpus.
 
 For source work, read [DEVELOPMENT.md](DEVELOPMENT.md), select a Product Definition
-and follow its local AGENTS.md. The Product table above lists seven Products,
-each with its own Product Definition; the repository root is not a Product.
-[DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six of them, all
-but STDO Builder. The [historical five-Product descriptor](stack_release.json)
+and follow its local AGENTS.md. This repository holds seven Products, each with
+its own Product Definition, a file of kind `stdo.product-definition` at its
+source root: Specification Methodology, which has two, one for each source
+version line, `specification_methodology/v2` and `specification_methodology/v3`;
+Purpose Context; STDO Skills; Representation Tools (`a_c`); STDO Representation;
+Axiom Indexer; and STDO Builder. The repository root is not a Product. The
+selected cohort ships three of them: Specification Methodology, Purpose Context
+and STDO Skills. [DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates
+six, all but STDO Builder. The [historical five-Product descriptor](stack_release.json)
 remains preserved and is not the 3.1 distribution contract.

@@ -1,11 +1,16 @@
 # Repository bootstrap
 
-This root coordinates six Products; it is not a Product. Read the current
-[development inventory](DEVELOPMENT.md), then select exactly one Product scope or
-an explicit cross-Product relation. STDO has two source version lines under
-specification_methodology/v2 and specification_methodology/v3; they count as one
-Product. Purpose Context, STDO Skills, Representation Tools (a_c), STDO
-Representation and Axiom Indexer retain independent Product definitions.
+This repository holds seven Products, each with its own Product Definition, a
+file of kind `stdo.product-definition` at its source root: Specification
+Methodology, which has two, one for each source version line,
+`specification_methodology/v2` and `specification_methodology/v3`; Purpose
+Context; STDO Skills; Representation Tools (`a_c`); STDO Representation; Axiom
+Indexer; and STDO Builder. The repository root is not a Product. The selected
+cohort ships three of them: Specification Methodology, Purpose Context and STDO
+Skills. DEVELOPMENT_PRODUCTS.json navigates six, all but STDO Builder.
+
+Read the current [development inventory](DEVELOPMENT.md), then select exactly
+one Product scope or an explicit cross-Product relation.
 
 Read the selected child's AGENTS.md, README, specification/GOALS.md,
 specification/INTENT.md, specification/PRODUCT.md and applicable requirements/design.
@@ -31,8 +36,7 @@ authorization persists; routines do not require repeated approval. Reviewers
 assess exact closed subjects without repairing their own assessment targets.
 
 The selected successor cohort is STDO 3.3.0-rc.31 (public line 3.3.0; predecessor
-3.1.0-rc.3), with three Products: the native method, Purpose Context and STDO Skills.
-Read releases/3.3.0-rc.31/RELEASE.md for its scope and the exact release record
+3.1.0-rc.3). Read releases/3.3.0-rc.31/RELEASE.md for its scope and the exact release record
 for qualification/publication standing; version selection alone supplies neither. The root
 stack_release.json and archived five-Product constructor/test families are
 historical contracts only. Preserve immutable releases, original evidence,
