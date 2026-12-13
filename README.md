@@ -47,6 +47,12 @@ says:
    `$STDO_PRODUCTS_ROOT/stdo_skills/GETTING_STARTED.md`, and follow the
    [host binding setup](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings).
 
+This repository's Claude plugin marketplace, `.claude-plugin/marketplace.json`,
+offers the `spec` plugin of the v2 source line, not this release's, which is in
+this release's installed native cut;
+[Use The Selected Native Skills](specification_methodology/v3/build_tenants/common/plugins/spec/references/GETTING_STARTED.md#use-the-selected-native-skills)
+resolves and loads it there.
+
 An existing Product keeps its basis until its own adoption. The release
 note's [Moving an existing Product](specification_methodology/v3/build_tenants/common/release/release-note.md#moving-an-existing-product)
 gives the order of that work.
