@@ -260,7 +260,12 @@ that is one makes the report invalid, and a citation of a path through one is
 listed as not resolved, with that reason. This follows PRODUCT_DEFINITION,
 Reference check: "a symlink inside a surface … not read", and "Each destination
 the check reads is resolved, reported, or listed with the reason: as not
-resolved".
+resolved". `retarget` lists each such citation it would otherwise change, and
+each own link of moved text whose path from the new place runs through one,
+under the rule `symlink`, not changed (`reference_binding._citations_through`
+hands them back); no reader takes one for a mention. For the names record such a
+citation cites nothing: the standard does not say whether it still cites the
+page, and the reference tooling design states this as a limit.
 
 A cited target is absent, a folder, a file that is no page, a readable page or
 a page that cannot be read. A citation without a fragment resolves where the

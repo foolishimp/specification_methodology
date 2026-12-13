@@ -43,11 +43,11 @@ _UNBRACKETED = (
 )
 
 # The domain outcomes of `retarget`, each by the name its result or its exit gives it: an item by the list it stands
-# in, a mention, which stands among the items not changed, by its rule too, a names-record change by its list in
-# `names_record`, and a run by its exit status. The design page maps each to its value of FOUNDATIONS, Results
-# once, as a total function a consumer applies; a result states the domain outcome only.
+# in, a mention and a citation through a symlink, which stand among the items not changed, by their rule too, a
+# names-record change by its list in `names_record`, and a run by its exit status. The design page maps each to its
+# value of FOUNDATIONS, Results once, as a total function a consumer applies; a result states the domain outcome only.
 OUTCOMES: tuple[str, ...] = (
-    "changes", "kept", "not_changed", "not_changed, mention",
+    "changes", "kept", "not_changed", "not_changed, mention", "not_changed, symlink",
     "names_record.dropped", "names_record.recorded", "names_record.would_drop", "names_record.would_record",
     "names_record.kept", "names_record.refused",
     "exit 0", "exit 1", "exit 2",
@@ -561,7 +561,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         targets_of_names = set(targets.names(move.old, move.anchor or "")[1])
     for path, withheld in _citing_pages(bound, pages):
         text = pages.texts[path]
-        citations, _ = rb._citations(bound, pages, path, basis_root, member, targets)
+        # a citation through a symlink below the root is the check's too, listed as not resolved
+        citations, _, linked = rb._citations_through(bound, pages, path, basis_root, member, targets)
         # a label that opens with the old place's name is part of its citation, and no mention of it
         plan.cited[path] = [citation.span for citation in citations if citation.span is not None] + (
             rb._label_spans(citations, move.old, text) if move.old is not None else [])
@@ -588,6 +589,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
             item = {"path": shown(path), "line": citation.line, "form": citation.form, "text": citation.text}
             if withheld:
                 plan.kept.append({**item, "reason": withheld, "rule": _WITHHELD[withheld]})
+                continue
+            if citation in linked:
+                # no reader follows its path, so nothing says it names the old place it reads as: not changed
+                plan.not_changed.append({**item, "reason": rb.SYMLINK_NOT_FOLLOWED, "rule": "symlink"})
                 continue
             if new_page is None:
                 plan.not_changed.append({**item, "reason": reason, "rule": rule})
@@ -721,7 +726,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             inside = _page_model.of(text).sections({targets.names(page, anchor)[0] for anchor in anchors if anchor})
             if not inside:
                 continue
-        citations, _ = rb._citations(bound, pages, page, basis_root, member, targets)
+        citations, _, linked = rb._citations_through(bound, pages, page, basis_root, member, targets)
         for citation in citations:
             if citation.form != "link" or citation.span is None or citation.rooted or citation.target == page:
                 continue
@@ -737,7 +742,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if from_old == move.old and move.kind == "heading":
                 # a link to the old page: the moved heading, or a name its section carried and the page it went to
                 # holds, is where the section stands now; any other name, or the page whole, the old page's
-                if anchor is not None and page == carried.page and anchor in carried.lacking:
+                if anchor is not None and page == carried.page and anchor in carried.lacking and citation not in linked:
                     plan.not_changed.append({**item, "reason": _lacking(bound, carried, anchor), "rule": "anchor"})
                     continue
                 with_it = anchor is not None and (anchor == move.anchor or (page == carried.page and anchor in carried.held))
@@ -748,6 +753,11 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if target == citation.target:
                 continue  # it names from here what it named from the old place
             if any(start <= citation.span[0] < end for start, end, _ in plan.edits.get(page, [])):
+                continue
+            if citation in linked:
+                # its path runs through a symlink from the new place, which no reader follows, so nothing says
+                # whether it names there what it named from the old: not changed
+                plan.not_changed.append({**item, "reason": rb.SYMLINK_NOT_FOLLOWED, "rule": "symlink"})
                 continue
             if (not targets.exists(target) and targets.resolves(citation)
                     and not (moved.unknown(target) and moved.recorded_names and rb._markdown(target))):

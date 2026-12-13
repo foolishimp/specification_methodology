@@ -5123,3 +5123,62 @@ class RecordStates(unittest.TestCase):
             self.assertEqual(code, 0, output)
             self.assertIn("forgotten", output)
             self.assertEqual(json.loads(record.read_text(encoding="utf-8")).get("withdrawn", []), [])
+
+
+class ThroughASymlink(unittest.TestCase):
+    """The check lists a citation whose path runs through a symlink below the Product's root as not resolved, since no
+    reader follows it. `retarget` listed such a citation of the moved page as a mention, "a form the check does not
+    read", and the check's message for the gone page named it so; and it passed a moved page's own link through a
+    symlink over in silence. Each is listed under the rule `symlink`, with the check's reason, and not changed, and
+    neither finder takes it for a mention. Such a citation cites no page for the names record, as for `--cited`, so the
+    old page leaves the record where nothing else names it: the design page's stated limit."""
+
+    def test_a_citation_of_the_moved_page_through_a_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("fees.md", "# Fees\n\n## Night fees\n\nAt night.\n")
+            b.page("c.md", "# C\n\nSee [the fees](fees.md) and [night](fees.md#night-fees).\n")
+            b.names()
+            fees = b.root / REQ / "fees.md"
+            fees.rename(fees.with_name("charges.md"))
+            fees.symlink_to("charges.md")
+            report = check_as_found(b.definition, store=b.store)
+            self.assertEqual(sorted((item["text"], item["reason"]) for item in report["citations_unresolved"]
+                                    if item["reason"] == rb.SYMLINK_NOT_FOLLOWED),
+                             [("fees.md", rb.SYMLINK_NOT_FOLLOWED), ("fees.md#night-fees", rb.SYMLINK_NOT_FOLLOWED)])
+            # the gone page's message names no mention: the citations are the check's own, listed as not resolved
+            gone = [item for item in report["breaches"] if item["text"] == f"{REQ}/fees.md"]
+            self.assertEqual(len(gone), 1, report["breaches"])
+            self.assertNotIn("a form the check does not read", gone[0]["instead"])
+            self.assertNotIn(f"{REQ}/c.md:3", gone[0]["instead"])
+            before = every_file(b.root)
+            for written in (False, True):
+                result = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/charges.md", write=written, store=b.store)
+                self.assertEqual(
+                    [(item["path"], item["line"], item["text"], item["rule"], item["reason"]) for item in result["not_changed"]],
+                    [(f"{REQ}/c.md", 3, "fees.md", "symlink", rb.SYMLINK_NOT_FOLLOWED),
+                     (f"{REQ}/c.md", 3, "fees.md#night-fees", "symlink", rb.SYMLINK_NOT_FOLLOWED)])
+                self.assertEqual((result["changes"], result["kept"], rt.exit_status(result)), ([], [], 1))
+                # the stated limit: the old page leaves the names record, the move's names recorded
+                self.assertEqual(result["names_record"].get("dropped" if written else "would_drop"), [f"{REQ}/fees.md"])
+            after = every_file(b.root)
+            self.assertEqual(after.pop(f"{REQ}/c.md"), before.pop(f"{REQ}/c.md"))
+            self.assertNotIn(f'"{REQ}/fees.md"', after[rb.names_path(b.definition).relative_to(b.root).as_posix()].decode())
+
+    def test_a_moved_pages_own_link_through_a_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("t.md", "# T\n\nT.\n", folder=f"{REQ}/a/sub")
+            b.page("x.md", "# X\n\nSee [t](sub/t.md).\n", folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [x](a/x.md).\n")
+            b.names()
+            (b.root / REQ / "c/d").mkdir(parents=True)
+            (b.root / REQ / "a/x.md").rename(b.root / REQ / "c/d/x.md")
+            (b.root / REQ / "c/d/sub").symlink_to("../../a/sub")
+            result = retarget(b.definition, f"{REQ}/a/x.md", f"{REQ}/c/d/x.md", store=b.store)
+            self.assertEqual([(item["path"], item["line"], item["to"]) for item in result["changes"]],
+                             [(f"{REQ}/c1.md", 3, "c/d/x.md")])
+            self.assertEqual(
+                [(item["path"], item["line"], item["text"], item["rule"], item["reason"]) for item in result["not_changed"]],
+                [(f"{REQ}/c/d/x.md", 3, "sub/t.md", "symlink", rb.SYMLINK_NOT_FOLLOWED)])
+            self.assertEqual(rt.exit_status(result), 1)

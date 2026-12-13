@@ -4469,7 +4469,21 @@ def _citations(
     bound: Surfaces, pages: _Pages, path: Path, basis_root: Path | None, member: Any,
     targets: "_Targets | None" = None,
 ) -> tuple[list[Citation], list[dict[str, Any]]]:
-    """The citations one read page makes outside its generated regions."""
+    """The citations one read page makes outside its generated regions, and the destinations it
+    lists as not resolved, a citation whose path runs through a symlink among the latter alone."""
+    every, unresolved, linked = _citations_through(bound, pages, path, basis_root, member, targets)
+    return [citation for citation in every if citation not in linked], unresolved
+
+
+def _citations_through(
+    bound: Surfaces, pages: _Pages, path: Path, basis_root: Path | None, member: Any,
+    targets: "_Targets | None" = None,
+) -> tuple[list[Citation], list[dict[str, Any]], frozenset[Citation]]:
+    """Every citation one read page makes outside its generated regions, in the page's order; the
+    destinations it lists as not resolved; and the citations whose path runs through a symlink below
+    the Product's root, which no reader follows: each is listed as not resolved, with
+    `SYMLINK_NOT_FOLLOWED`, and resolves nothing. `stdo retarget` lists each it would otherwise
+    change under the rule `symlink`, and neither it nor the check's message takes one for a mention."""
     text = pages.texts[path]
     skip = _skip_lines(bound, path, _page.of(text))
     if targets is not None and targets.root is None:
@@ -4486,8 +4500,9 @@ def _citations(
     unresolved += [{"page": citations[index].page, "line": citations[index].line, "text": citations[index].text,
                     "reason": SYMLINK_NOT_FOLLOWED} for index in sorted(linked)]
     return (
-        [citation for index, citation in enumerate(citations) if citation.line not in skip and index not in linked],
+        [citation for citation in citations if citation.line not in skip],
         [item for item in unresolved if item["line"] not in skip],
+        frozenset(citations[index] for index in linked if citations[index].line not in skip),
     )
 
 
@@ -6186,6 +6201,8 @@ def check_references(
     unchecked: list[dict[str, Any]] = []
     # Each page's citations, whose places a mention of a gone page is not.
     cited: dict[Path, list[Citation]] = {}
+    # Each page's citations whose path runs through a symlink, listed as not resolved: no mention either.
+    through: dict[Path, list[Citation]] = {}
     # The citations in plain words that name a standard of the basis the store does not hold.
     wanting = 0
     # An id citation is checked only where it has the shape of an id the Product declares;
@@ -6285,8 +6302,10 @@ def check_references(
                 repository=bound.method_repository,
             )
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
-            citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
+            every, ambiguous, linked = _citations_through(bound, pages, path, basis_root, member, targets)
+            citations = [citation for citation in every if citation not in linked]
             cited[path] = citations
+            through[path] = [citation for citation in every if citation in linked]
             # a fragment of a cited page that cannot be read: the page makes the report invalid
             for citation in citations:
                 reason = targets.unreadable(citation.target) if citation.anchors else None
@@ -6363,14 +6382,18 @@ def check_references(
 
         def citations_of(path: Path) -> list[Citation]:
             if path not in cited:
-                cited[path] = _citations(bound, pages, path, basis_root, member, targets)[0]
+                every, _, linked = _citations_through(bound, pages, path, basis_root, member, targets)
+                cited[path] = [citation for citation in every if citation not in linked]
+                through[path] = [citation for citation in every if citation in linked]
             return cited[path]
 
         def spans(old: Path) -> Any:
-            # where a page's citations stand, and the labels of its citations of `old` that open with
-            # its name: a mention of `old` is neither
-            return lambda path: [citation.span for citation in citations_of(path) if citation.span is not None] + (
-                _label_spans(citations_of(path), old, pages.texts[path]))
+            # where a page's citations stand, those through a symlink, listed as not resolved, among them, and
+            # the labels of its citations of `old` that open with its name: a mention of `old` is none of them
+            def held(path: Path) -> list[Citation]:
+                return citations_of(path) + through.get(path, [])
+            return lambda path: [citation.span for citation in held(path) if citation.span is not None] + (
+                _label_spans(held(path), old, pages.texts[path]))
 
         def in_headings(old: Path) -> list[tuple[Path, Citation]]:
             # each citation of `old` in text an anchor of its page is made from, which no command rewrites
