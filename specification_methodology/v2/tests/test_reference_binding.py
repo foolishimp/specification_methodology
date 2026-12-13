@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import re
 import shlex
 import shutil
@@ -8637,6 +8638,91 @@ class DesignCodeUnits(unittest.TestCase):
                         self.assertIsNotNone(value)
                     named += 1
         self.assertGreater(named, 100)
+
+
+class PathsBelowTheRoot(unittest.TestCase):
+    """T-012, package A: a path below the Product's root is there by its names as written, whatever the
+    file system folds (F4); a cited target is absent, a folder, a file that is no page, a readable page
+    or a page that cannot be read, each with one outcome (F5); no symlink below the root is followed or
+    read (F7). Each case is a reproduction of the rc.31 code review."""
+
+    def test_a_miscased_surface_is_not_yet_written(self) -> None:
+        """F4, r08: a surface declared as ./Specification/Requirements/ over specification/requirements/
+        was read on a case-insensitive file system, under the miscased path, and its live link reported
+        dead. It is not yet written on every host, and nothing under it is read."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / f"{REQUIREMENTS}/README.md", "# Requirements\n\nSee [gone](gone.md) and [the intent](../INTENT.md).\n")
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["specification"] = ["./Specification/Requirements/"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            report = check_references(definition)
+            self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+            self.assertIn({"path": "Specification/Requirements", "reason": NOT_YET}, report["not_read"])
+
+    def cite(self, intent: str, setup: Any) -> dict:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / "specification/INTENT.md", intent)
+            setup(root)
+            return check_references(definition)
+
+    def test_a_page_that_cannot_be_read_cited_whole(self) -> None:
+        """F5, r15: a whole citation of a page that is not UTF-8, or holds a NUL byte, ended the check with
+        a defect of the manager. The citation resolves, the target is there; the page itself makes the
+        report invalid, as it does uncited."""
+        for data, reason in ((b"# Fees\n\nCaf\xe9 fees.\n", "page is not UTF-8 text"),
+                             (b"# Fees\n\nA NUL \x00 byte.\n", "page is not UTF-8 text: it holds a NUL byte")):
+            with self.subTest(reason=reason):
+                report = self.cite("# Intent\n\nSee [the fees](requirements/fees.md).\n",
+                                   lambda root: (root / f"{REQUIREMENTS}/fees.md").write_bytes(data))
+                self.assertEqual(lines_of(report), [])
+                self.assertEqual(report["invalid"], [{"path": f"{REQUIREMENTS}/fees.md", "reason": reason}])
+
+    def test_a_fragment_of_a_page_that_cannot_be_read_makes_the_report_invalid(self) -> None:
+        """F5: a page outside every surface, cited by a fragment, that cannot be read: the report is invalid,
+        naming the page and its reason; cited whole, it resolves and the report holds."""
+        def setup(root: Path) -> None:
+            (root / "notes").mkdir()
+            (root / "notes/old.md").write_bytes(b"# Old\n\nCaf\xe9.\n")
+
+        report = self.cite("# Intent\n\nSee [the old notes](../notes/old.md#old).\n", setup)
+        self.assertEqual(lines_of(report), [])
+        self.assertEqual(report["invalid"], [{"path": "notes/old.md", "reason": "page is not UTF-8 text"}])
+        report = self.cite("# Intent\n\nSee [the old notes](../notes/old.md).\n", setup)
+        self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+
+    def test_a_folder_named_as_a_page_is_cited_whole(self) -> None:
+        """F5, r15: a folder named notes.md, cited, ended the check with a defect of the manager. A folder
+        cited without a fragment resolves, and a fragment of a folder is not checked."""
+        for intent in ("# Intent\n\nSee [the notes](notes.md).\n", "# Intent\n\nSee [the notes](notes.md#notes).\n"):
+            with self.subTest(intent=intent):
+                report = self.cite(intent, lambda root: (root / "specification/notes.md").mkdir())
+                self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+
+    def test_a_citation_through_a_symlink_is_listed_not_resolved(self) -> None:
+        """F7, r11: the walker listed a symlinked page as not read, and yet the target reader read its
+        headings through the link, so one citation resolved and another was reported dead. A citation of
+        a path through a symlink below the root, a page or a folder, is listed as not resolved, with the
+        reason, and neither resolves nor is dead."""
+        def setup(root: Path) -> None:
+            write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\n## Night fees\n\nAt night.\n")
+            os.symlink("fees.md", root / f"{REQUIREMENTS}/alias.md")
+            os.symlink("requirements", root / "specification/linked")
+
+        report = self.cite(
+            "# Intent\n\nSee [the alias page](requirements/alias.md#night-fees), [a heading it lacks]"
+            "(requirements/alias.md#no-such), [the page](requirements/alias.md) and [the folder's page]"
+            "(linked/fees.md#night-fees).\n", setup)
+        self.assertEqual((lines_of(report), report["invalid"]), ([], []))
+        self.assertEqual(
+            [(item["path"], item["line"], item["text"], item["reason"]) for item in report["citations_unresolved"]],
+            [("specification/INTENT.md", 3, text, reference_binding.SYMLINK_NOT_FOLLOWED) for text in (
+                "requirements/alias.md#night-fees", "requirements/alias.md#no-such", "requirements/alias.md",
+                "linked/fees.md#night-fees")])
+        self.assertIn({"path": f"{REQUIREMENTS}/alias.md", "reason": "symlink"}, report["not_read"])
 
 
 class FrontMatter(unittest.TestCase):

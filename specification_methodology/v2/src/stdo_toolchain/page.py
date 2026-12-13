@@ -251,6 +251,7 @@ class _Reading:
 
     files: dict[Path, Page | NotAPage] = field(default_factory=dict)
     texts: dict[tuple[str, bool], Page] = field(default_factory=dict)
+    links: dict[Path, bool] = field(default_factory=dict)
 
 
 _READ: contextvars.ContextVar[_Reading | None] = contextvars.ContextVar("_READ", default=None)
@@ -277,6 +278,16 @@ def one_reading(command: Callable[..., T]) -> Callable[..., T]:
             return command(*args, **kwargs)
 
     return read_once
+
+
+def linked(path: Path) -> bool:
+    """Whether a path is a symlink, asked once in a command (`reading`); outside one, asked now."""
+    held = _READ.get()
+    if held is None:
+        return path.is_symlink()
+    if path not in held.links:
+        held.links[path] = path.is_symlink()
+    return held.links[path]
 
 
 def read(path: Path) -> Page | NotAPage:

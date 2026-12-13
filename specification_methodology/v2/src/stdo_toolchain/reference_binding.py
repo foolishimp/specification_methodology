@@ -1054,7 +1054,7 @@ def _declared_problem(reference: Any, root: Path) -> tuple[Path, str] | None:
         current = current / part
         if current.is_symlink():
             return current, "symlink"
-    if not os.path.lexists(current):
+    if not _exists(Path(os.path.normpath(current)), root):
         return current, NOT_YET_WRITTEN
     return None
 
@@ -1266,15 +1266,15 @@ def _within(path: Path, ancestor: Path) -> bool:
 RECORD_ROOT = "record root the definition declares"
 
 
-def _walk(surface: Path, records: tuple[Path, ...]) -> Iterable[tuple[str, Path, str]]:
+def _walk(surface: Path, records: tuple[Path, ...], root: Path) -> Iterable[tuple[str, Path, str]]:
     """Each entry under one declared surface: (`file`, path, ""), or (`not-read`,
     path, reason) for a record root, a version-control store or a symlink, which
     is not followed, or (`invalid`, path, reason) for an entry that is neither
-    file nor directory."""
+    file nor directory. A surface is there by its names as written (`_exists`)."""
     if any(_within(surface, record) for record in records):
         yield "not-read", surface, RECORD_ROOT
         return
-    if surface.is_symlink() or not os.path.lexists(surface):
+    if _through_symlink(surface, root) or not _exists(surface, root):
         return  # the definition's problems or its unwritten surfaces name it
     if surface.is_file():
         yield "file", surface, ""
@@ -2970,10 +2970,20 @@ class _Targets:
         read once in the command; None where it is no readable page there."""
         if path in self.texts:
             return _page.of(self.texts[path])
-        if not self.exists(path):
+        if not self.exists(path) or _through_symlink(path, self.root):
             return None
         read = _page.read(path)
         return read if isinstance(read, _page.Page) else None
+
+    def unreadable(self, path: Path) -> str | None:
+        """Why a page that is there cannot be read: not UTF-8 text, or a NUL byte; None for any
+        other target, absent, a folder, a file that is no page or a readable page."""
+        if path in self.texts or not _page_target(path) or not self.exists(path):
+            return None
+        read = _page.read(path)
+        if isinstance(read, _page.NotAPage) and read.why in (_page.NUL, _page.NOT_UTF8):
+            return _not_a_page_reason(read, True)[0]
+        return None
 
     def anchors(self, page: Path) -> frozenset[str] | None:
         if page not in self.cache and _whole(page):
@@ -3028,10 +3038,14 @@ class _Targets:
         return self.repeated.get(citation.target, {}).get(anchor, ()) if anchor is not None else ()
 
     def resolves(self, citation: Citation) -> bool:
-        anchors = self.anchors(citation.target)
-        if not citation.anchors:
-            # a link without a fragment cites its page, which resolves where it exists
-            return anchors is not None
+        """A citation without a fragment cites its target whole: it resolves wherever the target is
+        there, a folder, a file that is no page, a page, readable or not. A fragment of a folder is
+        not checked, and one of a page that cannot be read is judged nowhere: the page makes the
+        report invalid (`unreadable`)."""
+        target = citation.target
+        if not citation.anchors or (target not in self.texts and self.exists(target)
+                                    and (target.is_dir() or self.unreadable(target) is not None)):
+            return target in self.texts or self.exists(target)
         return self.bound(citation) is not None and not self.ambiguous(citation)
 
     def plain(self, page: Path) -> tuple[tuple[tuple[str, ...], str], ...]:
@@ -3096,6 +3110,18 @@ def _exists(path: Path, root: Path | None, listings: dict[Path, frozenset[str]] 
             return False
         current = current / part
     return True
+
+
+def _through_symlink(path: Path, root: Path | None) -> bool:
+    """Whether a path below the Product's root is a symlink or lies below one: no reader follows it."""
+    if root is None or path == root or not _within(path, root):
+        return False
+    current = root
+    for part in path.relative_to(root).parts:
+        current = current / part
+        if _page.linked(current):
+            return True
+    return False
 
 
 def _as_named(path: Path, root: Path) -> Path | None:
@@ -4262,7 +4288,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
     }
     invalid: dict[Path, str] = {path: reason for path, reason in bound.problems}
     for label, surface in bound.surfaces:
-        for entry, path, reason in _walk(surface, bound.records):
+        for entry, path, reason in _walk(surface, bound.records, bound.root):
             if entry == "file":
                 labels.setdefault(path, set()).add(label)
             elif entry == "not-read":
@@ -4275,7 +4301,8 @@ def _read_pages(bound: Surfaces) -> _Pages:
     # A page the definition locates as a binding place is read as one, whether or not a
     # declared surface holds it, such as a dependencies page at the root.
     for page, _ in bound.located:
-        if page.is_file() and not page.is_symlink() and page not in invalid:
+        if (_exists(page, bound.root) and not _through_symlink(page, bound.root) and page.is_file()
+                and page not in invalid):
             labels.setdefault(page, set()).add("located")
 
     protocol_ids: set[str] = set()
@@ -4451,12 +4478,18 @@ def _citations(
     citations, unresolved = _page_citations(
         text, path, member, pages.documents[path], basis_root, path in bound.definitions, targets
     )
+    # a citation of a path through a symlink below the root: listed as not resolved, never followed
+    linked = {index for index, citation in enumerate(citations)
+              if not citation.rooted and _through_symlink(citation.target, bound.root)}
+    unresolved += [{"page": citations[index].page, "line": citations[index].line, "text": citations[index].text,
+                    "reason": SYMLINK_NOT_FOLLOWED} for index in sorted(linked)]
     return (
-        [citation for citation in citations if citation.line not in skip],
+        [citation for index, citation in enumerate(citations) if citation.line not in skip and index not in linked],
         [item for item in unresolved if item["line"] not in skip],
     )
 
 
+SYMLINK_NOT_FOLLOWED = "its path runs through a symlink below the Product's root, which no reader follows"
 _PLAIN_LABEL = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*, [A-Z]\S.*")
 _RENAMED = "; a renamed heading keeps its earlier anchor as an alias, and --cited lists its citers"
 
@@ -6111,6 +6144,8 @@ def check_references(
     # of `_withdrawable` and `_droppable` lists citers here as `record-names` does: a page read and then
     # reported, such as one with an anchor line out of its heading's place, still has its citers listed
     invalid = dict(pages.invalid)
+    # each page a citation's fragment names that cannot be read, invalid whichever paths are chosen
+    unreadable_cited: set[Path] = set()
     protocol_ids, held, declared = pages.protocol_ids, pages.held, pages.declared
     texts = {path: text for path, text in pages.texts.items() if chosen(path)}
     documents, place_of = pages.documents, pages.place_of
@@ -6227,6 +6262,12 @@ def check_references(
         if "dead-citation" not in PLACE_EXEMPTIONS[place]:
             citations, ambiguous = _citations(bound, pages, path, basis_root, member, targets)
             cited[path] = citations
+            # a fragment of a cited page that cannot be read: the page makes the report invalid
+            for citation in citations:
+                reason = targets.unreadable(citation.target) if citation.anchors else None
+                if reason is not None:
+                    invalid.setdefault(citation.target, reason)
+                    unreadable_cited.add(citation.target)
             for standard, names in _cited_basis(citations, targets, basis_root).items():
                 cited_basis.setdefault(standard, set()).update(names)
             # each citation once: a dead citation, a link from `/` among them, or a breach of the
@@ -6459,7 +6500,7 @@ def check_references(
         "invalid": [
             {"path": _shown(path, bound.root), "reason": reason}
             for path, reason in sorted(invalid.items())
-            if path in problems or chosen(path)
+            if path in problems or path in unreadable_cited or chosen(path)
         ],
         "files_checked": files_checked,
         "files_with_breaches": len(by_file),
