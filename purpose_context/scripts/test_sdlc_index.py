@@ -267,6 +267,33 @@ class SDLCControls(unittest.TestCase):
         self.assertIsNone(cli.scoped_inputs(None, directory))
 
 
+class PackagedDistribution(unittest.TestCase):
+    """The release exporter carries the two current entries and their authoring only: every
+    earlier cut's index folder and per-release target stays with the source history, recorded
+    as an excluded source member."""
+
+    def test_the_distribution_names_no_earlier_cut(self):
+        import package_release
+        pin = core.raw_digest((PRODUCT / "PUBLIC_MANIFEST.json").read_bytes())
+        public = core.read_json(PRODUCT / "PUBLIC_MANIFEST.json")
+        with tempfile.TemporaryDirectory(prefix="package-control-") as temporary:
+            out = Path(temporary).resolve() / "purpose_context"
+            result = package_release.package(out, public["release"]["version"], pin)
+            self.assertEqual(result["status"], "packaged")
+            members = [row["path"] for row in core.read_json(out / "PUBLIC_MANIFEST.json")["files"]]
+            relation = core.read_json(out / "SOURCE_RELATION.json")
+            ids = set(relation["selected_index_ids"])
+            targets = [row["path"] for row in public["files"] if row["path"].startswith("authoring/release-targets/")]
+            self.assertTrue(targets, "the source keeps its per-release targets")
+            self.assertEqual([m for m in members if m.startswith("authoring/release-targets/")], [])
+            self.assertLessEqual(set(targets), {row["path"] for row in relation["excluded_source_members"]})
+            folders = {Path(m).parts[3] for m in members if m.startswith("skills/stdo-context/indexes/") and len(Path(m).parts) > 4}
+            self.assertEqual(folders, ids)
+            self.assertEqual({e["id"] for e in core.read_json(out / catalog.CATALOG)["entries"]}, ids)
+            self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()),
+                             sorted(members + ["PUBLIC_MANIFEST.json"]))
+
+
 class CatalogAsTheSkillStatesIt(unittest.TestCase):
     """The skill's first step lists the catalog; run as the skill and its reference state it on
     this Product's own public manifest, it returns the whole catalog, never a refusal."""

@@ -36,9 +36,13 @@ def package(out: Path, version: str, source_pin: str) -> dict:
     for row in public["files"]:
         path = Path(row["path"])
         historical_index = path.parts[:3] == ("skills", "stdo-context", "indexes") and len(path.parts) > 4 and path.parts[3] not in ids
+        # A per-release target declares the entries of one earlier cut for the per-release
+        # constructor; those entries are historical and excluded above, and the two current
+        # entries are built from authoring/<index ID>/. The targets stay with the source history.
+        historical_target = path.parts[:2] == ("authoring", "release-targets")
         source_only = row["path"] in {"scripts/port_ci02_index.py", "scripts/test_sdlc_index.py",
                                       "scripts/test_successor_boundaries.py"}
-        if historical_index or source_only:
+        if historical_index or historical_target or source_only:
             excluded.append(row)
             continue
         body = catalog.local_file(PRODUCT, row["path"]).read_bytes()
