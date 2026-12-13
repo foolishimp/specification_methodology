@@ -5099,6 +5099,31 @@ class WriteFaults(unittest.TestCase):
                 before.pop(changed)
                 self.assertEqual(differing(before, after), [])
 
+    def test_a_file_of_the_plan_the_run_cannot_read_again_is_named_with_why_and_as_no_other_hands(self) -> None:
+        """T-012's third recheck, N2, for a file other than the one that stopped the run: one the run cannot read
+        again after the restore is named so, with the error, and is no ground to say another hand acted."""
+        if os.geteuid() == 0:
+            self.skipTest("the superuser reads every file")
+        real = rt.write_whole
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            later = b.root / REQ / "c2.md"
+            mode = later.stat().st_mode
+
+            def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                os.chmod(later, 0)  # the first write fails, and a later file of the plan cannot be read now
+                raise Refused(errno.ENOSPC, "No space left on device")
+
+            with mock.patch.object(rt, "write_whole", hand), self.assertRaises(rb.WriteFailure) as failure:
+                retarget(b.definition, old, new, write=True)
+            os.chmod(later, mode)
+            definition = rb._shown(b.definition, b.root)
+            self.assertEqual(str(failure.exception), (
+                f"retarget: the write of {REQ}/c1.md failed: No space left on device; it is as it was; not written: "
+                f"{REQ}/c2.md, {REQ}/c/d/x.md, {rb.names_path(b.definition).name}; cannot be read again, so this run "
+                f"cannot say what each holds: {REQ}/c2.md (Permission denied); this run leaves no file as it wrote it; "
+                f"run `stdo check-references --definition {definition}` to see the Product's state before any rerun"))
+
     def test_record_names_says_its_record_is_as_it_was_only_where_it_is(self) -> None:
         """The same for `record-names`: a write that fails before its rename leaves the record as it was, unless
         another hand changed it meanwhile; then the record is as that hand left it, and the failure says so. Its
