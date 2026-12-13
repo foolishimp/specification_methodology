@@ -1633,18 +1633,22 @@ def _declares_release_note(text: str) -> bool:
     return bool(match) and " ".join(match[1].lower().split()) == RELEASE_NOTE_KIND
 
 
-def _declared_licence(path: Path) -> bool:
+def _declared_licence(path: Path, root: Path | None) -> bool:
     """Whether the package manifest of the package that holds a file named as a licence or
     notice declares the package's licence in a `license` field: a `package.json`,
     `pyproject.toml` or `Cargo.toml` beside it, or a plugin manifest in the `.claude-plugin` or
     `.codex-plugin` directory beside it. Each manifest is read as the command reads every file,
-    once (`page.read`); one that cannot be read, or is no text page, declares nothing."""
+    once (`page.read`); one that cannot be read, or is no text page, declares nothing, and so does
+    one that is a symlink below the Product's root or lies below one, which no reader follows
+    (`_through_symlink`)."""
     directory = path.parent
 
     def declared(value: Any) -> bool:
         return bool(value) and isinstance(value, (str, dict))
 
     def read(manifest: Path) -> str | None:
+        if _through_symlink(manifest, root):
+            return None
         try:
             return _read_text(manifest) if manifest.is_file() else None
         except OSError:
@@ -4200,6 +4204,7 @@ def _place(
     definitions: frozenset[Path] = frozenset(),
     superseded: bool = False,
     release_note: bool = False,
+    root: Path | None = None,
 ) -> tuple[str, str]:
     """(place, reason) for one file: its place by kind, and, for a place that is
     not read as a page, the reason the report gives.
@@ -4210,7 +4215,8 @@ def _place(
     `superseded` marks a design or decision record, a page on a design or HOW
     surface, whose declared status is superseded: it is kept in place as history.
     `release_note` marks the one page on a common HOW or implementation surface that
-    declares itself the release's note.
+    declares itself the release's note. `root` is the Product's root: a package manifest
+    that is a symlink below it, or lies below one, declares no licence (`_declared_licence`).
     """
     resolved = path.resolve()
     if any(_within(resolved, fixture) for fixture in fixtures):
@@ -4221,7 +4227,7 @@ def _place(
         return "binding-place", ""
     if not protected and _THIRD_PARTY_NAME.match(path.name):
         return "third-party-text", "third-party text: named as a licence or notice"
-    if _THIRD_PARTY_NAME.match(path.name) and _declared_licence(path):
+    if _THIRD_PARTY_NAME.match(path.name) and _declared_licence(path, root):
         return "third-party-text", "third-party text: the licence its package manifest declares"
     if isinstance(document, dict) and document.get("kind") == MANIFEST_KIND:
         return "generated-record", "generated record: an installed-release manifest by its kind"
@@ -4390,7 +4396,7 @@ def _read_pages(bound: Surfaces) -> _Pages:
             release_notes.append(path)
         place, reason = _place(
             path, document, bound.located, bound.fixtures, attributes, protected, bound.definitions, superseded,
-            release_note,
+            release_note, root=bound.root,
         )
         if place in SKIPPED_PLACES:
             not_read[path] = reason

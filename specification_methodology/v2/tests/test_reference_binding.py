@@ -6137,6 +6137,34 @@ class LicenceAndReleaseNoteByDeclaration(unittest.TestCase):
                 ("payload/release/release-note.md", 5, "ordinal"),
             ])
 
+    def test_a_package_manifest_through_a_symlink_declares_no_licence(self) -> None:
+        """T-012's recheck, R2: a package manifest that was a symlink below the root was read through it, so the
+        report listed it as not read while its target's `license` field exempted the licence beside it, and a breach
+        there passed. A manifest that is a symlink below the root, or lies below one, declares nothing, wherever it
+        points: the package declares no licence, the licence file is checked, and the symlink is listed as not read."""
+        declaring = json.dumps({"name": "vendor", "license": "Apache-2.0"}) + "\n"
+        for case, link, target in (
+                ("a package.json to a manifest outside the root", "package.json", "../elsewhere/package.json"),
+                ("a package.json to a declaring manifest inside the root", "package.json",
+                 "../spec/.claude-plugin/plugin.json"),
+                ("a plugin directory that is a symlink", ".claude-plugin", "../spec/.claude-plugin")):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                definition = self.product(root)
+                write(Path(temporary) / "elsewhere/package.json", declaring)
+                vendor = root / "payload/plugins/vendor"
+                write(vendor / "LICENSE", self.LICENCE)
+                (vendor / link).symlink_to(target if "outside" not in case else Path(temporary) / "elsewhere/package.json")
+                self.assertTrue((vendor / link).resolve().exists(), case)
+                report = check_references(definition)
+                self.assertEqual(report["invalid"], [])
+                self.assertIn({"path": f"payload/plugins/vendor/{link}", "reason": "symlink"}, report["not_read"])
+                self.assertNotIn("payload/plugins/vendor/LICENSE", report["places"]["third-party-text"])
+                self.assertIn("payload/plugins/spec/LICENSE", report["places"]["third-party-text"])
+                self.assertEqual(sorted((line, kind) for path, line, kind, _ in lines_of(report)
+                                        if path == "payload/plugins/vendor/LICENSE"),
+                                 [(3, "release-version"), (5, "section-number")])
+
     def test_a_declaration_on_a_what_page_and_a_second_declaring_page_are_not_the_record(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
