@@ -897,8 +897,17 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
             write_whole(path, data, expected=read[path])
             done.append((path, data))
     except BaseException as error:
-        _restore(bound, plan, done, read, shown, files[index][0], error,
-                 [shown[other] for other, _ in files[index + 1:]])
+        path = files[index][0]
+        if len(done) == index:
+            # an interrupt that landed after the rename: the file holds what this run wrote, and is restored too
+            planned = _page_model.encode(held[path], files[index][1])
+            try:
+                replaced = planned != read[path] and file_bytes(path) == planned
+            except OSError:
+                replaced = False
+            if replaced:
+                done.append((path, planned))
+        _restore(bound, plan, done, read, shown, path, error, [shown[other] for other, _ in files[index + 1:]])
     return [path for path, _ in done if path in after]
 
 

@@ -4679,6 +4679,30 @@ class WriteFaults(unittest.TestCase):
                 self.assertEqual(differing(before, every_file(b.root)), [])
                 self.assertEqual(len(renames), 3)  # c1.md, c2.md refused, c1.md restored
 
+    def test_an_interrupt_after_a_rename_restores_that_file_too(self) -> None:
+        """An interrupt that lands after a file's rename, before the run counts the file written, finds the file
+        holding what this run wrote: it is restored with the others and listed so, never left rewritten as a file
+        whose write failed."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+
+            def interrupt(_: Path) -> None:
+                raise KeyboardInterrupt
+
+            raised = None
+            with another_hand(after={2: interrupt}) as renames:
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except BaseException as exc:
+                    raised = exc
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing = raised.listing
+            self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"]),
+                             (f"{REQ}/c2.md", [f"{REQ}/c2.md", f"{REQ}/c1.md"], []))
+            self.assertEqual(differing(before, every_file(b.root)), [])
+            self.assertEqual(len(renames), 4)  # c1.md, c2.md, then both restored, the last first
+
     def test_a_restore_that_fails_lists_exactly_the_files_left_rewritten(self) -> None:
         """F15: where a restore fails too, for any reason, the failure lists exactly the files it left as this run
         wrote them, each whole, and every other file replaced is restored."""

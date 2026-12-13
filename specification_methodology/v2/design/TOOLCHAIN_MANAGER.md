@@ -286,7 +286,9 @@ naming the page and its reason, as a page that is not UTF-8 does.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
   and a defect of the manager alike. Each file this run replaced is restored,
-  the last first, to the bytes the command read, by the same writer, compared
+  one an interrupt reached after its rename among them, found by holding the
+  bytes this run wrote there, the last first, to the bytes the command read,
+  by the same writer, compared
   just before its rename with the bytes this run wrote. A file another hand
   changed since this run wrote it is left as that hand left it and listed as
   changed since; a file whose restore fails, for any reason, is listed as left
