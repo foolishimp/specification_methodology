@@ -184,18 +184,30 @@ refuse one that changed since the command read it, and `retarget` at each
 restore, to refuse one that changed since this run wrote it, and once more to
 say what a file holds after a failure: `retarget`, where its writes stop, each
 file of its plan, and `record-names`, where an OSError stops its write before
-the rename, its record ([Retarget's writes](#retargets-writes)); `record-names`
-reads the bytes of a names record that is no text page, which the value does not
-hold, once; and the store, which verifies the basis once in a command
+the rename, its record ([Retarget's writes](#retargets-writes)); and the store,
+which verifies the basis once in a command
 (`page.basis`), reads its registry once, or twice where it does not hold the
 basis, the release's manifest twice, parsed and then digested, and each file the
 manifest lists once, for its digest, a standard the command also reads as a page
 among them. The value is a `Page`, or a `NotAPage` that holds its reason:
 
+- no file at the path: absent;
 - a folder: not a page;
+- a special file, a named pipe, a socket or a device: not a regular file;
+- a file the process cannot stat or open, with the error: it cannot be read;
 - a file that holds a NUL byte: not UTF-8 text;
 - bytes that do not decode as UTF-8: not UTF-8 text.
 
+The read classifies the path by its status before it opens it, and opens only
+a regular file, with a flag that waits on no writer, then confirms from the
+open file that it is the regular file it classified. No special file is opened,
+so none blocks a command, and a page cited whole or by a fragment is decided
+from that one classification. What the read found, absence included, is the
+value every later request in the command gets. The bytes of a file that is no
+text page are not kept, save the names record's: `record-names` asks its one
+read to keep them (`page.read`, `page.held`), and compares its write with
+them, or with no file where that read found none; no later read decides what
+it writes over.
 A UTF-8 byte order mark that opens the bytes is removed before any reader sees
 the text. The page records that it held one, so a writer that rewrites the page
 writes it back. Offsets name the text without the mark.
@@ -210,7 +222,14 @@ Markdown host renders them. A final line end opens no line. `Page.lines` and
 region, a section, code, a heading's lines, the lines a reader skips) and every
 citation's line come from them. The parser reads the text with the carriage
 return of each CR LF pair as a space and each lone carriage return as a line
-feed, so each of its offsets and lines is the page's own.
+feed, so each of its offsets and lines is the page's own (`commonmark.source`).
+Every pattern a reader matches across a line end, a paragraph's end, a plain
+citation's words and a member's name broken over a line among them, reads that
+same text (`reference_binding._visible`), so a page reads alike whichever line
+end it writes. A JSON text is read by one tokenizer (`_json_strings`) that
+gives each string its path of keys and indexes, the span of its text between
+its quotes and its line by this numbering; a field's citation and its rewrite
+are that occurrence, never the first equal text on its line.
 
 Front matter. A Markdown page opens with front matter where its first line is
 `---`, a later line is `---` or `...`, and each line between is one of these:
@@ -250,7 +269,11 @@ headings in page order (`page.numbered`): a count is kept for each base anchor,
 and each anchor a heading takes is held; a heading whose base anchor is not
 held takes it, and any other takes its base anchor, a hyphen and the count of
 that base anchor stepped until the anchor is not held. Headings `Notes`, `Notes`
-and `Notes 1` hold `notes`, `notes-1` and `notes-1-1`. A heading's aliases are
+and `Notes 1` hold `notes`, `notes-1` and `notes-1-1`. Headings of the same
+words are one group by their base anchor, whatever anchor each takes, so a
+plain citation whose words a group of two or more holds cites none of them,
+also where another group's heading took the group's base anchor
+(`reference_binding._Targets.ambiguous`). A heading's aliases are
 the anchors on the alias line, the one line directly after its last line where
 that line holds anchor elements only.
 
@@ -309,7 +332,8 @@ citation cites nothing: the standard does not say whether it still cites the
 page, and the reference tooling design states this as a limit.
 
 A cited target is absent, a folder, a file that is no page, a readable page or
-a page that cannot be read. A citation without a fragment resolves where the
+a page that cannot be read, a special file and one the process cannot read
+among them. A citation without a fragment resolves where the
 target is any but absent. A fragment of a folder or of a file that is no page is
 not checked. A fragment of a page that cannot be read makes the report invalid,
 naming the page and its reason, as a page that is not UTF-8 does.
@@ -335,10 +359,16 @@ naming the page and its reason, as a page that is not UTF-8 does.
   it knows. After any exception the run decides from that temporary file alone
   which renames happened (`util.renamed`): gone, the rename put it in place,
   an interrupt after the rename among them; still there, the rename did not
-  happen, and the temporary file is removed. A write stopped before that
-  record replaced nothing, whatever bytes the file holds; the writer removes
-  its temporary file itself, save in the window named below, and no reader
-  infers a rename from a file's bytes.
+  happen, and the temporary file is removed. Each recorded rename is
+  observed apart, and none raises (`util.Renamed`): a temporary file the run
+  cannot remove is named with the error; one whose state cannot be read, as
+  in a folder the process can no longer search, leaves that rename
+  undetermined, which is never taken for one that happened. A write stopped
+  before that record replaced nothing, whatever bytes the file holds; the
+  writer removes its temporary file itself, save in the window named below,
+  or, where it cannot, records it for the run, which observes it as not
+  renamed and names it; the cause that stopped the write is the one raised,
+  and no reader infers a rename from a file's bytes.
 - One restore, `retarget._restore`, is taken on every exception inside the
   writes: a file another hand changed, a failed write, a refusal, an interrupt
   and a defect of the manager alike. Each file this run's rename replaced, as
@@ -357,11 +387,15 @@ naming the page and its reason, as a page that is not UTF-8 does.
   restore fails before its rename, for any other reason, is listed as left
   rewritten, with the text each own link the run re-based there had, and one
   whose restore's rename happened is listed as restored, whatever followed
-  it. Nothing more is written, and the command exits 2
+  it. A file whose rename the run cannot tell is listed as such and not
+  restored, and each temporary file the run cannot remove is named, to remove
+  by hand. A failure while the run restores or observes stops no other
+  restore and replaces no cause. Nothing more is written, and the command exits 2
   (`reference_binding.WriteFailure`), naming the file that stopped it and why.
   It says that the Product is as before the command, and a rerun a first run,
   only where every file of the plan holds the bytes the command read, read
-  again after the restore; it names each file it cannot read again, with the
+  again after the restore, and no rename is undetermined and no temporary file
+  left; it names each file it cannot read again, with the
   error, and says nothing of another hand on that ground. Where one does not
   hold those bytes and none is left rewritten, it says that no file is left as
   this run wrote it. Where another hand acted, a failed restore included, it
@@ -369,7 +403,9 @@ naming the page and its reason, as a page that is not UTF-8 does.
   done, to run `check-references` to see the Product's state before any rerun,
   since, where the plan re-based a moved page's own links, a rerun of a move
   another run completed re-bases them again; where a file cannot be read
-  again and no other hand acted, to run `check-references` before any rerun.
+  again, a rename is undetermined or a temporary file is left, and no other
+  hand acted, to run `check-references` before any rerun. No outcome is
+  claimed beyond what the run observed of each file.
 
 These outcomes hold for one writer of a Product at a time, the reference
 tooling design's operating assumption. Where another run of the same move
@@ -391,8 +427,13 @@ another hand changed it meanwhile, as that hand left it, and the command reads
 the record again to say which, or, where that read fails, that it cannot read
 the record again, with the error, naming no other hand; any other exception,
 an interrupt among them, and one after the rename reach the caller as they
-are, the record as it was or as this run wrote it. It replaces no other file,
-so nothing is restored.
+are, the record as it was or as this run wrote it; where its rename is
+undetermined it exits 2 and says it cannot tell whether the record was
+written, and a temporary file it cannot remove is named. It replaces no other
+file, so nothing is restored. What it compares with is the record as its one
+read found it, its bytes or no file (`reference_binding._read_names`,
+`_record_as_read`): a record another hand writes, replaces or removes after
+that read is never taken for the record read; it only stops the write.
 
 The window left lies between the comparison's read and the rename: one read of
 the file and one rename, with the new bytes already synced, and no planning or
