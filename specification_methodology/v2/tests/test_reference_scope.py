@@ -3755,6 +3755,86 @@ class RetargetLaws(unittest.TestCase):
             self.assertEqual([(item["line"], item["form"]) for item in result["kept"]], [(3, "label")])
 
 
+# Pages written so that each condition of `reference_binding._letter_keeps_anchors`, left out, lets it say a letter
+# keeps every anchor where the page with the letter, read in full, holds other anchors.
+LETTER_PAGES = {
+    # a letter after `(`, `)`, a quotation mark, `!`, a backslash, between `]` and `(` or two backticks, or after white
+    # space cuts a link or an image from its destination, or opens a code span, so `(x)` is read as code or as text
+    "links.md": "# Links\n\nOpen [k]( l`). (a) `m` here.\n\nClose [a](b`c (tt)). (b) `d` here.\n\n"
+                "Double [a](b`c \"tt\"). (c) `d` here.\n\nSingle [a](b`c 'tt'). (d) `d` here.\n\n"
+                "Bang ![a [b](c)](d`e). (e) `f` here.\n\nSlash \\`. (f) `x` here.\n\n"
+                "Bracket [a](b`c). (g) `d` here.\n\nTicks ``x`. (i) `y`` here.\n",
+    # a letter in a line of a `---` that is no front matter makes it front matter
+    "front.md": "---\na: b: c. (b)\n...\n\nText.\n",
+    # a letter in a label names a definition no more, so a link reads its destination
+    "definition.md": "# Def\n\n[bar]: /u\n\n[foo][bar](b`c). (a) `d` here.\n",
+    # a letter makes a paragraph a definition, which another paragraph's label then names
+    "defines.md": "# Para\n\n[]: /u\n\n[foo][z](b`c). (a) `d` here.\n",
+    # a heading's words, an `id` in a paragraph, a fence, a table row whose text opens after code, a label's letter
+    "places.md": "# Places\n\n## Notes on fees.md\n\nInline <span id=\"s1\">x</span> and [a](fees.md).\n\n"
+                 "```\nfees.md\n```\n\n`y`| By Y and (f) |\n\nLabels (a) and (b) here, fees.md.\n",
+    # a letter that splits a run of backticks pairs the paragraph's backticks anew, lines away
+    "code.md": "# Code\n\n`a``b` and `` c `d` `` and ```e``` and `f` `g`.\n| `x` | By X and (a) |\n`y`| By Y and (b) |\n"
+               "`z` text (c) after.\nText `p`q`r` and \\`s` and `t\\`.\n",
+}
+
+
+class RetargetCost(unittest.TestCase):
+    """T-013 item 4: `retarget` decided whether an anchor is made from each citation's text by writing a letter at
+    its end and reading the whole citing page again, so moving the method's most-cited standard parsed 1,355
+    lettered pages, 46 times the Product's text: 39 s and 1.2 GB where the check takes 8 s and 160 MB. The page's
+    own parse decides a letter in a paragraph (`reference_binding._letter_keeps_anchors`), and the page with the
+    letter is read only where it cannot."""
+
+    def parses(self, citations: int) -> int:
+        """The texts the dry run of a move parses, the moved page cited `citations` times over as many paragraphs:
+        by a link, by a link to a heading, by a label that names the page and in code."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("fees.md", "# Fees\n\n## Night fees\n\nAt night.\n")
+            b.page("c.md", "# C\n\n" + "".join(
+                f"Rule {n} reads [the fees](fees.md), [night fees](fees.md#night-fees) and [fees.md](fees.md); "
+                f"see `fees.md`.\n\n" for n in range(citations)))
+            b.names()
+            b.move(f"{REQ}/fees.md", f"{REQ}/charges.md")
+            parsed: list[str] = []
+            read = commonmark._Reader.read
+
+            def counted(reader: commonmark._Reader, text: str) -> list:
+                parsed.append(text)
+                return read(reader, text)
+
+            commonmark.parse.cache_clear()
+            with mock.patch.object(commonmark._Reader, "read", counted):
+                result = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/charges.md", store=b.store)
+            commonmark.parse.cache_clear()
+        self.assertEqual((len(result["changes"]), len(result["not_changed"])), (3 * citations, citations),
+                         rt.render(result))
+        return len(parsed)
+
+    def test_a_move_parses_no_page_again_for_each_citation(self) -> None:
+        """Forty citations in paragraphs and their mentions, decided without reading a page with a letter written in
+        it: the dry run parses the texts it parses for two."""
+        self.assertEqual(self.parses(40), self.parses(2))
+
+    def test_the_page_decides_a_letter_only_where_the_page_with_it_agrees(self) -> None:
+        """At every offset of pages written against each condition of `_letter_keeps_anchors`, where it says a letter
+        keeps every anchor, the page with the letter, read in full by the check's own anchor function, holds the
+        page's anchors. And it says so at a link's destination and at a path in a paragraph."""
+        for name, text in LETTER_PAGES.items():
+            page = Path("/product") / name
+            anchors = rb._text_anchors(page, text)
+            for offset in range(1, len(text) + 1):
+                if rb._letter_keeps_anchors(page, text, offset):
+                    with self.subTest(page=name, at=offset, near=f"{text[max(0, offset - 20):offset]}|{text[offset:offset + 8]}"):
+                        lettered = text[:offset] + "z" + text[offset:]
+                        self.assertEqual(rb._Targets(texts={page: lettered}).anchors(page), anchors)
+        text = "# P\n\nSee [the fees](fees.md#night-fees), and fees.md here.\n"
+        for end in (text.index("#night-fees") + 11, text.index("fees.md here") + 7):
+            self.assertTrue(rb._letter_keeps_anchors(Path("/product/p.md"), text, end))
+        commonmark.parse.cache_clear()
+
+
 class RemedyInAHeading(unittest.TestCase):
     """The remedies the check and `retarget` give for a citation in a heading's words, each followed
     as written: the hand edit with the alias on the line directly after the heading, or the

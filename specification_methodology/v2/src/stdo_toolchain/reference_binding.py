@@ -2707,15 +2707,88 @@ def _text_anchors(page: Path, text: str) -> frozenset[str]:
     return _Targets(texts={page: text}).anchors(page) or frozenset()
 
 
+# the token a lettered label is written as, `(b)` or `(iii)`: every label `_lettered` reads is a
+# `_LABEL` match, which holds one
+_LABEL_SHAPE = re.compile(_LABEL_TOKEN)
+
+
+def _label_wall(character: str) -> bool:
+    """A character no pattern `_lettered` reads labels by takes into a match or looks past: `_LABEL`,
+    `_PREMISE_LABELS`, `_BY_LABELS`, `_ID_LABEL` and `_LABEL_OF` take letters, digits, `_`, `-`,
+    `,`, parentheses and white space alone, a line end among it, and look before or after a match
+    at no character past the next of these, so each match is read from the run between two of them
+    alone; `_BY_LABELS` also reads whether its line's text opens with `|`."""
+    return not (character.isspace() or character.isalnum() or character in "-,()_")
+
+
+@functools.lru_cache(maxsize=1024)
+def _letter_decidable(text: str) -> bool:
+    """Whether a Markdown page read as `text` lets its own parse decide where a letter written in a
+    paragraph keeps its anchors (`_letter_keeps_anchors`): it opens with no `---` it does not read
+    as front matter, which a letter could make front matter, and holds no link reference
+    definition, which a label a letter is written in could come to name or cease to name."""
+    if _md.LINE_END.split(text, 1)[0] == "---" and not _md.front_matter(text):
+        return False
+    return not any(link.form == "definition" for link in _page.of(text).structure.links)
+
+
+def _letter_keeps_anchors(page: Path, text: str, at: int) -> bool:
+    """Whether a letter written at `at` leaves the page's anchors as they are, decided from the
+    page's own parse without the text the letter makes: True only where it does; False where this
+    reading cannot say, and `_anchor_reads` reads that text.
+
+    It says so where `at` follows a character of a paragraph's text, no heading's, on the same
+    line, on a page `_letter_decidable` admits; where the paragraph holds no `<` (no HTML, no
+    autolink) and no `]:` (no definition); where the character is no white space, backslash, `!`,
+    quotation mark or parenthesis, no `]` before `(` and no backtick before a backtick;
+    and where the line's text as the check reads it (`_visible`) holds a character before `at`.
+    Each line is read as a block's start, a setext underline or a paragraph's end by its first
+    characters after its container's marks, or by characters a letter is none of, so every block
+    stays as it was, the paragraph a paragraph a letter longer. No escape, code span, link or image
+    changes: the letter splits no run of backticks, follows no backslash, cuts no link from its
+    destination nor a destination from its title, and with no definition no label names one. So the
+    headings, their aliases and the anchors HTML elements declare are the page's own, and the text
+    the check reads labels in gains one character, the letter or, inside a code span, a blank,
+    which opens no line's text there, as a table row's `|` does (`_BY_LABELS`). Every label
+    `_lettered` reads holds a `_LABEL_TOKEN`, the letter makes none (that would be `(z)`, after a
+    parenthesis), and what `_lettered` reads around it is read from the run between the two
+    `_label_wall` characters about it: where that run holds no `_LABEL_TOKEN`, no label changes."""
+    if not _markdown(page) or not 0 < at <= len(text):
+        return False
+    before, after = text[at - 1], text[at : at + 1]
+    if before.isspace() or before in "\\!\"'()" or (before, after) in {("]", "("), ("`", "`")}:
+        return False
+    if not _letter_decidable(text):
+        return False
+    blocks = _page.of(text).structure.blocks
+    index = bisect.bisect_left(blocks, at, key=lambda block: block.start) - 1
+    block = blocks[index] if index >= 0 and at <= blocks[index].end else None
+    if block is None or block.heading or "<" in text[block.start : block.end] or "]:" in text[block.start : block.end]:
+        return False
+    shown = _visible(text)
+    if not shown[shown.rfind("\n", 0, at) + 1 : at].strip():
+        return False  # all before it on its line is code the check blanks: the letter could open the line's text
+    start = at - 1
+    while start >= 0 and not _label_wall(shown[start]):
+        start -= 1
+    end = at
+    while end < len(shown) and not _label_wall(shown[end]):
+        end += 1
+    return not _LABEL_SHAPE.search(shown, start + 1, end)
+
+
 def _anchor_reads(page: Path, text: str, span: tuple[int, int]) -> bool:
     """Whether an anchor of the page is made from the text at `span`: the rewrite position of a
     span. A letter written at the end of its text, inside the angle brackets a link's destination
     may be written in, is read through the check's own anchor function; where the page's anchors
     then differ, a rewrite of the span would rename an anchor. A heading's words, a link's or an
     image's label among them, make its anchor; a destination, an HTML tag and any text outside a
-    heading make none."""
+    heading make none. Where the page's own parse shows the letter keeps every anchor
+    (`_letter_keeps_anchors`), the text with the letter is not read."""
     start, end = span
     at = end - 1 if end - start >= 2 and text[start] == "<" and text[end - 1] == ">" else end
+    if _letter_keeps_anchors(page, text, at):
+        return False
     return _text_anchors(page, text[:at] + "z" + text[at:]) != _text_anchors(page, text)
 
 
