@@ -6274,26 +6274,43 @@ def record_names(
                                {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
                                 "changed_since": [], "not_written": [shown], "own_links": []}) from exc
         except BaseException as exc:
-            # the writer's temporary file shows whether its rename happened (`util.renamed`): any exception but an
-            # OSError, and one after the rename, reaches the caller as it is
-            if renamed(renames) or not isinstance(exc, OSError):
+            # the writer's temporary file shows whether its rename happened (`util.renamed`), observed without
+            # raising, so the cause stays this one: any exception but an OSError, and one after the rename, reaches
+            # the caller as it is
+            observed = renamed(renames)
+            left = [f"{_shown(item.temporary, bound.root)} ({item.left})" for item in observed if item.left]
+            if any(item.replaced for item in observed) or not isinstance(exc, OSError):
                 raise
             why = exc.strerror or str(exc)
+            temporary = f"; temporary files left, to remove by hand: {', '.join(left)}" if left else ""
+            listing = {"failed": shown, "why": why, "restored": [], "left_rewritten": [], "changed_since": [],
+                       "not_written": [shown], "own_links": [], "temporary_left": left}
+            if any(item.replaced is None for item in observed):
+                # never taken for a rename that happened, nor for one that did not
+                raise WriteFailure(f"record-names: {shown}: {why}; this run cannot tell whether its rename replaced "
+                                   f"it{temporary}; run `stdo check-references --definition "
+                                   f"{_word(_shown(bound.definition, bound.root))}` to see what it holds",
+                                   {**listing, "not_written": [], "undetermined": [shown]}) from exc
             # the write stopped before its rename: the record holds what the command read, or another hand's bytes;
             # one this run cannot read now is named so, with why, and as no other hand's
             unread = ""
             try:
-                kept = not os.path.lexists(path) if as_read is NO_FILE else file_bytes(path) == as_read
+                if as_read is NO_FILE:
+                    os.lstat(path)  # a status that cannot be read is no evidence the path holds nothing
+                    kept = False
+                else:
+                    kept = file_bytes(path) == as_read
+            except FileNotFoundError:
+                kept = True
             except OSError as reread:
                 kept, unread = False, reread.strerror or str(reread)
             raise WriteFailure(f"record-names: {shown} not written: {why}; " + (
-                "it is as it was, and a rerun writes it" if kept else
-                f"it cannot be read again: {unread}, so this run cannot say what it holds; run the command again "
-                "once it can be read" if unread else
-                "another hand changed it since this run read it, and it is as the other hand left it; run the command "
-                "again once the other hand is done"),
-                               {"failed": shown, "why": why, "restored": [], "left_rewritten": [],
-                                "changed_since": [], "not_written": [shown], "own_links": []}) from exc
+                "it is as it was" + (temporary + "; then a rerun writes it" if left else ", and a rerun writes it")
+                if kept else
+                f"it cannot be read again: {unread}, so this run cannot say what it holds{temporary}; run the command "
+                "again once it can be read" if unread else
+                f"another hand changed it since this run read it, and it is as the other hand left it{temporary}; run "
+                "the command again once the other hand is done"), listing) from exc
         written = True
     return {
         "kind": RECORD_NAMES_KIND,

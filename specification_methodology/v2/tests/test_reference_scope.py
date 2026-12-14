@@ -5210,7 +5210,7 @@ class WriteFaults(unittest.TestCase):
                     break
                 lines.add(where[0])
                 self.assertTrue(interrupted)
-                decided = util.renamed(renames)
+                decided = [item.path for item in util.renamed(renames) if item.replaced]
                 self.assertEqual(path in decided, path.read_bytes() == b"as planned\n", f"line {where[0]}")
                 self.assertEqual(sorted(item.name for item in Path(temporary).iterdir()), ["page.md"], f"line {where[0]}")
         self.assertGreater(len(lines), 10)
@@ -5415,6 +5415,157 @@ class WriteFaults(unittest.TestCase):
             self.assertTrue(str(raised).endswith("the Product is as before the command, and a rerun is a first run"))
             self.assertEqual(len(renames), 5)
             self.assertEqual(differing(before, every_file(b.root)), [])
+
+    # The review of 14 Dec (replay `rollback`): `util.renamed` removed a temporary file while it decided which renames
+    # happened, so a folder the run could no longer write raised there, before `_restore`, and three pages stayed
+    # rewritten. Each rename is observed apart, none raising; what fails in recovery is named and stops nothing.
+
+    def test_a_temporary_file_that_cannot_be_removed_stops_no_restore(self) -> None:
+        """The names record's rename refused because its folder became read-only, so its temporary file cannot be
+        removed either: every page the run replaced is restored, the last first, the cause is the refused rename,
+        and the temporary file is named, to remove by hand; no claim that the Product is as before. The same where
+        the writer's own removal of its temporary file fails after a refused write: the refused write stays the
+        cause, and the file is named."""
+        if os.geteuid() == 0:
+            self.skipTest("the superuser writes in every folder")
+        from stdo_toolchain import util
+
+        with self.subTest(case="the record's folder read-only at its rename"), \
+                tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+            mode = b.root.stat().st_mode
+            real = os.replace
+
+            def read_only(source, destination, *arguments, **keywords):
+                if str(destination).endswith(".names.json"):
+                    b.root.chmod(0o555)
+                return real(source, destination, *arguments, **keywords)
+
+            raised = None
+            try:
+                with mock.patch("os.replace", read_only):
+                    retarget(b.definition, old, new, write=True)
+            except Exception as exc:
+                raised = exc
+            finally:
+                b.root.chmod(mode)
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing, record = raised.listing, rb.names_path(b.definition).name
+            self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"], listing["undetermined"]),
+                             (record, [f"{REQ}/c/d/x.md", f"{REQ}/c2.md", f"{REQ}/c1.md"], [], []))
+            self.assertIsInstance(raised.__cause__, PermissionError)
+            self.assertEqual(len(listing["temporary_left"]), 1)
+            self.assertTrue(listing["temporary_left"][0].startswith(f".{record}."), listing)
+            self.assertTrue(str(raised).startswith(f"retarget: the write of {record} failed: Permission denied; it is "
+                                                   "as it was;"), str(raised))
+            self.assertIn("temporary files left, to remove by hand: ", str(raised))
+            self.assertNotIn("the Product is as before the command", str(raised))
+            after = every_file(b.root)
+            left = [name for name in after if name not in before]
+            self.assertEqual(left, [listing["temporary_left"][0].split(" (")[0]])
+            after.pop(left[0])
+            self.assertEqual(differing(before, after), [])
+
+        with self.subTest(case="the writer cannot remove its temporary file after a refused write"), \
+                tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+            real_unlink = os.unlink
+
+            def unremovable(path, *arguments, **keywords):
+                if str(path).endswith(".tmp"):
+                    raise PermissionError(errno.EACCES, "Permission denied")
+                return real_unlink(path, *arguments, **keywords)
+
+            raised = None
+            with refused_writes(write=2), mock.patch.object(util.os, "unlink", unremovable):
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except Exception as exc:
+                    raised = exc
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing = raised.listing
+            self.assertEqual((listing["failed"], listing["restored"], listing["why"]),
+                             (f"{REQ}/c2.md", [f"{REQ}/c1.md"], "File too large: refused part-way by the test"))
+            self.assertIsInstance(raised.__cause__, Refused)
+            # the refused write's temporary file, which neither its writer nor the run could remove
+            self.assertEqual(len(listing["temporary_left"]), 1, listing)
+            after = every_file(b.root)
+            for name in [name for name in after if name not in before]:
+                self.assertTrue(name.endswith(".tmp"), name)
+                after.pop(name)
+            self.assertEqual(differing(before, after), [])
+
+    def test_a_rename_that_cannot_be_observed_is_not_taken_for_one_that_happened(self) -> None:
+        """`os.path.lexists` read a status it could not take as no file, so an unobservable temporary file read as a
+        rename that happened. The moved page's rename refused and its temporary file's status refused too: the run
+        restores what it replaced, does not restore the moved page, lists it as undetermined, and names the check
+        before any rerun; it never says the Product is as before."""
+        from stdo_toolchain import util
+
+        with tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+            real_lstat = os.lstat
+
+            def unobservable(path, *arguments, **keywords):
+                if Path(path).name.startswith(".x.md.") and str(path).endswith(".tmp"):
+                    raise PermissionError(errno.EACCES, "Permission denied")
+                return real_lstat(path, *arguments, **keywords)
+
+            def refuse(_: Path) -> None:
+                raise Refused(errno.EIO, "Input/output error")
+
+            raised = None
+            # renames: 1 c1.md, 2 c2.md, 3 c/d/x.md refused
+            with another_hand(before={3: refuse}), mock.patch.object(util.os, "lstat", unobservable):
+                try:
+                    retarget(b.definition, old, new, write=True)
+                except Exception as exc:
+                    raised = exc
+            self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+            listing, message = raised.listing, str(raised)
+            self.assertEqual((listing["failed"], listing["restored"], listing["undetermined"], listing["left_rewritten"]),
+                             (f"{REQ}/c/d/x.md", [f"{REQ}/c2.md", f"{REQ}/c1.md"], [f"{REQ}/c/d/x.md"], []))
+            self.assertIn(f"this run cannot tell whether its rename replaced each of these, so it does not restore "
+                          f"them: {REQ}/c/d/x.md", message)
+            self.assertTrue(message.endswith("to see the Product's state before any rerun"), message)
+            self.assertNotIn("as before the command", message)
+            after = every_file(b.root)
+            for name in [name for name in after if name not in before]:
+                self.assertTrue(Path(name).name.startswith(".x.md."), name)
+                after.pop(name)
+            self.assertEqual(differing(before, after), [])
+
+    def test_record_names_names_a_temporary_file_it_cannot_remove(self) -> None:
+        """`record-names` whose rename is refused in a folder it can no longer write: the record is as it was, the
+        refused rename is the cause, and the temporary file is named."""
+        if os.geteuid() == 0:
+            self.skipTest("the superuser writes in every folder")
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            record = rb.names_path(b.definition)
+            b.names()
+            b.page("lake.md", "# Lake\n\nStill.\n")
+            held, mode, real = record.read_bytes(), record.parent.stat().st_mode, os.replace
+
+            def read_only(source, destination, *arguments, **keywords):
+                record.parent.chmod(0o555)
+                return real(source, destination, *arguments, **keywords)
+
+            try:
+                with mock.patch("os.replace", read_only), self.assertRaises(rb.WriteFailure) as failure:
+                    record_names(b.definition, write=True)
+            finally:
+                record.parent.chmod(mode)
+            message = str(failure.exception)
+            self.assertTrue(message.startswith(f"record-names: {rb._shown(record, b.root)} not written: Permission "
+                                               "denied; it is as it was; temporary files left, to remove by hand: "),
+                            message)
+            self.assertIsInstance(failure.exception.__cause__, PermissionError)
+            self.assertEqual(record.read_bytes(), held)
+            self.assertEqual(len(failure.exception.listing["temporary_left"]), 1)
 
 
 # --- rc.20's review: an unreadable names record ---------------------------------------------------

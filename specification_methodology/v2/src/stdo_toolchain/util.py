@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
 import stat
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -127,24 +129,61 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
             renames.append(record)
         os.replace(name, path)
     except BaseException:
-        # once recorded, the temporary file is the caller's to decide by (`renamed`); before, this writer's to remove
-        if name is not None and not (renames is not None and any(item is record for item in renames)) \
-                and os.path.lexists(name):
-            os.unlink(name)
+        # once recorded, the temporary file is the caller's to decide by (`renamed`); before, this writer's to remove;
+        # a removal that fails hands the file to the caller, which observes it as not renamed and names it, and the
+        # cause that stopped the write is the one raised
+        if name is not None and not (renames is not None and any(item is record for item in renames)):
+            try:
+                os.unlink(name)
+            except FileNotFoundError:
+                pass
+            except OSError:
+                if renames is not None:
+                    renames.append((path, Path(name)))
         raise
 
 
-def renamed(renames: list[tuple[Path, Path]]) -> list[Path]:
-    """After any exception from `write_whole`, read once of the list it recorded in: each path whose
-    rename happened, its temporary file gone; each temporary file still there, which no rename
-    moved, removed."""
-    done: list[Path] = []
+@dataclass(frozen=True)
+class Renamed:
+    """What a caller observed of one rename `write_whole` recorded: whether it replaced the file, True
+    where its temporary file is gone, False where it is still there, None where its state could not
+    be read, which is never taken for a rename that happened; and, where the temporary file is left
+    in the folder, why it could not be removed or observed."""
+
+    path: Path
+    temporary: Path
+    replaced: bool | None
+    left: str = ""
+
+
+def _why(error: OSError) -> str:
+    return error.strerror or errno.errorcode.get(error.errno or 0, "") or str(error)
+
+
+def renamed(renames: list[tuple[Path, Path]]) -> list[Renamed]:
+    """After any exception from `write_whole`, each rename it recorded, observed apart, in its order:
+    its temporary file gone, the rename happened; still there, it did not, and it is removed, or left
+    and named with why where the removal fails; its state unreadable, undetermined, and left. No
+    observation or removal raises, so none stops another or replaces the caller's cause."""
+    observed: list[Renamed] = []
     for path, temporary in renames:
-        if os.path.lexists(temporary):
-            temporary.unlink()
+        try:
+            os.lstat(temporary)
+        except FileNotFoundError:
+            observed.append(Renamed(path, temporary, True))
+            continue
+        except OSError as error:
+            observed.append(Renamed(path, temporary, None, _why(error)))
+            continue
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            observed.append(Renamed(path, temporary, False))
+        except OSError as error:
+            observed.append(Renamed(path, temporary, False, _why(error)))
         else:
-            done.append(path)
-    return done
+            observed.append(Renamed(path, temporary, False))
+    return observed
 
 
 def ensure_relative_member(path: str) -> str:

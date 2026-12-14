@@ -23,7 +23,7 @@ from . import commonmark as _md
 from . import page as _page_model
 from . import reference_binding as rb
 from .errors import StdoError
-from .util import FileChanged, file_bytes, renamed, write_whole
+from .util import FileChanged, Renamed, file_bytes, renamed, write_whole
 
 RETARGET_KIND = "stdo.retarget"
 
@@ -925,8 +925,9 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
             written[path] = _page_model.encode(held[path], text)
             write_whole(path, written[path], expected=read[path], renames=renames)
     except BaseException as error:
-        _restore(bound, plan, [(path, written[path]) for path in renamed(renames)], read, shown, files[index][0],
-                 error, [shown[other] for other, _ in files[index + 1:]])
+        # each recorded rename observed apart, none raising, so the restore runs and the cause stays this one
+        _restore(bound, plan, renamed(renames), written, read, shown, files[index][0], error,
+                 [shown[other] for other, _ in files[index + 1:]])
     return [path for path, _ in renames if path in after]
 
 
@@ -943,46 +944,68 @@ def _check_first(bound: Any, plan: _Plan, hand: bool = True) -> str:
         if plan.rebased else ""))
 
 
-def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict[Path, bytes],
+def _restore(bound: Any, plan: _Plan, observed: list[Renamed], written: dict[Path, bytes], read: dict[Path, bytes],
              shown: dict[Path, str], failed: Path, error: BaseException, not_written: list[str]) -> None:
-    """After any exception inside the writes: each file this run replaced restored, the last first, to the
-    bytes the command read, by the same writer, where it holds exactly what this run wrote, compared just
-    before the rename; one another hand changed since is left as it is, and one whose restore fails for any
-    reason before its rename is left as this run wrote it, while one whose restore's rename happened is
-    restored, whatever followed it (`util.renamed`); then `WriteFailure`, listing what was done. What it
-    says of each file of the plan it says of the bytes the file holds then: the file that stopped the run
-    is as it was only where it holds the bytes the command read, a file it cannot read again is named so, with
-    why, and as no other hand's, and the Product is as before the command only where every file of the plan
-    does. The check comes before any rerun wherever another hand acted or a file cannot be read again, a
-    failed restore included."""
+    """After any exception inside the writes, given what was observed of each recorded rename (`util.renamed`):
+    each file this run's rename replaced restored, the last first, to the bytes the command read, by the same
+    writer, where it holds exactly what this run wrote, compared just before the rename; one another hand changed
+    since is left as it is, and one whose restore fails for any reason before its rename is left as this run wrote
+    it, while one whose restore's rename happened is restored, whatever followed it. A file whose rename, or whose
+    restore's rename, could not be observed is undetermined: never taken for one replaced or restored, and not
+    restored. Each temporary file left is named, with why. A failure of one restore or observation stops no other
+    and replaces no cause: `error` stays the cause. Then `WriteFailure`, listing what was done. What it says of
+    each file of the plan it says of the bytes the file holds then: the file that stopped the run is as it was only
+    where it holds the bytes the command read, a file it cannot read again is named so, with why, and as no other
+    hand's, and the Product is as before the command only where every file of the plan does and no rename is
+    undetermined and no temporary file left. The check comes before any rerun wherever another hand acted, a file
+    cannot be read again or a rename is undetermined, a failed restore included."""
     restored: list[str] = []
     left: list[Path] = []
     changed: list[str] = []
-    for path, data in reversed(done):
+    undetermined: list[Path] = []
+    temporary: list[str] = []  # each temporary file left in its folder, with why
+
+    def kept(items: list[Renamed]) -> list[Renamed]:
+        temporary.extend(f"{rb._shown(item.temporary, bound.root)} ({item.left})" for item in items if item.left)
+        return items
+
+    kept(observed)
+    undetermined.extend(item.path for item in observed if item.replaced is None)
+    for path in reversed([item.path for item in observed if item.replaced]):
         renames: list[tuple[Path, Path]] = []
         try:
-            write_whole(path, read[path], expected=data, renames=renames)
+            write_whole(path, read[path], expected=written[path], renames=renames)
             restored.append(shown[path])
         except FileChanged:
+            kept(renamed(renames))
             changed.append(shown[path])
         except BaseException:
-            if renamed(renames):
+            outcome = kept(renamed(renames))
+            if any(item.replaced for item in outcome):
                 restored.append(shown[path])
+            elif any(item.replaced is None for item in outcome):
+                undetermined.append(path)
             else:
                 left.append(path)
     # each file of the plan that holds the bytes the command read, after the restore; one this run cannot read now
     # is not among them, and is named with why, as no other hand's
     as_read: set[Path] = set()
+    as_written: set[Path] = set()  # an undetermined file that holds the bytes this run wrote, as its bytes say
     unreadable: dict[Path, str] = {}
     for path in read:
         try:
-            if file_bytes(path) == read[path]:
-                as_read.add(path)
+            held = file_bytes(path)
         except OSError as exc:
             unreadable[path] = exc.strerror or str(exc)
+            continue
+        if held == read[path]:
+            as_read.add(path)
+        elif path in undetermined and path in written and held == written[path]:
+            as_written.add(path)
     # another hand acted during the run: a file it changed, or a file of the plan that holds other bytes than the
-    # command read, but one left as this run wrote it
-    hand = bool(changed or isinstance(error, FileChanged) or set(read) - as_read - set(unreadable) - set(left))
+    # command read, but one left as this run wrote it or one whose rename this run cannot tell
+    hand = bool(changed or isinstance(error, FileChanged)
+                or set(read) - as_read - set(unreadable) - set(left) - set(undetermined))
     if isinstance(error, FileChanged):
         why = "changed since this run read it"
     elif isinstance(error, OSError):
@@ -992,14 +1015,14 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
     else:
         why = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
     own_links = [{"at": f"{shown[path]}:{line}", "text": text}
-                 for path in sorted(left) for line, text in plan.rebased.get(path, [])]
+                 for path in sorted(set(left) | as_written) for line, text in plan.rebased.get(path, [])]
     named = None  # the file the first clause names as one this run cannot read again
     if isinstance(error, FileChanged):
         first = (f"retarget: {shown[failed]} changed since this run read it, so it is not written and the run stops; "
                  "it is as the other hand left it")
     elif failed in as_read:
         first = f"retarget: the write of {shown[failed]} failed: {why}; it is as it was"
-    elif failed in left or shown[failed] in changed:
+    elif failed in left or failed in undetermined or shown[failed] in changed:
         first = f"retarget: the write of {shown[failed]} failed: {why}"  # listed below with what became of it
     elif failed in unreadable:
         first = f"retarget: the write of {shown[failed]} failed: {why}, and it cannot be read again: {unreadable[failed]}"
@@ -1021,13 +1044,24 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
     if left:
         message.append("a restore failed too, so left as this run wrote it, each whole: "
                        + ", ".join(sorted(shown[path] for path in left)))
+    if undetermined:
+        message.append("this run cannot tell whether its rename replaced each of these, so it does not restore them: "
+                       + ", ".join(sorted(shown[path] for path in undetermined)))
+    if temporary:
+        message.append("temporary files left, to remove by hand: " + ", ".join(temporary))
     if own_links:
         message.append("before a rerun, which would re-base them again, write back each own link this run "
                        "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
-    if not left and (hand or unreadable):
+    if undetermined:
+        # a rename this run cannot tell is no ground for either claim: the check shows what the Product holds
+        message.append(_check_first(bound, plan, hand))
+    elif not left and (hand or unreadable):
         # another hand acted during the run, so a file this run did not write may hold that hand's change, or a file
         # cannot be read: what holds is that no file is left as this run wrote it
         message.append("this run leaves no file as it wrote it; " + _check_first(bound, plan, hand))
+    elif not left and temporary:
+        message.append("each file of the plan is as before the command; once each temporary file named is removed, "
+                       "a rerun is a first run")
     elif not left:
         message.append("the Product is as before the command, and a rerun is a first run")
     elif hand or unreadable:
@@ -1037,6 +1071,7 @@ def _restore(bound: Any, plan: _Plan, done: list[tuple[Path, bytes]], read: dict
         "failed": shown[failed], "why": why, "restored": restored,
         "left_rewritten": sorted(shown[path] for path in left), "changed_since": changed,
         "not_written": not_written, "own_links": own_links,
+        "undetermined": sorted(shown[path] for path in undetermined), "temporary_left": temporary,
     }) from error
 
 
