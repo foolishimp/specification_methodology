@@ -5417,23 +5417,25 @@ class WriteFaults(unittest.TestCase):
     def test_record_names_says_its_record_is_as_it_was_only_where_it_is(self) -> None:
         """The same for `record-names`: a write that fails before its rename leaves the record as it was, unless
         another hand changed it meanwhile; then the record is as that hand left it, and the failure says so. Its
-        writer's temporary file decides whether the rename happened (`util.renamed`): an exception after it, or an
-        interrupt, reaches the caller as it is, the record as this run wrote it or as it was, and no temporary
-        file is left."""
+        writer's temporary file decides whether the rename happened (`util.renamed`): an interrupt, before the
+        rename or after it, reaches the caller as it is, the record as it was or as this run wrote it, and no
+        temporary file is left. (T-013 item 7: an OSError after the rename, which only the folder's sync raises,
+        is `test_a_folder_sync_follows_each_rename_and_one_that_fails_is_a_failed_write`'s.)"""
         from stdo_toolchain import util
 
         real = util.os.replace
 
         def after(*arguments) -> None:
             real(*arguments)
-            raise Refused(errno.EIO, "Input/output error")
+            raise KeyboardInterrupt
 
         def interrupt(*arguments) -> None:
             raise KeyboardInterrupt
 
         for case, raised in (("as read", rb.WriteFailure), ("edited by another hand", rb.WriteFailure),
                              ("made unreadable by another hand", rb.WriteFailure),
-                             ("an OSError after the rename", Refused), ("an interrupt before the rename", KeyboardInterrupt)):
+                             ("an interrupt after the rename", KeyboardInterrupt),
+                             ("an interrupt before the rename", KeyboardInterrupt)):
             if case.startswith("made unreadable") and os.geteuid() == 0:
                 continue  # the superuser reads every file
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
@@ -5457,7 +5459,7 @@ class WriteFaults(unittest.TestCase):
                         stack.enter_context(mock.patch.object(rb, "write_whole", hand))
                     else:
                         stack.enter_context(mock.patch.object(util.os, "replace",
-                                                              after if raised is Refused else interrupt))
+                                                              after if case.endswith("after the rename") else interrupt))
                     failure = stack.enter_context(self.assertRaises(raised))
                     record_names(b.definition, write=True)
                 os.chmod(record, mode)
@@ -5479,10 +5481,93 @@ class WriteFaults(unittest.TestCase):
                                      "hand left it; run the command again once the other hand is done")
                     self.assertEqual(record.read_bytes(), held + AN_EDIT.encode() if case.startswith("edited") else held)
                 else:
-                    self.assertEqual(record.read_bytes() == held, raised is KeyboardInterrupt)
-                    if raised is Refused:
+                    self.assertEqual(record.read_bytes() == held, case.endswith("before the rename"))
+                    if case.endswith("after the rename"):
                         self.assertIn(b"lake.md", record.read_bytes())
                 self.assertEqual([item.name for item in record.parent.iterdir() if item.name.endswith(".tmp")], [])
+
+    def test_a_folder_sync_follows_each_rename_and_one_that_fails_is_a_failed_write(self) -> None:
+        """T-013 item 7 (rc.31's code review, F16): no folder was synced after a rename. The writer syncs the
+        temporary file, that file and no other, before its rename, and its folder after it (`util.sync_folder`). A
+        file system that takes no folder sync is no failure. A folder sync that fails is a failed write whose rename
+        happened: `retarget` restores that file with the others, and `record-names` says its record is written."""
+        from stdo_toolchain import util
+
+        real_fsync, real_replace = os.fsync, os.replace
+
+        with self.subTest(case="the order"), tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "page.md"
+            path.write_bytes(b"as read\n")
+            events: list[tuple] = []
+
+            def fsync(descriptor: int) -> None:
+                status = os.fstat(descriptor)
+                events.append(("fsync", stat.S_IFMT(status.st_mode), status.st_ino))
+                real_fsync(descriptor)
+
+            def replace(source, destination, *arguments, **keywords) -> None:
+                events.append(("replace", os.stat(source).st_ino, Path(destination)))
+                real_replace(source, destination, *arguments, **keywords)
+
+            with mock.patch.object(util.os, "fsync", fsync), mock.patch.object(util.os, "replace", replace):
+                util.write_whole(path, b"as planned\n", expected=b"as read\n", renames=[])
+            folder = os.stat(temporary).st_ino
+            temporary_file = events[1][1] if len(events) > 1 else None
+            self.assertEqual(events, [("fsync", stat.S_IFREG, temporary_file), ("replace", temporary_file, path),
+                                      ("fsync", stat.S_IFDIR, folder)])
+            self.assertEqual(path.read_bytes(), b"as planned\n")
+
+        def failing(code: int, since: list[int] | None = None):
+            def fsync(descriptor: int) -> None:
+                if stat.S_ISDIR(os.fstat(descriptor).st_mode) and (since is None or since[0] <= 0):
+                    raise OSError(code, os.strerror(code))
+                if since is not None and stat.S_ISDIR(os.fstat(descriptor).st_mode):
+                    since[0] -= 1
+                real_fsync(descriptor)
+            return fsync
+
+        with self.subTest(case="a file system that takes no folder sync"), tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            end = self.unfailed(b, old, new)
+            with mock.patch.object(util.os, "fsync", failing(errno.EINVAL)):
+                retarget(b.definition, old, new, write=True)
+            self.assertEqual(differing(end, every_file(b.root)), [])
+
+        with self.subTest(case="retarget: the moved page's folder sync fails, and every later one"), \
+                tempfile.TemporaryDirectory() as temporary:
+            b, old, new = moved_product(Path(temporary))
+            before = every_file(b.root)
+            # folder syncs: 1 c1.md, 2 c2.md, then 3 c/d/x.md fails, and so does each restore's
+            with mock.patch.object(util.os, "fsync", failing(errno.EIO, [2])), \
+                    self.assertRaises(rb.WriteFailure) as failure:
+                retarget(b.definition, old, new, write=True)
+            listing, message = failure.exception.listing, str(failure.exception)
+            self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"], listing["why"]),
+                             (f"{REQ}/c/d/x.md", [f"{REQ}/c/d/x.md", f"{REQ}/c2.md", f"{REQ}/c1.md"], [],
+                              "its folder could not be synced: Input/output error"))
+            self.assertEqual(message, (
+                f"retarget: the write of {REQ}/c/d/x.md failed: its folder could not be synced: Input/output error; "
+                f"restored as read: {REQ}/c/d/x.md, {REQ}/c2.md, {REQ}/c1.md; not written: "
+                f"{rb.names_path(b.definition).name}; the Product is as before the command, and a rerun is a first "
+                "run"))
+            self.assertIsInstance(failure.exception.__cause__, OSError)
+            self.assertEqual(differing(before, every_file(b.root)), [])
+
+        with self.subTest(case="record-names: its folder sync fails"), tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            record = rb.names_path(b.definition)
+            b.names()
+            b.page("lake.md", "# Lake\n\nStill.\n")
+            with mock.patch.object(util.os, "fsync", failing(errno.EIO)), self.assertRaises(rb.WriteFailure) as failure:
+                record_names(b.definition, write=True)
+            shown = rb._shown(record, b.root)
+            self.assertEqual(str(failure.exception), f"record-names: {shown} is written as this run wrote it, but its "
+                                                     "folder could not be synced: Input/output error")
+            self.assertEqual(failure.exception.listing["left_rewritten"], [shown])
+            self.assertIn(b"lake.md", record.read_bytes())
+            self.assertEqual([item.name for item in record.parent.iterdir() if item.name.endswith(".tmp")], [])
+            code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--json")
+            self.assertEqual(code, 0, output)  # the record written is current
 
     def test_a_restore_whose_rename_happened_is_listed_as_restored(self) -> None:
         """The previous repair's first leftover: an interrupt that landed in a restore after its rename listed the

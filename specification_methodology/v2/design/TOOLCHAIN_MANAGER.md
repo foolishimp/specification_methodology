@@ -371,7 +371,13 @@ naming the page and its reason, as a page that is not UTF-8 does.
   (`expected`), writes the new bytes to a temporary file in the file's folder,
   flushes and syncs it and gives it the file's mode; it then reads the file,
   compares it with those bytes, and only then renames the temporary file over
-  it. A file that holds other bytes, or is a symlink now, is not written
+  it. Then it syncs the folder (`util.sync_folder`): the folder opened for
+  reading and synced with `os.fsync`, where the platform gives that; where the
+  folder cannot be opened so, as on Windows, or the file system takes no folder
+  sync, nothing is synced. Any other error of that sync is raised after the
+  rename, so the run takes it as a failed write whose rename happened.
+  `os.fsync` is `fsync(2)`, which on macOS asks no full flush of the drive's
+  cache, so no outcome is claimed to survive a power loss. A file that holds other bytes, or is a symlink now, is not written
   (`util.FileChanged`): the run stops there. Just before the rename the writer
   records the file and the name of its temporary file (`renames`), which only
   it knows. After any exception the run decides from that temporary file alone
@@ -445,8 +451,10 @@ decides by the temporary file, as `retarget` does (`util.renamed`): a write
 that an OSError stops before its rename leaves the record as it was, or, where
 another hand changed it meanwhile, as that hand left it, and the command reads
 the record again to say which, or, where that read fails, that it cannot read
-the record again, with the error, naming no other hand; any other exception, an
-interrupt among them, and one after the rename reach the caller as they are,
+the record again, with the error, naming no other hand; an OSError after the
+rename, which only the folder's sync raises, exits 2 and says the record is
+written as this run wrote it, and why; any other exception, an interrupt among
+them, before the rename or after it, reaches the caller as it is,
 the record as it was or as this run wrote it, and a temporary file the run
 cannot remove named in a note on the exception; where its rename is
 undetermined it exits 2 and says it cannot tell whether the record was written,

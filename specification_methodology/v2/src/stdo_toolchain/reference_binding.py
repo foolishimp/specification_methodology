@@ -6455,10 +6455,17 @@ def record_names(
                                 "changed_since": [], "not_written": [shown], "own_links": []}) from exc
         except BaseException as exc:
             # the writer's temporary file shows whether its rename happened (`util.renamed`), observed without
-            # raising, so the cause stays this one: any exception but an OSError, and one after the rename, reaches
-            # the caller as it is
+            # raising, so the cause stays this one: an OSError after the rename, which only the folder's sync raises
+            # (`util.sync_folder`), says the record is written; any other exception but an OSError, and one after
+            # the rename, reaches the caller as it is
             observed = renamed(renames)
             left = [f"{_shown(item.temporary, bound.root)} ({item.left})" for item in observed if item.left]
+            if any(item.replaced for item in observed) and isinstance(exc, OSError):
+                why = exc.strerror or str(exc)
+                raise WriteFailure(f"record-names: {shown} is written as this run wrote it, but {why}",
+                                   {"failed": shown, "why": why, "restored": [], "left_rewritten": [shown],
+                                    "changed_since": [], "not_written": [], "own_links": [],
+                                    "temporary_left": left}) from exc
             if any(item.replaced for item in observed) or not isinstance(exc, OSError):
                 if left:
                     # the cause and its kind stay; a temporary file it left is named on it

@@ -116,11 +116,42 @@ def file_bytes(path: Path) -> bytes | None:
     return classified_bytes(path)[1]
 
 
+# The errors by which a platform or file system says it gives no folder sync: a folder that cannot be opened for
+# reading (on Windows none can), or a file system whose `fsync` takes no folder.
+_NO_FOLDER_SYNC = frozenset(code for code in (
+    errno.EACCES, errno.EPERM, errno.EISDIR, errno.EBADF, errno.EINVAL,
+    getattr(errno, "ENOTSUP", None), getattr(errno, "EOPNOTSUPP", None)) if code is not None)
+
+
+def sync_folder(folder: Path) -> None:
+    """Sync a folder's entries after a rename in it, where the platform gives a folder sync: the
+    folder opened for reading and synced with `os.fsync`. Where it cannot be opened so, or the file
+    system takes no folder sync (`_NO_FOLDER_SYNC`), nothing is synced and nothing raised; any other
+    error is raised as an OSError whose text says the folder could not be synced. `os.fsync` is
+    `fsync(2)`: on macOS it asks no full flush of the drive's cache (`F_FULLFSYNC`), so no write
+    claims to survive a power loss."""
+    try:
+        descriptor = os.open(folder, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_CLOEXEC", 0))
+    except OSError as error:
+        if error.errno in _NO_FOLDER_SYNC:
+            return
+        raise OSError(error.errno, f"its folder could not be synced: {_why(error)}", str(folder)) from error
+    try:
+        os.fsync(descriptor)
+    except OSError as error:
+        if error.errno not in _NO_FOLDER_SYNC:
+            raise OSError(error.errno, f"its folder could not be synced: {_why(error)}", str(folder)) from error
+    finally:
+        os.close(descriptor)
+
+
 def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None,
                 renames: list[tuple[Path, Path]] | None = None) -> None:
     """Write `data` to `path` whole or not at all: to a temporary file in its own folder, flushed
     and synced, given the file's mode, or for a new file the mode the process's umask gives, then
-    put in its place by one atomic rename. A symbolic link is never written through or replaced.
+    put in its place by one atomic rename, after which the folder is synced (`sync_folder`); an
+    error of that sync is raised after the rename, so the caller decides by `renamed`, as for an
+    interrupt there. A symbolic link is never written through or replaced.
     With `expected`, the file must hold exactly those bytes, or, with `NO_FILE`, nothing may be at
     the path: they are compared after the temporary file is synced and just before the rename, so
     only that comparison and the rename lie between them; a file that holds other bytes, has become
@@ -165,6 +196,7 @@ def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None
         if renames is not None:
             renames.append(record)
         os.replace(name, path)
+        sync_folder(path.parent)
     except BaseException:
         # once recorded, the temporary file is the caller's to decide by (`renamed`); before, this writer's to remove;
         # a removal that fails hands the file to the caller, which observes it as not renamed and names it, and the
