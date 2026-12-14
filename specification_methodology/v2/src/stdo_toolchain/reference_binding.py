@@ -136,6 +136,7 @@ import os
 import re
 import shlex
 import unicodedata
+from array import array
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable
@@ -2139,32 +2140,55 @@ def _found_at(text: str, start: int, value: str) -> tuple[int, int] | None:
     return (start, start + len(value)) if text.startswith(value, start) else None
 
 
-def _written_span(value: str, written: str, opens: int, start: int, found: str) -> tuple[int, int] | None:
-    """The span on its line of what the scan found at `start` in a JSON string's `value`, the string's
-    text as written opening at `opens` on the line: each escape written is one character of the value,
-    a pair of escaped surrogates one character. None where the value does not hold it there."""
-    if not value.startswith(found, start):
-        return None
-    if written == value:
-        return opens + start, opens + start + len(found)
-    places: list[int] = []  # where each character of the value opens in the text as written
-    at = 0
-    while at < len(written):
-        places.append(at)
-        if written[at] != "\\":
-            at += 1
-        elif written[at + 1 : at + 2] != "u":
-            at += 2
-        else:
-            at += 6
-            # a high surrogate and the low one written after it are one character of the value
-            high = 0xD800 <= int(written[at - 4 : at], 16) < 0xDC00
-            if high and re.match(r"\\u[dD][c-fC-F]", written[at : at + 4]):
-                at += 6
-    places.append(at)
-    if len(places) != len(value) + 1:
-        return None
-    return opens + places[start], opens + places[start + len(found)]
+# One escape of a JSON string as written, which reads as one character of its value: a high surrogate and
+# the low one escaped after it, as the JSON reader joins them, any other `\u` escape, or a backslash and the
+# character after it.
+_JSON_ESCAPE = re.compile(r"\\u[dD][89abAB][0-9a-fA-F]{2}\\u[dD][c-fC-F][0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}|\\.", re.S)
+
+
+class _Written:
+    """A JSON string's value, its text as written, which opens at `opens` on its line, and where on the
+    line each part of the value stands (`span`): each escape written is one character of the value, a
+    pair of escaped surrogates one character. The escapes are read once, at the first request, and only
+    where the text holds one; each later request looks its place up among them, so the reports of one
+    string cost its length once, and never once each."""
+
+    __slots__ = ("value", "written", "opens", "_starts", "_extra", "_whole")
+
+    def __init__(self, value: str, written: str, opens: int) -> None:
+        self.value, self.written, self.opens = value, written, opens
+        # the value's offset of each escape, in order, and the characters written beyond one up to and including
+        # it: eight bytes for each escape, the value and its text held by the caller already
+        self._starts: array[int] | None = None
+        self._extra: array[int] = array("q")
+        self._whole = True  # whether the escapes read account for the value, character for character
+
+    def _read(self) -> None:
+        starts, extra = array("q"), array("q")
+        beyond = 0
+        if "\\" in self.written:
+            for match in _JSON_ESCAPE.finditer(self.written):
+                starts.append(match.start() - beyond)
+                beyond += match.end() - match.start() - 1
+                extra.append(beyond)
+        self._starts, self._extra = starts, extra
+        self._whole = len(self.written) - beyond == len(self.value)
+
+    def _place(self, offset: int) -> int:
+        """Where the value's character at `offset` opens in the text as written, or its end."""
+        before = bisect.bisect_left(self._starts, offset)  # the escapes that open before it
+        return offset + (self._extra[before - 1] if before else 0)
+
+    def span(self, start: int, found: str) -> tuple[int, int] | None:
+        """The span on the line of `found`, which the scan found at `start` in the value; None where the
+        value does not hold it there."""
+        if not self.value.startswith(found, start):
+            return None
+        if self._starts is None:
+            self._read()
+        if not self._whole:
+            return None
+        return self.opens + self._place(start), self.opens + self._place(start + len(found))
 
 
 def scan_page(
@@ -2256,14 +2280,15 @@ def scan_page(
             for value, at_basis, opens, written in segments:
                 if place == "evidence-record" and value in quoted:
                     continue
+                # the string's escapes, read once for all of its reports, at the first
+                mapped = _Written(value, written, opens)
                 pointer = definition and _POSITIONAL_POINTER.match(value) is not None
                 if pointer:
                     # a JSON Pointer that names a list's member by its index names a place, by its
                     # form in a field, which is no prose: a breach
-                    found.append(("ordinal", value, value, at_basis, "pointer", False,
-                                  _written_span(value, written, opens, 0, value)))
+                    found.append(("ordinal", value, value, at_basis, "pointer", False, mapped.span(0, value)))
                 found.extend(
-                    (kind, text_, value, at_basis, "value", guess, _written_span(value, written, opens, start, text_))
+                    (kind, text_, value, at_basis, "value", guess, mapped.span(start, text_))
                     for kind, text_, guess, start in _scan_found(value, protocol_ids, held, declared, domain)
                     if not (pointer and kind == "ordinal" and text_ == value)
                 )

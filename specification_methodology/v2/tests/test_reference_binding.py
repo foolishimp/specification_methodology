@@ -7540,6 +7540,102 @@ class ScannerFindingsAreNotes(unittest.TestCase):
                              [False, True], render_text(report))
 
 
+class ScanCost(unittest.TestCase):
+    """T-013: the scan maps each report in a JSON string to its place as written. At d3d558a4a it rebuilt the
+    whole string's offset table for each report, so one string's reports cost its length once each: the large
+    Product's check did not finish. The string's escapes are read once, for all of its reports (`_Written`)."""
+
+    DIGEST = "ab" * 32
+
+    @staticmethod
+    def written_places(written: str) -> list[int]:
+        """Where each character of a JSON string's value opens in its text as written, and its end, read
+        character by character, as the JSON reader reads it."""
+        places, at = [], 0
+        while at < len(written):
+            places.append(at)
+            if written[at] != "\\":
+                at += 1
+            elif written[at + 1] != "u":
+                at += 2
+            else:
+                high = 0xD800 <= int(written[at + 2 : at + 6], 16) < 0xDC00
+                at += 6
+                if high and re.match(r"\\u[dD][c-fC-F]", written[at : at + 6]):
+                    at += 6
+        return places + [at]
+
+    def expected(self, text: str) -> list[tuple[int, int]]:
+        """The span on its one line of each digest each string of `text` holds, from the strings as written."""
+        spans = []
+        for token in re.finditer(r'"((?:[^"\\]|\\.)*)"', text):
+            written = token.group(1)
+            value = json.loads(token.group(0))
+            places = self.written_places(written)
+            self.assertEqual(len(places), len(value) + 1)
+            start = value.find(self.DIGEST)
+            while start >= 0:
+                spans.append((token.start(1) + places[start], token.start(1) + places[start + len(self.DIGEST)]))
+                start = value.find(self.DIGEST, start + 1)
+        return sorted(spans)
+
+    def test_each_report_in_a_json_string_stands_at_its_own_written_place(self) -> None:
+        digest = self.DIGEST
+        values = {
+            "unescaped": f"{digest} and {digest}",
+            "line feeds": f"{digest}\n{digest}\n",
+            "a path": f"./specification/{digest}/frames/X.md",
+            "non-ASCII": f"été {digest}   {digest}",
+            "surrogate pairs": f"\U0001F600 {digest} \U0001F600\U0001F600 {digest}",
+            "quotes and backslashes": f'"{digest}" \\ {digest}',
+        }
+        texts = {}
+        for name, value in values.items():
+            for ascii_only in (True, False):
+                # the same value in two strings on one line, so each report is its own occurrence
+                one = json.dumps(value, ensure_ascii=ascii_only)
+                text = '{"a": ' + one + ', "b": [' + one + "]}"
+                texts[f"{name}, ascii {ascii_only}"] = text
+                texts[f"{name}, ascii {ascii_only}, slash escaped"] = text.replace("/", "\\/")
+                texts[f"{name}, ascii {ascii_only}, slash as \\u002f"] = text.replace("/", "\\u002f")
+        # a lone surrogate is one character, and so is a high one before an escape that is no low one
+        texts["lone surrogates"] = '{"a": "\\ud800 ' + digest + ' \\udc00\\ud83d\\u0041 ' + digest + '"}'
+        for name, text in texts.items():
+            with self.subTest(text=name):
+                self.assertEqual(json.loads(text), json.loads(text))
+                reports = scan_page(text, page=Path("data.json"))
+                found = sorted(report.span for report in reports
+                               if report.kind == "content-digest" and report.text == digest)
+                self.assertEqual(found, self.expected(text))
+                self.assertTrue(found)
+                for start, end in found:
+                    self.assertEqual(json.loads('"' + text[start:end] + '"'), digest)
+
+    def test_a_json_strings_reports_cost_its_length_once(self) -> None:
+        """The work of the scan, counted as the calls it makes, which a run repeats exactly: four times the
+        string and four times its reports cost about four times the work, where the product would cost
+        sixteen. At d3d558a4a the ratio was about sixteen."""
+        def work(entries: int) -> int:
+            text = json.dumps({"log": "".join(f"{index:064x}\n" for index in range(entries))})
+            calls = [0]
+
+            def count(frame: object, event: str, arg: object) -> None:
+                calls[0] += 1
+
+            sys.setprofile(count)
+            try:
+                reports = scan_page(text, page=Path("probe.json"))
+            finally:
+                sys.setprofile(None)
+            self.assertEqual(sum(report.kind == "content-digest" for report in reports), entries)
+            self.assertTrue(all(report.span is not None for report in reports))
+            return calls[0]
+
+        work(8)  # the patterns a first scan compiles are compiled once
+        small, large = work(40), work(160)
+        self.assertLess(large / small, 6, (small, large))
+
+
 class DefinitionsWhereCommonMarkReadsThem(unittest.TestCase):
     """The fifth review's first defect: a link reference definition stands wherever CommonMark
     lets it, inside a blockquote, in a list item and after a thematic break as at the top of a

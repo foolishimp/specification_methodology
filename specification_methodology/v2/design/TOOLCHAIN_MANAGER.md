@@ -233,7 +233,11 @@ are that occurrence, never the first equal text on its line. A report of the
 scan carries where on its line the scan found it, a JSON string's escapes as
 written, one that wraps onto the next line from where it opens to its line's
 end (`Breach.span`), and the advice it is given reads that occurrence
-(`_located_advice`).
+(`_located_advice`). Where a JSON string's value differs from its text as
+written, the string's escapes are read once, at its first report, each escape
+one character of the value and a pair of escaped surrogates one character, and
+each report's place is looked up among them (`_Written`): a string's reports
+cost its length once, never once each.
 
 Front matter. A Markdown page opens with front matter where its first line is
 `---`, a later line is `---` or `...`, and each line between is one of these:
