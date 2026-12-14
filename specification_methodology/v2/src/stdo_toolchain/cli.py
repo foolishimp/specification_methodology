@@ -153,10 +153,11 @@ def _parser() -> argparse.ArgumentParser:
         "check-references",
         help="Report each copied release, digest or position in a Product's authored pages",
         description=(
-            "Report each breach of the reference rule in a Product's authored pages: a copied release "
-            "or digest, a section number after a member's name, a numbered heading or anchor, and each "
-            "citation that resolves to nothing. Apart from them it lists notes, positions and versions "
-            "read from prose, which never fail the check. How a page cites, and what "
+            "Report each breach of the reference rule in a Product's authored pages, found in what the "
+            "Product declares: a citation that resolves to nothing, an id declared twice, a numbered "
+            "heading, and a link, field or alias to a numbered anchor. Apart from them it lists as notes, "
+            "which never fail the check, what it reads in the text: a copied release or digest, a versioned "
+            "name, a section number, a line or a position. How a page cites, and what "
             "to run before a rename and before close: standards/SPEC_METHOD.md, Citing and checking, in "
             "the basis the Product Definition binds."
         ),

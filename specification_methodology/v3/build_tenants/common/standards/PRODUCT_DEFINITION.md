@@ -493,30 +493,34 @@ writes nothing (P3, P6).
 It reports two classes, each as `<path>:<line>: <kind>: <text found>: <what
 to write instead>`, then a count of each by kind; `--json` gives the same
 report as data, with `breaches` and `notes` in one record shape. A breach is
-decided from the form of the text alone and fails the check. A note is a
-form whose standing needs a guess at what prose means: its line opens
-`note:`, its message says it is a note and what to write where it is a real
-citation, and it never changes the exit status.
+decided from what the Product declares: a citation in a form the check
+resolves and what it resolves to, a declaration of an id, a heading, an
+anchor, a JSON Pointer of the Product Definition and the names record. It
+fails the check. A note is what the check finds by matching words or
+values in free text, in prose, in code or in a data file's values: no
+declared structure decides it, so its standing needs a guess at what the
+text means. Its line opens `note:`, its message says it is a note and what
+to write where it is a real citation, and it never changes the verdict or
+the exit status.
 
 | Kind | A breach | A note |
 |---|---|---|
 | `dead-citation` | a link, id, plain citation or Product Definition field that resolves to nothing | never |
 | `double-declaration` | a second declaration of an id, or one of an id the names record lists as withdrawn | never |
 | `numbered-heading` | a heading that carries a number | never |
-| `numbered-anchor` | a link to a numbered heading's anchor, or to the anchor of a heading whose words another heading of its page holds | never |
-| `version-in-name` | a version inside a file, index, artifact or identifier name | never |
-| `release-version` | the method's release, or a version the basis or a binding place holds, outside its binding place | any other version that prose names |
-| `content-digest` | 40 or 64 hexadecimal characters, or fewer where they open a value a binding place holds or stand beside the method's release | any other short hexadecimal token |
-| `section-number` | a section number beside a member the basis lists | one beside no member the basis lists |
-| `line-range` | a page's path with a line, or a line anchor, in a link or not | a line or line range that prose names |
+| `numbered-anchor` | a link or Product Definition field the check resolves, to a numbered heading's anchor or to the anchor of a heading whose words another heading of its page holds, and an alias that is a numbered anchor | a numbered anchor in other text |
+| `version-in-name` | never | a version inside a file, index, artifact or identifier name |
+| `release-version` | never | a version outside its binding place, the method's release and a value the basis or a binding place holds among them |
+| `content-digest` | never | 40 or 64 hexadecimal characters, and a shorter hexadecimal token |
+| `section-number` | never | a section number, beside a member the basis lists or not |
+| `line-range` | never | a page's path with a line, a line anchor, in a link or not, and a line or line range that prose names |
 | `ordinal` | an index into a list in a JSON Pointer of the Product Definition | every other position that prose names |
 | `unlinked-citation` | never | a heading of the same page named without a link |
 
 It exits 0 when a predicate finds no breach and whenever the report is a
 measure, 1 when a predicate finds a breach, and 2 when the definition
 cannot be read or the report is invalid. It reads the basis's standards
-where the store holds the basis and says when it does not; a section number
-is then a note, since the member list is unread. A predicate whose pages
+where the store holds the basis and says when it does not. A predicate whose pages
 cite the method's standards in plain words cannot judge those citations
 without them, so its report on a store that does not hold the basis is
 invalid and names `stdo sync`, which installs it; a measure says so (P5,
@@ -613,7 +617,7 @@ no Markdown (P3, P5).
 The method's release identity, a `stdo://releases/` or `stdo://channels/`
 URI, a version name of the method and the basis's manifest digest, is
 lawful only at the basis, `constitution.stdo` of the Product Definition,
-and a breach anywhere else, also where it equals the basis. A version or
+and a note anywhere else, also where it equals the basis. A version or
 digest in the same line or JSON string as a method release's name is that
 release's; a digest elsewhere is the method's where it equals the basis's.
 An address in the repository `constitution.stdo.source` names, at a
@@ -622,7 +626,7 @@ standard's plain form with the heading the basis holds; the repository's
 own address, its releases page and a release's download are not. A
 third party's version the Product depends on has its binding place in a
 package manifest or the page `what.dependencies` locates; a copy elsewhere
-is a breach. A value that "such as", "for example", "for instance" or
+is a note. A value that "such as", "for example", "for instance" or
 "e.g." introduces is an example of a form, reported only where it equals
 the basis or a value a binding place holds. A versioned identifier that a
 JSON Schema among the Product's authored surfaces fixes with `const` or
@@ -904,12 +908,8 @@ plain form with the present heading (P5, P6).
 This part alone shows, in code, the forms the check reports and the domain
 text it does not.
 
-Breaches: a section number beside a member the basis lists, such as
-`SPEC_METHOD 9`, `EVALUATION 4.2` or `TICKETS, 4. Ticket rules`, or the
-word section and its number before "of" and the member, wrapped or not; an anchor such as
-`#9-evidence`, or `#notes-1` and the first `#notes` where two headings say
-Notes; a name such as `larder-1.2.md` or the release profile `stable-v1`,
-unless a schema fixes it; a line such as `GUIDE.md:12` or `#L12`; a
+Breaches: an anchor such as `#9-evidence` in a link, a field or an alias, or
+`#notes-1` and the first `#notes` where two headings say Notes; a
 pointer such as `#/constitution/entrypoints/0` in the definition; a link
 from the root such as `[the goals](/specification/GOALS.md)`; text written
 as a link such as `[the notes](my notes.md)`; a name such as `notes.md` for
@@ -920,8 +920,14 @@ as `REQ-LOAN-099` beside a declared `REQ-LOAN-001`, or `REQ-STOK-002`
 beside `REQ-STOCK-002`, while `REQ-FOO-001`, of no declared form, is not
 read as an id.
 
-Notes: a section number beside no listed member, or alone after a word
-that cites it, such as `as described in 4.2` or `see 3.1`; a numbered
+Notes: a section number beside a member the basis lists, such as
+`SPEC_METHOD 9`, `EVALUATION 4.2` or `TICKETS, 4. Ticket rules`, or the
+word section and its number before "of" and the member, wrapped or not; a
+section number beside no listed member, or alone after a word
+that cites it, such as `as described in 4.2` or `see 3.1`; an anchor such
+as `#9-evidence` in other text; a name such as `larder-1.2.md` or the release
+profile `stable-v1`, unless a schema fixes it; a line such as `GUIDE.md:12`
+or `#L12`; a numbered
 step, row, item, acceptance, law, condition or other part; an ordinal,
 opening or closing word that names a part of a page or of an element, or a
 thing by its place in a list, such as `the value listed first`; a part
@@ -935,7 +941,8 @@ such as `the requirement that follows`; a place by its distance, such as
 `earlier in this page` or `the waiver later on`; a label after point, item,
 clause or criterion that "of" places in the Product or a member, such as
 `point (iii) of the safety page`, wrapped or not; a line range, such as
-`L10-L20`; a version that copies no binding, such as `Python 3.13` or `SQLite v3`,
+`L10-L20`; a version, the method's release and a value a binding place
+holds among them, such as `Python 3.13` or `SQLite v3`,
 or the Product's own name and a number, such as `Larder 2`;
 and a heading of the same page named by its words alone in parentheses, such as `(Intake)`, or by an earlier name
 its alias keeps, an unlinked citation, whose message gives the same-page

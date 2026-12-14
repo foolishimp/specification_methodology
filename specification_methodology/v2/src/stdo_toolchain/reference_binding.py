@@ -69,8 +69,8 @@ the files, never from a list of files:
   states: a versioned identifier, such as the release profile `stable-v1`,
   that a JSON Schema among the Product's authored surfaces fixes with `const`
   or `enum` in a subschema may be cited anywhere. A value in an example, a
-  default or an annotation is not fixed, and a release version stays a
-  breach whatever fixes it.
+  default or an annotation is not fixed, and a release version stays
+  reported whatever fixes it.
 - An id is never renamed, so a declared id keeps its name even where the
   name carries a version: an identifier that a declaring place holds as an
   id (an `id` or `*_id` field of a Product Definition, a package manifest
@@ -91,18 +91,21 @@ the files, never from a list of files:
   rule in its definition, as `reference-binding` in
   `constitution.stdo.adopted`. Without that record the report is a measure:
   it lists every breach, says so, and its breaches do not fail the check.
-- Two classes of report: a breach resolves or does not, or is an exact value,
-  and fails a predicate; a note rests on reading free prose, such as an
-  ordinal, a direction, a number no listed member names, lines named in prose
-  or a version that copies nothing a binding place holds, and is listed and
-  counted apart, never changing the exit status. The comment above
+- Two classes of report, decided by what found the report (`FINDERS`): a
+  breach is found in what the Product declares, a citation and what it
+  resolves to, a declaration, a heading, a link's or a field's destination or
+  an alias, a JSON Pointer of the Product Definition, the names record, and fails a
+  predicate; a note is found by the scan of text, whose patterns match words
+  and values in prose, code and data, an exact value, a versioned name, a
+  section number, a line or a position among them, and is listed and counted
+  apart, never changing the verdict or the exit status. The comment above
   `NOTE_LEAD` gives the split of each kind.
 
 - The method's release identity (a `stdo://releases/` or `stdo://channels/`
   URI, a method version name, the basis's manifest digest) is lawful only at
   the basis, `constitution.stdo` of the Product Definition, which the check
-  always reads as a binding place; anywhere else it is a breach whether or
-  not it equals the basis.
+  always reads as a binding place; anywhere else it is reported, as a note,
+  whether or not it equals the basis.
 - A heading citation (a link with a fragment, the plain form "MEMBER,
   Heading words", a fragment in a field of the Product Definition) resolves
   against the cited page's present headings and declared ids; an
@@ -186,23 +189,23 @@ KINDS: dict[str, str] = {
 }
 EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-name"})
 
-# The two classes of report. A breach resolves or does not, or is an exact value, and fails a
-# predicate. A note rests on reading free prose, which the check cannot decide without a guess at
-# what the words mean: it is listed and counted apart and never changes the exit status. A kind
-# splits by a condition read from form alone:
-# - release-version is a breach where it names the method's release (a method release name or URI
-#   in its line, a version after the method's name or the word basis, a value equal to the
-#   basis's) or equals a value a binding place holds; any other version is a note;
-# - content-digest is a breach for 64 or 40 hexadecimal characters, and a short one only where it
-#   opens a value a binding place holds or its line names a method release;
-# - section-number is a breach where a member the basis lists stands directly before the number
-#   ("TICKETS 4", "SPEC_METHOD, 9. Evidence", "SPEC_METHOD section 9"); a number with no such member,
-#   or where the basis's member list is not read, is a note;
-# - line-range is a breach for a path with a line ("PAGE.md:12") and a line anchor ("#L12"); lines
-#   named in prose are a note;
-# - ordinal is a note, but a JSON Pointer with an index in a Product Definition's field, which is
-#   no prose, is a breach;
-# - unlinked-citation is a note; every other kind is a breach.
+# The two classes of report, decided by what found the report and by nothing else (`FINDERS`,
+# `_is_note`). A breach is found in what the Product declares, and fails a predicate. A note is found
+# by the scan of text, whose patterns and word lists match words and values that no declared type
+# bounds, so the check cannot decide it without a guess at what the text means: it is listed and
+# counted apart and never changes the verdict or the exit status. So:
+# - dead-citation and double-declaration are breaches: the resolver's citations, `_dead_ids`, the
+#   declarations and the names record;
+# - numbered-heading is a breach: a heading the parser reads;
+# - numbered-anchor is a breach in a link's destination, a Markdown page's as the parser reads it and an
+#   HTML page's as the resolver reads it, in a Product Definition's string that holds it whole, at a
+#   namesake's anchor and in an alias, and a note in other text (`_BARE_ANCHOR`);
+# - ordinal is a breach in a JSON Pointer a Product Definition's string holds whole, which is no prose,
+#   and a note wherever the scan finds it;
+# - release-version, content-digest, version-in-name, section-number, line-range and
+#   unlinked-citation are notes: only the scan finds them.
+# Inside the scan, `guess` tells a reading the form alone gives (a 64-character digest, a version
+# beside the method's name) from one that rests on what the words mean: it words the message only.
 NOTE_LEAD = "a note, not a breach: "
 _NOTE_DOUBT = {
     "release-version": "the check cannot tell from the words whose version this is; if the Product depends on it, ",
@@ -210,6 +213,36 @@ _NOTE_DOUBT = {
     "unlinked-citation": "the check cannot tell from the words whether this cites the heading; if it does, ",
 }
 _NOTE_PLACE = "the check cannot tell from the words whether this cites a place; if it does, "
+
+# What finds a report, each with whether it reads what the Product declares; every report names one.
+FINDERS: dict[str, bool] = {
+    # a citation in a form the check resolves, and what it resolves to (`_page_citations`, `_dead_ids`)
+    "citation": True,
+    # an id's declaration at its element (`_Pages.declarations`)
+    "declaration": True,
+    # a name or id the names record lists that the pages no longer hold (`_gone_names`)
+    "names-record": True,
+    # a heading as the parser reads it
+    "heading": True,
+    # a link's destination, a Markdown page's as the parser reads it and an HTML page's as the resolver
+    # reads it, a Product Definition's string that holds an anchor whole, or an alias (`_numbered_anchors`)
+    "anchor": True,
+    # a JSON Pointer that a string of a Product Definition holds whole
+    "pointer": True,
+    # the scan of a line's or a paragraph's text, prose or code (`_scan_found`, `_wrapped_positions`,
+    # `_own_citations`, `_method_paths`, `_BARE_ANCHOR`)
+    "text": False,
+    # the scan of a JSON string's value (`_scan_found`)
+    "value": False,
+}
+
+
+def _is_note(finder: str) -> bool:
+    """Whether a report is a note, by what found it: the one decision of a report's class. A finder that reads
+    what the Product declares gives a breach; the scan of text gives a note. A finder outside `FINDERS` is an
+    error."""
+    return not FINDERS[finder]
+
 
 # Places by kind: what each is exempt from.
 PLACE_EXEMPTIONS: dict[str, frozenset[str]] = {
@@ -1496,6 +1529,8 @@ def _json_document(path: Path, text: str) -> Any:
 
 @dataclass
 class Breach:
+    """One report of the check, a breach or a note: its finder, a key of `FINDERS`, alone decides which."""
+
     path: str
     line: int
     kind: str
@@ -1503,15 +1538,27 @@ class Breach:
     in_code: bool
     # Advice that fits this case, in place of the kind's general advice.
     advice: str = ""
-    # A note rests on reading free prose: listed apart, it never fails the check.
-    note: bool = False
+    # What found it: a key of `FINDERS`, which every report names; any other value is an error.
+    finder: str = ""
+    # Whether the scan's reading rests on a guess at what the words mean rather than on the form alone: it words
+    # a note's message, and decides nothing of its class.
+    guess: bool = False
+
+    def __post_init__(self) -> None:
+        if self.finder not in FINDERS:
+            raise ValueError(f"a report's finder is one of {sorted(FINDERS)}, not {self.finder!r}")
+
+    @property
+    def note(self) -> bool:
+        """Whether this report is a note, listed apart, which never fails the check (`_is_note`)."""
+        return _is_note(self.finder)
 
     @property
     def instead(self) -> str:
         advice = self.advice or KINDS[self.kind]
         if not self.note:
             return advice
-        return NOTE_LEAD + _NOTE_DOUBT.get(self.kind, _NOTE_PLACE) + advice
+        return NOTE_LEAD + (_NOTE_DOUBT.get(self.kind, _NOTE_PLACE) if self.guess else "") + advice
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -1782,7 +1829,7 @@ def _scan_segment(
     declared: re.Pattern[str] | None = None,
     domain: _Domain | None = None,
 ) -> list[tuple[str, str]]:
-    """(kind, text) for each report in one line or one JSON string, breach or note."""
+    """(kind, text) for each report the scan finds in one line or one JSON string, each a note."""
     return [(kind, value) for kind, value, _ in _scan_found(text, protocol_ids, held, declared, domain)]
 
 
@@ -1848,8 +1895,8 @@ def _copies_exactly(value: str, held: frozenset[str]) -> bool:
     return bool(two) and f"{two[1]}.{two[2]}" in held
 
 
-def _version_note(value: str, text: str, start: int, held: frozenset[str]) -> bool:
-    """Whether a version is a note: it names no release of the method and copies no value a
+def _version_guess(value: str, text: str, start: int, held: frozenset[str]) -> bool:
+    """Whether a version's reading is a guess: it names no release of the method and copies no value a
     binding place holds, so whose version it is rests on what the words mean."""
     if _METHOD_VERSION_NAME.match(value) or _method_before(text, start):
         return False
@@ -1868,7 +1915,7 @@ def _scan_found(
     domain: _Domain | None = None,
     raw: str | None = None,
 ) -> list[tuple[str, str, bool]]:
-    """(kind, text, note) for each report in one line or one JSON string.
+    """(kind, text, guess) for each report in one line or one JSON string, each a note (`FINDERS`).
 
     `raw` is the line before its code spans were masked, of the same length: a member's name in
     a code span, such as `` `EVALUATION.md` section 5 ``, still names the member before a number.
@@ -1876,8 +1923,8 @@ def _scan_found(
     An exact value that an example of a form introduces is not reported unless
     it equals a value in `held`, the values the basis and the binding places hold.
     A declared id that `declared` matches as a whole token is masked first. With a
-    `domain`, domain text is not reported. `note` is whether the report is a note,
-    which rests on reading prose, rather than a breach.
+    `domain`, domain text is not reported. `guess` is whether the reading rests on a guess
+    at what the words mean rather than on the form alone, which words its message.
     """
     if declared is not None:
         text = declared.sub(lambda match: _MASK * len(match.group(0)), text)
@@ -1894,7 +1941,7 @@ def _scan_found(
                 taken.append(match.span())
 
     def version(value: str, start: int) -> None:
-        found.append(("release-version", value, start, _version_note(value, text, start, held)))
+        found.append(("release-version", value, start, _version_guess(value, text, start, held)))
 
     for match in _VERSION.finditer(text):
         if any(start <= match.start() < end for start, end in taken):
@@ -2002,8 +2049,8 @@ def _scan_found(
             # a path or anchor with a line is a coordinate by its form; "L10-L20" in prose may be a level
             found.append(("line-range", match.group(0), match.start(), pattern is _LINE_PAIR))
     return [
-        (kind, value, note)
-        for kind, value, start, note in found
+        (kind, value, guess)
+        for kind, value, start, guess in found
         if not (
             kind in EXACT_VALUE_KINDS
             and _example_before(text, start)
@@ -2098,11 +2145,14 @@ def scan_page(
     repository: str = "",
     root: Path | None = None,
 ) -> list[Breach]:
-    """Every breach in one page's text, after its place's exemptions.
+    """Every report in one page's text, after its place's exemptions, each a breach or a note by
+    its finder (`FINDERS`): what the scan of a line's, a paragraph's or a JSON string's text finds
+    is a note; a numbered heading, a numbered anchor in a link's destination, a field or an alias,
+    and a Product Definition's JSON Pointer that indexes a list are breaches.
 
     `declared` masks the declared ids; `quoted` holds the JSON strings an
     evidence record binds by their digest, which are not checked. In a binding
-    place the method's release identity is a breach except at the basis, which
+    place the method's release identity is reported except at the basis, which
     only a Product Definition (`definition`) holds. With a `domain`, domain text is not
     reported, and a JSON string that is a one-part `v` and a number alone, such as `"v1"`, is
     a token unless its key's words name a version. `root`, the Product's root, is where no
@@ -2134,14 +2184,14 @@ def scan_page(
     shown_lines = _prose_lines(read) if is_markdown else lines
     titles = {heading.line: heading.title for heading in read.headings} if is_markdown else {}
     numbered = {} if is_code else _numbered_anchors(
-        read, code if is_markdown else frozenset(), page, anchors, is_markdown, root
+        read, code if is_markdown else frozenset(), page, anchors, is_markdown, root, definition
     )
     for number, line in enumerate(lines, 1):
         in_code = number in code
         if number in skip:
             continue
-        # (kind, value, the segment it stands in, whether it stands at the basis, whether a note)
-        found: list[tuple[str, str, str, bool, bool]] = []
+        # (kind, value, the segment it stands in, whether it stands at the basis, its finder, whether a guess)
+        found: list[tuple[str, str, str, bool, str, bool]] = []
         if is_json:
             if strings is not None:
                 segments = [
@@ -2163,10 +2213,10 @@ def scan_page(
                 if pointer:
                     # a JSON Pointer that names a list's member by its index names a place, by its
                     # form in a field, which is no prose: a breach
-                    found.append(("ordinal", value, value, at_basis, False))
+                    found.append(("ordinal", value, value, at_basis, "pointer", False))
                 found.extend(
-                    (kind, text_, value, at_basis, note)
-                    for kind, text_, note in _scan_found(value, protocol_ids, held, declared, domain)
+                    (kind, text_, value, at_basis, "value", guess)
+                    for kind, text_, guess in _scan_found(value, protocol_ids, held, declared, domain)
                     if not (pointer and kind == "ordinal" and text_ == value)
                 )
         else:
@@ -2175,18 +2225,18 @@ def scan_page(
             prose = shown_lines[number - 1] if number <= len(shown_lines) else line
             spanned = prose != line
             found.extend(
-                (kind, value, line, False, note)
-                for kind, value, note in _scan_found(line, protocol_ids, held, declared, domain)
+                (kind, value, line, False, "text", guess)
+                for kind, value, guess in _scan_found(line, protocol_ids, held, declared, domain)
                 if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned and not is_code
             )
             if spanned and not in_code:
                 found.extend(
-                    (kind, value, line, False, note)
-                    for kind, value, note in _scan_found(prose, protocol_ids, held, declared, domain, line)
+                    (kind, value, line, False, "text", guess)
+                    for kind, value, guess in _scan_found(prose, protocol_ids, held, declared, domain, line)
                     if kind not in EXACT_VALUE_KINDS
                 )
             if is_markdown and not in_code and number in titles and _NUMBERED_TITLE.match(titles[number]):
-                found.append(("numbered-heading", line.strip(), line, False, False))
+                found.append(("numbered-heading", line.strip(), line, False, "heading", False))
         if is_markdown and in_code:
             line = ""
         elif is_markdown:
@@ -2195,10 +2245,10 @@ def scan_page(
             # a link or address into the method's repository at a revision names a revision the
             # basis does not bind
             source = lines[number - 1]
-            found.extend(("version-in-name", address, source, False, False)
+            found.extend(("version-in-name", address, source, False, "text", False)
                          for address in _method_paths(source, repository))
-        found.extend(("numbered-anchor", value, line, False, False) for value in numbered.get(number, ()))
-        for kind, value, segment, at_basis, note in found:
+        found.extend(("numbered-anchor", value, line, False, finder, False) for value, finder in numbered.get(number, ()))
+        for kind, value, segment, at_basis, finder, guess in found:
             allowed = kind in exempt and (
                 place != "located-binding-place"
                 or (
@@ -2217,12 +2267,12 @@ def scan_page(
                     shown, number, kind, value, in_code,
                     (_numbered_heading_advice(read, number) if kind == "numbered-heading" else "")
                     or _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
-                    note,
+                    finder, guess,
                 ))
     if not is_json and not is_code:
         breaches.extend(
-            Breach(shown, number, kind, value, False, _position_advice(kind, value), note)
-            for number, kind, value, note in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
+            Breach(shown, number, kind, value, False, _position_advice(kind, value), "text", guess)
+            for number, kind, value, guess in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
@@ -2234,14 +2284,14 @@ def scan_page(
                 for breach in breaches
             ):
                 continue
-            # a heading's words read from prose, by a direction or in parentheses: a note
-            breaches.append(Breach(shown, number, kind, value, False, advice, True))
-    # a note that a breach repeats at its line, as a member's section number the line alone reads
-    # without its member, is reported once, as the breach
-    repeated = {(other.line, other.kind, other.text) for other in breaches if not other.note}
+            # a heading's words read from prose, by a direction or in parentheses: a guess
+            breaches.append(Breach(shown, number, kind, value, False, advice, "text", True))
+    # a guess that a reading of the form alone repeats at its line, as a member's section number the line
+    # alone reads without its member, is reported once, as that reading
+    repeated = {(other.line, other.kind, other.text) for other in breaches if not other.guess}
     breaches = [
         breach for breach in breaches
-        if not (breach.note and (breach.line, breach.kind, breach.text) in repeated)
+        if not (breach.guess and (breach.line, breach.kind, breach.text) in repeated)
     ]
     if not is_json:
         breaches.sort(key=lambda breach: breach.line)
@@ -2250,13 +2300,24 @@ def scan_page(
 
 def _numbered_anchors(
     text: "_page.Page", code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False,
-    root: Path | None = None,
-) -> dict[int, list[str]]:
-    """For each line, each numbered anchor it names: in a link's destination, as the parser reads
-    it, outside a link a page's anchor written bare in prose, such as `PAGE.md#7-scope`, and in a
-    Markdown page an alias that is one, which a heading never keeps."""
+    root: Path | None = None, definition: bool = False,
+) -> dict[int, list[tuple[str, str]]]:
+    """For each line, each numbered anchor it names, with its finder (`FINDERS`): the destinations
+    the resolver reads (`_page_citations`), in a Markdown page a link's destination as the parser
+    reads it, in an HTML page a destination an element writes and in a Product Definition a string
+    that holds the anchor whole, and an alias that is one, which a heading never keeps, each
+    `anchor`; a page's anchor written in other text, such as `PAGE.md#7-scope`, and what the
+    CommonMark parser reads as a link in a page that is no Markdown, which is text, not a link the
+    page declares, each `text`."""
     read = text.structure.links
-    found: dict[int, list[str]] = {}
+    linked = "anchor" if markdown else "text"
+    # an HTML page's destinations, where the value is written, in order and apart
+    hrefs = sorted(href.span for href in _page.through(_md.html_page, text.text)[1]) if (
+        page is not None and page.suffix.lower() in _HTML_SUFFIXES) else []
+    starts = [start for start, _ in hrefs]
+    # a Product Definition's string values, each with its line: a field that holds an anchor whole
+    fields = {(line, value) for line, _, value in _json_strings(text.text, keys=False) or ()} if definition else set()
+    found: dict[int, list[tuple[str, str]]] = {}
     for link in read:
         if link.span is None:
             continue
@@ -2265,17 +2326,19 @@ def _numbered_anchors(
         if hashed and re.match(r"\d", fragment) and (
             page is None or anchors.numbered(page, target, fragment, root)
         ):
-            found.setdefault(text.line_at(link.span[0]), []).append(link.destination)
+            found.setdefault(text.line_at(link.span[0]), []).append((link.destination, linked))
     prose = _prose_text(text) if markdown else text.text
     bare = _md.blanked(prose, _line_ranges(text, code) + [(link.start, link.end) for link in read])
     for match in _BARE_ANCHOR.finditer(bare):
         if page is None or anchors.numbered(page, match.group(1), match.group(2), root):
-            found.setdefault(text.line_at(match.start()), []).append(match.group(0))
+            line, at = text.line_at(match.start()), bisect.bisect_right(starts, match.start()) - 1
+            declared = at >= 0 and match.end() <= hrefs[at][1] or (line, match.group(0)) in fields
+            found.setdefault(line, []).append((match.group(0), "anchor" if declared else "text"))
     if markdown:
         for heading in text.headings:
             for alias in heading.aliases:
                 if _numbered_anchor(alias, (heading.anchor,)):
-                    found.setdefault(heading.last + 1, []).append(f'<a id="{alias}"></a>')
+                    found.setdefault(heading.last + 1, []).append((f'<a id="{alias}"></a>', "anchor"))
     return found
 
 
@@ -2299,11 +2362,11 @@ _POSITIONS = (
 def _wrapped_positions(
     page: "_page.Page", skip: set[int], code: bool = True, domain: _Domain | None = None
 ) -> list[tuple[int, str, str, bool]]:
-    """(line, kind, text, note) for each positional citation that wraps across a line of a
-    prose paragraph; a table row, a heading, a code block and a skipped line
-    end a paragraph, so no phrase is read across them. With `code`, a Markdown
+    """(line, kind, text, guess) for each positional citation that wraps across a line of a
+    prose paragraph, each a note (`FINDERS`); a table row, a heading, a code block and a skipped
+    line end a paragraph, so no phrase is read across them. With `code`, a Markdown
     page's code blocks and code spans are code, which holds no position. A member's
-    section number is a breach, as on one line; every other position is a note."""
+    section number is read from its form, as on one line; every other position is a guess."""
     found: list[tuple[int, str, str, bool]] = []
     paragraph: list[tuple[int, str]] = []
     lines = page.lines
@@ -2344,25 +2407,25 @@ def _wrapped_positions(
                         if not _member_section(match["name"], match["number"], domain) or _UNIT_AFTER.match(
                                 joined, match.end()):
                             continue
-                        note = domain is None or domain.members is None
+                        guess = domain is None or domain.members is None
                     elif _domain_text(pattern, joined, match, domain):
                         continue
                     else:
                         named = written if len(written) == len(joined) else joined
-                        note = not (pattern is _SECTION_WORD
+                        guess = not (pattern is _SECTION_WORD
                                     and _listed_member_before(named, match.start(), domain))
-                        if note and pattern is _SECTION_WORD and _listed_member_after(named, match.end(), domain):
+                        if guess and pattern is _SECTION_WORD and _listed_member_after(named, match.end(), domain):
                             # "section 9 of" and the member, which may open the next line
-                            note = False
+                            guess = False
                             after = _MEMBER_AFTER.match(named, match.end())
                             last = max(number for offset, number in starts if offset < after.end())
-                        elif not note:
+                        elif not guess:
                             # the member that names the section may end the line before
                             before = _member_before(named, match.start())
                             first = max(number for offset, number in starts if offset <= before.start(1))
                     if first != last:
                         at = max(number for offset, number in starts if offset <= match.start(group))
-                        found.append((at, kind, " ".join(match.group(group).split()), note))
+                        found.append((at, kind, " ".join(match.group(group).split()), guess))
                         taken.append(match.span(group))
         paragraph.clear()
 
@@ -2675,9 +2738,10 @@ _BY_LABELS = re.compile(
     r"\b[Bb]y\s+(?:[A-Z][A-Za-z0-9]*\s+and\s+)?" + _LABEL_TOKEN + r"(?:\s+and\s+" + _LABEL_TOKEN + r")*"
 )
 _ANOTHER_SECTION = re.compile(r"\s+(?:of|in)\b")
+_HTML_SUFFIXES = frozenset({".html", ".htm"})
 # A Markdown or HTML page, whose fragments name its anchors; a link to any other file, or to a
 # folder, cites it whole and resolves where it exists.
-_PAGE_TARGETS = frozenset({".md", ".markdown", ".html", ".htm"})
+_PAGE_TARGETS = _MARKDOWN_SUFFIXES | _HTML_SUFFIXES
 # A bare path in prose to a page, with or without a fragment, such as
 # `specification/requirements/fees.md#night-fees`; a citation only where it names a page of
 # the Product, from the citing page's folder or else from the Product's root.
@@ -3654,7 +3718,7 @@ def _page_citations(
             else:
                 take(result)
         return citations, unresolved
-    if suffix in {".html", ".htm"}:
+    if suffix in _HTML_SUFFIXES:
         for href in _md.html_page(text)[1]:
             take(_classify(page, href.line, href.value, text[href.span[0] : href.span[1]], root, href.attribute),
                  span=href.span)
@@ -5217,7 +5281,8 @@ def _located_advice(
     if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
         for token in re.findall(r"\S+", line):
             if breach.text in token and _method_address(token, repository) and "/" in token:
-                return replace(breach, advice=_METHOD_ADVICE, note=False)
+                # the address names whose version it is: the message says so, and the report stays a note
+                return replace(breach, advice=_METHOD_ADVICE, guess=False)
     return breach
 
 
@@ -6607,7 +6672,7 @@ def check_references(
             found.extend(
                 Breach(
                     shown, citation.line, "dead-citation", citation.text, False,
-                    _citation_remedy(citation, targets, bound.root, basis_root, moved, heading_map),
+                    _citation_remedy(citation, targets, bound.root, basis_root, moved, heading_map), "citation",
                 )
                 for citation in citations
                 if citation.rooted or not targets.resolves(citation)
@@ -6615,7 +6680,7 @@ def check_references(
             # a link to the anchor a repeated heading has by its place among its namesakes
             found.extend(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False,
-                       _placed_namesake_advice(citation, bound.root, targets))
+                       _placed_namesake_advice(citation, bound.root, targets), "citation")
                 for citation in citations
                 if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
@@ -6623,7 +6688,7 @@ def check_references(
             # a link to the anchor the first of them has, which an insert above gives to another
             found.extend(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False,
-                       _first_namesake_advice(citation, bound.root, targets))
+                       _first_namesake_advice(citation, bound.root, targets), "citation")
                 for citation in citations
                 if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.first.get(citation.target, {})
@@ -6646,10 +6711,10 @@ def check_references(
             wanting += sum(item["reason"] == BASIS_WANTED for item in ambiguous)
             if path.suffix.lower() in _MARKDOWN_SUFFIXES:
                 found.extend(
-                    Breach(shown, line, "dead-citation", cited, False, advice)
+                    Breach(shown, line, "dead-citation", cited, False, advice, "citation")
                     for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets, withdrawn)
                 )
-        found.extend(Breach(shown, *item) for item in doubles.get(path, ()))
+        found.extend(Breach(shown, *item, "declaration") for item in doubles.get(path, ()))
         # the paragraph around a line, read once for each line a breach stands on: a long line holds
         # many breaches, and each read copies the line
         around: dict[int, tuple[str, str]] = {}
@@ -6729,20 +6794,22 @@ def check_references(
             f"{page}#{name}" for page, name in gone.names if chosen(Path(os.path.normpath(bound.root / page)))
         ] + ([] if selected else [f"{standard}#{name}" for standard, name in gone.basis]), store)
         found = [
-            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page))
+            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page),
+                   "names-record")
             for page in gone.pages if chosen(Path(os.path.normpath(bound.root / page)))
         ] + [
             Breach(record_shown, record.lines.get((page, name), 1), "dead-citation", f"{page}#{name}", False,
-                   _gone_advice(bound, holders, page, name))
+                   _gone_advice(bound, holders, page, name), "names-record")
             for page, name in gone.names
             if chosen(Path(os.path.normpath(bound.root / page))) and f"{page}#{name}" not in droppable
         ] + [
             Breach(record_shown, record.lines.get(("", ident), 1), "dead-citation", ident, False,
-                   _gone_advice(bound, holders, "", ident=ident))
+                   _gone_advice(bound, holders, "", ident=ident), "names-record")
             for ident in gone.ids if not selected and ident not in withdrawable
         ] + [
             Breach(record_shown, record.lines.get((_BASIS_KEY + standard, name), 1), "dead-citation",
-                   f"{standard}#{name}", False, _gone_advice(bound, holders, _BASIS_KEY + standard, name))
+                   f"{standard}#{name}", False, _gone_advice(bound, holders, _BASIS_KEY + standard, name),
+                   "names-record")
             for standard, name in gone.basis if not selected and f"{standard}#{name}" not in droppable
         ]
         breaches.extend(sorted(found, key=lambda breach: breach.line))
@@ -6779,7 +6846,7 @@ def check_references(
             f"{_word(_shown(bound.definition, bound.root))} --write` writes it"
         ))
 
-    # The two classes: a note rests on reading prose and never fails the check.
+    # The two classes, by each report's finder (`_is_note`): a note never fails the check.
     notes = [breach for breach in breaches if breach.note]
     breaches = [breach for breach in breaches if not breach.note]
     totals = {kind: 0 for kind in KINDS}
@@ -6822,6 +6889,12 @@ def check_references(
     if not pages_checked:
         for value in [value for value in selected if value not in absent] if selected else [bound.root]:
             invalid.setdefault(value, READ_NOTHING)
+    # the invalid entries the report names: a problem of the run, or of a path read or chosen
+    named_invalid = [
+        {"path": _shown(path, bound.root), "reason": reason}
+        for path, reason in sorted(invalid.items())
+        if path in problems or path in unreadable_cited or chosen(path)
+    ]
     report: dict[str, Any] = {
         "kind": REPORT_KIND,
         "definition": str(bound.definition),
@@ -6841,12 +6914,9 @@ def check_references(
         "citations_unresolved": sorted(unresolved, key=lambda item: (item["path"], item["line"])),
         # every destination with a scheme or a host, which the check lists and does not follow
         "destinations_not_checked": unchecked,
-        "valid": not breaches and not invalid,
-        "invalid": [
-            {"path": _shown(path, bound.root), "reason": reason}
-            for path, reason in sorted(invalid.items())
-            if path in problems or path in unreadable_cited or chosen(path)
-        ],
+        # the verdict: breaches alone fail it, never a note
+        "valid": not breaches and not named_invalid,
+        "invalid": named_invalid,
         "files_checked": files_checked,
         "files_with_breaches": len(by_file),
         "places": {key: sorted(value) for key, value in sorted(places.items())},
@@ -6864,7 +6934,6 @@ def check_references(
         "files_with_notes": len({note.path for note in notes}),
         "notes": [note.as_dict() for note in notes],
     }
-    report["valid"] = not breaches and not report["invalid"]
     if report["standing"] == "measure":
         report["standing_reason"] = MEASURE
     return report
@@ -7220,7 +7289,8 @@ def render_citations(listing: dict[str, Any]) -> str:
 
 def exit_status(report: dict[str, Any]) -> int:
     """2 where the report is invalid; 0 where the pages keep the rule or the report
-    is a measure; else 1. Notes never change it: only breaches fail the check."""
+    is a measure; else 1. Notes never change it: only breaches fail the check, and `valid`
+    counts breaches alone."""
     if report.get("invalid"):
         return 2
     return 0 if report["valid"] or report.get("standing") == "measure" else 1
