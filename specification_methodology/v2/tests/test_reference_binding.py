@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -9311,6 +9312,85 @@ class PathsBelowTheRoot(unittest.TestCase):
                           report["invalid"])
             with self.assertRaisesRegex(StdoError, reference_binding.NAMED_ABSENT):
                 cited_by(definition, "specification/INTENT.md", paths=[named])
+
+    def test_a_name_in_another_unicode_normalization_form_is_another_name(self) -> None:
+        """T-013 item 8 (the 3.3.1 close review, B2): a surface declared in NFC over a folder whose name the disk
+        holds in NFD was read by the cut on a file system that folds the two, and is not yet written since F4. A
+        name is compared as written, its normalization form included, as its letter case is: on every file system
+        the declared surface is not yet written and nothing under it is read, and a citation written in NFC of a
+        page named in NFD is dead. Real names on this file system; skipped where it stores no NFD name."""
+        nfc, nfd = unicodedata.normalize("NFC", "café"), unicodedata.normalize("NFD", "café")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            (root / "specification" / nfd).mkdir()
+            if nfd not in os.listdir(root / "specification"):
+                self.skipTest("this file system stores no name in NFD as written")
+            write(root / "specification" / nfd / "x.md", "# X\n\nSee [gone](gone.md).\n")
+            write(root / f"{REQUIREMENTS}/{nfd}.md", "# Page\n\nText.\n")
+            write(root / f"{REQUIREMENTS}/README.md", f"# Requirements\n\nSee [the page]({nfc}.md).\n")
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["specification"] = [f"./{REQUIREMENTS}/", f"./specification/{nfc}/"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            report = check_references(definition)
+            self.assertIn({"path": f"specification/{nfc}", "reason": NOT_YET}, report["not_read"])
+            self.assertEqual([(path, kind) for path, _, kind, _ in lines_of(report)],
+                             [(f"{REQUIREMENTS}/README.md", "dead-citation")])
+
+    def test_a_page_or_package_manifest_the_process_cannot_read_makes_the_report_invalid(self) -> None:
+        """T-013 item 8 (the 3.3.1 close review, B1; its recheck, B4): a page of mode 000 on a surface, and a
+        package manifest of mode 000, ended as a defect of the manager. Each is a file the process cannot read:
+        the report is invalid, exit 2, naming it with the error, and a manifest that cannot be read declares no
+        licence, so the licence beside it is read. Real modes."""
+        if os.geteuid() == 0:
+            self.skipTest("the superuser reads every file")
+        design = "build_tenants/main/design"
+        manifests = {"npm": "package.json", "plugin": ".claude-plugin/plugin.json", "python": "pyproject.toml"}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            locked = [write(root / f"{REQUIREMENTS}/locked.md", "# Locked\n\nText.\n")]
+            for folder, name in manifests.items():
+                write(root / f"{design}/{folder}/LICENSE", "MIT License\n\nCopyright.\n")
+                text = '[project]\nlicense = "MIT"\n' if name.endswith(".toml") else '{"license": "MIT"}\n'
+                locked.append(write(root / f"{design}/{folder}/{name}", text))
+            try:
+                for path in locked:
+                    path.chmod(0)
+                code, output = run_main_as_found("check-references", "--definition", str(definition), "--json")
+            finally:
+                for path in locked:
+                    path.chmod(0o644)
+            report = json.loads(output)
+            self.assertEqual(code, 2, output)
+            self.assertNotIn("error", report)
+            self.assertEqual(sorted((item["path"], item["reason"]) for item in report["invalid"]),
+                             sorted((path.relative_to(root).as_posix(), "cannot be read: Permission denied")
+                                    for path in locked))
+            self.assertEqual([item for item in report["not_read"] if item["path"].endswith("/LICENSE")], [])
+
+    def test_a_package_manifest_is_read_by_its_own_grammar(self) -> None:
+        """T-013 item 8 (the 3.3.1 recheck, B3): a TOML manifest whose lines end with a lone carriage return
+        stopped declaring its licence when the reading moved to `page.read`. TOML ends a line at a line feed or a
+        carriage return and line feed only, so that text is no TOML and declares nothing, unlike the page model's
+        line ends; JSON reads a carriage return as white space, so a JSON manifest declares whatever its line
+        ends. Where the manifest declares the licence, the licence beside it is not read."""
+        design = "build_tenants/main/design"
+        cases = {"toml-lf": ("pyproject.toml", '[project]\nlicense = "MIT"\n', True),
+                 "toml-crlf": ("pyproject.toml", '[project]\r\nlicense = "MIT"\r\n', True),
+                 "toml-cr": ("pyproject.toml", '[project]\rlicense = "MIT"\r', False),
+                 "json-cr": ("package.json", '{\r  "license": "MIT"\r}\r', True)}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            for folder, (name, text, _) in cases.items():
+                write(root / f"{design}/{folder}/LICENSE", "MIT License\n\nCopyright.\n")
+                (root / f"{design}/{folder}/{name}").write_bytes(text.encode())
+            report = check_references(definition)
+            declared = {item["path"].split("/")[-2] for item in report["not_read"]
+                        if item["path"].endswith("/LICENSE")
+                        and item["reason"] == "third-party text: the licence its package manifest declares"}
+            self.assertEqual(declared, {folder for folder, (_, _, declares) in cases.items() if declares})
 
     def cite(self, intent: str, setup: Any) -> dict:
         with tempfile.TemporaryDirectory() as temporary:

@@ -1765,7 +1765,9 @@ def _declared_licence(path: Path, root: Path | None) -> bool:
     notice declares the package's licence in a `license` field: a `package.json`,
     `pyproject.toml` or `Cargo.toml` beside it, or a plugin manifest in the `.claude-plugin` or
     `.codex-plugin` directory beside it. Each manifest is read as the command reads every file,
-    once (`page.read`); one that cannot be read, or is no text page, declares nothing, and so does
+    once (`page.read`), and parsed by its own grammar: one that cannot be read, is no text page, or
+    is no JSON or TOML, a TOML text whose lines end with a lone carriage return among them, declares
+    nothing, and so does
     one that is a symlink below the Product's root or lies below one, which no reader follows
     (`_through_symlink`)."""
     directory = path.parent
@@ -3473,8 +3475,9 @@ def _listing(directory: Path) -> frozenset[str]:
 
 def _exists(path: Path, root: Path | None, listings: dict[Path, frozenset[str]] | None = None) -> bool:
     """Whether a file or folder is there by its name as written. Below the Product's root each
-    part of the path is compared with the name its folder holds, letter case included, which a
-    case-insensitive file system does not compare: a host that compares case serves no other.
+    part of the path is compared with the name its folder holds, letter case and Unicode
+    normalization form included, which a file system that folds them does not compare: a host that
+    compares them serves no other.
     No folder that is a symlink is listed, so nothing below a symlink below the root is there
     (`_through_symlink`). Elsewhere the file system decides."""
     if root is None or path == root or not _within(path, root):

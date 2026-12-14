@@ -230,7 +230,11 @@ feed, so each of its offsets and lines is the page's own (`commonmark.source`).
 Every pattern a reader matches across a line end, a paragraph's end, a plain
 citation's words and a member's name broken over a line among them, reads that
 same text (`reference_binding._visible`), so a page reads alike whichever line
-end it writes. A JSON text is read by one tokenizer (`_json_strings`) that
+end it writes. A package manifest is parsed by its own grammar, not by this
+line model: TOML ends a line at a line feed or a carriage return and line feed
+only, so a TOML manifest with a lone carriage return is no TOML and declares no
+licence, while JSON reads a carriage return as white space
+(`reference_binding._declared_licence`). A JSON text is read by one tokenizer (`_json_strings`) that
 gives each string its path of keys and indexes, the span of its text between
 its quotes and its line by this numbering; a field's citation and its rewrite
 are that occurrence, never the first equal text on its line. A field's rewrite
@@ -307,10 +311,12 @@ reference link.
 
 Paths below the Product's root. `reference_binding._exists` alone decides
 whether a path below the root exists: each name as written, letter case
-included, against its folder's listing, and no folder that is a symlink is
+and Unicode normalization form included, against its folder's listing, and no folder that is a symlink is
 listed, so nothing below one is there. A declared surface, an entry the walker
 lists and a citation's target are each found by it, so a miscased declared
-surface is not yet written on every host. No symlink below the root is followed
+surface is not yet written on every host, as is one written in NFC over a
+folder the disk names in NFD; a heading's anchor is made from words normalized
+to NFC, a path is not. No symlink below the root is followed
 or read, and what one leads to decides no verdict: the walker lists one as not
 read; a declared surface or located page that is one or lies below one makes
 the report invalid and is not walked, and a record root or check fixture
