@@ -394,13 +394,16 @@ naming the page and its reason, as a page that is not UTF-8 does.
   them, is restored, the last first, to the bytes the command read, by the
   same writer, compared just before its rename with the bytes this run wrote.
   A file whose write stopped before its rename, another hand's change among
-  the causes, is not restored. Where the write stopped because the file had
-  changed since the command read it, the command names it as the other hand
-  left it, and lists it once more, among the files it cannot read again, where
-  reading it again fails. Where the write stopped for another reason, the
-  command names it as it was where it holds the bytes the command read, as one
-  it cannot read again, with the error, where reading it again fails, and
-  otherwise as the other hand left it, and lists it nowhere else. A file another hand changed since this run wrote it
+  the causes, is not restored. The command names each file of the plan once,
+  where it says what became of the file: the file that stopped the run in the
+  clause that names the cause, unless its rename happened or cannot be told,
+  when its listing below says it; each other file in its listing. Where the
+  write stopped because the file had changed since the command read it, the
+  command names it as the other hand left it. Where the write stopped for
+  another reason, it names it as it was where it holds the bytes the command
+  read, and otherwise as the other hand left it. A file the command cannot read
+  again after the restore carries that, with the error, in its one naming, and
+  is named as no other hand's on that ground. A file another hand changed since this run wrote it
   is left as that hand left it and listed as changed since; a file whose
   restore fails before its rename, for any other reason, is listed as left
   rewritten, with the text each own link the run re-based there had, and one
@@ -413,8 +416,7 @@ naming the page and its reason, as a page that is not UTF-8 does.
   It says that the Product is as before the command, and a rerun a first run,
   only where every file of the plan holds the bytes the command read, read
   again after the restore, and no rename is undetermined and no temporary file
-  left; it names each file it cannot read again, with the
-  error, and says nothing of another hand on that ground. Where one does not
+  left. Where one does not
   hold those bytes and none is left rewritten, it says that no file is left as
   this run wrote it. Where another hand acted, a failed restore included, it
   ends, after any own links to write back, by saying, once the other hand is

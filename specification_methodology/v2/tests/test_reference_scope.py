@@ -5318,11 +5318,101 @@ class WriteFaults(unittest.TestCase):
                 retarget(b.definition, old, new, write=True)
             os.chmod(later, mode)
             definition = rb._shown(b.definition, b.root)
+            # T-013 item 7: named once, in its listing, with why it cannot be read again
             self.assertEqual(str(failure.exception), (
                 f"retarget: the write of {REQ}/c1.md failed: No space left on device; it is as it was; not written: "
-                f"{REQ}/c2.md, {REQ}/c/d/x.md, {rb.names_path(b.definition).name}; cannot be read again, so this run "
-                f"cannot say what each holds: {REQ}/c2.md (Permission denied); this run leaves no file as it wrote it; "
+                f"{REQ}/c2.md (cannot be read again: Permission denied), {REQ}/c/d/x.md, "
+                f"{rb.names_path(b.definition).name}; this run leaves no file as it wrote it; "
                 f"run `stdo check-references --definition {definition}` to see the Product's state before any rerun"))
+
+    def test_each_file_of_the_plan_is_named_once_and_one_it_cannot_read_again_says_so_there(self) -> None:
+        """T-013 item 7 (T-012's third recheck, F1 and B2): a file another hand's change stopped, and a file whose
+        restore failed, that then could not be read again, were named twice, once by what became of it and once
+        more among the files the run cannot read again. Real modes, no patched read: after the restore each file of
+        the plan is named once, in the one place that says what became of it, and a file the run cannot read again
+        carries that there, with why; every clause names a state the disk holds."""
+        if os.geteuid() == 0:
+            self.skipTest("the superuser reads every file")
+        real = rt.write_whole
+
+        def refuse(_: Path) -> None:
+            raise StdoError("refused by the test")
+
+        for case in ("another hand's change, then unreadable", "a failed restore, then unreadable",
+                     "restored, then unreadable"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b, old, new = moved_product(Path(temporary))
+                c1, c2 = b.root / REQ / "c1.md", b.root / REQ / "c2.md"
+                record = rb.names_path(b.definition)
+                files = [f"{REQ}/c1.md", f"{REQ}/c2.md", f"{REQ}/c/d/x.md", record.name]
+                before, mode = every_file(b.root), c2.stat().st_mode
+                unreadable = c1 if case.startswith("restored") else c2
+                calls: list[Path] = []
+
+                def hand(path: Path, data: bytes, *arguments, **keywords) -> None:
+                    calls.append(path)
+                    if len(calls) == 2:  # c2.md: another hand edits it before the comparison, then takes its mode
+                        edit(path)
+                        try:
+                            return real(path, data, *arguments, **keywords)
+                        finally:
+                            os.chmod(path, 0)
+                    return real(path, data, *arguments, **keywords)
+
+                def refuse_and_hide(destination: Path) -> None:
+                    os.chmod(destination, 0)
+                    raise StdoError("refused by the test")
+
+                raised = None
+                with contextlib.ExitStack() as stack:
+                    if case.startswith("another hand"):
+                        stack.enter_context(mock.patch.object(rt, "write_whole", hand))
+                    elif case.startswith("a failed restore"):
+                        # renames: 1 c1.md, 2 c2.md, 3 x.md refused; restores, the last first: 4 c2.md refused, as its
+                        # mode is taken, 5 c1.md
+                        stack.enter_context(another_hand(before={3: refuse, 4: refuse_and_hide}))
+                    else:
+                        # 4 c2.md restored, 5 c1.md restored, then its mode taken
+                        stack.enter_context(another_hand(before={3: refuse},
+                                                         after={5: lambda path: os.chmod(path, 0)}))
+                    try:
+                        retarget(b.definition, old, new, write=True)
+                    except Exception as exc:
+                        raised = exc
+                    finally:
+                        os.chmod(unreadable, mode)
+                self.assertIsInstance(raised, rb.WriteFailure, repr(raised))
+                message, listing = str(raised), raised.listing
+                clauses = [clause for clause in message.split("; ")
+                           if not clause.startswith(("before a rerun", "temporary files left"))]
+                for name in files:
+                    found = sum(len(re.findall(rf"(?<![\w./-]){re.escape(name)}(?![\w./-])", clause))
+                                for clause in clauses)
+                    self.assertEqual(found, 1, f"{name}: {message}")
+                self.assertNotIn("cannot be read again, so this run cannot say what each holds", message)
+                shown = rb._shown(unreadable, b.root)
+                if case.startswith("another hand"):
+                    self.assertTrue(message.startswith(
+                        f"retarget: {shown} changed since this run read it, so it is not written and the run stops; "
+                        "it is as the other hand left it, and it cannot be read again: Permission denied; restored "
+                        f"as read: {REQ}/c1.md; not written: {REQ}/c/d/x.md, {record.name}; this run leaves no file "
+                        "as it wrote it; once the other hand is done"), message)
+                    self.assertTrue(every_file(b.root)[f"{REQ}/c2.md"].endswith(AN_EDIT.encode()))
+                elif case.startswith("a failed restore"):
+                    self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"]),
+                                     (f"{REQ}/c/d/x.md", [f"{REQ}/c1.md"], [f"{REQ}/c2.md"]))
+                    self.assertIn(f"; a restore failed too, so left as this run wrote it, each whole: {shown} (cannot "
+                                  "be read again: Permission denied)", message)
+                    self.assertNotIn("other hand", message)
+                    self.assertIn(b"(c/d/x.md#x)", every_file(b.root)[f"{REQ}/c2.md"])
+                else:
+                    self.assertEqual((listing["failed"], listing["restored"], listing["left_rewritten"]),
+                                     (f"{REQ}/c/d/x.md", [f"{REQ}/c2.md", f"{REQ}/c1.md"], []))
+                    self.assertIn(f"; restored as read: {REQ}/c2.md, {shown} (cannot be read again: Permission "
+                                  "denied)", message)
+                    self.assertNotIn("other hand", message)
+                    self.assertNotIn("the Product is as before the command", message)
+                    self.assertEqual(differing(before, every_file(b.root)), [])
 
     def test_record_names_says_its_record_is_as_it_was_only_where_it_is(self) -> None:
         """The same for `record-names`: a write that fails before its rename leaves the record as it was, unless
