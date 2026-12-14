@@ -198,16 +198,16 @@ among them. The value is a `Page`, or a `NotAPage` that holds its reason:
 - a file that holds a NUL byte: not UTF-8 text;
 - bytes that do not decode as UTF-8: not UTF-8 text.
 
-The read classifies the path by its status before it opens it, and opens only
-a regular file, with a flag that waits on no writer, then confirms from the
-open file that it is the regular file it classified. No special file is opened,
-so none blocks a command, and a page cited whole or by a fragment is decided
-from that one classification. What the read found, absence included, is the
-value every later request in the command gets. The bytes of a file that is no
-text page are not kept, save the names record's: `record-names` asks its one
-read to keep them (`page.read`, `page.held`), and compares its write with
-them, or with no file where that read found none; no later read decides what
-it writes over.
+The read classifies the path by its status before it opens it, and opens only a
+regular file, with a flag that waits on no writer, then confirms from the open
+file that it is the regular file it classified (`util.classified_bytes`). No
+special file is opened, so none blocks a command, and a page cited whole or by
+a fragment is decided from that one classification. What the read found,
+absence included, is the value every later request in the command gets. The
+bytes of a file that is no text page are not kept, save the names record's:
+`record-names` asks its one read to keep them (`page.read`, `page.held`), and
+compares its write with them, or with no file where that read found none; no
+later read decides what it writes over.
 A UTF-8 byte order mark that opens the bytes is removed before any reader sees
 the text. The page records that it held one, so a writer that rewrites the page
 writes it back. Offsets name the text without the mark.
