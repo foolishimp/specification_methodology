@@ -58,7 +58,7 @@ Citation forms. The parser yields the link forms and HTML attributes; a pattern 
 | bare path in prose; a fragment that is wholly a placeholder is listed | `reference_binding._BARE_PATH`, shape `path` |
 | plain form, member and heading | `reference_binding._MEMBER_CITATION`, `_CODE_MEMBER_CITATION`, `_LOWER_MEMBER_CITATION`, `_SMALL_MEMBER_CITATION` |
 | id; lettered label | `reference_binding._dead_ids`, `_lettered` |
-| field of the Product Definition | `reference_binding._page_citations`, JSON branch: each string value, no key, by its own occurrence: its path of keys and indexes and the span of its text between its quotes, escapes included, as the one JSON reader gives them (`_json_strings`), its line by the one line model; a rewrite replaces that span and no other, so a value two fields hold alike is two citations (`_definition_ids` for the ids the definition declares) |
+| field of the Product Definition | `reference_binding._page_citations`, JSON branch: each string value, no key, by its own occurrence: its path of keys and indexes and the span of its text between its quotes, escapes included, as the one JSON reader gives them (`_json_strings`), its line by the one line model; a rewrite replaces that span and no other, with the new path as a JSON string writes it, escaping only what JSON requires, the old text's other escapes not kept (`retarget._destination`), so a value two fields hold alike is two citations (`_definition_ids` for the ids the definition declares) |
 | mention: text that names a place by its path or anchor in a region the check reads no citation in; no citation, listed by `retarget` and by the check's message for a gone page | `reference_binding._mention_matches` |
 
 The other sets:
