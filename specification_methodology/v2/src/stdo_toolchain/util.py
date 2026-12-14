@@ -68,15 +68,52 @@ class _NoFile:
 NO_FILE = _NoFile()
 
 
+# What a path holds, taken from its status before any open (`classified_bytes`).
+ABSENT_PATH, FOLDER_PATH, SPECIAL_PATH, REGULAR_PATH = "absent", "folder", "special", "regular"
+
+
+def classified_bytes(path: Path) -> tuple[str, bytes | None]:
+    """What a path holds and, for a regular file, its bytes, by one open that waits on no writer: the
+    path's status is taken first, following a symbolic link as `open` would, and only a regular file
+    is opened, without blocking, and confirmed from the open file to be the one its status named, so
+    no special file, a named pipe, a socket or a device, is ever opened or waited on. An error of the
+    status or the open other than no file, a permission refused among them, is raised."""
+    try:
+        status = os.stat(path)
+    except (FileNotFoundError, NotADirectoryError):
+        return ABSENT_PATH, None
+    if stat.S_ISDIR(status.st_mode):
+        return FOLDER_PATH, None
+    if not stat.S_ISREG(status.st_mode):
+        return SPECIAL_PATH, None
+    try:
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0))
+    except (FileNotFoundError, NotADirectoryError):
+        return ABSENT_PATH, None
+    try:
+        opened = os.fstat(descriptor)
+        if stat.S_ISDIR(opened.st_mode):
+            return FOLDER_PATH, None
+        if not stat.S_ISREG(opened.st_mode):
+            return SPECIAL_PATH, None  # a special file put in its place between the status and the open
+        chunks = []
+        while True:
+            chunk = os.read(descriptor, 1 << 20)
+            if not chunk:
+                break
+            chunks.append(chunk)
+        return REGULAR_PATH, b"".join(chunks)
+    finally:
+        os.close(descriptor)
+
+
 def file_bytes(path: Path) -> bytes | None:
-    """A file's bytes as they stand, never read through a symbolic link: None where the path is a
-    symbolic link, absent or no file."""
+    """A file's bytes as they stand, never read through a symbolic link and never from a special
+    file, which is not opened (`classified_bytes`): None where the path is a symbolic link, absent,
+    a folder or no regular file."""
     if path.is_symlink():
         return None
-    try:
-        return path.read_bytes()
-    except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
-        return None
+    return classified_bytes(path)[1]
 
 
 def write_whole(path: Path, data: bytes, expected: bytes | _NoFile | None = None,

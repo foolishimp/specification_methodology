@@ -7939,6 +7939,70 @@ class DeadLinksToAnyFile(unittest.TestCase):
                 self.assertEqual([(item["path"], item["line"], item["form"]) for item in json.loads(text)["citations"]],
                                  [(f"{REQUIREMENTS}/delivery.md", line, "link")])
 
+    def test_a_special_file_opens_no_read_and_decides_alike_whole_and_by_fragment(self) -> None:
+        """The review of 14 Dec (replay `pipe`): a page citing a named pipe `other/notes.md`, inside the Product and
+        outside its surfaces, held the check forever, since the read opened the pipe and waited for a writer. The read
+        takes a path's kind before it opens it and opens only a regular file, so a special file is never opened: as
+        a page that is there and cannot be read, it resolves cited whole, and cited by a fragment it makes the report
+        invalid, naming it; `--cited` lists it; on a declared surface it is invalid as the walker says. A page the
+        process cannot read is decided the same way, with the error."""
+        import signal
+
+        def stalled(*_):
+            raise AssertionError("a read waited on a special file")
+
+        previous = signal.signal(signal.SIGALRM, stalled)
+        try:
+            for case in ("pipe", "unreadable page"):
+                if case == "unreadable page" and os.geteuid() == 0:
+                    continue  # the superuser reads every file
+                with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    definition = product(root)
+                    record_adoption(definition)
+                    target = root / "other/notes.md"
+                    target.parent.mkdir()
+                    citing = root / REQUIREMENTS / "in.md"
+                    written = os.path.relpath(target, citing.parent)
+                    write(citing, f"# In\n\nSee [the notes]({written}).\n")
+                    record_names(definition, write=True)
+                    if case == "pipe":
+                        os.mkfifo(target)
+                        reason = "not a regular file or directory"
+                    else:
+                        write(target, "# Notes\n\n## Part\n\nPart.\n")
+                        target.chmod(0)
+                        reason = "cannot be read: Permission denied"
+                    try:
+                        signal.alarm(10)
+                        code, text = run_main_as_found("check-references", "--definition", str(definition), "--json")
+                        report = json.loads(text)
+                        self.assertEqual((code, report["breaches"], report["invalid"]), (0, [], []), text)
+                        code, text = run_main_as_found("check-references", "--definition", str(definition), "--cited",
+                                                       "other/notes.md", "--json")
+                        self.assertEqual(code, 0, text)
+                        self.assertEqual([item["path"] for item in json.loads(text)["citations"]],
+                                         [f"{REQUIREMENTS}/in.md"])
+                        write(citing, f"# In\n\nSee [the notes]({written}#part).\n")
+                        code, text = run_main_as_found("check-references", "--definition", str(definition), "--json")
+                        report = json.loads(text)
+                        self.assertEqual(code, 2, text)
+                        self.assertEqual([(item["path"], item["reason"]) for item in report["invalid"]],
+                                         [("other/notes.md", reason)], text)
+                        if case == "pipe":
+                            os.mkfifo(root / REQUIREMENTS / "pipe.md")
+                            code, text = run_main_as_found("check-references", "--definition", str(definition),
+                                                           "--json")
+                            self.assertEqual(code, 2, text)
+                            self.assertIn((f"{REQUIREMENTS}/pipe.md", reason),
+                                          [(item["path"], item["reason"]) for item in json.loads(text)["invalid"]])
+                    finally:
+                        signal.alarm(0)
+                        if case != "pipe":
+                            target.chmod(0o644)
+        finally:
+            signal.signal(signal.SIGALRM, previous)
+
     # each form a page writes a link or image in, an HTML element's `href` or an image's `src` among them;
     # `.html` is a page of its own
     FORMS = {
@@ -9270,7 +9334,16 @@ class PageModel(unittest.TestCase):
                 write(design / folder / manifest, text)
             record_names(definition, write=True)
             commonmark.parse.cache_clear()
+            from stdo_toolchain import util
+            classified = util.classified_bytes
+
+            def counted_classified(path: Path) -> Any:
+                # the page model's one read point, which takes a path's kind before it opens it
+                reads[str(path)] += 1
+                return classified(path)
+
             with mock.patch.object(Path, "read_bytes", counted_read), mock.patch.object(Path, "read_text", counted_text), \
+                    mock.patch.object(util, "classified_bytes", counted_classified), \
                     mock.patch.object(commonmark._Reader, "read", counted_parse):
                 report = check_as_found(definition)
             texts = {path.read_text(encoding="utf-8") for path in root.rglob("*") if path.is_file()}

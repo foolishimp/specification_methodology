@@ -1510,8 +1510,10 @@ def _not_a_page_reason(read: "_page.NotAPage", page: bool) -> tuple[str, bool]:
         return ("page is not UTF-8 text: it holds a NUL byte", True) if page else ("binary file, not a page", False)
     if read.why == _page.NOT_UTF8:
         return "page is not UTF-8 text", True
-    if read.why == _page.FOLDER:
+    if read.why in (_page.FOLDER, _page.SPECIAL):
         return "not a regular file or directory", True
+    if read.why == _page.INACCESSIBLE:
+        return f"cannot be read: {read.detail}", True
     return "not found", True
 
 
@@ -5745,8 +5747,8 @@ def _read_names(bound: Surfaces) -> _Names | None:
     # the command's one read of the record: its absence, its page, or, for a record that is no text page, its
     # bytes kept with it (`page.held`); every later request, `_record_as_read`'s among them, gets that read
     read = _page.read(path, keep=True)
-    if isinstance(read, _page.NotAPage) and read.why in (_page.ABSENT, _page.FOLDER):
-        return None
+    if isinstance(read, _page.NotAPage) and read.why in (_page.ABSENT, _page.FOLDER, _page.SPECIAL):
+        return None  # no file a record is: `record-names` writes over none (`_record_as_read`)
     record = _Names(path)
     text = read.text if isinstance(read, _page.Page) else None
     try:
@@ -5762,7 +5764,9 @@ def _read_names(bound: Surfaces) -> _Names | None:
             "it again"
         )
         return record
-    if text is None:
+    if isinstance(read, _page.NotAPage) and read.why == _page.INACCESSIBLE:
+        record.problem = f"it cannot be read: {read.detail}"
+    elif text is None:
         record.problem = "it is not UTF-8 text"
     elif document is None:
         record.problem = "it is not JSON, as a record cut short or edited by hand is"

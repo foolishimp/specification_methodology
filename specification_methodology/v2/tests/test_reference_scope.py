@@ -3866,6 +3866,15 @@ class RetargetCost(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary, contextlib.ExitStack() as patches:
             patches.enter_context(mock.patch.object(commonmark._Reader, "read", counted))
             patches.enter_context(mock.patch.object(Path, "read_bytes", opened))
+            from stdo_toolchain import util
+            classified = util.classified_bytes
+
+            def opened_classified(path: Path):
+                # the page model's one read point, which takes a path's kind before it opens it
+                files.append(Path(path).resolve())
+                return classified(path)
+
+            patches.enter_context(mock.patch.object(util, "classified_bytes", opened_classified))
             for name, cache in caches.items():
                 module, attribute = name.rsplit(".", 1)
                 patches.enter_context(mock.patch.object(sys.modules[module], attribute, recorded(name, cache)))

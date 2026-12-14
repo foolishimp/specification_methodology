@@ -23,14 +23,18 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, TypeVar
 
 from . import commonmark as _md
+from . import util as _util
 
 T = TypeVar("T")
 
 BYTE_ORDER_MARK = "\ufeff"
 
-# Why a file is not a readable text page: a folder, a file that holds a NUL byte, bytes that are
-# not UTF-8, or no file at all.
+# Why a file is not a readable text page: a folder, a special file (a named pipe, a socket or a
+# device, which is never opened), a file the process cannot read, a file that holds a NUL byte,
+# bytes that are not UTF-8, or no file at all.
 FOLDER = "folder"
+SPECIAL = "special"
+INACCESSIBLE = "inaccessible"
 NUL = "nul"
 NOT_UTF8 = "not-utf-8"
 ABSENT = "absent"
@@ -38,10 +42,11 @@ ABSENT = "absent"
 
 @dataclass(frozen=True)
 class NotAPage:
-    """A file the tooling cannot read as a text page, with why: `FOLDER`, `NUL`, `NOT_UTF8` or
-    `ABSENT`."""
+    """A file the tooling cannot read as a text page, with why: `FOLDER`, `SPECIAL`, `INACCESSIBLE`,
+    `NUL`, `NOT_UTF8` or `ABSENT`; for `INACCESSIBLE`, the error."""
 
     why: str
+    detail: str = ""
 
 
 def lines(text: str) -> list[str]:
@@ -362,16 +367,16 @@ def read(path: Path, keep: bool = False) -> Page | NotAPage:
             _READ.reset(token)
     if held is not None and path in held.files:
         return held.files[path]
+    # the path's kind is taken before it is opened, and only a regular file is opened, waiting on no writer
+    # (`util.classified_bytes`), so no special file blocks a command
     data = None
     try:
-        data = path.read_bytes()
-        value = decode(data)
-    except IsADirectoryError:
-        value = NotAPage(FOLDER)
-    except FileNotFoundError:
-        value = NotAPage(ABSENT)
-    except NotADirectoryError:
-        value = NotAPage(ABSENT)
+        kind, data = _util.classified_bytes(path)
+    except OSError as error:
+        value: Page | NotAPage = NotAPage(INACCESSIBLE, error.strerror or str(error))
+    else:
+        value = (decode(data) if data is not None else
+                 NotAPage({_util.ABSENT_PATH: ABSENT, _util.FOLDER_PATH: FOLDER}.get(kind, SPECIAL)))
     if held is not None:
         held.files[path] = value
         if keep and data is not None and isinstance(value, NotAPage):
