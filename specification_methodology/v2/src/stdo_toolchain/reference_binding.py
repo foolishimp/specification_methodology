@@ -1619,9 +1619,11 @@ def _prose_lines(page: "_page.Page") -> list[str]:
 
 
 def _visible(text: str, spans: bool = False) -> str:
-    """The text with code blocks, HTML and code spans blanked, every offset and line kept;
-    with `spans`, code spans are kept (`_visible_text`, kept by its cache but for a text read
-    `page.apart`)."""
+    """The text as the parser reads it, each line end one line feed (`commonmark.source`), with
+    code blocks, HTML and code spans blanked, every offset and line kept; with `spans`, code spans
+    are kept (`_visible_text`, kept by its cache but for a text read `page.apart`). Every pattern
+    a reader matches across a line end reads this text, so a page reads alike whichever line end
+    it writes."""
     return _page.through(_visible_text, text, spans)
 
 
@@ -1629,7 +1631,7 @@ def _visible(text: str, spans: bool = False) -> str:
 def _visible_text(text: str, spans: bool = False) -> str:
     page = _page.of(text)
     ranges = _html_ranges(page) + ([] if spans else list(page.structure.code_spans))
-    return _md.blanked(text, ranges + _line_ranges(page, page.structure.code_lines))
+    return _md.blanked(_md.source(text), ranges + _line_ranges(page, page.structure.code_lines))
 
 
 def _heading_lines(page: "_page.Page") -> dict[int, "_page.Heading"]:

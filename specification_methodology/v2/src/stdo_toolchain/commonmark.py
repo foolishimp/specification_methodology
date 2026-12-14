@@ -58,9 +58,10 @@ from .errors import StdoError
 LINE_END = NEWLINES_RE
 
 
-def _source(text: str) -> str:
+def source(text: str) -> str:
     """The text as the parser reads it, every offset kept: the CR of each CR LF a space, each CR
-    alone a LF."""
+    alone a LF. Every pattern a reader matches across a line end reads this text; a text with no
+    CR is returned as it is."""
     return text.replace("\r\n", " \n").replace("\r", "\n") if "\r" in text else text
 
 
@@ -448,12 +449,12 @@ def html_page(text: str) -> tuple[tuple[Anchor, ...], tuple[Href, ...]]:
     """The anchors and hrefs of an HTML page, which is HTML throughout: a comment declares
     nothing."""
 
-    source = _source(text)
+    as_read = source(text)
 
     def line_of(offset: int) -> int:
-        return source.count("\n", 0, offset) + 1
+        return as_read.count("\n", 0, offset) + 1
 
-    anchors, hrefs = _html_places(source, lambda offset: offset, line_of)
+    anchors, hrefs = _html_places(as_read, lambda offset: offset, line_of)
     return tuple(anchors), tuple(hrefs)
 
 
@@ -529,18 +530,18 @@ def front_matter(text: str) -> int:
 def parse(text: str) -> Page:
     """The Markdown structure of one text. Front matter (`front_matter`) is read as a code block
     is read: blank lines to the parser, code lines to the check."""
-    source = _source(text)
-    lines = source.split("\n")
+    as_read = source(text)
+    lines = as_read.split("\n")
     starts = [0]
     for line in lines[:-1]:
         starts.append(starts[-1] + len(line) + 1)
     front = front_matter(text)
     if front:
-        end = starts[front] if front < len(starts) else len(source)
-        source = re.sub(r"[^\n]", " ", source[:end]) + source[end:]
+        end = starts[front] if front < len(starts) else len(as_read)
+        as_read = re.sub(r"[^\n]", " ", as_read[:end]) + as_read[end:]
 
     def line_of(offset: int) -> int:
-        return source.count("\n", 0, offset) + 1
+        return as_read.count("\n", 0, offset) + 1
 
     code: set[int] = set()
     fences: set[int] = set()
@@ -554,7 +555,7 @@ def parse(text: str) -> Page:
     hrefs: list[Href] = []
     blocks: list[Block] = []
     code.update(range(1, front + 1))
-    tokens = _reader().read(source)
+    tokens = _reader().read(as_read)
     for index, token in enumerate(tokens):
         if token.type in {"fence", "code_block"} and token.map:
             held = range(token.map[0] + 1, token.map[1] + 1)
@@ -571,7 +572,7 @@ def parse(text: str) -> Page:
             places = token.meta["places"]
             written = places["written"]
             span = places["destination"]
-            if source[span[0] : span[1]] != written:
+            if as_read[span[0] : span[1]] != written:
                 raise StdoError(f"markdown: the definition at line {token.map[0] + 1} could not be placed")
             bracketed = written.startswith("<")
             title = token.meta.get("title") or None
@@ -588,7 +589,7 @@ def parse(text: str) -> Page:
             if heading:
                 headings.append(Heading(token.map[0] + 1, int(opener.tag[1]), token.content,
                                         _words(token.children or []), opener.map[1]))
-            _inline(token.children or [], token.content, placer, source, line_of, code_spans, html_spans,
+            _inline(token.children or [], token.content, placer, as_read, line_of, code_spans, html_spans,
                     autolinks, links, anchors, hrefs)
     links.sort(key=lambda link: (link.start, link.end))
     return Page(frozenset(code), frozenset(fences), frozenset(html_lines), tuple(code_spans), tuple(html_spans),

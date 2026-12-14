@@ -9244,6 +9244,21 @@ class PageModel(unittest.TestCase):
             self.assertEqual(lines_of(check_references(definition)),
                              [("specification/INTENT.md", 4, "dead-citation", "gone.md")])
 
+    def test_a_paragraph_ends_at_a_blank_line_whatever_line_end_the_page_writes(self) -> None:
+        """T-013 item 6: a page written with CR LF or CR alone ran a plain citation's words over the
+        blank line that ends its paragraph, so `LEDGER, Change record`, a blank line and `owner is
+        unknown.` was listed under `Change record owner`. Every pattern that reads across a line end
+        reads the text the parser reads, each line end one line feed: the paragraph ends where it ends
+        with LF, and words broken over one line end inside a paragraph still bind."""
+        case = OneHeadingPerCitation()
+        for name, ending in (("LF", "\n"), ("CR LF", "\r\n"), ("CR", "\r")):
+            with self.subTest(line_end=name), tempfile.TemporaryDirectory() as temporary:
+                _, definition, store, page = case.project(Path(temporary), case.LEDGER)
+                page.write_bytes(("# Owners\n\nLEDGER, Change record\n\nowner is unknown.\n\n"
+                                  "LEDGER, Change record\nowner names who signs.\n").replace("\n", ending).encode())
+                self.assertEqual(case.listed(definition, store, "LEDGER#Change record owner"), [7])
+                self.assertEqual(case.listed(definition, store, "LEDGER#Change record"), [3])
+
     def moved(self, pasted: str) -> tuple[dict, str, str]:
         """r10: retarget of a page a link inside the bootstrap block cites, two `pasted` characters
         above the block; and r09: a section moved by hand into a page whose older link sits below
