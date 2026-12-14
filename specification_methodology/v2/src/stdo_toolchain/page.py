@@ -278,8 +278,8 @@ def reading() -> Iterator[None]:
 
 @contextlib.contextmanager
 def apart() -> Iterator[None]:
-    """A reading of texts no file holds, each asked for once: a page as a rewrite or a remedy would
-    leave it, read back to decide or verify it (`reference_binding._anchor_reads`,
+    """A reading of texts no file holds, each asked for once: a page as one rewrite or one remedy
+    would leave it, read back to decide or verify it (`reference_binding._anchor_reads`,
     `reference_binding._address_change`, `retarget._verify_plain`). Each page it makes is parsed,
     and what is read of it computed, past the caches that keep a text for the process (`through`),
     and is dropped when it ends; a file read inside it is read by the reading it stands inside, as
