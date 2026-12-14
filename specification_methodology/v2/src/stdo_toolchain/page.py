@@ -63,8 +63,8 @@ def _starts(text: str) -> tuple[int, ...]:
 def line_at(text: str, offset: int) -> int:
     """The 1-based line of a text that holds `offset`: one more than the line ends before it. A
     text derived from a page with every offset and line end kept, as `commonmark.blanked` keeps
-    them, numbers its lines as the page does. Inside `apart` the line ends are found and not kept."""
-    return bisect.bisect_right(_starts(text) if kept() else _starts.__wrapped__(text), offset)
+    them, numbers its lines as the page does."""
+    return bisect.bisect_right(through(_starts, text), offset)
 
 
 def numbered(bases: Iterable[str]) -> list[str]:
@@ -112,18 +112,16 @@ def anchor_slug(title: str) -> str:
     """The anchor a heading's words make: its words as the parser renders them (links and images
     as their text, code as its content, entities and escapes decoded, tags and emphasis marks
     dropped), then the frame generator's slug rule."""
-    return _md.slug(_md.plain(title))
+    return _md.slug(through(_md.plain, title))
 
 
 class Page:
     """One text, read as a page. Each fact is computed once, when a reader first asks for it."""
 
-    def __init__(self, text: str, bom: bool = False, apart: bool = False) -> None:
+    def __init__(self, text: str, bom: bool = False) -> None:
         self.text = text
         # whether the bytes opened with a byte order mark, which a writer writes back
         self.bom = bom
-        # whether the page is read `apart`, its parse kept by no cache
-        self.apart = apart
 
     @functools.cached_property
     def lines(self) -> tuple[str, ...]:
@@ -138,13 +136,13 @@ class Page:
 
     def starts(self) -> tuple[int, ...]:
         """The offset where each line opens."""
-        return _starts.__wrapped__(self.text) if self.apart else _starts(self.text)
+        return through(_starts, self.text)
 
     @functools.cached_property
     def structure(self) -> _md.Page:
-        """The text's Markdown structure, parsed once per text (`commonmark.parse`); a page read
-        `apart` is parsed past that cache, which keeps nothing of it."""
-        return _md.parse.__wrapped__(self.text) if self.apart else _md.parse(self.text)
+        """The text's Markdown structure, parsed once per text (`commonmark.parse`), a text read
+        `apart` once in that reading."""
+        return through(_md.parse, self.text)
 
     @functools.cached_property
     def anchors_by_line(self) -> dict[int, tuple[str, ...]]:
@@ -222,7 +220,7 @@ def of(text: str, bom: bool = False) -> Page:
         return Page(text, bom)
     page = held.texts.get((text, bom))
     if page is None:
-        page = held.texts[(text, bom)] = Page(text, bom, held.apart)
+        page = held.texts[(text, bom)] = Page(text, bom)
     return page
 
 
@@ -256,9 +254,11 @@ class _Reading:
     texts: dict[tuple[str, bool], Page] = field(default_factory=dict)
     links: dict[Path, bool] = field(default_factory=dict)
     basis: dict[tuple[Path, Any], Any] = field(default_factory=dict)
-    # a reading `apart`: the reading it stands inside, which reads every file
+    # a reading `apart`: the reading it stands inside, which reads every file, and what `through`
+    # computed in it, dropped with it
     outer: "_Reading | None" = None
     apart: bool = False
+    computed: dict[tuple[Any, ...], Any] = field(default_factory=dict)
 
 
 _READ: contextvars.ContextVar[_Reading | None] = contextvars.ContextVar("_READ", default=None)
@@ -278,10 +278,12 @@ def reading() -> Iterator[None]:
 
 @contextlib.contextmanager
 def apart() -> Iterator[None]:
-    """A reading of texts no file holds, each asked for once: the page `reference_binding._anchor_reads`
-    reads with a letter written in it. Each page it makes is parsed, and its line ends found,
-    past the caches that keep a text for the process, and is dropped when it ends; a file read
-    inside it is read by the reading it stands inside, as any other request for the file."""
+    """A reading of texts no file holds, each asked for once: a page as a rewrite or a remedy would
+    leave it, read back to decide or verify it (`reference_binding._anchor_reads`,
+    `reference_binding._address_change`, `retarget._verify_plain`). Each page it makes is parsed,
+    and what is read of it computed, past the caches that keep a text for the process (`through`),
+    and is dropped when it ends; a file read inside it is read by the reading it stands inside, as
+    any other request for the file."""
     outer = _READ.get()
     token = _READ.set(_Reading(links=outer.links, basis=outer.basis, outer=outer, apart=True) if outer is not None
                       else _Reading(apart=True))
@@ -295,6 +297,18 @@ def kept() -> bool:
     """Whether a text read now may be kept for later requests: not inside `apart`."""
     held = _READ.get()
     return held is None or not held.apart
+
+
+def through(cache: Callable[..., T], *args: Any) -> T:
+    """A cached function of a text, applied to `args`: by its cache, or inside `apart` past it,
+    once in the reading apart, which keeps the value until it ends, so the cache keeps nothing
+    read apart."""
+    if kept():
+        return cache(*args)
+    computed, key = _READ.get().computed, (cache.__wrapped__, *args)
+    if key not in computed:
+        computed[key] = cache.__wrapped__(*args)
+    return computed[key]
 
 
 def one_reading(command: Callable[..., T]) -> Callable[..., T]:

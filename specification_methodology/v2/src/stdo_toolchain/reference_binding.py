@@ -1569,10 +1569,15 @@ def _prose_lines(page: "_page.Page") -> list[str]:
     return _page.lines(_prose_text(page))
 
 
-@functools.lru_cache(maxsize=1024)
 def _visible(text: str, spans: bool = False) -> str:
     """The text with code blocks, HTML and code spans blanked, every offset and line kept;
-    with `spans`, code spans are kept."""
+    with `spans`, code spans are kept (`_visible_text`, kept by its cache but for a text read
+    `page.apart`)."""
+    return _page.through(_visible_text, text, spans)
+
+
+@functools.lru_cache(maxsize=1024)
+def _visible_text(text: str, spans: bool = False) -> str:
     page = _page.of(text)
     ranges = _html_ranges(page) + ([] if spans else list(page.structure.code_spans))
     return _md.blanked(text, ranges + _line_ranges(page, page.structure.code_lines))
@@ -2887,11 +2892,13 @@ def _address_change(page: "_page.Page", line: int, new_line: str | None = None,
             edited[at] = edited[at].rstrip() + " " + _alias_line(alias)
         else:
             edited.insert(at, _alias_line(alias))
-    # the page as the remedy would leave it, a text of its own
-    edited_page = _page.of("\n".join(edited))
-    (before, where), (after, _) = _addresses(page), _addresses(edited_page)
+    # the page as the remedy would leave it, a text of its own, read apart (`page.apart`)
+    before, where = _addresses(page)
+    with _page.apart():
+        edited_page = _page.of("\n".join(edited))
+        after, _ = _addresses(edited_page)
+        now = edited_page.headings
     index = page.headings.index(heading)
-    now = edited_page.headings
     anchor = now[index].anchor if index < len(now) else ""
 
     def element(key: tuple[str, int]) -> str:
@@ -3047,9 +3054,8 @@ def _heading_remedy(reading: str, correction: str, text: str | None = None, line
 def _lettered(text: str, spans: bool = False) -> tuple[set[str], list[tuple[Any, ...]]]:
     """The labels a page writes at its elements, each as `<section anchor>(<letter>)`,
     and its lettered citations, each as (line, text, the label it cites), with `spans` the
-    offsets of its text after them. A citation cites the label in the section that holds it.
-    A text read `page.apart` is blanked past `_visible`'s cache, which keeps nothing of it."""
-    shown = _visible(text) if _page.kept() else _visible.__wrapped__(text)
+    offsets of its text after them. A citation cites the label in the section that holds it."""
+    shown = _visible(text)
     sections = _page.of(text).section_anchors
 
     def section(line: int) -> str:
@@ -3216,11 +3222,9 @@ class _Targets:
                 # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
                 # comment, and any other attribute declare nothing
                 markdown = _markdown(page)
-                # a page read `page.apart` is parsed past `html_page`'s cache, which keeps nothing of it
-                html_page = _md.html_page if _page.kept() else _md.html_page.__wrapped__
                 attributes = (
                     {anchor.name for anchor in read.structure.anchors} if markdown
-                    else {anchor.name for anchor in html_page(read.text)[0]}
+                    else {anchor.name for anchor in _page.through(_md.html_page, read.text)[0]}
                 )
                 found = set(attributes)
                 if markdown:
@@ -3392,7 +3396,7 @@ def _fold(text: str) -> str:
     """Words as a plain citation and a heading are compared: link syntax, entities, tags,
     backticks and emphasis read as their text, a curly apostrophe as a straight one, case
     folded."""
-    value = _md.plain(text)
+    value = _page.through(_md.plain, text)
     value = value.replace("`", "").replace("*", "").replace("’", "'")
     value = re.sub(r"(?<!\w)_+|_+(?!\w)", "", value)
     return unicodedata.normalize("NFC", value).casefold()

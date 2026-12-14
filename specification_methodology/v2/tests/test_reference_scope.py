@@ -16,10 +16,12 @@ from __future__ import annotations
 import contextlib
 import contextvars
 import errno
+import importlib
 import io
 import itertools
 import json
 import os
+import pkgutil
 import re
 import shlex
 import shutil
@@ -3812,43 +3814,108 @@ class RetargetCost(unittest.TestCase):
                          rt.render(result))
         return len(parsed)
 
-    def kept(self, citations: int) -> tuple[tuple[int, int, int], int]:
-        """What the caches keep after the dry run of a move whose page is cited `citations` times over as many
-        paragraphs that hold HTML, and as many times by an HTML page, where the page's own parse decides nothing: the
-        texts the Markdown and HTML parse caches, the blanked-text cache and the line-end cache hold; and the texts
-        parsed."""
-        with tempfile.TemporaryDirectory() as temporary:
-            b = Bench(Path(temporary))
+    def read_back(self, citations: int) -> tuple[dict[str, int], int, list[str], list[str], list[str]]:
+        """The dry runs of two moves, each page cited `citations` times in forms whose rewrite is read back as it
+        would leave its page, a text no file holds: in a paragraph that holds HTML and in an HTML page, where the
+        page's own parse decides nothing; in a heading's words, by a link and by a bare path, whose remedy is checked;
+        and by a standard's member name. Returns the texts each cache of the manager holds after them, the texts
+        parsed inside a reading apart (`page.apart`), each cache asked inside one, each value computed twice in one,
+        and each file of the Products a dry run read more than once."""
+        caches = {f"{module.__name__}.{name}": value
+                  for module in (importlib.import_module(f"stdo_toolchain.{found.name}")
+                                 for found in pkgutil.iter_modules(page_model.__spec__.submodule_search_locations
+                                                                   or [str(Path(page_model.__file__).parent)]))
+                  for name, value in vars(module).items()
+                  if hasattr(value, "cache_info") and getattr(value, "__module__", None) == module.__name__}
+        asked: list[str] = []
+        apart: list[str] = []
+        read = commonmark._Reader.read
+        # whether a text read now may be kept: every text, where no reading is apart
+        kept = getattr(page_model, "kept", lambda: True)
+
+        def counted(reader: commonmark._Reader, text: str) -> list:
+            if not kept():
+                apart.append(text)
+            return read(reader, text)
+
+        files: list[Path] = []
+        twice: set[str] = set()
+        read_bytes = Path.read_bytes
+
+        def opened(path: Path) -> bytes:
+            files.append(path.resolve())
+            return read_bytes(path)
+
+        computed: list[tuple] = []
+
+        def recorded(name: str, cache):
+            def ask(*args, **kwargs):
+                if not kept():
+                    asked.append(name)
+                return cache(*args, **kwargs)
+
+            def compute(*args, **kwargs):
+                if not kept():
+                    computed.append((page_model._READ.get(), name, args))
+                return cache.__wrapped__(*args, **kwargs)
+            ask.__wrapped__, ask.cache_info, ask.cache_clear = compute, cache.cache_info, cache.cache_clear
+            return ask
+
+        for cache in caches.values():
+            cache.cache_clear()
+        with tempfile.TemporaryDirectory() as temporary, contextlib.ExitStack() as patches:
+            patches.enter_context(mock.patch.object(commonmark._Reader, "read", counted))
+            patches.enter_context(mock.patch.object(Path, "read_bytes", opened))
+            for name, cache in caches.items():
+                module, attribute = name.rsplit(".", 1)
+                patches.enter_context(mock.patch.object(sys.modules[module], attribute, recorded(name, cache)))
+            (Path(temporary) / "a").mkdir()
+            b = Bench(Path(temporary) / "a")
             b.page("fees.md", "# Fees\n\nAt night.\n")
-            b.page("c.md", "# C\n\nRules (a) and (b).\n\n" + "".join(f"Rule {n} reads <em>the</em> [fees](fees.md).\n\n"
-                                                                    for n in range(citations)))
-            b.page("c.html", "<h1 id=\"c\">C</h1>\n" + "".join(f"<p>Rule {n} reads <a href=\"fees.md\">fees</a>.</p>\n"
-                                                                for n in range(citations)))
+            b.page("c.md", "# C\n\nRules (a) and (b).\n\n" + "".join(
+                f"## Fees {n} in [fees.md](fees.md) and fees.md\n\nRule {n} reads <em>the</em> [fees](fees.md).\n\n"
+                for n in range(citations)))
+            b.page("c.html", "<h1 id=\"c\">C</h1>\n" + "".join(
+                f"<p>Rule {n} reads <a href=\"fees.md\">fees</a>.</p>\n" for n in range(citations)))
             b.names()
             b.move(f"{REQ}/fees.md", f"{REQ}/charges.md")
-            parsed: list[str] = []
-            read = commonmark._Reader.read
+            files.clear()
+            result = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/charges.md", store=b.store)
+            twice |= {str(path) for path in files if files.count(path) > 1 and b.root.resolve() in path.parents}
+            self.assertEqual([len(result[key]) for key in ("changes", "kept", "not_changed")],
+                             [3 * citations, citations, citations], rt.render(result))
+            (Path(temporary) / "b").mkdir()
+            b = Bench(Path(temporary) / "b")
+            method_source(b)
+            b.page("r.md", "# R\n\n" + "".join(f"Rule {n}: under GLOSSARY, Defined terms apply.\n\n"
+                                                for n in range(citations)))
+            b.names()
+            glossary = "build_tenants/main/payload/standards/GLOSSARY.md"
+            b.move(glossary, "build_tenants/main/payload/standards/LEXICON.md")
+            files.clear()
+            result = retarget(b.definition, glossary, "build_tenants/main/payload/standards/LEXICON.md", store=b.store)
+            twice |= {str(path) for path in files if files.count(path) > 1 and b.root.resolve() in path.parents}
+            self.assertEqual(len(result["changes"]), citations, rt.render(result))
+        held = {name: cache.cache_info().currsize for name, cache in caches.items()}
+        for cache in caches.values():
+            cache.cache_clear()
+        again = sorted({name for at, (reading, name, args) in enumerate(computed)
+                        if any(other[0] is reading and other[1:] == (name, args) for other in computed[:at])})
+        return held, len(apart), asked, again, sorted(twice)
 
-            def counted(reader: commonmark._Reader, text: str) -> list:
-                parsed.append(text)
-                return read(reader, text)
-
-            caches = (commonmark.parse, commonmark.html_page, rb._visible, page_model._starts)
-            for cache in caches:
-                cache.cache_clear()
-            with mock.patch.object(commonmark._Reader, "read", counted):
-                result = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/charges.md", store=b.store)
-            held = tuple(cache.cache_info().currsize for cache in caches)
-            commonmark.parse.cache_clear()
-        self.assertEqual(len(result["changes"]), 2 * citations, rt.render(result))
-        return held, len(parsed)
-
-    def test_a_page_read_with_a_letter_is_kept_by_no_cache(self) -> None:
-        """Where the page's own parse decides nothing, the page with the letter is read for each citation and dropped:
-        no cache keeps it, so the memory a move holds does not grow with those citations."""
-        (two, parsed_two), (twenty, parsed_twenty) = self.kept(2), self.kept(20)
-        self.assertGreaterEqual(parsed_twenty - parsed_two, 18)
-        self.assertEqual(twenty, two)
+    def test_a_text_read_back_is_kept_by_no_cache(self) -> None:
+        """Each page read back as a rewrite or a remedy would leave it is read apart and dropped: no cache is asked
+        while it is read, so none keeps it, and the caches that hold a page's text hold as many texts for twenty
+        citations as for two; what is read of it is computed once while it is read; a file asked for while it is
+        read is read by the command's reading, once."""
+        (two, apart_two, *_), (twenty, apart_twenty, asked, again, twice) = self.read_back(2), self.read_back(20)
+        texts = [name for name in two if name.rsplit(".", 1)[1] in ("parse", "html_page", "_starts", "_visible",
+                                                                     "_visible_text")]
+        self.assertEqual({name: twenty[name] for name in texts}, {name: two[name] for name in texts})
+        self.assertEqual(sorted(set(asked)), [])
+        self.assertGreaterEqual(apart_twenty - apart_two, 5 * 18)
+        self.assertEqual(again, [])
+        self.assertEqual(twice, [])
 
     def test_a_move_parses_no_page_again_for_each_citation(self) -> None:
         """Forty citations in paragraphs and their mentions, decided without reading a page with a letter written in

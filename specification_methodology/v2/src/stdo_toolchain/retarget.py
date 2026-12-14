@@ -834,7 +834,8 @@ def _verify_plain(bound: Any, citation: Any, text: str, new_page: Path, new_anch
     anything."""
     start, end = citation.span
     edited = text[:start] + new_page.stem + text[end:]
-    read, _ = rb._page_citations(edited, citation.page, member, targets=targets)
+    with _page_model.apart():
+        read, _ = rb._page_citations(edited, citation.page, member, targets=targets)
     bound_to = [other for other in read if other.form == "plain" and other.span is not None
                 and other.span[0] == start and other.target == new_page]
     if len(bound_to) != 1 or _cited_anchor(bound_to[0]) != new_anchor:

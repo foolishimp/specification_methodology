@@ -233,9 +233,11 @@ Structure. A page's text is parsed once per command (`commonmark.parse`). The
 parse gives the page's code, HTML, headings, links, definitions, autolinks and
 the anchors HTML elements declare, each at offsets of the page. An HTML page is
 read once by the HTML reader (`commonmark.html_page`). A text no file holds,
-the page `retarget` reads with a letter written in it to decide whether an
-anchor is made from a citation's text, is read apart (`page.apart`): parsed
-once, by the same parser, and kept by no cache.
+a page as a rewrite or a remedy would leave it, read back to decide or verify
+it (`reference_binding._anchor_reads`, `reference_binding._address_change`,
+`retarget._verify_plain`), is read apart (`page.apart`): parsed once, by the
+same parser, and what is read of it computed once, in that reading, and dropped
+with it; no cache of the process keeps any of it (`page.through`).
 
 Headings. `Page.headings` holds each heading the parser reads, with its first
 and last line, its level, its words as written, its base anchor and its anchor.
