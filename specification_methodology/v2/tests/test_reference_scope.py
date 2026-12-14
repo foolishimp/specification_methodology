@@ -4895,6 +4895,51 @@ class WriteFaults(unittest.TestCase):
             self.assertEqual(after.pop(f"{REQ}/c2.md"), before.pop(f"{REQ}/c2.md") + AN_EDIT.encode())
             self.assertEqual(differing(before, after), [])
 
+    def test_a_plan_that_would_change_anchors_or_overlap_is_refused_before_any_write(self) -> None:
+        """T-013 item 8 (the rc.31 code review's M09 and M22, counted killed since only by an unrelated failure):
+        two guards between the plan and the writes no test reached, since the planner keeps a rewrite out of a
+        heading's words and never plans two rewrites of one span. Given such a plan, each refuses before any
+        write: a page whose anchors the rewrites would change (`retarget._verify_anchors`) and two rewrites that
+        overlap (`retarget._planned`); adjacent rewrites are no overlap."""
+        planned = rt._planned
+
+        def renamed_heading(plan, pages):
+            after = planned(plan, pages)
+            c1 = next(path for path in after if path.name == "c1.md")
+            after[c1] = after[c1].replace("# C1\n", "# C1 renamed\n", 1)
+            return after
+
+        def overlapping(plan, pages):
+            c1 = next(path for path in plan.edits if path.name == "c1.md")
+            start, end, value = plan.edits[c1][0]
+            plan.edit(c1, (start - 1, end), "(" + value)
+            return planned(plan, pages)
+
+        for case, planner, refusal in (
+                ("anchors", renamed_heading, f"retarget: the rewrites of {REQ}/c1.md would change its anchors (c1 to "
+                                             "c1-renamed); nothing is written"),
+                ("overlap", overlapping, "two rewrites overlap in ")):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b, old, new = moved_product(Path(temporary))
+                before = every_file(b.root)
+                with mock.patch.object(rt, "_planned", planner), another_hand() as renames, \
+                        self.assertRaises(StdoError) as failure:
+                    retarget(b.definition, old, new, write=True)
+                self.assertNotIsInstance(failure.exception, rb.WriteFailure)
+                self.assertIn(refusal, str(failure.exception))
+                self.assertEqual(renames, [])
+                self.assertEqual(differing(before, every_file(b.root)), [])
+        page = Path("page.md")
+        pages = mock.Mock(texts={page: "0123456789"})
+        for edits, overlap in (([(0, 5, "a"), (3, 8, "b")], True), ([(0, 3, "a"), (3, 6, "b")], False)):
+            with self.subTest(edits=edits):
+                plan = rt._Plan(edits={page: list(edits)})
+                if overlap:
+                    with self.assertRaises(StdoError):
+                        rt._planned(plan, pages)
+                else:
+                    self.assertEqual(rt._planned(plan, pages), {page: "ab6789"})
+
     def test_every_exception_inside_the_writes_restores_what_was_replaced(self) -> None:
         """F15: only an OSError took the restore, so a StdoError inside the writes left the files already replaced
         rewritten, and listed none. Every exception takes the one restore, a refusal, a defect and an interrupt
