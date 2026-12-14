@@ -389,7 +389,7 @@ naming the page and its reason, as a page that is not UTF-8 does.
   in a folder the process can no longer search, leaves that rename
   undetermined, which is never taken for one that happened. A write stopped
   before that record replaced nothing, whatever bytes the file holds; the
-  writer removes its temporary file itself, save in the window named below,
+  writer removes its temporary file itself, save in the windows named below,
   or, where it cannot, records it for the run, which observes it as not
   renamed and names it; the cause that stopped the write is the one raised,
   and no reader infers a rename from a file's bytes.
@@ -479,7 +479,16 @@ one window inside `tempfile.mkstemp`, after the temporary file is created and
 before its name is returned: an interrupt that lands there leaves that
 temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
 file of the Product; the command's message does not know of that file, and
-names none. What the comparisons remove is the loss of an edit made at any
+names none. The outcomes above hold for one fault, and for a second that is an
+error of a call the run makes while it restores, observes or reads a file
+again: that error is named and stops nothing. An interrupt can land at any
+line. One that lands while the run restores, observes, reads again or builds
+its message reaches the caller as it is, with no message: each file is whole,
+as read, as planned or as another hand left it, but a file can be left as this
+run wrote it and a temporary file left, neither named. One that lands before
+the writes start, or after the last rename, reaches the caller as it is too,
+every file as read or every file as planned. No outcome is claimed for two
+interrupts. What the comparisons remove is the loss of an edit made at any
 other moment of the run, which lasts from seconds to a minute on a large
 Product. A comparison finds an edit by the bytes it changes, so a write
 of the very bytes a file holds is no edit it can find.
