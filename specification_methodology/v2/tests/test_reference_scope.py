@@ -3774,8 +3774,8 @@ LETTER_PAGES = {
     "places.md": "# Places\n\n## Notes on fees.md\n\nInline <span id=\"s1\">x</span> and [a](fees.md).\n\n"
                  "```\nfees.md\n```\n\n`y`| By Y and (f) |\n\nLabels (a) and (b) here, fees.md.\n",
     # a letter that splits a run of backticks pairs the paragraph's backticks anew, lines away
-    "code.md": "# Code\n\n`a``b` and `` c `d` `` and ```e``` and `f` `g`.\n| `x` | By X and (a) |\n`y`| By Y and (b) |\n"
-               "`z` text (c) after.\nText `p`q`r` and \\`s` and `t\\`.\n",
+    "code.md": "# Code\n\n`a``b` and `` c `d` `` and ```e``` and `f` `g`.\n| `x` | By X and (a) |\n"
+               "`y`| By Y and (b) |\n`z` text (c) after.\nText `p`q`r` and \\`s` and `t\\`.\n",
 }
 
 
@@ -3812,6 +3812,44 @@ class RetargetCost(unittest.TestCase):
                          rt.render(result))
         return len(parsed)
 
+    def kept(self, citations: int) -> tuple[tuple[int, int, int], int]:
+        """What the caches keep after the dry run of a move whose page is cited `citations` times over as many
+        paragraphs that hold HTML, and as many times by an HTML page, where the page's own parse decides nothing: the
+        texts the Markdown and HTML parse caches, the blanked-text cache and the line-end cache hold; and the texts
+        parsed."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("fees.md", "# Fees\n\nAt night.\n")
+            b.page("c.md", "# C\n\nRules (a) and (b).\n\n" + "".join(f"Rule {n} reads <em>the</em> [fees](fees.md).\n\n"
+                                                                    for n in range(citations)))
+            b.page("c.html", "<h1 id=\"c\">C</h1>\n" + "".join(f"<p>Rule {n} reads <a href=\"fees.md\">fees</a>.</p>\n"
+                                                                for n in range(citations)))
+            b.names()
+            b.move(f"{REQ}/fees.md", f"{REQ}/charges.md")
+            parsed: list[str] = []
+            read = commonmark._Reader.read
+
+            def counted(reader: commonmark._Reader, text: str) -> list:
+                parsed.append(text)
+                return read(reader, text)
+
+            caches = (commonmark.parse, commonmark.html_page, rb._visible, page_model._starts)
+            for cache in caches:
+                cache.cache_clear()
+            with mock.patch.object(commonmark._Reader, "read", counted):
+                result = retarget(b.definition, f"{REQ}/fees.md", f"{REQ}/charges.md", store=b.store)
+            held = tuple(cache.cache_info().currsize for cache in caches)
+            commonmark.parse.cache_clear()
+        self.assertEqual(len(result["changes"]), 2 * citations, rt.render(result))
+        return held, len(parsed)
+
+    def test_a_page_read_with_a_letter_is_kept_by_no_cache(self) -> None:
+        """Where the page's own parse decides nothing, the page with the letter is read for each citation and dropped:
+        no cache keeps it, so the memory a move holds does not grow with those citations."""
+        (two, parsed_two), (twenty, parsed_twenty) = self.kept(2), self.kept(20)
+        self.assertGreaterEqual(parsed_twenty - parsed_two, 18)
+        self.assertEqual(twenty, two)
+
     def test_a_move_parses_no_page_again_for_each_citation(self) -> None:
         """Forty citations in paragraphs and their mentions, decided without reading a page with a letter written in
         it: the dry run parses the texts it parses for two."""
@@ -3826,7 +3864,8 @@ class RetargetCost(unittest.TestCase):
             anchors = rb._text_anchors(page, text)
             for offset in range(1, len(text) + 1):
                 if rb._letter_keeps_anchors(page, text, offset):
-                    with self.subTest(page=name, at=offset, near=f"{text[max(0, offset - 20):offset]}|{text[offset:offset + 8]}"):
+                    near = f"{text[max(0, offset - 20):offset]}|{text[offset:offset + 8]}"
+                    with self.subTest(page=name, at=offset, near=near):
                         lettered = text[:offset] + "z" + text[offset:]
                         self.assertEqual(rb._Targets(texts={page: lettered}).anchors(page), anchors)
         text = "# P\n\nSee [the fees](fees.md#night-fees), and fees.md here.\n"

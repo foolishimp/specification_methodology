@@ -232,7 +232,10 @@ are Markdown. The parser and the pattern readers take this one decision from
 Structure. A page's text is parsed once per command (`commonmark.parse`). The
 parse gives the page's code, HTML, headings, links, definitions, autolinks and
 the anchors HTML elements declare, each at offsets of the page. An HTML page is
-read once by the HTML reader (`commonmark.html_page`).
+read once by the HTML reader (`commonmark.html_page`). A text no file holds,
+the page `retarget` reads with a letter written in it to decide whether an
+anchor is made from a citation's text, is read apart (`page.apart`): parsed
+once, by the same parser, and kept by no cache.
 
 Headings. `Page.headings` holds each heading the parser reads, with its first
 and last line, its level, its words as written, its base anchor and its anchor.

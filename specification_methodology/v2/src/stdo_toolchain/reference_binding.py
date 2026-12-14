@@ -2784,12 +2784,15 @@ def _anchor_reads(page: Path, text: str, span: tuple[int, int]) -> bool:
     then differ, a rewrite of the span would rename an anchor. A heading's words, a link's or an
     image's label among them, make its anchor; a destination, an HTML tag and any text outside a
     heading make none. Where the page's own parse shows the letter keeps every anchor
-    (`_letter_keeps_anchors`), the text with the letter is not read."""
+    (`_letter_keeps_anchors`), the text with the letter is not read; elsewhere it is read apart
+    (`page.apart`), and nothing read of it is kept."""
     start, end = span
     at = end - 1 if end - start >= 2 and text[start] == "<" and text[end - 1] == ">" else end
     if _letter_keeps_anchors(page, text, at):
         return False
-    return _text_anchors(page, text[:at] + "z" + text[at:]) != _text_anchors(page, text)
+    with _page.apart():
+        lettered = _Targets(texts={page: text[:at] + "z" + text[at:]}).anchors(page) or frozenset()
+    return lettered != _text_anchors(page, text)
 
 
 def _anchor_reading(page: Path, text: str | None, span: tuple[int, int] | None, line: int) -> str | None:
@@ -3044,8 +3047,9 @@ def _heading_remedy(reading: str, correction: str, text: str | None = None, line
 def _lettered(text: str, spans: bool = False) -> tuple[set[str], list[tuple[Any, ...]]]:
     """The labels a page writes at its elements, each as `<section anchor>(<letter>)`,
     and its lettered citations, each as (line, text, the label it cites), with `spans` the
-    offsets of its text after them. A citation cites the label in the section that holds it."""
-    shown = _visible(text)
+    offsets of its text after them. A citation cites the label in the section that holds it.
+    A text read `page.apart` is blanked past `_visible`'s cache, which keeps nothing of it."""
+    shown = _visible(text) if _page.kept() else _visible.__wrapped__(text)
     sections = _page.of(text).section_anchors
 
     def section(line: int) -> str:
@@ -3212,9 +3216,11 @@ class _Targets:
                 # `name`, of an HTML element outside code; escaped HTML, HTML shown in code or a
                 # comment, and any other attribute declare nothing
                 markdown = _markdown(page)
+                # a page read `page.apart` is parsed past `html_page`'s cache, which keeps nothing of it
+                html_page = _md.html_page if _page.kept() else _md.html_page.__wrapped__
                 attributes = (
                     {anchor.name for anchor in read.structure.anchors} if markdown
-                    else {anchor.name for anchor in _md.html_page(read.text)[0]}
+                    else {anchor.name for anchor in html_page(read.text)[0]}
                 )
                 found = set(attributes)
                 if markdown:
