@@ -5615,6 +5615,51 @@ class Linked(bytes):
     """A names record that is a symlink, outside the Product's root, to a file holding these bytes."""
 
 
+class NotAFile(bytes):
+    """A folder, or a named pipe, at the names record's path: its kind. Equal only to what stands there of
+    the same kind (`record_state`), never to a file's bytes."""
+
+    def __eq__(self, other: object) -> bool:
+        return type(other) is NotAFile and bytes(self) == bytes(other)
+
+    def __ne__(self, other: object) -> bool:
+        return not self == other
+
+    __hash__ = bytes.__hash__
+
+
+@contextlib.contextmanager
+def alarm(seconds: int):
+    """A test that waits, as a command that opened a named pipe would, fails after `seconds`."""
+    import signal
+
+    def stalled(*_: object) -> None:
+        raise AssertionError(f"waited {seconds} s, as on a named pipe")
+
+    previous = signal.signal(signal.SIGALRM, stalled)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def record_state(record: Path) -> bytes | None:
+    """What stands at the names record's path, taken from its status first so a folder or a named pipe is never
+    opened: a file's bytes, a symlink's target's among them, `NotAFile` for a folder or a named pipe, None where
+    nothing does."""
+    try:
+        mode = os.stat(record).st_mode
+    except FileNotFoundError:
+        return None
+    if stat.S_ISDIR(mode):
+        return NotAFile(b"folder")
+    if stat.S_ISFIFO(mode):
+        return NotAFile(b"named pipe")
+    return record.read_bytes()
+
+
 def text_lists(data: bytes) -> tuple[list[str], list[str]]:
     """A record's ids and withdrawn ids as its text holds them, line by line, conflict marks or not."""
     text = data.decode("utf-8", "replace")
@@ -5679,7 +5724,7 @@ class RecordStates(unittest.TestCase):
 
         written_definition, written_record = self.fresh(base, b, f"withdraw-write-{index}", data)
         code, output = run_main_as_found("record-names", "--definition", str(written_definition), "--write")
-        after = written_record.read_bytes() if written_record.exists() else None
+        after = record_state(written_record)
         if data is None:
             written = json.loads(after) if code == 0 and after else {}
             return ("none held, so the first write withdraws and drops none"
@@ -5689,7 +5734,7 @@ class RecordStates(unittest.TestCase):
             definition, record = self.fresh(base, b, f"withdraw-dry-{index}", data)
             dry, said = run_main_as_found("record-names", "--definition", str(definition))
             return ("refused before any id or name is judged; none withdrawn or dropped"
-                    if after == data and dry == 2 and record.read_bytes() == data and ident not in said
+                    if after == data and dry == 2 and record_state(record) == data and ident not in said
                     and name not in said else f"refused: exit {dry}: {said}")
         written = json.loads(after)
         parts = []
@@ -5765,6 +5810,8 @@ class RecordStates(unittest.TestCase):
             # what it leads to decides nothing: the record whole, or cut short
             return [("to the record", Linked(text.encode()), ["REQ-LOAN-002"]),
                     ("to a record cut short", Linked(text.encode()[: len(text) // 2]), ["REQ-LOAN-002"])]
+        if state.startswith("a folder or a special file"):
+            return [("a folder", NotAFile(b"folder"), []), ("a named pipe", NotAFile(b"named pipe"), [])]
         return [("cut at half", text.encode()[: len(text) // 2], ["REQ-LOAN-002"]),
                 ("cut at 100 bytes", text.encode()[:100], ["REQ-LOAN-002"]),
                 ("not UTF-8", b"\xff\xfe" + text.encode()[2:], ["REQ-LOAN-002"])]
@@ -5776,6 +5823,9 @@ class RecordStates(unittest.TestCase):
         record = rb.names_path(definition)
         if data is None:
             record.unlink()
+        elif isinstance(data, NotAFile):
+            record.unlink()
+            record.mkdir() if data == NotAFile(b"folder") else os.mkfifo(record)
         elif isinstance(data, Linked):
             target = base / f"{name}.record.json"
             target.write_bytes(data)
@@ -5803,6 +5853,8 @@ class RecordStates(unittest.TestCase):
                     if "git restore" in reason and not WRITES_OVER.search(reason) else
                     "invalid, naming the symlink and no command that writes through it"
                     if rb.NAMES_SYMLINK in reason and "git restore" not in reason and not WRITES_OVER.search(reason)
+                    else "invalid, naming what stands there and no command that writes over it"
+                    if (rb.NAMES_FOLDER in reason or rb.NAMES_SPECIAL in reason) and "`" not in reason
                     else f"invalid: {reason}")
                 try:
                     listing = cited_by(definition, f"{REQ}/water.md")["citations"]
@@ -5814,15 +5866,17 @@ class RecordStates(unittest.TestCase):
                                                 ["--write", "--restore", "REQ-LOAN-002"])):
                     definition, record = self.fresh(base, b, f"names-{index}-{number}", data)
                     code, output = run_main_as_found("record-names", "--definition", str(definition), *extra)
-                    after = record.read_bytes() if record.exists() else None
+                    after = record_state(record)
                     if code == 2:
                         whole = after == data
                         runs.append("refused, exit 2, naming its restore and the rebuild; nothing written"
                                     if whole and "git restore" in output and "--rebuild-without-withdrawn" in output
                                     and "not yet committed" in output else
                                     "refused, exit 2, naming the symlink; nothing written"
-                                    if whole and rb.NAMES_SYMLINK in output and "git restore" not in output
-                                    else f"refused: {output}")
+                                    if whole and rb.NAMES_SYMLINK in output and "git restore" not in output else
+                                    "refused, exit 2, naming what stands there; nothing written"
+                                    if whole and (rb.NAMES_FOLDER in output or rb.NAMES_SPECIAL in output)
+                                    and "`" not in output else f"refused: {output}")
                     elif extra == ["--write"]:
                         kept = json.loads(after).get("withdrawn", [])
                         runs.append("runs; " + ("no withdrawn id known" if state.startswith("absent") and kept == [] else
@@ -5837,7 +5891,7 @@ class RecordStates(unittest.TestCase):
                 definition, record = self.fresh(base, b, f"rebuild-{index}", data)
                 code, output = run_main_as_found("record-names", "--definition", str(definition), "--write",
                                                  "--rebuild-without-withdrawn")
-                after = record.read_bytes() if record.exists() else None
+                after = record_state(record)
                 shown = withdrawn_shown(data.decode("utf-8", "replace")) if data else []
                 if code == 2 and after == data:
                     cells["rebuild"].append("refused, exit 2; nothing written")
@@ -5854,7 +5908,7 @@ class RecordStates(unittest.TestCase):
                 except StdoError as exc:
                     cells["retarget --write"].append(f"refused: {exc}")
                     continue
-                after = record.read_bytes() if record.exists() else None
+                after = record_state(record)
                 written = ("the record not written" if data is None and after is None else
                            "the record not changed" if after == data else "the record's entries changed")
                 cells["retarget --write"].append(f"{Bench.outcome(result, f'{REQ}/c.md', 3)}, exit {exit_status(result)}; "
@@ -5867,12 +5921,51 @@ class RecordStates(unittest.TestCase):
     def test_each_command_on_each_state(self) -> None:
         self.assertEqual([row[0] for row in STATES], ["absent", "readable, with withdrawn ids or none",
                                                        "merged, with conflict marks or without", "another shape",
-                                                       "cut short or not parseable", "a symlink, whatever it leads to"])
+                                                       "cut short or not parseable", "a symlink, whatever it leads to",
+                                                       "a folder or a special file, such as a named pipe"])
         for state, *expected in STATES:
-            observed = self.observe(state)
+            with alarm(120):  # a command that opened a named pipe would wait on it
+                observed = self.observe(state)
             for column, want in zip(STATE_COLUMNS, expected):
                 with self.subTest(state=state, command=column):
                     self.assertEqual(observed[column], want)
+
+    def test_a_folder_or_a_named_pipe_at_the_records_path_names_what_stands_there(self) -> None:
+        """The closing review's R2: `_read_names` took a folder or a named pipe at the record's path for no record,
+        so the check named `stdo record-names --write`, which then refused: nothing there is a file a record is
+        written over. Each is its own state, taken from the path's status: the check is invalid, naming what stands
+        there and no command; `record-names` refuses at once in every mode and writes nothing; neither opens it.
+        Moved aside, the record is absent, and the check names the command that writes it, which runs."""
+        for kind in (b"folder", b"named pipe"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temporary, alarm(60):
+                b = Bench(Path(temporary))
+                b.names()
+                record = rb.names_path(b.definition)
+                record.unlink()
+                record.mkdir() if kind == b"folder" else os.mkfifo(record)
+                code, text = run_main_as_found("check-references", "--definition", str(b.definition), "--json")
+                reasons = [item["reason"] for item in json.loads(text)["invalid"] if item["path"] == record.name]
+                self.assertEqual((code, len(reasons)), (2, 1), text)
+                self.assertNotIn("`", reasons[0])  # it names no command, so none that refuses
+                self.assertIn(rb.NAMES_FOLDER if kind == b"folder" else rb.NAMES_SPECIAL, reasons[0])
+                for extra in ([], ["--write"], ["--write", "--drop", f"{REQ}/a.md"],
+                              ["--write", "--rebuild-without-withdrawn"]):
+                    code, output = run_main_as_found("record-names", "--definition", str(b.definition), *extra)
+                    self.assertEqual(code, 2, output)
+                    self.assertIn(rb._misplaced_record(rb.definition_surfaces(b.definition),
+                                                       rb.NAMES_FOLDER if kind == b"folder" else rb.NAMES_SPECIAL),
+                                  output)
+                    self.assertEqual(record_state(record), NotAFile(kind))
+                record.rmdir() if kind == b"folder" else record.unlink()
+                code, text = run_main_as_found("check-references", "--definition", str(b.definition), "--json")
+                reasons = [item["reason"] for item in json.loads(text)["invalid"] if item["path"] == record.name]
+                self.assertEqual(code, 2, text)
+                self.assertTrue(reasons[0].startswith("no names record") and WRITES_OVER.search(reasons[0]), reasons)
+                code, output = run_main_as_found("record-names", "--definition", str(b.definition), "--write")
+                self.assertEqual(code, 0, output)
+                self.assertTrue(record.is_file())
+                code, text = run_main_as_found("check-references", "--definition", str(b.definition))
+                self.assertEqual(code, 0, text)
 
     def test_the_preimage_is_the_one_read_of_the_record(self) -> None:
         """The review of 14 Dec (replay `absent`, `binary`): `record-names` found the record absent, or read it as no

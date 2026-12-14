@@ -207,7 +207,11 @@ absence included, is the value every later request in the command gets. The
 bytes of a file that is no text page are not kept, save the names record's:
 `record-names` asks its one read to keep them (`page.read`, `page.held`), and
 compares its write with them, or with no file where that read found none; no
-later read decides what it writes over.
+later read decides what it writes over. A folder or a special file at the
+names record's path is no record and no absent one: the check is invalid,
+naming what stands there, and `record-names` refuses, writing nothing, and
+neither names a command that would write over it (`_read_names`,
+`_misplaced_record`).
 A UTF-8 byte order mark that opens the bytes is removed before any reader sees
 the text. The page records that it held one, so a writer that rewrites the page
 writes it back. Offsets name the text without the mark.

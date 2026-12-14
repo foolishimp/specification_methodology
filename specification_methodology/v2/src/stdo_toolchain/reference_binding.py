@@ -5719,6 +5719,10 @@ class _Names:
 
 # A names record that is a symlink below the Product's root: not read, and never written through.
 NAMES_SYMLINK = "it is a symlink, which no reader follows"
+# A folder or a special file at the names record's path, taken from the path's status, never opened: no record
+# is read from it, and no command writes one over it.
+NAMES_FOLDER = "it is a folder, which holds no record"
+NAMES_SPECIAL = "it is a special file, such as a named pipe, which holds no record and is never opened"
 
 
 def _linked_record(bound: Surfaces) -> str:
@@ -5727,6 +5731,16 @@ def _linked_record(bound: Surfaces) -> str:
     record = _shown(names_path(bound.definition), bound.root)
     return (f"the names record {record} is not read: {NAMES_SYMLINK}, and record-names writes no record "
             "through a symlink; replace the symlink with the record it names")
+
+
+def _misplaced_record(bound: Surfaces, why: str) -> str:
+    """The message at a folder or a special file at the names record's path (`NAMES_FOLDER`, `NAMES_SPECIAL`),
+    which no command reads a record from or writes one over, so it names none to run: the check prints it as
+    its reason, `record-names` as its refusal."""
+    record = _shown(names_path(bound.definition), bound.root)
+    return (f"the names record {record} is not read: {why}, and record-names writes no record over it; move it "
+            "aside, then restore the record from version control where it holds one, which keeps every id it "
+            "withdrew, or else write a first one with record-names")
 
 
 def _unreadable_record(bound: Surfaces, why: str) -> str:
@@ -5835,15 +5849,19 @@ def _merged_names(
 
 def _read_names(bound: Surfaces) -> _Names | None:
     """The Product's names record, None where there is none; one that is a symlink below the root
-    is not read (`NAMES_SYMLINK`)."""
+    is not read (`NAMES_SYMLINK`), nor a folder or a special file at its path (`NAMES_FOLDER`,
+    `NAMES_SPECIAL`)."""
     path = names_path(bound.definition)
     if _through_symlink(path, bound.root):
         return _Names(path, problem=NAMES_SYMLINK)
     # the command's one read of the record: its absence, its page, or, for a record that is no text page, its
     # bytes kept with it (`page.held`); every later request, `_record_as_read`'s among them, gets that read
     read = _page.read(path, keep=True)
-    if isinstance(read, _page.NotAPage) and read.why in (_page.ABSENT, _page.FOLDER, _page.SPECIAL):
-        return None  # no file a record is: `record-names` writes over none (`_record_as_read`)
+    if isinstance(read, _page.NotAPage) and read.why == _page.ABSENT:
+        return None  # no record: `record-names` writes the first over no file (`_record_as_read`)
+    if isinstance(read, _page.NotAPage) and read.why in (_page.FOLDER, _page.SPECIAL):
+        # what stands at the path, from its status alone: no record is read from it or written over it
+        return _Names(path, problem=NAMES_FOLDER if read.why == _page.FOLDER else NAMES_SPECIAL)
     record = _Names(path)
     text = read.text if isinstance(read, _page.Page) else None
     try:
@@ -6294,6 +6312,8 @@ def record_names(
     record = _read_names(bound)
     if record is not None and record.problem == NAMES_SYMLINK:
         raise StdoError(f"record-names: {_linked_record(bound)}; nothing written")
+    if record is not None and record.problem in (NAMES_FOLDER, NAMES_SPECIAL):
+        raise StdoError(f"record-names: {_misplaced_record(bound, record.problem)}; nothing written")
     path = names_path(bound.definition)
     as_read = _record_as_read(path)
     if rebuild and (record is None or not record.unreadable):
@@ -7012,6 +7032,8 @@ def check_references(
                                                     {f"{standard}#{name}" for standard, name in gone.basis})
     elif record is not None and record.problem == NAMES_SYMLINK:
         names_standing.update(read=False, reason=_linked_record(bound))
+    elif record is not None and record.problem in (NAMES_FOLDER, NAMES_SPECIAL):
+        names_standing.update(read=False, reason=_misplaced_record(bound, record.problem))
     elif record is not None and record.unreadable:
         names_standing.update(read=False, reason=_unreadable_record(bound, record.problem))
     elif record is not None:
