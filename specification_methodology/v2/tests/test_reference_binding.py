@@ -3683,6 +3683,29 @@ class EarlierHeadingMap(unittest.TestCase):
             self.assertIn("ACTIVATION, The step", step)
             self.assertNotIn("SPEC_METHOD", step)
 
+    def test_a_number_written_twice_on_a_line_is_advised_at_its_own_occurrence(self) -> None:
+        """T-013: the advice sought a section number's text from its line's start, so on a line that writes
+        `section 1` after SPEC_METHOD and again after ACTIVATION, or on a one-line JSON page that writes it in
+        two strings, the second took the first's member and lost the heading the map gives. The scan's
+        report carries where it found the number (`Breach.span`), a JSON string's escapes as written."""
+        pages = {
+            "README.md": "# Legacy\n\nSPEC_METHOD and section 1 differ, ACTIVATION and section 1 agree.\n",
+            "data.json": json.dumps({"a": "SPEC_METHOD and section 1 differ", "b": "ACTIVATION and section 1 agree"}),
+            # escapes before the member: the value's offsets and the line's differ
+            "escaped.json": ('{"a": "SPEC_METHOD and section 1 differ", '
+                             '"b": "' + "\\u0026" * 8 + ' ACTIVATION and section 1 agree"}'),
+        }
+        standards = dict(self.STANDARDS)
+        standards["../../plugins/spec/references/HEADING_MAP.md"] = self.MAP.encode()
+        for name, text in pages.items():
+            with self.subTest(page=name), tempfile.TemporaryDirectory() as temporary:
+                project, definition, store = new_project(Path(temporary), lawful_templates(), standards)
+                write(project / "specification/requirements" / name, text)
+                report = check_references(definition, store=store)
+                found = sorted("ACTIVATION, The step" in item["instead"] for item in report["notes"]
+                               if item["kind"] == "section-number" and item["path"].endswith(name))
+                self.assertEqual(found, [False, True], report["notes"])
+
     def test_a_number_after_a_member_the_basis_lists_is_a_section(self) -> None:
         """The fourth cold review's 2c: the basis's member list decides, not the shape of the
         name: a one-part number after a member in capitals, and the plain form with a numbered
@@ -7503,6 +7526,15 @@ class ScannerFindingsAreNotes(unittest.TestCase):
             version = next(item for item in report["notes"] if item["kind"] == "release-version")
             # the address names whose version it is: the message says it is the method's, with no doubt
             self.assertEqual(version["instead"], reference_binding.NOTE_LEAD + reference_binding._METHOD_ADVICE)
+            # T-013: the same version written in prose before the address is read at its own occurrence, which no
+            # address holds: the message does not call it the method's
+            write(project / self.PAGE, self.HEAD + (
+                "Acme release v9.8.7 runs; see "
+                "https://github.com/example/method/blob/v9.8.7/standards/SPEC_METHOD.md#reference-binding.\n"))
+            report = check_references(definition, store=store)
+            self.assertEqual(sorted(item["instead"] == reference_binding.NOTE_LEAD + reference_binding._METHOD_ADVICE
+                                    for item in report["notes"] if item["kind"] == "release-version"),
+                             [False, True], render_text(report))
 
 
 class DefinitionsWhereCommonMarkReadsThem(unittest.TestCase):

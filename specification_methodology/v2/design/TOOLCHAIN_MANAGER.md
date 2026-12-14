@@ -229,7 +229,10 @@ same text (`reference_binding._visible`), so a page reads alike whichever line
 end it writes. A JSON text is read by one tokenizer (`_json_strings`) that
 gives each string its path of keys and indexes, the span of its text between
 its quotes and its line by this numbering; a field's citation and its rewrite
-are that occurrence, never the first equal text on its line.
+are that occurrence, never the first equal text on its line. A report of the
+scan carries where on its line the scan found it, a JSON string's escapes as
+written (`Breach.span`), and the advice it is given reads that occurrence
+(`_located_advice`).
 
 Front matter. A Markdown page opens with front matter where its first line is
 `---`, a later line is `---` or `...`, and each line between is one of these:

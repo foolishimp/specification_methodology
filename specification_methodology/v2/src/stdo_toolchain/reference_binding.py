@@ -1545,6 +1545,10 @@ class Breach:
     # Whether the scan's reading rests on a guess at what the words mean rather than on the form alone: it words
     # a note's message, and decides nothing of its class.
     guess: bool = False
+    # Where on its line the scan found it, as the line is written (a JSON string's escapes included), where the
+    # scan read it at one place on one line: the occurrence its advice reads (`_located_advice`). It is no part
+    # of the report and no part of its identity.
+    span: tuple[int, int] | None = field(default=None, compare=False)
 
     def __post_init__(self) -> None:
         if self.finder not in FINDERS:
@@ -1834,7 +1838,7 @@ def _scan_segment(
     domain: _Domain | None = None,
 ) -> list[tuple[str, str]]:
     """(kind, text) for each report the scan finds in one line or one JSON string, each a note."""
-    return [(kind, value) for kind, value, _ in _scan_found(text, protocol_ids, held, declared, domain)]
+    return [(kind, value) for kind, value, _, _ in _scan_found(text, protocol_ids, held, declared, domain)]
 
 
 # A member's name directly before a section's number or the word section: "SPEC_METHOD section 9",
@@ -1918,8 +1922,9 @@ def _scan_found(
     declared: re.Pattern[str] | None = None,
     domain: _Domain | None = None,
     raw: str | None = None,
-) -> list[tuple[str, str, bool]]:
-    """(kind, text, guess) for each report in one line or one JSON string, each a note (`FINDERS`).
+) -> list[tuple[str, str, bool, int]]:
+    """(kind, text, guess, start) for each report in one line or one JSON string, each a note (`FINDERS`),
+    `start` the offset in `text` where the scan found it.
 
     `raw` is the line before its code spans were masked, of the same length: a member's name in
     a code span, such as `` `EVALUATION.md` section 5 ``, still names the member before a number.
@@ -2053,7 +2058,7 @@ def _scan_found(
             # a path or anchor with a line is a coordinate by its form; "L10-L20" in prose may be a level
             found.append(("line-range", match.group(0), match.start(), pattern is _LINE_PAIR))
     return [
-        (kind, value, guess)
+        (kind, value, guess, start)
         for kind, value, start, guess in found
         if not (
             kind in EXACT_VALUE_KINDS
@@ -2129,6 +2134,39 @@ def _method_package(page: Path, root: Path) -> bool:
     return plugins.name == "plugins" and not _through_symlink(member, root) and member.is_file()
 
 
+def _found_at(text: str, start: int, value: str) -> tuple[int, int] | None:
+    """The span of a report the scan found at `start` in `text`, where `text` holds its value there."""
+    return (start, start + len(value)) if text.startswith(value, start) else None
+
+
+def _written_span(value: str, written: str, opens: int, start: int, found: str) -> tuple[int, int] | None:
+    """The span on its line of what the scan found at `start` in a JSON string's `value`, the string's
+    text as written opening at `opens` on the line: each escape written is one character of the value,
+    a pair of escaped surrogates one character. None where the value does not hold it there."""
+    if not value.startswith(found, start):
+        return None
+    if written == value:
+        return opens + start, opens + start + len(found)
+    places: list[int] = []  # where each character of the value opens in the text as written
+    at = 0
+    while at < len(written):
+        places.append(at)
+        if written[at] != "\\":
+            at += 1
+        elif written[at + 1 : at + 2] != "u":
+            at += 2
+        else:
+            at += 6
+            # a high surrogate and the low one written after it are one character of the value
+            high = 0xD800 <= int(written[at - 4 : at], 16) < 0xDC00
+            if high and re.match(r"\\u[dD][c-fC-F]", written[at : at + 4]):
+                at += 6
+    places.append(at)
+    if len(places) != len(value) + 1:
+        return None
+    return opens + places[start], opens + places[start + len(found)]
+
+
 def scan_page(
     text: str,
     *,
@@ -2176,13 +2214,14 @@ def scan_page(
     is_markdown = page is None or _markdown(page)
     # a code file, its comments included, is code: only exact values are reported in it
     is_code = page is not None and page.suffix.lower() in _CODE_SUFFIXES
-    strings: dict[int, list[tuple[tuple[Any, ...], str]]] | None = None
+    strings: dict[int, list[tuple[tuple[Any, ...], str, tuple[int, int]]]] | None = None
     if is_json:
         tokens = _json_strings(text)
         if tokens is not None:
             strings = {}
-            for number, path, value, _ in tokens:
-                strings.setdefault(number, []).append((path, value))
+            for number, path, value, span in tokens:
+                strings.setdefault(number, []).append((path, value, span))
+    starts = read.starts() if is_json else ()
     breaches: list[Breach] = []
     code = _code_lines(read, is_markdown)
     shown_lines = _prose_lines(read) if is_markdown else lines
@@ -2194,33 +2233,38 @@ def scan_page(
         in_code = number in code
         if number in skip:
             continue
-        # (kind, value, the segment it stands in, whether it stands at the basis, its finder, whether a guess)
-        found: list[tuple[str, str, str, bool, str, bool]] = []
+        # (kind, value, the segment it stands in, whether it stands at the basis, its finder, whether a guess,
+        # its span on the line where the scan found it at one place)
+        found: list[tuple[str, str, str, bool, str, bool, tuple[int, int] | None]] = []
         if is_json:
+            # each string with where its text, as written, opens on the line, and that text where its
+            # escapes differ from its value
             if strings is not None:
                 segments = [
-                    (value, definition and path[: len(BASIS_PATH)] == BASIS_PATH)
-                    for path, value in strings.get(number, [])
+                    (value, definition and path[: len(BASIS_PATH)] == BASIS_PATH, span[0] - starts[number - 1],
+                     text[span[0] : span[1]])
+                    for path, value, span in strings.get(number, [])
                     if not (domain is not None and _json_token(path, value))
                 ]
             else:
                 segments = []
                 for token in _JSON_STRING.finditer(line):
                     try:
-                        segments.append((json.loads('"' + token.group(1) + '"'), False))
+                        segments.append((json.loads('"' + token.group(1) + '"'), False, token.start(1), token.group(1)))
                     except ValueError:
-                        segments.append((token.group(1), False))
-            for value, at_basis in segments:
+                        segments.append((token.group(1), False, token.start(1), token.group(1)))
+            for value, at_basis, opens, written in segments:
                 if place == "evidence-record" and value in quoted:
                     continue
                 pointer = definition and _POSITIONAL_POINTER.match(value) is not None
                 if pointer:
                     # a JSON Pointer that names a list's member by its index names a place, by its
                     # form in a field, which is no prose: a breach
-                    found.append(("ordinal", value, value, at_basis, "pointer", False))
+                    found.append(("ordinal", value, value, at_basis, "pointer", False,
+                                  _written_span(value, written, opens, 0, value)))
                 found.extend(
-                    (kind, text_, value, at_basis, "value", guess)
-                    for kind, text_, guess in _scan_found(value, protocol_ids, held, declared, domain)
+                    (kind, text_, value, at_basis, "value", guess, _written_span(value, written, opens, start, text_))
+                    for kind, text_, guess, start in _scan_found(value, protocol_ids, held, declared, domain)
                     if not (pointer and kind == "ordinal" and text_ == value)
                 )
         else:
@@ -2229,18 +2273,18 @@ def scan_page(
             prose = shown_lines[number - 1] if number <= len(shown_lines) else line
             spanned = prose != line
             found.extend(
-                (kind, value, line, False, "text", guess)
-                for kind, value, guess in _scan_found(line, protocol_ids, held, declared, domain)
+                (kind, value, line, False, "text", guess, _found_at(line, start, value))
+                for kind, value, guess, start in _scan_found(line, protocol_ids, held, declared, domain)
                 if kind in EXACT_VALUE_KINDS or not (is_markdown and in_code) and not spanned and not is_code
             )
             if spanned and not in_code:
                 found.extend(
-                    (kind, value, line, False, "text", guess)
-                    for kind, value, guess in _scan_found(prose, protocol_ids, held, declared, domain, line)
+                    (kind, value, line, False, "text", guess, _found_at(prose, start, value))
+                    for kind, value, guess, start in _scan_found(prose, protocol_ids, held, declared, domain, line)
                     if kind not in EXACT_VALUE_KINDS
                 )
             if is_markdown and not in_code and number in titles and _NUMBERED_TITLE.match(titles[number]):
-                found.append(("numbered-heading", line.strip(), line, False, "heading", False))
+                found.append(("numbered-heading", line.strip(), line, False, "heading", False, None))
         if is_markdown and in_code:
             line = ""
         elif is_markdown:
@@ -2249,10 +2293,11 @@ def scan_page(
             # a link or address into the method's repository at a revision names a revision the
             # basis does not bind
             source = lines[number - 1]
-            found.extend(("version-in-name", address, source, False, "text", False)
+            found.extend(("version-in-name", address, source, False, "text", False, None)
                          for address in _method_paths(source, repository))
-        found.extend(("numbered-anchor", value, line, False, finder, False) for value, finder in numbered.get(number, ()))
-        for kind, value, segment, at_basis, finder, guess in found:
+        found.extend(("numbered-anchor", value, line, False, finder, False, None)
+                     for value, finder in numbered.get(number, ()))
+        for kind, value, segment, at_basis, finder, guess, span in found:
             allowed = kind in exempt and (
                 place != "located-binding-place"
                 or (
@@ -2271,7 +2316,7 @@ def scan_page(
                     shown, number, kind, value, in_code,
                     (_numbered_heading_advice(read, number) if kind == "numbered-heading" else "")
                     or _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
-                    finder, guess,
+                    finder, guess, span,
                 ))
     if not is_json and not is_code:
         breaches.extend(
@@ -5197,19 +5242,24 @@ def _located_advice(
     map gives, and a number on a line that names no member is told so."""
     if breach.kind == "section-number" and heading_map is not None and not breach.advice:
         number = re.search(r"\d+(?:\.\d+)*[A-Z]?", breach.text)
-        at = line.find(breach.text)
+        if breach.span is not None:
+            # the number's own occurrence, where the scan found it at one place on the line
+            at, after = breach.span
+        else:
+            # a reading across a line end stands at no one place on its line: it is sought by its text
+            at = line.find(breach.text)
+            after = at + len(breach.text) if at >= 0 else len(line)
         member_before = re.search(r"\b([A-Z][A-Z0-9_]{2,})(?:\.md)?`?\s*$", preceding)
         if (member_before and at >= 0 and not line[:at].strip(" \t([`'\"*_")
                 and not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line)):
             # the member wraps onto the line before, directly before the number: the line names it
             line = member_before[1] + " " + line
+            at, after = at + len(member_before[1]) + 1, after + len(member_before[1]) + 1
         if not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
             return replace(breach, advice=(
                 f"{KINDS['section-number']}, with the member's name: the line names no member, so its number "
                 "names no section a reader can find"
             ))
-        at = line.find(breach.text)
-        after = at + len(breach.text) if at >= 0 else len(line)
         # The number is the section of one member: the one its own text names, as in
         # "TICKETS 4.3", else the member named nearest before it on the line, else the nearest
         # after it. No other member's heading is given for it.
@@ -5292,7 +5342,11 @@ def _located_advice(
             f"its anchors move; cite the standard in plain words, {cite}"
         ))
     if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
-        for token in re.findall(r"\S+", line):
+        # the token that holds the version's own occurrence where the scan found it at one place
+        # (`Breach.span`), else each token that holds its text
+        tokens = [token for token in re.finditer(r"\S+", line)
+                  if breach.span is None or token.start() <= breach.span[0] and breach.span[1] <= token.end()]
+        for token in (token.group(0) for token in tokens):
             if breach.text in token and _method_address(token, repository) and "/" in token:
                 # the address names whose version it is: the message says so, and the report stays a note
                 return replace(breach, advice=_METHOD_ADVICE, guess=False)
