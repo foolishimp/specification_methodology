@@ -2179,7 +2179,7 @@ def scan_page(
         tokens = _json_strings(text)
         if tokens is not None:
             strings = {}
-            for number, path, value in tokens:
+            for number, path, value, _ in tokens:
                 strings.setdefault(number, []).append((path, value))
     breaches: list[Breach] = []
     code = _code_lines(read, is_markdown)
@@ -2317,8 +2317,9 @@ def _numbered_anchors(
     hrefs = sorted(href.span for href in _page.through(_md.html_page, text.text)[1]) if (
         page is not None and page.suffix.lower() in _HTML_SUFFIXES) else []
     starts = [start for start, _ in hrefs]
-    # a Product Definition's string values, each with its line: a field that holds an anchor whole
-    fields = {(line, value) for line, _, value in _json_strings(text.text, keys=False) or ()} if definition else set()
+    # a Product Definition's string values, each at its own occurrence, the span of its text between its quotes: a
+    # field that holds an anchor whole is a match that is that whole text, never an equal value elsewhere on its line
+    fields = {(*span, value) for _, _, value, span in _json_strings(text.text, keys=False) or ()} if definition else set()
     found: dict[int, list[tuple[str, str]]] = {}
     for link in read:
         if link.span is None:
@@ -2334,7 +2335,7 @@ def _numbered_anchors(
     for match in _BARE_ANCHOR.finditer(bare):
         if page is None or anchors.numbered(page, match.group(1), match.group(2), root):
             line, at = text.line_at(match.start()), bisect.bisect_right(starts, match.start()) - 1
-            declared = at >= 0 and match.end() <= hrefs[at][1] or (line, match.group(0)) in fields
+            declared = at >= 0 and match.end() <= hrefs[at][1] or (match.start(), match.end(), match.group(0)) in fields
             found.setdefault(line, []).append((match.group(0), "anchor" if declared else "text"))
     if markdown:
         for heading in text.headings:
@@ -3642,16 +3643,12 @@ def _page_citations(
         if not definition:
             # a field cites a heading only in a Product Definition the check reads
             return citations, unresolved
+        # each string value at its own occurrence: its path, and the span of its text between its quotes, escapes
+        # included, which a rewrite replaces and no other (`_json_strings`)
         tokens = _json_strings(text, keys=False) or []
-        starts = [0] + [offset + 1 for offset, character in enumerate(text) if character == "\n"]
         own_ids = _definition_ids(document)
 
-        def value_span(line: int, value: str) -> tuple[int, int] | None:
-            written = json.dumps(value, ensure_ascii=False)
-            found = text.find(written, starts[line - 1])
-            return (found + 1, found + len(written) - 1) if found >= 0 else None
-
-        for line, path, value in tokens:
+        for line, path, value, value_span in tokens:
             if not isinstance(value, str):
                 continue
             parent: Any = document
@@ -3681,7 +3678,7 @@ def _page_citations(
                 if not fragment:
                     # a uri without a fragment cites its file, which must exist
                     if "/" in value:
-                        citations.append(Citation(page, line, "field", value, target, (), span=value_span(line, value),
+                        citations.append(Citation(page, line, "field", value, target, (), span=value_span,
                                                   shape="field"))
                 else:
                     anchors = (unquote(fragment),) if _page_target(target) else ()
@@ -3703,7 +3700,7 @@ def _page_citations(
                 if not written:
                     # a JSON Pointer into the definition itself, a JSON file, whose fragment the
                     # check does not read, as for a link
-                    citations.append(Citation(page, line, "field", value, page, (), span=value_span(line, value),
+                    citations.append(Citation(page, line, "field", value, page, (), span=value_span,
                                               shape="field"))
                     continue
                 if _surface_field(path) and not _placeholder(written):
@@ -3716,7 +3713,7 @@ def _page_citations(
                 continue  # an id the definition declares, such as its own `definition_id`: it resolves
             result = _classify(page, line, value, "", targets.root, "field", base=targets.root if locator else None)
             if isinstance(result, Citation):
-                take(result, span=value_span(line, value), form="field")
+                take(result, span=value_span, form="field")
             else:
                 take(result)
         return citations, unresolved
@@ -4072,23 +4069,24 @@ def _method_release(kind: str, value: str, segment: str, basis_values: frozenset
     return False
 
 
-def _json_strings(text: str, keys: bool = True) -> list[tuple[int, tuple[Any, ...], str]] | None:
-    """(line, path, value) for each key and string value of a JSON text, the path
-    being the keys and indexes that lead to it, a key's path ending in the key
-    itself; without `keys`, for each string value alone. None where the text is not
-    JSON."""
+def _json_strings(
+    text: str, keys: bool = True
+) -> list[tuple[int, tuple[Any, ...], str, tuple[int, int]]] | None:
+    """(line, path, value, span) for each key and string value of a JSON text, each its own
+    occurrence: the path being the keys and indexes that lead to it, a key's path ending in the key
+    itself, and the span that of its text between its quotes, escapes as written; its line is the
+    page's one line model's (`page.line_at`), whatever line end the text writes. Without `keys`, for
+    each string value alone. None where the text is not JSON."""
     try:
         json.loads(text)
     except ValueError:
         return None
-    found: list[tuple[int, tuple[Any, ...], str]] = []
+    found: list[tuple[int, tuple[Any, ...], str, tuple[int, int]]] = []
     stack: list[list[Any]] = []  # [container, key or index, expecting a key]
-    index, line = 0, 1
+    index = 0
     while index < len(text):
         character = text[index]
-        if character == "\n":
-            line += 1
-        elif character == "," and stack:
+        if character == "," and stack:
             if stack[-1][0] == "object":
                 stack[-1][2] = True
             else:
@@ -4105,12 +4103,13 @@ def _json_strings(text: str, keys: bool = True) -> list[tuple[int, tuple[Any, ..
                 end += 2 if text[end] == "\\" else 1
             value = json.loads(text[index : end + 1])
             top = stack[-1] if stack else None
+            occurrence = (_line_at(text, index), (index + 1, end))
             if top is not None and top[0] == "object" and top[2]:
                 top[1], top[2] = value, False
                 if keys:
-                    found.append((line, tuple(entry[1] for entry in stack), value))
+                    found.append((occurrence[0], tuple(entry[1] for entry in stack), value, occurrence[1]))
             else:
-                found.append((line, tuple(entry[1] for entry in stack), value))
+                found.append((occurrence[0], tuple(entry[1] for entry in stack), value, occurrence[1]))
             index = end
         index += 1
     return found

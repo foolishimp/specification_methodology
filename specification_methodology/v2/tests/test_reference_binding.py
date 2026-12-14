@@ -5524,6 +5524,32 @@ class DeclaredPageMoves(unittest.TestCase):
         return [(item["path"], item["line"], item["text"], item["instead"])
                 for item in check_as_found(definition)["breaches"] if item["kind"] == "dead-citation"]
 
+    def test_a_field_rewrite_replaces_its_own_occurrence_whatever_the_line_ends(self) -> None:
+        """The review of 14 Dec (replay `json`): `product.name` and `reference_frame_bases[0].uri` held the same path;
+        on one line, or with a carriage return alone ending each line, `retarget` found the field's text by its value
+        from its line's start and rewrote the name, leaving the locator dead. Each string is its own occurrence, its
+        path and its span (`_json_strings`): the locator, escaped or not, is rewritten at its span, the name, which
+        locates nothing, stays a mention, and every other byte is kept."""
+        old, new = "specification/REFERENCE_FRAME_BASIS.md", "specification/FRAME.md"
+        for case, indent, ending, written in (("LF", 2, "\n", "./" + old), ("CR", 2, "\r", "./" + old),
+                                               ("CR LF", 2, "\r\n", "./" + old), ("one line", None, "", "./" + old),
+                                               ("escaped", 2, "\n", "./" + old.replace(".md", "\\u002emd"))):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = self.project(root)
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                document["product"]["name"] = "./" + old
+                document["reference_frame_bases"][0]["uri"] = "@URI@"
+                template = json.dumps(document, indent=indent) + "\n"
+                if ending:
+                    template = template.replace("\n", ending)
+                definition.write_bytes(template.replace("@URI@", written).encode())
+                (root / old).rename(root / new)
+                result = retarget(definition, old, new, write=True)
+                self.assertEqual(definition.read_bytes(), template.replace("@URI@", "./" + new).encode(), case)
+                self.assertEqual(json.loads(definition.read_bytes())["product"]["name"], "./" + old)
+                self.assertEqual([item["rule"] for item in result["not_changed"]], ["mention"], result)
+
     def move_by_the_message(self, root: Path, definition: Path, old: str, new: str) -> dict:
         """Move a page, read the check's message at the definition's field, and run the repair it
         names, a dry run first: every file stays until `--write`, then the predicate is 0."""
@@ -7383,6 +7409,37 @@ class ScannerFindingsAreNotes(unittest.TestCase):
             ("specification/requirements/notes.txt", 1, "numbered-anchor", "GUIDE.md#7-scope"),
             ("specification/requirements/page.html", 3, "numbered-anchor", "GUIDE.md#7-scope"),
         ], report["text"])
+
+    def test_a_numbered_anchor_in_a_definition_is_decided_at_its_own_occurrence(self) -> None:
+        """The review of 14 Dec: a match in a Product Definition was declared, a breach, where any string on its line
+        held the same text whole, so on one line a name that held the anchor inside other words was a breach too.
+        The field that holds the anchor whole is a breach, and the same text inside another string a note, on one
+        line as on many."""
+        for indent in (2, None):
+            with self.subTest(indent=indent), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                record_adoption(definition)
+                write(root / "specification/GUIDE.md", "# Guide\n\n## 7. Scope\n\nThe scope.\n")
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                document["reference_frame_bases"].insert(0, {
+                    "uri": "./specification/GUIDE.md#7-scope",
+                    "authority": ["./specification/PRODUCT.md"],
+                    "applies_to": ["urn:test:product-definition:one"],
+                })
+                document["product"]["name"] = "see ./specification/GUIDE.md#7-scope for the scope"
+                write(definition, json.dumps(document, indent=indent) + "\n")
+                record_names(definition, write=True)
+                report = check_references(definition)
+                anchors = [(item["path"], item["kind"]) for item in report["breaches"] + report["notes"]
+                           if item["kind"] == "numbered-anchor"]
+                self.assertEqual(sorted((item["path"], item["kind"]) for item in report["breaches"]
+                                        if item["kind"] == "numbered-anchor"),
+                                 [("stdo_default.json", "numbered-anchor")], render_text(report))
+                self.assertEqual(sorted((item["path"], item["kind"]) for item in report["notes"]
+                                        if item["kind"] == "numbered-anchor"),
+                                 [("stdo_default.json", "numbered-anchor")], render_text(report))
+                self.assertEqual(len(anchors), 2)
 
     def test_a_json_pointer_of_the_definition_stays_a_breach_and_a_json_value_the_scan_finds_is_a_note(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
