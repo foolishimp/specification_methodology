@@ -251,6 +251,9 @@ class _Reading:
     each text's page, made once; and the store's verification of each basis, made once."""
 
     files: dict[Path, Page | NotAPage] = field(default_factory=dict)
+    # the bytes of a file that is no text page, kept from its one read only where the read asked (`read` with
+    # `keep`): the names record's, which `record-names` compares its write with
+    raw: dict[Path, bytes] = field(default_factory=dict)
     texts: dict[tuple[str, bool], Page] = field(default_factory=dict)
     links: dict[Path, bool] = field(default_factory=dict)
     basis: dict[tuple[Path, Any], Any] = field(default_factory=dict)
@@ -345,20 +348,24 @@ def basis(key: tuple[Path, Any], verify: Callable[[], T]) -> T:
     return held.basis[key]
 
 
-def read(path: Path) -> Page | NotAPage:
+def read(path: Path, keep: bool = False) -> Page | NotAPage:
     """A file as a page, read once in a command (`reading`); outside one, read now. Inside
-    `apart`, read by the reading it stands inside."""
+    `apart`, read by the reading it stands inside. What the one read found, absence included, is
+    the value every later request gets. With `keep`, the bytes of a file that is no text page are
+    kept from that same read, for `held`; a file read before without `keep` keeps none."""
     held = _READ.get()
     if held is not None and held.apart:
         token = _READ.set(held.outer)
         try:
-            return read(path)
+            return read(path, keep)
         finally:
             _READ.reset(token)
     if held is not None and path in held.files:
         return held.files[path]
+    data = None
     try:
-        value = decode(path.read_bytes())
+        data = path.read_bytes()
+        value = decode(data)
     except IsADirectoryError:
         value = NotAPage(FOLDER)
     except FileNotFoundError:
@@ -367,4 +374,15 @@ def read(path: Path) -> Page | NotAPage:
         value = NotAPage(ABSENT)
     if held is not None:
         held.files[path] = value
+        if keep and data is not None and isinstance(value, NotAPage):
+            held.raw[path] = data
     return value
+
+
+def held(path: Path) -> bytes | None:
+    """The bytes of a file that is no text page, kept from the command's one read of it (`read` with
+    `keep`); None where that read kept none."""
+    reading = _READ.get()
+    while reading is not None and reading.apart:
+        reading = reading.outer
+    return reading.raw.get(path) if reading is not None else None

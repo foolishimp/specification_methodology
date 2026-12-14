@@ -5742,10 +5742,13 @@ def _read_names(bound: Surfaces) -> _Names | None:
     path = names_path(bound.definition)
     if _through_symlink(path, bound.root):
         return _Names(path, problem=NAMES_SYMLINK)
-    if not path.is_file():
+    # the command's one read of the record: its absence, its page, or, for a record that is no text page, its
+    # bytes kept with it (`page.held`); every later request, `_record_as_read`'s among them, gets that read
+    read = _page.read(path, keep=True)
+    if isinstance(read, _page.NotAPage) and read.why in (_page.ABSENT, _page.FOLDER):
         return None
     record = _Names(path)
-    text = _read_text(path)
+    text = read.text if isinstance(read, _page.Page) else None
     try:
         document = json.loads(text or "")
     except ValueError:
@@ -6090,16 +6093,19 @@ def _names_document(
 
 
 def _record_as_read(path: Path) -> bytes | object | None:
-    """The bytes the names record held when the command read it (`page.read`), its byte order mark
-    included, which its one write compares it with (`util.write_whole`): `NO_FILE` where there was
-    none, and None where it was a symbolic link, which is never written, or a folder."""
+    """The bytes the names record held at the command's one read of it (`_read_names`, `page.read`),
+    its byte order mark included, which its one write compares it with (`util.write_whole`): a text
+    page's bytes, the bytes a record that is no text page kept from that read (`page.held`), or
+    `NO_FILE` where that read found none. None where no write may compare with it: a symbolic link,
+    which is never written, a folder, or bytes that read did not keep; no later read decides it."""
     if path.is_symlink():
         return None
-    held = _page.read(path)
-    if isinstance(held, _page.Page):
-        return _page.encode(held, held.text)
-    # a record that is no text page holds no text, so its bytes are read once here
-    return NO_FILE if held.why == _page.ABSENT else file_bytes(path)
+    found = _page.read(path)
+    if isinstance(found, _page.Page):
+        return _page.encode(found, found.text)
+    if found.why == _page.ABSENT:
+        return NO_FILE
+    return _page.held(path)
 
 
 @_page.one_reading
@@ -6264,6 +6270,9 @@ def record_names(
     written = False
     if write and not refused and not current:
         shown = _shown(path, bound.root)
+        if as_read is None:
+            # nothing the command read can be compared with, so nothing is written over
+            raise StdoError(f"record-names: {shown} is no file a names record is written over; nothing written")
         renames: list[tuple[Path, Path]] = []
         try:
             write_whole(path, text.encode("utf-8"), expected=as_read, renames=renames)

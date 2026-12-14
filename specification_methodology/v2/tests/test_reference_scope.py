@@ -5853,6 +5853,50 @@ class RecordStates(unittest.TestCase):
                 with self.subTest(state=state, command=column):
                     self.assertEqual(observed[column], want)
 
+    def test_the_preimage_is_the_one_read_of_the_record(self) -> None:
+        """The review of 14 Dec (replay `absent`, `binary`): `record-names` found the record absent, or read it as no
+        text, and then read it again to decide what its write compared with; a record another hand wrote in between,
+        holding the withdrawn id REQ-OLD-001, was written over and the withdrawal lost. The record's state and the
+        bytes the write compares with are the one read's, a byte order mark and bytes that are no text included, so
+        a record written, replaced or removed after it only stops the write, and is kept as that hand left it."""
+        for case in ("absent", "a NUL byte", "not UTF-8", "with a byte order mark", "readable, then removed"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                record = rb.names_path(b.definition)
+                b.names()
+                b.page("lake.md", "# Lake\n\nStill.\n")  # a name the record lacks, so the command writes it
+                document = json.loads(record.read_bytes())
+                document["withdrawn"] = ["REQ-OLD-001"]
+                replacement = (json.dumps(document, indent=2) + "\n").encode()
+                first = {"absent": None, "a NUL byte": b"\x00" + replacement, "not UTF-8": b"\xff",
+                         "with a byte order mark": b"\xef\xbb\xbf" + record.read_bytes(),
+                         "readable, then removed": record.read_bytes()}[case]
+                if first is None:
+                    record.unlink()
+                else:
+                    record.write_bytes(first)
+                real, acted = rb._read_names, []
+
+                def another_hand(bound):
+                    found = real(bound)
+                    # another hand writes, replaces or removes the record after the command's one read of it
+                    if not acted:
+                        acted.append(True)
+                        if case == "readable, then removed":
+                            record.unlink()
+                        else:
+                            record.write_bytes(replacement)
+                    return found
+
+                with mock.patch.object(rb, "_read_names", another_hand), self.assertRaises(rb.WriteFailure) as failure:
+                    record_names(b.definition, write=True, rebuild=case in ("a NUL byte", "not UTF-8"))
+                self.assertIn("other hand", str(failure.exception))
+                if case == "readable, then removed":
+                    self.assertFalse(os.path.lexists(record))
+                else:
+                    self.assertEqual(record.read_bytes(), replacement)
+                    self.assertEqual(json.loads(record.read_bytes())["withdrawn"], ["REQ-OLD-001"])
+
     def test_a_record_cut_at_any_byte_is_never_read_as_merged(self) -> None:
         """A record cut short at any byte is read as cut short, never as a merge read line by line, which would
         drop every name after the cut; and `record-names --write` writes over none of them."""
