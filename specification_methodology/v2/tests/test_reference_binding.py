@@ -42,7 +42,7 @@ from stdo_toolchain.reference_binding import (
     scan_page,
 )
 from stdo_toolchain.reference_binding import check_references as check_as_found
-from stdo_toolchain.retarget import retarget
+from stdo_toolchain.retarget import exit_status as retarget_exit, retarget
 from stdo_toolchain.store import Store
 from test_toolchain import ReleaseFixture, definition_document, run_git
 
@@ -5591,6 +5591,67 @@ class DeclaredPageMoves(unittest.TestCase):
                 self.assertEqual(definition.read_bytes(), template.replace("@URI@", "./" + new).encode(), case)
                 self.assertEqual(json.loads(definition.read_bytes())["product"]["name"], "./" + old)
                 self.assertEqual([item["rule"] for item in result["not_changed"]], ["mention"], result)
+
+    def test_a_path_a_json_string_writes_with_escapes_is_read_as_its_plain_spelling(self) -> None:
+        """The closing review's R1: `product.name` and `reference_frame_bases[0].uri` named the same page, one
+        written with escaped slashes. A mention was matched in the raw text, where `\\/` breaks the path, so the
+        escaped name was no mention: `retarget` listed nothing, dropped the page from the names record and
+        exited 0, and the check after passed, while the raw spelling lists the mention, keeps the record's
+        entry and exits 1. An escaped locator lost its `./`. Every JSON spelling of the same values, normal or
+        minified, now gives the raw spelling's outcome, and only the locator's bytes change."""
+        new = "specification/FRAME.md"
+
+        def spell(path: str, how: str) -> str:
+            plain = json.dumps(path, ensure_ascii=False)[1:-1]
+            return {"raw": plain, "slash": plain.replace("/", "\\/"), "u002f": plain.replace("/", "\\u002f"),
+                    "letter": plain.replace("specification", "\\u0073pecification", 1),
+                    "ascii": json.dumps(path)[1:-1]}[how]
+
+        def outcome(old: str, name: str, uri: str, indent: int | None) -> tuple:
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = self.project(root)
+                basis = "specification/REFERENCE_FRAME_BASIS.md"
+                if old != basis:
+                    (root / basis).rename(root / old)
+                    retarget(definition, basis, old, write=True)
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                document["product"]["name"] = "@NAME@"
+                document["reference_frame_bases"][0]["uri"] = "@URI@"
+                template = json.dumps(document, indent=indent, ensure_ascii=False) + "\n"
+                definition.write_bytes(template.replace("@NAME@", spell("./" + old, name))
+                                       .replace("@URI@", spell("./" + old, uri)).encode())
+                self.assertEqual(json.loads(definition.read_bytes())["product"]["name"], "./" + old)
+                record = names_path(definition).read_bytes()
+                (root / old).rename(root / new)
+                line = template.splitlines().index(next(text for text in template.splitlines() if "@NAME@" in text)) + 1
+                dry = retarget(definition, old, new)
+                done = retarget(definition, old, new, write=True)
+                # the plan the dry run lists is the one the write makes, and the write changes the locator alone
+                self.assertEqual((dry["changes"], dry["not_changed"]), (done["changes"], done["not_changed"]))
+                self.assertEqual(definition.read_bytes(), template.replace("@NAME@", spell("./" + old, name))
+                                 .replace("@URI@", "./" + new).encode())
+                self.assertEqual(names_path(definition).read_bytes(), record)
+                report = check_as_found(definition)
+                advice = [item["instead"] for item in report["breaches"]
+                          if item["kind"] == "dead-citation" and item["text"] == old]
+                return (
+                    retarget_exit(dry), retarget_exit(done), dry["names_record"], done["names_record"],
+                    [(item["path"], item["line"], item["form"]) for item in done["changes"]],
+                    [(item["rule"], item["path"], item["line"], json.loads('"' + item["text"] + '"'))
+                     for item in done["not_changed"]],
+                    report["valid"], [f"stdo_default.json:{line}" in text for text in advice], line)
+
+        for indent in (2, None):
+            for old in ("specification/REFERENCE_FRAME_BASIS.md", "specification/RÉFÉRENCE frame.md"):
+                plain = outcome(old, "raw", "raw", indent)
+                self.assertEqual(plain[:2], (1, 1), plain)
+                self.assertEqual([entry[0] for entry in plain[5]], ["mention"], plain)
+                self.assertEqual(plain[7], [True], plain)
+                for name, uri in (("slash", "raw"), ("raw", "slash"), ("slash", "slash"), ("u002f", "u002f"),
+                                  ("letter", "raw"), ("ascii", "ascii")):
+                    with self.subTest(indent=indent, old=old, name=name, uri=uri):
+                        self.assertEqual(outcome(old, name, uri, indent), plain)
 
     def move_by_the_message(self, root: Path, definition: Path, old: str, new: str) -> dict:
         """Move a page, read the check's message at the definition's field, and run the repair it

@@ -316,7 +316,8 @@ def _destination(
     """The destination a link, field or bare path writes for `page#anchor`: the written text with
     only its path replaced, and its fragment only where it names another anchor now; the query,
     the rest of the fragment, angle brackets, escapes, entities and percent-encoding stay as
-    written. The new path is written in the style of the old: from the Product's root where it
+    written. The new path is written in the style of the old, as the old path reads, a field's
+    escapes decoded: from the Product's root where it
     was written so, `./` kept, `%20` for a space where the path was written so, and a Markdown
     link's destination in angle brackets where the path holds a space or a parenthesis, which
     CommonMark reads as one destination only there. None, with the reason, where the form cannot
@@ -328,21 +329,24 @@ def _destination(
     if parts is None:
         return None, "its text could not be placed"
     raw, query, fragment = parts
+    # the style the new path keeps, `./` and a folder's closing slash, read from the old path as it reads: a
+    # field's escapes decoded, so `.\/specification\/` keeps `./` as `./specification/` does
+    style = (decode(raw) or raw) if citation.form == "field" else raw
     if citation.form == "path" and citation.label == "root" and root is not None:
         relative = rb._shown(page, root)
     elif citation.form == "field" and root is not None:
         # a field of the Product Definition names a page from the Product's root
         relative = rb._shown(page, root)
-        relative = "./" + relative if raw.startswith("./") else relative
+        relative = "./" + relative if style.startswith("./") else relative
     elif page == citation.page and anchor and citation.form != "path":
         relative = ""
     else:
         relative = os.path.relpath(page, citation.page.parent).replace(os.sep, "/")
-        if raw.startswith("./") and not relative.startswith("../"):
+        if style.startswith("./") and not relative.startswith("../"):
             relative = "./" + relative
         if citation.form == "field" and not relative.startswith((".", "/")):
-            relative = "./" + relative if raw.startswith("./") else relative
-    if relative and raw.endswith("/") and not relative.endswith("/"):
+            relative = "./" + relative if style.startswith("./") else relative
+    if relative and style.endswith("/") and not relative.endswith("/"):
         relative += "/"  # a folder written with its slash keeps it
     if anchor != _cited_anchor(citation):
         fragment = f"#{anchor}" if anchor else ""  # the fragment names the anchor the heading has now
@@ -807,20 +811,20 @@ def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
     old_alive = move.old in pages.texts
     found = rb._mention_matches(bound, pages, move.old, lambda page: plan.cited.get(page, []),
                                 move.anchor, move.kind == "heading")
-    for path, match, line in found:
-        if any(start <= match.start() < end or match.start() <= start < match.end()
-               for start, end, _ in plan.edits.get(path, [])):
+    for path, mention, line in found:
+        first, last = mention.span
+        if any(start <= first < end or first <= start < last for start, end, _ in plan.edits.get(path, [])):
             continue
-        if move.kind == "page" and old_alive and (len(match.groups()) < 2 or not match[2]
-                                                   or match[2] in (rb._Targets().anchors(move.old) or ())):
+        if move.kind == "page" and old_alive and (not mention.anchor
+                                                   or mention.anchor in (rb._Targets().anchors(move.old) or ())):
             continue  # it names a place the old page still holds
         # a mention in a heading's words: rewritten by hand, after the alias that keeps the heading's anchor; one
         # in an `id` or `name` value, which no heading's words hold, is any other mention
-        reading = rb._anchor_reading(path, pages.texts[path], match.span(), line)
+        reading = rb._anchor_reading(path, pages.texts[path], mention.span, line)
         plan.not_changed.append({
-            "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": match[0],
+            "path": rb._shown(path, bound.root), "line": line, "form": "mention", "text": mention.text,
             "reason": ("a form the check does not read; " + _in_heading(bound, path, reading, text=pages.texts[path],
-                                                                        line=line, cited=match[0]) if reading else
+                                                                        line=line, cited=mention.text) if reading else
                        "a form the check does not read, so not changed; rewrite it by hand where it names the old place"),
             "rule": "mention",
         })

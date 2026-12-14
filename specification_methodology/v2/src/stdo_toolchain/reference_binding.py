@@ -6028,38 +6028,90 @@ def _gone_names(
 _PATH_TOKEN = r"[\w./%~-]*"
 
 
+@dataclass(frozen=True)
+class _Mention:
+    """A place a page names a path, or a heading by its anchor, in a form the check does not read
+    (`_mention_matches`): its span in the page's text and the text written there, and what it names,
+    the path and the anchor as they read, a JSON string's escapes decoded."""
+
+    span: tuple[int, int]
+    text: str
+    path: str
+    anchor: str | None
+
+
+@functools.lru_cache(maxsize=256)
+def _escaped_strings(text: str) -> tuple[tuple[int, int, str], ...] | None:
+    """Each key and string value of a JSON text whose text as written holds an escape, by the one JSON
+    reader (`_json_strings`): the span of its text between its quotes, and its value. None where the
+    text is not JSON."""
+    strings = _json_strings(text)
+    if strings is None:
+        return None
+    return tuple((opens, closes, value) for _, _, value, (opens, closes) in strings if "\\" in text[opens:closes])
+
+
+def _named_places(text: str, page: Path, pattern: re.Pattern[str]) -> list[tuple[_Mention, str]]:
+    """Each match of `pattern`, whose first group is a path and second, where it has one, an anchor, in
+    a page's text, in order, with the character after that path as it reads. In a JSON page each string
+    that writes an escape is read as its value, its escapes decoded, at its place as written
+    (`_Written`), so a path written with an escaped slash or a `\\u` escape is the mention its plain
+    spelling is; the rest of the page, and any other page, is read as written."""
+    def anchor(match: re.Match[str]) -> str | None:
+        return match[2] if pattern.groups > 1 else None
+
+    escaped = _page.through(_escaped_strings, text) if page.suffix == ".json" and "\\" in text else None
+    places: list[tuple[_Mention, str]] = []
+    for opens, closes, value in escaped or ():
+        mapped = _Written(value, text[opens:closes], opens)
+        for match in pattern.finditer(value):
+            span = mapped.span(match.start(), match[0])
+            if span is not None:
+                places.append((_Mention(span, text[span[0] : span[1]], match[1], anchor(match)),
+                               value[match.end(1) : match.end(1) + 1]))
+    strings = [(opens, closes) for opens, closes, _ in escaped or ()]
+    starts = [opens for opens, _ in strings]
+    for match in pattern.finditer(text):
+        if not _in_spans(strings, starts, match.start()):  # a string that writes an escape is read above
+            places.append((_Mention(match.span(), match[0], match[1], anchor(match)),
+                           text[match.end(1) : match.end(1) + 1]))
+    return sorted(places, key=lambda place: place[0].span)
+
+
 def _mention_matches(
     bound: Surfaces, pages: "_Pages", old: Path, spans: Any, anchor: str | None = None, heading: bool = False,
-) -> list[tuple[Path, re.Match[str], int]]:
+) -> list[tuple[Path, _Mention, int]]:
     """Each place a page the check reads names `old` by its path, or a heading of it by its anchor,
-    in a form the check does not read, such as a path or a link in code: (page, match, line). A
-    record, which keeps its history, another Product's tree, a generated region and each citation
-    the check reads (`spans(page)`) are not looked in."""
+    in a form the check does not read, such as a path or a link in code: (page, mention, line), a JSON
+    string read as its value, at its place as written (`_named_places`). A record, which keeps its
+    history, another Product's tree, a generated region and each citation the check reads
+    (`spans(page)`) are not looked in."""
     name = re.escape(old.name)
     if heading:
         pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name}|)#{re.escape(anchor or '')}(?![\w-])")
     else:
         pattern = re.compile(rf"(?<![\w./%~-])({_PATH_TOKEN}{name})(?:#([\w-]+))?(?![\w-])")
-    found: list[tuple[Path, re.Match[str], int]] = []
+    found: list[tuple[Path, _Mention, int]] = []
     for path in _mention_pages(bound, pages):
         text = pages.texts[path]
         skip = _skip_lines(bound, path, _page.of(text))
         cited = spans(path)
-        for match in pattern.finditer(text):
-            if any(start <= match.start() < end or match.start() <= start < match.end() for start, end in cited):
+        for mention, after in _named_places(text, path, pattern):
+            start, end = mention.span
+            if any(begin <= start < stop or start <= begin < end for begin, stop in cited):
                 continue  # a citation the check reads
-            line = _line_at(text, match.start())
+            line = _line_at(text, start)
             if line in skip:
                 continue
-            written = match[1]
-            if not old.suffix and "/" not in written and text[match.end(1) : match.end(1) + 1] != "/":
+            written = mention.path
+            if not old.suffix and "/" not in written and after != "/":
                 continue  # a word of prose, such as "assets", names no path
             if heading and not written:
                 if path != old:
                     continue
             elif old not in {Path(os.path.normpath(base / written)) for base in (path.parent, bound.root)}:
                 continue
-            found.append((path, match, line))
+            found.append((path, mention, line))
     return found
 
 
@@ -6892,12 +6944,12 @@ def check_references(
             headings: dict[tuple[Path, int, str], str] = {}
             for path, citation in in_headings(old):
                 headings.setdefault((path, citation.line, moved.anchor_reading(citation)), citation.text)
-            for path, match, line in _mention_matches(bound, pages, old, spans(old)):
+            for path, mention, line in _mention_matches(bound, pages, old, spans(old)):
                 # a mention in a heading's words is rewritten by hand after the heading's alias; one in an
                 # `id` or `name` value, which no heading's words hold, is any other mention
-                reading = _anchor_reading(path, pages.texts[path], match.span(), line)
+                reading = _anchor_reading(path, pages.texts[path], mention.span, line)
                 if reading:
-                    headings.setdefault((path, line, reading), match[0])
+                    headings.setdefault((path, line, reading), mention.text)
                 else:
                     mentions.append((path, line))
             # a heading whose words, rewritten in any words with its anchor as an alias, or in the words the

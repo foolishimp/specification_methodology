@@ -229,7 +229,13 @@ same text (`reference_binding._visible`), so a page reads alike whichever line
 end it writes. A JSON text is read by one tokenizer (`_json_strings`) that
 gives each string its path of keys and indexes, the span of its text between
 its quotes and its line by this numbering; a field's citation and its rewrite
-are that occurrence, never the first equal text on its line. A report of the
+are that occurrence, never the first equal text on its line. A field's rewrite
+keeps a leading `./` and a folder's closing `/` as the old path reads, its
+escapes decoded (`retarget._destination`). A mention in a JSON page is matched
+in each string's value, its escapes decoded, at the string's place as written
+(`_mention_matches`, `_named_places`): a path written with an escaped slash or
+a `\u` escape is listed as its plain spelling is, and keeps the page in the
+names record as it does. A report of the
 scan carries where on its line the scan found it, a JSON string's escapes as
 written, one that wraps onto the next line from where it opens to its line's
 end (`Breach.span`), and the advice it is given reads that occurrence
