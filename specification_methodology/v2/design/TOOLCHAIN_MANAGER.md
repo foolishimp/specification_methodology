@@ -448,7 +448,11 @@ tooling design's operating assumption. Where another run of the same move
 writes during this one, a run the other stops restores the files it wrote,
 which the other run's completed move may rely on: the Product can be left
 half-moved, its names record recording a move the pages do not hold, which
-`check-references` reports, and a rerun is no first run.
+`check-references` reports, and a rerun is no first run. A citation the
+stopped run restored names the old place, which that record no longer lists,
+so the check's message there gives the correction by hand and names no
+command (`reference_binding._dead_reason`): a bare rerun would re-base the
+moved page's own links a second time.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,

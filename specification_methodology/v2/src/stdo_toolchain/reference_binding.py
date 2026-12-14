@@ -5602,10 +5602,11 @@ def _dead_reason(
                     + (" and the names record never listed it, so it is no page that moved" if never else ""))
         # the names record lists Markdown pages only: of a file of another kind it says nothing
         if never:
-            # the names record never listed the page: say what is known, and that a move is not
-            advice += " and the names record never listed it, so it is no page that moved"
-            return (f"correct the path to the page meant, or, where the page was moved since the names record was "
-                    f"written, `{command} {_path_word(place)} <new page> --write` rewrites every citer of it: " + advice)
+            # the names record never listed the page: say what is known, and that a move is not. No command is
+            # named: a page another run already moved, whose completed move the record holds, and a page never
+            # there look alike here, and a rerun of that move would re-base the moved page's own links again
+            return ("correct the path to the page meant, or remove the citation: " + advice
+                    + " and the names record never listed it, so it is no page that moved")
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "

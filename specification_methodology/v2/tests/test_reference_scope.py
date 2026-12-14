@@ -276,6 +276,82 @@ class ScopeFindings(unittest.TestCase):
         result = retarget(self.definition, f"{REQUIREMENTS}/water.md", f"{REQUIREMENTS}/ponds.md", write=True)
         self.assertIn("See [e](ponds.md#pond-moss).\n", (self.root / page).read_text(), rt.render(result))
 
+    def test_a_half_moved_citation_names_no_command_and_its_correction_by_hand_repairs_it(self) -> None:
+        """Recheck-2 R5. Another run of a move completes it while this run, stopped, restores the citer it
+        wrote: the names record lists the moved page's new place and never its old, the page's own links are
+        already re-based, and a citer names the old place. The message there named `stdo retarget`, whose bare
+        rerun re-based the own links a second time and turned both dead. It names no command now, for a link
+        with a fragment or without and for a field of the definition, in text and in --json alike, and its
+        correction by hand, the citation written to the page meant, repairs it and changes no other file. A
+        genuine first move, whose old place the record lists, keeps the command, which repairs it; so does a
+        Product with no names record, where the rerun leaves an own link that resolves from the new place as
+        written."""
+        old, new, citer = f"{REQUIREMENTS}/fees.md", "build_tenants/main/design/fees.md", "build_tenants/main/design/citer.md"
+        fees = "# Fees\n\nSee [the intent](../INTENT.md) and [the water](water.md).\n\n## Night fees\n\nAt night.\n"
+        moved_once = ("# Fees\n\nSee [the intent](../../../specification/INTENT.md) and "
+                      f"[the water](../../../{REQUIREMENTS}/water.md).\n\n## Night fees\n\nAt night.\n")
+        for state in ("half", "first", "half, no record"):
+            for fragment, field in (("#night-fees", False), ("", False), ("", True)):
+                with self.subTest(state=state, fragment=fragment, field=field), tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary) / "product"
+                    root.mkdir()
+                    definition = product(root)
+                    record_adoption(definition)
+                    write(root / REQUIREMENTS / "water.md", WATER)
+                    write(root / old, fees)
+                    # the field's variant: the definition's field the one citer
+                    write(root / citer, "# Citer\n\nNone.\n" if field else
+                          f"# Citer\n\nAt [night fees](../../../{old}{fragment}).\n")
+                    document = json.loads(definition.read_text(encoding="utf-8"))
+                    if field:
+                        document["constitution"]["additional_authorities"] = ["./" + old]
+                        write(definition, json.dumps(document, indent=2) + "\n")
+                    if "no record" not in state:
+                        record_names(definition, write=True)
+                    before = {rel: (root / rel).read_bytes() for rel in (citer, definition.name)}
+                    (root / new).parent.mkdir(parents=True, exist_ok=True)
+                    (root / old).rename(root / new)
+                    if state.startswith("half"):
+                        result = retarget(definition, old, new, write=True)
+                        self.assertEqual((root / new).read_text(), moved_once, rt.render(result))
+                        for rel, data in before.items():
+                            (root / rel).write_bytes(data)  # the stopped run's restore of what it wrote
+                    where = (definition.name, 0) if field else (citer, 3)
+                    code, text = run_main_as_found("check-references", "--definition", str(definition))
+                    json_code, listing = run_main_as_found("check-references", "--definition", str(definition), "--json")
+                    items = [item for item in json.loads(listing)["breaches"]
+                             if item["path"] == where[0] and item["kind"] == "dead-citation"
+                             and (not where[1] or item["line"] == where[1])]
+                    self.assertEqual(len(items), 1, text)
+                    advice = items[0]["instead"]
+                    self.assertEqual(code, json_code)
+                    self.assertIn(f"{items[0]['path']}:{items[0]['line']}: dead-citation: {items[0]['text']}: {advice}",
+                                  text.splitlines())
+                    files = lambda: {path.relative_to(root).as_posix(): path.read_bytes()
+                                     for path in sorted(root.rglob("*")) if path.is_file()}
+                    if state == "half":
+                        self.assertNotIn("stdo retarget", advice)
+                        self.assertTrue(advice.startswith("correct the path to the page meant, or remove the citation"),
+                                        advice)
+                        self.assertIn("the names record never listed it, so it is no page that moved", advice)
+                        # the correction by hand: the citation written to the page meant
+                        earlier = files()
+                        if field:
+                            document["constitution"]["additional_authorities"] = ["./" + new]
+                            write(definition, json.dumps(document, indent=2) + "\n")
+                        else:
+                            write(root / citer, f"# Citer\n\nAt [night fees](fees.md{fragment}).\n")
+                        later = files()
+                        self.assertEqual(sorted(rel for rel in later if later[rel] != earlier.get(rel)),
+                                         [definition.name if field else citer])
+                    else:
+                        self.assertIn("stdo retarget", advice)
+                        code, output = run_named(definition, advice, new_page=new)
+                        self.assertEqual(code, 0, output)
+                    self.assertEqual((root / new).read_text(), moved_once)
+                    after = report_of(definition)
+                    self.assertEqual(after["breaches"], [], render_text(after))
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""
@@ -4079,7 +4155,8 @@ RENAMED = re.compile(r"where the heading was renamed, write its earlier anchor a
                      r"resolves")
 BY_HAND = (
     ("rooted, no file", re.compile(r"write the path from this page, not from /: ")),
-    ("never listed", re.compile(r"correct the path to the page meant, or, where the page was moved since the names record")),
+    ("never listed", re.compile(r"correct the path to the page meant, or remove the citation: .*the names record never "
+                                r"listed it, so it is no page that moved")),
     ("correct by hand", re.compile(r"correct ")),
     ("choice of what a page holds", re.compile(r"cite |link the anchor of the heading meant|give each label |"
                                                r"name a file the basis holds")),
@@ -4284,11 +4361,10 @@ class RemedyBench(Bench):
                 return plans
         for shape, pattern in BY_HAND:
             if pattern.match(advice):
-                command = COMMAND.search(advice)
-                plans = [(shape, [("by hand", "the remedy names the correction, not its text")])]
-                if shape == "never listed" and command:
-                    plans.append(("never listed, its command", self.command(command[1])))
-                return plans
+                if shape == "never listed":
+                    # no command at a page the names record never listed (recheck-2 R5)
+                    self.test.assertIsNone(COMMAND.search(advice), advice)
+                return [(shape, [("by hand", "the remedy names the correction, not its text")])]
         self.test.fail(f"row {self.number}: a remedy of no declared shape: {advice}")
 
     def command(self, written: str) -> list[tuple]:
@@ -4486,10 +4562,8 @@ class RemedyLaw(unittest.TestCase):
             (55, 61), "the words without the number are another heading's, so the section's words are the author's"),
         "never listed": (
             (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79, 82),
-            "the names record never listed the page, so the page meant is the author's"),
-        "never listed, its command": (
-            (1, 12, 13, 15, 30, 36, 40, 73, 74, 75, 76, 78, 79, 82),
-            "no move of a page the names record never listed is known"),
+            "the names record never listed the page, so the page meant is the author's, and no command is named, "
+            "since no move of it is known (recheck-2 R5)"),
     }
 
     def test_each_printed_remedy_applied_as_written_over_every_row(self) -> None:

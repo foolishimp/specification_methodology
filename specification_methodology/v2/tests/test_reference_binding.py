@@ -6907,7 +6907,11 @@ class FourthColdReview(unittest.TestCase):
     def test_a_page_never_read_is_not_said_to_have_moved(self) -> None:
         """1b: a link to a page that never existed, whose fragment another page holds, is told
         what is known: the page is not there and the names record never listed it. No other page
-        is given as where it went, and `stdo retarget` without a new page refuses to guess."""
+        is given as where it went, and `stdo retarget` without a new page refuses to guess. Since
+        recheck-2 R5 the message names no command either: a page the record never listed and a page
+        another run already moved look alike, and a rerun of that move would re-base the moved
+        page's own links again. `stdo retarget` given the page meant still rewrites the link; the
+        message's own repair is the correction by hand."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             page = "specification/requirements/probe.md"
@@ -6923,15 +6927,20 @@ class FourthColdReview(unittest.TestCase):
             self.assertTrue(advice.startswith("correct the path to the page meant"), advice)
             self.assertIn("the names record never listed it, so it is no page that moved", advice)
             self.assertNotIn("water.md", advice)  # no other page is offered as the one meant
+            self.assertNotIn("stdo retarget", advice)  # no move of it is known, so none is repeated
             before = (root / page).read_text()
             result = retarget(definition, "specification/ponds.md", write=True)
             self.assertEqual((result["changes"], result["written"]), ([], []))
             self.assertIn("the names record never listed specification/ponds.md",
                           " ".join(item["reason"] for item in result["not_changed"]))
             self.assertEqual((root / page).read_text(), before)
-            # the page named, the move is the author's: the command the message names, performed
-            command = repair_from(advice, new_page="specification/requirements/water.md")
-            code, text = run_main_as_found(command[0], "--definition", str(definition), *command[3:])
+            # the page meant is the author's: the correction by hand the message names, performed
+            write(root / page, before.replace("../ponds.md#pond-water", "water.md#pond-water"))
+            self.passes(definition)
+            # and `stdo retarget` given that page rewrites the link as well, on the page as it stood
+            write(root / page, before)
+            code, text = run_main_as_found("retarget", "--definition", str(definition), "specification/ponds.md",
+                                           "specification/requirements/water.md", "--write")
             self.assertEqual(code, 0, text)
             self.assertIn("[pond water](water.md#pond-water)", (root / page).read_text())
             self.passes(definition)
