@@ -321,7 +321,8 @@ or lies below one declares no licence for the file beside it
 method's member SPEC_METHOD that is one or lies below one makes no README the
 generator's, so the README's marked regions are checked, and no tree or plugin
 manifest the method's payload (`_frame_readme`, `_method_trees`,
-`_method_package`); a member of a `standards` folder is there by its name, so
+`_method_package`), and, given no root, where no symlink below it can be told
+apart, neither exemption is granted (`_frame_readme`, `scan_page`); a member of a `standards` folder is there by its name, so
 one that is a symlink is the member, never read (`_members`); a
 `specification` folder or a definition file that is one tells no tree from
 another (`_Trees`); a names record that is one is not read: the report is

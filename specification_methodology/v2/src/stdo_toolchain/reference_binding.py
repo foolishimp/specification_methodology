@@ -1808,9 +1808,11 @@ def _frame_readme(path: Path, root: Path | None) -> bool:
     """Whether a page is the frame generator's README, where it writes its marked regions:
     `standards/README.md` beside the generator's inputs, `standards/frames/FRAME_INPUTS.json`.
     Inputs that are a symlink below the Product's root, or lie below one, are no inputs, since no
-    reader follows it (`_through_symlink`)."""
+    reader follows it (`_through_symlink`); without the root no symlink below it can be told apart,
+    so no page is the generator's README and its marked regions are read, as `scan_page` grants no
+    method-package exemption without it."""
     inputs = path.parent / "frames" / "FRAME_INPUTS.json"
-    return (path.name == "README.md" and path.parent.name == "standards"
+    return (root is not None and path.name == "README.md" and path.parent.name == "standards"
             and not _through_symlink(inputs, root) and inputs.is_file())
 
 

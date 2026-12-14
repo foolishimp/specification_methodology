@@ -946,6 +946,36 @@ class GeneratedPlaces(unittest.TestCase):
                                  [("build_tenants/main/design/standards/README.md", 4, "§4"),
                                   ("build_tenants/main/design/standards/README.md", 6, "§5")])
 
+    def test_without_the_products_root_no_symlink_exemption_is_granted(self) -> None:
+        """T-013 item 7 (T-012's third recheck, B3): `root=None` turned the symlink guard off, since
+        `_through_symlink` tells nothing below no root. Each exemption that hangs on what lies below the root, the
+        generator's README (`_frame_readme`) and the method's own package manifest (`scan_page` by
+        `_method_package`), is granted with the root where the inputs are real, refused where they come through a
+        symlink, and refused without the root, whatever is there."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "product"
+            text = '{"name": "spec", "version": "3.3.0-rc.7"}\n'
+            for case in ("real", "through a symlink"):
+                payload = root / case.replace(" ", "-")
+                standards = payload / "standards"
+                held = Path(temporary) / f"held-{case.replace(' ', '-')}" if case != "real" else standards
+                write(held / "SPEC_METHOD.md", "# Spec\n")
+                write(held / "frames/FRAME_INPUTS.json", "{}\n")
+                if case != "real":
+                    standards.parent.mkdir(parents=True, exist_ok=True)
+                    standards.symlink_to(held)
+                manifest = payload / "plugins/spec/.claude-plugin/plugin.json"
+                write(manifest, text)
+                readme = standards / "README.md"
+                for given in (root, None):
+                    with self.subTest(case=case, root=given is not None):
+                        granted = case == "real" and given is not None
+                        self.assertEqual(reference_binding._frame_readme(readme, given), granted)
+                        found = reference_binding.scan_page(text, page=manifest, shown="plugin.json", place="binding-place", root=given,
+                                             basis_values=frozenset({"3.3.0-rc.7"}))
+                        self.assertEqual([(breach.kind, breach.text) for breach in found],
+                                         [] if granted else [("release-version", "3.3.0-rc.7")])
+
 
 class PlacesByKind(unittest.TestCase):
     def test_binding_places_and_release_records_hold_exact_values_not_positions(self) -> None:
