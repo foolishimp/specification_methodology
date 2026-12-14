@@ -3206,9 +3206,13 @@ class _Targets:
     None for a page that does not exist."""
 
     cache: dict[Path, frozenset[str] | None] = field(default_factory=dict)
-    # For each page, each heading anchor whose words two or more headings hold,
-    # with the anchors of all of them.
+    # For each page, each heading anchor whose words two or more headings hold, keyed by the anchor the words
+    # make (`page.Heading.base`), with the anchors of all of them.
     repeated: dict[Path, dict[str, tuple[str, ...]]] = field(default_factory=dict)
+    # For each page, each heading's anchor with the anchor its words make: the group of `repeated` it stands in,
+    # whatever anchor its place gave it, as `notes-1-1` for the first `Notes 1` where the second `Notes` holds
+    # `notes-1`.
+    bases: dict[Path, dict[str, str]] = field(default_factory=dict)
     # For each page, the names a plain citation of it may bind (see `plain`).
     headings: dict[Path, tuple[tuple[tuple[str, ...], str], ...]] = field(default_factory=dict)
     # For each page, the names the names record lists that it no longer holds: a plain
@@ -3279,10 +3283,12 @@ class _Targets:
         if page not in self.cache and _whole(page):
             # a file that is no Markdown or HTML page, or a folder: there where it exists, unread,
             # with no anchor
-            self.cache[page], self.repeated[page] = (frozenset() if self.exists(page) else None), {}
+            self.cache[page], self.repeated[page], self.bases[page] = (
+                frozenset() if self.exists(page) else None), {}, {}
         if page not in self.cache:
             found: set[str] | None = None
             repeated: dict[str, tuple[str, ...]] = {}
+            bases: dict[str, str] = {}
             read = self.page(page)
             if read is not None:
                 # an anchor exists where a rendered page has one: an `id`, or an `a` element's
@@ -3297,6 +3303,7 @@ class _Targets:
                 if markdown:
                     found |= _lettered(read.text)[0]
                     found |= {heading.anchor for heading in read.headings}
+                    bases = {heading.anchor: heading.base for heading in read.headings}
                     groups: dict[str, list[str]] = {}
                     for heading in read.headings:
                         groups.setdefault(heading.base, []).append(heading.anchor)
@@ -3313,7 +3320,7 @@ class _Targets:
                         if held[0] not in attributes and held[0] not in aliases
                     }
             self.cache[page] = None if found is None else frozenset(found)
-            self.repeated[page] = repeated
+            self.repeated[page], self.bases[page] = repeated, bases
         return self.cache[page]
 
     def bound(self, citation: Citation) -> str | None:
@@ -3326,9 +3333,12 @@ class _Targets:
 
     def ambiguous(self, citation: Citation) -> tuple[str, ...]:
         """For a plain citation whose words two or more headings of its page hold, the
-        anchors of those headings; the words cite no one of them. Otherwise empty."""
+        anchors of those headings; the words cite no one of them. Otherwise empty. The group is
+        found by the words of the heading the citation binds (`bases`), whatever anchor each
+        heading of it took, a number another group's heading holds among them."""
         anchor = self.bound(citation) if citation.form == "plain" else None
-        return self.repeated.get(citation.target, {}).get(anchor, ()) if anchor is not None else ()
+        base = self.bases.get(citation.target, {}).get(anchor) if anchor is not None else None
+        return self.repeated.get(citation.target, {}).get(base, ()) if base is not None else ()
 
     def resolves(self, citation: Citation) -> bool:
         """A citation without a fragment cites its target whole: it resolves wherever the target is

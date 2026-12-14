@@ -3925,6 +3925,22 @@ class OneHeadingPerCitation(unittest.TestCase):
         self.assertIn("A plain citation binds one heading: the longest whose words it carries in full", words)
         self.assertIn("Words that two headings of one member hold cite neither", words)
 
+    def test_repeated_words_are_ambiguous_whatever_anchor_their_first_heading_takes(self) -> None:
+        """The review of 14 Dec (replay `ambiguous`): with headings Notes, Notes, Notes 1, Notes 1, the second Notes
+        holds `notes-1`, so the first Notes 1 holds `notes-1-1`; the group was looked up by the bound anchor, which is
+        no group's words, and `LEDGER, Notes 1` resolved to the first of two headings. The group is the words' own,
+        so the citation is dead, as words two headings hold are; `LEDGER, Notes` stays dead too."""
+        ledger = "# Ledger\n\n## Notes\n\nA\n\n## Notes\n\nB\n\n## Notes 1\n\nC\n\n## Notes 1\n\nD\n"
+        for words, held in (("Notes 1", "notes-1-1 and notes-1-2"), ("Notes", "notes and notes-1")):
+            with self.subTest(words=words), tempfile.TemporaryDirectory() as temporary:
+                _, definition, store, page = self.project(Path(temporary), ledger)
+                page.write_text(f"# Owners\n\nLEDGER, {words}.\n")
+                report = check_references(definition, store=store)
+                found = [item for item in report["breaches"] if item["path"].endswith("owners.md")]
+                self.assertEqual([(item["line"], item["kind"], item["text"]) for item in found],
+                                 [(3, "dead-citation", f"LEDGER, {words}")], render_text(report))
+                self.assertIn(f"2 headings with these words, {held}", found[0]["instead"])
+
     def test_words_two_headings_hold_are_reported_not_bound_to_the_first(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             twice = self.LEDGER + "\n## Change record\n\nThe second record.\n"
