@@ -231,7 +231,8 @@ gives each string its path of keys and indexes, the span of its text between
 its quotes and its line by this numbering; a field's citation and its rewrite
 are that occurrence, never the first equal text on its line. A report of the
 scan carries where on its line the scan found it, a JSON string's escapes as
-written (`Breach.span`), and the advice it is given reads that occurrence
+written, one that wraps onto the next line from where it opens to its line's
+end (`Breach.span`), and the advice it is given reads that occurrence
 (`_located_advice`).
 
 Front matter. A Markdown page opens with front matter where its first line is

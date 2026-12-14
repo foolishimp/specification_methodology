@@ -3686,10 +3686,13 @@ class EarlierHeadingMap(unittest.TestCase):
     def test_a_number_written_twice_on_a_line_is_advised_at_its_own_occurrence(self) -> None:
         """T-013: the advice sought a section number's text from its line's start, so on a line that writes
         `section 1` after SPEC_METHOD and again after ACTIVATION, or on a one-line JSON page that writes it in
-        two strings, the second took the first's member and lost the heading the map gives. The scan's
-        report carries where it found the number (`Breach.span`), a JSON string's escapes as written."""
+        two strings, or wrapping the second onto the next line, the second took the first's member and lost the
+        heading the map gives. The scan's report carries where it found the number (`Breach.span`), a JSON
+        string's escapes as written, a wrapped one from where it opens to its line's end."""
         pages = {
             "README.md": "# Legacy\n\nSPEC_METHOD and section 1 differ, ACTIVATION and section 1 agree.\n",
+            # the second wraps onto the next line: it opens on the line after ACTIVATION, not at the first
+            "wrapped.md": "# Legacy\n\nSPEC_METHOD section 1 differs, while ACTIVATION section\n1 agrees.\n",
             "data.json": json.dumps({"a": "SPEC_METHOD and section 1 differ", "b": "ACTIVATION and section 1 agree"}),
             # escapes before the member: the value's offsets and the line's differ
             "escaped.json": ('{"a": "SPEC_METHOD and section 1 differ", '

@@ -2320,8 +2320,8 @@ def scan_page(
                 ))
     if not is_json and not is_code:
         breaches.extend(
-            Breach(shown, number, kind, value, False, _position_advice(kind, value), "text", guess)
-            for number, kind, value, guess in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
+            Breach(shown, number, kind, value, False, _position_advice(kind, value), "text", guess, span)
+            for number, kind, value, guess, span in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
@@ -2411,13 +2411,14 @@ _POSITIONS = (
 
 def _wrapped_positions(
     page: "_page.Page", skip: set[int], code: bool = True, domain: _Domain | None = None
-) -> list[tuple[int, str, str, bool]]:
-    """(line, kind, text, guess) for each positional citation that wraps across a line of a
+) -> list[tuple[int, str, str, bool, tuple[int, int]]]:
+    """(line, kind, text, guess, span) for each positional citation that wraps across a line of a
     prose paragraph, each a note (`FINDERS`); a table row, a heading, a code block and a skipped
     line end a paragraph, so no phrase is read across them. With `code`, a Markdown
     page's code blocks and code spans are code, which holds no position. A member's
-    section number is read from its form, as on one line; every other position is a guess."""
-    found: list[tuple[int, str, str, bool]] = []
+    section number is read from its form, as on one line; every other position is a guess.
+    `span` runs from where the position opens on its line to the line's end (`Breach.span`)."""
+    found: list[tuple[int, str, str, bool, tuple[int, int]]] = []
     paragraph: list[tuple[int, str]] = []
     lines = page.lines
     blocks = _code_lines(page, code)
@@ -2474,8 +2475,12 @@ def _wrapped_positions(
                             before = _member_before(named, match.start())
                             first = max(number for offset, number in starts if offset <= before.start(1))
                     if first != last:
-                        at = max(number for offset, number in starts if offset <= match.start(group))
-                        found.append((at, kind, " ".join(match.group(group).split()), guess))
+                        opens, at = max((offset, number) for offset, number in starts if offset <= match.start(group))
+                        # where it opens on its line, as written: the line's leading white space comes back
+                        written_line = prose[at - 1]
+                        place = len(written_line) - len(written_line.lstrip()) + match.start(group) - opens
+                        found.append((at, kind, " ".join(match.group(group).split()), guess,
+                                      (place, len(written_line))))
                         taken.append(match.span(group))
         paragraph.clear()
 
@@ -5243,10 +5248,10 @@ def _located_advice(
     if breach.kind == "section-number" and heading_map is not None and not breach.advice:
         number = re.search(r"\d+(?:\.\d+)*[A-Z]?", breach.text)
         if breach.span is not None:
-            # the number's own occurrence, where the scan found it at one place on the line
+            # the number's own occurrence, where the scan found it on the line; one that wraps runs to its end
             at, after = breach.span
         else:
-            # a reading across a line end stands at no one place on its line: it is sought by its text
+            # a report made with no place, as a caller of `scan_page`'s parts may make one: sought by its text
             at = line.find(breach.text)
             after = at + len(breach.text) if at >= 0 else len(line)
         member_before = re.search(r"\b([A-Z][A-Z0-9_]{2,})(?:\.md)?`?\s*$", preceding)
