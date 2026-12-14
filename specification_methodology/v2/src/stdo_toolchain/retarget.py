@@ -913,7 +913,13 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         page = held[path]
         if isinstance(page, _page_model.Page) and page.text == expected[path]:
             read[path] = _page_model.encode(page, page.text)
-        if read.get(path) is None or file_bytes(path) != read[path]:
+        try:
+            now = file_bytes(path) if read.get(path) is not None else None
+        except OSError as error:
+            # a file the command read and cannot read now, a permission taken or a failing disk: no write is made
+            raise StdoError(f"retarget: {shown[path]} cannot be read again: {error.strerror or error}; nothing is "
+                            "written; run the command again once it can be read") from error
+        if read.get(path) is None or now != read[path]:
             raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; "
                             + _check_first(bound, plan))
     written: dict[Path, bytes] = {}

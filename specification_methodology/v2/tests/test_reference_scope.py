@@ -4895,6 +4895,48 @@ class WriteFaults(unittest.TestCase):
             self.assertEqual(after.pop(f"{REQ}/c2.md"), before.pop(f"{REQ}/c2.md") + AN_EDIT.encode())
             self.assertEqual(differing(before, after), [])
 
+    def test_a_file_the_command_cannot_read_again_before_its_writes_is_refused_and_named(self) -> None:
+        """T-013 item 8: a file of the plan that the command read and then cannot read again before any write,
+        its mode taken by another hand or its read failing on a failing disk with one writer, ended as a defect of
+        the manager, the error unguarded in the check before the writes. It is refused, exit 2, naming the file
+        and the error; nothing is written."""
+        real = rt.file_bytes
+        for case in ("mode 000", "a failing read"):
+            if case == "mode 000" and os.geteuid() == 0:
+                continue  # the superuser reads every file
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b, old, new = moved_product(Path(temporary))
+                c2 = b.root / REQ / "c2.md"
+                before, mode = every_file(b.root), c2.stat().st_mode
+                verify = rt._verify_anchors
+
+                def planned(*arguments):  # after the plan, before the check that precedes the writes
+                    if case == "mode 000":
+                        os.chmod(c2, 0)
+                    return verify(*arguments)
+
+                def failing(path):
+                    if path == c2:
+                        raise OSError(errno.EIO, "Input/output error")
+                    return real(path)
+
+                try:
+                    with mock.patch.object(rt, "_verify_anchors", planned), another_hand() as renames, \
+                            contextlib.ExitStack() as stack:
+                        if case == "a failing read":
+                            stack.enter_context(mock.patch.object(rt, "file_bytes", failing))
+                        code, output = run_main_as_found("retarget", "--definition", str(b.definition), old, new,
+                                                         "--write", "--json")
+                finally:
+                    os.chmod(c2, mode)
+                self.assertEqual(code, 2, output)
+                why = "Permission denied" if case == "mode 000" else "Input/output error"
+                self.assertEqual(json.loads(output)["error"],
+                                 f"retarget: {REQ}/c2.md cannot be read again: {why}; nothing is written; run the "
+                                 "command again once it can be read")
+                self.assertEqual(renames, [])
+                self.assertEqual(differing(before, every_file(b.root)), [])
+
     def test_a_plan_that_would_change_anchors_or_overlap_is_refused_before_any_write(self) -> None:
         """T-013 item 8 (the rc.31 code review's M09 and M22, counted killed since only by an unrelated failure):
         two guards between the plan and the writes no test reached, since the planner keeps a rewrite out of a

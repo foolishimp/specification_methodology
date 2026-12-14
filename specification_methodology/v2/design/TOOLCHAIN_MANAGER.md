@@ -373,7 +373,8 @@ naming the page and its reason, as a page that is not UTF-8 does.
   must be no symlink and hold the bytes the command read, from which the plan
   was computed: the command's reading of the file (`page.read`), its byte order
   mark included. Otherwise the command refuses, exit 2, naming the file, and
-  writes nothing.
+  writes nothing; a file it cannot read again there, its mode taken or its
+  read failing, is refused the same way, with the error.
 - Each write compares again. `write_whole`, given the bytes the command read
   (`expected`), writes the new bytes to a temporary file in the file's folder,
   flushes and syncs it and gives it the file's mode; it then reads the file,
@@ -489,13 +490,15 @@ file of the Product; the command's message does not know of that file, and
 names none. The outcomes above hold for one fault, and for a second that is an
 error of a call the run makes while it restores, observes or reads a file
 again: that error is named and stops nothing. An interrupt can land at any
-line. One that lands while the run restores, observes, reads again or builds
-its message reaches the caller as it is, with no message: each file is whole,
-as read, as planned or as another hand left it, but a file can be left as this
-run wrote it and a temporary file left, neither named. One that lands before
-the writes start, or after the last rename, reaches the caller as it is too,
-every file as read or every file as planned. No outcome is claimed for two
-interrupts. What the comparisons remove is the loss of an edit made at any
+line. One inside the writes, or inside a restore's own write, is decided by
+its temporary file, as above. One that lands elsewhere while the run restores,
+observes, reads again or builds its message can reach the caller as it is,
+with no message: each file is whole, as read, as planned or as another hand
+left it, but a file can be left as this run wrote it and a temporary file
+left, neither named. One that lands before the writes start, or at
+`retarget._apply`'s return after the last write, reaches the caller as it is
+too, every file as read or every file as planned. No outcome is claimed for
+two interrupts. What the comparisons remove is the loss of an edit made at any
 other moment of the run, which lasts from seconds to a minute on a large
 Product. A comparison finds an edit by the bytes it changes, so a write
 of the very bytes a file holds is no edit it can find.
