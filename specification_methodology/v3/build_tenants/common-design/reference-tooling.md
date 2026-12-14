@@ -500,7 +500,7 @@ Each form and kind of target, with each operation's outcome. `ScopeTable` in `te
 
 ## Traceability
 
-Each row's first column names items of the [Reference Binding Requirement](../../specification/requirements/README.md#reference-binding-requirement) in brief: it shortens each item's words, which the requirement holds.
+Each row's Requirement cell names items of the [Reference Binding Requirement](../../specification/requirements/README.md#reference-binding-requirement) in brief: it shortens each item's words, which the requirement holds.
 
 | Requirement | Design element | Code unit | Test |
 |---|---|---|---|
