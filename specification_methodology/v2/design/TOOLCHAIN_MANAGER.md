@@ -392,7 +392,7 @@ naming the page and its reason, as a page that is not UTF-8 does.
   which renames happened (`util.renamed`): gone, the rename put it in place,
   an interrupt after the rename among them; still there, the rename did not
   happen, and the temporary file is removed. Each recorded rename is
-  observed apart, and none raises (`util.Renamed`): a temporary file the run
+  observed apart, and none raises an OSError (`util.Renamed`): a temporary file the run
   cannot remove is named with the error; one whose state cannot be read, as
   in a folder the process can no longer search, leaves that rename
   undetermined, which is never taken for one that happened. A write stopped
@@ -424,8 +424,10 @@ naming the page and its reason, as a page that is not UTF-8 does.
   whose restore's rename happened is listed as restored, whatever followed
   it. A file whose rename the run cannot tell is listed as such and not
   restored, and each temporary file the run cannot remove is named, to remove
-  by hand. A failure while the run restores or observes stops no other
-  restore and replaces no cause. Nothing more is written, and the command exits 2
+  by hand. An error the run catches while it restores or observes is named,
+  stops no other restore and replaces no cause: a best effort, for which no
+  outcome is claimed beyond the one fault that stopped the run. Nothing more
+  is written, and the command exits 2
   (`reference_binding.WriteFailure`), naming the file that stopped it and why.
   It says that the Product is as before the command, and a rerun a first run,
   only where every file of the plan holds the bytes the command read, read
@@ -487,9 +489,11 @@ one window inside `tempfile.mkstemp`, after the temporary file is created and
 before its name is returned: an interrupt that lands there leaves that
 temporary file, `.<name>.<random>.tmp`, in the file's folder, and changes no
 file of the Product; the command's message does not know of that file, and
-names none. The outcomes above hold for one fault, and for a second that is an
-error of a call the run makes while it restores, observes or reads a file
-again: that error is named and stops nothing. An interrupt can land at any
+names none. The outcomes above are claimed for one fault, the one that stops
+the writes. After it the run recovers as far as it can, and no outcome is
+claimed: an error of a call it makes while it restores, observes or reads a
+file again, where it catches one, is named, and the run goes on with the other
+files, so its message reports what it observed. An interrupt can land at any
 line. One inside the writes, or inside a restore's own write, is decided by
 its temporary file, as above. One that lands elsewhere while the run restores,
 observes, reads again or builds its message can reach the caller as it is,
