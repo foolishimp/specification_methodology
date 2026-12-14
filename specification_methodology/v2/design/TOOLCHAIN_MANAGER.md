@@ -428,12 +428,13 @@ decides by the temporary file, as `retarget` does (`util.renamed`): a write
 that an OSError stops before its rename leaves the record as it was, or, where
 another hand changed it meanwhile, as that hand left it, and the command reads
 the record again to say which, or, where that read fails, that it cannot read
-the record again, with the error, naming no other hand; any other exception,
-an interrupt among them, and one after the rename reach the caller as they
-are, the record as it was or as this run wrote it; where its rename is
-undetermined it exits 2 and says it cannot tell whether the record was
-written, and a temporary file it cannot remove is named. It replaces no other
-file, so nothing is restored. What it compares with is the record as its one
+the record again, with the error, naming no other hand; any other exception, an
+interrupt among them, and one after the rename reach the caller as they are,
+the record as it was or as this run wrote it, and a temporary file the run
+cannot remove named in a note on the exception; where its rename is
+undetermined it exits 2 and says it cannot tell whether the record was written,
+and a temporary file it cannot remove is named. It replaces no other file, so
+nothing is restored. What it compares with is the record as its one
 read found it, its bytes or no file (`reference_binding._read_names`,
 `_record_as_read`): a record another hand writes, replaces or removes after
 that read is never taken for the record read; it only stops the write.

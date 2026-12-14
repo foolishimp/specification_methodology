@@ -5549,32 +5549,44 @@ class WriteFaults(unittest.TestCase):
 
     def test_record_names_names_a_temporary_file_it_cannot_remove(self) -> None:
         """`record-names` whose rename is refused in a folder it can no longer write: the record is as it was, the
-        refused rename is the cause, and the temporary file is named."""
+        refused rename is the cause, and the temporary file is named. An interrupt there reaches the caller as it
+        is, the temporary file named on it."""
         if os.geteuid() == 0:
             self.skipTest("the superuser writes in every folder")
-        with tempfile.TemporaryDirectory() as temporary:
-            b = Bench(Path(temporary))
-            record = rb.names_path(b.definition)
-            b.names()
-            b.page("lake.md", "# Lake\n\nStill.\n")
-            held, mode, real = record.read_bytes(), record.parent.stat().st_mode, os.replace
+        for case in ("refused", "interrupted"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                b = Bench(Path(temporary))
+                record = rb.names_path(b.definition)
+                b.names()
+                b.page("lake.md", "# Lake\n\nStill.\n")
+                held, mode, real = record.read_bytes(), record.parent.stat().st_mode, os.replace
 
-            def read_only(source, destination, *arguments, **keywords):
-                record.parent.chmod(0o555)
-                return real(source, destination, *arguments, **keywords)
+                def read_only(source, destination, *arguments, **keywords):
+                    record.parent.chmod(0o555)
+                    if case == "interrupted":
+                        raise KeyboardInterrupt
+                    return real(source, destination, *arguments, **keywords)
 
-            try:
-                with mock.patch("os.replace", read_only), self.assertRaises(rb.WriteFailure) as failure:
-                    record_names(b.definition, write=True)
-            finally:
-                record.parent.chmod(mode)
-            message = str(failure.exception)
-            self.assertTrue(message.startswith(f"record-names: {rb._shown(record, b.root)} not written: Permission "
-                                               "denied; it is as it was; temporary files left, to remove by hand: "),
-                            message)
-            self.assertIsInstance(failure.exception.__cause__, PermissionError)
-            self.assertEqual(record.read_bytes(), held)
-            self.assertEqual(len(failure.exception.listing["temporary_left"]), 1)
+                cause = rb.WriteFailure if case == "refused" else KeyboardInterrupt
+                try:
+                    with mock.patch("os.replace", read_only), self.assertRaises(cause) as failure:
+                        record_names(b.definition, write=True)
+                finally:
+                    record.parent.chmod(mode)
+                left = [path for path in record.parent.iterdir() if path.name.endswith(".tmp")]
+                self.assertEqual(len(left), 1, left)
+                self.assertEqual(record.read_bytes(), held)
+                if case == "interrupted":
+                    self.assertEqual(getattr(failure.exception, "__notes__", []), [
+                        "record-names: temporary files left, to remove by hand: "
+                        f"{rb._shown(left[0], b.root)} (Permission denied)"])
+                    continue
+                message = str(failure.exception)
+                self.assertTrue(message.startswith(f"record-names: {rb._shown(record, b.root)} not written: "
+                                                   "Permission denied; it is as it was; temporary files left, to "
+                                                   "remove by hand: "), message)
+                self.assertIsInstance(failure.exception.__cause__, PermissionError)
+                self.assertEqual(len(failure.exception.listing["temporary_left"]), 1)
 
 
 # --- rc.20's review: an unreadable names record ---------------------------------------------------

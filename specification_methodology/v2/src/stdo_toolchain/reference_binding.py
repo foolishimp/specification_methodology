@@ -6358,6 +6358,9 @@ def record_names(
             observed = renamed(renames)
             left = [f"{_shown(item.temporary, bound.root)} ({item.left})" for item in observed if item.left]
             if any(item.replaced for item in observed) or not isinstance(exc, OSError):
+                if left:
+                    # the cause and its kind stay; a temporary file it left is named on it
+                    exc.add_note(f"record-names: temporary files left, to remove by hand: {', '.join(left)}")
                 raise
             why = exc.strerror or str(exc)
             temporary = f"; temporary files left, to remove by hand: {', '.join(left)}" if left else ""
