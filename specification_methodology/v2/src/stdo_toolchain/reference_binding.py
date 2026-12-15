@@ -5129,7 +5129,7 @@ class _Moved:
     def __init__(
         self, pages: "_Pages", targets: "_Targets", root: Path, definition: str = "",
         recorded: dict[Path, tuple[str, ...]] | None = None, recorded_names: bool = False,
-        declared: Iterable[Path] = (),
+        declared: Iterable[Path] = (), listed: dict[str, tuple[str, ...]] | None = None,
     ) -> None:
         self.pages, self.targets, self.root = pages, targets, root
         # the pages the definition declares, as a surface or a located page, which `stdo retarget`
@@ -5140,6 +5140,9 @@ class _Moved:
         self.recorded = recorded or {}
         # whether a names record is read, which tells a page that was read from one never read
         self.recorded_names = recorded_names
+        # every page's names as the names record read lists them, by the page's path from the root: the record's
+        # own table, not a copy; empty where no record is read
+        self.listed = listed if listed is not None else {}
         # the command line's `--definition`, as a message gives it
         self.command = f"stdo retarget --definition {_word(definition)}" if definition else "stdo retarget"
 
@@ -5190,9 +5193,18 @@ class _Moved:
         moved."""
         return not self.targets.exists(target) and target not in self.targets.missing and target not in self.recorded
 
+    def move_recorded(self, page: Path, now: Path, anchor: str) -> bool:
+        """Whether the names record read lists an anchor under the page that holds it now and not under the cited
+        page: the record holds the heading at its new place already, as a completed `stdo retarget` leaves it, and
+        `stdo retarget` of the cited page would take the section there for moved again and re-base its own links a
+        second time. Two lookups in the record as read; where no record is read, it lists nothing."""
+        return (anchor in self.listed.get(_shown(now, self.root), ())
+                and anchor not in self.listed.get(_shown(page, self.root), ()))
+
     def __call__(self, citation: Citation, by_hand: bool = False) -> str:
         """The link to where the anchor a dead citation names is now, in the citation's form; with
-        `by_hand`, at a citation in text an anchor is made from, the edit alone, with no command."""
+        `by_hand`, at a citation in text an anchor is made from, the edit alone, with no command, and so
+        where the names record read holds the heading at that page already (`move_recorded`)."""
         if citation.form not in {"link", "field", "path"} or not citation.anchors:
             return ""
         if self.unknown(citation.target):
@@ -5221,7 +5233,7 @@ class _Moved:
         label = citation.label if self.label_kept(citation) else (
             _relabel(citation.label, citation.target.stem, now.stem) or citation.label)
         link = _in_form(citation, (f"{path}?{query}" if query else path) + f"#{written}", label)
-        if by_hand:
+        if by_hand or self.move_recorded(citation.target, now, anchor):
             return (f"write {link}: {anchor} is now in {_shown(now, self.root)}"
                     + (f" as {written}" if written != anchor else ""))
         # a gone page whose recorded names another page holds only where this heading is now moved
@@ -7059,7 +7071,8 @@ def check_references(
         record is not None and not record.problem) else {}
     moved = _Moved(pages, targets, bound.root, _shown(bound.definition, bound.root), recorded,
                    record is not None and not record.problem,
-                   {path for _, path in bound.surfaces} | {page for page, _ in bound.located})
+                   {path for _, path in bound.surfaces} | {page for page, _ in bound.located},
+                   record.pages if record is not None and not record.problem else None)
     declared_pattern = _declared_pattern(declared)
     # what each message reads (`remedy`), set on each page as it is read
     before = Before(root=bound.root, held_apart=frozenset(held) - bound.basis_values, heading_map=heading_map,

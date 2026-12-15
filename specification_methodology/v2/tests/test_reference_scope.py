@@ -543,6 +543,102 @@ class ScopeFindings(unittest.TestCase):
                             self.assertIn(moved_once, (root / new).read_text().splitlines())
                             self.assertEqual(report_of(definition)["breaches"], [])
 
+    def test_a_heading_the_names_record_lists_at_its_new_page_names_no_command(self) -> None:
+        """T-013/P-H. A section moved to another page while its old page stands, the move completed by
+        `retarget <old>#<anchor> <new>#<anchor> --write`, then a citer put back: the names record lists the anchor
+        under the new page and not under the old. The check's message there gave the link to write and named
+        `stdo retarget <old> --write`, which, run as written, re-based the section's working link a second time and
+        turned it dead. It names no command now and gives the link to write alone, in text and in --json, for a
+        link, a link whose label opens with the old page's name, a bare path from the root, a field, and a move in
+        the old page's folder. The correction by hand, applied as written, changes only the citer and leaves the
+        check clean. A first move made after an earlier record placed the heading at the new page reads the same
+        and gets the same. The controls keep their command, which re-bases the section's link once: a first move,
+        whose record lists the anchor under the old page; a stale record, which lists it under neither; and no
+        record."""
+        old, citer = f"{REQUIREMENTS}/fees.md", "build_tenants/main/design/citer.md"
+        fees = "# Fees\n\nSee [the intent](../INTENT.md).\n"
+        section = "\n## Night fees\n\nAt night, see [the intent](../INTENT.md).\n"
+        night = "# Night\n\nThe night page.\n"
+        cases = (("link", "half"), ("label", "half"), ("root path", "half"), ("field", "half"), ("same folder", "half"),
+                 ("link", "look-alike"), ("field", "look-alike"), ("link", "first"), ("root path", "first"),
+                 ("field", "first"), ("same folder", "first"), ("link", "stale"), ("link", "no record"))
+        for form, state in cases:
+            new = f"{REQUIREMENTS}/night.md" if form == "same folder" else "build_tenants/main/design/night.md"
+            rel = os.path.relpath(old, os.path.dirname(citer)) + "#night-fees"
+            now = os.path.relpath(new, os.path.dirname(citer)) + "#night-fees"
+            # the citation as written, its text as the report gives it, the citation the message writes, and the
+            # words for its form
+            cited, reported, written, words = {
+                "link": (f"[night fees]({rel})", rel, f"[night fees]({now})", "the link's path"),
+                "same folder": (f"[night fees]({rel})", rel, f"[night fees]({now})", "the link's path"),
+                "label": (f"[fees, Night fees]({rel})", rel, f"[night, Night fees]({now})", "the link's path"),
+                "root path": (f"{old}#night-fees", f"{old}#night-fees", f"{new}#night-fees", "the bare path"),
+                "field": (f'"./{old}#night-fees"', f"./{old}#night-fees", f'"./{new}#night-fees"', "the field's path"),
+            }[form]
+            # a first move made after an earlier record placed the heading at the new page: its own link, written
+            # as a completed move leaves it, named nothing from the old page
+            moved = section.replace("../INTENT.md", "../../../specification/INTENT.md") if state == "look-alike" else section
+            with self.subTest(form=form, state=state), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                root.mkdir()
+                definition = product(root)
+                record_adoption(definition)
+                where = definition.name if form == "field" else citer
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                if form == "field":
+                    document["constitution"]["additional_authorities"] = [reported]
+                    write(definition, json.dumps(document, indent=2) + "\n")
+                    write(root / citer, "# Citer\n\nNone.\n")
+                else:
+                    write(root / citer, f"# Citer\n\nAt {cited}.\n")
+                write(root / old, fees)
+                write(root / new, night + ("\n## Night fees\n\nEarlier night.\n" if state == "look-alike" else ""))
+                if state in ("stale", "look-alike"):
+                    record_names(definition, write=True)  # the record written before the section was at the old page
+                write(root / new, night)
+                write(root / old, fees + moved)
+                if state in ("half", "first"):
+                    record_names(definition, write=True)
+                before = {rel: (root / rel).read_bytes() for rel in (citer, definition.name)}
+                write(root / old, fees)  # the hand move: the section cut from the old page ...
+                write(root / new, night + moved)  # ... and put at the new one
+                if state == "half":
+                    done = retarget(definition, f"{old}#night-fees", f"{new}#night-fees", write=True)
+                    self.assertEqual(exit_status(done), 0, rt.render(done))
+                    self.assertEqual(report_of(definition)["breaches"], [])
+                    for rel, data in before.items():
+                        (root / rel).write_bytes(data)  # the citer put back
+                code, text = run_main_as_found("check-references", "--definition", str(definition))
+                json_code, listing = run_main_as_found("check-references", "--definition", str(definition), "--json")
+                self.assertEqual(code, json_code)
+                items = [item for item in json.loads(listing)["breaches"] if item["path"] == where]
+                self.assertEqual([(item["kind"], item["text"]) for item in items], [("dead-citation", reported)], text)
+                advice = items[0]["instead"]
+                self.assertIn(f"{where}:{items[0]['line']}: dead-citation: {items[0]['text']}: {advice}", text.splitlines())
+                files = lambda: {path.relative_to(root).as_posix(): path.read_bytes()
+                                 for path in sorted(root.rglob("*")) if path.is_file()}
+                if state in ("half", "look-alike"):
+                    self.assertEqual(advice, f"write {written}: night-fees is now in {new}; resolved against {old}, the "
+                                     f"page {words} names, which holds no heading, alias or id night-fees")
+                    # the correction by hand, applied as written: only the citer changes, and the check is clean
+                    earlier = files()
+                    page = root / where
+                    self.assertEqual(page.read_text(encoding="utf-8").count(cited), 1)
+                    write(page, page.read_text(encoding="utf-8").replace(cited, written))
+                    later = files()
+                    self.assertEqual(sorted(rel for rel in later if later[rel] != earlier.get(rel)), [where])
+                    after = report_of(definition)
+                    self.assertEqual(after["breaches"], [], render_text(after))
+                else:
+                    self.assertIn(f"`stdo retarget --definition {definition.name} {old} --write`", advice)
+                    code, output = run_named(definition, advice)
+                    self.assertEqual(code, 0, output)
+                # the section's own link names what it named from the old page, re-based once by the completed move
+                # or by the command a control's message names; the look-alike's, written so, as the hand move left it
+                self.assertIn("At night, see [the intent](../INTENT.md)." if form == "same folder" else
+                              "At night, see [the intent](../../../specification/INTENT.md).",
+                              (root / new).read_text().splitlines())
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""

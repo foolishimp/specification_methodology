@@ -490,7 +490,13 @@ check's message holds them where no more particular correction applies, such as
 the heading's remedy in text an anchor is made from. Naming no new place,
 `retarget` re-bases no own link there either, the page or a section of it
 alike, since no move of the old page is known: one predicate decides the
-citations and the moved text (`retarget._Move.no_move_known`). A rerun that
+citations and the moved text (`retarget._Move.no_move_known`). Of a heading
+whose page stands, a citation put back after the heading's completed move
+names the old page, under which the record read no longer lists the anchor,
+while it lists it under the page that holds it now: the check's message there
+gives the link to write and names no command, since `retarget` of the old
+page would re-base the moved section's own links a second time
+(`reference_binding._Moved.move_recorded`). A rerun that
 names the new place re-bases the moved page's own links a second time, after
 one writer's completed move as after another run's: the record read then lists
 the new place and not the old.
