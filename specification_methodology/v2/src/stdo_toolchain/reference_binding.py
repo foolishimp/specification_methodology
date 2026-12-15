@@ -5615,11 +5615,11 @@ _NO_MOVE_KNOWN = " and the names record does not list it, so no move of it is kn
 
 
 def _no_move_known(citation: Citation, place: str) -> str:
-    """The correction at a citation of a gone Markdown page that the names record read does not list, for the
-    check's message (`_dead_reason`) and for `retarget`'s reason where it names no new place (`retarget._plan`)
-    alike: the correction by hand and what the record shows, and no command. A page never there and a page
-    another run already moved, whose completed move the record holds, look alike here, and a rerun of that move
-    would re-base the moved page's own links again."""
+    """The correction at a citation of a gone Markdown page that the names record read does not list, for
+    `retarget`'s reason where it names no new place (`retarget._plan`) and for the check's message where no more
+    particular correction applies (`_dead_reason`) alike: the correction by hand and what the record shows, and no
+    command. A page never there and a page another run already moved, whose completed move the record holds, look
+    alike here, and a rerun of that move would re-base the moved page's own links again."""
     if citation.form == "plain":
         return ("correct the member's name to the standard meant, or remove the citation: "
                 f"{place}, the method's standard of that name, does not exist" + _NO_MOVE_KNOWN)

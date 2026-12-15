@@ -71,7 +71,7 @@ class _Move:
     # why no move is known where no record is read or the old place is no Markdown page
     unread: str = ""
     # a gone Markdown page the names record read does not list: each citation of it is not changed,
-    # its reason the check's message there (`reference_binding._no_move_known`), naming no command
+    # its reason the correction by hand (`reference_binding._no_move_known`), naming no command
     unlisted: bool = False
 
 

@@ -484,9 +484,11 @@ half-moved, its names record recording a move the pages do not hold, which
 `check-references` reports, and a rerun is no first run. A citation the
 stopped run restored names the old place, which that record no longer lists,
 so the check's message there, and `retarget`'s reason there where it names no
-new place, give the same correction by hand, written by one function
-(`reference_binding._no_move_known`), and name no command: a bare rerun would
-re-base the moved page's own links a second time.
+new place, give the correction by hand and name no command. `retarget`'s
+reason is the words of one function (`reference_binding._no_move_known`). The
+check's message holds them where no more particular correction applies, such as
+the heading's remedy in text an anchor is made from. A bare rerun would re-base
+the moved page's own links a second time.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,

@@ -445,6 +445,31 @@ class ScopeFindings(unittest.TestCase):
                         self.assertEqual((root / new).read_text(), moved_once)
                         after = report_of(definition)
                         self.assertEqual(after["breaches"], [], render_text(after))
+        # the plain form: a standard of the Product's own method tree, moved in its folder, the move completed and
+        # the citer restored; `retarget` reads the plain citation, and its reason names no command
+        with self.subTest(state="half", form="plain", route="retarget"), tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "product"
+            root.mkdir()
+            definition = product(root)
+            record_adoption(definition)
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["how"]["common"] = ["./method/"]
+            write(definition, json.dumps(document, indent=2) + "\n")
+            write(root / "method/standards/SPEC_METHOD.md", "# Spec Method\n\nThe method.\n")
+            write(root / "method/standards/FEES.md", "# Fees\n\n## Night fees\n\nAt night.\n")
+            write(root / citer, "# Citer\n\nThe design follows FEES, Night fees.\n")
+            record_names(definition, write=True)
+            before = (root / citer).read_bytes()
+            (root / "method/standards/FEES.md").rename(root / "method/standards/TARIFFS.md")
+            retarget(definition, "method/standards/FEES.md", "method/standards/TARIFFS.md", write=True)
+            self.assertIn("TARIFFS, Night fees", (root / citer).read_text())  # the completed move
+            (root / citer).write_bytes(before)  # the stopped run's restore
+            code, text = run_main_as_found("retarget", "--definition", str(definition), "method/standards/FEES.md")
+            self.assertEqual(code, 1, text)
+            self.assertIn(f"not changed: {citer}:3: FEES, Night fees: correct the member's name to the standard meant, "
+                          "or remove the citation: method/standards/FEES.md, the method's standard of that name, does "
+                          "not exist and the names record does not list it, so no move of it is known", text.splitlines())
+            self.assertNotIn("stdo retarget", text)
 
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
