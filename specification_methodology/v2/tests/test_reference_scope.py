@@ -333,7 +333,7 @@ class ScopeFindings(unittest.TestCase):
                         self.assertNotIn("stdo retarget", advice)
                         self.assertTrue(advice.startswith("correct the path to the page meant, or remove the citation"),
                                         advice)
-                        self.assertIn("the names record never listed it, so it is no page that moved", advice)
+                        self.assertIn("the names record does not list it, so no move of it is known", advice)
                         # the correction by hand: the citation written to the page meant
                         earlier = files()
                         if field:
@@ -4155,8 +4155,8 @@ RENAMED = re.compile(r"where the heading was renamed, write its earlier anchor a
                      r"resolves")
 BY_HAND = (
     ("rooted, no file", re.compile(r"write the path from this page, not from /: ")),
-    ("never listed", re.compile(r"correct the path to the page meant, or remove the citation: .*the names record never "
-                                r"listed it, so it is no page that moved")),
+    ("never listed", re.compile(r"correct the path to the page meant, or remove the citation: .*the names record does "
+                                r"not list it, so no move of it is known")),
     ("correct by hand", re.compile(r"correct ")),
     ("choice of what a page holds", re.compile(r"cite |link the anchor of the heading meant|give each label |"
                                                r"name a file the basis holds")),

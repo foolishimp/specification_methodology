@@ -5481,6 +5481,11 @@ def _rooted_advice(citation: Citation, resolves: bool) -> str:
     return f"write the path from this page, {_in_form(citation, _url_path(relative) + written[cut:])}: " + why
 
 
+# Where the names record read does not list a gone Markdown page (`_Moved.unknown`): what the check knows. A page
+# never there and a page another run already moved, whose move the record holds, look alike to it.
+_NO_MOVE_KNOWN = " and the names record does not list it, so no move of it is known"
+
+
 def _dead_reason(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
     heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
@@ -5599,14 +5604,13 @@ def _dead_reason(
         if by_hand:
             # where the target went the check cannot know: no destination is named
             return (f"correct the path to where the {noun} is now, or remove the citation: " + advice
-                    + (" and the names record never listed it, so it is no page that moved" if never else ""))
+                    + (_NO_MOVE_KNOWN if never else ""))
         # the names record lists Markdown pages only: of a file of another kind it says nothing
         if never:
-            # the names record never listed the page: say what is known, and that a move is not. No command is
+            # the names record does not list the page: say what is known, and that a move is not. No command is
             # named: a page another run already moved, whose completed move the record holds, and a page never
             # there look alike here, and a rerun of that move would re-base the moved page's own links again
-            return ("correct the path to the page meant, or remove the citation: " + advice
-                    + " and the names record never listed it, so it is no page that moved")
+            return "correct the path to the page meant, or remove the citation: " + advice + _NO_MOVE_KNOWN
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "
