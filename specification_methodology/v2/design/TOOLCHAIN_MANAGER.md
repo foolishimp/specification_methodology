@@ -246,12 +246,25 @@ a `\u` escape is listed as its plain spelling is, and keeps the page in the
 names record as it does. A report of the
 scan carries where on its line the scan found it, a JSON string's escapes as
 written, one that wraps onto the next line from where it opens to its line's
-end (`Breach.span`), and the advice it is given reads that occurrence
-(`_located_advice`). Where a JSON string's value differs from its text as
+end (`Breach.span`), and its message reads that occurrence
+(`reference_binding.remedy`). Where a JSON string's value differs from its text as
 written, the string's escapes are read once, at its first report, each escape
 one character of the value and a pair of escaped surrogates one character, and
 each report's place is looked up among them (`_Written`): a string's reports
 cost its length once, never once each.
+
+Reports and messages. Each report of the check names its finder, which alone
+decides whether it is a breach or a note (`reference_binding.FINDERS`,
+`_is_note`, `Breach.note`), and its cause, what detection observed, typed and
+in no words (`reference_binding.Cause`, `Breach.cause`; a citation's own reason
+where its reading knows it, `_Why`). One function writes each report's
+message from its cause and the state the check read before it
+(`reference_binding.remedy`, `Before`), once, while the report's page is read;
+the text report and `--json` print that message. A cause no case of it names
+raises, and the check exits 2 as for a defect of the manager. The function
+decides no class and no exit. A write's failure (`WriteFailure`), an invalid
+entry's reason and the names record's standing are no report and keep their
+own messages.
 
 Front matter. A Markdown page opens with front matter where its first line is
 `---`, a later line is `---` or `...`, and each line between is one of these:
@@ -340,7 +353,7 @@ name it from the root, and, as for a target that is not there, is an error
 where none does (`_cited_page`); a link's fragment that names a page through
 one is a numbered anchor by its form alone (`_Anchors.numbered`), and a
 numbered anchor in a link to a standard's name through one is advised as one
-to a standard the Product does not hold (`_located_advice`); and a citation
+to a standard the Product does not hold (`_located`); and a citation
 of a path through one is listed as not resolved, with that reason. The rule follows
 PRODUCT_DEFINITION, Reference check: "a symlink inside a surface … not read",
 and "Each destination the check reads is resolved, reported, or listed with the

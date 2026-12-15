@@ -1530,26 +1530,166 @@ def _json_document(path: Path, text: str) -> Any:
 # --- Scanning ------------------------------------------------------------
 
 
-@dataclass
+# --- Causes: what detection observed of a report, which its message reads ------
+#
+# Detection writes no words. Each report carries its cause, one of the types below, holding the facts its message
+# reads; `remedy` writes the message from the cause and the state the check read before it (`Before`).
+
+
+@dataclass(frozen=True, slots=True)
+class _Scanned:
+    """A value or position the scan of a line's, a paragraph's or a JSON string's text found: the report's kind,
+    text and place are the facts; `method` is whether the scan read the value as the method's release identity
+    in the text it stands in (`_method_release`), which only an exact value's message reads."""
+
+    method: bool = False
+
+
+# every scan report shares one of these: a note holds no cause of its own
+_SCANNED, _SCANNED_METHOD = _Scanned(False), _Scanned(True)
+
+
+@dataclass(frozen=True, slots=True)
+class _NumberedHeading:
+    """A heading the parser reads that carries a number: its line is the report's."""
+
+
+_NUMBERED_HEADING = _NumberedHeading()
+
+
+@dataclass(frozen=True, slots=True)
+class _OwnCitation:
+    """A heading or a lead-in a page cites in its own words (`_own_citations`): the words the link is written
+    with, the anchor it names, whether a heading holds the words, and whether a direction names it."""
+
+    written: str
+    anchor: str
+    heading: bool
+    position: bool
+
+
+@dataclass(frozen=True, slots=True)
+class _Dead:
+    """A citation the check reads that resolves to nothing, or a link from `/`."""
+
+    citation: Citation
+
+
+@dataclass(frozen=True, slots=True)
+class _Namesake:
+    """A link to the anchor a heading has by its place among headings of the same words, or, `first`, to the
+    anchor the first of them has."""
+
+    citation: Citation
+    first: bool
+
+
+@dataclass(frozen=True, slots=True)
+class _DeadId:
+    """An id citation that resolves to nothing (`_dead_ids`), by its form: `label`, a label no section under the
+    id's heading writes (`under`) or two or more write (`writing`); `withdrawn`; `near`, a form one letter from a
+    declared one (`other`, the nearest declared id); `item`, a list item that opens with it (`other`, the form
+    that declares it, `example` a declared id of its form); `undeclared` (`example`). `reading` is the anchor the
+    text it stands in makes, None outside a heading's words, and `written` its text as written there."""
+
+    form: str
+    ident: str
+    other: str = ""
+    example: str = ""
+    letter: str = ""
+    under: tuple[str, ...] = ()
+    writing: tuple[str, ...] = ()
+    reading: str | None = None
+    written: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class _Double:
+    """A declaration of an id after its first in the Product's tree, `first` and `at` its place; or, `first`
+    None, a declaration of an id the names record lists as withdrawn."""
+
+    first: Path | None = None
+    at: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class _GonePage:
+    """A page the names record lists that no declared surface reads, with the places a hand edit rewrites: each
+    mention in a form the check does not read, each citation or mention in a heading's words, and each such
+    heading whose rewrite would take or move an address, with that change."""
+
+    page: str
+    mentions: tuple[str, ...] = ()
+    headings: tuple[str, ...] = ()
+    colliding: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class _GoneName:
+    """A heading's name the names record lists for `page`, which the page holds under no name now."""
+
+    page: str
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
+class _GoneId:
+    """An id the names record lists that no page declares."""
+
+    ident: str
+
+
+@dataclass(frozen=True, slots=True)
+class _GoneBasis:
+    """A name of a basis standard the names record lists that the standard holds under no name."""
+
+    standard: str
+    name: str
+
+
+# The causes, closed: `remedy` has one case for each, and raises on any other value.
+Cause = (_Scanned | _NumberedHeading | _OwnCitation | _Dead | _Namesake | _DeadId | _Double | _GonePage | _GoneName
+         | _GoneId | _GoneBasis)
+
+
+@dataclass(frozen=True, slots=True)
+class _Why:
+    """Why a citation cannot resolve, where its reading knows it (`Citation.why`), by its form: `written`, text
+    written as a link that CommonMark reads as none (`name` its label as written, `words` the path); `own-page`,
+    a member's name that is no standard and is a page's of the Product (`place` the standards it was looked for
+    in, `words` the page's path from the citer); `near`, likewise near a standard's name (`words` that name);
+    `lower`, a heading's words not as the heading writes them (`words`, the heading's); `small`, a member's name
+    not in capitals (`name`, the standard's)."""
+
+    form: str
+    name: str
+    words: str = ""
+    place: str = ""
+
+
+@dataclass(slots=True)
 class Breach:
-    """One report of the check, a breach or a note: its finder, a key of `FINDERS`, alone decides which."""
+    """One report of the check, a breach or a note: its finder, a key of `FINDERS`, alone decides which; its
+    cause is what detection observed, and its message is written once from the cause by `remedy`."""
 
     path: str
     line: int
     kind: str
     text: str
     in_code: bool
-    # Advice that fits this case, in place of the kind's general advice.
-    advice: str = ""
+    # What detection observed of it, one of `Cause`, which its message reads; no part of its identity.
+    cause: Any = field(compare=False)
     # What found it: a key of `FINDERS`, which every report names; any other value is an error.
     finder: str = ""
     # Whether the scan's reading rests on a guess at what the words mean rather than on the form alone: it words
     # a note's message, and decides nothing of its class.
     guess: bool = False
     # Where on its line the scan found it, as the line is written (a JSON string's escapes included), where the
-    # scan read it at one place on one line: the occurrence its advice reads (`_located_advice`). It is no part
+    # scan read it at one place on one line: the occurrence its message reads (`_located`). It is no part
     # of the report and no part of its identity.
     span: tuple[int, int] | None = field(default=None, compare=False)
+    # Its message, written once by `remedy` from its cause and the state before it; "" until then.
+    message: str = field(default="", compare=False)
 
     def __post_init__(self) -> None:
         if self.finder not in FINDERS:
@@ -1562,10 +1702,10 @@ class Breach:
 
     @property
     def instead(self) -> str:
-        advice = self.advice or KINDS[self.kind]
-        if not self.note:
-            return advice
-        return NOTE_LEAD + (_NOTE_DOUBT.get(self.kind, _NOTE_PLACE) if self.guess else "") + advice
+        """The message `remedy` wrote; a report read before it is written is a defect of the manager."""
+        if not self.message:
+            raise ValueError(f"no message is written for the report at {self.path}:{self.line} ({self.kind})")
+        return self.message
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -2341,29 +2481,29 @@ def scan_page(
                 and _method_release(kind, value, segment, basis_values)
             )
             if not allowed:
-                breaches.append(Breach(
-                    shown, number, kind, value, in_code,
-                    (_numbered_heading_advice(read, number) if kind == "numbered-heading" else "")
-                    or _exact_advice(kind, value, segment, basis_values, held) or _position_advice(kind, value),
-                    finder, guess, span,
-                ))
+                # the cause: a numbered heading, or the scan's reading, whether the value is the method's
+                # release in the segment it stands in being the one fact of the segment its message reads
+                cause = _NUMBERED_HEADING if kind == "numbered-heading" else (
+                    _SCANNED_METHOD if kind in EXACT_VALUE_KINDS
+                    and _method_release(kind, value, segment, basis_values) else _SCANNED)
+                breaches.append(Breach(shown, number, kind, value, in_code, cause, finder, guess, span))
     if not is_json and not is_code:
         breaches.extend(
-            Breach(shown, number, kind, value, False, _position_advice(kind, value), "text", guess, span)
+            Breach(shown, number, kind, value, False, _SCANNED, "text", guess, span)
             for number, kind, value, guess, span in _wrapped_positions(read, skip, code=is_markdown, domain=domain)
             if kind not in exempt
         )
     if is_markdown:
         # a page cites its own headings and lead-ins by a same-page link; a position another
         # pattern reports on the same line is reported once
-        for number, kind, value, advice in _own_citations(read, skip):
+        for number, kind, value, cause in _own_citations(read, skip):
             if kind in exempt or any(
                 breach.line == number and breach.kind == kind and (breach.text in value or value in breach.text)
                 for breach in breaches
             ):
                 continue
             # a heading's words read from prose, by a direction or in parentheses: a guess
-            breaches.append(Breach(shown, number, kind, value, False, advice, "text", True))
+            breaches.append(Breach(shown, number, kind, value, False, cause, "text", True))
     # a guess that a reading of the form alone repeats at its line, as a member's section number the line
     # alone reads without its member, is reported once, as that reading
     repeated = {(other.line, other.kind, other.text) for other in breaches if not other.guess}
@@ -2545,8 +2685,8 @@ _LEAD_IN_END = re.compile(r"[.,:;(]|\s[—–-]\s")
 _OPENING_MARKS = "([\"'“‘*_"
 
 
-def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, str, str]]:
-    """(line, kind, text, advice) for each plain-word citation a Markdown page makes of a
+def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, str, _OwnCitation]]:
+    """(line, kind, text, cause) for each plain-word citation a Markdown page makes of a
     heading of its own, or of the words one of its paragraphs or list items opens with: those
     words followed by above or below are a position, and a heading's words alone in parentheses
     are a citation that no rename keeps; each is cited by a same-page link instead."""
@@ -2589,15 +2729,7 @@ def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, s
         title, anchor = earlier.get(_anchor_slug(written), ("", ""))
         return (title, (anchor, True)) if anchor else (written, None)
 
-    def advice(written: str, anchor: str, heading: bool, position: bool) -> str:
-        link = f"[{written}](#{anchor})"
-        if heading:
-            return (f"cite this page's heading by a same-page link, {link}, which the check resolves and "
-                    f"an alias keeps through a rename" + ("; a direction names a place an edit moves" if position else ""))
-        return (f"give the paragraph that opens with {written} an id, `<a id=\"{anchor}\"></a>` at its opening, "
-                f"and cite it by a same-page link, {link}")
-
-    found: list[tuple[int, str, str, str]] = []
+    found: list[tuple[int, str, str, _OwnCitation]] = []
     paragraph: list[int] = []
 
     def close() -> None:
@@ -2627,7 +2759,7 @@ def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, s
                     continue
                 start = run[0].start() + len(run[0].group(0)) - len(first)
                 found.append((line_at(start), "ordinal", f"{written} {match.group(0)}",
-                              advice(shown, named[0], named[1], True)))
+                              _OwnCitation(shown, named[0], named[1], True)))
                 break
         for match in _OWN_PARENTHESES.finditer(joined):
             inner = match[1].split(";")[0].strip()
@@ -2635,7 +2767,7 @@ def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, s
             if named is None or not named[1] or not inner[:1].isupper() or "](" in inner or "`" in inner:
                 continue
             found.append((line_at(match.start()), "unlinked-citation", f"({inner})",
-                          advice(shown, named[0], True, False)))
+                          _OwnCitation(shown, named[0], True, False)))
 
     for number, line in enumerate(prose, 1):
         stripped = line.strip()
@@ -2645,6 +2777,16 @@ def _own_citations(page: "_page.Page", skip: set[int]) -> list[tuple[int, str, s
         paragraph.append(number)
     close()
     return found
+
+
+def _own_citation_advice(cause: _OwnCitation) -> str:
+    """The message of a page's citation of its own heading or lead-in in words: the same-page link to write."""
+    link = f"[{cause.written}](#{cause.anchor})"
+    if cause.heading:
+        return (f"cite this page's heading by a same-page link, {link}, which the check resolves and "
+                f"an alias keeps through a rename" + ("; a direction names a place an edit moves" if cause.position else ""))
+    return (f"give the paragraph that opens with {cause.written} an id, `<a id=\"{cause.anchor}\"></a>` at its "
+            f"opening, and cite it by a same-page link, {link}")
 
 
 def _own_revision(kind: str, value: str) -> bool:
@@ -3256,8 +3398,8 @@ class Citation:
     anchors: tuple[str, ...]
     # A link's label; for a plain citation, where its member was looked for.
     label: str = ""
-    # Why a citation cannot resolve, where that is known when it is read.
-    advice: str = ""
+    # Why a citation cannot resolve, where its reading knows it (`_Why`); None otherwise.
+    why: _Why | None = None
     # Where its text lies in the page, as offsets: a link's destination, a field's value
     # or a plain citation's member name; and a link's label. `stdo retarget` rewrites them.
     span: tuple[int, int] | None = None
@@ -3859,12 +4001,7 @@ def _page_citations(
             ("",), label=" ".join(label.split()), syntax="markdown", shape="written",
             # the path as written, which `stdo retarget` rewrites where the page moves
             span=(at + written.start("path"), at + written.end("path")),
-            advice=(
-                f"write the destination in angle brackets, [{label}]({markdown_destination(written['path'])}): as "
-                "written it is no link, "
-                "since a link's destination holds a space only inside angle brackets, so it renders as plain text and "
-                "cites nothing"
-            ),
+            why=_Why("written", label, written["path"]),
         ))
     # a file's path in angle brackets outside a link
     for match in _AUTOLINK.finditer(shown):
@@ -3903,9 +4040,9 @@ def _page_citations(
     for match, start, finish in sorted(plain, key=lambda item: item[1]):
         if any(begin <= start < end for begin, end in linked + bound_spans):
             continue
-        target, reason, advice = member(match[1], page)
+        target, reason, why = member(match[1], page)
         line = _line_at(shown, start)
-        named = _plain_run(kept, finish, targets.plain(target)) if target is not None and not advice else None
+        named = _plain_run(kept, finish, targets.plain(target)) if target is not None and why is None else None
         if named is not None:
             # the longest name the member holds whose words the citation carries in full
             run, anchor, end = named
@@ -3938,7 +4075,7 @@ def _page_citations(
             continue
         # no name the member holds: a dead citation, whose anchor resolves to nothing
         citations.append(Citation(
-            page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, advice=advice, span=match.span(1)
+            page, line, "plain", f"{match[1]}, {cited}", target, ("",), label=reason, why=why, span=match.span(1)
         ))
     # The plain form in small letters names no heading as written: not resolved, where the words
     # are a heading's of the member it names.
@@ -3946,8 +4083,8 @@ def _page_citations(
         start, finish = match.span()
         if any(begin <= start < end for begin, end in links + bound_spans):
             continue
-        target, reason, advice = member(match[1], page)
-        if target is None or advice:
+        target, reason, why = member(match[1], page)
+        if target is None or why is not None:
             continue
         named = _plain_run(kept, finish, targets.plain(target))
         if named is None:
@@ -3959,8 +4096,7 @@ def _page_citations(
         written = titles.get(anchor, run)
         citations.append(Citation(
             page, _line_at(shown, start), "plain", f"{match[1]}, {run}", target, ("",), label=reason,
-            advice=(f"write the heading's words as the heading writes them, capitals included, {match[1]}, "
-                    f"{written}: the plain form names a heading by its words as written"),
+            why=_Why("lower", match[1], written),
             span=match.span(1),
         ))
     # The member's name not in capitals names no member as written: not resolved, where the name
@@ -3970,9 +4106,9 @@ def _page_citations(
         name = match[1]
         if name == name.upper() or any(begin <= start < end for begin, end in links + bound_spans):
             continue
-        target, reason, advice = member(name.upper(), page)
+        target, reason, why = member(name.upper(), page)
         # the standard's own file name, compared as written, whatever the file system's case
-        if target is None or advice or (target.name not in _listing(target.parent) and target not in targets.missing):
+        if target is None or why is not None or (target.name not in _listing(target.parent) and target not in targets.missing):
             continue
         named = _plain_run(kept, finish, targets.plain(target))
         if named is None:
@@ -3984,8 +4120,7 @@ def _page_citations(
         written = titles.get(anchor, run)
         citations.append(Citation(
             page, _line_at(shown, start), "plain", f"{name}, {run}", target, ("",), label=reason,
-            advice=(f"write the member's name in capitals and the heading's words as the heading writes them, "
-                    f"{target.stem}, {written}: the plain form names a member by its name as written"),
+            why=_Why("small", target.stem, written),
             span=match.span(1),
         ))
     # A letter written at an element is its id; its citation names the label.
@@ -4031,8 +4166,8 @@ def _members(
     where a page of the Product has that name or it is a near spelling of a
     standard's name; other capitals before a comma cite nothing.
 
-    `member(name, page)` gives (target, where, advice): the standard, the words
-    that say where it was looked for, and, for a dead citation, why it is dead. A
+    `member(name, page)` gives (target, where, why): the standard, the words
+    that say where it was looked for, and, for a dead citation, why it is dead (`_Why`), else None. A
     standard of the method's own tree that the names record lists and the tree no
     longer holds (`targets.missing`) is still the one its name names: its citations
     are dead, and `stdo retarget` moves them.
@@ -4044,7 +4179,7 @@ def _members(
     trees = _method_trees(bound)
     basis = basis_root / "standards" if basis_root is not None else None
 
-    def member(name: str, page: Path) -> tuple[Path | None, str, str]:
+    def member(name: str, page: Path) -> tuple[Path | None, str, _Why | None]:
         tree = next((tree for tree in trees if _within(page, tree)), None)
         if tree is None and len(trees) == 1:
             tree = trees[0]
@@ -4054,24 +4189,20 @@ def _members(
         elif basis is not None:
             standards, where, owner = basis, "the basis's standards", "the basis"
         else:
-            return None, BASIS_WANTED, ""
+            return None, BASIS_WANTED, None
         # a member is there by its name: one that is a symlink is the member, never followed, and a
         # citation of it is listed as not resolved (`_citations_through`)
         if (standards / f"{name}.md").is_symlink() or (standards / f"{name}.md").is_file() or (
             tree is not None and targets is not None and standards / f"{name}.md" in targets.missing
         ):
-            return standards / f"{name}.md", f"{where}/{name}.md", ""
+            return standards / f"{name}.md", f"{where}/{name}.md", None
         own = index.get(name, [])
         if own:
-            relative = os.path.relpath(own[0], page.parent)
-            return standards / f"{name}.md", where, (
-                f"{name} is no standard of {owner}; a page of this Product is cited by a relative "
-                f"Markdown link, such as [{name}, <heading>]({relative}#<anchor>)"
-            )
+            return standards / f"{name}.md", where, _Why("own-page", name, os.path.relpath(own[0], page.parent), owner)
         near = difflib.get_close_matches(name, sorted(path.stem for path in standards.glob("*.md")), n=1, cutoff=0.8)
         if near:
-            return standards / f"{name}.md", where, f"{name} is no standard of {owner}; the nearest is {near[0]}"
-        return None, "", ""
+            return standards / f"{name}.md", where, _Why("near", name, near[0], owner)
+        return None, "", None
 
     return member
 
@@ -4131,15 +4262,15 @@ _METHOD_VERSION_NAME = re.compile(r"(?i)^stdo\b")
 _POSITIONAL_POINTER = re.compile(r"^#(?:/[^/]*)*?/\d+(?:/|$)")
 
 
-def _exact_advice(
-    kind: str, value: str, segment: str, basis_values: frozenset[str], held: frozenset[str]
-) -> str:
-    """The advice that fits an exact value's case, or "" for the kind's own."""
+def _exact_advice(kind: str, value: str, method: bool, held_apart: frozenset[str]) -> str:
+    """The advice that fits an exact value's case, or "" for the kind's own: `method`, whether the scan read the
+    value as the method's release in the text it stands in (`_Scanned.method`); `held_apart`, the values a
+    binding place of this Product holds, the basis's aside."""
     if kind not in EXACT_VALUE_KINDS:
         return ""
-    if _method_release(kind, value, segment, basis_values) or _METHOD_VERSION_NAME.match(value):
+    if method or _METHOD_VERSION_NAME.match(value):
         return _METHOD_ADVICE
-    if _copies_held(kind, value, held - basis_values):
+    if _copies_held(kind, value, held_apart):
         return f"a binding place of this Product holds {value}; name that place, such as its package manifest, not the value"
     return _VERSION_ADVICE if kind == "release-version" else ""
 
@@ -4396,17 +4527,17 @@ def _dead_ids(
     shapes: dict[tuple[str, str], str],
     targets: "_Targets",
     withdrawn: frozenset[str] = frozenset(),
-) -> list[tuple[int, str, str]]:
-    """Each id citation in a page that resolves to nothing: (line, text, advice). A withdrawn id
-    is never declared again, so its advice names no way to declare it."""
+) -> list[tuple[int, str, _DeadId]]:
+    """Each id citation in a page that resolves to nothing: (line, text, cause). A withdrawn id
+    is never declared again, so its message names no way to declare it (`_dead_id_advice`)."""
     shown = _visible(text)
-    found: list[tuple[int, str, str]] = []
+    found: list[tuple[int, str, _DeadId]] = []
     labelled: set[int] = set()
 
-    def in_heading(span: tuple[int, int], line: int, advice: str) -> str:
-        # an id in text an anchor is made from: the heading's remedy, the alias first
-        reading = _anchor_reading(page, text, span, line)
-        return advice if reading is None else _heading_remedy(reading, advice, text, line, text[span[0]:span[1]])
+    def dead(form: str, ident: str, span: tuple[int, int], line: int, **facts: Any) -> _DeadId:
+        # the anchor the text it stands in makes, if any: its message gives the heading's remedy, the alias first
+        return _DeadId(form, ident, reading=_anchor_reading(page, text, span, line), written=text[span[0]:span[1]],
+                       **facts)
 
     for match in _ID_LABEL.finditer(shown):
         line = _line_at(shown, match.start())
@@ -4427,13 +4558,8 @@ def _dead_ids(
         writing = [anchor for anchor in under if f"{anchor}({letter})" in anchors]
         if len(writing) == 1:
             continue
-        where = under[0] + (f" and the sections under its heading, {', '.join(under[1:])}," if under[1:] else "")
-        found.append((line, f"{ident} ({letter})", in_heading(match.span(), line, (
-            f"cite a label the section {ident} opens writes, or the element's own id: {where} "
-            f"{'write no' if len(under) > 1 else 'writes no'} label ({letter}) at an element"
-            if not writing else
-            f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
-            f"the sections {', '.join(writing)} each write ({letter})"))))
+        found.append((line, f"{ident} ({letter})",
+                      dead("label", ident, match.span(), line, letter=letter, under=tuple(under), writing=tuple(writing))))
     # An id inside a link is cited by the link, which the link check resolves.
     parsed = _page.of(text).structure
     linked = [(link.start, link.end) for link in parsed.links]
@@ -4450,18 +4576,14 @@ def _dead_ids(
         if ident in withdrawn and (line, ident) in declaring:
             continue
         if ident in withdrawn:
-            found.append((line, ident, in_heading(match.span(1), line, (
-                f"cite an id a page declares: {ident} was withdrawn, as the names record lists, and an id "
-                "once withdrawn is never declared again"))))
+            found.append((line, ident, dead("withdrawn", ident, match.span(1), line)))
             continue
         example = shapes.get(_id_shape(ident))
         if example is None:
             # a form whose every id is withdrawn names no nearest declared id
             near = _near_shape(ident, {shape: one for shape, one in shapes.items() if one not in withdrawn}, known)
             if near is not None:
-                found.append((line, ident, in_heading(match.span(1), line, (
-                    f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
-                    f"letter from a declared form; the nearest declared id is {near}"))))
+                found.append((line, ident, dead("near", ident, match.span(1), line, other=near)))
             continue
         block = items.get(line)
         opening = text[block.start : text.find("\n", block.start) % (len(text) + 1)] if block else ""
@@ -4470,16 +4592,46 @@ def _dead_ids(
             # a list item that opens with the id declares it only as `- ID: words`
             marker = text[text.rfind("\n", 0, block.start) + 1 : block.start]
             form = f"{marker}{ident}: {item[1].strip()}".rstrip()
-            found.append((line, ident, in_heading(match.span(1), line, (
-                f"write the list item as `{form.strip()}`, the form that declares an id at a list item, its id "
-                f"followed by a colon; or cite an id a page declares: no page of this Product declares {ident}, "
-                f"an id of the form of {example}"))))
+            found.append((line, ident, dead("item", ident, match.span(1), line, other=form.strip(), example=example)))
             continue
-        found.append((line, ident, in_heading(match.span(1), line, (
-            f"cite an id a page declares, or declare this one at its element, a heading, a list item "
-            f"or a table's Id column: no page of this Product declares {ident}, an id of the form of {example}"))))
-    found.sort()
+        found.append((line, ident, dead("undeclared", ident, match.span(1), line, example=example)))
+    found.sort(key=lambda item: item[:2])
     return found
+
+
+def _dead_id_advice(cause: _DeadId, text: str | None, line: int) -> str:
+    """The message of a dead id citation at `line`, by its form; in text an anchor is made from, the heading's
+    remedy, the alias first (`_heading_remedy`), which reads the citing page's `text`."""
+    ident = cause.ident
+    match cause.form:
+        case "label":
+            under, writing, letter = cause.under, cause.writing, cause.letter
+            if writing:
+                advice = (f"give each label under {ident}'s heading its own letter, or cite the element's own id: "
+                          f"the sections {', '.join(writing)} each write ({letter})")
+            else:
+                where = under[0] + (f" and the sections under its heading, {', '.join(under[1:])}," if under[1:] else "")
+                advice = (f"cite a label the section {ident} opens writes, or the element's own id: {where} "
+                          f"{'write no' if len(under) > 1 else 'writes no'} label ({letter}) at an element")
+        case "withdrawn":
+            advice = (f"cite an id a page declares: {ident} was withdrawn, as the names record lists, and an id "
+                      "once withdrawn is never declared again")
+        case "near":
+            advice = (f"cite an id a page declares: no page of this Product declares {ident}, whose form is one "
+                      f"letter from a declared form; the nearest declared id is {cause.other}")
+        case "item":
+            advice = (f"write the list item as `{cause.other}`, the form that declares an id at a list item, its id "
+                      f"followed by a colon; or cite an id a page declares: no page of this Product declares {ident}, "
+                      f"an id of the form of {cause.example}")
+        case "undeclared":
+            advice = (f"cite an id a page declares, or declare this one at its element, a heading, a list item "
+                      f"or a table's Id column: no page of this Product declares {ident}, an id of the form of "
+                      f"{cause.example}")
+        case _:
+            raise TypeError(f"no message is written for a dead id of the form {cause.form!r}")
+    if cause.reading is None:
+        return advice
+    return _heading_remedy(cause.reading, advice, text, line, cause.written)
 
 
 def _id_token(idents: Iterable[str]) -> re.Pattern[str]:
@@ -5265,17 +5417,20 @@ def _named_subsection(line: str, after: int, member: str, basis_root: Path | Non
     return ""
 
 
-def _located_advice(
-    breach: Breach, line: str, heading_map: dict[tuple[str, str], tuple[str, str]] | None, repository: str,
-    basis_root: Path | None = None, page: Path | None = None, moved: Any = None, following: str = "",
-    preceding: str = "",
-) -> Breach:
-    """A section number, a numbered anchor or a release version given the advice its place
-    asks: a link into a release of the method is told to cite the standard in plain words,
-    by the heading the basis's map gives; a release version inside such a link is the
-    method's; a section number is given the heading the line names after it, or the one the
-    map gives, and a number on a line that names no member is told so."""
-    if breach.kind == "section-number" and heading_map is not None and not breach.advice:
+def _located(breach: Breach, advice: str, guess: bool, before: Before) -> tuple[str, bool]:
+    """A scan report's or a namesake link's words and guess, given what its place in the Product asks: a link
+    into a release of the method is told to cite the standard in plain words, by the heading the basis's map
+    gives; a release version inside such a link is the method's, and no guess; a section number is given the
+    heading the line names after it, or the one the map gives, and a number on a line that names no member is
+    told so. A report the check did not place on a page of the Product, as a caller of `scan_page` alone makes,
+    keeps its words: nothing says where it stands. No cause gives a section number words of its own."""
+    if before.path is None:
+        return advice, guess
+    heading_map, repository, basis_root = before.heading_map, before.repository, before.basis_root
+    page, moved = before.path, before.moved
+    if breach.kind == "section-number" and heading_map is not None:
+        line = before.line_text(breach.line)
+        following, preceding = before.around(breach.line)
         number = re.search(r"\d+(?:\.\d+)*[A-Z]?", breach.text)
         if breach.span is not None:
             # the number's own occurrence, where the scan found it on the line; one that wraps runs to its end
@@ -5291,10 +5446,10 @@ def _located_advice(
             line = member_before[1] + " " + line
             at, after = at + len(member_before[1]) + 1, after + len(member_before[1]) + 1
         if not re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", line):
-            return replace(breach, advice=(
+            return (
                 f"{KINDS['section-number']}, with the member's name: the line names no member, so its number "
                 "names no section a reader can find"
-            ))
+            ), guess
         # The number is the section of one member: the one its own text names, as in
         # "TICKETS 4.3", else the member named nearest before it on the line, else the nearest
         # after it. No other member's heading is given for it.
@@ -5302,39 +5457,39 @@ def _located_advice(
                    if any(member == match[0] for member, _ in heading_map)]
         own = re.match(r"([A-Z][A-Z0-9_]{2,})\b", breach.text)
         position = (at if at >= 0 else len(line)) + (number.start() if number else 0)
-        before = [name for start, name in members if start < position]
+        earlier = [name for start, name in members if start < position]
         if own and any(name == own[1] for _, name in members):
             named = [own[1]]
-        elif before:
-            named = before[-1:]
+        elif earlier:
+            named = earlier[-1:]
         else:
             named = [name for start, name in members if start >= position][:1]
         if not number or not named:
-            return breach
+            return advice, guess
         top = number[0].split(".")[0]
         for name in named:
             place = _mapped_number(heading_map, name, number[0])
             words = _named_subsection(line + "\n" + following, after, name, basis_root)
             if words and f"{name}, {words}" != place:
                 # the line's own words name a heading the member holds now: the better target
-                return replace(breach, advice=(
+                return (
                     f"{KINDS['section-number']}: {name}, {words}, the heading the line names after the number"
-                ))
+                ), guess
             if place:
-                return replace(breach, advice=(
+                return (
                     f"{KINDS['section-number']}: {place}, as the basis's {HEADING_MAP} gives the present "
                     f"heading of {name}'s earlier numbered heading {number[0]}"
-                ))
+                ), guess
             # a number below a mapped heading, such as 2.4 where the earlier release numbered only
             # 2: the map gives the section and holds no row for the part
             place = _mapped_number(heading_map, name, top) if "." in number[0] else None
             if place:
-                return replace(breach, advice=(
+                return (
                     f"{KINDS['section-number']}: {name}'s earlier numbered heading {top} is now {place}, as "
                     f"the basis's {HEADING_MAP} gives; the earlier release has no heading numbered "
                     f"{number[0]}, so cite the part by its own heading's words within that section"
-                ))
-        return breach
+                ), guess
+        return advice, guess
     if breach.kind == "numbered-anchor":
         link = _METHOD_STANDARD_LINK.search(breach.text)
         written, _, fragment = breach.text.strip("<>").partition("#")
@@ -5349,12 +5504,12 @@ def _located_advice(
         if standard is not None:
             # a link that named a standard from the method's own tree, where the Product holds no such page
             mapped = (heading_map or {}).get((target.stem, fragment))
-            return replace(breach, advice=(
+            return (
                 "cite the standard in plain words, "
                 + (f"{mapped[0]}, as the basis's {HEADING_MAP} gives it" if mapped else f"{target.stem}, <heading words>"
                    + (_MAP_NOTE if heading_map is not None else ""))
                 + f": the link names {target.name}, a standard of the method, from a place the Product does not hold"
-            ))
+            ), guess
         if link and _method_address(breach.text, repository):
             mapped = (heading_map or {}).get((link[1], link[2]))
             advice = (
@@ -5365,27 +5520,27 @@ def _located_advice(
                 advice += ", as the basis's " + HEADING_MAP + " gives it"
             elif heading_map is not None and _MAP_ANCHOR.match(link[2]):
                 advice += _MAP_NOTE
-            return replace(breach, advice=advice)
+            return advice, guess
     if breach.kind == "version-in-name" and repository and _method_paths(breach.text, repository):
         member = re.search(r"/standards/([A-Z][A-Z0-9_]*)\.md(?:#([\w-]+))?", breach.text)
         heading = "<heading words>"
         if member and member[2] and basis_root is not None:
             heading = _standard_titles(basis_root / "standards" / f"{member[1]}.md").get(member[2], heading)
         cite = f"{member[1]}, {heading}" if member else "<MEMBER>, <heading words>"
-        return replace(breach, advice=(
+        return (
             "a link into the method's repository names a revision of it that the basis does not bind, and "
             f"its anchors move; cite the standard in plain words, {cite}"
-        ))
-    if breach.kind == "release-version" and breach.advice != _METHOD_ADVICE:
+        ), guess
+    if breach.kind == "release-version" and not _method_named(breach):
         # the token that holds the version's own occurrence where the scan found it at one place
         # (`Breach.span`), else each token that holds its text
-        tokens = [token for token in re.finditer(r"\S+", line)
+        tokens = [token for token in re.finditer(r"\S+", before.line_text(breach.line))
                   if breach.span is None or token.start() <= breach.span[0] and breach.span[1] <= token.end()]
         for token in (token.group(0) for token in tokens):
             if breach.text in token and _method_address(token, repository) and "/" in token:
                 # the address names whose version it is: the message says so, and the report stays a note
-                return replace(breach, advice=_METHOD_ADVICE, guess=False)
-    return breach
+                return _METHOD_ADVICE, False
+    return advice, guess
 
 
 def _dead_advice(
@@ -5481,6 +5636,34 @@ def _rooted_advice(citation: Citation, resolves: bool) -> str:
     return f"write the path from this page, {_in_form(citation, _url_path(relative) + written[cut:])}: " + why
 
 
+def _why_reason(why: _Why) -> str:
+    """Why text written as a link cites nothing, the reason alone, which follows a remedy of another cause."""
+    if why.form != "written":
+        raise TypeError(f"a reason alone is written for text written as a link, not {why.form!r}")
+    return ("as written it is no link, since a link's destination holds a space only inside angle brackets, so it "
+            "renders as plain text and cites nothing")
+
+
+def _why_advice(why: _Why) -> str:
+    """The message of a citation whose reading knows why it cannot resolve, by the reason's form."""
+    match why.form:
+        case "written":
+            return (f"write the destination in angle brackets, [{why.name}]({markdown_destination(why.words)}): "
+                    + _why_reason(why))
+        case "own-page":
+            return (f"{why.name} is no standard of {why.place}; a page of this Product is cited by a relative "
+                    f"Markdown link, such as [{why.name}, <heading>]({why.words}#<anchor>)")
+        case "near":
+            return f"{why.name} is no standard of {why.place}; the nearest is {why.words}"
+        case "lower":
+            return (f"write the heading's words as the heading writes them, capitals included, {why.name}, "
+                    f"{why.words}: the plain form names a heading by its words as written")
+        case "small":
+            return (f"write the member's name in capitals and the heading's words as the heading writes them, "
+                    f"{why.name}, {why.words}: the plain form names a member by its name as written")
+    raise TypeError(f"no message is written for a citation's reason of the form {why.form!r}")
+
+
 # Where the names record read does not list a gone Markdown page (`_Moved.unknown`): what the check knows. A page
 # never there and a page another run already moved, whose move the record holds, look alike to it.
 _NO_MOVE_KNOWN = " and the names record does not list it, so no move of it is known"
@@ -5505,13 +5688,13 @@ def _dead_reason(
     where = (moved(citation, True) if by_hand else moved(citation)) if moved is not None else ""
     target = citation.target
     exists = targets.exists(target) if targets is not None else _exists(target, root)
-    if citation.advice:
+    if citation.why is not None:
         if citation.shape != "written" or exists:
-            return citation.advice
+            return _why_advice(citation.why)
         # text written as a link to a page that is not there: the remedy of the link it is written as,
         # whose printed link is a link and whose command writes one, never the gone page in angle brackets
-        return (_dead_reason(replace(citation, advice=""), root, basis_root, moved, heading_map) + "; "
-                + citation.advice.partition(": ")[2])
+        return (_dead_reason(replace(citation, why=None), root, basis_root, moved, heading_map) + "; "
+                + _why_reason(citation.why))
     if basis_root is not None and _within(target, basis_root):
         place = "the basis's " + target.relative_to(basis_root).as_posix()
     else:
@@ -5683,6 +5866,100 @@ def _placed_namesake_advice(citation: Citation, root: Path, targets: "_Targets")
         f"#{anchor} is the anchor of a heading named as #{base} is, numbered by its place among them, and an insert "
         "or a reorder above it gives the anchor to another of them",
     )
+
+
+def _method_named(report: Breach) -> bool:
+    """Whether a scan report's value is the method's release, as the scan read it in its text or by the method's
+    name before it: its message is the method's (`_METHOD_ADVICE`), and no place makes it another's."""
+    cause = report.cause
+    return isinstance(cause, _Scanned) and report.kind in EXACT_VALUE_KINDS and (
+        cause.method or _METHOD_VERSION_NAME.match(report.text) is not None)
+
+
+@dataclass(slots=True)
+class Before:
+    """What the check read before a report's message, which `remedy` reads: the run's facts, and the page the
+    report stands on with the paragraphs around its lines, each read once where a message reads it. `path` None
+    is a report no page of the Product places, as a caller of `scan_page` alone makes."""
+
+    root: Path | None = None
+    # the values a binding place of this Product holds, the basis's aside
+    held_apart: frozenset[str] = frozenset()
+    heading_map: dict[tuple[str, str], tuple[str, str]] | None = None
+    repository: str = ""
+    basis_root: Path | None = None
+    moved: Any = None
+    targets: Any = None
+    # the Product Definition as a command's word, and each name's holders, for the names record's messages
+    definition: str = ""
+    holders: dict[str, list[str]] = field(default_factory=dict)
+    path: Path | None = None
+    page: Any = None
+    paragraphs: dict[int, tuple[str, str]] = field(default_factory=dict)
+
+    def on(self, path: Path, page: "_page.Page") -> "Before":
+        """This state on one page of the Product, its paragraphs not yet read."""
+        return replace(self, path=path, page=page, paragraphs={})
+
+    def line_text(self, number: int) -> str:
+        lines = self.page.lines if self.page is not None else []
+        return lines[number - 1] if 0 < number <= len(lines) else ""
+
+    def around(self, number: int) -> tuple[str, str]:
+        """The paragraph after line `number` and the line before it in its paragraph, read once for each line."""
+        if number not in self.paragraphs:
+            self.paragraphs[number] = (_paragraph_after(self.page, number), _paragraph_before(self.page, number))
+        return self.paragraphs[number]
+
+
+def remedy(report: Breach, before: Before) -> str:
+    """The message of one report: the one function every message of the check is written by, the text report's
+    and `--json`'s alike, from the report's cause and the state the check read before it. It has a case for each
+    cause (`Cause`) and raises on any other value, a defect of the manager. It decides no class: a note's
+    message opens by saying it is one, as its finder decides (`_is_note`)."""
+    cause, guess = report.cause, report.guess
+    match cause:
+        case _Scanned():
+            advice = (_exact_advice(report.kind, report.text, cause.method, before.held_apart)
+                      or _position_advice(report.kind, report.text))
+            advice, guess = _located(report, advice, guess, before)
+        case _NumberedHeading():
+            advice = _numbered_heading_advice(before.page, report.line) if before.page is not None else ""
+        case _OwnCitation():
+            advice = _own_citation_advice(cause)
+        case _Dead():
+            advice = _citation_remedy(cause.citation, before.targets, before.root, before.basis_root, before.moved,
+                                      before.heading_map)
+        case _Namesake():
+            advice = (_first_namesake_advice if cause.first else _placed_namesake_advice)(
+                cause.citation, before.root, before.targets)
+            # a namesake link is a numbered anchor: where it names a standard of the method, its place says so
+            advice, guess = _located(report, advice, guess, before)
+        case _DeadId():
+            advice = _dead_id_advice(cause, before.page.text if before.page is not None else None, report.line)
+        case _Double(first=None):
+            advice = (f"give this element a new id, one no page declares and the names record does not list: "
+                      f"{report.text} was withdrawn, as the names record lists, and an id once withdrawn is never "
+                      "declared again")
+        case _Double():
+            advice = (f"cite it here, in a list item as `- {report.text},`, and declare it once, at its element: "
+                      f"{report.text} is declared also at {_shown(cause.first, before.root)}:{cause.at}")
+        case _GonePage():
+            advice = _gone_advice(before.definition, before.holders, cause.page, mentions=cause.mentions,
+                                  headings=cause.headings, colliding=cause.colliding)
+        case _GoneName():
+            advice = _gone_advice(before.definition, before.holders, cause.page, cause.name)
+        case _GoneId():
+            advice = _gone_advice(before.definition, before.holders, "", ident=cause.ident)
+        case _GoneBasis():
+            advice = _gone_advice(before.definition, before.holders, _BASIS_KEY + cause.standard, cause.name)
+        case _:
+            raise TypeError(f"no message is written for the cause {cause!r} of the report at {report.path}:"
+                            f"{report.line}")
+    advice = advice or KINDS[report.kind]
+    if not report.note:
+        return advice
+    return NOTE_LEAD + (_NOTE_DOUBT.get(report.kind, _NOTE_PLACE) if guess else "") + advice
 
 
 class WriteFailure(StdoError):
@@ -6159,14 +6436,16 @@ def _word(value: str) -> str:
 
 
 def _gone_advice(
-    bound: Surfaces, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "",
-    mentions: list[str] | None = None, headings: list[str] | None = None, colliding: list[str] | None = None,
+    definition: str, holders: dict[str, list[str]], page: str, name: str = "", ident: str = "",
+    mentions: Iterable[str] = (), headings: Iterable[str] = (), colliding: Iterable[tuple[str, str]] = (),
 ) -> str:
-    """The remedy that costs least for a name the record lists and the pages no longer hold. A
-    heading whose words name a gone page, and whose rewrite in any words with its anchor as an alias
-    would take or move an address, is listed apart, the collision named; a repeated heading's
-    numbered anchor is not given as an alias where the page holds its words."""
-    definition = _word(_shown(bound.definition, bound.root))
+    """The remedy that costs least for a name the record lists and the pages no longer hold, `definition` the
+    Product Definition as a command's word. A heading whose words name a gone page, and whose rewrite in any
+    words with its anchor as an alias would take or move an address, is listed apart, the collision named; a
+    repeated heading's numbered anchor is not given as an alias where the page holds its words."""
+    mentions, headings = list(mentions), list(headings)
+    colliding = [f"{place}, {change}" if change.startswith("where ") else f"{place}, where {change}"
+                 for place, change in colliding]
     if not name and not ident and (mentions or headings or colliding):
         # a page that pages still name in forms the check does not read, or in text an anchor is made
         # from, which no command rewrites: `stdo retarget` keeps it here until they are rewritten by
@@ -6791,25 +7070,19 @@ def check_references(
 
     # An id is declared once in its Product's tree: each declaration after the first is
     # reported where it stands.
-    doubles: dict[Path, list[tuple[int, str, str, bool, str]]] = {}
+    doubles: dict[Path, list[tuple[int, str, str, bool, _Double]]] = {}
     trees = _Trees(bound.root)
     for ident, where in pages.declarations.items():
         firsts: dict[Path, tuple[Path, int]] = {}
         for holder, line in where:
             tree = trees(holder)
             if ident in withdrawn and tree == trees.root:
-                doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
-                    f"give this element a new id, one no page declares and the names record does not list: "
-                    f"{ident} was withdrawn, as the names record lists, and an id once withdrawn is never "
-                    "declared again")))
+                doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, _Double()))
                 continue
             if tree not in firsts:
                 firsts[tree] = (holder, line)
                 continue
-            first, at = firsts[tree]
-            doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, (
-                f"cite it here, in a list item as `- {ident},`, and declare it once, at its element: "
-                f"{ident} is declared also at {_shown(first, bound.root)}:{at}")))
+            doubles.setdefault(holder, []).append((line, "double-declaration", ident, False, _Double(*firsts[tree])))
 
     # The names record: what the pages held when it was written. A name it lists that the pages
     # no longer hold is reported at the record, binds a plain citation that carries it, and
@@ -6830,6 +7103,10 @@ def check_references(
                    record is not None and not record.problem,
                    {path for _, path in bound.surfaces} | {page for page, _ in bound.located})
     declared_pattern = _declared_pattern(declared)
+    # what each message reads (`remedy`), set on each page as it is read
+    before = Before(root=bound.root, held_apart=frozenset(held) - bound.basis_values, heading_map=heading_map,
+                    repository=bound.method_repository, basis_root=basis_root, moved=moved, targets=targets,
+                    definition=_word(_shown(bound.definition, bound.root)))
     breaches: list[Breach] = []
     places: dict[str, list[str]] = {}
     for path, text in texts.items():
@@ -6839,7 +7116,6 @@ def check_references(
         if place in SKIPPED_PLACES:
             continue
         read = _page.of(text)
-        lines = read.lines
         if path.suffix.lower() in _MARKDOWN_SUFFIXES:
             # an alias that is another heading's name leaves a citation of it two headings
             collisions = _alias_collisions(read)
@@ -6887,25 +7163,22 @@ def check_references(
             # each citation once: a dead citation, a link from `/` among them, or a breach of the
             # anchor it names, or listed where its fragment is a placeholder, or resolved
             found.extend(
-                Breach(
-                    shown, citation.line, "dead-citation", citation.text, False,
-                    _citation_remedy(citation, targets, bound.root, basis_root, moved, heading_map), "citation",
-                )
+                Breach(shown, citation.line, "dead-citation", citation.text, False, _Dead(citation), "citation")
                 for citation in citations
                 if citation.rooted or not targets.resolves(citation)
             )
             # a link to the anchor a repeated heading has by its place among its namesakes
             found.extend(
-                Breach(shown, citation.line, "numbered-anchor", citation.text, False,
-                       _placed_namesake_advice(citation, bound.root, targets), "citation")
+                Breach(shown, citation.line, "numbered-anchor", citation.text, False, _Namesake(citation, False),
+                       "citation")
                 for citation in citations
                 if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
             )
             # a link to the anchor the first of them has, which an insert above gives to another
             found.extend(
-                Breach(shown, citation.line, "numbered-anchor", citation.text, False,
-                       _first_namesake_advice(citation, bound.root, targets), "citation")
+                Breach(shown, citation.line, "numbered-anchor", citation.text, False, _Namesake(citation, True),
+                       "citation")
                 for citation in citations
                 if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.first.get(citation.target, {})
@@ -6928,21 +7201,15 @@ def check_references(
             wanting += sum(item["reason"] == BASIS_WANTED for item in ambiguous)
             if path.suffix.lower() in _MARKDOWN_SUFFIXES:
                 found.extend(
-                    Breach(shown, line, "dead-citation", cited, False, advice, "citation")
-                    for line, cited, advice in _dead_ids(text, path, skip, elements, known, shapes, targets, withdrawn)
+                    Breach(shown, line, "dead-citation", cited, False, cause, "citation")
+                    for line, cited, cause in _dead_ids(text, path, skip, elements, known, shapes, targets, withdrawn)
                 )
         found.extend(Breach(shown, *item, "declaration") for item in doubles.get(path, ()))
-        # the paragraph around a line, read once for each line a breach stands on: a long line holds
-        # many breaches, and each read copies the line
-        around: dict[int, tuple[str, str]] = {}
-        located: list[Breach] = []
+        # each report's message, written once, while its page is read: the paragraph around a line is read
+        # once for each line a message reads it at, since a long line holds many reports
+        here = before.on(path, read)
         for breach in found:
-            if breach.line not in around:
-                around[breach.line] = (_paragraph_after(read, breach.line), _paragraph_before(read, breach.line))
-            located.append(_located_advice(
-                breach, lines[breach.line - 1] if 0 < breach.line <= len(lines) else "",
-                heading_map, bound.method_repository, basis_root, path, moved, *around[breach.line]))
-        found = located
+            breach.message = remedy(breach, here)
         found.sort(key=lambda breach: breach.line)
         breaches.extend(found)
 
@@ -6975,7 +7242,8 @@ def check_references(
             return [(path, citation) for path in _mention_pages(bound, pages) for citation in citations_of(path)
                     if citation.target == old and moved.anchor_reading(citation)]
 
-        def gone_page_advice(page: str) -> str:
+        def gone_page(page: str) -> _GonePage:
+            # the places a hand edit rewrites for a gone page: what its message lists
             old = Path(os.path.normpath(bound.root / page))
             mentions = []
             headings: dict[tuple[Path, int, str], str] = {}
@@ -6997,11 +7265,12 @@ def check_references(
                 change, _ = _address_change(read, line, None, reading)
                 change = change or _written_collisions(read, line, written, reading)
                 place = f"{_shown(path, bound.root)}:{line}"
-                (colliding if change else clean).append(
-                    place if not change else f"{place}, {change}" if change.startswith("where ") else f"{place}, where {change}")
-            return _gone_advice(bound, holders, page, mentions=[
-                f"{_shown(path, bound.root)}:{line}" for path, line in mentions
-            ], headings=clean, colliding=colliding)
+                if change:
+                    colliding.append((place, change))
+                else:
+                    clean.append(place)
+            return _GonePage(page, tuple(f"{_shown(path, bound.root)}:{line}" for path, line in mentions), tuple(clean),
+                             tuple(colliding))
 
         held, ids = _held_names(bound, pages, targets)
         # the ids `record-names` would withdraw: no breach at the record, but the record is not current
@@ -7011,24 +7280,27 @@ def check_references(
             f"{page}#{name}" for page, name in gone.names if chosen(Path(os.path.normpath(bound.root / page)))
         ] + ([] if selected else [f"{standard}#{name}" for standard, name in gone.basis]), store)
         found = [
-            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page_advice(page),
+            Breach(record_shown, record.lines.get((page, ""), 1), "dead-citation", page, False, gone_page(page),
                    "names-record")
             for page in gone.pages if chosen(Path(os.path.normpath(bound.root / page)))
         ] + [
             Breach(record_shown, record.lines.get((page, name), 1), "dead-citation", f"{page}#{name}", False,
-                   _gone_advice(bound, holders, page, name), "names-record")
+                   _GoneName(page, name), "names-record")
             for page, name in gone.names
             if chosen(Path(os.path.normpath(bound.root / page))) and f"{page}#{name}" not in droppable
         ] + [
-            Breach(record_shown, record.lines.get(("", ident), 1), "dead-citation", ident, False,
-                   _gone_advice(bound, holders, "", ident=ident), "names-record")
+            Breach(record_shown, record.lines.get(("", ident), 1), "dead-citation", ident, False, _GoneId(ident),
+                   "names-record")
             for ident in gone.ids if not selected and ident not in withdrawable
         ] + [
             Breach(record_shown, record.lines.get((_BASIS_KEY + standard, name), 1), "dead-citation",
-                   f"{standard}#{name}", False, _gone_advice(bound, holders, _BASIS_KEY + standard, name),
-                   "names-record")
+                   f"{standard}#{name}", False, _GoneBasis(standard, name), "names-record")
             for standard, name in gone.basis if not selected and f"{standard}#{name}" not in droppable
         ]
+        # the record's messages read each name's holders; no page of the Product places them
+        at_record = replace(before, holders=holders)
+        for breach in found:
+            breach.message = remedy(breach, at_record)
         breaches.extend(sorted(found, key=lambda breach: breach.line))
         # current: the record lists every name the pages hold now, and no id `record-names` would withdraw
         # or name it would drop
@@ -7319,8 +7591,8 @@ def _cited_page(
         and (candidate.name == path or _shown(candidate, bound.root).endswith("/" + path.lstrip("./"))
              or (not Path(path).suffix and candidate.stem == path))
     )
-    standard, where, advice = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", "")
-    if standard is not None and advice:
+    standard, where, why = member(Path(path).stem, bound.definition) if "/" not in path else (None, "", None)
+    if standard is not None and why is not None:
         standard = None
     if _through_symlink(direct, bound.root):
         # not followed: absent, listed by the citations of it the check reads, else an error

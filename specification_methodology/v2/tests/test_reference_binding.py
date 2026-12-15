@@ -3021,7 +3021,9 @@ class SamePageCitations(unittest.TestCase):
             (13, "ordinal", "Exact fees above"),
             (14, "ordinal", "Fee bands for visitors below"),
         ])
-        advice = {breach.line: breach.instead for breach in scan_page(self.PAGE)}
+        # a report of the scan alone, which no page of a Product places: its message from its cause alone
+        advice = {breach.line: reference_binding.remedy(breach, reference_binding.Before())
+                  for breach in scan_page(self.PAGE)}
         self.assertIn("[Fee bands for visitors](#fee-bands-for-visitors)", advice[11])
         self.assertIn("[Intake](#intake)", advice[12])
         self.assertIn('<a id="exact-fees"></a>', advice[13])
@@ -3043,7 +3045,7 @@ class SamePageCitations(unittest.TestCase):
             (14, "ordinal", "Exact fees above"),
             (15, "ordinal", "Fee bands for visitors below"),
         ])
-        advice = {breach.line: breach.instead for breach in breaches}
+        advice = {breach.line: reference_binding.remedy(breach, reference_binding.Before()) for breach in breaches}
         self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[12])
         self.assertIn("[Visitor surcharge](#visitor-surcharge)", advice[15])
         words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
@@ -6881,6 +6883,277 @@ class LinkSyntax(unittest.TestCase):
 
 
 
+class MessageFunction(unittest.TestCase):
+    """T-013 item 6 (F12): detection records each report's cause and writes no words; one function, `remedy`,
+    writes every message from the cause and the state the check read before it, a case for each cause, and the
+    text report and --json print that one message. Each branch's words are pinned here as they were written at
+    detection before the cause was typed."""
+
+    rb = reference_binding
+    NAMES = {"_Scanned", "_NumberedHeading", "_OwnCitation", "_Dead", "_Namesake", "_DeadId", "_Double",
+             "_GonePage", "_GoneName", "_GoneId", "_GoneBasis"}
+
+    def message(self, cause: object, kind: str = "dead-citation", text: str = "FEE-009", finder: str = "citation",
+                guess: bool = False, line: int = 3, before: object = None) -> str:
+        report = self.rb.Breach("p.md", line, kind, text, False, cause, finder, guess)
+        return self.rb.remedy(report, before if before is not None else self.rb.Before())
+
+    def test_every_cause_has_a_case_and_any_other_value_raises(self) -> None:
+        causes = set(self.rb.Cause.__args__)
+        self.assertEqual({cause.__name__ for cause in causes}, self.NAMES)
+        source = __import__("inspect").getsource(self.rb.remedy)
+        for cause in causes:
+            self.assertIn(f"case {cause.__name__}(", source)
+
+        class Unhandled:
+            pass
+
+        with self.assertRaisesRegex(TypeError, "no message is written for the cause"):
+            self.message(Unhandled())
+        with self.assertRaisesRegex(TypeError, "dead id of the form 'other'"):
+            self.message(self.rb._DeadId("other", "FEE-009"))
+        with self.assertRaisesRegex(TypeError, "citation's reason of the form 'other'"):
+            self.rb._why_advice(self.rb._Why("other", "x"))
+        # a report read before its message is written is a defect, never a message
+        report = self.rb.Breach("p.md", 1, "dead-citation", "x", False, self.rb._GoneId("x"), "citation")
+        with self.assertRaisesRegex(ValueError, "no message is written"):
+            report.as_dict()
+
+    def test_an_unhandled_cause_stops_the_check_as_a_defect_of_the_manager(self) -> None:
+        from unittest import mock
+
+        class Unhandled:
+            pass
+
+        scan = self.rb.scan_page
+
+        def scanning(text: str, **options: Any) -> list[Any]:
+            found = scan(text, **options)
+            return found + [self.rb.Breach(options.get("shown", ""), 1, "ordinal", "x", False, Unhandled(), "text")]
+
+        with tempfile.TemporaryDirectory() as temporary:
+            definition = product(Path(temporary))
+            with mock.patch.object(self.rb, "scan_page", scanning), contextlib.redirect_stderr(io.StringIO()):
+                code, output = run_main_as_found("check-references", "--definition", str(definition), "--json")
+        self.assertEqual(code, 2, output)
+        self.assertIn("a defect of the manager, not of the Product, so nothing is judged: TypeError: no message is "
+                      "written for the cause", output)
+
+    def test_each_scan_report_shares_its_cause(self) -> None:
+        text = ("# Notes\n\n## 1. Scope\n\nThe tool v1.2.3 and v2.0.1 and the first row and the second row.\n"
+                "See section 2.4 and section 3.1.\n")
+        found = scan_page(text, page=Path("notes.md"))
+        self.assertGreater(len(found), 5)
+        shared = {id(self.rb._SCANNED), id(self.rb._SCANNED_METHOD), id(self.rb._NUMBERED_HEADING)}
+        self.assertTrue(all(id(report.cause) in shared for report in found), [report.cause for report in found])
+        self.assertEqual([report.message for report in found], [""] * len(found))  # written by the check, once
+
+    def test_each_branch_writes_its_words(self) -> None:
+        rb, lead = self.rb, self.rb.NOTE_LEAD
+        version = ("a third party's version lives in its binding place, a package manifest or the page "
+                   "what.dependencies locates, and this Product's own version in its package manifest; name the "
+                   "place, not the value")
+        method = ("the method's release is named only at the basis, constitution.stdo of the Product Definition; "
+                  "call it the basis, or cite its standard by name")
+        doubt = "the check cannot tell from the words whose version this is; if the Product depends on it, "
+        place = "the check cannot tell from the words whether this cites a place; if it does, "
+        scanned = [
+            (rb._SCANNED, "release-version", "v1.2.3", False, lead + version),
+            (rb._SCANNED, "release-version", "v1.2.3", True, lead + doubt + version),
+            (rb._SCANNED_METHOD, "release-version", "v1.2.3", True, lead + doubt + method),
+            (rb._SCANNED, "release-version", "stdo v1.2.3", False, lead + method),
+            (rb._SCANNED, "ordinal", "the first row", True, lead + place + rb.KINDS["ordinal"]),
+            (rb._SCANNED, "ordinal", "item (b)", False, lead + rb._LABEL_ADVICE),
+        ]
+        for cause, kind, text, guess, words in scanned:
+            with self.subTest(kind=kind, text=text, guess=guess, cause=cause):
+                self.assertEqual(self.message(cause, kind, text, "text", guess), words)
+        self.assertEqual(self.message(rb._SCANNED, "release-version", "4.5.6", "text", False,
+                                      before=rb.Before(held_apart=frozenset({"4.5.6"}))),
+                         lead + "a binding place of this Product holds 4.5.6; name that place, such as its package "
+                         "manifest, not the value")
+        self.assertEqual(self.message(rb._SCANNED, "numbered-anchor", '<a id="2-notes"></a>', "anchor"),
+                         "remove this alias and cite the heading by its present anchor: a heading names its section "
+                         "without a number, so a numbered anchor is kept as no alias")
+        # a numbered heading: the rule's words, or, where its words alone are another heading's, words no other holds
+        alone = rb.Before(page=page_model.of("# Notes\n\n## 1. Scope\n\nText.\n"))
+        self.assertEqual(self.message(rb._NUMBERED_HEADING, "numbered-heading", "## 1. Scope", "heading",
+                                      before=alone), rb.KINDS["numbered-heading"])
+        taken = rb.Before(page=page_model.of("# Notes\n\n## 1. Scope\n\n## Scope\n\nText.\n"))
+        words = self.message(rb._NUMBERED_HEADING, "numbered-heading", "## 1. Scope", "heading", before=taken)
+        self.assertTrue(words.startswith(rb.KINDS["numbered-heading"] + ", in words no other heading of the page "
+                                         "holds: written without its number, as Scope, "), words)
+        own = [
+            (rb._OwnCitation("Intake", "intake", True, True), "ordinal", place,
+             "cite this page's heading by a same-page link, [Intake](#intake), which the check resolves and an alias "
+             "keeps through a rename; a direction names a place an edit moves"),
+            (rb._OwnCitation("Intake", "intake", True, False), "unlinked-citation",
+             "the check cannot tell from the words whether this cites the heading; if it does, ",
+             "cite this page's heading by a same-page link, [Intake](#intake), which the check resolves and an alias "
+             "keeps through a rename"),
+            (rb._OwnCitation("Exact fees", "exact-fees", False, True), "ordinal", place,
+             'give the paragraph that opens with Exact fees an id, `<a id="exact-fees"></a>` at its opening, and '
+             "cite it by a same-page link, [Exact fees](#exact-fees)"),
+        ]
+        for cause, kind, doubt_words, words in own:
+            with self.subTest(cause=cause):
+                self.assertEqual(self.message(cause, kind, "x", "text", True), lead + doubt_words + words)
+        dead = [
+            (rb._DeadId("label", "FEE-001", letter="c", under=("fees",)),
+             "cite a label the section FEE-001 opens writes, or the element's own id: fees writes no label (c) at an "
+             "element"),
+            (rb._DeadId("label", "FEE-001", letter="c", under=("fees", "night-fees", "day-fees")),
+             "cite a label the section FEE-001 opens writes, or the element's own id: fees and the sections under "
+             "its heading, night-fees, day-fees, write no label (c) at an element"),
+            (rb._DeadId("label", "FEE-001", letter="c", under=("fees", "a", "b"), writing=("a", "b")),
+             "give each label under FEE-001's heading its own letter, or cite the element's own id: the sections a, "
+             "b each write (c)"),
+            (rb._DeadId("withdrawn", "FEE-009"),
+             "cite an id a page declares: FEE-009 was withdrawn, as the names record lists, and an id once withdrawn "
+             "is never declared again"),
+            (rb._DeadId("near", "FEX-009", other="FEE-001"),
+             "cite an id a page declares: no page of this Product declares FEX-009, whose form is one letter from a "
+             "declared form; the nearest declared id is FEE-001"),
+            (rb._DeadId("item", "FEE-009", other="- FEE-009: night", example="FEE-001"),
+             "write the list item as `- FEE-009: night`, the form that declares an id at a list item, its id "
+             "followed by a colon; or cite an id a page declares: no page of this Product declares FEE-009, an id "
+             "of the form of FEE-001"),
+            (rb._DeadId("undeclared", "FEE-009", example="FEE-001"),
+             "cite an id a page declares, or declare this one at its element, a heading, a list item or a table's "
+             "Id column: no page of this Product declares FEE-009, an id of the form of FEE-001"),
+        ]
+        for cause, words in dead:
+            with self.subTest(cause=cause):
+                self.assertEqual(self.message(cause), words)
+        # in a heading's words, the heading's remedy, the alias first, before the same correction
+        heading = page_model.of("# Notes\n\n## Fees under FEE-009\n\nText.\n")
+        words = self.message(rb._DeadId("undeclared", "FEE-009", example="FEE-001", reading="fees-under-fee-009",
+                                        written="FEE-009"), line=3, before=rb.Before(page=heading))
+        self.assertIn('<a id="fees-under-fee-009"></a>', words)
+        self.assertIn("no page of this Product declares FEE-009, an id of the form of FEE-001", words)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.assertEqual(self.message(rb._Double(root / "specification/a.md", 4), "double-declaration", "FEE-001",
+                                          "declaration", before=rb.Before(root=root)),
+                             "cite it here, in a list item as `- FEE-001,`, and declare it once, at its element: "
+                             "FEE-001 is declared also at specification/a.md:4")
+        self.assertEqual(self.message(rb._Double(), "double-declaration", "FEE-001", "declaration"),
+                         "give this element a new id, one no page declares and the names record does not list: "
+                         "FEE-001 was withdrawn, as the names record lists, and an id once withdrawn is never "
+                         "declared again")
+        record = rb.Before(definition="stdo_default.json", holders={"fees": ["specification/b.md"]})
+        gone = [
+            (rb._GoneId("FEE-009"),
+             "where its declaration was deleted by mistake, restore that line as the page's history holds it, at the "
+             "element it declared, since an id is never renamed or reused and so is never declared at another "
+             "element; where it was removed on purpose, repair the citers `--cited FEE-009` lists and drop it here "
+             "with `stdo record-names --definition stdo_default.json --write --drop FEE-009`: the names record lists "
+             "FEE-009 and no page declares it"),
+            (rb._GoneBasis("TICKETS", "old-words"),
+             "cite the heading of TICKETS that now holds what its citers rely on, `--cited TICKETS#old-words` lists "
+             "them, and drop it here with `stdo record-names --definition stdo_default.json --write --drop "
+             "TICKETS#old-words`: the names record lists old-words, which the basis's TICKETS holds under no name, "
+             "and its citers' words bind no shorter heading of it"),
+            (rb._GonePage("specification/a.md"),
+             "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
+             "--definition stdo_default.json specification/a.md <new page> --write` rewrites its citers, the "
+             "definition's fields among them, and drops it here; where it was removed on purpose, repair the citers "
+             "`--cited specification/a.md` lists and drop it with `stdo record-names --definition stdo_default.json "
+             "--write --drop specification/a.md`: the names record lists specification/a.md, which no declared "
+             "surface reads now"),
+            (rb._GonePage("specification/a.md", ("design/x.md:4",), ("design/y.md:2",),
+                          (("design/z.md:7", "where its words would take #a"),)),
+             "rewrite by hand each place that names it in the words of a heading, design/y.md:2, after writing that "
+             "heading's anchor as an alias, <a id=\"<earlier anchor>\"></a>, on the line directly after it, beside any "
+             "alias already there, since no command rewrites the words an anchor is made from; and each heading "
+             "whose words name it where a rewrite of those words would take or move an address, keeping the words "
+             "its anchor is made from, as a link whose label is those words does: design/z.md:7, where its words "
+             "would take #a; and each place that names it in a form the check does not read, design/x.md:4; then, "
+             "where the page moved, `stdo retarget --definition stdo_default.json specification/a.md <new page> "
+             "--write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo "
+             "record-names --definition stdo_default.json --write --drop specification/a.md` drops it: the names "
+             "record lists specification/a.md, which no declared surface reads now"),
+            (rb._GoneName("specification/a.md", "fees"),
+             "`stdo retarget --definition stdo_default.json specification/a.md#fees specification/b.md#fees --write` "
+             "rewrites its citers and drops it here: fees is now in specification/b.md, and an alias names a place "
+             "in its own page only"),
+            (rb._GoneName("specification/a.md", "dues"),
+             "where the heading was renamed, write its earlier anchor as an alias, <a id=\"dues\"></a>, on the line "
+             "directly after it in specification/a.md, beside any alias already there, and every citer resolves; "
+             "where it was removed on purpose, repair the citers `--cited specification/a.md#dues` lists and drop "
+             "it here with `stdo record-names --definition stdo_default.json --write --drop specification/a.md#dues`: "
+             "the names record lists dues, which specification/a.md holds under no name"),
+        ]
+        for cause, words in gone:
+            with self.subTest(cause=cause):
+                self.assertEqual(self.message(cause, finder="names-record", before=record), words)
+        why = [
+            (rb._Why("written", "the fees", "fees list.md"),
+             "write the destination in angle brackets, [the fees](<fees list.md>): as written it is no link, since a "
+             "link's destination holds a space only inside angle brackets, so it renders as plain text and cites "
+             "nothing"),
+            (rb._Why("own-page", "FEES", "../FEES.md", "the basis"),
+             "FEES is no standard of the basis; a page of this Product is cited by a relative Markdown link, such as "
+             "[FEES, <heading>](../FEES.md#<anchor>)"),
+            (rb._Why("near", "TICKET", "TICKETS", "the basis"),
+             "TICKET is no standard of the basis; the nearest is TICKETS"),
+            (rb._Why("lower", "TICKETS", "Ticket States"),
+             "write the heading's words as the heading writes them, capitals included, TICKETS, Ticket States: the "
+             "plain form names a heading by its words as written"),
+            (rb._Why("small", "TICKETS", "Ticket States"),
+             "write the member's name in capitals and the heading's words as the heading writes them, TICKETS, "
+             "Ticket States: the plain form names a member by its name as written"),
+        ]
+        for reason, words in why:
+            with self.subTest(reason=reason):
+                self.assertEqual(rb._why_advice(reason), words)
+        self.assertEqual(rb._why_reason(why[0][0]), why[0][1].partition("): ")[2])
+
+    def test_one_check_writes_each_cause_once_and_text_and_json_agree(self) -> None:
+        from unittest import mock
+        seen: list[str] = []
+        written = self.rb.remedy
+
+        def recording(report: Any, before: Any) -> str:
+            seen.append(type(report.cause).__name__)
+            return written(report, before)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            record_adoption(definition)
+            write(root / "specification/PRODUCT.md",
+                  "# Product\n\n## Frames\n\nThe frames.\n\n## Notes\n\nOne.\n\n## Notes\n\nTwo.\n\n"
+                  "## Gone soon\n\nText.\n")
+            write(root / "specification/requirements/fees.md",
+                  "# Fees\n\n- FEE-001: one fee\n- FEE-002: another\n\n## 1. Scope\n\nThe tool v1.2.3 is used (Frames).\n")
+            write(root / "specification/requirements/old.md", "# Old\n\nText.\n")
+            record_names(definition, write=True)
+            write(root / "specification/PRODUCT.md",
+                  "# Product\n\n## Frames\n\nThe frames.\n\n## Notes\n\nOne.\n\n## Notes\n\nTwo, as said (Frames).\n")
+            write(root / "specification/requirements/fees.md",
+                  "# Fees\n\n- FEE-001: one fee\n\n## 1. Scope\n\nThe tool v1.2.3 is used (Frames).\n")
+            (root / "specification/requirements/old.md").unlink()
+            write(root / "specification/requirements/more.md",
+                  "# More\n\n- FEE-001: again\n\nSee [one](../PRODUCT.md#notes) and [two](../PRODUCT.md#notes-1), "
+                  "[gone](missing.md), [soon](../PRODUCT.md#gone-soon), [old](old.md), FEE-002, FEE-007 and the "
+                  "first row below.\n")
+            with mock.patch.object(self.rb, "remedy", recording):
+                code, text = run_main_as_found("check-references", "--definition", str(definition))
+                json_code, output = run_main_as_found("check-references", "--definition", str(definition), "--json")
+        self.assertEqual((code, json_code), (2, 2), text)
+        report = json.loads(output)
+        lines = text.splitlines()
+        for item in report["breaches"] + report["notes"]:
+            with self.subTest(item=item):
+                written_line = f"{item['path']}:{item['line']}: {item['kind']}: {item['text']}: {item['instead']}"
+                self.assertIn(written_line if item in report["breaches"] else "note: " + written_line,
+                              [line.strip() for line in lines], text)
+        # each report's message written once in each run, by `remedy`
+        self.assertEqual(len(seen), 2 * (report["breach_count"] + report["note_count"]))
+        self.assertEqual(set(seen), self.NAMES - {"_GoneBasis"})
+
+
 class FourthColdReview(unittest.TestCase):
     """The fourth cold review of rc.11: a repair the check names never changes meaning and then
     passes, an ordinary edit that breaks a citation is reported, and lawful text in a code file
@@ -7479,13 +7752,14 @@ class ScannerFindingsAreNotes(unittest.TestCase):
         self.assertEqual({finder for finder, declared in reference_binding.FINDERS.items() if declared}, self.STRUCTURE)
         for finder in reference_binding.FINDERS:
             for guess in (False, True):
-                report = reference_binding.Breach("p.md", 1, "ordinal", "x", False, "", finder, guess)
+                report = reference_binding.Breach("p.md", 1, "ordinal", "x", False, reference_binding._SCANNED, finder,
+                                                  guess)
                 self.assertEqual(report.note, finder in self.SCAN, (finder, guess))
                 self.assertEqual(report.note, reference_binding._is_note(finder))
         # every report names its finder: none, or one outside the set, is an error, never a breach or a note
         for finder in ("", "prose", "Citation"):
             with self.subTest(finder=finder), self.assertRaises(ValueError):
-                reference_binding.Breach("p.md", 1, "ordinal", "x", False, "", finder)
+                reference_binding.Breach("p.md", 1, "ordinal", "x", False, reference_binding._SCANNED, finder)
 
     def test_each_finding_the_scan_made_a_breach_is_a_note_and_a_predicate_exits_0(self) -> None:
         for line, expected in BreachesAndNotes.MOVED:
