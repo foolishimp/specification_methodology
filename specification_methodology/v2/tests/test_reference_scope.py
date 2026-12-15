@@ -471,6 +471,78 @@ class ScopeFindings(unittest.TestCase):
                           "not exist and the names record does not list it, so no move of it is known", text.splitlines())
             self.assertNotIn("stdo retarget", text)
 
+    def test_retarget_naming_no_new_place_of_an_unlisted_page_rebases_no_own_link(self) -> None:
+        """T-013/P-R, a repeated move. `retarget <old>#<anchor>` naming no new place, its old page gone and the
+        names record read not listing it, listed each citation of it as not changed, "no move of it is known",
+        and still re-based the own links of the section another page holds the anchor of. After a clean move
+        that `retarget <old> <new> --write` completed, one writer and no citer restored, it exited 0 and turned
+        the section's working link dead. One predicate now decides the citations and the moved text
+        (`retarget._Move.no_move_known`): the plan changes nothing, dry run or write, in heading form and page
+        form, cited or not, after a completed move, in a half-moved Product and under a stale record. The
+        controls re-base the section's link once, as before: a first move whose old page the record lists, and
+        a Product with no names record."""
+        old, new, citer = f"{REQUIREMENTS}/fees.md", "build_tenants/main/design/fees.md", "build_tenants/main/design/citer.md"
+        fees = ("# Fees\n\nSee [the intent](../INTENT.md) and [the water](water.md).\n\n## Night fees\n\n"
+                "At night, see [the intent](../INTENT.md).\n")
+        moved_once = "At night, see [the intent](../../../specification/INTENT.md)."
+        for state in ("repeat", "repeat, cited", "half", "stale", "stale, cited", "first", "no record"):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "product"
+                root.mkdir()
+                definition = product(root)
+                record_adoption(definition)
+                write(root / REQUIREMENTS / "water.md", WATER)
+                if state.startswith("stale"):
+                    record_names(definition, write=True)  # the record written before the page was
+                write(root / old, fees)
+                cited = state not in ("repeat", "stale")
+                write(root / citer, f"# Citer\n\nAt [night fees](../../../{old}#night-fees).\n" if cited
+                      else "# Citer\n\nNone.\n")
+                if state in ("repeat", "repeat, cited", "half", "first"):
+                    record_names(definition, write=True)
+                before = (root / citer).read_bytes()
+                (root / new).parent.mkdir(parents=True, exist_ok=True)
+                (root / old).rename(root / new)
+                if state in ("repeat", "repeat, cited", "half"):
+                    done = retarget(definition, old, new, write=True)  # the first run, completed
+                    self.assertEqual(exit_status(done), 0, rt.render(done))
+                    self.assertEqual(report_of(definition)["breaches"], [])
+                    self.assertIn(moved_once, (root / new).read_text().splitlines())
+                if state == "half":
+                    (root / citer).write_bytes(before)  # the stopped run's restore of what it wrote
+                files = lambda: {path.relative_to(root).as_posix(): path.read_bytes()
+                                 for path in sorted(root.rglob("*")) if path.is_file()}
+                earlier = files()
+                unlisted = state not in ("first", "no record")
+                still_cited = state in ("half", "stale, cited", "first", "no record")
+                for named in (old + "#night-fees", old):
+                    with self.subTest(state=state, named=named):
+                        code, text = run_main_as_found("retarget", "--definition", str(definition), named)
+                        json_code, listing = run_main_as_found("retarget", "--definition", str(definition), named,
+                                                               "--json")
+                        result = json.loads(listing)
+                        self.assertEqual(files(), earlier)  # a dry run writes nothing
+                        if not unlisted:
+                            if "#" in named:
+                                # the controls: the section found at the one other page that holds its anchor, its
+                                # own link re-based once
+                                self.assertIn((new, 7, "../../../specification/INTENT.md"),
+                                              [(item["path"], item["line"], item["to"]) for item in result["changes"]],
+                                              text)
+                            continue
+                        self.assertEqual((result["changes"], result["kept"]), ([], []), text)
+                        self.assertEqual((code, json_code), (1, 1) if still_cited else (0, 0), text)
+                        self.assertEqual([item["rule"] for item in result["not_changed"]],
+                                         ["no-move"] if still_cited else [], text)
+                        self.assertEqual(text.splitlines()[-1], "nothing to rewrite")
+                        write_code, written = run_main_as_found("retarget", "--definition", str(definition), named,
+                                                                "--write")
+                        self.assertEqual(write_code, code, written)
+                        self.assertEqual(files(), earlier)  # and the write writes nothing
+                        if state.startswith("repeat"):
+                            self.assertIn(moved_once, (root / new).read_text().splitlines())
+                            self.assertEqual(report_of(definition)["breaches"], [])
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""

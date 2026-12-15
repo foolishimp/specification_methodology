@@ -74,6 +74,14 @@ class _Move:
     # its reason the correction by hand (`reference_binding._no_move_known`), naming no command
     unlisted: bool = False
 
+    @property
+    def no_move_known(self) -> bool:
+        """No new place named, the old page gone and the names record read not listing it: no move of it
+        is known. Each citation of it is not changed (`no-move`), and no own link is re-based, since no
+        text of it, the page whole or a section another page holds the anchor of, is taken to have moved:
+        one decision for the plan's citations and its moved text (`_plan`, `_own_links`)."""
+        return self.new is None and self.unlisted
+
 
 @dataclass
 class _Plan:
@@ -523,7 +531,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         changed under; with a place, what the change leaves for the check to report."""
         if move.kind == "id":
             return move.new, move.new_anchor, "", ""
-        if move.new is None and move.unlisted:
+        if move.no_move_known:
             # the correction by hand the check gives there: a page another run already moved and a page never
             # there look alike, and a rerun of that move would re-base the moved page's own links again
             return None, None, rb._no_move_known(citation, shown(move.old)), "no-move"
@@ -708,12 +716,13 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     another page because the page moved. Every other link of a receiving page was there before the
     move, and is not touched. The move finds the moved text, whether or not anything cites it: the
     new place, or, where none is named, the one other page that holds the moved anchor now, each
-    section of a split page so; a folder's move moves no page's text of its own. A moved section's
-    link to its old page names the old page, save one to the moved heading or to a name the section
-    carried and the page it went to holds (`_carried`), which names that page, in the old page's
-    folder too; one to a name the section carried that the page holds under another anchor is not
-    changed, under the rule `anchor`."""
-    if move.old is None:
+    section of a split page so; none where no move of the old page is known (`_Move.no_move_known`),
+    whose citations the plan lists as not changed; a folder's move moves no page's text of its own. A
+    moved section's link to its old page names the old page, save one to the moved heading or to a
+    name the section carried and the page it went to holds (`_carried`), which names that page, in the
+    old page's folder too; one to a name the section carried that the page holds under another anchor
+    is not changed, under the rule `anchor`."""
+    if move.old is None or move.no_move_known:
         return
     withheld = dict(_citing_pages(bound, pages))
     record = rb._read_names(bound)

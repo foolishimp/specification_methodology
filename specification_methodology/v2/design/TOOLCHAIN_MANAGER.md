@@ -487,8 +487,13 @@ so the check's message there, and `retarget`'s reason there where it names no
 new place, give the correction by hand and name no command. `retarget`'s
 reason is the words of one function (`reference_binding._no_move_known`). The
 check's message holds them where no more particular correction applies, such as
-the heading's remedy in text an anchor is made from. A bare rerun would re-base
-the moved page's own links a second time.
+the heading's remedy in text an anchor is made from. Naming no new place,
+`retarget` re-bases no own link there either, the page or a section of it
+alike, since no move of the old page is known: one predicate decides the
+citations and the moved text (`retarget._Move.no_move_known`). A rerun that
+names the new place re-bases the moved page's own links a second time, after
+one writer's completed move as after another run's: the record read then lists
+the new place and not the old.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,
