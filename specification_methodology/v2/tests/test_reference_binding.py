@@ -3771,6 +3771,29 @@ class EarlierHeadingMap(unittest.TestCase):
                              [3, 8])
             return {(item["line"], item["kind"]): item["instead"] for item in reports_of(report)}
 
+    def test_the_paragraph_around_a_line_is_read_once_for_the_section_numbers_on_it(self) -> None:
+        """A section number's message reads the paragraph around its line, for a member named on the line
+        before and the words after the number (`Before.around`): once for each line, however many numbers
+        stand on it, line 15 holding two, and on no line a section number does not stand on."""
+        from unittest import mock
+        readings: collections.Counter[tuple[str, int]] = collections.Counter()
+
+        def counted(name: str) -> Any:
+            read = getattr(reference_binding, name)
+
+            def reading(page: Any, number: int) -> str:
+                readings[(name, number)] += 1
+                return read(page, number)
+            return reading
+
+        with mock.patch.object(reference_binding, "_paragraph_before", counted("_paragraph_before")), \
+                mock.patch.object(reference_binding, "_paragraph_after", counted("_paragraph_after")):
+            advice = self.advice(True)
+        lines = sorted({line for line, kind in advice if kind == "section-number"})
+        self.assertIn(15, lines)
+        self.assertEqual(readings, {(name, line): 1 for line in lines
+                                    for name in ("_paragraph_before", "_paragraph_after")})
+
     def test_a_map_of_five_columns_still_reads(self) -> None:
         """A basis whose map has no present-page column, as a release before this one shipped."""
         five = ("| Member | Earlier heading | Earlier anchor | Present heading | Present anchor |\n|---|---|---|---|---|\n"
@@ -10133,8 +10156,9 @@ class LongPagesInTime(unittest.TestCase):
     def test_the_paragraph_around_a_line_is_read_once_for_its_breaches(self) -> None:
         """Each report's advice read the paragraph around its line, which copies the line: on the HTML
         page, 143,000 reports on a line of 17.6 million characters each copied it. On a page this small
-        the copies stay in the processor's cache and take little time, so the readings are counted: one
-        for each line a report stands on."""
+        the copies stay in the processor's cache and take little time, so the readings are counted. A
+        message reads the paragraph, once for its line, only where its words need it (`Before.around`): no
+        digest's message does, so none is read here; `EarlierHeadingMap` counts where section numbers do."""
         from unittest import mock
         readings: collections.Counter[tuple[str, int]] = collections.Counter()
 
@@ -10155,7 +10179,7 @@ class LongPagesInTime(unittest.TestCase):
                     mock.patch.object(reference_binding, "_paragraph_after", counted("_paragraph_after")):
                 took, report = self.timed(lambda: check_as_found(definition))
         self.assertEqual((report["breach_count"], report["note_count"]), (0, 4000))
-        self.assertEqual(readings, {("_paragraph_before", 4): 1, ("_paragraph_after", 4): 1})
+        self.assertEqual(readings, collections.Counter())
         self.assertLess(took, self.BOUND)
 
 
