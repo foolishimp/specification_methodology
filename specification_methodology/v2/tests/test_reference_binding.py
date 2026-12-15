@@ -29,6 +29,7 @@ from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
 from stdo_toolchain.errors import StdoError
 from stdo_toolchain import page as page_model
 from stdo_toolchain import reference_binding
+from stdo_toolchain import reference_fields
 from stdo_toolchain.product_definition import install_bootstrap
 from stdo_toolchain.errors import StdoError
 from stdo_toolchain.reference_binding import (
@@ -117,7 +118,7 @@ def write(path: Path, text: str) -> Path:
 
 
 def new_project(
-    root: Path, templates: dict[str, bytes], standards: dict[str, bytes] | None = None
+    root: Path, templates: dict[str, bytes], standards: dict[str, bytes] | None = None, schema: bytes | None = None
 ) -> tuple[Path, Path, Store]:
     """Install a cut that ships `templates`, then make a Product the New Project way.
 
@@ -129,7 +130,7 @@ def new_project(
     fixture = ReleaseFixture(root)
     # The cut ships the definition schema whose identity the template names.
     write(fixture.project_root / "specification/standards/schemas/product-definition.schema.json", "").write_bytes(
-        (SOURCE / "standards/schemas/product-definition.schema.json").read_bytes()
+        schema if schema is not None else (SOURCE / "standards/schemas/product-definition.schema.json").read_bytes()
     )
     directory = fixture.project_root / "specification" / "standards" / "templates"
     for name, data in templates.items():
@@ -6906,6 +6907,131 @@ class LinkSyntax(unittest.TestCase):
 
 
 
+class ReferenceFields(unittest.TestCase):
+    """T-013 item 6 (F13): which strings of a Product Definition name a place, and how, is one table, generated
+    from the schema of the Product's verified basis, or, without one, the table generated from the method's
+    source schema and shipped with the manager; the check, --cited, retarget's plan and its rewrite read it."""
+
+    rf = reference_fields
+    SCHEMA = SOURCE / "standards/schemas/product-definition.schema.json"
+    # the v2 source project's own schema, which types 42 fields as references, as v3.0.4's does
+    EARLIER = Path(__file__).resolve().parents[1] / "specification/standards/schemas/product-definition.schema.json"
+    NONE_OF_THE_PRODUCT = {("$schema",), ("constitution", "stdo", "source", "repository"),
+                           ("constitution", "entrypoints", "*", "uri"), ("constitution", "agent_bootstrap", "entrypoint"),
+                           ("local_constitution", "overrides", "*", "overrides", "*")}
+
+    def test_the_shipped_table_is_the_one_the_reader_generates_from_the_source_schema(self) -> None:
+        from stdo_toolchain import reference_fields_shipped
+        generated = self.rf.module_text(self.rf.fields(json.loads(self.SCHEMA.read_text(encoding="utf-8"))))
+        self.assertEqual(generated, Path(reference_fields_shipped.__file__).read_text(encoding="utf-8"))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.rf.main([str(self.SCHEMA)])
+        self.assertEqual(output.getvalue(), generated)
+
+    def test_each_schema_the_method_ships_gives_each_role_and_no_place_to_the_non_locators(self) -> None:
+        for schema, count, locators in ((self.SCHEMA, 45, 40), (self.EARLIER, 42, 37)):
+            with self.subTest(schema=schema):
+                table = self.rf.FieldRoles(self.rf.fields(json.loads(schema.read_text(encoding="utf-8"))))
+                self.assertEqual(len(table.fields), count)
+                at = lambda path: tuple(0 if part == "*" else part for part in path)  # noqa: E731
+                self.assertEqual(sum(table.locates(at(item.path)) for item in table.fields), locators)
+                for item in table.fields:
+                    self.assertEqual(table.locates(at(item.path)), item.path not in self.NONE_OF_THE_PRODUCT, item)
+                # every role the table keys names a field the schema declares, where it declares it
+                keys = {(item.carrier, item.local) for item in table.fields}
+                absent = set(self.rf._ROLES) - keys
+                self.assertEqual(absent, set() if count == 45 else {("#", ("what", "dependencies", "*")),
+                                                                     ("buildTenant", ("fixtures", "*"))})
+        surfaces = {item.path for item in self.rf.shipped().fields if item.role == self.rf.SURFACE}
+        self.assertEqual(surfaces, {
+            ("ticketing", "goals"), ("what", "intent"), ("what", "product"), ("what", "specification", "*"),
+            ("what", "dependencies", "*"), ("how", "common", "*"), ("how", "build_tenants", "*", "design", "*"),
+            ("how", "build_tenants", "*", "implementation", "*"), ("how", "build_tenants", "*", "fixtures", "*"),
+            ("reference_frame_bases", "*", "uri"), ("constitution", "agent_bootstrap", "targets", "*"),
+            ("composition", "*", "contracts", "*")})
+        # a field no schema types as a reference is data
+        self.assertIsNone(self.rf.shipped().role(("product", "name")))
+        self.assertIsNone(self.rf.shipped().role(("what", "intent", 0)))
+
+    def test_a_schema_the_reader_does_not_follow_is_refused_and_no_schema_falls_back(self) -> None:
+        base = json.loads(self.SCHEMA.read_text(encoding="utf-8"))
+        cases = {
+            "patternProperties": {"patternProperties": {"^x": {"$ref": "#/$defs/referenceUri"}}},
+            "prefixItems": {"prefixItems": [{"$ref": "#/$defs/referenceUri"}]},
+            "if": {"if": {"type": "object"}},
+            "not": {"not": {"type": "null"}},
+            "a schema as `additionalProperties`": {"additionalProperties": {"$ref": "#/$defs/referenceUri"}},
+            "the reference 'other.json#/x'": {"$ref": "other.json#/x"},
+            "the reference '#/$defs/missing'": {"$ref": "#/$defs/missing"},
+        }
+        for words, extra in cases.items():
+            with self.subTest(words=words):
+                schema = json.loads(json.dumps(base))
+                schema["properties"]["what"]["properties"]["extra"] = extra
+                with self.assertRaisesRegex(ValueError, re.escape(words)):
+                    self.rf.fields(schema)
+                with tempfile.TemporaryDirectory() as temporary:
+                    basis = Path(temporary)
+                    write(basis / self.rf.SCHEMA_MEMBER, json.dumps(schema))
+                    with self.assertRaisesRegex(StdoError, "is not one the reference reader reads"):
+                        self.rf.for_basis(basis)
+        self.assertIs(self.rf.for_basis(None), self.rf.shipped())
+        with tempfile.TemporaryDirectory() as temporary:
+            self.assertIs(self.rf.for_basis(Path(temporary)), self.rf.shipped())  # a basis that ships no schema
+
+    def test_a_verified_basis_decides_which_fields_name_a_place_read_once_in_the_check_cited_and_retarget(self) -> None:
+        """The basis's schema types a field the shipped table does not know, `what.glossary`: with the store
+        that holds the basis verified, the check, --cited and retarget read it as a page of the Product; without
+        a store it is data, as the shipped table reads it. The schema is read once in the check."""
+        from unittest import mock
+        from stdo_toolchain import util
+        schema = json.loads(self.SCHEMA.read_text(encoding="utf-8"))
+        schema["properties"]["what"]["properties"]["glossary"] = {"$ref": "#/$defs/referenceUri"}
+        with tempfile.TemporaryDirectory() as temporary:
+            project, definition, store = new_project(Path(temporary), lawful_templates(), BASIS_STANDARDS,
+                                                     schema=(json.dumps(schema, indent=2) + "\n").encode())
+            document = json.loads(definition.read_text(encoding="utf-8"))
+            document["what"]["glossary"] = "./specification/requirements/glossary.md"
+            write(definition, json.dumps(document, indent=2) + "\n")
+            line = definition.read_text(encoding="utf-8").splitlines().index(
+                '    "glossary": "./specification/requirements/glossary.md"') + 1
+            shown = definition.relative_to(project).as_posix()
+            self.rf._from_text.cache_clear()
+            reads: collections.Counter[str] = collections.Counter()
+            classified = util.classified_bytes
+
+            def counted(path: Path) -> Any:
+                reads[str(path)] += 1
+                return classified(path)
+
+            keep_names_current(definition, store)
+            with mock.patch.object(util, "classified_bytes", counted):
+                report = check_as_found(definition, store=store)  # one command
+            schema_path = [path for path in reads if path.endswith(self.rf.SCHEMA_MEMBER)]
+            self.assertEqual([reads[path] for path in schema_path], [1])
+            self.assertEqual(self.rf._from_text.cache_info().misses, 1)
+            self.assertIn((shown, line, "dead-citation", "./specification/requirements/glossary.md"), lines_of(report))
+            self.assertNotIn(line, [item["line"] for item in check_references(definition)["breaches"]
+                                    if item["path"] == shown])
+            write(project / "specification/requirements/glossary.md", "# Glossary\n\nTerms.\n")
+            listing = cited_by(definition, "specification/requirements/glossary.md", store=store)
+            self.assertEqual([(item["path"], item["line"]) for item in listing["citations"]], [(shown, line)])
+            self.assertEqual(cited_by(definition, "specification/requirements/glossary.md")["citations"], [])
+            # retarget plans and writes the move of the field the basis types, and without the store leaves it, data
+            (project / "specification/requirements/glossary.md").rename(project / "specification/requirements/terms.md")
+            fields = lambda result: [item["line"] for item in result["changes"] if item["path"] == shown]  # noqa: E731
+            self.assertEqual(fields(retarget(definition, "specification/requirements/glossary.md",
+                                             "specification/requirements/terms.md")), [])
+            self.assertEqual(fields(retarget(definition, "specification/requirements/glossary.md",
+                                             "specification/requirements/terms.md", store=store)), [line])
+            result = retarget(definition, "specification/requirements/glossary.md", "specification/requirements/terms.md",
+                              write=True, store=store)
+            self.assertIn(shown, result["written"])
+            self.assertEqual(json.loads(definition.read_text())["what"]["glossary"], "./specification/requirements/terms.md")
+            self.assertEqual(lines_of(check_references(definition, store=store)), [])
+
+
 class MessageFunction(unittest.TestCase):
     """T-013 item 6 (F12): detection records each report's cause and writes no words; one function, `remedy`,
     writes every message from the cause and the state the check read before it, a case for each cause, and the
@@ -7400,7 +7526,8 @@ class FourthColdReview(unittest.TestCase):
         for field in sorted(found):
             with self.subTest(field=field):
                 path = tuple(0 if part == "*" else part for part in field.split("/"))
-                self.assertNotEqual(reference_binding._locator_field(path), field in self.NOT_LOCATORS)
+                # the one table the check reads (`reference_fields`), held to this walk of the schema
+                self.assertNotEqual(reference_fields.shipped().locates(path), field in self.NOT_LOCATORS)
 
     def test_a_moved_page_is_rewritten_in_every_field_and_a_field_naming_no_page_is_reported(self) -> None:
         """2b: `stdo retarget` rewrites every field of the definition that names the moved page,

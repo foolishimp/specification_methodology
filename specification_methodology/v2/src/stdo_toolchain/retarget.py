@@ -1178,7 +1178,9 @@ def retarget(
     # rewritten definition will declare it, and the fields are among the citers rewritten
     moved_page = _declared_move(bound, old, new)
     if moved_page is not None:
-        bound = rb.definition_surfaces(definition, moved=moved_page)
+        # the fields that move with it are those the verified basis's schema types as references
+        bound = rb.definition_surfaces(definition, moved=moved_page,
+                                       roles=rb._fields.for_basis(rb._basis_root(bound, store)[0]))
     pages = rb._read_pages(bound)
     if pages.invalid:
         raise StdoError(

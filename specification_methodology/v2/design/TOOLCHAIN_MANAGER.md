@@ -253,6 +253,26 @@ one character of the value and a pair of escaped surrogates one character, and
 each report's place is looked up among them (`_Written`): a string's reports
 cost its length once, never once each.
 
+Reference fields. Which strings of a Product Definition name a place, and
+how, is one table (`reference_fields.FieldRoles`): each path whose value the
+schema of the Product's basis types as `$defs/referenceUri`, with a role keyed
+by the schema's carrier, a `$defs` member or the document, and the field's path
+in it (`reference_fields._ROLES`): a surface or located page, a page of the
+Product, a place in the basis its carrier names, or no place. A field the
+basis's schema types that no role names is a page of the Product: its citation
+is checked, listed and moved, and it declares no surface; the surfaces the
+check reads are the fields `reference_binding.definition_surfaces` names. The check,
+`--cited`, `retarget`'s plan (`reference_binding._with_moved_page`) and its
+rewrite read that one table. Where the store holds the basis verified, the
+table is generated from the basis's `standards/schemas/product-definition.schema.json`,
+read once in a command (`reference_fields.for_basis`, `page.read`); without a
+verified basis, or where the basis holds no such schema, it is the table
+generated from the method's source schema and shipped in the package
+(`reference_fields_shipped`), which `python -m stdo_toolchain.reference_fields
+<schema>` writes and a test regenerates. A schema with a keyword or a reference
+the reader does not follow is refused, exit 2. No schema is read from a
+working tree, chosen by a selector, or read from outside the verified basis.
+
 Reports and messages. Each report of the check names its finder, which alone
 decides whether it is a breach or a note (`reference_binding.FINDERS`,
 `_is_note`, `Breach.note`), and its cause, what detection observed, typed and

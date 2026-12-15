@@ -150,6 +150,7 @@ from .constants import (
 )
 from . import commonmark as _md
 from . import page as _page
+from . import reference_fields as _fields
 from .errors import StdoError
 from .product_definition import basis_cut
 from .util import NO_FILE, FileChanged, file_bytes, renamed, write_whole
@@ -1156,10 +1157,12 @@ def _declared_problem(reference: Any, root: Path) -> tuple[Path, str] | None:
     return None
 
 
-def definition_surfaces(path: Path | str, moved: tuple[Path, Path] | None = None) -> Surfaces:
+def definition_surfaces(
+    path: Path | str, moved: tuple[Path, Path] | None = None, roles: _fields.FieldRoles | None = None
+) -> Surfaces:
     """The authored surfaces and record roots one Product Definition declares; with `moved`, an
     old page and its new place, as it declares them once each field that locates the old page
-    names the new one."""
+    names the new one, the fields `roles` gives (`reference_fields.for_basis`), else the shipped table."""
     definition = Path(path).resolve()
     read = _page.read(definition)
     if isinstance(read, _page.NotAPage) and read.why == _page.ABSENT:
@@ -1184,7 +1187,7 @@ def definition_surfaces(path: Path | str, moved: tuple[Path, Path] | None = None
     if not root.is_dir():
         raise StdoError(f"product.source_project is not an existing directory: {root}")
     if moved is not None:
-        document = _with_moved_page(document, root, *moved)
+        document = _with_moved_page(document, root, *moved, roles if roles is not None else _fields.shipped())
 
     surfaces: list[tuple[str, Path]] = []
     problems: list[tuple[Path, str]] = []
@@ -2862,61 +2865,6 @@ _CODE_MEMBER_CITATION = re.compile(
 METHOD_MEMBER = "SPEC_METHOD.md"
 _WORDS_END = re.compile(r"[.;:!?()\[\]|\"*`<>]|\n[ \t]*(?:\n|[-*+>|#]|\d+[.)])")
 _FRAGMENT_REFERENCE = re.compile(r"^(?:\.{1,2}/)*[^\s#:]*\.(?i:md|markdown|html?)#[^\s#]+$")
-# The fields of a Product Definition that may locate a page of the Product, from its root: every
-# field the schema types as a reference, but the method's repository, which names no page of the
-# Product, and the fields that resolve against a constitutional basis: an entrypoint's `uri`, the
-# bootstrap's `entrypoint` and an override's clauses, read in the basis they name. A field whose
-# value is a URI with a scheme, a URN, a fragment alone or a folder locates no page. `*` is any
-# member of a list.
-_SURFACE_FIELDS = (
-    ("ticketing", "goals"), ("what", "intent"), ("what", "product"), ("what", "specification", "*"),
-    ("what", "dependencies", "*"), ("how", "common", "*"), ("how", "build_tenants", "*", "design", "*"),
-    ("how", "build_tenants", "*", "implementation", "*"), ("how", "build_tenants", "*", "fixtures", "*"),
-    ("reference_frame_bases", "*", "uri"), ("constitution", "agent_bootstrap", "targets", "*"),
-    ("composition", "*", "contracts", "*"),
-)
-_LOCATOR_FIELDS = _SURFACE_FIELDS + (
-    ("product", "source_project"), ("product", "bounded_context", "definition"),
-    ("constitution", "additional_authorities", "*"), ("constitution", "entrypoints", "*", "basis"),
-    ("how", "build_tenants", "*", "root"),
-    ("reference_frame_bases", "*", "authority", "*"), ("reference_frame_bases", "*", "applies_to", "*"),
-    ("local_constitution", "axioms", "*", "uri"), ("local_constitution", "axioms", "*", "authority", "*"),
-    ("local_constitution", "axioms", "*", "applies_to", "*"),
-    ("local_constitution", "overrides", "*", "uri"), ("local_constitution", "overrides", "*", "basis"),
-    ("local_constitution", "overrides", "*", "authority", "*"),
-    ("local_constitution", "overrides", "*", "applies_to", "*"),
-    ("local_constitution", "disambiguations", "*", "uri"),
-    ("local_constitution", "disambiguations", "*", "disambiguates", "*"),
-    ("local_constitution", "disambiguations", "*", "resolves_to"),
-    ("local_constitution", "disambiguations", "*", "authority", "*"),
-    ("local_constitution", "disambiguations", "*", "basis", "*"),
-    ("local_constitution", "disambiguations", "*", "applies_to", "*"),
-    ("composition", "*", "product_definition"), ("composition", "*", "relation"),
-    ("ticketing", "tickets", "root"), ("ticketing", "tickets", "lanes", "backlog"),
-    ("ticketing", "tickets", "lanes", "active"), ("ticketing", "tickets", "lanes", "completed"),
-    ("ticketing", "comments", "root"), ("ticketing", "sprints", "root"),
-)
-
-
-def _field_matches(path: tuple[Any, ...], patterns: tuple[tuple[Any, ...], ...]) -> bool:
-    return any(
-        len(path) == len(pattern)
-        and all(isinstance(key, int) if part == "*" else key == part for key, part in zip(path, pattern))
-        for pattern in patterns
-    )
-
-
-def _locator_field(path: tuple[Any, ...]) -> bool:
-    """Whether a JSON path of a Product Definition is a field that may locate a page of the Product."""
-    return _field_matches(path, _LOCATOR_FIELDS)
-
-
-def _surface_field(path: tuple[Any, ...]) -> bool:
-    """Whether a field declares a surface or a located page, which may name a page not yet written;
-    any other field that names a page names one that is there."""
-    return _field_matches(path, _SURFACE_FIELDS)
-
-
 def _located_page(value: Any, root: Path) -> Path | None:
     """The page of the Product a locator field's value names without a fragment, from the Product's
     root: a relative path with a page's suffix; None for a directory, a URI or a fragment."""
@@ -2930,15 +2878,15 @@ def _located_page(value: Any, root: Path) -> Path | None:
     return page if page.suffix.lower() in _PAGE_TARGETS and _within(page, root) else None
 
 
-def _with_moved_page(document: Any, root: Path, old: Path, new: Path) -> Any:
-    """The definition with each locator field that names `old` naming `new` instead, its
-    fragment kept: what `stdo retarget` writes, read before it writes."""
+def _with_moved_page(document: Any, root: Path, old: Path, new: Path, roles: _fields.FieldRoles) -> Any:
+    """The definition with each field that may locate a page of the Product (`roles`) and names `old`
+    naming `new` instead, its fragment kept: what `stdo retarget` writes, read before it writes."""
     def walk(value: Any, path: tuple[Any, ...]) -> Any:
         if isinstance(value, dict):
             return {key: walk(item, path + (key,)) for key, item in value.items()}
         if isinstance(value, list):
             return [walk(item, path + (index,)) for index, item in enumerate(value)]
-        if isinstance(value, str) and _locator_field(path):
+        if isinstance(value, str) and roles.locates(path):
             page, hashed, fragment = value.partition("#")
             if _located_page(page, root) == old:
                 return "./" + new.relative_to(root).as_posix() + (hashed + fragment)
@@ -3881,25 +3829,22 @@ def _page_citations(
         # included, which a rewrite replaces and no other (`_json_strings`)
         tokens = _json_strings(text, keys=False) or []
         own_ids = _definition_ids(document)
+        # which strings name a place, and how: the one table, from the verified basis's schema or shipped
+        roles = _fields.for_basis(basis_root)
 
         for line, path, value, value_span in tokens:
             if not isinstance(value, str):
                 continue
-            parent: Any = document
-            for key in path[:-1] if path and path[-1] == "uri" else path[:-2]:
-                parent = parent[key] if isinstance(parent, (dict, list)) else None
-            # An entrypoint's `uri` and each clause an override names resolve against the
-            # basis they name; an override's own `uri`, which carries the local decision,
-            # is the Product's and resolves against the Product's pages.
-            in_basis = (
-                definition
-                and isinstance(parent, dict)
-                and parent.get("basis") == BASIS_REFERENCE
-                and (
-                    (path[-1:] == ("uri",) and path[:2] == ("constitution", "entrypoints"))
-                    or path[-2:-1] == ("overrides",)
-                )
-            )
+            role = roles.role(path)
+            # A field the schema places in the basis, an entrypoint's `uri` and each clause an override
+            # names, resolves there where its carrier names the Product's basis; an override's own `uri`,
+            # which carries the local decision, is the Product's and resolves against the Product's pages.
+            in_basis = False
+            if role == _fields.BASIS:
+                parent: Any = document
+                for key in roles.carrier(path) or ():
+                    parent = parent[key] if isinstance(parent, (dict, list)) else None
+                in_basis = isinstance(parent, dict) and parent.get("basis") == BASIS_REFERENCE
             if in_basis:
                 member_path, _, fragment = value.partition("#")
                 if _placeholder(unquote(member_path)) or _placeholder(unquote(fragment)):
@@ -3918,7 +3863,7 @@ def _page_citations(
                     anchors = (unquote(fragment),) if _page_target(target) else ()
                     citations.append(Citation(page, line, "field", value, target, anchors, shape="field"))
                 continue
-            locator = targets.root is not None and _locator_field(path)
+            locator = targets.root is not None and role in (_fields.SURFACE, _fields.PAGE)
             if not locator and not ("#" in value and _FRAGMENT_REFERENCE.match(value)):
                 continue  # a string of the definition that names no place: data
             try:
@@ -3937,7 +3882,7 @@ def _page_citations(
                     citations.append(Citation(page, line, "field", value, page, (), span=value_span,
                                               shape="field"))
                     continue
-                if _surface_field(path) and not _placeholder(written):
+                if role == _fields.SURFACE and not _placeholder(written):
                     # a surface or located page not yet written is declared, not read, unless the
                     # names record lists it: then it was read, and is gone, and the field is dead
                     declared = Path(os.path.normpath(targets.root / written))
