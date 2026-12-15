@@ -64,12 +64,15 @@ class _Move:
     new: Path | None = None
     new_anchor: str | None = None
     ident: str = ""
-    # False where the old page is not there and no names record lists it, the record never
-    # listing it or no record being read: nothing says it was read, so no move of it is known
-    # and no other page is taken as where it went
+    # False where the old page is not there and no names record lists it, the record read not
+    # listing it or no record being read: nothing says it moved, so no move of it is known and no
+    # other page is taken as where it went
     known: bool = True
-    # why no move is known: the record never listed the page, or no record is read
+    # why no move is known where no record is read or the old place is no Markdown page
     unread: str = ""
+    # a gone Markdown page the names record read does not list: each citation of it is not changed,
+    # its reason the check's message there (`reference_binding._no_move_known`), naming no command
+    unlisted: bool = False
 
 
 @dataclass
@@ -520,6 +523,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         changed under; with a place, what the change leaves for the check to report."""
         if move.kind == "id":
             return move.new, move.new_anchor, "", ""
+        if move.new is None and move.unlisted:
+            # the correction by hand the check gives there: a page another run already moved and a page never
+            # there look alike, and a rerun of that move would re-base the moved page's own links again
+            return None, None, rb._no_move_known(citation, shown(move.old)), "no-move"
         if move.new is None and not move.known:
             return None, None, (
                 f"{move.unread}, so no move of it is known; correct the path, "
@@ -1208,7 +1215,7 @@ def retarget(
             move.known, move.unread = False, (
                 f"{rb._shown(move.old, bound.root)} is no Markdown page, which alone the names record lists")
         elif rb._shown(move.old, bound.root) not in record.pages:
-            move.known, move.unread = False, f"the names record never listed {rb._shown(move.old, bound.root)}"
+            move.known, move.unlisted = False, True
     if gone_old:
         # the text moved: a field that still names the old page cites it, with or without a record
         targets.missing = targets.missing | {move.old}

@@ -5186,8 +5186,8 @@ class _Moved:
             citation.page, text, citation.label_span)
 
     def unknown(self, target: Path) -> bool:
-        """Whether a cited page is not there and the names record never listed it: it was never
-        read, so nothing says it moved."""
+        """Whether a cited page is not there and the names record does not list it: nothing says it
+        moved."""
         return not self.targets.exists(target) and target not in self.targets.missing and target not in self.recorded
 
     def __call__(self, citation: Citation, by_hand: bool = False) -> str:
@@ -5614,6 +5614,20 @@ def _why_advice(why: _Why) -> str:
 _NO_MOVE_KNOWN = " and the names record does not list it, so no move of it is known"
 
 
+def _no_move_known(citation: Citation, place: str) -> str:
+    """The correction at a citation of a gone Markdown page that the names record read does not list, for the
+    check's message (`_dead_reason`) and for `retarget`'s reason where it names no new place (`retarget._plan`)
+    alike: the correction by hand and what the record shows, and no command. A page never there and a page
+    another run already moved, whose completed move the record holds, look alike here, and a rerun of that move
+    would re-base the moved page's own links again."""
+    if citation.form == "plain":
+        return ("correct the member's name to the standard meant, or remove the citation: "
+                f"{place}, the method's standard of that name, does not exist" + _NO_MOVE_KNOWN)
+    form = {"link": "the link's path", "path": "the bare path"}.get(citation.form, "the field's path")
+    return (f"correct the path to the page meant, or remove the citation: {place}, which {form} names, does not exist"
+            + _NO_MOVE_KNOWN)
+
+
 def _dead_reason(
     citation: Citation, root: Path, basis_root: Path | None, moved: Any = None,
     heading_map: dict[tuple[str, str], tuple[str, str]] | None = None,
@@ -5735,10 +5749,9 @@ def _dead_reason(
                     + (_NO_MOVE_KNOWN if never else ""))
         # the names record lists Markdown pages only: of a file of another kind it says nothing
         if never:
-            # the names record does not list the page: say what is known, and that a move is not. No command is
-            # named: a page another run already moved, whose completed move the record holds, and a page never
-            # there look alike here, and a rerun of that move would re-base the moved page's own links again
-            return "correct the path to the page meant, or remove the citation: " + advice + _NO_MOVE_KNOWN
+            # the names record does not list the page: say what is known, and that a move is not, as `retarget`
+            # naming no new place says it; no command is named
+            return _no_move_known(citation, place)
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "

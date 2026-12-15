@@ -352,6 +352,100 @@ class ScopeFindings(unittest.TestCase):
                     after = report_of(definition)
                     self.assertEqual(after["breaches"], [], render_text(after))
 
+    def test_an_unlisted_page_has_one_correction_by_hand_in_the_check_and_in_retarget(self) -> None:
+        """Recheck-2 R5, its second route. At the half-moved citation, whose old page the names record read does
+        not list, `stdo retarget <old>` naming no new place said the record "never listed" the page, which the
+        completed move makes false, and named `stdo retarget <old> <new page> --write`, whose run re-based the
+        moved page's own links a second time and turned both dead. One function now writes the correction there
+        for the check and for `retarget` (`reference_binding._no_move_known`): each citation of the old page is
+        not changed, under `no-move`, exit 1, its reason the check's message at it, which names no command, in
+        text and in --json, for the page and for its heading, for a link with a fragment or without and for a
+        field. A stale record, which does not list the page either, gives the same. The correction by hand
+        changes only the citer and repairs it. The controls keep their command: a first move, whose old page the
+        record lists, and a Product with no names record."""
+        old, new, citer = f"{REQUIREMENTS}/fees.md", "build_tenants/main/design/fees.md", "build_tenants/main/design/citer.md"
+        fees = "# Fees\n\nSee [the intent](../INTENT.md) and [the water](water.md).\n\n## Night fees\n\nAt night.\n"
+        moved_once = ("# Fees\n\nSee [the intent](../../../specification/INTENT.md) and "
+                      f"[the water](../../../{REQUIREMENTS}/water.md).\n\n## Night fees\n\nAt night.\n")
+        for state in ("half", "stale", "first", "half, no record"):
+            for fragment, field in (("#night-fees", False), ("", False), ("", True)):
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary) / "product"
+                    root.mkdir()
+                    definition = product(root)
+                    record_adoption(definition)
+                    write(root / REQUIREMENTS / "water.md", WATER)
+                    if state == "stale":
+                        record_names(definition, write=True)  # the record written before the page was
+                    write(root / old, fees)
+                    cited = "./" + old if field else f"../../../{old}{fragment}"
+                    write(root / citer, "# Citer\n\nNone.\n" if field else f"# Citer\n\nAt [night fees]({cited}).\n")
+                    document = json.loads(definition.read_text(encoding="utf-8"))
+                    if field:
+                        document["constitution"]["additional_authorities"] = [cited]
+                        write(definition, json.dumps(document, indent=2) + "\n")
+                    if state in ("half", "first"):
+                        record_names(definition, write=True)
+                    before = {rel: (root / rel).read_bytes() for rel in (citer, definition.name)}
+                    (root / new).parent.mkdir(parents=True, exist_ok=True)
+                    (root / old).rename(root / new)
+                    if state.startswith("half"):
+                        retarget(definition, old, new, write=True)
+                        for rel, data in before.items():
+                            (root / rel).write_bytes(data)  # the stopped run's restore of what it wrote
+                    where = definition.name if field else citer
+                    report = report_of(definition)
+                    found = [item for item in report["breaches"]
+                             if item["kind"] == "dead-citation" and (item["path"], item["text"]) == (where, cited)]
+                    self.assertEqual(len(found), 1, render_text(report))
+                    advice = found[0]["instead"]
+                    unlisted = state in ("half", "stale")
+                    with self.subTest(state=state, fragment=fragment, field=field, route="check-references"):
+                        self.assertEqual("stdo retarget" in advice, not unlisted, advice)
+                    files = lambda: {path.relative_to(root).as_posix(): path.read_bytes()
+                                     for path in sorted(root.rglob("*")) if path.is_file()}
+                    earlier = files()
+                    for named in (old, old + fragment) if fragment else (old,):
+                        with self.subTest(state=state, fragment=fragment, field=field, route="retarget", named=named):
+                            code, text = run_main_as_found("retarget", "--definition", str(definition), named)
+                            json_code, listing = run_main_as_found("retarget", "--definition", str(definition), named,
+                                                                   "--json")
+                            result = json.loads(listing)
+                            self.assertEqual(files(), earlier)  # a dry run writes nothing
+                            items = [item for item in result["not_changed"] if (item["path"], item["text"]) == (where, cited)]
+                            if unlisted:
+                                self.assertEqual((code, json_code, result["changes"]), (1, 1, []), text)
+                                self.assertEqual([(item["rule"], item["reason"]) for item in items], [("no-move", advice)])
+                                self.assertIn(f"not changed: {where}:{items[0]['line']}: {cited}: {advice}",
+                                              text.splitlines())
+                                for item in result["not_changed"]:
+                                    self.assertNotIn("stdo retarget", item["reason"])
+                                    self.assertNotIn("<new page>", item["reason"])
+                                    self.assertNotIn("never listed", item["reason"])
+                            elif state == "first" and fragment:
+                                # the one other page that holds the fragment is where it went: rewritten, and the
+                                # moved page's own links re-based once
+                                self.assertEqual(code, 0, text)
+                                self.assertEqual([(item["path"], item["to"]) for item in result["changes"]
+                                                  if item["path"] == where], [(where, f"fees.md{fragment}")])
+                            else:
+                                self.assertEqual([item["rule"] for item in items], ["no-move"], text)
+                                self.assertIn("stdo retarget", items[0]["reason"])
+                                if state == "half, no record":
+                                    self.assertIn("no names record is read to list", items[0]["reason"])
+                    if state == "half":
+                        # the correction by hand: the citation written to the page meant, only the citer changed
+                        if field:
+                            document["constitution"]["additional_authorities"] = ["./" + new]
+                            write(definition, json.dumps(document, indent=2) + "\n")
+                        else:
+                            write(root / citer, f"# Citer\n\nAt [night fees](fees.md{fragment}).\n")
+                        later = files()
+                        self.assertEqual(sorted(rel for rel in later if later[rel] != earlier.get(rel)), [where])
+                        self.assertEqual((root / new).read_text(), moved_once)
+                        after = report_of(definition)
+                        self.assertEqual(after["breaches"], [], render_text(after))
+
     def test_f4_a_dead_path_from_the_root_names_no_dead_link(self) -> None:
         """Ruling 6 on a link from `/` whose target is gone: the message names no link to the
         missing target, and the link it names resolves where pasted."""

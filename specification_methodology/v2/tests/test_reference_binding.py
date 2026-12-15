@@ -5219,12 +5219,13 @@ class RepairsTheMessagesName(unittest.TestCase):
             self.perform(definition, repair_from(reason, new_page="specification/requirements/fee rules.md"))
             keep_names_current(definition)
             self.passes(definition)
-            # a page no names record listed
+            # a page the names record does not list: since recheck-2 R5 no command, the check's correction by hand
             write(requirements / "probe.md", "# Probe\n\nSee [ponds](../ponds.md#pond-water).\n")
             keep_names_current(definition)
             [reason] = [item["reason"] for item in retarget(definition, "specification/ponds.md")["not_changed"]]
-            self.assertIn("`stdo retarget --definition stdo_default.json specification/ponds.md <new page> --write`",
-                          reason)
+            self.assertEqual(reason, "correct the path to the page meant, or remove the citation: specification/ponds.md, "
+                             "which the link's path names, does not exist and the names record does not list it, so no "
+                             "move of it is known")
             # an id given a new place
             code, text = run_main_as_found("retarget", "--definition", str(definition), "REQ-MOOR-001", "REQ-MOOR-002")
             self.assertEqual(code, 2, text)
@@ -7329,8 +7330,8 @@ class FourthColdReview(unittest.TestCase):
     def test_a_page_never_read_is_not_said_to_have_moved(self) -> None:
         """1b: a link to a page that never existed, whose fragment another page holds, is told
         what is known: the page is not there and the names record does not list it. No other page
-        is given as where it went, and `stdo retarget` without a new page refuses to guess. Since
-        recheck-2 R5 the message names no command either: a page the record does not list and a page
+        is given as where it went, and `stdo retarget` without a new page refuses to guess, its reason
+        the message's own. Since recheck-2 R5 neither names a command: a page the record does not list and a page
         another run already moved look alike, and a rerun of that move would re-base the moved
         page's own links again. `stdo retarget` given the page meant still rewrites the link; the
         message's own repair is the correction by hand."""
@@ -7353,8 +7354,8 @@ class FourthColdReview(unittest.TestCase):
             before = (root / page).read_text()
             result = retarget(definition, "specification/ponds.md", write=True)
             self.assertEqual((result["changes"], result["written"]), ([], []))
-            self.assertIn("the names record never listed specification/ponds.md",
-                          " ".join(item["reason"] for item in result["not_changed"]))
+            # its reason is the check's message, the correction by hand, from one function, and names no command
+            self.assertEqual([(item["rule"], item["reason"]) for item in result["not_changed"]], [("no-move", advice)])
             self.assertEqual((root / page).read_text(), before)
             # the page meant is the author's: the correction by hand the message names, performed
             write(root / page, before.replace("../ponds.md#pond-water", "water.md#pond-water"))
