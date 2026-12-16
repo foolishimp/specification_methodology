@@ -5073,6 +5073,19 @@ def _path_word(shown: str) -> str:
     return _word(shown if _CITED_PAGE.search(shown) else "./" + shown)
 
 
+def _value_clause(page: str) -> str:
+    """What a remedy that names `stdo retarget` of a moved page or section adds after the command: where that move
+    re-bases the moved text's own relative links, the command needs `--from-record` with the value `record-names
+    --write --receipt` gave for the old page before the move, and holds without it, writing nothing
+    (`retarget._given`). A move that re-bases none needs no value, so the words name the condition, not the outcome.
+    The value is evidence from outside the tree, which no check can print and which no run can take once the text
+    has moved, so the words name the run before the move and give no command to run now. One owner of the words,
+    for every message that names such a move."""
+    return (f"; where that move re-bases the moved text's own relative links, add `--from-record` with the value "
+            f"`record-names --write --receipt {_path_word(page)}` gave before the move, without which it holds and "
+            "writes nothing")
+
+
 def _in_form(citation: Citation, destination: str, label: str | None = None) -> str:
     """A destination as the form that cites it writes it: an inline link or image with its label,
     a reference definition with its label, an HTML attribute, a path in angle brackets, a bare
@@ -5251,6 +5264,7 @@ class _Moved:
             + (f" as {written}" if written != anchor else "")
             + f"; an alias names a place in its own page only, and `{self.command} {_path_word(_shown(citation.target, self.root))}"
             f"{new_page} --write` rewrites every citer of what moved from it"
+            + _value_clause(_shown(citation.target, self.root))
         )
 
 
@@ -5764,14 +5778,16 @@ def _dead_reason(
             # the names record does not list the page: say what is known, and that a move is not, as `retarget`
             # naming no new place says it; no command is named
             return _no_move_known(citation, place)
+        # a page's move can re-base the moved text's own links; a file's or a folder's moves no text of its own
+        value = _value_clause(place) if noun == "page" else ""
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "
-                f"every other citer of it; where it was removed on purpose, remove this field or name another page: "
-                + advice
+                f"every other citer of it{value}; where it was removed on purpose, remove this field or name another "
+                "page: " + advice
             )
         return (f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites every citer of "
-                "it: " + advice)
+                f"it{value}: " + advice)
     reason = f"resolved against {place}, the page {form} names, which holds no heading, alias or id {citation.anchors[0]}"
     if where:
         return where + "; " + reason
@@ -6520,7 +6536,7 @@ def _gone_advice(
         return (
             "rewrite by hand " + "; and ".join(places)
             + f"; then, where the page moved, `stdo retarget --definition {definition} {_path_word(page)} <new page> "
-            f"--write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo record-names "
+            f"--write` rewrites its citers and drops it here{_value_clause(page)}, and where it was removed on purpose, `stdo record-names "
             f"--definition {definition} --write --drop {_path_word(page)}` drops it: the names record lists {page}, "
             "which no declared surface reads now"
         )
@@ -6544,7 +6560,7 @@ def _gone_advice(
         return (
             f"where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
             f"--definition {definition} {_path_word(page)} <new page> --write` rewrites its citers, the definition's fields "
-            f"among them, and drops it here; where "
+            f"among them, and drops it here{_value_clause(page)}; where "
             f"it was removed on purpose, repair the citers `--cited {_path_word(page)}` lists and drop it with `stdo "
             f"record-names --definition {definition} --write --drop {_path_word(page)}`: the names record lists {page}, "
             "which no declared surface reads now"
@@ -6574,7 +6590,8 @@ def _gone_advice(
         return (
             f"`stdo retarget --definition {definition} {_word(page + '#' + name)} {_word(now[0] + '#' + name)} --write` "
             "rewrites its "
-            f"citers and drops it here: {name} is now in {now[0]}, and an alias names a place in its own page only"
+            f"citers and drops it here{_value_clause(page)}: {name} is now in {now[0]}, and an alias names a place in "
+            "its own page only"
         )
     return (
         f"where the heading was renamed, {_alias_remedy(name, page)}, and every citer resolves; where it was removed "

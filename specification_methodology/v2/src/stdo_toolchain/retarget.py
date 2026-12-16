@@ -1226,19 +1226,27 @@ _HELD: dict[str, str] = {
     "ambiguous": ("the names record gives the units of the moved text different origins, each listed under "
                   "`units`: no one origin holds for the run"),
     "no-value": ("the names record shows them so, which a record put back from an earlier version can show after a "
-                 "completed move re-based them, so a re-base needs --from-record, the value `{receipt}` gave while "
+                 "completed move re-based them, so a re-base needs --from-record, the value `{taken}` gave while "
                  "the text stood at {old}, and none is given"),
-    "other-value": ("the value given with --from-record is not the names record's for {old}: one `{receipt}` gave "
+    "other-value": ("the value given with --from-record is not the names record's for {old}: one `{taken}` gave "
                     "before the record was written again, put back from an earlier version or after a move, or "
                     "one of another page"),
 }
 
 
 def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units: list[dict[str, str]],
-          old_text: str, new_text: str | None, given: str = "absent") -> _Held:
+          old_text: str, new_text: str | None, given: str = "absent", write: bool = False) -> _Held:
     """The hold of a move whose own links the names record does not show as written at the old place, or that
     is given no value or another than the record's: the message, which names what would decide and the
-    correction by hand, and the listing. Neither gives a value."""
+    correction by hand, and the listing. Neither gives a value.
+
+    The correction is the caller's own command line, `--write` kept where the caller wrote it, with `--from-record`
+    added; the receipt is named as a command only where the text stands at the old place again, since no run takes
+    one once the text has moved (`reference_binding.record_names`). Without the value it tells the two histories
+    apart, which no file shows: links that still stand as written at the old place are written by hand from the
+    listing, `rebase` and `rewrite`, or the text is put back for a receipt; links a run already re-based are left as
+    they stand, and no text is put back, since a receipt of re-based text gives a value that re-bases it again. Each
+    ends with the names record written, the old page dropped where the record lists the gone page."""
     definition = rb._word(rb._shown(bound.definition, bound.root))
     old = rb._shown(move.old, bound.root) if move.old is not None else old_text
     names = rb._shown(record.path, bound.root) if record is not None else rb._shown(rb.names_path(bound.definition),
@@ -1248,9 +1256,16 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
                f"the names record {names} holds no own-link witness: no page held a relative link when it was "
                "written, or an earlier manager wrote it")
     receipt = f"stdo record-names --definition {definition} --write --receipt {rb._word(old)}"
-    shows = _HELD[origin].format(old=old, missing=missing, receipt=receipt)
+    # the receipt as the run that gave a value, before the move: named, not offered to run now
+    taken = f"record-names --write --receipt {rb._word(old)}"
+    shows = _HELD[origin].format(old=old, missing=missing, taken=taken)
     command = f"stdo retarget --definition {definition} {rb._word(old_text)}" + (
-        f" {rb._word(new_text)}" if new_text is not None else "")
+        f" {rb._word(new_text)}" if new_text is not None else "") + (" --write" if write else "")
+    # the record written once the links stand right; a gone page it still lists leaves by name, which a page no
+    # declared surface reads needs (`reference_binding.record_names`)
+    listed = (record is not None and not record.problem and move.kind == "page" and move.old is not None
+              and old in record.pages and not rb._exists(move.old, bound.root))
+    finish = f"stdo record-names --definition {definition} --write" + (f" --drop {rb._path_word(old)}" if listed else "")
     one = len(plan.own) == 1
     they, stand, them = ("it", "stands", "it") if one else ("they", "stand", "them")
     if not plan.own:
@@ -1263,13 +1278,15 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
             f"{they} {stand} so, or a completed move re-based {them} already, where a second re-base would make "
             f"{'it' if one else 'each'} name another file than it names now; nothing is written. What decides it is "
             f"the names record's own-link witness of {old}, taken while the text stood there, and the value "
-            f"`{receipt}` gave with it, given with --from-record. Run `stdo check-references --definition "
-            f"{definition}` to see the Product's state. Where the text's own links still stand as written at {old} "
-            f"and that value, taken there before the move by hand, is at hand: run `{command} --from-record <the "
-            f"value>`. Where they still stand so and it is not: put the text back at {old}, run `{receipt}`, move it "
-            f"again and run `{command} --from-record <the value it gives>`. Where a run already re-based them: leave "
-            "them as they stand, and rewrite by hand each citation listed under `rewrite` that still names the old "
-            "place")
+            f"`{taken}` gave with it then, given with --from-record. Run `stdo check-references --definition "
+            f"{definition}` to see the Product's state. Where no run re-based the moved text's own links and no hand "
+            f"edited them, so they still stand as written at {old}: with that value, taken there before the move, run "
+            f"`{command} --from-record <the value>`; without it, write by hand as its `to` each own link listed under "
+            f"`rebase` and each citation listed under `rewrite`, then run `{finish}`, or put the text back at {old}, "
+            f"run `{receipt}` there, move it again and run `{command} --from-record <the value it gives>`. Where a run "
+            f"already re-based them: leave them as they stand, write by hand as its `to` each citation listed under "
+            f"`rewrite` that still names the old place, then run `{finish}`, and put no text back, since a receipt of "
+            "re-based text gives a value that re-bases it again")
     return _Held(message, {
         "hold": origin,
         "from_record": given,
@@ -1434,10 +1451,10 @@ def retarget(
     origin, units = _origin(bound, pages, targets, basis_root, member, record, move, plan)
     given = _given(bound, record, move, from_record)
     if origin != "first":
-        raise _hold(bound, move, plan, record, origin, units, old, new, given)
+        raise _hold(bound, move, plan, record, origin, units, old, new, given, write)
     if (plan.own and given != "matches") or given == "other":
         raise _hold(bound, move, plan, record, "no-value" if given == "absent" else "other-value", units, old, new,
-                    given)
+                    given, write)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
         # cited or not: the record drops it, as a removed name it would not

@@ -662,6 +662,54 @@ def run_as_author(*arguments: str) -> tuple[int, str]:
     return run_main_as_found(*arguments, "--from-record", kept)
 
 
+# the words a printed `retarget` remedy adds for a move that re-bases the moved text's own links (T-013 CR-2)
+VALUE_WORDS = ("where that move re-bases the moved text's own relative links, add `--from-record` with the value "
+               "`record-names --write --receipt ")
+
+
+def run_printed(advice: str, *arguments: str) -> tuple[int, str]:
+    """A command a message prints, `arguments` its words as printed but the definition, given as a path the test
+    reads: run as printed (`run_main_as_found`), with no value and no retry (T-013 closing review, CR-2). Where it is
+    `retarget` and holds for want of a value (`no-value`), three things are asserted before anything else runs: the
+    message's own words name that hold and the value taken before the move (`VALUE_WORDS`); the hold wrote no file;
+    and its line for a value at hand is the command as run with `--from-record <the value>` added, `--write` kept
+    (CR-4). Then the author follows that printed line with the value `record-names --write --receipt` gave for the
+    old page before the move (`receipt_of`, which `MoveBasis.receipt` holds equal to the command's own), and that
+    run is returned. A run that holds for another reason, or a `no-value` hold with no value kept, is returned as
+    run."""
+    definition = arguments[arguments.index("--definition") + 1]
+    root = Path(definition).parent
+
+    def files() -> dict[Path, bytes]:
+        return {path: path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
+
+    before = files()
+    code, output = run_main_as_found(*arguments)
+    if code != 2 or arguments[:1] != ("retarget",):
+        return code, output
+    try:
+        listing = json.loads(output[output.index("{"):])
+    except ValueError:
+        return code, output
+    if not isinstance(listing, dict) or listing.get("hold") != "no-value":
+        return code, output
+    assert files() == before, "a hold wrote a file"
+    assert VALUE_WORDS in advice, f"the remedy does not say that its move holds without the value: {advice}"
+    lines = re.findall(r"`(stdo retarget [^`]*--from-record <the value>)`", listing["error"])
+    assert len(lines) == 1, listing["error"]
+    # the placeholder is one word of the line, which the author replaces
+    words = [word if word != "\0" else "<the value>" for word in shlex.split(lines[0].replace("<the value>", "\0"))[1:]]
+    assert words[:2] == ["retarget", "--definition"] and words[3:] == [*arguments[3:], "--from-record", "<the value>"], (
+        words, arguments)
+    places = [word for index, word in enumerate(arguments[3:], 3)
+              if not word.startswith("--") and arguments[index - 1] not in _RETARGET_VALUED]
+    kept = receipt_of(definition, places[0]) if places else None
+    if kept is None:
+        return code, output
+    return run_main_as_found(words[0], "--definition", definition,
+                             *[kept if word == "<the value>" else word for word in words[3:]])
+
+
 def keep_names_current(definition: Path | str, store: Store | None = None) -> None:
     """What a Product that records adoption does before each check: `stdo record-names
     --write`, which adds the names its pages hold and the basis names they cite, keeps each
@@ -5836,11 +5884,11 @@ class DeclaredPageMoves(unittest.TestCase):
         command = repair_from(advice, new_page=new)
         before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
         dry = [argument for argument in command if argument != "--write"]
-        code, text = run_as_author(*dry[:1], "--definition", str(definition), *dry[3:])
+        code, text = run_printed(advice, *dry[:1], "--definition", str(definition), *dry[3:])
         self.assertEqual(code, 0, text)
         self.assertIn(f"stdo_default.json:{line}: ./{old} -> ./{new}", text)
         self.assertEqual({path: path.read_bytes() for path in root.rglob("*") if path.is_file()}, before)
-        code, text = run_as_author(*command[:1], "--definition", str(definition), *command[3:])
+        code, text = run_printed(advice, *command[:1], "--definition", str(definition), *command[3:])
         self.assertEqual(code, 0, text)
         report = check_as_found(definition)
         self.assertEqual((report["valid"], report["invalid"], report["standing"]), (True, [], "predicate"),
@@ -7328,7 +7376,10 @@ class MessageFunction(unittest.TestCase):
             (rb._GonePage("specification/a.md"),
              "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
              "--definition stdo_default.json specification/a.md <new page> --write` rewrites its citers, the "
-             "definition's fields among them, and drops it here; where it was removed on purpose, repair the citers "
+             "definition's fields among them, and drops it here; where that move re-bases the moved text's own "
+             "relative links, add `--from-record` with the value `record-names --write --receipt specification/a.md` "
+             "gave before the move, without which it holds and writes nothing; where it was removed on purpose, "
+             "repair the citers "
              "`--cited specification/a.md` lists and drop it with `stdo record-names --definition stdo_default.json "
              "--write --drop specification/a.md`: the names record lists specification/a.md, which no declared "
              "surface reads now"),
@@ -7341,13 +7392,17 @@ class MessageFunction(unittest.TestCase):
              "its anchor is made from, as a link whose label is those words does: design/z.md:7, where its words "
              "would take #a; and each place that names it in a form the check does not read, design/x.md:4; then, "
              "where the page moved, `stdo retarget --definition stdo_default.json specification/a.md <new page> "
-             "--write` rewrites its citers and drops it here, and where it was removed on purpose, `stdo "
+             "--write` rewrites its citers and drops it here; where that move re-bases the moved text's own relative "
+             "links, add `--from-record` with the value `record-names --write --receipt specification/a.md` gave "
+             "before the move, without which it holds and writes nothing, and where it was removed on purpose, `stdo "
              "record-names --definition stdo_default.json --write --drop specification/a.md` drops it: the names "
              "record lists specification/a.md, which no declared surface reads now"),
             (rb._GoneName("specification/a.md", "fees"),
              "`stdo retarget --definition stdo_default.json specification/a.md#fees specification/b.md#fees --write` "
-             "rewrites its citers and drops it here: fees is now in specification/b.md, and an alias names a place "
-             "in its own page only"),
+             "rewrites its citers and drops it here; where that move re-bases the moved text's own relative links, "
+             "add `--from-record` with the value `record-names --write --receipt specification/a.md` gave before the "
+             "move, without which it holds and writes nothing: fees is now in specification/b.md, and an alias names "
+             "a place in its own page only"),
             (rb._GoneName("specification/a.md", "dues"),
              "where the heading was renamed, write its earlier anchor as an alias, <a id=\"dues\"></a>, on the line "
              "directly after it in specification/a.md, beside any alias already there, and every citer resolves; "
