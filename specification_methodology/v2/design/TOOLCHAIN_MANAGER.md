@@ -502,7 +502,15 @@ another run's: the names record's own-link witness then shows the moved links
 as they stand at the new place and not as written at the old, and `retarget`
 re-bases an own link only where it shows them as written at the old place
 (`retarget._origin`; the reference tooling design, A re-base needs its origin
-shown).
+shown). A record put back from an earlier version can show them so after the
+move, its witness equal to the re-based text, and the pages and the record are
+then byte-equal to a first move's; so a re-base also needs `--from-record`, the
+value `record-names --write --receipt <old page>` gave while the text stood at
+the old place, equal to the record's for the old page (`retarget._given`,
+`reference_binding._move_basis`). The same command line run again carries the
+value of the record written before the completed move, which the record put
+back does not hold, and holds, `other-value`; with no value it holds,
+`no-value`.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,

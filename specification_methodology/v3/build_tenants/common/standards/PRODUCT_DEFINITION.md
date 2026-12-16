@@ -798,7 +798,12 @@ standard's name; and, for each page whose names it keeps, a digest under
 each heading of the page's relative links as written, the evidence of where
 they are written from, which the check does not read: a link edited since
 leaves the record current. Without `--write` the command reports what it would
-write. A name the record lists that its page or standard no longer holds,
+write. With `--write --receipt <page>` it also gives, for a page read at its place
+that holds every name the record keeps of it, the page's move basis: one
+value of the definition, the page and the record's digests of its links as
+written, the same where the record is current, which `retarget
+--from-record` takes; a page it cannot give one for is an error, exit 2,
+with nothing written. A name the record lists that its page or standard no longer holds,
 as after a basis moved to a release that renamed a cited heading without an alias,
 and an id no page declares, each still cited outside a record, and a page no
 declared surface reads now, such as one a mistyped path hides, are each a
@@ -840,17 +845,22 @@ with the old page's name before a comma or is its file name, and, in the
 moved page or section alone, each relative link, so that it names from the
 new place what it named from the old: a link dead before the move keeps
 naming the same missing target and stays reported. It re-bases them only
-where the names record shows them, heading by heading, as written at the
-old place, as `record-names --write` run before the move records them;
-otherwise, as for a completed move run again, no record, or a record
-older than the text or its links, it holds: it writes
+with `--from-record`, the value `record-names --write --receipt <old page>`
+gave while the text stood at the old place, where that value is the names
+record's for the old page and the record shows them, heading by heading, as
+written at the old place; otherwise, as for a completed move run again, a
+record put back from an earlier version, no record, no value or another,
+or a record older than the text or its links, it holds: it writes
 nothing, in a dry run alike, exits 2, and names each link and citation it
-would change, the record that would decide and the correction by hand. A link whose target is
+would change, the record that would decide and the correction by hand. A
+value given to a move that re-bases no own link is checked as well. A value
+that matches is evidence for that run against the record it reads, not of
+when it was taken or by whom. A link whose target is
 gone from the old place and resolves from the new, as one moved with the
 text, is left as written and listed as kept with the old place it named,
 for the author to check, since a target removed rather than moved, beside
 a namesake at the new place, looks the same; a gone page the names record
-never listed is re-based and stays reported; no link in text that did
+does not list is re-based and stays reported; no link in text that did
 not move is rewritten, but a citation of the moved place. No rewrite
 renames an anchor: in a heading's words, which its anchor is made from, a
 link's label is kept as written and listed as kept, and a bare path, a path
