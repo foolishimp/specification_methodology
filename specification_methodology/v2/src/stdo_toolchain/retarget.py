@@ -9,6 +9,7 @@ never into a record, a generated region, another Product's tree or the basis.
 
 from __future__ import annotations
 
+import bisect
 import dataclasses
 import html
 import json
@@ -50,8 +51,24 @@ OUTCOMES: tuple[str, ...] = (
     "changes", "kept", "not_changed", "not_changed, mention", "not_changed, symlink",
     "names_record.dropped", "names_record.recorded", "names_record.would_drop", "names_record.would_record",
     "names_record.kept", "names_record.refused",
-    "exit 0", "exit 1", "exit 2",
+    "exit 0", "exit 1", "exit 2", "exit 2, hold",
 )
+
+# The origin of a moved text's own links, as the names record's own-link witness shows it (`_origin`): `first`,
+# the links stand as written at the old place, the one origin under which they are re-based; `completed`, the record
+# shows them as they stand at the new place and not at the old; `obsolete`, it shows the old place's links, and
+# they differ; `missing`, it shows none of the old place's; `ambiguous`, none of these, or units that disagree.
+ORIGINS: tuple[str, ...] = ("first", "completed", "obsolete", "missing", "ambiguous")
+
+
+class _Held(StdoError):
+    """A move whose plan re-bases an own link the names record does not show as written at the old place
+    (`_origin`): nothing is written, a dry run alike, exit 2; `listing` names the origin, each own link and
+    each citation the plan would change, each unit with what the record shows of it, and the correction."""
+
+    def __init__(self, message: str, listing: dict[str, Any]) -> None:
+        super().__init__(message)
+        self.listing = listing
 
 
 @dataclass
@@ -99,6 +116,8 @@ class _Plan:
     moved: dict[Path, set[str]] = field(default_factory=dict)
     # each page whose own links the plan re-bases, with each such link's line and its text before
     rebased: dict[Path, list[tuple[int, str]]] = field(default_factory=dict)
+    # the items of `changes` that re-base an own link, the others rewriting a citation of the old place
+    own: list[dict[str, Any]] = field(default_factory=list)
 
     def edit(self, path: Path, span: tuple[int, int], value: str) -> None:
         self.edits.setdefault(path, []).append((span[0], span[1], value))
@@ -533,7 +552,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
             return move.new, move.new_anchor, "", ""
         if move.no_move_known:
             # the correction by hand the check gives there: a page another run already moved and a page never
-            # there look alike, and a rerun of that move would re-base the moved page's own links again
+            # there look alike, and a rerun of that move holds on the moved page's own links, re-based already
             return None, None, rb._no_move_known(citation, shown(move.old)), "no-move"
         if move.new is None and not move.known:
             return None, None, (
@@ -817,6 +836,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             plan.edit(page, citation.span, value)
             plan.rebased.setdefault(page, []).append((citation.line, written))
             plan.changes.append({**item, "to": value})
+            plan.own.append(plan.changes[-1])
 
 
 def _mentions(bound: Any, pages: Any, move: _Move, plan: _Plan) -> None:
@@ -908,14 +928,14 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
     file whose write stopped before its rename is never restored, whatever it holds. `WriteFailure`
     lists the file that stopped the run and why, each file restored, each not written, each another
     hand changed since this run wrote it, and, where a restore fails too, each left as this run wrote
-    it with the text of each own link the run re-based there, which a rerun would re-base again."""
+    it with the text of each own link the run re-based there, on which a rerun holds."""
     files = [(path, after[path]) for path in sorted(after) if path not in plan.rebased]
     files += [(path, after[path]) for path in sorted(after) if path in plan.rebased]
     expected = {path: pages.texts[path] for path in after}
     if document is not None:
         files.append((record.path, document))
         expected[record.path] = rb._names_document(rb._shown(bound.definition, bound.root), record.pages, record.ids,
-                                                   record.basis, record.withdrawn)
+                                                   record.basis, record.withdrawn, record.links)
     shown = {path: rb._shown(path, bound.root) for path, _ in files}
     for path, _ in files:
         if path.is_symlink():
@@ -966,7 +986,7 @@ def _check_first(bound: Any, plan: _Plan, hand: bool = True) -> str:
     if not hand:
         return f"run {check} to see the Product's state before any rerun"
     return (f"once the other hand is done, run {check} to see the Product's state before any rerun" + (
-        ", since a rerun of a move another run completed re-bases the moved page's own links again"
+        ", since a move another run completed leaves the moved page's own links re-based, on which a rerun holds"
         if plan.rebased else ""))
 
 
@@ -1091,7 +1111,7 @@ def _restore(bound: Any, plan: _Plan, observed: list[Renamed], written: dict[Pat
     if temporary:
         message.append("temporary files left, to remove by hand: " + ", ".join(temporary))
     if own_links:
-        message.append("before a rerun, which would re-base them again, write back each own link this run "
+        message.append("before a rerun, which holds on them as they stand, write back each own link this run "
                        "re-based as it read: " + ", ".join(f"{item['at']} {item['text']}" for item in own_links))
     if undetermined:
         # a rename this run cannot tell is no ground for either claim: the check shows what the Product holds
@@ -1116,9 +1136,111 @@ def _restore(bound: Any, plan: _Plan, observed: list[Renamed], written: dict[Pat
     }) from error
 
 
+def _origin(bound: Any, pages: Any, targets: Any, basis_root: Any, member: Any, record: Any, move: _Move,
+            plan: _Plan) -> tuple[str, list[dict[str, str]]]:
+    """Where the own links the plan re-bases are written from, as the names record's own-link witness shows
+    it (`reference_binding._link_witness`): one of `ORIGINS` for the run, and for each unit of a page that
+    holds a link the plan re-bases, the page and unit, the unit it stood as at the old place, and its own.
+    A record that holds a witness witnesses every page it lists, a page it holds no entry for as holding no
+    relative link. A unit's origin: `first` where the record's witness of the old page holds the unit, under the
+    moved anchor for the moved heading's unit and its own anchor for any other, or under its heading's words, as a
+    heading numbered beside a namesake makes them, equal to the unit now; else `completed` where the record no
+    longer lists the moved text at the old place (the page, or the moved anchor under it) and witnesses the unit as
+    it stands now at its page; else `obsolete`: the record lists the text at the old place with other links, or
+    shows it at neither place, older than the text or its links. With no record read, a record not read whole, or
+    one that holds no witness, each unit is `missing`. The run: `first` where every unit is; else the one origin
+    every unit has; else `ambiguous`, units that disagree. The moved heading's unit stood under the
+    moved anchor; every other unit under its own. Only the plan's re-based links are judged, so a plan that
+    re-bases none is `first` with no unit. Nothing here reads whether a link resolves, nor where citers point:
+    both are present bytes, which a repeated move and a first one share."""
+    readable = record is not None and not record.problem
+    witness = record.links if readable else None
+    old = rb._shown(move.old, bound.root) if move.old is not None else ""
+    listed = readable and old in record.pages and (move.kind != "heading" or move.anchor in record.pages[old])
+    held = witness.get(old, {}) if witness is not None else {}
+    units: list[dict[str, str]] = []
+    for page, rebased in sorted(plan.rebased.items()):
+        text = pages.texts[page]
+        now = rb._link_witness(text, rb._citations_through(bound, pages, page, basis_root, member, targets)[0])
+        headings = _page_model.of(text).headings
+        starts = [heading.line for heading in headings]
+        moved_heading = (targets.names(page, move.new_anchor or move.anchor or "")[0]
+                         if move.kind == "heading" else None)
+        here = rb._shown(page, bound.root)
+        for at in dict.fromkeys(bisect.bisect_right(starts, line) - 1 for line, _ in rebased):
+            key = headings[at].anchor if at >= 0 else ""
+            was = (move.anchor or "") if key == moved_heading else key
+            # the unit at the old place: under the moved anchor or its own, or, where the page it went to numbers
+            # its heading's words, as a namesake there makes it, or the move names an alias, under those words
+            olds = dict.fromkeys([was, headings[at].base] if at >= 0 else [was])
+            digest = now.get(key)
+            if witness is None:
+                origin = "missing"
+            elif digest is not None and any(held.get(name) == digest for name in olds):
+                origin = "first"
+            elif not listed and digest is not None and witness.get(here, {}).get(key) == digest:
+                origin = "completed"
+            else:
+                origin = "obsolete"
+            units.append({"page": here, "unit": key, "old": f"{old}#{was}" if was else old, "origin": origin})
+    found = {unit["origin"] for unit in units}
+    return (found.pop() if len(found) == 1 else "first" if not found else "ambiguous"), units
+
+
+# What each origin of a held move says the names record shows, by the old place and the record's path.
+_HELD: dict[str, str] = {
+    "completed": ("the names record shows the links as they stand now at their page, and not as written at {old}: a "
+                  "move that already re-based them, or a record-names run after the move by hand, wrote that"),
+    "obsolete": ("the names record lists the moved text at {old} with other links than the links now, or shows it "
+                 "neither there nor as it stands now: the record is older than this text, or the links were changed "
+                 "after it was written"),
+    "missing": "{missing}",
+    "ambiguous": ("the names record gives the units of the moved text different origins, each listed under "
+                  "`units`: no one origin holds for the run"),
+}
+
+
+def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units: list[dict[str, str]],
+          old_text: str, new_text: str | None) -> _Held:
+    """The hold of a move whose own links the names record does not show as written at the old place: the
+    message, which names what would decide and the correction by hand, and the listing."""
+    definition = rb._word(rb._shown(bound.definition, bound.root))
+    old = rb._shown(move.old, bound.root) if move.old is not None else old_text
+    names = rb._shown(record.path, bound.root) if record is not None else rb._shown(rb.names_path(bound.definition),
+                                                                                    bound.root)
+    missing = (f"no names record is read at {names}" if record is None else
+               f"the names record {names} is not read whole: {record.problem}" if record.problem else
+               f"the names record {names} holds no own-link witness: no page held a relative link when it was "
+               "written, or an earlier manager wrote it")
+    shows = _HELD[origin].format(old=old, missing=missing)
+    command = f"stdo retarget --definition {definition} {rb._word(old_text)}" + (
+        f" {rb._word(new_text)}" if new_text is not None else "")
+    one = len(plan.own) == 1
+    they, stand, them = ("it", "stands", "it") if one else ("they", "stand", "them")
+    message = (
+        f"retarget: held: the plan re-bases {len(plan.own)} own link{'' if one else 's'} of the moved text, which is "
+        f"right only where {they} still {stand} as written at {old}, and {shows}; so nothing shows whether {they} "
+        f"{stand} so, or a completed move re-based {them} already, where a second re-base would make "
+        f"{'it' if one else 'each'} name another file than it names now; nothing is written. What decides it is the "
+        f"names record's own-link witness of {old}, taken while the text stood there. Run `stdo check-references "
+        f"--definition {definition}` to see the Product's state. Where the text's own links still stand as written at "
+        f"{old}: put the text back there, run `stdo record-names --definition {definition} --write`, move it again "
+        f"and run `{command}` again. Where a run already re-based them: leave them as they stand, and rewrite by hand "
+        "each citation listed under `rewrite` that still names the old place")
+    return _Held(message, {
+        "hold": origin,
+        "units": units,
+        "rebase": [dict(item) for item in plan.own],
+        "rewrite": [dict(item) for item in plan.changes if all(item is not own for own in plan.own)],
+        "evidence": f"the names record's own-link witness of {old}, as record-names --write takes it at the old place",
+        "names_record": names,
+    })
+
+
 def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_keys: set[str], move: _Move,
                     moved: Any, plan: _Plan, store: Any, write: bool,
-                    after: dict[Path, str], section: _Carried) -> tuple[dict[str, Any], str | None]:
+                    after: dict[Path, str], section: _Carried, basis_root: Any = None,
+                    member: Any = None) -> tuple[dict[str, Any], str | None]:
     """What a move changes in the names record, and nothing else: each name of `drops`, which the move
     carried, leaves the old page's entry, or, for a page, the entry leaves whole; each page those names
     went to then lists every name it holds now. Every other page's entry, the ids, the withdrawn ids
@@ -1127,12 +1249,21 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
     where a drop is refused, as `record-names` refuses one. It reads the pages before anything is
     written, the citations the plan rewrites not counted and the pages it edits as `after` holds
     them, in a dry run and a write alike, so the dry run lists the changes the write makes; with
-    `write` it returns the record's new text, which `retarget` writes after the pages."""
+    `write` it returns the record's new text, which `retarget` writes after the pages.
+
+    Where the record holds an own-link witness (`reference_binding._link_witness`), the witness of each
+    page the record keeps that the move names, that names went to, or that the plan edits is taken again
+    from the page as the write leaves it, a name the page no longer holds keeping its unit as the record
+    held it; every other page's stays as read, and the old page's leaves with its entry. So a repeat of the
+    move finds the record showing the moved text's links at the new place, and a later move of a page the
+    plan edited finds them as they stand. A record that holds no witness is given none; a move that drops
+    no name leaves the record as it is, witnesses with it."""
     root = bound.root
     shown_definition = rb._shown(bound.definition, root)
     done, would = ("dropped", "recorded") if write else ("would_drop", "would_record")
     text = rb._read_text(record.path) or ""
-    if rb._names_document(shown_definition, record.pages, record.ids, record.basis, record.withdrawn) != text:
+    if rb._names_document(shown_definition, record.pages, record.ids, record.basis, record.withdrawn,
+                          record.links) != text:
         return {done: [], would: [], "refused": [
             f"{rb._shown(record.path, root)} is not as stdo record-names writes it, so none of its entries is "
             f"changed; `stdo record-names --definition {rb._word(shown_definition)} --write` writes it again"]}, None
@@ -1165,7 +1296,8 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
             holders = moved.elsewhere(each, Path(os.path.normpath(root / page)))
             if (move.new is None or move.new not in holders) and len(holders) == 1:
                 receivers.add(rb._shown(holders[0], root))
-    held, _ = rb._held_names(bound, dataclasses.replace(pages, texts={**pages.texts, **after}), rb._Targets(texts=after))
+    left = dataclasses.replace(pages, texts={**pages.texts, **after})
+    held, _ = rb._held_names(bound, left, rb._Targets(texts=after))
     recorded: list[str] = []
     for page in sorted(receivers):
         if page not in held:
@@ -1175,7 +1307,20 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
             recorded.append(page)
         recorded.extend(f"{page}#{name}" for name in sorted(held[page] - (listed or set())))
         entries[page] = (listed or set()) | held[page]
-    document = rb._names_document(shown_definition, entries, record.ids, record.basis, record.withdrawn)
+    links = None
+    if record.links is not None:
+        named = {path for path in (move.old, move.new) if path is not None} | set(after)
+        retaken = receivers | {rb._shown(path, root) for path in named}
+        reader = rb._Targets(texts=after)
+        links = {page: dict(units) for page, units in record.links.items() if page in entries and units}
+        for page in sorted(retaken & set(entries) & set(held)):
+            path = Path(os.path.normpath(root / page))
+            units = rb._link_witness(left.texts[path],
+                                     rb._citations_through(bound, left, path, basis_root, member, reader)[0])
+            units.update({name: digest for name, digest in record.links.get(page, {}).items()
+                          if name in entries[page] - held[page]})
+            links[page] = units
+    document = rb._names_document(shown_definition, entries, record.ids, record.basis, record.withdrawn, links)
     return {done: list(drops), would: recorded, "refused": []}, (document if write and document != text else None)
 
 
@@ -1235,6 +1380,11 @@ def retarget(
                       recorded_names=record is not None and not record.problem, declared=declared)
     carried = _carried(bound, pages, targets, move, moved, record)
     plan = _plan(bound, pages, targets, move, basis_root, member, moved, carried)
+    # the one decision at the plan's boundary, before the record's changes and any write, a dry run alike: own
+    # links are re-based only where the names record shows them as written at the old place
+    origin, units = _origin(bound, pages, targets, basis_root, member, record, move, plan)
+    if origin != "first":
+        raise _hold(bound, move, plan, record, origin, units, old, new)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
         # cited or not: the record drops it, as a removed name it would not
@@ -1276,7 +1426,7 @@ def retarget(
     document = None
     if drops and record is not None:
         names, document = _record_changes(bound, pages, record, drops, gone_keys, move, moved, plan, store, write, after,
-                                          carried)
+                                          carried, basis_root, member)
     if write and (after or document is not None):
         written = _apply(bound, after, pages, plan, record, document)
     if kept_names:

@@ -2524,10 +2524,11 @@ class HeadingAliases(unittest.TestCase):
             page = project / "specification/PRODUCT.md"
             page.write_text(page.read_text().replace("## Product Terms\n", "## Product Vocabulary\n"))
             report = check_references(definition, store=store)
+            # the record's line: after the own-link witness of the pages that hold a relative link (T-013)
             self.assertEqual(
                 [(path, line) for path, line, _ in self.dead(report)],
                 [("specification/requirements/README.md", 5), ("specification/requirements/README.md", 5),
-                 ("stdo_default.json", 10), ("stdo_default.names.json", 16)],
+                 ("stdo_default.json", 10), ("stdo_default.names.json", 21)],
             )
 
     def test_a_dead_heading_citation_leads_with_the_alias(self) -> None:
@@ -5833,6 +5834,19 @@ class DeclaredPageMoves(unittest.TestCase):
             root = Path(temporary)
             definition = self.project(root, adopted=False)
             (root / "specification/product").mkdir()
+            (root / "specification/PRODUCT.md").rename(root / "specification/product/PRODUCT.md")
+            # T-013: the page's own links would be re-based, and with no names record nothing shows they still stand
+            # as written at the old place, so the run holds and writes nothing, the definition's field listed among
+            # the citations it would rewrite; the record written at the old place, the move goes through
+            files = {path: path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
+            with self.assertRaises(StdoError) as held:
+                retarget(definition, "specification/PRODUCT.md", "specification/product/PRODUCT.md", write=True)
+            self.assertEqual(held.exception.listing["hold"], "missing", str(held.exception))
+            self.assertIn(("stdo_default.json", "./specification/PRODUCT.md"),
+                          [(item["path"], item["text"]) for item in held.exception.listing["rewrite"]])
+            self.assertEqual({path: path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}, files)
+            (root / "specification/product/PRODUCT.md").rename(root / "specification/PRODUCT.md")
+            record_names(definition, write=True)
             (root / "specification/PRODUCT.md").rename(root / "specification/product/PRODUCT.md")
             result = retarget(definition, "specification/PRODUCT.md", "specification/product/PRODUCT.md", write=True)
             self.assertEqual(result["not_changed"], [])

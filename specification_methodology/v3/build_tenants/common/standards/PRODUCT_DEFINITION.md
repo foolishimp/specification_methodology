@@ -794,7 +794,10 @@ which `stdo record-names --definition <definition> --write` writes and no
 one edits: every heading anchor, alias and `id` or `name` attribute of each
 page a declared surface reads, every id the pages declare, and, where the
 store holds the basis, every name of a standard of the basis that a plain citation binds, under the
-standard's name. Without `--write` the command reports what it would
+standard's name; and, for each page whose names it keeps, a digest under
+each heading of the page's relative links as written, the evidence of where
+they are written from, which the check does not read: a link edited since
+leaves the record current. Without `--write` the command reports what it would
 write. A name the record lists that its page or standard no longer holds,
 as after a basis moved to a release that renamed a cited heading without an alias,
 and an id no page declares, each still cited outside a record, and a page no
@@ -836,7 +839,13 @@ percent-encoding stay as written. It rewrites a link's label that opens
 with the old page's name before a comma or is its file name, and, in the
 moved page or section alone, each relative link, so that it names from the
 new place what it named from the old: a link dead before the move keeps
-naming the same missing target and stays reported. A link whose target is
+naming the same missing target and stays reported. It re-bases them only
+where the names record shows them, heading by heading, as written at the
+old place, as `record-names --write` run before the move records them;
+otherwise, as for a completed move run again, no record, or a record
+older than the text or its links, it holds: it writes
+nothing, in a dry run alike, exits 2, and names each link and citation it
+would change, the record that would decide and the correction by hand. A link whose target is
 gone from the old place and resolves from the new, as one moved with the
 text, is left as written and listed as kept with the old place it named,
 for the author to check, since a target removed rather than moved, beside

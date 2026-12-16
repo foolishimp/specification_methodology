@@ -470,8 +470,8 @@ naming the page and its reason, as a page that is not UTF-8 does.
   this run wrote it. Where another hand acted, a failed restore included, it
   ends, after any own links to write back, by saying, once the other hand is
   done, to run `check-references` to see the Product's state before any rerun,
-  since, where the plan re-based a moved page's own links, a rerun of a move
-  another run completed re-bases them again; where a file cannot be read
+  since a move another run completed leaves the moved page's own links
+  re-based, on which a rerun holds; where a file cannot be read
   again, a rename is undetermined or a temporary file is left, and no other
   hand acted, to run `check-references` before any rerun. No outcome is
   claimed beyond what the run observed of each file.
@@ -495,11 +495,14 @@ whose page stands, a citation put back after the heading's completed move
 names the old page, under which the record read no longer lists the anchor,
 while it lists it under the page that holds it now: the check's message there
 gives the link to write and names no command, since `retarget` of the old
-page would re-base the moved section's own links a second time
-(`reference_binding._Moved.move_recorded`). A rerun that
-names the new place re-bases the moved page's own links a second time, after
-one writer's completed move as after another run's: the record read then lists
-the new place and not the old.
+page would take the moved section for moved again and hold on its own links
+(`reference_binding._Moved.move_recorded`). A rerun that names the new place
+holds, exit 2, and writes nothing, after one writer's completed move as after
+another run's: the names record's own-link witness then shows the moved links
+as they stand at the new place and not as written at the old, and `retarget`
+re-bases an own link only where it shows them as written at the old place
+(`retarget._origin`; the reference tooling design, A re-base needs its origin
+shown).
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,

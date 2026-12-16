@@ -311,7 +311,14 @@ class ScopeFindings(unittest.TestCase):
                     before = {rel: (root / rel).read_bytes() for rel in (citer, definition.name)}
                     (root / new).parent.mkdir(parents=True, exist_ok=True)
                     (root / old).rename(root / new)
-                    if state.startswith("half"):
+                    if state == "half, no record":
+                        # T-013: with no names record nothing shows where the page's links are written from, so
+                        # the run holds and writes nothing; the other run's completed move is written as it leaves it
+                        with self.assertRaises(StdoError) as held:
+                            retarget(definition, old, new, write=True)
+                        self.assertEqual(held.exception.listing["hold"], "missing", str(held.exception))
+                        write(root / new, moved_once)
+                    elif state.startswith("half"):
                         result = retarget(definition, old, new, write=True)
                         self.assertEqual((root / new).read_text(), moved_once, rt.render(result))
                         for rel, data in before.items():
@@ -389,7 +396,13 @@ class ScopeFindings(unittest.TestCase):
                     before = {rel: (root / rel).read_bytes() for rel in (citer, definition.name)}
                     (root / new).parent.mkdir(parents=True, exist_ok=True)
                     (root / old).rename(root / new)
-                    if state.startswith("half"):
+                    if state == "half, no record":
+                        # T-013: with no names record the run holds; the other run's completed move written by hand
+                        with self.assertRaises(StdoError) as held:
+                            retarget(definition, old, new, write=True)
+                        self.assertEqual(held.exception.listing["hold"], "missing", str(held.exception))
+                        write(root / new, moved_once)
+                    elif state.startswith("half"):
                         retarget(definition, old, new, write=True)
                         for rel, data in before.items():
                             (root / rel).write_bytes(data)  # the stopped run's restore of what it wrote
@@ -523,7 +536,13 @@ class ScopeFindings(unittest.TestCase):
                         result = json.loads(listing)
                         self.assertEqual(files(), earlier)  # a dry run writes nothing
                         if not unlisted:
-                            if "#" in named:
+                            if "#" in named and state == "no record":
+                                # T-013: with no names record nothing shows where the section's link is written
+                                # from, so the control holds, exit 2, and writes nothing, as M2N's absent repeat does
+                                self.assertEqual((code, json_code, result["hold"]), (2, 2, "missing"), text)
+                                self.assertEqual([(item["path"], item["line"], item["to"]) for item in result["rebase"]],
+                                                 [(new, 7, "../../../specification/INTENT.md")], text)
+                            elif "#" in named:
                                 # the controls: the section found at the one other page that holds its anchor, its
                                 # own link re-based once
                                 self.assertIn((new, 7, "../../../specification/INTENT.md"),
@@ -629,6 +648,16 @@ class ScopeFindings(unittest.TestCase):
                     self.assertEqual(sorted(rel for rel in later if later[rel] != earlier.get(rel)), [where])
                     after = report_of(definition)
                     self.assertEqual(after["breaches"], [], render_text(after))
+                elif state in ("stale", "no record"):
+                    # T-013: the message names the command, which holds, exit 2, and writes nothing: no record, or one
+                    # written before the section stood at the old page, shows where its link is written from
+                    self.assertIn(f"`stdo retarget --definition {definition.name} {old} --write`", advice)
+                    earlier = files()
+                    code, output = run_named(definition, advice)
+                    self.assertEqual((code, json.loads(output)["hold"]), (2, "obsolete" if state == "stale" else
+                                                                          "missing"), output)
+                    self.assertEqual(files(), earlier)
+                    continue
                 else:
                     self.assertIn(f"`stdo retarget --definition {definition.name} {old} --write`", advice)
                     code, output = run_named(definition, advice)
@@ -3267,10 +3296,43 @@ def record_values(b: Bench) -> "rb._Names":
     return rb._read_names(rb.definition_surfaces(b.definition))
 
 
-def rendered(b: Bench, pages: dict, record: "rb._Names") -> str:
+def moved_pages(result: dict, old: str, new: str | None) -> set[str]:
+    """The pages whose own-link witness `retarget --write` takes again where it writes the record, read from its
+    result and arguments: each page a change stands in, the old and the new page, and each page a name went to; none
+    where it changes no name, which leaves the record as it is."""
+    names = result["names_record"]
+    if not (names.get("dropped") or names.get("recorded")):
+        return set()
+    return ({item["path"] for item in result["changes"]} | {place.partition("#")[0] for place in (old, new) if place}
+            | {key.partition("#")[0] for key in names.get("recorded", [])})
+
+
+def witnesses_now(b: Bench, pages: dict, record: "rb._Names", taken: set[str] | None = None) -> dict | None:
+    """The own-link witness a record holds for `pages`, where `record` held one: each page of `taken` the Product
+    reads, every page where `taken` is None, from its text as it stands; any other as `record` held it."""
+    if record.links is None:
+        return None
+    bound = rb.definition_surfaces(b.definition)
+    read = rb._read_pages(bound)
+    member = rb._members(read.labels, None, bound.root, bound, rb._Targets())
+    found = {}
+    for page in pages:
+        path = Path(os.path.normpath(bound.root / page))
+        if path in read.texts and rb._markdown(path) and (taken is None or page in taken):
+            found[page] = rb._link_witness(read.texts[path],
+                                           rb._citations_through(bound, read, path, None, member, rb._Targets())[0])
+        elif page in record.links:
+            found[page] = dict(record.links[page])
+    return {page: units for page, units in found.items() if units}
+
+
+def rendered(b: Bench, pages: dict, record: "rb._Names", taken: set[str] | None = None) -> str:
     """The record as `record-names` writes it, with these pages and the ids, withdrawn ids and basis
-    names of `record` as read."""
-    return rb._names_document(b.definition.name, pages, record.ids, record.basis, record.withdrawn)
+    names of `record` as read, and, where `record` held a witness, each page's own-link witness:
+    taken again from the page as it stands for each page of `taken` (`moved_pages`), and otherwise as
+    `record` held it (`witnesses_now`)."""
+    return rb._names_document(b.definition.name, pages, record.ids, record.basis, record.withdrawn,
+                              witnesses_now(b, pages, record, taken))
 
 
 def with_changes(record: "rb._Names", names: dict) -> dict:
@@ -3326,7 +3388,8 @@ class RetargetNamesRecord(unittest.TestCase):
             result = self.move_fees(b)
             pages = {page: set(names) for page, names in before.pages.items()}
             pages[f"{REQ}/moved/fees.md"] = pages.pop(f"{REQ}/fees.md")
-            self.assertEqual(record_text(b), rendered(b, pages, before), rt.render(result))
+            self.assertEqual(record_text(b), rendered(b, pages, before, moved_pages(
+                result, f"{REQ}/fees.md", f"{REQ}/moved/fees.md")), rt.render(result))
             self.assertEqual(exit_status(result), 0, rt.render(result))
             # the record is not current for the unrelated names, as it was not before the move
             reason = check_as_found(b.definition)["names_record"].get("reason", "")
@@ -3378,7 +3441,8 @@ class RetargetNamesRecord(unittest.TestCase):
             result = self.move_fees(b)
             pages = {page: set(names) for page, names in before.pages.items()}
             pages[f"{REQ}/moved/fees.md"] = pages.pop(f"{REQ}/fees.md")
-            self.assertEqual(record_text(b), rendered(b, pages, before), rt.render(result))
+            self.assertEqual(record_text(b), rendered(b, pages, before, moved_pages(
+                result, f"{REQ}/fees.md", f"{REQ}/moved/fees.md")), rt.render(result))
             self.assertEqual(exit_status(result), 0, rt.render(result))
             code, output = run_main_as_found("record-names", "--definition", str(b.definition))
             self.assertEqual(code, 1, output)
@@ -3405,7 +3469,8 @@ class RetargetNamesRecord(unittest.TestCase):
             self.assertEqual(done["names_record"], {"dropped": [f"{REQ}/fees.md"], "recorded": recorded, "refused": []})
             self.assertIn(f"names record: recorded {', '.join(recorded)}", rt.render(done))
             # the record holds exactly the listed changes
-            self.assertEqual(record_text(b), rendered(b, with_changes(before, done["names_record"]), before))
+            self.assertEqual(record_text(b), rendered(b, with_changes(before, done["names_record"]), before,
+                                                      moved_pages(done, f"{REQ}/fees.md", f"{REQ}/moved/fees.md")))
 
     def test_where_there_is_no_names_record_none_is_written(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -3489,7 +3554,7 @@ class WatchedBench(Bench):
         write(self.root / unrelated, "# Zz unrelated\n\n## Zz unrelated heading\n\nText.\n")
         write(self.root / ADR_PAGE, ADR.replace("`active`", "`superseded`"))
         text = rb._names_document(self.definition.name, record.pages, record.ids, record.basis,
-                                  set(record.withdrawn) | {"ZZW-077"})
+                                  set(record.withdrawn) | {"ZZW-077"}, record.links)
         path.write_text(text, encoding="utf-8")
         before = record_values(self)
         try:
@@ -3508,7 +3573,8 @@ class WatchedBench(Bench):
             (would.get("would_drop", []), would.get("would_record", []), would.get("refused", [])),
             (names.get("dropped", []), names.get("recorded", []), names.get("refused", [])), rt.render(result))
         self.test.assertEqual(path.read_text(encoding="utf-8"),
-                              rendered(self, with_changes(before, names), before), rt.render(result))
+                              rendered(self, with_changes(before, names), before, moved_pages(result, old, new)),
+                              rt.render(result))
         self.test.assertNotIn(unrelated, record_values(self).pages)
         self.seen += 1
         return result
@@ -3587,7 +3653,8 @@ class LawBench(Bench):
         if values is None or values.problem or not (names.get("dropped") or names.get("recorded")):
             self.test.assertEqual(after.get(record), before.get(record), shown)
         else:
-            self.test.assertEqual(after[record].decode(), rendered(self, with_changes(values, names), values), shown)
+            self.test.assertEqual(after[record].decode(), rendered(self, with_changes(values, names), values,
+                                                                   moved_pages(result, old, new)), shown)
         return result
 
 
@@ -5110,9 +5177,20 @@ class WriteFaults(unittest.TestCase):
             record.rename(kept)
             record.symlink_to(kept.name)
             before = every_file(b.root)
-            # T-013: a names record that is a symlink is not read, so `retarget` plans no change to it and writes the
-            # pages alone, as for a record of another shape; `record-names` refuses before it plans
-            result = retarget(b.definition, old, new, write=True)
+            # T-013: a names record that is a symlink is not read, so `retarget` plans no change to it, as for a record
+            # of another shape; `record-names` refuses before it plans. A move whose plan re-bases an own link holds,
+            # since no record read shows where the link is written from, and writes nothing; one that re-bases none
+            # writes the pages alone
+            with self.assertRaises(StdoError) as held:
+                retarget(b.definition, old, new, write=True)
+            self.assertEqual(held.exception.listing["hold"], "missing", str(held.exception))
+            self.assertEqual(every_file(b.root), before)
+            # the citers as a move's correction by hand leaves them, then a move within the folder
+            b.page("c1.md", "# C1\n\nSee [x](c/d/x.md).\n")
+            b.page("c2.md", "# C2\n\nSee [x](c/d/x.md#x).\n")
+            b.move(new, f"{REQ}/c/d/y.md")
+            before = every_file(b.root)
+            result = retarget(b.definition, new, f"{REQ}/c/d/y.md", write=True)
             self.assertTrue(result["written"])
             self.assertNotIn(record.name, result["written"])
             with self.assertRaises(StdoError) as refusal:
@@ -5515,13 +5593,13 @@ class WriteFaults(unittest.TestCase):
                 f"as the other hand left it; restored as read: {REQ}/c1.md; not written: {REQ}/c/d/x.md, "
                 f"{rb.names_path(b.definition).name}; this run leaves no file as it wrote it; once the other hand is "
                 f"done, run `stdo check-references --definition {definition}` to see the Product's state before any "
-                "rerun, since a rerun of a move another run completed re-bases the moved page's own links again"))
+                "rerun, since a move another run completed leaves the moved page's own links re-based, on which a rerun holds"))
             # the half-moved Product the message points to: the check reports the citer the restore put back
             report = check_as_found(b.definition)
             self.assertEqual([(item["path"], item["kind"]) for item in report["breaches"]],
                              [(f"{REQ}/c1.md", "dead-citation")])
         # the second run completes the move after this run's plan and before its first write: this run writes
-        # nothing, the move stands, and a rerun would re-base the moved page's own links again
+        # nothing, the move stands, and a rerun holds on the moved page's own links, re-based already
         with tempfile.TemporaryDirectory() as temporary:
             b, old, new = moved_product(Path(temporary))
             verify = rt._verify_anchors
@@ -5537,7 +5615,7 @@ class WriteFaults(unittest.TestCase):
             self.assertEqual(str(refusal.exception), (
                 f"retarget: {REQ}/c1.md changed while it was read; nothing is written; once the other hand is done, "
                 f"run `stdo check-references --definition {definition}` to see the Product's state before any rerun, "
-                "since a rerun of a move another run completed re-bases the moved page's own links again"))
+                "since a move another run completed leaves the moved page's own links re-based, on which a rerun holds"))
             report = check_as_found(b.definition)
             self.assertEqual((report["breaches"], report["invalid"]), ([], []))
 
@@ -5563,11 +5641,11 @@ class WriteFaults(unittest.TestCase):
             definition = rb._shown(b.definition, b.root)
             self.assertTrue(message.startswith(f"retarget: {record.name} changed since this run read it"), message)
             self.assertIn(f"; a restore failed too, so left as this run wrote it, each whole: {REQ}/c/d/x.md; before a "
-                          "rerun, which would re-base them again, write back each own link this run re-based as it "
+                          "rerun, which holds on them as they stand, write back each own link this run re-based as it "
                           f"read: {REQ}/c/d/x.md:3 terms.md; once the other hand is done, run `stdo check-references "
-                          f"--definition {definition}` to see the Product's state before any rerun, since a rerun of a "
-                          "move another run completed re-bases the moved page's own links again", message)
-            self.assertTrue(message.endswith("re-bases the moved page's own links again"), message)
+                          f"--definition {definition}` to see the Product's state before any rerun, since a move "
+                          "another run completed leaves the moved page's own links re-based, on which a rerun holds", message)
+            self.assertTrue(message.endswith("own links re-based, on which a rerun holds"), message)
 
     def test_a_restore_that_fails_lists_exactly_the_files_left_rewritten(self) -> None:
         """F15: where a restore fails too, for any reason, the failure lists exactly the files it left as this run
@@ -7086,3 +7164,390 @@ class NoSymlinkDecides(unittest.TestCase):
                                                                      basis_values=held)]
             self.assertEqual(found, [("release-version", "1.0.0")])
             self.assertEqual(rb.scan_page(text, page=page, place="binding-place", basis_values=held, root=root), [])
+
+
+# --- T-013: a re-base needs its origin shown --------------------------------------------------------------------
+
+def tree(b: Bench) -> dict[str, bytes]:
+    """Every file of the Product, by its path from the root, with its bytes: the pages, the names record and the
+    definition alike."""
+    return {path.relative_to(b.root).as_posix(): path.read_bytes()
+            for path in sorted(b.root.rglob("*")) if path.is_file()}
+
+
+def made(folder: Path) -> Path:
+    """A new folder, for a second Product in one temporary folder."""
+    folder.mkdir()
+    return folder
+
+
+def legacy(b: Bench) -> None:
+    """The names record as an earlier manager writes it: the same names, and no own-link witness."""
+    record = record_values(b)
+    write(rb.names_path(b.definition), rb._names_document(b.definition.name, record.pages, record.ids, record.basis,
+                                                          record.withdrawn))
+
+
+# the moved page: two units holding a relative link, one to a page beside it and one to its parent folder's page
+X_PAGE = "# X\n\nSee [the terms](terms.md).\n\n## Part\n\nSee [the notes](../notes.md).\n"
+# the same page as a completed move from a/x.md to c/d/x.md leaves it
+X_DONE = "# X\n\nSee [the terms](../../a/terms.md).\n\n## Part\n\nSee [the notes](../../notes.md).\n"
+OLD_X, NEW_X = f"{REQ}/a/x.md", f"{REQ}/c/d/x.md"
+
+
+class SafeMoves(unittest.TestCase):
+    """T-013, package 1: `retarget OLD NEW` took its two arguments for proof that the moved text's own links stand
+    as written at OLD; they name a routing, not a history. A completed move run again and a first move whose text
+    was written at OLD as the completed move left it are byte-equal in every input and need opposite outcomes, so
+    35 of 158 histories got a worse write. The names record's own-link witness, written by `record-names --write`
+    while the text stands at OLD, decides; for any origin but `first` the run holds, exit 2, a dry run alike, and
+    writes nothing."""
+
+    maxDiff = None
+
+    def product(self, root: Path, record: bool = True) -> Bench:
+        """x.md in a/ with its own links, a page citing it, the names record written before the move, and the
+        hand move to c/d/."""
+        b = Bench(root)
+        b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+        b.page("notes.md", "# Notes\n\nNotes.\n")
+        b.page("x.md", X_PAGE, folder=f"{REQ}/a")
+        b.page("c1.md", "# C1\n\nSee [x](a/x.md#part).\n")
+        if record:
+            b.names()
+        b.move(OLD_X, NEW_X)
+        return b
+
+    def held(self, b: Bench, old: str, new: str | None, origin: str) -> dict:
+        """The run holds, its dry run and its write alike, with `origin`, and writes nothing: every file of the
+        Product, the names record and each citer among them, byte-equal. The listing, which both give alike."""
+        before = tree(b)
+        listings = []
+        for written in (False, True):
+            with self.assertRaises(StdoError) as raised:
+                retarget(b.definition, old, new, write=written, store=b.store)
+            self.assertIsInstance(raised.exception, rt._Held, str(raised.exception))
+            self.assertEqual(raised.exception.listing["hold"], origin, str(raised.exception))
+            self.assertEqual(tree(b), before)
+            listings.append((str(raised.exception), raised.exception.listing))
+        self.assertEqual(listings[0], listings[1])
+        message, listing = listings[0]
+        self.assertTrue(message.startswith("retarget: held: "), message)
+        self.assertIn("nothing is written", message)
+        self.assertEqual(set(re.findall(r"[a-z_]+", json.dumps(listing) + message)) & set(CORE_VALUES), set())
+        return listing
+
+    def test_a_first_move_from_a_record_written_before_it_rebases_and_witnesses_the_new_place(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            before = record_values(b)
+            dry = retarget(b.definition, OLD_X, NEW_X, store=b.store)
+            done = retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            self.assertEqual({key: dry[key] for key in ("changes", "not_changed", "kept")},
+                             {key: done[key] for key in ("changes", "not_changed", "kept")})
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            self.assertEqual((b.root / NEW_X).read_text(encoding="utf-8"), X_DONE)
+            self.assertEqual((b.root / REQ / "c1.md").read_text(encoding="utf-8"), "# C1\n\nSee [x](c/d/x.md#part).\n")
+            after = record_values(b)
+            # the old page's witness leaves with its entry; the new page's and the citer's are taken as the write left
+            # them; every other page's stays byte-equal
+            self.assertNotIn(OLD_X, after.links)
+            self.assertEqual(after.links, witnesses_now(b, after.pages, before))
+            for page in set(before.links) - {OLD_X, f"{REQ}/c1.md"}:
+                self.assertEqual(after.links[page], before.links[page], page)
+            self.assertNotEqual(after.links[NEW_X], before.links[OLD_X])
+            # the record stays current for the check
+            self.assertEqual(record_now(b), "the names record is current with no `record-names` after the command")
+
+    def test_a_completed_move_run_again_holds_and_writes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            listing = self.held(b, OLD_X, NEW_X, "completed")
+            self.assertEqual(listing["units"], [
+                {"page": NEW_X, "unit": "x", "old": f"{OLD_X}#x", "origin": "completed"},
+                {"page": NEW_X, "unit": "part", "old": f"{OLD_X}#part", "origin": "completed"}])
+            # each own link it would re-base a second time, each with the value it would write
+            self.assertEqual([(item["path"], item["line"], item["text"], item["to"]) for item in listing["rebase"]],
+                             [(NEW_X, 3, "../../a/terms.md", "../../../a/terms.md"),
+                              (NEW_X, 7, "../../notes.md", "../../../notes.md")])
+            self.assertEqual(listing["rewrite"], [])
+            # the same command, again, holds alike: a replay decides as the first hold did
+            self.assertEqual(self.held(b, OLD_X, NEW_X, "completed"), listing)
+
+    def test_the_command_line_holds_in_text_and_json_with_exit_2(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            before = tree(b)
+            for extra in ((), ("--json",), ("--write",), ("--write", "--json")):
+                code, output = run_main_as_found("retarget", "--definition", str(b.definition), OLD_X, NEW_X, *extra)
+                self.assertEqual(code, 2, output)
+                shown = json.loads(output)
+                self.assertTrue(shown["error"].startswith("retarget: held: the plan re-bases 2 own links"), output)
+                self.assertEqual((shown["hold"], shown["names_record"]), ("completed", rb.names_path(b.definition).name))
+                self.assertIn("`stdo record-names --definition stdo_default.json --write`", shown["error"])
+                self.assertEqual(tree(b), before, extra)
+
+    def test_a_record_written_before_a_completed_move_and_put_back_holds_where_its_look_alike_moves(self) -> None:
+        """M1's older record put back after a completed move, beside the first move whose page was written at the
+        old place with the bytes the completed move leaves: the pages are byte-equal and so are the records' names,
+        so a record of an earlier manager cannot tell them apart; the witness does."""
+        with tempfile.TemporaryDirectory() as temporary:
+            # the older record put back, the citer as the completed move left it
+            put_back = self.product(made(Path(temporary) / "put-back"))
+            older = rb.names_path(put_back.definition).read_bytes()
+            retarget(put_back.definition, OLD_X, NEW_X, write=True, store=put_back.store)
+            rb.names_path(put_back.definition).write_bytes(older)
+            # the look-alike: the page written at the old place as the completed move left it, the citer citing the
+            # new place, the record written there, then the hand move
+            alike = Bench(made(Path(temporary) / "alike"))
+            alike.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            alike.page("notes.md", "# Notes\n\nNotes.\n")
+            alike.page("x.md", X_DONE, folder=f"{REQ}/a")
+            alike.page("c1.md", "# C1\n\nSee [x](c/d/x.md#part).\n")
+            alike.names()
+            alike.move(OLD_X, NEW_X)
+            record, definition = rb.names_path(put_back.definition).name, put_back.definition.name
+            pages = lambda b: {path: data for path, data in tree(b).items() if path not in (record, definition)}
+            self.assertEqual(pages(put_back), pages(alike))
+            # the definitions differ only by the folder each temporary Product stands in
+            self.assertEqual(tree(put_back)[definition].replace(b"/put-back/", b"/alike/"), tree(alike)[definition])
+            unwitnessed = lambda b: {key: value for key, value in json.loads(tree(b)[record]).items() if key != "links"}
+            self.assertEqual(unwitnessed(put_back), unwitnessed(alike))
+            # the witness separates them
+            self.assertEqual(self.held(put_back, OLD_X, NEW_X, "obsolete")["units"][0]["origin"], "obsolete")
+            done = retarget(alike.definition, OLD_X, NEW_X, write=True, store=alike.store)
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            self.assertEqual((alike.root / NEW_X).read_text(encoding="utf-8"),
+                             X_DONE.replace("../../a/terms.md", "../../../a/terms.md").replace("../../notes.md",
+                                                                                               "../../../notes.md"))
+            # without it, as an earlier manager writes the record, both hold: nothing shows the origin
+            again = Bench(made(Path(temporary) / "alike-legacy"))
+            again.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            again.page("notes.md", "# Notes\n\nNotes.\n")
+            again.page("x.md", X_DONE, folder=f"{REQ}/a")
+            again.page("c1.md", "# C1\n\nSee [x](c/d/x.md#part).\n")
+            again.names()
+            again.move(OLD_X, NEW_X)
+            for b in (put_back, again):
+                legacy(b)
+                self.held(b, OLD_X, NEW_X, "missing")
+            self.assertEqual(tree(put_back)[record], tree(again)[record])
+
+    def test_a_restored_old_citer_with_the_older_record_holds(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            older = rb.names_path(b.definition).read_bytes()
+            citer = (b.root / REQ / "c1.md").read_bytes()
+            retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            rb.names_path(b.definition).write_bytes(older)
+            (b.root / REQ / "c1.md").write_bytes(citer)
+            listing = self.held(b, OLD_X, NEW_X, "obsolete")
+            self.assertEqual([(item["path"], item["text"], item["to"]) for item in listing["rewrite"]],
+                             [(f"{REQ}/c1.md", "a/x.md#part", "c/d/x.md#part")])
+
+    def test_a_half_made_move_holds_and_its_written_back_links_let_it_finish(self) -> None:
+        """A run whose restore failed left the moved page re-based, its citer and the record as read: the rerun
+        holds; the own links written back as its message lists them, the rerun is a first move."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            write(b.root / NEW_X, X_DONE)
+            listing = self.held(b, OLD_X, NEW_X, "obsolete")
+            self.assertEqual([item["path"] for item in listing["rewrite"]], [f"{REQ}/c1.md"])
+            write(b.root / NEW_X, X_PAGE)
+            done = retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            self.assertEqual((exit_status(done), (b.root / NEW_X).read_text(encoding="utf-8")), (0, X_DONE))
+
+    def test_no_record_holds_a_move_that_rebases_and_not_one_that_does_not(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary), record=False)
+            listing = self.held(b, OLD_X, NEW_X, "missing")
+            self.assertEqual({unit["origin"] for unit in listing["units"]}, {"missing"})
+            # within one folder nothing is re-based, with no record as before
+            same = Bench(made(Path(temporary) / "same"))
+            same.page("x.md", X_PAGE, folder=f"{REQ}/a")
+            same.page("c1.md", "# C1\n\nSee [x](a/x.md#part).\n")
+            same.move(OLD_X, f"{REQ}/a/y.md")
+            done = retarget(same.definition, OLD_X, f"{REQ}/a/y.md", write=True, store=same.store)
+            self.assertEqual((exit_status(done), [item["path"] for item in done["changes"]]), (0, [f"{REQ}/c1.md"]))
+            self.assertFalse(rb.names_path(same.definition).exists())
+
+    def test_a_heading_moved_with_no_record_holds_and_says_no_move_is_known_nowhere_else(self) -> None:
+        """H0 with no record: the command listed the citation as no move known and still re-based the section's own
+        link."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("fees.md", "# Fees\n\n## Night fees\n\nSee [the terms](terms.md).\n\n## Other\n\nO.\n",
+                   folder=f"{REQ}/a")
+            b.page("rules.md", "# Rules\n\nR.\n", folder=f"{REQ}/c")
+            b.page("c2.md", "# C2\n\nSee [fees](a/fees.md#night-fees).\n")
+            # the section cut and pasted by hand
+            b.page("fees.md", "# Fees\n\n## Other\n\nO.\n", folder=f"{REQ}/a")
+            b.page("rules.md", "# Rules\n\nR.\n\n## Night fees\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/c")
+            listing = self.held(b, f"{REQ}/a/fees.md#night-fees", None, "missing")
+            self.assertEqual(listing["units"], [{"page": f"{REQ}/c/rules.md", "unit": "night-fees",
+                                                 "old": f"{REQ}/a/fees.md#night-fees", "origin": "missing"}])
+            with self.assertRaises(rt._Held) as raised:
+                retarget(b.definition, f"{REQ}/a/fees.md#night-fees", None, store=b.store)
+            # one link: the message says it of one
+            self.assertIn("re-bases 1 own link of the moved text, which is right only where it still stands as "
+                          f"written at {REQ}/a/fees.md, and no names record", str(raised.exception))
+
+    def test_a_record_older_than_the_text_at_the_old_place_holds_as_obsolete(self) -> None:
+        """The record witnesses another page, and shows the moved text neither at the old place nor at the new: it was
+        written before the text stood at the old place. Each unit, and the run, is `obsolete`; the record written with
+        the text at the old place lets the same move run as a first move."""
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("notes.md", "# Notes\n\nSee [the terms](a/terms.md).\n")
+            b.names()
+            self.assertEqual(set(record_values(b).links), {f"{REQ}/notes.md"})
+            b.page("x.md", X_PAGE, folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [x](a/x.md#part).\n")
+            b.move(OLD_X, NEW_X)
+            listing = self.held(b, OLD_X, NEW_X, "obsolete")
+            self.assertEqual([(unit["unit"], unit["origin"]) for unit in listing["units"]],
+                             [("x", "obsolete"), ("part", "obsolete")])
+            with self.assertRaises(rt._Held) as raised:
+                retarget(b.definition, OLD_X, NEW_X, store=b.store)
+            self.assertIn("or shows it neither there nor as it stands now: the record is older than this text",
+                          str(raised.exception))
+            # the correction the message gives: the text put back, the record written there, the move again
+            b.move(NEW_X, OLD_X)
+            b.names()
+            b.move(OLD_X, NEW_X)
+            done = retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            self.assertEqual((b.root / NEW_X).read_text(encoding="utf-8"), X_DONE)
+
+    def test_a_section_move_first_rebases_and_its_repeat_holds(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("fees.md", "# Fees\n\n## Night fees\n\nSee [the terms](terms.md).\n\n### Bands\n\n"
+                              "See [the terms](terms.md#terms).\n\n## Other\n\nO.\n", folder=f"{REQ}/a")
+            b.page("rules.md", "# Rules\n\nR.\n", folder=f"{REQ}/c/d")
+            b.page("c2.md", "# C2\n\nSee [fees](a/fees.md#night-fees) and [bands](a/fees.md#bands).\n")
+            b.names()
+            b.page("fees.md", "# Fees\n\n## Other\n\nO.\n", folder=f"{REQ}/a")
+            b.page("rules.md", "# Rules\n\nR.\n\n## Night fees\n\nSee [the terms](terms.md).\n\n### Bands\n\n"
+                               "See [the terms](terms.md#terms).\n", folder=f"{REQ}/c/d")
+            old, new = f"{REQ}/a/fees.md#night-fees", f"{REQ}/c/d/rules.md#night-fees"
+            done = retarget(b.definition, old, new, write=True, store=b.store)
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            self.assertEqual((b.root / REQ / "c/d/rules.md").read_text(encoding="utf-8"),
+                             "# Rules\n\nR.\n\n## Night fees\n\nSee [the terms](../../a/terms.md).\n\n### Bands\n\n"
+                             "See [the terms](../../a/terms.md#terms).\n")
+            listing = self.held(b, old, new, "completed")
+            self.assertEqual([unit["unit"] for unit in listing["units"]], ["night-fees", "bands"])
+
+    def test_a_link_edited_after_the_record_holds_until_the_record_is_written_at_the_old_place(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("notes.md", "# Notes\n\nNotes.\n")
+            b.page("x.md", X_PAGE, folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [x](a/x.md#part).\n")
+            b.names()
+            edited = X_PAGE.replace("[the terms](terms.md)", "[the terms](terms.md) and [the notes](../notes.md)")
+            b.page("x.md", edited, folder=f"{REQ}/a")
+            # the record stays current for the check: an edited link changes no name
+            self.assertEqual(record_now(b), "the names record is current with no `record-names` after the command")
+            shown = record_names(b.definition, store=b.store)
+            self.assertEqual((shown["current"], shown["witnessed"], shown["written"]), (True, [OLD_X], False))
+            self.assertIn("is current; dry run: the own links of 1 page witnessed not written", rb.render_names(shown))
+            b.move(OLD_X, NEW_X)
+            # the unit edited is older than the text, the other is as written at the old place: units that disagree
+            listing = self.held(b, OLD_X, NEW_X, "ambiguous")
+            self.assertEqual([(unit["unit"], unit["origin"]) for unit in listing["units"]],
+                             [("x", "obsolete"), ("part", "first")])
+            # the correction the message gives: the text put back, the record written, the move again
+            b.move(NEW_X, OLD_X)
+            written = record_names(b.definition, write=True, store=b.store)
+            self.assertEqual((written["current"], written["witnessed"], written["written"]), (True, [OLD_X], True))
+            b.move(OLD_X, NEW_X)
+            done = retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+
+    def test_units_of_two_origins_hold_as_ambiguous(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            # the second unit's link re-based by hand, the first as written at the old place
+            write(b.root / NEW_X, X_PAGE.replace("../notes.md", "../../notes.md"))
+            listing = self.held(b, OLD_X, NEW_X, "ambiguous")
+            self.assertEqual([(unit["unit"], unit["origin"]) for unit in listing["units"]],
+                             [("x", "first"), ("part", "obsolete")])
+
+    def test_an_earlier_managers_record_holds_until_record_names_writes_the_witness(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            legacy(b)
+            self.held(b, OLD_X, NEW_X, "missing")
+            # the remedy: the text put back, record-names, the move again
+            b.move(NEW_X, OLD_X)
+            shown = record_names(b.definition, store=b.store)
+            self.assertTrue(shown["current"])
+            self.assertIn(OLD_X, shown["witnessed"])
+            record_names(b.definition, write=True, store=b.store)
+            b.move(OLD_X, NEW_X)
+            done = retarget(b.definition, OLD_X, NEW_X, write=True, store=b.store)
+            self.assertEqual((exit_status(done), (b.root / NEW_X).read_text(encoding="utf-8")), (0, X_DONE))
+
+    def test_a_witness_of_another_shape_witnesses_nothing_and_the_check_reads_none(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = self.product(Path(temporary))
+            path = rb.names_path(b.definition)
+            judged = lambda report: (report["valid"], report["names_record"], report["invalid"],
+                                     [(item["path"], item["kind"], item["text"]) for item in report["breaches"]])
+            report = judged(check_as_found(b.definition, store=b.store))
+            document = json.loads(path.read_text(encoding="utf-8"))
+            for links in ({OLD_X: ["not a digest"]}, {OLD_X: "0123456789abcdef"}, ["0123456789abcdef"]):
+                document["links"] = links
+                path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+                with self.subTest(links=links):
+                    self.assertIsNone(record_values(b).links)
+                    self.assertEqual(judged(check_as_found(b.definition, store=b.store)), report)
+                    self.held(b, OLD_X, NEW_X, "missing")
+            # a witness of the right shape whose digest is not the text's: an older record
+            document["links"] = {OLD_X: ["0123456789abcdef", "0123456789abcdef part"]}
+            path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+            self.held(b, OLD_X, NEW_X, "obsolete")
+
+    def test_an_id_move_and_a_move_within_one_folder_are_decided_as_before(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("x.md", "# X\n\n## REQ-X-001 Rule\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [x](a/x.md#req-x-001-rule).\n")
+            b.names()
+            b.page("x.md", "# X\n\nNone.\n", folder=f"{REQ}/a")
+            b.page("y.md", "# Y\n\n## REQ-X-001 Rule\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/a")
+            done = retarget(b.definition, "REQ-X-001", None, write=True, store=b.store)
+            self.assertEqual((exit_status(done), [item["path"] for item in done["changes"]]), (0, [f"{REQ}/c1.md"]))
+            self.assertEqual((b.root / REQ / "a/y.md").read_text(encoding="utf-8"),
+                             "# Y\n\n## REQ-X-001 Rule\n\nSee [the terms](terms.md).\n")
+
+    def test_a_split_page_first_rebases_each_section_where_it_went(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("x.md", "# X\n\n## Alpha\n\nSee [t](terms.md).\n\n## Beta\n\nSee [t](terms.md#terms).\n",
+                   folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [a](a/x.md#alpha) and [b](a/x.md#beta).\n")
+            b.names()
+            b.remove(OLD_X)
+            b.page("one.md", "# One\n\n## Alpha\n\nSee [t](terms.md).\n", folder=f"{REQ}/c")
+            b.page("two.md", "# Two\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/c")
+            done = retarget(b.definition, OLD_X, None, write=True, store=b.store)
+            self.assertEqual(exit_status(done), 0, rt.render(done))
+            self.assertEqual(((b.root / REQ / "c/one.md").read_text(encoding="utf-8"),
+                              (b.root / REQ / "c/two.md").read_text(encoding="utf-8")),
+                             ("# One\n\n## Alpha\n\nSee [t](../a/terms.md).\n",
+                              "# Two\n\n## Beta\n\nSee [t](../a/terms.md#terms).\n"))
+            # run again: the record no longer lists the old page, so no move of it is known and nothing is re-based
+            before = tree(b)
+            again = retarget(b.definition, OLD_X, None, write=True, store=b.store)
+            self.assertEqual((again["changes"], tree(b)), ([], before))

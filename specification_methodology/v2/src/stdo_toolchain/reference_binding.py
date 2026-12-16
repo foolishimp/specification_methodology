@@ -5631,7 +5631,7 @@ def _no_move_known(citation: Citation, place: str) -> str:
     `retarget`'s reason where it names no new place (`retarget._plan`) and for the check's message where no more
     particular correction applies (`_dead_reason`) alike: the correction by hand and what the record shows, and no
     command. A page never there and a page another run already moved, whose completed move the record holds, look
-    alike here, and a rerun of that move would re-base the moved page's own links again."""
+    alike here, and a rerun of that move holds on the moved page's own links, re-based already."""
     if citation.form == "plain":
         return ("correct the member's name to the standard meant, or remove the citation: "
                 f"{place}, the method's standard of that name, does not exist" + _NO_MOVE_KNOWN)
@@ -5961,6 +5961,12 @@ class _Names:
     # each id that left the ids, by a drop or because no kept page declares it, which is never
     # declared again; a record without the set reads as one whose set is empty
     withdrawn: tuple[str, ...] = ()
+    # the own-link witness (`_link_witness`): each page that held a relative link when the record was
+    # written, with the digest of each unit that holds one, every other page the record lists holding
+    # none; None where the record holds no witness: no page held a relative link, an earlier manager
+    # wrote it, a merge left it unreadable as JSON, or its witness is of another shape, which no reader
+    # takes for one
+    links: dict[str, dict[str, str]] | None = None
     lines: dict[tuple[str, str], int] = field(default_factory=dict)
     problem: str = ""
     # A record the command wrote that a merge of two branches left unreadable as JSON, with
@@ -6164,6 +6170,7 @@ def _read_names(bound: Surfaces) -> _Names | None:
     record.ids = tuple(document["ids"])
     record.basis = {standard: tuple(names) for standard, names in document.get("basis", {}).items()}
     record.withdrawn = tuple(document.get("withdrawn", []))
+    record.links = _read_witness(document.get("links"))
     # the line of each entry, as the command writes one name to a line
     page, section = "", ""
     for number, line in enumerate(_page.lines(text or ""), 1):
@@ -6191,6 +6198,66 @@ def _read_names(bound: Surfaces) -> _Names | None:
 _BASIS_KEY = "basis:"
 # The withdrawn ids, keyed apart from the held ids in the record's line index.
 _WITHDRAWN_KEY = "withdrawn:"
+
+# One entry of a page's own-link witness as the record writes it: a unit's digest, then, after one space,
+# the anchor of the heading that opens the unit, or the digest alone for the lines before the first heading.
+_WITNESS_ENTRY = re.compile(r"([0-9a-f]{16})(?: (\S+))?")
+
+
+def _read_witness(value: Any) -> dict[str, dict[str, str]] | None:
+    """The own-link witness a record holds (`_link_witness`), each page's units by their anchor ("" for the
+    lines before the first heading); None where it holds none, or one of another shape, which is read as
+    witnessing no page, and which the check never reads."""
+    if not isinstance(value, dict):
+        return None
+    read: dict[str, dict[str, str]] = {}
+    for page, entries in value.items():
+        if not isinstance(entries, list) or not all(isinstance(entry, str) for entry in entries):
+            return None
+        units: dict[str, str] = {}
+        for entry in entries:
+            found = _WITNESS_ENTRY.fullmatch(entry)
+            if found is None or (found[2] or "") in units:
+                return None
+            units[found[2] or ""] = found[1]
+        read[page] = units
+    return read
+
+
+def _witness_entries(units: dict[str, str]) -> list[str]:
+    """A page's own-link witness as the record writes it, one entry to a unit, by anchor."""
+    return [f"{digest} {anchor}" if anchor else digest for anchor, digest in sorted(units.items())]
+
+
+def _link_witness(text: str, citations: Iterable[Citation]) -> dict[str, str]:
+    """A Markdown page's own-link witness: the evidence, which `stdo retarget` compares with the text it
+    would re-base, of the relative links the page held as written where it stood when the witness was
+    taken. The page is cut into units, each heading's lines up to the next heading of any level, keyed by
+    the heading's anchor, and the lines before the first heading, keyed "". A unit's digest is the first 16
+    hex digits of SHA-256 over the JSON list of the destinations, as written, of its relative links, in
+    page order: each link-form citation the check reads (`_citations_through`) that has a span, is not
+    rooted and has a path, as `retarget` re-bases one. A unit with none has no entry. Positions count, so a
+    re-base, which changes a link's destination, changes its unit's digest."""
+    headings = _page.of(text).headings
+    starts = [heading.line for heading in headings]
+    units: dict[str, list[tuple[int, str]]] = {}
+    for citation in citations:
+        if citation.form != "link" or citation.span is None or citation.rooted:
+            continue
+        try:
+            path = unquote(urlsplit(citation.text).path)
+        except ValueError:
+            path = citation.text  # no URL a reader reads: kept, so the witness holds it as written
+        if not path:
+            continue
+        at = bisect.bisect_right(starts, citation.line) - 1
+        units.setdefault(headings[at].anchor if at >= 0 else "", []).append(
+            (citation.span[0], text[citation.span[0]:citation.span[1]]))
+    return {
+        anchor: hashlib.sha256(json.dumps([written for _, written in sorted(found)], ensure_ascii=False)
+                               .encode("utf-8")).hexdigest()[:16]
+        for anchor, found in units.items()
+    }
 
 
 def _basis_standard(target: Path, basis_root: Path | None) -> str | None:
@@ -6504,9 +6571,15 @@ def _gone_advice(
 
 def _names_document(
     definition: str, pages: dict[str, Iterable[str]], ids: Iterable[str], basis: dict[str, Iterable[str]],
-    withdrawn: Iterable[str] = (),
+    withdrawn: Iterable[str] = (), links: dict[str, dict[str, str]] | None = None,
 ) -> str:
     document: dict[str, Any] = {"kind": NAMES_KIND, "generated": NAMES_MARK, "definition": definition}
+    # the own-link witness, each page that holds a relative link, where any does, before the withdrawn ids
+    # and the pages: an earlier manager that repairs a merged record reads its names line by line, from the
+    # first of those sections
+    witnessed = {page: _witness_entries(units) for page, units in sorted((links or {}).items()) if units}
+    if witnessed:
+        document["links"] = witnessed
     # written only where it holds an id, and before the pages: an earlier manager that repairs a
     # merged record reads its names line by line, and would read a set after the ids as more ids
     if set(withdrawn):
@@ -6566,7 +6639,13 @@ def record_names(
 
     It lists, too, each name of a standard of the basis that a plain citation binds, where
     `store` holds the basis, and keeps or drops one the basis no longer holds as it does a page's;
-    a run that cannot read the basis keeps the record's basis names as they are."""
+    a run that cannot read the basis keeps the record's basis names as they are.
+
+    It writes, too, each kept page's own-link witness (`_link_witness`), from the page as read, a name the
+    page no longer holds keeping its unit as the record held it, and a page no longer read the witness the
+    record held; `stdo retarget` re-bases a moved page's own links only where it shows them as they stood
+    at the old place. The record is current where its names are, its witnesses aside; `witnessed` lists
+    each page whose witness the run writes, or would write, as the record does not hold it."""
     bound = definition_surfaces(definition)
     record = _read_names(bound)
     if record is not None and record.problem == NAMES_SYMLINK:
@@ -6597,6 +6676,9 @@ def record_names(
     withdrawn_before = set(record.withdrawn) if readable else set()
     basis_root, _ = _basis_root(bound, store)
     gone = _gone_names(bound, pages, targets, record, basis_root) if readable else _Gone()
+    # each page's citations, read once: for the basis's names and for the own-link witness
+    through: dict[Path, list[Citation]] = {}
+    member: Any = None
     if basis_root is None:
         basis: dict[str, set[str]] = {standard: set(names) for standard, names in recorded_basis.items()}
     else:
@@ -6607,7 +6689,9 @@ def record_names(
         for page in sorted(pages.texts):
             if pages.place_of[page] in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[pages.place_of[page]]:
                 continue
-            for standard, names in _cited_basis(_citations(bound, pages, page, basis_root, member, targets)[0],
+            every, _, linked = _citations_through(bound, pages, page, basis_root, member, targets)
+            through[page] = every
+            for standard, names in _cited_basis([citation for citation in every if citation not in linked],
                                                 targets, basis_root).items():
                 basis.setdefault(standard, set()).update(names)
     wanted = set(drop)
@@ -6695,10 +6779,36 @@ def record_names(
         for standard, names in sorted(recorded_basis.items()) if basis_root is not None
         for name in sorted(set(names) - basis.get(standard, set())) if f"{standard}#{name}" not in dropped
     )
-    text = _names_document(shown_definition, pages_out, ids_out, basis, withdrawn_out)
-    current = record is not None and not record.problem and (_read_text(path) or "") == text
+    # The own-link witness of each page whose names the record keeps: a read page's from its text as read,
+    # each name it keeps that the page no longer holds keeping its unit as the record held it; a page no
+    # longer read keeps the witness the record held, the evidence of a move not yet followed by retarget.
+    recorded_links = record.links if readable and record is not None and record.links is not None else {}
+    path_of = {_shown(page, bound.root): page for page in pages.texts}
+    links_out: dict[str, dict[str, str]] = {}
+    for page in sorted(pages_out):
+        if page in held:
+            read_page = path_of[page]
+            if read_page not in through:
+                if member is None:
+                    member = _members(pages.labels, basis_root, bound.root, bound, targets)
+                through[read_page] = _citations_through(bound, pages, read_page, basis_root, member, targets)[0]
+            units = _link_witness(pages.texts[read_page], through[read_page])
+            units.update({name: digest for name, digest in recorded_links.get(page, {}).items()
+                          if name in pages_out[page] - held[page]})
+            links_out[page] = units
+        elif page in recorded_links:
+            links_out[page] = dict(recorded_links[page])
+    # the witnesses this run writes that the record does not hold as they are, a page with no unit holding none
+    witnessed = sorted(page for page in set(links_out) | set(recorded_links)
+                       if (recorded_links.get(page) or {}) != (links_out.get(page) or {}))
+    text = _names_document(shown_definition, pages_out, ids_out, basis, withdrawn_out, links_out)
+    as_text = (_read_text(path) or "") if record is not None and not record.problem else None
+    # current: its names are, its witnesses as the record holds them, so a link edited since, or an older
+    # record, turns no current record not current; `--write` writes a witness that differs all the same
+    current = as_text is not None and as_text == _names_document(
+        shown_definition, pages_out, ids_out, basis, withdrawn_out, record.links if record is not None else None)
     written = False
-    if write and not refused and not current:
+    if write and not refused and as_text != text:
         shown = _shown(path, bound.root)
         if as_read is None:
             # nothing the command read can be compared with, so nothing is written over
@@ -6780,6 +6890,8 @@ def record_names(
         "reused": reused,
         "refused": refused,
         "current": current,
+        # each page whose own-link witness the run writes, or would write, as the record does not hold it
+        "witnessed": witnessed,
         "written": written,
         # a declared page not yet written holds no name the record can keep; a mistyped path
         # in the definition shows here first
@@ -6812,13 +6924,21 @@ def render_names(result: dict[str, Any]) -> str:
     ]
     if result.get("unwritten"):
         lines.append("declared, not yet written, so no names recorded: " + ", ".join(result["unwritten"]))
+    witnessed = len(result.get("witnessed", []))
+    links = f"the own links of {witnessed} page{'s' if witnessed != 1 else ''} witnessed"
     if result["refused"]:
         lines.append(f"{result['record']} not written: a drop or a restore is refused")
+    elif result["current"] and result["written"]:
+        lines.append(f"{result['record']} written: its names current, {links}")
+    elif result["current"] and witnessed:
+        lines.append(f"{result['record']} is current; dry run: {links} not written; --write writes them, which "
+                     "stdo retarget reads to re-base a moved page's own links")
     elif result["current"]:
         lines.append(f"{result['record']} is current")
     elif result["written"]:
         dropped = len(result["dropped"]) + len(result.get("released", []))
-        lines.append(f"{result['record']} written: {len(result['added'])} added, {dropped} dropped")
+        lines.append(f"{result['record']} written: {len(result['added'])} added, {dropped} dropped"
+                     + (f", {links}" if witnessed else ""))
     else:
         lines.append(f"dry run: {result['record']} not written; --write writes it")
     return "\n".join(lines)
