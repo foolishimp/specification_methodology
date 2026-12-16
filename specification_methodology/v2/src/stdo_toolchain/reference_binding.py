@@ -6260,6 +6260,21 @@ def _link_witness(text: str, citations: Iterable[Citation]) -> dict[str, str]:
     }
 
 
+# The first item of the list a move basis digests: its kind and form, so a value of another kind never equals one.
+MOVE_BASIS_KIND = "stdo.move-basis.1"
+
+
+def _move_basis(definition: str, page: str, units: dict[str, str]) -> str:
+    """The value `stdo record-names --write --receipt <page>` gives for a page and `stdo retarget --from-record`
+    takes: the full SHA-256, in hex, of the compact JSON list of `MOVE_BASIS_KIND`, the Product Definition and the
+    page, each from the Product's root, and the page's own-link witness as the names record writes it
+    (`_witness_entries`). Per page, so a move of one page changes no other page's value. It holds no secret and no
+    time: a value that matches is evidence, for the run given it, that the caller holds what `record-names` gave
+    for the page against the record the run reads, and no more."""
+    listed = [MOVE_BASIS_KIND, definition, page, _witness_entries(units)]
+    return hashlib.sha256(json.dumps(listed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def _basis_standard(target: Path, basis_root: Path | None) -> str | None:
     """The name the plain form gives a standard of the basis, such as `ACTIVATION`, where
     `target` is one; None for any other page."""
@@ -6612,7 +6627,7 @@ def _record_as_read(path: Path) -> bytes | object | None:
 @_page.one_reading
 def record_names(
     definition: Path | str, write: bool = False, drop: Iterable[str] = (), store: Any = None,
-    restore: Iterable[str] = (), rebuild: bool = False,
+    restore: Iterable[str] = (), rebuild: bool = False, receipts: Iterable[str] = (),
 ) -> dict[str, Any]:
     """The names record a Product's pages call for: every name they hold now, and each name
     the record lists that a read page no longer holds, kept while something outside a record
@@ -6645,7 +6660,17 @@ def record_names(
     page no longer holds keeping its unit as the record held it, and a page no longer read the witness the
     record held; `stdo retarget` re-bases a moved page's own links only where it shows them as they stood
     at the old place. The record is current where its names are, its witnesses aside; `witnessed` lists
-    each page whose witness the run writes, or would write, as the record does not hold it."""
+    each page whose witness the run writes, or would write, as the record does not hold it.
+
+    With `receipts`, which needs `write`, it gives for each page named the value `stdo retarget --from-record`
+    takes (`_move_basis`), of the page and its witness as the record holds them once written, under `receipts`:
+    only for a page whose names the record keeps, read at that place, that holds every name the record keeps of
+    it, so the text stands there whole. Any other page, or a receipt without `write`, is an error before anything
+    is written. A run whose drop or restore is refused writes nothing and gives no receipt."""
+    receipts = list(dict.fromkeys(receipts))
+    if receipts and not write:
+        raise StdoError("record-names: --receipt is given only with --write, of the record as written; a dry run "
+                        "gives none; nothing written")
     bound = definition_surfaces(definition)
     record = _read_names(bound)
     if record is not None and record.problem == NAMES_SYMLINK:
@@ -6807,6 +6832,26 @@ def record_names(
     # record, turns no current record not current; `--write` writes a witness that differs all the same
     current = as_text is not None and as_text == _names_document(
         shown_definition, pages_out, ids_out, basis, withdrawn_out, record.links if record is not None else None)
+    # each receipt asked for, decided before anything is written: the value of the page and its witness as the
+    # record holds them once written, for a page that stands at its place whole
+    given: dict[str, str] = {}
+    for asked in receipts:
+        page_path = Path(os.path.normpath(bound.root / asked.removeprefix("./")))
+        page = _shown(page_path, bound.root) if asked and _within(page_path, bound.root) else asked
+        if page not in held:
+            raise StdoError(
+                f"record-names: --receipt {asked}: no page whose names the record keeps is read at that place, so "
+                "no receipt is given; a receipt is taken while the text stands at its old place, before the move "
+                "by hand; nothing written")
+        if pages_out[page] - held[page]:
+            raise StdoError(
+                f"record-names: --receipt {asked}: the record keeps names {page} no longer holds, "
+                f"{', '.join(sorted(pages_out[page] - held[page]))}, so its text does not stand there whole and no "
+                "receipt is given; a receipt is taken while the text stands at its old place, before the move by "
+                "hand; nothing written")
+        given[page] = _move_basis(shown_definition, page, links_out.get(page, {}))
+    if refused:
+        given = {}
     written = False
     if write and not refused and as_text != text:
         shown = _shown(path, bound.root)
@@ -6871,7 +6916,7 @@ def record_names(
                 f"another hand changed it since this run read it, and it is as the other hand left it{temporary}; run "
                 "the command again once the other hand is done"), listing) from exc
         written = True
-    return {
+    result = {
         "kind": RECORD_NAMES_KIND,
         "definition": str(bound.definition),
         "record": _shown(path, bound.root),
@@ -6899,6 +6944,10 @@ def record_names(
             _shown(path, bound.root) for path in bound.unwritten if pages.not_read.get(path) == NOT_YET_WRITTEN
         ),
     }
+    if receipts:
+        # only where asked, so every other result keeps its keys: each page's value for `retarget --from-record`
+        result["receipts"] = given
+    return result
 
 
 def render_names(result: dict[str, Any]) -> str:
@@ -6941,6 +6990,10 @@ def render_names(result: dict[str, Any]) -> str:
                      + (f", {links}" if witnessed else ""))
     else:
         lines.append(f"dry run: {result['record']} not written; --write writes it")
+    if "receipts" in result and not result["receipts"]:
+        lines.append("no receipt: the record is not written")
+    # the value `stdo retarget --from-record` takes for each page asked for, after the move by hand
+    lines += [f"receipt: {page}: --from-record {value}" for page, value in result.get("receipts", {}).items()]
     return "\n".join(lines)
 
 

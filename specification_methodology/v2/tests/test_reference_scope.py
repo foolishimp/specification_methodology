@@ -40,19 +40,29 @@ from stdo_toolchain import reference_binding as rb
 from stdo_toolchain import retarget as rt
 from stdo_toolchain.errors import StdoError
 from stdo_toolchain.reference_binding import check_references as check_as_found
-from stdo_toolchain.reference_binding import cited_by, record_names, render_text
-from stdo_toolchain.retarget import exit_status, retarget
+from stdo_toolchain.reference_binding import cited_by, render_text
+from stdo_toolchain.retarget import exit_status
 
 from test_toolchain import run_git
+# `record_names` and `retarget` with the receipt an author takes before each move by hand (T-013 package 1b; the
+# note above `take_receipts` in test_reference_binding); the commands as found where a test gives the value itself
 from test_reference_binding import (
     PNG,
     REQUIREMENTS,
     SOURCE,
     keep_names_current,
     product,
+    receipt_of,
     record_adoption,
+    record_names,
+    record_names_as_found,
     repair_from,
+    retarget,
+    run_as_author,
+    carry_receipts,
+    retarget_as_found,
     run_main_as_found,
+    take_receipts,
     with_tenant,
     write,
 )
@@ -116,7 +126,8 @@ def advice_at(report: dict, path: str, line: int) -> str:
 def run_named(definition: Path, advice: str, **substitutions: str) -> tuple[int, str]:
     """The command a message names, run as the message writes it."""
     command = repair_from(advice, **substitutions)
-    return run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+    # as written; a retarget that holds for want of the value is given the one the author holds (T-013 package 1b)
+    return run_as_author(*command[:1], "--definition", str(definition), *command[3:])
 
 
 class ScopeFindings(unittest.TestCase):
@@ -420,8 +431,8 @@ class ScopeFindings(unittest.TestCase):
                     earlier = files()
                     for named in (old, old + fragment) if fragment else (old,):
                         with self.subTest(state=state, fragment=fragment, field=field, route="retarget", named=named):
-                            code, text = run_main_as_found("retarget", "--definition", str(definition), named)
-                            json_code, listing = run_main_as_found("retarget", "--definition", str(definition), named,
+                            code, text = run_as_author("retarget", "--definition", str(definition), named)
+                            json_code, listing = run_as_author("retarget", "--definition", str(definition), named,
                                                                    "--json")
                             result = json.loads(listing)
                             self.assertEqual(files(), earlier)  # a dry run writes nothing
@@ -530,8 +541,8 @@ class ScopeFindings(unittest.TestCase):
                 still_cited = state in ("half", "stale, cited", "first", "no record")
                 for named in (old + "#night-fees", old):
                     with self.subTest(state=state, named=named):
-                        code, text = run_main_as_found("retarget", "--definition", str(definition), named)
-                        json_code, listing = run_main_as_found("retarget", "--definition", str(definition), named,
+                        code, text = run_as_author("retarget", "--definition", str(definition), named)
+                        json_code, listing = run_as_author("retarget", "--definition", str(definition), named,
                                                                "--json")
                         result = json.loads(listing)
                         self.assertEqual(files(), earlier)  # a dry run writes nothing
@@ -554,7 +565,7 @@ class ScopeFindings(unittest.TestCase):
                         self.assertEqual([item["rule"] for item in result["not_changed"]],
                                          ["no-move"] if still_cited else [], text)
                         self.assertEqual(text.splitlines()[-1], "nothing to rewrite")
-                        write_code, written = run_main_as_found("retarget", "--definition", str(definition), named,
+                        write_code, written = run_as_author("retarget", "--definition", str(definition), named,
                                                                 "--write")
                         self.assertEqual(write_code, code, written)
                         self.assertEqual(files(), earlier)  # and the write writes nothing
@@ -4586,9 +4597,10 @@ class RemedyBench(Bench):
                 copy = Path(temporary) / "product"
                 shutil.copytree(self.root, copy)
                 definition = copy / self.definition.relative_to(self.root)
+                carry_receipts(self.definition, definition)
                 if way == "the write":
                     words = command[0][1]
-                    code, output = run_main_as_found(words[0], "--definition", str(definition), *words[3:])
+                    code, output = run_as_author(words[0], "--definition", str(definition), *words[3:])
                     self.test.assertEqual(code, 0, f"{shown}\n{output}")
                 else:
                     for page in pages:
@@ -4749,6 +4761,7 @@ class RemedyBench(Bench):
             copy = Path(temporary) / "product"
             shutil.copytree(self.root, copy)
             definition = copy / self.definition.relative_to(self.root)
+            carry_receipts(self.definition, definition)
             inserted: dict[str, int] = {}
 
             def placed(page: str, number: int) -> int:
@@ -4797,7 +4810,7 @@ class RemedyBench(Bench):
                 elif step[0] == "command":
                     words = step[1]
                     self.test.assertEqual(words[1], "--definition", words)
-                    run_main_as_found(words[0], "--definition", str(definition), *words[3:])
+                    run_as_author(words[0], "--definition", str(definition), *words[3:])
                 else:
                     complete = False
                     self.by_hand.add((self.number, shape))
@@ -5049,6 +5062,7 @@ class FaultBench(Bench):
             def fresh(name: str) -> tuple[Path, Path]:
                 copy = base / name
                 shutil.copytree(self.root, copy, symlinks=True)
+                carry_receipts(self.definition, copy / self.definition.relative_to(self.root))
                 return copy, copy / self.definition.relative_to(self.root)
 
             copy, definition = fresh("unfailed")
@@ -5128,11 +5142,13 @@ class WriteFaults(unittest.TestCase):
             with tempfile.TemporaryDirectory() as other:
                 copy = Path(other) / "product"
                 shutil.copytree(b.root, copy)
+                carry_receipts(b.definition, copy / b.definition.relative_to(b.root))
                 retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
                 end = every_file(copy)
             with tempfile.TemporaryDirectory() as other:
                 copy = Path(other) / "product"
                 shutil.copytree(b.root, copy)
+                carry_receipts(b.definition, copy / b.definition.relative_to(b.root))
                 with refused_writes() as counts:
                     retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
             raised = None
@@ -5155,7 +5171,7 @@ class WriteFaults(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             b, old, new = moved_product(Path(temporary))
             with refused_writes(write=2):
-                code, output = run_main_as_found("retarget", "--definition", str(b.definition), old, new, "--write", "--json")
+                code, output = run_as_author("retarget", "--definition", str(b.definition), old, new, "--write", "--json")
             self.assertEqual(code, 2, output)
             result = json.loads(output)
             self.assertNotIn("a defect of the manager", result["error"])
@@ -5364,7 +5380,7 @@ class WriteFaults(unittest.TestCase):
                             contextlib.ExitStack() as stack:
                         if case == "a failing read":
                             stack.enter_context(mock.patch.object(rt, "file_bytes", failing))
-                        code, output = run_main_as_found("retarget", "--definition", str(b.definition), old, new,
+                        code, output = run_as_author("retarget", "--definition", str(b.definition), old, new,
                                                          "--write", "--json")
                 finally:
                     os.chmod(c2, mode)
@@ -5480,6 +5496,7 @@ class WriteFaults(unittest.TestCase):
         with tempfile.TemporaryDirectory() as other:
             copy = Path(other) / "product"
             shutil.copytree(b.root, copy)
+            carry_receipts(b.definition, copy / b.definition.relative_to(b.root))
             retarget(copy / b.definition.relative_to(b.root), old, new, write=True)
             return every_file(copy)
 
@@ -6521,6 +6538,7 @@ class RecordStates(unittest.TestCase):
         copy = base / name
         shutil.copytree(b.root, copy)
         definition = copy / b.definition.relative_to(b.root)
+        carry_receipts(b.definition, definition)
         record = rb.names_path(definition)
         if data is None:
             record.unlink()
@@ -7286,7 +7304,10 @@ class SafeMoves(unittest.TestCase):
                 shown = json.loads(output)
                 self.assertTrue(shown["error"].startswith("retarget: held: the plan re-bases 2 own links"), output)
                 self.assertEqual((shown["hold"], shown["names_record"]), ("completed", rb.names_path(b.definition).name))
-                self.assertIn("`stdo record-names --definition stdo_default.json --write`", shown["error"])
+                # T-013 package 1b: the correction takes the receipt, and the run its value
+                self.assertIn(f"`stdo record-names --definition stdo_default.json --write --receipt {OLD_X}`",
+                              shown["error"])
+                self.assertIn("--from-record <the value it gives>", shown["error"])
                 self.assertEqual(tree(b), before, extra)
 
     def test_a_record_written_before_a_completed_move_and_put_back_holds_where_its_look_alike_moves(self) -> None:
@@ -7551,3 +7572,308 @@ class SafeMoves(unittest.TestCase):
             before = tree(b)
             again = retarget(b.definition, OLD_X, None, write=True, store=b.store)
             self.assertEqual((again["changes"], tree(b)), ([], before))
+
+
+# T-013 package 1b: a page in a subfolder whose links, `x.md` in both headings, name sub/x.md from there
+FEES_AT = "# Fees\n\nSee [the notes]({}).\n\n## Night fees\n\nAt night, see [the notes]({}).\n"
+OLD_F, NEW_F = f"{REQ}/sub/fees.md", f"{REQ}/fees.md"
+HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+class MoveBasis(unittest.TestCase):
+    """T-013, package 1b: a names record put back from an earlier version (A0) after a completed move holds a witness
+    that equals the re-based text, so `retarget OLD NEW` run again re-based it a second time, silently, though the
+    record was written by the command alone. The replay and a first move from A0 are byte-equal in every file, so the
+    deciding input is the command line: a re-base needs `--from-record`, the value `record-names --write --receipt
+    OLD` gave while the text stood at OLD, equal to the record's for OLD. Every test here runs the commands as found
+    (`run_main_as_found`) and gives or withholds the value itself."""
+
+    maxDiff = None
+
+    @staticmethod
+    def cli(b: Bench, command: str, *arguments: str) -> tuple[int, str]:
+        return run_main_as_found(command, "--definition", str(b.definition), *arguments)
+
+    def receipt(self, b: Bench, page: str) -> str:
+        """`record-names --write --receipt <page>`, in text and in JSON: the same value, 64 hex digits, of the page
+        and its witness as the record holds them, which a second run with no change gives again, writing nothing."""
+        code, text = self.cli(b, "record-names", "--write", "--receipt", page)
+        self.assertEqual(code, 0, text)
+        found = re.findall(rf"^receipt: {re.escape(page)}: --from-record ([0-9a-f]+)$", text, re.M)
+        self.assertEqual(len(found), 1, text)
+        record = rb.names_path(b.definition).read_bytes()
+        code, shown = self.cli(b, "record-names", "--write", "--receipt", page, "--json")
+        self.assertEqual(code, 0, shown)
+        self.assertEqual(json.loads(shown)["receipts"], {page: found[0]})
+        self.assertEqual(rb.names_path(b.definition).read_bytes(), record)
+        self.assertTrue(HEX64.fullmatch(found[0]), found[0])
+        held = record_values(b)
+        self.assertEqual(found[0], rb._move_basis(b.definition.name, page, (held.links or {}).get(page, {})))
+        # the receipts the earlier tests are given as the author holds them (`take_receipts`) are the command's
+        self.assertEqual(take_receipts(b.definition).get(page), found[0])
+        return found[0]
+
+    def held(self, b: Bench, hold: str, given: str, *arguments: str) -> dict:
+        """The command line holds with `hold`, in text and JSON, a dry run and a write alike, the same listing, exit
+        2, every file byte-equal; no output holds a value but one the command line gave."""
+        before = tree(b)
+        shown = []
+        for extra in ((), ("--json",), ("--write",), ("--write", "--json")):
+            code, output = self.cli(b, "retarget", *arguments, *extra)
+            self.assertEqual(code, 2, output)
+            listing = json.loads(output)
+            self.assertEqual((listing["hold"], listing["from_record"]), (hold, given), output)
+            self.assertTrue(listing["error"].startswith("retarget: held: "), output)
+            self.assertIn("nothing is written", listing["error"])
+            self.assertEqual(set(re.findall(r"[a-z_]+", output)) & set(CORE_VALUES), set())
+            self.assertEqual(set(HEX64.findall(output)) - set(arguments), set(), output)
+            self.assertEqual(tree(b), before, extra)
+            shown.append(listing)
+        self.assertTrue(all(item == shown[0] for item in shown))
+        return shown[0]
+
+    def ran(self, b: Bench, *arguments: str) -> dict:
+        """The command line runs: the dry run, in text and JSON, writes nothing and lists what the write writes;
+        then the write. No output holds a value."""
+        before = tree(b)
+        code, text = self.cli(b, "retarget", *arguments)
+        dry_code, dry = self.cli(b, "retarget", *arguments, "--json")
+        self.assertEqual(tree(b), before)
+        self.assertEqual(HEX64.findall(text + dry), [], text)
+        code_write, written = self.cli(b, "retarget", *arguments, "--write", "--json")
+        self.assertEqual((code, dry_code), (code_write, code_write), written)
+        done = json.loads(written)
+        self.assertEqual({key: json.loads(dry)[key] for key in ("changes", "not_changed", "kept")},
+                         {key: done[key] for key in ("changes", "not_changed", "kept")})
+        self.assertEqual(HEX64.findall(written), [], written)
+        return done
+
+    def replayed(self, root: Path, live: bool) -> tuple[Bench, str, str]:
+        """The reproducer: `x.md` at OLD (sub/x.md), A0 written with its receipt V0; the links edited to `../x.md`,
+        A1 with V1; the hand move; `retarget OLD NEW --from-record V1 --write`, both links `x.md`; A0's own bytes
+        put back, as a checkout of an older version. `live`: x.md beside the new place exists."""
+        b = Bench(root)
+        b.page("x.md", "# Sub notes\n\nAnother page.\n", folder=f"{REQ}/sub")
+        if live:
+            b.page("x.md", "# X\n\nThe notes.\n")
+        b.page("fees.md", FEES_AT.format("x.md", "x.md"), folder=f"{REQ}/sub")
+        v0 = self.receipt(b, OLD_F)
+        a0 = rb.names_path(b.definition).read_bytes()
+        b.page("fees.md", FEES_AT.format("../x.md", "../x.md"), folder=f"{REQ}/sub")
+        v1 = self.receipt(b, OLD_F)
+        self.assertNotEqual(v0, v1)
+        b.move(OLD_F, NEW_F)
+        done = self.ran(b, OLD_F, NEW_F, "--from-record", v1)
+        self.assertEqual(exit_status(done), 0)
+        self.assertEqual((b.root / NEW_F).read_text(encoding="utf-8"), FEES_AT.format("x.md", "x.md"))
+        rb.names_path(b.definition).write_bytes(a0)
+        return b, v0, v1
+
+    def test_a_restored_older_record_run_again_holds_where_a_first_move_from_it_rebases(self) -> None:
+        """Red at 2f3df7038, through the command line: exit 0, both links `sub/x.md`, the check after exit 0. The
+        identical argv holds `other-value`; the hand command with no value holds `no-value`; the links stay. The
+        first move from A0 is byte-equal and re-bases with its own value, and holds with none. With x.md beside
+        the new place absent, the links as written name a file from the old place and none from the new, which a
+        rule over present files would take for unmoved: no such rule decides."""
+        for live in (True, False):
+            with self.subTest(live=live), tempfile.TemporaryDirectory() as temporary:
+                b, v0, v1 = self.replayed(made(Path(temporary) / "replay"), live)
+                listing = self.held(b, "other-value", "other", OLD_F, NEW_F, "--from-record", v1)
+                self.assertEqual([(item["text"], item["to"]) for item in listing["rebase"]],
+                                 [("x.md", "sub/x.md"), ("x.md", "sub/x.md")])
+                self.assertEqual({unit["origin"] for unit in listing["units"]}, {"first"})
+                self.held(b, "no-value", "absent", OLD_F, NEW_F)
+                self.assertEqual((b.root / NEW_F).read_text(encoding="utf-8"), FEES_AT.format("x.md", "x.md"))
+                # the first move from A0: the same files, byte for byte
+                first = Bench(made(Path(temporary) / "first"))
+                first.page("x.md", "# Sub notes\n\nAnother page.\n", folder=f"{REQ}/sub")
+                if live:
+                    first.page("x.md", "# X\n\nThe notes.\n")
+                first.page("fees.md", FEES_AT.format("x.md", "x.md"), folder=f"{REQ}/sub")
+                own = self.receipt(first, OLD_F)
+                first.move(OLD_F, NEW_F)
+                # every file byte-equal, the definition but for the path of its own folder, which it names
+                rooted = lambda bench: {name: data.replace(str(bench.root).encode(), b"<root>")
+                                        for name, data in tree(bench).items()}
+                self.assertEqual(rooted(first), rooted(b))
+                self.assertEqual(own, v0)
+                self.held(first, "no-value", "absent", OLD_F, NEW_F)
+                done = self.ran(first, OLD_F, NEW_F, "--from-record", own)
+                self.assertEqual(exit_status(done), 0)
+                self.assertEqual((first.root / NEW_F).read_text(encoding="utf-8"),
+                                 FEES_AT.format("sub/x.md", "sub/x.md"))
+
+    def test_a_first_move_with_its_receipt_rebases_and_its_replay_holds(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = SafeMoves.product(self, Path(temporary), record=False)
+            b.move(NEW_X, OLD_X)  # back, to take the receipt where the text stands
+            value = self.receipt(b, OLD_X)
+            b.move(OLD_X, NEW_X)
+            self.held(b, "no-value", "absent", OLD_X, NEW_X)
+            code, text = self.cli(b, "retarget", OLD_X, NEW_X, "--from-record", value)
+            self.assertEqual(code, 0, text)
+            self.assertTrue(text.rstrip().endswith("--write rewrites them"), text)
+            done = self.ran(b, OLD_X, NEW_X, "--from-record", value)
+            self.assertEqual(exit_status(done), 0)
+            self.assertEqual((b.root / NEW_X).read_text(encoding="utf-8"), X_DONE)
+            self.assertNotIn(OLD_X, record_values(b).pages)
+            # the same argv again: the record no longer lists the old page
+            self.held(b, "completed", "other", OLD_X, NEW_X, "--from-record", value)
+
+    def test_a_value_absent_wrong_or_of_an_earlier_managers_record_holds(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = SafeMoves.product(self, Path(temporary), record=False)
+            b.move(NEW_X, OLD_X)
+            value = self.receipt(b, OLD_X)
+            other = self.receipt(b, f"{REQ}/c1.md")
+            b.move(OLD_X, NEW_X)
+            self.held(b, "no-value", "absent", OLD_X, NEW_X)
+            self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", other)
+            self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", "0" * 64)
+            self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", value[:16])
+            listing = self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", other)
+            self.assertIn(f"`stdo record-names --definition stdo_default.json --write --receipt {OLD_X}`",
+                          listing["error"])
+            legacy(b)  # an earlier manager's record: the same names, no witness
+            self.held(b, "missing", "other", OLD_X, NEW_X, "--from-record", value)
+            self.held(b, "missing", "absent", OLD_X, NEW_X)
+
+    def test_a_receipt_is_given_only_by_a_write_for_a_page_that_stands_whole(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = SafeMoves.product(self, Path(temporary), record=False)
+            b.move(NEW_X, OLD_X)
+            b.names()
+            before = tree(b)
+            for arguments, words in (
+                    (("--receipt", OLD_X), "is given only with --write"),
+                    (("--write", "--receipt", f"{REQ}/nowhere.md"), "no page whose names the record keeps"),
+                    (("--write", "--receipt", "../outside.md"), "no page whose names the record keeps")):
+                code, output = self.cli(b, "record-names", *arguments)
+                self.assertEqual(code, 2, output)
+                self.assertIn(words, json.loads(output)["error"])
+                self.assertIn("nothing written", json.loads(output)["error"])
+                self.assertEqual(tree(b), before)
+            # the section moved out by hand, still cited: the page does not stand there whole
+            b.page("x.md", "# X\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/a")
+            b.page("y.md", "# Y\n\n## Part\n\nSee [the notes](../../notes.md).\n", folder=f"{REQ}/c/d")
+            before = tree(b)
+            code, output = self.cli(b, "record-names", "--write", "--receipt", OLD_X)
+            self.assertEqual(code, 2, output)
+            self.assertIn(f"the record keeps names {OLD_X} no longer holds, part", json.loads(output)["error"])
+            self.assertEqual(tree(b), before)
+            # after the move by hand of the page: no receipt there
+            b.page("x.md", X_PAGE, folder=f"{REQ}/a")
+            b.remove(f"{REQ}/c/d/y.md")
+            b.names()
+            b.move(OLD_X, NEW_X)
+            before = tree(b)
+            code, output = self.cli(b, "record-names", "--write", "--receipt", OLD_X)
+            self.assertEqual((code, tree(b)), (2, before), output)
+            # a refused drop writes nothing and gives no receipt
+            b.move(NEW_X, OLD_X)
+            code, output = self.cli(b, "record-names", "--write", "--drop", f"{OLD_X}#part", "--receipt", OLD_X)
+            self.assertEqual(code, 1, output)
+            self.assertIn("no receipt: the record is not written", output)
+            code, output = self.cli(b, "record-names", "--write", "--drop", f"{OLD_X}#part", "--receipt", OLD_X,
+                                    "--json")
+            self.assertEqual(json.loads(output)["receipts"], {})
+
+    def test_a_move_that_rebases_no_own_link_needs_no_value_and_a_value_given_is_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("x.md", X_PAGE.replace("../notes.md", "terms.md"), folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [x](a/x.md#part) and [the data](a/data.txt).\n")
+            b.file(f"{REQ}/a/data.txt")
+            value = self.receipt(b, OLD_X)
+            # within one folder: as before with no value; a value not the record's holds
+            b.move(OLD_X, f"{REQ}/a/y.md")
+            self.held(b, "other-value", "other", OLD_X, f"{REQ}/a/y.md", "--from-record", "0" * 64)
+            done = self.ran(b, OLD_X, f"{REQ}/a/y.md")
+            self.assertEqual((exit_status(done), [item["path"] for item in done["changes"]]), (0, [f"{REQ}/c1.md"]))
+            # a file that is no page: no own link, no value needed; one given is checked
+            b.move(f"{REQ}/a/data.txt", f"{REQ}/c/data.txt")
+            self.held(b, "other-value", "other", f"{REQ}/a/data.txt", f"{REQ}/c/data.txt", "--from-record", value)
+            done = self.ran(b, f"{REQ}/a/data.txt", f"{REQ}/c/data.txt")
+            self.assertEqual(exit_status(done), 0)
+
+    def test_a_section_and_a_split_need_the_old_pages_value(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            # a section moved to a page in another folder
+            b = SafeMoves.product(self, made(Path(temporary) / "section"), record=False)
+            b.move(NEW_X, OLD_X)
+            b.page("y.md", "# Y\n\nWhy.\n", folder=f"{REQ}/c/d")
+            value = self.receipt(b, OLD_X)
+            b.page("x.md", "# X\n\nSee [the terms](terms.md).\n", folder=f"{REQ}/a")
+            b.page("y.md", "# Y\n\nWhy.\n\n## Part\n\nSee [the notes](../notes.md).\n", folder=f"{REQ}/c/d")
+            arguments = (f"{OLD_X}#part", f"{REQ}/c/d/y.md#part")
+            self.held(b, "no-value", "absent", *arguments)
+            done = self.ran(b, *arguments, "--from-record", value)
+            self.assertEqual(exit_status(done), 0)
+            self.assertIn("See [the notes](../../notes.md).", (b.root / REQ / "c/d/y.md").read_text(encoding="utf-8"))
+            # a split page, no new place named
+            s = Bench(made(Path(temporary) / "split"))
+            s.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            s.page("x.md", "# X\n\n## Alpha\n\nSee [t](terms.md).\n\n## Beta\n\nSee [t](terms.md#terms).\n",
+                   folder=f"{REQ}/a")
+            s.page("c1.md", "# C1\n\nSee [a](a/x.md#alpha) and [b](a/x.md#beta).\n")
+            value = self.receipt(s, OLD_X)
+            s.remove(OLD_X)
+            s.page("one.md", "# One\n\n## Alpha\n\nSee [t](terms.md).\n", folder=f"{REQ}/c")
+            s.page("two.md", "# Two\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/c")
+            self.held(s, "no-value", "absent", OLD_X)
+            done = self.ran(s, OLD_X, "--from-record", value)
+            self.assertEqual(exit_status(done), 0)
+            self.assertEqual((s.root / REQ / "c/two.md").read_text(encoding="utf-8"),
+                             "# Two\n\n## Beta\n\nSee [t](../a/terms.md#terms).\n")
+
+    def test_one_pages_move_leaves_anothers_value_and_a_second_section_takes_a_fresh_one(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("terms.md", "# Terms\n\nTerms.\n", folder=f"{REQ}/a")
+            b.page("x.md", "# X\n\n## Alpha\n\nSee [t](terms.md).\n\n## Beta\n\nSee [t](terms.md#terms).\n",
+                   folder=f"{REQ}/a")
+            b.page("w.md", "# W\n\nSee [t](terms.md).\n", folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [a](a/x.md#alpha), [b](a/x.md#beta) and [w](a/w.md).\n")
+            code, text = self.cli(b, "record-names", "--write", "--receipt", OLD_X, "--receipt", f"{REQ}/a/w.md",
+                                  "--json")
+            self.assertEqual(code, 0, text)
+            values = json.loads(text)["receipts"]
+            self.assertEqual(sorted(values), sorted([OLD_X, f"{REQ}/a/w.md"]))
+            # the section alpha moved to another folder, with the page's value
+            b.page("x.md", "# X\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/a")
+            b.page("one.md", "# One\n\n## Alpha\n\nSee [t](terms.md).\n", folder=f"{REQ}/c")
+            done = self.ran(b, f"{OLD_X}#alpha", f"{REQ}/c/one.md#alpha", "--from-record", values[OLD_X])
+            self.assertEqual(exit_status(done), 0)
+            # another page's value stands: w.md moved, with its own
+            b.move(f"{REQ}/a/w.md", f"{REQ}/c/w.md")
+            done = self.ran(b, f"{REQ}/a/w.md", f"{REQ}/c/w.md", "--from-record", values[f"{REQ}/a/w.md"])
+            self.assertEqual(exit_status(done), 0)
+            self.assertEqual((b.root / REQ / "c/w.md").read_text(encoding="utf-8"), "# W\n\nSee [t](../a/terms.md).\n")
+            # the first section's move wrote x.md's witness again: the old value is no longer the record's
+            b.page("x.md", "# X\n", folder=f"{REQ}/a")
+            b.page("two.md", "# Two\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/c")
+            arguments = (f"{OLD_X}#beta", f"{REQ}/c/two.md#beta")
+            self.held(b, "other-value", "other", *arguments, "--from-record", values[OLD_X])
+            # the correction: the section put back, a fresh receipt, the move again
+            b.page("x.md", "# X\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/a")
+            b.page("two.md", "# Two\n", folder=f"{REQ}/c")
+            fresh = self.receipt(b, OLD_X)
+            b.page("x.md", "# X\n", folder=f"{REQ}/a")
+            b.page("two.md", "# Two\n\n## Beta\n\nSee [t](terms.md#terms).\n", folder=f"{REQ}/c")
+            done = self.ran(b, *arguments, "--from-record", fresh)
+            self.assertEqual(exit_status(done), 0)
+            self.assertEqual((b.root / REQ / "c/two.md").read_text(encoding="utf-8"),
+                             "# Two\n\n## Beta\n\nSee [t](../a/terms.md#terms).\n")
+
+    def test_an_id_move_takes_no_value(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            b = Bench(Path(temporary))
+            b.page("y.md", "# Y\n\n## REQ-X-001 Rule\n\nThe rule.\n", folder=f"{REQ}/a")
+            b.page("c1.md", "# C1\n\nSee [the rule](a/y.md#req-x-001-rule).\n")
+            value = self.receipt(b, f"{REQ}/a/y.md")
+            b.page("y.md", "# Y\n\n## REQ-X-001 The rule\n\nThe rule.\n", folder=f"{REQ}/a")
+            self.held(b, "other-value", "other", "REQ-X-001", "--from-record", value)
+            done = self.ran(b, "REQ-X-001")
+            self.assertEqual((exit_status(done), [item["to"] for item in done["changes"]]),
+                             (0, ["a/y.md#req-x-001-the-rule"]))

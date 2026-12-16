@@ -211,6 +211,14 @@ def _parser() -> argparse.ArgumentParser:
         help="Write over a names record that cannot be read, as a first record, forgetting every id it withdrew; "
         "restore the record from version control instead where an earlier one exists",
     )
+    names.add_argument(
+        "--receipt",
+        action="append",
+        default=[],
+        metavar="PAGE",
+        help="With --write, print the value retarget --from-record takes for this page, read at its place before "
+        "the move by hand",
+    )
     names.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
     move = subparsers.add_parser(
@@ -230,6 +238,12 @@ def _parser() -> argparse.ArgumentParser:
     move.add_argument("old", metavar="OLD", help="The old place: <page>, <page>#<anchor or heading words> or an id")
     move.add_argument("new", metavar="NEW", nargs="?", help="The new place: <page> or <page>#<anchor or heading words>")
     move.add_argument("--write", action="store_true", help="Rewrite the citations; without it, a dry run")
+    move.add_argument(
+        "--from-record",
+        metavar="VALUE",
+        help="The value record-names --write --receipt OLD gave before the move by hand; a move that re-bases the "
+        "moved text's own links needs it",
+    )
     move.add_argument("--json", action="store_true", help="Print the machine-readable result")
 
     fleet = subparsers.add_parser(
@@ -400,11 +414,13 @@ def run(arguments: argparse.Namespace) -> tuple[Any, int]:
         report = check_references(arguments.definition, arguments.paths, store=reader)
         return report, exit_status(report)
     if arguments.command == "retarget":
-        result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store))
+        result = retarget(arguments.definition, arguments.old, arguments.new, arguments.write, store=Store(arguments.store),
+                          from_record=arguments.from_record)
         return result, retarget_status(result)
     if arguments.command == "record-names":
         result = record_names(arguments.definition, arguments.write, arguments.drop, store=Store(arguments.store),
-                              restore=arguments.restore, rebuild=arguments.rebuild_without_withdrawn)
+                              restore=arguments.restore, rebuild=arguments.rebuild_without_withdrawn,
+                              receipts=arguments.receipt)
         return result, 1 if result["refused"] or result["reused"] else 0
     store = Store(arguments.store)
     if arguments.command == "install":

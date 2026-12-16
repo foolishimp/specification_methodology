@@ -23,6 +23,7 @@ import tempfile
 import unicodedata
 import unittest
 from pathlib import Path
+from typing import Any
 
 from stdo_toolchain.cli import main
 from stdo_toolchain.constants import BOOTSTRAP_END, BOOTSTRAP_START
@@ -37,14 +38,15 @@ from stdo_toolchain.reference_binding import (
     cited_by,
     exit_status,
     names_path,
-    record_names,
     render_citations,
     render_names,
     render_text,
     scan_page,
 )
 from stdo_toolchain.reference_binding import check_references as check_as_found
-from stdo_toolchain.retarget import exit_status as retarget_exit, retarget
+from stdo_toolchain.reference_binding import record_names as record_names_as_found
+from stdo_toolchain.retarget import exit_status as retarget_exit
+from stdo_toolchain.retarget import retarget as retarget_as_found
 from stdo_toolchain.store import Store
 from test_toolchain import ReleaseFixture, definition_document, run_git
 
@@ -553,6 +555,111 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertIn("has identity 'urn:stdo:schema:product-definition:4'", json.loads(text)["error"])
             self.assertFalse(store.is_installed("v1.0.0-rc.3"))
             self.assertEqual(definition.read_bytes(), before)
+
+
+# T-013 package 1b (move basis): a `retarget` whose plan re-bases a moved text's own links needs `--from-record`, the
+# value `stdo record-names --write --receipt <old page>` gave while the text stood at the old place. The tests here
+# model the author's step that the hold's correction and the design name: at each `record-names --write` a test makes
+# (`record_names` below, the command's own run, then its receipt for every page that stands at its place whole),
+# the value each page got is kept, the last one per page, as the author keeps it; `retarget` below passes the value
+# kept for the old page, or none. No value is made here: each is one `record-names --write --receipt` gave, before
+# the move by hand where the test moves after its record. A test of the value itself calls the commands as found
+# (`record_names_as_found`, `retarget_as_found`, the command line) and gives or withholds the value in the open.
+RECEIPTS: dict[tuple[str, str], str] = {}
+
+
+def _receipt_key(definition: Path | str, page: str) -> tuple[str, str]:
+    return str(Path(definition).resolve()), os.path.normpath(page.partition("#")[0].removeprefix("./"))
+
+
+def take_receipts(definition: Path | str, store: Store | None = None) -> dict[str, str]:
+    """What `stdo record-names --write --receipt <page>` gives, right after the write, for each page it gives one
+    for: a page the record lists, read at its place, holding every name the record keeps of it; the value is
+    `_move_basis` of the page and the record's witness of it as written. Read here from the record just written
+    and the pages, with the command's own readers, so no second run of the command writes, drops or verifies
+    anything (a merged record's repair keeps on its first write what its next drops); `MoveBasis` holds the
+    command's receipts equal to these. Each value kept in `RECEIPTS`."""
+    del store  # the receipt reads no basis
+    with page_model.reading():
+        bound = reference_binding.definition_surfaces(definition)
+        record = reference_binding._read_names(bound)
+        if record is None or record.problem:
+            return {}
+        pages = reference_binding._read_pages(bound)
+        held, _ = reference_binding._held_names(bound, pages, reference_binding._Targets())
+    shown = reference_binding._shown(bound.definition, bound.root)
+    given = {page: reference_binding._move_basis(shown, page, (record.links or {}).get(page, {}))
+             for page, names in record.pages.items() if page in held and not set(names) - held[page]}
+    RECEIPTS.update({_receipt_key(definition, page): value for page, value in given.items()})
+    return given
+
+
+def record_names(definition: Path | str, write: bool = False, *arguments: Any, **options: Any) -> dict[str, Any]:
+    """`record_names` as found; after a write it asked no receipt of, the receipts an author takes with it
+    (`take_receipts`)."""
+    result = record_names_as_found(definition, write, *arguments, **options)
+    if write and not result["refused"] and not options.get("receipts"):
+        take_receipts(definition, options.get("store"))
+    return result
+
+
+def receipt_of(definition: Path | str, old: str) -> str | None:
+    """The value the author holds for the old page of a move: the last receipt `record-names` gave for it."""
+    return RECEIPTS.get(_receipt_key(definition, old))
+
+
+def retarget(definition: Path | str, old: str, new: str | None = None, write: bool = False, store: Any = None,
+             from_record: str | None = None) -> dict[str, Any]:
+    """`retarget` as found; where the test gives no value and the run holds for want of one (`no-value`), run
+    again, as the author does, with the value the author holds for the old page (`receipt_of`), where there is
+    one. A move that re-bases no own link is so run as before, with no value."""
+    try:
+        return retarget_as_found(definition, old, new, write, store, from_record=from_record)
+    except StdoError as held:
+        kept = receipt_of(definition, old)
+        if from_record is not None or getattr(held, "listing", {}).get("hold") != "no-value" or kept is None:
+            raise
+    return retarget_as_found(definition, old, new, write, store, from_record=kept)
+
+
+def carry_receipts(definition: Path | str, copy: Path | str) -> None:
+    """A byte-equal copy of a Product: each value the author holds is of the definition and page from the root and
+    of the record's witness, so it holds for the copy's definition as for the original's."""
+    source = str(Path(definition).resolve())
+    RECEIPTS.update({(str(Path(copy).resolve()), page): value for (held, page), value in list(RECEIPTS.items())
+                     if held == source})
+
+
+# the options of `retarget` that take a value, before its place arguments
+_RETARGET_VALUED = ("--definition", "--store", "--from-record")
+
+
+def run_as_author(*arguments: str) -> tuple[int, str]:
+    """The command line as found (`run_main_as_found`); where it is `retarget` given no `--from-record` and it
+    holds for want of a value (`no-value`), run again, as the author does, with the value the author holds for the
+    old page (`receipt_of`), where there is one, `--from-record` added at the end."""
+    code, output = run_main_as_found(*arguments)
+    if code != 2 or "retarget" not in arguments or "--from-record" in arguments:
+        return code, output
+    try:
+        listing = json.loads(output[output.index("{"):])
+    except ValueError:
+        return code, output
+    if not isinstance(listing, dict) or listing.get("hold") != "no-value":
+        return code, output
+    words = list(arguments[arguments.index("retarget") + 1:])
+    definition, places = None, []
+    while words:
+        word = words.pop(0)
+        if word in _RETARGET_VALUED:
+            value = words.pop(0)
+            definition = value if word == "--definition" else definition
+        elif not word.startswith("--"):
+            places.append(word)
+    kept = receipt_of(definition, places[0]) if definition is not None and places else None
+    if kept is None:
+        return code, output
+    return run_main_as_found(*arguments, "--from-record", kept)
 
 
 def keep_names_current(definition: Path | str, store: Store | None = None) -> None:
@@ -5729,11 +5836,11 @@ class DeclaredPageMoves(unittest.TestCase):
         command = repair_from(advice, new_page=new)
         before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
         dry = [argument for argument in command if argument != "--write"]
-        code, text = run_main_as_found(*dry[:1], "--definition", str(definition), *dry[3:])
+        code, text = run_as_author(*dry[:1], "--definition", str(definition), *dry[3:])
         self.assertEqual(code, 0, text)
         self.assertIn(f"stdo_default.json:{line}: ./{old} -> ./{new}", text)
         self.assertEqual({path: path.read_bytes() for path in root.rglob("*") if path.is_file()}, before)
-        code, text = run_main_as_found(*command[:1], "--definition", str(definition), *command[3:])
+        code, text = run_as_author(*command[:1], "--definition", str(definition), *command[3:])
         self.assertEqual(code, 0, text)
         report = check_as_found(definition)
         self.assertEqual((report["valid"], report["invalid"], report["standing"]), (True, [], "predicate"),
