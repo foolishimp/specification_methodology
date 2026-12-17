@@ -1,0 +1,271 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.2",
+  "standing": "proposed and unaccepted: staged in public/stable-tools/ (T-013 package 2); no cut, qualification or publication uses it until the cut's Writer commits it and the owner accepts",
+  "predecessor_source": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+  "predecessor_tools": "releases/3.3.1-rc.1/tools",
+  "relation": "The 3.3.1-rc.1 carrier tools and package C's staged successors (public/release-tools/tools/), with one discriminated release identity (release_basis.release_identity): an RC keeps package C's ref set and record bytes; a stable-v1 cut has one create-only annotated tag per Product whose message holds exactly one standalone line STDO-Release-Profile: stable-v1, no selector, no RC branch, a null ordinal, a release branch only when the selection chooses one, and every record of the release binds release_identity. Each tag object is checked whole. No version is held by a tool; each derives it from releases/<version>/COHORT_INPUTS.json at the carrier.",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "c2a313f12ad86b67cd8333a5419bb08cf33dabd2aa56532e059e879575a08722",
+      "predecessor": "3.3.1-rc.1/tools/cohort_record.py",
+      "predecessor_sha256": "d42b6f06cb66319cc7ca34afb5363ea2c1589fdf323769a23538939685565934",
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/cohort_record.py",
+      "package_c_sha256": "2feb087af527f19db33775030fa828f826d2d2b063e9027a6a989367d9aed64c",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "companion_archive.py",
+      "sha256": "15707f7260534a7a6c368d1e0fa88314a814a43e9e67d15fc52df7515426e86e",
+      "predecessor": "3.3.1-rc.1/tools/companion_archive.py",
+      "predecessor_sha256": "f1530de14c9d15d40e1ffb9d8f43f7e92135f4eeb93f983223fe4b7ddaa45ebb",
+      "byte_equal_to_predecessor": false,
+      "package_c": null,
+      "package_c_sha256": null,
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "expected_assets.py",
+      "sha256": "f15b09655c19722ba3b040543764bf68df3d328dccfec165ec510c6ef9fe2d3d",
+      "predecessor": "3.3.1-rc.1/tools/expected_assets.py",
+      "predecessor_sha256": "b6f073cbb15c4a95ee53687f83128df19840b3d46e42a18eed05bcf83e81a718",
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/expected_assets.py",
+      "package_c_sha256": "34f679bd838cd0cee1401ca70046c88a57e7aa5fba5fdbe2ddb7c0dd39f7d8a7",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "eaafc28d09dc6e1c6b842659d76e945a2cdd9038de3ccfde88fa85206d03e7e4",
+      "predecessor": "3.3.1-rc.1/tools/native_cut.py",
+      "predecessor_sha256": "fa59500c7ee72ddbec031217084dfedd4692c44540f2d2aeb69268b46f890009",
+      "byte_equal_to_predecessor": false,
+      "package_c": null,
+      "package_c_sha256": null,
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor": "3.3.1-rc.1/tools/package_tools.py",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal_to_predecessor": true,
+      "package_c": null,
+      "package_c_sha256": null,
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "public_readback.py",
+      "sha256": "04446d6dc07dea28c1121109aa22caca3e75dfa3eb0301d0ec17f039cf20ab89",
+      "predecessor": "3.3.1-rc.1/tools/public_readback.py",
+      "predecessor_sha256": "b61ab35ce7ed902c9e61fa4ff364cb6ba9140f08005de2cd6f627f4f3a47462d",
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/public_readback.py",
+      "package_c_sha256": "327e470da2f2b1b8f9e217d8e110b041be5079adbd1a10fe8ff0bdfcbe9831f1",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "qualification_record.py",
+      "sha256": "8d571a069953cd84ce4fd731801fc643e89aa8e3d3727af6779df2d9194feeee",
+      "predecessor": "3.3.1-rc.1/tools/qualification_record.py",
+      "predecessor_sha256": "c4edac925d90f4815bb404a6839b5a53328f6a3e252f3a8c014f2f6ac4eb58cd",
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/qualification_record.py",
+      "package_c_sha256": "e5529afcfcf425e2e80ae4f7908da0ce33a5e07aa473d539a719b20d92afdbd5",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "ref_transaction.py",
+      "sha256": "97a502d6dbf074ef825a96d5f81a791a8626a61952a9d103aecf0ae0cd87eadd",
+      "predecessor": "3.3.1-rc.1/tools/ref_transaction.py",
+      "predecessor_sha256": "7818a629a5b2c02361788508c4e873a46305e4af5ba18da2b925a37bef62cc22",
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/ref_transaction.py",
+      "package_c_sha256": "b111b38e5736e7d4b02f8a0a98cfdf7a52f788002ac505d0aac5aa9634039494",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "release_basis.py",
+      "sha256": "edb898fd30c35dea80cdf15a6d3f5140bd78bc90271e3f963b236d4ed03e184c",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/release_basis.py",
+      "package_c_sha256": "ec64c6e7230234d0464bce477469f4af0d0199d97a35a476505e00fa980fdd9d",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "release_git.py",
+      "sha256": "ae20685a078e3eb0303a860dfaf362aeef1adde9b3abe9b12b77072be38375f5",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/release_git.py",
+      "package_c_sha256": "b5a6374b38ecdd8a05908fc425c5312579ce5f973522e2a70f7f8ff94878d5a0",
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "c77ce767084151d0689b5eca7541acef9d414c3addf25d6399a55109dd83eb7a",
+      "predecessor": "3.3.1-rc.1/tools/runtime_bundle.py",
+      "predecessor_sha256": "1e6ec28316ec28cb08465d26ce1e998d018c56f90cd82cd1954a19cf6983f27d",
+      "byte_equal_to_predecessor": false,
+      "package_c": null,
+      "package_c_sha256": null,
+      "byte_equal_to_package_c": false
+    },
+    {
+      "path": "stage_c.py",
+      "sha256": "a3543390118093de10ccdf3c28885278a8335eb93190519dbe9ab8e54c9e36c0",
+      "predecessor": null,
+      "predecessor_sha256": null,
+      "byte_equal_to_predecessor": false,
+      "package_c": "public/release-tools/tools/stage_c.py",
+      "package_c_sha256": "e08a480b4e3c2a7fc41cca952982137fde21b093d8eac27f29fb76db72295026",
+      "byte_equal_to_package_c": false
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/data/published-3.3.1-rc.1/COHORT_INPUTS.json",
+      "sha256": "2b2f9e83b799b871bae893b02c3923b3b994ddc50634e29ab09ba056fcee7674"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/EXPECTED_ASSETS.json",
+      "sha256": "98bb19bfaebd807474ed0a47acfe5c0ec59ea320d5e3fb8622280152feddcfae"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/PLAN.json",
+      "sha256": "4fb905bd2619b33bba43e986a0f0d980bb00c91bef489c805c3cd1c6d8dea6cf"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/RELEASE_API.json",
+      "sha256": "5b826e181401069678c6b4211c20f8efcb40407d3836c64a0c19ba4e6acf0c5b"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/SOURCES.txt",
+      "sha256": "8d994128a437f9f1ede47d53de296c1a0b874e742dae2ea728923e36e07ee18c"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/cohort-release-v3.3.1-rc.1.json",
+      "sha256": "0000d3123fb8166927342751683e0e81ccfa924166d1e49e5349389a93b5d3fb"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/ls-remote-A.txt",
+      "sha256": "f6f07f9aaf3972f9b5d542a51e04ba60d0e10ffd6703dfee211cb001c129c702"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/ls-remote-after.txt",
+      "sha256": "20f1bc8b4f818ccefa6827bcc8aa957395335aa288302395d8b76a3499e35b25"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/stdo-v3.3.1-rc.1-manifest.json",
+      "sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/untouched-after.txt",
+      "sha256": "27f6be443585d1b2e2867575b3af893b1cccb3e8b7ebca48ef8d9258a7fc9335"
+    },
+    {
+      "path": "tests/data/published-3.3.1-rc.1/untouched-before.txt",
+      "sha256": "27f6be443585d1b2e2867575b3af893b1cccb3e8b7ebca48ef8d9258a7fc9335"
+    },
+    {
+      "path": "tests/data/tags/0ee61fc8887c211267cc3968b31a178670fdb44e.tag",
+      "sha256": "5b4b8f788c1c7d2fdcd67d2884ac25effdfe6f081bd5504bbe44d57ed06b29f6"
+    },
+    {
+      "path": "tests/data/tags/7a9ef1e49202154f59e4d4b5369b01637c347190.tag",
+      "sha256": "b71b6b1025d34e40f1b32462da79325f879e3e4acaf8a2f8fddf8a1832e3bfe6"
+    },
+    {
+      "path": "tests/data/tags/7cd801c8e4d2b428005e694e7de84f21f73d1d92.tag",
+      "sha256": "a7b0880a83b90d39c8398963f34e817ab6b6d902fd250fcceda82e44f527263a"
+    },
+    {
+      "path": "tests/data/tags/INDEX.txt",
+      "sha256": "d35d567531d8ca975ce2aba31e99a46c7feafed76fc3aa5736aca3d42aa5820f"
+    },
+    {
+      "path": "tests/data/tags/c0905d8c022abd1387828b4837de1b0515e49fbb.tag",
+      "sha256": "a72c9cc3e8b0b435c92ad8c179bc11abf252d2d543b3979fcdbdd3d6bff34197"
+    },
+    {
+      "path": "tests/data/tags/c79113fa6614e3010c506230c7f13c82210d6430.tag",
+      "sha256": "dddf713d03a454444ff72e454952ef9745583019a737e86a19c2dd7d4e48b998"
+    },
+    {
+      "path": "tests/data/tags/d03b00a7fdf8972dc236b52eb09f3eccba7f62cb.tag",
+      "sha256": "9180aa1514d2862e58169496ee977474ac3c1422c90c438a4515f62afe51127e"
+    },
+    {
+      "path": "tests/data/tags/d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a.tag",
+      "sha256": "2dc1b62a82ff0e792ed2165492c95cb59559aad9e828e35bf5cc673aa2e63026"
+    },
+    {
+      "path": "tests/data/tags/e7bc3083bfb87ff6756a361cb14740dd9a9fedcd.tag",
+      "sha256": "ec80605dab24bfd43f30a84c6fa21f30387ca18a4ea75e8c550b39fb25819929"
+    },
+    {
+      "path": "tests/data/tags/efcaa78a6e68110f6445e5ec50876b830c88a89e.tag",
+      "sha256": "440506a351e89748fd4f374e89479bc5e24932bcc77bb41253b554b9b8463f0d"
+    },
+    {
+      "path": "tests/data/tags/f569425c23e6ab018cebe7fb98f9c6331d721333.tag",
+      "sha256": "ab7c6bda38ee9ae1babbaad5b6b84bb259997c071842d5934f39d9e4a5a8a151"
+    },
+    {
+      "path": "tests/support.py",
+      "sha256": "23ce5ba748d77c8edf98883844202d582f5c77d92f3b3376ee8d31060cc29f1f"
+    },
+    {
+      "path": "tests/test_classify.py",
+      "sha256": "522354cca5709ff39f5ed1edf4dc6a957992cfc75c81a21f5963d79b669109e5"
+    },
+    {
+      "path": "tests/test_identity.py",
+      "sha256": "9940133b2786cd7df7097a7628f6e6846b13ef7a1d775fbaaf1419144396d1a5"
+    },
+    {
+      "path": "tests/test_records.py",
+      "sha256": "de42891b0275de8608a31636939c44ca726499542731bd507f678d78f3975c42"
+    },
+    {
+      "path": "tests/test_refs.py",
+      "sha256": "bd3762e75f6f957d4ee1ac34b05619094c21dfb61fb4cc7205c5632a1c4e06d6"
+    },
+    {
+      "path": "tests/test_stage.py",
+      "sha256": "0ddb9284820030e85ecb86614801056cad3e3f968bf6f61f268ac306c0aecc1a"
+    },
+    {
+      "path": "tests/test_tags.py",
+      "sha256": "9902c2068cc6d24d9a49c842e7c041330ffc2d3a62646bb37588fa5d584d37fc"
+    }
+  ],
+  "not_ported": [
+    "tests/test_rc_compat.py (needs package C's tools)",
+    "tests/test_wrappers.py (needs wrappers/)",
+    "tests/test_port.py (tests this porter)"
+  ],
+  "repairs": [
+    {
+      "path": "ref_transaction.py",
+      "staged_sha256": "793e100765eabacceed2d8c079cdd1da1593567c808f3f197cf652839595f6a2",
+      "sha256": "97a502d6dbf074ef825a96d5f81a791a8626a61952a9d103aecf0ae0cd87eadd",
+      "by": "T-013 Grant B",
+      "standing": "delegated technical choice, not the owner's acceptance",
+      "why": "classify read the listing's HEAD, which follows main, as another ref changed during the push, so a complete publication read as 5 (published-with-concurrent-change); the published 3.3.1-rc.1 transaction reads so. follows_main leaves out a HEAD that names main's value before and after."
+    },
+    {
+      "path": "tests/test_classify.py",
+      "staged_sha256": null,
+      "sha256": "522354cca5709ff39f5ed1edf4dc6a957992cfc75c81a21f5963d79b669109e5",
+      "by": "T-013 Grant B",
+      "standing": "delegated technical choice, not the owner's acceptance",
+      "why": "five tests of classify over the published 3.3.1-rc.1 plan and listings"
+    }
+  ]
+}

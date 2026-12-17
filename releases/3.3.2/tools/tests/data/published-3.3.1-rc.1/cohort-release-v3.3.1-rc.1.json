@@ -1,0 +1,691 @@
+{
+  "kind": "stdo.release-cohort/1",
+  "profile": "rc-native-manager-companions-v1",
+  "version": "3.3.1-rc.1",
+  "public_version": "3.3.1",
+  "repository": "https://github.com/foolishimp/specification_methodology.git",
+  "native": {
+    "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+    "cut": "v3.3.1-rc.1",
+    "project_release_namespace": "specification_methodology",
+    "project_subtree_root": "specification_methodology/v3",
+    "project_subtree_tree": "f7cce08707a4179111feaadcd6963dcc6009fce1",
+    "qualified_ref": "refs/tags/specification_methodology/v3.3.1-rc.1",
+    "standards_tree": "18921ff6de670dca421c0d8bdc963af4f31dd713",
+    "tag_object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+    "tree": "f1fb137b41845aafb016feb710b4f03a10962b63"
+  },
+  "native_manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+  "native_cut": {
+    "native_commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+    "native_tree": "f1fb137b41845aafb016feb710b4f03a10962b63",
+    "tag": "specification_methodology/v3.3.1-rc.1",
+    "tag_object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+    "predecessor": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "source_commit": "cf3fd8164cd3d12c8443313908ed209099136f8e",
+    "source_path": "specification_methodology/v3/build_tenants/common",
+    "source_tree": "f7cce08707a4179111feaadcd6963dcc6009fce1",
+    "subtree": "specification_methodology/v3",
+    "subtree_tree": "f7cce08707a4179111feaadcd6963dcc6009fce1",
+    "file_count": 98,
+    "inventory_sha256": "0142fd8040ec580eb7b1a7bee6e84655fbd238ffe5763dea857b29d8fcfe7b01",
+    "source_record_sha256": "13da90402a2985cd75cfc94e19a2be24a747f53973305fea821877ad956f1b57"
+  },
+  "predecessor": {
+    "version": "3.3.0-rc.31",
+    "cut": "specification_methodology/v3.3.0-rc.31",
+    "native_commit": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "version_line_selector": "specification_methodology/v3.3.0",
+    "source_carrier": "db8acfbc69085f3bff7a04ba06d786c4542ebe30"
+  },
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A",
+      "source_commit": "cf3fd8164cd3d12c8443313908ed209099136f8e",
+      "subtree_tree": "f7cce08707a4179111feaadcd6963dcc6009fce1",
+      "definition": {
+        "commit": "cf3fd8164cd3d12c8443313908ed209099136f8e",
+        "path": "specification_methodology/v3/stdo_3.json",
+        "sha256": "c5774affecbf42bd71c185b25386822846e63f0ff797a4ff3a48f6db02e46543",
+        "construction_basis": {
+          "uri": "stdo://releases/v3.0.4/",
+          "manifest_sha256": "102817a3f4bea4dca1d6fa0fc634b94404dd2ba82ba6d8c38b273402dda9f95b"
+        }
+      },
+      "distribution": {
+        "asset": "stdo-v3.3.1-rc.1-manifest.json",
+        "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+        "native_members": 98
+      }
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged",
+      "commit_role": "source-B",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "distribution": {
+        "asset": "stdo-purpose-context-v3.3.1-rc.1.zip",
+        "archive_root": "purpose_context/",
+        "bytes": 312419,
+        "sha256": "cad47cc008e18bf95c0bb334dd40085172431d9cbf92b4020eb78431852c4076",
+        "members": 67
+      }
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "selected_by": "T-008 decision P4: shipped with the constitution, separately packaged",
+      "commit_role": "source-B",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "distribution": {
+        "asset": "stdo-skills-v3.3.1-rc.1.zip",
+        "archive_root": "stdo_skills/",
+        "bytes": 55945,
+        "sha256": "fdf188efa2bb807b4cc582234a9f4f32460886739b9ef8b546073272bf9a7efd",
+        "members": 35
+      }
+    }
+  ],
+  "dependency_edges": [
+    {
+      "consumer": "purpose_context",
+      "provider": "specification_methodology",
+      "relation": "Exact native-source purpose indexes; no implicit method adoption",
+      "selected": {
+        "uri": "stdo://releases/v3.3.1-rc.1/",
+        "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e"
+      }
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "specification_methodology",
+      "relation": "Exact native workflow host bindings",
+      "selected": {
+        "uri": "stdo://releases/v3.3.1-rc.1/",
+        "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e"
+      }
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "purpose_context",
+      "relation": "Required single context runtime and catalog",
+      "distribution_sha256": "cad47cc008e18bf95c0bb334dd40085172431d9cbf92b4020eb78431852c4076"
+    }
+  ],
+  "manager": {
+    "distribution_version": "3.3.1rc1",
+    "source": "specification_methodology/v2",
+    "runtime_inventory": {
+      "kind": "stdo.manager-runtime-artifacts/1",
+      "version": "3.3.1-rc.1",
+      "python_distribution_version": "3.3.1rc1",
+      "platform": "macOS arm64",
+      "python": "CPython3.13",
+      "members": [
+        {
+          "name": "arrow",
+          "version": "1.4.0",
+          "path": "wheels/arrow-1.4.0-py3-none-any.whl",
+          "bytes": 68797,
+          "sha256": "749f0769958ebdc79c173ff0b0670d59051a535fa26e8eba02953dc19eb43205"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "path": "wheels/attrs-26.1.0-py3-none-any.whl",
+          "bytes": 67548,
+          "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+        },
+        {
+          "name": "fqdn",
+          "version": "1.6.0",
+          "path": "wheels/fqdn-1.6.0-py3-none-any.whl",
+          "bytes": 12569,
+          "sha256": "6c793c312ccfa29981e1135b3ef5e1277ebe639731a6b0f7350d90e96e63f0b4"
+        },
+        {
+          "name": "idna",
+          "version": "3.20",
+          "path": "wheels/idna-3.20-py3-none-any.whl",
+          "bytes": 69583,
+          "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+        },
+        {
+          "name": "isoduration",
+          "version": "20.11.0",
+          "path": "wheels/isoduration-20.11.0-py3-none-any.whl",
+          "bytes": 11321,
+          "sha256": "b2904c2a4228c3d44f409c8ae8e2370eb21a26f7ac2ec5446df141dde3452042"
+        },
+        {
+          "name": "jsonpointer",
+          "version": "3.6",
+          "path": "wheels/jsonpointer-3.6-py3-none-any.whl",
+          "bytes": 9333,
+          "sha256": "a45c858f8a9e171f6b3790ed9446c9382782f6c4cb4589176813c5a553f4cfcd"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "path": "wheels/jsonschema-4.26.0-py3-none-any.whl",
+          "bytes": 90630,
+          "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "path": "wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+          "bytes": 18437,
+          "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+        },
+        {
+          "name": "lark",
+          "version": "1.3.1",
+          "path": "wheels/lark-1.3.1-py3-none-any.whl",
+          "bytes": 113151,
+          "sha256": "c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12"
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.3.0",
+          "path": "wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+          "bytes": 96951,
+          "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2",
+          "path": "wheels/mdurl-0.1.2-py3-none-any.whl",
+          "bytes": 9979,
+          "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+        },
+        {
+          "name": "pip",
+          "version": "26.2.1",
+          "path": "wheels/pip-26.2.1-py3-none-any.whl",
+          "bytes": 1816632,
+          "sha256": "71138adf1f4ca900cdb7d289c21b7494329f2332b6d85f0e1c42108c0384ed3e"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "3.0.0",
+          "path": "wheels/python_dateutil-3.0.0-py2.py3-none-any.whl",
+          "bytes": 94659,
+          "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "path": "wheels/referencing-0.37.0-py3-none-any.whl",
+          "bytes": 26766,
+          "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+        },
+        {
+          "name": "rfc3339-validator",
+          "version": "0.1.4",
+          "path": "wheels/rfc3339_validator-0.1.4-py2.py3-none-any.whl",
+          "bytes": 3490,
+          "sha256": "24f6ec1eda14ef823da9e36ec7113124b39c04d50a4d3d3a3c2859577e7791fa"
+        },
+        {
+          "name": "rfc3986-validator",
+          "version": "0.1.1",
+          "path": "wheels/rfc3986_validator-0.1.1-py2.py3-none-any.whl",
+          "bytes": 4242,
+          "sha256": "2f235c432ef459970b4306369336b9d5dbdda31b510ca1e327636e01f528bfa9"
+        },
+        {
+          "name": "rfc3987-syntax",
+          "version": "1.1.0",
+          "path": "wheels/rfc3987_syntax-1.1.0-py3-none-any.whl",
+          "bytes": 8046,
+          "sha256": "6c3d97604e4c5ce9f714898e05401a0445a641cfa276432b0a648c80856f6a3f"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1",
+          "path": "wheels/rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "bytes": 340514,
+          "sha256": "eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858"
+        },
+        {
+          "name": "six",
+          "version": "1.17.0",
+          "path": "wheels/six-1.17.0-py2.py3-none-any.whl",
+          "bytes": 11050,
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+        },
+        {
+          "name": "stdo-toolchain",
+          "version": "3.3.1rc1",
+          "path": "wheels/stdo_toolchain-3.3.1rc1-py3-none-any.whl",
+          "bytes": 204458,
+          "sha256": "3aee1b5d6289ca72e625f7e16ac5d27ec80e1fc51ac6cb8ce6037c1744c92944"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.5",
+          "path": "wheels/tzdata-2026.5-py2.py3-none-any.whl",
+          "bytes": 347996,
+          "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+        },
+        {
+          "name": "uri-template",
+          "version": "1.3.0",
+          "path": "wheels/uri_template-1.3.0-py3-none-any.whl",
+          "bytes": 11140,
+          "sha256": "a44a133ea12d44a0c0f06d7d42a52d71282e77e2f937d8abd5655b8d56fc1363"
+        },
+        {
+          "name": "webcolors",
+          "version": "25.10.0",
+          "path": "wheels/webcolors-25.10.0-py3-none-any.whl",
+          "bytes": 14905,
+          "sha256": "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d"
+        }
+      ],
+      "dependency_provenance": {
+        "predecessor_inventory_sha256": "23ac5c227966fcfb7f36de0a1b6f6f298a09ea2ce3a5cbbb2f0c48f8e0dd8082",
+        "predecessor_constraints_sha256": "2051b5374e86548a1e85d3cee1c58d43c1c223c7071551ea3e65fa068cd49255",
+        "additions_record_sha256": "d8ab59881316da433e0d4e3339b59876a864954ce142c7e8d6d4df521147cb0f",
+        "added": [
+          "wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+          "wheels/mdurl-0.1.2-py3-none-any.whl"
+        ],
+        "policy": "Every third-party wheel is byte-identical to an inventoried predecessor wheel or to a recorded addition; only the owned manager is rebuilt."
+      }
+    },
+    "build_dependencies": {
+      "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+      "wheels": [
+        {
+          "name": "setuptools-75.8.0-py3-none-any.whl",
+          "sha256": "e3982f444617239225d675215d51f6ba05f845d4eec313da4418fdbb56fb27e3"
+        },
+        {
+          "name": "wheel-0.45.1-py3-none-any.whl",
+          "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "stdo-v3.3.1-rc.1-manifest.json",
+      "bytes": 16070,
+      "sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e"
+    },
+    {
+      "name": "stdo_toolchain-3.3.1rc1-py3-none-any.whl",
+      "bytes": 204458,
+      "sha256": "3aee1b5d6289ca72e625f7e16ac5d27ec80e1fc51ac6cb8ce6037c1744c92944"
+    },
+    {
+      "name": "stdo-manager-constraints-v3.3.1-rc.1-python313.txt",
+      "bytes": 389,
+      "sha256": "8c2b01c27d202ffc253656cc892dd74a39bd3efc607c7e4f8b413edfb2f5127f"
+    },
+    {
+      "name": "stdo-manager-runtime-v3.3.1-rc.1-macos-arm64-cp313.zip",
+      "bytes": 3244517,
+      "sha256": "6385764f7492575e5254fe8b541528837055258d3fd5215c22495ff2f46c28e9"
+    },
+    {
+      "name": "stdo-purpose-context-v3.3.1-rc.1.zip",
+      "bytes": 312419,
+      "sha256": "cad47cc008e18bf95c0bb334dd40085172431d9cbf92b4020eb78431852c4076"
+    },
+    {
+      "name": "stdo-skills-v3.3.1-rc.1.zip",
+      "bytes": 55945,
+      "sha256": "fdf188efa2bb807b4cc582234a9f4f32460886739b9ef8b546073272bf9a7efd"
+    }
+  ],
+  "asset_digest_policy": "This asset is excluded from its own digest inventory; the expected-asset list and the publication metadata bind its final bytes.",
+  "private_installs": {
+    "kind": "stdo.private-install-evidence/1",
+    "version": "3.3.1-rc.1",
+    "stores": [
+      {
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/store1",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/install-1/manager",
+        "manager_version": "stdo 3.3.1rc1",
+        "runtime_asset": "stdo-manager-runtime-v3.3.1-rc.1-macos-arm64-cp313.zip",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/cut-only.git",
+        "pin_source": "installed manifest of this store",
+        "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+        "verify_valid": true,
+        "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+        "installed_manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+        "records": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-1/COMMANDS.json",
+            "sha256": "301bbe0056652f67d62877367cb3d4700b4612d125ab18bc33c5637c36115264"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-1/install.stdout",
+            "sha256": "161caa001e33fd8db181166c6f806ff1350c058a667d23a0494d14b3d5449010"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-1/verify.stdout",
+            "sha256": "d70b92816a680c83f7f1230dc4f5ded2cdeaf037fcac43764df26ee313fe9c48"
+          }
+        ]
+      },
+      {
+        "store": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/store2",
+        "manager_environment": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/install-2/manager",
+        "manager_version": "stdo 3.3.1rc1",
+        "runtime_asset": "stdo-manager-runtime-v3.3.1-rc.1-macos-arm64-cp313.zip",
+        "repository": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1/cut-only.git",
+        "pin_source": "manifest asset stdo-v3.3.1-rc.1-manifest.json",
+        "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+        "verify_valid": true,
+        "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+        "installed_manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+        "records": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-2/COMMANDS.json",
+            "sha256": "9addba22dc453cc6d4503bc4586ccb94a0c35af4835772128329f5d250dd1c4a"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-2/install.stdout",
+            "sha256": "ed980b6f155d869b9a1bf37a6352dab30d1ddbcdc284db6c4276d7fe5f3293a8"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3/specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/install-2/verify.stdout",
+            "sha256": "8b2e6a01876b249f64281b9aa898e2a658af72b15f9889c341cb7bf3ce3515d5"
+          }
+        ]
+      }
+    ]
+  },
+  "successor_dispositions": {
+    "commit": "da50801088d21cde04bd435992860639716f4964",
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/PREDECESSOR_DISPOSITIONS.json",
+    "sha256": "f72c8736a01c7151bccc37287f80f25bee57a20b724106ef0199f6ec3df086e8",
+    "claims": 16,
+    "conserved_by_rule": 0,
+    "standing": "accepted by the publication decision of Dimitar Popov, Product owner, /Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/PUBLICATION_DECISION.json, SHA-256 34d8745bb22609f6e4f79e4bfc98efce1fcb997705c493f872c2649ecdf37326, which accepts this record by its digest; each disposition was proposed by the build",
+    "acceptance": {
+      "decided_by": "Dimitar Popov, Product owner",
+      "decision": {
+        "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/PUBLICATION_DECISION.json",
+        "sha256": "34d8745bb22609f6e4f79e4bfc98efce1fcb997705c493f872c2649ecdf37326"
+      },
+      "accepts_dispositions_sha256": "f72c8736a01c7151bccc37287f80f25bee57a20b724106ef0199f6ec3df086e8"
+    }
+  },
+  "qualification": {
+    "prepublication": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/QUALIFICATION_RECORD.json",
+      "sha256": "346689eaf12e8a002d58d5d4aa06b27596f496550a8dda2d51c850de8c46611d",
+      "status": "qualified-for-declared-prepublication-claims",
+      "record": {
+        "kind": "stdo.prepublication-qualified-subjects/1",
+        "version": "3.3.1-rc.1",
+        "status": "qualified-for-declared-prepublication-claims",
+        "native": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+        "tag_object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+        "carrier": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+        "expected_remote_main": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+        "scope_record": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/PREPUBLICATION.md",
+          "sha256": "fee5f200e3c9f9f492e26728f34e3a357726282d04bd88b91aba6399bfea7f77"
+        },
+        "dispositions_record": {
+          "commit": "da50801088d21cde04bd435992860639716f4964",
+          "path": "specification_methodology/v3/.ai-workspace/work/STDO_3_3_1_RC1_2026-12-13/PREDECESSOR_DISPOSITIONS.json",
+          "sha256": "f72c8736a01c7151bccc37287f80f25bee57a20b724106ef0199f6ec3df086e8"
+        },
+        "evidence": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-close-review-REVIEW.md",
+            "sha256": "fd00316b0b5aaa3ffd6c3c8c9a08497b68637ec9e7297c9094111fbddd399b19"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-2-REVIEW.md",
+            "sha256": "595c523cabda26a2904cc1f23b6b271f60034c952a5a51f2ad4917e008cc805b"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-3-REVIEW.md",
+            "sha256": "0c1ca9bf7a0a4ef1e5ac82e1c26cde13e0953b31bf82657cf42e9ae629000519"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-REVIEW.md",
+            "sha256": "cdcc06c17c32701c5b527fb958b1ac9d4e480ac1960facc922d0e25a8347e277"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/PREPUBLICATION_QUALIFICATION.json",
+            "sha256": "920190d1dc077e9a009ce4c1808ebe3617c4e6124b9ad231ca324f3c3c2b4823"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/tool-tests-on-carrier.txt",
+            "sha256": "7aaab680be11a052e4773435885bac5f7820614f8c6469096a6feb75ab86d242"
+          }
+        ],
+        "decision": {
+          "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/QUALIFICATION_DECISION.json",
+          "sha256": "4916f7739e40d6b42aa463240d41c67616f0be3b6a99e7cc04b44beaaf093ee7"
+        },
+        "qualified_files": [
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-close-review-REVIEW.md",
+            "sha256": "fd00316b0b5aaa3ffd6c3c8c9a08497b68637ec9e7297c9094111fbddd399b19"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-2-REVIEW.md",
+            "sha256": "595c523cabda26a2904cc1f23b6b271f60034c952a5a51f2ad4917e008cc805b"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-3-REVIEW.md",
+            "sha256": "0c1ca9bf7a0a4ef1e5ac82e1c26cde13e0953b31bf82657cf42e9ae629000519"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/3.3.1-recheck-REVIEW.md",
+            "sha256": "cdcc06c17c32701c5b527fb958b1ac9d4e480ac1960facc922d0e25a8347e277"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/PREPUBLICATION_QUALIFICATION.json",
+            "sha256": "920190d1dc077e9a009ce4c1808ebe3617c4e6124b9ad231ca324f3c3c2b4823"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/evidence/tool-tests-on-carrier.txt",
+            "sha256": "7aaab680be11a052e4773435885bac5f7820614f8c6469096a6feb75ab86d242"
+          },
+          {
+            "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/QUALIFICATION_DECISION.json",
+            "sha256": "4916f7739e40d6b42aa463240d41c67616f0be3b6a99e7cc04b44beaaf093ee7"
+          }
+        ],
+        "written_by": "releases/3.3.1-rc.1/tools/qualification_record.py",
+        "limits": [
+          "The status is the decision record's, bound to the evidence digests; this tool qualifies nothing.",
+          "expected_remote_main is the operator's reading of the remote main; prepare refuses when the remote main differs at prepare time."
+        ]
+      }
+    },
+    "public_verification": "Recorded separately after actual public acquisition and fresh installation; not supplied by this asset."
+  },
+  "limits": [
+    "Finite declared claims only; no whole-method qualification or arbitrary-query coverage.",
+    "Purpose Context and STDO Skills, selected by decision P4, ship each in its own archive; a companion archive not yet packaged is recorded as pending and only the draft admits it.",
+    "Human exact-cut acceptance and consumer adoption remain separate.",
+    "Earlier immutable cuts, index assets, models and judgments retain their original subjects."
+  ],
+  "refs": [
+    {
+      "destination": "refs/heads/main",
+      "source": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": "db8acfbc69085f3bff7a04ba06d786c4542ebe30"
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.1-rc.1",
+      "source": "refs/tags/specification_methodology/v3.3.1-rc.1",
+      "object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.1",
+      "source": "refs/tags/specification_methodology/v3.3.1",
+      "object": "7a9ef1e49202154f59e4d4b5369b01637c347190",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/specification_methodology/3.3.1",
+      "source": "refs/heads/rc/specification_methodology/3.3.1",
+      "object": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/specification_methodology/3.3.1",
+      "source": "refs/heads/release/specification_methodology/3.3.1",
+      "object": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.1-rc.1",
+      "source": "refs/tags/purpose_context/v3.3.1-rc.1",
+      "object": "c79113fa6614e3010c506230c7f13c82210d6430",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.1",
+      "source": "refs/tags/purpose_context/v3.3.1",
+      "object": "0ee61fc8887c211267cc3968b31a178670fdb44e",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/purpose_context/3.3.1",
+      "source": "refs/heads/rc/purpose_context/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/purpose_context/3.3.1",
+      "source": "refs/heads/release/purpose_context/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.1-rc.1",
+      "source": "refs/tags/stdo_skills/v3.3.1-rc.1",
+      "object": "7cd801c8e4d2b428005e694e7de84f21f73d1d92",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.1",
+      "source": "refs/tags/stdo_skills/v3.3.1",
+      "object": "f569425c23e6ab018cebe7fb98f9c6331d721333",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/stdo_skills/3.3.1",
+      "source": "refs/heads/rc/stdo_skills/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/stdo_skills/3.3.1",
+      "source": "refs/heads/release/stdo_skills/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    }
+  ],
+  "protected_predecessor_refs": {
+    "refs/tags/specification_methodology/v3.3.0-rc.31": "6ecc472e1a0b1e487cbbb88eb2f1befe5de2f291",
+    "refs/tags/specification_methodology/v3.3.0-rc.31^{}": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/tags/specification_methodology/v3.3.0": "b53e28f1345339f73cf20b6d709fd3df9d9125f6",
+    "refs/tags/specification_methodology/v3.3.0^{}": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/heads/rc/specification_methodology/3.3.0": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/heads/release/specification_methodology/3.3.0": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/tags/specification_methodology/v3.1.0-rc.3": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+    "refs/tags/specification_methodology/v3.1.0-rc.3^{}": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/tags/purpose_context/v3.3.0-rc.31": "fdf9e6d4dfff79ab9363e05088c11e36f5e985d5",
+    "refs/tags/purpose_context/v3.3.0-rc.31^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/purpose_context/v3.3.0": "37adba5fa1bfa2d2c350b405c0aefe2414b17faa",
+    "refs/tags/purpose_context/v3.3.0^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/rc/purpose_context/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/release/purpose_context/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/purpose_context/v3.1.0-rc.3": "d7c8517010a6b60259db528d569377a76afd4f3a",
+    "refs/tags/purpose_context/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375",
+    "refs/tags/stdo_skills/v3.3.0-rc.31": "dd716355dacacae8d784984f70d12230161c12bb",
+    "refs/tags/stdo_skills/v3.3.0-rc.31^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/stdo_skills/v3.3.0": "88322032bb607a90fe9065b2ffebc3c54ad0ceec",
+    "refs/tags/stdo_skills/v3.3.0^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/rc/stdo_skills/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/release/stdo_skills/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/stdo_skills/v3.1.0-rc.3": "3725673ffb3e274f8d3ca9d687a502a1c8bf71e9",
+    "refs/tags/stdo_skills/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375"
+  },
+  "ref_graph_sha256": "d342fdc9fb1b69afef41304b942e3624d297964269178b2b542a9cdae1074f5c",
+  "ref_graph_hash_scope": "Canonical JSON of refs and protected_predecessor_refs.",
+  "expected_remote": {
+    "fetched_at": "2026-12-13T17:02:45Z",
+    "sha256": "357a88eb6c4c244b85a80962cc8f3459e3b118c34660736bd535aece7c22a814"
+  },
+  "publication_contract": {
+    "authority": "Dimitar Popov, Product owner",
+    "decision_sha256": "34d8745bb22609f6e4f79e4bfc98efce1fcb997705c493f872c2649ecdf37326",
+    "decision": {
+      "path": "/Users/jim/src/apps/specification_methodology-3.3-candidates/3.3.1-rc.1-publication/records/PUBLICATION_DECISION.json",
+      "sha256": "34d8745bb22609f6e4f79e4bfc98efce1fcb997705c493f872c2649ecdf37326"
+    },
+    "atomic_refs": 13,
+    "immutable_tags_create_only": true,
+    "mutable_destinations_explicit_leases": true,
+    "github_normal_release": true,
+    "existing_consumers_adopted": false,
+    "decision_record": {
+      "kind": "stdo.publication-decision/1",
+      "decision": "publish",
+      "decided_by": "Dimitar Popov, Product owner",
+      "owner_words": "go. In answer to the question put to him: Do you approve recording 3.3.1-rc.1 as qualified, and publishing it to the public GitHub repository as described? (the two decisions: qualification of 3.3.1-rc.1 on carrier 189bb43c9 for its declared prepublication claims; acceptance of the 16-claim disposition record and publication, with a normal GitHub release STDO 3.3.1 (RC1) marked latest)",
+      "said_at": "2026-12-13T17:02:45Z (recorded at; said in the working session shortly before)",
+      "recorded_by": "the Executive, from the owner's words in the working session",
+      "github_normal_release": true,
+      "version": "3.3.1-rc.1",
+      "native_commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "tag_object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+      "manifest_sha256": "38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e",
+      "ref_plan_sha256": "3f9704478a48a69d3128143c1ca7c70b328493ab5a272f4bb29ce424bd6fce29",
+      "expected_remote_sha256": "357a88eb6c4c244b85a80962cc8f3459e3b118c34660736bd535aece7c22a814",
+      "dispositions_sha256": "f72c8736a01c7151bccc37287f80f25bee57a20b724106ef0199f6ec3df086e8",
+      "accepts_dispositions_sha256": "f72c8736a01c7151bccc37287f80f25bee57a20b724106ef0199f6ec3df086e8",
+      "qualification_sha256": "346689eaf12e8a002d58d5d4aa06b27596f496550a8dda2d51c850de8c46611d"
+    }
+  }
+}

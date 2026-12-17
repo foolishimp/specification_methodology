@@ -1,23 +1,199 @@
-# STDO 3.3.1-rc.1
+# STDO 3.3.2
 
 Kind: release note
 
-This release belongs to public line **STDO 3.3.1**; the title names the
+This release belongs to public line **STDO 3.3.2**; the title names the
 version of its immutable cut. The release record of the cut names its tag,
 commit and manifest digest and each asset with its digest. Its exact native
-predecessor is the immutable cut `specification_methodology/v3.3.0-rc.31`
-(commit `1e5e757717b4e301b30ee3b955d0307d5cfff627`), which the version-line
-selector `specification_methodology/v3.3.0` names. Earlier releases remain
+predecessor is the immutable cut `specification_methodology/v3.3.1-rc.1`
+(commit `ce00962afd617fccf3e6d073921b4ffe3ba226d2`), which the version-line
+selector `specification_methodology/v3.3.1` names. Earlier releases remain
 immutable.
 
-Repairs since 3.3.0-rc.31 states what this release repairs since
-3.3.0-rc.31. Every other section of this note states what 3.3 changes
-since 3.1.0, for a Product that arrives from a 3.1 release.
+Changes since 3.3.1-rc.1 states what this release changes since its
+predecessor 3.3.1-rc.1. Repairs since 3.3.0-rc.31 states what 3.3.1-rc.1
+repaired since 3.3.0-rc.31; where this release changes one of those
+repairs, Changes since 3.3.1-rc.1 says so. Every other section of this note
+states what 3.3 changes since 3.1.0, for a Product that arrives from a 3.1
+release.
+
+## Changes since 3.3.1-rc.1
+
+This release repairs the manager of 3.3.1-rc.1 and changes one standard,
+PRODUCT_DEFINITION, at its Reference check. No frame and no other standard
+changes. Purpose Context and STDO Skills change only in the release they
+name and in their indexes, rebuilt on this cut. The changed wording of the
+Reference check was written under the owner's delegation of these repairs:
+it is a delegated technical choice, not yet accepted by the owner.
+
+This is the first `stable-v1` cut of STDO 3.3. Each Product it ships has one
+annotated tag, `specification_methodology/v3.3.2`, `purpose_context/v3.3.2`
+and `stdo_skills/v3.3.2`, with no candidate ordinal and no selector of its
+own: `stdo://channels/3.3.2` resolves to the cut itself. The manager's wheel
+version is the version, `3.3.2`.
+
+The repairs, by the nine items of the work that made them:
+
+- The check on a large Product. `check-references` reads a page in time that
+  grows with the page's length, not with its square: four reads that went
+  back over a page for each link, note, value or breach are gone. On a
+  Product of some 700 files whose generated pages run to tens of megabytes,
+  where 3.3.1-rc.1's check could run for hours, it finishes in minutes. Its
+  report on the method's own Product is unchanged by it.
+- No symlink below the root decides a verdict. Every read below the
+  Product's root treats a symlink there as one no reader follows: a member
+  of a `standards` folder, the names record, a `specification` folder or a
+  definition file when one tree is told from another, and `retarget`'s tests
+  of an old place, a new place and a declared move among them, where
+  3.3.1-rc.1 followed it in eighteen reads. A citation whose path runs
+  through such a symlink cites no page and no name: the check lists it as
+  not resolved, `--cited` does not list it, and `retarget` lists it as not
+  changed under the rule `symlink`.
+- Footnotes and front matter. A page is read as CommonMark renders it, with
+  GitHub's footnotes and front matter the only forms beyond it. A footnote
+  marker such as `[^1]` and its definition `[^1]: Ibid.` cite no file, and
+  the footnote's body is read as Markdown. Front matter is read as code, so
+  only exact values in it are reported, as notes; its delimiters may carry
+  trailing spaces or tabs.
+- The cost of `retarget`. `retarget` no longer parses a citing page again
+  for each citation it rewrites, and keeps no page it reads back: a move of
+  the method's most cited page, with 656 citations, takes seconds and a
+  tenth of the memory, where 3.3.1-rc.1 took some forty seconds and more
+  than a gigabyte.
+- Findings of the text scan are notes. What the check finds by matching
+  words or values in free text, in prose, in code or in a data file's
+  values, is a note and never changes the verdict or the exit status:
+  `version-in-name`, `release-version`, `content-digest`, `section-number`
+  and `line-range` are never breaches, and `ordinal` is a breach only as an
+  index into a list in a JSON Pointer of the Product Definition. A dead
+  citation, a second declaration, a numbered heading and a numbered anchor
+  stay breaches, decided from what the Product declares. A numbered
+  heading's anchor, or the anchor of a heading whose words another heading
+  of its page holds, is a `numbered-anchor` breach by its form, whatever it
+  resolves to, in a destination a page declares: a link, an image, a
+  reference definition, text written as a link, a path in angle brackets, an
+  autolink, an HTML element's destination and a Product Definition field. In
+  a bare path and in other text it is a note.
+- Messages. One function writes every message and remedy from the typed
+  cause the check detected. A citation of a page the names record does not
+  list names no command, and its correction is by hand; so does a citation
+  that a stopped or second run of a move left naming the old place. The
+  table of the schema's reference fields is generated from the basis's
+  schema.
+- Write faults. A failure during a restore stops no other restore and
+  replaces no cause. A failed `retarget` names each file of its plan once,
+  and a file it cannot read again with the reason; a file it cannot read
+  again before its writes is refused and named. The writer syncs the folder
+  after each rename. `record-names` writes over only the record its one read
+  found, and names a temporary file it leaves on an interrupt. The write
+  outcomes are claimed for one fault: what a run observes after a second is
+  reported as a best effort.
+- Lesser verdict edges. No read opens a special file: a path is classed
+  before it is read, so a page or a manifest that cannot be read is named,
+  not a defect of the manager, and a folder or a special file, such as a
+  named pipe, at the names record's path makes the report invalid whatever
+  the standing, naming what stands there. A paragraph ends at a blank line
+  whatever line end the page writes. A JSON string's escapes are read once,
+  so a path written with escapes is read as its plain spelling. Words that
+  two headings hold cite neither, whatever anchor each took.
+- The release tools. The tools that cut and publish a release take one
+  release identity, a candidate's or a stable cut's, and every record they
+  write carries it. The public cohort record names no machine path, and a
+  publication after a checks-only run shares no output with it.
+
+A move re-bases the moved text's own relative links only on evidence of
+where they were written from. The names record keeps, under each heading of
+each page, a digest of the page's relative links as written. `stdo
+record-names --definition <definition> --write --receipt <old page>`, run
+while the text stands at its old place, gives that page's move basis, one
+value. `stdo retarget --definition <definition> <old> <new> --from-record
+<value> --write` re-bases the moved page's or section's own relative links
+where that value is the record's for the old page and the record shows them
+as written there. Otherwise, as for a completed move run again, a names
+record put back from an earlier version, no record, no value or another, it
+holds: it writes nothing, in a dry run alike, exits 2, and names each link
+and citation it would change, the record that would decide and the
+correction by hand. A move that re-bases no own link, as one within a
+folder, needs no value. The steps are in
+[PRODUCT_DEFINITION, Citers, names record and moves](../standards/PRODUCT_DEFINITION.md#citers-names-record-and-moves).
+
+Verdicts that change against 3.3.1-rc.1, on the same pages:
+
+- A predicate that failed only on a finding of the text scan, such as a
+  release version, a content digest, a section number, a line number or an
+  ordinal in prose, passes: each is now a note, and a note never fails the
+  check.
+- A page with a GitHub footnote, which 3.3.1-rc.1 reported as a dead
+  citation of a file such as `Ibid.`, passes.
+- In a Product Definition field, the anchor of a heading whose words another
+  heading of its page holds, such as `#frames` or `#frames-1`, is a
+  `numbered-anchor` breach, where 3.3.1-rc.1 reported none. Give the heading
+  meant an alias of its own and name the alias there. A numbered heading's
+  anchor in a field was a breach already.
+- A `retarget` whose move re-bases the moved text's own links, given no
+  value, holds, exit 2, and writes nothing, where 3.3.1-rc.1 wrote the move;
+  a folder's move whose text holds relative links among them. A names record
+  an earlier manager wrote holds no digest of the links, so a move on it
+  holds `missing` until this manager's `record-names --write --receipt <old
+  page>` runs before the text moves.
+- A folder or a special file at the names record's path makes the report
+  invalid, exit 2, on a Product that has not recorded adoption too, where
+  3.3.1-rc.1 read it as no record. Move it aside, then restore or write the
+  record as the message says.
+- On a Product with a symlink below its root, a verdict that depended on
+  what the symlink points to can change, since this manager follows none.
+
+What this release does not repair, each with what to do:
+
+- Do not run an earlier manager's `retarget --write` on a Product whose
+  names record this manager wrote. The earlier manager rewrites the
+  citations and the moved text's own links once, refuses to change the names
+  record ("not as stdo record-names writes it") and exits 1. This manager
+  then holds that move `obsolete`, with or without the value taken before
+  it, and the check reports the record not current (exit 2). To recover, run
+  the `stdo record-names --definition <definition> --write --drop <old
+  page>` line the hold prints; the check then passes. Run every move with
+  this manager.
+- A hold prints the command it was given as its remedy, so a dry run's omits
+  `--write` and a write's carries it. Run the printed line as printed.
+- A numbered anchor in a destination a page declares is a breach whatever it
+  resolves to, a target outside the Product included. Cite the heading's
+  words, link to a plain anchor, or write the address as a bare path, which
+  is a note.
+- A namesake's anchor, such as `#notes-1`, cited in a release, evidence or
+  superseded record is not reported, since the check resolves no citation
+  there. History kept in place needs nothing; to have such a citation
+  judged, move the page out of the record's place.
+- Beyond CommonMark the check reads GitHub's footnotes and front matter
+  only; another dialect's form is read as CommonMark and can be reported as
+  a dead citation or anchor. Write the form in CommonMark.
+- A citation whose path runs through a symlink below the Product's root
+  cites no page and no name, so `record-names` and `retarget` drop a page's
+  names that only such a citation still names. Write the path without the
+  symlink, or rewrite it by hand after a move.
+- The method's own names record holds no digest of the links, so a move
+  inside the method's own Product that re-bases own links holds until
+  `record-names --write --receipt <old page>` gives the value before the
+  text moves.
+- `retarget` reads a page that holds a link reference definition, or a
+  citation in a heading or beside `<`, again for each citation it rewrites
+  there, so such a much-cited page takes longer to move; the result is the
+  same.
+- An edit another process makes between `retarget`'s last comparison of a
+  file and its rename of the new bytes over it is replaced unseen, and an
+  interrupt inside the creation of a writer's temporary file can leave that
+  file, `.<name>.<random>.tmp`, unnamed in the folder of the file it was to
+  replace; no other file changes. Write a Product with one process at a
+  time, and remove such a file.
+- `retarget`'s write outcomes hold for one writer of a Product at a time.
+  Two runs of one move at once can leave the Product half-moved, which
+  `check-references` reports; run `stdo check-references --definition
+  <definition>` before any rerun, as a stopped run's message says.
 
 ## Repairs since 3.3.0-rc.31
 
-This release repairs the manager, Purpose Context and Getting Started of
-3.3.0-rc.31 and changes no standard and no frame. In the manager's
+3.3.1-rc.1 repaired the manager, Purpose Context and Getting Started of
+3.3.0-rc.31 and changed no standard and no frame. In the manager's
 `check-references`, `record-names` and `retarget`:
 
 - A line ends only at a line feed, a carriage return and a line feed, or a
@@ -93,41 +269,6 @@ block of
 lists the tickets with `$STDO_PYTHON`, so it runs on a Mac without `rg`,
 which 3.3.0-rc.31 called.
 
-Known and not repaired in this release:
-
-- A GitHub footnote is read as CommonMark reads it: `[^1]: Ibid.` is a link
-  reference definition, and the check reports it as a dead citation of the
-  file `Ibid.`.
-- `retarget` reads and parses the whole Product before it plans a move,
-  and its time and memory grow with the citations of the page it moves as
-  well, so a dry run that moves a much-cited page can take several times
-  as long as the whole check and hold several times its memory.
-- An edit another process makes between `retarget`'s last comparison of a
-  file and its rename of the new bytes over it is replaced unseen. An
-  interrupt that lands inside the creation of a writer's temporary file
-  leaves that temporary file, `.<name>.<random>.tmp`, in the folder of the
-  file it was to replace, and the command's message does not name it; no
-  other file changes.
-- `retarget`'s write outcomes hold for one writer of a Product at a time.
-  Two runs of one move at once can leave the Product half-moved, its names
-  record recording a move the pages do not hold, which `check-references`
-  reports. A run another hand stopped, one whose restore failed too
-  included, names `stdo check-references --definition <definition>` to run
-  before any rerun, since a rerun of a move another run completed can
-  re-base the moved page's own links again.
-- Five reads still follow a symlink below the Product's root: the reads of
-  a member file inside a `standards` folder that is no symlink, of the
-  names record, and of a `specification` folder or a definition file when
-  one tree is told from another, and `retarget`'s tests of a new place and
-  of a declared move. A names record that is a symlink is read through it,
-  so what it points to decides whether the record is current, and with it
-  the check's verdict.
-- On a very large Product `check-references` can run for hours, and
-  3.3.0-rc.31's manager is no faster; in a three-second sample of one such
-  run, 2513 of 2530 samples were in regular-expression search.
-- A citation whose path runs through a symlink cites no page for the names
-  record, so `record-names` and `retarget` drop a page's names that only
-  such a citation still names.
 
 ## Frames are declarations
 
@@ -248,12 +389,12 @@ which installs it. The bootstrapping procedure, the routes
 for writing a specification artifact, the `bootstrap`, `ticket-build` and `member-build-assess` frames
 and Getting Started's New Project route to the rule.
 
-The check reports two classes. A breach, decided from the form of the text
-alone, such as a dead citation, a numbered heading or a copied release,
-fails a predicate. A note rests on what prose means, such as an ordinal, a
-direction or a version that copies no binding: the report lists and counts
-it apart, its message says what to write where it is a real citation, and
-it never fails the check.
+The check reports two classes. A breach, decided from what the Product
+declares, such as a dead citation, a numbered heading or a numbered anchor
+in a link, fails a predicate. A note is what the check finds by matching
+words or values in free text, such as an ordinal in prose, a copied release
+or a content digest: the report lists and counts it apart, its message says
+what to write where it is a real citation, and it never fails the check.
 
 The check does not decide two things that only meaning tells apart from
 domain prose, an ordinal before a noun that names neither a part of a page
@@ -295,7 +436,7 @@ admitted work item, in this order:
    not, it installs that basis, which `stdo adopt` reads and refuses when
    it is not installed. From another version line, set
    `constitution.stdo.selector` to this line's selector,
-   `stdo://channels/3.3.1`, by hand, as
+   `stdo://channels/3.3.2`, by hand, as
    [New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
    binds it, since `stdo adopt` resolves within the selector's line. Then
    `stdo adopt --definition <definition> --dry-run`,
@@ -315,8 +456,9 @@ admitted work item, in this order:
    a section number on a line that names the member is given the heading
    the line names after it, or the one the map gives; a number on a line
    that names no member is told to name one.
-4. Repair every other breach by name: the basis is called the basis, and
-   an exact identity moves to its one binding place. A definition made
+4. Repair every other breach by name, and read each note: the basis is
+   called the basis, and an exact identity moves to its one binding place.
+   A definition made
    from the 3.1.0 template holds
    `"entrypoint": "#/constitution/entrypoints/0"` under
    `constitution.agent_bootstrap`, a JSON Pointer to the member's index,
@@ -556,8 +698,9 @@ written. A plain citation binds the longest heading
 whose words it carries; words that two headings of one member hold cite
 neither and are reported. A heading, anchor, alias, id or row inside a
 fenced block, a code span or an HTML comment declares nothing. It reads a
-Markdown page as CommonMark renders it, by the bundled parser
-markdown-it-py, so a link or definition inside a blockquote or a list item
+Markdown page as CommonMark renders it, with GitHub's footnotes and front
+matter the only forms beyond it, by the bundled parser markdown-it-py, so a
+link or definition inside a blockquote or a list item
 counts and escaped HTML declares no anchor. A page that
 `what.dependencies` locates is read wherever it lies. The report is a predicate where the Product Definition
 records adoption of the rule, and a measure otherwise: it lists every
@@ -586,9 +729,11 @@ listed with the reason. Changes in this cut an adopter can meet:
 - A field of the Product Definition that names a file of any kind must
   name one that exists, and a page's fragment there must name an anchor.
 - A message writes its remedy in the form of the place, and each command it
-  names runs as written: `./` before a root name with no suffix, `%3F` for
-  a `?` in a name. A path outside the Product's root, and a gone page's
-  fragment that no page holds, name no command.
+  names is written to run as printed: `./` before a root name with no
+  suffix, `%3F` for a `?` in a name. A path outside the Product's root, and
+  a gone page's fragment that no page holds, name no command. A printed
+  `stdo retarget` whose move re-bases the moved text's own links says that
+  it needs the value taken before the move, without which it holds.
 - A page the definition declares, moved by hand: a citation of it with a
   fragment that no page holds and the names record does not list under it
   names no command; with a fragment the record lists, the message names
@@ -596,15 +741,17 @@ listed with the reason. Changes in this cut an adopter can meet:
   page lacks the fragment, lists the fragment beside the change and exits
   0, and the check then gives the fragment its remedy.
 - `stdo retarget` rewrites, of the links in text that did not move, only a
-  citation of the moved place. It re-bases the moved page's or section's
-  own relative links, so each names from the new place what it named from
-  the old: a link dead before the move keeps naming the same missing target
-  and stays reported. A link whose target is gone from the old place and
+  citation of the moved place. Given the value taken before the move, as
+  Changes since 3.3.1-rc.1 states, it re-bases the moved page's or
+  section's own relative links, so each names from the new place what it
+  named from the old: a link dead before the move keeps naming the same
+  missing target and stays reported. A link whose target is gone from the
+  old place and
   resolves from the new, a file or a page the names record lists moved by
   hand with the page, is left as written and listed as kept with the old
   place it named, for the author to check: a target removed rather than
   moved, beside a namesake at the new place, looks the same. A link to a
-  gone page the names record never listed is re-based and stays reported.
+  gone page the names record does not list is re-based and stays reported.
   It reads every rewrite
   back before writing, and keeps the old page in the names record while a
   mention still names it, exiting 1;
@@ -743,9 +890,8 @@ identity and the method's release only at the basis; the adoption plan
 names the `$schema` it writes. A target whose definition schema has no
 `urn:` identity is a compatibility limit: there `stdo adopt` writes the
 locator `<basis uri>standards/schemas/product-definition.schema.json`, which
-the check reports as `version-in-name` at the `$schema` line, in the measure
-of a Product that has not recorded adoption of the reference rule and as a
-breach for one that has. Every release that ships the definition schema
+the check reports as a `version-in-name` note at the `$schema` line, which
+fails no check. Every release that ships the definition schema
 gives it a `urn:` identity, so only a cut built otherwise meets this limit.
 `stdo adopt --dry-run` refuses a target whose
 definition schema has another identity than the one a definition names, as
@@ -843,8 +989,8 @@ Markdown words of the payload, counted with
 
 | Tree | 3.1.0, `b2e21ad0a` | This release |
 |---|---|---|
-| whole payload | 456,324 words, 77 files | 327,193 words, 80 files |
-| `standards/` | 438,528 words, 65 files | 292,174 words, 67 files |
+| whole payload | 456,324 words, 77 files | 329,268 words, 80 files |
+| `standards/` | 438,528 words, 65 files | 292,679 words, 67 files |
 | `standards/frames/` | 173,168 words, 13 frames | 8,910 words, 15 frames |
 
 ## Distribution

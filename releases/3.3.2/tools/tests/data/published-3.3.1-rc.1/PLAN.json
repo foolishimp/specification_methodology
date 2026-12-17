@@ -1,0 +1,197 @@
+{
+  "kind": "stdo.atomic-ref-transaction/1",
+  "version": "3.3.1-rc.1",
+  "carrier": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "subtree_tree": "f7cce08707a4179111feaadcd6963dcc6009fce1"
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "commit_role": "source-B",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "subtree_tree": "b97c771b0605fe6aaebd666abf0fbfc788fe873d"
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "commit_role": "source-B",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "subtree_tree": "1bcbfeed28e61d8638a665878516dc6824aac32e"
+    }
+  ],
+  "refs": [
+    {
+      "destination": "refs/heads/main",
+      "source": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": "db8acfbc69085f3bff7a04ba06d786c4542ebe30"
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.1-rc.1",
+      "source": "refs/tags/specification_methodology/v3.3.1-rc.1",
+      "object": "d8cdfb8e42f0664cf2f802f65b8fd7ca4c30043a",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/specification_methodology/v3.3.1",
+      "source": "refs/tags/specification_methodology/v3.3.1",
+      "object": "7a9ef1e49202154f59e4d4b5369b01637c347190",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/specification_methodology/3.3.1",
+      "source": "refs/heads/rc/specification_methodology/3.3.1",
+      "object": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/specification_methodology/3.3.1",
+      "source": "refs/heads/release/specification_methodology/3.3.1",
+      "object": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "commit": "ce00962afd617fccf3e6d073921b4ffe3ba226d2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.1-rc.1",
+      "source": "refs/tags/purpose_context/v3.3.1-rc.1",
+      "object": "c79113fa6614e3010c506230c7f13c82210d6430",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/purpose_context/v3.3.1",
+      "source": "refs/tags/purpose_context/v3.3.1",
+      "object": "0ee61fc8887c211267cc3968b31a178670fdb44e",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/purpose_context/3.3.1",
+      "source": "refs/heads/rc/purpose_context/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/purpose_context/3.3.1",
+      "source": "refs/heads/release/purpose_context/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.1-rc.1",
+      "source": "refs/tags/stdo_skills/v3.3.1-rc.1",
+      "object": "7cd801c8e4d2b428005e694e7de84f21f73d1d92",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": true,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/tags/stdo_skills/v3.3.1",
+      "source": "refs/tags/stdo_skills/v3.3.1",
+      "object": "f569425c23e6ab018cebe7fb98f9c6331d721333",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/rc/stdo_skills/3.3.1",
+      "source": "refs/heads/rc/stdo_skills/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    },
+    {
+      "destination": "refs/heads/release/stdo_skills/3.3.1",
+      "source": "refs/heads/release/stdo_skills/3.3.1",
+      "object": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "commit": "189bb43c923c7853e821ad5239679d7e1045fdd2",
+      "immutable": false,
+      "expected_remote": ""
+    }
+  ],
+  "protected_predecessor_refs": {
+    "refs/tags/specification_methodology/v3.3.0-rc.31": "6ecc472e1a0b1e487cbbb88eb2f1befe5de2f291",
+    "refs/tags/specification_methodology/v3.3.0-rc.31^{}": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/tags/specification_methodology/v3.3.0": "b53e28f1345339f73cf20b6d709fd3df9d9125f6",
+    "refs/tags/specification_methodology/v3.3.0^{}": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/heads/rc/specification_methodology/3.3.0": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/heads/release/specification_methodology/3.3.0": "1e5e757717b4e301b30ee3b955d0307d5cfff627",
+    "refs/tags/specification_methodology/v3.1.0-rc.3": "61344ea9035ecdce5dbd544b212eebc487c1edff",
+    "refs/tags/specification_methodology/v3.1.0-rc.3^{}": "b2e21ad0a2bab04e59afd5246b990da992417047",
+    "refs/tags/purpose_context/v3.3.0-rc.31": "fdf9e6d4dfff79ab9363e05088c11e36f5e985d5",
+    "refs/tags/purpose_context/v3.3.0-rc.31^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/purpose_context/v3.3.0": "37adba5fa1bfa2d2c350b405c0aefe2414b17faa",
+    "refs/tags/purpose_context/v3.3.0^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/rc/purpose_context/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/release/purpose_context/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/purpose_context/v3.1.0-rc.3": "d7c8517010a6b60259db528d569377a76afd4f3a",
+    "refs/tags/purpose_context/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375",
+    "refs/tags/stdo_skills/v3.3.0-rc.31": "dd716355dacacae8d784984f70d12230161c12bb",
+    "refs/tags/stdo_skills/v3.3.0-rc.31^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/stdo_skills/v3.3.0": "88322032bb607a90fe9065b2ffebc3c54ad0ceec",
+    "refs/tags/stdo_skills/v3.3.0^{}": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/rc/stdo_skills/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/heads/release/stdo_skills/3.3.0": "db8acfbc69085f3bff7a04ba06d786c4542ebe30",
+    "refs/tags/stdo_skills/v3.1.0-rc.3": "3725673ffb3e274f8d3ca9d687a502a1c8bf71e9",
+    "refs/tags/stdo_skills/v3.1.0-rc.3^{}": "be3d42211130b960d325b0415529405dcc76a375"
+  },
+  "qualified_files": [
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/3.3.1-close-review-REVIEW.md",
+      "sha256": "fd00316b0b5aaa3ffd6c3c8c9a08497b68637ec9e7297c9094111fbddd399b19"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/3.3.1-recheck-2-REVIEW.md",
+      "sha256": "595c523cabda26a2904cc1f23b6b271f60034c952a5a51f2ad4917e008cc805b"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/3.3.1-recheck-3-REVIEW.md",
+      "sha256": "0c1ca9bf7a0a4ef1e5ac82e1c26cde13e0953b31bf82657cf42e9ae629000519"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/3.3.1-recheck-REVIEW.md",
+      "sha256": "cdcc06c17c32701c5b527fb958b1ac9d4e480ac1960facc922d0e25a8347e277"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/PREPUBLICATION_QUALIFICATION.json",
+      "sha256": "920190d1dc077e9a009ce4c1808ebe3617c4e6124b9ad231ca324f3c3c2b4823"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/evidence/tool-tests-on-carrier.txt",
+      "sha256": "7aaab680be11a052e4773435885bac5f7820614f8c6469096a6feb75ab86d242"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/records/QUALIFICATION_DECISION.json",
+      "sha256": "4916f7739e40d6b42aa463240d41c67616f0be3b6a99e7cc04b44beaaf093ee7"
+    },
+    {
+      "path": "<private release folder>/3.3.1-rc.1-publication/records/QUALIFICATION_RECORD.json",
+      "sha256": "346689eaf12e8a002d58d5d4aa06b27596f496550a8dda2d51c850de8c46611d"
+    }
+  ]
+}
