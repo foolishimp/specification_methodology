@@ -607,10 +607,14 @@ heading, anchor, alias, id or row inside code or an HTML comment declares
 nothing, and a citation written whole inside code, a comment in a code file and a string in a JSON file
 other than a Product Definition are code or data, cite nothing the check
 resolves and are not listed by `--cited`. Every reader takes a Markdown
-page as CommonMark renders it, read by one conformant parser: a link or
+page as CommonMark renders it, with GitHub's footnotes and front matter
+the only forms beyond it, read by one conformant parser: a link or
 reference definition counts wherever CommonMark lets it stand, an anchor
 only where the rendered page has one, and escaped text, code and HTML hold
-no Markdown (P3, P5).
+no Markdown. A GitHub footnote marker and its definition label cite no
+file. The check reads the footnote body as Markdown and treats recognized
+front matter as code, scanning exact values only. Trailing spaces or tabs
+on front-matter delimiters are allowed (P3, P5).
 
 #### Exact values in pages
 

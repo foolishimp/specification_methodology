@@ -287,7 +287,9 @@ entry's reason and the names record's standing are no report and keep their
 own messages.
 
 Front matter. A Markdown page opens with front matter where its first line is
-`---`, a later line is `---` or `...`, and each line between is one of these:
+`---`, a later line is `---` or `...`, each with any spaces or tabs after it
+and none before (`commonmark._delimiter`, the host's rule), and each line
+between is one of these:
 
 - a mapping entry, opening with a key of letters, digits, `_` and `-`, then
   `:`, then nothing, or white space and a value that is quoted whole or holds
@@ -299,9 +301,10 @@ Front matter. A Markdown page opens with front matter where its first line is
 The region from the first line through the closing line is read as a code
 block is read: it holds no Markdown, no heading, link, anchor, position or
 citation, and only the exact values the check reports in code. Any other first
-`---` is what CommonMark reads it as, a thematic break, and the lines after it
-are Markdown. The parser and the pattern readers take this one decision from
-`commonmark.parse`.
+line is what CommonMark reads it as, a thematic break or text, and the lines
+after it are Markdown. The parser and the pattern readers take this one
+decision from `commonmark.parse`; `reference_binding._letter_decidable` takes
+the opening line by the same rule (`commonmark.front_opening`).
 
 Structure. A page's text is parsed once per command (`commonmark.parse`). The
 parse gives the page's code, HTML, headings, links, definitions, autolinks and
@@ -338,8 +341,17 @@ which markers apply to a page is the check's decision by the page's path and
 the Product Definition.
 
 Markdown beyond CommonMark. The check reads CommonMark and, beyond it, front
-matter as Front matter defines it, and nothing else. A GitHub footnote is read as
-CommonMark reads it: `[^1]: text` is a link reference definition and `[^1]` a
+matter as Front matter defines it and GitHub's footnotes, and nothing else, as
+the Product Definition standard's Reference check states. A footnote definition
+is a line opening, at most three spaces in, with `[^`, a label of one or more
+characters none of which is `]`, a space, a tab or a line end, then `]:`; it may
+end a paragraph or a link reference definition. Its body is Markdown, read by
+the same parser as any block: the rest of that line, white space after `:`
+skipped, and each later line four columns in, continuing its paragraph, or
+blank (`commonmark._footnote`). A link in the body is a citation; the label
+and each marker `[^label]` are text and cite nothing. A label with a space or
+a tab, or none, opens no footnote: the line is what CommonMark reads, a link
+reference definition where it is one, and `[^ 1]` beside `[^ 1]: x` a
 reference link.
 
 Paths below the Product's root. `reference_binding._exists` alone decides

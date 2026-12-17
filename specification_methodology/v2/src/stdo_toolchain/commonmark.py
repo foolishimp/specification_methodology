@@ -1,5 +1,7 @@
 """The one reader of Markdown structure that the reference check, `--cited`, `stdo retarget` and
-`stdo record-names` use: markdown-it-py's CommonMark preset.
+`stdo record-names` use: markdown-it-py's CommonMark preset, with the two host forms beyond
+CommonMark that the reference check reads and no other: a GitHub footnote definition, read as
+GitHub's parser reads it (`_footnote`), and front matter (`front_matter`).
 
 Each text is read once, and every reader of the check takes from that reading what is code (a
 fenced or indented code block, a code span), what is HTML (an HTML block, inline HTML, an HTML
@@ -154,8 +156,53 @@ class Page:
     blocks: tuple[Block, ...]
 
 
+# A GitHub footnote definition's opening, as GitHub's parser opens one (cmark-gfm's
+# `footnote_definition`): `[^`, a label of one or more characters none of which is `]`, a space, a
+# tab, a line end or NUL, then `]:`. A label with a space or a tab, or none, opens no footnote, and
+# CommonMark reads the line as it would without footnotes.
+_FOOTNOTE = re.compile(r"\[\^[^\] \t\r\n\x00]+\]:")
+
+
+def _footnote(state: Any, start_line: int, end_line: int, silent: bool) -> bool:
+    """A GitHub footnote definition, read as GitHub reads one: at most three spaces in, its opening
+    (`_FOOTNOTE`), then its body, which is Markdown: the rest of that line, white space after `:`
+    skipped, and each line after it four columns in, or continuing its paragraph, or blank. The
+    body's blocks are read as the parser reads any block, links, code and HTML in them included;
+    the opening's label and each marker `[^label]` that names it are text and no link."""
+    if state.is_code_block(start_line):
+        return False
+    start = state.bMarks[start_line] + state.tShift[start_line]
+    found = _FOOTNOTE.match(state.src, start, state.eMarks[start_line])
+    if not found:
+        return False
+    if silent:
+        return True
+    after = found.end()
+    content = after
+    while content < state.eMarks[start_line] and state.src[content] in " \t":
+        content += 1
+    opener = state.push("footnote_open", "", 1)
+    opener.meta = {"label": state.src[start + 2 : after - 2]}
+    saved = (state.bMarks[start_line], state.tShift[start_line], state.sCount[start_line], state.parentType)
+    # the body opens where its first line's text does, and its later lines four columns in
+    state.blkIndent += 4
+    state.bMarks[start_line] = after
+    state.tShift[start_line] = content - after
+    state.sCount[start_line] = state.blkIndent
+    state.parentType = "footnote"
+    try:
+        state.md.block.tokenize(state, start_line, end_line)
+    finally:
+        state.blkIndent -= 4
+        state.bMarks[start_line], state.tShift[start_line], state.sCount[start_line], state.parentType = saved
+    opener.map = [start_line, state.line]
+    state.push("footnote_close", "", -1)
+    return True
+
+
 class _Reader:
-    """markdown-it-py's CommonMark preset, with the places of what it reads recorded."""
+    """markdown-it-py's CommonMark preset, with the places of what it reads recorded, and GitHub's
+    footnote definition (`_footnote`)."""
 
     def __init__(self) -> None:
         md = MarkdownIt("commonmark", {"inline_definitions": True, "store_labels": True})
@@ -174,6 +221,9 @@ class _Reader:
         self._replace(md.inline.ruler, "link", self._link(_link_rule, image=False))
         self._replace(md.inline.ruler, "image", self._link(_image_rule, image=True))
         self._replace(md.block.ruler, "reference", self._reference(_reference_rule))
+        # a footnote definition is tried where a link reference definition would be, and ends a
+        # paragraph or a definition as GitHub's parser lets it
+        md.block.ruler.before("reference", "footnote", _footnote, {"alt": ["paragraph", "reference"]})
         self.md = md
 
     @staticmethod
@@ -499,7 +549,8 @@ def slug(words: str) -> str:
     return re.sub(r"\s", "-", re.sub(r"[^\w\-\s]", "", value))
 
 
-# Each line front matter holds between its first line `---` and its closing line, as the toolchain
+# Each line front matter holds between its first line `---` and its closing line, each with any
+# spaces or tabs after it (`_delimiter`), as the toolchain
 # manager design's Page model declares it: a mapping entry, whose value is quoted whole or holds no
 # `: `; a line indented under an entry; an item; a comment; a blank line.
 _FRONT_LINE = re.compile(
@@ -508,15 +559,28 @@ _FRONT_LINE = re.compile(
 )
 
 
+def _delimiter(line: str, marks: tuple[str, ...]) -> bool:
+    """Whether a line is a front-matter delimiter of `marks`: the mark at the line's start, then
+    nothing but spaces or tabs, as the host's rule (Jekyll's `---\\s*`) reads one."""
+    return line.rstrip(" \t") in marks
+
+
+def front_opening(text: str) -> bool:
+    """Whether a page's first line is a front-matter opening, `---` with any spaces or tabs after
+    it, whether or not front matter follows it (`front_matter`)."""
+    return _delimiter(LINE_END.split(text, 1)[0], ("---",))
+
+
 def front_matter(text: str) -> int:
     """The number of lines a page's front matter holds, its first and closing lines included; 0
-    where the page opens with none, and its first `---` is a thematic break."""
+    where the page opens with none, and its first `---` is a thematic break. Each delimiter may
+    carry spaces or tabs after it (`_delimiter`)."""
     lines = LINE_END.split(text)
-    if lines[0] != "---":
+    if not _delimiter(lines[0], ("---",)):
         return 0
     entry = False
     for number, line in enumerate(lines[1:], 2):
-        if line in ("---", "..."):
+        if _delimiter(line, ("---", "...")):
             return number
         if not _FRONT_LINE.fullmatch(line) or (line[:1] in " \t" and line.strip() and not entry):
             return 0

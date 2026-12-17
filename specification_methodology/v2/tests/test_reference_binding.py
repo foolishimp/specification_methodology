@@ -10293,6 +10293,122 @@ class FrontMatter(unittest.TestCase):
                 "see [the gone page](gone.md).\n---\n\n# Requirements\n\nNone yet.\n")
         self.assertEqual(self.report(page, "# Intent\n\nSee [the requirements](requirements/README.md#requirements).\n"), [])
 
+    def test_a_delimiter_may_carry_spaces_or_tabs_after_it(self) -> None:
+        """T-013 item 3 (close review B3): `--- ` or `---\\t`, opening or closing, and `...` with white
+        space after it delimit front matter, as the host's rule reads them; before, the block became a
+        setext heading and its link a citation. The release URI in it is an exact value in code, a note."""
+        from stdo_toolchain import commonmark as reader
+        intent = "# Intent\n\nSee [the requirements](requirements/README.md#requirements).\n"
+        for opening, closing in (("--- ", "---"), ("---", "--- "), ("---\t", "---\t"), ("--- \t ", "...\t"),
+                                 ("---  ", "...  ")):
+            with self.subTest(opening=opening, closing=closing):
+                page = (f"{opening}\ntitle: Notes\nlink: \"[x](gone.md)\"\nrelease: stdo://releases/v1.0.0/\n{closing}\n"
+                        "\n# Requirements\n\nNone yet.\n")
+                self.assertEqual(reader.front_matter(page), 5)
+                self.assertEqual(reader.front_matter(page.replace("\n", "\r\n")), 5)
+                self.assertEqual(self.report(page, intent), [
+                    ("specification/requirements/README.md", 4, "version-in-name", "stdo://releases/v1.0.0/")])
+
+    def test_a_line_that_only_looks_like_a_delimiter_opens_no_front_matter(self) -> None:
+        """T-013 item 3, controls: a space before `---`, a character after it, a fourth hyphen, or a line no
+        mapping holds: no front matter, the first line is what CommonMark reads it as, and the text after it
+        is Markdown, its link a citation."""
+        from stdo_toolchain import commonmark as reader
+        for opening, closing, body in ((" ---", "---", "title: Notes\n"), ("--- x", "---", "title: Notes\n"),
+                                       ("----", "----", "title: Notes\n"), ("--- ", "---", "a: b: c\n"),
+                                       ("---", "-- ", "title: Notes\n")):
+            with self.subTest(opening=opening, closing=closing, body=body):
+                page = f"{opening}\n{body}link: [x](gone.md)\n{closing}\n\n# Requirements\n\nNone yet.\n"
+                self.assertEqual(reader.front_matter(page), 0)
+                self.assertIn(("specification/requirements/README.md", 3, "dead-citation", "gone.md"), self.report(page))
+
+    def test_a_letter_cannot_be_decided_beside_a_spaced_opening_it_could_make_front_matter(self) -> None:
+        """T-013 item 3: `_letter_decidable` takes the opening line by the same rule as `front_matter`, so a
+        page that opens `--- ` and is not yet front matter is read whole for each letter."""
+        self.assertFalse(reference_binding._letter_decidable("--- \n: b\n---\n\nSome text.\n"))
+        self.assertTrue(reference_binding._letter_decidable("--- \ntitle: Notes\n---\n\nSome text.\n"))
+        self.assertFalse(reference_binding._letter_decidable("---\t\n: b\n...\n\nSome text.\n"))
+
+
+class Footnotes(unittest.TestCase):
+    """T-013 item 3 (rc.31 code review F8, F17): a GitHub footnote is read as GitHub reads it. Its
+    definition's label and each marker cite no file; its body is Markdown, so a link written in it is a
+    citation. What GitHub's parser reads as no footnote stays what CommonMark reads."""
+
+    def report(self, page: str) -> list[tuple[str, int, str, str]]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            definition = product(root)
+            write(root / f"{REQUIREMENTS}/README.md", page)
+            return lines_of(check_references(definition))
+
+    def test_a_footnote_cites_no_file(self) -> None:
+        """r05: `[^1]: Ibid.` and `[^2]: Wikipedia` were two dead citations whose remedy named `stdo retarget`
+        for a file that never existed (F17)."""
+        page = "# Requirements\n\nThe fee rose.[^1] The tide holds.[^2]\n\n[^1]: Ibid.\n[^2]: Wikipedia\n"
+        self.assertEqual(self.report(page), [])
+        for where in ("> The fee rose.[^1]\n>\n> [^1]: Ibid.\n", "The fee rose.[^1]\n[^1]: Ibid.\n",
+                      "See [x][^1].\n\n[^1]: Ibid.\n", "The fee rose.[^1]\n\n[^1]: gone.md\n",
+                      "The fee rose.[^1]\n\n[^1]:\n    Ibid.\n", "The fee rose.[^1]\n\n  [^1]: Ibid.\n"):
+            with self.subTest(where=where):
+                self.assertEqual(self.report(f"# Requirements\n\n{where}"), [])
+
+    def test_a_footnote_body_is_markdown_and_its_links_are_citations(self) -> None:
+        """A link in a footnote's body, on its first line or continued four spaces in, is cited by its own
+        path; before, the whole link was read as one destination, or the continuation as code that hid a
+        dead link."""
+        for body, line in (("[gone](gone.md)", 5), ("See [the intent](../INTENT.md) and [gone](gone.md).", 5),
+                           ("First.\n\n    See [gone](gone.md).", 7), ("First,\nthen [gone](gone.md).", 6)):
+            with self.subTest(body=body):
+                page = f"# Requirements\n\nThe fee rose.[^1]\n\n[^1]: {body}\n"
+                self.assertEqual(self.report(page), [("specification/requirements/README.md", line, "dead-citation",
+                                                      "gone.md")])
+                self.assertEqual(self.report(page.replace("gone.md", "../INTENT.md")), [])
+
+    def test_what_github_reads_as_no_footnote_stays_commonmark(self) -> None:
+        """Controls: a label with a space, a tab or nothing is no footnote label, so the line is a link
+        reference definition; `[^1](gone.md)` is an inline link; code and an indented line are code."""
+        for page, expected in (
+                ("See [^ 1].\n\n[^ 1]: gone.md\n", [5]), ("Text.\n\n[^a\tb]: gone.md\n", [5]),
+                ("Text.\n\n[^]: gone.md\n", [5]), ("The fee rose [^1](gone.md).\n", [3]),
+                ("See [notes].\n\n[notes]: gone.md\n", [5]), ("```\n[^1]: gone.md\n```\n", []),
+                ("Text.\n\n    [^1]: gone.md\n", []), ("The fee rose.[^9]\n", [])):
+            with self.subTest(page=page):
+                self.assertEqual(self.report(f"# Requirements\n\n{page}"),
+                                 [("specification/requirements/README.md", line, "dead-citation", "gone.md")
+                                  for line in expected])
+
+    def test_the_parser_reads_no_definition_and_places_the_body_link(self) -> None:
+        """The parse holds no definition for a footnote, and a link in its body at the page's own offsets."""
+        from stdo_toolchain import commonmark as reader
+        text = "# Requirements\n\nThe fee rose.[^1]\n\n[^1]: See [the intent](../INTENT.md \"Intent\").\n"
+        read = reader.parse(text)
+        self.assertEqual([(link.form, link.destination) for link in read.links], [("inline", "../INTENT.md")])
+        link = read.links[0]
+        self.assertEqual(text[link.span[0]:link.span[1]], "../INTENT.md")
+        self.assertEqual(text[link.start:link.end], "[the intent](../INTENT.md \"Intent\")")
+        self.assertEqual([(link.form, link.label) for link in reader.parse("[^ 1]: gone.md\n").links],
+                         [("definition", "^ 1")])
+
+    def test_retarget_rewrites_a_link_in_a_footnote_body(self) -> None:
+        """A footnote body's link is a citation `stdo retarget` rewrites when its page moves; the label is no
+        citation, so nothing else on the line changes."""
+        for body in ("See [the fees]({}#fees).", "[fees]({}#fees)"):
+            with self.subTest(body=body), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nThe fees.\n")
+                page = "# Requirements\n\nThe fee rose.[^fees]\n\n[^fees]: {}\n"
+                write(root / f"{REQUIREMENTS}/README.md", page.format(body.format("fees.md")))
+                self.assertEqual(lines_of(check_references(definition)), [])
+                (root / f"{REQUIREMENTS}/sub").mkdir()
+                (root / f"{REQUIREMENTS}/fees.md").rename(root / f"{REQUIREMENTS}/sub/fees.md")
+                result = retarget(definition, f"{REQUIREMENTS}/fees.md", f"{REQUIREMENTS}/sub/fees.md", write=True)
+                self.assertEqual(result["not_changed"], [])
+                self.assertEqual((root / f"{REQUIREMENTS}/README.md").read_text(),
+                                 page.format(body.format("sub/fees.md")))
+                self.assertEqual(lines_of(check_as_found(definition)), [])
+
 
 class PageModel(unittest.TestCase):
     """T-012, package A: every reader takes a page from one value made once from its bytes (the

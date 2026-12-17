@@ -3022,10 +3022,13 @@ def _label_wall(character: str) -> bool:
 @functools.lru_cache(maxsize=1024)
 def _letter_decidable(text: str) -> bool:
     """Whether a Markdown page read as `text` lets its own parse decide where a letter written in a
-    paragraph keeps its anchors (`_letter_keeps_anchors`): it opens with no `---` it does not read
-    as front matter, which a letter could make front matter, and holds no link reference
-    definition, which a label a letter is written in could come to name or cease to name."""
-    if _md.LINE_END.split(text, 1)[0] == "---" and not _md.front_matter(text):
+    paragraph keeps its anchors (`_letter_keeps_anchors`): it opens with no front-matter opening
+    (`---`, spaces or tabs after it allowed) it does not read as front matter, which a letter could
+    make front matter, and holds no link reference definition, which a label a letter is written
+    in could come to name or cease to name. A footnote definition is no link reference definition,
+    and a letter in a paragraph opens or closes none: its opening holds `]:`, which no paragraph a
+    letter is written in holds (`_letter_keeps_anchors`)."""
+    if _md.front_opening(text) and not _md.front_matter(text):
         return False
     return not any(link.form == "definition" for link in _page.of(text).structure.links)
 
