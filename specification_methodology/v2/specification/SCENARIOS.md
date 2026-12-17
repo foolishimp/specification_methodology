@@ -26,7 +26,8 @@ not a waiver. Every standard name or clause below resolves through the exact
 applicable constitutional basis, never by proximity to mutable source.
 
 STDO owns these logical contracts. The bounded manager owns only its admitted
-distribution, integrity, locator, bootstrap, and explicit adoption mechanics.
+distribution, integrity, locator, bootstrap, explicit adoption and reference
+check mechanics: `check-references`, `record-names` and `retarget`.
 Selected source/worksite and qualification tools own their declared computed
 outputs. Representation owns its admitted compression, navigation, and frame-use
 capabilities; Axiom Indexer owns its declared mechanics; ABIogenesis owns generic
