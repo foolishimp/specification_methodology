@@ -597,7 +597,9 @@ no authored page make the report invalid, each named, and the command exits
 2 whatever the standing. A surface or located page not yet written, a
 symlink inside a surface and a binary file are not read; the report lists
 what it did not read, with the reason, as `not_read`, and names each
-surface not yet written beside its summary. Where a declared page the names
+surface not yet written beside its summary. A citation whose path runs
+through a symlink below the Product's root cites no page and no name; the
+check lists it as not resolved. Where a declared page the names
 record lists is gone, the report says so, and each field that locates it is
 a dead citation (P5, P6).
 
