@@ -833,7 +833,9 @@ one absent, not written by the command, lacking a name the pages hold or
 cite in the basis, or holding a name or id the command would drop or
 withdraw makes the report invalid, naming the command, and, for one removed
 by mistake, its line written back; or naming the restore of one that cannot
-be read. A measure says so (P3, P5).
+be read. A measure says so; a folder or a special file, such as a named
+pipe, at the record's path makes the report invalid whatever the standing,
+naming what stands there (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
