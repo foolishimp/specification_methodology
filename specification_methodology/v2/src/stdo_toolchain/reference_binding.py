@@ -7091,7 +7091,7 @@ def _droppable(bound: Surfaces, pages: "_Pages", names: Iterable[str], store: An
     for the check's reading of the record as not current, as `_withdrawable` is for an id; a name
     still cited, or whose citers cannot all be listed, stays. A mention keeps no name. A page no
     declared surface reads is no read page: it keeps its entry, since `retarget` reads the entry to
-    tell a page that moved from one never there."""
+    tell a page that moved from one the record does not list."""
     found = []
     for key in sorted(set(names)):
         listing, problem = _citers_outside_records(bound, pages, key, store)

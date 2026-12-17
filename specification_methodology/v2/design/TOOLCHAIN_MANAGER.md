@@ -496,9 +496,11 @@ names the old page, under which the record read no longer lists the anchor,
 while it lists it under the page that holds it now: the check's message there
 gives the link to write and names no command, since `retarget` of the old
 page would take the moved section for moved again and hold on its own links
-(`reference_binding._Moved.move_recorded`). A rerun that names the new place
-holds, exit 2, and writes nothing, after one writer's completed move as after
-another run's: the names record's own-link witness then shows the moved links
+(`reference_binding._Moved.move_recorded`). A rerun that names the new place,
+where its plan re-bases an own link, holds, exit 2, and writes nothing, after
+one writer's completed move as after another run's; one whose plan re-bases
+none, as after a move within one folder, finds nothing to rewrite and exits 0.
+The names record's own-link witness then shows the moved links
 as they stand at the new place and not as written at the old, and `retarget`
 re-bases an own link only where it shows them as written at the old place
 (`retarget._origin`; the reference tooling design, A re-base needs its origin
