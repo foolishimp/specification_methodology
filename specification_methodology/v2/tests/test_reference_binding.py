@@ -8185,6 +8185,188 @@ class ScannerFindingsAreNotes(unittest.TestCase):
                                  [("stdo_default.json", "numbered-anchor")], render_text(report))
                 self.assertEqual(len(anchors), 2)
 
+    # CR-1 of the T-013 close review: one form gave two classes, an angle path to a namesake's anchor a breach and one
+    # to a numbered heading's a note, an element's destination in a Markdown page to a numbered heading's anchor no
+    # report, and a namesake's anchor in a bare path or a field no report. One decision over the destinations the
+    # resolver reads (`_anchor_finder`) now gives both kinds their class by the form alone. Three kinds, each with
+    # only the targets it needs: a numbered heading's anchor (its heading is a numbered-heading breach of its own, at
+    # TARGET.md), the anchor a namesake has by its place, and the first namesake's anchor.
+    NAMESAKES = {
+        "specification__requirements__TWIN.md": "# Twin\n\n## Procedures\n\nA.\n\n## Procedures\n\nB.\n",
+        "specification__requirements__MY TWIN.md": "# My twin\n\n## Procedures\n\nA.\n\n## Procedures\n\nB.\n",
+    }
+    ANCHOR_KINDS = {
+        "numbered": ("TARGET.md#4-procedures", {
+            "specification__requirements__TARGET.md": "# Target\n\n## 4. Procedures\n\nSteps.\n",
+            "specification__requirements__MY TARGET.md": "# My target\n\n## 4. Procedures\n\nSteps.\n"}),
+        "namesake": ("TWIN.md#procedures-1", NAMESAKES),
+        "first": ("TWIN.md#procedures", NAMESAKES),
+    }
+    # Each form a page writes a destination in: the citing page ("" for the requirements page `check` writes), the
+    # line or page with the destination at {}, the text reported, and the class of its numbered-anchor report. A
+    # shape the page declares gives a breach and a bare path a note, for each kind alike.
+    ANCHOR_FORMS = {
+        "inline link": ("", "See [it]({}).", "{}", "breach"),
+        "image": ("", "See ![it]({}).", "{}", "breach"),
+        "reference definition": ("", "See [it][r].\n\n[r]: {}", "{}", "breach"),
+        "path in angle brackets": ("", "See <{}> here.", "{}", "breach"),
+        "path in angle brackets from its folder": ("", "See <./{}> here.", "./{}", "breach"),
+        "href in a Markdown page": ("", 'See <a href="{}">it</a> here.', "{}", "breach"),
+        "src in a Markdown page": ("", 'See <img src="{}" alt="it"> here.', "{}", "breach"),
+        "href in an HTML page": ("specification/requirements/page.html",
+                                 '<html><body><p>See <a href="{}">it</a>.</p></body></html>\n', "{}", "breach"),
+        "bare path": ("", "See {} in prose.", "{}", "note"),
+    }
+
+    def anchor_reports(self, report: dict[str, Any], page: str = "") -> list[tuple[str, str, str]]:
+        """The citing page's reports, but the release version its template holds, as (class, kind, text)."""
+        page = page or self.PAGE
+        return sorted([("breach", item["kind"], item["text"]) for item in report["breaches"] if item["path"] == page]
+                      + [("note", item["kind"], item["text"]) for item in report["notes"]
+                         if item["path"] == page and item["kind"] != "release-version"])
+
+    def check_form(self, kind: str, form: str, written: str | None = None) -> tuple[dict[str, Any], str, str]:
+        destination, targets = self.ANCHOR_KINDS[kind]
+        page, line, text, _ = self.ANCHOR_FORMS[form]
+        line = line.format(written or destination)
+        if page:
+            report = self.check([], **targets, **{page.replace("/", "__"): line})
+        else:
+            report = self.check([line], **targets)
+        return report, page, text.format(written or destination)
+
+    def test_each_anchor_kind_takes_its_class_from_the_form_alone(self) -> None:
+        for kind in self.ANCHOR_KINDS:
+            for form, (_, _, _, expected) in self.ANCHOR_FORMS.items():
+                with self.subTest(kind=kind, form=form):
+                    report, page, text = self.check_form(kind, form)
+                    self.assertEqual(self.anchor_reports(report, page), [(expected, "numbered-anchor", text)],
+                                     report["text"])
+                    if kind != "numbered":
+                        # nothing else in the Product fails, so the exit is the anchor's own
+                        self.assertEqual(report["exit"], 1 if expected == "breach" else 0, report["text"])
+
+    def test_a_namesakes_anchor_in_a_definitions_field_is_a_breach_as_a_numbered_headings_is(self) -> None:
+        for kind, (destination, targets) in self.ANCHOR_KINDS.items():
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                definition = product(root)
+                record_adoption(definition)
+                for page, text in targets.items():
+                    write(root / page.replace("__", "/"), text)
+                document = json.loads(definition.read_text(encoding="utf-8"))
+                uri = "./specification/requirements/" + destination
+                document["reference_frame_bases"].insert(0, {
+                    "uri": uri, "authority": ["./specification/PRODUCT.md"],
+                    "applies_to": ["urn:test:product-definition:one"],
+                })
+                write(definition, json.dumps(document, indent=2) + "\n")
+                record_names(definition, write=True)
+                report = check_references(definition)
+                self.assertEqual(self.anchor_reports(report, "stdo_default.json"),
+                                 [("breach", "numbered-anchor", uri)], render_text(report))
+                if kind != "numbered":
+                    self.assertEqual(exit_status(report), 1, render_text(report))
+
+    def test_text_written_as_a_link_is_a_dead_citation_and_a_numbered_headings_anchor_in_it_a_breach(self) -> None:
+        # CommonMark reads no link in `[it](MY TARGET.md#...)`: the citation is dead whatever it names, so a namesake's
+        # anchor there is not resolved, and its breach is the dead citation
+        for kind in self.ANCHOR_KINDS:
+            destination = "MY " + self.ANCHOR_KINDS[kind][0]
+            with self.subTest(kind=kind):
+                report, _, _ = self.check_form(kind, "inline link", destination)
+                expected = [("breach", "dead-citation", destination)]
+                if kind == "numbered":
+                    expected.append(("breach", "numbered-anchor", destination))
+                self.assertEqual(self.anchor_reports(report), sorted(expected), report["text"])
+
+    def test_an_autolink_names_a_page_not_read_so_a_numbered_anchor_in_it_is_one_by_its_form(self) -> None:
+        # an autolink has a scheme; as a link to the same address, it is a breach; a namesake's anchor cannot be told
+        for line, expected in (
+            ("See <https://example.org/TARGET.md#4-procedures> here.",
+             [("breach", "numbered-anchor", "https://example.org/TARGET.md#4-procedures")]),
+            ("See [it](https://example.org/TARGET.md#4-procedures).",
+             [("breach", "numbered-anchor", "https://example.org/TARGET.md#4-procedures")]),
+            ("See <https://example.org/TWIN.md#procedures-1> here.", []),
+        ):
+            with self.subTest(line=line):
+                report = self.check([line])
+                self.assertEqual(self.anchor_reports(report), expected, report["text"])
+
+    def test_one_line_holds_one_report_for_each_form_its_own_class(self) -> None:
+        targets = {**self.ANCHOR_KINDS["numbered"][1], **self.NAMESAKES}
+        for line, expected in (
+            ("See <TARGET.md#4-procedures> and TARGET.md#4-procedures here.",
+             [("breach", "numbered-anchor", "TARGET.md#4-procedures"),
+              ("note", "numbered-anchor", "TARGET.md#4-procedures")]),
+            ("See TWIN.md#procedures-1 and [it](TWIN.md#procedures-1) here.",
+             [("breach", "numbered-anchor", "TWIN.md#procedures-1"), ("note", "numbered-anchor", "TWIN.md#procedures-1")]),
+        ):
+            with self.subTest(line=line):
+                report = self.check([line], **targets)
+                self.assertEqual(self.anchor_reports(report), expected, report["text"])
+
+    def test_the_anchor_forms_controls_keep_their_reports(self) -> None:
+        # a dead fragment in each form is a dead citation, and a heading's plain anchor is none; code and a text
+        # file's prose cite nothing, so there a namesake's anchor is no report and a numbered heading's a note
+        plain = {"specification__requirements__PLAIN.md": "# Plain\n\n## Scope\n\nS.\n", **self.NAMESAKES}
+        for form, (page, line, text, _) in self.ANCHOR_FORMS.items():
+            for destination, expected in (("TWIN.md#no-such-heading", "dead-citation"), ("PLAIN.md#scope", None)):
+                with self.subTest(form=form, destination=destination):
+                    written = line.format(destination)
+                    report = (self.check([], **plain, **{page.replace("/", "__"): written}) if page
+                              else self.check([written], **plain))
+                    self.assertEqual(self.anchor_reports(report, page),
+                                     [("breach", expected, text.format(destination))] if expected else [],
+                                     report["text"])
+        for kind, (destination, targets) in self.ANCHOR_KINDS.items():
+            with self.subTest(code=kind):
+                report = self.check([f"See `{destination}` in code."], **targets)
+                self.assertEqual(self.anchor_reports(report), [], report["text"])
+            with self.subTest(text_file=kind):
+                report = self.check([], **targets, **{
+                    "specification__requirements__notes.txt": f"See {destination} and [it]({destination}).\n"})
+                self.assertEqual(
+                    self.anchor_reports(report, "specification/requirements/notes.txt"),
+                    [("note", "numbered-anchor", destination)] * 2 if kind == "numbered" else [], report["text"])
+
+    def test_a_page_whose_citations_the_check_does_not_resolve_takes_the_same_decision(self) -> None:
+        # a record, and the scan alone: the resolver reads the page there for its anchors, and a destination it cannot
+        # read is listed, not an error
+        text = ("# Old\n\nStatus: superseded\n\nSee [it](GUIDE.md#7-scope), <GUIDE.md#7-scope>, "
+                '<a href="GUIDE.md#7-scope">it</a> and GUIDE.md#7-scope.\n\nSee [x](http://[::1/GUIDE.md#7-scope).\n')
+        expected = [(5, "numbered-anchor", "GUIDE.md#7-scope", False)] * 3 + [
+            (5, "numbered-anchor", "GUIDE.md#7-scope", True), (7, "numbered-anchor", "http://[::1/GUIDE.md#7-scope", False)]
+        for page in (Path("/nowhere/design/old.md"), None):
+            with self.subTest(page=page):
+                found = scan_page(text, page=page, place="superseded-record")
+                self.assertEqual([(item.line, item.kind, item.text, item.note) for item in found
+                                  if item.kind == "numbered-anchor"], expected)
+
+    def test_one_typed_decision_gives_an_anchor_reports_class_from_the_resolvers_shape(self) -> None:
+        declared, text = reference_binding._DECLARED_SHAPES, reference_binding._TEXT_SHAPES
+        self.assertFalse(declared & text)
+        for shape in declared:
+            for finder in ("anchor", "citation"):
+                self.assertEqual(reference_binding._anchor_finder(shape, finder), finder, shape)
+                self.assertFalse(reference_binding._is_note(reference_binding._anchor_finder(shape, finder)))
+        for shape in text:
+            self.assertEqual(reference_binding._anchor_finder(shape, "anchor"), "text", shape)
+            self.assertTrue(reference_binding._is_note(reference_binding._anchor_finder(shape, "citation")))
+        # a shape no reader gives is an error, never a class
+        for shape in ("Angle", "link", "prose"):
+            with self.subTest(shape=shape), self.assertRaises(KeyError):
+                reference_binding._anchor_finder(shape, "anchor")
+        # each shape the resolver gives a Markdown page's destination, a citation's or one it lists, is one the
+        # decision knows
+        page = Path("/nowhere/specification/x.md")
+        text_of_page = ("# X\n\nSee [a](a.md#4-x), ![b](b.png), [c][d], <e.md#4-x>, <https://example.org/f.md>,\n"
+                        '<a href="g.md#4-x">g</a>, <img src="h.png"> and [i](my i.md).\n\n[d]: c.md#4-x\n')
+        citations, listed = reference_binding._page_citations(text_of_page, page, lambda name, at: (None, "", None))
+        shapes = {citation.shape for citation in citations} | {item["shape"] for item in listed if "shape" in item}
+        self.assertEqual({"inline", "image", "definition", "angle", "href", "src", "written", "autolink"}, shapes)
+        self.assertLessEqual(shapes, declared | text, shapes)
+
     def test_a_json_pointer_of_the_definition_stays_a_breach_and_a_json_value_the_scan_finds_is_a_note(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

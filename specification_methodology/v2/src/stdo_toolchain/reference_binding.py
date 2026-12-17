@@ -199,9 +199,12 @@ EXACT_VALUE_KINDS = frozenset({"release-version", "content-digest", "version-in-
 # - dead-citation and double-declaration are breaches: the resolver's citations, `_dead_ids`, the
 #   declarations and the names record;
 # - numbered-heading is a breach: a heading the parser reads;
-# - numbered-anchor is a breach in a link's destination, a Markdown page's as the parser reads it and an
-#   HTML page's as the resolver reads it, in a Product Definition's string that holds it whole, at a
-#   namesake's anchor and in an alias, and a note in other text (`_BARE_ANCHOR`);
+# - numbered-anchor, a numbered heading's anchor or a namesake's, is decided for both by one decision over the
+#   destinations the resolver reads (`_anchor_finder`): a breach in each shape a page declares, a link, an image,
+#   a reference definition, text written as a link, a path in angle brackets, an autolink, an HTML element's
+#   destination in a Markdown or HTML page and a Product Definition's field, and a note in a bare path; a
+#   numbered heading's anchor in other text is a note (`_BARE_ANCHOR`), one in code is nothing, and an alias
+#   that is a numbered anchor is a breach;
 # - ordinal is a breach in a JSON Pointer a Product Definition's string holds whole, which is no prose,
 #   and a note wherever the scan finds it;
 # - release-version, content-digest, version-in-name, section-number, line-range and
@@ -226,8 +229,8 @@ FINDERS: dict[str, bool] = {
     "names-record": True,
     # a heading as the parser reads it
     "heading": True,
-    # a link's destination, a Markdown page's as the parser reads it and an HTML page's as the resolver
-    # reads it, a Product Definition's string that holds an anchor whole, or an alias (`_numbered_anchors`)
+    # a numbered heading's anchor in a destination the resolver reads in a shape the page declares, or an alias
+    # (`_numbered_anchors`, `_anchor_finder`)
     "anchor": True,
     # a JSON Pointer that a string of a Product Definition holds whole
     "pointer": True,
@@ -244,6 +247,29 @@ def _is_note(finder: str) -> bool:
     what the Product declares gives a breach; the scan of text gives a note. A finder outside `FINDERS` is an
     error."""
     return not FINDERS[finder]
+
+
+# The shapes of a destination as the resolver reads it (`Citation.shape`), by whether the page declares it as a
+# citation: a link's (`inline`, `image`, `definition`, `written`), a path in angle brackets (`angle`), an HTML
+# element's destination (each attribute `commonmark` reads one in) or a CommonMark autolink's (`autolink`), in a
+# Markdown or an HTML page, and a Product Definition's field are declared; a bare path in prose (`path`), and text
+# that no reader reads as a citation (""), are not.
+_DECLARED_SHAPES = frozenset(
+    {"inline", "image", "definition", "written", "angle", "autolink", "field", *_md._URL_ATTRIBUTES})
+_TEXT_SHAPES = frozenset({"path", ""})
+
+
+def _anchor_finder(shape: str, declared: str) -> str:
+    """The finder (`FINDERS`) of a numbered heading's anchor or a namesake's anchor written in `shape`, a
+    destination's shape as the resolver reads it: `declared`, the finder that read it, in a shape the page
+    declares, and `text` in a bare path or other text. The one decision of an anchor report's class by its form,
+    for both anchor kinds (`_numbered_anchors`, the namesake reports of `check_references`); a shape in neither set
+    is an error."""
+    if shape in _DECLARED_SHAPES:
+        return declared
+    if shape in _TEXT_SHAPES:
+        return "text"
+    raise KeyError(shape)
 
 
 # Places by kind: what each is exempt from.
@@ -1807,7 +1833,12 @@ class _Anchors:
         """Whether a link's fragment names a numbered heading: by the heading's words where the page it
         names is read, a page through a symlink below the root never so, else by the fragment's form."""
         destination = page if not target else Path(os.path.normpath(page.parent / unquote(target)))
-        titles = None if _through_symlink(destination, root) else self.titles(destination.resolve())
+        return self.numbered_at(destination, fragment, root)
+
+    def numbered_at(self, destination: Path | None, fragment: str, root: Path | None = None) -> bool:
+        """Whether `fragment` names a numbered heading of the page at `destination`, as `numbered` decides; by the
+        fragment's form alone where no page is named, as for a destination with a scheme or a host."""
+        titles = None if destination is None or _through_symlink(destination, root) else self.titles(destination.resolve())
         if titles is not None and fragment in titles:
             return bool(_NUMBERED_TITLE.match(titles[fragment]))
         return bool(re.match(r"^\d{1,3}-", fragment))
@@ -2357,11 +2388,13 @@ def scan_page(
     domain: _Domain | None = None,
     repository: str = "",
     root: Path | None = None,
+    cited: "tuple[list[Citation], list[dict[str, Any]]] | None" = None,
 ) -> list[Breach]:
     """Every report in one page's text, after its place's exemptions, each a breach or a note by
     its finder (`FINDERS`): what the scan of a line's, a paragraph's or a JSON string's text finds
-    is a note; a numbered heading, a numbered anchor in a link's destination, a field or an alias,
-    and a Product Definition's JSON Pointer that indexes a list are breaches.
+    is a note; a numbered heading, a numbered heading's anchor in a destination the page declares
+    (`_anchor_finder`) or an alias, and a Product Definition's JSON Pointer that indexes a list are
+    breaches.
 
     `declared` masks the declared ids; `quoted` holds the JSON strings an
     evidence record binds by their digest, which are not checked. In a binding
@@ -2370,6 +2403,7 @@ def scan_page(
     reported, and a JSON string that is a one-part `v` and a number alone, such as `"v1"`, is
     a token unless its key's words name a version. `root`, the Product's root, is where no
     symlink below it is followed; without it, no page is the method's own package manifest.
+    `cited` is the resolver's reading of the page (`_page_citations`) where the caller has it.
     """
     exempt = PLACE_EXEMPTIONS[place]
     held = basis_values if held is None else held
@@ -2398,7 +2432,7 @@ def scan_page(
     shown_lines = _prose_lines(read) if is_markdown else lines
     titles = {heading.line: heading.title for heading in read.headings} if is_markdown else {}
     numbered = {} if is_code else _numbered_anchors(
-        read, code if is_markdown else frozenset(), page, anchors, is_markdown, root, definition
+        read, code if is_markdown else frozenset(), page, anchors, is_markdown, root, definition, cited
     )
     for number, line in enumerate(lines, 1):
         in_code = number in code
@@ -2522,40 +2556,61 @@ def scan_page(
 def _numbered_anchors(
     text: "_page.Page", code: frozenset[int], page: Path | None, anchors: _Anchors, markdown: bool = False,
     root: Path | None = None, definition: bool = False,
+    cited: "tuple[list[Citation], list[dict[str, Any]]] | None" = None,
 ) -> dict[int, list[tuple[str, str]]]:
-    """For each line, each numbered anchor it names, with its finder (`FINDERS`): the destinations
-    the resolver reads (`_page_citations`), in a Markdown page a link's destination as the parser
-    reads it, in an HTML page a destination an element writes and in a Product Definition a string
-    that holds the anchor whole, and an alias that is one, which a heading never keeps, each
-    `anchor`; a page's anchor written in other text, such as `PAGE.md#7-scope`, and what the
-    CommonMark parser reads as a link in a page that is no Markdown, which is text, not a link the
-    page declares, each `text`."""
-    read = text.structure.links
-    linked = "anchor" if markdown else "text"
-    # an HTML page's destinations, where the value is written, in order and apart
-    hrefs = sorted(href.span for href in _page.through(_md.html_page, text.text)[1]) if (
-        page is not None and page.suffix.lower() in _HTML_SUFFIXES) else []
-    starts = [start for start, _ in hrefs]
-    # a Product Definition's string values, each at its own occurrence, the span of its text between its quotes: a
-    # field that holds an anchor whole is a match that is that whole text, never an equal value elsewhere on its line
-    fields = {(*span, value) for _, _, value, span in _json_strings(text.text, keys=False) or ()} if definition else set()
-    found: dict[int, list[tuple[str, str]]] = {}
-    for link in read:
-        if link.span is None:
-            continue
-        target, hashed, fragment = link.destination.partition("#")
-        target = target.partition("?")[0]
-        if hashed and re.match(r"\d", fragment) and (
-            page is None or anchors.numbered(page, target, fragment, root)
-        ):
-            found.setdefault(text.line_at(link.span[0]), []).append((link.destination, linked))
+    """For each line, each numbered heading's anchor it names, with its finder (`FINDERS`). Each
+    destination the resolver reads (`cited`, `_page_citations`), a citation or one it lists as not
+    resolved or not checked, takes its class from its shape (`_anchor_finder`): `anchor` in a shape
+    the page declares, `text` in a bare path. Where the caller does not resolve the page's citations,
+    as for a record or the scan alone, the resolver reads the page here, listing a destination it
+    cannot read where the check would stop (`strict`). A page's anchor in other text, such as
+    `PAGE.md#7-scope` in prose, and what the CommonMark parser reads as a link in a page that is no
+    Markdown, are `text`; an alias that is one, which a heading never keeps, is `anchor`."""
+    if cited is None:
+        cited = _page_citations(text.text, page if page is not None else _UNPLACED_PAGE, _no_member,
+                                definition=definition, targets=_Targets(root=root), strict=False)
+    citations, listed = cited
+    # (order, offset, line, value, finder): in a Markdown page each destination it declares comes first on its
+    # line, then what is read in a bare path or other text, by place; in any other page what the parser reads as
+    # a link comes first, then the rest by place. A destination read with no place is matched in the text by
+    # its line and words, so it is reported once.
+    reports: list[tuple[int, int, int, str, str]] = []
+    spans: list[tuple[int, int]] = []
+    unplaced: set[tuple[int, str]] = set()
+    read = [(citation.shape, citation.text, citation.line, citation.span, citation.target)
+            for citation in citations if citation.shape]
+    read += [(item["shape"], item["text"], item["line"], item.get("span"), None) for item in listed if item.get("shape")]
+    for shape, value, line, span, target in read:
+        if span is None:
+            unplaced.add((line, value))
+        else:
+            spans.append(span)
+        fragment = value.partition("#")[2]
+        if re.match(r"\d", fragment) and (page is None or anchors.numbered_at(target, fragment, root)):
+            finder = _anchor_finder(shape, "anchor")
+            reports.append((0 if markdown and finder != "text" else 1, -1 if span is None else span[0], line, value,
+                            finder))
+    links = text.structure.links
+    if not markdown:
+        for link in links:
+            if link.span is None:
+                continue
+            target, hashed, fragment = link.destination.partition("#")
+            if hashed and re.match(r"\d", fragment) and (
+                page is None or anchors.numbered(page, target.partition("?")[0], fragment, root)
+            ):
+                reports.append((0, link.span[0], text.line_at(link.span[0]), link.destination, "text"))
     prose = _prose_text(text) if markdown else text.text
-    bare = _md.blanked(prose, _line_ranges(text, code) + [(link.start, link.end) for link in read])
+    bare = _md.blanked(prose, _line_ranges(text, code) + [(link.start, link.end) for link in links] + spans)
     for match in _BARE_ANCHOR.finditer(bare):
-        if page is None or anchors.numbered(page, match.group(1), match.group(2), root):
-            line, at = text.line_at(match.start()), bisect.bisect_right(starts, match.start()) - 1
-            declared = at >= 0 and match.end() <= hrefs[at][1] or (match.start(), match.end(), match.group(0)) in fields
-            found.setdefault(line, []).append((match.group(0), "anchor" if declared else "text"))
+        line = text.line_at(match.start())
+        if (line, match.group(0)) not in unplaced and (
+            page is None or anchors.numbered(page, match.group(1), match.group(2), root)
+        ):
+            reports.append((1, match.start(), line, match.group(0), _anchor_finder("", "anchor")))
+    found: dict[int, list[tuple[str, str]]] = {}
+    for _, _, line, value, finder in sorted(reports, key=lambda report: report[:2]):
+        found.setdefault(line, []).append((value, finder))
     if markdown:
         for heading in text.headings:
             for alias in heading.aliases:
@@ -3746,10 +3801,11 @@ def _classify(
     except ValueError as error:
         raise StdoError(f"{page}:{line}: the destination {destination!r} is no URL the check can read: {error}")
     if parsed.scheme or parsed.netloc:
-        return {"page": page, "line": line, "text": destination, "reason": _not_followed(parsed), "unchecked": True}
+        return {"page": page, "line": line, "text": destination, "reason": _not_followed(parsed), "unchecked": True,
+                "shape": shape}
     path, fragment = unquote(parsed.path), unquote(parsed.fragment)
     if _placeholder(path):
-        return {"page": page, "line": line, "text": destination, "reason": PLACEHOLDER_NOTE}
+        return {"page": page, "line": line, "text": destination, "reason": PLACEHOLDER_NOTE, "shape": shape}
     rooted = path.startswith("/")
     if rooted and root is None:
         raise StdoError(f"{page}:{line}: the destination {destination!r} opens with / and no Product root is read")
@@ -3762,6 +3818,26 @@ def _classify(
     anchors = (fragment,) if fragment and not listed and _page_target(target) else ()
     return Citation(page, line, "link", destination, target, anchors, label=" ".join(label.split()),
                     shape=shape, listed=listed, rooted=rooted)
+
+
+def _classify_listed(
+    page: Path, line: int, destination: str, label: str, root: Path | None, shape: str, base: Path | None = None
+) -> "Citation | dict[str, Any]":
+    """`_classify`, where a destination it cannot read is listed with why, its shape kept, rather than an error:
+    the reading of a page whose citations the check does not resolve (`_page_citations`, not `strict`)."""
+    try:
+        return _classify(page, line, destination, label, root, shape, base)
+    except StdoError as error:
+        return {"page": page, "line": line, "text": destination, "reason": str(error), "shape": shape}
+
+
+# The page the scan of a text alone reads it as (`scan_page` with no page), and the member no plain citation
+# names there: a Markdown page, its citations read for the anchors they write.
+_UNPLACED_PAGE = Path("page.md")
+
+
+def _no_member(name: str, page: Path) -> tuple[None, str, None]:
+    return None, "", None
 
 
 def _whole(target: Path) -> bool:
@@ -3797,25 +3873,30 @@ def _page_citations(
     basis_root: Path | None = None,
     definition: bool = False,
     targets: "_Targets | None" = None,
+    strict: bool = True,
 ) -> tuple[list[Citation], list[dict[str, Any]]]:
     """The citations of headings and declared ids in one page, and each plain
     citation whose member's name names several pages, which is not resolved.
 
     `member(name, page)` gives the page a member's name names, or a reason it
     names none that the report should list; `targets` reads the headings a plain
-    citation is resolved against.
+    citation is resolved against. A destination listed as not resolved or not checked
+    keeps its shape and, where it has one, its span, which `_numbered_anchors` reads.
+    Not `strict`, a destination no reading can read is listed with why rather than an
+    error: the reading of a page whose citations the check does not resolve.
     """
     targets = targets if targets is not None else _Targets()
     citations: list[Citation] = []
     unresolved: list[dict[str, Any]] = []
     root = targets.root
     suffix = page.suffix.lower()
+    classify = _classify if strict else _classify_listed
 
     def take(result: "Citation | dict[str, Any]", **places: Any) -> Citation | None:
         """One destination's one outcome: a citation kept with where it is written, or an item
-        listed as not resolved or not checked."""
+        listed as not resolved or not checked, with where it is written."""
         if isinstance(result, dict):
-            unresolved.append(result)
+            unresolved.append({**result, "span": places["span"]} if places.get("span") is not None else result)
             return None
         citation = replace(result, **places)
         citations.append(citation)
@@ -3890,7 +3971,7 @@ def _page_citations(
                         continue
             if locator and value in own_ids:
                 continue  # an id the definition declares, such as its own `definition_id`: it resolves
-            result = _classify(page, line, value, "", targets.root, "field", base=targets.root if locator else None)
+            result = classify(page, line, value, "", targets.root, "field", base=targets.root if locator else None)
             if isinstance(result, Citation):
                 take(result, span=value_span, form="field")
             else:
@@ -3898,7 +3979,7 @@ def _page_citations(
         return citations, unresolved
     if suffix in _HTML_SUFFIXES:
         for href in _md.html_page(text)[1]:
-            take(_classify(page, href.line, href.value, text[href.span[0] : href.span[1]], root, href.attribute),
+            take(classify(page, href.line, href.value, text[href.span[0] : href.span[1]], root, href.attribute),
                  span=href.span)
         return citations, unresolved
     if suffix not in _MARKDOWN_SUFFIXES:
@@ -3914,7 +3995,7 @@ def _page_citations(
     for link in read:
         if link.form == "reference":
             # it cites through its definition, which is the one citation
-            cited = _classify(page, 1, link.destination, "", root, "inline")
+            cited = classify(page, 1, link.destination, "", root, "inline")
             if isinstance(cited, Citation) and not _whole(cited.target):
                 linked.append(link.text)
             continue
@@ -3922,7 +4003,7 @@ def _page_citations(
         # the label as written, its code spans included; a definition's label as written
         label = text[link.text[0] : link.text[1]]
         shape = "definition" if link.form == "definition" else "image" if link.image else "inline"
-        citation = take(_classify(page, line, link.destination, label, root, shape), span=link.span,
+        citation = take(classify(page, line, link.destination, label, root, shape), span=link.span,
                         label_span=link.text if link.form == "inline" else None, syntax="markdown")
         # a label stays prose, read for plain citations, where its link cites a file whole
         if citation is not None and link.form == "inline" and not _whole(citation.target):
@@ -3939,7 +4020,7 @@ def _page_citations(
         links.append(item.span())
         label = text[item.start("text") : item.end("text")]
         at = item.start("written")
-        result = _classify(page, _line_at(shown, at), written["path"], label, root, "written")
+        result = classify(page, _line_at(shown, at), written["path"], label, root, "written")
         target = result.target if isinstance(result, Citation) else page
         citations.append(Citation(
             page, _line_at(shown, at), "link", written["path"], target,
@@ -3953,12 +4034,12 @@ def _page_citations(
         if any(begin <= match.start() < end for begin, end in links):
             continue
         links.append(match.span())
-        take(_classify(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1], root, "angle"),
+        take(classify(page, _line_at(shown, match.start(1)), html.unescape(match[1]), match[1], root, "angle"),
              span=match.span(1))
     # an HTML element's destination, and a CommonMark autolink's
     for href in parsed.hrefs:
         links.append(href.span)
-        take(_classify(page, href.line, href.value, "", root, href.attribute), span=href.span)
+        take(classify(page, href.line, href.value, "", root, href.attribute), span=href.span)
     # a bare path in prose that names a page of the Product
     for match in _BARE_PATH.finditer(shown):
         if any(begin <= match.start() < end for begin, end in links):
@@ -7289,6 +7370,11 @@ def check_references(
             fragments = {fragment for page, fragment in bound.located if page == path}
             binding_lines = None if "" in fragments else read.sections(fragments)
             two_part_lines = _two_part_lines(read, path, bound.dependencies)
+        # the resolver's reading of a page whose citations the check resolves, which the scan's anchor decision reads
+        # too; a record's page the scan reads itself (`_numbered_anchors`)
+        resolving = "dead-citation" not in PLACE_EXEMPTIONS[place]
+        if resolving:
+            every, ambiguous, linked = _citations_through(bound, pages, path, basis_root, member, targets)
         found = scan_page(
                 text,
                 page=path,
@@ -7307,9 +7393,9 @@ def check_references(
                 domain=domain,
                 repository=bound.method_repository,
                 root=bound.root,
+                cited=(every, ambiguous) if resolving else None,
             )
-        if "dead-citation" not in PLACE_EXEMPTIONS[place]:
-            every, ambiguous, linked = _citations_through(bound, pages, path, basis_root, member, targets)
+        if resolving:
             citations = [citation for citation in every if citation not in linked]
             cited[path] = citations
             through[path] = [citation for citation in every if citation in linked]
@@ -7328,20 +7414,22 @@ def check_references(
                 for citation in citations
                 if citation.rooted or not targets.resolves(citation)
             )
-            # a link to the anchor a repeated heading has by its place among its namesakes
+            # a citation of the anchor a repeated heading has by its place among its namesakes, in any shape that
+            # writes the anchor, its class by that shape as a numbered heading's anchor has it (`_anchor_finder`); the
+            # plain form and a label write none
             found.extend(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False, _Namesake(citation, False),
-                       "citation")
+                       _anchor_finder(citation.shape, "citation"))
                 for citation in citations
-                if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
+                if citation.shape and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.placed.get(citation.target, {})
             )
-            # a link to the anchor the first of them has, which an insert above gives to another
+            # a citation of the anchor the first of them has, which an insert above gives to another
             found.extend(
                 Breach(shown, citation.line, "numbered-anchor", citation.text, False, _Namesake(citation, True),
-                       "citation")
+                       _anchor_finder(citation.shape, "citation"))
                 for citation in citations
-                if citation.form == "link" and citation.anchors and not citation.rooted and targets.resolves(citation)
+                if citation.shape and citation.anchors and not citation.rooted and targets.resolves(citation)
                 and citation.anchors[0] in targets.first.get(citation.target, {})
             )
             unresolved.extend(
