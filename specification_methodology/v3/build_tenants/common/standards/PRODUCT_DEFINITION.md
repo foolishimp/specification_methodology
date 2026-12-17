@@ -508,7 +508,7 @@ the exit status.
 | `dead-citation` | a link, id, plain citation or Product Definition field that resolves to nothing | never |
 | `double-declaration` | a second declaration of an id, or one of an id the names record lists as withdrawn | never |
 | `numbered-heading` | a heading that carries a number | never |
-| `numbered-anchor` | a link or Product Definition field the check resolves, to a numbered heading's anchor or to the anchor of a heading whose words another heading of its page holds, and an alias that is a numbered anchor | a numbered anchor in other text |
+| `numbered-anchor` | a numbered heading's anchor, or the anchor of a heading whose words another heading of its page holds, in a destination a page declares, a Markdown link, image or reference definition, text written as a link, a path in angle brackets, an autolink or an HTML element's destination, or in a Product Definition field; and an alias that is a numbered anchor | either anchor in a bare path, and a numbered anchor in other text |
 | `version-in-name` | never | a version inside a file, index, artifact or identifier name |
 | `release-version` | never | a version outside its binding place, the method's release and a value the basis or a binding place holds among them |
 | `content-digest` | never | 40 or 64 hexadecimal characters, and a shorter hexadecimal token |
@@ -927,8 +927,9 @@ plain form with the present heading (P5, P6).
 This part alone shows, in code, the forms the check reports and the domain
 text it does not.
 
-Breaches: an anchor such as `#9-evidence` in a link, a field or an alias, or
-`#notes-1` and the first `#notes` where two headings say Notes; a
+Breaches: an anchor such as `#9-evidence`, or `#notes-1` and the first
+`#notes` where two headings say Notes, in a link, a path in angle brackets,
+an HTML element's destination or a field, and `#9-evidence` in an alias; a
 pointer such as `#/constitution/entrypoints/0` in the definition; a link
 from the root such as `[the goals](/specification/GOALS.md)`; text written
 as a link such as `[the notes](my notes.md)`; a name such as `notes.md` for
@@ -944,7 +945,8 @@ Notes: a section number beside a member the basis lists, such as
 word section and its number before "of" and the member, wrapped or not; a
 section number beside no listed member, or alone after a word
 that cites it, such as `as described in 4.2` or `see 3.1`; an anchor such
-as `#9-evidence` in other text; a name such as `larder-1.2.md` or the release
+as `#9-evidence` or `#notes-1` in a bare path, and `#9-evidence` in other
+text; a name such as `larder-1.2.md` or the release
 profile `stable-v1`, unless a schema fixes it; a line such as `GUIDE.md:12`
 or `#L12`; a numbered
 step, row, item, acceptance, law, condition or other part; an ordinal,
