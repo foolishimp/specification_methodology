@@ -833,7 +833,9 @@ be read. A measure says so (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
---write`, run after the text moves. The old place is a page, another file
+--write`, run after the text moves, and, where the move re-bases the moved
+text's own relative links, given with `--from-record` the value taken
+before the move. The old place is a page, another file
 or a folder, a page and heading, or an id whose heading moved; the new
 place, a page, file or folder, keeps each fragment, or names a page and
 heading; without it, each citation goes to the one other page that holds
