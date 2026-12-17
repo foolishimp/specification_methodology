@@ -11,10 +11,10 @@ Skills. [DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six,
 all but STDO Builder. It is not a release inventory. Product Definitions and
 their selected installed methodology bases retain authority.
 
-The selected successor is [STDO 3.3.1-rc.1](releases/3.3.1-rc.1/RELEASE.md), public
-line 3.3.1; its predecessor is 3.3.0-rc.31. Its two Purpose Context indexes bind the
+The selected successor is [STDO 3.3.2](releases/3.3.2/RELEASE.md), public
+line 3.3.2; its predecessor is 3.3.1-rc.1. Its two Purpose Context indexes bind the
 actual native cut, manifest
-`38d75439020dd637733f2a54250a988b6dd0f5f73f04a93f1f97ed6245da268e`:
+`bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`:
 
 - `stdo-python-pure-refactor`, purpose `python-pure-refactor/2`.
 - `stdo-sdlc-workflow`, purpose `sdlc-workflow/1`.
@@ -54,7 +54,7 @@ return as active dependencies.
 
 Run `python3 -B scripts/check_development_source.py` for finite source routing and
 public dependency identity checks. Release construction and exact inventories
-are in [releases/3.3.1-rc.1](releases/3.3.1-rc.1/RELEASE.md); qualification also
+are in [releases/3.3.2](releases/3.3.2/RELEASE.md); qualification also
 requires the declared actual-use, independent assessment, installed-path and
 public-acquisition evidence. Counts and digests alone do not supply those claims.
 

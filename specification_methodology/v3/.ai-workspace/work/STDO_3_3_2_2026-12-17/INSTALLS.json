@@ -1,0 +1,58 @@
+{
+ "kind": "stdo.private-install-evidence/1",
+ "version": "3.3.2",
+ "stores": [
+  {
+   "store": "<cut folder>/store1",
+   "manager_environment": "<cut folder>/install-1/manager",
+   "manager_version": "stdo 3.3.2",
+   "runtime_asset": "stdo-manager-runtime-v3.3.2-macos-arm64-cp313.zip",
+   "repository": "<cut folder>/cut-only.git",
+   "pin_source": "installed manifest of this store",
+   "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+   "verify_valid": true,
+   "manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226",
+   "installed_manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226",
+   "records": [
+    {
+     "path": "<work folder>/install-1/COMMANDS.json",
+     "sha256": "d55ad3fd165d91acbd8e600c8a4ffc06c032e5bc4e4afb0c1ec67d8e0892ec6e"
+    },
+    {
+     "path": "<work folder>/install-1/install.stdout",
+     "sha256": "be71a7a5e5f664e24aa68646e1bfe17b90128381b3221b504421434c602ece9b"
+    },
+    {
+     "path": "<work folder>/install-1/verify.stdout",
+     "sha256": "8e286970eb85326ece8e45bf9d0e7c63ae398781ec9fa2a4fe2edbe5d276b2ce"
+    }
+   ]
+  },
+  {
+   "store": "<cut folder>/store2",
+   "manager_environment": "<cut folder>/install-2/manager",
+   "manager_version": "stdo 3.3.2",
+   "runtime_asset": "stdo-manager-runtime-v3.3.2-macos-arm64-cp313.zip",
+   "repository": "<cut folder>/cut-only.git",
+   "pin_source": "manifest asset stdo-v3.3.2-manifest.json",
+   "environment": "complete replacement (env -i): HOME, PATH, STDO_STORE, TMPDIR",
+   "verify_valid": true,
+   "manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226",
+   "installed_manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226",
+   "records": [
+    {
+     "path": "<work folder>/install-2/COMMANDS.json",
+     "sha256": "7563dccf94c682161d3f5d9b3bb019a9ef3a0a1ae1697e54e30b7f8d90044828"
+    },
+    {
+     "path": "<work folder>/install-2/install.stdout",
+     "sha256": "934e971e1aba6586797ee153a39ca615982c6c1867bb2824022dad260189c87b"
+    },
+    {
+     "path": "<work folder>/install-2/verify.stdout",
+     "sha256": "33a5fdcaeaf9fca4654b7c12edcc7d5705df82ade0fe6e7e6daa5a1f0b776132"
+    }
+   ]
+  }
+ ]
+}
