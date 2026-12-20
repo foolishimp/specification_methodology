@@ -257,7 +257,10 @@ export function Manager({s,send}:Props){
   const canCompare=!!d||versions(m.key).length>1
   return <>
     {s.returnId&&<button className="text back" onClick={()=>send({type:'builder'})}><ArrowLeft/>Return to G7 · {s.projection}</button>}
-    <div className="crumb"><Layers3/>Model library <ChevronRight/> {m.group} <ChevronRight/><span>{m.id}</span></div>
+    <div className="world-manager-row">
+      <div className="crumb"><Layers3/>Model library <ChevronRight/> {m.group} <ChevronRight/><span>{m.id}</span></div>
+      <a id="world-manager" href="#world"><Network/>World Builder<ArrowRight/></a>
+    </div>
     <div className="heading-row">
       <div className="subject"><Glyph id={m.key}/><div>
         <div className="title-line"><h1 id="heading" tabIndex={-1}>{m.title}</h1><span className="published" title="Published in the synthetic sample catalogue"><CheckCircle2/>Published</span></div>

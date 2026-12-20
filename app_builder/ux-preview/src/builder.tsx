@@ -5,6 +5,7 @@ import { Cutoff, Fields, Glyph, Source } from './library.tsx'
 import { type Props, runById } from './state.ts'
 import { Experiment } from './experiment.tsx'
 import { Compositions } from './timeline.tsx'
+import { WorldApps } from './world-app.tsx'
 import { confirmation } from './review.ts'
 import { evaluate, firstDifference, money, noteFor, priceOptions, pricingInput, reviewOptions, initialTrace } from './trade.ts'
 
@@ -52,6 +53,7 @@ export function Builder({s,send}:Props) {
     ['Sources',['delivery','fixing','calendar']],['Preparation',['amount','compute','lock']],['Independent review',['review']]
   ] as const
   return <>
+    <WorldApps/>
     <div className="crumb"><Boxes/>App Builder <ArrowRight/>Gas settlement</div>
     <Compositions s={s} send={send}/>
     <div className="heading-row">

@@ -2,6 +2,18 @@
 
 The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 29 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
 
+## World Builder
+
+The [first World Builder iteration](../../ux-preview/DESIGN.md#world-builder) adds a separate authoring path. The [Executive checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#world-builder) identifies the local evidence. These observations apply to the preview only.
+
+| Journey | Local evidence | Still open |
+|---|---|---|
+| Define a model · REQ-MODEL-001, REQ-UX-001/003 | [Editor checks](../../ux-preview/tests/world-view.mjs) create typed items, bind inputs, draw descriptive links and step through a simulation by keyboard. | Validate new operation kinds and test the editor with users and assistive technology. |
+| Run a selected result · REQ-RUN-001/002/003 | [Evaluation checks](../../ux-preview/tests/world.test.ts) cover distinct delivery examples, unknowns, unit errors, missing dates, calendar limits and cycles. | Exercise external time, scheduling, access control and real handovers. |
+| Save and reuse · REQ-FLOW-001, REQ-COMPOSE-003/004, REQ-UX-002 | [Storage checks](../../ux-preview/tests/world-storage.test.ts) reject damaged records and verify append outcomes. [Browser checks](../../ux-preview/tests/world-host.mjs) pin chosen results, reopen a revision and compare a changed rate before replaying the original draft. | Verify independent model owners, controlled migration, shared storage and recovery across devices. |
+
+The World Builder checks use 1280, 390 and 320 pixel widths. Keyboard regressions at 1440 pixels keep the focused card visible during zoom and movement. Axe found no accessibility violations in the tested views. Contrast over graphics still needs visual assessment. No live decision, publication, payment or build request is available from a world draft.
+
 ## Canvas authoring
 
 The [G7 canvas](../../ux-preview/DESIGN.md#canvas-authoring) adds partial evidence for three journeys. See the [Executive checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#canvas-authoring) for the observed checks.

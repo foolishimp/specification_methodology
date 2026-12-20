@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · Canvas implementation · frame UX-E1, revision 7
-- **Updated** 2026-12-20T23:18:39+11:00
+- **Status** Open · World Builder first iteration · frame UX-E1, revision 8
+- **Updated** 2026-12-21T05:21:44+11:00
 
 ## Summary
 
@@ -157,6 +157,16 @@ The source manifest `steel/canvas-landing/final/SHA256SUMS` has SHA-256 `3bb167d
 **20 December 2026 · UX-W20.** After UX-W19c the owner said “ok thats the foundation to implement on”. This selects the [canvas interaction approach](../../../ux-preview/DESIGN.md#implementation-baseline) shown at `ef0737f76254bc3edd8de44782ed5fb5a51a407e`, preview tree `a764dfae92569dbfdac7c1af9ff3ca451a700a1e`. Product scope, managed decisions and the risk register remain unchanged.
 
 **Executive implementation priority.** Separate G7 data and operation bindings from the shared canvas. Verify reuse by running the same workflow on a second small gas settlement example. The Executive chose this check within the existing scope.
+
+### World Builder
+
+**21 December 2026 · UX-W21 through UX-W23.** The owner approved the first implementation of the selected canvas approach. The [local World Builder](../../../README.md#build-a-world) opens blank on the disconnected preview at port 4182. It supports editable records, evidence, explicit bindings, a dependency sequence and local revisions. App Builder pins a chosen subset of results from one saved revision. Opening the source and saving a new revision preserves the earlier draft. The [design](../../../ux-preview/DESIGN.md#world-builder) and [coverage](../../../contracts/preview/COVERAGE.md#world-builder) describe the scope and limits.
+
+The [blank-canvas regression](../../../ux-preview/tests/world-host.mjs) prices 160 kg at $6.25. Two business days after 30 April, with 1 May and the weekend closed, gives 5 May 2026. R1 keeps $1,000. R2 at $5.50 gives $880 on the same date. Reload and rerun reproduce the pinned R1 results. The second delivery example uses the same evaluator. A blocked result now names the consuming rule and its missing input. [Storage tests](../../../ux-preview/tests/world-storage.test.ts) retain earlier local records with the original explanation.
+
+QA found that keyboard zoom or movement could take a focused card outside the visible canvas. UX-W22b keeps the focused card and its outline in view. [Two regressions](../../../ux-preview/tests/world-view.mjs) exercise keyboard zoom, movement, panning and Fit in both themes. The original 162-check return remains under `steel/world-landing/final/`.
+
+The repaired 62-file `steel/world-landing/focus/SHA256SUMS` has SHA-256 `698556b42f48e4714dcca5750148b57b1cb54982e44dc1d2716b302e28b692bd`. All 164 checks passed across 79 Node tests, 67 existing browser tests, 15 World Builder browser tests and three isolated handoff tests. See `unit.log`, `browser.log`, `world.log` and `bridge.log` beside the manifest. The offline build and the disconnected 4182 response share SHA-256 `70919600b92d2c56134e3e22d34510d3e039eadc3ecf2db8cd23b3d8dc1b63eb`. The same folder contains `operations.png`, `simulation.png`, `compare.png`, `app.png` and `mobile390.png`. Contrast checks over graphics remain inconclusive. The opt-in tests used two new disposable G7 workspaces under `steel/world-landing/` and separate temporary ports. The original G7 services, managed workflow and owner decisions remain separate.
 
 ## Recommended Action
 

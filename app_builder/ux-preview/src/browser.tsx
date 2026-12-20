@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { Canvas } from './canvas-view.tsx'
+import { WorldHost } from './world-host.tsx'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
@@ -12,7 +13,12 @@ import { same } from './contracts.ts'
 import { Receipt } from './handoff.ts'
 import type { ReviewCmd } from './review.ts'
 
+let worldRoute:{hash:string,back:string,focus:string}|undefined
+let worldDirty=false
+const changedWorld=(dirty:boolean)=>{worldDirty=dirty}
 function Workspace({s,send}:Props){
+  if(worldRoute)return <WorldHost sourceId={worldRoute.hash.split('/')[1]}
+    onExit={leaveWorld} onDirty={changedWorld} onRevision={showRevision}/>
   if(s.canvas)return <Canvas s={s} send={send}/>
   if(s.explore)return <Explorer s={s} send={send}/>
   if(s.stack)return <><Stack s={s} send={send}/><Dialog s={s} send={send}/></>
@@ -90,7 +96,11 @@ function interpret(cmd:Cmd){
   send(observe(cmd,storage))
 }
 window.addEventListener('storage',e=>{if(!e.key||e.key===storageKey)send({type:'changed'})})
+window.addEventListener('beforeunload',e=>{
+  if(worldDirty){e.preventDefault();e.returnValue=true}
+})
 window.addEventListener('keydown',e=>{
+  if(worldRoute)return
   if(state.canvas){
     if(e.defaultPrevented)return
     if(e.key==='Escape'){
@@ -125,18 +135,57 @@ window.addEventListener('keydown',e=>{
     else send({type:'focusSearch'})
   }
 })
-// Direct entry into either study defers the library read to the ordinary workspace.
+function showRevision(id?:string){
+  if(!worldRoute)return
+  worldRoute.hash=id?'#world/'+id:'#world'
+  history.replaceState(null,'',worldRoute.hash)
+}
+function leaveWorld(app?:string){
+  if(!worldRoute)return
+  const hash=app?'#apps':worldRoute.back
+  const focus=app?'world-app-'+app:worldRoute.focus
+  history.replaceState(null,'',hash||'#')
+  worldDirty=false
+  worldRoute=undefined
+  if(hash==='#apps'&&state.canvas)send({type:'canvasBuilder'})
+  else if(!state.canvas&&!state.explore&&state.storage==='reading')send({type:'start'})
+  if(hash==='#apps')send({type:'builder'})
+  else flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+  document.getElementById(focus)?.focus()
+}
+
+// Keep the active G7 workspace intact while a local world is open.
 function route(){
   const hash=location.hash
+  if(worldRoute){
+    if(hash===worldRoute.hash)return
+    if((worldDirty||document.querySelector('dialog[open]'))&&!window.confirm('Leave World Builder and discard unsaved changes?')){
+      history.replaceState(null,'',worldRoute.hash)
+      return
+    }
+    worldDirty=false
+    worldRoute=undefined
+    flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+  }
+  if(hash==='#world'||hash.startsWith('#world/')){
+    if(state.canvas?.playing)send({type:'canvasPause'})
+    const back=state.canvas?'#canvas':state.page==='builder'||hash.startsWith('#world/')?'#apps':''
+    const focus=document.activeElement?.closest('.world-app')?.id||(state.canvas?'world-canvas':'world-manager')
+    worldRoute={hash,back,focus}
+    flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+    window.scrollTo(0,0)
+    return
+  }
   if(state.canvas&&hash!=='#canvas')send({type:'canvasExit'})
   if(hash==='#canvas'||hash==='#explore'){
     if(!state.explore)send({type:'explore'})
     if(hash==='#canvas'&&state.explore)send({type:'canvas'})
-  }else if(state.explore)send({type:'exploreExit'})
+  }else{
+    if(state.explore)send({type:'exploreExit'})
+    if(state.storage==='reading')send({type:'start'})
+    if(hash==='#apps')send({type:'builder'})
+  }
 }
-if(location.hash==='#explore'||location.hash==='#canvas')route()
-else {
-  send({type:'start'})
-  if(location.hash==='#stack')send({type:'stack'})
-}
+route()
+if(location.hash==='#stack')send({type:'stack'})
 window.addEventListener('hashchange',route)

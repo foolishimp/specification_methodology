@@ -6,13 +6,60 @@ The Product owner selected the canvas for implementation. Users build one naviga
 
 **Simulation** shows how a bounded selection of operations unfolds over time. Authors explicitly combine views in App Builder. Shared dependencies keep one identity across those views.
 
-The G7 example, fixed price and date pairing, tab-only drafts and preview technology stack illustrate the approach. Storage remains open.
+The G7 example, fixed price and date pairing, tab-only drafts and preview technology stack illustrate the approach. The long-term storage design remains open.
 
 This local [App Builder study](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md) remains provisional. Formal owner acceptance of the [project frame](../specification/REFERENCE_FRAME_BASIS.md) remains unconfirmed. Design evaluation remains open. The frame proposes DESIGN_MODULE and UX. Apply UX to both views with no exemptions. Keep this study outside the managed build tenant pending independent evaluation. Retire or migrate it when the managed implementation replaces it.
 
+## World Builder
+
+The first implementation starts with a blank world at `#world`. The modeller owns its purpose, entities, evidence, links, operation inputs and selected outputs. Sample opens an editable example. Both enter the same editor. A descriptive edge alone cannot supply an operation input. Simulation follows the selected outputs back to their inputs and reports unavailable evidence, incomplete bindings and cycles. A user can keep incomplete work.
+
+**Local revision contract.** Save appends one identified world snapshot with its predecessor. New, Sample, Open and Exit guard unsaved changes. Compare uses stable node identities, reports changed definitions and contrasts named results with the predecessor or another revision. The browser stores records separately from the G7 library. An unreadable library, changed source or uncertain write cannot silently replace a record. Confirm a save only after reading the exact record back.
+
+**Use in App Builder.** Choose outputs from one saved revision and give the application draft a name. Keep the source identity, inputs, selected outputs and ordered simulation trace together. Rerun uses that snapshot. Show the operations and their shared inputs, preserve the earlier result and provide a return to the exact source. A later revision never changes an existing draft. A local simulation cannot publish, pay, approve or submit a build.
+
+```mermaid
+classDiagram
+  World "1" *-- "*" WorldNode
+  Revision "1" *-- "1" World
+  Revision --> Revision : parent
+  WorldApp --> Revision : source
+  WorldApp *-- WorldTrace
+  WorldTrace *-- WorldStep
+```
+
+The host owns the working copy, opened revision, dirty state, dialog and message. Its view projects those plus the library into the editor and application panel. Editing, replacement, comparison, save and reuse are distinct user messages. The storage transition validates a typed append request before issuing a write. The browser interpreter observes local storage and returns completion, refusal or uncertainty. Keyboard, unload and navigation handlers remain scoped to the active view.
+
+```mermaid
+sequenceDiagram
+  Modeller->>Editor: Choose outputs and save
+  Editor->>Store: Append world revision
+  Store-->>Editor: Read back or explain failure
+  Modeller->>Editor: Name a draft and select outputs
+  Editor->>Store: Append pinned draft after evaluation
+  Store-->>Builder: Confirmed local draft
+  Builder->>Builder: Rerun saved inputs
+  Builder->>Editor: Open exact source revision
+```
+
+```mermaid
+stateDiagram-v2
+  Blank --> Editing : change or sample
+  Editing --> Saved : verified append
+  Editing --> Editing : refused save or cancelled navigation
+  Saved --> Editing : revise
+  Saved --> Draft : use selected outputs
+  Draft --> Saved : open source
+  Draft --> Draft : rerun
+```
+
+[World model evaluation](src/world.ts) follows typed input bindings for multiplication, business-day offsets and a simulated human decision. Shared inputs evaluate once per run. An unknown input or missing calendar coverage stops dependent results. A descriptive link cannot execute a rule. [The editor](src/world-view.tsx) and [its session](src/world-session.tsx) separate model edits from layout, focus and playback. Geometry persists in a revision, but moving a card never changes its result.
+
+The [host](src/world-host.tsx) keeps the local revision ID in the URL. [Storage](src/world-storage.ts) uses fresh record keys and checks the parent and readback. [App Builder](src/world-app.tsx) displays the saved result and reruns the selected dependency closure. Existing G7 controls stay separate. Local records have no shared ownership protocol, independent authority check or backup. Clearing browser data removes this history. See the [walkthrough](../README.md#build-a-world) and [coverage](../contracts/preview/COVERAGE.md#world-builder).
+
 ## Architectural decision
 
-The modeller needs to follow an evidence claim into a specific application and return without changing the application. Keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The standalone page has no capability to publish, submit, deploy or pay. The separately enabled loopback sandbox can create one test ticket as described below. This distinction keeps an incomplete draft useful while source and Builder protocols change.
+The modeller needs to follow an evidence claim into a specific application and return without changing the application. For the original G7 study, keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The standalone page has no capability to publish, submit, deploy or pay. The separately enabled loopback sandbox can create one test ticket as described below. This distinction keeps an incomplete draft useful while source and Builder protocols change.
 
 Use TypeScript, React for keyed keyboard-accessible views, Zod for single-source schema validation and esbuild for one portable offline page with local fonts and icons. A pure transition function and explicit command interpreter isolate browser effects. Use whole cents and fixed UTC example times. The interactive diagram is a projection of named operations with native button equivalents. No editable geometry serves as proof of a binding.
 
@@ -175,4 +222,4 @@ Can an author assemble a payable by choosing the result, seeing its dependencies
 
 **Simulation** reveals results through the cursor. The [model](src/canvas.ts) asks the [browser](src/browser.tsx) for one 900 ms playback tick at a time. Stop, seek and edits invalidate queued ticks. Layout changes preserve the trace. The delivery at 15:30 UTC and eligible fixing at 15:55 or 16:05 come from publications. The available reviewer’s 16:25 decision is simulated. Other events follow operation order without an invented time.
 
-**Compose** captures a named, paused snapshot with revisions, ordered operations, mappings, inputs, cursor and layout in memory. [App Builder](src/timeline.tsx) can reopen a copy or combine a G7 price fixing and settlement date. The new payable takes pricing from the first draft and calendar coverage from the second. It retains both source IDs. The original drafts, saved runs and test ticket remain separate. Reload clears the drafts. General graph editing, durable application revisions and publication remain open. See [coverage](../contracts/preview/COVERAGE.md#canvas-authoring).
+**Compose** captures a named, paused snapshot with revisions, ordered operations, mappings, inputs, cursor and layout in memory. [App Builder](src/timeline.tsx) can reopen a copy or combine a G7 price fixing and settlement date. The new payable takes pricing from the first draft and calendar coverage from the second. It retains both source IDs. The original drafts, saved runs and test ticket remain separate. Reload clears the drafts. Use [World Builder](#world-builder) for editable graphs and persistent local drafts. Publication remains open. See [coverage](../contracts/preview/COVERAGE.md#canvas-authoring).
