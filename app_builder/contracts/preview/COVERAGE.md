@@ -2,7 +2,18 @@
 
 The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 29 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
 
-**28 requirements and 13 interaction cases have partial evidence.** One requirement and two cases remain unperformed. They concern competing claims and existing Builder work. Each row gives the next missing check. A browser observation alone leaves exact message and command replay outstanding.
+## Local test ticket · 20 December 2026
+
+[Run the handoff](../../README.md#create-one-local-test-ticket) with a saved G7 baseline. The [browser journey](../../ux-preview/tests/handoff-browser.mjs) covers review, cancellation, a single submission and receipt recovery. The [Executive checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) identifies the observed ticket and evidence.
+
+- **REQ-BUILD-001 and reviewed build request** remain partial. Cancelling left an empty backlog. Builder then recorded exactly the reviewed multiline text. Support is limited to the original G7 run and one private test target.
+- **REQ-BUILD-002 and existing Builder work** now have partial evidence. Reopening, reloading and restarting the bridge recovered the same backlog item. Running work, an owner decision, completion and recovery of a live build remain untested.
+
+Across both snapshots, 29 requirements and 14 interaction cases have some evidence. Competing claims remain unperformed. No row establishes full coverage. The tables below preserve the earlier snapshot.
+
+## Earlier local study
+
+At UX-W1c plus UX-W2c, 28 requirements and 13 interaction cases had partial evidence. One requirement and two cases remained unperformed. A browser observation alone leaves exact message and command replay outstanding.
 
 ## Reproduce the observations
 

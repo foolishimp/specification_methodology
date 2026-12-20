@@ -2,9 +2,9 @@
 
 STDO App Builder lets a process owner define how people and software work together, try the process on a small example and decide what to build. **World Model Manager** exposes the algorithms and evidence of peer world models. **App Builder** combines them into a process, applies rules and compares ways of doing the work. The proposed Product uses one STDO Builder for both workflows.
 
-Try the [local preview](#try-the-local-preview) to inspect a model, follow a gas delivery into App Builder and compare simulated outcomes. The preview cannot publish a model, commission work or act on a trade. The separate [managed Builder run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the sequence of work.
+Use the [local preview](#try-the-local-preview) to trace a gas delivery into App Builder and compare simulated outcomes. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
 
-The [Executive frame and checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#second-checkpoint) records the delivery scope, repairs and review results. The [coverage map](contracts/preview/COVERAGE.md) connects 79 passing checks to partial evidence for 28 of 29 requirements and 13 of 15 interaction cases. All 29 requirements remain active. The specification is proposed for owner review.
+The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
 
 | Read | Use it for |
 |---|---|
@@ -20,13 +20,14 @@ The [Executive frame and checkpoint](.ai-workspace/comments/codex/20261220T16303
 
 ## Try the local preview
 
-From `app_builder/`, use Node.js 22.18 or later with npm. The preview runs independently of the STDO installation.
+From `app_builder/`, use Node.js 22.18 or later with npm. Offline mode needs no STDO installation.
 
 ```sh
 cd ux-preview
 npm ci
 npm run build
-npm start
+unset STDO_G7_SANDBOX
+PORT=4176 npm start
 ```
 
 Open [the local preview](http://127.0.0.1:4176/) and stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` directly. Drafts and saved runs use this browser's local storage. Return to the same address and browser profile to reopen them. If the browser restricts storage for local files, use the local server.
@@ -35,17 +36,38 @@ Open [the local preview](http://127.0.0.1:4176/) and stop the server with Ctrl+C
 2. In **App Builder**, choose **Run & save** at the original 16:00 UTC cutoff. Look for USD 4,250.00 due Tuesday 10 March. Follow the fixing back to the manager.
 3. Change the cutoff to 16:10 UTC and run again. Use **Compare runs** to find the first difference and **Runs** to reopen the original. The later correction adds USD 250.00. The due date stays the same.
 
-Run the checks from `ux-preview/` after `npm ci`. They use the built page and need no server. Install Playwright Chromium once with `npx playwright install chromium` if needed. To use an existing Chromium executable, set `export CHROMIUM_PATH=/absolute/path/to/chrome-headless-shell` in the shell running the checks.
+If a saved run fails replay in a readable library, drafts remain available read-only. **Restore writing** archives the original in this browser and keeps verified records active. Unknown formats still disable writes.
+
+### Create one local test ticket
+
+The offline page and the default server stay disconnected. To enable the handoff, stop the default server. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
+
+```sh
+export STDO_PREFIX=/absolute/path/to/private/preview
+export STDO_G7_SANDBOX=/absolute/path/to/new-g7-sandbox
+PORT=4176 npm start
+```
+
+1. Open [the local target](http://127.0.0.1:4176/) with browser storage enabled. In **App Builder**, use **Reset scenario** if you made changes. Choose **Run & save** on the original 16:00 UTC scenario. Only this baseline is eligible.
+2. Choose **Review build**. Check the target path, run and exact request. **Cancel** leaves the backlog empty.
+3. Reopen **Review build** and choose **Create test ticket**. Check the returned ticket ID. Close the review, reload and reopen it to see the same receipt. Restart with the same prefix and sandbox path to recover it again.
+4. If the result is uncertain, inspect the original target with `"$STDO_PREFIX/bin/stdo-builder" show "$STDO_G7_SANDBOX"`. Do not submit again. A stale review requires a fresh read. The preview cannot approve work, start a build, publish a model or issue a payment.
+
+### Run the checks
+
+From `ux-preview/` after `npm ci`, run the offline suite without a server. Install Playwright Chromium once with `npx playwright install chromium` if needed. To use an existing Chromium executable, set `export CHROMIUM_PATH=/absolute/path/to/chrome-headless-shell` in the shell running the checks.
 
 ```sh
 npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs
 ```
 
+For the opt-in tests, keep `STDO_PREFIX` set as above and run `node --test tests/bridge.mjs tests/handoff-browser.mjs`. These tests create separate disposable workspaces under the system temporary directory.
+
 The [first review](.ai-workspace/comments/codex/20261220T163038_REVIEW_ux-r1.md) found four problems. The [first recheck](.ai-workspace/comments/codex/20261220T163930_REVIEW_ux-r1b.md) confirmed those repairs and found a comparison that changed two inputs. The [comparison recheck](.ai-workspace/comments/codex/20261220T164422_REVIEW_ux-r1c.md) passed on the repaired preview. Full accessibility and managed evaluation remain open.
 
 ## The first user journey
 
-The first demonstration follows a buyer's payable across both surfaces. The local preview stops at build review. Submitting a reviewed revision to an authorised test target remains a separate demonstration goal.
+The first demonstration follows a buyer's payable across both surfaces. The optional handoff ends when Builder confirms the reviewed request in the private backlog.
 
 ```mermaid
 flowchart TD
@@ -59,7 +81,7 @@ flowchart TD
   R["Compare manual and automated preparation<br/>Trace the handover to a reviewer"]
   T["Simulate the process<br/>Inspect delays, deadlock and recovery"]
   D{"Owner reviews the revision"}
-  B["Submit the reviewed revision to STDO Builder"]
+  B["Create one reviewed test ticket"]
   M --> A --> G
   G --> F --> O
   G --> C --> O
@@ -67,7 +89,7 @@ flowchart TD
   O --> R --> T
   T --> D
   D -->|Revise| A
-  D -->|Build when eligible| B
+  D -->|Eligible baseline| B
 ```
 
 In the [gas trade](specification/requirements/TRADE.md) the machine can calculate a whole batch within the deadline while one case waits indefinitely for a reviewer. The owner can examine the same revision by outcome or by responsibility, inspect the reason for the delay and leave without commissioning work. All trade effects stay simulated.

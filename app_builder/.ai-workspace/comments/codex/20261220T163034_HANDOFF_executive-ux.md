@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · independent QA intake · frame UX-E1, revision 2
-- **Updated** 2026-12-20T16:52:52+11:00
+- **Status** Open · local test ticket · frame UX-E1, revision 3
+- **Updated** 2026-12-20T16:56:44+11:00
 
 ## Summary
 
@@ -14,8 +14,8 @@
 
 | Scope | Outcome and limit |
 |---|---|
-| Current preview | A modeller inspects and compares source revisions in World Model Manager. An author follows those choices into a synthetic G7 process in App Builder, changes a copy and examines a trace. Local drafts and simulations only. |
-| First demonstration | One private process. Cover both hierarchies, computation, handovers, a review rule and interruption. Show the software, human procedure, controls, evidence and recovery plan together. Exercise refusal, cancellation and one explicitly owner-authorised submission to a compatible test target. That submission remains open. |
+| Current preview | A modeller inspects and compares source revisions in World Model Manager. An author follows those choices into a synthetic G7 process in App Builder, changes a copy and examines a trace. The [optional test target](#local-test-ticket) records one reviewed baseline run as a backlog request. |
+| First demonstration | One private process. Cover both hierarchies, computation, handovers, a review rule and interruption. Show the software, human procedure, controls, evidence and recovery plan together. Exercise refusal, cancellation and one explicitly owner-authorised submission to a compatible test target. The local ticket demonstrates the handoff. Broader target eligibility and authority checks remain open. |
 | Product direction | Author and govern applications composed from peer models. Use the [industry cases](../../../specification/requirements/USE_CASES.md) to challenge the design on paper. Further domains, general libraries, production, operating a business and deployment are outside this wave. |
 
 ## Analysis
@@ -111,6 +111,14 @@ The Executive issued the local assignments through Codex `collaboration.spawn_ag
 The Executive assigned UX-W3f to preserve the frozen Product in the shared parent and record [B-001 dispositions and the UX method assessment](20261220T165252_REVIEW_fable-ux-method.md). The local parent checkpoint `8994eb8e8b05dd27ee9370e319cd549577f70301` holds the 64 portable files. The [original report](../../tickets/backlog/B-001-independent-qa-review-1.md) remains unchanged. UX-W5 and UX-W6 continue the test-target handoff while Fable retains independent recheck authority. Keep the isolated managed settings out of any merge.
 
 The Executive reports that the STDO owner triaged T-022 under T-016 R09 for urgent child manager verification and T-023 under R15 for lower-priority discovery. T-021 remains in the Method backlog. New feature scope remains held.
+
+### Local test ticket
+
+**20 December 2026.** The [G7 journey](../../../README.md#create-one-local-test-ticket) now reaches a real private Builder backlog. UX-W6 at `1025053ffbec437770c03d0d6d4d853386be248f` passed 41 Node checks. With the UX-W5 bridge, cancellation left the board empty. One explicit submission created `261220-165328-e54a-implement-the-g7-gas` for baseline run 1. The reviewed text matched the stored ticket. All three [bridge](../../../ux-preview/tests/bridge.mjs) and [keyboard journey](../../../ux-preview/tests/handoff-browser.mjs) checks passed, including refusal of invalid targets and duplicate suppression. Reopening, reloading and restarting the bridge recovered that same receipt. No build began. The original owner ticket and managed decision were untouched.
+
+Under the [local evidence root](#managed-run), see `steel/adapter/` for `journey.mjs`, `journey.log`, `ready.png`, `submitted.png`, `recovered.png`, `restart.json` and the isolated `browser/` workspace. The test ticket file has SHA-256 `e593214287f403b8fb7ccffc89c6047af80d047371e892f646c8459bee6a5dc3`. Use the [coverage addendum](../../../contracts/preview/COVERAGE.md) for remaining obligations. Continue the end-to-end path while Fable rechecks independently. STDO owns the T-024 review-cycle issue, including this case at `4273c30bb2d841297a52904c52d026f9708083a5`.
+
+**B-001-F3 and F5.** UX-W6 corrected the proposal status. Separately, UX-W6b at `aee1559f24a83d89137b35bdc612a16699f73893` passed 46 Node checks and nine browser journeys. The damaged-run reproduction retained the draft, archived the exact original bytes and restored writing. See `steel/ui-b/dom-after.log` and `steel/ui-b/SHA256SUMS`. Fable retains both rechecks.
 
 ## Recommended Action
 
