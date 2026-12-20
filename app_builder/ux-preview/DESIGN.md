@@ -1,6 +1,14 @@
 # World Model Manager interaction study
 
-This is a provisional local implementation for the [App Builder request](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md). The Product owner asked to exercise the manager while STDO evolves. The configured [project frame](../specification/REFERENCE_FRAME_BASIS.md) proposes DESIGN_MODULE and UX. Owner acceptance is unconfirmed. Apply the UX profile to both views, with no exemptions. This study is a candidate for design evaluation and cannot stand in for a managed build or an independent assessment. Keep it outside the build tenant until that decision. Retire or migrate the study when the managed design and implementation replace it. No promotion by accumulation.
+## Implementation baseline
+
+The Product owner selected the canvas for implementation. Users build one navigable context on an unbounded canvas. The **Entities** layer shows how people, places and records relate. The **Algorithms** layer shows operations, inputs and results. Switching layers keeps each item’s identity and evidence intact and shows the user where they are. Moving cards leaves their meaning and execution unchanged.
+
+**Simulation** shows how a bounded selection of operations unfolds over time. Authors explicitly combine views in App Builder. Shared dependencies keep one identity across those views.
+
+The G7 example, fixed price and date pairing, tab-only drafts and preview technology stack illustrate the approach. Storage remains open.
+
+This local [App Builder study](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md) remains provisional. Formal owner acceptance of the [project frame](../specification/REFERENCE_FRAME_BASIS.md) remains unconfirmed. Design evaluation remains open. The frame proposes DESIGN_MODULE and UX. Apply UX to both views with no exemptions. Keep this study outside the managed build tenant pending independent evaluation. Retire or migrate it when the managed implementation replaces it.
 
 ## Architectural decision
 

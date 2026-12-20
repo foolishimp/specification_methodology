@@ -3,12 +3,12 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · G7 canvas authoring · frame UX-E1, revision 6
-- **Updated** 2026-12-20T22:43:37+11:00
+- **Status** Open · Canvas implementation · frame UX-E1, revision 7
+- **Updated** 2026-12-20T23:18:39+11:00
 
 ## Summary
 
-**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The current test is whether a process owner can follow a claim through its source model, see how it affects an application revision and compare people and machines doing the work. The [canvas study](#canvas-authoring) tests the path from context to an editable composition. The owner retains the formal decisions presented by Builder.
+**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The current test is whether a process owner can follow a claim through its source model, see how it affects an application revision and compare people and machines doing the work. The owner chose the [canvas as the implementation baseline](#canvas-decision). The owner retains the formal decisions presented by Builder.
 
 **At the [second checkpoint](#second-checkpoint)** the repaired G7 preview passed 79 automated checks. The technical recheck found no remaining defect on the comparison paths it examined. The [managed run](#managed-run) awaits the owner's decision on the sequence of work. The [first returns](#executive-decisions-and-returns) retain the original observations and assignments.
 
@@ -151,6 +151,12 @@ The [coverage update](../../../contracts/preview/COVERAGE.md#explore-the-g7-exam
 The source manifest `steel/canvas-landing/final/SHA256SUMS` has SHA-256 `3bb167d241478c5de0ec4233bdf98f30da8001b55812860228a7760bafcb09aa`. The 48-file subject passed 134 checks across 64 Node, 60 prior browser, seven canvas and three isolated handoff cases. See `unit.log`, `browser.log`, `canvas.log`, `bridge.log` and `color.log` there for results and the [contrast limits](../../../contracts/preview/COVERAGE.md#canvas-authoring). Separately, `steel/canvas-view/checks.log` records 87 layout samples. The [bounded evaluator](../../../ux-preview/src/trade.ts) reproduced the full G7 results for 69,120 plans against `754d04b10` in `steel/canvas-model/compare.log`. These are Writer observations. Delivery and independent QA continue. The managed decision is unchanged.
 
 **20 December 2026 · UX-W19c.** The canvas now distinguishes the G7 delivery day from the payable’s due date. All 134 checks passed again for `steel/canvas-landing/copy/SHA256SUMS` (SHA-256 `c457914cec7bf0bc7ebe258341e97151d45f1ca4c8a69a6457f1ce54fd6ee019`). See `mappings.png` there for the inputs and operations shown on port 4181.
+
+### Canvas decision
+
+**20 December 2026 · UX-W20.** After UX-W19c the owner said “ok thats the foundation to implement on”. This selects the [canvas interaction approach](../../../ux-preview/DESIGN.md#implementation-baseline) shown at `ef0737f76254bc3edd8de44782ed5fb5a51a407e`, preview tree `a764dfae92569dbfdac7c1af9ff3ca451a700a1e`. Product scope, managed decisions and the risk register remain unchanged.
+
+**Executive implementation priority.** Separate G7 data and operation bindings from the shared canvas. Verify reuse by running the same workflow on a second small gas settlement example. The Executive chose this check within the existing scope.
 
 ## Recommended Action
 
