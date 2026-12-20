@@ -2,6 +2,7 @@ import { Draft, Library, Plan, empty, baseline, blank, pinFor, isPin, same, unli
 import { details, publication } from './catalogue.ts'
 import { evaluate, sameTrace } from './trade.ts'
 import { explore, type ExploreState, type ExploreMsg } from './explore.ts'
+import { canvasUpdate, isCanvas, type CanvasState, type CanvasMsg, type CanvasCmd, type Composition } from './canvas.ts'
 import { review, type ReviewCmd, type ReviewMsg, type ReviewState } from './review.ts'
 
 export const sections=['Overview','Algorithm','Evidence','Ontology','Revisions','Consumers'] as const
@@ -10,12 +11,13 @@ export type Modal='library'|'edit'|'discard'|'compare'|'help'|'map'|'delete'|'bu
 export type Outcome='completed'|'not_effected'|'completion_unknown'
 export type Recovery={raw:string;ids:number[]}
 type Pending={id:string; before:Library; next:Library; action:'save'|'delete'|'run'|'restore';archive?:string}
-export type Cmd=ReviewCmd|{kind:'focus';target:string}|{kind:'save';request:Pending}|{kind:'read'}
+export type Cmd=ReviewCmd|CanvasCmd|{kind:'focus';target:string}|{kind:'save';request:Pending}|{kind:'read'}
 type Stack={
   selected:number; angle:number; flat:boolean
   origin:Pick<State,'page'|'pin'|'section'|'preview'|'returnId'|'query'|'draftSearch'>
 }
 export type State={
+  canvas?:CanvasState;canvasToken?:number;compositions?:Composition[];compositionError?:string
   explore?:ExploreState
   stack?:Stack
   handoff?:ReviewState
@@ -31,7 +33,7 @@ export const initial=(sandbox=false):State=>({
   page:'models',pin:{key:'fixing',rev:'A'},query:'',section:'Overview',plan:baseline,projection:'Outcome',
   library:empty(),storage:'reading',draftStage:0,draftChanged:false,cursor:0,notice:'',error:'',trial:340,draftSearch:false
 })
-export type Msg=ReviewMsg|ExploreMsg
+export type Msg=CanvasMsg|ReviewMsg|ExploreMsg
   | {type:'stack'}|{type:'stackExit'}|{type:'stackBack'}
   | {type:'stackSelect';index:number;focus?:boolean}|{type:'stackAngle';angle:number}
   | {type:'stackOpen';index:number;pin:Pin}
@@ -70,6 +72,8 @@ export function inspectedPlan(s:State):Plan {
 }
 const withPlan=(s:State,plan:Plan):State=>({...s,plan,cursor:0,runId:undefined,compareRun:s.fork?.from??s.runId??s.compareRun,notice:'Working copy changed. Previous runs are unchanged.'})
 export function update(state:State,m:Msg):Transition {
+  if(isCanvas(m))return canvasUpdate(state,m)
+  if(state.canvas&&m.type!=='changed')return [state,[]]
   // The tour owns only its ephemeral projection. Keep the exact origin underneath it.
   switch(m.type){
     case 'explore':case 'exploreExit':case 'exploreSearch':case 'exploreSelect':

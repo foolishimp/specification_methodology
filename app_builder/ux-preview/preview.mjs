@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const files=await build({entryPoints:['src/browser.tsx'],bundle:true,minify:true,write:false,jsx:'automatic',target:'es2022',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}})
 const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2','base64')
-const css=(await Promise.all(['src/style.css','src/stack.css','src/explorer.css'].map(path=>readFile(path,'utf8')))).join('\n')
+const css=(await Promise.all(['src/style.css','src/stack.css','src/explorer.css','src/canvas.css','src/timeline.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

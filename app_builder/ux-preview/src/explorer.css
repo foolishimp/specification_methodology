@@ -369,3 +369,28 @@
   .ex-brand{gap:5px}
   .ex-actions{gap:4px}
 }
+
+#canvas-open{min-height:34px}
+@media(max-width:1150px){
+  .ex-actions{gap:10px}
+  #canvas-open{padding:0 10px}
+}
+@media(max-width:942px){
+  .ex-head>.ex-actions>#explore-exit{width:36px;padding:0}
+  .ex-head>.ex-actions>#explore-exit span{display:none}
+}
+@media(max-width:785px) and (min-width:641px){
+  .ex-head>.ex-actions>#canvas-open{width:36px;padding:0}
+  #canvas-open span{display:none}
+  .ex-find{width:clamp(180px,29vw,240px)}
+}
+@media(max-width:640px){
+  .ex-head>.ex-actions>#canvas-open{width:auto;padding:0 10px}
+  .ex-head>.ex-actions>#canvas-open span{display:inline}
+  .ex-head .ex-brand small{display:none}
+}
+@media(max-width:450px){
+  .ex-head>.ex-actions>#canvas-open{width:36px;padding:0}
+  .ex-head>.ex-actions>#canvas-open span{display:none}
+  .ex-head .ex-actions{gap:5px}
+}

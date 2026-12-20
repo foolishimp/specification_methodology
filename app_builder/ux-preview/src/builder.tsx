@@ -4,6 +4,7 @@ import { allKeys, get } from './catalogue.ts'
 import { Cutoff, Fields, Glyph, Source } from './library.tsx'
 import { type Props, runById } from './state.ts'
 import { Experiment } from './experiment.tsx'
+import { Compositions } from './timeline.tsx'
 import { confirmation } from './review.ts'
 import { evaluate, firstDifference, money, noteFor, priceOptions, pricingInput, reviewOptions, initialTrace } from './trade.ts'
 
@@ -52,6 +53,7 @@ export function Builder({s,send}:Props) {
   ] as const
   return <>
     <div className="crumb"><Boxes/>App Builder <ArrowRight/>Gas settlement</div>
+    <Compositions s={s} send={send}/>
     <div className="heading-row">
       <div><h1 tabIndex={-1} id="heading">Gas settlement</h1><div className="meta">G7<i/>Buyer B<i/>{s.runId?'Run '+s.runId:'Working copy'}<i/>Simulation</div></div>
       <div className="actions">

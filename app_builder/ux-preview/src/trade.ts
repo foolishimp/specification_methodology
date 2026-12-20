@@ -32,25 +32,61 @@ export function fixingEvidence(p:Plan,id:string,selected:string|null){
   if(id==='FX-01'&&selected==='FX-02')return 'Superseded by FX-02'
   return 'No matching publication in this scenario'
 }
-export function evaluate(p:Plan) {
-  const steps:Step[]=[]
-  const step=(key:Key,title:string,value:string,detail:string,status:Step['status']='ok')=>steps.push({key,title,value,detail,status})
-  step('delivery','Read confirmation','1,250 MMBtu','Buyer B · Henry Hub · G7 · Friday 6 March. Share this read across both branches.')
+export const simulatedDecision='16:25 UTC'
+type Outcome='delivery'|'fixing'|'calendar'|'amount'|'review'
+const result=(key:Key,title:string,value:string,detail:string,status:Step['status']='ok'):Step=>({key,title,value,detail,status})
+const confirmation=()=>result('delivery','Read confirmation','1,250 MMBtu','Buyer B · Henry Hub · G7 · Friday 6 March. Share this read across both branches.')
+function fixing(p:Plan){
   const latest=p.cutoff==='16:10'
   const gap=p.price==='unbound'?'No price input. Connect a fixing to the payable.':
     p.price==='cycle'?'Cycle detected. Amount → payable → amount has no stopping rule.':
     p.price==='barrel'?'USD per barrel cannot price MMBtu. A conversion is missing.':
     !latest && (p.fixing==='B'||p.price==='missing')?'No price known by 16:00. The 16:05 correction is too late. Restore the publication history.':''
   const cents=gap?null:latest?360:340
-  const amount=cents===null?null:cents*quantity
   const quotation=cents===null?'Unknown':money(cents)+' / MMBtu'
   const selected=gap?null:latest?'FX-02':'FX-01'
   const source=selected?selected+(latest?' · 16:05 UTC':' · 15:55 UTC'):''
-  step('fixing','Select fixing',quotation,gap||source+' · eligible by '+p.cutoff+' UTC.',gap?'blocked':'ok')
+  const quote=result('fixing','Select fixing',quotation,gap||source+' · eligible by '+p.cutoff+' UTC.',gap?'blocked':'ok')
+  return {quote,cents,quotation,selected,source,gap}
+}
+function settlement(p:Plan){
   const due=p.monday==='unknown'?null:p.calendar==='A'?'Tue, 10 Mar':'Mon, 9 Mar'
-  step('calendar','Advance one open day',due||'Unknown',!due?'Monday has no coverage. Check the calendar owner.':p.calendar==='A'?'Calendar A closes Saturday through Monday.':'Calendar B opens on Monday.',due?'ok':'blocked')
+  const date=result('calendar','Advance one open day',due||'Unknown',!due?'Monday has no coverage. Check the calendar owner.':p.calendar==='A'?'Calendar A closes Saturday through Monday.':'Calendar B opens on Monday.',due?'ok':'blocked')
+  return {date,due}
+}
+function payable(p:Plan){
+  const delivery=confirmation()
+  const {quote,cents,quotation,selected,source,gap}=fixing(p)
+  const {date,due}=settlement(p)
+  const amount=cents===null?null:cents*quantity
   const ready=!!due && amount!==null
-  step('amount','Prepare payable',money(amount),!ready?'Cannot complete the payable without both branches.':'1,250 MMBtu × '+money(cents)+' per MMBtu. Due '+due+' 2026 for G7.',ready?'ok':'blocked')
+  const payment=result('amount','Prepare payable',money(amount),!ready?'Cannot complete the payable without both branches.':'1,250 MMBtu × '+money(cents)+' per MMBtu. Due '+due+' 2026 for G7.',ready?'ok':'blocked')
+  return {steps:[delivery,quote,date,payment],amount,cents,due,quotation,selected,source,gap,ready}
+}
+
+// Do not execute the unrelated branch, batch or handover for a narrower question.
+export function simulate(p:Plan,target:Outcome):{steps:Step[];selected:string|null}{
+  switch(target){
+    case 'delivery':return {steps:[confirmation()],selected:null}
+    case 'calendar':return {steps:[confirmation(),settlement(p).date],selected:null}
+    case 'fixing':{
+      const delivery=confirmation()
+      const {quote,selected}=fixing(p)
+      return {steps:[delivery,quote],selected}
+    }
+    case 'amount':return payable(p)
+    case 'review':{
+      const calculation=payable(p)
+      return calculation.ready?reviewProcess(p,calculation):calculation
+    }
+  }
+}
+
+// The full G7 workbench also previews the capacity estimate when its inputs are blocked.
+export function evaluate(p:Plan){return reviewProcess(p,payable(p))}
+function reviewProcess(p:Plan,calculation:ReturnType<typeof payable>){
+  const {steps,ready}=calculation
+  const step=(...args:Parameters<typeof result>)=>steps.push(result(...args))
   const workers=p.workers-Number(p.degraded)
   const time=workers?100+3*Math.ceil(1000/workers):null
   const memory=4+2*workers
@@ -83,11 +119,11 @@ export function evaluate(p:Plan) {
           else step('review','Reconcile decision','Unresolved','ACL-1 restricts reconciliation while APR-1 requires the record. Escalate to the control office.','unknown')
         }
         break
-      default:step('review','Review','Approved',p.review==='substitute'?'Authorised substitute at 16:27 UTC. The 16:30 deadline holds.':'Independent reviewer · 16:25 UTC. One simulated decision. No payment.')
+      default:step('review','Review','Approved',p.review==='substitute'?'Authorised substitute at 16:27 UTC. The 16:30 deadline holds.':'Independent reviewer · '+simulatedDecision+'. One simulated decision. No payment.')
     }
   }
   const last=steps.at(-1)!
-  return {steps,amount,cents,due,quotation,selected,source,gap,ready,workers,time,memory,reason,last}
+  return {...calculation,workers,time,memory,reason,last}
 }
 export const firstDifference=(a:Step[],b:Step[])=>a.findIndex((x,i)=>JSON.stringify(x)!==JSON.stringify(b[i]))
 export function sameTrace(r:Run) {return JSON.stringify(r.steps)===JSON.stringify(evaluate(r.plan).steps)}

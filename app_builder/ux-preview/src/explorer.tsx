@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, Braces, CalendarDays, ChartNoAxesCombined,
-  ChevronDown, ChevronRight, Clock3, Coins, Compass, FileCheck2, History, House, Map,
+  ChevronDown, ChevronRight, Clock3, LayoutDashboard, Coins, Compass, FileCheck2, History, House, Map,
   MapPin, Pin, PinOff, Search, ShieldCheck, UserRound, X } from 'lucide-react'
 import { entities, matches, neighbors, relations, type Entity, type EntityId, type ExploreState } from './explore.ts'
 import { ThemeToggle } from './theme.tsx'
@@ -9,7 +9,7 @@ import type { Props, Send } from './state.ts'
 type Places=Record<EntityId,Entity>
 type Tools={e:ExploreState;places:Places;send:Send}
 const icons={buyer:UserRound,hub:MapPin,delivery:FileCheck2,fixing:ChartNoAxesCombined,calendar:CalendarDays,amount:Coins,review:ShieldCheck}
-function SymbolFor({id}:{id:EntityId}){
+export function SymbolFor({id}:{id:EntityId}){
   const Icon=icons[id]
   return <span aria-hidden="true" className={'ex-symbol ex-'+id}><Icon/></span>
 }
@@ -160,6 +160,15 @@ function Controls({e,send}:Tools){
   </div>
 }
 
+export function Evidence({place,id}:{place:Entity;id:string}){
+  return <details id={id}>
+        <summary><BookOpen/>Evidence <small>{place.evidence.length}</small><ChevronDown/></summary>
+        {place.evidence.map(f=><article key={f.id}>
+          <h3>{f.label}</h3><small>{f.id} · {f.time} · {f.kind}</small><p>{f.body}</p>
+        </article>)}
+      </details>
+}
+
 function PlaceDetails({e,places,send}:Tools){
   const id=e.selected
   const place=id&&places[id]
@@ -190,12 +199,7 @@ function PlaceDetails({e,places,send}:Tools){
         <summary><Braces/>Algorithm<ChevronDown/></summary>
         <h3>{place.operation}</h3><p>{place.law}</p>
       </details>
-      <details id="explore-evidence">
-        <summary><BookOpen/>Evidence <small>{place.evidence.length}</small><ChevronDown/></summary>
-        {place.evidence.map(f=><article key={f.id}>
-          <h3>{f.label}</h3><small>{f.id} · {f.time} · {f.kind}</small><p>{f.body}</p>
-        </article>)}
-      </details>
+      <Evidence place={place} id="explore-evidence"/>
     </div>}
   </section>
 }
@@ -226,7 +230,11 @@ export function Explorer({s,send}:Props){
       <div className="ex-brand"><span><Compass/></span><h1 id="heading" tabIndex={-1}>Gas settlement</h1>
         <small title="Changes in the explorer leave your working copy and saved runs untouched.">G7 · Simulation</small></div>
       <Find {...tools}/>
-      <div className="ex-actions"><ThemeToggle/><button className="btn" aria-label="Exit explorer" id="explore-exit"
+      <div className="ex-actions">
+        <button id="canvas-open" className="btn primary" aria-label="Open canvas"
+          title="Open canvas with pins and selection, or all G7 entities" onClick={()=>send({type:'canvas'})}>
+          <LayoutDashboard/><span>Open canvas</span>
+        </button><ThemeToggle/><button className="btn" aria-label="Exit explorer" id="explore-exit"
         onClick={()=>send({type:'exploreExit'})}><X/><span>Exit explorer</span></button></div>
     </header>
     <main className="ex-work">

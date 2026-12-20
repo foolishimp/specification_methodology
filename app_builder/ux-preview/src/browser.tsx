@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import { Canvas } from './canvas-view.tsx'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
@@ -12,6 +13,7 @@ import { Receipt } from './handoff.ts'
 import type { ReviewCmd } from './review.ts'
 
 function Workspace({s,send}:Props){
+  if(s.canvas)return <Canvas s={s} send={send}/>
   if(s.explore)return <Explorer s={s} send={send}/>
   if(s.stack)return <><Stack s={s} send={send}/><Dialog s={s} send={send}/></>
   return <>
@@ -62,13 +64,19 @@ async function handoff({id,request}:ReviewCmd){
   }
   reply(receipt)
 }
+let playback:number|undefined
 function interpret(cmd:Cmd){
+  if(cmd.kind==='canvasTimer'||cmd.kind==='canvasStop'){
+    window.clearTimeout(playback)
+    playback=cmd.kind==='canvasTimer'?window.setTimeout(()=>send({type:'canvasTick',token:cmd.token}),cmd.delay):undefined
+    return
+  }
   if(cmd.kind==='handoff'){void handoff(cmd);return}
   if(cmd.kind==='focus'){
     const el=document.getElementById(cmd.target.replace(/^stack-layer-/, 'scene-layer-'))
     const fallback=cmd.target==='drafts-button'?'mobile-menu':'heading'
     const target=el?.getClientRects().length?el:document.getElementById(fallback)
-    if(cmd.target==='heading'||cmd.target.startsWith('stack-layer-'))window.scrollTo(0,0)
+    if(cmd.target==='heading'||cmd.target==='canvas-heading'||cmd.target.startsWith('stack-layer-'))window.scrollTo(0,0)
     target?.focus({preventScroll:true})
     target?.scrollIntoView({block:'nearest',inline:'nearest'})
     if(target instanceof HTMLInputElement)target.select()
@@ -83,6 +91,17 @@ function interpret(cmd:Cmd){
 }
 window.addEventListener('storage',e=>{if(!e.key||e.key===storageKey)send({type:'changed'})})
 window.addEventListener('keydown',e=>{
+  if(state.canvas){
+    if(e.defaultPrevented)return
+    if(e.key==='Escape'){
+      e.preventDefault()
+      send(state.canvas.compose?{type:'canvasComposer',open:false}:{type:'canvasExit'})
+    }else if(!state.canvas.compose&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault()
+      send({type:'canvasSearch'})
+    }
+    return
+  }
   if(state.explore){
     if(e.key==='Escape'){
       e.preventDefault()
@@ -106,13 +125,18 @@ window.addEventListener('keydown',e=>{
     else send({type:'focusSearch'})
   }
 })
-// Direct entry defers the ordinary library read until the user leaves Explore.
-if(location.hash==='#explore')send({type:'explore'})
+// Direct entry into either study defers the library read to the ordinary workspace.
+function route(){
+  const hash=location.hash
+  if(state.canvas&&hash!=='#canvas')send({type:'canvasExit'})
+  if(hash==='#canvas'||hash==='#explore'){
+    if(!state.explore)send({type:'explore'})
+    if(hash==='#canvas'&&state.explore)send({type:'canvas'})
+  }else if(state.explore)send({type:'exploreExit'})
+}
+if(location.hash==='#explore'||location.hash==='#canvas')route()
 else {
   send({type:'start'})
   if(location.hash==='#stack')send({type:'stack'})
 }
-window.addEventListener('hashchange',()=>{
-  if(location.hash==='#explore')send({type:'explore'})
-  else if(state.explore)send({type:'exploreExit'})
-})
+window.addEventListener('hashchange',route)
