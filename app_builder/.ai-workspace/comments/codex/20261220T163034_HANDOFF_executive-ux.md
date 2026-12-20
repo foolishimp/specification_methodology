@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · local test ticket · frame UX-E1, revision 4
-- **Updated** 2026-12-20T18:34:55+11:00
+- **Status** Open · G7 exploration study · frame UX-E1, revision 5
+- **Updated** 2026-12-20T19:45:48+11:00
 
 ## Summary
 
@@ -120,6 +120,16 @@ Under the [local evidence root](#managed-run), see `steel/adapter/` for `journey
 
 **B-001-F3 and F5.** UX-W6 corrected the proposal status. Separately, UX-W6b at `aee1559f24a83d89137b35bdc612a16699f73893` passed 46 Node checks and nine browser journeys. The damaged-run reproduction retained the draft, archived the exact original bytes and restored writing. See `steel/ui-b/dom-after.log` and `steel/ui-b/SHA256SUMS`. Fable retains both rechecks.
 
+**Target clarification for [R04, R17 and R19](../../../specification/requirements/DECISIONS.md#private-g7-test-target) · B-003-F2.** The Executive’s earlier allowance was at most one expressly confirmed ticket per isolated test target for the reviewed original G7 run. UX-W12 verified the following separation under the [local evidence root](#managed-run). No new write is authorised.
+
+| Target | Revision, evidence and boundary |
+|---|---|
+| `steel/adapter/browser` | The disposable UX-W6 and UX-W5 proof above used its single ticket. The receipt identifies run 1 and `261220-165328-e54a-implement-the-g7-gas`. |
+| `steel/user-target` | The earlier main service on 4176 at `17f7c1c0bd1fb13044fa0f77892b6fa924af4ee0` used this separate, initially empty target. UX-W12 verified no target change. See `steel/landing/4176.json` and `steel/landing/return.json`. The served page had SHA-256 `d77bc3c28942f1f29e9c65e1a2a940ea69aacbfd1a3136b72dd37489d491bf1e`. |
+| Disconnected | The B and A comparison services on 4177 and 4178 and the Explore study on 4180 have no ticket route. |
+
+B-002-F2 remains open on the opt-in route. A generic failure does not establish whether submission occurred. Inspect the original board before any further action.
+
 ### Stack comparison and delivery
 
 **20 December 2026 · UX-W8 through W12.** The owner asked to keep the cards, inspect a layered 3D world model in 2D and return, compare alternatives and work in the main VS Code workspace. [A](http://127.0.0.1:4178/) preserves `6ba318f9d03da65af057b57d6e412f2d41b3887c` on `poc/app-builder-a`. [B](http://127.0.0.1:4177/#stack) adds the stack, theme and local scenario forks on `poc/app-builder-b-stack`. The integration Writer owns delivery of B to main. Both comparison servers keep Builder disconnected. See the [walkthrough](../../../README.md#compare-the-two-previews).
@@ -127,6 +137,12 @@ Under the [local evidence root](#managed-run), see `steel/adapter/` for `journey
 The UI Writer verified six [stack cases](../../../ux-preview/tests/stack.mjs), 46 Node checks and 13 browser and palette checks on the combined stack before scenario integration. Under the [evidence root](#managed-run), `steel/stack/W9-proof.SHA256SUMS`, `stack-checks.log`, `overview.png` and `layer.png` identify that observation. Check the integrated subject separately. Some scene contrast checks were inconclusive. Formal design, accessibility, commissioning and release remain open.
 
 **Independent QA B-002 on main, severity 4 for each finding.** The Builder integration owner retains F1 and F2. [The handoff instructions](../../../README.md#create-one-local-test-ticket) identify the single qualifying installation and the independent board check needed when a generic failure conceals the cause. F3 belongs to the Executive. The [register](../../../specification/requirements/DECISIONS.md#private-g7-test-target) records the prior limited allowance, evidence and residuals. Fable retains its findings and recheck. These handoff findings do not block the disconnected comparison.
+
+### Explore the G7 example
+
+**20 December 2026 · UX-W14 through UX-W16.** Under the original ticket the Executive selected a read-only [orientation study](../../../README.md#explore-the-g7-example). Test whether arranging the same entities by relationship or date makes it easier to separate a change in knowledge from a change in the business calendar. The study uses a fresh G7 sample. Persistence remains undecided.
+
+The [coverage update](../../../contracts/preview/COVERAGE.md#explore-the-g7-example) distinguishes the earlier stack, palette and fork evidence requested in B-003-F1 from this increment. Under `steel/explore-model/`, `SHA256SUMS` identifies the six interaction files and `node.log` records 56 passing checks. The combined source list in `steel/explore-landing/final/SHA256SUMS` has SHA-256 `1e195350b5e6b00ff63618efb31b2f201a3ee9b2625bb5f76f278cedd2f8399d`. Its four logs (`unit.log`, `browser.log`, `explorer.log`, `bridge.log`) record 119 passing checks across 56 Node, 53 existing browser, seven Explorer and three isolated handoff cases. Separately, `steel/explore-view/final-checks.log` and `verification.log` cover 180 layouts and three walkthroughs. These are Writer observations. Fable retains the independent recheck of both low-priority record findings. No scope, acceptance or Builder decision changes.
 
 ## Recommended Action
 

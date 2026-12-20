@@ -2,6 +2,22 @@
 
 The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 29 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
 
+## Explore the G7 example
+
+The [read-only study](../../ux-preview/DESIGN.md#explore-the-g7-example) exercises publication and evidence, shared identity and keyboard navigation. Five [model checks](../../ux-preview/tests/explore.test.ts) passed alongside the previous 51 Node checks. They follow direct and indirect links to one entity, navigate history, retain pins, vary all eight cutoff and calendar combinations, reject invalid changes and restore the original workspace with no write command. This is partial evidence for REQ-MODEL-001, REQ-COMPOSE-004 and REQ-UX-001/004.
+
+The [browser journeys](../../ux-preview/tests/explorer.mjs) target the same records across Map and Calendar, launcher and search focus, saved-run isolation, narrow layouts and accessibility under REQ-UX-003. All seven passed. After a 320-pixel overflow was corrected, Map and Calendar fit at 320, 390 and 1280 pixels. The sampled axe checks reported no violations or inconclusive rules on those views. The [combined evidence](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#explore-the-g7-example) records 119 checks on the frozen source. Broader model selection, real source permissions, open-ended graph traversal, manual accessibility and evidence that users understand the distinctions remain open.
+
+## Stack, theme and scenario comparison
+
+At `17f7c1c0bd1fb13044fa0f77892b6fa924af4ee0`, 51 Node checks and 53 offline browser checks passed. Three separate private handoff checks passed on disposable targets. These are the [stack checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#stack-comparison-and-delivery) results before Explore. The earlier 79 checks below belong to their original snapshot.
+
+| Interaction and partial requirement coverage | Observed check | Still open |
+|---|---|---|
+| Inspect the hierarchy · REQ-MODEL-001, REQ-UX-001/003 | [Stack](../../ux-preview/tests/stack.mjs) opens the eight source cards by layer, checks the inspected revision and restores selection, camera and focus on return. | Verify new hierarchies, access limits and semantic changes to shared sources. |
+| Choose a palette · REQ-UX-003 | [Theme](../../ux-preview/tests/theme.mjs) checks keyboard operation, system defaults, explicit selection across reload, denied storage, mobile reachability and sampled contrast. | Resolve inconclusive contrast observations and manually check the full keyboard and reading order. |
+| Compare two runs · REQ-RUN-001/002, REQ-UX-004 | [Fork replay](../../ux-preview/tests/experiment.test.ts) preserves A, blocks ticket eligibility and rejects bad links. The [keyboard journey](../../ux-preview/tests/experiment.mjs) restores a named B at $4,500 next to A at $4,250. [Compare runs](../../ux-preview/tests/browser.mjs) shows the first differing step. | Replay the first divergence for arbitrary authored flows, external inputs and interrupted comparisons. |
+
 ## Local test ticket · 20 December 2026
 
 [Run the handoff](../../README.md#create-one-local-test-ticket) with a saved G7 baseline. The [browser journey](../../ux-preview/tests/handoff-browser.mjs) covers review, cancellation, a single submission and receipt recovery. The [Executive checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) identifies the observed ticket and evidence.

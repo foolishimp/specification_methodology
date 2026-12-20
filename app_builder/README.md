@@ -2,9 +2,9 @@
 
 STDO App Builder lets a process owner define how people and software work together, try the process on a small example and decide what to build. **World Model Manager** exposes the algorithms and evidence of peer world models. **App Builder** combines them into a process, applies rules and compares ways of doing the work. The proposed Product uses one STDO Builder for both workflows.
 
-Use the [local preview](#try-the-local-preview) to trace a gas delivery into App Builder and compare simulated outcomes. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
+Start with [Explore](#explore-the-g7-example) to trace a gas delivery on a map or calendar. The [local preview](#try-the-local-preview) also lets you compare saved scenarios in App Builder. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
 
-The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
+The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#explore-the-g7-example) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
 
 | Read | Use it for |
 |---|---|
@@ -27,10 +27,10 @@ cd ux-preview
 npm ci
 npm run build
 unset STDO_G7_SANDBOX
-PORT=4176 npm start
+PORT=4180 npm start
 ```
 
-Open [the local preview](http://127.0.0.1:4176/) and stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` directly. Drafts and saved runs use this browser's local storage. Return to the same address and browser profile to reopen them. If the browser restricts storage for local files, use the local server.
+Open [the disconnected preview](http://127.0.0.1:4180/) and stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` directly. Drafts and saved runs use this browser's local storage. Return to the same address and browser profile to reopen them. If the browser restricts storage for local files, use the local server.
 
 1. In **World Model Manager**, open **Price fixings** at revision A. Inspect the publication times in **Evidence**.
 2. In **App Builder**, choose **Run & save** at the original 16:00 UTC cutoff. Look for USD 4,250.00 due Tuesday 10 March. Follow the fixing back to the manager.
@@ -38,11 +38,19 @@ Open [the local preview](http://127.0.0.1:4176/) and stop the server with Ctrl+C
 
 If a saved run fails replay in a readable library, drafts remain available read-only. **Restore writing** archives the original in this browser and keeps verified records active. Unknown formats still disable writes.
 
+### Explore the G7 example
+
+Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4180/#explore). This read-only example starts from the original inputs, even if you were editing a different scenario. **Exit explorer** returns to that work.
+
+1. Search for **Buyer B** with Ctrl+K or ⌘K. Follow **receives** to **Delivery G7** and select **Pin**. Follow **priced by** to **Price fixing**. Inspect **Algorithm** and **Evidence**.
+2. Switch from **Map** to **Calendar**. The same delivery stays in **My context**. At 16:00 UTC, FX-01 gives $4,250 due Tuesday 10 March. The 16:05 correction was too late.
+3. Change **Knowledge cutoff** to 16:10 for $4,500. Choose **Calendar revision B** for Monday 9 March. Select **Monday coverage unknown** to see the date become unknown and review stop. The amount stays $4,500.
+
 ### Compare the two previews
 
-Open [A · original cards](http://127.0.0.1:4178/) and [B · world model stack](http://127.0.0.1:4177/#stack) side by side. A is the `poc/app-builder-a` fork at `6ba318f9d`. B comes from `poc/app-builder-b-stack` and is the version for the main VS Code workspace. Each address has its own browser storage.
+Open [A · original cards](http://127.0.0.1:4178/) and [B · world model stack](http://127.0.0.1:4177/#stack) side by side. A is the `poc/app-builder-a` fork at `6ba318f9d`. B comes from `poc/app-builder-b-stack` and preserves the stack and scenario comparison before Explore. Each address has its own browser storage.
 
-With dependencies installed, these commands start B from the repository root.
+With dependencies installed, these commands start B from the root of its worktree.
 
 ```sh
 cd app_builder/ux-preview
@@ -59,9 +67,9 @@ In VS Code, follow [the browser entry](ux-preview/src/browser.tsx), [stack contr
 
 ### Create one local test ticket
 
-The offline page and the default server stay disconnected. **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
+The offline page and ports 4177, 4178 and 4180 stay disconnected. The earlier service on 4176 has a [separate private target](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
 
-To enable the handoff, stop the default server. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
+Use the existing target only for its intended test. The launch example below assumes port 4176 is free. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
 
 ```sh
 export STDO_PREFIX=/absolute/path/to/private/preview
@@ -79,7 +87,7 @@ PORT=4176 npm start
 From `ux-preview/` after `npm ci`, run the offline suite without a server. Install Playwright Chromium once with `npx playwright install chromium` if needed. To use an existing Chromium executable, set `export CHROMIUM_PATH=/absolute/path/to/chrome-headless-shell` in the shell running the checks.
 
 ```sh
-npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs tests/stack.mjs tests/theme.mjs tests/experiment.mjs
+npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs tests/stack.mjs tests/theme.mjs tests/experiment.mjs tests/explorer.mjs
 ```
 
 For the opt-in tests, keep `STDO_PREFIX` set as above and run `node --test tests/bridge.mjs tests/handoff-browser.mjs`. These tests create separate disposable workspaces under the system temporary directory.
