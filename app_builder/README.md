@@ -2,9 +2,9 @@
 
 STDO App Builder lets a process owner define how people and software work together, try the process on a small example and decide what to build. **World Model Manager** exposes the algorithms and evidence of peer world models. **App Builder** combines them into a process, applies rules and compares ways of doing the work. The proposed Product uses one STDO Builder for both workflows.
 
-Start with [Explore](#explore-the-g7-example) to trace a gas delivery on a map or calendar. The [local preview](#try-the-local-preview) also lets you compare saved scenarios in App Builder. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
+Start with the [G7 canvas](#compose-a-payable) to turn a price and a settlement date into a proposed payment. The [local preview](#try-the-local-preview) also lets you [explore the evidence](#explore-the-g7-example) and compare saved scenarios. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
 
-The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#explore-the-g7-example) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
+The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#canvas-authoring) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
 
 | Read | Use it for |
 |---|---|
@@ -27,10 +27,23 @@ cd ux-preview
 npm ci
 npm run build
 unset STDO_G7_SANDBOX
-PORT=4180 npm start
+PORT=4181 npm start
 ```
 
-Open [the disconnected preview](http://127.0.0.1:4180/) and stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` directly. Drafts and saved runs use this browser's local storage. Return to the same address and browser profile to reopen them. If the browser restricts storage for local files, use the local server.
+Open the [disconnected canvas](http://127.0.0.1:4181/#canvas). Stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` and add `#canvas` to the address.
+
+### Compose a payable
+
+1. In **Entities**, drag a card or move it with the arrow keys. In **Algorithms**, set **Result** to **Price fixing**. Choose **16:10**, then **Compose**. Name it *Late quote* and choose **Create draft**.
+2. In App Builder under **Canvas drafts**, choose **New canvas**. Select **Settlement date** and calendar **B**. Compose it as *Monday open*.
+3. Choose **Combine** for those two drafts. In **Simulation**, choose **Play** or move the slider to the end. One G7 confirmation supplies both branches. The payable is $4,500 due Monday 9 March.
+4. Switch the cutoff to **16:00** and replay. The amount falls to $4,250 and Monday stays the same. Compose a third draft or choose **App Builder** to return without keeping the change. **Reopen** either source to check its original inputs.
+
+**Canvas drafts last only until you reload or close this tab.** They cannot create tickets. You can also choose **Open canvas** in [Explore](#explore-the-g7-example) to start from your pins, selected entity and assumptions. With no pins or selection you get all seven entities. Use **Add required** for missing inputs. **Exit canvas** returns to the originating view.
+
+### Compare saved runs
+
+Open the [ordinary workspace](http://127.0.0.1:4181/). Model drafts and saved runs use browser storage for this address and profile. Use the local server if the browser restricts storage for local files.
 
 1. In **World Model Manager**, open **Price fixings** at revision A. Inspect the publication times in **Evidence**.
 2. In **App Builder**, choose **Run & save** at the original 16:00 UTC cutoff. Look for USD 4,250.00 due Tuesday 10 March. Follow the fixing back to the manager.
@@ -40,7 +53,7 @@ If a saved run fails replay in a readable library, drafts remain available read-
 
 ### Explore the G7 example
 
-Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4180/#explore). This read-only example starts from the original inputs, even if you were editing a different scenario. **Exit explorer** returns to that work.
+Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4181/#explore). This read-only example starts from the original inputs, even if you were editing a different scenario. **Exit explorer** returns to that work.
 
 1. Search for **Buyer B** with Ctrl+K or ⌘K. Follow **receives** to **Delivery G7** and select **Pin**. Follow **priced by** to **Price fixing**. Inspect **Algorithm** and **Evidence**.
 2. Switch from **Map** to **Calendar**. The same delivery stays in **My context**. At 16:00 UTC, FX-01 gives $4,250 due Tuesday 10 March. The 16:05 correction was too late.
@@ -48,7 +61,7 @@ Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4180/#exp
 
 ### Compare the two previews
 
-Open [A · original cards](http://127.0.0.1:4178/) and [B · world model stack](http://127.0.0.1:4177/#stack) side by side. A is the `poc/app-builder-a` fork at `6ba318f9d`. B comes from `poc/app-builder-b-stack` and preserves the stack and scenario comparison before Explore. Each address has its own browser storage.
+Open [A · original cards](http://127.0.0.1:4178/) and [B · world model stack](http://127.0.0.1:4177/#stack) side by side. A is the `poc/app-builder-a` fork at `6ba318f9d`. B comes from `poc/app-builder-b-stack` and preserves the stack and scenario comparison before Explore. The [earlier Explore study](http://127.0.0.1:4180/#explore) at `754d04b10` predates canvas authoring. Each address has its own browser storage.
 
 With dependencies installed, these commands start B from the root of its worktree.
 
@@ -67,7 +80,7 @@ In VS Code, follow [the browser entry](ux-preview/src/browser.tsx), [stack contr
 
 ### Create one local test ticket
 
-The offline page and ports 4177, 4178 and 4180 stay disconnected. The earlier service on 4176 has a [separate private target](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
+The offline page and ports 4177, 4178, 4180 and 4181 stay disconnected. The earlier service on 4176 has a [separate private target](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
 
 Use the existing target only for its intended test. The launch example below assumes port 4176 is free. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
 
@@ -87,7 +100,7 @@ PORT=4176 npm start
 From `ux-preview/` after `npm ci`, run the offline suite without a server. Install Playwright Chromium once with `npx playwright install chromium` if needed. To use an existing Chromium executable, set `export CHROMIUM_PATH=/absolute/path/to/chrome-headless-shell` in the shell running the checks.
 
 ```sh
-npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs tests/stack.mjs tests/theme.mjs tests/experiment.mjs tests/explorer.mjs
+npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs tests/stack.mjs tests/theme.mjs tests/experiment.mjs tests/explorer.mjs tests/canvas.mjs
 ```
 
 For the opt-in tests, keep `STDO_PREFIX` set as above and run `node --test tests/bridge.mjs tests/handoff-browser.mjs`. These tests create separate disposable workspaces under the system temporary directory.

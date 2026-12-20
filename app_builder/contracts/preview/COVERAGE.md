@@ -2,6 +2,18 @@
 
 The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 29 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
 
+## Canvas authoring
+
+The [G7 canvas](../../ux-preview/DESIGN.md#canvas-authoring) adds partial evidence for three journeys. See the [Executive checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#canvas-authoring) for the observed checks.
+
+| Journey | Local evidence | Still open |
+|---|---|---|
+| Context and dependencies · REQ-MODEL-001, REQ-UX-001/003 | [Browser checks](../../ux-preview/tests/canvas.mjs) follow Explorer pins into a movable canvas, add missing inputs and restore a saved view. | Test with users, assistive technology and real access restrictions. |
+| Application revision · REQ-FLOW-001/002, REQ-COMPOSE-003/004 | [Model checks](../../ux-preview/tests/canvas.test.ts) validate one price and date pairing, one G7 confirmation, source integrity and editing a copy. | Author arbitrary bindings, verify units and authority, then reopen a durable revision. |
+| Scenario and run · REQ-RUN-001/002/003 | [Playback checks](../../ux-preview/tests/canvas.test.ts) isolate five results, reject stale ticks and preserve known values at a stop. | Verify external clocks, real scheduling, interruptions and recovery beyond this tab. |
+
+All eight [model tests](../../ux-preview/tests/canvas.test.ts) and seven [canvas browser tests](../../ux-preview/tests/canvas.mjs) passed within the 134-check run. At 1280 pixels in light mode, 390 in dark and 320 in light, axe reported no violations. Text contrast over graphics remained inconclusive in Entities and Algorithms. Supplemental opaque colour samples had a minimum ratio of 5.14:1. These samples leave full accessibility evaluation open.
+
 ## Explore the G7 example
 
 The [read-only study](../../ux-preview/DESIGN.md#explore-the-g7-example) exercises publication and evidence, shared identity and keyboard navigation. Five [model checks](../../ux-preview/tests/explore.test.ts) passed alongside the previous 51 Node checks. They follow direct and indirect links to one entity, navigate history, retain pins, vary all eight cutoff and calendar combinations, reject invalid changes and restore the original workspace with no write command. This is partial evidence for REQ-MODEL-001, REQ-COMPOSE-004 and REQ-UX-001/004.

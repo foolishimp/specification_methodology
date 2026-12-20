@@ -3,12 +3,12 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · G7 exploration study · frame UX-E1, revision 5
-- **Updated** 2026-12-20T19:45:48+11:00
+- **Status** Open · G7 canvas authoring · frame UX-E1, revision 6
+- **Updated** 2026-12-20T22:43:37+11:00
 
 ## Summary
 
-**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The current test is whether a process owner can follow a claim through its source model, see how it affects an application revision and compare people and machines doing the work. The [local preview](../../../README.md#try-the-local-preview) exercises part of that path. The owner retains the formal decisions presented by Builder.
+**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The current test is whether a process owner can follow a claim through its source model, see how it affects an application revision and compare people and machines doing the work. The [canvas study](#canvas-authoring) tests the path from context to an editable composition. The owner retains the formal decisions presented by Builder.
 
 **At the [second checkpoint](#second-checkpoint)** the repaired G7 preview passed 79 automated checks. The technical recheck found no remaining defect on the comparison paths it examined. The [managed run](#managed-run) awaits the owner's decision on the sequence of work. The [first returns](#executive-decisions-and-returns) retain the original observations and assignments.
 
@@ -126,7 +126,7 @@ Under the [local evidence root](#managed-run), see `steel/adapter/` for `journey
 |---|---|
 | `steel/adapter/browser` | The disposable UX-W6 and UX-W5 proof above used its single ticket. The receipt identifies run 1 and `261220-165328-e54a-implement-the-g7-gas`. |
 | `steel/user-target` | The earlier main service on 4176 at `17f7c1c0bd1fb13044fa0f77892b6fa924af4ee0` used this separate, initially empty target. UX-W12 verified no target change. See `steel/landing/4176.json` and `steel/landing/return.json`. The served page had SHA-256 `d77bc3c28942f1f29e9c65e1a2a940ea69aacbfd1a3136b72dd37489d491bf1e`. |
-| Disconnected | The B and A comparison services on 4177 and 4178 and the Explore study on 4180 have no ticket route. |
+| Disconnected | The B and A comparison services on 4177 and 4178 and the Explore and Canvas studies on 4180 and 4181 have no ticket route. |
 
 B-002-F2 remains open on the opt-in route. A generic failure does not establish whether submission occurred. Inspect the original board before any further action.
 
@@ -143,6 +143,12 @@ The UI Writer verified six [stack cases](../../../ux-preview/tests/stack.mjs), 4
 **20 December 2026 · UX-W14 through UX-W16.** Under the original ticket the Executive selected a read-only [orientation study](../../../README.md#explore-the-g7-example). Test whether arranging the same entities by relationship or date makes it easier to separate a change in knowledge from a change in the business calendar. The study uses a fresh G7 sample. Persistence remains undecided.
 
 The [coverage update](../../../contracts/preview/COVERAGE.md#explore-the-g7-example) distinguishes the earlier stack, palette and fork evidence requested in B-003-F1 from this increment. Under `steel/explore-model/`, `SHA256SUMS` identifies the six interaction files and `node.log` records 56 passing checks. The combined source list in `steel/explore-landing/final/SHA256SUMS` has SHA-256 `1e195350b5e6b00ff63618efb31b2f201a3ee9b2625bb5f76f278cedd2f8399d`. Its four logs (`unit.log`, `browser.log`, `explorer.log`, `bridge.log`) record 119 passing checks across 56 Node, 53 existing browser, seven Explorer and three isolated handoff cases. Separately, `steel/explore-view/final-checks.log` and `verification.log` cover 180 layouts and three walkthroughs. These are Writer observations. Fable retains the independent recheck of both low-priority record findings. No scope, acceptance or Builder decision changes.
+
+### Canvas authoring
+
+**20 December 2026 · UX-W17 through UX-W19.** Following the owner’s direction on the original ticket, test whether an author can distinguish arranging a context from defining a result, then explain the result by stepping through its dependencies. Use the [canvas on 4181](../../../README.md#compose-a-payable) to compose a price and a date in App Builder, vary the payable and reopen the unchanged sources. This is one G7 pairing in one tab. Persistence, wider composition and user evaluation remain open. The [earlier exploration](#explore-the-g7-example), saved runs and opt-in test ticket remain separate.
+
+The source manifest `steel/canvas-landing/final/SHA256SUMS` has SHA-256 `3bb167d241478c5de0ec4233bdf98f30da8001b55812860228a7760bafcb09aa`. The 48-file subject passed 134 checks across 64 Node, 60 prior browser, seven canvas and three isolated handoff cases. See `unit.log`, `browser.log`, `canvas.log`, `bridge.log` and `color.log` there for results and the [contrast limits](../../../contracts/preview/COVERAGE.md#canvas-authoring). Separately, `steel/canvas-view/checks.log` records 87 layout samples. The [bounded evaluator](../../../ux-preview/src/trade.ts) reproduced the full G7 results for 69,120 plans against `754d04b10` in `steel/canvas-model/compare.log`. These are Writer observations. Delivery and independent QA continue. The managed decision is unchanged.
 
 ## Recommended Action
 
