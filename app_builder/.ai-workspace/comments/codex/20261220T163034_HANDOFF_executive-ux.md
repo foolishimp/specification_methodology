@@ -150,6 +150,8 @@ The [coverage update](../../../contracts/preview/COVERAGE.md#explore-the-g7-exam
 
 The source manifest `steel/canvas-landing/final/SHA256SUMS` has SHA-256 `3bb167d241478c5de0ec4233bdf98f30da8001b55812860228a7760bafcb09aa`. The 48-file subject passed 134 checks across 64 Node, 60 prior browser, seven canvas and three isolated handoff cases. See `unit.log`, `browser.log`, `canvas.log`, `bridge.log` and `color.log` there for results and the [contrast limits](../../../contracts/preview/COVERAGE.md#canvas-authoring). Separately, `steel/canvas-view/checks.log` records 87 layout samples. The [bounded evaluator](../../../ux-preview/src/trade.ts) reproduced the full G7 results for 69,120 plans against `754d04b10` in `steel/canvas-model/compare.log`. These are Writer observations. Delivery and independent QA continue. The managed decision is unchanged.
 
+**20 December 2026 · UX-W19c.** The canvas now distinguishes the G7 delivery day from the payable’s due date. All 134 checks passed again for `steel/canvas-landing/copy/SHA256SUMS` (SHA-256 `c457914cec7bf0bc7ebe258341e97151d45f1ca4c8a69a6457f1ce54fd6ee019`). See `mappings.png` there for the inputs and operations shown on port 4181.
+
 ## Recommended Action
 
 **UX-W3 return to the Executive** · `candidate_ready` for the initial record and managed observations only. Evidence in `managed/documentation-check.json` covers the two edited pages, local links, requirement counts, original ticket digest and commands. The native check covers the declared surfaces alone. The preview and whole Product remain open.

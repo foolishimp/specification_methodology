@@ -173,7 +173,7 @@ function Scope({s,c,draft}:{s:State;c:CanvasState;draft?:Composition}){
           {result?.key==='review'&&'Simulated · '}{result?.value??(stopped?'Not reached':'Pending')}</span></li>
     })}</ol>
     <h4>Mappings</h4>
-    {edges.map(r=><p key={r.from+'-'+r.to}>{titles[r.from]} {r.verb} {titles[r.to]}</p>)}
+    {edges.map(r=><p key={r.from+'-'+r.to}>{r.input} → {publication(pinFor(p,r.to)).operation}</p>)}
     {!!excluded.length&&<p>Outside this result · {names(excluded)}</p>}
   </div>
 }

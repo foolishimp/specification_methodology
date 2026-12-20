@@ -9,16 +9,17 @@ export type Target=typeof targets[number]
 export type Point={x:number;y:number}
 export type Layer='entities'|'algorithms'|'simulation'
 export type Sources={fixing:number;calendar:number}
+type Binding=Relation&{to:Target;input:string}
 export type CanvasState={
   ids:EntityId[];selected?:EntityId;layer:Layer;target:Target;query:string
   poses:Record<EntityId,Point>;pan:Point;zoom:number
   plan:Plan;cursor:number;playing:boolean;name:string;compose:boolean;sources?:Sources
 }
 export type Composition={
-  id:number;name:string;target:Target;required:EntityId[];edges:Relation[]
+  id:number;name:string;target:Target;required:EntityId[];edges:Binding[]
   pins:Pin[];steps:Step[];canvas:CanvasState
 }
-export type Bound={pins:Pin[];required:EntityId[];missing:EntityId[];edges:Relation[];steps:Step[];valid:boolean}
+export type Bound={pins:Pin[];required:EntityId[];missing:EntityId[];edges:Binding[];steps:Step[];valid:boolean}
 export type CanvasEvent={key:Key;title:string;operation:string;time?:string}
 export type CanvasCmd={kind:'canvasTimer';token:number;delay:number}|{kind:'canvasStop'}
 export type CanvasMsg=
@@ -41,15 +42,15 @@ const positions:Record<EntityId,Point>={
 
 // Operational dependencies are independent of card placement and browsing links.
 // The review card includes the separate capacity and handover operations.
-const inputs:readonly Relation[]=[
-  {from:'buyer',to:'delivery',verb:'identifies',reverse:'received by'},
-  {from:'delivery',to:'fixing',verb:'supplies day',reverse:'for day of'},
-  {from:'hub',to:'fixing',verb:'matches hub',reverse:'quoted at'},
-  {from:'delivery',to:'calendar',verb:'starts on',reverse:'counts from'},
-  {from:'delivery',to:'amount',verb:'supplies quantity',reverse:'uses quantity from'},
-  {from:'fixing',to:'amount',verb:'prices',reverse:'priced by'},
-  {from:'calendar',to:'amount',verb:'dates',reverse:'dated by'},
-  {from:'amount',to:'review',verb:'hands off',reverse:'checks'}
+const inputs:readonly Binding[]=[
+  {from:'buyer',to:'delivery',verb:'identifies',reverse:'received by',input:'Buyer ID · Buyer B'},
+  {from:'delivery',to:'fixing',verb:'supplies day',reverse:'for day of',input:'G7 delivery date'},
+  {from:'hub',to:'fixing',verb:'matches hub',reverse:'quoted at',input:'Delivery location · Henry Hub'},
+  {from:'delivery',to:'calendar',verb:'supplies day',reverse:'counts from',input:'G7 delivery date'},
+  {from:'delivery',to:'amount',verb:'supplies quantity',reverse:'uses quantity from',input:'G7 confirmed quantity (MMBtu) and buyer ID'},
+  {from:'fixing',to:'amount',verb:'prices',reverse:'priced by',input:'Eligible price (USD per MMBtu)'},
+  {from:'calendar',to:'amount',verb:'dates',reverse:'dated by',input:'Settlement due date'},
+  {from:'amount',to:'review',verb:'hands off',reverse:'checks',input:'Proposed amount and due date for G7'}
 ]
 const targetsInOrder:Record<Target,Key[]>={
   delivery:['delivery'],
