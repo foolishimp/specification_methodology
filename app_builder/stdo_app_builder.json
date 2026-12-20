@@ -1,0 +1,107 @@
+{
+  "$schema": "urn:stdo:schema:product-definition:3",
+  "kind": "stdo.product-definition",
+  "product": {
+    "definition_id": "urn:stdo:product-definition:stdo-app-builder",
+    "name": "STDO App Builder",
+    "source_project": "./",
+    "bounded_context": {
+      "id": "urn:stdo-app-builder:bounded-context:main",
+      "definition": "./specification/PRODUCT.md"
+    }
+  },
+  "constitution": {
+    "stdo": {
+      "source": {
+        "repository": "https://github.com/foolishimp/specification_methodology.git"
+      },
+      "selector": "stdo://channels/3.3.2",
+      "basis": {
+        "uri": "stdo://releases/v3.3.2/",
+        "manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226"
+      },
+      "adopted": [
+        "reference-binding"
+      ]
+    },
+    "additional_authorities": [
+      "./specification/INTENT.md",
+      "./specification/PRODUCT.md"
+    ],
+    "entrypoints": [
+      {
+        "basis": "#/constitution/stdo/basis",
+        "uri": "standards/frames/bootstrap.md"
+      },
+      {
+        "basis": "#/constitution/stdo/basis",
+        "uri": "standards/SPEC_METHOD.md"
+      },
+      {
+        "basis": "#/constitution/stdo/basis",
+        "uri": "standards/REFERENCE_FRAME.md"
+      }
+    ],
+    "agent_bootstrap": {
+      "entrypoint": "standards/frames/bootstrap.md",
+      "targets": [
+        "./AGENTS.md",
+        "./CLAUDE.md"
+      ]
+    }
+  },
+  "local_constitution": {
+    "axioms": [],
+    "overrides": [],
+    "disambiguations": []
+  },
+  "reference_frame_bases": [
+    {
+      "uri": "./specification/REFERENCE_FRAME_BASIS.md",
+      "authority": [
+        "./specification/PRODUCT.md"
+      ],
+      "applies_to": [
+        "urn:stdo:product-definition:stdo-app-builder"
+      ]
+    }
+  ],
+  "what": {
+    "intent": "./specification/INTENT.md",
+    "product": "./specification/PRODUCT.md",
+    "specification": [
+      "./specification/requirements/"
+    ]
+  },
+  "how": {
+    "common": [],
+    "build_tenants": [
+      {
+        "id": "urn:stdo-app-builder:build-tenant:main",
+        "root": "./build_tenants/main/",
+        "design": [
+          "./build_tenants/main/design/#design"
+        ],
+        "implementation": [
+          "./build_tenants/main/code/#code",
+          "./build_tenants/main/tests/#tests"
+        ]
+      }
+    ]
+  },
+  "ticketing": {
+    "goals": "./specification/GOALS.md",
+    "tickets": {
+      "root": "./.ai-workspace/tickets/",
+      "lanes": {
+        "backlog": "./.ai-workspace/tickets/backlog/",
+        "active": "./.ai-workspace/tickets/active/",
+        "completed": "./.ai-workspace/tickets/completed/"
+      }
+    },
+    "comments": {
+      "root": "./.ai-workspace/comments/"
+    }
+  },
+  "composition": []
+}

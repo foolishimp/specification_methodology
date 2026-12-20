@@ -1,0 +1,130 @@
+# World Model Manager interaction study
+
+This is a provisional local implementation for the [App Builder request](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md). The Product owner asked to exercise the manager while STDO evolves. The accepted [project frame](../specification/REFERENCE_FRAME_BASIS.md) selects DESIGN_MODULE and UX. Apply the UX profile to both views, with no exemptions. This study is a candidate for design evaluation and cannot stand in for a managed build or an independent assessment. Keep it outside the build tenant until that decision. Retire or migrate the study when the managed design and implementation replace it. No promotion by accumulation.
+
+## Architectural decision
+
+The modeller needs to follow an evidence claim into a specific application and return without changing the application. Keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The browser has no capability to publish, submit, deploy or pay. This distinction keeps an incomplete draft useful while source and Builder protocols change.
+
+Use TypeScript, React for keyed keyboard-accessible views, Zod for single-source schema validation and esbuild for one portable offline page with local fonts and icons. A pure transition function and explicit command interpreter isolate browser effects. Use whole cents and fixed UTC example times. The interactive diagram is a projection of named operations with native button equivalents. No editable geometry serves as proof of a binding.
+
+```mermaid
+classDiagram
+  Catalogue "1" *-- "8" Publication
+  Publication "1" --> "1..*" Claim
+  Publication "1" --> "1..*" Entity
+  Draft --> Publication : optional base
+  Plan --> Publication : exact pins
+  Run *-- Plan : frozen inputs
+  Library *-- Draft
+  Library *-- Run
+  State *-- Library
+  State *-- Plan : working copy
+  State --> Publication : inspect
+  Update --> State
+  Update --> Cmd
+  Runtime --> Update : Msg
+  Runtime --> Cmd : interpret
+  Runtime --> Storage : read and write local library
+  View --> State : read
+```
+
+## Interaction contract
+
+The shared schemas in `src/contracts.ts` own all portable data. The catalogue supplies source identity, publication and relationships. A local draft describes a proposed contract. Edits to prose cannot introduce executable code. The bounded trial interpreter accepts only defined knobs. A stored run fixes scenario inputs and the complete ordered observations. The sample catalogue and interpreter share a storage format identity. Incompatible records are refused. The runtime validates inputs before hydrating, admitting edits or recording results. No server types are guessed.
+
+| View | State and Msg | Update and command boundary |
+|---|---|---|
+| Manager | Catalogue key, inspected revision, section, query, path, draft, comparison, focus and modal. Select, search, inspect, edit, save, discard, compare, try and return. | Read-only selection is separate from the working plan. Save and discard ask the local library to replace one snapshot. Migration makes an experiment copy. Unavailable publication has no command. |
+| App Builder | Working plan, projection, step cursor, frozen runs, recovery observations and source return. Modify, step, run, recover, reset, reopen, compare and inspect. | Run derives observations, then requests a local save. Changing parameters invalidates the working trace. Navigation and reviewing the potential deliverables issue no business command. |
+
+Both use the same State → ViewTree projection and Update taking State and Msg to State and ordered Cmd values. Browser events and host results become messages. The subscription set covers startup, keyboard navigation, dialog cancellation and changes in the local library. The interpreter owns focus, dialog lifecycle and local I/O. Save carries previous and proposed snapshots and a correlation key. Confirm by readback. Keep the last confirmed snapshot on refusal or unknown completion. Require observation before further writes on uncertainty. Re-enter via the local snapshot on restart. This is a single-user demonstration. A competing edit requires reloading the current library. No cross-device consensus is claimed.
+
+```mermaid
+sequenceDiagram
+  actor Modeller
+  participant View
+  participant Update
+  participant Runtime
+  participant Storage
+  Modeller->>View: Inspect fixing from a process path
+  View->>Update: Inspect exact model revision
+  Update-->>View: Source, evidence and return path
+  Modeller->>View: Save an edited copy
+  View->>Update: Save draft
+  Update-->>Runtime: Save correlated snapshot
+  Runtime->>Storage: Compare, write and read back
+  Runtime->>Update: Completed, absent or unknown
+  Update-->>View: Confirmed draft or recovery route
+```
+
+```mermaid
+sequenceDiagram
+  actor Author
+  participant Manager
+  participant Process
+  participant Simulation
+  Author->>Manager: Try a different pin
+  Manager->>Process: Change working copy only
+  Author->>Process: Run
+  Process->>Simulation: Bound inputs and supplied responses
+  Simulation-->>Process: Trace with eligible facts and gaps
+  Author->>Process: Inspect evidence
+  Process->>Manager: Open exact branch with return path
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Inspect
+  Inspect --> Editing: new or derive
+  Editing --> Saving: valid local snapshot
+  Saving --> Inspect: confirmed
+  Saving --> Editing: refused
+  Saving --> Uncertain: readback unavailable
+  Uncertain --> Inspect: reload confirmed records
+  Inspect --> Experiment: try copy
+  Experiment --> Experiment: revise inputs or step
+  Experiment --> Saving: store trace
+  Experiment --> Inspect: follow source
+```
+
+## Proof plan and limits
+
+Use deterministic message replay in `tests` for selection, model changes, local refusal, uncertain results and observation, plan changes, run identity and source restoration. Inject keys through state, dates and responses through example inputs. No wall clock, network responses or randomness participate in the calculation. Browser checks cover the built views, keyboard navigation, focus return, persisted copies, refusals, narrow layouts and automated accessibility checks. Use WCAG AA, landmarks, ordered headings, labelled native controls, dialog focus containment, visible focus, live status and text for all states. The [review cases](../contracts/ux/REVIEW.md) and [trade walkthrough](../specification/requirements/TRADE.md) define the comparison. Owner decisions, evaluation, runtime performance and any actual external action remain open.
+
+## Provisional implementation checkpoint
+
+The local Writer works from ticket `261220-135643-6e41-i-want-to-build` under installed STDO 3.3.2 and the owner's admitted local study `59f3bb742ad25a03b26da3c37d84b21fb50c94fac8813ecb29b702d71c0f942a`. The design decision here applies only to the preview. Requirements, the managed design, external protocols and owner decisions remain unchanged. The SDLC default was not adopted. No assessed context coverage is claimed.
+
+The process can project amounts and dates before execution. Lock and review outcomes appear only as their trace steps are reached. A saved recovery links its observation to the original run. Further inspections reopen that observation. Recovery never sends a second decision. A changed browser library requires observation before any local write. Preserve an open editor through readback and fork its contents into a new draft when another edit has changed its base. An unknown save remains pending until the requested snapshot or its predecessor is observed.
+
+The local carriers cover catalogue inspection and comparison, draft editing, G7 pin and input changes, the two views, preparation estimates, review delays, lock contention, decision recovery, saved trace comparison and a read-only build review. The sample graph has fixed branches. Arbitrary composition, publication and withdrawal, allocation of competing claims, real staffing, measurements, external requests and Builder observation remain outside this experiment. The owner and independent evaluator retain their decisions. The browser library has no server journal. Only successfully stored records survive a page reload.
+
+### Local Writer observations
+
+At the provisional checkpoint the TypeScript build produced a standalone page. Chromium exercised the current quote after the cutoff change, a lost response and repeated observation, library refresh during editing, save and focus return to the exact price branch. The page fitted 320, 375 and 1280 CSS pixels in the sampled states. Automated accessibility checks reported no violations in the sampled overview, editor, revision comparison, process and build review. These observations do not establish full keyboard or WCAG conformance. The scenario and replay suite is a separate contribution under `tests`. Its final merged results and independent assessment remain with the coordinator.
+
+## UX-R1 repair scope
+
+The four findings in the local UX-R1 review re-enter this study under the original G7 grant. The change keeps the existing typed browser library and simulated scenario inputs. The model owner retains the catalogue claim. Eligibility and availability in a particular run are separate observations. In the Manager a single alternate revision follows the inspection path until the author returns to the application, explicitly selects a revision of that model or starts another comparison. Only migration changes the working pin. A comparison never inherits a saved approval.
+
+A lost response reached by stepping has no saved id yet. Checking the decision record saves the interrupted trace and its observation together in one correlated snapshot. When the original is already saved, the same action adds only its observation or reopens the existing one. A denied check records the attempt and leaves the outcome unknown. Old unlinked checks remain inspectable with a warning. No original id is inferred from matching inputs.
+
+### Repair checks
+
+From `app_builder/ux-preview`, use the locked dependencies and run the following commands. Set `CHROMIUM_PATH` to a local Chromium executable when the Playwright browser is unavailable.
+
+```sh
+npm run build
+npm test
+npm run test:browser
+node --test tests/repair.mjs
+```
+
+The Writer repeated all 12 focused cases in `tests/repair.mjs` against the original G7 preview and the repaired preview. All 12 exposed a failure on the original and passed on the repair. Cases cover denied access after reopening, missing evidence at both cutoffs, incompatible and disconnected prices, cycles, both revision branches, recovery from a stepped loss, interrupted readback and preservation of an older G7.1 observation without an original run ID. The repaired build also passed 38 automated cases and 9 existing browser journeys. The browser checks use fresh offline contexts. Automated contrast was inconclusive for some nodes, with supplementary palette checks in the existing browser suite. Manual accessibility review and independent disposition remain open.
+
+## UX-R1b comparison basis
+
+The Manager follows one inspected revision along a dependency path. Opening Compare for a different input uses the current G7 working pins as the common basis of both columns. The dialog identifies those pins and the excluded preview. Each column applies only its named revision, using the same operation that creates an experiment copy. Keeping the current pin or closing the dialog restores the inspection path. An explicit copy starts with review pending. Neither navigation nor a comparison writes a run.
+
+The same repair command now runs the original 12 cases and 16 cases for UX-R1b-01. To isolate this finding after the build, run `node --test --test-name-pattern=UX-R1b-01 tests/repair.mjs`. The new cases exercise both inspection orders, all four pairs of working pins and both cutoffs. On the preceding preview 12 cases showed a wrong amount or date. In four later-cutoff comparisons the values happened to agree and the basis was missing. All 16 now pass, including cancellation, focus return, migration of the offered side and preservation of the saved run. The build, 38 non-browser tests, 9 existing browser journeys and original 12 repairs passed again. This is local Writer verification. Independent recheck remains separate.

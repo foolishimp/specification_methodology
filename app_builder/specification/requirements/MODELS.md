@@ -1,0 +1,33 @@
+# World Model Manager
+
+## REQ-MODEL-001 Discover and inspect
+
+- **Status** Active
+- **Category** Capability
+
+For every selected or proposed model, follow [teleology, epistemology and ontology](../PRODUCT.md#teleology-epistemology-and-ontology). Show its intended purpose and proposed use side by side. From a decision, reach the material claims, the evidence and authority for each, then the identities, relationships and state changes those claims describe. Follow the path back from any entity to the decisions that depend on it. A material gap must identify the unsupported conclusion and the missing evidence. Retain a partial model for inspection without asserting fitness for the proposed use.
+
+The modeller can locate a model by context, subject or operation, inspect its owner and available revisions, and open the evidence for any published object or algorithm. Show its stable source identity, validity interval, knowledge time, input and output meanings, units, preconditions, laws, declared effects, examples and unresolved facts. Mark absence explicitly. Distinguish observed evidence, supplied assumptions and derived values.
+
+For a [combined operation](COMPOSITION.md#req-compose-003-define-and-reuse-a-combined-operation), show the exposed contract and each contributing operation that the viewer may inspect. Explain any restrictions on evidence without revealing the restricted facts. Return to the exact consumer and the path from which the viewer arrived.
+
+## REQ-MODEL-002 Propose and compare revisions
+
+- **Status** Active
+- **Category** Capability
+
+A modeller can draft a model or derive a revision from an identified publication, change a contract, attach evidence, exercise an example and compare the proposed result with its predecessor. Show additions, removals, changed meanings and downstream consumers. The modeller can discard the draft or submit it to the configured model workflow. Show the submission and its checks separately from publication. If a workflow is unavailable, explain what is missing and retain the draft.
+
+## REQ-MODEL-003 Respect model authority
+
+- **Status** Active
+- **Category** Governance
+
+Only a confirmed publication from the owning workflow can be selected as published. A draft is usable in a labelled experiment. A shared name, identifier or shape never authorises a join. Keep each source's authority, evidence, validity and uncertainty visible through every mapping. Refuse use outside the declared scope. A user lacking write authority can still inspect what they can read.
+
+## REQ-MODEL-004 Keep consumer choices explicit
+
+- **Status** Active
+- **Category** Constraint / Guarantee
+
+A new publication leaves existing selections pinned. Show which applications and runs depend on each change and why. The author can keep an available pin, compare alternatives or migrate a copy. Migration invalidates affected results and their build review. Preserve demonstrably unaffected results. If impact cannot be established, label it unknown and require rechecking before use. Withdrawal blocks new use without rewriting prior evidence.

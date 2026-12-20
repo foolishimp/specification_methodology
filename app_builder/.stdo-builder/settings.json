@@ -1,0 +1,45 @@
+{
+  "definition": "stdo_app_builder.json",
+  "builder": {
+    "version": "3.3.3-dev.1",
+    "manifest_sha256": "e81f8df12429141536cb4093918b409efef3c9cb1f092cadfb735262eae68547"
+  },
+  "agents": {
+    "claude": [
+      "claude",
+      "-p",
+      "Read the activation packet at {brief}, and do the work it binds in this folder.",
+      "--permission-mode",
+      "acceptEdits",
+      "--tools",
+      "Bash,Read,Write,Edit,Glob,Grep",
+      "--allowedTools",
+      "Bash,Read,Write,Edit,Glob,Grep",
+      "--output-format",
+      "json"
+    ],
+    "sdlc-work": [
+      "codex",
+      "exec",
+      "--sandbox",
+      "workspace-write",
+      "Read the work activation packet at {brief} first. Use ./.agents/skills/stdo-sdlc/SKILL.md within that packet only. Follow the assigned role, sources, writes, checks and return route. Builder owns ticket transitions. The user makes the decisions. Never start another Builder run or an agent. Use only the Method sections named by the packet. "
+    ],
+    "sdlc-evaluation": [
+      "codex",
+      "exec",
+      "--sandbox",
+      "workspace-write",
+      "Read the evaluation activation packet at {brief} first. Use ./.agents/skills/stdo-sdlc/SKILL.md within that packet only. Follow the assigned role, sources, writes, checks and return route. Builder owns ticket transitions. The user makes the decisions. Never start another Builder run or an agent. Use only the Method sections named by the packet. Return only the assigned judgment and findings. Leave repair to a separate work step."
+    ]
+  },
+  "work": "sdlc-work",
+  "evaluation": "sdlc-evaluation",
+  "reports": {
+    "claude": {
+      "cost": "total_cost_usd",
+      "calls": "num_turns",
+      "unit": "USD"
+    }
+  }
+}

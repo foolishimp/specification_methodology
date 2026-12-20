@@ -1,0 +1,27 @@
+# Current goals
+
+## Current decision
+
+Decide whether the [Product](PRODUCT.md) and its [requirements](requirements/README.md) describe how a mixed organisation can build an application from peer world models. An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
+
+## First demonstration
+
+Use the [installed Method's answers](../STDO_ANSWERS.md) to prepare the interaction walkthrough and its evidence. For each selected model and the combined result, show the purpose, the basis for its claims and the entities and relationships it depends on. Refer general questions about modelling and execution to STDO. Keep an unsupported action unavailable and show what information is missing.
+
+Follow [one synthetic gas delivery](requirements/TRADE.md) from confirmation to a proposed payable and a simulated approval. The owner should be able to answer five questions.
+
+1. **Where did the amount and date come from?** Inspect four published model revisions, trace both results and compare a change without disturbing the original.
+2. **Who does the work?** Compare a person and a machine preparing the same case for an authorised reviewer. Follow the approval rule into its access, evidence and recovery obligations.
+3. **Can the process finish under the stated conditions?** Compare normal and degraded capacity. Use an operating system model to explain a circular wait and test a revised handover. Recover an interrupted approval without duplicating it.
+4. **What exactly would we build?** Inspect the software, human procedure, controls, evidence and outstanding checks together. Exercise revision, refusal and one owner-authorised handoff to a test target through the existing STDO Builder.
+5. **What did the hierarchy change?** Inspect the same proposed payable by business outcome and by responsibility. Expand the calculation, follow a shared input and prove that changing the view neither repeats work nor changes an approval. Change an underlying input in a copy and identify the affected results in both views.
+
+Use our installed STDO Method and UX profile to develop both surfaces through Builder. Retain reproducible tool findings separately from Product behaviour.
+
+## Challenges before expansion
+
+Use the [industry cases](requirements/USE_CASES.md) to test the vocabulary and proposed behaviour on paper. In particular, demonstrate why two adequate local plans can fail together, why resolving one risk can leave another open and why a change of grouping cannot grant authority. These cases inform the [intent](INTENT.md) and future applications. They add no second industry implementation to this demonstration.
+
+## Scope limit
+
+One private workspace, one process, a small set of example policies and bounded simulations are sufficient for this demonstration. A second domain, a general library of policy and scheduling models, production operation and deployment are outside this wave. The example supplies no authority over real trades, people or systems.

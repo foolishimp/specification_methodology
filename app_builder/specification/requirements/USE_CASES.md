@@ -1,0 +1,60 @@
+# Industry use cases
+
+The [first demonstration](TRADE.md) uses one synthetic trade. These fictional cases test the [Product definition](../PRODUCT.md) against future work. Each can be exercised separately. No case supplies an organisation's policy, a real contract specification or authority to act.
+
+## One chain from capital to returns
+
+Follow gas from a funded project through energy supply and fertiliser manufacture to an export crop. Financial services, trading and supply chain recur throughout. Each company has its own funding, owners, controls and evidence. A contract can be agreed before the goods exist. This reading order sets no global execution order.
+
+| Stage | Outcome and contributing models | Assumption to challenge |
+|---|---|---|
+| Raise capital | Financial services connects issuers, investors and lenders. Each business identifies how much equity or debt is committed, available and drawn. | A facility is approved subject to a condition. Show the planned investment and the gap in immediately usable funds separately. |
+| Agree purchases and sales | Trading records quantities, quality, pricing, currency, delivery terms and evidence. Risk assesses the proposed commitments before they are made. | A forecast is entered as a confirmed supply. Show the exposed quantity and which promise depends on it. |
+| Produce gas | Resources uses project funding for wells and gathering equipment. Production records quantity, quality, place and time. | Two systems describe the same measured delivery. Require evidence before summing or merging them. |
+| Supply energy | Energy schedules funded transport capacity and reconciles meter readings and delivery obligations. The [payable exercise](TRADE.md) fits here. | A correction arrives after the pricing cutoff. Preserve the original decision and show the result under a later cutoff. |
+| Manufacture fertiliser | Manufacturing finances plant and stock, schedules production, converts gas into product and releases lots after inspection. | A quality hold reduces usable stock. Reassess customer commitments and workload. A process model is needed to relate gas consumed to output produced. |
+| Grow grain | Primary industry draws seasonal finance for inputs, labour and equipment. A grower plans harvest and records graded yield. | Weather shortens the harvest window. Two teams need the same crew. Show which work can complete under each staffing assumption. |
+| Fulfil the commodity sale | Supply chain links a carrier, depot, silo, port and buyer. Track custody, quantity accepted and exceptions at each transfer. | A dispatch record arrives without buyer acceptance. Keep the remaining obligation visible and identify who can reconcile it. |
+| Settle the obligations | Trading and financial services reconcile deliveries, invoices, receipts and each foreign exchange obligation by currency and date. | One shipment arrives late. Identify what is missing at the FX deadline even if later receipts balance the books. |
+| Return or reinvest capital | Financial services follows operating cash, debt service, permitted distributions and funds available for another cycle. | A receivable is included as spendable cash. Expose the timing assumption and the party that can confirm settlement. |
+
+## Two promises, one lot
+
+Can local success coexist with a shortage? Trades A and B each require 100 tonnes at the same time. Both qualify for the same exclusive lot of 100 tonnes. There are no other supplies or prior claims in this exercise.
+
+1. Examine each trade independently. Each plan shows zero shortage under the assumption that the lot is free.
+2. Group the two results by team. No allocation occurs. Summing their local shortfalls would incorrectly suggest that the portfolio is covered.
+3. Select a portfolio assessment that compares all simultaneous claims against distinct usable stock. Show demand of 200 tonnes, stock of 100 tonnes and **100 tonnes uncovered**. Allocation is still undecided. Reversing display order cannot choose a winner.
+4. In a copy, supply a mandatory rule giving A priority. Show 100 tonnes assigned to A and 100 tonnes outstanding on B. The portfolio gap remains the same. Add a mandatory rule giving B priority under the same conditions. Expose the conflict and withhold the allocation.
+5. Remove the evidence that the two references identify the same lot. Neither a zero nor a 100-tonne shortfall is established without knowing whether the stock is distinct. Explain the uncertainty. Try the same experiment with one qualified person promised to two simultaneous shifts.
+
+This exercises [shared resources](COMPOSITION.md#req-compose-004-preserve-identity-quantity-and-effects) and the difference between a view and an algorithm.
+
+## Which contract is being fulfilled?
+
+Model two separate strategies. In one, an open short futures position is intended for delivery under the selected contract. In the other, a seller uses futures to manage price exposure on a separate physical sale. For that hedge, compare the local cash price and the futures price over time. A change in their difference can leave price exposure. Keep the sale, futures position and any currency agreement separately identifiable.
+
+Use the instrument owner's actual terms before drawing conclusions about any real product. CME Group describes [product-specific delivery](https://www.cmegroup.com/articles/brochures-and-handbooks/101-overview-delivery.html) and [grain basis](https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains). The numerical tests here use invented terms.
+
+**Negative check.** Supply evidence that fulfils only the physical sale. It must not also discharge a futures or FX obligation. Where the strategy is unspecified, preserve both alternatives and withhold a claim of fulfilment.
+
+### Delivery and liquidity move separately
+
+In a fictional delivery exercise, ten open short contracts each represent 100 tonnes. A quality hold leaves nine eligible lots of that size. While all ten contracts remain open, the settlement price rises by USD 20 per tonne. Assume an immediate variation payment on that change alone, with USD 12,000 available before the deadline. This simplifies the [cash settlement of futures price changes](https://www.cmegroup.com/education/courses/clearing/what-is-clearing).
+
+| Observation | Delivery shortfall | Cash shortfall | Decision boundary |
+|---|---:|---:|---|
+| Only nine lots qualify and USD 20,000 is due | 100 tonnes | USD 8,000 | Operations investigates eligibility. Treasury checks the payment deadline. |
+| A replacement lot is proposed | 100 tonnes | USD 8,000 | The proposal supplies no evidence of eligibility or availability. |
+| The tenth eligible lot is confirmed free of other claims | 0 tonnes | USD 8,000 | Delivery cover is restored. No payment has been made. |
+| Another USD 8,000 becomes available in time | 0 tonnes | USD 0 | The resources now suffice. Completion still requires delivery and payment evidence. |
+
+Replay with the extra cash arriving after the deadline. The earlier funding shortfall remains in the trace. A recovered acknowledgement must correlate with the original action. Apply [risk reassessment](COMPOSITION.md#req-risk-001-assess-and-reassess-exposure) after every change.
+
+### Export sale and FX
+
+A separate exporter supplies 1,000 tonnes at USD 250 per tonne and agrees to deliver USD 250,000 for AUD on a specified date. Assume payment for accepted tonnes only and no other USD available. Only 900 tonnes have been accepted and paid for by the FX date. Show **100 tonnes still due, USD 225,000 received and a USD 25,000 funding gap**. A later receipt cannot prove timely FX settlement. Neither this exporter nor its inventory is implicitly shared with the previous exercises.
+
+## How an example changes the Product
+
+Change the price convention and the relevant domain model should change. Change which participant may approve and the applicable policy and authority must be rechecked. If the author cannot express the shared lot or trace a nested result without adding an industry-specific exception to App Builder, revisit the [composition requirements](COMPOSITION.md). A failure of the example is a reason to examine the model, mapping, policy, evidence and Product boundary before prescribing software.
