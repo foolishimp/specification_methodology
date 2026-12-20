@@ -195,6 +195,8 @@ The one-process demonstration is a proposed milestone. The owner must reconcile 
 - **Solve** — Make the demonstration an explicit milestone. Map all active requirements and UX rows to evidence or an outstanding obligation. Change the governed scope explicitly if any requirement is to be deferred.
 - **Verify** — Reconcile the 29 requirements and 15 UX rows against the [workflow](../../.stdo-builder/graph.json). A missing replay must remain visible even if the requirement name appears in code. Recheck on scope changes.
 
+**20 December 2026 · Executive delivery scope.** For the two-surface demonstration at the [B-001 review checkpoint](../../.ai-workspace/comments/codex/20261220T165252_REVIEW_fable-ux-method.md), apply the owner’s review instruction to both the UX method and the resulting experience before formal design reliance. The owner’s intended reading remains open. Revisit on clarification or a change to the governing method, target or interactions. The preview remains an intermediate milestone.
+
 ### R17 Which authority did the target act on?
 
 **Raised in review** · Builder integration owner · before enabling consequential actions · [Build authority](DELIVERY.md#req-build-001-review-the-exact-build)

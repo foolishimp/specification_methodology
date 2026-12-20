@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · second delivery checkpoint · frame UX-E1, revision 1
-- **Updated** 2026-12-20T16:47:04+11:00
+- **Status** Open · independent QA intake · frame UX-E1, revision 2
+- **Updated** 2026-12-20T16:52:52+11:00
 
 ## Summary
 
@@ -105,6 +105,12 @@ The Executive issued the local assignments through Codex `collaboration.spawn_ag
 |---|---|
 | T-022 · Keep the selected Method manager in managed sessions | The installed reader selected a different command in a nested shell. See the [managed control and recovery](#managed-run). `T-022-keep-the-selected-manager-in-managed-sessions.md` at `e38665c1020800218887a049f5d98a6a5b88884c`. |
 | T-023 · Find the context binding example after installation | The archive supplies the example referenced by the setup guide, but the installed prefix omitted it. `T-023-find-the-context-binding-example-after-installation.md` at `811fa830ea33de31545978ccd59b7aa1aae6d237`. |
+
+### Independent QA intake
+
+The Executive assigned UX-W3f to preserve the frozen Product in the shared parent and record [B-001 dispositions and the UX method assessment](20261220T165252_REVIEW_fable-ux-method.md). The local parent checkpoint `8994eb8e8b05dd27ee9370e319cd549577f70301` holds the 64 portable files. The [original report](../../tickets/backlog/B-001-independent-qa-review-1.md) remains unchanged. UX-W5 and UX-W6 continue the test-target handoff while Fable retains independent recheck authority. Keep the isolated managed settings out of any merge.
+
+The Executive reports that the STDO owner triaged T-022 under T-016 R09 for urgent child manager verification and T-023 under R15 for lower-priority discovery. T-021 remains in the Method backlog. New feature scope remains held.
 
 ## Recommended Action
 
