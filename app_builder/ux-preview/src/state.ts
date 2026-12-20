@@ -1,6 +1,7 @@
 import { Draft, Library, Plan, empty, baseline, blank, pinFor, isPin, same, unlinkedCheck, type Pin, type Key, type Field, type Run, type Fork } from './contracts.ts'
 import { details, publication } from './catalogue.ts'
 import { evaluate, sameTrace } from './trade.ts'
+import { explore, type ExploreState, type ExploreMsg } from './explore.ts'
 import { review, type ReviewCmd, type ReviewMsg, type ReviewState } from './review.ts'
 
 export const sections=['Overview','Algorithm','Evidence','Ontology','Revisions','Consumers'] as const
@@ -15,6 +16,7 @@ type Stack={
   origin:Pick<State,'page'|'pin'|'section'|'preview'|'returnId'|'query'|'draftSearch'>
 }
 export type State={
+  explore?:ExploreState
   stack?:Stack
   handoff?:ReviewState
   library:Library; storage:'reading'|'ok'|'changed'|'uncertain'|'off'|'limited';pending?:Pending;recovery?:Recovery
@@ -29,7 +31,7 @@ export const initial=(sandbox=false):State=>({
   page:'models',pin:{key:'fixing',rev:'A'},query:'',section:'Overview',plan:baseline,projection:'Outcome',
   library:empty(),storage:'reading',draftStage:0,draftChanged:false,cursor:0,notice:'',error:'',trial:340,draftSearch:false
 })
-export type Msg=ReviewMsg
+export type Msg=ReviewMsg|ExploreMsg
   | {type:'stack'}|{type:'stackExit'}|{type:'stackBack'}
   | {type:'stackSelect';index:number;focus?:boolean}|{type:'stackAngle';angle:number}
   | {type:'stackOpen';index:number;pin:Pin}
@@ -68,6 +70,20 @@ export function inspectedPlan(s:State):Plan {
 }
 const withPlan=(s:State,plan:Plan):State=>({...s,plan,cursor:0,runId:undefined,compareRun:s.fork?.from??s.runId??s.compareRun,notice:'Working copy changed. Previous runs are unchanged.'})
 export function update(state:State,m:Msg):Transition {
+  // The tour owns only its ephemeral projection. Keep the exact origin underneath it.
+  switch(m.type){
+    case 'explore':case 'exploreExit':case 'exploreSearch':case 'exploreSelect':
+    case 'exploreBack':case 'exploreForward':case 'explorePin':case 'exploreView':
+    case 'exploreQuery':case 'explorePlan':{
+      if(state.modal||state.stack||state.pending)return [state,[]]
+      const [next,commands]=explore(state.explore,m)
+      if(next===state.explore)return [state,commands]
+      const {explore:previous,...origin}=state
+      return [next?{...origin,explore:next}:origin,commands]
+    }
+  }
+  // An external library change must still invalidate stale writes on return.
+  if(state.explore&&m.type!=='changed')return [state,[]]
   const s={...state,error:'',notice:''}
   const done=(changes:Partial<State>,target?:string):Transition=>[{...s,...changes},target?[focus(target)]:[]]
   const fail=(error:string):Transition=>[{...state,error,notice:''},[]]

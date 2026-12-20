@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
 import { Dialog, Notice } from './dialogs.tsx'
@@ -11,6 +12,7 @@ import { Receipt } from './handoff.ts'
 import type { ReviewCmd } from './review.ts'
 
 function Workspace({s,send}:Props){
+  if(s.explore)return <Explorer s={s} send={send}/>
   if(s.stack)return <><Stack s={s} send={send}/><Dialog s={s} send={send}/></>
   return <>
     <Header s={s} send={send}/>
@@ -31,11 +33,13 @@ const sandbox=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&
 let state=initial(sandbox)
 const send:Send=msg=>{
   const [next,commands]=update(state,msg)
+  const startWorkspace=state.explore&&!next.explore&&next.storage==='reading'
   state=next
   flushSync(()=>root.render(<Workspace s={state} send={send}/>))
   const dialog=document.querySelector('dialog')
   if(dialog&&!dialog.open)dialog.showModal()
   for(const cmd of commands)interpret(cmd)
+  if(startWorkspace)send({type:'start'})
 }
 async function handoff({id,request}:ReviewCmd){
   const reply=(receipt:Receipt)=>send({type:'ticketReceipt',id,receipt})
@@ -79,6 +83,16 @@ function interpret(cmd:Cmd){
 }
 window.addEventListener('storage',e=>{if(!e.key||e.key===storageKey)send({type:'changed'})})
 window.addEventListener('keydown',e=>{
+  if(state.explore){
+    if(e.key==='Escape'){
+      e.preventDefault()
+      send({type:'exploreExit'})
+    }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault()
+      send({type:'exploreSearch'})
+    }
+    return
+  }
   if(state.stack&&!state.modal){
     if(e.key==='Escape'){
       e.preventDefault()
@@ -92,5 +106,13 @@ window.addEventListener('keydown',e=>{
     else send({type:'focusSearch'})
   }
 })
-send({type:'start'})
-if(location.hash==='#stack')send({type:'stack'})
+// Direct entry defers the ordinary library read until the user leaves Explore.
+if(location.hash==='#explore')send({type:'explore'})
+else {
+  send({type:'start'})
+  if(location.hash==='#stack')send({type:'stack'})
+}
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#explore')send({type:'explore'})
+  else if(state.explore)send({type:'exploreExit'})
+})
