@@ -416,3 +416,11 @@ dialog::backdrop{background:#16173059;backdrop-filter:blur(3px)}
  .dialog-body input,.dialog-body textarea{scroll-margin-top:150px;scroll-margin-bottom:115px}
 }
 .comparison-path{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#3e3475;background:#f4f1ff;border-radius:9px;font-size:13px;padding:12px 15px;margin:0 0 16px}
+.sandbox-heading h3{font-size:16px}
+.sandbox-heading .pill{color:var(--accent-dark);background:var(--soft)}
+.ticket-text,.ticket-result{padding:14px 16px;border-radius:9px;border:1px solid var(--edge);background:#f8f9fc}
+.ticket-text{white-space:pre-wrap;font-size:13px;color:#37394c}
+.ticket-result{background:#eff9f4;border-color:#d6ebe1;color:#16593f}
+.ticket-result p:last-child{margin-bottom:0}
+.target-path{font-size:12.5px;overflow-wrap:anywhere}
+.build-details summary{cursor:pointer;color:var(--accent-dark);font-weight:550}

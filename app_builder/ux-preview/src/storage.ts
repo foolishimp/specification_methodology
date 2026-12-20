@@ -13,7 +13,7 @@ export function read(store:Store):Library|undefined {
   }catch{return undefined}
 }
 
-export function observe(cmd:Exclude<Cmd,{kind:'focus'}>,store:Store):Msg{
+export function observe(cmd:Extract<Cmd,{kind:'save'|'read'}>,store:Store):Msg{
   const before=read(store)
   if(cmd.kind==='read')return {type:'loaded',data:before}
   const {request}=cmd, id=request.id

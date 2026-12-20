@@ -130,7 +130,7 @@ export function Dialog({s,send}:Props){
       {modal==='help'&&<>
         <h3>World Model Manager</h3><p>These eight synthetic models describe one gas delivery. Published means available in the sample catalogue. All times are UTC on 6 March 2026 unless marked otherwise.</p>
         <p>Use ⌘ K or Ctrl K to search. Inspect the fixing evidence, compare the two cutoffs, then try revision B in a copy. Escape closes a dialog.</p>
-        <h3>Local workspace</h3><p>This preview stores up to 100 drafts and 100 runs in this browser per address. Keep one tab open for edits. Use fictional data only. No workflow, payment or live trading system is connected.</p>
+        <h3>Local workspace</h3><p>This preview stores up to 100 drafts and 100 runs in this browser per address. Keep one tab open for edits. Use fictional data only. {s.handoff?'Build review can create one ticket in a local test target. No build or payment will run.':'No workflow, payment or live trading system is connected.'}</p>
         <h3>App Builder</h3><p>Switch views to test a service, manual preparation, reduced capacity or a lost response. Only Run &amp; save and checking the simulated decision record store a trace.</p></>}
       {(modal==='discard'||modal==='delete')&&<>
         <p>{modal==='delete'?'Delete the saved draft and any unsaved changes? The sample publication remains intact.':'The previous saved version will remain available.'}</p>

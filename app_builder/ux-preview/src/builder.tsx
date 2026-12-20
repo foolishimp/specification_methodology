@@ -3,6 +3,7 @@ import { pinFor, unlinkedCheck, type Plan } from './contracts.ts'
 import { allKeys, get } from './catalogue.ts'
 import { Cutoff, Fields, Glyph, Source } from './library.tsx'
 import { type Props, runById } from './state.ts'
+import { confirmation } from './review.ts'
 import { evaluate, firstDifference, money, noteFor, priceOptions, pricingInput, reviewOptions, initialTrace } from './trade.ts'
 
 const calendar={A:'A · Monday closed',B:'B · Monday open'}
@@ -131,11 +132,9 @@ export function CompareRuns({s,send}:Props){
     </div>)}
   </>
 }
-export function BuildReview({s}:Props){
+function BuildDetails({s}:Props){
   const p=s.plan,r=evaluate(p)
-  return <>
-    <p className="warning">No Builder target or owner grant is connected. This preview cannot commission work.</p>
-    <Fields pairs={[
+  return <Fields pairs={[
       ['Case', 'G7 · Buyer B · '+p.cutoff+' UTC · '+(s.runId?'Run '+s.runId:'Unsaved plan. Run and review the current inputs.')],
       ['Outcome',money(r.amount)+' · '+(r.due||'Unknown date')+' · '+(s.runId?r.last.value:'No saved result')],
       ['Pins',allKeys.map(k=>get(k).title+' '+pinFor(p,k).rev).join(' · ')],
@@ -146,6 +145,44 @@ export function BuildReview({s}:Props){
       ['Recovery','Release lock before waiting. Reconcile a missing response with the authorised record.'],
       ['Outstanding','Confirm mappings, target support, staffing, actual performance, permissions and acceptance checks.']
     ]}/>
+}
+
+export function BuildReview({s,send}:Props){
+  const h=s.handoff
+  if(!h)return <>
+    <p className="warning">No Builder target or owner grant is connected. This preview cannot commission work.</p>
+    <BuildDetails s={s} send={send}/>
     <button className="btn primary" disabled>Submit to Builder</button>
+  </>
+  const r=h.receipt
+  const sending=h.request?.action==='submit'
+  const confirmed=r?.state==='submitted'
+  const ready=r?.state==='ready'
+  const canSend=!!confirmation(s)
+  const status=h.request?({inspect:'Checking the test target…',prepare:'Preparing the ticket for review…',submit:'Creating the test ticket and checking the result…'})[h.request.action]:r?.message
+  return <>
+    <div className="row sandbox-heading">
+      <h3>STDO Builder</h3><span className="pill">Local test target</span>
+    </div>
+    <p role="status" className={r?.state==='unknown'||r?.state==='blocked'?'warning':''}>{status}</p>
+    {r?.target&&<p className="target-path"><b>Target</b> · {r.target}</p>}
+    {r?.state==='available'&&!h.request&&<p className="warning">Only the saved original G7 example qualifies. Reset the scenario and choose Run &amp; save, or reopen a saved original run.</p>}
+    {confirmed&&<div className="ticket-result">
+      <h3>Test ticket · {r.ticket}</h3>
+      <p>Builder returned the ticket for G7 run {r.runId}. No build was started.</p>
+      {r.runId!==s.runId&&<p>This ticket belongs to an earlier selection. The target accepts one ticket.</p>}
+    </div>}
+    {(ready||confirmed)&&<>
+      <h3>{confirmed?'Submitted text':'Proposed ticket'} · G7 run {r.runId}</h3>
+      <p className="ticket-text">{r.body}</p>
+    </>}
+    {ready&&<p>{canSend||sending?'This creates one local ticket. It cannot start work, approve a decision or issue a payment.':'The reviewed selection is stale. Reopen the saved run and review it again.'}</p>}
+    {!confirmed&&<details className="build-details"><summary>Current plan and outstanding checks</summary><BuildDetails s={s} send={send}/></details>}
+    <div className="dialog-actions">
+      <button className="btn" disabled={sending} onClick={()=>send({type:'close'})}>{confirmed?'Close review':'Cancel'}</button>
+      {r?.state==='unknown'||r?.state==='blocked'?
+        <button className="btn primary" disabled={!!h.request} onClick={()=>send({type:'inspectTicket'})}>Check ticket status</button>:
+        !confirmed&&<button className="btn primary" disabled={!canSend} onClick={()=>send({type:'confirmTicket'})}>{sending?'Creating ticket…':'Create test ticket'}</button>}
+    </div>
   </>
 }

@@ -4,7 +4,10 @@ import { Builder } from './builder.tsx'
 import { Dialog, Notice } from './dialogs.tsx'
 import { Header, Manager, Sidebar } from './library.tsx'
 import { initial, update, type Cmd, type Props, type Send } from './state.ts'
-import { observe, storageKey } from './storage.ts'
+import { observe, read, storageKey } from './storage.ts'
+import { same } from './contracts.ts'
+import { Receipt } from './handoff.ts'
+import type { ReviewCmd } from './review.ts'
 
 function Workspace({s,send}:Props){
   return <>
@@ -21,7 +24,9 @@ function Workspace({s,send}:Props){
 }
 
 const root=createRoot(document.getElementById('root')!)
-let state=initial()
+const sandbox=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&
+  !!document.querySelector('meta[name="stdo-handoff"][content="sandbox"]')
+let state=initial(sandbox)
 const send:Send=msg=>{
   const [next,commands]=update(state,msg)
   state=next
@@ -30,7 +35,29 @@ const send:Send=msg=>{
   if(dialog&&!dialog.open)dialog.showModal()
   for(const cmd of commands)interpret(cmd)
 }
+async function handoff({id,request}:ReviewCmd){
+  const reply=(receipt:Receipt)=>send({type:'ticketReceipt',id,receipt})
+  if(!sandbox)return reply({state:'disabled',message:'No local test target is connected.'})
+  if(request.action==='submit'){
+    let saved
+    try{saved=read(localStorage)?.runs.find(r=>r.id===request.run.id)}catch{saved=undefined}
+    if(!same(saved,request.run))return reply({state:'blocked',message:'The saved run has changed or is unavailable. Reopen it before reviewing again.'})
+  }
+  let receipt:Receipt
+  try{
+    const response=await fetch('/api/handoff',{
+      method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(20000)
+    })
+    receipt=Receipt.parse(await response.json())
+    if(!response.ok&&['ready','available','submitted'].includes(receipt.state))throw Error('Invalid status')
+  }catch{
+    receipt={state:'unknown',message:'No verified reply from Builder. Check the sandbox for an existing ticket before continuing.'}
+  }
+  reply(receipt)
+}
 function interpret(cmd:Cmd){
+  if(cmd.kind==='handoff'){void handoff(cmd);return}
   if(cmd.kind==='focus'){
     const el=document.getElementById(cmd.target)
     const fallback=cmd.target==='drafts-button'?'mobile-menu':'heading'

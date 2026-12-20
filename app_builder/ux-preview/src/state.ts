@@ -1,25 +1,28 @@
 import { Draft, Library, Plan, empty, baseline, blank, pinFor, isPin, same, unlinkedCheck, type Pin, type Key, type Field, type Run } from './contracts.ts'
 import { details, publication } from './catalogue.ts'
 import { evaluate } from './trade.ts'
+import { review, type ReviewCmd, type ReviewMsg, type ReviewState } from './review.ts'
 
 export const sections=['Overview','Algorithm','Evidence','Ontology','Revisions','Consumers'] as const
 export type Section=typeof sections[number]
 export type Modal='library'|'edit'|'discard'|'compare'|'help'|'map'|'delete'|'build'|'history'|'runs'
 export type Outcome='completed'|'not_effected'|'completion_unknown'
 type Pending={id:string; before:Library; next:Library; action:'save'|'delete'|'run'}
-export type Cmd={kind:'focus';target:string}|{kind:'save';request:Pending}|{kind:'read'}
+export type Cmd=ReviewCmd|{kind:'focus';target:string}|{kind:'save';request:Pending}|{kind:'read'}
 export type State={
+  handoff?:ReviewState
   library:Library; storage:'reading'|'ok'|'changed'|'uncertain'|'off';pending?:Pending
   page:'models'|'builder';pin:Pin;section:Section;query:string;returnId?:string;preview?:Pin
   modal?:Modal;trigger?:string;draft?:Draft;draftStage:0|1|2;compareId?:number;draftChanged:boolean
   plan:Plan; projection:'Outcome'|'Responsibility';cursor:number;runId?:number;compareRun?:number
   notice:string;error:string;trial:number;draftSearch:boolean
 }
-export const initial=():State=>({
+export const initial=(sandbox=false):State=>({
+  ...(sandbox?{handoff:{id:0}}:{}),
   page:'models',pin:{key:'fixing',rev:'A'},query:'',section:'Overview',plan:baseline,projection:'Outcome',
   library:empty(),storage:'reading',draftStage:0,draftChanged:false,cursor:0,notice:'',error:'',trial:340,draftSearch:false
 })
-export type Msg=
+export type Msg=ReviewMsg
   | {type:'start'}|{type:'loaded';data?:Library}|{type:'changed'}
   | {type:'result';id:string;outcome:Outcome;reason?:string;conflict?:boolean}
   | {type:'view';pin:Pin;section?:Section;from?:string}
@@ -130,8 +133,20 @@ export function update(state:State,m:Msg):Transition {
     case 'tab':return done({section:m.section},m.focus?'section-'+m.section:undefined)
     case 'builder':return done({page:'builder',preview:undefined,modal:undefined,returnId:undefined},s.returnId||'heading')
     case 'manager':return done({page:'models',returnId:undefined},'heading')
-    case 'open':return modal(m.modal,m.trigger,{compareId:m.id})
+    case 'inspectTicket':
+    case 'confirmTicket':
+    case 'ticketReceipt':return review(state,m)
+    case 'open':{
+      const [opened,commands]=modal(m.modal,m.trigger,{compareId:m.id})
+      if(m.modal!=='build'||!s.handoff)return [opened,commands]
+      const [checking,inspect]=review(opened,{type:'inspectTicket'})
+      return [checking,[...commands,...inspect]]
+    }
     case 'close':
+      if(s.modal==='build'&&s.handoff){
+        if(s.handoff.request?.action==='submit')return fail('Checking whether Builder created the ticket. Please wait for the result.')
+        return close({handoff:{id:s.handoff.id}})
+      }
       if(s.modal==='edit'&&s.draftChanged)return done({modal:'discard'},'dialog-title')
       if(s.modal==='delete'||s.modal==='discard')return done({modal:'edit'},'dialog-title')
       return close()
