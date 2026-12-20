@@ -7,11 +7,12 @@ export const sections=['Overview','Algorithm','Evidence','Ontology','Revisions',
 export type Section=typeof sections[number]
 export type Modal='library'|'edit'|'discard'|'compare'|'help'|'map'|'delete'|'build'|'history'|'runs'
 export type Outcome='completed'|'not_effected'|'completion_unknown'
-type Pending={id:string; before:Library; next:Library; action:'save'|'delete'|'run'}
+export type Recovery={raw:string;ids:number[]}
+type Pending={id:string; before:Library; next:Library; action:'save'|'delete'|'run'|'restore';archive?:string}
 export type Cmd=ReviewCmd|{kind:'focus';target:string}|{kind:'save';request:Pending}|{kind:'read'}
 export type State={
   handoff?:ReviewState
-  library:Library; storage:'reading'|'ok'|'changed'|'uncertain'|'off';pending?:Pending
+  library:Library; storage:'reading'|'ok'|'changed'|'uncertain'|'off'|'limited';pending?:Pending;recovery?:Recovery
   page:'models'|'builder';pin:Pin;section:Section;query:string;returnId?:string;preview?:Pin
   modal?:Modal;trigger?:string;draft?:Draft;draftStage:0|1|2;compareId?:number;draftChanged:boolean
   plan:Plan; projection:'Outcome'|'Responsibility';cursor:number;runId?:number;compareRun?:number
@@ -23,7 +24,7 @@ export const initial=(sandbox=false):State=>({
   library:empty(),storage:'reading',draftStage:0,draftChanged:false,cursor:0,notice:'',error:'',trial:340,draftSearch:false
 })
 export type Msg=ReviewMsg
-  | {type:'start'}|{type:'loaded';data?:Library}|{type:'changed'}
+  | {type:'start'}|{type:'loaded';data?:Library;recovery?:Recovery}|{type:'restoreLibrary'}|{type:'changed'}
   | {type:'result';id:string;outcome:Outcome;reason?:string;conflict?:boolean}
   | {type:'view';pin:Pin;section?:Section;from?:string}
   | {type:'tab';section:Section;focus?:boolean}|{type:'builder'}|{type:'manager'}
@@ -64,11 +65,11 @@ export function update(state:State,m:Msg):Transition {
   const modal=(kind:Modal,trigger:string,changes:Partial<State>={}):Transition=>
     done({modal:kind,trigger,...changes},kind==='library'?'search-mobile':'dialog-title')
   const record=(next:Library,action:Pending['action']):Transition=>{
-    if(s.storage!=='ok'||s.pending)return fail('Saved records are unavailable. Check local storage before saving.')
+    if((action==='restore'?s.storage!=='limited'||!s.recovery:s.storage!=='ok')||s.pending)return fail('Saved records are unavailable. Check local storage before saving.')
     const parsed=Library.safeParse(next)
     if(!parsed.success)return fail('Local library limit reached. Keep this tab open to inspect the working copy.')
     if(parsed.data.runs.some(r=>r.id>s.library.serial&&unlinkedCheck(r)))return fail('A decision check requires its original run.')
-    const pending={id:action+'-'+next.serial,action,before:s.library,next:parsed.data}
+    const pending={id:action+'-'+next.serial,action,before:s.library,next:parsed.data,...(action==='restore'?{archive:s.recovery!.raw}:{})}
     return [{...s,pending},[{kind:'save',request:pending}]]
   }
   const saveRun=(checkDecision=false):Transition=>{
@@ -86,13 +87,14 @@ export function update(state:State,m:Msg):Transition {
   if(s.pending && !['result','loaded','start','changed'].includes(m.type))return fail('Awaiting readback of '+s.pending.id+'.')
   switch(m.type){
     case 'start':return [{...s,storage:'reading'},[{kind:'read'}]]
+    case 'restoreLibrary':return record({...s.library,serial:s.library.serial+1},'restore')
     case 'changed':return done({storage:'changed',error:'The library changed in another tab. Read it again before saving.'})
     case 'loaded':{
       if(!m.data)return done({storage:'off',error:'Cannot verify local records. Storage is unavailable or incompatible. Local writes are disabled.'})
       const library=m.data
       if(s.pending){
-        if(same(library,s.pending.next))return update(s,{type:'result',id:s.pending.id,outcome:'completed'})
-        if(same(library,s.pending.before))return update(s,{type:'result',id:s.pending.id,outcome:'not_effected',reason:'The original library is intact. No change was saved.'})
+        if(!m.recovery&&same(library,s.pending.next))return update(s,{type:'result',id:s.pending.id,outcome:'completed'})
+        if(m.recovery?.raw===s.pending.archive&&same(library,s.pending.before))return update(s,{type:'result',id:s.pending.id,outcome:'not_effected',reason:'The original library is intact. No change was saved.'})
         return done({storage:'uncertain',error:'Cannot confirm '+s.pending.id+' from this library. Keep this tab open and check the original records.'})
       }
       const changed=!same(s.library,library)
@@ -100,7 +102,7 @@ export function update(state:State,m:Msg):Transition {
       const prior=draftById(s,d?.id), incoming=library.drafts.find(x=>x.id===d?.id)
       const fork=d && changed && (!prior||!same(prior,incoming))
       const runChanged=s.runId && !same(runById(s,s.runId),library.runs.find(x=>x.id===s.runId))
-      return done({library,storage:'ok',pending:undefined,
+      return done({library,storage:m.recovery?'limited':'ok',recovery:m.recovery,pending:undefined,
         ...(fork?{draft:{...d,id:library.serial+1},draftChanged:true,modal:'edit' as const}:{}),
         ...(runChanged?{runId:undefined,compareRun:undefined,cursor:0}:{}),
         notice:fork?'Library reopened. Your edits are in a new unsaved copy. Check them before saving.':
@@ -110,8 +112,9 @@ export function update(state:State,m:Msg):Transition {
       const req=s.pending
       if(!req||m.id!==req.id)return [state,[]]
       if(m.outcome==='completion_unknown')return done({storage:'uncertain',error:'Completion of '+m.id+' is unknown. Read the library before continuing.'})
-      if(m.outcome==='not_effected')return done({pending:undefined,storage:m.conflict?'changed':'ok',error:m.reason||'Nothing saved. Check storage space and try again.'})
+      if(m.outcome==='not_effected')return done({pending:undefined,storage:m.conflict?'changed':req.action==='restore'?'limited':'ok',error:m.reason||'Nothing saved. Check storage space and try again.'})
       const next={library:req.next,pending:undefined,storage:'ok' as const}
+      if(req.action==='restore')return done({...next,recovery:undefined,notice:'Writing restored. The original library is archived in this browser.'},s.modal?'dialog-title':'heading')
       if(req.action==='run'){
         const r=req.next.runs[0]
         return done({...next,plan:r.plan,cursor:r.steps.length,runId:r.id,compareRun:r.observes??s.runId??s.compareRun,

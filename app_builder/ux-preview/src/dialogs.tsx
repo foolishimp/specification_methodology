@@ -105,9 +105,12 @@ function Compare({s,send}:Props) {
 }
 
 export function Notice({s,send}:Props) {
-  const error=s.error||(['off','uncertain','changed'].includes(s.storage)?'Local storage needs verification. Reopen saved records before further changes.':'')
+  const recovery=s.storage==='limited'&&s.recovery
+  const repair=recovery?'Unverified runs and linked checks · '+recovery.ids.join(', ')+'. Drafts remain readable. Choose Restore writing to archive the original in this browser and keep only verified records active.':''
+  const error=s.error||repair||(['off','uncertain','changed'].includes(s.storage)?'Local storage needs verification. Reopen saved records before further changes.':'')
   return <div role="status" aria-live="polite" className={'notice '+(error?'alert':'')}>
     {(error||s.notice)&&<>{error?<AlertCircle/>:<Check/>}<span>{error||s.notice}</span>
+    {recovery&&<button className="btn" onClick={()=>send({type:'restoreLibrary'})}>Restore writing</button>}
     {['off','uncertain','changed'].includes(s.storage)&&<button className="btn" onClick={()=>send({type:'start'})}>Read library</button>}</>}
   </div>
 }
