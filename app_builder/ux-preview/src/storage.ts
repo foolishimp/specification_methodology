@@ -18,6 +18,10 @@ function inspect(store:Store):{data:Library|undefined;recovery?:Recovery}{
         excluded.add(run.observes)
       }
     }
+    // Parents have smaller IDs. Quarantine dependent forks, including nested copies.
+    for(const run of [...data.runs].sort((a,b)=>a.id-b.id)){
+      if(run.fork&&excluded.has(run.fork.from))excluded.add(run.id)
+    }
     const runs=data.runs.filter(r=>!excluded.has(r.id))
     return {data:{...data,runs},recovery:{raw,ids:[...excluded]}}
   }catch{return {data:undefined}}

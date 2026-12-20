@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Boxes, Braces, CalendarDays, ChartNoAx
   CheckCircle2, ChevronRight, CircleHelp, Coins, Cpu, FileCheck2, FilePenLine, Files,
   FolderPen, GitCompareArrows, GitFork, Layers3, LockKeyhole, Maximize2,
   Menu, Network, PanelTop, Pencil, Plus, Search, Shapes, Target, UserRoundCheck, Waypoints } from 'lucide-react'
+import { ThemeToggle } from './theme.tsx'
 import type { Key, Pin, Plan, Publication } from './contracts.ts'
 import { pinFor } from './contracts.ts'
 import { allKeys, dependsOn, get, groups, publication, versions } from './catalogue.ts'
@@ -28,6 +29,10 @@ export function Header({s,send}:Props){
       <button aria-current={s.page==='builder'?'page':undefined} onClick={()=>send({type:'builder'})}><PanelTop/>App Builder</button>
     </nav>
     <div className="head-end"><span className="local"><i/>Local preview</span>
+    <button id="stack-open" type="button" aria-label="3D stack" onClick={()=>send({type:'stack'})}>
+      <Layers3 aria-hidden="true"/><span>3D<span className="stack-label"> stack</span></span>
+    </button>
+    <ThemeToggle/>
     <button className="icon" id="help" aria-label="Preview information" onClick={()=>send({type:'open',modal:'help',trigger:'help'})}><CircleHelp/></button></div>
   </header>
 }

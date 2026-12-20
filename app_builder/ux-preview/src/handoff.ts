@@ -3,7 +3,7 @@ import { baseline, Run, same } from './contracts.ts'
 import { sameTrace } from './trade.ts'
 
 // Only the reviewed original scenario is supported by this local target.
-export const BaselineRun=Run.refine(r=>r.observes===undefined&&same(r.plan,baseline)&&sameTrace(r),
+export const BaselineRun=Run.refine(r=>!r.fork&&r.observes===undefined&&same(r.plan,baseline)&&sameTrace(r),
   'Save the original G7 scenario before reviewing a test ticket.')
 const token=z.string().trim().min(1).max(512)
 export const Request=z.discriminatedUnion('action',[

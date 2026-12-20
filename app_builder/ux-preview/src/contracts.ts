@@ -46,7 +46,10 @@ export const baseline:Plan = {
 export const pinFor = (plan:Plan,key:Key):Pin=>({key,rev:key==='fixing'||key==='calendar'?plan[key]:'A'})
 export const Step = z.object({key:ModelId, title:text, value:text, detail:text, status:z.enum(['ok','blocked','waiting','unknown'])}).strict()
 export type Step = z.infer<typeof Step>
-export const Run = z.object({id:serial, observes:serial.optional(), plan:Plan, steps:z.array(Step).min(1).max(12)}).strict()
+// A fork names the immutable source and its inputs. A reused ID is insufficient.
+export const Fork=z.object({from:serial,inputs:Plan,name:z.string().max(60)}).strict()
+export type Fork=z.infer<typeof Fork>
+export const Run = z.object({id:serial, observes:serial.optional(), fork:Fork.optional(), plan:Plan, steps:z.array(Step).min(1).max(12)}).strict()
 export type Run = z.infer<typeof Run>
 // Early G7.1 snapshots can lack a link. Preserve their provenance gap on read.
 export const unlinkedCheck=(r:Run)=>r.plan.response==='observed'&&r.observes===undefined
@@ -57,11 +60,15 @@ export const Library = z.object({
   const ids=[...x.drafts,...x.runs].map(item=>item.id)
   const observed=new Set<number>()
   return new Set(ids).size===ids.length && ids.every(id=>id<=x.serial) && x.runs.every(r=>{
+    if(r.fork){
+      const a=x.runs.find(run=>run.id===r.fork!.from)
+      if(!a||a.id>=r.id||a.plan.response!=='pending'||!same(a.plan,r.fork.inputs)||unlinkedCheck(r))return false
+    }
     if(r.observes===undefined)return !unlinkedCheck(r)||r.steps.at(-1)?.title==='Reconcile decision'
     const prior=x.runs.find(run=>run.id===r.observes)
     if(!prior||prior.id>=r.id||observed.has(prior.id)||prior.steps.at(-1)?.value!=='Response lost')return false
     observed.add(prior.id)
-    return r.plan.response==='observed' && same({...prior.plan,response:'observed'},r.plan)
+    return r.plan.response==='observed' && same(r.fork,prior.fork) && same({...prior.plan,response:'observed'},r.plan)
   })
 })
 export type Library=z.infer<typeof Library>

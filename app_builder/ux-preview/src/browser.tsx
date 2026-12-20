@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
 import { Dialog, Notice } from './dialogs.tsx'
 import { Header, Manager, Sidebar } from './library.tsx'
@@ -10,6 +11,7 @@ import { Receipt } from './handoff.ts'
 import type { ReviewCmd } from './review.ts'
 
 function Workspace({s,send}:Props){
+  if(s.stack)return <><Stack s={s} send={send}/><Dialog s={s} send={send}/></>
   return <>
     <Header s={s} send={send}/>
     <div className="workspace">
@@ -59,10 +61,10 @@ async function handoff({id,request}:ReviewCmd){
 function interpret(cmd:Cmd){
   if(cmd.kind==='handoff'){void handoff(cmd);return}
   if(cmd.kind==='focus'){
-    const el=document.getElementById(cmd.target)
+    const el=document.getElementById(cmd.target.replace(/^stack-layer-/, 'scene-layer-'))
     const fallback=cmd.target==='drafts-button'?'mobile-menu':'heading'
     const target=el?.getClientRects().length?el:document.getElementById(fallback)
-    if(cmd.target==='heading')window.scrollTo(0,0)
+    if(cmd.target==='heading'||cmd.target.startsWith('stack-layer-'))window.scrollTo(0,0)
     target?.focus({preventScroll:true})
     target?.scrollIntoView({block:'nearest',inline:'nearest'})
     if(target instanceof HTMLInputElement)target.select()
@@ -77,6 +79,13 @@ function interpret(cmd:Cmd){
 }
 window.addEventListener('storage',e=>{if(!e.key||e.key===storageKey)send({type:'changed'})})
 window.addEventListener('keydown',e=>{
+  if(state.stack&&!state.modal){
+    if(e.key==='Escape'){
+      e.preventDefault()
+      send({type:state.stack.flat?'stackBack':'stackExit'})
+    }
+    return
+  }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!state.modal){
     e.preventDefault()
     if(window.matchMedia('(max-width: 940px)').matches)send({type:'open',modal:'library',trigger:'mobile-menu'})
@@ -84,3 +93,4 @@ window.addEventListener('keydown',e=>{
   }
 })
 send({type:'start'})
+if(location.hash==='#stack')send({type:'stack'})

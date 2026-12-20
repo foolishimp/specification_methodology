@@ -1,8 +1,9 @@
-import { ArrowRight, Boxes, ClipboardList, History, ListChecks, Play, RotateCcw, StepForward } from 'lucide-react'
+import { ArrowRight, Boxes, ClipboardList, GitFork, History, ListChecks, Play, RotateCcw, StepForward } from 'lucide-react'
 import { pinFor, unlinkedCheck, type Plan } from './contracts.ts'
 import { allKeys, get } from './catalogue.ts'
 import { Cutoff, Fields, Glyph, Source } from './library.tsx'
 import { type Props, runById } from './state.ts'
+import { Experiment } from './experiment.tsx'
 import { confirmation } from './review.ts'
 import { evaluate, firstDifference, money, noteFor, priceOptions, pricingInput, reviewOptions, initialTrace } from './trade.ts'
 
@@ -34,7 +35,7 @@ function Controls({s,send}:Props){
     <h3>Approval and recovery</h3>
     {select('review','Handover scenario',reviewOptions)}
     <p>The reviewer must be independent. The example deadline is 16:30 UTC.</p>
-    <button className="btn fill" id="reset" onClick={()=>send({type:'reset'})}><RotateCcw/>Reset scenario</button>
+    <button className="btn fill" id="reset" onClick={()=>send({type:'reset'})}><RotateCcw/>{s.fork?"Reset B to A":"Reset scenario"}</button>
   </section>
 }
 
@@ -55,9 +56,10 @@ export function Builder({s,send}:Props) {
       <div><h1 tabIndex={-1} id="heading">Gas settlement</h1><div className="meta">G7<i/>Buyer B<i/>{s.runId?'Run '+s.runId:'Working copy'}<i/>Simulation</div></div>
       <div className="actions">
         <button className="btn" id="history" onClick={()=>send({type:'open',modal:'history',trigger:'history'})}><History/>Runs ({s.library.runs.length})</button>
-        <button id="build" className="btn" onClick={()=>send({type:'open',modal:'build',trigger:'build'})}><ClipboardList/>Review build</button>
+        <button id="build" className="btn" disabled={!!s.fork} title={s.fork?"Forks are simulations only":undefined} onClick={()=>send({type:'open',modal:'build',trigger:'build'})}><ClipboardList/>Review build</button>
       </div>
     </div>
+    <Experiment s={s} send={send}/>
     <div className="columns builder">
       <div className="stack">
         <section className="card process">
@@ -97,6 +99,7 @@ export function Builder({s,send}:Props) {
           <div className="actions">
             <button className="btn" disabled={reached} onClick={()=>send({type:'step'})}><StepForward/>Step</button>
             <button className="btn primary" disabled={!!s.runId||s.storage!=='ok'} onClick={()=>send({type:'run'})}><Play/>{s.runId?'Run saved':'Run & save'}</button>
+            {saved&&saved.plan.response==='pending'&&<button className="btn" id="fork" disabled={s.storage!=='ok'||!!s.pending} onClick={()=>send({type:'fork'})}><GitFork/>Fork scenario</button>}
           </div>
         </section>
       </div>
@@ -110,7 +113,7 @@ export function HistoryView({s,send}:Props){
     <p>These snapshots are saved in this browser. Opening one restores its original inputs and observations.</p>
     {!s.library.runs.length&&<p>No saved runs. Use Run &amp; save to record your first trace.</p>}
     {s.library.runs.map(r=><button className="history source" key={r.id} onClick={()=>send({type:'restore',id:r.id})}>
-      <span><b>Run {r.id} · {r.plan.cutoff} UTC · {money(evaluate(r.plan).amount)}</b><small>{r.observes?'Check of run '+r.observes+' · ':unlinkedCheck(r)?'Original run ID missing · ':''}{reviewOptions[r.plan.review]} · {r.steps.at(-1)?.value}</small></span><ArrowRight/>
+      <span><b>Run {r.id} · {r.plan.cutoff} UTC · {money(evaluate(r.plan).amount)}</b><small>{r.fork&&<>B from run {r.fork.from} · {r.fork.name.trim()&&r.fork.name+' · '}</>}{r.observes?'Check of run '+r.observes+' · ':unlinkedCheck(r)?'Original run ID missing · ':''}{reviewOptions[r.plan.review]} · {r.steps.at(-1)?.value}</small></span><ArrowRight/>
     </button>)}
   </>
 }
