@@ -14,14 +14,47 @@ const html=`<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23644ae2'/%3E%3Cpath d='M5 12 16 6 27 12 16 18ZM5 17 16 23 27 17M5 22 16 28 27 22' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
 <style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900;font-display:swap}${css}</style>
 </head><body><div id="root"></div><script>${files.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`
-await mkdir('dist',{recursive:true})
-await writeFile('dist/index.html',html)
-console.log('Built offline preview in dist/index.html')
-if(process.argv.includes('--serve')){
+const serve=process.argv.includes('--serve')
+const sandbox=serve&&process.env.STDO_G7_SANDBOX
+if(!sandbox){
+  await mkdir('dist',{recursive:true})
+  await writeFile('dist/index.html',html)
+  console.log('Built offline preview in dist/index.html')
+}
+if(serve){
   const port=Number(process.env.PORT||4176)
-  createServer((req,res)=>{
-    if(req.url!=='/'&&req.url!=='/index.html'){res.writeHead(404).end();return}
-    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY'})
-    res.end(html)
-  }).listen(port,'127.0.0.1',()=>console.log('STDO preview at http://127.0.0.1:'+port+'/'))
+  const handoff=sandbox&&(await import('./bridge.mjs')).openSandbox(process.env.STDO_PREFIX,sandbox)
+  const page=handoff?html.replace('<head>','<head><meta name="stdo-handoff" content="sandbox">')
+    .replace("default-src 'none';","default-src 'none'; connect-src 'self';"):html
+  const server=createServer({requestTimeout:8000,headersTimeout:8000},async(req,res)=>{
+    const host='127.0.0.1:'+server.address().port
+    const origin='http://'+host
+    const reject=status=>res.writeHead(status,{Connection:'close'}).end()
+    const post=req.method==='POST'
+    if(req.headersDistinct.host?.length!==1||req.headers.host!==host||
+      ((post||req.headers.origin!==undefined)&&req.headers.origin!==origin)) return reject(403)
+    res.setHeader('Cache-Control','no-store')
+    res.setHeader('X-Frame-Options','DENY')
+    res.setHeader('X-Content-Type-Options','nosniff')
+    if(req.method==='GET'&&(req.url==='/'||req.url==='/index.html')){
+      return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(page)
+    }
+    if(!handoff||req.url!=='/api/handoff') return reject(404)
+    if(!post) return reject(405)
+    if(req.headersDistinct['content-type']?.length!==1||!/^application\/json(?:; *charset=utf-8)?$/i.test(req.headers['content-type'])||
+       req.headers['content-encoding']) return reject(415)
+    const size=Number(req.headers['content-length'])
+    if(!Number.isInteger(size)||size<1||size>16384) return reject(413)
+    let data
+    try{
+      const chunks=[]
+      for await(const chunk of req) chunks.push(chunk)
+      data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)))
+    }catch{return reject(400)}
+    try{
+      const receipt=handoff(data)
+      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'}).end(JSON.stringify(receipt))
+    }catch{return reject(500)}
+  })
+  server.listen(port,'127.0.0.1',()=>console.log('STDO preview at http://127.0.0.1:'+server.address().port+'/'))
 }
