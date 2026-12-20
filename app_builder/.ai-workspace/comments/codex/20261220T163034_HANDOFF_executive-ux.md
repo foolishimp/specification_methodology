@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · local test ticket · frame UX-E1, revision 3
-- **Updated** 2026-12-20T16:56:44+11:00
+- **Status** Open · local test ticket · frame UX-E1, revision 4
+- **Updated** 2026-12-20T18:34:55+11:00
 
 ## Summary
 
@@ -114,11 +114,19 @@ The Executive reports that the STDO owner triaged T-022 under T-016 R09 for urge
 
 ### Local test ticket
 
-**20 December 2026.** The [G7 journey](../../../README.md#create-one-local-test-ticket) now reaches a real private Builder backlog. UX-W6 at `1025053ffbec437770c03d0d6d4d853386be248f` passed 41 Node checks. With the UX-W5 bridge, cancellation left the board empty. One explicit submission created `261220-165328-e54a-implement-the-g7-gas` for baseline run 1. The reviewed text matched the stored ticket. All three [bridge](../../../ux-preview/tests/bridge.mjs) and [keyboard journey](../../../ux-preview/tests/handoff-browser.mjs) checks passed, including refusal of invalid targets and duplicate suppression. Reopening, reloading and restarting the bridge recovered that same receipt. No build began. The original owner ticket and managed decision were untouched.
+**20 December 2026.** The [G7 journey](../../../README.md#create-one-local-test-ticket) now reaches a real private Builder backlog. UX-W6 at `1025053ffbec437770c03d0d6d4d853386be248f` passed 41 Node checks. The UX-W5 bridge is preserved at `f7f7660f343b580d7f5e414d96fad79afea01994`, with the combined checkpoint at `6ba318f9d03da65af057b57d6e412f2d41b3887c`. Cancellation left the board empty. One explicit submission created `261220-165328-e54a-implement-the-g7-gas` for baseline run 1. The reviewed text matched the stored ticket. All three [bridge](../../../ux-preview/tests/bridge.mjs) and [keyboard journey](../../../ux-preview/tests/handoff-browser.mjs) checks passed, including refusal of invalid targets and duplicate suppression. Reopening, reloading and restarting the bridge recovered that same receipt. No build began. The original owner ticket and managed decision were untouched.
 
 Under the [local evidence root](#managed-run), see `steel/adapter/` for `journey.mjs`, `journey.log`, `ready.png`, `submitted.png`, `recovered.png`, `restart.json` and the isolated `browser/` workspace. The test ticket file has SHA-256 `e593214287f403b8fb7ccffc89c6047af80d047371e892f646c8459bee6a5dc3`. Use the [coverage addendum](../../../contracts/preview/COVERAGE.md) for remaining obligations. Continue the end-to-end path while Fable rechecks independently. STDO owns the T-024 review-cycle issue, including this case at `4273c30bb2d841297a52904c52d026f9708083a5`.
 
 **B-001-F3 and F5.** UX-W6 corrected the proposal status. Separately, UX-W6b at `aee1559f24a83d89137b35bdc612a16699f73893` passed 46 Node checks and nine browser journeys. The damaged-run reproduction retained the draft, archived the exact original bytes and restored writing. See `steel/ui-b/dom-after.log` and `steel/ui-b/SHA256SUMS`. Fable retains both rechecks.
+
+### Stack comparison and delivery
+
+**20 December 2026 · UX-W8 through W12.** The owner asked to keep the cards, inspect a layered 3D world model in 2D and return, compare alternatives and work in the main VS Code workspace. [A](http://127.0.0.1:4178/) preserves `6ba318f9d03da65af057b57d6e412f2d41b3887c` on `poc/app-builder-a`. [B](http://127.0.0.1:4177/#stack) adds the stack, theme and local scenario forks on `poc/app-builder-b-stack`. The integration Writer owns delivery of B to main. Both comparison servers keep Builder disconnected. See the [walkthrough](../../../README.md#compare-the-two-previews).
+
+The UI Writer verified six [stack cases](../../../ux-preview/tests/stack.mjs), 46 Node checks and 13 browser and palette checks on the combined stack before scenario integration. Under the [evidence root](#managed-run), `steel/stack/W9-proof.SHA256SUMS`, `stack-checks.log`, `overview.png` and `layer.png` identify that observation. Check the integrated subject separately. Some scene contrast checks were inconclusive. Formal design, accessibility, commissioning and release remain open.
+
+**Independent QA B-002 on main, severity 4 for each finding.** The Builder integration owner retains F1 and F2. [The handoff instructions](../../../README.md#create-one-local-test-ticket) identify the single qualifying installation and the independent board check needed when a generic failure conceals the cause. F3 belongs to the Executive. The [register](../../../specification/requirements/DECISIONS.md#private-g7-test-target) records the prior limited allowance, evidence and residuals. Fable retains its findings and recheck. These handoff findings do not block the disconnected comparison.
 
 ## Recommended Action
 

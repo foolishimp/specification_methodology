@@ -131,10 +131,20 @@ The same repair command now runs the original 12 cases and 16 cases for UX-R1b-0
 
 ## Local G7 ticket handoff
 
-The Executive's UX-W6 activation at checkpoint `ae8cbedefb50eedda8fa3c9897297427511ccbbf` admits one local handoff for this study under the installed STDO 3.3.2 basis. This extends the earlier read-only review solely for a dedicated empty sandbox. The installed STDO Builder owns the test ticket. No managed checkout, publication, decision, build run, deployment or business effect is authorised. The standalone page and ordinary server retain the earlier disabled behaviour.
+The Executive's UX-W6 activation at portable checkpoint `8994eb8e8b05dd27ee9370e319cd549577f70301` admits one local handoff for this study under the installed STDO 3.3.2 basis. The original checkpoint `ae8cbedefb50eedda8fa3c9897297427511ccbbf` belonged to the scratch clone in `ux-prototype.OEVb1A9c/parent`. Its App Builder tree matches that portable revision. The [test target decision](../specification/requirements/DECISIONS.md#private-g7-test-target) extends the earlier read-only review solely for a dedicated empty sandbox. The installed STDO Builder owns the test ticket. No managed checkout, publication, decision, build run, deployment or business effect is authorised. The standalone page and ordinary server retain the earlier disabled behaviour.
 
 The shared `src/handoff.ts` contract admits inspection, preparation of a saved baseline G7 run and submission with its returned review token. The reducer owns these commands, their correlation, their receipts and the separate confirmation. The browser interpreter posts only to the explicitly enabled loopback target. Opening a review observes the target and may prepare the exact proposed text without creating a ticket. Cancellation leaves the target unchanged. A stale run, mismatched review or uncertain outcome cannot authorise submission. Reopen or inspect the sandbox to obtain the original ticket identity and text. A response from a previous dialog cannot enable a new one.
 
 ## Local library recovery
 
 A structurally valid G7.1 library can contain a run whose trace no longer replays. In that case show the valid drafts and verified runs read-only, excluding the affected run and any paired recovery record from use. Restore writing is an explicit action. It copies the exact original text to a separate browser archive, verifies the copy, checks the source again and writes only the verified subset to the active library. A conflict or failed archive leaves the active bytes untouched. An uncertain replacement requires readback before retry. Unrecognised formats and structurally invalid libraries still disable writes.
+
+## World model stack study
+
+The [B preview](../README.md#compare-the-two-previews) groups eight peer models into four layers to make relationships easier to inspect. Height expresses grouping only. Execution and authority still come from the underlying process. The interactive SVG and the selected layer’s cards use the same inspected revisions. The camera, selected layer and return path live in memory. The normal page opens the Manager. An initial `#stack` sends the same typed message as **3D stack** after startup.
+
+Opening a layer uses the existing Manager, its evidence tabs and the same G7 working copy. **Back to 3D stack** restores the camera and focuses that layer. **Exit stack** restores the originating workspace and focus. A changed cutoff survives the return. Saved runs stay unchanged. Navigation can request focus only. The theme preference is separate from model storage and stays in the tab if persistence fails.
+
+The [scenario comparison](src/experiment.tsx) gives a saved G7 run a separate working copy. A remains the reference. Saving B records its origin so the pair can be reopened. Build review is unavailable for a fork. These local scenarios are independent of the two source branches used for the UI comparison.
+
+After building, run `node --test tests/stack.mjs tests/theme.mjs tests/experiment.mjs`. The [stack checks](tests/stack.mjs) cover the direct link, both palettes, camera and keyboard return, all eight sources, an alternate revision and mobile layouts. Automated checks leave some text over the scene unassessed for contrast. Full accessibility and design acceptance remain open.

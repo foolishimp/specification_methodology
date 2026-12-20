@@ -38,9 +38,30 @@ Open [the local preview](http://127.0.0.1:4176/) and stop the server with Ctrl+C
 
 If a saved run fails replay in a readable library, drafts remain available read-only. **Restore writing** archives the original in this browser and keeps verified records active. Unknown formats still disable writes.
 
+### Compare the two previews
+
+Open [A · original cards](http://127.0.0.1:4178/) and [B · world model stack](http://127.0.0.1:4177/#stack) side by side. A is the `poc/app-builder-a` fork at `6ba318f9d`. B comes from `poc/app-builder-b-stack` and is the version for the main VS Code workspace. Each address has its own browser storage.
+
+With dependencies installed, these commands start B from the repository root.
+
+```sh
+cd app_builder/ux-preview
+unset STDO_G7_SANDBOX
+PORT=4177 npm start
+```
+
+Use `PORT=4178 npm start` in a separate terminal in A’s `app_builder/ux-preview` with the sandbox unset. Both previews run locally with Builder disconnected.
+
+- In B, select **Trade inputs**, drag the stack to rotate it and choose **Open in 2D**. Select **Price fixings**, inspect **Evidence** and try the 16:10 cutoff. **Back to 3D stack** keeps the angle, selection and new amount. **Exit stack** returns to your workspace. With a layer focused, use ↑ ↓ to select, ← → to rotate and Enter to open. Escape goes back one view.
+- To compare scenarios inside B, open **App Builder**, set the original 16:00 cutoff and choose **Run & save**. Choose **Fork scenario**, add an optional hypothesis and switch to 16:10. The amount increases by USD 250 and the date stays the same. Choose **Run & save** to keep B before **Reopen A**. Forks are simulations only.
+
+In VS Code, follow [the browser entry](ux-preview/src/browser.tsx), [stack controls](ux-preview/src/stack.tsx), [scene](ux-preview/src/scene.tsx) and [scenario comparison](ux-preview/src/experiment.tsx).
+
 ### Create one local test ticket
 
-The offline page and the default server stay disconnected. To enable the handoff, stop the default server. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
+The offline page and the default server stay disconnected. **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
+
+To enable the handoff, stop the default server. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
 
 ```sh
 export STDO_PREFIX=/absolute/path/to/private/preview
@@ -51,14 +72,14 @@ PORT=4176 npm start
 1. Open [the local target](http://127.0.0.1:4176/) with browser storage enabled. In **App Builder**, use **Reset scenario** if you made changes. Choose **Run & save** on the original 16:00 UTC scenario. Only this baseline is eligible.
 2. Choose **Review build**. Check the target path, run and exact request. **Cancel** leaves the backlog empty.
 3. Reopen **Review build** and choose **Create test ticket**. Check the returned ticket ID. Close the review, reload and reopen it to see the same receipt. Restart with the same prefix and sandbox path to recover it again.
-4. If the result is uncertain, inspect the original target with `"$STDO_PREFIX/bin/stdo-builder" show "$STDO_G7_SANDBOX"`. Do not submit again. A stale review requires a fresh read. The preview cannot approve work, start a build, publish a model or issue a payment.
+4. A generic failure can mean that a check failed before submission or that the outcome is unknown. Check the original board independently with `"$STDO_PREFIX/bin/stdo-builder" show "$STDO_G7_SANDBOX"`. Do not submit again. A stale review requires a fresh read. The preview cannot approve work, start a build, publish a model or issue a payment.
 
 ### Run the checks
 
 From `ux-preview/` after `npm ci`, run the offline suite without a server. Install Playwright Chromium once with `npx playwright install chromium` if needed. To use an existing Chromium executable, set `export CHROMIUM_PATH=/absolute/path/to/chrome-headless-shell` in the shell running the checks.
 
 ```sh
-npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs
+npm run build && npm test && npm run test:browser && node --test tests/repair.mjs tests/manager.mjs tests/stack.mjs tests/theme.mjs tests/experiment.mjs
 ```
 
 For the opt-in tests, keep `STDO_PREFIX` set as above and run `node --test tests/bridge.mjs tests/handoff-browser.mjs`. These tests create separate disposable workspaces under the system temporary directory.

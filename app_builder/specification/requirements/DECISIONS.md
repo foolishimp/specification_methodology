@@ -67,6 +67,8 @@ Withhold the consequential route until the target can identify prior work. Obser
 - **Solve** — Require target-backed correlation of a single authorised action across sessions. Recover a pending action before permitting another attempt. Keep an unknown outcome unresolved.
 - **Verify** — Race two sessions, lose the reply and restart. Recover one target identity. Separately authorise identical wording and recover a distinct identity. Missing readback still prevents a safe retry.
 
+**20 December 2026 · [Private G7 test target](#private-g7-test-target).** Repeat inspection recovered the same ticket after restart.
+
 ### R05 Who is eligible to approve this case?
 
 **Blocked** · Identity policy owner · before relying on a human decision · [Independent human approval](APPLICATION.md#req-compute-003-combine-human-and-machine-work)
@@ -207,6 +209,8 @@ A local check can precede a change of authority. Establish what the target accep
 - **Solve** — Require the accepting workflow to check the reviewed subject and current authority when it accepts the action. Preserve evidence of the exact subject it received.
 - **Verify** — Change a pin or revoke authority after local validation. Confirm refusal or receipt of the exact still-authorised subject. An ambiguous receipt follows R04. Check again if the target contract changes.
 
+**20 December 2026 · [Private G7 test target](#private-g7-test-target).** The test ticket matched the reviewed request.
+
 ### R18 How far do additional obligations extend?
 
 **Raised in review** · Model owner · before accepting a composed run · [Consequences of a rule](APPLICATION.md#req-overlay-002-account-for-consequences)
@@ -227,6 +231,8 @@ An experiment can exercise the proposed effect without permission to act. Check 
 - **Mitigate** — Confine toy runs to simulated responses. Keep real publication and submission behind distinct, authorised actions. Observe the destination independently of the UI.
 - **Verify** — Replay, cancel, restart and inject a delayed reply while observing a controlled test destination. Confirm zero external writes from the experiment. Recheck every new integration.
 
+**20 December 2026 · [Private G7 test target](#private-g7-test-target).** Only the separate confirmation could write to the private backlog.
+
 ### R20 Who may accept a residual exposure?
 
 **Raised in review** · Risk decision owner · before allowing an exception in a modelled process · [Exposure and response](COMPOSITION.md#req-risk-001-assess-and-reassess-exposure)
@@ -242,3 +248,9 @@ If a modelled process permits exceptions, identify who can accept exposure and w
 Record changes under the affected ID with the date, decision maker and authority, exact revision and target, decision or treatment, evidence, residual exposure and review trigger. Preserve earlier decisions. Close a solution only after verifying it on that subject. After mitigation, keep remaining exposure open until further treatment or explicit acceptance. Reopen the entry if its control fails, scope changes, an exception expires or a limit is exceeded.
 
 On 20 December 2026 the Product owner directed that each Product build have one register. This build retains the original decisions for R01–R15 and the additional review findings R16–R20. The consolidation preserves all proposed treatments. No risk acceptance or closure was granted.
+
+### Private G7 test target
+
+**20 December 2026 · R04, R17 and R19.** Under the owner’s local preview grant, the Executive allowed one expressly confirmed backlog ticket for the reviewed, saved original G7 run in an empty private local test target. The [exact UI, bridge and combined revisions, receipt and restart evidence](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) identify run 1, the isolated `steel/adapter/browser` target and ticket `261220-165328-e54a-implement-the-g7-gas`.
+
+Concurrent requests, a reply lost in transit and the full grant and revocation lifecycle remain untested. Recheck before changing the target, authority, reviewed inputs or submission and recovery paths. All three entries remain open. This allowance grants no live commissioning, release, risk acceptance or owner decision.
