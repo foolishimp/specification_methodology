@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-22T00:46:58+11:00 |
+| updated_at | 2026-12-22T00:53:28+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
@@ -49,7 +49,7 @@ The [Projects preview](http://127.0.0.1:4184/#projects) served the local build f
 - **Observatory.** The 12 inputs retained their digests. All 256 checks passed, including 48 Back comparisons. The original role, focus and conflict cases passed. Both refused imports left storage untouched. At 1360 × 890 the four vertical branch cases showed no label intersections. The reviewer confirmed arrow placement in screenshots.
 - **Bell festival and weaving.** The second reviewer repeated four festival cases and independently prepared a weaving example after the final freeze. Both models passed the original, reordered, redirected and missing input cases, with 64 Back visits after restart. Removing a required mapping withheld the affected conclusion and preserved independent evidence.
 
-**Limits.** These scripted checks are advisory. Dense graphs and long labels need further review. The separate contrast check on wrapped connection text was inconclusive. Manual accessibility checks remain open. Simultaneous saves across tabs are non-atomic.
+**Limits.** These scripted checks are advisory. Dense graphs and long labels need further review. The earlier axe contrast result was inconclusive. A [separate measurement](../../../scripts/t001-transfer/README.md#keyboard-observations) found at least 13.60:1 for the wrapped connection at 320 px in both themes. Manual accessibility checks remain open. Simultaneous saves across tabs are non-atomic.
 
 **Next.** Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller). Record their explanations, the outcomes and any changes to retest. The [frozen coverage notes](../../../build_tenants/main/design/COVERAGE.md#project-investigation) predate the transfer checks and Jim’s decision. See the [current status](#evidence-for-closing-phase-1) below.
 
@@ -136,11 +136,11 @@ In a read-only example, a person requests T-001 by name. One other active ticket
 
 ## Evidence for closing Phase 1
 
-All six checks are required. Three are supported for the [first round](#first-round-accepted) under the [Multiverse scope](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). Recheck affected results if the build, inputs or governing basis change or a counterexample appears.
+All six checks are required. Four are supported for the [first round](#first-round-accepted) under the [Multiverse scope](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). Understanding and Discovery await unaided trials. Recheck affected results if the build, inputs or governing basis change or a counterexample appears.
 
-- [ ] **Continuity.** Compare the saved and reopened [view](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) and each Back step against the original model and item IDs, revision, selection, trail, retained item, position, zoom, layer and focus. [Replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) the keyboard journey and verify that navigation and reopening issue no execution commands.
+- [x] **Continuity.** Compare the saved and reopened [view](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) and each Back step against the original model and item IDs, revision, selection, trail, retained item, position, zoom, layer and focus. [Replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) the keyboard journey and verify that navigation and reopening issue no execution commands.
 
-  The [keyboard test](../../../build_tenants/main/tests/projects.mjs), [view replay](../../../build_tenants/main/tests/projects.test.ts) and [nine Back comparisons](#candidate-for-review) support restoration. The [host tests](../../../build_tenants/main/tests/projects-host.test.ts) verify commands on shorter paths. A full command trace from the keyboard journey through reopening and Back is still needed to rule out execution commands throughout.
+  On 22 December the Executive reran all 47 Projects checks with zero skips, including the [keyboard test](../../../build_tenants/main/tests/projects.mjs), [view replay](../../../build_tenants/main/tests/projects.test.ts) and [host tests](../../../build_tenants/main/tests/projects-host.test.ts). The [full host replay](../../../scripts/t001-transfer/continuity.ts) checked 65 supplied messages, 38 ordered commands and all nine Back states. Only three explicit saves wrote records. Navigation and reopening started no work. The [separate browser observations](../../../scripts/t001-transfer/README.md#keyboard-observations) and [state comparisons](#candidate-for-review) confirmed restoration on the frozen build.
 
 - [x] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the investigation using that domain’s own obligation in place of the STDO obligation. Change only the data. Use no domain-specific screens or engine behaviour. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
 
