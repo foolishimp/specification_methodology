@@ -112,7 +112,7 @@ The [composition requirements](requirements/COMPOSITION.md) distinguish a shared
 
 ## The computational calculus
 
-The **computational calculus** is a universal computational world model shared across domains and applications. Its building blocks are typed operations from computer science and functional programming. The model describes the laws for composing them, their effects and how they use resources.
+The **computational calculus** is a universal computational world model shared across domains and applications. Its building blocks are typed operations from computer science and functional programming. The model describes the laws for composing them, their effects and how they use resources. Its [manifest of patterns and algorithms](requirements/COMPUTATIONAL_PATTERNS.md) identifies reusable compositions, their sources and the conditions for lawful use.
 
 In App Builder the author selects operations from an exact revision of the calculus. They can wrap an existing business function in a higher-order operation by passing the function as an argument. Its meaning, source model, revision and constraints stay visible. For software, the author binds the resulting computation to a program and the computers that will run it.
 

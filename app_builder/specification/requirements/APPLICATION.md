@@ -30,7 +30,9 @@ Cover workload size and arrival rate, latency and deadlines, throughput, permitt
 - **Status** Active
 - **Category** Capability
 
-For each domain operation show the candidate computational algorithm, its laws and resource model, and the target environment that can execute it. Where the algorithm uses the [computational calculus](../PRODUCT.md#the-computational-calculus), show the selected operations and their revision separately from the business functions they take as arguments. Let the author compare alternatives on the same process and workload. Show dependencies, scheduling assumptions, time along each path, peak concurrent space, cost, bottlenecks and the margin against each bound. Do not assume parallel steps are independent or that parallelism is free.
+For each domain operation show the candidate computational algorithm, its laws and resource model, and the target environment that can execute it. In the [computational calculus](../PRODUCT.md#the-computational-calculus), let the author select [patterns and algorithms](COMPUTATIONAL_PATTERNS.md) at an exact revision. Show each selected operation separately from the business functions or patterns it takes as arguments. Identify any failed or unresolved conditions for use.
+
+Let the author compare alternatives on the same process and workload. Show dependencies, scheduling assumptions, time along each path, peak concurrent space, cost, bottlenecks and the margin against each bound. Do not assume parallel steps are independent or that parallelism is free.
 
 Distinguish estimates, measurements and unverified assumptions. Surface an infeasible or undetermined binding with the specific constraint and responsible step. An author may explore it. A mandatory constraint without the evidence required at submission blocks Build. A runtime target requiring measurement in the built system must travel as an explicit outstanding acceptance check.
 
