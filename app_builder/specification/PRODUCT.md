@@ -13,6 +13,27 @@
 
 **Domain measures belong to world models.** Pricing is one feature a model in a category can offer. A peer model can supply any other measure. Each model owner defines the measure and its behaviour in a specific revision. Categories help people find models. Membership grants no behaviour, compatibility or authority.
 
+## One canvas for both workspaces
+
+World Builder and App Builder share [one canvas and a common way to navigate](requirements/UX.md#req-ux-001-keep-both-views-consistent). A modeller can start from an overview or find a familiar item directly. They can see where they are, keep selected items in context, follow a named relationship to an operation, inspect its inputs and evidence and return to the same place. This works without an application.
+
+Feature subsystems use the same revision, selection and return path. The author can inspect a requirement before choosing any operation and use other features as the application takes shape.
+
+- The **requirements overlay** shows [where an obligation came from](#how-requirements-evolve), who decides, how far it is fulfilled and what has been verified. Requirements without a corresponding step remain visible.
+- The **computational requirements overlay** shows the people and programs that would perform the work, their dependencies and handovers, and the limits on time, capacity and cost.
+- A **build proposal** brings the chosen revision, intended work, constraints, evidence and outstanding checks together for review. Only a separate [authorised Build request](requirements/DELIVERY.md#req-build-001-review-the-exact-build) can commission work.
+- An **[animated simulation](requirements/DELIVERY.md#req-run-001-exercise-a-process)** replays the events of a bounded run on the canvas. The reviewer can pause, step through events or follow the same events in text without motion.
+
+Showing or hiding an overlay changes only the view. Changing a rule in the proposal requires a new revision. In the [G7 review](requirements/TRADE.md#handover-and-recovery), pause when the case waits for a reviewer. Follow the wait to the 16:30 deadline, check the reviewer’s availability from 16:40 and return to the same event. Hiding the deadline leaves the ten-minute gap intact.
+
+## Multiverse projects
+
+A **project** is the unit people save and reopen. It can start empty. Multiverse owns a [versioned project format](requirements/DELIVERY.md#req-build-003-preserve-project-history) that can hold several world models and applications, including an application with only a requirement. Each member has its own identity and revision history. Opening an application in either workspace brings up the same model and history. An application can compose several models by reference. Two applications can share a model revision or deliberately select different revisions of it.
+
+The project keeps those choices, proposals, runs and evidence together. It also remembers where the person was on the canvas. Returning to a view leaves the work and its history intact. Reopening a project starts no execution.
+
+Project membership leaves ownership, publication and authority with each source. The STDO Product Definition governs construction of Multiverse. The STDO Builder workspace holds authorised delivery work. A project can refer to that work without acquiring permission to perform it.
+
 ## How requirements evolve
 
 Both workspaces can hold unrealised requirements. The distinction lies in **teleology** (what we want to achieve) and **lineage** (where a requirement came from and how it changed).

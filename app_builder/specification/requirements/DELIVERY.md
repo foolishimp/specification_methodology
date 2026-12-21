@@ -7,6 +7,8 @@
 
 The author can choose a saved revision, provide a small scenario, bound its work and advance one step or run to a stop. Show the path taken, intermediate inputs and outputs, decisions, time, resources and source evidence. Allow pause, reset, a changed assumption and a side-by-side comparison from the first divergence. Preserve the original run. Explain a stop and offer the relevant input, mapping, model or constraint for correction.
 
+For a [build proposal](../PRODUCT.md#one-canvas-for-both-workspaces), replay the matching run as animation on the canvas or as an ordered text account without motion. Both modes must expose the same events, timing, causes and outcomes. Support pause and single steps from the keyboard. From a wait, follow the affected operation to its requirement or constraint and return to the same paused event. Playback starts no new execution and grants no approval or permission to build.
+
 ## REQ-RUN-002 Contain and reproduce experiments
 
 - **Status** Active
@@ -47,5 +49,9 @@ Reopening one authorised request in another session must lead to the same work. 
 
 - **Status** Active
 - **Category** Governance
+
+Save and reopen an empty or populated [Multiverse project](../PRODUCT.md#multiverse-projects) in its own versioned format. Preserve the identity and history of each model and application, including incomplete revisions. Resolve each reference to the selected identity and revision. Retain proposals, run traces and evidence against their exact subjects. Keep [resumable views](UX.md#req-ux-001-keep-both-views-consistent) separate from those records. Preserve unresolved outcomes for inspection without restarting playback, execution or submission.
+
+Check the format version and referenced revisions before relying on them. Explain an unsupported version and preserve the original. If a reference is missing, show the affected uses, withhold dependent results and keep verified independent work readable. Never substitute a newer revision. Restore access to the exact reference and recheck it before use.
 
 On opening or rebinding a project, verify its Product, configured workflows and tool identities before offering writes. Expose unavailable or drifting bindings and allow inspection of retained records. Keep local provenance for model and application changes, run traces, requests, decisions and failures. Show which records refer to retired revisions. A user can archive a project without losing those links. Reinstallation cannot replay earlier writes.

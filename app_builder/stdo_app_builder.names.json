@@ -22,7 +22,7 @@
       "ccc17e6c893a443b multiverse-capability-map",
       "e2597e53464cf417 requirements",
       "8a87e3a4b10963fa stack-theme-and-scenario-comparison",
-      "d21f4dedf1a9fc78 world-builder"
+      "2b1cdf77dadc446e world-builder"
     ],
     "build_tenants/main/design/DESIGN.md": [
       "996dff7946fd5031 canvas-authoring",
@@ -31,6 +31,7 @@
       "c1dcd0a0ec3a056c interaction-contract",
       "621d44e4fa157295 local-g7-ticket-handoff",
       "3234a4a32b2b8dd0 proof-plan-and-limits",
+      "26ea2b90992de42a proposed-shared-canvas-and-project-state",
       "ebda30e6f9909d12 world-builder"
     ],
     "build_tenants/main/tests/README.md": [
@@ -40,13 +41,19 @@
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
       "bfcdc7bb044affed current-decision",
-      "783d0dcef3ecdec7 first-demonstration"
+      "783d0dcef3ecdec7 first-demonstration",
+      "08f914215eebce15 next-build-priority"
+    ],
+    "specification/INTENT.md": [
+      "c16dceb1cc3582be outcomes"
     ],
     "specification/PRODUCT.md": [
       "1a535ccd058ce1be boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
       "99c6dd3c48b31f87 how-requirements-evolve",
       "3e3a14b40b252845 multiverse",
+      "134dbbbf55a60e78 multiverse-projects",
+      "1ced4e750a5c0327 one-canvas-for-both-workspaces",
       "a9e4ec3e2fbe9c35 reference-frame-authority"
     ],
     "specification/REFERENCE_FRAME_BASIS.md": [
@@ -90,6 +97,8 @@
     ],
     "specification/requirements/DELIVERY.md": [
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
+      "053e9fab711274c5 req-build-003-preserve-project-history",
+      "9ce75c94d69b5b7f req-run-001-exercise-a-process",
       "4a2778824d4ecbe6 req-run-003-explain-progress-and-interruption"
     ],
     "specification/requirements/MODELS.md": [
@@ -109,6 +118,7 @@
       "7a6e7e55eb392475 two-promises-one-lot"
     ],
     "specification/requirements/UX.md": [
+      "9ce75c94d69b5b7f req-ux-001-keep-both-views-consistent",
       "36c768fe815f9921 req-ux-004-prove-interaction-behaviour"
     ]
   },
@@ -162,6 +172,7 @@
       "local-writer-observations",
       "multiverse-interaction-study",
       "proof-plan-and-limits",
+      "proposed-shared-canvas-and-project-state",
       "provisional-implementation-checkpoint",
       "repair-checks",
       "revision-comparison-and-recovery",
@@ -180,6 +191,7 @@
       "current-decision",
       "current-goals",
       "first-demonstration",
+      "next-build-priority",
       "scope-limit"
     ],
     "specification/INTENT.md": [
@@ -197,6 +209,8 @@
       "how-peer-models-compose",
       "how-requirements-evolve",
       "multiverse",
+      "multiverse-projects",
+      "one-canvas-for-both-workspaces",
       "ownership-and-lifetime",
       "reference-frame-authority",
       "stdo-app-builder",

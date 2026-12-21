@@ -6,6 +6,14 @@ Decide whether [Multiverse](PRODUCT.md) and its [requirements](requirements/READ
 
 An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
 
+## Next build priority
+
+Establish the [shared world model canvas and navigation](PRODUCT.md#one-canvas-for-both-workspaces) first. A modeller should be able to explore a world and return to a familiar place without creating an application.
+
+In the G7 world, start at the overview or find **Delivery date** directly. Keep it in context, follow **confirms** to **Delivered gas** and follow its use as an input to **Amount**. Inspect the calculation, its inputs and their evidence. Return to **Delivery date** on the same revision with the original position and focus restored. Save and reopen the [project](PRODUCT.md#multiverse-projects) and check that the same context is available.
+
+Build the feature subsystems on that foundation. Requirements overlays, computational requirements overlays, build proposals and animated simulations should each extend the same journey. The [first demonstration](#first-demonstration) remains the wider delivery goal.
+
 ## First demonstration
 
 Use the [installed Method's answers](../STDO_ANSWERS.md) to prepare the interaction walkthrough and its evidence. For each selected model and the combined result, show the purpose, the basis for its claims and the entities and relationships it depends on. Refer general questions about modelling and execution to STDO. Keep an unsupported action unavailable and show what information is missing.

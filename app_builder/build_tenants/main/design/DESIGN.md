@@ -11,6 +11,26 @@ App Builder is the specific composition workflow. A saved world supplies a selec
 
 The canvas is the implementation baseline. Entities show relationships. Algorithms show how inputs supply operations. Simulation follows the selected result through its dependencies. All three views use the same identities. Moving a card changes layout alone. The two workspaces share the same domain boundary and preserve navigation back to a source.
 
+## Proposed shared canvas and project state
+
+The [next build](../../../specification/GOALS.md#next-build-priority) starts with navigation. The current editor, G7 Explorer and browser storage demonstrate parts of this proposal. The shared experience and the Multiverse project format remain [open work](COVERAGE.md#world-builder).
+
+**Canvas.** One navigation state holds the active model or application and revision, selection, trail, items kept in context, viewport, layer and focus. Search and overview lead to the same identified items. Following a relationship, input or evidence link records the point of return. Back restores it. A descriptive link supplies no input.
+
+**Feature subsystems.** The [interaction contract](#interaction-contract) gives each subsystem the same navigation state. Requirements and computational requirements overlays project facts for the selected item. Toggling visibility changes only view state. Editing a rule goes through its owning contract. Build proposals refer to exact revisions. Animation and text read one ordered run trace and share a cursor. Pause stops advancement, and inspecting a cause retains the event for return. Navigation and playback issue no simulation or delivery commands.
+
+**Project.** The [Multiverse project format](../../../specification/PRODUCT.md#multiverse-projects) preserves the following information.
+
+| Part | Contents |
+|---|---|
+| Project | Stable project identity and format version. A new project can be empty. |
+| Members | Each world model has an identity, owner, revisions and predecessors, including incomplete drafts. An application has one entry shared by both workspaces. |
+| Revision pins | Each use links a consuming revision to the exact source model and revision. Several uses can refer to the same source. |
+| Work and evidence | Proposals, shared operations, runs, traces, evidence and decision records linked to their subjects. Keep unresolved outcomes identifiable. |
+| Resumable view | Active member and revision, selection, trail, items kept in view, viewport, layer and focus. Items kept in view confer no revision pin. |
+
+On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record. The storage representation and typed save and reopen contracts still need design and evaluation.
+
 ## World Builder
 
 Start with a blank world at `#world` or choose an editable [sample](../../../specification/requirements/USE_CASES.md#one-framework-three-measures). The same editor supports a user’s own measure and unit, settlement, electrical energy and manufacturing throughput. [Domain measures](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) belong to versioned peer models. The modeller supplies the purpose, entities, evidence, links, input mappings and selected outputs.

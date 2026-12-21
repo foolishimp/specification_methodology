@@ -14,6 +14,7 @@ An owner should be able to ask “Why can each team meet its promise alone but t
 ## Outcomes
 
 - A modeller can explain a published operation, propose a revision and identify the applications and decisions that depend on it.
+- A person can keep several world models and applications in one [Multiverse project](PRODUCT.md#multiverse-projects) and return to the same place with their revisions, choices and evidence intact.
 - An author can apply different hierarchies to the same work, define a new result across the parts and reuse a published composition in a larger one. A model can contribute to several applications while its owner retains control of its meaning.
 - A risk owner can examine what is exposed, what evidence supports an assessment and how a response changes the remaining risk across the whole process.
 - An author can keep the business outcome fixed while comparing human procedures, software and mixed ways of working. They can see the extra work that security, governance, regulation, resilience and recovery introduce.
