@@ -32,6 +32,16 @@ Apply the [measure invariant](../../specification/requirements/MODELS.md#req-mod
 
 Use [purpose, evidence and entities](../../specification/requirements/TRADE.md#from-purpose-to-evidence-to-entities), [the two views of G7](../../specification/requirements/TRADE.md#inspect-the-same-work-twice) and the reviewer availability exercise for the first demonstration. The [industry cases](../../specification/requirements/USE_CASES.md) challenge the broader design. Record which interactions are exercised in each delivery and which are outstanding. A paper exercise cannot establish executable coverage.
 
+## Phase 1 investigation
+
+Use the [first pass checks](../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) in one investigation with a deliberate restart. Ask what could keep a requested task waiting. Agree the expected answer and trial limit before each increment. Observe the route, any help required and the modeller’s explanation.
+
+1. From World Builder open **Projects**, create a named empty project, save and reopen. Add two source revisions. Can the modeller identify each owner and the revisions they chose?
+2. Explore from the overview, then find the same obligation by search. Keep another item and follow a named connection across models. Can the modeller tell who decides, what a program computes and which claim lacks evidence?
+3. Save at the evidence. In a fresh session open `#projects`, resume and use **Back**. Compare the exact path, selection, query, position, zoom, layer, focus and kept items at each stop. Try the keyboard and list route at narrow width. Check visible focus, text announcements and contrast.
+
+Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#projects-in-world-builder) on unfamiliar data. Redirect a link and withhold one mapping. Hide an original revision while a newer one is available, then restore it. Verify the blocked claim, the independent answer and the recovered path. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
+
 ## Required design evidence
 
 The [working design](../../build_tenants/main/design/DESIGN.md) and [coverage map](../../build_tenants/main/design/COVERAGE.md) identify the current candidate and its limits. For a bounded UI experiment, the [PoC sprint guide](../POC.md) describes when proof can wait until close. A trial leaves these obligations in force.

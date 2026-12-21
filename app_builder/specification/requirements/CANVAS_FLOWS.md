@@ -13,3 +13,20 @@ The Product owner supplied the opening flow. The other six are proposals. Each d
 | 7 | **Resume an investigation** | I leave a question open and later reopen the project. I recognise the place I reached, the path I followed and the items I kept in view. I can pick up the investigation there. |
 
 Use each flow to identify the initial [requirements](README.md), then work through the decisions and exceptions that need detailed requirements.
+
+## Phase 1 initial requirements
+
+In [T-001](../GOALS.md#phase-1-discovery) a modeller needs to keep a project, find their way through it and explain a decision from its sources. They must be able to stop at the evidence, come back later and retrace their steps. One investigation joins flows 1–4 and 7. Starting a new model and changing its meaning in a draft (flows 5 and 6) remain separate authoring work.
+
+## First pass checks
+
+These proposed checks apply the existing requirements to that investigation. Use existing models and local data. An application is optional.
+
+| What I need | What I can check |
+|---|---|
+| [Keep a project](DELIVERY.md#req-build-003-preserve-project-history) | Name and save an empty project. Reopen it, add two models by exact revision and save again. Tell saved work from unsaved changes. Open a local copy elsewhere and identify its sources. If a save fails or two copies conflict, the last confirmed version stays readable. |
+| [Find my place](UX.md#req-ux-001-keep-both-views-consistent) | Start at a model’s overview or search for an item directly. See the project, purpose, model, revision and path. Distinguish same-name matches by context and identity. A search with no matches leaves a way back. Keep a second item in view across model changes. Removing it leaves the selected revisions intact. |
+| [Explain the decision](MODELS.md#req-model-001-discover-and-inspect) | Follow labelled connections from an obligation to the process, who decides, what a program does and what supports that account. Tell a relationship from an input or supporting evidence. Inspect the owner, source and reason for each claim. Distinguish observation, interpretation, assumption, derivation and unknowns. |
+| [Respect the source](MODELS.md#req-model-003-respect-model-authority) | Identify a missing mapping or unavailable revision and the conclusion it prevents. Keep other evidence readable. Return to the overview or supply the exact revision and recheck. A newer or similarly named item cannot fill the gap. Browsing leaves the sources unchanged. |
+| [Resume](UX.md#req-ux-003-operate-without-a-pointer) | Save at the evidence. In a fresh session reopen the same item, position, zoom, layer, retained items and focus. Back retraces actual visits, including different paths to the same item. Complete this by keyboard in a structured list with visible focus and text for changes and blocks. |
+| [Check transfer](MODELS.md#req-model-005-keep-domain-measures-in-peer-models) | Load unfamiliar models with a branch and a shared input. Reorder items, redirect a link and remove one mapping in the supplied data. Verify identities, changed paths and the one affected conclusion using the same interface and engine. [Replay](UX.md#req-ux-004-prove-interaction-behaviour) the journey and verify that navigation and reopening start no work. |

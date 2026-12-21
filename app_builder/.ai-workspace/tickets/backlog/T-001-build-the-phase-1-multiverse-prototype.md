@@ -16,11 +16,19 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T19:37:29+11:00 |
+| updated_at | 2026-12-21T19:50:37+11:00 |
 
-**Execution contract** · `drafted`. The owner authorised recording this work. Implementation awaits admission under the [project frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope).
+**Managed execution contract** · `drafted`. The ticket remains in backlog. No [STDO Builder admission](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope), dispatch or owner answer is recorded.
 
 On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`. His decision on the delivered prototype remains pending.
+
+## Local first pass
+
+**21 December 2026, 19:46–23:46 Sydney time.** Jim approved this bounded main-tenant pass with “ok approved, i expect the first pass in a few hours” and “thats my expectation a 4 hour build window and then a review”. This direct authority covers a disconnected candidate from `e72c0a3e5934bb992ead0b8cb5b5ad83a90bc5aa`. Stop at the end of the window for review. The estimate below concerns the wider Phase 1 effort.
+
+- **Scope.** Take the [first pass checks](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) through proposed design, tests and code in the main tenant. Join local project save and reopen, read-only models, navigation and evidence in one investigation. Allow local data exchange. Keep live workflows and other tenants out of scope.
+- **Evidence.** Record the exact build, requirement traces, [interaction checks](../../../contracts/ux/REVIEW.md#phase-1-investigation), replay, browser and regression results, observations and gaps here or by linked evidence. Return partial results at the stop. Missing proof, a failed check or a pending decision keeps the affected claim open.
+- **R16.** The main tenant retains responsibility for outstanding coverage across [30 requirements and 15 interaction cases](../../../build_tenants/main/design/COVERAGE.md#requirements). The designated evaluators retain the design, test, code and build assessments. Jim retains milestone and Product decisions. This review clears no graph gate and leaves the six checks below in force.
 
 ## First step after admission
 

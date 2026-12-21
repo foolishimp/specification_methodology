@@ -29,7 +29,75 @@ The [next build](../../../specification/GOALS.md#next-build-priority) starts wit
 | Work and evidence | Proposals, shared operations, runs, traces, evidence and decision records linked to their subjects. Keep unresolved outcomes identifiable. |
 | Resumable view | Active member and revision, selection, trail, items kept in view, viewport, layer and focus. Items kept in view confer no revision pin. |
 
-On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record. The storage representation and typed save and reopen contracts still need design and evaluation.
+On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record. [Projects in World Builder](#projects-in-world-builder) proposes local storage for a subset of this format. Evaluation remains open.
+
+### Projects in World Builder
+
+**Proposed for T-001.** The [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) uses the installed UX profile and the [existing stack](#architectural-decision) for an offline investigation. No exemption applies. A modeller can ask “Why might this work wait?” and follow the answer back to a source. All examples are data.
+
+**Find and return.** **Projects** in World Builder and `#projects` open the same shelf. Offer an empty named project, saved projects and a way back to World Builder. Choose exact revisions to add. On opening a member, show its purpose, owner and revision beside the overview. Search across members and show the identity and context of each match. Map and list share a selection and inspector. Name each connection, its role and its destination, including crossings to another model. Explain gaps where the link would lead.
+
+**Keep context.** On following a link or opening a result, push the originating view onto the project trail. Back pops one visit, including revisits. Keep and remove affect only the project’s retained items. Pan, zoom and layer changes preserve meaning and identity. Save includes the last working focus, independent of the Save button. On reopening, restore that location after checking the references. If it is missing, retain the reference, explain what is blocked and offer the overview and recovery of that exact revision.
+
+**Shared contracts in `code/projects/`.** The project owns membership and view state. Each source owns its facts. The host reads the same validated types as the navigation functions.
+
+| Owner | Identity, lifetime and operation |
+|---|---|
+| `model.ts` | A read-only `multiverse.model/1` has ID, revision, title, summary, owner, items and links. A `Pin` identifies a model and revision. A `Ref` adds an item ID. Look up by the complete key. Refuse duplicate identities and conflicting content at the same revision. |
+| Source model | An item has a local ID, title, kind, summary, basis and evidence. Evidence records title, source and detail. A labelled link goes from a local item to a full reference as a relation, input or evidence. An unresolved target or explicit unknown explains a gap. Names and layout supply no link. `examples.ts` supplies the STDO observations separately. |
+| `state.ts` | A `multiverse.project/1` holds ID, name, zero or more member pins, kept references, current `View` and an ordered trail of views. Each view holds active pin and selection when present, query, map or list, x, y, zoom and focus. Pure `update` takes project, catalogue and typed `Msg` for add, open, overview, select, follow, Back, keep, remove and view changes. Search and reference checks read that same catalogue. |
+| `Projects.tsx` and `projects.css` | Project state, shelf, edits, pending action and observed outcomes drive the view. Named controls emit messages. The host transition alone chooses ordered commands for local I/O and focus. Active keyboard and browser subscriptions end on exit. Use semantic headings, native controls, visible focus, text announcements, WCAG AA contrast and the same actions in a narrow list. |
+| `storage.ts` | Interpret load, save and local JSON import or export. Validate file and browser records at entry using shared schemas. Keep projects in a separate versioned local storage namespace. Project exports carry references. Supply the matching model data separately. A model import can restore an absent revision. Protect unsupported originals and isolate unreadable records. |
+
+Compare the previous confirmed project before writing. Read back the proposed record and correlate the receipt to that save. Confirm only a match. A refusal keeps the edit and reports the reason. On uncertain completion reload and inspect the stored version before retry. Import grants no publication authority. Navigation and recovery offer no execution or Builder action.
+
+```mermaid
+classDiagram
+  Project "1" *-- "0..*" Pin : members
+  Project "1" *-- "0..*" Ref : kept
+  Project "1" *-- "1" View : current
+  Project "1" *-- "0..*" View : trail
+  View --> Pin : active
+  View --> Ref : selection
+  Pin --> Model : resolves
+  Model *-- Item
+  Model *-- Link
+  Item *-- Evidence
+  Link --> Ref : destination
+```
+
+```mermaid
+sequenceDiagram
+  actor Modeller
+  Modeller->>Host: Follow to evidence
+  Host->>Update: Msg with target and origin
+  Update-->>Host: Project with trail and new View or gap
+  Modeller->>Host: Save
+  Host->>Storage: Save command with previous and proposed Project
+  Storage-->>Host: Receipt for this save
+  Modeller->>Host: Reopen in a fresh session
+  Host->>Storage: Load command
+  Storage-->>Host: Verified records and issues
+  Host->>Update: Resolve saved View and Back path
+  Update-->>Host: Restore or explain missing reference
+```
+
+```mermaid
+stateDiagram-v2
+  Shelf --> Working: create
+  Shelf --> Saved: reopen verified project
+  Shelf --> Gap: reference unavailable
+  Gap --> Saved: restore and verify original
+  Gap --> Shelf: leave intact
+  Saved --> Working: change membership or view
+  Working --> Saving: explicit save
+  Saving --> Saved: completed
+  Saving --> Working: not_effected
+  Saving --> Uncertain: completion_unknown
+  Uncertain --> Shelf: observe records before retry
+```
+
+**Prove the [investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation).** Use `tests/projects*.test.ts` for initial state, ordered messages, final state, ordered commands and injected responses, including absence of writes on refusal. Use `tests/projects*.mjs` for the keyboard, focus, restart, data transfer and failure paths. Keep the wider project history, authoring and workflow checks open.
 
 ## World Builder
 
