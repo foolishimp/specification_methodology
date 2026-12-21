@@ -2,6 +2,8 @@
 
 The [computational calculus world model](../PRODUCT.md#the-computational-calculus) owns this proposed manifest. An app build may use only the computational patterns and algorithms permitted by the selected revision. The author selects a named entry and supplies business functions, parameters or other permitted patterns as arguments.
 
+[Observations from STDO Builder](../../BUILDER_CALCULUS.md) suggest candidates for review. Their use in Builder grants no standing in this manifest.
+
 ## When a composition is lawful
 
 Each specialisation preserves inherited constraints and narrows the choice. The application must satisfy every applicable layer. Teams choose implementation details within the latitude those layers allow. A proposal outside those limits goes to the shared rule owner. [Drafts can expose conflicts and missing evidence](APPLICATION.md#req-compute-002-compare-realisations) while the affected build stays blocked.
