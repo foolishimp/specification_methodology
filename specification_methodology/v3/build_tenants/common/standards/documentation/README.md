@@ -32,14 +32,13 @@ Context coverage does not establish task success or release acceptance.
 
 ## Optional visual documentation
 
-Representation Tools, STDO Representation and Axiom Indexer are separate
-Products outside this release's cohort; each stays separately available
-from the earlier release that the [release note](../../release/release-note.md#distribution) names. Use their own guides and exact public manifests.
-The visual option of an independently selected Skills distribution supplies
-their `stdo-project` route only where that distribution binds the selected
-cut, as [Getting Started](../../plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings)
-states. Visual documents explain their selected source and
-coverage; they do not replace governing clauses or prove prose semantics.
+The [current host bindings](../../plugins/spec/references/GETTING_STARTED.md#install-current-host-bindings)
+exclude the retired visual tools. To reproduce older visual documentation,
+use the guides and manifests for Representation Tools, STDO Representation
+and Axiom Indexer from the earlier release named in the
+[release note](../../release/release-note.md#distribution).
+Visual documents explain their selected source and coverage. They do not
+replace governing clauses or prove prose semantics.
 Context use requires no visual representation or Lean installation.
 
 ## Historical material

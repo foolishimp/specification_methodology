@@ -151,6 +151,7 @@ from .constants import (
 from . import commonmark as _md
 from . import page as _page
 from . import reference_fields as _fields
+from .decisions import sole
 from .errors import StdoError
 from .product_definition import basis_cut
 from .util import NO_FILE, FileChanged, file_bytes, renamed, write_whole
@@ -4185,7 +4186,7 @@ def _member_names(bound: Surfaces | None, basis_root: Path | None) -> frozenset[
 
 
 def _members(
-    pages: Iterable[Path], basis_root: Path | None, root: Path, bound: Surfaces | None = None,
+    pages: _Pages, basis_root: Path | None, root: Path, bound: Surfaces | None = None,
     targets: "_Targets | None" = None,
 ) -> Any:
     """The standard a member's name names in the plain form: the method's standard
@@ -4201,10 +4202,7 @@ def _members(
     longer holds (`targets.missing`) is still the one its name names: its citations
     are dead, and `stdo retarget` moves them.
     """
-    index: dict[str, list[Path]] = {}
-    for page in pages:
-        if page.suffix == ".md":
-            index.setdefault(page.stem, []).append(page)
+    index = pages.markdown_by_stem
     trees = _method_trees(bound)
     basis = basis_root / "standards" if basis_root is not None else None
 
@@ -4867,6 +4865,15 @@ class _Pages:
     # in the order of the pages' paths and lines.
     declarations: dict[str, list[tuple[Path, int]]] = field(default_factory=dict)
 
+    @functools.cached_property
+    def markdown_by_stem(self) -> dict[str, list[Path]]:
+        """One index per read of the Product, shared by plain binding and proposed repairs."""
+        index: dict[str, list[Path]] = {}
+        for page in self.labels:
+            if page.suffix == ".md":
+                index.setdefault(page.stem, []).append(page)
+        return index
+
 
 def _read_pages(bound: Surfaces) -> _Pages:
     # Every entry on the declared surfaces, with the labels of the surfaces that hold it.
@@ -5157,17 +5164,10 @@ def _path_word(shown: str) -> str:
     return _word(shown if _CITED_PAGE.search(shown) else "./" + shown)
 
 
-def _value_clause(page: str) -> str:
-    """What a remedy that names `stdo retarget` of a moved page or section adds after the command: where that move
-    re-bases the moved text's own relative links, the command needs `--from-record` with the value `record-names
-    --write --receipt` gave for the old page before the move, and holds without it, writing nothing
-    (`retarget._given`). A move that re-bases none needs no value, so the words name the condition, not the outcome.
-    The value is evidence from outside the tree, which no check can print and which no run can take once the text
-    has moved, so the words name the run before the move and give no command to run now. One owner of the words,
-    for every message that names such a move."""
-    return (f"; where that move re-bases the moved text's own relative links, add `--from-record` with the value "
-            f"`record-names --write --receipt {_path_word(page)}` gave before the move, without which it holds and "
-            "writes nothing")
+def _move_clause() -> str:
+    """One remedy for all callers. A conflict must be resolved before writing."""
+    return ("; if the moved text has relative links, check the listed targets. A conflict holds the whole move "
+            "and writes nothing")
 
 
 def _in_form(citation: Citation, destination: str, label: str | None = None) -> str:
@@ -5308,7 +5308,8 @@ class _Moved:
             return ""  # a page never read: no move is known, so no place is given as where it went
         anchor = citation.anchors[0]
         holders = self.elsewhere(anchor, citation.target)
-        now, written = (holders[0], anchor) if len(holders) == 1 else (None, "")
+        now = sole(holders)
+        written = anchor if now is not None else ""
         if now is None:
             # a heading that opens with a declared id, moved and perhaps renamed
             for ident, (holder, heading) in sorted(self.pages.elements.items()):
@@ -5348,7 +5349,7 @@ class _Moved:
             + (f" as {written}" if written != anchor else "")
             + f"; an alias names a place in its own page only, and `{self.command} {_path_word(_shown(citation.target, self.root))}"
             f"{new_page} --write` rewrites every citer of what moved from it"
-            + _value_clause(_shown(citation.target, self.root))
+            + _move_clause()
         )
 
 
@@ -5665,6 +5666,10 @@ def _named_standard(target: Path, basis_root: Path | None, moved: Any = None) ->
     targets = getattr(moved, "targets", None)
     if targets is not None and target in targets.missing:
         return None
+    # A broken relative path does not establish that the author meant a standard.
+    # A Product namesake is a competing reading, even before the names record is refreshed.
+    if moved is not None and target.parent.name != "standards" and target.stem in moved.pages.markdown_by_stem:
+        return None
     standard = basis_root / "standards" / f"{target.stem}.md"
     return standard if standard.is_file() else None
 
@@ -5863,7 +5868,7 @@ def _dead_reason(
             # naming no new place says it; no command is named
             return _no_move_known(citation, place)
         # a page's move can re-base the moved text's own links; a file's or a folder's moves no text of its own
-        value = _value_clause(place) if noun == "page" else ""
+        value = _move_clause() if noun == "page" else ""
         if citation.form == "field" and not citation.anchors:
             return (
                 f"where the {noun} moved, `{command} {_path_word(place)} <new page> --write` rewrites this field and "
@@ -6329,18 +6334,11 @@ def _witness_entries(units: dict[str, str]) -> list[str]:
     return [f"{digest} {anchor}" if anchor else digest for anchor, digest in sorted(units.items())]
 
 
-def _link_witness(text: str, citations: Iterable[Citation]) -> dict[str, str]:
-    """A Markdown page's own-link witness: the evidence, which `stdo retarget` compares with the text it
-    would re-base, of the relative links the page held as written where it stood when the witness was
-    taken. The page is cut into units, each heading's lines up to the next heading of any level, keyed by
-    the heading's anchor, and the lines before the first heading, keyed "". A unit's digest is the first 16
-    hex digits of SHA-256 over the JSON list of the destinations, as written, of its relative links, in
-    page order: each link-form citation the check reads (`_citations_through`) that has a span, is not
-    rooted and has a path, as `retarget` re-bases one. A unit with none has no entry. Positions count, so a
-    re-base, which changes a link's destination, changes its unit's digest."""
+def _link_units(text: str, citations: Iterable[Citation]) -> dict[str, list[tuple[int, int]]]:
+    """The relative link spans in each heading, in reading order, for both the witness and move history."""
     headings = _page.of(text).headings
     starts = [heading.line for heading in headings]
-    units: dict[str, list[tuple[int, str]]] = {}
+    units: dict[str, list[tuple[int, int]]] = {}
     for citation in citations:
         if citation.form != "link" or citation.span is None or citation.rooted:
             continue
@@ -6351,12 +6349,23 @@ def _link_witness(text: str, citations: Iterable[Citation]) -> dict[str, str]:
         if not path:
             continue
         at = bisect.bisect_right(starts, citation.line) - 1
-        units.setdefault(headings[at].anchor if at >= 0 else "", []).append(
-            (citation.span[0], text[citation.span[0]:citation.span[1]]))
+        units.setdefault(headings[at].anchor if at >= 0 else "", []).append(citation.span)
+    return {key: sorted(spans) for key, spans in units.items()}
+
+
+def _link_witness(text: str, citations: Iterable[Citation]) -> dict[str, str]:
+    """A Markdown page's own-link witness: the evidence, which `stdo retarget` compares with the text it
+    would re-base, of the relative links the page held as written where it stood when the witness was
+    taken. The page is cut into units, each heading's lines up to the next heading of any level, keyed by
+    the heading's anchor, and the lines before the first heading, keyed "". A unit's digest is the first 16
+    hex digits of SHA-256 over the JSON list of the destinations, as written, of its relative links, in
+    page order: each link-form citation the check reads (`_citations_through`) that has a span, is not
+    rooted and has a path, as `retarget` re-bases one. A unit with none has no entry. Positions count, so a
+    re-base, which changes a link's destination, changes its unit's digest."""
     return {
-        anchor: hashlib.sha256(json.dumps([written for _, written in sorted(found)], ensure_ascii=False)
+        anchor: hashlib.sha256(json.dumps([text[start:end] for start, end in spans], ensure_ascii=False)
                                .encode("utf-8")).hexdigest()[:16]
-        for anchor, found in units.items()
+        for anchor, spans in _link_units(text, citations).items()
     }
 
 
@@ -6620,7 +6629,7 @@ def _gone_advice(
         return (
             "rewrite by hand " + "; and ".join(places)
             + f"; then, where the page moved, `stdo retarget --definition {definition} {_path_word(page)} <new page> "
-            f"--write` rewrites its citers and drops it here{_value_clause(page)}, and where it was removed on purpose, `stdo record-names "
+            f"--write` rewrites its citers and drops it here{_move_clause()}, and where it was removed on purpose, `stdo record-names "
             f"--definition {definition} --write --drop {_path_word(page)}` drops it: the names record lists {page}, "
             "which no declared surface reads now"
         )
@@ -6644,7 +6653,7 @@ def _gone_advice(
         return (
             f"where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
             f"--definition {definition} {_path_word(page)} <new page> --write` rewrites its citers, the definition's fields "
-            f"among them, and drops it here{_value_clause(page)}; where "
+            f"among them, and drops it here{_move_clause()}; where "
             f"it was removed on purpose, repair the citers `--cited {_path_word(page)}` lists and drop it with `stdo "
             f"record-names --definition {definition} --write --drop {_path_word(page)}`: the names record lists {page}, "
             "which no declared surface reads now"
@@ -6674,7 +6683,7 @@ def _gone_advice(
         return (
             f"`stdo retarget --definition {definition} {_word(page + '#' + name)} {_word(now[0] + '#' + name)} --write` "
             "rewrites its "
-            f"citers and drops it here{_value_clause(page)}: {name} is now in {now[0]}, and an alias names a place in "
+            f"citers and drops it here{_move_clause()}: {name} is now in {now[0]}, and an alias names a place in "
             "its own page only"
         )
     return (
@@ -6810,7 +6819,7 @@ def record_names(
     else:
         # the names the plain citations bind now, a gone one binding the citation that carries it
         _note_gone(targets, bound.root, gone, basis_root)
-        member = _members(pages.labels, basis_root, bound.root, bound, targets)
+        member = _members(pages, basis_root, bound.root, bound, targets)
         basis = {}
         for page in sorted(pages.texts):
             if pages.place_of[page] in SKIPPED_PLACES or "dead-citation" in PLACE_EXEMPTIONS[pages.place_of[page]]:
@@ -6916,7 +6925,7 @@ def record_names(
             read_page = path_of[page]
             if read_page not in through:
                 if member is None:
-                    member = _members(pages.labels, basis_root, bound.root, bound, targets)
+                    member = _members(pages, basis_root, bound.root, bound, targets)
                 through[read_page] = _citations_through(bound, pages, read_page, basis_root, member, targets)[0]
             units = _link_witness(pages.texts[read_page], through[read_page])
             units.update({name: digest for name, digest in recorded_links.get(page, {}).items()
@@ -7287,7 +7296,7 @@ def check_references(
     basis_root, basis_reason = _basis_root(bound, store)
     heading_map = _heading_map(basis_root)
     targets = _Targets()
-    member = _members(labels, basis_root, bound.root, bound, targets)
+    member = _members(pages, basis_root, bound.root, bound, targets)
     unresolved: list[dict[str, Any]] = []
     # Each destination with a scheme or a host, listed with why it is not checked.
     unchecked: list[dict[str, Any]] = []
@@ -7905,7 +7914,7 @@ def cited_by(
     pages = _read_pages(bound)
     basis_root, basis_reason = _basis_root(bound, store)
     targets = _Targets()
-    member = _members(pages.labels, basis_root, bound.root, bound, targets)
+    member = _members(pages, basis_root, bound.root, bound, targets)
     record = _read_names(bound)
     gone = (
         _gone_names(bound, pages, _Targets(), record, basis_root) if record is not None and not record.problem else _Gone()

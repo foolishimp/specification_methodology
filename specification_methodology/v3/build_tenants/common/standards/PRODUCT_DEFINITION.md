@@ -508,7 +508,7 @@ the exit status.
 | `dead-citation` | a link, id, plain citation or Product Definition field that resolves to nothing | never |
 | `double-declaration` | a second declaration of an id, or one of an id the names record lists as withdrawn | never |
 | `numbered-heading` | a heading that carries a number | never |
-| `numbered-anchor` | a numbered heading's anchor, or the anchor of a heading whose words another heading of its page holds, in a destination a page declares, a Markdown link, image or reference definition, text written as a link, a path in angle brackets, an autolink or an HTML element's destination, or in a Product Definition field; and an alias that is a numbered anchor | either anchor in a bare path, and a numbered anchor in other text |
+| `numbered-anchor` | a numbered heading's anchor, or the anchor of a heading whose words another heading of its page holds, in a destination a page declares, a Markdown link, image or reference definition, text written as a link, a path in angle brackets, an autolink or an HTML element's destination, or in a Product Definition field; and an alias that is a numbered anchor | either anchor in a bare path in prose, or a numbered heading's anchor in a path the check reads in other text |
 | `version-in-name` | never | a version inside a file, index, artifact or identifier name |
 | `release-version` | never | a version outside its binding place, the method's release and a value the basis or a binding place holds among them |
 | `content-digest` | never | 40 or 64 hexadecimal characters, and a shorter hexadecimal token |
@@ -746,7 +746,10 @@ sub-part's label after a citation and a span from one heading through
 another are lawful.
 
 A dead citation's message names the page it was resolved against and
-whether it exists; where one other page of the Product holds the link's
+whether it exists. Where a broken relative path outside a standards folder
+shares a file name with both a Product page and a basis standard, the
+message asks for the intended path. A file name alone cannot select the
+standard. Where one other page of the Product holds the link's
 anchor or declares the id it opens with, it gives the link to write and the
 retarget command, unless the citation is corrected by hand. A remedy is
 written in the form of the place it is for; applied as written, it turns no
@@ -841,9 +844,7 @@ naming what stands there (P3, P5).
 
 An alias names a place in its own page, so a move to another page is
 repaired by `stdo retarget --definition <definition> <old> [<new>]
---write`, run after the text moves, and, where the move re-bases the moved
-text's own relative links, given with `--from-record` the value taken
-before the move. The old place is a page, another file
+--write`, run after the text moves. The old place is a page, another file
 or a folder, a page and heading, or an id whose heading moved; the new
 place, a page, file or folder, keeps each fragment, or names a page and
 heading; without it, each citation goes to the one other page that holds
@@ -854,24 +855,40 @@ percent-encoding stay as written. It rewrites a link's label that opens
 with the old page's name before a comma or is its file name, and, in the
 moved page or section alone, each relative link, so that it names from the
 new place what it named from the old: a link dead before the move keeps
-naming the same missing target and stays reported. It re-bases them only
-with `--from-record`, the value `record-names --write --receipt <old page>`
-gave while the text stood at the old place, where that value is the names
-record's for the old page and the record shows them, heading by heading, as
-written at the old place; otherwise, as for a completed move run again, a
-record put back from an earlier version, no record, no value or another,
-or a record older than the text or its links, it holds: it writes
-nothing, in a dry run alike, exits 2, and names each link and citation it
-would change, the record that would decide and the correction by hand. A
-value given to a move that re-bases no own link is checked as well. A value
-that matches is evidence for that run against the record it reads, not of
-when it was taken or by whom. A link whose target is
-gone from the old place and resolves from the new, as one moved with the
-text, is left as written and listed as kept with the old place it named,
-for the author to check, since a target removed rather than moved, beside
-a namesake at the new place, looks the same; a gone page the names record
-does not list is re-based and stays reported; no link in text that did
-not move is rewritten, but a citation of the moved place. No rewrite
+naming the same missing target and stays reported. It re-bases an own link only where
+the names record shows its heading's links as written at the old place
+and the rewrite would not redirect a resolving link to another target.
+A working link to a different place is kept only when the evidence
+identifies its target as a file that moved with the text. A matching name,
+heading or receipt alone cannot distinguish a move from a replacement.
+A missing Markdown page unknown to the record cannot establish a joint
+move. If the record already lists the new target, require the same nonempty
+names for each old and new pair and a single current holder of each name.
+Check the committed original when available. A link that already reads
+as its committed target here must never be adjusted again to another
+target, even if the committed target is now missing.
+On a conflict, unresolved joint move or uncertain origin, hold the whole
+plan and show both readings with page and line. For pages that cite one
+another, recording the first move can remove an old name needed for the
+second. Where possible, move one page, repair it with `retarget`, then
+move the next. If the pages moved together and a repair holds, finish
+by hand. Compare the originals and correct outgoing and incoming links
+before updating the record. An unintended link to the page itself can
+pass the check. Retire only paths confirmed gone, then check again.
+
+Limit after a partial restore. If all evidence of an uncommitted link
+edit is lost and its target deleted, an ordinary move can look identical.
+The command follows the unique committed relationship in both cases.
+Alongside rebased links, both preview and write state that lost
+uncommitted intent cannot be recovered. Inspect the listed rewrites
+before applying them. A hold writes nothing, exits 2 in
+preview and write alike, and gives the links, citations and correction by
+hand. An ordinary move needs no receipt or checkout history. An optional
+`--from-record` must match the record's value for the old page even when
+no re-base is planned. A match checks the record alone. It cannot decide a
+target conflict or establish that the record was never restored.
+
+Outside the moved text only citations of the moved place change. No rewrite
 renames an anchor: in a heading's words, which its anchor is made from, a
 link's label is kept as written and listed as kept, and a bare path, a path
 in angle brackets, text written as a link and a plain form are listed as
@@ -954,9 +971,14 @@ Notes: a section number beside a member the basis lists, such as
 `SPEC_METHOD 9`, `EVALUATION 4.2` or `TICKETS, 4. Ticket rules`, or the
 word section and its number before "of" and the member, wrapped or not; a
 section number beside no listed member, or alone after a word
-that cites it, such as `as described in 4.2` or `see 3.1`; an anchor such
-as `#9-evidence` or `#notes-1` in a bare path, and `#9-evidence` in other
-text; a name such as `larder-1.2.md` or the release
+that cites it, such as `as described in 4.2` or `see 3.1`.
+
+A bare path in prose such as `A.md#9-evidence` gives a numbered-anchor
+note. Where two headings in `A.md` say Notes, so do `A.md#notes` and
+`A.md#notes-1`. A lone fragment such as `#9-evidence` or `#notes-1`
+in a sentence gives no such note.
+
+Other notes include a name such as `larder-1.2.md` or the release
 profile `stable-v1`, unless a schema fixes it; a line such as `GUIDE.md:12`
 or `#L12`; a numbered
 step, row, item, acceptance, law, condition or other part; an ordinal,

@@ -231,7 +231,10 @@ def _parser() -> argparse.ArgumentParser:
             "from the Product's root, or an id whose heading moved; NEW, the page or page#heading it moved "
             "to, keeps a page's fragments, and without it each citation goes to the one other page that "
             "holds its anchor now. Records, generated regions and other Products' trees are not written. "
-            "It lists what it could not change and exits 1 while any remains. Without --write, a dry run."
+            "It lists what it could not change and exits 1 while any remains. Without --write, a dry run. "
+            "Conflicting targets or an unproved companion move hold the whole plan (exit 2). "
+            "If a partial restore erased an uncommitted link edit and its target was deleted, the "
+            "committed relationship can be restored instead. Inspect the listed rewrites."
         ),
     )
     move.add_argument("--definition", type=Path, required=True)
@@ -241,8 +244,8 @@ def _parser() -> argparse.ArgumentParser:
     move.add_argument(
         "--from-record",
         metavar="VALUE",
-        help="The value record-names --write --receipt OLD gave before the move by hand; a move that re-bases the "
-        "moved text's own links needs it",
+        help="Optional check against the old page's record-names --write --receipt value. "
+        "A match cannot resolve conflicting targets",
     )
     move.add_argument("--json", action="store_true", help="Print the machine-readable result")
 

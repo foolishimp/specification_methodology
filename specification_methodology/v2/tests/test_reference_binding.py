@@ -557,157 +557,14 @@ class NewProjectSteelThread(unittest.TestCase):
             self.assertEqual(definition.read_bytes(), before)
 
 
-# T-013 package 1b (move basis): a `retarget` whose plan re-bases a moved text's own links needs `--from-record`, the
-# value `stdo record-names --write --receipt <old page>` gave while the text stood at the old place. The tests here
-# model the author's step that the hold's correction and the design name: at each `record-names --write` a test makes
-# (`record_names` below, the command's own run, then its receipt for every page that stands at its place whole),
-# the value each page got is kept, the last one per page, as the author keeps it; `retarget` below passes the value
-# kept for the old page, or none. No value is made here: each is one `record-names --write --receipt` gave, before
-# the move by hand where the test moves after its record. A test of the value itself calls the commands as found
-# (`record_names_as_found`, `retarget_as_found`, the command line) and gives or withholds the value in the open.
-RECEIPTS: dict[tuple[str, str], str] = {}
-
-
-def _receipt_key(definition: Path | str, page: str) -> tuple[str, str]:
-    return str(Path(definition).resolve()), os.path.normpath(page.partition("#")[0].removeprefix("./"))
-
-
-def take_receipts(definition: Path | str, store: Store | None = None) -> dict[str, str]:
-    """What `stdo record-names --write --receipt <page>` gives, right after the write, for each page it gives one
-    for: a page the record lists, read at its place, holding every name the record keeps of it; the value is
-    `_move_basis` of the page and the record's witness of it as written. Read here from the record just written
-    and the pages, with the command's own readers, so no second run of the command writes, drops or verifies
-    anything (a merged record's repair keeps on its first write what its next drops); `MoveBasis` holds the
-    command's receipts equal to these. Each value kept in `RECEIPTS`."""
-    del store  # the receipt reads no basis
-    with page_model.reading():
-        bound = reference_binding.definition_surfaces(definition)
-        record = reference_binding._read_names(bound)
-        if record is None or record.problem:
-            return {}
-        pages = reference_binding._read_pages(bound)
-        held, _ = reference_binding._held_names(bound, pages, reference_binding._Targets())
-    shown = reference_binding._shown(bound.definition, bound.root)
-    given = {page: reference_binding._move_basis(shown, page, (record.links or {}).get(page, {}))
-             for page, names in record.pages.items() if page in held and not set(names) - held[page]}
-    RECEIPTS.update({_receipt_key(definition, page): value for page, value in given.items()})
-    return given
-
-
-def record_names(definition: Path | str, write: bool = False, *arguments: Any, **options: Any) -> dict[str, Any]:
-    """`record_names` as found; after a write it asked no receipt of, the receipts an author takes with it
-    (`take_receipts`)."""
-    result = record_names_as_found(definition, write, *arguments, **options)
-    if write and not result["refused"] and not options.get("receipts"):
-        take_receipts(definition, options.get("store"))
-    return result
-
-
-def receipt_of(definition: Path | str, old: str) -> str | None:
-    """The value the author holds for the old page of a move: the last receipt `record-names` gave for it."""
-    return RECEIPTS.get(_receipt_key(definition, old))
-
-
-def retarget(definition: Path | str, old: str, new: str | None = None, write: bool = False, store: Any = None,
-             from_record: str | None = None) -> dict[str, Any]:
-    """`retarget` as found; where the test gives no value and the run holds for want of one (`no-value`), run
-    again, as the author does, with the value the author holds for the old page (`receipt_of`), where there is
-    one. A move that re-bases no own link is so run as before, with no value."""
-    try:
-        return retarget_as_found(definition, old, new, write, store, from_record=from_record)
-    except StdoError as held:
-        kept = receipt_of(definition, old)
-        if from_record is not None or getattr(held, "listing", {}).get("hold") != "no-value" or kept is None:
-            raise
-    return retarget_as_found(definition, old, new, write, store, from_record=kept)
-
-
-def carry_receipts(definition: Path | str, copy: Path | str) -> None:
-    """A byte-equal copy of a Product: each value the author holds is of the definition and page from the root and
-    of the record's witness, so it holds for the copy's definition as for the original's."""
-    source = str(Path(definition).resolve())
-    RECEIPTS.update({(str(Path(copy).resolve()), page): value for (held, page), value in list(RECEIPTS.items())
-                     if held == source})
-
-
-# the options of `retarget` that take a value, before its place arguments
-_RETARGET_VALUED = ("--definition", "--store", "--from-record")
-
-
-def run_as_author(*arguments: str) -> tuple[int, str]:
-    """The command line as found (`run_main_as_found`); where it is `retarget` given no `--from-record` and it
-    holds for want of a value (`no-value`), run again, as the author does, with the value the author holds for the
-    old page (`receipt_of`), where there is one, `--from-record` added at the end."""
-    code, output = run_main_as_found(*arguments)
-    if code != 2 or "retarget" not in arguments or "--from-record" in arguments:
-        return code, output
-    try:
-        listing = json.loads(output[output.index("{"):])
-    except ValueError:
-        return code, output
-    if not isinstance(listing, dict) or listing.get("hold") != "no-value":
-        return code, output
-    words = list(arguments[arguments.index("retarget") + 1:])
-    definition, places = None, []
-    while words:
-        word = words.pop(0)
-        if word in _RETARGET_VALUED:
-            value = words.pop(0)
-            definition = value if word == "--definition" else definition
-        elif not word.startswith("--"):
-            places.append(word)
-    kept = receipt_of(definition, places[0]) if definition is not None and places else None
-    if kept is None:
-        return code, output
-    return run_main_as_found(*arguments, "--from-record", kept)
-
-
-# the words a printed `retarget` remedy adds for a move that re-bases the moved text's own links (T-013 CR-2)
-VALUE_WORDS = ("where that move re-bases the moved text's own relative links, add `--from-record` with the value "
-               "`record-names --write --receipt ")
+# Use the published interface once. Tests of optional receipts pass them explicitly.
+record_names = record_names_as_found
+retarget = retarget_as_found
 
 
 def run_printed(advice: str, *arguments: str) -> tuple[int, str]:
-    """A command a message prints, `arguments` its words as printed but the definition, given as a path the test
-    reads: run as printed (`run_main_as_found`), with no value and no retry (T-013 closing review, CR-2). Where it is
-    `retarget` and holds for want of a value (`no-value`), three things are asserted before anything else runs: the
-    message's own words name that hold and the value taken before the move (`VALUE_WORDS`); the hold wrote no file;
-    and its line for a value at hand is the command as run with `--from-record <the value>` added, `--write` kept
-    (CR-4). Then the author follows that printed line with the value `record-names --write --receipt` gave for the
-    old page before the move (`receipt_of`, which `MoveBasis.receipt` holds equal to the command's own), and that
-    run is returned. A run that holds for another reason, or a `no-value` hold with no value kept, is returned as
-    run."""
-    definition = arguments[arguments.index("--definition") + 1]
-    root = Path(definition).parent
-
-    def files() -> dict[Path, bytes]:
-        return {path: path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
-
-    before = files()
-    code, output = run_main_as_found(*arguments)
-    if code != 2 or arguments[:1] != ("retarget",):
-        return code, output
-    try:
-        listing = json.loads(output[output.index("{"):])
-    except ValueError:
-        return code, output
-    if not isinstance(listing, dict) or listing.get("hold") != "no-value":
-        return code, output
-    assert files() == before, "a hold wrote a file"
-    assert VALUE_WORDS in advice, f"the remedy does not say that its move holds without the value: {advice}"
-    lines = re.findall(r"`(stdo retarget [^`]*--from-record <the value>)`", listing["error"])
-    assert len(lines) == 1, listing["error"]
-    # the placeholder is one word of the line, which the author replaces
-    words = [word if word != "\0" else "<the value>" for word in shlex.split(lines[0].replace("<the value>", "\0"))[1:]]
-    assert words[:2] == ["retarget", "--definition"] and words[3:] == [*arguments[3:], "--from-record", "<the value>"], (
-        words, arguments)
-    places = [word for index, word in enumerate(arguments[3:], 3)
-              if not word.startswith("--") and arguments[index - 1] not in _RETARGET_VALUED]
-    kept = receipt_of(definition, places[0]) if places else None
-    if kept is None:
-        return code, output
-    return run_main_as_found(words[0], "--definition", definition,
-                             *[kept if word == "<the value>" else word for word in words[3:]])
+    """Run the command the test extracted from the remedy without adding arguments."""
+    return run_main_as_found(*arguments)
 
 
 def keep_names_current(definition: Path | str, store: Store | None = None) -> None:
@@ -2525,7 +2382,7 @@ class Citations(unittest.TestCase):
         # the plain form is read and resolved to the payload's own standards, not skipped
         bound = reference_binding.definition_surfaces(SOURCE.parents[1] / "stdo_3.json")
         pages = reference_binding._read_pages(bound)
-        member = reference_binding._members(pages.labels, None, bound.root, bound)
+        member = reference_binding._members(pages, None, bound.root, bound)
         plain = [
             citation
             for path in pages.texts
@@ -4026,6 +3883,26 @@ class MethodTreeLinksAndWrappedWords(unittest.TestCase):
         write(project / "specification/requirements/links.md", self.PAGE)
         return definition, store, check_references(definition, store=store)
 
+    def test_a_dead_relative_link_with_a_product_namesake_is_not_assigned_to_the_basis(self) -> None:
+        """cr332-A1. The basis contains a file of that name, so does the Product."""
+        for name in ("README.md", "TICKETS.md"):
+            for refresh in (False, True):
+                with self.subTest(name=name, refresh=refresh), tempfile.TemporaryDirectory() as temporary:
+                    project, definition, store = new_project(Path(temporary), lawful_templates(),
+                                                            {**self.STANDARDS, "README.md": b"# Method index\n"})
+                    folder = project / REQUIREMENTS
+                    write(folder / name, "# Product index\n")
+                    write(folder / "a/pond.md", f"# Pond\n\nSee [index](../{name}).\n")
+                    record_names(definition, write=True, store=store)
+                    (folder / "a/pond.md").rename(folder / "pond.md")
+                    if refresh:
+                        record_names(definition, write=True, store=store)
+                    report = check_as_found(definition, store=store)
+                    advice, = [b["instead"] for b in report["breaches"]
+                               if b["path"] == f"{REQUIREMENTS}/pond.md" and b["kind"] == "dead-citation"]
+                    self.assertNotIn("cite the standard", advice)
+                    self.assertIn("correct the path", advice)
+
     def test_a_link_to_a_standard_from_the_methods_tree_is_told_the_plain_form(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             definition, store, report = self.report(Path(temporary))
@@ -4238,12 +4115,13 @@ class BasisNamesAcrossAMove(unittest.TestCase):
         return [item["line"] for item in cited_by(definition, target, store=store)["citations"]]
 
     def test_the_rule_is_stated(self) -> None:
-        words = ShippedPagesKeepTheRule.words("standards/PRODUCT_DEFINITION.md")
+        anchor = "citers-names-record-and-moves"
+        words = ShippedPagesKeepTheRule.section("standards/PRODUCT_DEFINITION.md", anchor)
         self.assertIn("every name of a standard of the basis that a plain citation binds", words)
         self.assertIn("a basis moved to a release that renamed a cited heading without an alias", words)
         self.assertIn("`--drop <standard>#<anchor>`", words)
-        self.assertIn("or in a cited standard of a basis it moves to",
-                      ShippedPagesKeepTheRule.words("release/release-note.md"))
+        self.assertIn(f"](../standards/PRODUCT_DEFINITION.md#{anchor})",
+                      ShippedPagesKeepTheRule.section("release/release-note.md", "resolve-a-held-plan"))
 
     def test_the_record_lists_the_basis_names_its_citations_bind(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -4354,7 +4232,7 @@ class EveryHeadingOfTheStandards(unittest.TestCase):
             self.assertEqual([item for item in report["breaches"] if item["path"].endswith("CITES.md")], [])
             bound = reference_binding.definition_surfaces(definition)
             pages = reference_binding._read_pages(bound)
-            member = reference_binding._members(pages.labels, None, bound.root, bound)
+            member = reference_binding._members(pages, None, bound.root, bound)
             targets = reference_binding._Targets()
             citations, _ = reference_binding._citations(bound, pages, page.resolve(), None, member, targets)
             found = {(citation.target.stem, citation.line): targets.bound(citation) for citation in citations}
@@ -6675,8 +6553,10 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
                 self.assertEqual(acquire.get("citing-and-checking"), "read_first")
                 self.assertLessEqual(frame["size"]["read_first_bytes"], 20000)
                 self.assertLessEqual(frame["size"]["adopt_alone_bytes"], 44000)
-        self.assertIn("the `bootstrap`, `ticket-build` and `member-build-assess` frames",
-                      self.words("release/release-note.md"))
+        self.assertIn("bootstrap", frames)
+        distribution = self.section("release/release-note.md", "distribution")
+        self.assertIn("Package and frame checks establish their stated mechanical results", distribution)
+        self.assertIn("No frame qualification, independent assessment or release verdict follows", distribution)
 
     def test_the_agent_route_keeps_the_alias_and_the_names_record(self) -> None:
         """REPAIR11 B1 and R-B1: each route that tells an actor to edit pages and run the check
@@ -6691,11 +6571,7 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
             "work skill": self.section("plugins/spec/skills/stdo-work/SKILL.md", "construct-and-prove"),
             "New Project": self.section("plugins/spec/references/GETTING_STARTED.md", "new-project"),
         }
-        checks = {
-            **edits,
-            "existing Product": opening,
-            "release note": self.section("release/release-note.md", "pages-bind-by-name"),
-        }
+        checks = {**edits, "existing Product": opening}
         for name, text in edits.items():
             with self.subTest(route=name):
                 self.assertRegex(text, r"renamed heading keeps its earlier anchor as an alias on the line "
@@ -6704,6 +6580,15 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         for name, text in checks.items():
             with self.subTest(route=name):
                 self.assertRegex(text, r"runs? `stdo record-names[^`]*--write`, then `stdo check-references", name)
+
+        # The private move guide checks citers before the move and references after repair.
+        move = self.section("release/release-note.md", "preview-a-page-move")
+        commands = ("stdo record-names --definition FILE --write",
+                    "stdo check-references --definition FILE --cited OLD",
+                    "stdo retarget --definition FILE OLD NEW",
+                    "stdo check-references --definition FILE")
+        positions = [move.index(f"`{command}`") for command in commands]
+        self.assertEqual(positions, sorted(positions))
 
     def test_no_shipped_page_shows_a_forbidden_form(self) -> None:
         report = check_references(SOURCE.parents[1] / "stdo_3.json", [SOURCE])
@@ -6720,17 +6605,26 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertIn("release-note.md#distribution", prerequisites)
         self.assertNotRegex(self.words("plugins/spec/references/COORDINATED_HANDOFF.md"), r"Python 3\.\d+")
         self.assertNotIn("also runs on the system Python", self.words("release/release-note.md"))
-        # the one binding place: the release note's Distribution names the CPython and what else runs
         distribution = self.section("release/release-note.md", "distribution")
-        self.assertEqual(len(re.findall(r"CPython 3\.\d+", self.words("release/release-note.md"))), 1)
-        self.assertRegex(distribution, r"CPython 3\.\d+")
-        self.assertRegex(distribution, r"template copy.*basis bind.*read_basis\.py")
+        versions = re.findall(r"CPython (3\.\d+)", self.words("release/release-note.md"))
+        self.assertEqual(len(versions), 1)
+        tag = versions[0].replace(".", "")
+        self.assertIn(f"CPython {versions[0]} on macOS arm64 for the offline runtime", distribution)
+        self.assertIn(f"-macos-arm64-cp{tag}.zip", distribution)
+        self.assertIn(f"-python{tag}.txt", distribution)
+        self.assertIn('"$STDO_FRAME_TEMPLATE_PATH" ./specification/REFERENCE_FRAME_BASIS.md', guide)
+        self.assertIn('"$STDO_PYTHON" - ./stdo_default.json "$STDO_CUT"', guide)
+        self.assertIn("python3 -B <plugin-root>/scripts/read_basis.py check", guide)
 
     def test_the_rule_wording_is_true(self) -> None:
         for relative in ("standards/SPEC_METHOD.md", "plugins/spec/references/GETTING_STARTED.md",
                          "standards/templates/README.md", "release/release-note.md"):
             text = self.words(relative)
-            self.assertIn("two ways to cite a place", text, relative)
+            if relative == "release/release-note.md":
+                self.assertIn("A lone fragment in a sentence produces no such note", text)
+                self.assertIn("In a Markdown link those anchors are breaches", text)
+            else:
+                self.assertIn("two ways to cite a place", text, relative)
             self.assertNotRegex(text, r"two (?:citation )?forms", relative)
             self.assertNotIn("[PRODUCT, Product terms]", text, relative)
         self.assertIn("heading's words as written, capitals included", self.words("standards/SPEC_METHOD.md"))
@@ -6785,9 +6679,9 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
 
     def test_no_known_limit_remains_but_the_two_the_executive_accepted(self) -> None:
         """REPAIR11 B4 and R-B2: what was stated as a known limit is built; the check's scope,
-        code and data that are not prose, is stated once in present tense; the two things the
-        check does not decide are stated in two sentences with what an author does instead, and
-        in the release note in one; "Release 2" is reported."""
+        code and data that are not prose, is stated once in present tense. The rule explains
+        both semantic limits and the author's remedy. The private note explains how to handle
+        a mistaken suggestion and why the check cannot establish intent. "Release 2" is reported."""
         guide = SOURCE / "standards/PRODUCT_DEFINITION.md"
         self.assertNotIn("known-limits", {
             reference_binding._anchor_slug(title) for _, title in reference_binding._headings(page_model.of(guide.read_text()))
@@ -6804,8 +6698,9 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         self.assertIsNotNone(accepted)
         self.assertIn("`the third alert kind`", accepted[1])
         self.assertIn("prose that names a section's subject without a citation form", accepted[1])
-        self.assertRegex(note, r"The check does not decide two things that only meaning tells apart from domain prose, "
-                               r"[^.]*; an author cites such a thing by its id or by a link")
+        self.assertIn("Even a link to the wrong document can pass the reference check", note)
+        self.assertIn("If an ID appears twice, inspect both locations", note)
+        self.assertIn("Keep the true declaration and change the other occurrence to a citation", note)
         self.assertIn("`Release 2`", check)
         self.assertIn("`a recipe card lists step 1`", check)
         self.assertIn("stdo record-names --definition <definition> --write", check)
@@ -6935,13 +6830,16 @@ class ShippedPagesKeepTheRule(unittest.TestCase):
         note = self.words("release/release-note.md")
         line = re.match(r"# STDO (\d+\.\d+\.\d+)", (SOURCE / "release/release-note.md").read_text())[1]
         moving = self.section("release/release-note.md", "moving-an-existing-product")
-        self.assertIn(f"set `constitution.stdo.selector` to this line's selector, `stdo://channels/{line}`, by hand",
-                      moving)
-        self.assertIn('stdo["selector"] = "stdo://channels/" + line',
-                      (SOURCE / "plugins/spec/references/GETTING_STARTED.md").read_text())
-        self.assertIn("The method's construction basis remains STDO 3.0.4: the method's own source project follows "
-                      "that release's rules while it builds this one, and a Product that adopts this release binds "
-                      "this release alone.", note)
+        self.assertIn(f"Select the intended source repository and `stdo://channels/{line}`", moving)
+        self.assertLess(moving.index("stdo adopt --definition FILE --dry-run"),
+                        moving.index("stdo adopt --definition FILE --accept-plan-sha256 DIGEST"))
+        guide = self.words("plugins/spec/references/GETTING_STARTED.md")
+        self.assertIn("`constitution.stdo.selector` to this line by hand", guide)
+        self.assertIn('stdo["selector"] = "stdo://channels/" + line', guide)
+        definition = json.loads((SOURCE.parents[1] / "stdo_3.json").read_text(encoding="utf-8"))
+        basis = definition["constitution"]["stdo"]["basis"]["uri"].rstrip("/").split("/")[-1]
+        self.assertIn(f"predecessor and the Method used to build it are `specification_methodology/{basis}`", note)
+        self.assertIn("Installation leaves the Product's selected basis intact", moving)
 
 class LinkSyntax(unittest.TestCase):
     """The owner's independent reviewer's link findings: the check, `--cited`, `stdo retarget`
@@ -7376,9 +7274,8 @@ class MessageFunction(unittest.TestCase):
             (rb._GonePage("specification/a.md"),
              "where the definition's path to it is mistyped, correct it; where the page moved, `stdo retarget "
              "--definition stdo_default.json specification/a.md <new page> --write` rewrites its citers, the "
-             "definition's fields among them, and drops it here; where that move re-bases the moved text's own "
-             "relative links, add `--from-record` with the value `record-names --write --receipt specification/a.md` "
-             "gave before the move, without which it holds and writes nothing; where it was removed on purpose, "
+             "definition's fields among them, and drops it here; if the moved text has relative links, check the listed targets. "
+             "A conflict holds the whole move and writes nothing; where it was removed on purpose, "
              "repair the citers "
              "`--cited specification/a.md` lists and drop it with `stdo record-names --definition stdo_default.json "
              "--write --drop specification/a.md`: the names record lists specification/a.md, which no declared "
@@ -7392,16 +7289,14 @@ class MessageFunction(unittest.TestCase):
              "its anchor is made from, as a link whose label is those words does: design/z.md:7, where its words "
              "would take #a; and each place that names it in a form the check does not read, design/x.md:4; then, "
              "where the page moved, `stdo retarget --definition stdo_default.json specification/a.md <new page> "
-             "--write` rewrites its citers and drops it here; where that move re-bases the moved text's own relative "
-             "links, add `--from-record` with the value `record-names --write --receipt specification/a.md` gave "
-             "before the move, without which it holds and writes nothing, and where it was removed on purpose, `stdo "
+             "--write` rewrites its citers and drops it here; if the moved text has relative links, check the listed targets. "
+             "A conflict holds the whole move and writes nothing, and where it was removed on purpose, `stdo "
              "record-names --definition stdo_default.json --write --drop specification/a.md` drops it: the names "
              "record lists specification/a.md, which no declared surface reads now"),
             (rb._GoneName("specification/a.md", "fees"),
              "`stdo retarget --definition stdo_default.json specification/a.md#fees specification/b.md#fees --write` "
-             "rewrites its citers and drops it here; where that move re-bases the moved text's own relative links, "
-             "add `--from-record` with the value `record-names --write --receipt specification/a.md` gave before the "
-             "move, without which it holds and writes nothing: fees is now in specification/b.md, and an alias names "
+             "rewrites its citers and drops it here; if the moved text has relative links, check the listed targets. "
+             "A conflict holds the whole move and writes nothing: fees is now in specification/b.md, and an alias names "
              "a place in its own page only"),
             (rb._GoneName("specification/a.md", "dues"),
              "where the heading was renamed, write its earlier anchor as an alias, <a id=\"dues\"></a>, on the line "
@@ -10469,7 +10364,7 @@ class PageModel(unittest.TestCase):
                 self.assertEqual(case.listed(definition, store, "LEDGER#Change record owner"), [7])
                 self.assertEqual(case.listed(definition, store, "LEDGER#Change record"), [3])
 
-    def moved(self, pasted: str) -> tuple[dict, str, str]:
+    def moved(self, pasted: str, *, namesake: bool = False) -> tuple[dict, str, str] | None:
         """r10: retarget of a page a link inside the bootstrap block cites, two `pasted` characters
         above the block; and r09: a section moved by hand into a page whose older link sits below
         two `pasted` characters. Returns the bootstrap move's result and both pages after the writes."""
@@ -10479,7 +10374,10 @@ class PageModel(unittest.TestCase):
             agents = (f"# Agents\n\nOwned{pasted}text{pasted}pasted.\n{BOOTSTRAP_START}\n"
                       f"Read [the fees](specification/requirements/fees.md) first.\n{BOOTSTRAP_END}\n")
             write(root / "AGENTS.md", agents)
-            write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nFees.\n\n## Night fees\n\nSee [the index](README.md).\n")
+            index = "README.md" if namesake else "index.md"
+            if not namesake:
+                write(root / f"{REQUIREMENTS}/index.md", "# Index\n")
+            write(root / f"{REQUIREMENTS}/fees.md", f"# Fees\n\nFees.\n\n## Night fees\n\nSee [the index]({index}).\n")
             write(root / "specification/INTENT.md", "# Intent\n\nSee [fees](requirements/fees.md#night-fees).\n")
             write(root / f"{REQUIREMENTS}/archive/README.md", "# Archive\n\nOld.\n")
             charges = (f"# Charges\n\nA sentence{pasted}that{pasted}wraps.\n\n## Other\n\nSee [index](README.md).\n")
@@ -10489,9 +10387,20 @@ class PageModel(unittest.TestCase):
             # the section moves by hand, below the page's own older link
             write(root / f"{REQUIREMENTS}/fees.md", "# Fees\n\nFees.\n")
             write(root / f"{REQUIREMENTS}/archive/charges.md",
-                  charges + "\n## Night fees\n\nSee [the index](README.md).\n")
-            retarget(definition, f"{REQUIREMENTS}/fees.md#night-fees", f"{REQUIREMENTS}/archive/charges.md#night-fees",
-                     write=True)
+                  charges + f"\n## Night fees\n\nSee [the index]({index}).\n")
+            old = f"{REQUIREMENTS}/fees.md#night-fees"
+            new = f"{REQUIREMENTS}/archive/charges.md#night-fees"
+            if namesake:
+                before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+                with self.assertRaises(StdoError) as error:
+                    retarget(definition, old, new, write=True)
+                listing = error.exception.listing
+                self.assertEqual(listing["hold"], "ambiguous")
+                self.assertEqual([(t["old_target"], t["current_target"]) for t in listing["targets"]],
+                                 [(f"{REQUIREMENTS}/README.md", f"{REQUIREMENTS}/archive/README.md")])
+                self.assertEqual({p: p.read_bytes() for p in root.rglob("*") if p.is_file()}, before)
+                return
+            retarget(definition, old, new, write=True)
             section = (root / f"{REQUIREMENTS}/archive/charges.md").read_text(encoding="utf-8")
             (root / f"{REQUIREMENTS}/fees.md").rename(root / f"{REQUIREMENTS}/charges.md")
             result = retarget(definition, f"{REQUIREMENTS}/fees.md", f"{REQUIREMENTS}/charges.md", write=True)
@@ -10503,13 +10412,14 @@ class PageModel(unittest.TestCase):
         block. Every character that ends no line, and a lone CR, leaves both untouched."""
         for character in (*self.NO_LINE_ENDS, "\r"):
             with self.subTest(character=hex(ord(character))):
+                self.moved(character, namesake=True)
                 result, agents, section = self.moved(character)
                 self.assertNotIn("AGENTS.md", result["written"])
                 self.assertIn("Read [the fees](specification/requirements/fees.md) first.", agents)
                 # the page's own older link under Other names archive/README.md, as before the move; the moved
                 # section's link is re-based to the index it named from its old place
                 self.assertIn("## Other\n\nSee [index](README.md).", section)
-                self.assertIn("## Night fees\n\nSee [the index](../README.md).", section)
+                self.assertIn("## Night fees\n\nSee [the index](../index.md).", section)
 
     REPEATED = "# Product\n\n## Notes\n\nFirst notes.\n\n## Notes\n\nSecond notes.\n\n## Notes 1\n\nThe last heading.\n"
 

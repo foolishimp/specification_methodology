@@ -15,6 +15,9 @@ import html
 import json
 import os
 import re
+import stat
+import subprocess
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -23,6 +26,7 @@ from urllib.parse import unquote, urlsplit
 from . import commonmark as _md
 from . import page as _page_model
 from . import reference_binding as rb
+from .decisions import first_match, sole
 from .errors import StdoError
 from .util import FileChanged, Renamed, file_bytes, renamed, write_whole
 
@@ -65,16 +69,12 @@ ORIGINS: tuple[str, ...] = ("first", "completed", "obsolete", "missing", "ambigu
 # is the value; `other`, any other.
 FROM_RECORD: tuple[str, ...] = ("absent", "matches", "other")
 
-# Why a run holds: an origin but `first`, or, under `first`, `no-value` (a plan that re-bases an own link given no
-# value) or `other-value` (a value given that is not the record's, whatever the plan re-bases).
-HOLDS: tuple[str, ...] = ORIGINS[1:] + ("no-value", "other-value")
+# A supplied value is checked even when the move needs no re-base.
+HOLDS: tuple[str, ...] = ORIGINS[1:] + ("other-value",)
 
 
 class _Held(StdoError):
-    """A move whose plan re-bases an own link the names record does not show as written at the old place
-    (`_origin`), or that is given no value or another than the record's (`_given`): nothing is written, a dry
-    run alike, exit 2; `listing` names why (`HOLDS`), the value's state, each own link and each citation the
-    plan would change, each unit with what the record shows of it, and the correction."""
+    """No writes. The listing includes the evidence and proposed changes."""
 
     def __init__(self, message: str, listing: dict[str, Any]) -> None:
         super().__init__(message)
@@ -118,16 +118,22 @@ class _Plan:
     kept: list[dict[str, Any]] = field(default_factory=list)
     # the names the names record may drop once nothing cites them
     drops: set[str] = field(default_factory=set)
-    # the pages citations were moved to
+    # the pages citations or uniquely identified sections were moved to
     receivers: set[Path] = field(default_factory=set)
     # where each page's citations stand, which a mention of the old place is not
     cited: dict[Path, list[tuple[int, int]]] = field(default_factory=dict)
-    # for each page citations were moved to, the anchors they name there ("" for the page)
+    # citations and uniquely identified sections by receiving page and anchor ("" for the page)
     moved: dict[Path, set[str]] = field(default_factory=dict)
     # each page whose own links the plan re-bases, with each such link's line and its text before
     rebased: dict[Path, list[tuple[int, str]]] = field(default_factory=dict)
     # the items of `changes` that re-base an own link, the others rewriting a citation of the old place
     own: list[dict[str, Any]] = field(default_factory=list)
+
+    # A conflicting destination blocks every edit, including incoming links.
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    history: _History | None = None
+    observed: dict[Path, tuple[int, ...] | None] = field(default_factory=dict)
+    readers: dict[Path, tuple[int, ...] | None] = field(default_factory=dict)
 
     def edit(self, path: Path, span: tuple[int, int], value: str) -> None:
         self.edits.setdefault(path, []).append((span[0], span[1], value))
@@ -160,15 +166,15 @@ def _carried(bound: Any, pages: Any, targets: Any, move: _Move, moved: Any, reco
     else:
         if move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ()):
             return _Carried()  # the old page still holds it: no move is known
-        holders = moved.elsewhere(move.anchor or "", move.old)
-        if len(holders) != 1:
+        page = sole(moved.elsewhere(move.anchor or "", move.old))
+        if page is None:
             return _Carried()
-        page, at = holders[0], move.anchor or ""
+        at = move.anchor or ""
     if page == move.old or page not in pages.texts or not rb._markdown(page) or not at:
         return _Carried()
     # an old page through a symlink is not read: it holds none of the names the record lists
     held = None if rb._through_symlink(move.old, bound.root) else targets.anchors(move.old)
-    gone = set(record.pages.get(rb._shown(move.old, bound.root), ())) - set(held or ())
+    gone = set(moved.listed.get(rb._shown(move.old, bound.root), ())) - set(held or ())
     read = _page_model.of(pages.texts[page])
     inside = read.sections({targets.names(page, at)[0]})
     if not inside:
@@ -538,6 +544,34 @@ def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
     return found
 
 
+def _from_old(citation: Any, old: Path) -> Path | None:
+    """Original reading of a relative link. An empty path stays with its own page."""
+    if citation.form != "link" or citation.rooted or citation.span is None:
+        return None
+    try:
+        path = unquote(urlsplit(citation.text).path)
+    except ValueError:
+        return None
+    return Path(os.path.normpath(old.parent / path)) if path else None
+
+
+def _split_targets(move: _Move, pages: Any, targets: Any, moved: Any) -> dict[str, Path]:
+    """Place each recorded name displaced by a page split only at its sole remaining holder."""
+    if move.kind != "page" or move.old is None or move.new is not None or not move.known or not moved.recorded_names:
+        return {}
+    kept = (targets.anchors(move.old) or ()) if move.old in pages.texts else ()
+    names = moved.listed.get(rb._shown(move.old, moved.root), ())
+    return {name: holder for name in names if name and name not in kept
+            and (holder := sole(moved.elsewhere(name, move.old))) is not None}
+
+
+def _section_lines(page: Path, text: str, names: set[str], targets: Any) -> set[int]:
+    """Use the same alias and heading boundaries for incoming and outgoing spans."""
+    if not names:
+        return set()
+    return _page_model.of(text).sections({targets.names(page, name)[0] for name in names if name})
+
+
 def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any, moved: Any,
           carried: _Carried) -> _Plan:
     """The move's plan. `moved` is the `_Moved` the check's message decides by: the pages that hold
@@ -585,8 +619,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                     f"{rb._word(shown(move.old) + '#' + (move.anchor or ''))} <new page>#<anchor> --write`"
                 ), "no-move"
             holders = moved.elsewhere(move.anchor or "", move.old)
-            if len(holders) == 1:
-                return holders[0], move.anchor, "", ""
+            if (holder := sole(holders)) is not None:
+                return holder, move.anchor, "", ""
             return None, None, f"{len(holders)} other pages hold {move.anchor}; name the new place", "anchor"
         # a page: a fragment keeps its anchor
         if old_alive and (anchor is None or anchor in (targets.anchors(move.old) or ())):
@@ -611,15 +645,25 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 "--write`"
             ), "no-move"
         holders = moved.elsewhere(anchor, move.old)
-        if len(holders) == 1:
-            return holders[0], anchor, "", ""
+        if (holder := sole(holders)) is not None:
+            return holder, anchor, "", ""
         return None, None, f"{len(holders)} other pages hold {anchor}; name the new place", "anchor"
 
     targets_of_names: set[str] = set()
     if move.kind == "heading" and move.old is not None and old_alive:
         targets_of_names = set(targets.names(move.old, move.anchor or "")[1])
+    split = _split_targets(move, pages, targets, moved)
+    receiving: dict[Path, set[str]] = {}
+    for name, holder in split.items():
+        receiving.setdefault(holder, set()).add(name)
     for path, withheld in _citing_pages(bound, pages):
         text = pages.texts[path]
+        # Decide which lines came from the old page before an apparent incoming link can claim a span.
+        names = receiving.get(path, set())
+        if move.kind == "heading" and path in (move.new, carried.page):
+            names = {move.new_anchor or move.anchor or ""}
+        inside = _section_lines(path, text, names, targets)
+        whole = move.kind == "page" and path == move.new
         # a citation through a symlink below the root is the check's too, listed as not resolved
         citations, _, linked = rb._citations_through(bound, pages, path, basis_root, member, targets)
         # a label that opens with the old place's name is part of its citation, and no mention of it
@@ -642,6 +686,10 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
             elif move.kind == "heading" and anchor not in ({move.anchor} | targets_of_names | carried.held
                                                            | set(carried.lacking)):
                 continue
+            if move.old is not None and path.parent != move.old.parent and (whole or citation.line in inside):
+                original = _from_old(citation, move.old)
+                if original is not None and original != move.old:
+                    continue  # a moved outgoing link, handled by _own_links
             new_page, new_anchor, reason, rule = destination_of(citation, anchor)
             if new_page is None and not reason:
                 continue
@@ -725,24 +773,368 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
                 plan.drops.add(f"{shown(move.old)}#{anchor}" if anchor else shown(move.old))
     if move.kind == "page" and move.old is not None and not old_alive:
         plan.drops.add(shown(move.old))
-    _own_links(bound, pages, targets, move, plan, basis_root, member, moved, carried)
+    for holder, names in receiving.items():
+        plan.receivers.add(holder)
+        plan.moved.setdefault(holder, set()).update(names)
+    _own_links(bound, pages, targets, move, plan, basis_root, member, moved, carried, split)
     _mentions(bound, pages, move, plan)
     return plan
 
 
+def _target_state(path: Path, root: Path) -> tuple[int, ...] | None:
+    """Observe a dependency, including absence. Never follow a link below the root."""
+    if rb._through_symlink(path, root):
+        raise StdoError(f"retarget: {rb._shown(path, root)} is a symlink; nothing is written")
+    if not rb._exists(path, root):
+        return None
+    return _stamp(path, root)
+
+
+def _stamp(path: Path, root: Path) -> tuple[int, ...]:
+    try:
+        st = path.lstat()
+    except OSError as exc:
+        raise StdoError(f"retarget: cannot check {rb._shown(path, root)}: {exc}; nothing is written") from exc
+    return st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
+def _read_set(bound: Any) -> dict[Path, tuple[int, ...] | None]:
+    """Repeat the reader's inventory, including potential new citers and name holders.
+
+    A fixed list of known paths cannot witness uniqueness. Use the same surface
+    traversal, without parsing pages again or following links below the root.
+    """
+    readers = {path for _, surface in bound.surfaces
+               for kind, path, _ in rb._walk(surface, bound.records, bound.root) if kind == "file"}
+    states: dict[Path, tuple[int, ...] | None] = {p: _stamp(p, bound.root) for p in readers}
+    for path in (bound.definition, rb.names_path(bound.definition), *bound.unwritten,
+                 *(p for p, _ in bound.located)):
+        if path not in states and not rb._through_symlink(path, bound.root):
+            states[path] = _target_state(path, bound.root)
+    return states
+
+
+def _names_follow(moved: rb._Moved, old: Path, here: Path) -> bool:
+    """After a record refresh, all the gone page's names must identify this page alone."""
+    names = moved.recorded.get(old, ())
+    return (bool(names) and names == moved.listed.get(rb._shown(here, moved.root))
+            and all(sole(moved.holders(name)) == here for name in names))
+
+
+def _local_git(root: Path, *args: str, unborn: bool = False, data: bytes | None = None) -> bytes:
+    """Read this checkout only, without a caller's repository overrides, replacements or network."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="",
+               GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0")
+    try:
+        result = subprocess.run(["git", "--literal-pathspecs", *args], cwd=root, env=env,
+                                stdin=subprocess.DEVNULL if data is None else None, input=data,
+                                capture_output=True, check=False)
+    except OSError as exc:
+        raise StdoError(f"retarget: cannot check the committed original: {exc}; nothing is written") from exc
+    if result.returncode and not (unborn and result.returncode == 1):
+        raise StdoError("retarget: cannot read the local Git revision; nothing is written. "
+                        "Check the repository or correct the links by hand")
+    return result.stdout
+
+
+def _head(root: Path) -> str | None:
+    """None outside Git. An unborn branch can still have staged pages."""
+    if not any(os.path.lexists(folder / ".git") for folder in (root, *root.parents)):
+        return None
+    return _local_git(root, "rev-parse", "--verify", "--quiet", "HEAD^{commit}", unborn=True).strip().decode("ascii")
+
+
+def _positions(text: str, citations: Any) -> dict[tuple[int, int], tuple[str, int]]:
+    """Address relative links in the same order and units as the names record."""
+    return {span: (name, index) for name, spans in rb._link_units(text, citations).items()
+            for index, span in enumerate(spans)}
+
+
+def _index_entry(root: Path, path: Path) -> bytes | None:
+    """The exact staged file, including absence. A pathspec can also name a directory."""
+    name = path.relative_to(root).as_posix()
+    for row in _local_git(root, "ls-files", "--stage", "-z", "--", name).split(b"\0"):
+        info, _, file = row.partition(b"\t")
+        # Git may precompose the literal argument before matching. Compare only
+        # rows Git actually selected. An exact checkout can track both spellings.
+        if unicodedata.normalize("NFC", os.fsdecode(file)) != unicodedata.normalize("NFC", name):
+            continue
+        mode, obj, stage = info.split()
+        if stage != b"0" or mode not in (b"100644", b"100755"):
+            raise StdoError(f"retarget: {name} is not a merged regular file in the index; nothing is written")
+        return obj
+    return None
+
+
+@dataclass
+class _SourceSearch:
+    """Look for an earlier address only in the Product's current Git snapshots."""
+    bound: rb.Surfaces
+    pages: rb._Pages
+    receiving: Path
+    blob: bytes
+    recorded: set[str]
+
+    def candidates(self, revision: str | None) -> set[tuple[Path, bytes]]:
+        """Keep the exact Git name and object together, including on a folding filesystem."""
+        root = self.bound.root
+        args = ("ls-tree", "-r", "-z", revision) if revision else ("ls-files", "--stage", "-z")
+        found = set()
+        for row in _local_git(root, *args, "--", ".").split(b"\0"):
+            if not row:
+                continue
+            info, _, name = row.partition(b"\t")
+            mode, second, third = info.split()
+            if mode not in (b"100644", b"100755"):
+                continue
+            obj = third if revision else second
+            shown = os.fsdecode(name)
+            path = root / shown
+            if path in self.pages.texts:
+                continue
+            # A body edit loses byte identity. A missing, stale or differently
+            # spelled record must not hide a vanished page on a declared surface.
+            if obj != self.blob and shown not in self.recorded:
+                if (not rb._markdown(path) or not any(path.is_relative_to(p) for _, p in self.bound.surfaces)
+                        or any(path.is_relative_to(p) for p in self.bound.records)):
+                    continue
+            # An existing page may have another spelling on disk. The receiving
+            # page itself can be the result of a case-only rename.
+            if not rb._through_symlink(path, root):
+                try:
+                    if path.exists() and not path.samefile(self.receiving):
+                        continue
+                except OSError as exc:
+                    raise StdoError(f"retarget: cannot compare {shown}; nothing is written") from exc
+            if not revision and third != b"0":
+                raise StdoError(f"retarget: {shown} is unmerged in the index; nothing is written")
+            found.add((path, obj))
+        return found
+
+
+_Slot = tuple[str, int]
+_Links = dict[_Slot, Path]
+
+
+@dataclass
+class _PastPage:
+    targets: _Links = field(default_factory=dict)
+    # A staged rename can retain the spelling from the original directory.
+    carried: _Links = field(default_factory=dict)
+    units: dict[str, str] = field(default_factory=dict)
+    unchanged: bool = False
+
+
+@dataclass
+class _History:
+    """A committed or staged relationship can disprove an apparent first move."""
+    root: Path
+    head: str | None
+    old: Path
+    entries: dict[Path, bytes | None] = field(default_factory=dict)
+    index: dict[Path, bytes | None] = field(default_factory=dict)
+    links: dict[tuple[Path, bytes], _PastPage] = field(default_factory=dict)
+    records: dict[bytes, dict[str, dict[str, str]]] = field(default_factory=dict)
+    searched: list[tuple[_SourceSearch, set[tuple[Path, bytes]]]] = field(default_factory=list)
+    transfer_parent: str | None = None
+    pairs: dict[tuple[Path, Path], bool] = field(default_factory=dict)
+
+    def entry(self, path: Path) -> bytes | None:
+        """Object id for a committed regular file, empty for another kind, None for absence."""
+        if not self.head:
+            return None
+        if path not in self.entries:
+            name = path.relative_to(self.root).as_posix()
+            row = _local_git(self.root, "ls-tree", "-z", self.head, "--", name)
+            oid = None
+            if row:
+                mode, _, obj = row.partition(b"\t")[0].split()
+                oid = obj if mode in (b"100644", b"100755") else b""
+            self.entries[path] = oid
+        return self.entries[path]
+
+    def staged(self, path: Path) -> bytes | None:
+        if self.head is None:
+            return None
+        if path not in self.index:
+            self.index[path] = _index_entry(self.root, path)
+        return self.index[path]
+
+    def page(self, bound: Any, pages: Any, path: Path, basis_root: Any, member: Any) -> tuple[_PastPage, _PastPage]:
+        """Read HEAD and the index through the same reader, once per path and blob."""
+        staged = self.staged(path)
+
+        return (self.version(bound, pages, path, basis_root, member, self.entry(path), staged),
+                self.version(bound, pages, path, basis_root, member, staged, staged))
+
+    def version(self, bound: Any, pages: Any, path: Path, basis_root: Any, member: Any,
+                obj: bytes | None, staged: bytes | None = None) -> _PastPage:
+        if obj is None:
+            return _PastPage()
+        if not obj:
+            raise StdoError("retarget: the committed page is not a regular file; nothing is written")
+        if (path, obj) not in self.links:
+            page = _page_model.decode(_local_git(self.root, "cat-file", "blob", obj.decode("ascii")))
+            if not isinstance(page, _page_model.Page):
+                raise StdoError("retarget: cannot read a Git version of the page; nothing is written")
+            source = dataclasses.replace(pages, texts={path: page.text},
+                                         documents={path: rb._json_document(path, page.text)})
+            citations = rb._citations_through(bound, source, path, basis_root, member)[0]
+            positions = _positions(page.text, citations)
+
+            def readings(location: Path) -> _Links:
+                return {positions[c.span]: target for c in citations
+                        if (target := _from_old(c, location)) is not None}
+
+            past = _PastPage(readings(path), units=rb._link_witness(page.text, citations),
+                             unchanged=pages.texts.get(path) == page.text)
+            if obj == staged and path != self.old:
+                past.carried = readings(self.old)
+            self.links[path, obj] = past
+        return self.links[path, obj]
+
+    def witness(self, obj: bytes | None) -> dict[str, dict[str, str]]:
+        if not obj:
+            return {}
+        if obj not in self.records:
+            try:
+                data = json.loads(_local_git(self.root, "cat-file", "blob", obj.decode("ascii")))
+            except ValueError as exc:
+                raise StdoError("retarget: cannot read the Git names record; nothing is written") from exc
+            self.records[obj] = (rb._read_witness(data.get("links")) or {}) if isinstance(data, dict) else {}
+        return self.records[obj]
+
+    def transported(self, definition: Path, was: str, page: Path, key: str,
+                    staged: _PastPage, same_original: bool) -> bool:
+        """The staged spelling may be an ordinary transfer. A target can still contradict it."""
+        witness = self.witness(self.staged(rb.names_path(definition)))
+        unit = witness.get(rb._shown(self.old, self.root), {}).get(was)
+        if unit is not None:
+            return unit == staged.units.get(key)
+        return same_original and key not in witness.get(rb._shown(page, self.root), {})
+
+    def displaced(self, bound: Any, pages: Any, page: Path, units: dict[str, str],
+                  basis_root: Any, member: Any) -> dict[_Slot, set[Path]]:
+        """When neither address accounts for the page, a prior location can contradict the proposed move."""
+        if self.head is None:
+            return {}
+        names = rb.names_path(bound.definition)
+        candidates: set[tuple[Path, bytes]] = set()
+        blob = None
+        for revision, entry in ((self.head, self.entry), (None, self.staged)):
+            if revision == "" or entry(self.old) is not None or entry(page) is not None:
+                continue
+            if blob is None:
+                current = _page_model.read(page)
+                if not isinstance(current, _page_model.Page) or current.text != pages.texts[page]:
+                    raise StdoError("retarget: the receiving page changed during planning; nothing is written")
+                blob = _local_git(self.root, "hash-object", "--stdin",
+                                  data=_page_model.encode(current, current.text)).strip()
+            # A recorded location and an exact blob remain useful for files outside
+            # the current Markdown surfaces. Only the actual Git link unit can veto.
+            recorded = {path for path, past in self.witness(entry(names)).items()
+                        if any(units.get(key) == value for key, value in past.items())}
+            search = _SourceSearch(bound, pages, page, blob, recorded)
+            found = search.candidates(revision)
+            if revision is None:
+                self.searched.append((search, found))
+            candidates.update(found)
+        readings: dict[_Slot, set[Path]] = {}
+        for path, obj in sorted(candidates):
+            if path in (self.old, page):
+                continue
+            version = self.version(bound, pages, path, basis_root, member, obj)
+            for slot, target in version.targets.items():
+                if slot[0] in units and version.units.get(slot[0]) == units[slot[0]]:
+                    readings.setdefault(slot, set()).add(target)
+        return readings
+
+    def parent(self) -> str | None:
+        if self.head:
+            row = _local_git(self.root, "rev-list", "--parents", "-1", self.head).split()
+            if len(row) == 2:
+                return row[1].decode("ascii")
+        return None
+
+    def plain_transfer(self, definition: Path, page: Path, committed: _PastPage) -> bool:
+        """Only an unchanged page moved alone from the recorded source in a single-parent commit."""
+        obj = self.entry(page)
+        if (not self.head or not obj or not committed.unchanged or self.staged(page) != obj
+                or self.entry(self.old) is not None or self.staged(self.old) is not None):
+            return False
+        names = rb.names_path(definition)
+        record = self.entry(names)
+        if not record or self.staged(names) != record:
+            return False
+        witness = self.witness(record)
+        if (witness.get(rb._shown(self.old, self.root)) != committed.units
+                or rb._shown(page, self.root) in witness):
+            return False
+        parent = self.parent()
+        if not parent:
+            return False
+        prior = _History(self.root, parent, self.old)
+        if prior.entry(self.old) != obj or prior.entry(page) is not None:
+            return False
+        changed = _local_git(self.root, "diff-tree", "--no-renames", "--name-only", "--no-commit-id",
+                             "--relative", "-r", "-z", parent, self.head, "--", ".")
+        if changed.count(b"\0") != 2:
+            return False
+        self.transfer_parent = parent
+        return True
+
+    def retained_target(self, page: Path, here: Path) -> bool:
+        """A separate file in Git can support the current reading even after local deletion."""
+        if here in (self.old, page) or not here.is_relative_to(self.root):
+            return False
+        return bool(self.staged(here) or self.entry(here))
+
+    def recheck(self) -> None:
+        if _head(self.root) != self.head or (self.transfer_parent and self.parent() != self.transfer_parent):
+            raise StdoError("retarget: the committed revision changed during planning; nothing is written. "
+                            "Run the check again")
+        if (any(_index_entry(self.root, path) != obj for path, obj in self.index.items())
+                or any(search.candidates(None) != found for search, found in self.searched)):
+            raise StdoError("retarget: the Git index changed during planning; nothing is written. "
+                            "Run the check again")
+
+    def follows(self, old: Path, here: Path) -> bool:
+        """A new, regular file with the committed companion's exact bytes."""
+        if not self.head or not old.is_relative_to(self.root) or not here.is_relative_to(self.root):
+            return False
+        pair = old, here
+        if pair not in self.pairs:
+            obj = self.entry(old)
+            self.pairs[pair] = bool(obj and self.entry(here) is None
+                                    and stat.S_ISREG(_stamp(here, self.root)[2])
+                                    and _local_git(self.root, "hash-object", "--no-filters", "--",
+                                                   here.relative_to(self.root).as_posix()).strip() == obj)
+        return self.pairs[pair]
+
+
+def _link_action(*, old_exists: bool, live_here: bool, conflicting_record: bool, replay: bool = False) -> str:
+    """A second adjustment of an observed relationship can redirect even a dead link."""
+    return first_match(
+        (replay, "ask"),
+        (not live_here, "rebase"),
+        (old_exists or conflicting_record, "ask"),
+        otherwise="keep",
+    )
+
+
 def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any,
-               moved: Any, carried: _Carried) -> None:
+               moved: Any, carried: _Carried, split: dict[str, Path]) -> None:
     """A moved page's or section's own relative links, which named their files from the old
     place, and only those: the moved page whole, or, in a page a section moved to, the moved
     section, from its heading to the next heading of the same or a higher level. A link there that
-    names from where it now stands another file than it named from the old place is re-based, so
-    it names from the new place what it named from the old: a live link keeps resolving, and a
-    link dead before the move keeps naming the same missing file, for the check to report. A link
-    whose target is gone from the old place and that resolves from the new place, its target moved
-    with the text, is left as written and listed as kept (`moved` decides as the check's message
-    does), save a gone Markdown page the names record does not list while a record is read: that
-    one is re-based, and stays reported, so a link of a moved page never comes to resolve to
-    another page because the page moved. Every other link of a receiving page was there before the
+    still resolves here is never redirected to another file. If the old target
+    disappeared, require continuity of the committed link and the companion bytes.
+    A listed destination needs the recorded names of both pages to follow them.
+    A missing page unknown to the record cannot be assumed to have moved.
+    A live namesake holds the whole plan, even with a matching receipt.
+    A broken link can be re-based only under the plan's origin check.
+    Every other link of a receiving page was there before the
     move, and is not touched. The move finds the moved text, whether or not anything cites it: the
     new place, or, where none is named, the one other page that holds the moved anchor now, each
     section of a split page so; none where no move of the old page is known (`_Move.no_move_known`),
@@ -754,21 +1146,13 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
     if move.old is None or move.no_move_known:
         return
     withheld = dict(_citing_pages(bound, pages))
-    record = rb._read_names(bound)
     receivers = set(plan.receivers)
     if move.new is not None and move.new in pages.texts:
         receivers.add(move.new)
-    elif move.new is None:
-        if move.kind == "heading" and not (move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ())):
-            carried = {move.anchor or ""}
-        elif move.kind == "page" and move.old not in pages.texts and record is not None and not record.problem:
-            carried = set(record.pages.get(rb._shown(move.old, bound.root), ()))
-        else:
-            carried = set()
-        for anchor in sorted(carried):
-            holders = moved.elsewhere(anchor, move.old) if anchor else []
-            if len(holders) == 1:
-                receivers.add(holders[0])
+    elif move.new is None and move.kind == "heading" and move.anchor:
+        if not (move.old in pages.texts and move.anchor in (targets.anchors(move.old) or ())):
+            if (holder := sole(moved.elsewhere(move.anchor, move.old))) is not None:
+                receivers.add(holder)
     for page in sorted(receivers):
         # in the old page's folder a link names what it named, save a moved section's link to a name it carried
         if ((page.parent == move.old.parent and move.kind != "heading") or withheld.get(page, "not read")
@@ -780,23 +1164,20 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             anchors = set(plan.moved.get(page, set()))
             if move.kind == "heading":
                 anchors.add(move.new_anchor or move.anchor or "")
-            elif move.new is None and record is not None:
-                # a page split: each section the old page held, wherever it went
-                anchors |= set(record.pages.get(rb._shown(move.old, bound.root), ()))
-            inside = _page_model.of(text).sections({targets.names(page, anchor)[0] for anchor in anchors if anchor})
+            inside = _section_lines(page, text, anchors, targets)
             if not inside:
                 continue
         citations, _, linked = rb._citations_through(bound, pages, page, basis_root, member, targets)
+        positions = _positions(text, citations)
+        versions = None
+        displaced: dict[_Slot, set[Path]] = {}
+        transfer = False
         for citation in citations:
-            if citation.form != "link" or citation.span is None or citation.rooted or citation.target == page:
-                continue
             if inside is not None and citation.line not in inside:
                 continue  # a link of the receiving page, there before the move
-            # the path the destination names, as the link reader decodes it, its query no part of it
-            path_part = unquote(urlsplit(citation.text).path)
-            if not path_part:
+            from_old = _from_old(citation, move.old)
+            if from_old is None:
                 continue
-            from_old = Path(os.path.normpath(move.old.parent / path_part))
             anchor = _cited_anchor(citation)
             item = {"path": rb._shown(page, bound.root), "line": citation.line, "form": citation.form, "text": citation.text}
             if from_old == move.old and move.kind == "heading":
@@ -808,6 +1189,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 with_it = anchor is not None and (anchor == move.anchor or (page == carried.page and anchor in carried.held))
                 target = page if with_it else from_old
                 anchor = move.new_anchor or anchor if with_it and anchor == move.anchor else anchor
+            elif from_old == move.old and anchor is not None and anchor in split:
+                target = split[anchor]  # a link to a name carried by a uniquely placed section
             else:
                 target = move.new if from_old == move.old and move.new is not None else from_old
             if target == citation.target:
@@ -819,15 +1202,60 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 # nothing says whether it names there what it named from the old: not changed
                 plan.not_changed.append({**item, "reason": rb.SYMLINK_NOT_FOLLOWED, "rule": "symlink"})
                 continue
-            if (not targets.exists(target) and targets.resolves(citation)
-                    and not (moved.unknown(target) and moved.recorded_names and rb._markdown(target))):
-                # its target is gone from the old place and is there from the new place: moved with
-                # the text, by the same hand. Re-based, the link would turn dead
+            for path in (target, citation.target):
+                if path not in plan.observed:
+                    plan.observed[path] = _target_state(path, bound.root)
+            live = targets.resolves(citation)
+            exists = plan.observed[target] is not None
+            if plan.history is None:
+                plan.history = _History(bound.root, _head(bound.root), move.old)
+            if versions is None:
+                versions = (plan.history.page(bound, pages, move.old, basis_root, member),
+                            plan.history.page(bound, pages, page, basis_root, member))
+                if move.kind == "page":
+                    displaced = plan.history.displaced(bound, pages, page, rb._link_witness(text, citations),
+                                                       basis_root, member)
+                    transfer = (page == move.new or len(receivers) == 1) and plan.history.plain_transfer(
+                        bound.definition, page, versions[1][0])
+            originals, (committed_here, staged_here) = versions
+            slot = positions[citation.span]
+            key, index = slot
+            was = (move.anchor or "") if move.kind == "heading" and key == (move.new_anchor or move.anchor) else key
+            previous, staged = (version.targets.get((was, index)) for version in originals)
+            prior = displaced.get(slot, set()) - {target}
+            replay = bool(prior) or citation.target in (previous, staged, staged_here.carried.get(slot))
+            if committed_here.targets.get(slot) == citation.target:
+                # A bare move carries the old spelling. A competing target still vetoes it below.
+                if not (transfer and not live and exists and target.is_relative_to(bound.root)
+                        and plan.history.entry(target)):
+                    replay = True
+            if not replay and staged_here.targets.get(slot) == citation.target:
+                replay = not plan.history.transported(bound.definition, was, page, key, staged_here,
+                                                      from_old in (previous, staged))
+            if not replay and not live:
+                replay = plan.history.retained_target(page, citation.target)
+            conflict = False
+            if live and not exists and moved.recorded_names:
+                conflict = rb._markdown(target) and moved.unknown(target)
+                if rb._shown(citation.target, bound.root) in moved.listed:
+                    conflict = not (_names_follow(moved, move.old, page)
+                                    and _names_follow(moved, target, citation.target))
+            if live and not exists and not conflict:
+                conflict = previous != target or not plan.history.follows(target, citation.target)
+            action = _link_action(old_exists=exists, live_here=live, conflicting_record=conflict,
+                                  replay=replay)
+            if action == "keep":
+                # The committed link and file agree. Re-basing would turn a live link dead.
                 plan.kept.append({**item, "reason": (
                     f"{rb._shown(target, bound.root)}, which it named from the old place, is gone, and from the new "
                     f"place it names {rb._shown(citation.target, bound.root)}: left as written, as a target moved "
                     "with the text"), "rule": "moved-with-text"})
                 continue
+            if action == "ask":
+                plan.conflicts.append({**item, "old_target": rb._shown(target, bound.root),
+                                       "current_target": rb._shown(citation.target, bound.root)})
+                if prior:
+                    plan.conflicts[-1]["prior_targets"] = [rb._shown(path, bound.root) for path in sorted(prior)]
             written = text[citation.span[0] : citation.span[1]]
             reading = rb._anchor_reading(page, text, citation.span, citation.line)
             if reading is not None:
@@ -924,6 +1352,23 @@ def _verify_anchors(bound: Any, pages: Any, after: dict[Path, str]) -> None:
             )
 
 
+def _check_parents(root: Path, paths: set[Path]) -> None:
+    """Recheck each parent once. The reader's link cache predates this preflight."""
+    checked: set[Path] = set()
+    for path in paths:
+        if not path.is_relative_to(root):
+            continue
+        parent = root
+        for part in path.relative_to(root).parts[:-1]:
+            parent /= part
+            if parent in checked:
+                continue
+            if parent.is_symlink():
+                raise StdoError(f"retarget: {rb._shown(parent, root)} is now a symbolic link; nothing is written. "
+                                "Run the check again")
+            checked.add(parent)
+
+
 def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: Any,
            document: str | None) -> list[Path]:
     """Write the plan, each file whole (`util.write_whole`): the pages whose citations alone change,
@@ -947,6 +1392,7 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         expected[record.path] = rb._names_document(rb._shown(bound.definition, bound.root), record.pages, record.ids,
                                                    record.basis, record.withdrawn, record.links)
     shown = {path: rb._shown(path, bound.root) for path, _ in files}
+    _check_parents(bound.root, shown.keys() | plan.observed.keys() | plan.readers.keys())
     for path, _ in files:
         if path.is_symlink():
             raise StdoError(f"retarget: {shown[path]} is a symbolic link, which is never written through or "
@@ -968,6 +1414,17 @@ def _apply(bound: Any, after: dict[Path, str], pages: Any, plan: _Plan, record: 
         if read.get(path) is None or now != read[path]:
             raise StdoError(f"retarget: {shown[path]} changed while it was read; nothing is written; "
                             + _check_first(bound, plan))
+    # Recheck the read set as well as the write set. A new namesake can
+    # invalidate an otherwise byte-identical plan.
+    for path, state in plan.observed.items():
+        if _target_state(path, bound.root) != state:
+            raise StdoError(f"retarget: target {rb._shown(path, bound.root)} changed during planning; "
+                            "nothing is written. Run the check again")
+    if plan.history is not None:
+        plan.history.recheck()
+    if _read_set(bound) != plan.readers:
+        raise StdoError("retarget: the set or state of readers or name holders changed during planning; "
+                        "nothing is written. Run the check again")
     written: dict[Path, bytes] = {}
     # each rename the writer was about to make, with its temporary file, recorded before the rename
     # (`util.write_whole`): after any exception, each file whose temporary file is gone is one this run's own
@@ -1146,6 +1603,16 @@ def _restore(bound: Any, plan: _Plan, observed: list[Renamed], written: dict[Pat
     }) from error
 
 
+def _unit_origin(*, witnessed: bool, matches_old: bool, listed_old: bool, matches_here: bool) -> str:
+    """Classify one heading. Matching the new place alone cannot supersede a listed old place."""
+    return first_match(
+        (not witnessed, "missing"),
+        (matches_old, "first"),
+        (not listed_old and matches_here, "completed"),
+        otherwise="obsolete",
+    )
+
+
 def _origin(bound: Any, pages: Any, targets: Any, basis_root: Any, member: Any, record: Any, move: _Move,
             plan: _Plan) -> tuple[str, list[dict[str, str]]]:
     """Where the own links the plan re-bases are written from, as the names record's own-link witness shows
@@ -1184,26 +1651,21 @@ def _origin(bound: Any, pages: Any, targets: Any, basis_root: Any, member: Any, 
             # its heading's words, as a namesake there makes it, or the move names an alias, under those words
             olds = dict.fromkeys([was, headings[at].base] if at >= 0 else [was])
             digest = now.get(key)
-            if witness is None:
-                origin = "missing"
-            elif digest is not None and any(held.get(name) == digest for name in olds):
-                origin = "first"
-            elif not listed and digest is not None and witness.get(here, {}).get(key) == digest:
-                origin = "completed"
-            else:
-                origin = "obsolete"
+            origin = _unit_origin(
+                witnessed=witness is not None,
+                matches_old=digest is not None and any(held.get(name) == digest for name in olds),
+                listed_old=listed,
+                matches_here=witness is not None and digest is not None and witness.get(here, {}).get(key) == digest,
+            )
             units.append({"page": here, "unit": key, "old": f"{old}#{was}" if was else old, "origin": origin})
     found = {unit["origin"] for unit in units}
-    return (found.pop() if len(found) == 1 else "first" if not found else "ambiguous"), units
+    return (sole(found) or ("ambiguous" if found else "first")), units
 
 
 def _given(bound: Any, record: Any, move: _Move, value: str | None) -> str:
     """The value given with `--from-record` against the names record the run reads, one of `FROM_RECORD`:
     `matches` only where the record is read whole, lists the old page, and `reference_binding._move_basis` of the
-    definition, the old page and the record's witness of it is the value. The value comes from outside the tree:
-    a completed move run again and a first move whose text was written at the old place as that move left it can
-    hold byte-equal pages and record, a record put back from an earlier version among them, and only the command
-    line tells them apart. Nothing here infers a value; `record-names --write --receipt` alone gives one."""
+    definition, the old page and its link witness is the value. This tests consistency only."""
     if value is None:
         return "absent"
     if record is None or record.problem or move.old is None:
@@ -1225,28 +1687,25 @@ _HELD: dict[str, str] = {
     "missing": "{missing}",
     "ambiguous": ("the names record gives the units of the moved text different origins, each listed under "
                   "`units`: no one origin holds for the run"),
-    "no-value": ("the names record shows them so, which a record put back from an earlier version can show after a "
-                 "completed move re-based them, so a re-base needs --from-record, the value `{taken}` gave while "
-                 "the text stood at {old}, and none is given"),
     "other-value": ("the value given with --from-record is not the names record's for {old}: one `{taken}` gave "
                     "before the record was written again, put back from an earlier version or after a move, or "
                     "one of another page"),
 }
 
 
+def _hold_reason(origin: str, given: str, conflict: bool) -> str | None:
+    """One decision for the whole plan, shared by the dry run and the write."""
+    return first_match(
+        (origin != "first", origin),
+        (given == "other", "other-value"),
+        (conflict, "ambiguous"),
+        otherwise=None,
+    )
+
+
 def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units: list[dict[str, str]],
           old_text: str, new_text: str | None, given: str = "absent", write: bool = False) -> _Held:
-    """The hold of a move whose own links the names record does not show as written at the old place, or that
-    is given no value or another than the record's: the message, which names what would decide and the
-    correction by hand, and the listing. Neither gives a value.
-
-    The correction is the caller's own command line, `--write` kept where the caller wrote it, with `--from-record`
-    added; the receipt is named as a command only where the text stands at the old place again, since no run takes
-    one once the text has moved (`reference_binding.record_names`). Without the value it tells the two histories
-    apart, which no file shows: links that still stand as written at the old place are written by hand from the
-    listing, `rebase` and `rewrite`, or the text is put back for a receipt; links a run already re-based are left as
-    they stand, and no text is put back, since a receipt of re-based text gives a value that re-bases it again. Each
-    ends with the names record written, the old page dropped where the record lists the gone page."""
+    """Report the whole proposed edit without applying it or inventing a missing receipt."""
     definition = rb._word(rb._shown(bound.definition, bound.root))
     old = rb._shown(move.old, bound.root) if move.old is not None else old_text
     names = rb._shown(record.path, bound.root) if record is not None else rb._shown(rb.names_path(bound.definition),
@@ -1255,8 +1714,6 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
                f"the names record {names} is not read whole: {record.problem}" if record.problem else
                f"the names record {names} holds no own-link witness: no page held a relative link when it was "
                "written, or an earlier manager wrote it")
-    receipt = f"stdo record-names --definition {definition} --write --receipt {rb._word(old)}"
-    # the receipt as the run that gave a value, before the move: named, not offered to run now
     taken = f"record-names --write --receipt {rb._word(old)}"
     shows = _HELD[origin].format(old=old, missing=missing, taken=taken)
     command = f"stdo retarget --definition {definition} {rb._word(old_text)}" + (
@@ -1266,35 +1723,31 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
     listed = (record is not None and not record.problem and move.kind == "page" and move.old is not None
               and old in record.pages and not rb._exists(move.old, bound.root))
     finish = f"stdo record-names --definition {definition} --write" + (f" --drop {rb._path_word(old)}" if listed else "")
-    one = len(plan.own) == 1
-    they, stand, them = ("it", "stands", "it") if one else ("they", "stand", "them")
-    if not plan.own:
-        message = (f"retarget: held: {shows}; nothing is written. The plan re-bases no own link of the moved text, "
-                   f"so it needs no value: run `{command}` without --from-record")
-    else:
-        message = (
-            f"retarget: held: the plan re-bases {len(plan.own)} own link{'' if one else 's'} of the moved text, which "
-            f"is right only where {they} still {stand} as written at {old}, and {shows}; so nothing shows whether "
-            f"{they} {stand} so, or a completed move re-based {them} already, where a second re-base would make "
-            f"{'it' if one else 'each'} name another file than it names now; nothing is written. What decides it is "
-            f"the names record's own-link witness of {old}, taken while the text stood there, and the value "
-            f"`{taken}` gave with it then, given with --from-record. Run `stdo check-references --definition "
-            f"{definition}` to see the Product's state. Where no run re-based the moved text's own links and no hand "
-            f"edited them, so they still stand as written at {old}: with that value, taken there before the move, run "
-            f"`{command} --from-record <the value>`; without it, write by hand as its `to` each own link listed under "
-            f"`rebase` and each citation listed under `rewrite`, then run `{finish}`, or put the text back at {old}, "
-            f"run `{receipt}` there, move it again and run `{command} --from-record <the value it gives>`. Where a run "
-            f"already re-based them: leave them as they stand, write by hand as its `to` each citation listed under "
-            f"`rewrite` that still names the old place, then run `{finish}`, and put no text back, since a receipt of "
-            "re-based text gives a value that re-bases it again")
+    if plan.conflicts:
+        shows = ("different targets are possible" if origin == "ambiguous" else shows) + ". " + ". ".join(
+            f"{row['path']}:{row['line']}: {row['text']} names {row['old_target']} from the old place "
+            f"or {row['current_target']} here"
+            + (". At a prior location in Git the link named " + ", ".join(row["prior_targets"])
+               if row.get("prior_targets") else "") for row in plan.conflicts)
+    if plan.conflicts and move.kind == "page":
+        shows += (". If pages cite each other, repairing one can remove the old name needed for the next. "
+                  "Where possible, move one page at a time and repair it before moving the next")
+    recovery = (". Restore any missing target you still need. Retire only confirmed old paths. "
+                "The example drops only the moved page's old entry. "
+                "Add `--drop PATH` to the same command once for each other recorded path you confirm is retired"
+                if plan.conflicts and listed else "")
+    message = (f"retarget: held: {shows}. For `{command}` nothing is written. "
+               "Check each destination. An unintended self-link can pass the check. Keep correct links. "
+               "Correct the others and any incoming citations by hand before updating the names record"
+               f"{recovery}, then run `{finish}` and `stdo check-references --definition {definition}`")
     return _Held(message, {
         "hold": origin,
         "from_record": given,
         "units": units,
         "rebase": [dict(item) for item in plan.own],
         "rewrite": [dict(item) for item in plan.changes if all(item is not own for own in plan.own)],
-        "evidence": (f"the names record's own-link witness of {old}, as record-names --write takes it at the old "
-                     "place, and the value record-names --write --receipt gives with it there"),
+        "targets": plan.conflicts,
+        "evidence": "the recorded links at the old place and their current targets",
         "names_record": names,
     })
 
@@ -1356,8 +1809,9 @@ def _record_changes(bound: Any, pages: Any, record: Any, drops: list[str], gone_
         # holds it now, as the plan finds a place for a citation of it where no new place is named
         for each in carried:
             holders = moved.elsewhere(each, Path(os.path.normpath(root / page)))
-            if (move.new is None or move.new not in holders) and len(holders) == 1:
-                receivers.add(rb._shown(holders[0], root))
+            holder = sole(holders)
+            if holder is not None and holder != move.new:
+                receivers.add(rb._shown(holder, root))
     left = dataclasses.replace(pages, texts={**pages.texts, **after})
     held, _ = rb._held_names(bound, left, rb._Targets(texts=after))
     recorded: list[str] = []
@@ -1395,8 +1849,8 @@ def retarget(
     Product's root), a page and heading (`page#anchor or words`) or the heading an id opens
     (`old` the id). With `new`, the citations go there, each fragment kept for a page; without
     it, to the one other page that holds each anchor now. A dry run unless `write`. A plan that
-    re-bases an own link needs `from_record`, the value `record-names --write --receipt` gave for
-    the old page while the text stood there; a value given is checked whatever the plan."""
+    re-bases an own link needs a matching old link witness and no target conflict.
+    A supplied `from_record` also has to match."""
     bound = rb.definition_surfaces(definition)
     # the pages the definition declares as written, which the check's message decides by
     declared = {path for _, path in bound.surfaces} | {page for page, _ in bound.located}
@@ -1407,6 +1861,7 @@ def retarget(
         # the fields that move with it are those the verified basis's schema types as references
         bound = rb.definition_surfaces(definition, moved=moved_page,
                                        roles=rb._fields.for_basis(rb._basis_root(bound, store)[0]))
+    readers = _read_set(bound) if write else {}
     pages = rb._read_pages(bound)
     if pages.invalid:
         raise StdoError(
@@ -1416,7 +1871,7 @@ def retarget(
     basis_root, _ = rb._basis_root(bound, store)
     record = rb._read_names(bound)
     targets = rb._Targets()
-    member = rb._members(pages.labels, basis_root, bound.root, bound, targets)
+    member = rb._members(pages, basis_root, bound.root, bound, targets)
     gone_keys: set[str] = set()
     gone = rb._Gone()
     if record is not None and not record.problem:
@@ -1442,19 +1897,16 @@ def retarget(
     recorded = {Path(os.path.normpath(bound.root / page)): record.pages.get(page, ()) for page in gone.pages} if (
         record is not None and not record.problem) else {}
     moved = rb._Moved(pages, targets, bound.root, recorded=recorded,
-                      recorded_names=record is not None and not record.problem, declared=declared)
+                      recorded_names=record is not None and not record.problem, declared=declared,
+                      listed=record.pages if record is not None and not record.problem else None)
     carried = _carried(bound, pages, targets, move, moved, record)
     plan = _plan(bound, pages, targets, move, basis_root, member, moved, carried)
-    # the one decision at the plan's boundary, before the record's changes and any write, a dry run alike: own
-    # links are re-based only where the names record shows them as written at the old place and the value given
-    # is the record's for the old page; a value given is checked whatever the plan re-bases
+    plan.readers = readers
     origin, units = _origin(bound, pages, targets, basis_root, member, record, move, plan)
     given = _given(bound, record, move, from_record)
-    if origin != "first":
-        raise _hold(bound, move, plan, record, origin, units, old, new, given, write)
-    if (plan.own and given != "matches") or given == "other":
-        raise _hold(bound, move, plan, record, "no-value" if given == "absent" else "other-value", units, old, new,
-                    given, write)
+    hold = _hold_reason(origin, given, bool(plan.conflicts))
+    if hold is not None:
+        raise _hold(bound, move, plan, record, hold, units, old, new, given, write)
     if move.old is not None:
         # a name the old page no longer holds and the new place holds now moved with the text,
         # cited or not: the record drops it, as a removed name it would not
@@ -1464,7 +1916,7 @@ def retarget(
                 continue
             holders = [path for path in moved.holders(name if move.kind == "page" else move.new_anchor or name)
                        if path != move.old]
-            if (move.new in holders) if move.new is not None else len(holders) == 1:
+            if (move.new in holders) if move.new is not None else sole(holders) is not None:
                 plan.drops.add(f"{page}#{name}")
         # a name a moved section carried and the page it went to holds went there with it, cited or not;
         # one the page holds under another anchor stays, listed as kept
@@ -1501,6 +1953,9 @@ def retarget(
         written = _apply(bound, after, pages, plan, record, document)
     if kept_names:
         names["kept"] = kept_names
+    # Only the moved text's own rebased links carry this limit, in preview and write alike.
+    for item in plan.own:
+        item["note"] = "Lost uncommitted intent cannot be recovered. Check this target after a partial restore."
     return {
         "kind": RETARGET_KIND,
         "definition": str(bound.definition),

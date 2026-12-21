@@ -516,15 +516,109 @@ The names record's own-link witness then shows the moved links
 as they stand at the new place and not as written at the old, and `retarget`
 re-bases an own link only where it shows them as written at the old place
 (`retarget._origin`; the reference tooling design, A re-base needs its origin
-shown). A record put back from an earlier version can show them so after the
-move, its witness equal to the re-based text, and the pages and the record are
-then byte-equal to a first move's; so a re-base also needs `--from-record`, the
-value `record-names --write --receipt <old page>` gave while the text stood at
-the old place, equal to the record's for the old page (`retarget._given`,
-`reference_binding._move_basis`). The same command line run again carries the
-value of the record written before the completed move, which the record put
-back does not hold, and holds, `other-value`; with no value it holds,
-`no-value`.
+shown). A receipt supplied with `--from-record` must match the old page's
+record. A move needs no separate receipt. The same pure selections in
+`decisions.py` serve the check and the plan. The reference tooling design,
+Computational calculus for a move, binds their laws and actual call sites.
+The private successor compares a historical link with its current
+reading before a second adjustment, including when the original target
+has gone. A conflicting destination or unsupported joint move holds the
+whole plan, including the record. The reference tooling design,
+Pages and files moved together, states the committed companion test. The manager
+classifies a moved relative link from its original directory before treating
+it as incoming or self-referential. It checks the declared readers, possible
+name holders and target observations again before the first write, as the
+reference tooling design specifies. A changed observation requires a new
+plan. The manager keeps no private move history.
+
+For a proposed adjustment, compare the link at its position within the
+heading at both the original and receiving paths. Use the original heading
+name for the source and the receiving name for the destination. In either
+HEAD or the index, a reading equal to the current target is evidence of a
+possible second adjustment, even when that target is missing and an older
+names record and its receipt agree. Hold the entire plan. Before repairing
+by hand inspect both versions of both pages, the incoming links and the
+intended target. Restore a missing target if needed. The command cannot
+recover an uncommitted choice when every trace of it is lost.
+
+Staging a rename can put the original spelling at the receiving path
+before the first repair. Read the staged destination from the original
+directory too. A staged destination alone supplies no contrary reading
+if its unit matches the staged original witness, or if neither place
+has a staged witness and the link still names the observed original
+when read from there. For literal Git paths compare canonically
+equivalent spellings only among the rows Git selected. This preserves
+independent entries where the index distinguishes them. A committed
+destination still counts except for a proven plain transfer.
+Matching spellings cannot rule out a completed repair. Before re-basing
+a broken link, `_own_links` also asks `_History` about its current target.
+A distinct regular file there in the index or at HEAD corroborates this
+reading even when the working file has disappeared. This evidence alone
+vetoes the adjustment. It need not prove intent, and a matching receipt
+cannot override it. Exclude the moving page at either address and paths
+outside the Product. Use the existing staged and committed entry maps,
+including cached absence, without reading another blob. Recheck that
+absence before writing. With no surviving conflict a staged first move
+and an indistinguishable restore follow the same original target.
+Staging cannot prove a joint move. The existing committed companion,
+current names and byte checks still decide whether to keep a live link.
+
+When a page has moved again, its earlier address can be absent from
+the command. If neither named address holds the page in a Git snapshot,
+read the missing Markdown candidates under the declared surfaces as
+well as the identical blobs and pages with matching recorded links.
+A prose edit may change the blob while a missing, stale or differently
+spelled record hides the path. Keep Git's exact name paired with its
+object ID. Compare the link unit in the actual blob at that address.
+Skip still-present unrelated pages, including alternate disk spellings.
+Hold any alternative to the proposed rewrite and show the earlier paths
+as well as the two direct readings. Recheck staged names and object IDs
+before writing. Only candidates incur additional page parsing, once per
+distinct path and object in the plan.
+
+An unchanged move in the latest commit can still need its first repair.
+Require a single available parent, the same page blob moved alone
+within the Product, the same staged page, unchanged working text and
+the matching committed and staged old witness. Require a surviving
+committed original target and a broken link here. Any competing evidence
+still holds. No ordinary uncommitted move needs a parent search.
+
+Compute the historical maps once per observed page version in
+`retarget._History`. Reuse the citation reader, `_positions` and
+`_from_old`. Feed the replay decision to `_link_action` before the live
+test and combine conflicts through the existing `_hold_reason`. Outside
+Git the existing names and target checks still apply. Within a plan,
+read each requested tree entry and staged file once, including absence.
+Before writing compare the commit and each observed index entry again.
+Recheck a relied-on parent and any staged candidate set, including absence.
+An unreadable or unmerged input stops the write. No Git state is written.
+For P distinct paths this adds O(P) local Git queries, each subject to
+Git's own lookup cost. Parsing and storage scale with the historical
+page and names bytes read, plus O(P) observations. Each extra location
+search reads O(N) tree or index metadata for N Product entries, with
+a transient buffer of that size. Each link adds map lookups and the
+cost of retaining and displaying any alternatives. End all reuse with the plan. The preflight assumes
+one writer after comparison. The restored and staged cases in
+`TargetMoves` check the conflict, ordinary transfer and drift.
+
+When conflicting targets hold a page move and the names record still
+lists the missing old page, `retarget._hold` shows how to retire that
+entry alone. Before the example it tells the author to restore any
+missing target still intended and add one `--drop PATH` to the same
+command for each other recorded path confirmed retired. The author
+decides which paths to retire and checks the result with `check-references`.
+Recording one of two pages that cite each other can remove the old name
+needed by the next command in either order. The hold advises moving and
+repairing one at a time where possible. Otherwise correct links by hand
+before recording names, since an unintended self-link can resolve.
+
+For each rebased link on an unheld plan, `retarget` adds the same
+partial-restore limit to the existing optional `note` of the change.
+The JSON result and `render` share that note in preview and write.
+Use the existing `plan.own` entries, which also belong to `plan.changes`.
+Incoming edits and held proposals receive no such note. This adds one
+constant-size field per rebase, linear in the number of rebases, with
+no new reads or cache. The note makes no inference about lost intent.
 
 `record-names --write` writes its one file, the names record, by the same
 writer. `write_whole` is given the record's bytes as the command read it, or,

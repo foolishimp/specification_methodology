@@ -11,9 +11,8 @@ current state under explicit uncertainty.
 
 The [installed reading page](documentation/index.html) and
 [guide](documentation/README.md) route the exact native method, adoptable SDLC
-default and independently packaged context/Skills Products. Optional visual
-documentation is supplied by Representation Tools and STDO Representation;
-it retains its declared source and coverage. The owning standards the Routes table names
+default and independently packaged context/Skills Products. Visual tools
+belong to earlier distributions. The owning standards the Routes table names
 decide method questions. Historical combined runtime and proof payloads remain on
 their original immutable release and supply no current-source verdict.
 

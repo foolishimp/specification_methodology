@@ -342,11 +342,15 @@ conditions. Installing a host adapter neither changes the Product's
 constitution nor replaces the selected native workflow text.
 
 The five core bindings enter that verified native plugin. `stdo-context` follows
-the independent Purpose Context skill. Add the separately pinned visual Product
-only when visual documentation is wanted; that option supplies `stdo-project`.
+the independent Purpose Context skill. Current host setup excludes the
+retired visual tools.
 Current context use needs no Graphify or Lean. Historical combined `setup.py`
 and formal-support routes in the historical archive that the release note names are not this installer.
 Existing historical installs keep their original receipts and owner tools.
+Keep the two companion archives with the same native cut. If moving from
+an earlier installation, verify and retain the old receipt before using
+its own installer for any authorised removal. Check the new package's
+dependency pin before installing into fresh host directories.
 
 ### Use The Selected Native Skills
 
@@ -777,6 +781,13 @@ directly after it, so no citer changes; `stdo retarget` rewrites the citers
 of a moved or renamed page. The template records the Product's adoption of
 the rule in `constitution.stdo.adopted`, so a breach fails
 `stdo check-references` from the first page.
+Before moving a page, check its callers and record its original links.
+Preview the repair and read every proposed target, especially after a
+partial restore. A resolving link can still open the wrong file. See
+[Preview a page move](../../../release/release-note.md#preview-a-page-move)
+and [Resolve a held plan](../../../release/release-note.md#resolve-a-held-plan)
+for the commands, recovery and limits.
+
 A third-party tool's or library's exact version lives in a package manifest
 or in a page that `what.dependencies` locates, such as
 `./specification/DEPENDENCIES.md`; other pages name that page, not the
@@ -1056,11 +1067,8 @@ in a shell that reaches the install as [New Project](#new-project) shows:
 stdo resolve "stdo://releases/v$STDO_VERSION/standards/documentation/index.html"
 ```
 
-For optional visual documentation, the visual option of an independently
-selected Skills distribution supplies the `stdo-project` route only where that
-distribution binds the selected cut, as
-[Install Current Host Bindings](#install-current-host-bindings) states.
-Use each visual Product's exact native binding, source inventory and declared
+[Current host bindings](#install-current-host-bindings) require no visual
+tools. Earlier distributions retain their own installation receipts and
 coverage. A generated view is explanatory and cannot replace the method owners.
 
 The immutable historical release that the
