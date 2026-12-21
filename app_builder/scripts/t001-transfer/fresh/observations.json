@@ -1,0 +1,431 @@
+{
+  "subject": "a545e504b6e3621cc6dd1d221bd6f76379e2636331daa22828ac6a92ae044e99",
+  "node": "v24.7.0",
+  "cases": [
+    {
+      "domain": "bells",
+      "name": "original",
+      "sha256": "89806d84623e7743d5572b7e7f475bfa07eb2306d7a5b5d05d9195d11a5ee26f",
+      "visits": [
+        "rule",
+        "review",
+        "captain",
+        "timer",
+        "minuet",
+        "fast",
+        "tape-a"
+      ],
+      "backs": [
+        "fast",
+        "minuet",
+        "timer",
+        "captain",
+        "review",
+        "rule",
+        "charter",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-a"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "charter",
+            "revision": "r3",
+            "item": "rule"
+          }
+        ],
+        "trail": 8,
+        "card": "Field book A r7"
+      },
+      "direct": {
+        "minuet": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · minuet\n  - button \"Keep\"\n  - paragraph: Minuet has +17 seconds to spare.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Timing report Nominated score Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Nominated score Finish margin\n        - text: Peal timings · Rev r8 · timer\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Input duration-seconds from fast Seconds Ringing duration Peal timings · Rev r8 · fast\":\n        - text: Input duration-seconds from fast\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · fast\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - text: Nominated score\n  - group \"Input slot-seconds · minuet Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - group \"Input duration-seconds · minuet Seconds peals · Rev r8 · fast\": Input duration-seconds Seconds · fast\n  - button \"Finish margin · minuet · Rev r8 · minuet\":\n    - text: Computation\n    - strong: Finish margin\n    - text: minuet · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Ringing duration · fast · Rev r8 · fast\":\n    - text: Input\n    - strong: Ringing duration\n    - text: fast · Rev r8"
+        },
+        "rondeau": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · rondeau\n  - button \"Keep\"\n  - paragraph: Rondeau has a margin of -11 seconds.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Timing report Also measured Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Also measured Finish margin\n        - text: Peal timings · Rev r8 · timer\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Input duration-seconds from slow Seconds Ringing duration Peal timings · Rev r8 · slow\":\n        - text: Input duration-seconds from slow\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · slow\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - text: Also measured\n  - group \"Input slot-seconds · rondeau Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - group \"Input duration-seconds · rondeau Seconds peals · Rev r8 · slow\": Input duration-seconds Seconds · slow\n  - button \"Finish margin · rondeau · Rev r8 · rondeau\":\n    - text: Computation\n    - strong: Finish margin\n    - text: rondeau · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Ringing duration · slow · Rev r8 · slow\":\n    - text: Input\n    - strong: Ringing duration\n    - text: slow · Rev r8"
+        }
+      }
+    },
+    {
+      "domain": "bells",
+      "name": "permuted",
+      "sha256": "a378a927864f34bf9706e9f2b8947e507b1dfa5f94a2fef4bdbe6928f2c67ada",
+      "visits": [
+        "rule",
+        "review",
+        "captain",
+        "timer",
+        "minuet",
+        "fast",
+        "tape-a"
+      ],
+      "backs": [
+        "fast",
+        "minuet",
+        "timer",
+        "captain",
+        "review",
+        "rule",
+        "charter",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-a"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "charter",
+            "revision": "r3",
+            "item": "rule"
+          }
+        ],
+        "trail": 8,
+        "card": "Field book A r7"
+      },
+      "direct": {
+        "minuet": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · minuet\n  - button \"Keep\"\n  - paragraph: Minuet has +17 seconds to spare.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input duration-seconds from fast Seconds Ringing duration Peal timings · Rev r8 · fast\":\n        - text: Input duration-seconds from fast\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · fast\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Relationship · from Timing report Nominated score Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Nominated score Finish margin\n        - text: Peal timings · Rev r8 · timer\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input duration-seconds · minuet Seconds peals · Rev r8 · fast\": Input duration-seconds Seconds · fast\n  - group \"Input slot-seconds · minuet Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - text: Nominated score\n  - button \"Finish margin · minuet · Rev r8 · minuet\":\n    - text: Computation\n    - strong: Finish margin\n    - text: minuet · Rev r8\n  - button \"Ringing duration · fast · Rev r8 · fast\":\n    - text: Input\n    - strong: Ringing duration\n    - text: fast · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8"
+        },
+        "rondeau": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · rondeau\n  - button \"Keep\"\n  - paragraph: Rondeau has a margin of -11 seconds.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input duration-seconds from slow Seconds Ringing duration Peal timings · Rev r8 · slow\":\n        - text: Input duration-seconds from slow\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · slow\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Relationship · from Timing report Also measured Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Also measured Finish margin\n        - text: Peal timings · Rev r8 · timer\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input duration-seconds · rondeau Seconds peals · Rev r8 · slow\": Input duration-seconds Seconds · slow\n  - group \"Input slot-seconds · rondeau Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - text: Also measured\n  - button \"Finish margin · rondeau · Rev r8 · rondeau\":\n    - text: Computation\n    - strong: Finish margin\n    - text: rondeau · Rev r8\n  - button \"Ringing duration · slow · Rev r8 · slow\":\n    - text: Input\n    - strong: Ringing duration\n    - text: slow · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8"
+        }
+      }
+    },
+    {
+      "domain": "bells",
+      "name": "redirected",
+      "sha256": "1228d320a91c1f93e39619763bca615ebde2ad3a854cb7b26cf379327227da64",
+      "visits": [
+        "rule",
+        "review",
+        "captain",
+        "timer",
+        "rondeau",
+        "slow",
+        "tape-b"
+      ],
+      "backs": [
+        "slow",
+        "rondeau",
+        "timer",
+        "captain",
+        "review",
+        "rule",
+        "charter",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-b"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "charter",
+            "revision": "r3",
+            "item": "rule"
+          }
+        ],
+        "trail": 8,
+        "card": "Field book B r2"
+      },
+      "direct": {
+        "minuet": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · minuet\n  - button \"Keep\"\n  - paragraph: Minuet has +17 seconds to spare.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 2\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input duration-seconds from fast Seconds Ringing duration Peal timings · Rev r8 · fast\":\n        - text: Input duration-seconds from fast\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · fast\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input duration-seconds · minuet Seconds peals · Rev r8 · fast\": Input duration-seconds Seconds · fast\n  - group \"Input slot-seconds · minuet Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - button \"Finish margin · minuet · Rev r8 · minuet\":\n    - text: Computation\n    - strong: Finish margin\n    - text: minuet · Rev r8\n  - button \"Ringing duration · fast · Rev r8 · fast\":\n    - text: Input\n    - strong: Ringing duration\n    - text: fast · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8"
+        },
+        "rondeau": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · rondeau\n  - button \"Keep\"\n  - paragraph: Rondeau has a margin of -11 seconds.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input duration-seconds from slow Seconds Ringing duration Peal timings · Rev r8 · slow\":\n        - text: Input duration-seconds from slow\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · slow\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Relationship · from Timing report Also measured Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Also measured Finish margin\n        - text: Peal timings · Rev r8 · timer\n    - listitem:\n      - button \"Relationship · from Timing report Nominated score Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Nominated score Finish margin\n        - text: Peal timings · Rev r8 · timer\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input duration-seconds · rondeau Seconds peals · Rev r8 · slow\": Input duration-seconds Seconds · slow\n  - group \"Input slot-seconds · rondeau Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - text: Also measured Nominated score\n  - button \"Finish margin · rondeau · Rev r8 · rondeau\":\n    - text: Computation\n    - strong: Finish margin\n    - text: rondeau · Rev r8\n  - button \"Ringing duration · slow · Rev r8 · slow\":\n    - text: Input\n    - strong: Ringing duration\n    - text: slow · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8"
+        }
+      }
+    },
+    {
+      "domain": "bells",
+      "name": "missing",
+      "sha256": "e340c8591000e13c779beaf8e7f1dec6f6df4d6d0a44ae7e2e4e22adcf6c620c",
+      "visits": [
+        "rule",
+        "review",
+        "captain",
+        "timer",
+        "rondeau",
+        "slow",
+        "tape-b"
+      ],
+      "backs": [
+        "slow",
+        "rondeau",
+        "timer",
+        "captain",
+        "review",
+        "rule",
+        "charter",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "peals",
+          "revision": "r8",
+          "item": "tape-b"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "charter",
+            "revision": "r3",
+            "item": "rule"
+          }
+        ],
+        "trail": 8,
+        "card": "Field book B r2"
+      },
+      "direct": {
+        "minuet": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · minuet\n  - button \"Keep\"\n  - paragraph: Conclusion withheld. Inspect missing support.\n  - text: derived\n  - button \"Evidence · 0\"\n  - text: Missing support\n  - paragraph: Finish margin lacks required input duration-seconds.\n  - heading \"Connections 1\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input slot-seconds · minuet Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - button \"Finish margin · minuet · Rev r8 · minuet\":\n    - text: Computation\n    - strong: Finish margin\n    - text: minuet · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8"
+        },
+        "rondeau": {
+          "inspector": "- region \"Inspector\":\n  - text: Peal timings · Rev r8\n  - heading \"Finish margin\" [level=2]\n  - text: Computation · rondeau\n  - button \"Keep\"\n  - paragraph: Rondeau has a margin of -11 seconds.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input duration-seconds from slow Seconds Ringing duration Peal timings · Rev r8 · slow\":\n        - text: Input duration-seconds from slow\n        - strong: Seconds Ringing duration\n        - text: Peal timings · Rev r8 · slow\n    - listitem:\n      - button \"Input slot-seconds from slot Seconds Ringing slot Peal timings · Rev r8 · slot\":\n        - text: Input slot-seconds from slot\n        - strong: Seconds Ringing slot\n        - text: Peal timings · Rev r8 · slot\n    - listitem:\n      - button \"Relationship · from Timing report Also measured Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Also measured Finish margin\n        - text: Peal timings · Rev r8 · timer\n    - listitem:\n      - button \"Relationship · from Timing report Nominated score Finish margin Peal timings · Rev r8 · timer\":\n        - text: Relationship · from\n        - strong: Timing report Nominated score Finish margin\n        - text: Peal timings · Rev r8 · timer\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Ringing desk Model peals · Rev r8",
+          "map": "- region \"Project map\":\n  - group \"Input duration-seconds · rondeau Seconds peals · Rev r8 · slow\": Input duration-seconds Seconds · slow\n  - group \"Input slot-seconds · rondeau Seconds peals · Rev r8 · slot\": Input slot-seconds Seconds · slot\n  - text: Also measured Nominated score\n  - button \"Finish margin · rondeau · Rev r8 · rondeau\":\n    - text: Computation\n    - strong: Finish margin\n    - text: rondeau · Rev r8\n  - button \"Ringing duration · slow · Rev r8 · slow\":\n    - text: Input\n    - strong: Ringing duration\n    - text: slow · Rev r8\n  - button \"Ringing slot · Peal timings · Rev r8 · slot\":\n    - text: Input\n    - strong: Ringing slot\n    - text: Peal timings · Rev r8\n  - button \"Timing report · Peal timings · Rev r8 · timer\":\n    - text: Program\n    - strong: Timing report\n    - text: Peal timings · Rev r8"
+        }
+      }
+    },
+    {
+      "domain": "weaving",
+      "name": "original",
+      "sha256": "39f4440def1b4a154c6edfbc3545b1c53ecdd9879cb9d43867f82a664c8a4203",
+      "visits": [
+        "border",
+        "order",
+        "maker",
+        "draft",
+        "iris",
+        "narrow",
+        "card-x"
+      ],
+      "backs": [
+        "narrow",
+        "iris",
+        "draft",
+        "maker",
+        "order",
+        "border",
+        "handbook",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-x"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "handbook",
+            "revision": "C4",
+            "item": "border"
+          }
+        ],
+        "trail": 8,
+        "card": "Iris book I2"
+      },
+      "direct": {
+        "iris": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · iris\n  - button \"Keep\"\n  - paragraph: Iris leaves +5 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input pattern-width from narrow Span Pattern span Weave layouts · Rev P18 · narrow\":\n        - text: Input pattern-width from narrow\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · narrow\n    - listitem:\n      - button \"Relationship · from Layout program Selected border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Selected border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input pattern-width · iris Span loom · Rev P18 · narrow\": Input pattern-width Span · narrow\n  - text: Selected border\n  - group \"Input bolt-width · iris Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - button \"Selvage allowance · iris · Rev P18 · iris\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: iris · Rev P18\n  - button \"Pattern span · narrow · Rev P18 · narrow\":\n    - text: Input\n    - strong: Pattern span\n    - text: narrow · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18"
+        },
+        "rose": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · rose\n  - button \"Keep\"\n  - paragraph: Rose overhang, -8 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Relationship · from Layout program Compare border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Compare border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Input pattern-width from broad Span Pattern span Weave layouts · Rev P18 · broad\":\n        - text: Input pattern-width from broad\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · broad\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - text: Compare border\n  - group \"Input bolt-width · rose Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - group \"Input pattern-width · rose Span loom · Rev P18 · broad\": Input pattern-width Span · broad\n  - button \"Selvage allowance · rose · Rev P18 · rose\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: rose · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18\n  - button \"Pattern span · broad · Rev P18 · broad\":\n    - text: Input\n    - strong: Pattern span\n    - text: broad · Rev P18"
+        }
+      }
+    },
+    {
+      "domain": "weaving",
+      "name": "permuted",
+      "sha256": "34782692d8ff20de1dcf88d7cd987852b3b30814c13b75f92b3620d13d6f8b96",
+      "visits": [
+        "border",
+        "order",
+        "maker",
+        "draft",
+        "iris",
+        "narrow",
+        "card-x"
+      ],
+      "backs": [
+        "narrow",
+        "iris",
+        "draft",
+        "maker",
+        "order",
+        "border",
+        "handbook",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-x"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "handbook",
+            "revision": "C4",
+            "item": "border"
+          }
+        ],
+        "trail": 8,
+        "card": "Iris book I2"
+      },
+      "direct": {
+        "iris": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · iris\n  - button \"Keep\"\n  - paragraph: Iris leaves +5 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Relationship · from Layout program Selected border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Selected border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n    - listitem:\n      - button \"Input pattern-width from narrow Span Pattern span Weave layouts · Rev P18 · narrow\":\n        - text: Input pattern-width from narrow\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · narrow\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input bolt-width · iris Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - text: Selected border\n  - group \"Input pattern-width · iris Span loom · Rev P18 · narrow\": Input pattern-width Span · narrow\n  - button \"Selvage allowance · iris · Rev P18 · iris\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: iris · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18\n  - button \"Pattern span · narrow · Rev P18 · narrow\":\n    - text: Input\n    - strong: Pattern span\n    - text: narrow · Rev P18"
+        },
+        "rose": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · rose\n  - button \"Keep\"\n  - paragraph: Rose overhang, -8 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 3\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input pattern-width from broad Span Pattern span Weave layouts · Rev P18 · broad\":\n        - text: Input pattern-width from broad\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · broad\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Relationship · from Layout program Compare border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Compare border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input pattern-width · rose Span loom · Rev P18 · broad\": Input pattern-width Span · broad\n  - group \"Input bolt-width · rose Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - text: Compare border\n  - button \"Selvage allowance · rose · Rev P18 · rose\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: rose · Rev P18\n  - button \"Pattern span · broad · Rev P18 · broad\":\n    - text: Input\n    - strong: Pattern span\n    - text: broad · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18"
+        }
+      }
+    },
+    {
+      "domain": "weaving",
+      "name": "redirected",
+      "sha256": "9f58b947456b2b916448710889680a616c5b11d6b04ebd4dfdec9040d41875e8",
+      "visits": [
+        "border",
+        "order",
+        "maker",
+        "draft",
+        "rose",
+        "broad",
+        "card-y"
+      ],
+      "backs": [
+        "broad",
+        "rose",
+        "draft",
+        "maker",
+        "order",
+        "border",
+        "handbook",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-y"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "handbook",
+            "revision": "C4",
+            "item": "border"
+          }
+        ],
+        "trail": 8,
+        "card": "Rose book R6"
+      },
+      "direct": {
+        "iris": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · iris\n  - button \"Keep\"\n  - paragraph: Iris leaves +5 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 2\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Input pattern-width from narrow Span Pattern span Weave layouts · Rev P18 · narrow\":\n        - text: Input pattern-width from narrow\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · narrow\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input bolt-width · iris Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - group \"Input pattern-width · iris Span loom · Rev P18 · narrow\": Input pattern-width Span · narrow\n  - button \"Selvage allowance · iris · Rev P18 · iris\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: iris · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18\n  - button \"Pattern span · narrow · Rev P18 · narrow\":\n    - text: Input\n    - strong: Pattern span\n    - text: narrow · Rev P18"
+        },
+        "rose": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · rose\n  - button \"Keep\"\n  - paragraph: Rose overhang, -8 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input pattern-width from broad Span Pattern span Weave layouts · Rev P18 · broad\":\n        - text: Input pattern-width from broad\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · broad\n    - listitem:\n      - button \"Relationship · from Layout program Selected border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Selected border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Relationship · from Layout program Compare border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Compare border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input pattern-width · rose Span loom · Rev P18 · broad\": Input pattern-width Span · broad\n  - text: Selected border\n  - group \"Input bolt-width · rose Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - text: Compare border\n  - button \"Selvage allowance · rose · Rev P18 · rose\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: rose · Rev P18\n  - button \"Pattern span · broad · Rev P18 · broad\":\n    - text: Input\n    - strong: Pattern span\n    - text: broad · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18"
+        }
+      }
+    },
+    {
+      "domain": "weaving",
+      "name": "missing",
+      "sha256": "b651c719cc5a202a20356979a501e38655f68b277a168f15f629c352cb0b6077",
+      "visits": [
+        "border",
+        "order",
+        "maker",
+        "draft",
+        "rose",
+        "broad",
+        "card-y"
+      ],
+      "backs": [
+        "broad",
+        "rose",
+        "draft",
+        "maker",
+        "order",
+        "border",
+        "handbook",
+        "overview"
+      ],
+      "external": [],
+      "errors": [],
+      "restored": {
+        "selection": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-y"
+        },
+        "focus": "evidence",
+        "kept": [
+          {
+            "model": "handbook",
+            "revision": "C4",
+            "item": "border"
+          }
+        ],
+        "trail": 8,
+        "card": "Rose book R6"
+      },
+      "direct": {
+        "iris": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · iris\n  - button \"Keep\"\n  - paragraph: Conclusion withheld. Inspect missing support.\n  - text: derived\n  - button \"Evidence · 0\"\n  - text: Missing support\n  - paragraph: Selvage allowance lacks required input pattern-width.\n  - heading \"Connections 1\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input bolt-width · iris Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - button \"Selvage allowance · iris · Rev P18 · iris\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: iris · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18"
+        },
+        "rose": {
+          "inspector": "- region \"Inspector\":\n  - text: Weave layouts · Rev P18\n  - heading \"Selvage allowance\" [level=2]\n  - text: Computation · rose\n  - button \"Keep\"\n  - paragraph: Rose overhang, -8 cm.\n  - text: derived\n  - button \"Evidence · 0\"\n  - heading \"Connections 4\" [level=3]\n  - list:\n    - listitem:\n      - button \"Input pattern-width from broad Span Pattern span Weave layouts · Rev P18 · broad\":\n        - text: Input pattern-width from broad\n        - strong: Span Pattern span\n        - text: Weave layouts · Rev P18 · broad\n    - listitem:\n      - button \"Relationship · from Layout program Selected border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Selected border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n    - listitem:\n      - button \"Input bolt-width from bolt Span Cloth width Weave layouts · Rev P18 · bolt\":\n        - text: Input bolt-width from bolt\n        - strong: Span Cloth width\n        - text: Weave layouts · Rev P18 · bolt\n    - listitem:\n      - button \"Relationship · from Layout program Compare border Selvage allowance Weave layouts · Rev P18 · draft\":\n        - text: Relationship · from\n        - strong: Layout program Compare border Selvage allowance\n        - text: Weave layouts · Rev P18 · draft\n  - heading \"Evidence 0\" [level=3]\n  - paragraph: No supporting source recorded.\n  - text: Owner Yarn studio Model loom · Rev P18",
+          "map": "- region \"Project map\":\n  - group \"Input pattern-width · rose Span loom · Rev P18 · broad\": Input pattern-width Span · broad\n  - text: Selected border\n  - group \"Input bolt-width · rose Span loom · Rev P18 · bolt\": Input bolt-width Span · bolt\n  - text: Compare border\n  - button \"Selvage allowance · rose · Rev P18 · rose\":\n    - text: Computation\n    - strong: Selvage allowance\n    - text: rose · Rev P18\n  - button \"Pattern span · broad · Rev P18 · broad\":\n    - text: Input\n    - strong: Pattern span\n    - text: broad · Rev P18\n  - button \"Layout program · Weave layouts · Rev P18 · draft\":\n    - text: Program\n    - strong: Layout program\n    - text: Weave layouts · Rev P18\n  - button \"Cloth width · Weave layouts · Rev P18 · bolt\":\n    - text: Input\n    - strong: Cloth width\n    - text: Weave layouts · Rev P18"
+        }
+      }
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

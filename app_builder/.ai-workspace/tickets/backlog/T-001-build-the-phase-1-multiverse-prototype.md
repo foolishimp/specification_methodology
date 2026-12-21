@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T20:31:55+11:00 |
+| updated_at | 2026-12-21T20:53:32+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. No [STDO Builder admission](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope), dispatch or owner answer is recorded.
 
@@ -24,21 +24,44 @@ On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing c
 
 ## Local first pass
 
-**21 December 2026, 19:46–23:46 Sydney time.** Jim approved this bounded main-tenant pass with “ok approved, i expect the first pass in a few hours” and “thats my expectation a 4 hour build window and then a review”. This direct authority covers a disconnected candidate from `e72c0a3e5934bb992ead0b8cb5b5ad83a90bc5aa`. Stop at the end of the window for review. The estimate below concerns the wider Phase 1 effort.
+**21 December 2026, 19:46–23:46 Sydney time.** Jim approved this bounded main-tenant pass with “ok approved, i expect the first pass in a few hours” and “thats my expectation a 4 hour build window and then a review”. This direct authority covers a disconnected candidate from `e72c0a3e5934bb992ead0b8cb5b5ad83a90bc5aa`. Stop at the end of the window for review. The [estimate of 8–10 working days](#estimated-build-timeline) covers the whole ticket.
+
+### Candidate for review
+
+Open [Projects](http://127.0.0.1:4184/#projects) to review the local build frozen at 20:42 Sydney time. The served page matched the offline file.
+
+| Subject | Identity |
+|---|---|
+| Local commit | `ca07ef92d546bf9c2c76353e531dc815828bdfb8` |
+| Main tenant tree | `3368a5846d2306487c0bdc84f601b311c61c326d` |
+| `dist/index.html` SHA-256 | `a545e504b6e3621cc6dd1d221bd6f76379e2636331daa22828ac6a92ae044e99` |
+
+**Verification.** Disconnected `npm test` passed all 238 checks on unchanged inputs, including 47 for Projects. The 124 Node and server checks and 114 browser checks had zero skips. At 390 and 1344 px, replacing the browser session and reopening the project restored the exact saved state. Each of nine Back steps matched the recorded view, focus, identities and remaining trail. Only explicit saves wrote records.
+
+**[Transfer rechecks](../../../scripts/t001-transfer/README.md).** Two reviewers from the same model family tested the frozen page. Neither implemented it. Both knew the earlier findings. Neither observed external requests or page errors.
+
+- **Observatory.** The 12 inputs retained their digests. All 256 checks passed, including 48 Back comparisons. The original role, focus and conflict cases passed. Both refused imports left storage untouched. At 1360 × 890 the four vertical branch cases showed no label intersections. The reviewer confirmed arrow placement in screenshots.
+- **Bell festival and weaving.** The second reviewer repeated four festival cases and independently prepared a weaving example after the final freeze. Both models passed the original, reordered, redirected and missing input cases, with 64 Back visits after restart. Removing a required mapping withheld the affected conclusion and preserved independent evidence.
+
+**Limits.** These scripted checks are advisory. Dense graphs and long labels need further review. The separate contrast check on wrapped connection text was inconclusive. Manual accessibility checks remain open. Simultaneous saves across tabs are non-atomic.
+
+**Next.** Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller). Record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
+
+### Scope and decisions
 
 - **Scope.** Take the [first pass checks](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) through proposed design, tests and code in the main tenant. Join local project save and reopen, read-only models, navigation and evidence in one investigation. Allow local data exchange. Keep live workflows and other tenants out of scope.
 - **Evidence.** Record the exact build, requirement traces, [interaction checks](../../../contracts/ux/REVIEW.md#phase-1-investigation), replay, browser and regression results, observations and gaps here or by linked evidence. Return partial results at the stop. Missing proof, a failed check or a pending decision keeps the affected claim open.
 - **R16.** The main tenant retains responsibility for outstanding coverage across [30 requirements and 15 interaction cases](../../../build_tenants/main/design/COVERAGE.md#requirements). The designated evaluators retain the design, test, code and build assessments. Jim retains milestone and Product decisions. This review clears no graph gate and leaves the six checks below in force.
 
-### Candidate for review
+### First checkpoint at 2528ef4d
 
-The team froze this candidate at 20:12 Sydney time on 21 December 2026, within the four-hour window. The [estimate of 8–10 working days](#estimated-build-timeline) covers the whole ticket.
+The team froze the first candidate at 20:12 Sydney time on 21 December 2026.
 
 | Subject | Identity |
 |---|---|
 | Local commit | `2528ef4db9691aecc1ed864d55fc9f25f5154a91` |
 | Main tenant tree | `c3ec98d3f8737b96513879a64c900bc59b1bc82d` |
-| [Projects preview](http://127.0.0.1:4184/#projects) · `dist/index.html` SHA-256 | `f4373c2cfa4440c63f87c19cfd231dc8e676edebfaeb00b096d6014dfcdd826a` |
+| `dist/index.html` SHA-256 | `f4373c2cfa4440c63f87c19cfd231dc8e676edebfaeb00b096d6014dfcdd826a` |
 
 - **Automated checks.** With `STDO_G7_SANDBOX` unset, `npm test` passed 120 Node and server checks and 105 browser checks on unchanged inputs, with zero skips. These include 23 new Node checks and 11 new browser checks for Projects. See the [test trace](../../../build_tenants/main/tests/README.md#test-trace), [coverage limits](../../../build_tenants/main/design/COVERAGE.md#project-investigation) and [UX investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation). The local server returned the same page bytes with HTTP 200. GET `/api/handoff` returned 404.
 - **Additional scripted checks.** In a 390 px viewport the tester reopened an empty project, added both models, used the overview, list and direct search, kept **Work intake**, panned 48 px right and zoomed to 125%. They followed a link into the STDO Builder model and saved at the evidence heading. A new Chromium process received only browser storage state. Reopening and all nine Back steps matched the original identities, kept items, focus, query, position, zoom, layer and remaining trail. Only explicit Ctrl+S checks wrote records during comparison. A lost receipt led to readback without a duplicate write. A refused save preserved the previous record.
@@ -46,7 +69,7 @@ The team froze this candidate at 20:12 Sydney time on 21 December 2026, within t
 
 ### Advisory review of 2528ef4d
 
-The reviewer came from the same model family, had reviewed the ticket and took no part in implementation. They recorded expectations before reading the [candidate](#candidate-for-review) and independently prepared an unfamiliar model after the freeze. They reported 134 positive assertions, 30 Back comparisons, no external requests and no page errors. Their severity scale runs from 1 (highest) to 5.
+The reviewer came from the same model family, had reviewed the ticket and took no part in implementation. They recorded expectations before reading the [first candidate](#first-checkpoint-at-2528ef4d) and independently prepared an unfamiliar model after the freeze. They reported 134 positive assertions, 30 Back comparisons, no external requests and no page errors. Their severity scale runs from 1 (highest) to 5.
 
 - **Severity 3 · Understanding.** Swapping the suppliers of two inputs with identical labels changed the resolved targets correctly. The map and inspector omitted the distinct role IDs. The visible text and accessible descriptions stayed identical.
 - **Severity 4 · Continuity.** Import JSON restored all missing references, then keyboard focus fell to `BODY`.
@@ -67,9 +90,13 @@ Disconnected `npm test` passed 123 Node and server checks and 110 browser checks
 - **Observatory.** The original reviewer repeated the retained case and rotated three input assignments using fixed data. The 256 positive checks included 48 Back comparisons. All three [original findings](#advisory-review-of-2528ef4d) passed rechecks. Role IDs were visible and accessible, evidence focus returned immediately and persisted after restart, and recovery in a clean profile worked.
 - **Bell festival.** A second reviewer knew the ticket history and independently set expectations before reading the import contract. After the freeze they created two margins with the same title and a shared slot. They checked the original data, reordered records, a redirected link and a deleted required role. All four cases passed twice with byte-identical results, eight Back visits each and no external requests or page errors.
 
-**Severity 4 · Open.** At 1360 × 890 the observatory reviewer measured 14.3 CSS px of overlap between vertical branch labels. It obscured one letter and punctuation. The role and target IDs and inspector remained intact. Adjust the layout and recheck before the next freeze.
+**Severity 4 · Label overlap.** At 1360 × 890 the observatory reviewer measured 14.3 CSS px of overlap between vertical branch labels. It obscured one letter and punctuation. The role and target IDs and inspector remained intact. The [candidate for review](#candidate-for-review) gives these labels more room. Browser tests passed for branches with three and four named inputs.
 
-**Next.** Repeat the transfer checks on the frozen revision. Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller) and record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
+### Import failure during layout verification
+
+On the intermediate page with SHA-256 prefix `ae9b94e4`, 123 Node and server checks and 111 of 112 browser checks passed. The empty model case in [projects.mjs](../../../build_tenants/main/tests/projects.mjs) timed out after 4,500 ms waiting for the project heading after import. It passed five isolated runs unchanged.
+
+Holding `File.text()` open independently reproduced the problem. Creating a project too soon could discard a pending model. An import receipt could also take focus from the project name. The current build waits for the receipt before enabling Create or Open and preserves focus. Tests now wait for the imported record and exercise delayed and cancelled reads. The timeout remains 4,500 ms.
 
 ## First step after admission
 

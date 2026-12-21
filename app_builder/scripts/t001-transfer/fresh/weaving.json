@@ -1,0 +1,260 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "loom",
+    "revision": "P18",
+    "title": "Weave layouts",
+    "owner": "Yarn studio",
+    "summary": "How much cloth will each pattern leave?",
+    "items": [
+      {
+        "id": "card-y",
+        "title": "Rose sample",
+        "kind": "Evidence",
+        "summary": "Record of the rose border.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Rose swatch",
+            "source": "Rose book R6",
+            "detail": "The pinned swatch spans 60 cm."
+          }
+        ]
+      },
+      {
+        "id": "narrow",
+        "title": "Pattern span",
+        "kind": "Input",
+        "summary": "Iris width 47 cm.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "rose",
+        "title": "Selvage allowance",
+        "kind": "Computation",
+        "summary": "Rose overhang, -8 cm.",
+        "basis": "derived",
+        "evidence": [],
+        "requires": [
+          "pattern-width",
+          "bolt-width"
+        ]
+      },
+      {
+        "id": "bolt",
+        "title": "Cloth width",
+        "kind": "Input",
+        "summary": "Shared bolt measures 52 cm.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Bolt tag",
+            "source": "Inventory J9",
+            "detail": "52 cm between edges."
+          }
+        ]
+      },
+      {
+        "id": "draft",
+        "title": "Layout program",
+        "kind": "Program",
+        "summary": "Subtract pattern width from cloth width.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "card-x",
+        "title": "Iris sample",
+        "kind": "Evidence",
+        "summary": "Record of the iris border.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Iris swatch",
+            "source": "Iris book I2",
+            "detail": "The pinned swatch spans 47 cm."
+          }
+        ]
+      },
+      {
+        "id": "iris",
+        "title": "Selvage allowance",
+        "kind": "Computation",
+        "summary": "Iris leaves +5 cm.",
+        "basis": "derived",
+        "evidence": [],
+        "requires": [
+          "pattern-width",
+          "bolt-width"
+        ]
+      },
+      {
+        "id": "broad",
+        "title": "Pattern span",
+        "kind": "Input",
+        "summary": "Rose width 60 cm.",
+        "basis": "observed",
+        "evidence": []
+      }
+    ],
+    "links": [
+      {
+        "label": "Compare border",
+        "kind": "relation",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "rose"
+        },
+        "from": "draft"
+      },
+      {
+        "label": "Sample card",
+        "kind": "evidence",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-y"
+        },
+        "from": "broad"
+      },
+      {
+        "label": "Span",
+        "kind": "input",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "narrow"
+        },
+        "from": "iris",
+        "input": "pattern-width"
+      },
+      {
+        "label": "Span",
+        "kind": "input",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "bolt"
+        },
+        "from": "rose",
+        "input": "bolt-width"
+      },
+      {
+        "label": "Selected border",
+        "kind": "relation",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "iris"
+        },
+        "from": "draft"
+      },
+      {
+        "label": "Span",
+        "kind": "input",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "broad"
+        },
+        "from": "rose",
+        "input": "pattern-width"
+      },
+      {
+        "label": "Sample card",
+        "kind": "evidence",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "card-x"
+        },
+        "from": "narrow"
+      },
+      {
+        "label": "Span",
+        "kind": "input",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "bolt"
+        },
+        "from": "iris",
+        "input": "bolt-width"
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "handbook",
+    "revision": "C4",
+    "title": "Loom rules",
+    "owner": "Weavers guild",
+    "summary": "Who selects a border for the cloth?",
+    "items": [
+      {
+        "id": "maker",
+        "title": "Head weaver",
+        "kind": "Human decision",
+        "summary": "The weaver checks both spans before choosing. No order has been approved.",
+        "basis": "observed",
+        "evidence": []
+      },
+      {
+        "id": "border",
+        "title": "Leave cloth at both edges",
+        "kind": "Obligation",
+        "summary": "Only a weaver may choose a pattern. Its spare width must be positive.",
+        "basis": "observed",
+        "evidence": [
+          {
+            "title": "Guideline G4",
+            "source": "Handbook C4",
+            "detail": "Keep the full pattern within the cloth."
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Weaving order",
+        "kind": "Process",
+        "summary": "Inspect a swatch and nominate a border.",
+        "basis": "observed",
+        "evidence": []
+      }
+    ],
+    "links": [
+      {
+        "label": "Checks",
+        "kind": "relation",
+        "to": {
+          "model": "loom",
+          "revision": "P18",
+          "item": "draft"
+        },
+        "from": "maker"
+      },
+      {
+        "label": "Chosen by",
+        "kind": "relation",
+        "to": {
+          "model": "handbook",
+          "revision": "C4",
+          "item": "maker"
+        },
+        "from": "order"
+      },
+      {
+        "label": "Applies to",
+        "kind": "relation",
+        "to": {
+          "model": "handbook",
+          "revision": "C4",
+          "item": "order"
+        },
+        "from": "border"
+      }
+    ]
+  }
+]
