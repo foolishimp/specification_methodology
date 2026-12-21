@@ -3,7 +3,7 @@ import {ArrowLeft, ArrowRight, Check, ChevronRight, Download, FileJson, FolderOp
   TriangleAlert, X} from 'lucide-react'
 import {Brand} from '../library.tsx'
 import {ThemeToggle} from '../theme.tsx'
-import {available, dirty, type Dispatch, type Host, type Panel} from './host.ts'
+import {available, dirty, importing, type Dispatch, type Host, type Panel} from './host.ts'
 import {useProjects, type Boundary} from './runtime.tsx'
 import {findItem, findModel, key, pin, type Model} from './model.ts'
 import {problem, search, type Project, type View} from './state.ts'
@@ -21,7 +21,7 @@ function place(project:Project,catalog:Model[],view:View){
 }
 
 function ImportButton({s,send}:Props){
-  return <button className="btn" onClick={()=>send({type:'pick'})} disabled={!!s.uncertain||s.reading}><Import/>Import JSON</button>
+  return <button className="btn" onClick={()=>send({type:'pick'})} disabled={!!s.uncertain||importing(s)}><Import/>Import JSON</button>
 }
 function Status({s,send}:Props){
   const {notice,uncertain,shelf}=s
@@ -35,7 +35,7 @@ function Status({s,send}:Props){
       <button className="btn" onClick={()=>send({type:'refresh'})}><RefreshCw/>Refresh</button>
       {!uncertain&&notice?.error&&<button className="icon" aria-label="Dismiss" onClick={()=>send({type:'clear'})}><X/></button>}
     </div>}
-    <div role="status" className={s.dialog||!s.project?'pv-report':'pv-sr'}>{!issue&&notice?.text}</div>
+    <div role="status" className={s.dialog||!s.project||s.reading?'pv-report':'pv-sr'}>{(!issue||s.reading)&&notice?.text}</div>
   </>
 }
 function Header({s,send}:Props){
@@ -86,13 +86,13 @@ function Shelf({s,send}:Props){
       <label htmlFor="project-name">Project name</label>
       <div><input id="project-name" maxLength={80} value={s.name} placeholder="Name your project" autoComplete="off"
         onChange={e=>send({type:'name',name:e.target.value})}/>
-        <button className="btn primary" disabled={!s.name.trim()}><Plus/>Create project</button></div>
+        <button className="btn primary" disabled={!s.name.trim()||importing(s)}><Plus/>Create project</button></div>
       <small>Start empty, then choose the model revisions to explore.</small>
     </form>
     {!!s.shelf.projects.length&&<section aria-labelledby="pv-saved">
       <h2 id="pv-saved">Saved projects</h2>
       <div className="pv-saved-list">{s.shelf.projects.map(project=>
-        <button key={project.id} aria-label={'Open '+project.name+' · '+project.id} onClick={()=>send({type:'resume',project})}>
+        <button key={project.id} disabled={importing(s)} aria-label={'Open '+project.name+' · '+project.id} onClick={()=>send({type:'resume',project})}>
           <span className="pv-sign"><FolderOpen/></span>
           <span><strong>{project.name}</strong>
             <small>{count(project.members.length,'model')} · {place(project,s.shelf.catalog,project.view)}</small>

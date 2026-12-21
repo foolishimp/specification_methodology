@@ -121,19 +121,22 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
     const layout=stacked({groups,cards,edges},size.width)
     return {...layout,scale:Math.min(1,(size.height-106)/layout.height)}
   }
-  const columns=[0]
+  const columns=[0],rows=[0]
+  const suppliers=new Set(edges.filter(e=>e.link.input).map(e=>e.to))
   for(let i=1;i<groups.length;i++){
     const branch=groups[i-1].length>1||groups[i].length>1
     columns.push(columns[i-1]+w+(worlds?194:branch?216:164))
+    const namedBranch=!worlds&&branch&&groups[i].some(id=>suppliers.has(id))
+    rows.push(rows[i-1]+h+(namedBranch?156:68))
   }
   function arrange(vertical:boolean){
     const longest=Math.max(1,...groups.map(g=>g.length))
     const width=vertical?longest*(w+22)-22:columns[columns.length-1]+w
-    const height=(vertical?groups.length:longest)*(h+(vertical?68:24))-(vertical?68:24)
+    const height=vertical?rows[rows.length-1]+h:longest*(h+24)-24
     const points=new Map<string,Point>()
     groups.forEach((group,i)=>group.forEach((id,j)=>{
       const index=j-(group.length-1)/2
-      points.set(id,vertical?{x:width/2+index*(w+22),y:h/2+i*(h+68)}
+      points.set(id,vertical?{x:width/2+index*(w+22),y:h/2+rows[i]}
         :{x:w/2+columns[i],y:height/2+index*(h+24)})
     }))
     const scale=Math.min((size.width-(compact?24:62))/width,compact?1:(size.height-108)/height,1.1)
@@ -148,23 +151,29 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
     const offset=(siblings.indexOf(edge)-(siblings.length-1)/2)*(vertical?134:48)
     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}
     const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y)
+    // Put each branch label on a straight segment beside the distinct endpoint.
+    // A midpoint label on a steep curve can cover another label or arrow.
+    const fanOut=edges.some(e=>e.from===edge.from&&e.to!==edge.to)
+    const fanIn=edges.some(e=>e.to===edge.to&&e.from!==edge.from)
     let path:string
     if(vertical){
       const ax=a.x+offset, bx=b.x+offset
       const start=a.y+dy*h/2, end=b.y-dy*(h/2+2)
-      path='M'+ax+' '+start+'C'+ax+' '+mid.y+' '+bx+' '+mid.y+' '+bx+' '+end
-      mid.x+=offset
+      const side=!worlds&&fanIn!==fanOut&&Math.abs(end-start)>150?112*dy:0
+      const before=fanIn?start+side:start, after=fanOut?end-side:end
+      const bend=side?(before+after)/2:mid.y
+      path='M'+ax+' '+start+(before===start?'':'V'+before)+'C'+ax+' '+bend+' '+bx+' '+bend+' '+bx+' '+after
+      if(after!==end)path+='V'+end
+      mid.x=side?(fanIn?ax:bx):mid.x+offset
+      mid.y=side?(fanIn?start+side/2:end-side/2):mid.y
     }else{
       const ay=a.y+offset, by=b.y+offset
       const start=a.x+dx*w/2, end=b.x-dx*(w/2+2)
-      // Put each label on a straight segment beside the distinct endpoint.
-      // A midpoint label on a steep curve can cover another branch's arrow.
-      const fanOut=edges.some(e=>e.from===edge.from&&e.to!==edge.to)
-      const fanIn=edges.some(e=>e.to===edge.to&&e.from!==edge.from)
       const side=!worlds&&fanIn!==fanOut&&Math.abs(end-start)>200?154*dx:0
       const before=fanIn?start+side:start, after=fanOut?end-side:end
       const bend=(before+after)/2
-      path='M'+start+' '+ay+'H'+before+'C'+bend+' '+ay+' '+bend+' '+by+' '+after+' '+by+'H'+end
+      path='M'+start+' '+ay+(before===start?'':'H'+before)+'C'+bend+' '+ay+' '+bend+' '+by+' '+after+' '+by
+      if(after!==end)path+='H'+end
       mid.x=side?(fanIn?start+side/2:end-side/2):mid.x
       mid.y=side?(fanIn?ay:by):mid.y+offset
     }

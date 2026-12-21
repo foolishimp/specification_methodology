@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T20:21:50+11:00 |
+| updated_at | 2026-12-21T20:31:55+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. No [STDO Builder admission](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope), dispatch or owner answer is recorded.
 
@@ -54,9 +54,22 @@ The reviewer came from the same model family, had reviewed the ticket and took n
 
 **Separate recovery check.** In the [Reading room example](../../../build_tenants/main/code/README.md#import-a-model), save at **Empty chairs** in A with focus on **Evidence**. Transfer just the project to a browser with B. It reports missing A and leaves B unselected. Import A from the blocked inspector. The content returns and focus moves to `BODY`. The next save records `location` in place of `evidence`.
 
-**Open repairs.** Prioritise visible and accessible input roles and keyboard focus through recovery, save and restart. Explain how to recover in a clean browser profile while preserving the refusal to overwrite a revision.
+### Repair checkpoint at 08985f8d
 
-**Next.** Freeze the revised build and repeat the transfer case and all three checks. Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller) and record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
+| Subject | Identity |
+|---|---|
+| Local commit | `08985f8db883d9c7abd88bff409d1ac988ec5f3b` |
+| Main tenant tree | `f0e85bab979f8b5ee6853989cb385ffe793d4dda` |
+| `dist/index.html` SHA-256 | `685acc0350f436c6fdeef0f3ed534efa3f3c11f32fdf474d4159f53616982b3d` |
+
+Disconnected `npm test` passed 123 Node and server checks and 110 browser checks with zero skips. On the served build, all nine Back steps matched at 390 and 1344 px without extra writes. Both advisory reviewers came from the same model family and took no part in implementation. Their results cover the cases exercised.
+
+- **Observatory.** The original reviewer repeated the retained case and rotated three input assignments using fixed data. The 256 positive checks included 48 Back comparisons. All three [original findings](#advisory-review-of-2528ef4d) passed rechecks. Role IDs were visible and accessible, evidence focus returned immediately and persisted after restart, and recovery in a clean profile worked.
+- **Bell festival.** A second reviewer knew the ticket history and independently set expectations before reading the import contract. After the freeze they created two margins with the same title and a shared slot. They checked the original data, reordered records, a redirected link and a deleted required role. All four cases passed twice with byte-identical results, eight Back visits each and no external requests or page errors.
+
+**Severity 4 · Open.** At 1360 × 890 the observatory reviewer measured 14.3 CSS px of overlap between vertical branch labels. It obscured one letter and punctuation. The role and target IDs and inspector remained intact. Adjust the layout and recheck before the next freeze.
+
+**Next.** Repeat the transfer checks on the frozen revision. Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller) and record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
 
 ## First step after admission
 

@@ -109,3 +109,27 @@ test('An unavailable visit preserves its working focus through save, export and 
   assert.deepEqual(restored.commands,[restore])
   assert.deepEqual(restored.project,selected)
 })
+
+test('Shelf creation and resumption wait for the import receipt without moving project-name focus',()=>{
+  const models=[examples[0]]
+  const text=JSON.stringify(models)
+  const file=new File([text],'models.json')
+  const opening=transition(initial,{type:'loaded',shelf:{catalog:[],projects:[first],issues:[]}})
+  const reading=transition(opening,{type:'file',file})
+  const named=transition(reading,{type:'name',name:'Second'})
+  const importing=transition(named,{type:'read',id:1,text})
+  for(const busy of [named,importing]){
+    assert.deepEqual(transition(busy,{type:'create'}).commands,[])
+    const resume=transition(busy,{type:'resume',project:first})
+    assert.equal(resume.project,null)
+    assert.deepEqual(resume.commands,[])
+  }
+  const command={kind:'import',id:1,text} as const
+  assert.deepEqual(importing.commands,[command])
+  const complete=transition(importing,{type:'receipt',command,receipt:{status:'completed',message:'Imported'}})
+  assert.deepEqual(complete.commands,[{kind:'load'}])
+  const ready=transition(complete,{type:'loaded',shelf:{catalog:models,projects:[first],issues:[]}})
+  assert.deepEqual(ready.commands,[])
+  assert.deepEqual(transition(ready,{type:'create'}).commands,[{kind:'identity'}])
+  assert.equal(transition(ready,{type:'resume',project:first}).project,first)
+})

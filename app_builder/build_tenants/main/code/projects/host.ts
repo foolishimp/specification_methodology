@@ -43,6 +43,9 @@ export const initial:Host={
 export function dirty(s:Host){
   return !!s.project && s.project!==s.confirmed
 }
+export function importing(s:Host){
+  return s.reading||s.pending?.kind==='import'
+}
 export function available(s:Host){
   return s.shelf.catalog.filter(model=>!s.project?.members.some(member=>key(member)===key(pin(model))))
 }
@@ -107,12 +110,15 @@ export function transition(state:Host,m:Message):Host{
         ?'The new save was absent. Your changes are still open.':'The saved project differs. Export your open copy before reopening.')
     }
     case 'name':return {...s,name:m.name}
-    case 'create':return s.name.trim()?{...s,commands:[{kind:'identity'}]}:error(s,'Enter a project name.')
+    case 'create':
+      if(importing(s))return s
+      return s.name.trim()?{...s,commands:[{kind:'identity'}]}:error(s,'Enter a project name.')
     case 'created':return resume(s,createProject(m.id,s.name.trim()),null)
-    case 'resume':return resume(s,m.project,m.project)
+    case 'resume':return importing(s)?s:resume(s,m.project,m.project)
     case 'dialog':return show(s,m.dialog)
-    case 'close':return {...s,chosen:[],dialog:null,reading:false,commands:[focus(s.place,project?.view.scrollY)]}
-    case 'exit':return {...s,commands:[{kind:'exit'}]}
+    case 'close':return {...s,chosen:[],dialog:null,reading:false,notice:s.reading?null:s.notice,
+      commands:[focus(s.place,project?.view.scrollY)]}
+    case 'exit':return {...s,reading:false,commands:[{kind:'exit'}]}
     case 'shelf':
       if(dirty(s))return show(s,'leave')
       return transition(s,{type:'discard'})
@@ -149,8 +155,9 @@ export function transition(state:Host,m:Message):Host{
       return navigate({...s,drag:m},{type:'view',patch:{x:x+m.x-s.drag.x,y:y+m.y-s.drag.y}})
     }
     case 'release':return s.drag?.pointer===m.pointer?{...s,drag:undefined}:s
-    case 'pick':return s.uncertain||s.reading?s:{...s,commands:[{kind:'pick'}]}
-    case 'file':return {...s,reading:true,sequence:s.sequence+1,commands:[{kind:'read',id:s.sequence+1,file:m.file}]}
+    case 'pick':return s.uncertain||importing(s)?s:{...s,commands:[{kind:'pick'}]}
+    case 'file':return {...s,reading:true,sequence:s.sequence+1,notice:{text:'Reading '+m.file.name+'…'},
+      commands:[{kind:'read',id:s.sequence+1,file:m.file}]}
     case 'save':
     case 'read':{
       if(m.type==='read'&&(!s.reading||m.id!==s.sequence))return s
@@ -166,7 +173,7 @@ export function transition(state:Host,m:Message):Host{
       const next={...s,pending:null,notice:{text:receipt.message,error:receipt.status!=='completed'}}
       if(receipt.status==='completion_unknown')return {...next,uncertain:command}
       if(receipt.status==='not_effected')return next
-      if(command.kind==='import')return {...next,dialog:null,commands:[{kind:'load',restore:true}]}
+      if(command.kind==='import')return {...next,dialog:null,commands:[project?{kind:'load',restore:true}:load]}
       return {...next,confirmed:command.project,project:command.project,commands:[load]}
     }
     case 'error':return m.id!==undefined&&(!s.reading||m.id!==s.sequence)?s:error({...s,reading:false},m.error)

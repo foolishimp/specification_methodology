@@ -59,6 +59,20 @@ async function file(p,data){
   await enter(p,'Import JSON')
   await (await picker).setFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
 }
+// setFiles delivers a file. Wait for the actual project or every exact revision to appear.
+async function importToShelf(p,data){
+  await file(p,data)
+  if(data.format==='multiverse.project/1'){
+    await button(p,'Open '+data.name+' · '+data.id).waitFor()
+    return
+  }
+  for(const model of Array.isArray(data)?data:[data]){
+    await p.getByRole('article')
+      .filter({has:p.getByRole('heading',{name:model.title,exact:true})})
+      .filter({has:p.getByText(model.owner+' · '+model.id,{exact:true})})
+      .filter({has:p.getByText('Rev '+model.revision,{exact:true})}).waitFor()
+  }
+}
 async function download(p,name){
   const started=p.waitForEvent('download')
   await enter(p,name)
@@ -177,7 +191,7 @@ const records={format:'multiverse.model/1',id:'records',revision:'original',titl
     evidence:[{title:'Original',source:'Box '+id,detail:'Filed.'}]})),links:[]}
 test('Portable JSON preserves source identities and open location, with recovery by exact revision only',async t=>{
   const p=await session(t)
-  await file(p,[source,records])
+  await importToShelf(p,[source,records])
   await create(p,'Archive review')
   for(const name of ['Archive','Register'])await p.getByRole('checkbox',{name:new RegExp(name)}).check()
   await enter(p,'Add 2 models')
@@ -206,10 +220,8 @@ test('Portable JSON preserves source identities and open location, with recovery
   assert.notEqual(previous.x,0)
   assert.ok(previous.zoom>1)
   const q=await session(t)
-  await file(q,project)
-  await button(q,/Open Archive review/).waitFor()
-  await file(q,[source,{...records,revision:'newer'}])
-  await q.getByText('Register',{exact:true}).first().waitFor()
+  await importToShelf(q,project)
+  await importToShelf(q,[source,{...records,revision:'newer'}])
   await enter(q,/Open Archive review/)
   assert.match(await q.innerText('body'),/records/)
   assert.match(await q.innerText('body'),/original/)
@@ -272,7 +284,7 @@ for(const [width,colorScheme] of [[1280,'light'],[390,'dark'],[320,'light']]){
 
 test('An empty source stays browsable and the map distinguishes two items with the same name',async t=>{
   const p=await session(t)
-  await file(p,[{...source,items:[],links:[]},records])
+  await importToShelf(p,[{...source,items:[],links:[]},records])
   await create(p)
   for(const name of ['Archive','Register'])await p.getByRole('checkbox',{name:new RegExp(name)}).check()
   await enter(p,'Add 2 models')
@@ -296,7 +308,7 @@ test('A removed required mapping withholds a derived summary in both views and k
   const p=await session(t)
   const claim={...source.items[0],basis:'derived',summary:'Unsupported text',requires:['signatory']}
   const other={...source.items[0],id:'other',title:'Independent'}
-  await file(p,{...source,items:[claim,other],links:[]})
+  await importToShelf(p,{...source,items:[claim,other],links:[]})
   await create(p)
   await p.getByRole('checkbox',{name:/Archive/}).check()
   await enter(p,'Add 1 model')
@@ -316,7 +328,7 @@ test('A removed required mapping withholds a derived summary in both views and k
 test('Portable restart through reordered data restores focus to the actual connection',async t=>{
   const p=await session(t)
   const model={...source,links:[...source.links,{...source.links[0],label:'see also',kind:'relation'}]}
-  await file(p,[model,records])
+  await importToShelf(p,[model,records])
   await create(p)
   for(const name of ['Archive','Register'])await p.getByRole('checkbox',{name:new RegExp(name)}).check()
   await enter(p,'Add 2 models')
@@ -328,11 +340,9 @@ test('Portable restart through reordered data restores focus to the actual conne
   await p.keyboard.press('Enter')
   await enter(p,'Save')
   const q=await session(t)
-  await file(q,{...model,links:[...model.links].reverse()})
-  await q.getByText('Archive',{exact:true}).waitFor()
-  await file(q,{...records,items:[...records.items].reverse()})
-  await q.getByText('Register',{exact:true}).waitFor()
-  await file(q,await saved(p))
+  await importToShelf(q,{...model,links:[...model.links].reverse()})
+  await importToShelf(q,{...records,items:[...records.items].reverse()})
+  await importToShelf(q,await saved(p))
   await enter(q,/Open Review/)
   assert.match(await inspector(q).innerText(),/Box b/)
   await enter(q,'Back')
@@ -366,8 +376,7 @@ const otherRoom={...room,revision:'B',links:[],items:room.items.map(i=>({...i,su
   evidence:[{title:'Newer check',source:'Elsewhere',detail:'Different evidence'}]}))}
 async function portableRoom(t){
   const original=await session(t)
-  await file(original,room)
-  await original.getByText('Reading room',{exact:true}).first().waitFor()
+  await importToShelf(original,room)
   await create(original,'Room study')
   await original.getByRole('checkbox',{name:/Reading room/}).check()
   await enter(original,'Add 1 model')
@@ -385,10 +394,8 @@ for(const via of ['import','refresh']){
   test('A missing source keeps evidence focus through save, export, overview and Back, then restores it on '+via,async t=>{
     const project=await portableRoom(t)
     const p=await session(t)
-    await file(p,project)
-    await button(p,/Open Room study/).waitFor()
-    await file(p,otherRoom)
-    await p.getByText('Reading room',{exact:true}).first().waitFor()
+    await importToShelf(p,project)
+    await importToShelf(p,otherRoom)
     await enter(p,/Open Room study/)
     assert.match(await inspector(p).innerText(),/Location unavailable/)
     assert.doesNotMatch(await p.innerText('body'),/Different evidence/)
@@ -410,8 +417,7 @@ for(const via of ['import','refresh']){
     else{
       const second=await p.context().newPage()
       await second.goto(entry+'#projects')
-      await file(second,room)
-      await second.getByText('Reading room',{exact:true}).nth(1).waitFor()
+      await importToShelf(second,room)
       await second.close()
       await enter(inspector(p),'Refresh library')
     }
@@ -426,9 +432,8 @@ for(const via of ['import','refresh']){
 test('A conflicting occupied revision explains clean-profile recovery without presenting it as a missing file',async t=>{
   const project=await portableRoom(t)
   const p=await session(t)
-  await file(p,{...otherRoom,revision:'A'})
-  await p.getByText('Reading room',{exact:true}).first().waitFor()
-  await file(p,project)
+  await importToShelf(p,{...otherRoom,revision:'A'})
+  await importToShelf(p,project)
   await enter(p,/Open Room study/)
   for(const view of ['blocked','overview']){
     if(view==='overview')await enter(p,'Overview')
@@ -446,8 +451,7 @@ test('Swapping named inputs changes the visible and accessible role for each sup
       links:roles.map((input,i)=>({from:'change',label:'reads',kind:'input',input,
         to:{model:'meters',revision:'1',item:i?'south':'north'}}))}
     const p=await session(t,{width:index?390:1360})
-    await file(p,model)
-    await p.getByText('Meter readings',{exact:true}).first().waitFor()
+    await importToShelf(p,model)
     await create(p)
     await p.getByRole('checkbox',{name:/Meter readings/}).check()
     await enter(p,'Add 1 model')
@@ -475,11 +479,25 @@ test('Swapping named inputs changes the visible and accessible role for each sup
   }
 })
 
+async function assertArrowDirections(p){
+  const degenerate=await p.locator('#project-map .pv-line').evaluateAll(lines=>lines.filter(line=>{
+    // A zero-length final segment turns an auto-oriented SVG arrow to the right.
+    const path=line.getAttribute('d')
+    const prefix=path.replace(/[HV][^A-Za-z]+$/,'')
+    if(prefix===path)return false
+    const partial=line.cloneNode()
+    partial.setAttribute('d',prefix)
+    return line.getTotalLength()===partial.getTotalLength()
+  }).length)
+  assert.equal(degenerate,0,'Arrowheads must follow a nonempty final segment')
+}
+
 test('A labelled branch lines up with its destination, leaving room for the arrowhead',async t=>{
   const p=await session(t)
   await p.setViewportSize({width:1260,height:726})
   await create(p)
   await allModels(p)
+  await assertArrowDirections(p)
   await search(p,'Choose a task')
   await p.keyboard.press('Enter')
   const map=p.getByRole('region',{name:'Project map'})
@@ -491,4 +509,98 @@ test('A labelled branch lines up with its destination, leaving room for the arro
     assert.ok(Math.abs((edge.y+edge.height/2)-(item.y+item.height/2))<2,label+' leads to '+title)
     assert.ok(item.x-edge.x-edge.width>10,label+' leaves the arrow visible')
   }
+})
+
+for(const count of [3,4]){
+  test('Vertical branches leave the text and arrowhead of all '+count+' named inputs visible',async t=>{
+    const p=await session(t)
+    await p.setViewportSize({width:1360,height:890})
+    const inputs=['assembly-hall','loading-yard','testing-room','storage-unit'].slice(0,count)
+    const target=item=>({model:'plant',revision:'1',item})
+    const model={...records,id:'plant',revision:'1',title:'Power readings',items:[
+      {...source.items[0],id:'screen',title:'Daily display'},
+      {...source.items[0],id:'total',title:'Total demand',basis:'derived',requires:inputs},
+      ...inputs.map((_,i)=>({...records.items[0],id:'meter-'+i,title:'Supply '+i}))],
+      links:[{from:'screen',label:'shows',kind:'relation',to:target('total')},
+        ...inputs.map((input,i)=>({from:'total',label:'draws from',kind:'input',input,to:target('meter-'+i)}))]}
+    await importToShelf(p,model)
+    await create(p)
+    await p.getByRole('checkbox',{name:/Power readings/}).check()
+    await enter(p,'Add 1 model')
+    await search(p,'Total demand')
+    await p.keyboard.press('Enter')
+    await p.evaluate(()=>document.fonts.ready)
+    await assertArrowDirections(p)
+    const map=p.getByRole('region',{name:'Project map'})
+    const labels=map.getByRole('group',{name:/^Input /})
+    const bounds=await labels.evaluateAll(nodes=>nodes.map(node=>{
+      const rect=node.getBoundingClientRect()
+      const text=node.querySelector('span')
+      const box=text.getBoundingClientRect()
+      return {left:rect.left,right:rect.right,textLeft:box.left,textRight:box.right,
+        fits:text.scrollWidth<=text.clientWidth+1&&text.scrollHeight<=text.clientHeight+1}
+    }).sort((a,b)=>a.left-b.left))
+    assert.equal(bounds.length,count)
+    for(let i=0;i<bounds.length;i++){
+      assert.ok(bounds[i].fits,'Role and supplier fit inside the label')
+      if(i)assert.ok(bounds[i].left>bounds[i-1].textRight&&bounds[i-1].right<bounds[i].textLeft,
+        'Neither label covers its neighbour’s text')
+    }
+    for(const [i,input] of inputs.entries()){
+      const edge=await map.getByRole('group',{name:new RegExp(input)}).boundingBox()
+      const item=await button(map,new RegExp('^Supply '+i)).boundingBox()
+      assert.ok(Math.abs((edge.x+edge.width/2)-(item.x+item.width/2))<2,input+' aligns with its supplier')
+      assert.ok(item.y-edge.y-edge.height>11,input+' leaves the arrow visible')
+    }
+  })
+}
+
+async function holdImport(p){
+  await p.evaluate(()=>{
+    const read=File.prototype.text
+    File.prototype.text=async function(){
+      const text=await read.call(this)
+      await new Promise(resolve=>{window.releaseFileRead=resolve})
+      return text
+    }
+  })
+  await file(p,source)
+  await p.waitForFunction(()=>typeof window.releaseFileRead==='function')
+}
+
+test('A pending shelf import protects Create and Open, then leaves the project name focused',async t=>{
+  const p=await session(t)
+  await create(p)
+  await enter(p,'Save')
+  await enter(p,'Projects')
+  await holdImport(p)
+  const name=p.getByLabel('Project name',{exact:true})
+  await name.fill('Second')
+  assert.ok(await button(p,'Create project').isDisabled())
+  assert.ok(await button(p,/Open Review/).isDisabled())
+  assert.match(await p.getByRole('status').innerText(),/Reading.*local\.json/)
+  await name.press('Enter')
+  assert.ok(await name.isVisible())
+  await p.evaluate(()=>window.releaseFileRead())
+  await p.getByRole('heading',{name:source.title,exact:true}).waitFor()
+  assert.ok(await name.evaluate(el=>el===document.activeElement))
+  assert.equal(await name.inputValue(),'Second')
+  assert.ok(await button(p,'Create project').isEnabled())
+  assert.ok(await button(p,/Open Review/).isEnabled())
+  await name.press('Enter')
+  await p.getByRole('heading',{name:'Second',exact:true}).waitFor()
+  assert.ok(await p.getByRole('checkbox',{name:/Archive.*Rev v1/}).isVisible())
+})
+
+test('Leaving the shelf cancels a pending file read without importing into a later visit',async t=>{
+  const p=await session(t)
+  await holdImport(p)
+  await enter(p,'World Builder')
+  const link=p.getByRole('link',{name:'Projects'})
+  await link.waitFor()
+  await p.evaluate(()=>window.releaseFileRead())
+  await link.press('Enter')
+  await p.getByRole('heading',{name:'Projects',exact:true}).waitFor()
+  assert.equal(await p.getByRole('heading',{name:source.title,exact:true}).count(),0)
+  assert.deepEqual(await writes(p),[])
 })
