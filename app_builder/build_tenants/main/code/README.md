@@ -30,7 +30,9 @@ Save this example as `room.json`. The model supplies the conclusion. The viewer 
 
 Use the fields shown. Text must be nonblank, including string IDs and revisions. Give each item a unique local ID. Its `basis` is `observed`, `interpreted`, `assumed`, `derived` or `unknown`. Evidence and links can be empty arrays. Each link starts at a local item and names the exact target, which may belong to another model. Use `relation` for description, `evidence` for support or `input` for a dependency.
 
-Only `requires` on an item and `input` on an input link are optional fields. Each required ID needs one matching input link from the dependent item. Duplicate or undeclared assignments are refused. To see a missing mapping, change the revision to `B`, set `"links": []` and import this second model. Add both revisions to the project. Revision B withholds the conclusion and keeps the count readable. Reusing a revision for different content causes a conflict.
+Only `requires` on an item and `input` on an input link are optional fields. Each required ID needs one matching input link from the dependent item. Keep these role IDs stable even when several links have the same label. Duplicate or undeclared assignments are refused. To see a missing mapping, change the revision to `B`, set `"links": []` and import this second model. Add both revisions to the project. Revision B withholds the conclusion and keeps the count readable.
+
+If a revision is missing, import the exact model file. If different content already occupies that ID and revision, the import is refused. Keep the existing library intact. For an imported model, choose **Files** → **Export project**, obtain the original model files from their owner or a backup, then open Multiverse in a clean browser profile. Import the original models and the project there. For a conflict with a built-in example, contact the model owner.
 
 ## Implementation trace
 

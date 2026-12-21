@@ -40,7 +40,9 @@ Use the [first pass checks](../../specification/requirements/CANVAS_FLOWS.md#fir
 2. Explore from the overview, then find the same obligation by search. Keep another item and follow a named connection across models. Can the modeller tell who decides, what a program computes and which claim lacks evidence?
 3. Save at the evidence. In a fresh session open `#projects`, resume and use **Back**. Compare the exact path, selection, query, position, zoom, layer, focus and kept items at each stop. Try the keyboard and list route at narrow width. Check visible focus, text announcements and contrast.
 
-Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#projects-in-world-builder) on unfamiliar data. Redirect a link and withhold one mapping. Hide an original revision while a newer one is available, then restore it. Verify the blocked claim, the independent answer and the recovered path. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
+Repeat with the [candidate design](../../build_tenants/main/design/DESIGN.md#projects-in-world-builder) on unfamiliar data. Swap two inputs with identical labels. Check which supplier each role ID names on the map and in the inspector in both views, visually and with assistive technology. Redirect a link and withhold one mapping. Verify the blocked claim and the independent answer.
+
+Hide an original revision while a newer one is available. Save and reopen, restore the original and check focus and the recovered path immediately and after another save and restart. For conflicting content at the same revision, verify that the import writes nothing and follow the clean browser profile instructions. Compare ordered commands and outcomes on save, conflict, interruption and recovery. Retain the unaided trial results separately from automated replay and Jim’s decision.
 
 ## Required design evidence
 

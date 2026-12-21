@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T19:50:37+11:00 |
+| updated_at | 2026-12-21T20:21:50+11:00 |
 
 **Managed execution contract** · `drafted`. The ticket remains in backlog. No [STDO Builder admission](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope), dispatch or owner answer is recorded.
 
@@ -29,6 +29,34 @@ On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing c
 - **Scope.** Take the [first pass checks](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) through proposed design, tests and code in the main tenant. Join local project save and reopen, read-only models, navigation and evidence in one investigation. Allow local data exchange. Keep live workflows and other tenants out of scope.
 - **Evidence.** Record the exact build, requirement traces, [interaction checks](../../../contracts/ux/REVIEW.md#phase-1-investigation), replay, browser and regression results, observations and gaps here or by linked evidence. Return partial results at the stop. Missing proof, a failed check or a pending decision keeps the affected claim open.
 - **R16.** The main tenant retains responsibility for outstanding coverage across [30 requirements and 15 interaction cases](../../../build_tenants/main/design/COVERAGE.md#requirements). The designated evaluators retain the design, test, code and build assessments. Jim retains milestone and Product decisions. This review clears no graph gate and leaves the six checks below in force.
+
+### Candidate for review
+
+The team froze this candidate at 20:12 Sydney time on 21 December 2026, within the four-hour window. The [estimate of 8–10 working days](#estimated-build-timeline) covers the whole ticket.
+
+| Subject | Identity |
+|---|---|
+| Local commit | `2528ef4db9691aecc1ed864d55fc9f25f5154a91` |
+| Main tenant tree | `c3ec98d3f8737b96513879a64c900bc59b1bc82d` |
+| [Projects preview](http://127.0.0.1:4184/#projects) · `dist/index.html` SHA-256 | `f4373c2cfa4440c63f87c19cfd231dc8e676edebfaeb00b096d6014dfcdd826a` |
+
+- **Automated checks.** With `STDO_G7_SANDBOX` unset, `npm test` passed 120 Node and server checks and 105 browser checks on unchanged inputs, with zero skips. These include 23 new Node checks and 11 new browser checks for Projects. See the [test trace](../../../build_tenants/main/tests/README.md#test-trace), [coverage limits](../../../build_tenants/main/design/COVERAGE.md#project-investigation) and [UX investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation). The local server returned the same page bytes with HTTP 200. GET `/api/handoff` returned 404.
+- **Additional scripted checks.** In a 390 px viewport the tester reopened an empty project, added both models, used the overview, list and direct search, kept **Work intake**, panned 48 px right and zoomed to 125%. They followed a link into the STDO Builder model and saved at the evidence heading. A new Chromium process received only browser storage state. Reopening and all nine Back steps matched the original identities, kept items, focus, query, position, zoom, layer and remaining trail. Only explicit Ctrl+S checks wrote records during comparison. A lost receipt led to readback without a duplicate write. A refused save preserved the previous record.
+- **Limits.** Local saves check for conflicts. Simultaneous saves across tabs are non-atomic. Projects passed sampled axe checks at 320, 390 and 1280 px. A separate contrast check on wrapped connection text at **Choose a task** was inconclusive. Manual accessibility checks remain open.
+
+### Advisory review of 2528ef4d
+
+The reviewer came from the same model family, had reviewed the ticket and took no part in implementation. They recorded expectations before reading the [candidate](#candidate-for-review) and independently prepared an unfamiliar model after the freeze. They reported 134 positive assertions, 30 Back comparisons, no external requests and no page errors. Their severity scale runs from 1 (highest) to 5.
+
+- **Severity 3 · Understanding.** Swapping the suppliers of two inputs with identical labels changed the resolved targets correctly. The map and inspector omitted the distinct role IDs. The visible text and accessible descriptions stayed identical.
+- **Severity 4 · Continuity.** Import JSON restored all missing references, then keyboard focus fell to `BODY`.
+- **Unrated · Conflict guidance.** The importer safely refused different content at an occupied model ID and revision. The instructions directed the modeller to repeat the blocked import.
+
+**Separate recovery check.** In the [Reading room example](../../../build_tenants/main/code/README.md#import-a-model), save at **Empty chairs** in A with focus on **Evidence**. Transfer just the project to a browser with B. It reports missing A and leaves B unselected. Import A from the blocked inspector. The content returns and focus moves to `BODY`. The next save records `location` in place of `evidence`.
+
+**Open repairs.** Prioritise visible and accessible input roles and keyboard focus through recovery, save and restart. Explain how to recover in a clean browser profile while preserving the refusal to overwrite a revision.
+
+**Next.** Freeze the revised build and repeat the transfer case and all three checks. Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller) and record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
 
 ## First step after admission
 
