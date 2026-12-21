@@ -4,12 +4,36 @@ Install dependencies with `npm ci` at the tenant root and make Playwright Chromi
 
 The separate `npm run test:handoff` exercises the [bridge](bridge.mjs) and [ticket journey](handoff-browser.mjs) with a private installed `STDO_PREFIX` and disposable local targets. It can create a real test ticket. Use only within the [private target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target).
 
+## Project review
+
+The [T-001 investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation) and Jim’s decision are pending. For a focused automated check after building, run `node --test tests/projects*.test.ts tests/projects.mjs` from the tenant root.
+
+### Questions for the modeller
+
+Invite a modeller to try one continuous investigation. Ask permission to observe and take notes. Start on World Builder with an empty project library. Use the same identified build throughout. Agree the limit for each task before starting. Give only the question, without a walkthrough.
+
+1. **Three minutes.** Can you create a project, save it empty, reopen it and add both STDO models? Which revisions can you get back after saving?
+2. **Three minutes.** Can you find **Authority to start** from the overview and again by search, keep another item in view and follow the connection into the other model? Who chooses what to consider?
+3. **Five minutes.** Why might T-001 wait, and what can you establish from the recorded checks? Save where you found the evidence. After closing and reopening in a fresh session, can you retrace your steps?
+
+### Scoring key for the observer
+
+Set the expected answers before the trial. Stop at the answer or agreed limit, or if the modeller asks to stop. A correct unaided demonstration passes. A wrong answer fails. Help, uncertainty or no answer by the limit makes the result inconclusive.
+
+1. Reopen the named project with `stdo-method` and `stdo-builder` both at revision `1`.
+2. Both routes reach `work-authority`. The kept item stays available. A person names the request. The application applies its selection policy. Starting work needs its own authority.
+3. With one active ticket held, a limit of one blocks the named request. A limit of two permits selection. The actual limit is unknown in this example. Check that the modeller distinguishes recorded trials from a live decision. Verify the exact return path, view and focus, including the keyboard and list journey.
+
+Record the build, inputs, elapsed time, route, wrong turns, assistance, explanation and result for each question. Decide what to keep or revise. Update requirements as warranted and repeat affected checks. Retain the original observations. For [transfer](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks), have someone else prepare an unfamiliar case after freezing the build. Use that domain’s own question and evidence. The supplied examples and automated checks leave this trial open.
+
 ## Test trace
 
 This index connects selected cases to parts of the [requirements](../../../specification/requirements/README.md). The [capability map](../design/COVERAGE.md#requirements) records specific limits. Individual test attribution, full interactions, QA and STDO evaluation remain open. The disconnected runner alone cannot establish the private handoff result.
 
 | Cases | Observation | Requirements exercised in part |
 |---|---|---|
+| [Project data](projects-examples.test.ts), [navigation and files](projects.test.ts) | Exact revisions, missing inputs, drift, recovery and independent claims | REQ-MODEL-001, REQ-MODEL-003, REQ-MODEL-005, REQ-BUILD-003, REQ-UX-001 |
+| [Host replay](projects-host.test.ts), [browser investigation](projects.mjs) | Ordered commands, uncertain saves, keyboard return, file transfer and narrow views | REQ-UX-001, REQ-UX-002, REQ-UX-003, REQ-UX-004, REQ-BUILD-003 |
 | [Editor](world-view.mjs), [saved worlds](world-host.mjs), [revision history](world-storage.test.ts) | Author, reopen and compare local models and drafts. Retain earlier results and keyboard focus | REQ-MODEL-001, REQ-MODEL-002, REQ-COMPOSE-006, REQ-FLOW-001, REQ-BUILD-003, REQ-UX-001, REQ-UX-003 |
 | [Measures](measure.test.ts), [dependencies](world.test.ts) | Validate model-specific units, missing ports and cycles | REQ-MODEL-005, REQ-FLOW-002, REQ-COMPOSE-001, REQ-COMPOSE-005 |
 | [Transitions](replay.test.ts), [comparisons](repair.mjs), [shared inputs](manager.mjs), [walkthrough](browser.mjs) | Retain pins across paths, compare one change and trace unresolved recovery | REQ-MODEL-003, REQ-MODEL-004, REQ-COMPOSE-002, REQ-COMPOSE-004, REQ-COMPOSE-007, REQ-OVERLAY-002, REQ-UX-004 |

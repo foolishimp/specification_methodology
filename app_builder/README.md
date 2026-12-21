@@ -17,6 +17,18 @@ npm ci && npm run build && npm start
 
 Open [Multiverse](http://127.0.0.1:4184/). **World Builder** opens the model library. Choose **Open world editor** to start on a blank [canvas](http://127.0.0.1:4184/#world). **Drafts** in the editor and **World drafts** in App Builder open your [saved drafts](http://127.0.0.1:4184/#apps). Stop the server with Ctrl+C.
 
+### Explore a project
+
+Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.1:4184/#projects). Use the two examples to investigate why a requested task might wait.
+
+1. Name your project and choose **Create project**. You can **Save** it empty. Select **STDO Method** and **STDO Builder** and choose **Add 2 models**.
+2. Open either model on the **Map** or in the **List**. Explore an item, choose **Keep** and follow a named connection. Try **Search project** to find a familiar item. Compare its source with the evidence you reach in the other model.
+3. Choose **Save** at the evidence. Wait for **Saved**, close the tab, reopen **Projects** and pick your saved project. Try **Back** to retrace the steps you took.
+
+**Save** keeps this project in the current browser profile and origin. Under **Files**, **Export project** downloads the current view, trail and references. **Export models** downloads the matching model data. Take both files to another browser. Use **Import JSON** for the models, then the project. If a revision is missing, import that exact revision to restore it. You can also [bring your own model](build_tenants/main/code/README.md#import-a-model).
+
+In Projects you can inspect examples and imported models. Use the [world editor](#build-a-world) separately to author a model, simulate it or create an App Builder draft. Exploring the STDO examples starts no work.
+
 ### Build a world
 <a id="the-first-user-journey"></a>
 

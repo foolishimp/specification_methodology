@@ -13,7 +13,7 @@ The canvas is the implementation baseline. Entities show relationships. Algorith
 
 ## Proposed shared canvas and project state
 
-The [next build](../../../specification/GOALS.md#next-build-priority) starts with navigation. The current editor, G7 Explorer and browser storage demonstrate parts of this proposal. The shared experience and the Multiverse project format remain [open work](COVERAGE.md#world-builder).
+The [next build](../../../specification/GOALS.md#next-build-priority) starts with navigation. The editor, G7 Explorer and [Projects](#projects-in-world-builder) each address part of this proposal. A common experience across both workspaces and the complete project format remain [open work](COVERAGE.md#world-builder).
 
 **Canvas.** One navigation state holds the active model or application and revision, selection, trail, items kept in context, viewport, layer and focus. Search and overview lead to the same identified items. Following a relationship, input or evidence link records the point of return. Back restores it. A descriptive link supplies no input.
 
@@ -29,11 +29,11 @@ The [next build](../../../specification/GOALS.md#next-build-priority) starts wit
 | Work and evidence | Proposals, shared operations, runs, traces, evidence and decision records linked to their subjects. Keep unresolved outcomes identifiable. |
 | Resumable view | Active member and revision, selection, trail, items kept in view, viewport, layer and focus. Items kept in view confer no revision pin. |
 
-On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record. [Projects in World Builder](#projects-in-world-builder) proposes local storage for a subset of this format. Evaluation remains open.
+On open, check format compatibility and preserve unsupported originals. Resolve exact references before restoring the view. Isolate missing dependencies and retain valid work. Runtime timers, subscriptions and commands are transient. Reconcile uncertain effects against the owning record.
 
 ### Projects in World Builder
 
-**Proposed for T-001.** The [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) uses the installed UX profile and the [existing stack](#architectural-decision) for an offline investigation. No exemption applies. A modeller can ask “Why might this work wait?” and follow the answer back to a source. All examples are data.
+**T-001 candidate.** The [first pass](../../../specification/requirements/CANVAS_FLOWS.md#first-pass-checks) uses the installed UX profile and the [existing stack](#architectural-decision) for an offline investigation. Projects reads examples and [imported data](../code/README.md#import-a-model). World editing, simulation and application drafts remain separate. Evaluation is open. No exemption applies.
 
 **Find and return.** **Projects** in World Builder and `#projects` open the same shelf. Offer an empty named project, saved projects and a way back to World Builder. Choose exact revisions to add. On opening a member, show its purpose, owner and revision beside the overview. Search across members and show the identity and context of each match. Map and list share a selection and inspector. Name each connection, its role and its destination, including crossings to another model. Explain gaps where the link would lead.
 
@@ -45,15 +45,21 @@ On open, check format compatibility and preserve unsupported originals. Resolve 
 |---|---|
 | `model.ts` | A read-only `multiverse.model/1` has ID, revision, title, summary, owner, items and links. A `Pin` identifies a model and revision. A `Ref` adds an item ID. Look up by the complete key. Refuse duplicate identities and conflicting content at the same revision. |
 | Source model | An item has a local ID, title, kind, summary, basis and evidence. Evidence records title, source and detail. A labelled link goes from a local item to a full reference as a relation, input or evidence. An unresolved target or explicit unknown explains a gap. Names and layout supply no link. `examples.ts` supplies the STDO observations separately. |
-| `state.ts` | A `multiverse.project/1` holds ID, name, zero or more member pins, kept references, current `View` and an ordered trail of views. Each view holds active pin and selection when present, query, map or list, x, y, zoom and focus. Pure `update` takes project, catalogue and typed `Msg` for add, open, overview, select, follow, Back, keep, remove and view changes. Search and reference checks read that same catalogue. |
-| `Projects.tsx` and `projects.css` | Project state, shelf, edits, pending action and observed outcomes drive the view. Named controls emit messages. The host transition alone chooses ordered commands for local I/O and focus. Active keyboard and browser subscriptions end on exit. Use semantic headings, native controls, visible focus, text announcements, WCAG AA contrast and the same actions in a narrow list. |
-| `storage.ts` | Interpret load, save and local JSON import or export. Validate file and browser records at entry using shared schemas. Keep projects in a separate versioned local storage namespace. Project exports carry references. Supply the matching model data separately. A model import can restore an absent revision. Protect unsupported originals and isolate unreadable records. |
+| [Navigation](../code/projects/state.ts) | A `multiverse.project/1` holds ID, name, members, kept references, current `View` and an ordered trail of views. Each view holds the active pin and selection when present, query, map or list, x, y, zoom, list scroll position and focus. Pure `update` takes project, catalogue and typed `Msg` for add, open, overview, select, follow, Back, keep, remove and view changes. |
+| [Projects](../code/projects/Projects.tsx), [map](../code/projects/Map.tsx) and [inspector](../code/projects/Inspector.tsx) | Render the shelf, view, links, evidence and status. Named controls emit messages. Use semantic headings, native controls, visible focus, text announcements, WCAG AA contrast and equivalent actions in a narrow list. |
+| [Host](../code/projects/host.ts) and [runtime](../code/projects/runtime.tsx) | The host holds the open project, last confirmed copy, pending action and observed outcomes. Pure `transition` consumes a `Message` and chooses ordered `Command` values. The runtime interprets focus, dialogs, pointer capture, identity and local I/O. It returns results as messages and releases keyboard and resize subscriptions on exit. |
+| [Storage](../code/projects/storage.ts) | Validate file and browser records using shared schemas. Store projects and models under separate versioned keys. Project exports carry references. Model exports carry the matching data. A model import can restore an absent revision. Preserve unsupported originals and isolate unreadable records. |
 
-Compare the previous confirmed project before writing. Read back the proposed record and correlate the receipt to that save. Confirm only a match. A refusal keeps the edit and reports the reason. On uncertain completion reload and inspect the stored version before retry. Import grants no publication authority. Navigation and recovery offer no execution or Builder action.
+**Missing inputs.** An item may list required input IDs in `requires`. Each needs one `input` link from that item to its supplier, with the ID in `Link.input`. Reject undeclared or duplicate assignments. An unnamed input can be explored but cannot satisfy a named requirement. Deleting a link leaves the requirement visible. A missing mapping or unknown supplier withholds the dependent derived claim. Explain the gap while retaining independent claims and source evidence.
+
+**Changed sources.** Each member keeps its `Pin` and a `stamp` computed from the validated model with items, required IDs and links in stable order. Reordering those lists preserves the stamp. A mismatch at the same pin signals drift. Keep the saved pin and isolate affected uses until the original returns. This local checksum supplies no proof of authorship.
+
+Compare the previous confirmed project before writing. Read back the proposed record and correlate the receipt to that save. Confirm only a match. A refusal keeps the edit and reports the reason. Validate a model batch before writing its revisions individually. On partial import or uncertain completion, refresh and inspect stored records before retrying. Concurrent tabs have no shared lock. Import grants no publication authority. Navigation and recovery offer no execution or Builder action.
 
 ```mermaid
 classDiagram
-  Project "1" *-- "0..*" Pin : members
+  Project "1" *-- "0..*" Member : members
+  Member --> Pin : source
   Project "1" *-- "0..*" Ref : kept
   Project "1" *-- "1" View : current
   Project "1" *-- "0..*" View : trail
@@ -73,11 +79,15 @@ sequenceDiagram
   Host->>Update: Msg with target and origin
   Update-->>Host: Project with trail and new View or gap
   Modeller->>Host: Save
-  Host->>Storage: Save command with previous and proposed Project
-  Storage-->>Host: Receipt for this save
+  Host->>Runtime: Save command with previous and proposed Project
+  Runtime->>Storage: Compare, write and read back
+  Storage-->>Runtime: Receipt for this save
+  Runtime-->>Host: Command and receipt
   Modeller->>Host: Reopen in a fresh session
-  Host->>Storage: Load command
-  Storage-->>Host: Verified records and issues
+  Host->>Runtime: Load command
+  Runtime->>Storage: Read projects and model revisions
+  Storage-->>Runtime: Verified records and issues
+  Runtime-->>Host: Loaded shelf
   Host->>Update: Resolve saved View and Back path
   Update-->>Host: Restore or explain missing reference
 ```
@@ -94,7 +104,8 @@ stateDiagram-v2
   Saving --> Saved: completed
   Saving --> Working: not_effected
   Saving --> Uncertain: completion_unknown
-  Uncertain --> Shelf: observe records before retry
+  Uncertain --> Saved: refresh confirms the save
+  Uncertain --> Working: refresh establishes absence or conflict
 ```
 
 **Prove the [investigation](../../../contracts/ux/REVIEW.md#phase-1-investigation).** Use `tests/projects*.test.ts` for initial state, ordered messages, final state, ordered commands and injected responses, including absence of writes on refusal. Use `tests/projects*.mjs` for the keyboard, focus, restart, data transfer and failure paths. Keep the wider project history, authoring and workflow checks open.

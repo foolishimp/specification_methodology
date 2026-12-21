@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom'
 import { Canvas } from './canvas-view.tsx'
 import { WorldHost } from './world-host.tsx'
 import { WorldApps } from './world-app.tsx'
+import { Projects } from './projects/Projects.tsx'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
@@ -22,8 +23,10 @@ let worldDirty=false
 const changedWorld=(dirty:boolean)=>{worldDirty=dirty}
 function Workspace({s,send}:Props){
   const assembly=!worldRoute&&!s.canvas&&!s.explore&&!s.stack&&s.page==='builder'
-  const title=pageTitle(worldRoute?.hash==='#apps'?'World drafts · App Builder':assembly?'App Builder':'World Builder')
+  const title=pageTitle(worldRoute?.hash==='#projects'?'Projects · World Builder':
+    worldRoute?.hash==='#apps'?'World drafts · App Builder':assembly?'App Builder':'World Builder')
   useLayoutEffect(()=>{document.title=title},[title])
+  if(worldRoute?.hash==='#projects')return <Projects onExit={leaveWorld} onDirty={changedWorld}/>
   if(worldRoute?.hash==='#apps')return <WorldApps/>
   if(worldRoute)return <WorldHost key={worldRoute.visit} sourceId={worldRoute.hash.split('/')[1]}
     onExit={leaveWorld} onDirty={changedWorld} onRevision={showRevision}/>
@@ -151,7 +154,7 @@ function showRevision(id?:string){
 function displayWorld(hash:string,fromApps=false){
   if(state.canvas?.playing)send({type:'canvasPause'})
   const back=fromApps||hash.startsWith('#world/')?'#apps':state.canvas?'#canvas':''
-  const focus=document.activeElement?.closest('.world-app')?.id||
+  const focus=hash==='#projects'?'projects-open':document.activeElement?.closest('.world-app')?.id||
     (back==='#apps'?'world-apps-heading':state.canvas?'world-canvas':'world-manager')
   worldRoute={hash,back,focus,visit:++visits}
   flushSync(()=>root.render(<Workspace s={state} send={send}/>))
@@ -186,7 +189,7 @@ function route(){
     worldDirty=false
     worldRoute=undefined
   }
-  if(hash==='#world'||hash.startsWith('#world/')||hash==='#apps'){
+  if(hash==='#world'||hash.startsWith('#world/')||hash==='#apps'||hash==='#projects'){
     displayWorld(hash,fromApps)
     return
   }

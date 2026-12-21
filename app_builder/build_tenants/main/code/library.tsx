@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, BookOpen, Boxes, Braces, CalendarDays, ChartNoAxesCombined, Check,
   CheckCircle2, ChevronRight, CircleHelp, Coins, Compass, Cpu, FileCheck2, FilePenLine, Files,
-  FolderPen, GitCompareArrows, GitFork, Layers3, LockKeyhole, Maximize2,
+  FolderOpen, FolderPen, GitCompareArrows, GitFork, Layers3, LockKeyhole, Maximize2,
   Menu, Network, PanelTop, Pencil, Plus, Search, Shapes, Target, UserRoundCheck, Waypoints } from 'lucide-react'
 import { productName } from './brand.ts'
 import { ThemeToggle } from './theme.tsx'
@@ -16,15 +16,18 @@ export function Glyph({id,plain=false}:{id:Key;plain?:boolean}) {
   const Icon=icons[id]
   return plain?<Icon size={18}/>:<span className={'glyph '+id}><Icon/></span>
 }
-export function Header({s,send}:Props){
-  return <header className="masthead">
-    <a className="skip" href="#heading">Skip to content</a>
-    <button id="mobile-menu" className="icon mobile" aria-label="Open model library" onClick={()=>send({type:'open',modal:'library',trigger:'mobile-menu'})}><Menu/></button>
-    <div className="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+export function Brand(){
+  return <div className="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
       <path fill="#5236d3" d="M2 22 18 30 34 22 34 27 18 35 2 27Z"/>
       <path fill="#866df4" d="M2 14 18 22 34 14 34 19 18 27 2 19Z"/>
       <path fill="#6145e7" d="M2 10 18 2 34 10 18 18Z"/>
     </svg>{productName}</div>
+}
+export function Header({s,send}:Props){
+  return <header className="masthead">
+    <a className="skip" href="#heading">Skip to content</a>
+    <button id="mobile-menu" className="icon mobile" aria-label="Open model library" onClick={()=>send({type:'open',modal:'library',trigger:'mobile-menu'})}><Menu/></button>
+    <Brand/>
     <nav className="surfaces" aria-label="Workspace">
       <button aria-current={s.page==='models'?'page':undefined} onClick={()=>send({type:'manager'})}><Shapes/>World Builder</button>
       <button aria-current={s.page==='builder'?'page':undefined} onClick={()=>send({type:'builder'})}><PanelTop/>App Builder</button>
@@ -260,7 +263,10 @@ export function Manager({s,send}:Props){
     {s.returnId&&<button className="text back" onClick={()=>send({type:'builder'})}><ArrowLeft/>Return to G7 · {s.projection}</button>}
     <div className="world-manager-row">
       <div className="crumb"><Layers3/>Model library <ChevronRight/> {m.group} <ChevronRight/><span>{m.id}</span></div>
-      <a id="world-manager" href="#world"><Network/>Open world editor<ArrowRight/></a>
+      <div className="actions">
+        <a id="projects-open" href="#projects"><FolderOpen/>Projects</a>
+        <a id="world-manager" href="#world"><Network/>Open world editor<ArrowRight/></a>
+      </div>
     </div>
     <div className="heading-row">
       <div className="subject"><Glyph id={m.key}/><div>
