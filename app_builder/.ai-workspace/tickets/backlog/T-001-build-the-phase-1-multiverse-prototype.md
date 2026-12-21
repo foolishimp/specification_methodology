@@ -16,7 +16,7 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T19:25:06+11:00 |
+| updated_at | 2026-12-21T19:25:58+11:00 |
 
 **Execution contract** · `drafted`. The owner authorised recording this work. Implementation awaits admission under the [project frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope).
 
@@ -43,10 +43,10 @@ In a read-only example, a person requests T-001 by name. One other active ticket
 All six checks are required and pending. Link each result to evidence for the same final build.
 
 - [ ] **Continuity.** Compare the saved and reopened [view](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) and each Back step against the original model and item IDs, revision, selection, trail, retained item, position, zoom, layer and focus. [Replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) the keyboard journey and verify that navigation and reopening issue no execution commands.
-- [ ] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the journey with the same code and screens. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
+- [ ] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the investigation using that domain’s own obligation in place of the STDO obligation. Change only the data. Use no domain-specific screens or engine behaviour. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
 - [ ] **Understanding.** Without coaching, the modeller explains the decision, who has authority, what the sources establish, what they inferred and what evidence is missing. Record their explanation and check it against the source revisions. Distinguish descriptive links, computational inputs and evidence.
 - [ ] **Epistemic integrity.** Remove a mapping. Identify the gap, withhold only the affected conclusion and keep the independent one readable. Hide a pinned revision while a newer one exists. Report the missing revision without substitution, preserve unrelated work and recover when the original returns.
-- [ ] **Discovery.** Observe a short trial at each increment. Set the question and expected answer beforehand. Record the route, wrong turns and help given. A correct unaided answer passes, a wrong one fails and an assisted or uncertain result is inconclusive. Use the observations to decide what to keep, revise or discard. Update requirements where warranted and retest changes. Keep repeatable evidence of an unaided pass for each increment.
-- [ ] **Owner acceptance.** Jim personally records whether this build and its evidence provide a sufficient foundation for the next phase. Link his dated decision. Only an explicit yes meets this check.
+- [ ] **Discovery.** Observe a short trial at each increment. Agree on the question, expected answer and time limit in advance. Stop at the answer or the limit, whichever comes first. Record the route, wrong turns and help given. A correct unaided answer passes. A wrong answer fails. Assistance, uncertainty or no answer by the limit makes the trial inconclusive. Decide what to keep, revise or discard. Update requirements where warranted and retest changes. Keep repeatable evidence of an unaided pass for each increment.
+- [ ] **Owner acceptance.** Jim personally decides whether the experience provides a sufficient foundation for the next phase. Record his dated decision against the exact build and evidence. Only explicit acceptance meets this check.
 
 Retain regression results. For page edits, verify existing links and zero breaches from `stdo check-references --definition stdo_app_builder.json`. Use disconnected local data without depending on the standalone STDO World Model. G7 remains a later portability check. Live Builder work, simulation, self-hosting and release stay outside Phase 1. Jim’s milestone decision is separate from work admission, Product acceptance and release.
