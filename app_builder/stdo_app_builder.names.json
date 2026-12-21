@@ -4,10 +4,10 @@
   "definition": "stdo_app_builder.json",
   "links": {
     "AGENTS.md": [
-      "f1fad469eb2b8831 stdo-app-builder"
+      "f1fad469eb2b8831 multiverse"
     ],
     "CLAUDE.md": [
-      "f1fad469eb2b8831 stdo-app-builder"
+      "f1fad469eb2b8831 multiverse"
     ],
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
@@ -17,11 +17,11 @@
     "specification/PRODUCT.md": [
       "1a535ccd058ce1be boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
-      "a9e4ec3e2fbe9c35 reference-frame-authority",
-      "3e3a14b40b252845 stdo-app-builder"
+      "3e3a14b40b252845 multiverse",
+      "a9e4ec3e2fbe9c35 reference-frame-authority"
     ],
     "specification/REFERENCE_FRAME_BASIS.md": [
-      "d53d080a2099eb1f app-builder-scope",
+      "d53d080a2099eb1f multiverse-scope",
       "fd06c8608529d9ec project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
@@ -64,6 +64,7 @@
     ],
     "specification/requirements/MODELS.md": [
       "74effbecc79aa91c req-model-001-discover-and-inspect",
+      "f9cd742cc1b9abec req-model-002-propose-and-compare-revisions",
       "9d48c8bbbf4b30f9 req-model-005-keep-domain-measures-in-peer-models"
     ],
     "specification/requirements/README.md": [
@@ -83,10 +84,12 @@
   },
   "pages": {
     "AGENTS.md": [
+      "multiverse",
       "stdo-app-builder",
       "stdo-builder"
     ],
     "CLAUDE.md": [
+      "multiverse",
       "stdo-app-builder",
       "stdo-builder"
     ],
@@ -98,6 +101,7 @@
       "scope-limit"
     ],
     "specification/INTENT.md": [
+      "build-world-models-and-assemble-applications",
       "constraints",
       "from-world-models-to-a-working-application",
       "outcomes",
@@ -109,6 +113,7 @@
       "from-a-business-outcome-to-a-mixed-organisation",
       "how-concerns-compound",
       "how-peer-models-compose",
+      "multiverse",
       "ownership-and-lifetime",
       "reference-frame-authority",
       "stdo-app-builder",
@@ -118,6 +123,7 @@
     "specification/REFERENCE_FRAME_BASIS.md": [
       "app-builder-scope",
       "how-work-on-this-product-is-done-and-accepted",
+      "multiverse-scope",
       "project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
@@ -192,6 +198,7 @@
       "req-model-003-respect-model-authority",
       "req-model-004-keep-consumer-choices-explicit",
       "req-model-005-keep-domain-measures-in-peer-models",
+      "world-builder",
       "world-model-manager"
     ],
     "specification/requirements/README.md": [

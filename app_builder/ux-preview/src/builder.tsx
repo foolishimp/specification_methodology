@@ -158,9 +158,9 @@ function BuildDetails({s}:Props){
 export function BuildReview({s,send}:Props){
   const h=s.handoff
   if(!h)return <>
-    <p className="warning">No Builder target or owner grant is connected. This preview cannot commission work.</p>
+    <p className="warning">No STDO Builder target or owner grant is connected. This preview cannot commission work.</p>
     <BuildDetails s={s} send={send}/>
-    <button className="btn primary" disabled>Submit to Builder</button>
+    <button className="btn primary" disabled>Submit to STDO Builder</button>
   </>
   const r=h.receipt
   const sending=h.request?.action==='submit'
@@ -177,7 +177,7 @@ export function BuildReview({s,send}:Props){
     {r?.state==='available'&&!h.request&&<p className="warning">Only the saved original G7 example qualifies. Reset the scenario and choose Run &amp; save, or reopen a saved original run.</p>}
     {confirmed&&<div className="ticket-result">
       <h3>Test ticket · {r.ticket}</h3>
-      <p>Builder returned the ticket for G7 run {r.runId}. No build was started.</p>
+      <p>STDO Builder returned the ticket for G7 run {r.runId}. No build was started.</p>
       {r.runId!==s.runId&&<p>This ticket belongs to an earlier selection. The target accepts one ticket.</p>}
     </div>}
     {(ready||confirmed)&&<>

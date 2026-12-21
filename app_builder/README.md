@@ -1,12 +1,16 @@
-# STDO App Builder
+# Multiverse
+<a id="stdo-app-builder"></a>
 
-STDO App Builder lets a process owner define how people and software work together, try the process on a small example and decide what to build. **World Model Manager** exposes the algorithms and evidence of peer world models. **App Builder** combines them into a process, applies rules and compares ways of doing the work. The proposed Product uses one STDO Builder for both workflows.
+Multiverse has two workspaces. You can build a world model and use it to answer a question on its own, or use its operations to assemble an application.
 
-**Pricing belongs to a world model.** The [Product](specification/PRODUCT.md#boundary) keeps the framework independent of the selected measure. [Three examples](specification/requirements/USE_CASES.md#one-framework-three-measures) test that boundary. The [local preview](contracts/preview/COVERAGE.md#measure-portability) reads each model’s units, fields and rules from its selected revision.
+- **[World Builder](specification/requirements/MODELS.md)** is where a modeller creates categories and models, inspects evidence, tests examples and compares revisions. The proposed induction workflow starts with observations, infers common structure and keeps exceptions visible for the model owner.
+- **[App Builder](specification/requirements/APPLICATION.md)** is where an author selects model revisions, connects their operations and tries out how people and software would do the work.
 
-Start in [World Builder](#build-a-world) to author a model, simulate its outputs and reuse a saved revision in App Builder. The [canvas interaction design](ux-preview/DESIGN.md#implementation-baseline) is the implementation baseline. [Try the G7 example](#compose-a-payable) to turn a price and a settlement date into a proposed payment. The [local preview](#try-the-local-preview) also lets you [explore the evidence](#explore-the-g7-example) and compare saved scenarios. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
+**STDO Builder** is a separate application that carries out authorised delivery work. Its behaviour can itself be modelled. Describing it gives a model no authority to run it. The [optional local handoff](#create-one-local-test-ticket) can create one reviewed test ticket. No build starts.
 
-The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#model-owned-measures) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 30 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
+The [preview](#try-the-local-preview) supports authoring models and reusing saved results. Evidence-led induction and category authoring remain proposed. [Try a model](#build-a-world) or [compose a payable](#compose-a-payable) using the fixed G7 example. **Pricing belongs to a world model.** The [three examples](specification/requirements/USE_CASES.md#one-framework-three-measures) show how different models supply their own units, fields and rules. The [canvas design](ux-preview/DESIGN.md#implementation-baseline) remains the implementation baseline.
+
+The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#multiverse-workspaces) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 30 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
 
 | Read | Use it for |
 |---|---|
@@ -22,32 +26,34 @@ The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_e
 
 ## Try the local preview
 
-From `app_builder/`, use Node.js 22.18 or later with npm. Offline mode needs no STDO installation.
+Open [Multiverse](http://127.0.0.1:4184/) if the preview is running. To start a new local server, use Node.js 22.18 or later with npm from `app_builder/`. Offline mode needs no STDO installation.
 
 ```sh
 cd ux-preview
 npm ci
 npm run build
 unset STDO_G7_SANDBOX
-PORT=4183 npm start
+PORT=4184 npm start
 ```
 
-Open [World Builder](http://127.0.0.1:4183/#world) or select **World Builder** in the ordinary manager. Stop the server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` and add `#world` to the address.
+**World Builder** opens the model library. Choose **Open world editor** or go directly to the [world editor](http://127.0.0.1:4184/#world). Choose **Drafts** in the editor or **World drafts** in **App Builder** to see [saved application drafts](http://127.0.0.1:4184/#apps).
+
+Stop your server with Ctrl+C when finished. For offline use, open the generated `ux-preview/dist/index.html` and add `#world` to the address.
 
 ### Build a world
 
 1. Start with a blank canvas. Edit **Untitled world** to give it a name and purpose. Use **Add to canvas** to add records, quantities or dates. Enter a claim and source, then mark the basis as observed, assumed or unknown. You can save incomplete models.
 2. For a worked example choose **Sample** and **Gas delivery G7**. Select **Amount** and check **Model output**. Do the same for **Due date**. In **Algorithms**, follow both calculations into **Payment review**. In **Simulation**, play the sequence or step through the available evidence.
 3. Choose **Save**, then **Use in App Builder**. Name the draft and choose which results to keep. **Create draft** pins that revision and its inputs. Use **Rerun** and expand **Inputs and operations** to inspect the calculation.
-4. Choose **Open source R1**. Select **Contract price**, choose **Edit** and change the rate to 3.60. Save again and choose **Compare**. The amount rises from $4,250 to $4,500 and the due date stays 10 March. The [original application draft](http://127.0.0.1:4183/#apps) still uses R1.
+4. Choose **Open source R1**. Select **Contract price**, choose **Edit** and change the rate to 3.60. Save again and choose **Compare**. The amount rises from $4,250 to $4,500 and the due date stays 10 March. The [original application draft](http://127.0.0.1:4184/#apps) still uses R1.
 
 Try **Electrical energy** or **Manufacturing throughput** in the same sample chooser. Changing power from 5 to 4 kW changes the energy used over three hours from 15 to 12 kWh. Changing accepted pieces from 90 to 75 over 1.5 operating hours changes throughput from 60 to 50 pieces per hour. Save and compare, then open **Drafts** and rerun the original. You can also add a **Measure** with a unit of your own on a blank canvas.
 
-**World revisions and application drafts stay in this browser profile at this address.** Use **Open** to find an earlier revision. Reload a saved revision to reopen it. If a record cannot be verified, check the named item in **Open** or **Drafts**. Verified items remain available to inspect and rerun. Saving pauses while the library is read-only. Clearing site data removes local records. These simulations cannot submit build requests, approve work or pay anyone. The [earlier World Builder](http://127.0.0.1:4182/#world) and [G7 canvas](http://127.0.0.1:4181/#canvas) have separate browser storage.
+**World revisions and application drafts stay in this browser profile at this address.** Use **Open** to find an earlier revision. Reload a saved revision to reopen it. If a record cannot be verified, check the named item in **Open** or **Drafts**. Verified items remain available to inspect and rerun. Saving pauses while the library is read-only. Clearing site data removes local records. These simulations cannot submit build requests, approve work or pay anyone. The [earlier study](http://127.0.0.1:4183/#world), [first world editor](http://127.0.0.1:4182/#world) and [G7 canvas](http://127.0.0.1:4181/#canvas) use different origins. Open the original address to reach records saved there.
 
 ### Compose a payable
 
-Open the [G7 canvas](http://127.0.0.1:4183/#canvas) for the earlier fixed example.
+Open the [G7 canvas](http://127.0.0.1:4184/#canvas) for the earlier fixed example.
 
 1. In **Entities**, drag a card or move it with the arrow keys. In **Algorithms**, set **Result** to **Price fixing**. Choose **16:10**, then **Compose**. Name it *Late quote* and choose **Create draft**.
 2. In App Builder under **Canvas drafts**, choose **New canvas**. Select **Settlement date** and calendar **B**. Compose it as *Monday open*.
@@ -58,17 +64,17 @@ Open the [G7 canvas](http://127.0.0.1:4183/#canvas) for the earlier fixed exampl
 
 ### Compare saved runs
 
-Open the [ordinary workspace](http://127.0.0.1:4183/). Model drafts and saved runs use browser storage for this address and profile. Use the local server if the browser restricts storage for local files.
+Open the [model library](http://127.0.0.1:4184/). Model drafts and saved runs use browser storage for this address and profile. Use the local server if the browser restricts storage for local files.
 
-1. In **World Model Manager**, open **Price fixings** at revision A. Inspect the publication times in **Evidence**.
-2. In **App Builder**, choose **Run & save** at the original 16:00 UTC cutoff. Look for USD 4,250.00 due Tuesday 10 March. Follow the fixing back to the manager.
+1. In **World Builder**, open **Price fixings** at revision A. Inspect the publication times in **Evidence**.
+2. In **App Builder**, choose **Run & save** at the original 16:00 UTC cutoff. Look for USD 4,250.00 due Tuesday 10 March. Follow the fixing back to its source in World Builder.
 3. Change the cutoff to 16:10 UTC and run again. Use **Compare runs** to find the first difference and **Runs** to reopen the original. The later correction adds USD 250.00. The due date stays the same.
 
 If a saved run fails replay in a readable library, drafts remain available read-only. **Restore writing** archives the original in this browser and keeps verified records active. Unknown formats still disable writes.
 
 ### Explore the G7 example
 
-Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4183/#explore). This read-only example starts from the original inputs, even if you were editing a different scenario. **Exit explorer** returns to that work.
+Select **Explore** in the header or open [the G7 map](http://127.0.0.1:4184/#explore). This read-only example starts from the original inputs, even if you were editing a different scenario. **Exit explorer** returns to that work.
 
 1. Search for **Buyer B** with Ctrl+K or ⌘K. Follow **receives** to **Delivery G7** and select **Pin**. Follow **priced by** to **Price fixing**. Inspect **Algorithm** and **Evidence**.
 2. Switch from **Map** to **Calendar**. The same delivery stays in **My context**. At 16:00 UTC, FX-01 gives $4,250 due Tuesday 10 March. The 16:05 correction was too late.
@@ -95,7 +101,7 @@ In VS Code, follow [the browser entry](ux-preview/src/browser.tsx), [stack contr
 
 ### Create one local test ticket
 
-The offline page and ports 4177, 4178, 4180, 4181, 4182 and 4183 stay disconnected. The earlier service on 4176 has a [separate private target](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
+The offline page and ports 4177, 4178, 4180, 4181, 4182, 4183 and 4184 stay disconnected. In **Review build**, **Submit to STDO Builder** is unavailable while disconnected. The earlier service on 4176 has a [separate private target](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). **Only the original private installation at `specification_methodology-3.3-candidates/app-builder-bootstrap/preview`, or a byte-identical copy, qualifies for this handoff and its tests.** A clean install at a fresh prefix can pass its own checks and still fail the preview’s installation check.
 
 Use the existing target only for its intended test. The launch example below assumes port 4176 is free. From `ux-preview/` outside a managed session, select the [verified private installation](.ai-workspace/comments/codex/BOOTSTRAP.md#selected-installation) and a **new absolute directory path** outside Git, Builder workspaces and the installation. Its parent must exist. Leave the directory itself absent for the server to create.
 
@@ -124,11 +130,11 @@ The [first review](.ai-workspace/comments/codex/20261220T163038_REVIEW_ux-r1.md)
 
 ## The first user journey
 
-The first demonstration follows a buyer's payable across both surfaces. The optional handoff ends when Builder confirms the reviewed request in the private backlog.
+The first demonstration follows a buyer's payable across both surfaces. The optional handoff ends when STDO Builder confirms the reviewed request in the private backlog.
 
 ```mermaid
 flowchart TD
-  M["World Model Manager<br/>Inspect published models, evidence and revisions"]
+  M["World Builder<br/>Inspect published models, evidence and revisions"]
   A["App Builder<br/>Choose the buyer's payable as the outcome"]
   G["Confirmed delivery<br/>1,250 MMBtu"]
   F["Eligible fixing<br/>USD 3.40 per MMBtu"]

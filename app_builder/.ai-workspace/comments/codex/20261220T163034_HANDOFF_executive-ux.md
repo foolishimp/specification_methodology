@@ -1,22 +1,23 @@
-# HANDOFF — Executive frame for STDO App Builder
+# HANDOFF — Executive frame for Multiverse
+<a id="handoff--executive-frame-for-stdo-app-builder"></a>
 
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · Model-owned measures · frame UX-E1, revision 10
-- **Updated** 2026-12-21T14:43:20+11:00
+- **Status** Open · Multiverse workspaces · frame UX-E1, revision 11
+- **Updated** 2026-12-21T15:16:33+11:00
 
 ## Summary
 
-**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The current test is whether a process owner can follow a claim through its source model, see how it affects an application revision and compare people and machines doing the work. The owner chose the [canvas as the implementation baseline](#canvas-decision). The owner retains the formal decisions presented by Builder.
+**The Executive owns delivery scope and stewardship of the Product definition across both surfaces.** The [two workspaces](#multiverse-workspaces) let a modeller investigate a question independently and an application author use the resulting model. Test whether the author can trace a claim to its source revision and compare people and machines doing the work. The owner chose the [canvas as the implementation baseline](#canvas-decision). The owner retains the formal decisions presented by Builder.
 
 **At the [second checkpoint](#second-checkpoint)** the repaired G7 preview passed 79 automated checks. The technical recheck found no remaining defect on the comparison paths it examined. The [managed run](#managed-run) awaits the owner's decision on the sequence of work. The [first returns](#executive-decisions-and-returns) retain the original observations and assignments.
 
 | Scope | Outcome and limit |
 |---|---|
-| Current preview | A modeller inspects and compares source revisions in World Model Manager. An author follows those choices into a synthetic G7 process in App Builder, changes a copy and examines a trace. The [optional test target](#local-test-ticket) records one reviewed baseline run as a backlog request. |
+| Current preview | A modeller creates, inspects, tests and compares revisions in World Builder. An author follows those choices into a synthetic G7 process in App Builder, changes a copy and examines a trace. The [optional test target](#local-test-ticket) records one reviewed baseline run as a backlog request. |
 | First demonstration | One private process. Cover both hierarchies, computation, handovers, a review rule and interruption. Show the software, human procedure, controls, evidence and recovery plan together. Exercise refusal, cancellation and one explicitly owner-authorised submission to a compatible test target. The local ticket demonstrates the handoff. Broader target eligibility and authority checks remain open. |
-| Product direction | Author and govern applications composed from peer models. Use the [industry cases](../../../specification/requirements/USE_CASES.md) to challenge the design on paper. Further domains, general libraries, production, operating a business and deployment are outside this wave. |
+| Product direction | Infer or define categories and models from evidence, then optionally assemble applications from peer models. Use the [industry cases](../../../specification/requirements/USE_CASES.md) to challenge the design on paper. Further domains, general libraries, production, operating a business and deployment are outside this wave. |
 
 ## Analysis
 
@@ -24,10 +25,10 @@
 
 The original ticket supplies the owner's words. Later instructions authorise provisional manager implementation, coordination of Workers and Reviewers, continuing while the owner is away and raising reproducible 3.3 issues. The owner assigned the Executive responsibility for scope and Product definition and designated Fable an independent QA team. The [Intent](../../../specification/INTENT.md), [Product boundary](../../../specification/PRODUCT.md#boundary), [proposed requirements](../../../specification/requirements/README.md) and [project frame](../../../specification/REFERENCE_FRAME_BASIS.md) remain in force on their own terms. This handoff records that engagement. The ticket, actual evidence and governing sources control resumption.
 
-- **Product** [STDO App Builder](../../../stdo_app_builder.json), `urn:stdo:product-definition:stdo-app-builder`, no declared Product composition. The mutable source is `app_builder/`. The portable starting commit is `a3c14aacd52801ccc0d3999833cb79a80b568d7b`. Its 37 files matched the shared inputs before this edit. Original ticket SHA-256 `da7fffc267ed41ea80bf81a33e404f728d1643db4bf8c9344a656bdead6fade9`.
+- **Product** [Multiverse](../../../stdo_app_builder.json), `urn:stdo:product-definition:stdo-app-builder`, no declared Product composition. The mutable source is `app_builder/`. The portable starting commit is `a3c14aacd52801ccc0d3999833cb79a80b568d7b`. Its 37 files matched the shared inputs before this edit. Original ticket SHA-256 `da7fffc267ed41ea80bf81a33e404f728d1643db4bf8c9344a656bdead6fade9`.
 - **Development tools** [Private installation](BOOTSTRAP.md#selected-installation), Method `stdo://releases/v3.3.2/`, manifest `bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`. Builder and SDLC preview `3.3.3-dev.1`, Skills and Purpose Context `v3.3.2`. STDO owns the Method and Builder. No sibling development source, preview artifact or generated index can change their contracts.
 - **Engagement** Use the installed EXECUTIVE_BASELINE sections on Executive attention, the derived Executive frame, complete engagement transition and project-defined configuration for this ticket. The owner selected bounded coordination. There is no Product-wide adoption of the optional profile or SDLC defaults. The exact `sdlc-workflow/1` query matched the installed source but its family guard refused selection for lack of adopted defaults. Use the owning sections directly. No assessed context coverage.
-- **Current re-entry** The owner clarified the [Product boundary for measures](#domain-measures) after the first World Builder study. Its [candidate design](../../../ux-preview/DESIGN.md) remains outside the main build tenant. Changes to scope start at the affected Goal, Intent, Product or requirement. The Executive directs a granted Writer to propose the change and identify affected cases and evidence. The owner decides through Builder. Retire or migrate the preview once evaluated work replaces it.
+- **Current re-entry** The owner named the [two workspaces](#multiverse-workspaces) after clarifying the [boundary for measures](#domain-measures). Its [candidate design](../../../ux-preview/DESIGN.md) remains outside the main build tenant. Changes to scope start at the affected Goal, Intent, Product or requirement. The Executive directs a granted Writer to propose the change and identify affected cases and evidence. The owner decides through Builder. Retire or migrate the preview once evaluated work replaces it.
 
 ### Delivery evidence
 
@@ -35,7 +36,7 @@ The Executive maintains this coverage view against **30 active requirements** an
 
 | Group | Check on the first path | Still to establish |
 |---|---|---|
-| [MODEL 001–004](../../../specification/requirements/MODELS.md) | Inspect purpose, claims, source evidence, entities and relationships. Compare a draft and migrate only a copy. | Owner-confirmed publication, withdrawal and impact on all consumers |
+| [MODEL 001–004](../../../specification/requirements/MODELS.md) | Inspect purpose, claims, evidence and relationships. Compare a draft and migrate only a copy. | Induction from examples, category authoring, owner-confirmed publication, withdrawal and impact on consumers |
 | [MODEL 005](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) | Change only the model definitions. Compare revisions and replay pinned results for settlement, energy and throughput. | Domain independence across both interfaces and runtime, including incompatible inputs |
 | [COMPOSE 001–007](../../../specification/requirements/COMPOSITION.md) | Explain the purpose, supporting evidence and relationships needed by the whole. Follow one confirmation through both branches. Switching between outcome and responsibility must preserve actions and authority. | Expanded versus combined results, distinct repeated work, nested reuse, bounded repetition and competing claims |
 | [FLOW 001–002](../../../specification/requirements/APPLICATION.md) | Price and calendar join only for the same buyer and delivery. A quote per barrel blocks the amount while the date survives. | Author, save and reopen an incomplete graph, reject ambiguous mappings and cycles without a stopping rule |
@@ -50,7 +51,7 @@ The Executive maintains this coverage view against **30 active requirements** an
 
 ### Managed run
 
-The [graph](../../../.stdo-builder/graph.json) and [registry](../../../.stdo-builder/registry.json) govern the development of App Builder. The preview's **Review build** cannot start this workflow. The dedicated checkout, current evidence and owner boundary are recorded below.
+The [graph](../../../.stdo-builder/graph.json) and [registry](../../../.stdo-builder/registry.json) govern the development of Multiverse through STDO Builder. The preview's **Review build** cannot start this workflow. The dedicated checkout, current evidence and owner boundary are recorded below.
 
 Evidence is local beside the repository under `specification_methodology-3.3-candidates/app-builder-bootstrap/ux-prototype.OEVb1A9c/`. The private prefix is `../preview` relative to that directory. The original direct experiment contract digest is `59f3bb742ad25a03b26da3c37d84b21fb50c94fac8813ecb29b702d71c0f942a`. Under `managed/` see `contract.json` and `admission.json` for UX-W3 and W3b (contract SHA-256 `a94cd5edd1d66d32f473f0e4a1eb3a36b888cf86e9f6e61972d2700b049ea727`), `projection.json` and `projection-admission.json` for this dated post and later instructions, and `QUERY.json` and `selection.json` for context limits. Admission checked the predecessor, owner grant, portable source, ticket, frame, definition, private installation and exact permitted effects.
 
@@ -184,6 +185,14 @@ The Executive exercised G7, energy and throughput on the first combined preview,
 The [storage checks](../../../ux-preview/tests/world-storage.test.ts) and browser cases exercise B-004-F1 and F3. Unverifiable records are named and isolated. Earlier verified records stay readable. A layout change is identified separately. Fable retains the findings and independent rechecks. Passage of these tests alone cannot establish sensitivity to the rule changes raised in B-004-F2.
 
 Under `steel/measure-landing/final/`, the 69-file `SHA256SUMS` has SHA-256 `873479606e4c42e512160f09c5cb47089c5f58f7c7024d1f041d867b84e0064e`. All 189 checks passed across 96 Node tests, 67 earlier browser cases and 26 World Builder browser cases in `unit.log`, `browser.log` and `world.log`. The offline page and disconnected loopback response share SHA-256 `0de95c89cd9d0a86266423a80acbc9804da70951d11cf7cc168eb8fa067ac3fa`. See `chooser.png`, `energy.png`, `manufacturing.png`, `compare.png`, `app390.png` and `server.json`. The handoff tests were outside this run. Some automated contrast checks remain inconclusive. No managed, acceptance or release decision follows.
+
+### Multiverse workspaces
+
+**21 December 2026 · MV-1 through MV-3.** The owner chose **Multiverse** as the application name. The [Product](../../../specification/PRODUCT.md#boundary) keeps its existing definition ID and source directory. [World Builder](../../../specification/requirements/MODELS.md) includes the library and editor. A modeller can define a category or infer a candidate from evidence, create a model, test it and compare revisions without creating an application. [App Builder](../../../specification/requirements/APPLICATION.md) serves the specific task of assembling applications from selected models.
+
+The [preview](../../../README.md#try-the-local-preview) keeps category creation and induction as proposed work. The earlier [measure checks](#model-owned-measures) apply to their original subject. Browser storage is separate on each port.
+
+STDO Builder is the external delivery application. Modelling its behaviour and authorising it to act are separate decisions. The independent STDO World Model describes the Method. This change adds no integration, publication or approval. The [managed decision](#managed-run) and Fable rechecks remain with their owners.
 
 ## Recommended Action
 

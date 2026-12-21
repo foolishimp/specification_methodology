@@ -12,7 +12,7 @@ Test [REQ-MODEL-005](MODELS.md#req-model-005-keep-domain-measures-in-peer-models
 | Electrical energy · meter record and interval log | Constant 5 kW × 3 h = 15 kWh | 4 kW gives 12 kWh |
 | Manufacturing throughput · accepted count and operating log | 90 accepted pieces ÷ 1.5 operating hours = 60 pieces/h | 75 accepted pieces gives 50 pieces/h |
 
-For each row, author the inputs and operation in World Model Manager. Simulate, save the revision and pin its output in App Builder. Compare the revised result with the original. Reopen and rerun the original pin. Its value, unit, evidence and source revision must remain unchanged. None of these operations has a live effect.
+For each row, author the inputs and operation in World Builder. Simulate, save the revision and pin its output in App Builder. Compare the revised result with the original. Reopen and rerun the original pin. Its value, unit, evidence and source revision must remain unchanged. None of these operations has a live effect.
 
 Remove the interval log. Energy becomes unknown while measured power remains visible. Offer an energy reading in kWh as the required power input in kW, giving both the same label and category. Reject the binding and explain the incompatible quantities. Comparing the three outputs as interchangeable numbers must also fail.
 
@@ -71,4 +71,4 @@ A separate exporter supplies 1,000 tonnes at USD 250 per tonne and agrees to del
 
 ## How an example changes the Product
 
-Change the price convention and the relevant domain model should change. Change which participant may approve and the applicable policy and authority must be rechecked. If the author cannot express the shared lot or trace a nested result without adding an industry-specific exception to App Builder, revisit the [composition requirements](COMPOSITION.md). A failure of the example is a reason to examine the model, mapping, policy, evidence and Product boundary before prescribing software.
+Change the price convention and the relevant domain model should change. Change which participant may approve and the applicable policy and authority must be rechecked. If the author cannot express the shared lot or trace a nested result without adding an industry-specific exception to Multiverse, revisit the [composition requirements](COMPOSITION.md). A failure of the example is a reason to examine the model, mapping, policy, evidence and Product boundary before prescribing software.

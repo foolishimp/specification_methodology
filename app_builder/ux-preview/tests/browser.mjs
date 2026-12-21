@@ -93,7 +93,7 @@ async function accessibility(t,p,screen){
 
 test('Keyboard walkthrough from evidence to a run and back through the same hierarchy',async t=>{
   const p=await workspace(t)
-  await accessibility(t,p,'Manager')
+  await accessibility(t,p,'World Builder')
   await p.keyboard.press('Control+k')
   await focused(p,'search')
   await p.keyboard.type('Select eligible fixing')
@@ -129,7 +129,7 @@ test('Keyboard walkthrough from evidence to a run and back through the same hier
   await focused(p,'flow-1-delivery')
   await activate(p,button(p,'Review build'),true)
   await focused(p,'dialog-title')
-  assert.ok(await button(p,'Submit to Builder').isDisabled())
+  assert.ok(await button(p,'Submit to STDO Builder').isDisabled())
   await contains(p.getByRole('dialog'),/cannot commission/)
   await p.keyboard.press('Escape')
   await focused(p,'build')
@@ -222,7 +222,7 @@ test('Inspect, keep, migrate calendar B in a copy and restore run A',async t=>{
 
 test('Narrow layout keeps search, model inspection and recovery operable',async t=>{
   const p=await workspace(t,375)
-  await accessibility(t,p,'Mobile manager')
+  await accessibility(t,p,'Mobile World Builder')
   await p.keyboard.press('Control+k')
   await focused(p,'search-mobile')
   await accessibility(t,p,'Mobile library')
@@ -367,4 +367,41 @@ test('Current-only fixing cannot reconstruct the earlier decision. Follow the pi
   await contains(p.getByRole('dialog'),/First difference at step 2/)
   assert.deepEqual((await records(p)).runs.map(r=>[r.plan.fixing,r.plan.cutoff,r.steps[3].value]),
     [['B','16:10','$4,500.00'],['B','16:00','Unknown']])
+})
+
+
+test('Multiverse keeps model authoring and application assembly distinct at desktop and phone widths',async t=>{
+  for(const width of [1280,390,320]){
+    const p=await workspace(t,width)
+    assert.equal(await p.title(),'World Builder · Multiverse')
+    assert.equal(await p.locator('.brand').innerText(),'Multiverse')
+    assert.ok(await p.locator('.brand').isVisible())
+    const nav=p.getByRole('navigation',{name:'Workspace'})
+    assert.deepEqual(await nav.getByRole('button').allInnerTexts(),['World Builder','App Builder'])
+    assert.equal(await button(nav,'World Builder').getAttribute('aria-current'),'page')
+    const editor=p.getByRole('link',{name:'Open world editor'})
+    assert.equal(await editor.getAttribute('href'),'#world')
+    assert.doesNotMatch(await p.innerText('body'),/World Model Manager/)
+    await noOverflow(p)
+    await button(p,'Preview information').click()
+    await contains(p.getByRole('dialog'),/World Builder/)
+    await contains(p.getByRole('dialog'),/STDO Builder/)
+    await p.keyboard.press('Escape')
+    await button(nav,'App Builder').press('Enter')
+    assert.equal(await p.title(),'App Builder · Multiverse')
+    assert.equal(await button(nav,'App Builder').getAttribute('aria-current'),'page')
+    await noOverflow(p)
+    await button(nav,'World Builder').press('Enter')
+    await editor.press('Enter')
+    await p.locator('#world-heading').waitFor()
+    assert.equal(p.url(),entry+'#world')
+    assert.equal(await p.title(),'World Builder · Multiverse')
+    await p.locator('#world-apps').press('Enter')
+    await p.locator('#world-app-home').waitFor()
+    assert.equal(p.url(),entry+'#apps')
+    assert.equal(await p.title(),'World drafts · App Builder · Multiverse')
+    assert.equal(await p.getByRole('link',{name:'World editor',exact:true}).getAttribute('href'),'#world')
+    assert.equal(await records(p),null)
+    await p.close()
+  }
 })

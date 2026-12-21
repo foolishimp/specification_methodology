@@ -352,7 +352,7 @@ export function Canvas({s,send}:Props){
       </div>
       {tools&&<Find {...tools}/>}
       <div className="cv-actions">
-        <a id="world-canvas" href="#world" aria-label="World Builder" title="World Builder"><Shapes/><span>World Builder</span></a>
+        <a id="world-canvas" href="#world" aria-label="World editor" title="World editor"><Shapes/><span>World editor</span></a>
         <ThemeToggle/>
         <button id="canvas-builder" aria-label="App Builder" title="Open App Builder without composing"
           onClick={()=>send({type:'canvasBuilder'})}><PanelTop/><span>App Builder</span></button>

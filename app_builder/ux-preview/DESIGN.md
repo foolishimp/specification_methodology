@@ -1,6 +1,11 @@
-# World Model Manager interaction study
+# Multiverse interaction study
+<a id="world-model-manager-interaction-study"></a>
 
 ## Implementation baseline
+
+**Multiverse** has two workspaces. **World Builder** covers the model library and authoring. From the library, **Open world editor** leads to `#world`. The editor and the model library share one workspace name. Category induction remains a Product goal outside this preview. **App Builder** assembles applications and reopens saved drafts at `#apps`. **STDO Builder** is a separate application for authorised delivery. Only the optional test target can receive a request here.
+
+The workspace label and browser title follow the active view. Compact screens keep the product name and both workspace choices visible. Navigation preserves the existing addresses, stored identities, internal messages and focus targets. Changing a label never migrates saved work or grants access.
 
 The Product owner selected the canvas for implementation. Users build one navigable context on an unbounded canvas. The **Entities** layer shows how people, places and records relate. The **Algorithms** layer shows operations, inputs and results. Switching layers keeps each item’s identity and evidence intact and shows the user where they are. Moving cards leaves their meaning and execution unchanged.
 
@@ -8,7 +13,7 @@ The Product owner selected the canvas for implementation. Users build one naviga
 
 The G7 example, fixed price and date pairing, tab-only drafts and preview technology stack illustrate the approach. The long-term storage design remains open.
 
-This local [App Builder study](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md) remains provisional. Formal owner acceptance of the [project frame](../specification/REFERENCE_FRAME_BASIS.md) remains unconfirmed. Design evaluation remains open. The frame proposes DESIGN_MODULE and UX. Apply UX to both views with no exemptions. Keep this study outside the managed build tenant pending independent evaluation. Retire or migrate it when the managed implementation replaces it.
+This local [Multiverse study](../.ai-workspace/tickets/backlog/261220-135643-6e41-i-want-to-build.md) remains provisional. Formal owner acceptance of the [project frame](../specification/REFERENCE_FRAME_BASIS.md) remains unconfirmed. Design evaluation remains open. The frame proposes DESIGN_MODULE and UX. Apply UX to both views with no exemptions. Keep this study outside the managed build tenant pending independent evaluation. Retire or migrate it when the managed implementation replaces it.
 
 ## World Builder
 
@@ -46,6 +51,7 @@ The host owns the sample chooser, working copy, opened revision, dirty state, di
 
 ```mermaid
 sequenceDiagram
+  participant Builder as App Builder
   Modeller->>Editor: Choose outputs and save
   Editor->>Store: Append world revision
   Store-->>Editor: Read back or explain failure
@@ -73,7 +79,7 @@ The [host](src/world-host.tsx) keeps the local revision ID in the URL. [Storage]
 
 ## Architectural decision
 
-The modeller needs to follow an evidence claim into a specific application and return without changing the application. For the original G7 study, keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The standalone page has no capability to publish, submit, deploy or pay. The separately enabled loopback sandbox can create one test ticket as described below. This distinction keeps an incomplete draft useful while source and Builder protocols change.
+The modeller needs to follow an evidence claim into a specific application and return without changing the application. For the original G7 study, keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The standalone page has no capability to publish, submit, deploy or pay. The separately enabled loopback sandbox can create one test ticket as described below. This distinction keeps an incomplete draft useful while source and STDO Builder protocols change.
 
 Use TypeScript, React for keyed keyboard-accessible views, Zod for single-source schema validation and esbuild for one portable offline page with local fonts and icons. A pure transition function and explicit command interpreter isolate browser effects. Use whole cents and fixed UTC example times. The interactive diagram is a projection of named operations with native button equivalents. No editable geometry serves as proof of a binding.
 
@@ -104,7 +110,7 @@ The shared schemas in `src/contracts.ts` own all portable data. The catalogue su
 
 | View | State and Msg | Update and command boundary |
 |---|---|---|
-| Manager | Catalogue key, inspected revision, section, query, path, draft, comparison, focus and modal. Select, search, inspect, edit, save, discard, compare, try and return. | Read-only selection is separate from the working plan. Save and discard ask the local library to replace one snapshot. Migration makes an experiment copy. Unavailable publication has no command. |
+| World Builder · Model library | Catalogue key, inspected revision, section, query, path, draft, comparison, focus and modal. Select, search, inspect, edit, save, discard, compare, try and return. | Read-only selection is separate from the working plan. Save and discard ask the local library to replace one snapshot. Migration makes an experiment copy. Unavailable publication has no command. |
 | App Builder | Working plan, projection, step cursor, frozen runs, recovery observations and source return. Modify, step, run, recover, reset, reopen, compare and inspect. | Run derives observations, then requests a local save. Changing parameters invalidates the working trace. Navigation and reviewing the potential deliverables issue no business command. |
 
 Both use the same State → ViewTree projection and Update taking State and Msg to State and ordered Cmd values. Browser events and host results become messages. The subscription set covers startup, keyboard navigation, dialog cancellation and changes in the local library. The interpreter owns focus, dialog lifecycle and local I/O. Save carries previous and proposed snapshots and a correlation key. Confirm by readback. Keep the last confirmed snapshot on refusal or unknown completion. Require observation before further writes on uncertainty. Re-enter via the local snapshot on restart. This is a single-user demonstration. A competing edit requires reloading the current library. No cross-device consensus is claimed.
@@ -130,16 +136,16 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
   actor Author
-  participant Manager
-  participant Process
+  participant Library as World Builder
+  participant Process as App Builder
   participant Simulation
-  Author->>Manager: Try a different pin
-  Manager->>Process: Change working copy only
+  Author->>Library: Try a different pin
+  Library->>Process: Change working copy only
   Author->>Process: Run
   Process->>Simulation: Bound inputs and supplied responses
   Simulation-->>Process: Trace with eligible facts and gaps
   Author->>Process: Inspect evidence
-  Process->>Manager: Open exact branch with return path
+  Process->>Library: Open exact branch with return path
 ```
 
 ```mermaid
@@ -167,7 +173,7 @@ The local Writer works from ticket `261220-135643-6e41-i-want-to-build` under in
 
 The process can project amounts and dates before execution. Lock and review outcomes appear only as their trace steps are reached. A saved recovery links its observation to the original run. Further inspections reopen that observation. Recovery never sends a second decision. A changed browser library requires observation before any local write. Preserve an open editor through readback and fork its contents into a new draft when another edit has changed its base. An unknown save remains pending until the requested snapshot or its predecessor is observed.
 
-The local carriers cover catalogue inspection and comparison, draft editing, G7 pin and input changes, the two views, preparation estimates, review delays, lock contention, decision recovery, saved trace comparison and a read-only build review. The sample graph has fixed branches. Arbitrary composition, publication and withdrawal, allocation of competing claims, real staffing, measurements, external requests and Builder observation remain outside this experiment. The owner and independent evaluator retain their decisions. The browser library has no server journal. Only successfully stored records survive a page reload.
+The local carriers cover catalogue inspection and comparison, draft editing, G7 pin and input changes, the two views, preparation estimates, review delays, lock contention, decision recovery, saved trace comparison and a read-only build review. The sample graph has fixed branches. Arbitrary composition, publication and withdrawal, allocation of competing claims, real staffing, measurements, external requests and STDO Builder observation remain outside this experiment. The owner and independent evaluator retain their decisions. The browser library has no server journal. Only successfully stored records survive a page reload.
 
 ### Local Writer observations
 
@@ -175,7 +181,7 @@ At the provisional checkpoint the TypeScript build produced a standalone page. C
 
 ## UX-R1 repair scope
 
-The four findings in the local UX-R1 review re-enter this study under the original G7 grant. The change keeps the existing typed browser library and simulated scenario inputs. The model owner retains the catalogue claim. Eligibility and availability in a particular run are separate observations. In the Manager a single alternate revision follows the inspection path until the author returns to the application, explicitly selects a revision of that model or starts another comparison. Only migration changes the working pin. A comparison never inherits a saved approval.
+The four findings in the local UX-R1 review re-enter this study under the original G7 grant. The change keeps the existing typed browser library and simulated scenario inputs. The model owner retains the catalogue claim. Eligibility and availability in a particular run are separate observations. In the model library a single alternate revision follows the inspection path until the author returns to the application, explicitly selects a revision of that model or starts another comparison. Only migration changes the working pin. A comparison never inherits a saved approval.
 
 A lost response reached by stepping has no saved id yet. Checking the decision record saves the interrupted trace and its observation together in one correlated snapshot. When the original is already saved, the same action adds only its observation or reopens the existing one. A denied check records the attempt and leaves the outcome unknown. Old unlinked checks remain inspectable with a warning. No original id is inferred from matching inputs.
 
@@ -194,13 +200,13 @@ The Writer repeated all 12 focused cases in `tests/repair.mjs` against the origi
 
 ## UX-R1b comparison basis
 
-The Manager follows one inspected revision along a dependency path. Opening Compare for a different input uses the current G7 working pins as the common basis of both columns. The dialog identifies those pins and the excluded preview. Each column applies only its named revision, using the same operation that creates an experiment copy. Keeping the current pin or closing the dialog restores the inspection path. An explicit copy starts with review pending. Neither navigation nor a comparison writes a run.
+The model library follows one inspected revision along a dependency path. Opening Compare for a different input uses the current G7 working pins as the common basis of both columns. The dialog identifies those pins and the excluded preview. Each column applies only its named revision, using the same operation that creates an experiment copy. Keeping the current pin or closing the dialog restores the inspection path. An explicit copy starts with review pending. Neither navigation nor a comparison writes a run.
 
 The same repair command now runs the original 12 cases and 16 cases for UX-R1b-01. To isolate this finding after the build, run `node --test --test-name-pattern=UX-R1b-01 tests/repair.mjs`. The new cases exercise both inspection orders, all four pairs of working pins and both cutoffs. On the preceding preview 12 cases showed a wrong amount or date. In four later-cutoff comparisons the values happened to agree and the basis was missing. All 16 now pass, including cancellation, focus return, migration of the offered side and preservation of the saved run. The build, 38 non-browser tests, 9 existing browser journeys and original 12 repairs passed again. This is local Writer verification. Independent recheck remains separate.
 
 ## Local G7 ticket handoff
 
-The Executive's UX-W6 activation at portable checkpoint `8994eb8e8b05dd27ee9370e319cd549577f70301` admits one local handoff for this study under the installed STDO 3.3.2 basis. The original checkpoint `ae8cbedefb50eedda8fa3c9897297427511ccbbf` belonged to the scratch clone in `ux-prototype.OEVb1A9c/parent`. Its App Builder tree matches that portable revision. The [test target decision](../specification/requirements/DECISIONS.md#private-g7-test-target) extends the earlier read-only review solely for a dedicated empty sandbox. The installed STDO Builder owns the test ticket. No managed checkout, publication, decision, build run, deployment or business effect is authorised. The standalone page and ordinary server retain the earlier disabled behaviour.
+The Executive's UX-W6 activation at portable checkpoint `8994eb8e8b05dd27ee9370e319cd549577f70301` admits one local handoff for this study under the installed STDO 3.3.2 basis. The original checkpoint `ae8cbedefb50eedda8fa3c9897297427511ccbbf` belonged to the scratch clone in `ux-prototype.OEVb1A9c/parent`. Its Product tree matches that portable revision. The [test target decision](../specification/requirements/DECISIONS.md#private-g7-test-target) extends the earlier read-only review solely for a dedicated empty sandbox. The installed STDO Builder owns the test ticket. No managed checkout, publication, decision, build run, deployment or business effect is authorised. The standalone page and ordinary server retain the earlier disabled behaviour.
 
 The shared `src/handoff.ts` contract admits inspection, preparation of a saved baseline G7 run and submission with its returned review token. The reducer owns these commands, their correlation, their receipts and the separate confirmation. The browser interpreter posts only to the explicitly enabled loopback target. Opening a review observes the target and may prepare the exact proposed text without creating a ticket. Cancellation leaves the target unchanged. A stale run, mismatched review or uncertain outcome cannot authorise submission. Reopen or inspect the sandbox to obtain the original ticket identity and text. A response from a previous dialog cannot enable a new one.
 
@@ -210,9 +216,9 @@ A structurally valid G7.1 library can contain a run whose trace no longer replay
 
 ## World model stack study
 
-For REQ-MODEL-001 and REQ-UX-001, the [B preview](../README.md#compare-the-two-previews) groups eight peer models into four layers to make relationships easier to inspect. Height expresses grouping only. Execution and authority still come from the underlying process. The interactive SVG and the selected layer’s cards use the same inspected revisions. The camera, selected layer and return path live in memory. The normal page opens the Manager. An initial `#stack` sends the same typed message as **3D stack** after startup.
+For REQ-MODEL-001 and REQ-UX-001, the [B preview](../README.md#compare-the-two-previews) groups eight peer models into four layers to make relationships easier to inspect. Height expresses grouping only. Execution and authority still come from the underlying process. The interactive SVG and the selected layer’s cards use the same inspected revisions. The camera, selected layer and return path live in memory. The normal page opens the model library. An initial `#stack` sends the same typed message as **3D stack** after startup.
 
-Opening a layer uses the existing Manager, its evidence tabs and the same G7 working copy. **Back to 3D stack** restores the camera and focuses that layer. **Exit stack** restores the originating workspace and focus. A changed cutoff survives the return. Saved runs stay unchanged. Navigation can request focus only. For REQ-UX-003, the keyboard theme switch follows the system until the user chooses a palette. Its preference is separate from model storage and stays in the tab if persistence fails.
+Opening a layer uses the existing model library, its evidence tabs and the same G7 working copy. **Back to 3D stack** restores the camera and focuses that layer. **Exit stack** restores the originating workspace and focus. A changed cutoff survives the return. Saved runs stay unchanged. Navigation can request focus only. For REQ-UX-003, the keyboard theme switch follows the system until the user chooses a palette. Its preference is separate from model storage and stays in the tab if persistence fails.
 
 For REQ-RUN-001 and REQ-RUN-002, the [scenario comparison](src/experiment.tsx) gives a saved G7 run a separate working copy. A remains the reference. Saving B records its origin so the pair can be reopened. Build review is unavailable for a fork. These local scenarios are independent of the two source branches used for the UI comparison.
 
@@ -224,7 +230,7 @@ After building, run `node --test tests/stack.mjs tests/theme.mjs tests/experimen
 
 [Explore](../README.md#explore-the-g7-example) starts a separate G7 example for REQ-MODEL-001, REQ-COMPOSE-004 and REQ-UX-001. The [model](src/explore.ts) gives seven entities stable IDs. Both views project the same publications, revisions and calculation. Eight directed links form the map. At 640 pixels and below, a compact list keeps the same entities and inspector available. The inspector also connects the buyer to the payable and the hub to the price. Following the links from either end reaches the same record. G7 identifies the confirmation and G7-PAY the derived calculation.
 
-The [state transition](src/state.ts) keeps the selection, back and forward trail, pins, view, query and sample plan together. The [view](src/explorer.tsx) sends typed messages. Navigation can request focus only. Opening `#explore` defers the model library read until exit. Leaving discards the exploration and restores the original workspace. The tour never edits a model, saves a run or contacts Builder. No persistence policy for future workspaces is decided here.
+The [state transition](src/state.ts) keeps the selection, back and forward trail, pins, view, query and sample plan together. The [view](src/explorer.tsx) sends typed messages. Navigation can request focus only. Opening `#explore` defers the model library read until exit. Leaving discards the exploration and restores the original workspace. The tour never edits a model, saves a run or contacts STDO Builder. No persistence policy for future workspaces is decided here.
 
 The cutoff controls which fixing is eligible. Changing the calendar leaves the price alone. Unknown Monday coverage prevents a due date and review while retaining the amount. Review is a requirement for later action. No approval is observed. See the [coverage and remaining checks](../contracts/preview/COVERAGE.md#explore-the-g7-example).
 

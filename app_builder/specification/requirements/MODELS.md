@@ -1,4 +1,5 @@
-# World Model Manager
+# World Builder
+<a id="world-model-manager"></a>
 
 ## REQ-MODEL-001 Discover and inspect
 
@@ -7,7 +8,7 @@
 
 For every selected or proposed model, follow [teleology, epistemology and ontology](../PRODUCT.md#teleology-epistemology-and-ontology). Show its intended purpose and proposed use side by side. From a decision, reach the material claims, the evidence and authority for each, then the identities, relationships and state changes those claims describe. Follow the path back from any entity to the decisions that depend on it. A material gap must identify the unsupported conclusion and the missing evidence. Retain a partial model for inspection without asserting fitness for the proposed use.
 
-The modeller can locate a model by context, subject or operation, inspect its owner and available revisions, and open the evidence for any published object or algorithm. Show its stable source identity, validity interval, knowledge time, input and output meanings, units, preconditions, laws, declared effects, examples and unresolved facts. Mark absence explicitly. Distinguish observed evidence, supplied assumptions and derived values.
+The modeller can locate a model by category, context, subject or operation, inspect its owner and available revisions, and open the evidence for any published object or algorithm. Show its stable source identity, validity interval, knowledge time, input and output meanings, units, preconditions, laws, declared effects, examples and unresolved facts. Mark absence explicitly. Distinguish observed evidence, supplied assumptions and derived values.
 
 For a [combined operation](COMPOSITION.md#req-compose-003-define-and-reuse-a-combined-operation), show the exposed contract and each contributing operation that the viewer may inspect. Explain any restrictions on evidence without revealing the restricted facts. Return to the exact consumer and the path from which the viewer arrived.
 
@@ -15,6 +16,10 @@ For a [combined operation](COMPOSITION.md#req-compose-003-define-and-reuse-a-com
 
 - **Status** Active
 - **Category** Capability
+
+In World Builder a modeller can define a category or model directly, or use [induction](../PRODUCT.md#what-the-author-is-working-with). For induction, trace the proposed common structure to the observations and examples that support it. Preserve exceptions, conflicting evidence, assumptions and open questions. An inferred pattern remains a proposal until the responsible owner confirms it.
+
+Defining a category states what its members have in common. Creating a model instance identifies the particular subject, purpose, evidence and revision. The modeller can maintain either without creating an application. Changing a category leaves existing model identities, algorithms and consumer selections intact.
 
 A modeller can draft a model or derive a revision from an identified publication, change a contract, attach evidence, exercise an example and compare the proposed result with its predecessor. Show additions, removals, changed meanings and downstream consumers. The modeller can discard the draft or submit it to the configured model workflow. Show the submission and its checks separately from publication. If a workflow is unavailable, explain what is missing and retain the draft.
 
@@ -37,7 +42,7 @@ A new publication leaves existing selections pinned. Show which applications and
 - **Status** Active
 - **Category** Constraint / Guarantee
 
-**Invariant.** Changing the domain requires only different model definitions. World Model Manager, App Builder and the runtime must use the same authoring, simulation, comparison and pinned replay behaviour. They must work with a model that has no price, currency, settlement calendar, risk assessment, approval or resource allocation. They must contain no domain-specific types, rules or formatting, including optional features and defaults.
+**Invariant.** Changing the domain requires only different model definitions. World Builder, App Builder and the runtime must use the same authoring, simulation, comparison and pinned replay behaviour. They must work with a model that has no price, currency, settlement calendar, risk assessment, approval or resource allocation. They must contain no domain-specific types, rules or formatting, including optional features and defaults.
 
 For each measure, show its name, meaning, owning model and revision, unit or scale, evidence, algorithm and inputs, constraints, permitted effects and comparison rules. Follow references to other peer revisions explicitly. The application pins those revisions and mappings. A category, label or matching representation supplies no rule or conversion.
 

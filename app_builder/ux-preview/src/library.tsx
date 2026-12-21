@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Boxes, Braces, CalendarDays, ChartNoAx
   CheckCircle2, ChevronRight, CircleHelp, Coins, Compass, Cpu, FileCheck2, FilePenLine, Files,
   FolderPen, GitCompareArrows, GitFork, Layers3, LockKeyhole, Maximize2,
   Menu, Network, PanelTop, Pencil, Plus, Search, Shapes, Target, UserRoundCheck, Waypoints } from 'lucide-react'
+import { productName } from './brand.ts'
 import { ThemeToggle } from './theme.tsx'
 import type { Key, Pin, Plan, Publication } from './contracts.ts'
 import { pinFor } from './contracts.ts'
@@ -23,9 +24,9 @@ export function Header({s,send}:Props){
       <path fill="#5236d3" d="M2 22 18 30 34 22 34 27 18 35 2 27Z"/>
       <path fill="#866df4" d="M2 14 18 22 34 14 34 19 18 27 2 19Z"/>
       <path fill="#6145e7" d="M2 10 18 2 34 10 18 18Z"/>
-    </svg>STDO</div>
+    </svg>{productName}</div>
     <nav className="surfaces" aria-label="Workspace">
-      <button aria-current={s.page==='models'?'page':undefined} onClick={()=>send({type:'manager'})}><Shapes/><span>World Model <span className="long">Manager</span></span></button>
+      <button aria-current={s.page==='models'?'page':undefined} onClick={()=>send({type:'manager'})}><Shapes/>World Builder</button>
       <button aria-current={s.page==='builder'?'page':undefined} onClick={()=>send({type:'builder'})}><PanelTop/>App Builder</button>
     </nav>
     <div className="head-end"><span className="local"><i/>Local preview</span>
@@ -259,7 +260,7 @@ export function Manager({s,send}:Props){
     {s.returnId&&<button className="text back" onClick={()=>send({type:'builder'})}><ArrowLeft/>Return to G7 · {s.projection}</button>}
     <div className="world-manager-row">
       <div className="crumb"><Layers3/>Model library <ChevronRight/> {m.group} <ChevronRight/><span>{m.id}</span></div>
-      <a id="world-manager" href="#world"><Network/>World Builder<ArrowRight/></a>
+      <a id="world-manager" href="#world"><Network/>Open world editor<ArrowRight/></a>
     </div>
     <div className="heading-row">
       <div className="subject"><Glyph id={m.key}/><div>

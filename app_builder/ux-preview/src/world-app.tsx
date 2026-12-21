@@ -92,7 +92,7 @@ export function WorldApps(){
     <header>
       <div><Boxes/>App Builder</div>
       <ThemeToggle/>
-      <a className="btn" id="world-app-home" href="#world"><Globe2/>World Builder</a>
+      <a className="btn" id="world-app-home" href="#world"><Globe2/>World editor</a>
     </header>
     <main className="world-apps" aria-labelledby="world-apps-heading">
       <div className="world-app-head">
@@ -105,7 +105,7 @@ export function WorldApps(){
       {!library.apps.length&&!library.error&&<article className="world-app">
         <h3>Your first draft</h3>
         <p>Save a world with at least one output, then choose Use in App Builder.</p>
-        <a href="#world">Open World Builder<ChevronRight/></a>
+        <a href="#world">Open world editor<ChevronRight/></a>
       </article>}
       {library.apps.map(draft=><WorldApp key={draft.id} draft={draft} library={library} refresh={refresh}/>)}
       <a href="#">Return to workspace<ChevronRight/></a>

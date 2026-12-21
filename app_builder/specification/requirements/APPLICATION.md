@@ -5,7 +5,7 @@
 - **Status** Active
 - **Category** Capability
 
-The author can state the outcome and intended users, select multiple model revisions, choose their algorithms, bind starting inputs, and connect outputs to subsequent steps. Show ordered steps, parallel branches, joins, conditions, terminal outcomes and declared effects. Let the author inspect a step from its source or its consumers, edit the flow and save, duplicate or reopen an incomplete revision. Removing a selection must identify broken connections.
+In App Builder the author can state the outcome and intended users, select multiple model revisions, choose their algorithms, bind starting inputs, and connect outputs to subsequent steps. Show ordered steps, parallel branches, joins, conditions, terminal outcomes and declared effects. Let the author inspect a step from its source or its consumers, edit the flow and save, duplicate or reopen an incomplete revision. Removing a selection must identify broken connections.
 
 ## REQ-FLOW-002 Validate the meaning of connections
 

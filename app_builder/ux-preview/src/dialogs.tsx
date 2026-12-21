@@ -131,10 +131,11 @@ export function Dialog({s,send}:Props){
       {modal==='map'&&<Diagram s={s} send={send} expanded/>}
       {modal==='build'&&<BuildReview s={s} send={send}/>}
       {modal==='help'&&<>
-        <h3>World Model Manager</h3><p>These eight synthetic models describe one gas delivery. Published means available in the sample catalogue. All times are UTC on 6 March 2026 unless marked otherwise.</p>
+        <h3>World Builder</h3><p>Inspect the model library or open the world editor to create and test a model. These eight sample models describe one gas delivery. Published means available in the sample catalogue. All times are UTC on 6 March 2026 unless marked otherwise.</p>
         <p>Use ⌘ K or Ctrl K to search. Inspect the fixing evidence, compare the two cutoffs, then try revision B in a copy. Escape closes a dialog.</p>
         <h3>Local workspace</h3><p>This preview stores up to 100 drafts and 100 runs in this browser per address. Keep one tab open for edits. Use fictional data only. {s.handoff?'Build review can create one ticket in a local test target. No build or payment will run.':'No workflow, payment or live trading system is connected.'}</p>
-        <h3>App Builder</h3><p>Switch views to test a service, manual preparation, reduced capacity or a lost response. Only Run &amp; save and checking the simulated decision record store a trace.</p></>}
+        <h3>App Builder</h3><p>Assemble an application from selected model operations. Switch views to test a service, manual preparation, reduced capacity or a lost response. Only Run &amp; save and checking the simulated decision record store a trace.</p>
+        <h3>STDO Builder</h3><p>This separate application handles authorised delivery requests. Reviewing a plan alone sends nothing.</p></>}
       {(modal==='discard'||modal==='delete')&&<>
         <p>{modal==='delete'?'Delete the saved draft and any unsaved changes? The sample publication remains intact.':'The previous saved version will remain available.'}</p>
         <div className="dialog-actions"><button className="btn" onClick={()=>send({type:'close'})}>Keep editing</button>

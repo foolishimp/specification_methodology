@@ -82,7 +82,7 @@ const models:Entry[]=[
     condition:'Both branches join on G7. Resource and review controls must hold.',
     law:'Share the delivery, derive amount and date, check capacity and hand off to a separate reviewer. Stop at missing evidence or a blocked control.',
     output:'Proposed USD payable, date and review state',failure:'A gap in a required input blocks dependent work. The remaining path stays visible.',
-    effects:'Local simulation only. No trade or Builder request.',inputsFrom:['amount','compute','lock','review']}
+    effects:'Local simulation only. No trade or STDO Builder request.',inputsFrom:['amount','compute','lock','review']}
 ]
 
 export const allKeys = models.map(m=>m.key)

@@ -1,33 +1,36 @@
-# STDO App Builder
+# Multiverse
+<a id="stdo-app-builder"></a>
 
 [Goals](GOALS.md) · [Intent](INTENT.md) · [Requirements](requirements/README.md) · [Build register](requirements/DECISIONS.md) · [Use cases](requirements/USE_CASES.md) · [Project frame](REFERENCE_FRAME_BASIS.md)
 
-STDO App Builder lets a process owner **define, simulate and commission an application for work performed by people, machines or both**. An application includes the procedures people follow, the software they use, the work performed automatically and the controls that govern the whole process.
+**Multiverse** lets people build world models and use them together. A model can answer a question in its own right. Assembling an application is one specific use of those models.
 
-The author composes **algorithms from peer world models**. They can examine the same work through different hierarchies, define a new operation across several models and reuse the result as part of a larger whole. This lets an owner ask whether a set of individually sound decisions will work together.
+**World Builder** is the general workspace for modelling. A modeller can define a category or a particular model directly, or infer common structure from evidence and examples. Both are useful without an application. The modeller can inspect sources and algorithms, test examples, compare revisions, compose peers, identify affected consumers and propose a revision for publication. Only the owning workflow can confirm publication.
+
+**App Builder** is the workspace for assembling an application. An author selects exact model revisions, connects their operations and specifies the work people and machines perform. The application includes procedures, software, automated work and controls. An operator can simulate alternatives. An authorised owner can review what would be built, commission it and follow the resulting work.
 
 **Domain measures belong to world models.** Pricing is one feature a model in a category can offer. A peer model can supply any other measure. Each model owner defines the measure and its behaviour in a specific revision. Categories help people find models. Membership grants no behaviour, compatibility or authority.
 
-The central object is an **application revision**. It brings together the intended outcome, exact model and algorithm revisions, mappings, process, relationships that affect behaviour, rules, computational requirements and proposed way of performing the work. A saved change to that definition preserves its predecessor. A view refers to a revision. The owner can compare alternatives and trace each decision to its source before asking for a build.
+World Builder preserves the identity of each model and its revisions. In App Builder, the author works on an **application revision**. It brings together the intended outcome, exact model and algorithm revisions, mappings, process, relationships that affect behaviour, rules, computational requirements and proposed way of performing the work. A saved change to that definition preserves its predecessor. A view refers to a revision. The owner can compare alternatives and trace each decision to its source before asking for a build.
 
 ## Boundary
 
-STDO App Builder owns application authoring, revision history, experiments and build requests. This Product defines these terms within `urn:stdo-app-builder:bounded-context:main` under the [selected definition](../stdo_app_builder.json). Source owners retain authority over their publications. Policy owners decide which rules apply. The person authorised to commission a build may differ from the application author or a person authorised to act in the modelled process.
+Multiverse owns model and application authoring, revision history, experiments and build requests. This Product defines these terms within `urn:stdo-app-builder:bounded-context:main` under the [selected definition](../stdo_app_builder.json). Source owners retain authority over their publications. Policy owners decide which rules apply. The person authorised to commission a build may differ from the application author or a person authorised to act in the modelled process.
 
-STDO owns the general rules for world models, executable operations, composition, hierarchy and realisation. [The Method walkthrough](../STDO_ANSWERS.md) traces their application here. App Builder owns how a person discovers the available contracts, makes choices, examines consequences and obtains evidence. When a required rule or binding is missing, the author can identify the gap and its owner.
+STDO owns the general rules for world models, executable operations, composition, hierarchy and realisation. [The Method walkthrough](../STDO_ANSWERS.md) traces their application here. Multiverse owns how a person discovers the available contracts, makes choices, examines consequences and obtains evidence. When a required rule or binding is missing, the author can identify the gap and its owner.
 
-**World Model Manager, App Builder and the execution framework are domain neutral.** Each domain’s types, units, rules, algorithms and display conventions live entirely in the owning model contracts. Adding or changing a measure requires no change to either interface or the shared framework. They embed no domain behaviour, even as an option or default. This includes pricing, currency, settlement calendars, risk rules, approval processes and resource policies. [The measure invariant](requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) applies from authoring through a pinned rerun.
+**World Builder, App Builder and the shared modelling framework are domain neutral.** Each domain’s types, units, rules, algorithms and display conventions live entirely in the owning model contracts. Adding or changing a measure requires no change to either interface or the shared framework. They embed no domain behaviour, even as an option or default. This includes pricing, currency, settlement calendars, risk rules, approval processes and resource policies. [The measure invariant](requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) applies from authoring through a pinned rerun.
 
-**World Model Manager** lets a modeller inspect sources, evidence, published objects, algorithms, laws and examples. They can draft and exercise a revision, compare it with its predecessor, see affected consumers and request publication through the configured workflow. Only the owning workflow can confirm publication.
-
-**App Builder** lets an author compose a process from those publications. An operator can exercise it under different conditions. The owner can inspect a revision and its evidence, request a build and follow the resulting work. From either view a person can trace a result to the same source revision and return to the affected operation.
+**STDO Builder** is a separate, existing application. It executes authorised delivery work and records its results. Multiverse can hand work to it. A modeller can study the running program as a subject without acquiring permission to run it. The independent STDO World Model describes the Method. Multiverse neither imports that model nor equates it with the running application.
 
 ## What the author is working with
 
 | Term | Meaning |
 |---|---|
 | World model | A bounded account of a domain for a purpose. A selection identifies what the account can explain, how its claims are supported, what exists and how those things relate, with the source owner, context, publication, revision and limits of use. |
-| Category | A way of classifying the knowledge or behaviour a model supplies. A model can participate in more than one category. |
+| Induction | Inferring a candidate category or model from evidence and examples. The modeller traces common patterns to their sources, identifies possible entities and relationships, and records exceptions, assumptions and uncertainty. |
+| Category | A classification the modeller defines to organise models by the knowledge or behaviour they supply. A model can belong to several categories. |
+| Model instance | A particular model with its own identity, purpose, context, evidence and revisions. A category alone supplies none of those facts. |
 | Measure | A named property with a defined meaning and a unit or scale. The owning revision states how to observe or derive it, what evidence supports it and which comparisons are meaningful. |
 | Domain algorithm | A model's named operation with declared inputs, preconditions, outputs, failure cases and effects. Its behaviour can be expressed as a human procedure, calculation, rule or other defined method. |
 | Composition | A set of operations connected by explicit mappings, with a declared result, assumptions, stopping conditions and effects. A published composition can itself supply an operation. |
@@ -38,7 +41,7 @@ STDO owns the general rules for world models, executable operations, composition
 | Overlay | The application of identified rules from a model or policy to a particular scope, with conditions, authority and required evidence. |
 | Realisation | The selected procedures and algorithms for the work, together with the people, equipment, services and other resources that can perform it. |
 | Toy run | A bounded experiment on a revision, scenario and assumptions. Its trace explains values, events, waits, resource use and outcomes. |
-| Build request | The owner's instruction to submit an exact reviewed revision with its evidence, target and permitted effects to Builder. |
+| Build request | The owner's instruction to submit an exact reviewed revision with its evidence, target and permitted effects to STDO Builder. |
 
 ## Teleology, epistemology and ontology
 
@@ -112,10 +115,10 @@ The process defines the outcome. Its operating model explains how work can progr
 
 The reviewed definition describes the intended deliverables, including software, human procedures, handovers, controls, recovery instructions and checks where applicable. It identifies the target workflow and outstanding evidence. One installed STDO Builder executes the configured model and application workflows, records work and checks, and routes decisions to their owners. Unsupported work stays visible and unavailable. A simulation can neither publish a model nor commission work.
 
-App Builder operates in a private project workspace with a verified installation. People can reopen definitions, inspect run records, observe Builder work and review failures locally. Supersession preserves earlier revisions and evidence. Retirement withdraws a revision from new use and identifies affected consumers. Removing the installation leaves authored work readable.
+Multiverse operates in a private project workspace with a verified installation. People can reopen definitions, inspect run records, observe STDO Builder work and review failures locally. Supersession preserves earlier revisions and evidence. Retirement withdraws a revision from new use and identifies affected consumers. Removing the installation leaves authored work readable.
 
 The Product stops at authoring, simulation and governed handoff with work tracking. Operating a live organisation, issuing financial instructions, determining legal compliance, publishing a release and deploying the resulting application belong to their respective owners.
 
 ## Reference frame authority
 
-The Product owner decides the project frame and the specification through Builder. The requested UX method applies to both surfaces. Design records how it is realised and evaluated before either surface changes Product truth. The [industry cases](requirements/USE_CASES.md) exercise this boundary. Their terms, policies and numbers belong to the cases that select them.
+The Product owner decides the project frame and the specification through STDO Builder. The requested UX method applies to both surfaces. Design records how it is realised and evaluated before either surface changes Product truth. The [industry cases](requirements/USE_CASES.md) exercise this boundary. Their terms, policies and numbers belong to the cases that select them.

@@ -202,7 +202,7 @@ export function update(state:State,m:Msg):Transition {
     }
     case 'close':
       if(s.modal==='build'&&s.handoff){
-        if(s.handoff.request?.action==='submit')return fail('Checking whether Builder created the ticket. Please wait for the result.')
+        if(s.handoff.request?.action==='submit')return fail('Checking whether STDO Builder created the ticket. Please wait for the result.')
         return close({handoff:{id:s.handoff.id}})
       }
       if(s.modal==='edit'&&s.draftChanged)return done({modal:'discard'},'dialog-title')

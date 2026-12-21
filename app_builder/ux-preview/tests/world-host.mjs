@@ -31,9 +31,9 @@ const named=async(p,name)=>{
   await p.fill('#world-purpose','Inspect delivery evidence')
   await p.click('#world-apply')
 }
-test('A blank world opens from Manager, survives a revision and warns before replacement',async t=>{
+test('A blank world opens from the model library, survives a revision and warns before replacement',async t=>{
   const p=await open(t,{hash:''})
-  await p.click('#world-manager')
+  await p.getByRole('link',{name:'Open world editor'}).click()
   await named(p,'Blank test')
   await p.click('#world-new')
   await p.click('#world-keep')
@@ -90,6 +90,7 @@ test('An unknown on-disk record stays untouched and visible as a write refusal',
 for(const [width,colorScheme] of [[390,'dark'],[320,'light']]){
   test('Touch revision and app selection at '+width,async t=>{
     const p=await open(t,{width,colorScheme,hash:'#canvas'})
+    assert.equal(await p.locator('#world-canvas').getAttribute('aria-label'),'World editor')
     await p.tap('#world-canvas')
     await p.tap('#world-sample')
     await p.tap('#world-sample-settlement')

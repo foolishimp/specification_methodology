@@ -1,10 +1,11 @@
-# What STDO already answers for App Builder
+# What STDO already answers for Multiverse
+<a id="what-stdo-already-answers-for-app-builder"></a>
 
 [Product boundary](specification/PRODUCT.md#boundary) · [Demonstration](specification/requirements/TRADE.md) · [Build register](specification/requirements/DECISIONS.md)
 
-**The design can proceed from published STDO rules.** STDO defines how meaning is established, how operations can compose, what a transformation must preserve and how a realisation is justified. A model owner supplies a particular operation. A policy owner decides who may use it and under what conditions. App Builder lets a person assemble those choices, exercise them and inspect the evidence.
+**The design can proceed from published STDO rules.** STDO defines how meaning is established, how operations can compose, what a transformation must preserve and how a realisation is justified. A model owner supplies a particular operation. A policy owner decides who may use it and under what conditions. In World Builder a modeller can describe a model directly or infer its structure from evidence. App Builder draws on those models to assemble an application.
 
-This is a reading of the [selected Method](stdo_app_builder.json) for the [App Builder project frame](specification/REFERENCE_FRAME_BASIS.md#project-configuration). The source links identify the installed STDO 3.3.2 release. The examples are proposed consumer checks. They confer no decision, publication or execution authority.
+This is a reading of the [selected Method](stdo_app_builder.json) for the [Multiverse project frame](specification/REFERENCE_FRAME_BASIS.md#project-configuration). The source links identify the installed STDO 3.3.2 release. The examples are proposed consumer checks. They confer no decision, publication or execution authority.
 
 ## Teleology → epistemology → ontology
 
@@ -105,6 +106,6 @@ The bounded simulation is App Builder's proposed way to exercise a scenario. I f
 
 - **STDO Method.** T-021 asks the owner to check this reading, including how the three questions apply to each model and composition. The remaining question is whether the profiles prescribe a common contract connecting a publication to an executable operation and its evidence, or whether particular bindings supply that detail.
 - **Model, policy and target owners.** Supply the particular operations, admissible mappings, allocation rules, limits, decision rights, supported actions and proof of completion. See [R02](specification/requirements/DECISIONS.md#r02-when-is-a-combined-operation-a-reusable-model), [R03](specification/requirements/DECISIONS.md#r03-how-much-evidence-is-enough-to-commission-work) and [R04](specification/requirements/DECISIONS.md#r04-can-a-lost-reply-cause-a-second-request).
-- **App Builder.** Show the source, operation, mappings, evidence and missing authority in both views. Exercise the [two views of G7](specification/requirements/TRADE.md#inspect-the-same-work-twice) and show exactly what a proposed Build would request. Its UX must distinguish inspecting an operation, trying it with simulated responses and asking the target to act.
+- **Multiverse.** Show the source, operation, mappings, evidence and missing authority in both workspaces. Exercise the [two views of G7](specification/requirements/TRADE.md#inspect-the-same-work-twice) and show exactly what a proposed Build would request. Its UX must distinguish inspecting an operation, trying it with simulated responses and asking the target to act.
 
 The source links are pinned to the release selected for this consumer. Use the verified installation in the [project guide](README.md#working-in-a-checkout) to resolve the member before the section fragment. Recheck these answers on a change of Method, adopted profile or material model contract.

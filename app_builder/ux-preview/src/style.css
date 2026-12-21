@@ -334,7 +334,9 @@ dialog::backdrop{background:#16173059;backdrop-filter:blur(3px)}
  .head-end{gap:8px}
 }
 @media(max-width:780px){
- .brand,.local,.surfaces .long,.legend .mono{display:none}
+ .local,.legend .mono{display:none}
+ .brand{padding-right:10px;font-size:18px;gap:6px}
+ .brand svg{width:24px;height:24px}
  .surfaces{margin-left:4px;gap:22px}
  .columns,.builder{grid-template-columns:minmax(0,1fr)}
  .builder .controls{grid-row:1}
@@ -351,6 +353,14 @@ dialog::backdrop{background:#16173059;backdrop-filter:blur(3px)}
  .example{grid-row:1}
  .heading-row{margin-bottom:12px}
  .legend{margin-top:10px}
+}
+@media(max-width:720px){
+ .masthead,.workspace{--top:87px}
+ .masthead{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:48px 1fr}
+ .brand{padding-right:0;border:0}
+ .masthead .surfaces{grid-row:2;grid-column:1/-1;margin:0}
+ .masthead .surfaces button{flex:1;font-size:14px}
+ .masthead .head-end{grid-column:3;grid-row:1}
 }
 @media(max-width:560px){
  :root{--top:54px}

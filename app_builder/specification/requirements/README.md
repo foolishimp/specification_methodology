@@ -4,10 +4,10 @@ These requirements decompose the [Product](../PRODUCT.md) under the [intent](../
 
 | Task | Deciding requirements | What a person can check |
 |---|---|---|
-| Prepare models | [World Model Manager](MODELS.md) | Where a field came from, who can change it and which applications depend on it |
+| Define categories and models | [World Builder](MODELS.md) | Which structure was inferred from evidence or specified directly, what remains uncertain and who owns each model |
 | Compose peer models | [Composition and hierarchy](COMPOSITION.md) | Which operations are shared, when a higher level adds behaviour and how a composition becomes reusable |
 | Assess risk | [Exposure and response](COMPOSITION.md#req-risk-001-assess-and-reassess-exposure) | Which commitments are exposed and what risk remains after a response |
-| Define the process | [Composition and computation](APPLICATION.md) | How operations connect, who performs them and where each constraint applies |
+| Assemble an application in App Builder | [Composition and computation](APPLICATION.md) | How operations connect, who performs them and where each constraint applies |
 | Account for added work | [Concern overlays](APPLICATION.md#concern-overlays) | Which rule requires each control and what new obligations it creates |
 | Experiment and build | [Runs and handoff](DELIVERY.md) | Which work waits or fails, how it recovers and exactly what a build will use |
 | Use either surface | [Interaction guarantees](UX.md) | Every change has a lawful action, a visible result and a way to recover |

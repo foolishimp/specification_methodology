@@ -11,7 +11,7 @@
 - triaged_at: not triaged
 - priority: not assigned
 - created_at: 2026-12-20T16:46:44+11:00
-- updated_at: 2026-12-20T16:46:44+11:00
+- updated_at: 2026-12-20T17:00:06+11:00
 - intake_source: Jim to the reviewer's session on 20 Dec 2026, quoted under Authority.
 - affected_boundary: App Builder source, its local preview and its managed ticket branch
 - links: [the request this review serves](261220-135643-6e41-i-want-to-build.md) · [Executive handoff naming the QA team](../../comments/codex/20261220T163034_HANDOFF_executive-ux.md)
@@ -287,3 +287,64 @@ Whether these are the right requirements, which is the owner's judgment.
 Results bind to the copies above. A changed file needs a fresh reading. I
 can recheck a repair that I did not design. Hand me the changed subject by
 commit or by checksum list.
+
+## Recheck 1 · 2026-12-20T17:00:06+11:00
+
+Everything above this heading is the original report, SHA-256
+`73d4d134cd2face44a80c3a6ba98db921ed90a376c256f991bf411ee6ea24a0f`, held at
+parent commit `c161eecc5`. Only `updated_at` changed. The original results
+stand on the original subject. These are my results on the subjects the
+Executive named, plus two later commits that carry the F3 and F5 changes. I
+designed none of the repairs.
+
+| Finding | Subject | Result now | What remains |
+|---|---|---|---|
+| F1 | `8994eb8e8b05dd27ee9370e319cd549577f70301` | satisfied for Product source | Review evidence kept only in scratch. Severity 4. |
+| F2 | `c161eecc5e86ac32ca91d85f55118d3d1c35aa08` | trace satisfied, reading still indeterminate | The owner's reading and his view of the assessment. |
+| F3 | `1025053ffbec437770c03d0d6d4d853386be248f` | satisfied | Nothing. |
+| F4 | `8994eb8e8b05dd27ee9370e319cd549577f70301` | satisfied for shared settings | The isolated branch keeps the workaround, by recorded disposition. |
+| F5 | `aee1559f24a83d89137b35bdc612a16699f73893` | satisfied for unverifiable runs | One lesser case. Severity 5. |
+
+**F1.** The commit holds 64 files and `app_builder` tree
+`4be9417898cf641641fec6ee984b008c63c4f1d2`. Of the 81 files in my third
+copy, 61 are identical in the commit, 2 were edited after my copy (README
+and the Executive handoff) and 18 are local installation or generated
+output that `.gitignore` excludes. The commit is on local `main` only,
+which is the owner's standing choice. Remaining: the committed posts cite
+evidence by path under the scratch folder
+`app-builder-bootstrap/ux-prototype.OEVb1A9c/`, for example
+`managed/documentation-check.json`, `review-r1/expectations.md` and
+`worker-ux/SHA256SUMS`. Those files are in no history. Closes when evidence
+that a recorded result depends on survives a tidy of that folder.
+
+**F2.** R16 now records the working interpretation and says the owner's
+reading remains open. The assessment exists for owner review and says
+plainly that it follows the preview. The finding stays open for one thing:
+Jim's reading of "it", and whether the assessment meets his "evaluate it".
+Its author is the delivery Writer. I have not evaluated the method myself.
+
+**F3.** `ux-preview/DESIGN.md` now reads "proposes DESIGN_MODULE and UX.
+Owner acceptance is unconfirmed."
+
+**F4.** Shared `.stdo-builder/settings.json` has no machine path and selects
+`sdlc-work` and `sdlc-evaluation`. The managed clone's ticket branch is
+unchanged at `8973101` and still carries `4ee1d98`. One consequence to keep
+in view: with the default roles, a managed run from the shared checkout on
+this Mac meets T-022 until T-022 is repaired.
+
+**F5.** I reran my reproduction on an extract of the commit with an
+in-memory store. After one altered run step the storage state is `limited`,
+the draft is readable, a save is refused with a message and **Restore
+writing** is offered. After restore the state is `ok`, the draft is kept,
+the unverified run leaves the active library, the archive key holds the
+original bytes exactly and a new draft saves. The type check exits 0 and
+46 of 46 Node tests pass. Remaining: a library in which one draft no longer
+fits the draft shape still reads as `off`, with 0 drafts shown and no
+restore, while both drafts' bytes stay stored. I tried an unknown field and
+a title of 81 characters, each beside one sound draft. The design page
+states this limit: "Unrecognised formats and structurally invalid libraries
+still disable writes." It is the same loss of sight from a rarer trigger.
+
+**Not rechecked.** The browser suite. The new test-target handoff
+(`src/handoff.ts`, `src/review.ts` and the uncommitted `bridge.mjs`), which
+I have not read.

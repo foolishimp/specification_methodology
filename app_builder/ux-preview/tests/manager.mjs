@@ -54,7 +54,7 @@ test('Gas settlement links purpose, supporting assumption and entities to the sa
   assert.match(contract,/proposed gas payable.*independent review/i)
   assert.match(contract,/Both branches join on G7/)
   assert.match(contract,/Proposed USD payable, date and review state/)
-  assert.match(contract,/Local simulation only.*No trade or Builder request/)
+  assert.match(contract,/Local simulation only.*No trade or STDO Builder request/)
   assert.deepEqual(await p.locator('.details .source').allTextContents(),[
     'Obligations Rev A','Batch capacity Rev A','Case locking Rev A','Human review Rev A'
   ])

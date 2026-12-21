@@ -1,8 +1,11 @@
-# From world models to a working application
+# Build world models and assemble applications
+<a id="from-world-models-to-a-working-application"></a>
 
 ## Purpose
 
-Let the people who understand an outcome define how an organisation achieves it. They choose algorithms from independently owned world models, compose them into larger capabilities, decide which work people and machines perform, and explore how the whole process behaves before commissioning an application.
+Multiverse lets people build and test an account of the world they need to understand. A modeller can define categories and individual models directly or infer shared structure from evidence and examples. They can compare or combine models in World Builder without committing to an application.
+
+When the purpose is to assemble an application, an author uses App Builder to select algorithms from independently owned models, decide which work people and machines perform, and explore how the whole process behaves before commissioning it.
 
 An owner should be able to ask “Why can each team meet its promise alone but the organisation cannot meet both?”, “What risk remains after this intervention?” and “Who can decide what happens next?” and trace each answer to the same application revision.
 
@@ -17,4 +20,4 @@ An owner should be able to ask “Why can each team meet its promise alone but t
 
 ## Constraints
 
-Keep meaning, evidence and authority with their owners. Make uncertainty and conflicting obligations visible. Preserve the distinction between an observed fact, an assumption and a simulated result. A toy run has no authority to act on a person or a live system. Use STDO's UX method for both authoring surfaces and one underlying STDO Builder for model work and application delivery.
+Keep meaning, evidence and authority with their owners. Make uncertainty and conflicting obligations visible. Preserve the distinction between an observed fact, an assumption and a simulated result. A toy run has no authority to act on a person or a live system. Use STDO's UX method for both workspaces. Hand authorised delivery work to the separately installed STDO Builder application.

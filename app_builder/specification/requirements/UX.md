@@ -5,7 +5,7 @@
 - **Status** Active
 - **Category** Constraint / Guarantee
 
-Opening an algorithm from a process must reveal the same identified model revision and a return path to the selected step. Show confirmed changes consistently wherever the changed record is used. Consumers pinned to an earlier revision retain it and can inspect the difference. Distinguish local navigation, unsaved drafts, pending actions and confirmed records. Only an admitted typed action on the owning contract can change a record. Missing authority, a stale revision, an invalid payload or an absent action must leave it unchanged and explain the next available step.
+Opening an algorithm from a process in App Builder must reveal the same identified model revision in World Builder and a return path to the selected step. Show confirmed changes consistently wherever the changed record is used. Consumers pinned to an earlier revision retain it and can inspect the difference. Distinguish local navigation, unsaved drafts, pending actions and confirmed records. Only an admitted typed action on the owning contract can change a record. Missing authority, a stale revision, an invalid payload or an absent action must leave it unchanged and explain the next available step.
 
 When a shared operation is reached through more than one hierarchy, keep the current path visible. Explain whether a proposed edit changes this view, a use of the operation or its published source. Show affected consumers before an authorised change. Restoring focus after navigation must not reissue a consequential command.
 
@@ -21,7 +21,7 @@ For every consequential action show the subject and the action's identity. Disti
 - **Status** Active
 - **Category** Capability
 
-Every action, including connecting steps, inspecting evidence, comparing runs and responding to Builder, must work from the keyboard. Provide a structured reading order and a list equivalent for spatial flows. Give controls accessible names and visible focus. Announce changes and blocking reasons in text, move focus predictably on navigation and restore it on return. Use WCAG AA contrast and never use colour alone to convey state.
+Every action, including connecting steps, inspecting evidence, comparing runs and responding to STDO Builder, must work from the keyboard. Provide a structured reading order and a list equivalent for spatial flows. Give controls accessible names and visible focus. Announce changes and blocking reasons in text, move focus predictably on navigation and restore it on return. Use WCAG AA contrast and never use colour alone to convey state.
 
 ## REQ-UX-004 Prove interaction behaviour
 

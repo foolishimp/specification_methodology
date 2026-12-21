@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {pageTitle,productName} from './src/brand.ts'
 import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {createServer} from 'node:http'
 import {fileURLToPath} from 'node:url'
@@ -10,7 +11,7 @@ const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>World Model Manager · STDO</title>
+<title>${pageTitle('World Builder')}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23644ae2'/%3E%3Cpath d='M5 12 16 6 27 12 16 18ZM5 17 16 23 27 17M5 22 16 28 27 22' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
 <style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900;font-display:swap}${css}</style>
 </head><body><div id="root"></div><script>${files.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`
@@ -56,5 +57,5 @@ if(serve){
       res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'}).end(JSON.stringify(receipt))
     }catch{return reject(500)}
   })
-  server.listen(port,'127.0.0.1',()=>console.log('STDO preview at http://127.0.0.1:'+server.address().port+'/'))
+  server.listen(port,'127.0.0.1',()=>console.log(productName+' preview at http://127.0.0.1:'+server.address().port+'/'))
 }

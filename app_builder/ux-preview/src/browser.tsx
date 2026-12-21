@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react'
+import { pageTitle } from './brand.ts'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { Canvas } from './canvas-view.tsx'
@@ -19,6 +21,9 @@ let visits=0
 let worldDirty=false
 const changedWorld=(dirty:boolean)=>{worldDirty=dirty}
 function Workspace({s,send}:Props){
+  const assembly=!worldRoute&&!s.canvas&&!s.explore&&!s.stack&&s.page==='builder'
+  const title=pageTitle(worldRoute?.hash==='#apps'?'World drafts · App Builder':assembly?'App Builder':'World Builder')
+  useLayoutEffect(()=>{document.title=title},[title])
   if(worldRoute?.hash==='#apps')return <WorldApps/>
   if(worldRoute)return <WorldHost key={worldRoute.visit} sourceId={worldRoute.hash.split('/')[1]}
     onExit={leaveWorld} onDirty={changedWorld} onRevision={showRevision}/>
@@ -69,7 +74,7 @@ async function handoff({id,request}:ReviewCmd){
     receipt=Receipt.parse(await response.json())
     if(!response.ok&&['ready','available','submitted'].includes(receipt.state))throw Error('Invalid status')
   }catch{
-    receipt={state:'unknown',message:'No verified reply from Builder. Check the sandbox for an existing ticket before continuing.'}
+    receipt={state:'unknown',message:'No verified reply from STDO Builder. Check the sandbox for an existing ticket before continuing.'}
   }
   reply(receipt)
 }
@@ -149,7 +154,6 @@ function displayWorld(hash:string,fromApps=false){
   const focus=document.activeElement?.closest('.world-app')?.id||
     (back==='#apps'?'world-apps-heading':state.canvas?'world-canvas':'world-manager')
   worldRoute={hash,back,focus,visit:++visits}
-  document.title=(hash==='#apps'?'World drafts · App Builder':'World Builder')+' · STDO'
   flushSync(()=>root.render(<Workspace s={state} send={send}/>))
   window.scrollTo(0,0)
 }
@@ -162,7 +166,6 @@ function leaveWorld(app?:string){
   worldRoute=undefined
   if(hash==='#apps')displayWorld(hash)
   else{
-    document.title='World Model Manager · STDO'
     if(!state.canvas&&!state.explore&&state.storage==='reading')send({type:'start'})
     else flushSync(()=>root.render(<Workspace s={state} send={send}/>))
   }
@@ -187,7 +190,6 @@ function route(){
     displayWorld(hash,fromApps)
     return
   }
-  document.title='World Model Manager · STDO'
   if(leavingWorld&&!hash&&state.canvas){
     history.replaceState(null,'','#canvas')
     flushSync(()=>root.render(<Workspace s={state} send={send}/>))

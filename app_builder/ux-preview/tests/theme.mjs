@@ -92,7 +92,7 @@ test('Dark palette contrast sample includes both workspaces and dialogs',async t
     assert.deepEqual(result.violations.flatMap(v=>v.nodes.map(n=>[n.target,n.failureSummary])),[],name)
     assert.ok(count(result.passes)>0)
   }
-  await check('Manager')
+  await check('World Builder')
   await button(p,'Preview information').click()
   await check('Information')
   await p.keyboard.press('Escape')

@@ -5,7 +5,7 @@
 
 [Product](../PRODUCT.md) · [Build scope](../GOALS.md) · [Requirements](README.md) · [First demonstration](TRADE.md) · [Author review](../../.ai-workspace/comments/codex/20261220T152859_REVIEW_app-builder-ambiguity.md)
 
-This is the single register for the current App Builder build. Each entry keeps the question, consequence, decision, treatment and evidence together under one ID. Update that entry as understanding changes. A newly discovered consequence of the same issue belongs with it.
+This is the single register for the current Multiverse build. Each entry keeps the question, consequence, decision, treatment and evidence together under one ID. Update that entry as understanding changes. A newly discovered consequence of the same issue belongs with it.
 
 **20 treatments awaiting verification** · 11 proposed solutions · 9 proposed mitigations · 0 accepted · 0 verified closed
 

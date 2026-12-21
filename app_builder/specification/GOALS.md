@@ -2,7 +2,9 @@
 
 ## Current decision
 
-Decide whether the [Product](PRODUCT.md) and its [requirements](requirements/README.md) describe how a mixed organisation can build an application from peer world models. An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
+Decide whether [Multiverse](PRODUCT.md) and its [requirements](requirements/README.md) support two related goals. In **World Builder**, a modeller can infer a model from evidence, define categories and create, inspect, test, compare and compose models for a purpose. In **App Builder**, an author can assemble an application from selected model revisions for work performed by people, machines or both.
+
+An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
 
 ## First demonstration
 
@@ -18,7 +20,7 @@ Follow [one synthetic gas delivery](requirements/TRADE.md) from confirmation to 
 
 Check that the same authoring and simulation framework can use [three different measures](requirements/USE_CASES.md#one-framework-three-measures). Start with G7. Electrical energy and manufacturing throughput are small test inputs for that portability check.
 
-Use our installed STDO Method and UX profile to develop both surfaces through Builder. Retain reproducible tool findings separately from Product behaviour.
+Use our installed STDO Method and UX profile to develop both surfaces through the existing STDO Builder application. Retain reproducible tool findings separately from Product behaviour.
 
 ## Challenges before expansion
 
