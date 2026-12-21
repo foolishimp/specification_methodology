@@ -30,7 +30,9 @@ Cover workload size and arrival rate, latency and deadlines, throughput, permitt
 - **Status** Active
 - **Category** Capability
 
-For each domain operation show the candidate computational algorithm, its laws and resource model, and the target environment that can execute it. In the [computational calculus](../PRODUCT.md#the-computational-calculus), let the author select [patterns and algorithms](COMPUTATIONAL_PATTERNS.md) at an exact revision. Show each selected operation separately from the business functions or patterns it takes as arguments. Identify any failed or unresolved conditions for use.
+For each domain operation show the candidate computational algorithm, its laws and resource model, and the target environment that can execute it. Let the author select [permitted patterns and algorithms](COMPUTATIONAL_PATTERNS.md) at an exact revision of the [computational calculus](../PRODUCT.md#the-computational-calculus). Show each selected operation separately from the business functions or patterns it takes as arguments.
+
+Check the composition against every applicable layer and show which choices remain open. An author can explore an alternative in a draft. Refer any proposed exception to the owner of the shared rule. Show the reason and block [Build](DELIVERY.md#req-build-001-review-the-exact-build) for the affected revision if a choice falls outside the manifest, conflicts with a rule or lacks evidence required at submission.
 
 Let the author compare alternatives on the same process and workload. Show dependencies, scheduling assumptions, time along each path, peak concurrent space, cost, bottlenecks and the margin against each bound. Do not assume parallel steps are independent or that parallelism is free.
 

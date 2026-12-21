@@ -45,7 +45,8 @@
       "dc976f78971d8e9d next-build-priority"
     ],
     "specification/INTENT.md": [
-      "c16dceb1cc3582be outcomes"
+      "c16dceb1cc3582be outcomes",
+      "f2e31417254e74ef purpose"
     ],
     "specification/PRODUCT.md": [
       "1a535ccd058ce1be boundary",
@@ -55,14 +56,14 @@
       "134dbbbf55a60e78 multiverse-projects",
       "1ced4e750a5c0327 one-canvas-for-both-workspaces",
       "a9e4ec3e2fbe9c35 reference-frame-authority",
-      "05e83a53c69de91b the-computational-calculus"
+      "cfcf6b341d212262 the-computational-calculus"
     ],
     "specification/REFERENCE_FRAME_BASIS.md": [
       "d53d080a2099eb1f multiverse-scope",
       "7dc608631819e170 project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
-      "e484bdcc9a259f26 req-compute-002-compare-realisations",
+      "d962b4516c64745d req-compute-002-compare-realisations",
       "4a2778824d4ecbe6 req-compute-003-combine-human-and-machine-work",
       "01f8aebbfc8ab70b req-flow-001-define-an-application",
       "32d5c35454d39f7e req-overlay-001-apply-an-owned-rule"
@@ -76,9 +77,10 @@
       "11ac97beae659e34 req-compose-007-demonstrate-the-distinctions"
     ],
     "specification/requirements/COMPUTATIONAL_PATTERNS.md": [
+      "8a6df2256c81528a configuration-across-projects",
       "4433ddafc1832598 manifest-of-computational-patterns-and-algorithms",
       "055f2c38874f3e23 proposed-entries",
-      "30987161ca088b76 when-a-composition-is-lawful"
+      "82df25ec28467a98 when-a-composition-is-lawful"
     ],
     "specification/requirements/DECISIONS.md": [
       "a54218d05c19dd21 private-g7-test-target",
@@ -260,6 +262,7 @@
       "req-risk-001-assess-and-reassess-exposure"
     ],
     "specification/requirements/COMPUTATIONAL_PATTERNS.md": [
+      "configuration-across-projects",
       "manifest-of-computational-patterns-and-algorithms",
       "proposed-entries",
       "when-a-composition-is-lawful"
@@ -382,6 +385,13 @@
     "REQ-UX-004"
   ],
   "basis": {
+    "ACTIVATION": [
+      "refinement"
+    ],
+    "AXIOMATIC_CALCULUS": [
+      "ac-007-constraint-and-refusal",
+      "ac-008-explicit-latitude"
+    ],
     "DESIGN_MODULE": [
       "atomic-functions-and-higher-order-composition"
     ],

@@ -1,10 +1,14 @@
 # Manifest of computational patterns and algorithms
 
-The [computational calculus world model](../PRODUCT.md#the-computational-calculus) owns this proposed manifest. An app author selects a named entry at an exact model revision and supplies business functions or other patterns as arguments.
+The [computational calculus world model](../PRODUCT.md#the-computational-calculus) owns this proposed manifest. An app build may use only the computational patterns and algorithms permitted by the selected revision. The author selects a named entry and supplies business functions, parameters or other permitted patterns as arguments.
 
 ## When a composition is lawful
 
-Check the terms inherited from every selected entry and the conditions for this use. Apply [typed composition and refinement](../../STDO_ANSWERS.md#when-can-peer-operations-compose). For identity, associativity, effects and conservation of authority, apply the relevant laws in DESIGN_MODULE, Atomic functions and higher-order composition. A failed condition rules out that choice. Missing evidence leaves the choice open with the gap visible.
+Each specialisation preserves inherited constraints and narrows the choice. The application must satisfy every applicable layer. Teams choose implementation details within the latitude those layers allow. A proposal outside those limits goes to the shared rule owner. [Drafts can expose conflicts and missing evidence](APPLICATION.md#req-compute-002-compare-realisations) while the affected build stays blocked.
+
+**Principles** · [Typed composition](../../STDO_ANSWERS.md#when-can-peer-operations-compose) · AXIOMATIC_CALCULUS, AC-007 Constraint and refusal · AXIOMATIC_CALCULUS, AC-008 Explicit latitude · ACTIVATION, Refinement
+
+For identity, associativity, effects and conservation of authority, see DESIGN_MODULE, Atomic functions and higher-order composition.
 
 ## Proposed entries
 
@@ -12,6 +16,7 @@ Higher-order patterns combine simpler entries. For example, a stream can apply `
 
 | Family | Pattern or algorithm | Check for this use | Source |
 |---|---|---|---|
+| Application | Configuration | Resolve and validate settings through the same shared operation in every module. Each project chooses its keys and values. | [Multiverse example](#configuration-across-projects) |
 | Function | `map` | Return one result per input in the original order. | [Standard Prelude](https://www.haskell.org/onlinereport/haskell2010/haskellch9.html) |
 | Function | `filter` | Keep only items satisfying the predicate. Check that the application permits every omission. | [Standard Prelude](https://www.haskell.org/onlinereport/haskell2010/haskellch9.html) |
 | Function | `fold` | Choose a starting value and traversal order. Check associativity before regrouping a reduction. | [Standard Prelude](https://www.haskell.org/onlinereport/haskell2010/haskellch9.html) |
@@ -25,3 +30,9 @@ Higher-order patterns combine simpler entries. For example, a stream can apply `
 | UI | Message replay | Replay the recorded messages from the initial state. Recover the same final state and ordered commands without repeating external actions. | UX, Msg-replay proof |
 
 In the [G7 batch](TRADE.md#apply-a-computational-model), `map(calculatePayable)` keeps a result for each confirmation, including a missing price. Using `filter` to drop unpriced confirmations would break that obligation.
+
+## Configuration across projects
+
+In this example, a trade project sets a price source and an energy project sets a sampling interval. Modules in both projects use the same Configuration revision. A project value takes precedence over a default. The shared operation validates the chosen value. A module that uses its own lookup order to favour the default breaks the rule.
+
+Suppose the pattern owner refactors validation into a separate function. [Trace all direct and indirect consumers](COMPOSITION.md#req-compose-006-govern-nested-changes) of the old revision through modules and compositions to affected applications, runs and reviews. Compare each application revision with a copy using the new pattern. Each author can [keep an available pin or migrate a copy](MODELS.md#req-model-004-keep-consumer-choices-explicit). Preserve the original pins and evidence, repeat affected checks and review the change before deployment.

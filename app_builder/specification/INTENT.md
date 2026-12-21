@@ -9,6 +9,8 @@ People can recover requirements from existing applications, documents and human 
 
 An author assembles the application by composing algorithms from independently owned models into process flows, deciding which work people and machines perform and exploring how the whole process behaves before commissioning it.
 
+Multiverse aims to make software uniform across projects by limiting application builds to a [shared set of computational patterns and algorithms](PRODUCT.md#the-computational-calculus). Teams can refactor a shared pattern once, trace every application that uses it and upgrade those applications consistently.
+
 An owner should be able to ask “Why can each team meet its promise alone but the organisation cannot meet both?”, “What risk remains after this intervention?” and “Who can decide what happens next?” and trace each answer to the same application revision.
 
 ## Outcomes
