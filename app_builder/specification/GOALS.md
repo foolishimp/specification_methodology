@@ -2,19 +2,41 @@
 
 ## Current decision
 
+### Epic · Bootstrap Multiverse
+
+Use Multiverse to help build its next version. Start with a small, manually built version. Discover how people explore connected world models, then model Multiverse itself. With each cycle, use compositions made in the current version to build more of its successor.
+
 Decide whether [Multiverse](PRODUCT.md) and its [requirements](requirements/README.md) support two related goals. In **World Builder**, a modeller can infer a model from evidence, define categories and create, inspect, test, compare and compose models for a purpose. In **App Builder**, an author can assemble an application from selected model revisions for work performed by people, machines or both.
 
 An owner should be able to distinguish a change in how someone looks at work from a change in what the organisation actually does. Use the [risk and ambiguity register for this build](requirements/DECISIONS.md) to challenge the proposal before adopting it. Design, implementation, independent evaluation and release each require separate evidence.
 
 ## Next build priority
 
-Establish the [shared world model canvas and navigation](PRODUCT.md#one-canvas-for-both-workspaces) first. A modeller should be able to explore a world and return to a familiar place without creating an application. Use the [seven user flows](requirements/CANVAS_FLOWS.md) to shape the initial requirements.
+### Phase 1 discovery
 
-In the G7 world, start at the overview or find **Delivery date** directly. Keep it in context, follow **confirms** to **Delivered gas** and follow its use as an input to **Amount**. Inspect the calculation, its inputs and their evidence. Return to **Delivery date** on the same revision with the original position and focus restored. Save and reopen the [project](PRODUCT.md#multiverse-projects) and check that the same context is available.
+T-001 tracks a small, disconnected proof of concept. Use the [seven user flows](requirements/CANVAS_FLOWS.md) to shape the initial requirements. Try each increment with a modeller and use the difficulties they encounter to revise the experience.
 
-Build the feature subsystems on that foundation. Requirements overlays, computational requirements overlays, build proposals and animated simulations should each extend the same journey. The [first demonstration](#first-demonstration) remains the wider delivery goal.
+1. **Keep a project.** Create a [Multiverse project](PRODUCT.md#multiverse-projects), add existing world models by reference, save it and reopen the same revisions.
+2. **Explore a world.** Start at an overview or search for a known item on the [shared canvas](PRODUCT.md#one-canvas-for-both-workspaces). Follow a connection and return to the same place without creating an application.
+3. **Trace an obligation.** Follow one STDO constitutional obligation through a process, the decisions people make and the steps a program performs. Cross model boundaries into an application, its computation and supporting evidence. Make gaps in the mapping visible.
+
+STDO supplies the first material to explore. Model the Method, its constitutional rules, the family of applications including STDO Builder, and the computational calculus as data with their own sources and revisions. Keep the interface and engine independent of these subjects. The [Builder study](../BUILDER_CALCULUS.md) supplies limited source observations. The independent STDO World Model stays [outside the project’s dependencies](PRODUCT.md#boundary).
+
+### Towards self-hosting
+
+4. **Model Multiverse.** Use the same tools to describe how the current version works, including its own processes, computations and gaps.
+5. **Capture a needed improvement.** Turn a difficulty observed in use into an [unrealised requirement](PRODUCT.md#how-requirements-evolve) for Multiverse. Keep the observation, the affected revision and a way to check the improvement.
+6. **Help build the successor.** Compose the change in the current version and use the reviewed composition as input to an [authorised STDO Builder handoff](requirements/DELIVERY.md#req-build-001-review-the-exact-build). Reopen the project in the successor, inspect its behaviour against the requirement and repeat from there.
+
+Demonstrate that a model change affects the built software. For example, if a modeller needs search by alias, vary just that rule in the composition. With the same project and queries, show which build finds the item by its alias and that both find it by its original name. Trace the difference to the model revision and record any manual steps.
+
+Requirements overlays, computational requirements overlays, build proposals and animated simulations should each extend the shared canvas and navigation. The [first demonstration](#first-demonstration) remains a wider delivery goal.
 
 ## First demonstration
+
+Keep G7 for a later, independent demonstration of both workspaces and a check that the same tools transfer across domains. Phase 1 discovery uses the STDO material above.
+
+In the G7 world, start at the overview or find **Delivery date** directly. Keep it in context, follow **confirms** to **Delivered gas** and follow its use as an input to **Amount**. Inspect the calculation, its inputs and their evidence. Return to **Delivery date** on the same revision with the original position and focus restored. Save and reopen the [project](PRODUCT.md#multiverse-projects) and check that the same context is available.
 
 Use the [installed Method's answers](../STDO_ANSWERS.md) to prepare the interaction walkthrough and its evidence. For each selected model and the combined result, show the purpose, the basis for its claims and the entities and relationships it depends on. Refer general questions about modelling and execution to STDO. Keep an unsupported action unavailable and show what information is missing.
 
@@ -36,4 +58,6 @@ Use the [industry cases](requirements/USE_CASES.md) to test the vocabulary and p
 
 ## Scope limit
 
-One private workspace, one process, a small set of example policies and bounded simulations are sufficient for this demonstration. A second industry application, a general library of policy and scheduling models, production operation and deployment are outside this wave. The example supplies no authority over real trades, people or systems.
+Phase 1 ends with project recovery, navigation and inspection across models. Self-hosting, simulations and commissioning a build from Multiverse are later goals. The [wider obligations](requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build) remain open for separate evaluation.
+
+One private workspace, one process, a small set of example policies and bounded simulations are sufficient for the G7 demonstration. A second industry application, a general library of policy and scheduling models, production operation and deployment are outside this wave. The example supplies no authority over real trades, people or systems.
