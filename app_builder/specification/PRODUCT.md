@@ -20,7 +20,7 @@ World Builder and App Builder share [one canvas and a common way to navigate](re
 Feature subsystems use the same revision, selection and return path. The author can inspect a requirement before choosing any operation and use other features as the application takes shape.
 
 - The **requirements overlay** shows [where an obligation came from](#how-requirements-evolve), who decides, how far it is fulfilled and what has been verified. Requirements without a corresponding step remain visible.
-- The **computational requirements overlay** shows the people and programs that would perform the work, their dependencies and handovers, and the limits on time, capacity and cost.
+- The **computational requirements overlay** shows how deadlines, memory, capacity and cost limits constrain the choice of [computation](#the-computational-calculus) and execution environment. It shows the people and programs that would perform the work, their dependencies and handovers.
 - A **build proposal** brings the chosen revision, intended work, constraints, evidence and outstanding checks together for review. Only a separate [authorised Build request](requirements/DELIVERY.md#req-build-001-review-the-exact-build) can commission work.
 - An **[animated simulation](requirements/DELIVERY.md#req-run-001-exercise-a-process)** replays the events of a bounded run on the canvas. The reviewer can pause, step through events or follow the same events in text without motion.
 
@@ -109,6 +109,14 @@ The author connects these operations in a graph. Several branches can refer to t
 - **A composition can become a peer.** The modeller can give the combined operation a contract and propose it for publication. Once the owning workflow confirms publication, another author can select that exact revision and inspect its dependencies. This can repeat at further levels. An instruction to repeat work still needs a defined stopping rule.
 
 The [composition requirements](requirements/COMPOSITION.md) distinguish a shared reference from repeated work, a grouping from a decision and an experiment from a publication.
+
+## The computational calculus
+
+The **computational calculus** is a universal computational world model shared across domains and applications. Its building blocks are typed operations from computer science and functional programming. The model describes the laws for composing them, their effects and how they use resources.
+
+In App Builder the author selects operations from an exact revision of the calculus. They can wrap an existing business function in a higher-order operation by passing the function as an argument. Its meaning, source model, revision and constraints stay visible. For software, the author binds the resulting computation to a program and the computers that will run it.
+
+In the [trade batch](requirements/TRADE.md#apply-a-computational-model), the calculus supplies `map` and the trade model supplies `calculatePayable`. The expression `map(calculatePayable)` applies the calculation to each independent confirmation. Results follow the input order, even when one reports a missing price. The deadline and memory limit constrain how many workers run the program. Approval remains a separate human decision.
 
 ## From a business outcome to a mixed organisation
 
