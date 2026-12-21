@@ -230,3 +230,161 @@ repository holds the pinned version of `src/world.ts`.
 My expectations, scripts and logs are in the scratch folder
 `/private/tmp/claude-501/s/015257260625/scratchpad/v3q/appb/world`. It
 does not outlive this session's scratch space.
+
+## Recheck 1 · 2026-12-21T17:13:32+11:00
+
+Everything above this heading is the report as filed, four link targets
+apart. Commit `7d519af7b` rewrote those when DESIGN.md and COVERAGE.md
+moved to `build_tenants/main/design/`. I did not make that change. No
+other byte differs from the filed text. The original results stand on
+the original subject.
+
+Subject: commit `7d519af7b1f81d3106fbb2c3c20e0bf68822b81b`, `app_builder`
+tree `3db5a5335617f6d67e6ded8869b4b6099bc21bc4`. It moved the preview to
+`build_tenants/main/`, and paths here are relative to that folder. Its
+42 source files, now under `code/`, are byte for byte those of
+`f6080f1be`. My build of it is the page whose SHA-256 the handoff
+records, beginning `2b41ee4c`. `main` has since moved on to `779e4f158`.
+The commits since change documents only: specification, design text, a
+review contract and the names record. They change no file of the code
+or tests, and REQ-MODEL-005 is as it was.
+
+I recorded 16 expectations at 15:01:12, SHA-256
+`e6894177ceb8866d43739bfcd74322b56fe04bdb089320ce7e30327c0f7ca68a`,
+before any browser probe or changed copy. I had read the source by then,
+so they were not blind. The machine reset at about 16:02 and cleared my
+scratch folder, with the logs of those first runs. I ran every check
+again after it on this commit, and this section reports those runs.
+They gave what the first runs gave. Everything ran in scratch extracts,
+with headless Chromium offline on the built file. No request left the
+page. I designed none of the repairs.
+
+| Finding | Result now | What remains |
+|---|---|---|
+| F1 | satisfied | Saving does not come back. Filed as [B-005](B-005-independent-qa-review-5.md) |
+| F2 | satisfied for three of the five rules | An input not bound. A changed address |
+| F3 | satisfied | Nothing |
+
+`tests/run.sh`, the documented run, passed on a clean extract of this
+commit: 97 of 97 Node and server checks and 94 of 94 browser cases. The
+three handoff checks, run apart as documented, passed too. One browser
+case fails in some runs of this commit. That is B-005-F2.
+
+**F1.** My stand-in for the next build is this source with the same
+sentence reworded as before, now in `code/world-models/settlement.ts`. I
+opened it on a profile that this build had saved: four revisions and two
+drafts, one of them on a world that never uses the sentence. **Open**
+lists all four revisions. **World drafts** lists the unaffected draft,
+and its rerun says "Rerun matches the saved simulation · 3 steps". The
+other draft is named, with its key: "Replay differs from the saved trace.
+This draft is unavailable." All six records are byte for byte as saved.
+Opened again by the build itself, the profile lists both drafts and
+**Save** is enabled.
+
+With one record that does not parse beside good ones, this build lists
+the good revisions and the good draft. It names the bad record by its
+key: "Unreadable record or unavailable model revision." The good records
+are byte for byte as saved.
+
+The closing condition is met. In each of these states the library is
+read-only and the page offers no step that ends that. This is a new
+finding, not a remainder of F1. It is B-005-F1.
+
+**F2.** The code has moved, so each removal is one expression at its new
+place. Three of the five now stop the documented run at a failing check.
+Two pass it whole, and the handoff checks too, and each of those two
+copies behaves differently from the commit.
+
+| Rule I removed | Checks failing | Result |
+|---|---|---|
+| A save on a stale revision number is refused | 1 of the 97 Node and server checks | satisfied |
+| A save whose source revision has changed in storage is refused | the same check | satisfied |
+| A save is confirmed only when the record read back is the record written | 1 of the 97 Node and server checks | satisfied |
+| An operation with an input not bound is blocked | none | open. The copy reports the operation as `ok` with the value "0" |
+| A changed address asks before unsaved changes are lost | none | open. The copy leaves without asking |
+
+The two failing checks are "Changed addresses, stale numbers and changed
+source snapshots refuse append without overwriting history" and "A
+truncated readback is uncertain and leaves the original revision
+readable".
+
+| Rule | File | I replaced | with |
+|---|---|---|---|
+| Stale number | `code/world-storage.ts` | `nextNumber(current,entry.world)===entry.number:` | `(true as boolean):` |
+| Changed source | `code/world-storage.ts` | `(source&&!same(source,current.revisions.find(r=>r.id===source.id)))` | `(false as boolean)` |
+| Input not bound | `code/world-core.ts` | `return block('Connect '+port.label+(key?' · missing item '+key:'')+'.')` | `return ok('0',port.label)` |
+| Changed address | `code/browser.tsx` | `!window.confirm('Leave World Builder and discard unsaved changes?')` | `!(true as boolean)` |
+| Readback | `code/world-storage.ts` | `if(result===raw)` | `if(result!==null)` |
+
+For the input not bound, the replacement I used before, `return
+ok('0','')`, now stops the run at the type check. The reason is a name
+left unused, not the rule: with the page built and the tests run after
+the failed type check, every one passed on that copy. With the
+replacement above the type check passes too. I saw what the two copies
+do on their own builds.
+
+The handoff says of B-004: "Independent recheck and sensitivity to
+deliberately removed rules remain outstanding." For these two rules the
+sensitivity is still not there.
+
+**F3.** One arrow press on a card turns the status to "R1 · Layout only ·
+Unsaved". **Compare** says "Layout only. Card positions changed. The
+model and results are unchanged." and lists no item. After **Save**,
+**Open** marks the revision "R2 · Layout only" and the draft pinned to R1
+reads "Pinned R1 · Later revision changes layout only". R1 and R2 are
+equal apart from positions. A value changed on top and saved as R3 turns
+the draft to "Newer model revision available". A card moved and a value
+changed together read as a changed model: the status is "R1 · Unsaved"
+and **Compare** lists 5 kW against 4 kW and 15 kWh against 12 kWh. The
+closing condition is met.
+
+### Checked with no finding
+
+- **The Check of REQ-MODEL-005**, in the browser. For Electrical energy
+  and for Manufacturing throughput the draft shows 15 kWh and 60
+  pieces/h. A changed input saved as R2 gives 12 kWh and 50 pieces/h.
+  **Compare** shows both values. The draft pinned to R1 reruns to the R1
+  value. With the interval's binding removed the page says "Electrical
+  energy Blocked Connect Interval." and power still shows 5 kW. An item
+  named Power of the kind Energy reading, offered as the power input, is
+  refused: "Power needs Power (kW). Power supplies Energy reading (kWh).
+  The input is unchanged."
+- **A registry without the settlement model.** In a copy with only
+  `code/world-models/index.ts` changed, the type check and the build
+  pass, the chooser lists the two remaining examples and the results
+  above hold. A measure of my own on a blank canvas gives 7 m³ for 12 m³
+  less 5 m³.
+- **Records of the earlier build**, `2ae14e123`, opened by this build.
+  All three revisions are listed. All three drafts are listed and each
+  says "Rerun matches the saved simulation · 8 steps", the blocked one
+  included. The stored bytes are unchanged. A new save appends R3 in the
+  new format beside them, and **Compare** shows $4,500.00 against
+  $4,750.00. The storage module reads those six records the same way in
+  all 720 orders of their keys.
+
+### Slips of mine, corrected before these results
+
+Before the reset, one reading of mine showed no draft from the earlier
+build. My probe had left the page's question about unsaved changes
+unanswered, so the editor stayed open. With the question answered the
+three drafts are listed, as they were in 12 of 12 further openings
+after the reset.
+
+After the reset I rebuilt my probe scripts from this session's record.
+One earlier correction to a selector had not come back, and the first
+rerun read the page's header where a draft's should be. I applied the
+correction again and ran the probe again. The results here are from
+that run.
+
+### Not performed
+
+- Assistive technology, contrast, and whether people find it clear.
+- The page as served on port 4184. I opened the built file, as the
+  tests do. After the reset I fetched the served page twice with
+  `curl`. Its bytes are the built file's.
+- A changed rule in the next build. I changed wording only.
+
+My expectations, scripts and logs are in the scratch folder
+`/private/tmp/claude-501/s/015257260625/scratchpad/v3q/appb/measure`. It
+is temporary. The reset cleared it once, and it does not outlive this
+session.
