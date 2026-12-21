@@ -4,9 +4,11 @@ The local study and the [first demonstration](../../specification/GOALS.md#first
 
 ## Measure portability
 
-**REQ-MODEL-005 · Fails in preview `2ae14e123`.** The [editor](../../ux-preview/src/world-editor.tsx) asks for USD. The [runtime](../../ux-preview/src/world.ts) fixes price, money, calendar and decision behaviour in the common model. [App Builder](../../ux-preview/src/world-app.tsx) reruns the pinned draft through that evaluator. A second delivery example exercises those same assumptions.
+**REQ-MODEL-005 · Fails in preview `2ae14e123`.** The editor asked for USD. The runtime embedded prices, currency, calendar and decision behaviour. A second delivery example exercised those same assumptions.
 
-Verification remains open for [the three definitions](../../specification/requirements/USE_CASES.md#one-framework-three-measures). Keep both surfaces and the runtime unchanged. Check each result, revision comparison and pinned rerun, then exercise missing evidence and an incompatible input. The earlier counts below describe their original subjects.
+**Partial evidence on the [model-owned measures checkpoint](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#model-owned-measures).** The [model checks](../../ux-preview/tests/measure.test.ts) exercise [three definitions](../../specification/requirements/USE_CASES.md#one-framework-three-measures), a custom measure and a separately defined operation. The [editor checks](../../ux-preview/tests/world-view.mjs) reject a same-named energy reading as power. The [draft checks](../../ux-preview/tests/world-host.mjs) compare changed results and replay the original pins through the same two surfaces. Verify independent model publication, broader substitution and controlled migration before claiming the full guarantee.
+
+[Storage checks](../../ux-preview/tests/world-storage.test.ts) cover damaged records, unavailable revisions, stale sources, incomplete writes and known earlier records. The browser keeps verified items visible and identifies unavailable ones. Comparison and draft notices distinguish layout changes. Independent rechecks and recovery beyond local storage remain open. Earlier counts below describe their original subjects.
 
 ## World Builder
 

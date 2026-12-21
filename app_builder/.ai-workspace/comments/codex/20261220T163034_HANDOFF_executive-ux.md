@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · Domain measures · frame UX-E1, revision 9
-- **Updated** 2026-12-21T14:31:46+11:00
+- **Status** Open · Model-owned measures · frame UX-E1, revision 10
+- **Updated** 2026-12-21T14:43:20+11:00
 
 ## Summary
 
@@ -174,6 +174,16 @@ The repaired 62-file `steel/world-landing/focus/SHA256SUMS` has SHA-256 `698556b
 **21 December 2026, 14:28 AEDT · UX-W24.** The owner directed that pricing be a feature of a world model category and that the framework support other measures. This changes the [Product boundary](../../../specification/PRODUCT.md#boundary) (`product_reprice`). The [intent](../../../specification/INTENT.md) and first G7 demonstration stand. [REQ-MODEL-005](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) is an active guarantee. [R08](../../../specification/requirements/DECISIONS.md#r08-can-categories-determine-compatibility) records the decision and the remaining verification.
 
 At `2ae14e123`, the [preview embeds domain assumptions](../../../contracts/preview/COVERAGE.md#measure-portability). Its earlier results cover that implementation. Reassess the design, both interfaces, runtime and evidence against the [same authoring and replay path](../../../specification/requirements/USE_CASES.md#one-framework-three-measures) using only different model definitions. Show the original pins, revised results and refusal of missing or incompatible inputs. The two additional examples test portability within the existing scope. Implementation and verification remain open. This correction changes no managed decision or acceptance.
+
+### Model-owned measures
+
+**21 December 2026 · UX-W25 through UX-W27.** Following the [Product correction](#domain-measures) at `d30fe6a13`, the [World Builder study](../../../ux-preview/DESIGN.md#world-builder) on port 4183 selects model definitions for naming, forms, units, compatibility, algorithms and display. The standalone [application drafts](../../../README.md#build-a-world) show saved outputs and reopen their exact source. The earlier services retain their own data.
+
+The Executive exercised G7, energy and throughput on the first combined preview, plus a custom water balance in m³ and a mismatched unit. Two earlier trade pins remained byte-for-byte intact after editing. The [final browser cases](../../../ux-preview/tests/world-host.mjs) compare the three revisions and replay the original results. [R08](../../../specification/requirements/DECISIONS.md#r08-can-categories-determine-compatibility) remains open for the full [measure guarantee](../../../contracts/preview/COVERAGE.md#measure-portability).
+
+The [storage checks](../../../ux-preview/tests/world-storage.test.ts) and browser cases exercise B-004-F1 and F3. Unverifiable records are named and isolated. Earlier verified records stay readable. A layout change is identified separately. Fable retains the findings and independent rechecks. Passage of these tests alone cannot establish sensitivity to the rule changes raised in B-004-F2.
+
+Under `steel/measure-landing/final/`, the 69-file `SHA256SUMS` has SHA-256 `873479606e4c42e512160f09c5cb47089c5f58f7c7024d1f041d867b84e0064e`. All 189 checks passed across 96 Node tests, 67 earlier browser cases and 26 World Builder browser cases in `unit.log`, `browser.log` and `world.log`. The offline page and disconnected loopback response share SHA-256 `0de95c89cd9d0a86266423a80acbc9804da70951d11cf7cc168eb8fa067ac3fa`. See `chooser.png`, `energy.png`, `manufacturing.png`, `compare.png`, `app390.png` and `server.json`. The handoff tests were outside this run. Some automated contrast checks remain inconclusive. No managed, acceptance or release decision follows.
 
 ## Recommended Action
 

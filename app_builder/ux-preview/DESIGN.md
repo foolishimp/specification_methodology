@@ -12,15 +12,29 @@ This local [App Builder study](../.ai-workspace/tickets/backlog/261220-135643-6e
 
 ## World Builder
 
-The first implementation starts with a blank world at `#world`. The modeller owns its purpose, entities, evidence, links, operation inputs and selected outputs. Sample opens an editable example. Both enter the same editor. A descriptive edge alone cannot supply an operation input. Simulation follows the selected outputs back to their inputs and reports unavailable evidence, incomplete bindings and cycles. A user can keep incomplete work.
+Start with a blank world at `#world` or choose an editable [sample](../specification/requirements/USE_CASES.md#one-framework-three-measures). The same editor supports a user’s own measure and unit, settlement, electrical energy and manufacturing throughput. [Domain measures](../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) belong to versioned peer models. The modeller supplies the purpose, entities, evidence, links, input mappings and selected outputs.
+
+**Model contract.** A node pins a model, revision and operation by ID. Its parameters contain only that operation’s declared fields. The model supplies names, meaning, owner, category, input and output contracts, units, constraints, comparison rule, algorithm and permitted effects. The editor renders the supplied field definitions and captions. Installed local functions perform calculations. Saved data can select a known operation but cannot supply code.
+
+**Compatibility.** Binding checks each declared input against the supplying output and its unit. Comparing results requires available values and matching declared meaning, scale and comparison rules. Labels and categories support discovery only. An absent revision, unbound input or incompatible measure identifies the affected path and withholds its result. Independent branches remain available. The preview performs no implicit conversion.
 
 **Local revision contract.** Save appends one identified world snapshot with its predecessor. New, Sample, Open and Exit guard unsaved changes. Compare uses stable node identities, reports changed definitions and contrasts named results with the predecessor or another revision. The browser stores records separately from the G7 library. An unreadable library, changed source or uncertain write cannot silently replace a record. Confirm a save only after reading the exact record back.
 
 **Use in App Builder.** Choose outputs from one saved revision and give the application draft a name. Keep the source identity, inputs, selected outputs and ordered simulation trace together. Rerun uses that snapshot. Show the operations and their shared inputs, preserve the earlier result and provide a return to the exact source. A later revision never changes an existing draft. A local simulation cannot publish, pay, approve or submit a build.
 
+**Workspace and comparison.** Sample lists the examples offered by the installed models. The user chooses one. The standalone draft view at `#apps` shows pinned results, source revisions and rerun controls. It has no domain sidebar or controls from the earlier workspace. A return from a source restores focus to the draft. Compare uses declared field labels and comparison rules. It reports unavailable or incompatible values without computing a difference. Both views identify layout changes separately from changes in meaning.
+
+**Read and recovery.** Each record must match its storage key. Verify revisions in dependency order, then verify each draft against its source, selection and replay. Interpret known older records in memory and retain their original bytes. A missing model revision, invalid predecessor, changed trace or damaged record isolates that record and dependent uses. Identify unavailable records by key and any readable name. Keep verified revisions openable and verified drafts rerunnable. The library stays read-only while integrity is unresolved. Check the current record again before reuse. An uncertain write requires observation before another attempt.
+
 ```mermaid
 classDiagram
   World "1" *-- "*" WorldNode
+  WorldNode --> Operation : pinned ID
+  ModelRevision "1" *-- "*" Operation
+  Operation *-- Field
+  Operation *-- Port
+  Editor --> Operation : descriptors
+  Evaluator --> Operation : typed inputs
   Revision "1" *-- "1" World
   Revision --> Revision : parent
   WorldApp --> Revision : source
@@ -28,7 +42,7 @@ classDiagram
   WorldTrace *-- WorldStep
 ```
 
-The host owns the working copy, opened revision, dirty state, dialog and message. Its view projects those plus the library into the editor and application panel. Editing, replacement, comparison, save and reuse are distinct user messages. The storage transition validates a typed append request before issuing a write. The browser interpreter observes local storage and returns completion, refusal or uncertainty. Keyboard, unload and navigation handlers remain scoped to the active view.
+The host owns the sample chooser, working copy, opened revision, dirty state, dialog and message. Its view projects those plus the library into the editor and application panel. Editing, replacement, comparison, save and reuse are distinct user messages. The storage transition validates a typed append request before issuing a write. The browser interpreter observes local storage and returns completion, refusal or uncertainty. Keyboard, unload and navigation handlers remain scoped to the active view.
 
 ```mermaid
 sequenceDiagram
@@ -53,9 +67,9 @@ stateDiagram-v2
   Draft --> Draft : rerun
 ```
 
-[World model evaluation](src/world.ts) follows typed input bindings for multiplication, business-day offsets and a simulated human decision. Shared inputs evaluate once per run. An unknown input or missing calendar coverage stops dependent results. A descriptive link cannot execute a rule. [The editor](src/world-view.tsx) and [its session](src/world-session.tsx) separate model edits from layout, focus and playback. Geometry persists in a revision, but moving a card never changes its result.
+[The evaluator](src/world-core.ts) walks only the selected dependencies. It computes shared inputs once, keeps typed values separate from display text and reports unresolved evidence or cycles. [The model registry](src/world.ts) selects the available definitions. A descriptive link cannot execute a rule. [The editor](src/world-view.tsx) and [its session](src/world-session.tsx) separate model edits from layout, focus and playback. Geometry persists in a revision, but moving a card never changes its result.
 
-The [host](src/world-host.tsx) keeps the local revision ID in the URL. [Storage](src/world-storage.ts) uses fresh record keys and checks the parent and readback. [App Builder](src/world-app.tsx) displays the saved result and reruns the selected dependency closure. Existing G7 controls stay separate. Local records have no shared ownership protocol, independent authority check or backup. Clearing browser data removes this history. See the [walkthrough](../README.md#build-a-world) and [coverage](../contracts/preview/COVERAGE.md#world-builder).
+The [host](src/world-host.tsx) keeps the local revision ID in the URL. [Storage](src/world-storage.ts) uses fresh record keys and checks the parent and readback. [App Builder](src/world-app.tsx) displays the saved result and reruns the selected dependency closure. The read-only compatibility adapter recognises the earlier flat record and its trace in memory. It selects the original operation semantics. Reading a saved revision never rewrites its bytes. A new save appends a separate revision. Existing G7 controls stay separate. Local records have no shared ownership protocol, independent authority check or backup. Clearing browser data removes this history. See the [walkthrough](../README.md#build-a-world) and [coverage](../contracts/preview/COVERAGE.md#world-builder).
 
 ## Architectural decision
 

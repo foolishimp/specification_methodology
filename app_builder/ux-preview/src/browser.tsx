@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { Canvas } from './canvas-view.tsx'
 import { WorldHost } from './world-host.tsx'
+import { WorldApps } from './world-app.tsx'
 import { Explorer } from './explorer.tsx'
 import { Stack } from './stack.tsx'
 import { Builder } from './builder.tsx'
@@ -13,11 +14,13 @@ import { same } from './contracts.ts'
 import { Receipt } from './handoff.ts'
 import type { ReviewCmd } from './review.ts'
 
-let worldRoute:{hash:string,back:string,focus:string}|undefined
+let worldRoute:{hash:string,back:string,focus:string,visit:number}|undefined
+let visits=0
 let worldDirty=false
 const changedWorld=(dirty:boolean)=>{worldDirty=dirty}
 function Workspace({s,send}:Props){
-  if(worldRoute)return <WorldHost sourceId={worldRoute.hash.split('/')[1]}
+  if(worldRoute?.hash==='#apps')return <WorldApps/>
+  if(worldRoute)return <WorldHost key={worldRoute.visit} sourceId={worldRoute.hash.split('/')[1]}
     onExit={leaveWorld} onDirty={changedWorld} onRevision={showRevision}/>
   if(s.canvas)return <Canvas s={s} send={send}/>
   if(s.explore)return <Explorer s={s} send={send}/>
@@ -140,23 +143,37 @@ function showRevision(id?:string){
   worldRoute.hash=id?'#world/'+id:'#world'
   history.replaceState(null,'',worldRoute.hash)
 }
+function displayWorld(hash:string,fromApps=false){
+  if(state.canvas?.playing)send({type:'canvasPause'})
+  const back=fromApps||hash.startsWith('#world/')?'#apps':state.canvas?'#canvas':''
+  const focus=document.activeElement?.closest('.world-app')?.id||
+    (back==='#apps'?'world-apps-heading':state.canvas?'world-canvas':'world-manager')
+  worldRoute={hash,back,focus,visit:++visits}
+  document.title=(hash==='#apps'?'World drafts · App Builder':'World Builder')+' · STDO'
+  flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+  window.scrollTo(0,0)
+}
 function leaveWorld(app?:string){
   if(!worldRoute)return
-  const hash=app?'#apps':worldRoute.back
+  const hash=app!==undefined?'#apps':worldRoute.back
   const focus=app?'world-app-'+app:worldRoute.focus
   history.replaceState(null,'',hash||'#')
   worldDirty=false
   worldRoute=undefined
-  if(hash==='#apps'&&state.canvas)send({type:'canvasBuilder'})
-  else if(!state.canvas&&!state.explore&&state.storage==='reading')send({type:'start'})
-  if(hash==='#apps')send({type:'builder'})
-  else flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+  if(hash==='#apps')displayWorld(hash)
+  else{
+    document.title='World Model Manager · STDO'
+    if(!state.canvas&&!state.explore&&state.storage==='reading')send({type:'start'})
+    else flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+  }
   document.getElementById(focus)?.focus()
 }
 
-// Keep the active G7 workspace intact while a local world is open.
+// Keep the active workspace intact. The draft library has no dependency on a demo scenario.
 function route(){
   const hash=location.hash
+  const leavingWorld=!!worldRoute
+  const fromApps=worldRoute?.hash==='#apps'
   if(worldRoute){
     if(hash===worldRoute.hash)return
     if((worldDirty||document.querySelector('dialog[open]'))&&!window.confirm('Leave World Builder and discard unsaved changes?')){
@@ -165,17 +182,18 @@ function route(){
     }
     worldDirty=false
     worldRoute=undefined
-    flushSync(()=>root.render(<Workspace s={state} send={send}/>))
   }
-  if(hash==='#world'||hash.startsWith('#world/')){
-    if(state.canvas?.playing)send({type:'canvasPause'})
-    const back=state.canvas?'#canvas':state.page==='builder'||hash.startsWith('#world/')?'#apps':''
-    const focus=document.activeElement?.closest('.world-app')?.id||(state.canvas?'world-canvas':'world-manager')
-    worldRoute={hash,back,focus}
-    flushSync(()=>root.render(<Workspace s={state} send={send}/>))
-    window.scrollTo(0,0)
+  if(hash==='#world'||hash.startsWith('#world/')||hash==='#apps'){
+    displayWorld(hash,fromApps)
     return
   }
+  document.title='World Model Manager · STDO'
+  if(leavingWorld&&!hash&&state.canvas){
+    history.replaceState(null,'','#canvas')
+    flushSync(()=>root.render(<Workspace s={state} send={send}/>))
+    return
+  }
+  if(leavingWorld)flushSync(()=>root.render(<Workspace s={state} send={send}/>))
   if(state.canvas&&hash!=='#canvas')send({type:'canvasExit'})
   if(hash==='#canvas'||hash==='#explore'){
     if(!state.explore)send({type:'explore'})
@@ -183,7 +201,6 @@ function route(){
   }else{
     if(state.explore)send({type:'exploreExit'})
     if(state.storage==='reading')send({type:'start'})
-    if(hash==='#apps')send({type:'builder'})
   }
 }
 route()

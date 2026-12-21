@@ -2,10 +2,10 @@ import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {ArrowLeft,ArrowRight,ArrowUpRight,Braces,Check,ChevronRight,Crosshair,Globe2,Link2,List,Pause,Pencil,Play,
   Plus,RotateCcw,Search,Shapes,SkipBack,SkipForward,SquarePlay,Trash2,X} from 'lucide-react'
 import {ThemeToggle} from './theme.tsx'
-import {ports,type World,type WorldTrace} from './world.ts'
-import {Board,Badge,caption,wiring} from './world-board.tsx'
+import {describe,nodeUnit,ports,type World,type WorldNode,type WorldTrace} from './world.ts'
+import {Board,Badge,wiring} from './world-board.tsx'
 import {WorldEditor} from './world-editor.tsx'
-import {current,initial,labels,op,title,traceOf,update,type Msg,type Tools} from './world-session.tsx'
+import {current,initial,op,summary,title,traceOf,update,type Msg,type Tools} from './world-session.tsx'
 
 type Props={
   world:World;onChange:(world:World)=>void;onExit:()=>void;onSample?:()=>void
@@ -15,7 +15,11 @@ type Context=Tools&{trace:WorldTrace}
 const tabs=[['entities','Entities',Shapes],['algorithms','Algorithms',Braces],['simulation','Simulation',SquarePlay]] as const
 
 function Find({w,s,send}:Tools){
-  const found=w.nodes.filter(n=>[n.name,n.id,n.source,n.claim,n.text,labels[n.kind]].join(' ').toLowerCase().includes(s.query.trim().toLowerCase()))
+  const found=w.nodes.filter(n=>{
+    const def=describe(n.kind)
+    return [n.name,n.id,n.source,n.claim,...Object.values(n.params),def.label,def.category,def.model,def.owner]
+      .join(' ').toLowerCase().includes(s.query.trim().toLowerCase())
+  })
   const visit=(id:string)=>send({type:'select',id,locate:true,focus:true})
   return <div className="wb-find" role="search"
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)&&s.listing)send({type:'list',open:false})}}
@@ -30,7 +34,7 @@ function Find({w,s,send}:Tools){
     {s.listing&&<div className="wb-menu">
       <small role="status">{found.length?found.length+' on canvas':w.nodes.length?'No matches':'The canvas is empty'}</small>
       {found.map(n=><button key={n.id} onClick={()=>visit(n.id)}>
-        <Badge n={n}/><span>{title(n)}<small>{labels[n.kind]} · {n.id.slice(0,9)}</small></span>
+        <Badge n={n}/><span>{title(n)}<small>{describe(n.kind).label} · {n.id.slice(0,9)}</small></span>
         {n.id===s.selected?<Check/>:<ChevronRight/>}</button>)}
     </div>}
   </div>
@@ -95,6 +99,25 @@ function Simulation({w,s,send,trace}:Context){
   </>
 }
 
+function Definition({n}:{n:WorldNode}){
+  const def=describe(n.kind)
+  return <div className="wb-definition">
+    <div id="world-model-pin"><span>Model · {def.model} · Revision {def.revision}</span><small>{def.owner}</small></div>
+    <details key={n.id} id="world-definition">
+      <summary>Model contract</summary>
+      <dl>
+        <dt>Category</dt><dd>{def.category}</dd>
+        <dt>Meaning</dt><dd>{def.meaning}</dd>
+        <dt>Unit or scale</dt><dd>{nodeUnit(n)||def.unit||'Unspecified'}</dd>
+        <dt>{op(n)?'Algorithm':'Input'}</dt><dd>{def.help||def.label}</dd>
+        <dt>Constraints</dt><dd>{def.constraints}</dd>
+        <dt>Comparison</dt><dd>{def.comparison}</dd>
+        <dt>Effects</dt><dd>{def.effects}</dd>
+        <dt>Feature ID</dt><dd>{n.kind}</dd>
+      </dl>
+    </details>
+  </div>
+}
 function Inspector(tools:Context){
   const {s,w,send,locked,trace}=tools
   const n=current(w,s)
@@ -121,21 +144,26 @@ function Inspector(tools:Context){
       <div className="wb-between"><small className="wb-here"><Crosshair/>You are here</small>
         <button id="world-edit" className="btn" disabled={locked} onClick={()=>send({type:'editor',mode:'edit'})}><Pencil/>Edit</button></div>
       <h2 id="world-detail" tabIndex={-1}>{title(n)}</h2>
-      <p>{labels[n.kind]} · <span className="wb-cap">{n.basis}</span>{n.at?' · '+n.at:''}</p>
+      <p>{describe(n.kind).label} · <span className="wb-cap">{n.basis}</span>{n.at?' · '+n.at:''}</p>
       <p>{n.claim||'No claim recorded.'}</p>
+      <Definition n={n}/>
       <label className="wb-check"><input id="world-output" type="checkbox" checked={selected}
         disabled={locked} onChange={()=>send({type:'output',id:n.id})}/>Model output</label>
     </section>
     {alg&&<section>
-      <small>{op(n)?'Operation':'Input'}</small><h3>{caption(n)}</h3>
+      <small>{op(n)?'Operation':'Input'}</small><h3>{summary(n)}</h3>
       <p>{trace.steps.some(t=>t.id===n.id)?'In scope for simulation.':'Outside the current result scope.'}</p>
       {op(n)&&<button className="wb-text" disabled={locked} onClick={()=>send({type:'editor',mode:'edit'})}>Connect inputs<ArrowRight/></button>}
     </section>}
     {!alg&&<section>
       <h3>Evidence</h3>
       <p>{n.source||'No source recorded.'}</p>
-      <p className={n.basis==='unknown'?'wb-alert':''}>{caption(n)}</p>
-      {n.kind==='calendar'&&<p>{n.weekends?'Weekends closed':'Weekends open'} · {n.closed.length?n.closed.join(', '):'No listed closures'}</p>}
+      <p className={n.basis==='unknown'?'wb-alert':''}>{summary(n)}</p>
+      {n.basis!=='unknown'&&describe(n.kind).fields.map(f=>{
+        const raw=n.params[f.key]
+        const text=f.options?.find(o=>o.value===raw)?.label??raw
+        return <small key={f.key}>{f.label} · {text||'Unspecified'}</small>
+      })}
       <small>Identity · {n.id}</small>
     </section>}
     {!alg&&<section>
@@ -198,7 +226,7 @@ export function WorldView({world:w,onChange,onExit,onSample,actions,status,readO
   return <main className="explorer wb" aria-labelledby="world-heading">
     <header className="wb-head">
       <div className="wb-id">
-        <button id="world-exit" className="wb-icon" aria-label="Back to World Model Manager" title="Back to Manager"
+        <button id="world-exit" className="wb-icon" aria-label="Return to workspace" title="Return to workspace"
           onClick={()=>send({type:'exit'})}><ArrowLeft/></button>
         <span className="wb-globe"><Globe2/></span>
         <div><h1 id="world-heading" tabIndex={-1}>World Builder</h1>

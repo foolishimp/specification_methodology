@@ -151,7 +151,7 @@ On 21 December 2026 the Product owner clarified that pricing is one possible fea
 
 - **Risk** — A category silently imports a pricing rule or lets a similarly named estimate replace a confirmed obligation.
 - **Solve** — Use categories for discovery. Check meaning, units or scales, evidence, time, permitted effects and authority on every mapping or replacement.
-- **Verify** — Rename a category and preserve the selection. Exercise [three model definitions](USE_CASES.md#one-framework-three-measures) and reject the incompatible input. The [preview finding](../../contracts/preview/COVERAGE.md#measure-portability) remains open until both surfaces and the runtime pass on one unchanged implementation.
+- **Verify** — Rename a category and preserve the selection. Exercise [three model definitions](USE_CASES.md#one-framework-three-measures) and reject the incompatible input. On 21 December the [preview checks](../../contracts/preview/COVERAGE.md#measure-portability) exercised those three definitions on the same interfaces and runtime. Recheck any new or changed model contract before relying on substitution. Independent publication and wider equivalence remain open.
 
 ### R13 Does hierarchy confer authority?
 

@@ -18,9 +18,10 @@ const Draft=z.strictObject({
 export type Draft=z.infer<typeof Draft>
 const Entry=z.discriminatedUnion('kind',[Revision,Draft])
 type Request={entry:Revision|Draft,source:Revision|null}
-export type Library={revisions:Revision[],apps:Draft[],error?:string}
+export type RecordIssue={id:string,name?:string,reason:string}
+export type Library={revisions:Revision[],apps:Draft[],issues:RecordIssue[],error?:string}
 const inaccessible='Read only. This browser cannot verify local records. Keep this tab open and check site storage.'
-const unavailable=():Library=>({revisions:[],apps:[],error:inaccessible})
+const unavailable=():Library=>({revisions:[],apps:[],issues:[],error:inaccessible})
 
 function choices(source:Revision,outputs:string[]){
   return outputs.length>0&&new Set(outputs).size===outputs.length&&
@@ -30,29 +31,65 @@ function byDate(a:{saved:number},b:{saved:number}){return b.saved-a.saved}
 function nextNumber(library:Library,world:World){
   return 1+Math.max(0,...library.revisions.filter(r=>r.world.id===world.id).map(r=>r.number))
 }
+// Schema conversion is an in-memory view of known legacy records. No read writes back.
 export function inspect(store:LocalStore):Library{
-  const revisions:Revision[]=[],apps:Draft[]=[]
-  try{
-    const length=store.length
-    for(let i=0;i<length;i++){
-      const key=store.key(i)
-      if(!key?.startsWith(worldKey))continue
-      const record=Entry.parse(JSON.parse(store.getItem(key)??''))
-      if(worldKey+record.id!==key)return unavailable()
-      if(record.kind==='app')apps.push(record)
-      else revisions.push(record)
+  const revisions:Revision[]=[],apps:Draft[]=[],issues:RecordIssue[]=[]
+  const candidates:Revision[]=[],drafts:Draft[]=[]
+  const index=new Map<string,Revision>()
+  let keys:(string|null)[]
+  try{keys=Array.from({length:store.length},(_,i)=>store.key(i))}catch{return unavailable()}
+  for(const key of keys){
+    if(!key?.startsWith(worldKey))continue
+    const id=key.slice(worldKey.length)
+    let name:string|undefined
+    try{
+      const value=JSON.parse(store.getItem(key)??'')
+      const label=value?.name??value?.world?.name
+      name=typeof label==='string'?label.slice(0,120):undefined
+      const record=Entry.parse(value)
+      if(record.id!==id){issues.push({id,name,reason:'Stored identity does not match this key.'});continue}
+      if(record.kind==='app')drafts.push(record)
+      else candidates.push(record)
+    }catch{issues.push({id,name,reason:'Unreadable record or unavailable model revision.'})}
+  }
+  // A child never establishes its own predecessor. Ambiguous numbers cannot win by storage order.
+  const versions=new Map<string,Set<number>>()
+  const duplicates=new Set<string>()
+  for(const r of candidates){
+    const numbers=versions.get(r.world.id)??new Set<number>()
+    if(numbers.has(r.number))duplicates.add(r.world.id+'#'+r.number)
+    numbers.add(r.number)
+    versions.set(r.world.id,numbers)
+  }
+  for(const r of candidates.sort((a,b)=>a.number-b.number)){
+    const base=r.parent&&index.get(r.parent)
+    const valid=r.number===1?r.parent===null:base&&base.world.id===r.world.id&&base.number<r.number
+    if(!valid||duplicates.has(r.world.id+'#'+r.number)){
+      issues.push({id:r.id,name:r.world.name,reason:'Missing predecessor or ambiguous revision number.'})
+    }else{
+      index.set(r.id,r)
+      revisions.push(r)
     }
-    const index=new Map(revisions.map(r=>[r.id,r]))
-    for(const r of revisions){
-      const base=r.parent&&index.get(r.parent)
-      if(r.number===1?r.parent!==null:!base||base.world.id!==r.world.id||base.number>=r.number)return unavailable()
+  }
+  for(const draft of drafts){
+    const {id,name,source,outputs}=draft
+    if(!same(source,index.get(source.id))||!choices(source,outputs)){
+      issues.push({id,name,reason:'Pinned source or result selection cannot be verified.'})
+      continue
     }
-    for(const app of apps){
-      if(!same(app.source,index.get(app.source.id))||!choices(app.source,app.outputs)||!verifiedTrace(app))return unavailable()
-    }
-    return {revisions:revisions.sort(byDate),apps:apps.sort(byDate)}
-  }catch{return unavailable()}
+    try{if(verifiedTrace(draft)){apps.push(draft);continue}}catch{/* Keep other verified records available. */}
+    issues.push({id,name,reason:'Replay differs from the saved trace. This draft is unavailable.'})
+  }
+  const error=issues.length?'Read only. Check unavailable records before saving. Verified work is still available.':undefined
+  return {revisions:revisions.sort(byDate),apps:apps.sort(byDate),issues,error}
 }
+
+// Compare models independently of the saved canvas coordinates.
+export function sameDefinition(a:World,b:World){
+  const model=(w:World)=>({...w,nodes:w.nodes.map(({x,y,...node})=>node)})
+  return same(model(a),model(b))
+}
+export function layoutOnly(a:World,b:World){return !same(a,b)&&sameDefinition(a,b)}
 
 export function revision(world:World,source:Revision|null,library:Library,id:string,saved:number):Request{
   const number=nextNumber(library,world)
@@ -69,12 +106,17 @@ export function appDraft(source:Revision,name:string,outputs:string[],id:string,
 type Receipt={status:'not_effected'|'completion_unknown'|'completed',message:string}
 function refusal(message:string):Receipt{return {status:'not_effected',message}}
 export function append({entry,source}:Request,store:LocalStore):Receipt{
+  const parsed=Entry.safeParse(entry)
+  if(!parsed.success||!same(parsed.data,entry))return refusal('The proposed record is invalid.')
   const key=worldKey+entry.id,raw=JSON.stringify(entry)
   const current=inspect(store)
   if(current.error)return refusal(current.error)
   try{
-    if(store.getItem(key)!==null||(source&&!same(source,current.revisions.find(r=>r.id===source.id)))||
-      (entry.kind==='revision'&&nextNumber(current,entry.world)!==entry.number))
+    const valid=entry.kind==='revision'?
+      entry.parent===(source?.id??null)&&(source?source.world.id===entry.world.id:entry.number===1)&&
+        nextNumber(current,entry.world)===entry.number:
+      same(source,entry.source)&&choices(entry.source,entry.outputs)&&same(entry.trace,replay(entry))
+    if(!valid||store.getItem(key)!==null||(source&&!same(source,current.revisions.find(r=>r.id===source.id))))
       return refusal('Local records changed. Open the revision list to refresh, then try again.')
   }catch{return refusal(inaccessible)}
   try{store.setItem(key,raw)}catch{/* Observe before deciding whether this write landed. */}

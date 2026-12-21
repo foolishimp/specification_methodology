@@ -1,77 +1,99 @@
 import {useLayoutEffect,useRef} from 'react'
 import {ArrowRight,X} from 'lucide-react'
-import {outputKind,ports,type Kind,type WorldNode} from './world.ts'
-import {labels,title,op,type Tools} from './world-session.tsx'
+import {bindingIssue,describe,kinds,nodeUnit,type WorldNode} from './world.ts'
+import {title,type Tools} from './world-session.tsx'
 
-function NodeForm({w,s,send}:Tools){
-  const d=s.editor!,n=d.node,adding=d.mode==='add'
-  const patch=(node:Partial<WorldNode>)=>send({type:'change',node})
-  const number=(id:string,label:string)=><label>{label}
-    <input id={'world-'+id} value={d.scalar} inputMode="decimal" placeholder="Enter a value"
-      onChange={e=>send({type:'change',fields:{scalar:e.target.value}})}/></label>
-  const date=(key:'date'|'from'|'through'|'at',label:string)=><label>{label}
-    <input id={'world-'+key} type="date" value={n[key]} onChange={e=>patch({[key]:e.target.value})}/></label>
+function FeatureList(){
+  const groups=new Map<string,string[]>()
+  for(const id of kinds()){
+    const {category}=describe(id)
+    if(!groups.has(category))groups.set(category,[])
+    groups.get(category)!.push(id)
+  }
+  return <>{[...groups].map(([category,ids])=><optgroup key={category} label={category}>
+    {ids.map(id=>{
+      const {label,model,revision}=describe(id)
+      return <option key={id} value={id}>{label} · {model} R{revision}</option>
+    })}
+  </optgroup>)}</>
+}
+
+function Parameters({s,send}:Tools){
+  const n=s.editor!.node,{fields}=describe(n.kind)
+  if(!fields.length)return null
+  return <div className="wb-pair wb-params">{fields.map(field=>{
+    const {key,label,type,options,maxLength,placeholder}=field
+    const props={id:'world-'+key,value:n.params[key]??'',
+      onChange:(e:{target:{value:string}})=>send({type:'parameter',key,value:e.target.value})}
+    return <label key={key} className={type==='textarea'?'wb-wide':undefined}>{label}
+      {type==='select'?<select {...props}>
+        {options?.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>:type==='textarea'?<textarea {...props} rows={2} placeholder={placeholder} maxLength={maxLength}/>:
+        <input {...props} type={type==='decimal'?'text':type} inputMode={type==='decimal'?'decimal':undefined}
+          placeholder={placeholder} maxLength={maxLength}/>}
+    </label>
+  })}</div>
+}
+
+function Bindings({w,s,send}:Tools){
+  const n=s.editor!.node,{ports}=describe(n.kind)
+  if(!ports.length)return null
+  return <div className="wb-bind">
+    <strong>Connect inputs</strong>
+    <div className="wb-pair">
+      {ports.map(({label},i)=>{
+        const choices=w.nodes.filter(o=>o.id!==n.id).map(o=>{
+          const unit=nodeUnit(o),issue=bindingIssue(n,i,o)
+          return {id:o.id,issue,label:title(o)+(unit?' · '+unit:'')+' ('+o.id.slice(0,7)+')'}
+        })
+        const compatible=choices.filter(c=>!c.issue),others=choices.filter(c=>c.issue)
+        const selected=choices.find(c=>c.id===n.inputs[i])
+        return <label key={i}>{label}
+          <select id={'world-input-'+i} value={n.inputs[i]||''} onChange={e=>send({type:'bind',index:i,id:e.target.value})}>
+            <option value="">{compatible.length?'Choose input':'No matching input yet'}</option>
+            {compatible.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
+            {!!others.length&&<optgroup label="Incompatible · select to see why">
+              {others.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
+            </optgroup>}
+          </select>
+          {selected?.issue&&<small className="wb-alert">{selected.issue}</small>}
+        </label>
+      })}
+    </div>
+    {n.inputs.includes('')&&<small>Save with gaps and connect the remaining inputs later.</small>}
+  </div>
+}
+
+function NodeForm(tools:Tools){
+  const {s,send}=tools,d=s.editor!,n=d.node
+  const def=describe(n.kind)
+  const patch=(node:Partial<Pick<WorldNode,'name'|'claim'|'basis'|'source'|'at'>>)=>send({type:'change',node})
   return <>
     <div className="wb-pair">
-      <label>Type<select id="world-kind" disabled={!adding} value={n.kind}
-        onChange={e=>send({type:'kind',kind:e.target.value as Kind})}>
-        {(['Entities','Algorithms'] as const).map((group,i)=><optgroup key={group} label={group}>
-          {(Object.keys(labels) as Kind[]).filter(k=>!!ports(k).length===!!i)
-            .map(k=><option key={k} value={k}>{labels[k]}</option>)}
-        </optgroup>)}
+      <label>Model feature<select id="world-kind" disabled={d.mode!=='add'} value={n.kind}
+        onChange={e=>send({type:'kind',kind:e.target.value})}>
+        <FeatureList/>
       </select></label>
       <label>Name<input id="world-node-name" maxLength={120} placeholder="Give it a name" value={n.name}
         onChange={e=>patch({name:e.target.value})}/></label>
     </div>
-    {op(n)&&<div className="wb-bind">
-      <strong>Connect inputs</strong>
-      <p>{n.kind==='multiply'?'Quantity × price in the same unit gives an amount in USD.':
-        n.kind==='offset'?'Count open days from the start date within the selected calendar.':
-        'A simulated human decision checks an amount and date. No real approval is issued.'}</p>
-      <div className="wb-pair">
-        {ports(n.kind).map(({label,kind},i)=>{
-          const choices=w.nodes.filter(o=>o.id!==n.id&&outputKind(o.kind)===kind)
-          return <label key={label}>{label}
-            <select id={'world-input-'+i} value={n.inputs[i]||''} onChange={e=>{
-              const inputs=[...n.inputs];inputs[i]=e.target.value;patch({inputs})
-            }}>
-              <option value="">{choices.length?'Choose input':'No '+labels[kind].toLowerCase()+' yet'}</option>
-              {choices.map(o=><option key={o.id} value={o.id}>{title(o)}{o.unit?' · '+o.unit:''} ({o.id.slice(0,7)})</option>)}
-            </select></label>
-        })}
-        {n.kind==='offset'&&number('days','Open days')}
-      </div>
-      {n.inputs.includes('')&&<small>Save with gaps and connect the remaining inputs later.</small>}
-    </div>}
-    {n.kind==='record'&&<label>Record text<textarea id="world-text" rows={2} maxLength={1200} value={n.text}
-      onChange={e=>patch({text:e.target.value})}/></label>}
-    {(n.kind==='quantity'||n.kind==='price'||n.kind==='money')&&<div className="wb-pair">
-      {n.kind==='quantity'?number('quantity','Quantity'):number('cents',n.kind==='price'?'USD per unit':'Amount in USD')}
-      {n.kind!=='money'&&<label>Unit<input id="world-unit" placeholder="e.g. MMBtu" value={n.unit} maxLength={40}
-        onChange={e=>patch({unit:e.target.value})}/></label>}
-    </div>}
-    {n.kind==='date'&&date('date','Date')}
-    {n.kind==='calendar'&&<>
-      <div className="wb-pair">{date('from','Coverage starts')}{date('through','Coverage ends')}</div>
-      <label>Closed dates, separated by commas<input id="world-closed" value={d.closures} placeholder="YYYY-MM-DD, YYYY-MM-DD"
-        onChange={e=>send({type:'change',fields:{closures:e.target.value}})}/></label>
-      <label className="wb-check"><input id="world-weekends" type="checkbox" checked={n.weekends}
-        onChange={e=>patch({weekends:e.target.checked})}/>Closed on Saturday and Sunday</label>
-    </>}
-    {n.kind==='decision'&&<label>Simulated human decision<select id="world-decision" value={n.decision}
-      onChange={e=>patch({decision:e.target.value as WorldNode['decision']})}>
-      <option value="pending">Pending</option><option value="approved">Approved</option><option value="refused">Refused</option>
-    </select><small>Approval needs a date. This sets a scenario only.</small></label>}
+    <div className="wb-feature" aria-live="polite">
+      <small>{def.category} · {def.owner} · Revision {def.revision}</small>
+      <p>{def.help||def.meaning}</p>
+    </div>
+    <Bindings {...tools}/>
+    <Parameters {...tools}/>
     <label>Claim or purpose<input id="world-claim" placeholder="What does this establish?" maxLength={1200}
       value={n.claim} onChange={e=>patch({claim:e.target.value})}/></label>
     <div className="wb-pair">
       <label>Basis<select id="world-basis" value={n.basis} onChange={e=>patch({basis:e.target.value as WorldNode['basis']})}>
         <option value="unknown">Unknown</option><option value="observed">Observed</option><option value="assumed">Assumed</option>
-      </select></label>{date('at','Known on')}
+      </select></label>
+      <label>Known on<input id="world-at" type="date" value={n.at} onChange={e=>patch({at:e.target.value})}/></label>
     </div>
     <label>Source or evidence<input id="world-source" value={n.source} maxLength={1200} placeholder="Record, owner or assumption"
       onChange={e=>patch({source:e.target.value})}/></label>
-    <small>To simulate, enter a name, claim and source. Choose Observed for evidence or Assumed for a scenario. Unknown keeps the result unresolved. A decision gate needs dated inputs for approval.</small>
+    <small>To simulate, enter a name, claim and source. Choose Observed for evidence or Assumed for a scenario. Unknown keeps the result unresolved.</small>
   </>
 }
 

@@ -1,30 +1,17 @@
 import {useLayoutEffect,useRef,useState,type KeyboardEvent,type PointerEvent,type WheelEvent} from 'react'
-import {ArrowRight,Braces,CalendarClock,CalendarDays,CalendarPlus,Coins,Crosshair,FileText,Focus,HandCoins,
-  Minus,Package,Plus,Receipt,Shapes,ShieldCheck,UserRoundCheck,X} from 'lucide-react'
-import {ports,type WorldNode,type WorldTrace} from './world.ts'
-import {bound,labels,op,title,type Camera,type Point,type Size,type Tools} from './world-session.tsx'
+import {ArrowRight,Braces,Clock3,Crosshair,FileText,Focus,Grid3X3,Minus,Plus,Ruler,
+  Shapes,ShieldCheck,Target,UserRound} from 'lucide-react'
+import {describe,ports,type WorldNode,type WorldTrace} from './world.ts'
+import {bound,op,summary,title,type Camera,type Point,type Size,type Tools} from './world-session.tsx'
 
-const symbols={record:FileText,quantity:Package,price:Coins,money:HandCoins,date:CalendarDays,calendar:CalendarClock,
-  decision:UserRoundCheck,multiply:X,offset:CalendarPlus,gate:ShieldCheck}
+// A model selects an available glyph. Style tokens are local to the canvas.
+const symbols={
+  record:[FileText,'blue'],measure:[Ruler,'green'],clock:[Clock3,'blue'],grid:[Grid3X3,'amber'],
+  person:[UserRound,'amber'],operation:[Braces,'purple'],shield:[ShieldCheck,'amber']
+} as const
 export function Badge({n}:{n:WorldNode}){
-  const Icon=symbols[n.kind]
-  return <span className={'wb-badge wb-'+n.kind}><Icon aria-hidden="true"/></span>
-}
-export function caption(n:WorldNode){
-  const usd='$'+Math.floor(n.cents/100).toLocaleString('en-US')+'.'+String(n.cents%100).padStart(2,'0')
-  if(!op(n)&&n.basis==='unknown')return 'Value unknown'
-  switch(n.kind){
-    case 'quantity':return n.quantity.toLocaleString('en-US',{maximumFractionDigits:6})+' '+n.unit
-    case 'money':return usd
-    case 'price':return usd+' / '+(n.unit||'unit missing')
-    case 'date':return n.date||'Date missing'
-    case 'calendar':return n.from&&n.through?n.from+' – '+n.through:'Coverage missing'
-    case 'decision':return n.decision==='pending'?'Pending':n.basis==='assumed'?n.decision==='approved'?'Would approve':'Would refuse':'Simulated · '+n.decision
-    case 'record':return n.text||'Record missing'
-    case 'multiply':return 'Quantity × price'
-    case 'offset':return '+'+n.days+' open day'+(n.days===1?'':'s')
-    case 'gate':return 'Amount, date, decision'
-  }
+  const [Icon,tone]=symbols[describe(n.kind).icon]
+  return <span className={'wb-badge wb-'+tone}><Icon aria-hidden="true"/></span>
 }
 type Link={from:string;to:string;verb:string;relation?:boolean}
 export function wiring(nodes:WorldNode[]):Link[]{
@@ -83,14 +70,14 @@ function Paths({w,s,camera,size}:Tools&{camera:Camera;size:Size}){
 function Empty({send,locked,onSample}:Props){
   return <div className="wb-empty">
     <div className="wb-sketch" aria-hidden="true">
-      <span><Shapes/></span><ArrowRight/><span><Braces/></span><ArrowRight/><span><Receipt/></span>
+      <span><Shapes/></span><ArrowRight/><span><Braces/></span><ArrowRight/><span><Target/></span>
     </div>
     <h2>Start with a question</h2>
     <p>Model what you know, connect inputs to a calculation and step through the result.</p>
     <div><button id="world-first" className="btn primary" disabled={locked}
       onClick={()=>send({type:'editor',mode:'add',id:'n'+crypto.randomUUID()})}><Plus/>Add first entity</button>
-      {onSample?<button id="world-example" className="btn" onClick={onSample}>Try delivery sample<ArrowRight/></button>:
-        <small>Choose Sample above for a worked example.</small>}</div>
+      {onSample?<button id="world-example" className="btn" onClick={onSample}>Explore examples<ArrowRight/></button>:
+        <small>Choose an example above to explore a model.</small>}</div>
   </div>
 }
 
@@ -177,10 +164,10 @@ export function Board(props:Props){
           const selected=n.id===s.selected,output=(s.target?[s.target]:w.outputs).includes(n.id)
           const index=trace.steps.findIndex(t=>t.id===n.id)
           const step=index>=0&&index<s.cursor?trace.steps[index]:undefined
-          const type=n.kind==='gate'?'Gate':n.kind==='offset'&&output?'Offset':op(n)?labels[n.kind]:n.basis
+          const type=op(n)?'Operation':n.basis
           const label=sim?index<0?'Outside scope':step?step.status:'Step '+(index+1):type
           const value=sim?step?.value||step?.status||(index<0?'Excluded':'Awaiting step'):
-            s.layer==='algorithms'&&op(n)&&n.inputs.includes('')?'Missing inputs':caption(n)
+            s.layer==='algorithms'&&op(n)&&n.inputs.includes('')?'Missing inputs':summary(n)
           return <button id={'world-node-'+n.id} key={n.id} data-wb-card={n.id} aria-pressed={selected}
             className={'wb-card'+(selected?' wb-current':'')+(s.layer!=='entities'&&index<0?' wb-outside':'')}
             style={{left:size.width/2+(n.x-camera.x)*zoom-halfW,top:size.height/2+(n.y-camera.y)*zoom-halfH,
@@ -190,7 +177,7 @@ export function Board(props:Props){
               if(Math.abs(n.x-camera.x)+halfW+10>size.width/2/zoom||Math.abs(n.y-camera.y)+halfH+10>size.height/2/zoom)
                 follow(n,n,Math.max(zoom,.9))
             }}
-            title={title(n)+' · '+value}
+            title={title(n)+' · '+describe(n.kind).label+' · '+value}
             onClick={e=>{if(!e.detail||!drag.current?.moved)send({type:'select',id:n.id,focus:true})}}>
             <span><Badge n={n}/><span>{label}</span>{output&&<strong><Crosshair/>Output</strong>}</span>
             <b>{title(n)}</b><span>{value}</span>
