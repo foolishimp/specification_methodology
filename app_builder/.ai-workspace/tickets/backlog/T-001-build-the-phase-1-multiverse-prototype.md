@@ -16,15 +16,29 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T19:25:58+11:00 |
+| updated_at | 2026-12-21T19:37:29+11:00 |
 
 **Execution contract** · `drafted`. The owner authorised recording this work. Implementation awaits admission under the [project frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope).
+
+On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`. His decision on the delivered prototype remains pending.
 
 ## First step after admission
 
 At admission, reconcile [R16](../../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build) with the [Builder graph](../../../.stdo-builder/graph.json). Record which tests, traces, evaluations and decisions apply to this milestone and who owns each wider outstanding obligation. All Product gates remain in force.
 
 Start with the [opening user flow](../../../specification/requirements/CANVAS_FLOWS.md) and the [current gaps](../../../build_tenants/main/design/COVERAGE.md#world-builder). For each increment, derive initial and detailed requirements, review the [interaction](../../../contracts/ux/REVIEW.md) and [design](../../../build_tenants/main/design/DESIGN.md#proposed-shared-canvas-and-project-state), then write tests and code.
+
+## Estimated build timeline
+
+Allow **8–10 active working days** from an authorised start, assuming one implementer and prompt feedback from a modeller.
+
+| Days | Planned work and feedback |
+|---|---|
+| 1–2 | Reconcile Phase 1 evidence with the wider obligations in R16. Trace two small model slices to their sources, pin their revisions and save a versioned project. First hands-on reopening trial on day 2. |
+| 3–4 | Add the shared overview, direct search, pins and Back. Try the journey by keyboard. |
+| 5–6 | Follow an obligation across models to evidence and a gap. Interrupt the investigation there and resume in a fresh session. Walk through the full journey on day 6. |
+| 7–8 | Freeze the candidate. Have someone else prepare unfamiliar data. Check transfer, recovery, replay and regressions. Prepare the evidence for Jim’s decision. |
+| 9–10 | Reserve for changes to the experience and fresh verification of the revised build if needed. |
 
 ## Progress and hands-on checks
 
