@@ -8,7 +8,7 @@ export type Boundary={onExit:()=>void,onDirty:(unsaved:boolean)=>void}
 // Browser-only interpreter. Never look up by an untrusted selector or reactivate a command on focus.
 function interpret(c:Command,send:Dispatch,onExit:Boundary['onExit']){
   switch(c.kind){
-    case 'load':return send({type:'loaded',shelf:load(examples)})
+    case 'load':return send({type:'loaded',shelf:load(examples),restore:c.restore})
     case 'save':return send({type:'receipt',command:c,receipt:save(c.project,c.previous)})
     case 'import':return send({type:'receipt',command:c,receipt:importJSON(c.text,examples)})
     case 'exit':return queueMicrotask(onExit)

@@ -1,7 +1,7 @@
-import {ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, FileText,
+import {ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, FileText, RefreshCw,
   FolderOpen, Import, Layers3, Link2, Pin as PinIcon, Plus, SearchX, TriangleAlert} from 'lucide-react'
 import {findItem,findModel,key,linkKey,pin,ref,type Item,type Model,type Pin,type Ref} from './model.ts'
-import {connections,gaps,problem,search} from './state.ts'
+import {connections,gaps,problem,recovery,search} from './state.ts'
 import type {Active,Panel} from './host.ts'
 import {tone} from './Map.tsx'
 
@@ -54,7 +54,7 @@ export function ItemList({s,send}:Panel){
   const model=target&&!problem(project,shelf.catalog,target)&&findModel(shelf.catalog,target)
   return <section className="pv-list" id="project-list" aria-label="Project list" onScroll={e=>{
     const scrollY=e.currentTarget.scrollTop
-    if(scrollY!==project.view.scrollY)send({type:'navigate',msg:{type:'view',patch:{scrollY}}})
+    if((!target||model)&&scrollY!==project.view.scrollY)send({type:'navigate',msg:{type:'view',patch:{scrollY}}})
   }}>
     <h2>{model?model.title:'Project models'}</h2>
     {model&&!model.items.length&&<p>This model has no items. Return to the project overview to open another.</p>}
@@ -73,19 +73,22 @@ function About({model}:{model:Model}){
   </div>
 }
 function Restore({s,send}:Panel){
-  return <button className="btn" onClick={()=>send({type:'pick'})} disabled={!!s.uncertain||s.reading}><Import/>Import JSON</button>
+  return <div className="actions">
+    <button className="btn" onClick={()=>send({type:'pick'})} disabled={!!s.uncertain||s.reading}><Import/>Import JSON</button>
+    <button className="btn" onClick={()=>send({type:'refresh'})}><RefreshCw/>Refresh library</button>
+  </div>
 }
 
 function Overview({s,send}:Panel){
   const {members}=s.project
-  const missing=members.filter(p=>problem(s.project,s.shelf.catalog,p))
+  const missing=members.some(p=>recovery(s.project,s.shelf.catalog,p)==='import')
   return <>
     <div className="pv-subject"><FolderOpen/>Project</div>
     <Location title="Project overview"/>
     <p>Open a model to explore its items. Follow a connection to see what comes next.</p>
     <h3>Models <span>{members.length}</span></h3>
     <ul>{members.map(p=><li key={key(p)}><OpenModel s={s} send={send} target={p} origin={'model-'+key(p)}/></li>)}</ul>
-    {missing.length>0&&<><p>Restore the exact missing revisions to reconnect these models.</p><Restore s={s} send={send}/></>}
+    {missing&&<Restore s={s} send={send}/>}
   </>
 }
 
@@ -123,7 +126,9 @@ function Neighbours({s,send,target}:Panel & {target:Ref}){
       const available=model&&!s.project.members.some(m=>m.model===to.model&&m.revision===to.revision)
       const subject=issue&&!available?to.item:findItem(catalog,to)?.title??to.item
       const contents=<>
-        <span className={'pv-role pv-'+link.kind}><Icon/>{role} · {out?'to':'from'}</span>
+        <span className={'pv-role pv-'+link.kind}><Icon/>
+          {link.input?'Input '+link.input+' from '+link.to.item:role+' · '+(out?'to':'from')}
+        </span>
         <strong>{out?<>{link.label} <ArrowRight/> {subject}</>:<>{subject} {link.label} {findItem(catalog,target)?.title}</>}</strong>
         <small>{!issue&&model?model.title:to.model} · Rev {to.revision} · {to.item}</small>
       </>
@@ -180,8 +185,8 @@ export function Inspector({s,send}:Panel){
   const model=active&&findModel(s.shelf.catalog,active)
   return <section className="pv-inspector" aria-label="Inspector" key={target?key(target):'project'}>
     {issue?<><Location title="Location unavailable"/><p>{issue}</p>
-      <p>Restore the original model revision. Your place and other models are preserved.</p>
-      <Restore s={s} send={send}/></>
+      <p>Your place and other models are preserved.</p>
+      {target&&recovery(s.project,s.shelf.catalog,target)==='import'&&<Restore s={s} send={send}/>}</>
       :model?selection?<ItemDetails s={s} send={send} model={model} target={selection}/>:
         <ModelDetails s={s} send={send} model={model}/>:<Overview s={s} send={send}/>}
   </section>

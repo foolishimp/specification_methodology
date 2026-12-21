@@ -6,13 +6,13 @@ import type {Receipt, Shelf} from './storage.ts'
 export type Dialog='files'|'models'|'trail'|'leave'
 type Save={kind:'save',id:number,project:Project,previous:Project|null}
 type Import={kind:'import',id:number,text:string}
-export type Command=Save|Import|{kind:'load'|'identity'|'pick'|'modal'|'exit'}
+export type Command=Save|Import|{kind:'load',restore?:boolean}|{kind:'identity'|'pick'|'modal'|'exit'}
   |{kind:'focus',place:string,scrollY?:number}
   |{kind:'read',id:number,file:File}
   |{kind:'download',data:Model[]|Project,name:string}
   |{kind:'capture',pointer:number}
 export type Message=
-  |{type:'loaded',shelf:Shelf}
+  |{type:'loaded',shelf:Shelf,restore?:boolean}
   |{type:'name',name:string}|{type:'created',id:string}|{type:'resume',project:Project}
   |{type:'dialog',dialog:Dialog}|{type:'close'|'exit'|'create'|'shelf'|'discard'|'refresh'|'save'|'clear'|'pick'}
   |{type:'file',file:File}|{type:'read',id:number,text:string}|{type:'error',id?:number,error:string}
@@ -51,10 +51,13 @@ export function projectForSave(s:Active):Project{
 }
 function focus(place='location',scrollY?:number):Command{return scrollY===undefined?{kind:'focus',place}:{kind:'focus',place,scrollY}}
 function error(s:Host,text:string):Host{return {...s,notice:{text,error:true},commands:[]}}
+function unavailable(project:Project|null,shelf:Shelf){
+  const target=project?.view.selection??project?.view.active
+  return project&&target?problem(project,shelf.catalog,target):null
+}
 function resume(s:Host,project:Project,confirmed:Project|null):Host{
   const {view}=project
-  const target=view.selection??view.active
-  const gap=target&&problem(project,s.shelf.catalog,target)
+  const gap=unavailable(project,s.shelf)
   return {...s,project,confirmed,reading:false,name:'',chosen:[],place:view.focus,notice:gap?{text:gap,error:true}:null,
     commands:[focus(gap?'location':view.focus,view.scrollY)]}
 }
@@ -68,7 +71,7 @@ function navigate(s:Host,msg:Msg,origin?:string):Host{
   const before=s.project
   const {catalog}=s.shelf
   const change=msg.type==='open'||msg.type==='select'||msg.type==='follow'||msg.type==='overview'
-    ?{...msg,fromFocus:origin??s.place}:msg
+    ?{...msg,fromFocus:unavailable(before,s.shelf)?s.place:origin??s.place}:msg
   const result=update(before,catalog,change)
   if(result.error)return error(s,result.error)
   const {project}=result
@@ -89,7 +92,11 @@ export function transition(state:Host,m:Message):Host{
   switch(m.type){
     case 'loaded': {
       const next={...s,shelf:m.shelf}
-      if(!s.uncertain)return {...next,commands:state===initial?[focus()]:[]}
+      // The new inspector must be mounted before the browser tries to focus it.
+      const gap=unavailable(project,m.shelf)
+      if(!s.dialog&&(m.restore||state===initial||gap!==unavailable(project,shelf)))
+        next.commands=[focus(gap?'location':s.place,project?.view.scrollY)]
+      if(!s.uncertain)return next
       if(m.shelf.issues.length)return error(next,'The stored records could not all be checked. Resolve the library issues and refresh.')
       const pending=s.uncertain
       if(pending.kind==='import')return {...next,uncertain:null,notice:{text:'Library refreshed. Check the imported records before trying again.'}}
@@ -104,7 +111,7 @@ export function transition(state:Host,m:Message):Host{
     case 'created':return resume(s,createProject(m.id,s.name.trim()),null)
     case 'resume':return resume(s,m.project,m.project)
     case 'dialog':return show(s,m.dialog)
-    case 'close':return {...s,chosen:[],dialog:null,reading:false,commands:[focus(s.place)]}
+    case 'close':return {...s,chosen:[],dialog:null,reading:false,commands:[focus(s.place,project?.view.scrollY)]}
     case 'exit':return {...s,commands:[{kind:'exit'}]}
     case 'shelf':
       if(dirty(s))return show(s,'leave')
@@ -130,7 +137,8 @@ export function transition(state:Host,m:Message):Host{
         (findModel(shelf.catalog,m.pins[0])?.title??'Model')+' added.':m.pins.length+' models added.'},
         commands:[focus()]}
     }
-    case 'focused':return {...s,place:m.place}
+    // A temporary fallback must never replace the unresolved visit's return point.
+    case 'focused':return unavailable(project,shelf)?s:{...s,place:m.place}
     case 'focus':return {...s,commands:[focus(m.place)]}
     case 'navigate':return navigate(s,m.msg,m.origin)
     case 'size':return {...s,size:{width:m.width,height:m.height}}
@@ -158,7 +166,7 @@ export function transition(state:Host,m:Message):Host{
       const next={...s,pending:null,notice:{text:receipt.message,error:receipt.status!=='completed'}}
       if(receipt.status==='completion_unknown')return {...next,uncertain:command}
       if(receipt.status==='not_effected')return next
-      if(command.kind==='import')return {...next,dialog:null,commands:[load,focus(s.place)]}
+      if(command.kind==='import')return {...next,dialog:null,commands:[{kind:'load',restore:true}]}
       return {...next,confirmed:command.project,project:command.project,commands:[load]}
     }
     case 'error':return m.id!==undefined&&(!s.reading||m.id!==s.sequence)?s:error({...s,reading:false},m.error)

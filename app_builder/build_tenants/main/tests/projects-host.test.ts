@@ -77,3 +77,35 @@ test('A changed or missing revision is excluded from the model export',()=>{
     assert.ok(next.notice?.error)
   }
 })
+
+test('An unavailable visit preserves its working focus through save, export and Back until the exact source returns',()=>{
+  const member=pin(examples[0])
+  const selected=replay([
+    {type:'loaded',shelf},{type:'resume',project:first},{type:'add',pins:[member]},
+    {type:'navigate',msg:{type:'select',ref:{...member,item:examples[0].items[0].id}}},
+    {type:'navigate',msg:{type:'view',patch:{focus:'evidence',layer:'list',scrollY:52}}}
+  ]).state.project!
+  const missing={projects:[selected],catalog:[{...examples[0],revision:'later'}],issues:[]}
+  const unavailable=replay([{type:'loaded',shelf:missing},{type:'resume',project:selected},{type:'focused',place:'location'}])
+  const write=transition(unavailable.state,{type:'save'})
+  assert.deepEqual(write.commands,[{kind:'save',id:1,project:selected,previous:selected}])
+  const copy=transition(unavailable.state,{type:'export',models:false})
+  assert.deepEqual(copy.commands,[{kind:'download',name:'project.json',data:selected}])
+  const back=replay([
+    {type:'focused',place:'overview'},{type:'navigate',msg:{type:'overview'}},
+    {type:'navigate',msg:{type:'back'}},{type:'focused',place:'location'}
+  ],unavailable.state)
+  assert.deepEqual(back.state.project,selected)
+  const restore={kind:'focus',place:'evidence',scrollY:52}
+  const refresh=replay([{type:'refresh'},{type:'loaded',shelf}],back.state)
+  assert.deepEqual(refresh.commands,[{kind:'load'},restore])
+  const text=JSON.stringify(examples[0])
+  const file=new File([text],'original.json')
+  const command={kind:'import',id:1,text} as const
+  const receipt=replay([{type:'file',file},{type:'read',id:1,text},
+    {type:'receipt',command,receipt:{status:'completed',message:'Imported'}}],back.state)
+  assert.deepEqual(receipt.commands.map(c=>c.kind),['read','import','load'])
+  const restored=transition(receipt.state,{type:'loaded',shelf})
+  assert.deepEqual(restored.commands,[restore])
+  assert.deepEqual(restored.project,selected)
+})

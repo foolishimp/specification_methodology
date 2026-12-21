@@ -29,7 +29,7 @@ export function tone(p:Pin){
 }
 type Card={target:Pin|Ref,title:string,caption:string,model?:Model,item?:Item,issue?:string,
   primary?:boolean,via?:Link}
-type Edge={from:string,to:string,label:string,kind:Link['kind']}
+type Edge={from:string,to:string,link:Link}
 type Graph={cards:Card[],edges:Edge[],groups:string[][]}
 type Point={x:number,y:number}
 
@@ -57,7 +57,7 @@ function scene(s:Active):Graph{
       for(const link of model.links){
         const destination={model:link.to.model,revision:link.to.revision}
         if(key(destination)!==key(target)&&!problem(project,catalog,link.to))
-          edges.push({from:key(target),to:key(destination),label:link.label,kind:link.kind})
+          edges.push({from:key(target),to:key(destination),link})
       }
       return {target,title:model.title,caption:model.owner+' · Rev '+model.revision,model}
     })
@@ -76,7 +76,7 @@ function scene(s:Active):Graph{
     const cards=model.items.map(item=>node(ref(active,item.id)))
     for(const link of model.links){
       if(active.model===link.to.model&&active.revision===link.to.revision&&!problem(project,catalog,link.to))
-        edges.push({from:key(ref(active,link.from)),to:key(link.to),label:link.label,kind:link.kind})
+        edges.push({from:key(ref(active,link.from)),to:key(link.to),link})
     }
     return {cards,edges,groups:bands(cards,edges)}
   }
@@ -88,7 +88,7 @@ function scene(s:Active):Graph{
       cards.push(node(target,out?link:undefined))
       groups[out?2:0].push(key(target))
     }
-    edges.push({from:key(out?selection:target),to:key(out?target:selection),label:link.label,kind:link.kind})
+    edges.push({from:key(out?selection:target),to:key(out?target:selection),link})
   }
   return {cards,edges,groups:groups.filter(g=>g.length)}
 }
@@ -121,16 +121,20 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
     const layout=stacked({groups,cards,edges},size.width)
     return {...layout,scale:Math.min(1,(size.height-106)/layout.height)}
   }
-  const horizontalGap=worlds?194:164
+  const columns=[0]
+  for(let i=1;i<groups.length;i++){
+    const branch=groups[i-1].length>1||groups[i].length>1
+    columns.push(columns[i-1]+w+(worlds?194:branch?216:164))
+  }
   function arrange(vertical:boolean){
     const longest=Math.max(1,...groups.map(g=>g.length))
-    const width=(vertical?longest:groups.length)*(w+(vertical?22:horizontalGap))-(vertical?22:horizontalGap)
+    const width=vertical?longest*(w+22)-22:columns[columns.length-1]+w
     const height=(vertical?groups.length:longest)*(h+(vertical?68:24))-(vertical?68:24)
     const points=new Map<string,Point>()
     groups.forEach((group,i)=>group.forEach((id,j)=>{
       const index=j-(group.length-1)/2
       points.set(id,vertical?{x:width/2+index*(w+22),y:h/2+i*(h+68)}
-        :{x:w/2+i*(w+horizontalGap),y:height/2+index*(h+24)})
+        :{x:w/2+columns[i],y:height/2+index*(h+24)})
     }))
     const scale=Math.min((size.width-(compact?24:62))/width,compact?1:(size.height-108)/height,1.1)
     return {width,height,points,vertical,scale}
@@ -153,8 +157,16 @@ function layout({groups,cards,edges}:Graph,size:Active['size']){
     }else{
       const ay=a.y+offset, by=b.y+offset
       const start=a.x+dx*w/2, end=b.x-dx*(w/2+2)
-      path='M'+start+' '+ay+'C'+mid.x+' '+ay+' '+mid.x+' '+by+' '+end+' '+by
-      mid.y+=offset
+      // Put each label on a straight segment beside the distinct endpoint.
+      // A midpoint label on a steep curve can cover another branch's arrow.
+      const fanOut=edges.some(e=>e.from===edge.from&&e.to!==edge.to)
+      const fanIn=edges.some(e=>e.to===edge.to&&e.from!==edge.from)
+      const side=!worlds&&fanIn!==fanOut&&Math.abs(end-start)>200?154*dx:0
+      const before=fanIn?start+side:start, after=fanOut?end-side:end
+      const bend=(before+after)/2
+      path='M'+start+' '+ay+'H'+before+'C'+bend+' '+ay+' '+bend+' '+by+' '+after+' '+by+'H'+end
+      mid.x=side?(fanIn?start+side/2:end-side/2):mid.x
+      mid.y=side?(fanIn?ay:by):mid.y+offset
     }
     return {...edge,path,mid}
   })
@@ -220,11 +232,16 @@ export function ProjectMap({s,send}:Panel){
             markerWidth={6} markerHeight={6} orient="auto-start-reverse">
             <path d="M1 1 L11 6 L1 11 Z" className={'pv-'+type} fill="currentColor"/>
           </marker>)}</defs>
-          {lines.map((line,i)=><path key={i} className={'pv-line pv-'+line.kind} d={line.path} markerEnd={'url(#pv-'+line.kind+')'}/>)}
+          {lines.map(({path,link},i)=><path key={i} className={'pv-line pv-'+link.kind} d={path} markerEnd={'url(#pv-'+link.kind+')'}/>)}
         </svg>
-        {lines.map(({kind,mid,label},i)=>{
+        {lines.map(({link,mid},i)=>{
+          const {kind,input,label,to}=link
           const Icon=types[kind]
-          return <span key={i} className={'pv-label pv-'+kind} style={{left:mid.x,top:mid.y}} title={kind+' · '+label}><Icon/><span>{label}</span></span>
+          const name=input?'Input '+input+' · '+link.from+' '+label+' '+to.model+' · Rev '+to.revision+' · '+to.item:undefined
+          return <span key={i} className={'pv-label pv-'+kind} style={{left:mid.x,top:mid.y}} title={name??kind+' · '+label}
+            role={input?'group':undefined} aria-label={name}>
+            <Icon/><span>{input&&<b>Input {input}</b>}{label}{input&&' · '+to.item}</span>
+          </span>
         })}
         {graph.cards.map(card=><Node key={key(card.target)} card={card} point={points.get(key(card.target))!} w={w} h={h} s={s} send={send}/>)}
       </div>

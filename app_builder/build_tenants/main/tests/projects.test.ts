@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Model, findItem, findModel, key, pin, ref, type Item, type Link} from '../code/projects/model.ts'
-import {Project, connections, createProject, gaps, problem, search, update, type Msg} from '../code/projects/state.ts'
+import {Project, connections, createProject, gaps, problem, recovery, search, update, type Msg} from '../code/projects/state.ts'
 import {exportJSON, importJSON, load, save, type Store} from '../code/projects/storage.ts'
 
 function entry(id:string,title:string):Item {
@@ -91,6 +91,7 @@ test('One missing input withholds one conclusion. A descriptive link supplies no
   const models=[broken,record], project=replay(populated(models),[{type:'select',ref:walk}],models)
   const [missing]=connections(project,models,walk)
   assert.match(missing.problem!,/unmapped/)
+  assert.equal(recovery(project,models,missing.ref),'mapping')
   assert.match(gaps(project,models,walk).join(' '),/unmapped/)
   assert.deepEqual(gaps(project,models,ride),[])
   const rejected=update(project,models,{type:'follow',link:missing.link})
@@ -227,13 +228,19 @@ test('Project and model files travel separately. Missing or drifted revisions ne
   assert.equal(importJSON(exportJSON([route,newer]),[],store).status,'completed')
   const shelf=load([],store)
   assert.deepEqual(shelf.projects,[project])
+  assert.equal(recovery(project,shelf.catalog,east),'import')
+  assert.equal(recovery(populated([route]),catalog,east),'outside')
   assert.match(problem(project,shelf.catalog,east)!,/record.*A/i)
+  assert.match(problem(project,shelf.catalog,east)!,/import/i)
   assert.equal(problem(project,shelf.catalog,walk),null)
   assert.deepEqual(replay(project,[{type:'back'}],shelf.catalog).view.selection,walk)
   assert.equal(replay(project,[{type:'overview'}],shelf.catalog).view.active,null)
   const drift={...record,owner:'New owner'}
   assert.ok(problem(project,[route,drift],east))
-  assert.equal(importJSON(exportJSON(drift),[],store).status,'not_effected')
+  const mismatch=importJSON(exportJSON(drift),[],store)
+  assert.equal(mismatch.status,'not_effected')
+  assert.match(mismatch.message,/original model file/i)
+  assert.doesNotMatch(mismatch.message,/profile/i)
   assert.equal(importJSON(exportJSON(record),[],store).status,'completed')
   assert.equal(problem(project,load([],store).catalog,east),null)
   assert.equal(importJSON(exportJSON(drift),[],store).status,'not_effected')
@@ -244,6 +251,54 @@ test('Project and model files travel separately. Missing or drifted revisions ne
   assert.equal(damaged.projects.length,1)
   assert.equal(damaged.catalog.length,2)
   assert.ok(damaged.issues.some(issue=>issue.includes(recordKey)))
+  const blocked=importJSON(exportJSON(record),[],store)
+  assert.equal(blocked.status,'not_effected')
+  assert.match(blocked.message,/clean browser profile/i)
+  assert.equal(data.get(recordKey),'{')
+})
+
+test('An occupied revision stays intact. Recover the exact investigation in a clean library',()=>{
+  const {store,data,writes}=fixture()
+  const changed={...record,owner:'Another surveyor'}
+  const project=replay(populated(),[{type:'select',ref:walk},{type:'follow',link:crossing}])
+  assert.equal(importJSON(exportJSON([route,changed]),[],store).status,'completed')
+  assert.equal(importJSON(exportJSON(project),[],store).status,'completed')
+  const before=[...data], count=writes.length
+  const shelf=load([],store)
+  const [copy]=shelf.projects
+  assert.equal(recovery(copy,shelf.catalog,east),'conflict')
+  assert.equal(recovery(copy,shelf.catalog,copy.members[1]),'conflict')
+  assert.equal(recovery(copy,shelf.catalog,walk),null)
+  const conflict=problem(copy,shelf.catalog,east)!
+  assert.match(conflict,/record.*A.*conflict/i)
+  assert.match(conflict,/Files.*Export project.*clean browser profile/i)
+  assert.match(conflict,/built-in.*model owner/i)
+  assert.equal(connections(copy,shelf.catalog,walk)[0].problem,conflict)
+  assert.ok(gaps(copy,shelf.catalog,walk).includes(conflict))
+  assert.equal(update(copy,shelf.catalog,{type:'select',ref:east}).error,conflict)
+  const refused=importJSON(exportJSON(record),[],store)
+  assert.equal(refused.status,'not_effected')
+  assert.match(refused.message,/clean browser profile/i)
+  assert.deepEqual([...data],before)
+  assert.equal(writes.length,count)
+
+  const clean=fixture().store
+  assert.equal(importJSON(exportJSON(copy),[],clean).status,'completed')
+  assert.equal(importJSON(exportJSON(catalog),[],clean).status,'completed')
+  const restored=load([],clean)
+  assert.deepEqual(restored.projects,[project])
+  assert.equal(problem(project,restored.catalog,east),null)
+  assert.deepEqual(gaps(project,restored.catalog,walk),[])
+  assert.deepEqual([...data],before)
+})
+
+test('A built-in revision conflict needs the model owner even in a fresh profile',()=>{
+  const {store,writes}=fixture()
+  const result=importJSON(exportJSON(record),[{...record,owner:'Another surveyor'}],store)
+  assert.equal(result.status,'not_effected')
+  assert.match(result.message,/record.*A.*built-in.*model owner/i)
+  assert.doesNotMatch(result.message,/clean browser profile/i)
+  assert.deepEqual(writes,[])
 })
 
 test('Bad JSON, duplicate models, future formats and conflicts cause no writes. Legacy keys are ignored',()=>{

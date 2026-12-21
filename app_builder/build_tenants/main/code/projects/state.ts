@@ -30,15 +30,30 @@ export function createProject(id:string,name:string):Project{
   return Project.parse({format:'multiverse.project/1',id,name:name.trim(),members:[],kept:[],view:overview(),trail:[]})
 }
 
-export function problem(project:Project,catalog:Catalog,target:Pin|Ref):string|null {
-  const member=project.members.find(m=>sameModel(m,target))
-  return explain(target,!!member,member&&findModel(catalog,member))
+type Recovery='outside'|'import'|'conflict'|'mapping'|null
+export const cleanProfileAdvice='For imported models, use Files → Export project. Import the project and its exact source models in a clean browser profile.'
+
+// Unverified identities can explain why a source is blocked. They can never
+// supply its items or satisfy a link.
+function classify(target:Pin|Ref,member:boolean,verified:Model|undefined,catalog:Catalog):Recovery{
+  if(!member)return 'outside'
+  if(!verified)return catalog.some(m=>sameModel(pin(m),target))?'conflict':'import'
+  if('item' in target&&!verified.items.some(i=>i.id===target.item))return 'mapping'
+  return null
 }
-function explain(target:Pin|Ref,member:boolean,model:Model|undefined){
+export function recovery(project:Project,catalog:Catalog,target:Pin|Ref):Recovery{
+  const member=project.members.find(m=>sameModel(m,target))
+  return classify(target,!!member,member&&findModel(catalog,member),catalog)
+}
+export function problem(project:Project,catalog:Catalog,target:Pin|Ref):string|null {
+  return explain(target,recovery(project,catalog,target))
+}
+function explain(target:Pin|Ref,action:Recovery){
   const name=target.model+' · Rev '+target.revision
-  if(!member)return name+' is outside this project. Add the exact revision.'
-  if(!model)return name+' is unavailable or changed. Restore the original revision.'
-  if('item' in target&&!model.items.some(i=>i.id===target.item))
+  if(action==='outside')return name+' is outside this project. Add the exact revision.'
+  if(action==='import')return name+' is unavailable. Use Import JSON to restore the original model file.'
+  if(action==='conflict')return name+' conflicts with the copy in this library. For a built-in model, contact the model owner. '+cleanProfileAdvice
+  if(action==='mapping'&&'item' in target)
     return 'Missing item '+target.item+' in '+name+'. Check the mapping with the model owner.'
   return null
 }
@@ -55,8 +70,9 @@ function indexProject(project:Project,catalog:Catalog){
       if(link.kind!=='relation')entries.get(id(link.from))!.support.push(link)
   }
   function issue(target:Ref){
-    return entries.has(key(target))?null:
-      explain(target,project.members.some(m=>sameModel(m,target)),findModel(models,target))
+    if(entries.has(key(target)))return null
+    const member=project.members.some(m=>sameModel(m,target))
+    return explain(target,classify(target,member,findModel(models,target),catalog))
   }
   return {models,entries,issue}
 }

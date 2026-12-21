@@ -1,6 +1,6 @@
 import {z} from 'zod'
 import {Model, content, findModel, key, pin, stamp} from './model.ts'
-import {Project} from './state.ts'
+import {Project, cleanProfileAdvice} from './state.ts'
 
 export type Store=Pick<Storage,'length'|'key'|'getItem'|'setItem'>
 export type Shelf={projects:Project[],catalog:Model[],issues:string[]}
@@ -141,11 +141,18 @@ export function importJSON(text:string,examples:readonly Model[],store=browserSt
     const current=findModel(shelf.catalog,pin(model))
     if(current&&content(current)===content(model))continue
     const saved=members.filter(m=>m.model===model.id&&m.revision===model.revision)
-    const signature=stamp(model)
-    if(current||conflicts.has(id)||(saved.length&&!saved.some(m=>m.stamp===signature)))
-      return refuse('Conflicting content for '+model.id+' · Rev '+model.revision+'. Supply the original revision.')
-    try{if(store.getItem(id)!==null)return refuse('Check the existing record '+id+' before importing.')}
+    const name=model.id+' · Rev '+model.revision
+    const advice=saved.length?cleanProfileAdvice:'Import this file in a clean browser profile to keep the copies separate.'
+    if(current||conflicts.has(id)){
+      if(examples.some(example=>modelKey(example)===id))
+        return refuse(name+' conflicts with a built-in model. Ask the model owner for a build with the matching revision.')
+      return refuse(name+' conflicts with the copy in this library. '+advice)
+    }
+    try{if(store.getItem(id)!==null)return refuse(name+' already has a record here that could not be verified. '+advice)}
     catch{return refuse(inaccessible)}
+    const signature=stamp(model)
+    if(saved.length&&!saved.some(m=>m.stamp===signature))
+      return refuse(name+' differs from the saved project. Choose the original model file or contact the model owner.')
     writes.push({id,previous:null,value:JSON.stringify(model)})
   }
   for(const [i,command] of writes.entries()){

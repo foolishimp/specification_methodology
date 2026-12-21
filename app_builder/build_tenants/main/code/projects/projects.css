@@ -199,6 +199,8 @@
 }
 .pv-label{width:max-content;text-align:center}
 .pv-label span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pv-label[role=group] span{display:block}
+.pv-label b{display:block;color:var(--pv-sky)}
 .pv-label svg{width:13px;height:13px;stroke-width:2;color:var(--pv-line)}
 .pv-label.pv-input svg{color:var(--pv-sky)}
 .pv-label.pv-evidence svg{color:var(--pv-mint)}

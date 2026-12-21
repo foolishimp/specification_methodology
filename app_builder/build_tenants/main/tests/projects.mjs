@@ -352,3 +352,143 @@ test('Hash navigation respects the unsaved project and leaves the editor reachab
   await p.locator('#world-save').waitFor()
   assert.equal((await saved(p)).name,'Review')
 })
+
+// The same project moves without its models. A newer source and an occupied
+// identity are different conditions, even when all visible item names agree.
+const room={format:'multiverse.model/1',id:'room',revision:'A',title:'Reading room',owner:'Library',
+  summary:'Can another reader sit down?',items:[
+    {id:'seat',title:'Seat availability',kind:'Conclusion',summary:'One more reader can sit down.',
+      basis:'derived',requires:['vacancies'],evidence:[]},
+    {id:'count',title:'Empty chairs',kind:'Observation',summary:'Three chairs were free.',
+      basis:'observed',evidence:[{title:'Room check',source:'Desk log',detail:'Three free chairs at noon.'}]}
+  ],links:[{from:'seat',kind:'input',input:'vacancies',label:'depends on',to:{model:'room',revision:'A',item:'count'}}]}
+const otherRoom={...room,revision:'B',links:[],items:room.items.map(i=>({...i,summary:'Different observation',
+  evidence:[{title:'Newer check',source:'Elsewhere',detail:'Different evidence'}]}))}
+async function portableRoom(t){
+  const original=await session(t)
+  await file(original,room)
+  await original.getByText('Reading room',{exact:true}).first().waitFor()
+  await create(original,'Room study')
+  await original.getByRole('checkbox',{name:/Reading room/}).check()
+  await enter(original,'Add 1 model')
+  await search(original,'Seat availability')
+  await original.keyboard.press('Enter')
+  await enter(inspector(original),/depends on/)
+  await enter(inspector(original),/^Evidence · 1/)
+  assert.equal(await where(original),'evidence')
+  await original.keyboard.press('Control+s')
+  await enter(original,'Files')
+  return download(original,'Export project')
+}
+
+for(const via of ['import','refresh']){
+  test('A missing source keeps evidence focus through save, export, overview and Back, then restores it on '+via,async t=>{
+    const project=await portableRoom(t)
+    const p=await session(t)
+    await file(p,project)
+    await button(p,/Open Room study/).waitFor()
+    await file(p,otherRoom)
+    await p.getByText('Reading room',{exact:true}).first().waitFor()
+    await enter(p,/Open Room study/)
+    assert.match(await inspector(p).innerText(),/Location unavailable/)
+    assert.doesNotMatch(await p.innerText('body'),/Different evidence/)
+    assert.equal(await where(p),'location')
+    await p.keyboard.press('Control+s')
+    assert.deepEqual(await saved(p),project)
+    await enter(p,'Files')
+    assert.deepEqual(await download(p,'Export project'),project)
+    await p.keyboard.press('Escape')
+    await enter(p,'Overview')
+    await p.keyboard.press('Control+s')
+    assert.deepEqual((await saved(p)).trail.at(-1),project.view)
+    await enter(p,'Back')
+    assert.equal(await where(p),'location')
+    await p.keyboard.press('Control+s')
+    assert.deepEqual(await saved(p),project)
+    const before=await writes(p)
+    if(via==='import')await file(p,room)
+    else{
+      const second=await p.context().newPage()
+      await second.goto(entry+'#projects')
+      await file(second,room)
+      await second.getByText('Reading room',{exact:true}).nth(1).waitFor()
+      await second.close()
+      await enter(inspector(p),'Refresh library')
+    }
+    await inspector(p).getByText('Three free chairs at noon.').waitFor()
+    assert.equal(await where(p),'evidence')
+    assert.ok(await p.evaluate(()=>document.activeElement.matches(':focus-visible')))
+    assert.equal((await writes(p)).length,before.length+(via==='import'?1:0))
+    await p.keyboard.press('Control+s')
+    assert.deepEqual(await saved(p),project)
+  })
+}
+test('A conflicting occupied revision explains clean-profile recovery without presenting it as a missing file',async t=>{
+  const project=await portableRoom(t)
+  const p=await session(t)
+  await file(p,{...otherRoom,revision:'A'})
+  await p.getByText('Reading room',{exact:true}).first().waitFor()
+  await file(p,project)
+  await enter(p,/Open Room study/)
+  for(const view of ['blocked','overview']){
+    if(view==='overview')await enter(p,'Overview')
+    assert.match(await inspector(p).innerText(),/clean browser profile/i)
+    assert.equal(await button(inspector(p),'Import JSON').count(),0)
+    assert.doesNotMatch(await p.innerText('body'),/Different evidence|Different observation/)
+  }
+})
+
+test('Swapping named inputs changes the visible and accessible role for each supplier in both directions',async t=>{
+  for(const [index,roles] of [['start','end'],['end','start']].entries()){
+    const model={...records,id:'meters',revision:'1',title:'Meter readings',items:[
+      {...source.items[0],id:'change',title:'Net change',basis:'derived',requires:['start','end']},
+      ...records.items.map((item,i)=>({...item,id:i?'south':'north',title:'Gauge'}))],
+      links:roles.map((input,i)=>({from:'change',label:'reads',kind:'input',input,
+        to:{model:'meters',revision:'1',item:i?'south':'north'}}))}
+    const p=await session(t,{width:index?390:1360})
+    await file(p,model)
+    await p.getByText('Meter readings',{exact:true}).first().waitFor()
+    await create(p)
+    await p.getByRole('checkbox',{name:/Meter readings/}).check()
+    await enter(p,'Add 1 model')
+    await search(p,'Net change')
+    await p.keyboard.press('Enter')
+    const map=p.getByRole('region',{name:'Project map'})
+    async function assignment(role,id){
+      const both=new RegExp(role+'.*'+id,'i')
+      const edge=map.getByRole('group',{name:both})
+      assert.equal(await edge.count(),1)
+      assert.match((await edge.innerText()).replace(/\s+/g,' '),both)
+      assert.match(await edge.innerText(),/reads/)
+      const link=button(inspector(p),both)
+      assert.equal(await link.count(),1)
+      assert.match((await link.innerText()).replace(/\s+/g,' '),both)
+      assert.match(await link.innerText(),/reads/)
+      return link
+    }
+    await assignment(roles[1],'south')
+    const first=await assignment(roles[0],'north')
+    await accessible(t,p,'named inputs')
+    await first.press('Enter')
+    await assignment(roles[0],'north')
+    await fit(p)
+  }
+})
+
+test('A labelled branch lines up with its destination, leaving room for the arrowhead',async t=>{
+  const p=await session(t)
+  await p.setViewportSize({width:1260,height:726})
+  await create(p)
+  await allModels(p)
+  await search(p,'Choose a task')
+  await p.keyboard.press('Enter')
+  const map=p.getByRole('region',{name:'Project map'})
+  await p.evaluate(()=>document.fonts.ready)
+  for(const [label,title] of [['active-limit','Active limit'],['compares terms','Ticket lane'],
+    ['checks rules','First match'],['compares names','First by name'],['tested by','Recorded checks']]){
+    const edge=await map.locator('.pv-label').filter({hasText:label}).boundingBox()
+    const item=await button(map,new RegExp('^'+title)).boundingBox()
+    assert.ok(Math.abs((edge.y+edge.height/2)-(item.y+item.height/2))<2,label+' leads to '+title)
+    assert.ok(item.x-edge.x-edge.width>10,label+' leaves the arrow visible')
+  }
+})
