@@ -8,7 +8,7 @@ An owner should be able to distinguish a change in how someone looks at work fro
 
 ## Next build priority
 
-Establish the [shared world model canvas and navigation](PRODUCT.md#one-canvas-for-both-workspaces) first. A modeller should be able to explore a world and return to a familiar place without creating an application.
+Establish the [shared world model canvas and navigation](PRODUCT.md#one-canvas-for-both-workspaces) first. A modeller should be able to explore a world and return to a familiar place without creating an application. Use the [seven user flows](requirements/CANVAS_FLOWS.md) to shape the initial requirements.
 
 In the G7 world, start at the overview or find **Delivery date** directly. Keep it in context, follow **confirms** to **Delivered gas** and follow its use as an input to **Amount**. Inspect the calculation, its inputs and their evidence. Return to **Delivery date** on the same revision with the original position and focus restored. Save and reopen the [project](PRODUCT.md#multiverse-projects) and check that the same context is available.
 

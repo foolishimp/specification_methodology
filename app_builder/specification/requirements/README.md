@@ -2,6 +2,8 @@
 
 These requirements decompose the [Product](../PRODUCT.md) under the [intent](../INTENT.md). They are proposed for owner review. Active identifies an obligation in the proposal. The [goals](../GOALS.md) bound the first demonstration. Design, implementation and acceptance each need their own evidence.
 
+Start with the [seven canvas user flows](CANVAS_FLOWS.md) to identify what people need from the canvas and navigation before specifying the details.
+
 | Task | Deciding requirements | What a person can check |
 |---|---|---|
 | Define categories and models | [World Builder](MODELS.md) | Which structure was inferred from evidence or specified directly, what remains uncertain and who owns each model |
