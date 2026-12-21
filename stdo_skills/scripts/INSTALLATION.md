@@ -2,7 +2,7 @@
 
 This installs current Codex or Claude bindings, Purpose Context access and the
 current first-use guides into a selected workspace. The native method and Purpose
-Context remain separately selected Products. Release mode binds the exact 3.3.2 native cut and separate Product pins.
+Context remain separately selected Products. Release mode binds the exact 3.3.3 native cut and separate Product pins.
 The explicit development mode remains unversioned. Neither mode upgrades an
 existing installation or adopts a method on the consumer's behalf.
 
@@ -23,14 +23,13 @@ Use Python 3.11+ and absolute paths. Before installation, obtain:
   package's `specification/composition/DEPENDENCIES.json`. Verification checks
   its pinned public manifest and every listed member; no visual runtime is needed.
 
-For the selected release, obtain `stdo-skills-v3.3.2.zip`,
-`stdo-purpose-context-v3.3.2.zip` and `cohort-release-v3.3.2.json`
-from the same immutable release and verify their published identities. The
-cohort record binds each archive by its bytes and digest. Extract the two
-archives side by side: `stdo_skills/` is this package, inventoried by its
-`INVENTORY.json`, and `purpose_context/` is the Purpose Context Product,
-inventoried by its public manifest. The native method is acquired separately
-through its manager using the native Getting Started, New Project. See [release and migration](../RELEASE.md).
+For STDO 3.3.3, obtain the two companion archives and
+`cohort-release-v3.3.3.json` from the same release. Verify the release
+record, `stdo-skills-v3.3.3.zip` and `stdo-purpose-context-v3.3.3.zip`
+against their release digests before extracting both archives side by side.
+Check `stdo_skills/INVENTORY.json` and `purpose_context/PUBLIC_MANIFEST.json`.
+See [release and migration](../RELEASE.md) for the matching native manifest.
+
 Consumers of that package do not rebuild it.
 All `/absolute/...` values below are placeholders for your selected paths.
 
@@ -63,11 +62,8 @@ stdo_method_root=/absolute/verified/native-release
 Inspect the selected components and destination roots. The installer validates
 the package, method manager/store, complete native plugin, interpreter and
 Purpose Context before writing. It refuses collisions with existing owned roots.
-To include optional visual documentation, add `--visual-root /absolute/selected/a_c`
-to both plan and install. The visual Product is not in this release; its pinned
-tree is the `a_c/` directory of `stdo-products-v3.1.0-rc.3.zip` in the STDO 3.1.0
-release. That separately pinned component adds `stdo-project`;
-its extraction prerequisites belong to Representation Tools. No Lean is required.
+This installer accepts only Purpose Context. Use the original installer and
+receipt to verify or remove an older installation. Preserve any edited files.
 
 ## Install and verify
 
@@ -106,7 +102,8 @@ stdo_public_pin=$("$stdo_python" -c 'import json,sys; print(json.load(open(sys.a
 
 The installed core five wrappers retain the selected native frontmatter and
 canonical workflow references. Claude also binds native refresh. Both hosts add
-one thin `stdo-context` adapter and current guides under `stdo-skills/` for a
+the shared `stdo-executive` entry and procedure, the `stdo-context` adapter
+and current guides under `stdo-skills/` for a
 release package (`stdo-skills-dev/` in development mode).
 The returned canonical skill and catalog stay in the independently pinned Purpose
 Context Product. Keep those selected dependency roots and the manager available.
@@ -160,13 +157,13 @@ the package constructor only after the actual native tag/install exists:
 
 ```sh
 "$stdo_python" -B stdo_skills/scripts/package.py --out /absolute/fresh/skills-package \
-  --version 3.3.2 --method-root "$stdo_method_root" \
-  --method-manifest-sha256 bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226 \
+  --version 3.3.3 --method-root "$stdo_method_root" \
+  --method-manifest-sha256 14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383 \
   --purpose-context "$stdo_context_root"
 ```
 
 The version and digest must agree with the actual native manifest. For an
-unversioned source development package, omit all three release arguments.
+unversioned source development package, omit the four release arguments.
 These modes keep separate inventories/runtime receipts and do not turn local
 construction into public release or semantic qualification.
 

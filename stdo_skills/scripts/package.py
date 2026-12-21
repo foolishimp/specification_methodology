@@ -61,6 +61,11 @@ def main():
         transformations.append({'path':name,'source_sha256':hashlib.sha256(before).hexdigest(),
                                 'package_sha256':hashlib.sha256(bodies[name]).hexdigest(),
                                 'reason':'Explicit selected portable Purpose Context distribution pin; source development dependency remains unchanged.'})
+    if any('stdo-project' in p.relative_to(ROOT).parts for p in paths):
+        parser.error('Package includes retired host files')
+    dependency = json.loads(bodies['specification/composition/DEPENDENCIES.json'])
+    if set(dependency['components']) != {'purpose_context'}:
+        parser.error('Expected only the Purpose Context component')
     files=[{'path':name,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)} for name,body in sorted(bodies.items())]
     manifest={'kind':'stdo-skills.development-package/1','product_definition_id':'urn:stdo:product-definition:stdo-skills','standing':'unversioned source development package; not a released cut','files':files}
     if release:

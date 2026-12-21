@@ -7,7 +7,6 @@ points after native intake. Source-first independent review remains source first
 The installer preserves canonical native metadata and links; it does not duplicate
 native control ownership.
 
-The optional [stdo-project skill](skills/stdo-project/SKILL.md) delegates visual
-project/code operations to a separately pinned Representation Tools component.
-Context use does not load this skill or require the visual component. Host pickup,
+The [shared installer](../../../scripts/manage_skills.py) implements this host binding.
+Host pickup,
 explicit invocation and local command execution remain separate tested claims.

@@ -28,8 +28,9 @@ release remain separate from construction and bounded local checks.
 ## Selected SDLC default
 
 The [owner-admitted work](../../.ai-workspace/work/SDLC_DEFAULTS_2026-11-14/ACTIVATION.md)
-selects the shared [SDLC default projection](../../specification_methodology/v3/build_tenants/common/standards/SDLC_DEFAULTS.md#selected-default-flow)
-for this Product. Selected projection SHA-256:
+selects the shared [SDLC default projection](../../purpose_context/skills/stdo-context/indexes/stdo-development-sdlc-workflow-v1/source/standards/SDLC_DEFAULTS.md#selected-default-flow)
+for this Product. This construction reference resolves in the source checkout.
+The selected projection has SHA-256
 `a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
 Its existing-law owners are resolved against the verified installed 3.0.4
 constitution. The projection is guidance, not a second constitution. A material

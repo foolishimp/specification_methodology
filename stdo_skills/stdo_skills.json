@@ -88,7 +88,7 @@
           "./build_tenants/codex/current/DESIGN.md"
         ],
         "implementation": [
-          "./build_tenants/codex/current/skills/"
+          "./scripts/manage_skills.py"
         ]
       },
       {
@@ -98,7 +98,7 @@
           "./build_tenants/claude/current/DESIGN.md"
         ],
         "implementation": [
-          "./build_tenants/claude/current/skills/"
+          "./scripts/manage_skills.py"
         ]
       }
     ]
@@ -127,15 +127,6 @@
       "relation": "./specification/composition/PRODUCTS.md#purpose-context",
       "contracts": [
         "../purpose_context/PUBLIC_MANIFEST.json",
-        "./specification/composition/DEPENDENCIES.json"
-      ]
-    },
-    {
-      "product_definition": "../a_c/stdo_a_c.json",
-      "target_definition_id": "urn:stdo:product-definition:a-c-implementations",
-      "relation": "./specification/composition/PRODUCTS.md#optional-visual-documentation",
-      "contracts": [
-        "../a_c/PUBLIC_MANIFEST.json",
         "./specification/composition/DEPENDENCIES.json"
       ]
     }

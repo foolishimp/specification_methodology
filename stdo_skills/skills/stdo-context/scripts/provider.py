@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve exact external Products and forward public operations; owns no index engine."""
+"""Resolve Purpose Context and forward public operations; owns no index engine."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -30,9 +30,11 @@ def member(root, relative):
 
 
 def component(configuration, name, configuration_path):
-    spec = configuration.get('components', {}).get(name)
-    if spec is None:
-        raise ValueError('Component not selected: ' + name)
+    if name != 'purpose_context' or set(configuration['components']) != {'purpose_context'}:
+        raise ValueError('Expected only the Purpose Context component')
+    spec = configuration['components'][name]
+    if spec['product_definition_id'] != 'urn:stdo:product-definition:purpose-context':
+        raise ValueError('Expected the Purpose Context Product')
     root = Path(spec['root'])
     if not root.is_absolute():
         root = configuration_path.parent / root
@@ -81,12 +83,12 @@ def python(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--configuration', type=Path)
-    parser.add_argument('operation', choices=['describe', 'context', 'visual'])
+    parser.add_argument('operation', choices=['describe', 'context'])
     parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     try:
         path, value = configuration(args.configuration)
-        name = 'visual' if args.operation == 'visual' else 'purpose_context'
+        name = 'purpose_context'
         root, manifest = component(value, name, path)
         interpreter = python(value)
         if args.operation == 'describe':
@@ -94,7 +96,6 @@ def main():
                       'root': str(root), 'manifest_sha256': value['components'][name]['manifest_sha256'],
                       'cli': str(root / manifest['entrypoint']), 'skill': str(root / manifest['skill']),
                       'catalog': str(root / manifest['catalog']), 'python': interpreter,
-                      'visual_selected': value.get('components', {}).get('visual') is not None,
                       'limit': 'Dependency identity only; no semantic coverage or host qualification.'}
             print(json.dumps(result, indent=2))
             return 0

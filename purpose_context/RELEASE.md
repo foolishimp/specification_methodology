@@ -1,23 +1,20 @@
-# Purpose Context 3.3.2 package
+# Purpose Context 3.3.3
 
-The release target is Purpose Context 3.3.2 in the three-Product cohort of
-STDO 3.3: the native method, Purpose Context and STDO Skills. Its Product
-identity remains `urn:stdo:product-definition:purpose-context`. The complete
-native method is acquired through its manager. This Product is delivered in its
-own archive, `stdo-purpose-context-v3.3.2.zip`, whose single root is
-`purpose_context/`. The external `cohort-release-v3.3.2.json` binds the
-exact Products, each companion archive by its bytes and digest, and their
-dependencies.
+Purpose Context supplies the reusable indexes and runtime for STDO 3.3.3.
+Its Product ID is `urn:stdo:product-definition:purpose-context`.
 
-Select the archive and cohort record from the same immutable release. Verify
-their published digests before extraction, then this distribution's public
-manifest. Use the native method's Getting Started, New Project, for the actual
-native manager and cut. The native manifest asset is
-`stdo-v3.3.2-manifest.json`, SHA-256
-`bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`; that
-digest must match both the installed method and the two release-target entries
-in the pinned catalog. Publication and qualification are external exact-subject
-records, never claims created by the generator or the public manifest alone.
+Use `cohort-release-v3.3.3.json` to identify the Method and both companion
+archives. Verify the record and each archive against the digests from the
+same release before extracting. `stdo-purpose-context-v3.3.3.zip` has one
+root, `purpose_context/`. Check its `PUBLIC_MANIFEST.json` against the pin
+in the matching Skills package.
+
+Install the Method with its paired manager using the New Project instructions
+in the Method’s Getting Started guide. Check that the installed manifest
+matches `stdo-v3.3.3-manifest.json` and the Method pin in both catalog
+entries. The SHA-256 digest is
+`14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383`.
+The release record and qualification evidence are separate from this package.
 
 Both `python-pure-refactor/2` and `sdlc-workflow/1` have separate entries over
 the actual native cut, `stdo-python-pure-refactor` and `stdo-sdlc-workflow`; the cut is named only in
@@ -34,7 +31,7 @@ set; consumers supply an applicable assessment for their exact query. A released
 index does not make a changed query covered, prove a task outcome or adopt the
 method for another Product. Authorized trial use keeps its explicit standing.
 
-Existing entries and judgments in the source catalog remain unchanged. Older
+Historical entries and judgments retain their original identities. Older
 consumers keep their exact selected bases and matching entries. Migration
 requires their Product-owned native/default selection and a fresh compatible
 Skills binding; copying this package does not perform that change. The Product's
@@ -45,7 +42,7 @@ registration is changed by release publication.
 
 The source catalog and source public manifest retain the historical entries.
 The portable 3.3 distribution has its own public manifest and contains only the
-two 3.3.2 entries. `SOURCE_RELATION.json` records the selected source
+two 3.3.3 entries. `SOURCE_RELATION.json` records the selected source
 manifest, member equality, catalog filtering and excluded history. Skills
 release packaging binds that distribution manifest explicitly. Runtime, rule and
 purpose bytes remain equal to their selected source files.

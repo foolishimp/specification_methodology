@@ -14,13 +14,14 @@
 | SK-10 | Install an exactly inventoried development or explicit release package with independently pinned components. Release mode binds its actual native cut, Product identity and version; development mode acquires no release standing. |
 | SK-11 | Verify/remove only exact receipt-owned roots; preserve unrelated files and other installs. |
 | SK-12 | Keep actual automatic host pickup, explicit invocation and local command execution as separate claims. |
-| SK-14 | When explicitly selected, provide visual project/code documentation through the visual Product; no Lean or formal/context prerequisite. |
+| SK-14 | Retire the visual binding. Packages and host adapters support only Purpose Context as a component. Keep earlier installations under their original installer and receipt. |
 | SK-15 | Supply the adopted SDLC default at relevant work, QA, triage, repair and boundary decisions through the independently owned purpose index and original-source routes. |
 | SK-16 | Preserve outcome, basis, scope and decision boundaries across review and refresh; material drift receives causal triage and lawful re-entry. |
 | SK-17 | Support evidence-based repair termination and affected-claim rechecks while preserving required independence, acceptance gates and reusable valid evidence. |
 | SK-18 | Demonstrate these behaviours through actual bounded consumer scenarios; distinguish explicit development-source selection, installed workflow, host pickup and release qualification. |
 | SK-19 | Carry constitutional ticket/work-state authority and bounded context/restart duties through the native Skills and shared Purpose Context route. Bind the current sufficient carrier, actual source/evidence, qualified references and declared acquisition envelope; persist required results through the granted route. A guide, summary, index or new actor cannot replace that state, create a write grant or reset completed work. |
 | SK-20 | Demonstrate continuation without inherited conversation, contrary stale-account correction, affected-evidence reuse, uncertain-effect restraint and capacity-bounded acquisition. Preserve lawful no-new-ticket work and role-specific result updates; do not infer behavior from installed words alone. |
+| SK-21 | Give Codex and Claude the same Executive procedure, accessible directly and through `stdo-executive`. On assignment, resumption and each return, recover the selected Method, Product, outcome and authority. Dispatch ready work along the runnable path while independent QA proceeds. Hold unsafe effects and dependent decisions. Preserve native grants, direct work and review independence. |
 
 The old registry-based SK-13 and formal support composition were withdrawn by the
 owner's scope change. Their bytes/evidence remain historical, not satisfied by

@@ -1,35 +1,29 @@
-# STDO Skills 3.3.2 package and migration
+# STDO Skills 3.3.3 installation and migration
 
-This release target has Product identity
-`urn:stdo:product-definition:stdo-skills` and an explicit relation to the exact
-native Method, Purpose Context, and optional visual Product. Matching version
-suffixes do not merge their Product identities or assessment claims.
+STDO Skills supplies Codex and Claude bindings for STDO 3.3.3.
+Its Product ID is `urn:stdo:product-definition:stdo-skills`.
+The two hosts use Purpose Context as their only external component.
 
-Acquire the native Method through its manager with the native Getting Started,
-New Project. The published native manifest is `stdo-v3.3.2-manifest.json`,
-SHA-256 `bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`.
-This Product is delivered in its own archive, `stdo-skills-v3.3.2.zip`,
-whose single root is `stdo_skills/`. Purpose Context is delivered in
-`stdo-purpose-context-v3.3.2.zip`, whose single root is `purpose_context/`.
-The external `cohort-release-v3.3.2.json` binds each archive by its bytes
-and digest. Obtain all assets from the same immutable release, verify their
-published identities before extraction, and extract the two archives side by
-side. The `stdo_skills` directory is an inventoried package (`INVENTORY.json`);
-`purpose_context` is a separately inventoried Product with its own public
-manifest. Follow [installation](scripts/INSTALLATION.md) with those exact paths
-and the native manager's verified installation root.
+Use `cohort-release-v3.3.3.json` to identify the Method and both companion
+archives. Verify the record and the assets against the digests from the
+same release before extracting. Install the Method with its paired manager.
+Check the installed manifest against `stdo-v3.3.3-manifest.json`,
+SHA-256 `14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383`.
+
+Extract `stdo-skills-v3.3.3.zip` and `stdo-purpose-context-v3.3.3.zip`
+side by side. Check `stdo_skills/INVENTORY.json` and the independently
+pinned `purpose_context/PUBLIC_MANIFEST.json`. Follow the
+[installation guide](scripts/INSTALLATION.md) with those two directories
+and the verified native installation root.
 
 The versioned package records its actual native method URI and manifest digest.
 Installation requires the consumer Product Definition to select that same
 complete cut. It verifies the native manager/plugin, selected interpreter and
 every public component member, then writes fresh workspace bindings and an exact
 receipt. Codex receives the native five core workflows; Claude also receives
-native refresh. Both consume the canonical Purpose Context Product. Visual
-documentation is explicitly selected and has no Lean or context prerequisite.
-The visual Product is not a member of this release's cohort. Its pinned tree is
-the `a_c/` directory of `stdo-products-v3.1.0-rc.3.zip` in the STDO 3.1.0
-release; the package's dependency declaration pins that tree's public manifest,
-so `--visual-root` accepts only that exact tree.
+native refresh. Both consume the canonical Purpose Context Product.
+The visual component has been retired. Qualification and publication each
+have their own release records.
 
 The release runtime uses `stdo-skills/` under the selected host root and a
 `stdo-skills.receipt.json`. Development mode retains `stdo-skills-dev/` and its
@@ -46,8 +40,8 @@ roots. Do not delete broad host directories or rewrite legacy receipts. Historic
 3.0.5-era packages require their original installer. Release publication does not
 change global registrations or existing Product definitions.
 
-Purpose Context preserves old exact entries in its source catalog and adds
-separate Python and SDLC entries for the actual native 3.3.2 cut. Follow
+Purpose Context retains the historical catalog entries and binds its two
+current entries to the native 3.3.3 cut. Follow
 [Getting Started](GETTING_STARTED.md) to select the actual purpose/query. Both
 entries are unassessed: a delivery reports `covered: false` until an applicable
 external assessment binds the exact index, corpus and query. A new query
@@ -58,7 +52,7 @@ Automatic host pickup and general effectiveness are claimed only where actually
 observed.
 
 The source Purpose Context manifest includes historical entries; the portable
-release manifest selects only the two 3.3.2 entries. The release package's
+release manifest selects only the two 3.3.3 entries. The release package's
 dependency declaration pins that actual portable tree. Its inventory records the
 transformation from the source dependency declaration, and Purpose Context's
 `SOURCE_RELATION.json` records its catalog projection. Use the final package pin

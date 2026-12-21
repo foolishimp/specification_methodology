@@ -75,7 +75,10 @@ def validate_package(package):
     for name, data in actual.items():
         if sha(data) != declared[name]['sha256'] or len(data) != declared[name]['bytes']:
             raise ValueError('Package member changed: ' + name)
+    if any('stdo-project' in Path(name).parts for name in declared):
+        raise ValueError('Package includes retired host files')
     required = {'scripts/manage_skills.py', 'skills/stdo-context/SKILL.md',
+                'skills/stdo-executive/SKILL.md', 'skills/stdo-executive/references/EXECUTIVE.md',
                 'skills/stdo-context/BINDING.json', 'skills/stdo-context/scripts/provider.py',
                 'specification/composition/DEPENDENCIES.json'}
     if not required <= set(actual):
@@ -148,14 +151,10 @@ def prepared(args):
     if read(package / 'scripts/manage_skills.py') != Path(__file__).read_bytes():
         raise ValueError('Invoke the selected package installer')
     dependency = json.loads(read(package / 'specification/composition/DEPENDENCIES.json'))
-    components = {}
-    for name, selected_root in [('purpose_context', args.purpose_context), ('visual', args.visual_root)]:
-        if selected_root is None:
-            continue
-        spec = dependency['components'].get(name)
-        if spec is None:
-            raise ValueError('Component is not declared by this package: ' + name)
-        components[name] = {**spec, 'root': str(Path(selected_root).resolve(strict=True))}
+    if set(dependency['components']) != {'purpose_context'}:
+        raise ValueError('Expected only the Purpose Context component')
+    spec = dependency['components']['purpose_context']
+    components = {'purpose_context': {**spec, 'root': str(args.purpose_context.resolve(strict=True))}}
     release = manifest.get('release') if manifest['kind'] == 'stdo-skills.release-package/1' else None
     bundle = RELEASE_BUNDLE if release else BUNDLE
     configuration = {'kind': 'stdo-skills.release-runtime/1' if release else 'stdo-skills.development-runtime/1', 'components': components,
@@ -164,8 +163,7 @@ def prepared(args):
     if release:
         configuration['release'] = release
     binding = provider(package)
-    for name in components:
-        binding.component(configuration, name, package / 'INVENTORY.json')
+    binding.component(configuration, 'purpose_context', package / 'INVENTORY.json')
     method, native = native_method(args.definition, args.method_root, args.stdo)
     if release and method['basis'] != release['native_method']:
         raise ValueError('Selected Product native basis differs from release package')
@@ -173,12 +171,10 @@ def prepared(args):
     files = {bundle + '/CONFIG.json': encode(configuration), bundle + '/manage_skills.py': read(package / 'scripts/manage_skills.py')}
     for guide in ['GETTING_STARTED.md', 'RELEASE.md', 'scripts/INSTALLATION.md']:
         files[bundle + '/' + guide] = read(package / guide)
-    for name, raw in tree(package / 'skills/stdo-context').items():
-        files['skills/stdo-context/' + name] = raw
+    for skill in ('stdo-context', 'stdo-executive'):
+        for name, raw in tree(package / 'skills' / skill).items():
+            files[f'skills/{skill}/{name}'] = raw
     files['skills/stdo-context/BINDING.json'] = encode({'configuration': '../../' + bundle + '/CONFIG.json'})
-    if args.visual_root:
-        for name, raw in tree(package / 'build_tenants' / args.host / 'current/skills/stdo-project').items():
-            files['skills/stdo-project/' + name] = raw
     for name in (*CORE, *(('stdo-refresh',) if args.host == 'claude' else ())):
         relative = 'claude-skills/refresh/SKILL.md' if name == 'stdo-refresh' else 'skills/' + name + '/SKILL.md'
         header = native_header(native[relative], name)
@@ -187,8 +183,8 @@ def prepared(args):
         body += '\nFor relevant task constraints, code builds, review context, continuation or context refresh, use [Purpose Context](../stdo-context/SKILL.md) and its reusable purpose indexes after native control intake. At SDLC work, QA, finding-triage, repair or acceptance/release decisions, select its declared workflow purpose and adopted default with the actual decision facts; retain the bound outcome, scope, subject and basis. Required source-first review derives expectations before candidate-derived index judgments. Source/method/purpose mismatch and unknown facts remain explicit. Ordinary unrelated work need not construct context.\n'
         body += '\nFor this exact Skills package installation and purpose selection, use [Getting Started](../../' + bundle + '/GETTING_STARTED.md). Frozen native setup instructions retain their original release scope; the current guide locates the independently selected Products.\n'
         body += '\nFor ticketed work or resumption, bind the current ticket or sufficient admitted carrier and actual source/evidence under the selected native TICKETS and ACTIVATION laws. Construct only the next decision context, preserve its declared acquisition bounds, and reconcile invalidated support or unknown effects before dependent work. Record facts/results through the permitted native return route; only the granted Writer updates work state. Private context, a summary or an index is no rival authority and resets no completed work.\n'
-        if args.visual_root:
-            body += '\nFor visual documentation or code/test-source exploration, use the separately selected [visual project skill](../stdo-project/SKILL.md).\n'
+        if name == 'stdo-work':
+            body += '\nWhen assigned as Executive, use the [shared delivery procedure](../stdo-executive/references/EXECUTIVE.md) on entry, return and resumption.\n'
         files['skills/' + name + '/SKILL.md'] = (header + body).encode()
     return configuration, files, package_sha
 
@@ -237,12 +233,14 @@ def owned(args):
     if released:
         release_identity(receipt['release'])
     bundle = RELEASE_BUNDLE if released else BUNDLE
-    required = {bundle, 'skills/stdo-context', *('skills/' + n for n in CORE)}
+    required = {bundle, 'skills/stdo-context', 'skills/stdo-executive', *('skills/' + n for n in CORE)}
     if args.host == 'claude':
         required.add('skills/stdo-refresh')
     roots = set(receipt['roots'])
-    if roots not in (required, required | {'skills/stdo-project'}) or len(roots) != len(receipt['roots']):
+    if roots != required or len(roots) != len(receipt['roots']):
         raise ValueError('Receipt contains unsupported ownership roots')
+    if receipt['files'].get(bundle + '/manage_skills.py') != sha(Path(__file__).read_bytes()):
+        raise ValueError('Use the original installer for this receipt')
     actual = {root + '/' + n: sha(v) for root in receipt['roots'] for n, v in tree(base / root).items()}
     if actual != receipt['files']:
         raise ValueError('Owned files changed; preserve and reconcile before removal')
@@ -261,8 +259,9 @@ def verify_configuration(path):
     base = path.parent.parent
     module = provider(base)
     module.python(value)
-    for name in value['components']:
-        module.component(value, name, path)
+    if set(value['components']) != {'purpose_context'}:
+        raise ValueError('Expected only the Purpose Context component')
+    module.component(value, 'purpose_context', path)
     return value
 
 
@@ -272,7 +271,7 @@ def main():
         p = sub.add_parser(name)
         for field in ['package', 'workspace', 'definition', 'method-root', 'purpose-context']:
             p.add_argument('--' + field, type=Path, required=True)
-        p.add_argument('--visual-root', type=Path);p.add_argument('--host', choices=['codex', 'claude'], required=True)
+        p.add_argument('--host', choices=['codex', 'claude'], required=True)
         p.add_argument('--stdo', default=shutil.which('stdo'));p.add_argument('--python', default=sys.executable)
     for name in ['verify', 'remove']:
         p = sub.add_parser(name);p.add_argument('--workspace', type=Path, required=True)

@@ -4,7 +4,7 @@ Select [stdo_skills.json](stdo_skills.json), verify its exact installed STDO bas
 then read README, specification/GOALS.md, specification/INTENT.md,
 specification/PRODUCT.md, requirements and specification/DESIGN.md. This Product
 owns host workflow bindings and installation. Purpose Context owns indexing and
-context construction. Representation Tools owns the optional visual runtime.
+context construction.
 
 Current construction supports an unversioned development package and an explicitly
 versioned release package bound to its actual native cut. Immutable release records

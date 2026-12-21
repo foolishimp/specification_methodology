@@ -17,9 +17,8 @@ its public operations. Both host tenants consume that same Product. The explicit
 [composition](composition/PRODUCTS.md#purpose-context) binds the relationship;
 sharing a checkout alone does not establish it.
 
-Representation Tools is a separately selected optional component for visual
-source/project/code exploration. Context use has no visual, registry or Lean
-prerequisite. The old Skills-owned engine, registry guides and formal support
+Both hosts use Purpose Context as their only adapter component.
+The old Skills-owned engine, registry guides and formal support
 routes are retired; earlier implementations survive only in exact history.
 
 ## Selected methodology
@@ -71,10 +70,10 @@ upgrade existing bundles, or rewrite immutable releases.
 
 ## Construction authority
 
-Jim owns Product scope, acceptance and release. The 2026-11-12 instruction selects
-an independent Purpose Context Product, Skills consumption, visual-only
-Representation scopes and removal of obsolete active routes. Root coordinates the
-bounded alignment; separately granted Writers own their exact source territories.
+Jim owns Product scope, acceptance and release. The 2026-11-12 instruction
+separated Purpose Context from Skills and visual documentation. On 2026-12-21
+Jim retired the visual tools from current source and the next release.
+Root coordinates this change. Each Writer works in its granted source territory.
 The [current frame basis](REFERENCE_FRAME_BASIS.md) preserves direct Writer work
 where sufficient and independent review where required. Prior receipts retain
 their historical basis and limits; they supply no blanket approval of this source.
@@ -90,7 +89,6 @@ finite disposable installation, dependency and public-path evidence. Required
 checks, explicit agent use, automatic host pickup and full native workflow
 qualification are separate claims. Unperformed scenarios stay unestablished.
 
-The immutable historical five-Product 3.0.5 contract is not the current six-Product
-development inventory. The current release target's contract supplies successor construction
+The five-Product 3.0.5 contract remains historical. The current release target's contract supplies successor construction
 and publication scope. Exact external release evidence decides those claims;
 no installation migration or general host qualification follows implicitly.

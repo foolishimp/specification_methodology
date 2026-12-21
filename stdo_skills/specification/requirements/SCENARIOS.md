@@ -12,7 +12,7 @@ are distinct treatments; historical scenarios are not rerun by source proximity.
 | Q02 Existing index use | Installed adapter resolves the independent Product, binds actual selected sources, selects a matching existing index, consumes context and checks it without new index authoring. |
 | Q03 Source/purpose/unknown controls | Changed source and wrong purpose refuse reuse; missing deciding fact remains unknown/incomplete rather than silently true or covered. |
 | Q04 Ownership and update boundary | Exact receipt verifies/removes owned roots only; altered owned bytes/broadened roots refuse; unrelated files survive. Existing historical installs are not silently migrated. |
-| Q05 Optional visual | Explicit visual selection exposes the actual public visual path without Lean; no visual selection leaves context fully usable. |
+| Q05 Retired visual binding | Both hosts omit the old skill. Former selection arguments, obsolete components and foreign installer receipts are refused without changing the workspace. Purpose Context still works. |
 | Q06 Host pickup | Separately observe automatic discovery and explicit skill invocation in actual Codex and Claude host sessions; command execution alone leaves this unestablished. |
 | Q07 Native workflow | Actual intake, direct Writer, coordinated handoff/review, continuation after drift, interrupted effects and truthful status follow the native workflow and current authority. Wrapper inspection alone leaves behavioral qualification open. |
 | Q08 Semantic value | Source-first independent assessment checks real deciding obligations, omissions and false additions on a declared workload; schema/identity checks do not establish general coverage or value. |
@@ -26,8 +26,9 @@ are distinct treatments; historical scenarios are not rerun by source proximity.
 | Q16 Contrary retained account | A stale summary or ticket claim cannot overrule governing source or contrary current evidence. Reconcile through the authorized owner, reopen affected support and preserve unaffected work instead of restarting everything. |
 | Q17 Unknown effect on resumption | Reacquire authorized effect observations before retry/dependent work. An inconclusive observation retains uncertainty and the required next owner/action; missing private context supplies no absent-effect proof. |
 | Q18 Bounded context and sufficient carrier | For an admitted one-run task, use the permitted run carrier without inventing a durable ticket. Where a context capacity is declared, measure its selected acquisition boundary before reading, retain qualified references and explicit unmeasured host inputs, and refuse or lawfully refine overflow instead of clipping. |
+| Q19 Executive delivery | Give a fresh Executive a ready increment and pending QA, without sequencing hints. Observe actual Worker dispatch and a runnable result. On return and resumption, introduce a minor finding and a changed dependency. Observe triage, affected holds, continued safe work and preserved closure conditions. Compare both host installations and the direct entry. |
 
-Q09-Q18 use realistic inputs with expectations derived independently from owning
+Q09-Q19 use realistic inputs with expectations derived independently from owning
 source before candidate context acquisition. Retain each actual request, selected
 instructions/context identity, consumer response and assessment. Test related
 cases in one bounded batch and reuse applicable support. A result applies only

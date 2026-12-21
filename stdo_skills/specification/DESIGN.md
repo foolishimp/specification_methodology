@@ -1,6 +1,6 @@
 # Current Skills design
 
-One shared adapter verifies external public manifests and delegates CLI calls.
+One shared adapter verifies the Purpose Context manifest and delegates CLI calls.
 Purpose Context owns the entire index/runtime mechanism and canonical authoring
 skill. `skills/stdo-context/scripts/provider.py` performs dependency identity and
 subprocess forwarding only. Its `BINDING.json` locates the exact source or installed
@@ -16,23 +16,37 @@ one thin context adapter, current Getting Started/installation guides and a
 configuration/receipt. Native wrappers link to the installed current guide for
 package setup and purpose selection; their native workflow reference remains
 unchanged. The guide copies are included in the existing receipt-owned bundle.
-Claude also binds the native refresh workflow. The optional visual selection
-adds stdo-project only.
+Claude also binds the native refresh workflow.
 
-The dependency configuration separately pins Purpose Context and the visual
-Product; their versions, inventories and Product identities are never conflated
-with Skills or the native method. No runtime source is copied into Skills. Verify
-rechecks the native manager/store and selected components; remove checks exact
-owned files but does not require providers to remain available.
+The dependency configuration pins only Purpose Context. Its identity and
+runtime remain separate from Skills and the native method. The installer
+refuses additional components. Verification checks the native manager, store
+and Purpose Context. Verification and removal require the recorded installer
+and unchanged owned files. Removal needs no provider.
 
 Installation targets fresh workspace roots and refuses collisions. A failure
 after effects retains partial files for reconciliation; it does not claim rollback.
 The caller supplies the exact receipt digest for verification/removal. There is
 no global installation, automatic update or legacy receipt migration.
 
-Both host designs share this implementation. Their current visual instructions
-are under `build_tenants/<host>/current/skills/stdo-project/`; they do not implement
-another native lifecycle, context engine or formal route.
+For SK-21, `skills/stdo-executive/references/EXECUTIVE.md` is the shared
+procedure. Its small skill entry and the installed `stdo-work` wrapper link
+there. Both hosts copy the same two files and verify them through the existing
+receipt. The assigned Executive can read the procedure directly during a
+handoff. The selected Method owns sequencing and grants. The existing work
+record holds decisions. Neither Builder nor a host trigger is required.
+
+The hook, direct handoff and return all use that procedure. Reuse a
+result only while its subject, basis, authority and evidence still apply.
+Read the current controls and the deciding sources for unresolved facts.
+A host may allow a test command and still prevent its setup. Attribute
+each observation to the actor, inputs and cases actually exercised. This
+uses native handoff and evaluation with no extra process or cache. Changes
+to the grant, host capabilities or inputs reopen affected decisions only.
+Installation tests check the routes and source identity. Q19 observes
+the decisions and runnable work separately.
+
+Both hosts use `scripts/manage_skills.py` for their bindings.
 
 The wrappers route relevant SDLC decisions to the same Purpose Context adapter
 after native intake. The canonical Product skill chooses the declared workflow

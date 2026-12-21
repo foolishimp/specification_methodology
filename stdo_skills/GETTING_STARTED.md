@@ -2,8 +2,20 @@
 
 Use Skills to deliver a bounded outcome under your Product's selected STDO basis.
 The native workflow owns the work; Purpose Context supplies reusable constraints
-for the decision being made. The selected 3.3.2 package binds its exact native method and independently
-pinned Products. Development source remains available through its explicit mode.
+for the decision being made. The 3.3.3 package pins the native Method and
+Purpose Context separately. Development source remains available through its explicit mode.
+
+## Start or resume as Executive
+
+When assigned to coordinate delivery, give the host the active ticket or other
+authorised work record. For example, use `$stdo-executive T-123` in Codex or
+`/stdo-executive T-123` in Claude. Replace the example ID with your own.
+
+For a direct handoff, read `skills/stdo-executive/references/EXECUTIVE.md`
+under the package root, or under the installed workspace's `.agents/` (Codex)
+or `.claude/` (Claude). Apply it again on each return or resumption. Check the
+actual work advanced and the decisions still held. The existing work record
+carries progress. A skill invocation alone provides no authority.
 
 ## Keep the ticket as the work reference
 
@@ -106,7 +118,6 @@ Obtain the current entries through the same adapter:
 | Review an exact incremental claim or a named boundary | `stdo-review` | `sdlc-workflow/1`; derive expectations from source first when required |
 | Understand entry, record a ticket or report progress | `stdo-help`, `stdo-ticket`, `stdo-status` respectively | Acquire context only where the actual decision needs it |
 | Constrain pure/local Python 3.12 refactoring | `stdo-work` plus `stdo-context` | `python-pure-refactor/2`, matching the actual adopted method |
-| Document source or code visually | Optional `stdo-project` | Separate visual Product; no context or Lean prerequisite |
 
 The canonical skill routes to the matching usage reference. Its 3.3 SDLC entry is
 `stdo-sdlc-workflow`, bound to the actual complete native cut. The caller
@@ -119,7 +130,7 @@ The latest release-target Python entry is
 `stdo-python-pure-refactor`. A 3.0.4 or 3.0.5 consumer uses its own matching
 entry. Neither entry migrates a consumer or covers every kind of work. A task may
 need both purposes for different claims; keep their queries and coverage separate.
-Both 3.3.2 entries are unassessed: a delivery reports `covered: false`
+Both 3.3.3 entries are unassessed: a delivery reports `covered: false`
 until an applicable external assessment binds its exact index, corpus and query.
 
 For the selected purpose, follow the canonical bind → actual `QUERY.json` →
