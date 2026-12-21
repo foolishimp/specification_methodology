@@ -10,6 +10,10 @@ For every selected or proposed model, follow [teleology, epistemology and ontolo
 
 The modeller can locate a model by category, context, subject or operation, inspect its owner and available revisions, and open the evidence for any published object or algorithm. Show its stable source identity, validity interval, knowledge time, input and output meanings, units, preconditions, laws, declared effects, examples and unresolved facts. Mark absence explicitly. Distinguish observed evidence, supplied assumptions and derived values.
 
+The modeller can recover requirements from existing applications, documents and human processes, including obligations that remain unrealised. Distinguish an explicit requirement from one inferred from behaviour. Preserve the source, scope, conflicting observations and gaps. An inference alone confers no authority.
+
+For each requirement in each revision, show its [lineage, authority, realisation and verification](../PRODUCT.md#how-requirements-evolve) separately. Identify the owner and any proposal, adoption or supersession decision. Trace the fulfilled and unmet parts to evidence for the case or scope examined. Distinguish unrealised, partly realised and fully realised work from an unknown result. Identify the checks performed, their results and outstanding questions. Preserve earlier findings when adding observations or revising the model.
+
 For a [combined operation](COMPOSITION.md#req-compose-003-define-and-reuse-a-combined-operation), show the exposed contract and each contributing operation that the viewer may inspect. Explain any restrictions on evidence without revealing the restricted facts. Return to the exact consumer and the path from which the viewer arrived.
 
 ## REQ-MODEL-002 Propose and compare revisions

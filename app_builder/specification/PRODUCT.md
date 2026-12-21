@@ -3,15 +3,37 @@
 
 [Goals](GOALS.md) · [Intent](INTENT.md) · [Requirements](requirements/README.md) · [Build register](requirements/DECISIONS.md) · [Use cases](requirements/USE_CASES.md) · [Project frame](REFERENCE_FRAME_BASIS.md)
 
-**Multiverse** lets people build world models and use them together. A model can answer a question in its own right. Assembling an application is one specific use of those models.
+**Multiverse** lets people build world models and use them together. A model can answer a question in its own right.
+
+**An application is a compound world model in the Applications category.** It exists from its first requirement, recovered or newly expressed, even before anyone chooses a process flow or a way to carry it out.
 
 **World Builder** is the general workspace for modelling. A modeller can define a category or a particular model directly, or infer common structure from evidence and examples. Both are useful without an application. The modeller can inspect sources and algorithms, test examples, compare revisions, compose peers, identify affected consumers and propose a revision for publication. Only the owning workflow can confirm publication.
 
-**App Builder** is the workspace for assembling an application. An author selects exact model revisions, connects their operations and specifies the work people and machines perform. The application includes procedures, software, automated work and controls. An operator can simulate alternatives. An authorised owner can review what would be built, commission it and follow the resulting work.
+**App Builder** extends World Builder. An author develops requirements for an application and composes operations from selected model revisions into **process flows**. The flows describe what happens. The **computation** that enacts each step can be human, programmatic or a mixture of both. An operator can simulate alternatives. An authorised owner can review the proposed procedures, software and controls, commission the work and follow its progress.
 
 **Domain measures belong to world models.** Pricing is one feature a model in a category can offer. A peer model can supply any other measure. Each model owner defines the measure and its behaviour in a specific revision. Categories help people find models. Membership grants no behaviour, compatibility or authority.
 
-World Builder preserves the identity of each model and its revisions. In App Builder, the author works on an **application revision**. It brings together the intended outcome, exact model and algorithm revisions, mappings, process, relationships that affect behaviour, rules, computational requirements and proposed way of performing the work. A saved change to that definition preserves its predecessor. A view refers to a revision. The owner can compare alternatives and trace each decision to its source before asking for a build.
+## How requirements evolve
+
+Both workspaces can hold unrealised requirements. The distinction lies in **teleology** (what we want to achieve) and **lineage** (where a requirement came from and how it changed).
+
+- In [World Builder](requirements/MODELS.md#req-model-001-discover-and-inspect), the modeller asks what work an existing system was meant to do and what it actually does. They recover requirements from applications, documents and human processes. A document can describe an obligation that nobody carries out.
+- In [App Builder](requirements/APPLICATION.md#req-flow-001-define-an-application), the author asks what the application should achieve. They can start with a new requirement, retain or adapt a recovered one, or combine both sources. Retaining or adapting a requirement preserves the link to its source revision and evidence.
+
+Each revision of a world model records the state of its requirements. A reader can ask four questions about each requirement independently.
+
+| Question | What the model shows |
+|---|---|
+| Where did it come from? | The source evidence or stated intent, earlier versions and reasons for change. |
+| Who decided? | Who has authority and whether the requirement was proposed, adopted or superseded for this use. |
+| How far is it realised? | Which parts people or programs actually perform. Evidence may establish that the requirement is unrealised, partly realised or fully realised. Where evidence is insufficient, the answer remains unknown. |
+| What has been verified? | Which checks were performed, on which revision, with what evidence and results, and what remains unchecked. |
+
+For example, a procedure requires a person to review each request and enter a reason for every refusal in a register. In one observed case a person reviewed and refused the request but left the reason blank in the final entry. The review requirement was met and the recording requirement went unmet. For another refusal the register is inaccessible, so whether anyone recorded a reason remains unknown. A proposal to automate recording leaves both findings intact.
+
+An **application revision** records the requirements and intended outcome. As the author develops it, they add exact model and algorithm revisions, mappings, process flows, relationships that affect behaviour, rules, computational requirements and proposed ways of performing the work. Each saved change preserves its predecessor. A view refers to a revision. The owner can compare alternatives and trace each decision to its source before asking for a build.
+
+People can bring fresh observations of the work back into World Builder, compare them with the intended application and use the findings to revise requirements in App Builder. The history preserves the identity and revisions of the application and each contributing model. A proposal, assignment, simulation or completed build alone cannot establish that the work now meets a requirement.
 
 ## Boundary
 
@@ -27,7 +49,7 @@ STDO owns the general rules for world models, executable operations, composition
 
 | Term | Meaning |
 |---|---|
-| World model | A bounded account of a domain for a purpose. A selection identifies what the account can explain, how its claims are supported, what exists and how those things relate, with the source owner, context, publication, revision and limits of use. |
+| World model | A bounded account of an existing or intended world for a purpose. A selection identifies what the account can explain, how its claims are supported, what exists or is proposed and how those things relate, with the source owner, context, publication, revision and limits of use. |
 | Induction | Inferring a candidate category or model from evidence and examples. The modeller traces common patterns to their sources, identifies possible entities and relationships, and records exceptions, assumptions and uncertainty. |
 | Category | A classification the modeller defines to organise models by the knowledge or behaviour they supply. A model can belong to several categories. |
 | Model instance | A particular model with its own identity, purpose, context, evidence and revisions. A category alone supplies none of those facts. |
@@ -39,7 +61,7 @@ STDO owns the general rules for world models, executable operations, composition
 | Mapping | An explicit interpretation of one output as another input, with its authority, time, transformations, losses and unresolved meanings. |
 | Computational world model | A peer model supplying ways to perform work, the laws for combining them, their effects, costs and demands on an execution environment. |
 | Overlay | The application of identified rules from a model or policy to a particular scope, with conditions, authority and required evidence. |
-| Realisation | The selected procedures and algorithms for the work, together with the people, equipment, services and other resources that can perform it. |
+| Realisation | The way people and programs carry out the work using procedures, algorithms, equipment and services. A selected realisation describes a plan. Evidence of actual performance establishes how far it fulfils a requirement. |
 | Toy run | A bounded experiment on a revision, scenario and assumptions. Its trace explains values, events, waits, resource use and outcomes. |
 | Build request | The owner's instruction to submit an exact reviewed revision with its evidence, target and permitted effects to STDO Builder. |
 

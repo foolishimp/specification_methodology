@@ -5,7 +5,9 @@
 
 Multiverse lets people build and test an account of the world they need to understand. A modeller can define categories and individual models directly or infer shared structure from evidence and examples. They can compare or combine models in World Builder without committing to an application.
 
-When the purpose is to assemble an application, an author uses App Builder to select algorithms from independently owned models, decide which work people and machines perform, and explore how the whole process behaves before commissioning it.
+People can recover requirements from existing applications, documents and human processes, including requirements that remain unmet. In App Builder they develop requirements for the world they want to bring about. They can trace what they kept, changed or added and see how far the work fulfils each requirement.
+
+An author assembles the application by composing algorithms from independently owned models into process flows, deciding which work people and machines perform and exploring how the whole process behaves before commissioning it.
 
 An owner should be able to ask “Why can each team meet its promise alone but the organisation cannot meet both?”, “What risk remains after this intervention?” and “Who can decide what happens next?” and trace each answer to the same application revision.
 

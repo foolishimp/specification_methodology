@@ -5,7 +5,9 @@
 - **Status** Active
 - **Category** Capability
 
-In App Builder the author can state the outcome and intended users, select multiple model revisions, choose their algorithms, bind starting inputs, and connect outputs to subsequent steps. Show ordered steps, parallel branches, joins, conditions, terminal outcomes and declared effects. Let the author inspect a step from its source or its consumers, edit the flow and save, duplicate or reopen an incomplete revision. Removing a selection must identify broken connections.
+In App Builder the author can save an application in the Applications category with a single requirement, before choosing any model operations, flow or means of execution. The author can develop new requirements and retain or adapt [recovered requirements](MODELS.md#req-model-001-discover-and-inspect). Trace each to its purpose and origin, including the exact source revision where one exists. Show what changed and why. Preserve the source and its evidence. Reuse alone establishes neither adoption nor verification in the new application.
+
+The author can state the outcome and intended users, select multiple model revisions, choose their algorithms, bind starting inputs and connect outputs to subsequent steps. Trace requirements to the steps intended to fulfil them and back. Keep requirements with no corresponding step visible. Show ordered steps, parallel branches, joins, conditions, terminal outcomes and declared effects. Let the author inspect a step from its source or its consumers, edit the flow and save, duplicate or reopen an incomplete revision. Removing a selection must identify broken connections.
 
 ## REQ-FLOW-002 Validate the meaning of connections
 
@@ -38,6 +40,8 @@ Distinguish estimates, measurements and unverified assumptions. Surface an infea
 - **Category** Capability
 
 The author can realise different parts of one process with different computational world models. For each part, show the business obligation, the chosen procedure or algorithm and its execution environment separately. A human procedure identifies the role, competence, decision authority, availability, records and escalation path. A machine step identifies the service, resources and effects it requires.
+
+The author can keep the flow fixed while comparing human, programmatic and mixed ways of enacting its steps. Show proposed assignments separately from the work observed. Compare later evidence of actual performance with the requirements of the exact application revision. The author can use the findings to develop a successor while preserving the earlier comparison.
 
 At each handover show the case and revision, information exchanged, responsible participants, completion evidence and behaviour on delay, refusal or loss of contact. Comparing an alternative must reveal any change in authority, workload or outcome. The [approval example](TRADE.md#handover-and-recovery) retains a human decision even when software can calculate the entire amount.
 
