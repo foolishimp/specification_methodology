@@ -2,9 +2,11 @@
 
 STDO App Builder lets a process owner define how people and software work together, try the process on a small example and decide what to build. **World Model Manager** exposes the algorithms and evidence of peer world models. **App Builder** combines them into a process, applies rules and compares ways of doing the work. The proposed Product uses one STDO Builder for both workflows.
 
+**Pricing belongs to a world model.** The [Product](specification/PRODUCT.md#boundary) keeps the framework independent of the selected measure. [Three examples](specification/requirements/USE_CASES.md#one-framework-three-measures) test that boundary. The current preview still [assumes pricing and settlement rules](contracts/preview/COVERAGE.md#measure-portability).
+
 Start in [World Builder](#build-a-world) to author a model, simulate its outputs and reuse a saved revision in App Builder. The [canvas interaction design](ux-preview/DESIGN.md#implementation-baseline) is the implementation baseline. [Try the G7 example](#compose-a-payable) to turn a price and a settlement date into a proposed payment. The [local preview](#try-the-local-preview) also lets you [explore the evidence](#explore-the-g7-example) and compare saved scenarios. With the [optional test target](#create-one-local-test-ticket), review a saved G7 run and create one real STDO Builder backlog ticket. No build starts. All trade effects stay simulated.
 
-The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#world-builder) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 29 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
+The [delivery checkpoint](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#world-builder) and [coverage map](contracts/preview/COVERAGE.md) distinguish the demonstration from the full Product. All 30 requirements remain active. The specification is proposed for owner review. The separate [managed run](.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#managed-run) awaits the owner's decision on the work sequence.
 
 | Read | Use it for |
 |---|---|

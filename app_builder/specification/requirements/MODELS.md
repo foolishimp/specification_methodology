@@ -31,3 +31,16 @@ Only a confirmed publication from the owning workflow can be selected as publish
 - **Category** Constraint / Guarantee
 
 A new publication leaves existing selections pinned. Show which applications and runs depend on each change and why. The author can keep an available pin, compare alternatives or migrate a copy. Migration invalidates affected results and their build review. Preserve demonstrably unaffected results. If impact cannot be established, label it unknown and require rechecking before use. Withdrawal blocks new use without rewriting prior evidence.
+
+## REQ-MODEL-005 Keep domain measures in peer models
+
+- **Status** Active
+- **Category** Constraint / Guarantee
+
+**Invariant.** Changing the domain requires only different model definitions. World Model Manager, App Builder and the runtime must use the same authoring, simulation, comparison and pinned replay behaviour. They must work with a model that has no price, currency, settlement calendar, risk assessment, approval or resource allocation. They must contain no domain-specific types, rules or formatting, including optional features and defaults.
+
+For each measure, show its name, meaning, owning model and revision, unit or scale, evidence, algorithm and inputs, constraints, permitted effects and comparison rules. Follow references to other peer revisions explicitly. The application pins those revisions and mappings. A category, label or matching representation supplies no rule or conversion.
+
+When a required measure, binding or comparison is missing or incompatible, identify the affected result, source and reason. Withhold the dependent calculation, comparison and effects. Keep independent results and prior evidence available. Require an explicit, authorised mapping for any conversion.
+
+**Check.** Substitute the [three model definitions](USE_CASES.md#one-framework-three-measures) without changing either surface or the runtime. Verify each result, compare a changed revision and rerun the original pin. Remove a required input and try an incompatible replacement with the same name and category. Both must stop the affected operation without a fallback value.

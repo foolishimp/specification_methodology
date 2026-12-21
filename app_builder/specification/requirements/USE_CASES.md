@@ -2,6 +2,20 @@
 
 The [first demonstration](TRADE.md) uses one synthetic trade. These fictional cases test the [Product definition](../PRODUCT.md) against future work. Each can be exercised separately. No case supplies an organisation's policy, a real contract specification or authority to act.
 
+## One framework, three measures
+
+Test [REQ-MODEL-005](MODELS.md#req-model-005-keep-domain-measures-in-peer-models) with these synthetic definitions. Start with G7. Change only the selected model definitions between rows. The other rows test portability within the first build and commission no industry applications.
+
+| Measure and evidence | Original definition and expected result | Revised input and expected result |
+|---|---|---|
+| Commodity settlement · G7 confirmation and fixing | 1,250 MMBtu × 3.40 USD/MMBtu = 4,250 USD | 3.60 USD/MMBtu gives 4,500 USD |
+| Electrical energy · meter record and interval log | Constant 5 kW × 3 h = 15 kWh | 4 kW gives 12 kWh |
+| Manufacturing throughput · accepted count and operating log | 90 accepted pieces ÷ 1.5 operating hours = 60 pieces/h | 75 accepted pieces gives 50 pieces/h |
+
+For each row, author the inputs and operation in World Model Manager. Simulate, save the revision and pin its output in App Builder. Compare the revised result with the original. Reopen and rerun the original pin. Its value, unit, evidence and source revision must remain unchanged. None of these operations has a live effect.
+
+Remove the interval log. Energy becomes unknown while measured power remains visible. Offer an energy reading in kWh as the required power input in kW, giving both the same label and category. Reject the binding and explain the incompatible quantities. Comparing the three outputs as interchangeable numbers must also fail.
+
 ## One chain from capital to returns
 
 Follow gas from a funded project through energy supply and fertiliser manufacture to an export crop. Financial services, trading and supply chain recur throughout. Each company has its own funding, owners, controls and evidence. A contract can be agreed before the goods exist. This reading order sets no global execution order.

@@ -1,6 +1,12 @@
 # What the G7 preview demonstrates
 
-The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 29 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
+The local study and the [first demonstration](../../specification/GOALS.md#first-demonstration) are milestones within the [Product](../../specification/PRODUCT.md). All 30 active [requirements](../../specification/requirements/README.md) and all 15 [interaction cases](../ux/REVIEW.md) remain in scope. This evidence map supports [R16](../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build). It grants no acceptance or deferral.
+
+## Measure portability
+
+**REQ-MODEL-005 · Fails in preview `2ae14e123`.** The [editor](../../ux-preview/src/world-editor.tsx) asks for USD. The [runtime](../../ux-preview/src/world.ts) fixes price, money, calendar and decision behaviour in the common model. [App Builder](../../ux-preview/src/world-app.tsx) reruns the pinned draft through that evaluator. A second delivery example exercises those same assumptions.
+
+Verification remains open for [the three definitions](../../specification/requirements/USE_CASES.md#one-framework-three-measures). Keep both surfaces and the runtime unchanged. Check each result, revision comparison and pinned rerun, then exercise missing evidence and an incompatible input. The earlier counts below describe their original subjects.
 
 ## World Builder
 

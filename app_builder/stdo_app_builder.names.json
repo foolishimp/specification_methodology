@@ -12,10 +12,10 @@
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
       "bfcdc7bb044affed current-decision",
-      "0dfcacd707cbe0e7 first-demonstration"
+      "783d0dcef3ecdec7 first-demonstration"
     ],
     "specification/PRODUCT.md": [
-      "3e12b934c81a1fbc boundary",
+      "1a535ccd058ce1be boundary",
       "72c0ff000f1a50e1 how-peer-models-compose",
       "a9e4ec3e2fbe9c35 reference-frame-authority",
       "3e3a14b40b252845 stdo-app-builder"
@@ -42,7 +42,7 @@
       "c47533e03013146a r05-who-is-eligible-to-approve-this-case",
       "9d1500c9ddd71584 r06-which-rule-governs-recovery-access",
       "5b5c79915e7a5ae1 r07-what-can-still-be-proved-after-access-changes",
-      "82aae7229bf959fe r08-can-categories-determine-compatibility",
+      "94a3ac6f143862ff r08-can-categories-determine-compatibility",
       "7a6e7e55eb392475 r09-which-commitment-may-use-a-shared-resource",
       "ecfa16962db891f6 r10-what-was-known-at-the-decision-time",
       "492d76f686629ad2 r11-which-trading-obligation-does-this-evidence-satisfy",
@@ -63,16 +63,18 @@
       "4a2778824d4ecbe6 req-run-003-explain-progress-and-interruption"
     ],
     "specification/requirements/MODELS.md": [
-      "74effbecc79aa91c req-model-001-discover-and-inspect"
+      "74effbecc79aa91c req-model-001-discover-and-inspect",
+      "9d48c8bbbf4b30f9 req-model-005-keep-domain-measures-in-peer-models"
     ],
     "specification/requirements/README.md": [
-      "e59372049d54c7a2 interaction-requirements"
+      "6fc82fb5645d2ff7 interaction-requirements"
     ],
     "specification/requirements/USE_CASES.md": [
       "32d5c35454d39f7e delivery-and-liquidity-move-separately",
       "5f776b8fffb09eb5 how-an-example-changes-the-product",
       "61b578d226dbaff7 industry-use-cases",
       "36c768fe815f9921 one-chain-from-capital-to-returns",
+      "65387b680fe55e2c one-framework-three-measures",
       "7a6e7e55eb392475 two-promises-one-lot"
     ],
     "specification/requirements/UX.md": [
@@ -189,6 +191,7 @@
       "req-model-002-propose-and-compare-revisions",
       "req-model-003-respect-model-authority",
       "req-model-004-keep-consumer-choices-explicit",
+      "req-model-005-keep-domain-measures-in-peer-models",
       "world-model-manager"
     ],
     "specification/requirements/README.md": [
@@ -211,6 +214,7 @@
       "how-an-example-changes-the-product",
       "industry-use-cases",
       "one-chain-from-capital-to-returns",
+      "one-framework-three-measures",
       "two-promises-one-lot",
       "which-contract-is-being-fulfilled"
     ],
@@ -242,6 +246,7 @@
     "REQ-MODEL-002",
     "REQ-MODEL-003",
     "REQ-MODEL-004",
+    "REQ-MODEL-005",
     "REQ-OVERLAY-001",
     "REQ-OVERLAY-002",
     "REQ-RISK-001",

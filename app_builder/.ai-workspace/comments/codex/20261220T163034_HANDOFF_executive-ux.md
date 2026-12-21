@@ -3,8 +3,8 @@
 - **Author** Codex, delivery Writer `/root/delivery_writer` for Executive `/root`
 - **Date** 2026-12-20T16:30:34+11:00
 - **Addresses** [Ticket 261220-135643-6e41-i-want-to-build](../../tickets/backlog/261220-135643-6e41-i-want-to-build.md) · [Product](../../../specification/PRODUCT.md) · [Goals](../../../specification/GOALS.md)
-- **Status** Open · World Builder first iteration · frame UX-E1, revision 8
-- **Updated** 2026-12-21T05:21:44+11:00
+- **Status** Open · Domain measures · frame UX-E1, revision 9
+- **Updated** 2026-12-21T14:31:46+11:00
 
 ## Summary
 
@@ -27,15 +27,16 @@ The original ticket supplies the owner's words. Later instructions authorise pro
 - **Product** [STDO App Builder](../../../stdo_app_builder.json), `urn:stdo:product-definition:stdo-app-builder`, no declared Product composition. The mutable source is `app_builder/`. The portable starting commit is `a3c14aacd52801ccc0d3999833cb79a80b568d7b`. Its 37 files matched the shared inputs before this edit. Original ticket SHA-256 `da7fffc267ed41ea80bf81a33e404f728d1643db4bf8c9344a656bdead6fade9`.
 - **Development tools** [Private installation](BOOTSTRAP.md#selected-installation), Method `stdo://releases/v3.3.2/`, manifest `bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`. Builder and SDLC preview `3.3.3-dev.1`, Skills and Purpose Context `v3.3.2`. STDO owns the Method and Builder. No sibling development source, preview artifact or generated index can change their contracts.
 - **Engagement** Use the installed EXECUTIVE_BASELINE sections on Executive attention, the derived Executive frame, complete engagement transition and project-defined configuration for this ticket. The owner selected bounded coordination. There is no Product-wide adoption of the optional profile or SDLC defaults. The exact `sdlc-workflow/1` query matched the installed source but its family guard refused selection for lack of adopted defaults. Use the owning sections directly. No assessed context coverage.
-- **Current re-entry** The provisional design study extends the direct preview experiment (`design_reprice`). Its [candidate design](../../../ux-preview/DESIGN.md) remains outside the main build tenant. Changes to scope start at the affected Goal, Intent, Product or requirement. The Executive directs a granted Writer to propose the change and identify affected cases and evidence. The owner decides through Builder. Retire or migrate the preview once evaluated work replaces it.
+- **Current re-entry** The owner clarified the [Product boundary for measures](#domain-measures) after the first World Builder study. Its [candidate design](../../../ux-preview/DESIGN.md) remains outside the main build tenant. Changes to scope start at the affected Goal, Intent, Product or requirement. The Executive directs a granted Writer to propose the change and identify affected cases and evidence. The owner decides through Builder. Retire or migrate the preview once evaluated work replaces it.
 
 ### Delivery evidence
 
-The Executive maintains this coverage view against **29 active requirements** and the [15 UX review cases](../../../contracts/ux/REVIEW.md). Each row names a falsifiable check and what still needs evidence. These are targets for this ticket. A working example alone settles none of the full groups.
+The Executive maintains this coverage view against **30 active requirements** and the [15 UX review cases](../../../contracts/ux/REVIEW.md). Each row names a falsifiable check and what still needs evidence. These are targets for this ticket. A working example alone settles none of the full groups.
 
 | Group | Check on the first path | Still to establish |
 |---|---|---|
 | [MODEL 001–004](../../../specification/requirements/MODELS.md) | Inspect purpose, claims, source evidence, entities and relationships. Compare a draft and migrate only a copy. | Owner-confirmed publication, withdrawal and impact on all consumers |
+| [MODEL 005](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) | Change only the model definitions. Compare revisions and replay pinned results for settlement, energy and throughput. | Domain independence across both interfaces and runtime, including incompatible inputs |
 | [COMPOSE 001–007](../../../specification/requirements/COMPOSITION.md) | Explain the purpose, supporting evidence and relationships needed by the whole. Follow one confirmation through both branches. Switching between outcome and responsibility must preserve actions and authority. | Expanded versus combined results, distinct repeated work, nested reuse, bounded repetition and competing claims |
 | [FLOW 001–002](../../../specification/requirements/APPLICATION.md) | Price and calendar join only for the same buyer and delivery. A quote per barrel blocks the amount while the date survives. | Author, save and reopen an incomplete graph, reject ambiguous mappings and cycles without a stopping rule |
 | [COMPUTE 001–003](../../../specification/requirements/APPLICATION.md#req-compute-001-overlay-computational-requirements) | Manual and service preparation preserve G7. For 1,000 cases compare four workers at 850 ms and 12 MiB with three at 1,102 ms and 10 MiB. The latter misses the deadline by 102 ms. | Target-specific resource evidence and measurements. Estimates exclude human waiting |
@@ -167,6 +168,12 @@ The [blank-canvas regression](../../../ux-preview/tests/world-host.mjs) prices 1
 QA found that keyboard zoom or movement could take a focused card outside the visible canvas. UX-W22b keeps the focused card and its outline in view. [Two regressions](../../../ux-preview/tests/world-view.mjs) exercise keyboard zoom, movement, panning and Fit in both themes. The original 162-check return remains under `steel/world-landing/final/`.
 
 The repaired 62-file `steel/world-landing/focus/SHA256SUMS` has SHA-256 `698556b42f48e4714dcca5750148b57b1cb54982e44dc1d2716b302e28b692bd`. All 164 checks passed across 79 Node tests, 67 existing browser tests, 15 World Builder browser tests and three isolated handoff tests. See `unit.log`, `browser.log`, `world.log` and `bridge.log` beside the manifest. The offline build and the disconnected 4182 response share SHA-256 `70919600b92d2c56134e3e22d34510d3e039eadc3ecf2db8cd23b3d8dc1b63eb`. The same folder contains `operations.png`, `simulation.png`, `compare.png`, `app.png` and `mobile390.png`. Contrast checks over graphics remain inconclusive. The opt-in tests used two new disposable G7 workspaces under `steel/world-landing/` and separate temporary ports. The original G7 services, managed workflow and owner decisions remain separate.
+
+### Domain measures
+
+**21 December 2026, 14:28 AEDT · UX-W24.** The owner directed that pricing be a feature of a world model category and that the framework support other measures. This changes the [Product boundary](../../../specification/PRODUCT.md#boundary) (`product_reprice`). The [intent](../../../specification/INTENT.md) and first G7 demonstration stand. [REQ-MODEL-005](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) is an active guarantee. [R08](../../../specification/requirements/DECISIONS.md#r08-can-categories-determine-compatibility) records the decision and the remaining verification.
+
+At `2ae14e123`, the [preview embeds domain assumptions](../../../contracts/preview/COVERAGE.md#measure-portability). Its earlier results cover that implementation. Reassess the design, both interfaces, runtime and evidence against the [same authoring and replay path](../../../specification/requirements/USE_CASES.md#one-framework-three-measures) using only different model definitions. Show the original pins, revised results and refusal of missing or incompatible inputs. The two additional examples test portability within the existing scope. Implementation and verification remain open. This correction changes no managed decision or acceptance.
 
 ## Recommended Action
 

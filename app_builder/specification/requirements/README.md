@@ -15,6 +15,8 @@ These requirements decompose the [Product](../PRODUCT.md) under the [intent](../
 | Challenge the scope | [Risk and ambiguity register](DECISIONS.md) | Each issue, what could fail, who decides and what would demonstrate that the response works |
 | Test transfer to other domains | [Industry use cases](USE_CASES.md) | What can fail when several organisations or contracts depend on the same facts |
 
+[Domain measures](MODELS.md#req-model-005-keep-domain-measures-in-peer-models) belong to the model revisions that define them. Pricing is one such feature. The [portability cases](USE_CASES.md#one-framework-three-measures) exercise the same two surfaces and runtime with different definitions.
+
 Each model contributes its own algorithms. A business operation defines the desired result. A computational model describes a way to perform the work. The execution environment identifies who or what can carry it out. Rules can constrain or add work at each level.
 
 The classified requirements define the proposed obligations. Each Product build has one register. Keep the ambiguity, risk, treatment and subsequent decision in the same entry even when the interpretation is settled before the treatment is verified. The scenarios exercise those obligations. Their numbers, roles and policies apply only to the named cases. A required behaviour can be part of the intended Product even when its full demonstration is outside the first delivery.

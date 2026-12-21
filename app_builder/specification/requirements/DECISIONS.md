@@ -7,7 +7,7 @@
 
 This is the single register for the current App Builder build. Each entry keeps the question, consequence, decision, treatment and evidence together under one ID. Update that entry as understanding changes. A newly discovered consequence of the same issue belongs with it.
 
-**20 open entries** · 11 proposed solutions · 9 proposed mitigations · 0 accepted · 0 verified closed
+**20 treatments awaiting verification** · 11 proposed solutions · 9 proposed mitigations · 0 accepted · 0 verified closed
 
 Start with [R16](#r16-what-counts-as-completion-of-the-first-build) for the build scope, [R01](#r01-what-does-a-successful-build-deliver) for what the owner receives and [R03](#r03-how-much-evidence-is-enough-to-commission-work) for the evidence needed at each stage. Check [R04](#r04-can-a-lost-reply-cause-a-second-request) and [R17](#r17-which-authority-did-the-target-act-on) together before enabling a real handoff.
 
@@ -101,16 +101,6 @@ Before retaining sensitive inputs, the data owner must decide which evidence may
 
 ## Choices that can remain open for the first demonstration
 
-### R08 Can categories determine compatibility?
-
-**Carried** · Model owner · before allowing substitution · [Categories and substitution](COMPOSITION.md#req-compose-001-select-peers-by-behaviour)
-
-The shared vocabulary can wait. Checking meaning and authority on a replacement is required now.
-
-- **Risk** — A similarly named estimate replaces a confirmed obligation.
-- **Solve** — Compare meaning, evidence, time, effects and authority for every replacement. Treat categories as discovery aids.
-- **Verify** — Rename a model and preserve its selection. Replace it with a same-shaped estimate and observe a blocked confirmation. Undeclared semantics remain unknown.
-
 ### R09 Which commitment may use a shared resource?
 
 **Carried** · Resource owner · before combined feasibility or allocation · [Allocation across commitments](COMPOSITION.md#req-compose-004-preserve-identity-quantity-and-effects)
@@ -152,6 +142,16 @@ The demonstration can use supplied observations. A service claim needs measured 
 - **Verify** — Compare a delayed reviewer, a dependency cycle, exhausted exploration and reduced staffing. Each has a distinct result. Production performance remains unmeasured.
 
 ## Distinctions settled by the owner’s direction
+
+### R08 Can categories determine compatibility?
+
+**Resolved meaning · Verification open** · Model owner · before allowing substitution · [Measure invariant](MODELS.md#req-model-005-keep-domain-measures-in-peer-models) · [Categories and substitution](COMPOSITION.md#req-compose-001-select-peers-by-behaviour)
+
+On 21 December 2026 the Product owner clarified that pricing is one possible feature of a world model. The framework must be independent of the chosen measure. A shared vocabulary remains optional.
+
+- **Risk** — A category silently imports a pricing rule or lets a similarly named estimate replace a confirmed obligation.
+- **Solve** — Use categories for discovery. Check meaning, units or scales, evidence, time, permitted effects and authority on every mapping or replacement.
+- **Verify** — Rename a category and preserve the selection. Exercise [three model definitions](USE_CASES.md#one-framework-three-measures) and reject the incompatible input. The [preview finding](../../contracts/preview/COVERAGE.md#measure-portability) remains open until both surfaces and the runtime pass on one unchanged implementation.
 
 ### R13 Does hierarchy confer authority?
 
@@ -195,7 +195,7 @@ The one-process demonstration is a proposed milestone. The owner must reconcile 
 
 - **Risk** — One successful demonstration is counted as full coverage, or a narrow build unexpectedly inherits every later capability.
 - **Solve** — Make the demonstration an explicit milestone. Map all active requirements and UX rows to evidence or an outstanding obligation. Change the governed scope explicitly if any requirement is to be deferred.
-- **Verify** — Reconcile the 29 requirements and 15 UX rows against the [workflow](../../.stdo-builder/graph.json). A missing replay must remain visible even if the requirement name appears in code. Recheck on scope changes.
+- **Verify** — Reconcile the 30 requirements and 15 UX rows against the [workflow](../../.stdo-builder/graph.json). A missing replay must remain visible even if the requirement name appears in code. Recheck on scope changes.
 
 **20 December 2026 · Executive delivery scope.** For the two-surface demonstration at the [B-001 review checkpoint](../../.ai-workspace/comments/codex/20261220T165252_REVIEW_fable-ux-method.md), apply the owner’s review instruction to both the UX method and the resulting experience before formal design reliance. The owner’s intended reading remains open. Revisit on clarification or a change to the governing method, target or interactions. The preview remains an intermediate milestone.
 

@@ -2,6 +2,8 @@
 
 Use the [requirements](../../specification/requirements/README.md) as the source of obligations. These review cases bind both roles to the same interaction families. They supply no live action, grants or acceptance. Design must identify an actual typed carrier, action and response contract for each row. A missing route leaves the change unavailable.
 
+Apply the [measure invariant](../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) across both surfaces. Repeat publication inspection, application revision and scenario replay with [each model definition](../../specification/requirements/USE_CASES.md#one-framework-three-measures). Trace the displayed names, units, evidence, operations and effects to the selected revision. Confirm that omitting pricing leaves the other models usable. An incompatible measure must explain the blocked result without changing an existing pin.
+
 | Surface | Subject the user reads | Requested action path | Expected evidence |
 |---|---|---|---|
 | World Model Manager | Publication and evidence | Choose a purpose → inspect the claims and supporting evidence → trace entities and relationships → compare → propose revision → configured model workflow | Show the source owner, limits, loss and affected consumers. Distinguish submission from publication. Show why a current quote alone cannot answer a historical question |
