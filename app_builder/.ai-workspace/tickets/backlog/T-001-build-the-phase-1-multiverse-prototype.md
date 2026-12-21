@@ -16,11 +16,17 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T20:53:32+11:00 |
+| updated_at | 2026-12-22T00:46:58+11:00 |
 
-**Managed execution contract** · `drafted`. The ticket remains in backlog. No [STDO Builder admission](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope), dispatch or owner answer is recorded.
+**Managed execution contract** · `drafted`. The ticket remains in backlog. [STDO Builder](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope) has no recorded admission, dispatch or owner answer for this ticket.
 
-On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`. His decision on the delivered prototype remains pending.
+On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing criteria at `f542e7922e8008f23b2f4c25b521b027d6ff70c7`.
+
+## First round accepted
+
+On 22 December 2026 (Sydney), Jim said “i accept the currnet round” in the project conversation. He then said “continue”. The team had presented the [local build](#candidate-for-review) at `ca07ef92d546bf9c2c76353e531dc815828bdfb8` and [review evidence](../../../scripts/t001-transfer/README.md) at `2fd3cd880bb9500be9ce0e4e77f6c548da46e31b`.
+
+Jim’s acceptance covers this delivered first round only. Later changes require their own decision. [Phase 1 closure](#evidence-for-closing-phase-1), R16, Product acceptance and release remain open.
 
 ## Local first pass
 
@@ -28,7 +34,7 @@ On 21 December 2026 Jim accepted the revised Phase 1 scope and all six closing c
 
 ### Candidate for review
 
-Open [Projects](http://127.0.0.1:4184/#projects) to review the local build frozen at 20:42 Sydney time. The served page matched the offline file.
+The [Projects preview](http://127.0.0.1:4184/#projects) served the local build frozen at 20:42 Sydney time on 21 December 2026. The served page matched the offline file.
 
 | Subject | Identity |
 |---|---|
@@ -45,7 +51,7 @@ Open [Projects](http://127.0.0.1:4184/#projects) to review the local build froze
 
 **Limits.** These scripted checks are advisory. Dense graphs and long labels need further review. The separate contrast check on wrapped connection text was inconclusive. Manual accessibility checks remain open. Simultaneous saves across tabs are non-atomic.
 
-**Next.** Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller). Record the results and any changes before seeking Jim’s decision. All six checks and R16 remain open.
+**Next.** Invite a modeller to the [three proposed unaided trials](../../../build_tenants/main/tests/README.md#questions-for-the-modeller). Record their explanations, the outcomes and any changes to retest. The [frozen coverage notes](../../../build_tenants/main/design/COVERAGE.md#project-investigation) predate the transfer checks and Jim’s decision. See the [current status](#evidence-for-closing-phase-1) below.
 
 ### Scope and decisions
 
@@ -130,13 +136,30 @@ In a read-only example, a person requests T-001 by name. One other active ticket
 
 ## Evidence for closing Phase 1
 
-All six checks are required and pending. Link each result to evidence for the same final build.
+All six checks are required. Three are supported for the [first round](#first-round-accepted) under the [Multiverse scope](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope). Recheck affected results if the build, inputs or governing basis change or a counterexample appears.
 
 - [ ] **Continuity.** Compare the saved and reopened [view](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) and each Back step against the original model and item IDs, revision, selection, trail, retained item, position, zoom, layer and focus. [Replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) the keyboard journey and verify that navigation and reopening issue no execution commands.
-- [ ] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the investigation using that domain’s own obligation in place of the STDO obligation. Change only the data. Use no domain-specific screens or engine behaviour. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
+
+  The [keyboard test](../../../build_tenants/main/tests/projects.mjs), [view replay](../../../build_tenants/main/tests/projects.test.ts) and [nine Back comparisons](#candidate-for-review) support restoration. The [host tests](../../../build_tenants/main/tests/projects-host.test.ts) verify commands on shorter paths. A full command trace from the keyboard journey through reopening and Back is still needed to rule out execution commands throughout.
+
+- [x] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the investigation using that domain’s own obligation in place of the STDO obligation. Change only the data. Use no domain-specific screens or engine behaviour. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
+
+  The reviewer’s [weaving model](../../../scripts/t001-transfer/fresh/weaving.json) asks how to leave cloth at both edges. Two branches named **Selvage allowance** share the cloth width. On the frozen page, [changing only the data](../../../scripts/t001-transfer/fresh/transfer.cjs) kept the route to `iris` and `card-x` after reordering. Redirecting it reached `rose` and `card-y` in the [recorded visits](../../../scripts/t001-transfer/fresh/observations.json).
+
 - [ ] **Understanding.** Without coaching, the modeller explains the decision, who has authority, what the sources establish, what they inferred and what evidence is missing. Record their explanation and check it against the source revisions. Distinguish descriptive links, computational inputs and evidence.
-- [ ] **Epistemic integrity.** Remove a mapping. Identify the gap, withhold only the affected conclusion and keep the independent one readable. Hide a pinned revision while a newer one exists. Report the missing revision without substitution, preserve unrelated work and recover when the original returns.
+
+  The modeller’s unaided explanation and comparison with the source revisions remain outstanding.
+
+- [x] **Epistemic integrity.** Remove a mapping. Identify the gap, withhold only the affected conclusion and keep the independent one readable. Hide a pinned revision while a newer one exists. Report the missing revision without substitution, preserve unrelated work and recover when the original returns.
+
+  The [observatory checks](../../../scripts/t001-transfer/observatory/observations.json) named the missing `anchor`, withheld **Line fit** and kept **Frame tally** readable. With [L4 available and L3 absent](../../../scripts/t001-transfer/observatory/make-fixtures.mjs), the project reported missing L3 and preserved the other branch. Restoring L3 recovered the original evidence, focus and result.
+
 - [ ] **Discovery.** Observe a short trial at each increment. Agree on the question, expected answer and time limit in advance. Stop at the answer or the limit, whichever comes first. Record the route, wrong turns and help given. A correct unaided answer passes. A wrong answer fails. Assistance, uncertainty or no answer by the limit makes the trial inconclusive. Decide what to keep, revise or discard. Update requirements where warranted and retest changes. Keep repeatable evidence of an unaided pass for each increment.
-- [ ] **Owner acceptance.** Jim personally decides whether the experience provides a sufficient foundation for the next phase. Record his dated decision against the exact build and evidence. Only explicit acceptance meets this check.
+
+  The [trial protocol](../../../build_tenants/main/tests/README.md#questions-for-the-modeller) is ready. Observations, decisions and evidence of unaided passes remain outstanding.
+
+- [x] **Owner acceptance.** Jim personally decides whether the experience provides a sufficient foundation for the next phase. Record his dated decision against the exact build and evidence. Only explicit acceptance meets this check.
+
+  [Jim’s decision on 22 December 2026](#first-round-accepted) applies to the presented build and evidence only.
 
 Retain regression results. For page edits, verify existing links and zero breaches from `stdo check-references --definition stdo_app_builder.json`. Use disconnected local data without depending on the standalone STDO World Model. G7 remains a later portability check. Live Builder work, simulation, self-hosting and release stay outside Phase 1. Jim’s milestone decision is separate from work admission, Product acceptance and release.

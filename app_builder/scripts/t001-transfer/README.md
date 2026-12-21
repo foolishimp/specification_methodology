@@ -1,6 +1,6 @@
 # T-001 transfer checks
 
-Two reviewers from the same model family ran these advisory checks against the [candidate for review](../../.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#candidate-for-review). Neither worked on its implementation. Both knew the earlier findings. The unaided modeller trials and Jim’s decision remain open.
+Two reviewers from the same model family ran these advisory checks against the [candidate for review](../../.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#candidate-for-review). Neither worked on its implementation. Both knew the earlier findings. Jim [accepted the delivered first round](../../.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#first-round-accepted) on 22 December 2026. The [current ticket status](../../.ai-workspace/tickets/backlog/T-001-build-the-phase-1-multiverse-prototype.md#evidence-for-closing-phase-1) records the remaining proof, including the unaided modeller trials.
 
 ## Replay
 
