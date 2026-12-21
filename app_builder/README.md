@@ -29,6 +29,16 @@ Open **World Builder → Projects** or go straight to [Projects](http://127.0.0.
 
 In Projects you can inspect examples and imported models. Use the [world editor](#build-a-world) separately to author a model, simulate it or create an App Builder draft. Exploring the STDO examples starts no work.
 
+### Explore how Multiverse recovers a project
+
+What travels with a saved project when you switch browsers? Explore Multiverse’s own recovery process in two linked models.
+
+1. In **Projects**, choose **Import JSON** for [models.json](examples/project-recovery/models.json), then for [project.json](examples/project-recovery/project.json). Open **Project recovery**.
+2. Start at **Missing evidence**. Follow **uses** to **Match the revision**, then **tested by** to **Letter in Box b**.
+3. Under **Kept**, choose **The saved place**. Follow **proposal** to **A shortcut for Back**. Read the [keyboard observations](scripts/t001-transfer/README.md#keyboard-observations) behind this unrealised requirement. Importing the example adds data only.
+
+To try recovery yourself, use a fresh browser profile. Import only **project.json** and open **Project recovery**. Read which revision is missing, then import **models.json** from that screen to restore the saved place.
+
 ### Build a world
 <a id="the-first-user-journey"></a>
 

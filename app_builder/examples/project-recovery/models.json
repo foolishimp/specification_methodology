@@ -1,0 +1,184 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "transfer",
+    "revision": "1",
+    "title": "Moving a project",
+    "owner": "Multiverse",
+    "summary": "What should I take to another browser to pick up where I left off?",
+    "items": [
+      {
+        "id": "resume",
+        "title": "Find my evidence",
+        "kind": "Requirement",
+        "basis": "interpreted",
+        "summary": "Reopen the same item and retrace the route. If a model is unavailable, identify the missing revision.",
+        "evidence": [{
+          "title": "Keep the route back",
+          "source": "ca07ef92 · app_builder/specification/requirements/UX.md · REQ-UX-001",
+          "detail": "Restore the view and trail on reopening. Explain an unavailable location and offer the project overview."
+        }]
+      },
+      {
+        "id": "move",
+        "title": "Switching browsers",
+        "kind": "Process",
+        "basis": "observed",
+        "summary": "Save at the evidence. Open Files to export. In the other browser, open Projects and choose Import JSON for each file.",
+        "evidence": [{
+          "title": "Two downloads",
+          "source": "ca07ef92 · app_builder/README.md · Explore a project",
+          "detail": "Save keeps work in this browser profile and origin. Export project and Export models create separate files."
+        }]
+      },
+      {
+        "id": "choose",
+        "title": "Project file only",
+        "kind": "Modeller’s decision",
+        "basis": "assumed",
+        "summary": "Suppose the modeller takes project.json and leaves models.json behind. What can the second browser show?",
+        "evidence": [{
+          "title": "The choice under Files",
+          "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/Projects.tsx · lines 156–163",
+          "detail": "The dialog offers both exports. Taking just one is the premise of this example."
+        }]
+      },
+      {
+        "id": "place",
+        "title": "The saved place",
+        "kind": "Project record",
+        "basis": "observed",
+        "summary": "The project keeps the selected item, view, trail and kept items. Each model reference carries an ID, revision and checksum.",
+        "evidence": [{
+          "title": "What travels in project.json",
+          "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · Member, View and Project",
+          "detail": "The project records where to look. The item’s evidence text belongs to the model."
+        }]
+      },
+      {
+        "id": "shortcut",
+        "title": "A shortcut for Back",
+        "kind": "Unrealised requirement",
+        "basis": "interpreted",
+        "summary": "Would one keyboard shortcut help? The proposal would let a modeller go back one step from Evidence, restoring the previous view and focus without starting work.",
+        "evidence": [{
+          "title": "A reason to test the proposal",
+          "source": "app_builder/scripts/t001-transfer/README.md · Keyboard observations on ca07ef92",
+          "detail": "A script reopened “Recorded checks” in List. Five forward Tab presses took it from Evidence to Back. Two runs each at 390 and 1344 px agreed. The shortest route and human effort remain unknown."
+        }]
+      }
+    ],
+    "links": [
+      {"from": "resume", "kind": "relation", "label": "when", "to": {"model": "transfer", "revision": "1", "item": "move"}},
+      {"from": "move", "kind": "relation", "label": "one choice", "to": {"model": "transfer", "revision": "1", "item": "choose"}},
+      {"from": "choose", "kind": "relation", "label": "preserves", "to": {"model": "transfer", "revision": "1", "item": "place"}},
+      {"from": "choose", "kind": "relation", "label": "then", "to": {"model": "recovery", "revision": "1", "item": "open"}},
+      {"from": "place", "kind": "relation", "label": "proposal", "to": {"model": "transfer", "revision": "1", "item": "shortcut"}}
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "recovery",
+    "revision": "1",
+    "title": "Source checks",
+    "owner": "Multiverse",
+    "summary": "How does Multiverse find the right source, and what happens if it is missing?",
+    "items": [
+      {
+        "id": "open",
+        "title": "Open the project",
+        "kind": "Application step",
+        "basis": "observed",
+        "summary": "Projects reads the saved destination. If the item is unavailable, it keeps the trail and moves focus to the explanation.",
+        "evidence": [{
+          "title": "Where focus goes",
+          "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/host.ts · resume",
+          "detail": "The saved focus stays in the project while the inspector explains the gap."
+        }]
+      },
+      {
+        "id": "gap",
+        "title": "Missing evidence",
+        "kind": "Conclusion",
+        "basis": "derived",
+        "summary": "In this example, the project file kept the place and trail. The new browser lacks the imported model that holds the evidence. Importing its exact revision from models.json restores the evidence.",
+        "requires": ["library", "rule"],
+        "evidence": [{
+          "title": "Why the trail survives",
+          "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.test.ts · lines 221–245",
+          "detail": "The test reopens the saved project and uses Back while one revision is missing. Supplying the original clears the gap."
+        }]
+      },
+      {
+        "id": "fresh",
+        "title": "A fresh browser",
+        "kind": "Starting condition",
+        "basis": "assumed",
+        "summary": "The new browser has never imported the model behind the saved item. No other copy occupies that ID and revision.",
+        "evidence": [{
+          "title": "When an import can help",
+          "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/state.ts · classify",
+          "detail": "A different copy at the same ID and revision is a conflict. That case needs a separate, clean browser profile."
+        }]
+      },
+      {
+        "id": "match",
+        "title": "Match the revision",
+        "kind": "Computation",
+        "basis": "observed",
+        "summary": "Find the model by ID and revision. Compare its checksum with the saved one, then find the item by ID. A newer revision cannot substitute.",
+        "requires": ["target"],
+        "evidence": [{
+          "title": "Check for a changed copy",
+          "source": "ca07ef92 · app_builder/build_tenants/main/code/projects/model.ts · content, stamp and findModel",
+          "detail": "The checksum accounts for the model’s content. Reordering its items or links leaves the checksum unchanged."
+        }]
+      },
+      {
+        "id": "test",
+        "title": "Letter in Box b",
+        "kind": "Browser test",
+        "basis": "observed",
+        "summary": "A request points to one of two letters with the same title. With only a newer revision available, Box b stays hidden. The original brings it back.",
+        "evidence": [{
+          "title": "What the test checks",
+          "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 185–241",
+          "detail": "The second browser still shows the request. After importing the original register, following “needs proof” reaches Box b again."
+        }]
+      },
+      {
+        "id": "restore",
+        "title": "Bring the model",
+        "kind": "Recovery action",
+        "basis": "observed",
+        "summary": "In the original browser, open the project and choose Files → Export models. In the new browser, choose Import JSON and select models.json.",
+        "evidence": [{
+          "title": "Return to the same evidence",
+          "source": "ca07ef92 · app_builder/build_tenants/main/tests/projects.mjs · lines 393–430",
+          "detail": "When the original source returns, the test checks that keyboard focus returns to Evidence and the saved location stays intact."
+        }]
+      },
+      {
+        "id": "author",
+        "title": "Who sent the file?",
+        "kind": "Open question",
+        "basis": "unknown",
+        "summary": "The file names an owner. A matching checksum cannot establish who supplied the file or wrote the evidence.",
+        "evidence": [{
+          "title": "Limit of the check",
+          "source": "ca07ef92 · app_builder/build_tenants/main/design/DESIGN.md · Projects in World Builder, Changed sources",
+          "detail": "The local check detects changes. Authorship needs evidence from the source owner."
+        }]
+      }
+    ],
+    "links": [
+      {"from": "open", "kind": "relation", "label": "can reveal", "to": {"model": "recovery", "revision": "1", "item": "gap"}},
+      {"from": "gap", "kind": "relation", "label": "next step", "to": {"model": "recovery", "revision": "1", "item": "restore"}},
+      {"from": "gap", "kind": "input", "input": "rule", "label": "uses", "to": {"model": "recovery", "revision": "1", "item": "match"}},
+      {"from": "gap", "kind": "input", "input": "library", "label": "assumes", "to": {"model": "recovery", "revision": "1", "item": "fresh"}},
+      {"from": "match", "kind": "input", "input": "target", "label": "reads", "to": {"model": "transfer", "revision": "1", "item": "place"}},
+      {"from": "match", "kind": "evidence", "label": "tested by", "to": {"model": "recovery", "revision": "1", "item": "test"}},
+      {"from": "restore", "kind": "relation", "label": "leaves open", "to": {"model": "recovery", "revision": "1", "item": "author"}}
+    ]
+  }
+]
