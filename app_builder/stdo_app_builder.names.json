@@ -4,10 +4,38 @@
   "definition": "stdo_app_builder.json",
   "links": {
     "AGENTS.md": [
-      "f1fad469eb2b8831 multiverse"
+      "861f23cadec40a06 multiverse"
     ],
     "CLAUDE.md": [
-      "f1fad469eb2b8831 multiverse"
+      "861f23cadec40a06 multiverse"
+    ],
+    "build_tenants/main/code/README.md": [
+      "69289f301af61a3c code",
+      "019d1acfbf550e79 implementation-trace"
+    ],
+    "build_tenants/main/design/COVERAGE.md": [
+      "d6600334c5a3616a canvas-authoring",
+      "8e76bc2629b8b95c independent-observations",
+      "8b2f9b3ea7523c1a interactions",
+      "d84782b2e0a58fc1 local-test-ticket",
+      "3d95da03e3af5d19 measure-portability",
+      "ccc17e6c893a443b multiverse-capability-map",
+      "e2597e53464cf417 requirements",
+      "8a87e3a4b10963fa stack-theme-and-scenario-comparison",
+      "d21f4dedf1a9fc78 world-builder"
+    ],
+    "build_tenants/main/design/DESIGN.md": [
+      "996dff7946fd5031 canvas-authoring",
+      "666046498dd26ded design",
+      "0e30fe5cd6ae79f7 explore-the-g7-example",
+      "c1dcd0a0ec3a056c interaction-contract",
+      "621d44e4fa157295 local-g7-ticket-handoff",
+      "3234a4a32b2b8dd0 proof-plan-and-limits",
+      "ebda30e6f9909d12 world-builder"
+    ],
+    "build_tenants/main/tests/README.md": [
+      "f40cda08f44571d0 test-trace",
+      "bc79163caf458514 tests"
     ],
     "specification/GOALS.md": [
       "7f6665d3dcbb4a4a challenges-before-expansion",
@@ -22,7 +50,7 @@
     ],
     "specification/REFERENCE_FRAME_BASIS.md": [
       "d53d080a2099eb1f multiverse-scope",
-      "fd06c8608529d9ec project-configuration"
+      "7dc608631819e170 project-configuration"
     ],
     "specification/requirements/APPLICATION.md": [
       "4a2778824d4ecbe6 req-compute-003-combine-human-and-machine-work",
@@ -34,7 +62,7 @@
       "11ac97beae659e34 req-compose-007-demonstrate-the-distinctions"
     ],
     "specification/requirements/DECISIONS.md": [
-      "dd2e7ef2355cdc53 private-g7-test-target",
+      "a54218d05c19dd21 private-g7-test-target",
       "706c98f5ba71dcce r01-what-does-a-successful-build-deliver",
       "65c7d68b951fe509 r02-when-is-a-combined-operation-a-reusable-model",
       "295d7295d65299c7 r03-how-much-evidence-is-enough-to-commission-work",
@@ -42,7 +70,7 @@
       "c47533e03013146a r05-who-is-eligible-to-approve-this-case",
       "9d1500c9ddd71584 r06-which-rule-governs-recovery-access",
       "5b5c79915e7a5ae1 r07-what-can-still-be-proved-after-access-changes",
-      "94a3ac6f143862ff r08-can-categories-determine-compatibility",
+      "ce10d5f8bee5a7cb r08-can-categories-determine-compatibility",
       "7a6e7e55eb392475 r09-which-commitment-may-use-a-shared-resource",
       "ecfa16962db891f6 r10-what-was-known-at-the-decision-time",
       "492d76f686629ad2 r11-which-trading-obligation-does-this-evidence-satisfy",
@@ -50,13 +78,13 @@
       "4e5f43130f1302b3 r13-does-hierarchy-confer-authority",
       "c47533e03013146a r14-does-automation-transfer-decision-rights",
       "32d5c35454d39f7e r15-what-risk-remains-after-a-response",
-      "541a05d6988607eb r16-what-counts-as-completion-of-the-first-build",
+      "4aefdffa0fb3b48c r16-what-counts-as-completion-of-the-first-build",
       "706c98f5ba71dcce r17-which-authority-did-the-target-act-on",
       "7da742b46abc74a5 r18-how-far-do-additional-obligations-extend",
       "723628af99dd8be2 r19-can-a-simulated-action-reach-a-real-destination",
       "32d5c35454d39f7e r20-who-may-accept-a-residual-exposure",
-      "1f037cd64dfe399d reading-an-entry",
-      "d22b302d0a04ec0f risk-and-ambiguity-register"
+      "16899352f648b073 reading-an-entry",
+      "98f5e3d2ada02c11 risk-and-ambiguity-register"
     ],
     "specification/requirements/DELIVERY.md": [
       "9ae816c95ddde3e8 req-build-002-observe-and-resume-builder-work",
@@ -92,6 +120,58 @@
       "multiverse",
       "stdo-app-builder",
       "stdo-builder"
+    ],
+    "build_tenants/main/code/README.md": [
+      "code",
+      "implementation-trace"
+    ],
+    "build_tenants/main/design/COVERAGE.md": [
+      "canvas-authoring",
+      "choose-resources-participants-and-rules",
+      "compose-an-application-and-follow-shared-work",
+      "earlier-local-study",
+      "evidence",
+      "explore-the-g7-example",
+      "independent-observations",
+      "inspect-propose-and-compare-models",
+      "interactions",
+      "local-test-ticket",
+      "local-test-ticket--20-december-2026",
+      "measure-portability",
+      "multiverse-capability-map",
+      "operate-both-surfaces",
+      "reproduce-the-observations",
+      "requirements",
+      "review-a-build-and-return-to-the-project",
+      "run-compare-and-recover",
+      "stack-theme-and-scenario-comparison",
+      "what-the-g7-preview-demonstrates",
+      "world-builder"
+    ],
+    "build_tenants/main/design/DESIGN.md": [
+      "architectural-decision",
+      "canvas-authoring",
+      "design",
+      "explore-the-g7-example",
+      "implementation-baseline",
+      "interaction-contract",
+      "local-g7-ticket-handoff",
+      "local-library-recovery",
+      "local-writer-observations",
+      "multiverse-interaction-study",
+      "proof-plan-and-limits",
+      "provisional-implementation-checkpoint",
+      "repair-checks",
+      "revision-comparison-and-recovery",
+      "ux-r1-repair-scope",
+      "ux-r1b-comparison-basis",
+      "world-builder",
+      "world-model-manager-interaction-study",
+      "world-model-stack-study"
+    ],
+    "build_tenants/main/tests/README.md": [
+      "test-trace",
+      "tests"
     ],
     "specification/GOALS.md": [
       "challenges-before-expansion",
@@ -264,5 +344,16 @@
     "REQ-UX-002",
     "REQ-UX-003",
     "REQ-UX-004"
-  ]
+  ],
+  "basis": {
+    "SPEC_METHOD": [
+      "sprint-execution-boundary"
+    ],
+    "TICKETS": [
+      "sprint-rules"
+    ],
+    "UX": [
+      "ux-sprint-compliance-escrow"
+    ]
+  }
 }

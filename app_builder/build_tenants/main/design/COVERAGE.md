@@ -1,0 +1,91 @@
+# Multiverse capability map
+<a id="what-the-g7-preview-demonstrates"></a>
+
+Use the [main tenant checks](../tests/README.md) to reproduce the local cases. Each row identifies a test of part of the obligation and what still needs evidence. The [first demonstration](../../../specification/GOALS.md#first-demonstration) is a milestone. All 30 [requirements](../../../specification/requirements/README.md) and 15 [interaction cases](../../../contracts/ux/REVIEW.md) remain in scope under [R16](../../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build).
+
+## World Builder
+
+The [editor](../tests/world-view.mjs) tests a model on its own. The [workspace checks](../tests/world-host.mjs) save a revision, use its selected results in a draft, edit the source and reopen the original result. Layout changes have their own comparison. A damaged record limits writing while verified records remain available.
+
+### Measure portability
+
+The [three examples](../../../specification/requirements/USE_CASES.md#one-framework-three-measures) supply their own fields, calculations and units. Electrical energy changes from 15 to 12 kWh, throughput from 60 to 50 pieces/h and the G7 payable from $4,250 to $4,500. [Model tests](../tests/measure.test.ts) also exercise a user-defined measure, a separate operation and unavailable revisions.
+
+## Requirements
+<a id="inspect-propose-and-compare-models"></a><a id="compose-an-application-and-follow-shared-work"></a><a id="choose-resources-participants-and-rules"></a><a id="run-compare-and-recover"></a><a id="review-a-build-and-return-to-the-project"></a><a id="operate-both-surfaces"></a>
+
+| Requirement | Local evidence | Outstanding proof |
+|---|---|---|
+| [REQ-MODEL-001](../../../specification/requirements/MODELS.md#req-model-001-discover-and-inspect) | [Inspect a claim, source and named links.](../tests/world-view.mjs) | Restricted evidence and purpose-specific access. |
+| [REQ-MODEL-002](../../../specification/requirements/MODELS.md#req-model-002-propose-and-compare-revisions) | [Save, compare and reopen an earlier model.](../tests/world-host.mjs) | Define or infer a category from examples and exceptions. Submit a proposal to its owner. |
+| [REQ-MODEL-003](../../../specification/requirements/MODELS.md#req-model-003-respect-model-authority) | [Refuse invalid pins and keep proposals local.](../tests/replay.test.ts) | Check owner confirmation and permitted use on each operation. |
+| [REQ-MODEL-004](../../../specification/requirements/MODELS.md#req-model-004-keep-consumer-choices-explicit) | [Compare one pin and migrate a copy without changing other inputs.](../tests/repair.mjs) | Withdraw a source and identify affected consumers and reviews. |
+| [REQ-MODEL-005](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) | [The same editor contract supports three measures. Reject an incompatible unit even with matching labels.](../tests/measure.test.ts) | Verify independent publication, substitutions and controlled migration. |
+| [REQ-FLOW-001](../../../specification/requirements/APPLICATION.md#req-flow-001-define-an-application) | [Reopen incomplete work and rerun a draft pinned to selected outputs.](../tests/world-storage.test.ts) | Author a general multi-model application with incomplete mappings. |
+| [REQ-FLOW-002](../../../specification/requirements/APPLICATION.md#req-flow-002-validate-the-meaning-of-connections) | [Missing ports, unit mismatches and cycles block only affected results.](../tests/world.test.ts) | Validate conversions, multiplicity, timing, loss and permission. |
+| [REQ-COMPOSE-001](../../../specification/requirements/COMPOSITION.md#req-compose-001-select-peers-by-behaviour) | [Bind declared input and output kinds independently of display names.](../tests/measure.test.ts) | Reclassify a model and revalidate a substitute without repinning. |
+| [REQ-COMPOSE-002](../../../specification/requirements/COMPOSITION.md#req-compose-002-apply-a-hierarchy) | [Switch hierarchy and return to the same step without new work.](../tests/replay.test.ts) | Save new groups and track rule, authority and cost changes. |
+| [REQ-COMPOSE-003](../../../specification/requirements/COMPOSITION.md#req-compose-003-define-and-reuse-a-combined-operation) | [Join a price view and date view on one confirmed delivery.](../tests/canvas.test.ts) | Publish a general operation, expand it and compare its effects on reuse. |
+| [REQ-COMPOSE-004](../../../specification/requirements/COMPOSITION.md#req-compose-004-preserve-identity-quantity-and-effects) | [Trace both branches to the same record.](../tests/manager.mjs) | Distinguish repeated calls from references and allocate scarce capacity. |
+| [REQ-COMPOSE-005](../../../specification/requirements/COMPOSITION.md#req-compose-005-bound-repetition-and-preserve-evidence) | [Detect cycles and withhold undated decisions.](../tests/world.test.ts) | Bound stateful repetition and retain unfinished obligations. |
+| [REQ-COMPOSE-006](../../../specification/requirements/COMPOSITION.md#req-compose-006-govern-nested-changes) | [A changed source leaves its earlier consumer pinned.](../tests/world-storage.test.ts) | Propagate a withdrawal through nested parents. |
+| [REQ-COMPOSE-007](../../../specification/requirements/COMPOSITION.md#req-compose-007-demonstrate-the-distinctions) | [Follow a shared input through both hierarchies and compare a copy.](../tests/browser.mjs) | Repeat across consumers with changed work and policy. |
+| [REQ-COMPUTE-001](../../../specification/requirements/APPLICATION.md#req-compute-001-overlay-computational-requirements) | [Vary worker and memory limits independently of a calculation.](../tests/trade.test.ts) | Revisioned per-step overrides, incompatible units and unknown limits. |
+| [REQ-COMPUTE-002](../../../specification/requirements/APPLICATION.md#req-compute-002-compare-realisations) | [Compare normal and degraded capacity against a deadline.](../tests/trade.test.ts) | Verify cost, actual target capacity and later runtime measurements. |
+| [REQ-COMPUTE-003](../../../specification/requirements/APPLICATION.md#req-compute-003-combine-human-and-machine-work) | [Compare human and service handovers, waits and refusal.](../tests/trade.test.ts) | Validate workload, competence and delegated authority. |
+| [REQ-OVERLAY-001](../../../specification/requirements/APPLICATION.md#req-overlay-001-apply-an-owned-rule) | [Reveal the conflict between recovery access and approval.](../tests/trade.test.ts) | Resolve competing owned policies and show precedence. |
+| [REQ-OVERLAY-002](../../../specification/requirements/APPLICATION.md#req-overlay-002-account-for-consequences) | [Denied recovery access leaves an explicit unresolved result.](../tests/repair.mjs) | Account for recursive obligations, shared costs and attestations. |
+| [REQ-RISK-001](../../../specification/requirements/COMPOSITION.md#req-risk-001-assess-and-reassess-exposure) | [Compare reviewer absence, a substitute and uncertain authority.](../tests/trade.test.ts) | Reassess independent exposures across commitments after a confirmed response. |
+| [REQ-RUN-001](../../../specification/requirements/DELIVERY.md#req-run-001-exercise-a-process) | [Select a result, step, pause, reset and reject stale playback ticks.](../tests/canvas.test.ts) | Exercise the full path on arbitrary authored application revisions. |
+| [REQ-RUN-002](../../../specification/requirements/DELIVERY.md#req-run-002-contain-and-reproduce-experiments) | [Replay pinned results and isolate altered records.](../tests/world-storage.test.ts) | Verify every clock, response and effect boundary across restarts. |
+| [REQ-RUN-003](../../../specification/requirements/DELIVERY.md#req-run-003-explain-progress-and-interruption) | [Distinguish queueing, lock retention and circular waiting.](../tests/trade.test.ts) | Vary the scheduler and show a timeout without a cycle. |
+| [REQ-BUILD-001](../../../specification/requirements/DELIVERY.md#req-build-001-review-the-exact-build) | [Inspect a baseline request, cancel and refuse an ineligible revision.](../tests/handoff.test.ts) | Verify all deliverables, authority and evidence at the target. |
+| [REQ-BUILD-002](../../../specification/requirements/DELIVERY.md#req-build-002-observe-and-resume-builder-work) | [Private test only. Recover one ticket receipt after restart.](../tests/handoff-browser.mjs) | Reconcile a lost reply across sessions, read decisions and follow completion. |
+| [REQ-BUILD-003](../../../specification/requirements/DELIVERY.md#req-build-003-preserve-project-history) | [Reopen verified earlier records without rewriting them.](../tests/world-storage.test.ts) | Archive and recover a whole project with changed access rights. |
+| [REQ-UX-001](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) | [Return to the exact source and retain the original application result after an edit.](../tests/world-host.mjs) | Show every affected consumer before authorised changes. |
+| [REQ-UX-002](../../../specification/requirements/UX.md#req-ux-002-recover-interrupted-actions) | [Distinguish refusal, completion and unknown write outcomes.](../tests/storage.test.ts) | Recover external actions across restart without resending. |
+| [REQ-UX-003](../../../specification/requirements/UX.md#req-ux-003-operate-without-a-pointer) | [Operate the editor by keyboard and test narrow layouts.](../tests/world-view.mjs) | Complete keyboard, assistive technology and contrast checks, including graphics. |
+| [REQ-UX-004](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) | [Assert final states and command ordering for selected editor and recovery paths.](../tests/replay.test.ts) | Inject outcomes and prove all interaction families on both workspaces. |
+
+## Interactions
+
+Each row names a partial journey or the missing case. The [UX contract](../../../contracts/ux/REVIEW.md#required-design-evidence) requires more than reaching a screen. The complete replay must cover the final state, commands and failure outcomes.
+
+| Interaction | Local case | Next check |
+|---|---|---|
+| Publication and evidence | [Inspect publication history and propose edits](../tests/browser.mjs) | Correlate a workflow response with the owner. |
+| Consumer pins | [Compare two inputs while changing just one](../tests/repair.mjs) | Assess withdrawal across every consumer. |
+| Composed operation | [Follow shared input and missing evidence](../tests/manager.mjs) | Publish and reuse an independently verified operation. |
+| Application revision | [Save selected outputs and reopen a pinned draft](../tests/world-host.mjs) | Verify a general mapping across models. |
+| Hierarchies | [Switch paths with focus restored](../tests/replay.test.ts) | Invalidate affected reviews after a rule edit. |
+| Competing claims | Unperformed | Apply two claims to one lot. Show shortage before any allocation. |
+| Risk and response | [Contrast reviewer absence and substitution](../tests/trade.test.ts) | Reassess on proof of a completed response. |
+| Computation and target | [Compare worker limits and deadline misses](../tests/trade.test.ts) | Bind a capable target and measure cost. |
+| People, machines and handovers | [Try manual and service preparation](../tests/trade.test.ts) | Verify assignment, permission and escalation. |
+| Applicable rules | [Expose a recovery access conflict](../tests/repair.mjs) | Trace extra work and policy owners. |
+| Operating system model | [Compare retained and released locks](../tests/trade.test.ts) | Show a resource timeline for the revised handover. |
+| Interrupted approval in a toy run | [Observe one lost simulated reply](../tests/replay.test.ts) | Reconcile the original action after a restart. |
+| Scenario and run | [Play, pause, inspect and compare results](../tests/canvas.mjs) | Replay all stopping conditions on authored revisions. |
+| Reviewed build request | [Review, cancel or refuse a changed request](../tests/handoff.test.ts) | Recheck rights and complete deliverables at dispatch. |
+| Existing STDO Builder work | [Private test receipt only](../tests/handoff-browser.mjs) | Read back the owner’s decision and resume safely. |
+
+## Evidence
+<a id="earlier-local-study"></a><a id="reproduce-the-observations"></a>
+
+### Stack, theme and scenario comparison
+
+[Stack navigation](../tests/stack.mjs) returns from a layer to the same view. [Theme checks](../tests/theme.mjs) exercise appearance and unavailable storage. [Scenario checks](../tests/experiment.mjs) keep the baseline intact when a fork changes the cutoff. Keyboard and focus are part of the UX checks. These samples establish no general accessibility guarantee.
+
+### Canvas authoring
+<a id="explore-the-g7-example"></a>
+
+[Explorer](../tests/explorer.mjs) follows one record through relationships, pins and calendar changes. The [canvas](../tests/canvas.mjs) uses those inputs for a bounded simulation. Only the G7 price and date pair combines in that workflow. Canvas drafts last one tab session.
+
+### Local test ticket
+<a id="local-test-ticket--20-december-2026"></a>
+
+The ordinary suite runs disconnected. The [private handoff](../../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) exercised one isolated backlog and its receipt. The [bridge checks](../tests/bridge.mjs) and [browser journey](../tests/handoff-browser.mjs) require separate disposable targets. A receipt establishes no run, approval or completion.
+
+### Independent observations
+
+Follow [B-001](../../../.ai-workspace/tickets/backlog/B-001-independent-qa-review-1.md) for method and recovery limits, [B-002](../../../.ai-workspace/tickets/backlog/B-002-independent-qa-review-2.md) for ambiguous failures, [B-003](../../../.ai-workspace/tickets/backlog/B-003-independent-qa-review-3.md) for navigation and [B-004](../../../.ai-workspace/tickets/backlog/B-004-independent-qa-review-4.md) for damaged records, test sensitivity and layout. Each verdict applies to its own subject. Independent evaluation of this build remains open.

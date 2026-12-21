@@ -8,6 +8,12 @@ Use only [this Product Definition](stdo_app_builder.json). Start with the
 [project frame](specification/REFERENCE_FRAME_BASIS.md). For a managed
 session, enter through the assigned packet and stay within its scope.
 
+The main tenant holds the [working design](build_tenants/main/design/DESIGN.md),
+[code](build_tenants/main/code/README.md) and [tests](build_tenants/main/tests/README.md).
+Check [coverage and gaps](build_tenants/main/design/COVERAGE.md) before relying on a result.
+For an authorised disposable experiment, use the [PoC sprint guide](contracts/POC.md).
+A sprint grants no change to Product meaning or authority.
+
 Use the Product's local Skills binding. Run Builder's branch-changing
 commands only in a dedicated checkout of the parent repository. Keep tool
 findings under this Product until the owning project takes them up.

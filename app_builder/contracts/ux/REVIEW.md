@@ -28,6 +28,8 @@ Use [purpose, evidence and entities](../../specification/requirements/TRADE.md#f
 
 ## Required design evidence
 
+The [working design](../../build_tenants/main/design/DESIGN.md) and [coverage map](../../build_tenants/main/design/COVERAGE.md) identify the current candidate and its limits. For a bounded UI experiment, the [PoC sprint guide](../POC.md) describes when proof can wait until close. A trial leaves these obligations in force.
+
 Name the adopted UX scope, stack choice and rationale, irreducible carriers and ownership. Supply the structural class diagram, interaction sequences and lifecycle state diagrams with consistent identities. Name the State, Msg, Update, Cmd, Sub and View shapes for both surfaces. Specify shared types and runtime validation. Only the reducer chooses commands. Only the effect membrane interprets a command and returns its typed outcome. Identify any exemptions explicitly.
 
 For each row provide executable replay from the declared initial state with injected time, identity, randomness and responses. Assert final state and ordered commands. Exercise completed, not_effected and completion_unknown where material, including restart and observation before any dependent command. Demonstrate keyboard navigation, focus return and WCAG AA contrast. Test the [trade walkthrough](../../specification/requirements/TRADE.md) and refusals against the actual contracts. A written example cannot discharge an executable proof.

@@ -1,9 +1,9 @@
 # Risk and ambiguity register
 <a id="assumptions-that-could-break-the-product"></a>
 
-**STDO App Builder · First development build · 20 December 2026**
+**Multiverse · First development build**
 
-[Product](../PRODUCT.md) · [Build scope](../GOALS.md) · [Requirements](README.md) · [First demonstration](TRADE.md) · [Author review](../../.ai-workspace/comments/codex/20261220T152859_REVIEW_app-builder-ambiguity.md)
+[Product](../PRODUCT.md) · [Build scope](../GOALS.md) · [Requirements](README.md) · [First demonstration](TRADE.md) · [Coverage](../../build_tenants/main/design/COVERAGE.md)
 
 This is the single register for the current Multiverse build. Each entry keeps the question, consequence, decision, treatment and evidence together under one ID. Update that entry as understanding changes. A newly discovered consequence of the same issue belongs with it.
 
@@ -14,7 +14,7 @@ Start with [R16](#r16-what-counts-as-completion-of-the-first-build) for the buil
 ## Reading an entry
 
 - **Escalated** identifies a choice for the owner. **Blocked** withholds the stated claim or action. **Carried** permits limited work within the stated assumptions. **Resolved** records a settled interpretation. Its implementation can still fail.
-- **Raised in review** marks an issue awaiting an owner decision. The [author review](../../.ai-workspace/comments/codex/20261220T152859_REVIEW_app-builder-ambiguity.md) records the original observations. Only this register tracks their current treatment.
+- **Raised in review** marks an issue awaiting an owner decision. R16–R20 retain the additional findings on scope, authority, bounded work, containment and residual exposure.
 - **Solve** proposes removing the failure path. **Mitigate** limits its impact. **Accept** requires an authorised decision about the remaining exposure, its scope and expiry. A decision about meaning does not accept residual risk.
 - Owner roles and due points are proposed. All checks describe evidence to obtain. The [industry cases](USE_CASES.md) do not grant any authority to accept project risks.
 
@@ -151,7 +151,7 @@ On 21 December 2026 the Product owner clarified that pricing is one possible fea
 
 - **Risk** — A category silently imports a pricing rule or lets a similarly named estimate replace a confirmed obligation.
 - **Solve** — Use categories for discovery. Check meaning, units or scales, evidence, time, permitted effects and authority on every mapping or replacement.
-- **Verify** — Rename a category and preserve the selection. Exercise [three model definitions](USE_CASES.md#one-framework-three-measures) and reject the incompatible input. On 21 December the [preview checks](../../contracts/preview/COVERAGE.md#measure-portability) exercised those three definitions on the same interfaces and runtime. Recheck any new or changed model contract before relying on substitution. Independent publication and wider equivalence remain open.
+- **Verify** — Rename a category and preserve the selection. Exercise [three model definitions](USE_CASES.md#one-framework-three-measures) and reject the incompatible input. On 21 December the [model checks](../../build_tenants/main/design/COVERAGE.md#measure-portability) exercised those three definitions on the same interfaces and runtime. Recheck any new or changed model contract before relying on substitution. Independent publication and wider equivalence remain open.
 
 ### R13 Does hierarchy confer authority?
 
@@ -197,13 +197,13 @@ The one-process demonstration is a proposed milestone. The owner must reconcile 
 - **Solve** — Make the demonstration an explicit milestone. Map all active requirements and UX rows to evidence or an outstanding obligation. Change the governed scope explicitly if any requirement is to be deferred.
 - **Verify** — Reconcile the 30 requirements and 15 UX rows against the [workflow](../../.stdo-builder/graph.json). A missing replay must remain visible even if the requirement name appears in code. Recheck on scope changes.
 
-**20 December 2026 · Executive delivery scope.** For the two-surface demonstration at the [B-001 review checkpoint](../../.ai-workspace/comments/codex/20261220T165252_REVIEW_fable-ux-method.md), apply the owner’s review instruction to both the UX method and the resulting experience before formal design reliance. The owner’s intended reading remains open. Revisit on clarification or a change to the governing method, target or interactions. The preview remains an intermediate milestone.
+**20 December 2026 · Executive delivery scope.** For the two-surface demonstration at the [B-001 review](../../.ai-workspace/tickets/backlog/B-001-independent-qa-review-1.md#recheck-1--2026-12-20t1700061100), apply the owner’s review instruction to both the UX method and the resulting experience before formal design reliance. The owner’s intended reading remains open. Revisit on clarification or a change to the governing method, target or interactions. The [method assessment](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#independent-qa-intake) followed the first implementation. Keeping the working build in the main tenant defers no requirement. Verify the [coverage gaps](../../build_tenants/main/design/COVERAGE.md#requirements) before claiming completion.
 
 ### R17 Which authority did the target act on?
 
 **Raised in review** · Builder integration owner · before enabling consequential actions · [Build authority](DELIVERY.md#req-build-001-review-the-exact-build)
 
-A local check can precede a change of authority. Establish what the target accepted before classifying the outcome, including when a reply is lost.
+A local check can precede a change of authority. Exercise revocation before acceptance and after a valid effect separately. Establish what the target accepted before classifying the outcome, including when a reply is lost.
 
 - **Risk** — A reviewed revision, permission or target changes between the final check and receipt.
 - **Solve** — Require the accepting workflow to check the reviewed subject and current authority when it accepts the action. Preserve evidence of the exact subject it received.
@@ -253,4 +253,4 @@ On 20 December 2026 the Product owner directed that each Product build have one 
 
 **20 December 2026 · R04, R17 and R19.** Under the owner’s local preview grant, the Executive allowed one expressly confirmed backlog ticket for the reviewed, saved original G7 run in an empty private local test target. The [exact UI, bridge and combined revisions, receipt and restart evidence](../../.ai-workspace/comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket) identify run 1, the isolated `steel/adapter/browser` target and ticket `261220-165328-e54a-implement-the-g7-gas`.
 
-Concurrent requests, a reply lost in transit and the full grant and revocation lifecycle remain untested. Recheck before changing the target, authority, reviewed inputs or submission and recovery paths. All three entries remain open. This allowance grants no live commissioning, release, risk acceptance or owner decision.
+The default Multiverse build runs disconnected. [B-002](../../.ai-workspace/tickets/backlog/B-002-independent-qa-review-2.md) retains the ambiguous failure case. Concurrent requests, a reply lost in transit and the full grant and revocation lifecycle remain untested. Recheck before changing the target, authority, reviewed inputs or submission and recovery paths. All three entries remain open. This allowance grants no live commissioning, release, risk acceptance or owner decision.

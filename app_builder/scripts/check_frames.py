@@ -1,4 +1,4 @@
-"""Verify that App Builder's packet routes resolve under its installed Method."""
+"""Verify that Multiverse's packet routes resolve under its installed Method."""
 
 from collections import defaultdict
 from pathlib import Path
@@ -32,7 +32,15 @@ def check(prefix):
     cases = nodes["ux-contract"]
     if not cases["given"] or not (HERE / cases["place"] / "REVIEW.md").is_file():
         raise SystemExit("Missing interaction cases.")
+    tenants = json.loads(DEFINITION.read_text())["how"]["build_tenants"]
+    tenant = next(t for t in tenants if t["root"] == "./build_tenants/main/")
     for name in ("design", "tests", "code"):
+        place = nodes[name]["place"]
+        location = f'{tenant["root"]}{name}/'
+        pages = tenant["design" if name == "design" else "implementation"]
+        page = "DESIGN.md" if name == "design" else "README.md"
+        if place != f"#{name}" or location + place not in pages or not (HERE / location / page).is_file():
+            raise SystemExit(f"Missing main tenant binding for {name}.")
         if "ux-contract" not in nodes[name]["depends"]:
             raise SystemExit(f"{name} is missing the UX input.")
 

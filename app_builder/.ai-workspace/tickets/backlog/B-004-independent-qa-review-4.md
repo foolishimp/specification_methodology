@@ -14,7 +14,7 @@
 - updated_at: 2026-12-21T05:46:58+11:00
 - intake_source: Jim to the reviewer's session on 20 Dec 2026, quoted in [B-001](B-001-independent-qa-review-1.md#authority-and-standing).
 - affected_boundary: the World Builder's local records (`ux-preview/src/world-storage.ts`), its Compare and drafts pages, and the World Builder tests.
-- links: [B-003](B-003-independent-qa-review-3.md) · [the walkthrough](../../../README.md#build-a-world) · [the design section](../../../ux-preview/DESIGN.md#world-builder)
+- links: [B-003](B-003-independent-qa-review-3.md) · [the walkthrough](../../../README.md#build-a-world) · [the design section](../../../build_tenants/main/design/DESIGN.md#world-builder)
 
 This is a bug report, not a build request. Builder treats every Markdown
 file in a ticket lane as a ticket. Triage it before a Builder run here.
@@ -76,12 +76,12 @@ your programs.
 **Result** falsified for the next build, in my stand-in for it. For this
 build, a limit the records do not state.
 
-**Claim.** [DESIGN.md](../../../ux-preview/DESIGN.md#world-builder),
+**Claim.** [DESIGN.md](../../../build_tenants/main/design/DESIGN.md#world-builder),
 World Builder: "Rerun uses that snapshot. Show the operations and their
 shared inputs, preserve the earlier result and provide a return to the
 exact source." The same document already rules on this case for the G7
 library, under
-[Local library recovery](../../../ux-preview/DESIGN.md#local-library-recovery):
+[Local library recovery](../../../build_tenants/main/design/DESIGN.md#local-library-recovery):
 "A structurally valid G7.1 library can contain a run whose trace no
 longer replays. In that case show the valid drafts and verified runs
 read-only, excluding the affected run and any paired recovery record
@@ -140,7 +140,7 @@ for one, would act through the same comparison. I did not run one.
 
 **Claim.** REQ-UX-004: "Check the final view state and the complete
 ordered commands, including the absence of a command on refusal."
-[COVERAGE.md](../../../contracts/preview/COVERAGE.md#world-builder),
+[COVERAGE.md](../../../build_tenants/main/design/COVERAGE.md#world-builder),
 of the storage checks: "reject damaged records and verify append
 outcomes". The checkpoint: "All 164 checks passed".
 

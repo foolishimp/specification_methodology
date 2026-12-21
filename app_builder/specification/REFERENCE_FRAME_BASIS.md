@@ -20,6 +20,10 @@ The [Product owner](PRODUCT.md#reference-frame-authority) selects the governing 
 
 ## Project configuration
 
+The main tenant holds the [working design](../build_tenants/main/design/DESIGN.md), [code](../build_tenants/main/code/README.md) and [tests](../build_tenants/main/tests/README.md). These are candidates for the declared checks. The [coverage map](../build_tenants/main/design/COVERAGE.md) identifies open obligations. The existing evaluation and decision steps still govern their use.
+
+For authorised, bounded research, follow the [PoC sprint guide](../contracts/POC.md). The [Product Definition](../stdo_app_builder.json) locates the sprint records. SPEC_METHOD, Sprint execution boundary and TICKETS, Sprint rules govern the batch. Apply UX, UX sprint compliance escrow to UI work. A disposable variant cannot change the adopted design or supply a delivery decision.
+
 The [work graph](../.stdo-builder/graph.json) and [registry](../.stdo-builder/registry.json) govern construction of Multiverse through the separate STDO Builder application. STDO Builder handles project induction, routes decisions to their owners and runs design, test, trace and final build checks. In World Builder, model induction means inferring a candidate category or model from evidence and examples. Each role receives the relevant Method sections in its frame. The project does not assume assessed context coverage.
 
 - Use the Method's SPEC_METHOD for the constitutional chain, requirement classification, lifecycle and stable references.

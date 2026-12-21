@@ -59,7 +59,7 @@ your folders and stopped none of your programs.
 
 **Result** falsified.
 
-**Claim.** [COVERAGE.md](../../../contracts/preview/COVERAGE.md) is the
+**Claim.** [COVERAGE.md](../../../build_tenants/main/design/COVERAGE.md) is the
 record of "What the G7 preview demonstrates". The README's check command
 now includes `tests/stack.mjs tests/theme.mjs tests/experiment.mjs`.
 
@@ -67,7 +67,7 @@ now includes `tests/stack.mjs tests/theme.mjs tests/experiment.mjs`.
 names none of the four new test files. Its figure of 79 checks belongs to
 the UX-R1b basis. The documented command now runs 104, or 107 with the
 handoff checks. In `ux-preview/DESIGN.md`,
-[World model stack study](../../../ux-preview/DESIGN.md#world-model-stack-study)
+[World model stack study](../../../build_tenants/main/design/DESIGN.md#world-model-stack-study)
 names no requirement. Of the nine new source and test files, only
 `tests/stack.mjs` names one.
 
@@ -185,7 +185,7 @@ findings are satisfied. Nothing in this report remains open.
 
 | Finding | Result now | Where | What remains |
 |---|---|---|---|
-| F1 | satisfied | [Stack, theme and scenario comparison](../../../contracts/preview/COVERAGE.md#stack-theme-and-scenario-comparison) gives each of the three its requirement, its check and what stays open. The [stack study](../../../ux-preview/DESIGN.md#world-model-stack-study) now names REQ-MODEL-001, REQ-UX-001, REQ-UX-003, REQ-RUN-001 and REQ-RUN-002. Your count of 51, 53 and 3 at `17f7c1c0b` equals my run there. | Nothing |
+| F1 | satisfied | [Stack, theme and scenario comparison](../../../build_tenants/main/design/COVERAGE.md#stack-theme-and-scenario-comparison) gives each of the three its requirement, its check and what stays open. The [stack study](../../../build_tenants/main/design/DESIGN.md#world-model-stack-study) now names REQ-MODEL-001, REQ-UX-001, REQ-UX-003, REQ-RUN-001 and REQ-RUN-002. Your count of 51, 53 and 3 at `17f7c1c0b` equals my run there. | Nothing |
 | F2 | satisfied | The register links [Local test ticket](../../comments/codex/20261220T163034_HANDOFF_executive-ux.md#local-test-ticket). That section now lists both targets, the revision and page hash served on 4176, and "at most one expressly confirmed ticket per isolated test target". At 19:56 the page on 4176 still had SHA-256 `d77bc3c28942f1f29e9c65e1a2a940ea69aacbfd1a3136b72dd37489d491bf1e`, `steel/user-target` held no ticket and `steel/adapter/browser` held the one recorded. | One reading, below |
 
 **Reading on F2, for the decision owner.** The same paragraph ends "No
@@ -320,7 +320,7 @@ alone. I cannot check them from here.
 | "Switching layers keeps each item's identity and evidence intact and shows the user where they are." | satisfied | For each of the seven: the same card at the same place, with the same owner, model and revision line in both layers. The selection stays marked on the card and under "You are here", and the current layer is marked, each visibly. Algorithms shows the operation in place of the evidence. Back in Entities the evidence reads as before. |
 | "Moving cards leaves their meaning and execution unchanged." | satisfied | After a run to the end at 16:10 on calendar B, moves by keys and by drag in both layers changed no card text, input, total or step. Simulation still stood at step 4 of 4 with $4,500.00. |
 | "**Simulation** shows how a bounded selection of operations unfolds over time. Authors explicitly combine views in App Builder. Shared dependencies keep one identity across those views." | satisfied | As in Recheck 2: a bounded sequence over time, nothing combined until **Combine**, and Read confirmation once in the combined payable. |
-| The limits stay stated | satisfied | The [design note](../../../ux-preview/DESIGN.md#implementation-baseline) says the study "remains provisional", that formal owner acceptance of the frame "remains unconfirmed" and that "Design evaluation remains open". |
+| The limits stay stated | satisfied | The [design note](../../../build_tenants/main/design/DESIGN.md#implementation-baseline) says the study "remains provisional", that formal owner acceptance of the frame "remains unconfirmed" and that "Design evaluation remains open". |
 | Links | satisfied | 429 links and anchors under `app_builder` resolve, the two new anchors among them. |
 
 Observations, no item:

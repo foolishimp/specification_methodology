@@ -1,0 +1,206 @@
+# Design
+<a id="multiverse-interaction-study"></a><a id="world-model-manager-interaction-study"></a>
+
+**Multiverse · Working candidate.** This design, the [code](../code/README.md#code) and the [tests](../tests/README.md#tests) are the current main build tenant. The [Product](../../../specification/PRODUCT.md), [requirements](../../../specification/requirements/README.md) and [interaction cases](../../../contracts/ux/REVIEW.md) govern the work. The [project frame](../../../specification/REFERENCE_FRAME_BASIS.md) keeps design, test and implementation evaluations open. The [coverage map](COVERAGE.md) records the limits of current evidence. Placement in the tenant grants no acceptance or live capability.
+
+## Implementation baseline
+
+World Builder opens the model library. **Open world editor** leads to `#world`. A modeller can create a particular model, inspect its evidence, connect inputs, evaluate a selected result and compare revisions without making an application. Defining categories and inducing shared structure from examples remain proposed.
+
+App Builder is the specific composition workflow. A saved world supplies a selection of outputs for a local draft at `#apps`. The G7 walkthrough separately exercises how a person chooses pins, tests a process and reviews a possible delivery. The external STDO Builder application receives no request in ordinary operation. Only the [dedicated test path](#local-g7-ticket-handoff) can submit a ticket.
+
+The canvas is the implementation baseline. Entities show relationships. Algorithms show how inputs supply operations. Simulation follows the selected result through its dependencies. All three views use the same identities. Moving a card changes layout alone. The two workspaces share the same domain boundary and preserve navigation back to a source.
+
+## World Builder
+
+Start with a blank world at `#world` or choose an editable [sample](../../../specification/requirements/USE_CASES.md#one-framework-three-measures). The same editor supports a user’s own measure and unit, settlement, electrical energy and manufacturing throughput. [Domain measures](../../../specification/requirements/MODELS.md#req-model-005-keep-domain-measures-in-peer-models) belong to versioned peer models. The modeller supplies the purpose, entities, evidence, links, input mappings and selected outputs.
+
+**Model contract.** A node pins a model, revision and operation by ID. Its parameters contain only that operation’s declared fields. The model supplies names, meaning, owner, category, input and output contracts, units, constraints, comparison rule, algorithm and permitted effects. The editor renders the supplied field definitions and captions. Installed local functions perform calculations. Saved data can select a known operation but cannot supply code.
+
+**Compatibility.** Binding checks each declared input against the supplying output and its unit. Comparing results requires available values and matching declared meaning, scale and comparison rules. Labels and categories support discovery only. An absent revision, unbound input or incompatible measure identifies the affected path and withholds its result. Independent branches remain available. The editor performs no implicit conversion.
+
+**Local revision contract.** Save appends one identified world snapshot with its predecessor. New, Sample, Open and Exit guard unsaved changes. Compare uses stable node identities, reports changed definitions and contrasts named results with the predecessor or another revision. The browser stores records separately from the G7 library. An unreadable library, changed source or uncertain write cannot silently replace a record. Confirm a save only after reading the exact record back.
+
+**Use in App Builder.** Choose outputs from one saved revision and give the application draft a name. Keep the source identity, inputs, selected outputs and ordered simulation trace together. Rerun uses that snapshot. Show the operations and their shared inputs, preserve the earlier result and provide a return to the exact source. A later revision never changes an existing draft. A local simulation cannot publish, pay, approve or submit a build.
+
+**Workspace and comparison.** Sample lists the examples offered by the installed models. The user chooses one. The standalone draft view at `#apps` shows pinned results, source revisions and rerun controls. It has no domain sidebar or controls from the earlier workspace. A return from a source restores focus to the draft. Compare uses declared field labels and comparison rules. It reports unavailable or incompatible values without computing a difference. Both views identify layout changes separately from changes in meaning.
+
+**Read and recovery.** Each record must match its storage key. Verify revisions in dependency order, then verify each draft against its source, selection and replay. Interpret known older records in memory and retain their original bytes. A missing model revision, invalid predecessor, changed trace or damaged record isolates that record and dependent uses. Identify unavailable records by key and any readable name. Keep verified revisions openable and verified drafts rerunnable. The library stays read-only while integrity is unresolved. Check the current record again before reuse. An uncertain write requires observation before another attempt.
+
+```mermaid
+classDiagram
+  World "1" *-- "*" WorldNode
+  WorldNode --> Operation : pinned ID
+  ModelRevision "1" *-- "*" Operation
+  Operation *-- Field
+  Operation *-- Port
+  Editor --> Operation : descriptors
+  Evaluator --> Operation : typed inputs
+  Revision "1" *-- "1" World
+  Revision --> Revision : parent
+  WorldApp --> Revision : source
+  WorldApp *-- WorldTrace
+  WorldTrace *-- WorldStep
+```
+
+The [world host](../code/world-host.tsx) owns the sample chooser, working copy, opened revision, dirty state, dialog and message. Its view projects those plus the library into the editor and application panel. Editing, replacement, comparison, save and reuse are distinct user messages. Host callbacks currently initiate navigation and storage directly. The storage transition validates an append request before issuing a write. The complete UX command boundary across host, editor and draft panel remains to be demonstrated. The browser interpreter observes local storage and returns completion, refusal or uncertainty. Keyboard, unload and navigation handlers remain scoped to the active view.
+
+```mermaid
+sequenceDiagram
+  participant Builder as App Builder
+  Modeller->>Editor: Choose outputs and save
+  Editor->>Store: Append world revision
+  Store-->>Editor: Read back or explain failure
+  Modeller->>Editor: Name a draft and select outputs
+  Editor->>Store: Append pinned draft after evaluation
+  Store-->>Builder: Confirmed local draft
+  Builder->>Builder: Rerun saved inputs
+  Builder->>Editor: Open exact source revision
+```
+
+```mermaid
+stateDiagram-v2
+  Blank --> Editing : change or sample
+  Editing --> Saved : verified append
+  Editing --> Editing : refused save or cancelled navigation
+  Saved --> Editing : revise
+  Saved --> Draft : use selected outputs
+  Draft --> Saved : open source
+  Draft --> Draft : rerun
+```
+
+[The evaluator](../code/world-core.ts) walks only the selected dependencies. It computes shared inputs once, keeps typed values separate from display text and reports unresolved evidence or cycles. [The model registry](../code/world.ts) selects the available definitions. A descriptive link cannot execute a rule. [The editor](../code/world-view.tsx) and [its session](../code/world-session.tsx) separate model edits from layout, focus and playback. Geometry persists in a revision, but moving a card never changes its result.
+
+The [host](../code/world-host.tsx) keeps the local revision ID in the URL. [Storage](../code/world-storage.ts) uses fresh record keys and checks the parent and readback. [App Builder](../code/world-app.tsx) displays the saved result and reruns the selected dependency closure. The read-only compatibility adapter recognises the earlier flat record and its trace in memory. It selects the original operation semantics. Reading a saved revision never rewrites its bytes. A new save appends a separate revision. Existing G7 controls stay separate. Local records have no shared ownership protocol, independent authority check or backup. Clearing browser data removes this history. See the [coverage map](COVERAGE.md).
+
+A claim may require fresh evidence after its value changes. The editor currently lets an author keep an old observation label after editing an input. Treat edited evidence as unverified until the source has been checked. General source assurance and evidence-led induction remain open.
+
+## Architectural decision
+
+The modeller needs to follow an evidence claim into a specific application and return without changing the application. For G7, keep one typed state and two views on the same immutable fixture catalogue. The catalogue controls sample publications, the experiment controls use of each pin, and local storage owns only saved copies and example histories. The standalone page has no capability to publish, submit, deploy or pay. The separately enabled loopback sandbox can create one test ticket through the [test path](#local-g7-ticket-handoff). This distinction keeps an incomplete draft useful while source and STDO Builder protocols change.
+
+Use TypeScript, React for keyed keyboard-accessible views, Zod for single-source schema validation and esbuild for one portable offline page with local fonts and icons. A pure transition function and explicit command interpreter isolate browser effects. In G7 use whole cents and fixed UTC example times. Domain operations in the editable world use their own model contracts. The interactive diagram is a projection of named operations with native button equivalents. No editable geometry serves as proof of a binding.
+
+```mermaid
+classDiagram
+  Catalogue "1" *-- "8" Publication
+  Publication "1" --> "1..*" Claim
+  Publication "1" --> "1..*" Entity
+  Draft --> Publication : optional base
+  Plan --> Publication : exact pins
+  Run *-- Plan : frozen inputs
+  Library *-- Draft
+  Library *-- Run
+  State *-- Library
+  State *-- Plan : working copy
+  State --> Publication : inspect
+  Update --> State
+  Update --> Cmd
+  Runtime --> Update : Msg
+  Runtime --> Cmd : interpret
+  Runtime --> Storage : read and write local library
+  View --> State : read
+```
+
+## Interaction contract
+
+The [UX contract](../../../contracts/ux/REVIEW.md) applies to both workspaces. State describes the current revision, selection, draft, playback and pending work. View projects that state into labelled controls. Msg identifies the interaction or observed outcome. Update determines the next state and ordered commands. Cmd describes a request for an effect. Sub identifies event sources and their lifetimes. The interpreter must return the observed outcome of each effect. If a required carrier or action is missing, withhold the change and show its owner and reason. No exemptions are proposed.
+
+In the [editor session](../code/world-session.tsx), Scene and Msg describe user input, camera, editing and playback. Update can request replacement of a working world or exit. The host controls saved revisions. In the G7 sample the [reducer](../code/state.ts) and [browser](../code/browser.tsx) separate messages and commands. The editor and sample have distinct storage contracts. The planned common interaction guarantees require evaluation on each path.
+
+The [G7 schemas](../code/contracts.ts) define portable sample data. World revisions and application drafts use the [world storage contract](../code/world-storage.ts). The catalogue supplies source identity, publication and relationships. A local draft describes a proposed contract. Edits to prose cannot introduce executable code. The bounded trial interpreter accepts only defined knobs. A stored run fixes scenario inputs and the complete ordered observations. The sample catalogue and interpreter share a storage format identity. Incompatible records are refused. The runtime validates inputs before hydrating, admitting edits or recording results. No server types are guessed.
+
+| View | State and Msg | Update and command boundary |
+|---|---|---|
+| World Builder · Model library | Catalogue key, inspected revision, section, query, path, draft, comparison, focus and modal. Select, search, inspect, edit, save, discard, compare, try and return. | Read-only selection is separate from the working plan. Save and discard ask the local library to replace one snapshot. Migration makes an experiment copy. Unavailable publication has no command. |
+| App Builder | Working plan, projection, step cursor, frozen runs, recovery observations and source return. Modify, step, run, recover, reset, reopen, compare and inspect. | Run derives observations, then requests a local save. Changing parameters invalidates the working trace. Navigation and reviewing the potential deliverables issue no business command. |
+
+The G7 views use the same State → ViewTree projection and Update taking State and Msg to State and ordered Cmd values. Browser events and host results become messages. The subscription set covers startup, keyboard navigation, dialog cancellation and changes in the local library. The interpreter owns focus, dialog lifecycle and local I/O. Save carries previous and proposed snapshots and a correlation key. Confirm by readback. Keep the last confirmed snapshot on refusal or unknown completion. Require observation before further writes on uncertainty. Re-enter via the local snapshot on restart. This is a single-user demonstration. A competing edit requires reloading the current library. No cross-device consensus is claimed.
+
+```mermaid
+sequenceDiagram
+  actor Modeller
+  participant View
+  participant Update
+  participant Runtime
+  participant Storage
+  Modeller->>View: Inspect fixing from a process path
+  View->>Update: Inspect exact model revision
+  Update-->>View: Source, evidence and return path
+  Modeller->>View: Save an edited copy
+  View->>Update: Save draft
+  Update-->>Runtime: Save correlated snapshot
+  Runtime->>Storage: Compare, write and read back
+  Runtime->>Update: Completed, absent or unknown
+  Update-->>View: Confirmed draft or recovery route
+```
+
+```mermaid
+sequenceDiagram
+  actor Author
+  participant Library as World Builder
+  participant Process as App Builder
+  participant Simulation
+  Author->>Library: Try a different pin
+  Library->>Process: Change working copy only
+  Author->>Process: Run
+  Process->>Simulation: Bound inputs and supplied responses
+  Simulation-->>Process: Trace with eligible facts and gaps
+  Author->>Process: Inspect evidence
+  Process->>Library: Open exact branch with return path
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Inspect
+  Inspect --> Editing: new or derive
+  Editing --> Saving: valid local snapshot
+  Saving --> Inspect: confirmed
+  Saving --> Editing: refused
+  Saving --> Uncertain: readback unavailable
+  Uncertain --> Inspect: reload confirmed records
+  Inspect --> Experiment: try copy
+  Experiment --> Experiment: revise inputs or step
+  Experiment --> Saving: store trace
+  Experiment --> Inspect: follow source
+```
+
+## Revision comparison and recovery
+<a id="ux-r1-repair-scope"></a><a id="ux-r1b-comparison-basis"></a><a id="provisional-implementation-checkpoint"></a>
+
+The model library follows one inspected revision along a dependency path. Opening Compare for a different input uses the current G7 working pins as the common basis of both columns. The dialog identifies those pins and the excluded preview. Each column applies only its named revision, using the same operation that creates an experiment copy. Keeping the current pin or closing the dialog restores the inspection path. An explicit copy starts with review pending. Neither navigation nor a comparison writes a run.
+
+The process can project amounts and dates before execution. Lock and review outcomes appear only as their trace steps are reached. A saved recovery links its observation to the original run. Further inspections reopen that observation. Recovery never sends a second decision. A changed browser library requires observation before any local write. Preserve an open editor through readback and fork its contents into a new draft when another edit has changed its base. An unknown save remains pending until the requested snapshot or its predecessor is observed.
+
+A lost response reached by stepping has no saved id yet. Checking the decision record saves the interrupted trace and its observation together in one correlated snapshot. When the original is already saved, the same action adds only its observation or reopens the existing one. A denied check records the attempt and leaves the outcome unknown. Old unlinked checks remain inspectable with a warning. No original id is inferred from matching inputs.
+
+## Local library recovery
+
+A structurally valid G7.1 library can contain a run whose trace no longer replays. In that case show the valid drafts and verified runs read-only, excluding the affected run and any paired recovery record from use. Restore writing is an explicit action. It copies the exact original text to a separate browser archive, verifies the copy, checks the source again and writes only the verified subset to the active library. A conflict or failed archive leaves the active bytes untouched. An uncertain replacement requires readback before retry. Unrecognised formats and structurally invalid libraries still disable writes.
+
+## World model stack study
+
+The stack groups eight G7 peers in four layers. Height expresses grouping alone. Opening `#stack` enters the same view as **3D stack**. Its SVG controls and 2D cards use the same revisions. Opening a layer keeps the camera and current working copy. Returning restores focus to that layer. Exiting restores the originating workspace. A chosen palette stays in the tab if the browser refuses preference storage.
+
+## Explore the G7 example
+
+The [G7 map](../code/explore.ts) projects seven stable entities as a graph or calendar. Search, selection, pins and visit history survive changes of view. At narrow widths a list keeps every entity and the inspector accessible. A cutoff changes which observation is eligible. Unknown calendar coverage can withhold a date and its dependent review while the amount remains known. Exploration neither edits a publication nor writes a run.
+
+## Canvas authoring
+
+Opening the G7 canvas directly includes all seven entities. From Explore it takes a copy of the assumptions and the union of pins and selection, when present. Exit restores the origin. The [canvas](../code/canvas.ts) owns layout, result and playback. The [evaluator](../code/trade.ts) computes the fixed dependency closure. Missing context requires an explicit addition. Stop, seek and edits invalidate pending ticks. The view reveals only reached results and distinguishes publication times from simulated events.
+
+**Compose** retains a paused snapshot in memory. [App Builder](../code/timeline.tsx) can reopen a copy or combine a fixing and a settlement date from two snapshots while retaining both source IDs. Reload clears these snapshots. A [scenario fork](../code/experiment.tsx) starts from an identified saved G7 run. The saved alternative retains its origin and cannot be submitted. [World Builder](#world-builder) provides the editable graph and separately stored drafts.
+
+## Local G7 ticket handoff
+
+The [test target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target) covers the reviewed original G7 baseline and one explicitly enabled private loopback sandbox. Ordinary operation is disconnected. The [handoff contract](../code/handoff.ts) admits inspection, preparation of exact text and submission with a matching review token. Only separate user confirmation requests a ticket. Cancellation, stale input or a response for a different dialog cannot authorise a write. Check the original target for a receipt before any retry. A generic failure can leave completion unknown.
+
+The [server adapter](../code/bridge.mjs) hands the text to installed STDO Builder. The test path depends on its pinned private installation. No process approval, build run, publication, deployment or business action follows. The full delivery protocol, concurrent access and recovery across a real lost reply remain open.
+
+## Proof plan and limits
+<a id="repair-checks"></a><a id="local-writer-observations"></a>
+
+Use the [tenant checks](../tests/README.md#tests) for deterministic transitions, storage refusal, interruption and recovery, browser journeys and explicit adverse inputs. Compare the ordered effects as well as the final state. The [trace inventory](COVERAGE.md) distinguishes evidence from unimplemented obligations. Read the [trade cases](../../../specification/requirements/TRADE.md) for the expected intermediate facts.
+
+Design for keyboard navigation, list alternatives to spatial relationships, predictable focus return, announced states and WCAG AA contrast. Sampled automated tests leave manual and assistive-technology checks open. The fixed G7 examples exercise a subset of the general model and delivery requirements. Arbitrary mixed workflows, published revisions, enforcement of all authority boundaries and acceptance of the UX design remain open.
