@@ -16,26 +16,37 @@
 | intake_source | Jim asked for the epic and one Phase 1 implementation ticket on 21 December 2026. |
 | triaged_at | 2026-12-21T18:56:30+11:00 |
 | created_at | 2026-12-21T18:56:30+11:00 |
-| updated_at | 2026-12-21T18:56:30+11:00 |
+| updated_at | 2026-12-21T19:25:06+11:00 |
 
 **Execution contract** · `drafted`. The owner authorised recording this work. Implementation awaits admission under the [project frame](../../../specification/REFERENCE_FRAME_BASIS.md#multiverse-scope).
 
 ## First step after admission
 
-Take the [opening user flow](../../../specification/requirements/CANVAS_FLOWS.md) from project creation to browsing. Work out the initial and detailed requirements for that journey. For each increment, review the [interaction](../../../contracts/ux/REVIEW.md) and [design](../../../build_tenants/main/design/DESIGN.md#proposed-shared-canvas-and-project-state), derive tests, then write the code. Compare with the [current editor and open gaps](../../../build_tenants/main/design/COVERAGE.md#world-builder). The G7 demonstration remains a later portability check.
+At admission, reconcile [R16](../../../specification/requirements/DECISIONS.md#r16-what-counts-as-completion-of-the-first-build) with the [Builder graph](../../../.stdo-builder/graph.json). Record which tests, traces, evaluations and decisions apply to this milestone and who owns each wider outstanding obligation. All Product gates remain in force.
+
+Start with the [opening user flow](../../../specification/requirements/CANVAS_FLOWS.md) and the [current gaps](../../../build_tenants/main/design/COVERAGE.md#world-builder). For each increment, derive initial and detailed requirements, review the [interaction](../../../contracts/ux/REVIEW.md) and [design](../../../build_tenants/main/design/DESIGN.md#proposed-shared-canvas-and-project-state), then write tests and code.
 
 ## Progress and hands-on checks
 
-- [ ] **Keep a project.** Ask a modeller to create an empty project, add two existing models, save, close and reopen. Confirm the [exact revisions](../../../specification/requirements/DELIVERY.md#req-build-003-preserve-project-history) even after a newer one appears. Remove access to one reference. Show what is missing, keep the other model readable and recover when the original returns.
-- [ ] **Find the way back.** Start from an overview or find a known item without creating an app. Follow a named link and keep an item in context. Return, then close and reopen. Check the [model, revision, selection, trail, context, view and focus](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent). Complete the same journey by [keyboard and structured list](../../../specification/requirements/UX.md#req-ux-003-operate-without-a-pointer).
-- [ ] **Explain a decision.** Trace an obligation across models into a process, a human decision, an application step, a computation and its evidence. Let the modeller explain which links describe relationships, which supply inputs and which support a claim. Remove one mapping. The gap should be visible and the unsupported conclusion should remain open.
+Build in three increments. Demonstrate all three in one investigation on the same identified build, including a deliberate restart.
 
-One possible question is “Why is this ticket waiting?” Use a read-only snapshot of T-001. Follow the backlog rule in TICKETS, Lanes. Identify the human decision to request work and check the separate conditions in TICKETS, Execution contract admission. Compare [Builder’s selection policy](../../../BUILDER_CALCULUS.md#three-decisions-from-one-fold) in REQ-ALG-010. Follow `take_up` to C8 for rule priority and H2 for name order. Show each source revision and distinguish recorded facts from inferred links. The study establishes no live decision about this ticket.
+1. **Keep a project.** Create an empty project. Add at least two existing models, pin their [exact revisions](../../../specification/requirements/DELIVERY.md#req-build-003-preserve-project-history) and save.
+2. **Find the way back.** Without creating an app, find the same item from the overview and by direct search. Keep a second item in context. Complete the whole journey by [keyboard and structured list](../../../specification/requirements/UX.md#req-ux-003-operate-without-a-pointer).
+3. **Explain a decision.** Follow an STDO constitutional obligation across models through a process, a human decision, an application step and its computation. Save at the supporting evidence, close the session, reopen in a fresh session and use Back along the actual trail.
+
+**Example investigation.** What could keep T-001 waiting? Use a read-only snapshot. Compare TICKETS, Lanes and TICKETS, Execution contract admission with [Builder’s selection policy](../../../BUILDER_CALCULUS.md#three-decisions-from-one-fold) in REQ-ALG-010. Follow `take_up` to C8 for rule priority and H2 for name order.
+
+In a read-only example, a person requests T-001 by name. One other active ticket is held, no ruling is owed and ordinary ticket entry is available. An active limit of one gives `none/limit`. A limit of two selects T-001. Hide the limit and ask what is missing. This example establishes no live decision.
 
 ## Evidence for closing Phase 1
 
-After each increment give a modeller the task without directions. Record the starting revision, route, wrong turns, help needed and what they understood. Revise the experience and repeat the task. Record the decision to keep, revise or discard here with links to the comparison, [interaction replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) and test results. For page changes, check that previous links still resolve and `stdo check-references --definition stdo_app_builder.json` reports zero breaches.
+All six checks are required and pending. Link each result to evidence for the same final build.
 
-Repeat the journey with unrelated model data, such as a maintenance procedure and an inspection record. Change only the data. A special case in the interface or engine, an unexplained substitution, a lost return path or an untested gap keeps this ticket open. Close only with repeatable evidence for all three increments and the transfer check. Keep remaining Product obligations visible.
+- [ ] **Continuity.** Compare the saved and reopened [view](../../../specification/requirements/UX.md#req-ux-001-keep-both-views-consistent) and each Back step against the original model and item IDs, revision, selection, trail, retained item, position, zoom, layer and focus. [Replay](../../../specification/requirements/UX.md#req-ux-004-prove-interaction-behaviour) the keyboard journey and verify that navigation and reopening issue no execution commands.
+- [ ] **Generality.** After freezing the build, have someone else prepare an unfamiliar model from another domain with branches, a shared input and identical labels on different IDs. Repeat the journey with the same code and screens. Show that reordering items preserves target IDs and redirecting a link changes the route as the data specifies.
+- [ ] **Understanding.** Without coaching, the modeller explains the decision, who has authority, what the sources establish, what they inferred and what evidence is missing. Record their explanation and check it against the source revisions. Distinguish descriptive links, computational inputs and evidence.
+- [ ] **Epistemic integrity.** Remove a mapping. Identify the gap, withhold only the affected conclusion and keep the independent one readable. Hide a pinned revision while a newer one exists. Report the missing revision without substitution, preserve unrelated work and recover when the original returns.
+- [ ] **Discovery.** Observe a short trial at each increment. Set the question and expected answer beforehand. Record the route, wrong turns and help given. A correct unaided answer passes, a wrong one fails and an assisted or uncertain result is inconclusive. Use the observations to decide what to keep, revise or discard. Update requirements where warranted and retest changes. Keep repeatable evidence of an unaided pass for each increment.
+- [ ] **Owner acceptance.** Jim personally records whether this build and its evidence provide a sufficient foundation for the next phase. Link his dated decision. Only an explicit yes meets this check.
 
-Use local, disconnected data. Navigation and reopening issue no external action. Live Builder work, simulation, self-hosting and release remain outside Phase 1.
+Retain regression results. For page edits, verify existing links and zero breaches from `stdo check-references --definition stdo_app_builder.json`. Use disconnected local data without depending on the standalone STDO World Model. G7 remains a later portability check. Live Builder work, simulation, self-hosting and release stay outside Phase 1. Jim’s milestone decision is separate from work admission, Product acceptance and release.
