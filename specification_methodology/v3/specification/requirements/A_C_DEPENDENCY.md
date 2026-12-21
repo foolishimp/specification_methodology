@@ -9,15 +9,27 @@ Four concerns are kept distinct:
 - the carrier that encodes that interpretation;
 - the checker and its declared checking contract.
 
-This product uses the separately owned Axiom Indexer, a program that checks a_c, for later evaluation. Each candidate owns its required method interpretation. Its documents, interpretation and encoded carrier have distinct content identities and proof boundaries; that separation does not exclude the interpretation from the candidate.
+Each candidate owns its method interpretation. Its documents, interpretation
+and encoded carrier have distinct content identities and proof boundaries.
+The axiomatic calculus remains part of the Method. The current
+[Product Definition](../../stdo_3.json) selects no external checker.
+Representation Tools, Axiom Indexer and STDO Representation are retired
+from this source distribution.
 
-The Product Definition's composition field names `../../axiom_indexer/stdo_default.json`, resolved relative to the source root containing `stdo_3.json`. It locates the neighbouring Axiom Indexer Product Definition. Its source path can change, and the definition found there does not replace the [fixed dependency pin](#fixed-theory). No installed copy of the pinned Axiom Indexer release is selected or verified for this source project. A fixed, tagged version is available. Nothing is acquired or run until an evaluation is separately selected.
+The following relation, fixed theory and mechanical subject record the
+original C3 contract. Its conditions apply to those historical claims only.
 
 ## Directed Mechanical Dependency Relation
 
-Relation identity: `urn:stdo-3:relation:a-c-mechanical-evaluation-dependency`. It runs from this product (`urn:stdo:product-definition:stdo-3`) to the separately owned Axiom Indexer (`urn:stdo:product-definition:axiom-indexer`). Its purpose is mechanical checking of an explicitly selected, frozen part of this product under this contract. The neighbouring definition says where the Axiom Indexer is; the [fixed pins](#fixed-theory) identify the exact Axiom Indexer release used, the dependency's mechanical subject.
+The relation `urn:stdo-3:relation:a-c-mechanical-evaluation-dependency`
+bound the Method (`urn:stdo:product-definition:stdo-3`) to Axiom Indexer
+(`urn:stdo:product-definition:axiom-indexer`) for mechanical checking of
+an explicitly selected, frozen subject. The [exact pins](#immutable-mechanical-subject)
+identify the original checker independently of the source layout.
 
-The product owner selects and accepts this dependency's use within this product. The Axiom Indexer keeps its own Product meaning and its own repair and release authority. Before any mechanical use, an activation requires:
+That contract reserved selection and acceptance of the dependency for the
+product owner. Axiom Indexer retained its own Product meaning and repair
+and release authority. Mechanical use required all three conditions below.
 
 - a separately selected evaluation;
 - its exact subject and contract in this product;
@@ -40,7 +52,7 @@ The dependent claim is then withheld and returned to its actual owner for verifi
 - Manifest SHA256: 3d860ff4c1746f06ac25295a9e205cffb8e7725869615ac77cf2304b70ff2782
 - AXIOMATIC_CALCULUS.md SHA256: cbe2edb928d3e75e23446f6d525baea664966e8d5920e6fa389cbaa4af8f1f8d
 
-This is the encoding basis for construction and checking under the installed builder. The method subject represented is the exact current tenant candidate, including its own calculus statements; it is a separate coordinate. Representing a successor theory does not silently replace this encoding basis or prove that theory true. The released interpretation's encoding basis and its standalone acquisition follow the [identity and packaging decision](../PRODUCT.md#open-owner-decisions). Any required change to the construction dependency's theory or checking contract re-enters this common owner before dependent use. Compatible carrier structure remains mechanically checkable within the selected checker's declared contract.
+This encoding basis applied to construction and checking under the original C3 builder. The exact tenant candidate represented, including its own calculus statements, was a separate coordinate. Representing a successor theory does not silently replace this encoding basis or prove that theory true. The released interpretation's encoding basis and its standalone acquisition follow the [identity and packaging decision](../PRODUCT.md#open-owner-decisions). Any required change to the construction dependency's theory or checking contract re-enters this common owner before dependent use. Compatible carrier structure remains mechanically checkable within the selected checker's declared contract.
 
 ## Immutable Mechanical Subject
 
@@ -56,7 +68,9 @@ This is the encoding basis for construction and checking under the installed bui
 | Schema SHA256 | 43326dbab520bd2d56fbdf605211f66499de1969b13e2e0226868bd6af9777a7 |
 | Output-contract SHA256 | c124264d1fc564a8a054bba46b5c188c4e770da51862b4c2122e3c616efb1b6b |
 
-A later selected installed copy must verify exact subject membership and bytes before any claimed mechanical use. Cohort and release selection remain deferred. The current `stack_release.json`, which lists the versions released together, is unchanged.
+Any claim about use of that checker requires verification of its exact
+membership and bytes. Historical cohort and release records retain their
+original scope.
 
 ## Proof Claims
 
@@ -72,12 +86,15 @@ For the required interpretation and the frozen outputs offered as its evidence, 
 - a fidelity judgement made independently of the author, reading the source first;
 - evidence from actual use.
 
-The installed a_c rules AC-017 and AC-018 of the fixed theory separate two properties:
+The C3 a_c rules AC-017 and AC-018 of the fixed theory separate two properties:
 
 - fidelity: whether the model preserves the source's meaning, including its premises, consequences and declared choices;
 - structure: whether the model is well-formed under the selected checking contract.
 
-[Axiom validation](../../../../axiom_indexer/specification/requirements/REQ-P-VALIDATION.md) checks structure. Unless a separately selected contract requires it, it does not interpret every logical, operator, arity or type rule. It never proves truth, satisfiability or acceptance, that a full model satisfies the axioms, or that a theorem holds.
+[Axiom validation at the pinned commit](https://github.com/foolishimp/specification_methodology/blob/9a9c479776ffd974fbcafcf48341980918209aef/axiom_indexer/specification/requirements/REQ-P-VALIDATION.md)
+checked structure. The contract deferred machine interpretation of logical,
+operator, arity and type rules. A structural pass alone cannot establish
+truth, satisfiability, acceptance, satisfaction of all axioms or a theorem.
 
 a_c is derived from the method's own principles. Running independent procedures over it does not give it an independent axiomatic origin.
 
@@ -92,4 +109,6 @@ When results disagree, [causal diagnosis](README.md#universal-construction-requi
 
 The cause may be uncertain or plural. A tool's inability to handle something does not by itself prove a defect in the calculus. Any repair goes to the actual owner through an explicit successor, and the checker used for comparison stays fixed.
 
-Tenant a_c outputs do not become the released STDO Representation, the separate product that publishes the method's canonical a_c map. [The existing Representation](../../../../stdo_representation/specification/PRODUCT.md) stays bound to its exact subject, the reconstruction predecessor, with its own acceptance and release conditions.
+Tenant a_c outputs do not inherit the standing of the
+[historical STDO Representation](https://github.com/foolishimp/specification_methodology/blob/9a9c479776ffd974fbcafcf48341980918209aef/stdo_representation/specification/PRODUCT.md).
+Its map, acceptance and release conditions belong to its exact predecessor subject.

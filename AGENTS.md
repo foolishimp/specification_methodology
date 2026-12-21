@@ -1,13 +1,12 @@
 # Repository bootstrap
 
-This repository holds seven Products, each with its own Product Definition, a
-file of kind `stdo.product-definition` at its source root: Specification
-Methodology, which has two, one for each source version line,
-`specification_methodology/v2` and `specification_methodology/v3`; Purpose
-Context; STDO Skills; Representation Tools (`a_c`); STDO Representation; Axiom
-Indexer; and STDO Builder. The repository root is not a Product. The selected
-cohort ships three of them: Specification Methodology, Purpose Context and STDO
-Skills. DEVELOPMENT_PRODUCTS.json navigates six, all but STDO Builder.
+The repository coordinates four independently defined Products. The
+[development inventory](DEVELOPMENT_PRODUCTS.json) covers the three selected
+for this release. Specification Methodology owns the v2 source line with
+the shared manager and the v3 Method. Purpose Context owns its context
+runtime and indexes. STDO Skills owns host integration. [STDO Builder](builder/README.md)
+remains a separate Product outside this release. The repository root owns
+no Product Definition.
 
 Read the current [development inventory](DEVELOPMENT.md), then select exactly
 one Product scope or an explicit cross-Product relation.
@@ -25,20 +24,16 @@ Use matching existing indexes for relevant task/build/review/refresh constraints
 preserve unknown facts, source re-entry, exact purpose and coverage limits.
 Source-first independent review derives obligations before candidate indexes.
 
-Representation Tools and STDO Representation serve visual documentation. No
-active root axiomatize-corpus, stdo-representation, context registry or formal
-support workflow remains. Optional visual selection does not become a context
-prerequisite.
+Representation Tools, STDO Representation and Axiom Indexer are retired.
+For historical work, resolve the original published cut and its exact inputs.
 
 The Executive coordinates dependency-ready work and consumes closed results.
 Separately granted Writers perform exact scoped file/Git effects. Existing owner
 authorization persists; routines do not require repeated approval. Reviewers
 assess exact closed subjects without repairing their own assessment targets.
 
-The selected successor cohort is STDO 3.3.2 (public line 3.3.2; predecessor
-3.3.1-rc.1). Read releases/3.3.2/RELEASE.md for its scope and the exact release record
-for qualification/publication standing; version selection alone supplies neither. The root
-stack_release.json and archived five-Product constructor/test families are
-historical contracts only. Preserve immutable releases, original evidence,
-installed/global files and unrelated work. Do not run a historical release gate
-as the current source acceptance check.
+Read the [STDO 3.3.3 release contract](releases/3.3.3/RELEASE.md) and the
+exact qualification and publication evidence for the requested operation.
+The historical `stack_release.json` and archived constructor families retain
+their original scope. Preserve published evidence, installed files, existing
+consumer bases and unrelated work.

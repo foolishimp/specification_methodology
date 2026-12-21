@@ -16,11 +16,17 @@ Tenant implementations, wording and a_c encodings are HOW; no tenant can redefin
 
 An Executive coordinates and decides only inside its grant. It does not mutate files or Git. A separately declared Writer performs effects in exact granted territory. Independent source-first reviewers inspect a frozen subject, do not repair it and cannot assess their own authorship.
 
-Preserve all sibling source roots, current cohort, prior posts and unrelated work. This source project now adopts its basis, a released builder, by the owner instruction recorded in [the adoption intake](.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json). No peer adoption or new release is implied.
+Preserve sibling source roots, prior posts and unrelated work. The
+[Product Definition](stdo_3.json) selects the exact installed construction
+basis for this delivery. The [earlier adoption intake](.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
+retains its historical subject. Peer Products make their own basis decisions.
 
 ## Current Builder And Tools
 
-Use [the versioned binding and guide](development/BUILDER.md) for the basis's exact native plugin, compact `read_basis.py` helper and bundled tool sources. Verify `stdo_3.json`, enter `standards/frames/bootstrap.md`, then explicitly load the applicable installed `plugins/spec/skills/stdo-*/SKILL.md` with its relative references intact. This is exact file loading, not host registration. The ignored tree that guide names as the writable source destination is the verified writable source materialization. Mutable sibling source and the archive's independent older Skills packages do not supply the current native workflow.
+Use [the versioned guide](development/BUILDER.md) to verify the construction
+basis. Enter `standards/frames/bootstrap.md` and load the applicable installed
+`plugins/spec/skills/stdo-*/SKILL.md` with its relative references intact.
+Host registration is separate.
 
 The [current frame configuration](specification/REFERENCE_FRAME_BASIS.md#activations-and-owners) applies to future work. C3 contracts, predecessor claims and qualification remain historical on their original basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records; adopting the current basis does not classify or qualify legacy operations under its deterministic-operation rules.
 

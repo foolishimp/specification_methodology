@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check current Product routing, exact public bindings, and the method's frame declarations and links;
-not release qualification."""
+"""Check development routing, purpose bindings and Method frame declarations and links."""
 from pathlib import Path
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -10,11 +10,48 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_purposes(product, root, manifest_name, manifest):
+    """Match the two current routes to the exact catalog selected by Skills."""
+    catalog = manifest['catalog']
+    if (ROOT / product['public_manifest'] != root / manifest_name
+            or ROOT / product['catalog'] != root / catalog):
+        raise ValueError('Purpose Context navigation differs from the selected manifest or catalog')
+    pins = [row['sha256'] for row in manifest['files'] if row['path'] == catalog]
+    data = (root / catalog).read_bytes()
+    if pins != [hashlib.sha256(data).hexdigest()]:
+        raise ValueError('Purpose Context catalog is absent from the manifest or has changed')
+    native = manifest['release']['native_method']
+    entries = json.loads(data)['entries']
+    by_id = {entry['id']: entry for entry in entries}
+    if len(by_id) != len(entries):
+        raise ValueError('Duplicate Purpose Context catalog index')
+    selected = {key: row['purpose_id'] for key, row in by_id.items() if row['method'] == native}
+    routes = product['purposes']
+    if len(selected) != 2 or len(routes) != 2 or {r['index_id'] for r in routes} != set(selected):
+        raise ValueError('Expected both current Purpose Context indexes')
+    for route in routes:
+        ident = route['index_id']
+        if (route['purpose_id'] != selected[ident] or route['source_kind'] != 'installed-release'
+                or route['indexed_method'] != native):
+            raise ValueError('Purpose Context route differs from the selected catalog: ' + ident)
+
+
 def main():
     inventory = json.loads((ROOT / 'DEVELOPMENT_PRODUCTS.json').read_text())
     failures = []
-    if inventory.get('kind') != 'stdo.development-product-navigation/1' or len(inventory['products']) != 6:
-        failures.append('Expected the explicit six-Product development navigation')
+    expected = {'Specification Methodology', 'Purpose Context', 'STDO Skills'}
+    if (inventory.get('kind') != 'stdo.development-product-navigation/1'
+            or len(inventory['products']) != len(expected)
+            or {p['name'] for p in inventory['products']} != expected):
+        failures.append('Expected the explicit three-Product development navigation')
+    retired_roots = {'a_c', 'axiom_indexer', 'stdo_representation'}
+    for retired in sorted(retired_roots):
+        path = ROOT / retired
+        if path.exists() or path.is_symlink():
+            failures.append('Retired Product at workspace root: ' + retired)
+        if any(retired in Path(route).parts for p in inventory['products']
+               for route in p['roots'] + p['definitions']):
+            failures.append('Retired Product in development navigation: ' + retired)
     for product in inventory['products']:
         # A public manifest's identity is bound once, by the Skills dependency pin checked below;
         # navigation names the manifest's path and never copies its digest.
@@ -28,6 +65,9 @@ def main():
         for definition in product['definitions']:
             try:
                 value = json.loads((ROOT / definition).read_text())
+                for edge in value.get('composition', []):
+                    if retired_roots.intersection(Path(edge.get('product_definition', '')).parts):
+                        failures.append('Retired Product in composition: ' + definition)
                 if value['kind'] != 'stdo.product-definition':
                     failures.append('Invalid Product Definition: ' + definition)
             except (OSError, ValueError, KeyError):
@@ -37,7 +77,7 @@ def main():
         selected = ROOT / host / 'skills/stdo-context'
         if not selected.is_symlink() or selected.resolve() != adapter:
             failures.append('Incorrect root Skills discovery route: ' + host)
-        for retired in ['stdo-representation', 'axiomatize-corpus']:
+        for retired in ['stdo-representation', 'axiomatize-corpus', 'stdo-project']:
             p = ROOT / host / 'skills' / retired
             if p.exists() or p.is_symlink():
                 failures.append('Retired root route remains: ' + str(p.relative_to(ROOT)))
@@ -63,16 +103,19 @@ def main():
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     try:
         path, value = module.configuration()
-        components = {}
-        for name in ['purpose_context', 'visual']:
-            root, manifest = module.component(value, name, path)
-            components[name] = {'product_definition_id': manifest['product_definition_id'],
-                                'manifest_sha256': value['components'][name]['manifest_sha256']}
+        if 'visual' in value['components']:
+            failures.append('Retired visual component remains in Skills')
+        name = 'purpose_context'
+        root, manifest = module.component(value, name, path)
+        product, = [p for p in inventory['products'] if p['name'] == 'Purpose Context']
+        check_purposes(product, root, value['components'][name]['manifest'], manifest)
+        components = {name: {'product_definition_id': manifest['product_definition_id'],
+                             'manifest_sha256': value['components'][name]['manifest_sha256']}}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(str(exc)); components = {}
     print(json.dumps({'status': 'checked' if not failures else 'refused',
-                      'scope': 'finite current source routing, public dependency identity, and the method frame '
-                               'declarations and release links only',
+                      'scope': 'finite current source routing, catalog selections, public dependency identity, '
+                               'Method frame declarations and release links only',
                       'products': len(inventory['products']), 'components': components,
                       'failures': failures,
                       'limits': ['No semantic completeness', 'No native host pickup', 'No release qualification']}, indent=2))

@@ -1,6 +1,6 @@
 {
   "kind": "stdo.development-product-navigation/1",
-  "standing": "source navigation for six of the repository's seven Products, all but STDO Builder; the selected cohort, whose scope current_release_scope names, ships three of them: Specification Methodology, Purpose Context and STDO Skills; exact release inventory and qualification are external",
+  "standing": "Source navigation for the three Products selected by the release. Builder remains separate. Qualification and publication require their own evidence.",
   "products": [
     {
       "name": "Specification Methodology",
@@ -23,33 +23,31 @@
       ],
       "public_manifest": "purpose_context/PUBLIC_MANIFEST.json",
       "catalog": "purpose_context/skills/stdo-context/indexes/CATALOG.json",
-      "coverage_boundary": "Declared purpose and exact source/query assessment only; no task acceptance, universal SDLC or release qualification claim.",
-      "selection_policy": "Latest owner-selected releasable source is the index target; exact consumer basis matching remains required. Constructor basis is independent; final-cut bindings and applicable assessments must be refreshed rather than relabeled.",
+      "coverage_boundary": "Coverage requires an applicable assessment of the exact index, corpus and query. Task acceptance and release qualification are separate.",
+      "selection_policy": "Match the installed consumer basis to the exact catalog entry. Construction bases are independent. Recheck affected bindings and assessment applicability whenever the target changes.",
       "purposes": [
         {
           "purpose_id": "python-pure-refactor/2",
           "index_id": "stdo-python-pure-refactor",
           "source_kind": "installed-release",
           "indexed_method": {
-            "uri": "stdo://releases/v3.3.2/",
-            "public_version_line": "3.3.2",
-            "manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226"
+            "manifest_sha256": "14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383",
+            "uri": "stdo://releases/v3.3.3/"
           },
-          "standing": "Exact current native source; applicable assessments bind exact purpose/query independently."
+          "standing": "Assessments apply only to the exact index, corpus and query."
         },
         {
           "purpose_id": "sdlc-workflow/1",
           "index_id": "stdo-sdlc-workflow",
           "source_kind": "installed-release",
           "indexed_method": {
-            "uri": "stdo://releases/v3.3.2/",
-            "public_version_line": "3.3.2",
-            "manifest_sha256": "bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226"
+            "manifest_sha256": "14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383",
+            "uri": "stdo://releases/v3.3.3/"
           },
-          "standing": "Exact current native source; applicable assessments bind exact purpose/query independently."
+          "standing": "Assessments apply only to the exact index, corpus and query."
         }
       ],
-      "distribution_policy": "Companion ZIP selects two current catalog entries and binds its own public manifest; source retains historical entries."
+      "distribution_policy": "The companion archive selects the two current entries with its own public manifest. The source catalog retains historical entries."
     },
     {
       "name": "STDO Skills",
@@ -59,35 +57,8 @@
       "definitions": [
         "stdo_skills/stdo_skills.json"
       ]
-    },
-    {
-      "name": "Representation Tools",
-      "roots": [
-        "a_c"
-      ],
-      "definitions": [
-        "a_c/stdo_a_c.json"
-      ]
-    },
-    {
-      "name": "STDO Representation",
-      "roots": [
-        "stdo_representation"
-      ],
-      "definitions": [
-        "stdo_representation/stdo_representation.json"
-      ]
-    },
-    {
-      "name": "Axiom Indexer",
-      "roots": [
-        "axiom_indexer"
-      ],
-      "definitions": [
-        "axiom_indexer/stdo_default.json"
-      ]
     }
   ],
   "historical_release_descriptor": "stack_release.json",
-  "current_release_scope": "releases/3.3.2/RELEASE.md"
+  "release_scope": "releases/3.3.3/RELEASE.md"
 }

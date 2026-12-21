@@ -1,0 +1,94 @@
+{
+  "kind": "stdo.release-tool-provenance/1",
+  "version": "3.3.3",
+  "predecessor_source": "0f24ec217eafaa5cebc6a0a4360db33f1d4aa324",
+  "predecessor_tools": "releases/3.3.2/tools",
+  "tools": [
+    {
+      "path": "cohort_record.py",
+      "sha256": "83db102e1980428fd672d6004bb51d473de9cd48c6ddf94b384f810acadf725d",
+      "predecessor": "releases/3.3.2/tools/cohort_record.py",
+      "predecessor_sha256": "c2a313f12ad86b67cd8333a5419bb08cf33dabd2aa56532e059e879575a08722",
+      "byte_equal_to_predecessor": false
+    },
+    {
+      "path": "companion_archive.py",
+      "sha256": "15707f7260534a7a6c368d1e0fa88314a814a43e9e67d15fc52df7515426e86e",
+      "predecessor": "releases/3.3.2/tools/companion_archive.py",
+      "predecessor_sha256": "15707f7260534a7a6c368d1e0fa88314a814a43e9e67d15fc52df7515426e86e",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "expected_assets.py",
+      "sha256": "f15b09655c19722ba3b040543764bf68df3d328dccfec165ec510c6ef9fe2d3d",
+      "predecessor": "releases/3.3.2/tools/expected_assets.py",
+      "predecessor_sha256": "f15b09655c19722ba3b040543764bf68df3d328dccfec165ec510c6ef9fe2d3d",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "native_cut.py",
+      "sha256": "c51e28016400d25372e6a1e4c5b6f92163f6e0cd9dfe57518759c4096d0bfbfb",
+      "predecessor": "releases/3.3.2/tools/native_cut.py",
+      "predecessor_sha256": "eaafc28d09dc6e1c6b842659d76e945a2cdd9038de3ccfde88fa85206d03e7e4",
+      "byte_equal_to_predecessor": false
+    },
+    {
+      "path": "package_tools.py",
+      "sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "predecessor": "releases/3.3.2/tools/package_tools.py",
+      "predecessor_sha256": "c4efb97adeb071a9d2750ebd4bcb69240f8cd09c6ebed2373bf405f61c30a921",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "public_readback.py",
+      "sha256": "04446d6dc07dea28c1121109aa22caca3e75dfa3eb0301d0ec17f039cf20ab89",
+      "predecessor": "releases/3.3.2/tools/public_readback.py",
+      "predecessor_sha256": "04446d6dc07dea28c1121109aa22caca3e75dfa3eb0301d0ec17f039cf20ab89",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "qualification_record.py",
+      "sha256": "8d571a069953cd84ce4fd731801fc643e89aa8e3d3727af6779df2d9194feeee",
+      "predecessor": "releases/3.3.2/tools/qualification_record.py",
+      "predecessor_sha256": "8d571a069953cd84ce4fd731801fc643e89aa8e3d3727af6779df2d9194feeee",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "ref_transaction.py",
+      "sha256": "808d71609b45410d113e6a59dc653319656081e6af12c7dcc7d6d2283a479d30",
+      "predecessor": "releases/3.3.2/tools/ref_transaction.py",
+      "predecessor_sha256": "97a502d6dbf074ef825a96d5f81a791a8626a61952a9d103aecf0ae0cd87eadd",
+      "byte_equal_to_predecessor": false
+    },
+    {
+      "path": "release_basis.py",
+      "sha256": "8ac5137001832c7495269725d427e4bd5598a0b8f75a0e093aa21890717a083e",
+      "predecessor": "releases/3.3.2/tools/release_basis.py",
+      "predecessor_sha256": "edb898fd30c35dea80cdf15a6d3f5140bd78bc90271e3f963b236d4ed03e184c",
+      "byte_equal_to_predecessor": false
+    },
+    {
+      "path": "release_git.py",
+      "sha256": "ae20685a078e3eb0303a860dfaf362aeef1adde9b3abe9b12b77072be38375f5",
+      "predecessor": "releases/3.3.2/tools/release_git.py",
+      "predecessor_sha256": "ae20685a078e3eb0303a860dfaf362aeef1adde9b3abe9b12b77072be38375f5",
+      "byte_equal_to_predecessor": true
+    },
+    {
+      "path": "runtime_bundle.py",
+      "sha256": "fbfcac7f3a5bcdbfd4f9e26f2e3f9adcc151b4607415d18155ce68c5bd72c720",
+      "predecessor": "releases/3.3.2/tools/runtime_bundle.py",
+      "predecessor_sha256": "c77ce767084151d0689b5eca7541acef9d414c3addf25d6399a55109dd83eb7a",
+      "byte_equal_to_predecessor": false
+    },
+    {
+      "path": "stage_c.py",
+      "sha256": "a3543390118093de10ccdf3c28885278a8335eb93190519dbe9ab8e54c9e36c0",
+      "predecessor": "releases/3.3.2/tools/stage_c.py",
+      "predecessor_sha256": "a3543390118093de10ccdf3c28885278a8335eb93190519dbe9ab8e54c9e36c0",
+      "byte_equal_to_predecessor": true
+    }
+  ],
+  "relation": "Stable predecessor with exact annotated tag pins for each Product and no RC selector. The latest protected RC line keeps its selector and branches. Qualification, publication and anonymous readback remain distinct.",
+  "tests": "Run the predecessor data tests with STABLE_TOOLS_UNDER_TEST set to the absolute path of this tools folder. Also run test_stable_predecessor.py and tests/test_stable_successor.py. The protected names fixture is the pre-cut public listing restricted to the 36 selected names."
+}

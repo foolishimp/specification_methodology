@@ -1,18 +1,22 @@
 # Specification Methodology
 
-This source project develops Specification Methodology. Its current builder is the exact installed **basis** selected by [stdo_3.json](stdo_3.json), under the owner's [adoption instruction](.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json). [The builder binding and guide](development/BUILDER.md) pins the released native workflow, compact source reader and bundled tools. The original two-tenant C3 reconstruction and its evidence retain their basis, the reconstruction predecessor that [PREDECESSOR_CLAIMS](.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md) records; the 2.* source and peer Products remain separate.
+The [Product Definition](stdo_3.json) selects the exact installed Method
+used for this delivery. Follow [the construction guide](development/BUILDER.md)
+to verify and load it. The two-tenant C3 reconstruction and its evidence
+retain the basis in [PREDECESSOR_CLAIMS](.ai-workspace/work/RELEASE_RECORDS/PREDECESSOR_CLAIMS.md).
+The other source line and peer Products remain separate.
 
 Current source packages follow the separate [development tool owners](development/TOOLS.md).
-The previous five-Product distribution constructors are archived; they do not
-construct or qualify the current six-Product source arrangement. The publication
+The archived five-Product distribution constructors do not
+construct or qualify the current source arrangement. The publication
 records below describe their original released subjects, not current source bytes.
-The method's public line carries **the corrective release candidate** that the
+The historical corrective release candidate retains the scope that the
 [release relation](.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md) and
-[activation](../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) name;
+[activation](../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) name.
 [Goals](specification/GOALS.md#current-release-work) states the release in work.
 The exact installed basis remains this source Product's construction
-basis. The native package carries compact current reading routes; independently
-inventoried Products carry context, host binding and optional visual capabilities.
+basis. The native package carries compact current reading routes. Independently
+inventoried Products provide context and host bindings.
 
 ## Start with the outcome
 
@@ -39,12 +43,12 @@ inventoried Products carry context, host binding and optional visual capabilitie
 
 The [current native Getting Started source](build_tenants/common/plugins/spec/references/GETTING_STARTED.md)
 explains the work loop and separate setup choices. The new default and native
-work/review guidance are part of the corrective release above.
+work/review guidance formed part of the historical corrective release above.
 This Product explicitly selected the default projection in its frame basis;
 the [template](build_tenants/common/standards/templates/PROJECT_REFERENCE_FRAME_BASIS_TEMPLATE.md#sdlc-default-selection)
 offers it for another Product's authorized adoption. Finding the guide or
 installing Skills does not adopt it. Release-matched workflow/refactoring
-indexes bind the actual final native cut that activation names through Purpose Context's
+indexes bind the actual final native cut the release contract names through Purpose Context's
 catalog. Preserved development and earlier release entries retain their own
 exact sources and query-assessment standing. The installed construction
 basis is separate from an index's semantic target.
@@ -52,7 +56,7 @@ basis is separate from an index's semantic target.
 Skills installation, exact-query context coverage, actual task success and
 release qualification each need their own evidence. Reuse valid support after
 checking its applicability; refresh affected bindings when source, purpose,
-facts or default selection changes. Visual documentation is optional.
+facts or default selection changes.
 
 Codex holds the common pen. Common acceptance and release selection remain the
 product owner's decisions; current checkpoint and review state are in Goals.
@@ -61,21 +65,21 @@ product owner's decisions; current checkpoint and review state are in Goals.
 
 **Historical publication: the five-Product release was published as a normal release and GitHub Latest**, using
 the immutable cut its release record names and five corresponding Product selectors.
-The [current release record](.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
+The [historical release record](.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 binds all five assets, fresh public installation and the declared current
 component checks. The former stable line of that release is archived under the owner's
 explicit reset; its evidence remains preserved. This publication changes no
-consumer basis, and the builder selection above remains the basis.
+consumer basis.
 
-**The basis remains a published normal standalone release and the selected source-project builder.**
+**The former source-project builder was a published standalone release.**
 The [release record](.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) binds the
 immutable tag, four public assets, exact fresh public installation and closed
 independent review. It includes the five native coordinated skills, source-reader
 repairs and review-flow amendment. The 111-file installation, 20 logical routes
 and 191-source materialization pass; existing native workflow limits remain.
-That publication changed no shared installation or consumer basis. The later adoption above changes only this source project's builder selection.
+That publication changed no shared installation or consumer basis. Its later adoption applied only to this source project.
 
-The basis's review-flow source is reviewed and accepted for that bounded release.
+The review-flow source was reviewed and accepted for that bounded release.
 The [new contract](.ai-workspace/work/STDO304_SKILLS/review-flow-001/CONTRACT.md)
 binds the owner's Executive/Reviewer screenshots: distinct landing, closure and
 release, bounded QA/recheck, linked findings and explicit Product gates. The

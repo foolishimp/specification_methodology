@@ -7,8 +7,8 @@
 | Declaration | urn:stdo-3:reference-frame-basis:builder |
 | Product | urn:stdo:product-definition:stdo-3 |
 | Governing method | the basis, bound with its manifest SHA-256 at the [Product Definition](../stdo_3.json) |
-| Adopting authority | Owner's exact [builder-adoption instruction](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json), projected by [Product](PRODUCT.md#current-development-basis) |
-| Subject | Future work in this source project, within each exact current grant |
+| Authority | Owner's selection of the installed predecessor for the [current delivery](PRODUCT.md#current-development-basis) |
+| Subject | Work in this source project within each current grant |
 
 The basis's adopted REFERENCE_FRAME, ACTIVATION, EVALUATION and
 EXECUTIVE_BASELINE now supply the governing frame, activation, evaluation and coordination law.
@@ -47,19 +47,16 @@ blanket compatibility, renewed qualification or new method acceptance follows.
 
 ## Selected SDLC Default
 
-The 2026-11-14 owner admission
-and its ticket/context continuation
-select the existing-law [SDLC default projection](../build_tenants/common/standards/SDLC_DEFAULTS.md#selected-default-flow)
-for current work in this Product. Its exact SHA-256 is recorded below. The
-projection's deciding owners are resolved in this Product's verified
-basis, not by promoting mutable source into installed
-law. This selection changes no installed method, historical C3 basis, Product
-gate or numeric policy. A material projection change needs refreshed identity,
-applicability and its owning adoption decision before reliance.
+For this delivery, use the installed construction basis's
+[SDLC default](../build_tenants/common/standards/SDLC_DEFAULTS.md#selected-default-flow).
+The linked source has the same content as the selected installed member.
+Resolve deciding owners in the verified basis. Material projection changes
+require a refreshed identity and applicability judgment before further use.
+The original adoption and its ticket continuation retain their own subjects.
 
-Projection SHA-256: `a04335fe75f38c665055c8272f6707fe9e244b7fece5bed936332d0c82e1aac8`.
+Projection SHA-256: `1d5ab275e27b63c4fc471e3c0e0e75534ac9319a76bd45aca4e21eef9987530d`.
 
-This authorized continuation supersedes the earlier selected projection, whose
+An earlier selection superseded the historical projection whose
 SHA-256 the six-Product release assessment's [source conservation record](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/assessment/final/SOURCE_CONSERVATION.json) holds.
 Its explicit work-reference, context and resumption bindings apply installed
 TICKETS, Work carriers; TICKETS, Layout and authority; TICKETS, From carrier to execution;

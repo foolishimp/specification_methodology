@@ -1,20 +1,18 @@
 # Developing the STDO Products
 
-This repository holds seven Products, each with its own Product Definition, a
-file of kind `stdo.product-definition` at its source root: Specification
-Methodology, which has two, one for each source version line,
-`specification_methodology/v2` and `specification_methodology/v3`; Purpose
-Context; STDO Skills; Representation Tools (`a_c`); STDO Representation; Axiom
-Indexer; and STDO Builder. The repository root is not a Product. The selected
-cohort ships three of them: Specification Methodology, Purpose Context and STDO
-Skills. [DEVELOPMENT_PRODUCTS.json](DEVELOPMENT_PRODUCTS.json) navigates six,
-all but STDO Builder. It is not a release inventory. Product Definitions and
-their selected installed methodology bases retain authority.
+The repository coordinates four independently defined Products. The
+[development inventory](DEVELOPMENT_PRODUCTS.json) covers the three selected
+for this release. Specification Methodology owns the v2 source line with
+the shared manager and the v3 Method. Purpose Context owns its context
+runtime and indexes. STDO Skills owns host integration. [STDO Builder](builder/README.md)
+remains a separate Product outside this release. The repository root owns
+no Product Definition.
 
-The selected successor is [STDO 3.3.2](releases/3.3.2/RELEASE.md), public
-line 3.3.2; its predecessor is 3.3.1-rc.1. Its two Purpose Context indexes bind the
-actual native cut, manifest
-`bf6c91bb603918f138e7cea170a1d8d94999f81ea65d8c8d38f25ff930e8d226`:
+The [3.3.3 release contract](releases/3.3.3/RELEASE.md) names the selected
+native cut and its predecessor. The v3 [construction basis](specification_methodology/v3/development/BUILDER.md)
+is the installed 3.3.2 Method. Companion construction bases remain in each
+Product Definition. Two current Purpose Context indexes bind the exact
+3.3.3 native manifest `14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383`.
 
 - `stdo-python-pure-refactor`, purpose `python-pure-refactor/2`.
 - `stdo-sdlc-workflow`, purpose `sdlc-workflow/1`.
@@ -46,15 +44,12 @@ default selection, purpose or query applicability requires its declared
 rebuild/assessment disposition. Retain evidence only while its validity
 conditions hold. Context coverage is separate from task success and acceptance.
 
-Representation Tools and STDO Representation provide visual documentation.
-Current visual scope, source pins and residuals are explicit. Axiom Indexer
-retains mechanical conversion/validation/projection. Optional visual selection
-does not become a context prerequisite. Retired Lean/proof/registry routes do not
-return as active dependencies.
+The three retired Products and their visual and mechanical tools are
+outside this distribution. Reproduce historical work on its own release.
 
 Run `python3 -B scripts/check_development_source.py` for finite source routing and
 public dependency identity checks. Release construction and exact inventories
-are in [releases/3.3.2](releases/3.3.2/RELEASE.md); qualification also
+are in [releases/3.3.3](releases/3.3.3/RELEASE.md); qualification also
 requires the declared actual-use, independent assessment, installed-path and
 public-acquisition evidence. Counts and digests alone do not supply those claims.
 

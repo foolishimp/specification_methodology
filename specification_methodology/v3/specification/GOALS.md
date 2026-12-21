@@ -2,21 +2,24 @@
 
 ## Current release work
 
-The corrective release candidate that the
-[release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md) names
-is the published cut on the method's public line. The current epic is the
-method's next release, built from that cut on this source project under the
-release-cut ticket T-008 and the reference-binding ticket T-009; the owner
-decides each candidate's cut and publication. Construction remains on the
-basis; earlier release records retain their subjects.
+The [current release](../../../releases/3.3.3/RELEASE.md) pairs the Method
+and manager with Purpose Context and STDO Skills. Preserve a moved link's
+intended destination, hold ambiguous repairs before any write and align
+the reference guidance with the checker. The Product owner retains
+qualification and publication decisions. The [Product Definition](../stdo_3.json)
+selects the exact construction basis.
 
-This file states the current work wave of this source project: what is being worked on now, and the state of each checkpoint. SELECTED means the product owner has chosen the item for current work. A checkpoint is one stage of the construction of the new release; [Checkpoints](PRODUCT.md#checkpoints) lists them.
+The earlier wave under release-cut ticket T-008 and reference-binding
+ticket T-009, the [release activation](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md)
+and the following distribution and checkpoint records keep their historical
+scope. SELECTED means the owner chose an item for that wave.
+[Checkpoints](PRODUCT.md#checkpoints) describes the stages of construction.
 
 ## Current source distribution selection
 
-The owner selects build and publication of **the initial release candidate on the public line**
+The historical selection covered build and publication of **the initial release candidate on the public line**
 that the [release activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md) names, under that activation
-and [current release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md). Six separately
+and [release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md). Six separately
 owned Products form the explicit cohort. Native A precedes exact-cut dependent
 assets and B; publication is atomic with public acquisition/readback. Construction
 uses the selected installed basis, while the exact native predecessor
@@ -32,50 +35,50 @@ assessment and actual-use evidence determine the changed development subject's
 bounded standing. The owner's selection of the initial release candidate on the public line selects the successor; it
 does not relabel those observations as new exact-cut evidence.
 
-The 2026-11-12 owner direction separates Purpose Context, Skills consumption and
-visual documentation. [Current development tools](../development/TOOLS.md) route
-to independently inventoried Products. The former common-tools distribution and
-proof constructors are archived intact. The current six-Product constructor
-and its qualification follow the owner's separate selection of the initial release candidate on the public line. This routing change does not edit method law, common
+The 2026-11-12 owner direction separated Purpose Context, Skills consumption
+and visual documentation. [Current development tools](../development/TOOLS.md)
+retain Purpose Context and Skills. Representation Tools, Axiom Indexer and
+STDO Representation are outside the current source and release scope.
+
+The former common-tools distribution and
+proof constructors are archived intact. The six-Product constructor
+and its qualification apply only to that earlier release selection. That routing change preserved method law, common
 native payloads, released archives or installed components. The Product Definition's basis remains the
 selected construction basis.
 
 ## Historical release selection
 
-The owner selects the **complete five-Product release cohort on its public version line**, including all
+The owner selected the **complete five-Product release cohort on its public version line**, including all
 five Products and required current tools, representation and host skills.
-[The current owner reset grant](../.ai-workspace/work/STDO305_RC_RESET/release-tools/ACTIVATION.json)
+[The owner reset grant](../.ai-workspace/work/STDO305_RC_RESET/release-tools/ACTIVATION.json)
 records scope, roles, dependency frontier and closure conditions;
 [COMPLETE_RELEASE](../.ai-workspace/work/RELEASE_RECORDS/COMPLETE_RELEASE.md) binds the requirements.
-The selected cohort is now released as normal GitHub Latest at the exact
+The selected cohort appeared as normal GitHub Latest at the exact
 cut its release record names. [The release record](../.ai-workspace/work/STDO305_RC_RESET/RELEASED.md)
 binds the completed local/public qualification, checked atomic publication,
 actual Latest readback and retained limits.
-The owner's selection of the release the adoption intake records as this source project's builder remains the current builder selection.
 
-The owner selects **the release the adoption intake records as this source project's builder and released tooling**
-for the next pieces of work. [The adoption intake](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
-records the exact instruction; [the versioned binding](../development/BUILDER.md)
-locates the native skills, compact reader and 191-source tool bundle.
+[The adoption intake](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/INTAKE.json)
+records the earlier builder selection. The [historical guide](../development/BUILDER.md#historical-released-source-materialization)
+locates the original instructions for its 191-source bundle.
 [The adoption evidence](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md)
-records the manager plan and checks. This selection changes the current
-builder only. It accepts no new method meaning, qualifies no legacy operation,
-and changes no peer Product or historical C3 evidence.
+records the manager plan and checks. That selection concerned this source
+project alone. Peer Products retained their own bases.
 
 ### Published builder release
 
-**The basis remains a published normal standalone release and the selected builder.**
+**The former builder was a published standalone release.**
 The [release record](../.ai-workspace/work/STDO304_DELIVERY/RELEASED.md) binds
 source A, publication carrier B2, native C, annotated tag, manifest and GitHub
 release 432270412. Exact remote publication, four public downloads, the fresh
 111-file public installation, 20 routes and 191-source materialization pass.
 Independent public review is closed and the Executive accepts that bounded
 distribution result under the owner's release authority. Existing native
-workflow limits remain. Publication itself changed no builder or consumer basis; the later source-project builder adoption in [Historical release selection](#historical-release-selection) is the current selection.
+workflow limits remain. Publication itself changed no builder or consumer basis.
 
 ### Accepted review-flow source
 
-**The owner-selected review-flow amendment is included in the basis.**
+**The owner-selected review-flow amendment was included in that release.**
 Its [contract](../.ai-workspace/work/STDO304_SKILLS/review-flow-001/CONTRACT.md),
 [requirements](requirements/REVIEW_FLOW.md) and
 [design](../build_tenants/common-design/REVIEW_FLOW.md) bind the approved

@@ -27,8 +27,7 @@ Purpose Context Product and Skills consumption. The published
 [initial activation](../../../.ai-workspace/work/STDO_3_1_RELEASE_2026-11-15/ACTIVATION.md),
 the [bounded RC2 correction](../../../.ai-workspace/work/STDO_3_1_RC2_2026-11-15/ACTIVATION.md),
 and the [approved RC3 correction](../../../.ai-workspace/work/STDO_3_1_RC3_2026-11-18/ACTIVATION.md).
-Native source, context and visual dependencies retain separate identities;
-qualification follows the current frozen subjects and actual evidence. The
+That cohort retains its own visual dependencies and qualification evidence. The
 adopted construction builder remains the exact basis.
 
 The preceding distribution increment is published under the owner's
@@ -71,7 +70,7 @@ The method distinguishes three accounts of a construction. They apply across the
 
 A tier may need all three. A category, equivalence or functor is established only when its claim meets the categorical demonstration standard.
 
-Each candidate supplies and owns its interpretation of the method in a_c. The calculus, interpretation and encoded carrier have distinct content identities and proof boundaries under the [a_c dependency contract](requirements/A_C_DEPENDENCY.md). The Axiom Indexer checker and the existing released STDO Representation are separately owned Products. A candidate's interpretation does not replace either Product or inherit its acceptance.
+Each candidate supplies and owns its interpretation of the method in a_c. The calculus, interpretation and encoded carrier have distinct content identities and proof boundaries under the [a_c dependency contract](requirements/A_C_DEPENDENCY.md). The candidate inherits no acceptance from a historical checker or representation.
 
 Runtimes, graph languages and executors used by applications built with the method are outside the Product. The method defines their required roles and contracts within STDO. No normative tier, including an optional profile, depends on a downstream Product's names, source or behaviour to define method meaning; the [self-contained method requirement](requirements/README.md#self-contained-method-requirement) governs that boundary.
 
@@ -81,8 +80,8 @@ The 2.* standards and historical release lines retain their own identities.
 The shared manager source is physically under `specification_methodology/v2`;
 its packaging version follows the release that carries it without
 changing those historical standards or releases. The native plugin carries
-method skills, while the separately owned context and visual Products retain
-the responsibilities and exact dependencies declared by the current cohort.
+method skills. Purpose Context and STDO Skills retain their independent
+Product boundaries.
 
 Construction proceeds through numbered checkpoints, C0 to C3, described under [Checkpoints](#checkpoints). The two candidate build tenants are described under [Source Project Construction](#source-project-construction).
 
@@ -98,15 +97,14 @@ policy ownership. The admitted cross-Product work (the untracked record `.ai-wor
 owns that source change. The later [release relation](../.ai-workspace/work/RELEASE_RECORDS/SIX_PRODUCT_RELEASE.md)
 selects publication without adopting the successor for any consumer.
 
-The owner now selects the basis, which the Product Definition binds with its
-manifest SHA-256, as the builder for future work in this source project. The exact instruction,
-manager adoption plan and bounded evidence are retained in
-[STDO304_BUILDER_ADOPTION](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md).
-The [Product Definition](../stdo_3.json), [current frame configuration](REFERENCE_FRAME_BASIS.md#activations-and-owners)
-and [versioned tool binding](../development/BUILDER.md) route that use.
+The [Product Definition](../stdo_3.json) selects the installed predecessor
+Method as the construction basis for this delivery. The
+[current frame configuration](REFERENCE_FRAME_BASIS.md#activations-and-owners)
+and [construction guide](../development/BUILDER.md) route that use.
+[STDO304_BUILDER_ADOPTION](../.ai-workspace/work/STDO304_BUILDER_ADOPTION/README.md)
+retains the earlier selection and its evidence.
 
-This is post-release consumer adoption. It changes no method source law,
-peer Product basis, published release or past acceptance. The reconstruction
+This selection changes no peer Product basis, published release or past acceptance. The reconstruction
 requirements, C3 dispositions, isolation details and qualification below keep
 the subjects and the reconstruction predecessor's basis under which they were admitted. Future work
 enters through the basis's owners and an exact current grant. Reusing a
@@ -262,7 +260,11 @@ Three further ideas from that design stay unresolved until a real example needs 
 
 ## Dependencies And Acceptance
 
-[The a_c dependency contract](requirements/A_C_DEPENDENCY.md) fixes the exact a_c theory used for construction and checking, and the exact, unchangeable Axiom Indexer release used for mechanical checks. The released interpretation's encoding basis follows the separate identity and packaging decision. The neighbouring Axiom Indexer Product Definition only says where to find that product; it does not fix the version.
+[The a_c dependency contract](requirements/A_C_DEPENDENCY.md) preserves the
+theory and checker pins for the original C3 work. Current Method construction
+requires none of the retired Products and selects no replacement checker.
+The released interpretation's encoding basis follows the separate identity
+and packaging decision.
 
 The [conformance discriminators](conformance/README.md#member-conformance) supply the applicable checks for each member. The separate construction and integrated-closure section checks the Executive's acceptance decisions and C3 closure. None of the following shows that a member's meaning is acceptable now: passing syntax checks, valid maps, the number of documents, a local approval or an earlier passing run.
 
