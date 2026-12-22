@@ -18,7 +18,7 @@ manifest against the exact release assets before adopting this cut.
 ## Preview a page move
 
 **Already moved the page with a current names record?** Keep the record
-as it was before the move. Go straight to the preview in step 3.
+as it was before the move. Preview the move with `stdo retarget`.
 Use one writer, save your edits and substitute the definition filename
 and actual paths for FILE, OLD and NEW.
 
