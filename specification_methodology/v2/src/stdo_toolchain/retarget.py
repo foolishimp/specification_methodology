@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import bisect
 import dataclasses
+import hashlib
 import html
 import json
 import os
@@ -544,14 +545,19 @@ def _citing_pages(bound: Any, pages: Any) -> list[tuple[Path, str]]:
     return found
 
 
-def _from_old(citation: Any, old: Path) -> Path | None:
-    """Original reading of a relative link. An empty path stays with its own page."""
+def _relative(citation: Any) -> str | None:
+    """The path of a moved relative link. An empty path stays with its own page."""
     if citation.form != "link" or citation.rooted or citation.span is None:
         return None
     try:
         path = unquote(urlsplit(citation.text).path)
     except ValueError:
         return None
+    return path or None
+
+
+def _from_old(citation: Any, old: Path) -> Path | None:
+    path = _relative(citation)
     return Path(os.path.normpath(old.parent / path)) if path else None
 
 
@@ -852,19 +858,31 @@ def _positions(text: str, citations: Any) -> dict[tuple[int, int], tuple[str, in
 
 
 def _index_entry(root: Path, path: Path) -> bytes | None:
-    """The exact staged file, including absence. A pathspec can also name a directory."""
+    """A file's staged object, empty for a tracked folder, None for absence."""
     name = path.relative_to(root).as_posix()
+    requested = unicodedata.normalize("NFC", name)
     for row in _local_git(root, "ls-files", "--stage", "-z", "--", name).split(b"\0"):
         info, _, file = row.partition(b"\t")
         # Git may precompose the literal argument before matching. Compare only
         # rows Git actually selected. An exact checkout can track both spellings.
-        if unicodedata.normalize("NFC", os.fsdecode(file)) != unicodedata.normalize("NFC", name):
+        actual = unicodedata.normalize("NFC", os.fsdecode(file))
+        if actual.startswith(requested + "/"):
+            return b""
+        if actual != requested:
             continue
         mode, obj, stage = info.split()
         if stage != b"0" or mode not in (b"100644", b"100755"):
             raise StdoError(f"retarget: {name} is not a merged regular file in the index; nothing is written")
         return obj
     return None
+
+
+def _same_blob(text: str, obj: bytes) -> bool:
+    """Compare the text already read with a Git blob, without reopening a working path."""
+    data = text.encode("utf-8")
+    content = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+    digest = hashlib.sha1(content, usedforsecurity=False) if len(obj) == 40 else hashlib.sha256(content)
+    return digest.hexdigest().encode("ascii") == obj
 
 
 @dataclass
@@ -891,17 +909,18 @@ class _SourceSearch:
             obj = third if revision else second
             shown = os.fsdecode(name)
             path = root / shown
-            if path in self.pages.texts:
-                continue
-            # A body edit loses byte identity. A missing, stale or differently
-            # spelled record must not hide a vanished page on a declared surface.
+            # The earlier source can still be present as a copy. A page that
+            # gave up a section can still exist too. Skip unchanged neighbours
+            # unless the whole blob or a recorded link unit identifies a copy.
             if obj != self.blob and shown not in self.recorded:
                 if (not rb._markdown(path) or not any(path.is_relative_to(p) for _, p in self.bound.surfaces)
                         or any(path.is_relative_to(p) for p in self.bound.records)):
                     continue
-            # An existing page may have another spelling on disk. The receiving
-            # page itself can be the result of a case-only rename.
-            if not rb._through_symlink(path, root):
+                if path in self.pages.texts and _same_blob(self.pages.texts[path], obj):
+                    continue
+            if path not in self.pages.texts and not rb._through_symlink(path, root):
+                # On a folding filesystem an unrelated page can have another
+                # spelling in Git. Keep disappeared paths and the receiver.
                 try:
                     if path.exists() and not path.samefile(self.receiving):
                         continue
@@ -915,6 +934,7 @@ class _SourceSearch:
 
 _Slot = tuple[str, int]
 _Links = dict[_Slot, Path]
+_Route = tuple[str, str]  # heading and relative path, independent of the position under it
 
 
 @dataclass
@@ -924,6 +944,8 @@ class _PastPage:
     carried: _Links = field(default_factory=dict)
     units: dict[str, str] = field(default_factory=dict)
     unchanged: bool = False
+    routes: dict[_Route, Path] = field(default_factory=dict)
+    seen: set[tuple[str | None, Path]] = field(default_factory=set)
 
 
 @dataclass
@@ -980,7 +1002,9 @@ class _History:
                 raise StdoError("retarget: cannot read a Git version of the page; nothing is written")
             source = dataclasses.replace(pages, texts={path: page.text},
                                          documents={path: rb._json_document(path, page.text)})
-            citations = rb._citations_through(bound, source, path, basis_root, member)[0]
+            # A rooted link needs the same Product root as the working reader.
+            # It stays out of the relative link evidence.
+            citations = rb._citations_through(bound, source, path, basis_root, member, rb._Targets())[0]
             positions = _positions(page.text, citations)
 
             def readings(location: Path) -> _Links:
@@ -989,6 +1013,16 @@ class _History:
 
             past = _PastPage(readings(path), units=rb._link_witness(page.text, citations),
                              unchanged=pages.texts.get(path) == page.text)
+            # An edit can change the ordinal of a surviving link, or put a
+            # new heading above it. Only a contradiction can use this wider
+            # evidence. Confirming a joint move still needs the exact slot.
+            for citation in citations:
+                if (relative := _relative(citation)) is not None:
+                    slot = positions[citation.span]
+                    target = past.targets[slot]
+                    past.routes[slot[0], relative] = target
+                    past.seen.add((slot[0], target))
+                    past.seen.add((None, target))
             if obj == staged and path != self.old:
                 past.carried = readings(self.old)
             self.links[path, obj] = past
@@ -1015,22 +1049,20 @@ class _History:
         return same_original and key not in witness.get(rb._shown(page, self.root), {})
 
     def displaced(self, bound: Any, pages: Any, page: Path, units: dict[str, str],
-                  basis_root: Any, member: Any) -> dict[_Slot, set[Path]]:
-        """When neither address accounts for the page, a prior location can contradict the proposed move."""
+                  basis_root: Any, member: Any) -> dict[_Route, set[Path]]:
+        """Either endpoint can contain a stub, a prior version or an unrelated section."""
         if self.head is None:
             return {}
         names = rb.names_path(bound.definition)
         candidates: set[tuple[Path, bytes]] = set()
-        blob = None
+        current = _page_model.read(page)
+        if not isinstance(current, _page_model.Page) or current.text != pages.texts[page]:
+            raise StdoError("retarget: the receiving page changed during planning; nothing is written")
+        blob = _local_git(self.root, "hash-object", "--stdin",
+                          data=_page_model.encode(current, current.text)).strip()
         for revision, entry in ((self.head, self.entry), (None, self.staged)):
-            if revision == "" or entry(self.old) is not None or entry(page) is not None:
+            if revision == "":
                 continue
-            if blob is None:
-                current = _page_model.read(page)
-                if not isinstance(current, _page_model.Page) or current.text != pages.texts[page]:
-                    raise StdoError("retarget: the receiving page changed during planning; nothing is written")
-                blob = _local_git(self.root, "hash-object", "--stdin",
-                                  data=_page_model.encode(current, current.text)).strip()
             # A recorded location and an exact blob remain useful for files outside
             # the current Markdown surfaces. Only the actual Git link unit can veto.
             recorded = {path for path, past in self.witness(entry(names)).items()
@@ -1040,14 +1072,14 @@ class _History:
             if revision is None:
                 self.searched.append((search, found))
             candidates.update(found)
-        readings: dict[_Slot, set[Path]] = {}
+        readings: dict[_Route, set[Path]] = {}
         for path, obj in sorted(candidates):
             if path in (self.old, page):
                 continue
             version = self.version(bound, pages, path, basis_root, member, obj)
-            for slot, target in version.targets.items():
-                if slot[0] in units and version.units.get(slot[0]) == units[slot[0]]:
-                    readings.setdefault(slot, set()).add(target)
+            for route, target in version.routes.items():
+                if route[0] in units:
+                    readings.setdefault(route, set()).add(target)
         return readings
 
     def parent(self) -> str | None:
@@ -1085,10 +1117,10 @@ class _History:
         return True
 
     def retained_target(self, page: Path, here: Path) -> bool:
-        """A separate file in Git can support the current reading even after local deletion."""
+        """Git can retain a separate file or a folder through a tracked descendant."""
         if here in (self.old, page) or not here.is_relative_to(self.root):
             return False
-        return bool(self.staged(here) or self.entry(here))
+        return self.staged(here) is not None or self.entry(here) is not None
 
     def recheck(self) -> None:
         if _head(self.root) != self.head or (self.transfer_parent and self.parent() != self.transfer_parent):
@@ -1170,7 +1202,7 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
         citations, _, linked = rb._citations_through(bound, pages, page, basis_root, member, targets)
         positions = _positions(text, citations)
         versions = None
-        displaced: dict[_Slot, set[Path]] = {}
+        displaced: dict[_Route, set[Path]] = {}
         transfer = False
         for citation in citations:
             if inside is not None and citation.line not in inside:
@@ -1212,9 +1244,9 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             if versions is None:
                 versions = (plan.history.page(bound, pages, move.old, basis_root, member),
                             plan.history.page(bound, pages, page, basis_root, member))
+                displaced = plan.history.displaced(bound, pages, page, rb._link_witness(text, citations),
+                                                   basis_root, member)
                 if move.kind == "page":
-                    displaced = plan.history.displaced(bound, pages, page, rb._link_witness(text, citations),
-                                                       basis_root, member)
                     transfer = (page == move.new or len(receivers) == 1) and plan.history.plain_transfer(
                         bound.definition, page, versions[1][0])
             originals, (committed_here, staged_here) = versions
@@ -1222,14 +1254,19 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             key, index = slot
             was = (move.anchor or "") if move.kind == "heading" and key == (move.new_anchor or move.anchor) else key
             previous, staged = (version.targets.get((was, index)) for version in originals)
-            prior = displaced.get(slot, set()) - {target}
-            replay = bool(prior) or citation.target in (previous, staged, staged_here.carried.get(slot))
-            if committed_here.targets.get(slot) == citation.target:
+            # A whole page can gain a heading. For a section keep the evidence
+            # local to that heading, excluding the receiver's unrelated text.
+            source = (was if inside is not None else None, citation.target)
+            receiver = (key if inside is not None else None, citation.target)
+            prior = displaced.get((key, _relative(citation)), set()) - {target}
+            replay = (bool(prior) or any(source in version.seen for version in originals)
+                      or staged_here.carried.get(slot) == citation.target)
+            if receiver in committed_here.seen:
                 # A bare move carries the old spelling. A competing target still vetoes it below.
                 if not (transfer and not live and exists and target.is_relative_to(bound.root)
                         and plan.history.entry(target)):
                     replay = True
-            if not replay and staged_here.targets.get(slot) == citation.target:
+            if not replay and receiver in staged_here.seen:
                 replay = not plan.history.transported(bound.definition, was, page, key, staged_here,
                                                       from_old in (previous, staged))
             if not replay and not live:

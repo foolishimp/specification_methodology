@@ -531,15 +531,15 @@ name holders and target observations again before the first write, as the
 reference tooling design specifies. A changed observation requires a new
 plan. The manager keeps no private move history.
 
-For a proposed adjustment, compare the link at its position within the
-heading at both the original and receiving paths. Use the original heading
-name for the source and the receiving name for the destination. In either
-HEAD or the index, a reading equal to the current target is evidence of a
-possible second adjustment, even when that target is missing and an older
-names record and its receipt agree. Hold the entire plan. Before repairing
-by hand inspect both versions of both pages, the incoming links and the
-intended target. Restore a missing target if needed. The command cannot
-recover an uncommitted choice when every trace of it is lost.
+Read the original and receiving pages at HEAD and in the index.
+A committed destination can contradict a proposed adjustment even
+when a preceding link disappears or a heading changes. Compare
+destinations across the moved page. For a section compare only its
+heading, using its original name at the source and its receiving name
+here. These readings can stop a write. Only the exact slot within the
+heading can establish a companion relationship. Give the historical
+reader the same Product root as the working reader so it can distinguish
+rooted links, which remain for the checker to diagnose.
 
 Staging a rename can put the original spelling at the receiving path
 before the first repair. Read the staged destination from the original
@@ -552,29 +552,24 @@ independent entries where the index distinguishes them. A committed
 destination still counts except for a proven plain transfer.
 Matching spellings cannot rule out a completed repair. Before re-basing
 a broken link, `_own_links` also asks `_History` about its current target.
-A distinct regular file there in the index or at HEAD corroborates this
-reading even when the working file has disappeared. This evidence alone
-vetoes the adjustment. It need not prove intent, and a matching receipt
-cannot override it. Exclude the moving page at either address and paths
-outside the Product. Use the existing staged and committed entry maps,
-including cached absence, without reading another blob. Recheck that
-absence before writing. With no surviving conflict a staged first move
-and an indistinguishable restore follow the same original target.
+A separate tracked file or folder there corroborates the competing
+reading even if deleted locally. A tree at HEAD or an indexed descendant
+below the exact folder name suffices. Exclude the moving page and paths
+outside the Product. Recheck every observed index absence before writing.
+Without competing evidence a staged first move and an indistinguishable
+restore follow the same original target.
 Staging cannot prove a joint move. The existing committed companion,
 current names and byte checks still decide whether to keep a live link.
 
-When a page has moved again, its earlier address can be absent from
-the command. If neither named address holds the page in a Git snapshot,
-read the missing Markdown candidates under the declared surfaces as
-well as the identical blobs and pages with matching recorded links.
-A prose edit may change the blob while a missing, stale or differently
-spelled record hides the path. Keep Git's exact name paired with its
-object ID. Compare the link unit in the actual blob at that address.
-Skip still-present unrelated pages, including alternate disk spellings.
-Hold any alternative to the proposed rewrite and show the earlier paths
-as well as the two direct readings. Recheck staged names and object IDs
-before writing. Only candidates incur additional page parsing, once per
-distinct path and object in the plan.
+A page or section can move more than once. Search both snapshots even
+if one address still holds a different version of the page. Consider
+identical copies and matching recorded link units, and missing or changed
+Markdown pages on declared surfaces. A stub can hide a prior location.
+The page that gave up a section may still exist. Retain Git's exact name
+and object ID. Match a heading and the path of its relative link, even
+if other links changed. Each different target found this way holds the
+plan. List it alongside the old and current readings. Recheck staged
+candidate membership and identities before the first write.
 
 An unchanged move in the latest commit can still need its first repair.
 Require a single available parent, the same page blob moved alone
@@ -596,10 +591,11 @@ For P distinct paths this adds O(P) local Git queries, each subject to
 Git's own lookup cost. Parsing and storage scale with the historical
 page and names bytes read, plus O(P) observations. Each extra location
 search reads O(N) tree or index metadata for N Product entries, with
-a transient buffer of that size. Each link adds map lookups and the
+a transient buffer of that size. Comparing declared text to Git blobs also
+reads O(B) bytes for B bytes of that text per search. Each link adds map lookups and the
 cost of retaining and displaying any alternatives. End all reuse with the plan. The preflight assumes
 one writer after comparison. The restored and staged cases in
-`TargetMoves` check the conflict, ordinary transfer and drift.
+`TargetMoves` and `HistoricalDestinations` check the conflict, ordinary transfer and drift.
 
 When conflicting targets hold a page move and the names record still
 lists the missing old page, `retarget._hold` shows how to retire that

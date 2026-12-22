@@ -343,12 +343,14 @@ cannot establish an author's intent in an indistinguishable pair.
 | The link resolves here and both files satisfy the joint move test below | Keep the live reading. Report the old and new targets. |
 | Otherwise | Show both paths with the line and hold every write. |
 
-Where Git history is available, read the committed and staged original
-and receiving pages through the same citation reader. Compare relative
-links by position within a heading. Map the heading back to its original
-name at the source and use its receiving name at the destination.
-A historical reading equal to the current target can show a correction
-already made, even if a restored names record and its receipt agree.
+Read the committed and staged original and receiving pages with
+the same citation reader and Product root. Rooted links stay outside
+the relative link evidence. The check still reports them. A link that
+already reads as a historical target can show a correction already
+made, even if other links were inserted or removed. Look across the
+moved page. For a moved section use the relevant heading at each end.
+This wider comparison can withhold a write. It gives no positive proof
+of a joint move, which needs the exact position within the heading.
 
 An ordinary staged transfer can still contain the original spelling.
 Also read the staged destination from the original directory. A staged
@@ -359,17 +361,17 @@ destination still counts unless the latest commit is a plain transfer
 as established below. Compare canonically equivalent Unicode spellings
 only within a literal Git path lookup. Keep distinct Git entries distinct.
 
-For a page moved again, a snapshot can lack both named addresses.
-Search that Product tree or index for the identical blob, recorded
-pages with a matching link unit and missing Markdown pages on declared
-surfaces outside record roots. The latter still supply evidence after
-unrelated text edits or loss of the record. Keep each exact Git path
-with its object ID. Do not merge case or Unicode variants. Exclude a
-page still present elsewhere under an alternative disk spelling. Read
-each candidate through the same reader. A matching heading and link
-unit can give a different target. Show these earlier readings in
-`prior_targets` and hold the whole plan. Recheck the staged candidates
-and their object IDs before writing, even an empty set.
+A stub at an endpoint or a surviving copy elsewhere can conceal a
+second move. Search both Product snapshots regardless of endpoint
+occupancy, for a section as well as a page. Include matching blobs,
+matching recorded link units and changed or missing declared Markdown
+pages outside record roots. A page may remain after its section moves.
+Compare Git's blob identity to the text already read to skip unchanged
+neighbours without evidence of a copy. Retain each Git path with its
+object ID, preserving distinct spellings. In the actual candidate text,
+look for the same heading and relative path without relying on position.
+List conflicting earlier targets in `prior_targets` and hold the whole
+plan. Recheck the staged candidates and their identities before writing.
 
 A plain transfer in the latest commit can leave the old spelling awaiting
 its first repair. Require one available parent, the same regular page
@@ -384,8 +386,9 @@ Ordinary uncommitted transfers need no parent lookup.
 
 A completed repair can produce exactly that spelling too. Before
 re-basing a broken link, check whether the path it names here still
-has a regular file in the index or at HEAD. Such a file in the Product
-supports the competing reading even if the file was removed locally,
+has a file or folder in the index or at HEAD. A tracked descendant
+establishes the folder. That file or folder in the Product
+supports the competing reading even if it was removed locally,
 only the target was staged or the old record was restored. Hold the
 whole plan and show both paths. The moving page at its old or receiving
 address cannot itself supply that independent evidence. Without contrary
@@ -418,10 +421,14 @@ and each historical page map for that plan only. Reuse `_positions` and
 decision before liveness and `_hold_reason` combines the conflicts.
 For P paths the cost is O(P) local Git lookups at Git's own lookup cost,
 plus reading and storing the selected pages, names and companion bytes.
+For each receiver add a linear scan of Product entries and the bytes of
+declared text compared with Git. A historical blob is parsed at most
+once per path and object. The retained maps scale with the links read.
 Before writing, recheck the commit, observed index entries and file
 observations. Unreadable or unmerged inputs stop the write. The preflight
-assumes a single writer after comparison. `TargetMoves` tests restored
-and staged conflicts, ordinary transfers and drift.
+assumes a single writer after comparison. `TargetMoves` and
+`HistoricalDestinations` test restored and staged conflicts, moves
+of whole pages and sections, ordinary transfers and drift.
 No tool-local history, new names record format or network is required.
 The existing symlink and scope exclusions still apply.
 

@@ -926,6 +926,165 @@ class TargetMoves(unittest.TestCase):
                     self.assertEqual((b.root / REQ / "new/fee.md").read_text(), "# Fee\n\n[Tax](tax.md)\n")
 
 
+class HistoricalDestinations(unittest.TestCase):
+    """B-014. A stale record must not reverse a repair, even after a further move."""
+
+    def assert_held(self, b, old, new, original, current, earlier=None):
+        before = setup.tree(b)
+        for write in (False, True):
+            with self.assertRaises(rt._Held) as held:
+                rt.retarget(b.definition, old, new, write=write)
+            row, = held.exception.listing["targets"]
+            self.assertEqual((row["path"], row["old_target"], row["current_target"]),
+                             (new.partition("#")[0], original, current))
+            self.assertGreater(row["line"], 0)
+            if earlier:
+                self.assertIn(earlier, row["prior_targets"])
+                self.assertIn(earlier, str(held.exception))
+            self.assertEqual(setup.tree(b), before)
+
+    def page_history(self, b):
+        old = b.page("sub/fee.md", "# Fee\n\n[Tax](x.md)\n")
+        b.page("sub/x.md", "# Unrelated\n")
+        b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+        b.names()
+        setup.committed_pair(b.root)
+        record = rb.names_path(b.definition)
+        saved = record.read_bytes()
+        b.page("x.md", "# Intended\n")
+        b.page("sub/fee.md", "# Fee\n\n[Tax](../x.md)\n")
+        b.names()
+        return old, record, saved
+
+    def test_link_readings_survive_insertion_before_a_link(self):
+        for place in ("original", "receiving", "index", "new heading", "intermediate"):
+            with self.subTest(place=place), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                old, record, saved = self.page_history(b)
+                prefix = "## Details\n\n" if place == "new heading" else "[Why](why.md) and "
+                if place == "original":
+                    b.page("sub/fee.md", f"# Fee\n\n{prefix}[Tax](../x.md)\n")
+                    setup.run_git(b.root, "add", old)
+                else:
+                    b.remove(old)
+                    b.page("fee.md", f"# Fee\n\n{prefix}[Tax](x.md)\n")
+                    setup.run_git(b.root, "add", "-A", "--", old, OLD)
+                if place != "index":
+                    setup.run_git(b.root, "-c", "user.name=Tests", "-c", "user.email=test@localhost",
+                                  "commit", "-qm", "Both links")
+                if place == "original":
+                    b.remove(old)
+                if place == "intermediate":
+                    b.remove(OLD)
+                new = b.page("other/fee.md" if place == "intermediate" else "fee.md", "# Fee\n\n[Tax](x.md)\n")
+                b.remove(f"{REQ}/x.md")
+                record.write_bytes(saved)
+                self.assert_held(b, old, new, f"{REQ}/sub/x.md", str(Path(new).parent / "x.md"),
+                                 f"{REQ}/x.md" if place == "intermediate" else None)
+
+    def test_intermediate_copy_stub_or_staged_page(self):
+        for variant in ("copy", "copy and edit", "stub", "index", "replacement"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                old, record, saved = self.page_history(b)
+                b.move(old, OLD)
+                rt.retarget(b.definition, old, OLD, write=True)
+                if variant == "stub":
+                    b.page("sub/fee.md", "# Elsewhere now\n")
+                    b.names()
+                if variant == "index":
+                    setup.run_git(b.root, "add", OLD, f"{REQ}/x.md")
+                else:
+                    setup.committed_pair(b.root)
+                if variant == "stub":
+                    b.remove(old)
+                new = b.page("other/fee.md", (b.root / OLD).read_text() +
+                             ("\nSome prose.\n" if variant == "copy and edit" else ""))
+                if variant == "replacement":
+                    b.page("fee.md", "# Different page\n")
+                elif not variant.startswith("copy"):
+                    b.remove(OLD)
+                b.remove(f"{REQ}/x.md")
+                record.write_bytes(saved)
+                self.assert_held(b, old, new, f"{REQ}/sub/x.md", f"{REQ}/other/x.md", f"{REQ}/x.md")
+
+    def test_a_folder_target_can_survive_in_the_index_or_head_alone(self):
+        for place in ("HEAD", "index", "neighbour"):
+            with self.subTest(place=place), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                old = b.page("sub/fee.md", "# Fee\n\n[Data](data/)\n")
+                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+                b.file(f"{REQ}/sub/data/a.txt")
+                b.names()
+                setup.committed_pair(b.root)
+                address = f"{REQ}/data" + ("base" if place == "neighbour" else "")
+                b.file(f"{address}/nested/file.txt")
+                if place == "HEAD":
+                    setup.committed_pair(b.root)
+                    setup.run_git(b.root, "rm", "--cached", "-r", address)
+                else:
+                    setup.run_git(b.root, "add", address)
+                b.remove(address)
+                b.move(old, OLD)
+                if place == "neighbour":
+                    self.assertEqual(rt.exit_status(rt.retarget(b.definition, old, OLD, write=True)), 0)
+                    self.assertIn("](sub/data/)", (b.root / OLD).read_text())
+                else:
+                    self.assert_held(b, old, OLD, f"{REQ}/sub/data", f"{REQ}/data")
+
+    def test_section_moved_twice_between_existing_pages(self):
+        for variant in ("recorded", "index only", "stale record", "ordinary"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                section = "\n## Tax\n\n[T](x.md)\n"
+                old = b.page("sub/fee.md", "# Fee\n" + section)
+                b.page("sub/x.md", "# Unrelated\n")
+                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md#tax)\n")
+                prior = b.page("b.md", "# B\n")
+                new = b.page("other/c.md", "# C\n")
+                b.names()
+                setup.committed_pair(b.root)
+                record = rb.names_path(b.definition)
+                saved = record.read_bytes()
+                b.page("sub/fee.md", "# Fee\n")
+                if variant != "ordinary":
+                    b.page("b.md", "# B\n" + section)
+                    b.page("x.md", "# Intended\n")
+                    if variant == "index only":
+                        setup.run_git(b.root, "add", prior)
+                    else:
+                        if variant == "recorded":
+                            b.names()
+                        setup.committed_pair(b.root)
+                    b.page("b.md", "# B\n")
+                b.page("other/c.md", "# C\n" + section)
+                record.write_bytes(saved)
+                if variant == "ordinary":
+                    result = rt.retarget(b.definition, old + "#tax", new + "#tax", write=True)
+                    self.assertEqual(rt.exit_status(result), 0)
+                    self.assertIn("](../sub/x.md)", (b.root / new).read_text())
+                else:
+                    self.assert_held(b, old + "#tax", new + "#tax", f"{REQ}/sub/x.md",
+                                     f"{REQ}/other/x.md", f"{REQ}/x.md")
+
+    def test_committed_rooted_link_is_left_alone_during_ordinary_repair(self):
+        with tempfile.TemporaryDirectory() as folder:
+            b = setup.Bench(Path(folder))
+            old = b.page("sub/fee.md", "# Fee\n\n[Tax](x.md) and [P](/specification/PRODUCT.md)\n")
+            b.page("sub/x.md", "# Tax\n")
+            b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+            b.names()
+            setup.committed_pair(b.root)
+            b.move(old, OLD)
+            preview = rt.retarget(b.definition, old, OLD)
+            result = rt.retarget(b.definition, old, OLD, write=True)
+            self.assertEqual(preview["changes"], result["changes"])
+            self.assertEqual(rt.exit_status(result), 0)
+            self.assertEqual((b.root / OLD).read_text(),
+                             "# Fee\n\n[Tax](sub/x.md) and [P](/specification/PRODUCT.md)\n")
+            self.assertIn("](fee.md)", (b.root / RATES).read_text())
+
+
 class SelectionLaws(unittest.TestCase):
     """Check the selections separately from file reads, URL spelling and the CLI."""
 
