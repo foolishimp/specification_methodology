@@ -58,10 +58,7 @@ OUTCOMES: tuple[str, ...] = (
     "exit 0", "exit 1", "exit 2", "exit 2, hold",
 )
 
-# The origin of a moved text's own links, as the names record's own-link witness shows it (`_origin`): `first`,
-# the links stand as written at the old place, the one origin under which they are re-based; `completed`, the record
-# shows them as they stand at the new place and not at the old; `obsolete`, it shows the old place's links, and
-# they differ; `missing`, it shows none of the old place's; `ambiguous`, none of these, or units that disagree.
+# Compatibility labels for the record comparisons below. None dates a change or identifies its author.
 ORIGINS: tuple[str, ...] = ("first", "completed", "obsolete", "missing", "ambiguous")
 
 # The value given with `--from-record` (`_given`), against the names record the run reads: `absent`, none given;
@@ -1522,21 +1519,11 @@ def _unit_origin(*, witnessed: bool, matches_old: bool, listed_old: bool, matche
 
 def _origin(bound: Any, pages: Any, targets: Any, basis_root: Any, member: Any, record: Any, move: _Move,
             plan: _Plan) -> tuple[str, list[dict[str, str]]]:
-    """Where the own links the plan re-bases are written from, as the names record's own-link witness shows
-    it (`reference_binding._link_witness`): one of `ORIGINS` for the run, and for each unit of a page that
-    holds a link the plan re-bases, the page and unit, the unit it stood as at the old place, and its own.
-    A record that holds a witness witnesses every page it lists, a page it holds no entry for as holding no
-    relative link. A unit's origin: `first` where the record's witness of the old page holds the unit, under the
-    moved anchor for the moved heading's unit and its own anchor for any other, or under its heading's words, as a
-    heading numbered beside a namesake makes them, equal to the unit now; else `completed` where the record no
-    longer lists the moved text at the old place (the page, or the moved anchor under it) and witnesses the unit as
-    it stands now at its page; else `obsolete`: the record lists the text at the old place with other links, or
-    shows it at neither place, older than the text or its links. With no record read, a record not read whole, or
-    one that holds no witness, each unit is `missing`. The run: `first` where every unit is; else the one origin
-    every unit has; else `ambiguous`, units that disagree. The moved heading's unit stood under the
-    moved anchor; every other unit under its own. Only the plan's re-based links are judged, so a plan that
-    re-bases none is `first` with no unit. Nothing here reads whether a link resolves, nor where citers point:
-    both are present bytes, which a repeated move and a first one share."""
+    """Compare each affected heading's links with the names record, using the supplied old anchor
+    for a moved heading and the base heading for a numbered name or alias. An old match is
+    `first`. Without that listing, a current match is `completed`. Other comparisons are
+    `obsolete`, or `missing` without a readable witness. The plan shares its units' result,
+    `ambiguous` on disagreement and `first` with no units to compare."""
     readable = record is not None and not record.problem
     witness = record.links if readable else None
     old = rb._shown(move.old, bound.root) if move.old is not None else ""
@@ -1584,19 +1571,15 @@ def _given(bound: Any, record: Any, move: _Move, value: str | None) -> str:
     return "matches" if value == expected else "other"
 
 
-# What each origin of a held move says the names record shows, by the old place and the record's path.
+# Report only what the record comparison establishes.
 _HELD: dict[str, str] = {
-    "completed": ("the names record shows the links as they stand now at their page, and not as written at {old}: a "
-                  "move that already re-based them, or a record-names run after the move by hand, wrote that"),
-    "obsolete": ("the names record lists the moved text at {old} with other links than the links now, or shows it "
-                 "neither there nor as it stands now: the record is older than this text, or the links were changed "
-                 "after it was written"),
+    "completed": ("the links match the names record at the current page. The record does not list the moved "
+                  "page or heading at {old}"),
+    "obsolete": "the names record has no matching links for the moved text at {old}",
     "missing": "{missing}",
-    "ambiguous": ("the names record gives the units of the moved text different origins, each listed under "
-                  "`units`: no one origin holds for the run"),
-    "other-value": ("the value given with --from-record is not the names record's for {old}: one `{taken}` gave "
-                    "before the record was written again, put back from an earlier version or after a move, or "
-                    "one of another page"),
+    "ambiguous": "the link comparisons in `units` give different results for the moved text",
+    "other-value": ("the value given with --from-record does not match the names record for {old}. "
+                    "Check the receipt for the old page (`{taken}` before the move)"),
 }
 
 
@@ -1619,8 +1602,7 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
                                                                                     bound.root)
     missing = (f"no names record is read at {names}" if record is None else
                f"the names record {names} is not read whole: {record.problem}" if record.problem else
-               f"the names record {names} holds no own-link witness: no page held a relative link when it was "
-               "written, or an earlier manager wrote it")
+               f"the names record {names} holds no own-link witness")
     taken = f"record-names --write --receipt {rb._word(old)}"
     shows = _HELD[origin].format(old=old, missing=missing, taken=taken)
     command = f"stdo retarget --definition {definition} {rb._word(old_text)}" + (
@@ -1634,7 +1616,7 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
         shows = ("different targets are possible" if origin == "ambiguous" else shows) + ". " + ". ".join(
             f"{row['path']}:{row['line']}: {row['text']} names {row['old_target']} from the old place "
             f"or {row['current_target']} here"
-            + (". At a prior location in Git the link named " + ", ".join(row["prior_targets"])
+            + (". The Git comparison also shows " + ", ".join(row["prior_targets"])
                if row.get("prior_targets") else "") for row in plan.conflicts)
     if plan.conflicts and move.kind == "page":
         shows += (". If pages cite each other, repairing one can remove the old name needed for the next. "
