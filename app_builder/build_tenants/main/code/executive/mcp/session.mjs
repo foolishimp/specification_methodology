@@ -7,6 +7,7 @@ import {refine} from '../refine.ts'
 import {activeHistory,addApplication,focusApplication,projectIndex,replaceApplication,selectApp,sources} from '../project.ts'
 import {makeReview,verifyPacket} from '../review.ts'
 import {findItem,findModel} from '../../projects/model.ts'
+import {begin,choices,openPlace,savePlace,update} from '../trace/trace.ts'
 
 // The operator chooses the only read paths, before waiting for client messages.
 export async function selected({packet,history,project,app,expect,receipt,ticket,
@@ -74,6 +75,22 @@ async function open(initial,loaded,evidence,workspace){
     })
     return {id,revision:brief.revision,step:current,sourceDetails}
   }
+  // Each call has a fresh, isolated context. No trace action publishes workspace state.
+  function trace({app,expected,step=null,place,route=[],queue=[],action}){
+    const {packet:{review}}=read(expected,app)
+    let t=place===undefined?begin(review,step):openPlace(review,step,place)
+    function inspect(a){
+      t=update(t,{...a,via:'assistant'})
+      if(t.error)throw Error(t.error)
+    }
+    if(action)inspect({type:action})
+    for(const key of route)inspect({type:'visit',key})
+    for(const key of queue)inspect({type:'append',key})
+    const {selection}=t.project.view
+    const item=selection&&findItem(review.models,selection)
+    return {id:review.id,app,revision:review.brief.revision,step,selection,item,
+      choices:choices(t),queue:t.queue,place:savePlace(t)}
+  }
   function history({expected,app,step}){
     const h=histories.get(read(expected,app).packet.review.brief.id)
     if(!h)throw Error('Earlier ancestors missing. Open the full history to continue.')
@@ -122,5 +139,5 @@ async function open(initial,loaded,evidence,workspace){
   }
   const complete=id=>histories.has(read(id).packet.review.brief.id)
   return {read,step,propose,create,history,complete,
-    ...workspace?{project:()=>projectIndex(workspace),exportProject,revise}:{}}
+    ...workspace?{project:()=>projectIndex(workspace),exportProject,revise,trace}:{}}
 }

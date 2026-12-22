@@ -1,13 +1,14 @@
 // The host supplies a verified Packet. The review never mounts a Projects session.
-import {useId,useLayoutEffect,useMemo,useReducer,useRef,type ReactNode} from 'react'
+import {useId,useLayoutEffect,useMemo,useReducer,useRef,useState,type ReactNode} from 'react'
 import {ArrowRight,ArrowUpRight,BookOpen,CircleHelp,ClipboardList,
-  CodeXml,Download,GitCompareArrows,Layers3,MessageCircle,UserRound,UsersRound} from 'lucide-react'
+  CodeXml,Download,GitCompareArrows,Layers3,MessageCircle,Orbit,UserRound,UsersRound} from 'lucide-react'
 import type {Active} from '../../projects/host.ts'
-import {findItem,findModel,key} from '../../projects/model.ts'
+import {findItem,findModel,key,type Ref} from '../../projects/model.ts'
 import {Play} from '../../projects/play/Play.tsx'
 import type {Embedding} from './handback.ts'
 import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
 import {ReviewMap} from '../map/ReviewMap.tsx'
+import {TraceDialog} from '../trace/TraceDialog.tsx'
 import {ReviewNote} from './ReviewNote.tsx'
 import {FlowChanges} from './FlowChanges.tsx'
 
@@ -88,7 +89,8 @@ function Summary({review,previous,send}:{review:Review,previous:Review|null,send
     </section>
   </>
 }
-function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
+type Launch={button:HTMLButtonElement,source?:Ref}
+function Flow({review,selected,send,trace}:{review:Review,selected:number,send:Send,trace:(launch:Launch)=>void}){
   const {brief,models}=review
   const step=brief.steps[selected]
   return <div className="mv-flow">
@@ -102,7 +104,7 @@ function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
       {step.sources.map(ref=>{
         const model=findModel(models,ref)!
         const item=findItem(models,ref)!
-        return <details key={key(ref)}>
+        return <div key={key(ref)} className="mv-source"><details>
           <summary><strong>{item.title}</strong><small>{model.title} · Rev {ref.revision} · {item.basis}</small></summary>
           <p>{item.summary}</p>
           <small>{ref.model} · Rev {ref.revision} · {ref.item}</small>
@@ -111,6 +113,10 @@ function Flow({review,selected,send}:{review:Review,selected:number,send:Send}){
           </div>)}
           {!item.evidence.length&&<p>No evidence recorded for this item.</p>}
         </details>
+          <button className="mv-trace" aria-label={'Trace '+item.title} aria-haspopup="dialog"
+            aria-description={ref.model+' · Rev '+ref.revision+' · '+ref.item}
+            onClick={e=>trace({button:e.currentTarget,source:ref})}><Orbit/>Trace</button>
+        </div>
       })}
     </section>}
   </div>
@@ -181,6 +187,7 @@ function Review({packet,example,scenario,embedding}:Props){
   const scope=s.section==='Flow and sources'&&b.steps.length?s.step:s.section==='Changes'?selected:-1
   useLayoutEffect(()=>{embedding?.select?.(b.steps[scope]?.id??null)},[embedding,scope,b])
   const root=useRef<HTMLElement>(null),region=useId()
+  const [launch,trace]=useState<Launch|null>(null)
   const active=useMemo(()=>panel(review),[review])
   const {cmd}=s
   useLayoutEffect(()=>{
@@ -220,6 +227,8 @@ function Review({packet,example,scenario,embedding}:Props){
             aria-current={s.section===section?'page':undefined} onClick={()=>send({type:'section',section})}>{section}</button>)}
         </nav>
         <div className="mv-play">
+          <button className="mv-trace" aria-haspopup="dialog" title="Trace the steps and their evidence"
+            onClick={e=>trace({button:e.currentTarget})}><Orbit/>Trace</button>
           <ReviewMap review={review} step={scope}/>
           <Play s={active} send={()=>{}}/>
           {scenario?.data&&<Play s={panel(scenario.data)} send={()=>{}} scenario={scenario}/>}
@@ -227,7 +236,7 @@ function Review({packet,example,scenario,embedding}:Props){
       </div>
       <div id={region} className="mv-section" key={s.section}>
         {s.section==='Overview'&&<Summary review={review} previous={previous} send={send}/>}
-        {s.section==='Flow and sources'&&<Flow review={review} selected={s.step} send={send}/>}
+        {s.section==='Flow and sources'&&<Flow review={review} selected={s.step} send={send} trace={trace}/>}
         {s.section==='Changes'&&previous&&<Changes review={review} previous={previous}/>}
         {s.section==='Builder proposal'&&<Proposal review={review}/>}
       </div>
@@ -241,5 +250,6 @@ function Review({packet,example,scenario,embedding}:Props){
         <span role="status">{s.notice}</span>
       </div>
     </div>
+    {launch&&<TraceDialog review={review} step={b.steps[scope]?.id??null} {...launch} close={()=>trace(null)}/>}
   </main>
 }

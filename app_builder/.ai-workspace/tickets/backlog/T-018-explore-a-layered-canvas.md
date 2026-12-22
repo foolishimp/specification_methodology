@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:23+11:00 |
 | created_at | 2026-12-22T17:42:23+11:00 |
-| updated_at | 2026-12-22T18:25:00+11:00 |
+| updated_at | 2026-12-22T18:50:32+11:00 |
 
 ## Can I change perspective without losing my place?
 
@@ -39,3 +39,5 @@ Discussion only. Execution stays `drafted`. Goals, intent, Product, requirements
 Open [The way back](../../../examples/self-evolution/canvas-study.html) locally. On Oil and power, A and B reach the same credit rule from steps with the same ID. A single return address per source loses an origin. The [existing viewer checks](../../../examples/self-evolution/SOURCES.md#revision-5) recovered the right link for both visits. Closing the map discarded the temporary trail.
 
 Propose temporary visits by default and an explicit choice to save a place. Ask a modeller to locate the source and return unaided by the direct list and the layered route with a paused event. Bring the first drift in selection, focus or time to Jim before choosing a route. The Writer checked layout at ten Chromium widths and six WebKit widths between 320 and 1440 px. No clipping, overlapping SVG labels or horizontal overflow was observed. Usability and accessibility still need evaluation.
+
+The [T-022 follow-up](T-022-trace-a-review-without-effects.md) compares direct jumps with cinematic movement on the same path, including an explicit way to carry a visit between sessions.

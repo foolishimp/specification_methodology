@@ -2,6 +2,7 @@ import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js'
 import {getUiCapability,registerAppResource,registerAppTool,RESOURCE_MIME_TYPE} from '@modelcontextprotocol/ext-apps/server'
 import {z} from 'zod'
 import {Brief} from '../review.ts'
+import {Ref,Item} from '../../projects/model.ts'
 import {Correction} from '../history.ts'
 
 export const uri='ui://multiverse/review.html'
@@ -54,6 +55,28 @@ export function reviewServer(session,html){
       return message(data,[data.name+' · '+(data.active??'No active application'),
         ...data.applications.map(a=>a.title+' · '+a.id+' · '+a.revision+' · '+a.current),
         ...data.sources.map(m=>m.title+' · '+m.id+' · '+m.revision+' · '+m.consumers.length+' uses')].join('\n'))
+    })
+    const key=text.max(4096)
+    const choice=z.strictObject({key,origin:Ref.nullable(),ref:Ref,title:text,label:text,
+      problem:text.nullable(),direction:z.enum(['in','out','step']),
+      kind:z.enum(['relation','input','evidence','step']),input:text.optional()})
+    server.registerTool('multiverse_trace',{
+      description:'Inspect one exact review without changing it. Start from a step ID or omit it for the application. '+
+        'To continue, supply the same app, review, opening step and returned place. Optionally take one queue action or go back, '+
+        'follow route keys in order, then preview sibling inspections with queue keys. Use the exact keys from choices.',
+      annotations:readOnly,
+      inputSchema:z.strictObject({app:text,expected:id,step:text.nullable().optional(),place:text.max(262144).optional(),
+        action:z.enum(['next','cancel','back']).optional(),route:z.array(key).max(16).optional(),queue:z.array(key).max(8).optional()}),
+      outputSchema:z.strictObject({id,app:text,revision:text,step:text.nullable(),selection:Ref.nullable(),item:Item.nullable(),
+        choices:z.array(choice),queue:z.array(choice),place:text})
+    },args=>{
+      const data=session.trace(args)
+      return message(data,[data.app+' · Revision '+data.revision+' · '+data.id,
+        ...data.item?[data.item.title+' · '+JSON.stringify(data.selection),data.item.summary,
+          ...data.item.evidence.map(e=>e.title+' · '+e.source+' · '+e.detail)]:['Application overview'],
+        ...data.choices.map(c=>c.direction+' · '+c.label+' · '+c.title+' · '+JSON.stringify(c.ref)+
+          (c.problem?' · '+c.problem:' · Key '+c.key)),
+        'Queued inspections · '+data.queue.length+'. No work was submitted.'].join('\n'))
     })
     server.registerTool('multiverse_export',{
       description:'Return the entire project including all applications, branches, sources and pending notes. Optionally select a reopening point. No files are written.',

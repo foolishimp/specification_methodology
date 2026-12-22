@@ -4,7 +4,7 @@ The [recorded request](../../../examples/embedding/ticket.md) proposes an embedd
 
 ## Who chooses the subject
 
-An operator starts the [stdio server](../code/executive/mcp/server.mjs) on a named packet or history or explicitly chooses the packaged example. The server reconstructs that packet, checks an optional expected digest and verifies any supplied [Builder observation](../../../examples/embedding/receipt.json) against the proposal and ticket bytes. A mismatch stops startup. Without that pair of records, intake is unavailable. A matching record establishes an earlier backlog entry. It cannot establish current board status, execution or approval.
+An operator starts the [stdio server](../code/executive/mcp/server.mjs) on a named project, packet or history or explicitly chooses the packaged example. The server reconstructs that packet, checks an optional expected digest and verifies any supplied [Builder observation](../../../examples/embedding/receipt.json) against the proposal and ticket bytes. A mismatch stops startup. Without that pair of records, intake is unavailable. A matching record establishes an earlier backlog entry. It cannot establish current board status, execution or approval.
 
 The assistant can read the selected review, name a step, propose an edit and return the exact new packet to its host. Each call is confined to this session. The tools accept no disk paths, workspace selectors, credentials or executable code. Text in the brief or source is data. Only the operator can select another stored review by starting another process.
 
@@ -20,6 +20,12 @@ The assistant can read the selected review, name a step, propose an edit and ret
 | `multiverse_create` | A first `brief` | A new proposal, optionally using exact publications already selected by the operator |
 
 The review engine supplies the same native model and project in the viewer, CLI and tools. Keep generated packets in memory for explicit readback by full digest. Refuse disputed reuse of a revision. An earlier receipt stays with its own identity. Keep the history through a deliberate host export before disconnecting. A packet alone carries at most one predecessor. There is no Builder command in the tool set.
+
+## Read-only project trace
+
+In project mode, [`multiverse_trace`](../code/executive/mcp/tools.mjs) binds `app`, the full `expected` review ID and the opening `step` or application overview. Each [call](../code/executive/mcp/session.mjs) starts fresh or restores the supplied `place` with the [Trace reducer](REVIEW_MAP.md#trace-an-inspection). Process an optional `action` (`back`, `next` or `cancel`), then up to 16 ordered `route` keys and finally preview up to eight sibling `queue` keys. Use only exact keys from available choices. A title alone cannot distinguish two incoming links.
+
+Return the selection, record and evidence when present, choices, queue and updated place. The caller carries the place separately from any project export. A failed [inspection](../tests/executive-mcp.mjs) cannot publish a partial visit. The [kit guide](../code/executive/README.md#trace-evidence) describes the browser handoff.
 
 ## Optional display
 

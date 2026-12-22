@@ -106,6 +106,8 @@ The [T-012 record](../../../examples/embedding/SOURCES.md) supplies one observed
 
 [T-015](../../../.ai-workspace/tickets/backlog/T-015-inspect-the-map-from-a-review.md) applies REQ-UX-001 to the [review map](REVIEW_MAP.md). The [browser checks](../tests/executive-review-map.mjs) follow a source and return to the original step for feedback. They cover only the supplied model revisions. No project editing or library access is available in this view.
 
+[T-022](../../../.ai-workspace/tickets/backlog/T-022-trace-a-review-without-effects.md) extends investigation with [Trace](REVIEW_MAP.md#trace-an-inspection). [Browser checks](../tests/executive-trace.mjs) exercise both review surfaces. [Reducer](../tests/executive-trace.test.ts) and [MCP checks](../tests/executive-mcp.mjs) cover exact choices, refusal and portable places. The [policy check](TRACE_POLICY.md) assumes isolation. Wider domain replay, external recovery and unaided trials remain open.
+
 ### Independent observations
 
 Follow [B-001](../../../.ai-workspace/tickets/backlog/B-001-independent-qa-review-1.md) for method and recovery limits, [B-002](../../../.ai-workspace/tickets/backlog/B-002-independent-qa-review-2.md) for ambiguous failures, [B-003](../../../.ai-workspace/tickets/backlog/B-003-independent-qa-review-3.md) for navigation, [B-004](../../../.ai-workspace/tickets/backlog/B-004-independent-qa-review-4.md) for damaged records, test sensitivity and layout and [B-005](../../../.ai-workspace/tickets/backlog/B-005-independent-qa-review-5.md) for library recovery and repeatability. Each verdict applies to its own subject. Independent evaluation of this build remains open.

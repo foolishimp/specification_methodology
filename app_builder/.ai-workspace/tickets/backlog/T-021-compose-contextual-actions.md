@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:56+11:00 |
 | created_at | 2026-12-22T17:42:56+11:00 |
-| updated_at | 2026-12-22T18:25:00+11:00 |
+| updated_at | 2026-12-22T18:50:32+11:00 |
 
 ## What did I ask to happen?
 
@@ -39,3 +39,5 @@ Bring the traces and first mismatch to Jim for a focused follow-up ticket or an 
 Read [the six traces](../../../examples/self-evolution/interaction-study.md#six-paper-traces) and open [revision 5](../../../examples/self-evolution/SOURCES.md#revision-5). [The peer challenge](T-012-conversation-to-next-multiverse.md#peer-challenge) exposed a missed Select. Start on a different step for each attempt. Verify the selected revision and step before Inspect. After a correct selection, Inspect can still fail if moved focus changes its target. Recheck the original link and permission. Stop on a changed premise or ambiguous target.
 
 The current viewer can display both proposed paths and restore the actual visit. It cannot demonstrate the proposed queue. Try [two paper cards](../../../examples/self-evolution/interaction-study.md#smallest-next-experiment) first. Ask the modeller to predict the target and return, then withdraw access in a separate attempt. Bring the first mismatch to Jim before choosing shortcuts or automatic actions.
+
+The [T-022 follow-up](T-022-trace-a-review-without-effects.md) binds the inspection queue to the chosen links. Moving focus cannot retarget a planned visit.

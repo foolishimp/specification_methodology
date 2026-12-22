@@ -50,6 +50,14 @@ label.mv-examples{margin:0 0 0 auto;min-width:0;position:relative;gap:10px;font-
 }
 .mv-play>.pv-scenario{background:var(--surface);color:var(--ink);border-color:var(--button-stroke)}
 .mv-play>button:hover{border-color:var(--accent)}
+.mv-source{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;
+  border-top:1px solid var(--edge);padding:12px 0}
+.mv-detail .mv-source details{border-top:0;padding:0;margin:0}
+.mv-play>.mv-trace,.mv-source .mv-trace{display:inline-flex;gap:6px;padding:7px 11px;font-size:13px;
+  font-weight:600;color:#e5fff9;background:#095955;border:1px solid #136d65;border-radius:8px}
+.mv-trace svg{width:17px;height:17px;color:#84f8df}
+.mv-trace:hover{background:#093e40}
+.mv-play{flex-wrap:wrap;justify-content:flex-end}
 .mv-grid{grid-template-columns:1.41fr 1fr}
 .mv-card,.mv-steps button{
   background:var(--surface);border:1px solid var(--edge);border-radius:15px;
@@ -154,6 +162,12 @@ label.mv-examples{margin:0 0 0 auto;min-width:0;position:relative;gap:10px;font-
   .mv-review-head .btn{padding-inline:10px}
 }
 @media(max-width:560px){
+  .mv-body .mv-actions,.mv-body .mv-play{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}
+  .mv-body .mv-play{margin-top:8px}
+  .mv-review .mv-body .mv-nav nav{grid-row:auto;order:1}
+  .mv-body .mv-section,.mv-body .mv-foot{order:2}
+  .mv-source .mv-trace{padding-inline:8px;font-size:12px}
+  .mv-source summary small{margin-left:0}
   .pv-top:has(.mv-review-link){gap:6px;padding:10px 12px}
   .mv-review-link{padding:6px 9px;font-size:13px}
   .mv-review-head .brand{display:none}

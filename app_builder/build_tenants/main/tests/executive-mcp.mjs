@@ -327,3 +327,41 @@ test('A project client can turn a fourth requirement into a mixed flow and revis
   assert.equal((await get(after,'review',{expected:original.id})).packet.review.brief.steps.length,0)
   assert.deepEqual((await get(after,'export')).applications[3].reviews[1].brief.questions,brief.questions)
 })
+
+test('Project Trace follows pinned evidence across both subjects, without exposing another application or changing a project',async t=>{
+  const dir=scratch(t)
+  const input=read(resolve('../../examples/self-evolution/challenge-project.json'))
+  const project=JSON.parse(input)
+  writeFileSync(join(dir,'project.json'),input)
+  const c=await open(t,dir,['--project','project.json'])
+  const tool=(await c.listTools()).tools.find(tool=>tool.name==='multiverse_trace')
+  assert.equal(tool.annotations.readOnlyHint,true)
+  const files=readdirSync(dir)
+  for(const [app,step,items] of [['parallel-upgrades','replay',['H','replay','proof']],['delivery-review','adjust',['credit','batch']]]){
+    const expected=project.applications.find(h=>h.reviews[0].brief.id===app).current
+    const start={app,expected,step}
+    const initial=await get(c,'trace',start)
+    const choices=initial.choices.filter(o=>o.direction==='out'&&o.kind==='evidence')
+    assert.deepEqual(choices.map(o=>o.ref.item),items)
+    for(const choice of choices){
+      const result=await get(c,'trace',{...start,route:[choice.key]})
+      assert.deepEqual(result.selection,choice.ref)
+      assert.ok(result.item.evidence.length)
+      assert.deepEqual(await get(c,'trace',{...start,place:result.place}),result)
+      assert.ok(!JSON.stringify(result).includes(project.applications[0].current))
+    }
+    const preview=await get(c,'trace',{...start,queue:choices.map(o=>o.key)})
+    assert.deepEqual(preview.selection,initial.selection)
+    assert.deepEqual(preview.queue.map(o=>o.ref.item),items)
+    const next=await get(c,'trace',{...start,place:preview.place,action:'next'})
+    assert.deepEqual(next.selection,choices[0].ref)
+    const cancel=await get(c,'trace',{...start,place:next.place,action:'cancel'})
+    assert.equal(cancel.queue.length,0)
+    for(const other of [{app:'one-project'},{step:'missing'},{route:['informed by']},{place:'{'},{path:'file'},
+      {action:'retry'},{place:preview.place,expected:project.applications[0].current}])
+      assert.ok((await call(c,'trace',{...start,...other})).isError)
+    assert.deepEqual(await get(c,'export'),project)
+  }
+  assert.deepEqual(readdirSync(dir),files)
+  assert.equal(read(join(dir,'project.json')),input)
+})

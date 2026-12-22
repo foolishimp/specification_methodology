@@ -31,6 +31,16 @@ For an interactive connection, point a host that supports local stdio MCP server
 
 The tools exchange data over the process's input and output. No account, network service or global installation is included. No client tool can select a file path, submit work or issue an owner answer.
 
+## Trace evidence
+
+In **Flow and sources**, open **Trace** from a step or one of its sources. Follow a named connection in **Direct** or **Cinematic** mode. **Back** retraces your visits. Keep two records and choose **Compare**. **Path** shows where feedback will return when you close Trace.
+
+- **Queue** lets you preview related records from one starting point. Use **Add to queue** or Shift-click a destination. **Next in queue** visits one. **Cancel queue** drops the rest.
+- **Replay** lets you revisit a recorded action. **Try another route** makes a temporary branch. **Discard branch** returns to the original at the fork. **Resume** returns to its latest action.
+- Closing Trace discards the visit. For a handoff, use **Save place** and copy the text privately. Reopen the same review from the same step, paste the text in **Save place** and choose **Restore place**. Keep the project too. The place contains identifiers, titles and actions but cannot supply missing models.
+
+For MCP, start with `--project`. Call `multiverse_trace` with `app`, the full review digest in `expected` and the opening `step` ID. Omit the step to start at the application. Read the returned `choices`. To visit one, repeat those inputs with the returned `place` string and that choice’s exact key in a one-element `route` array. To preview siblings instead, put their keys in `queue`. On the next call supply the latest place and `action` set to `next`, `cancel` or `back`. Each call returns a new place. Use the same text in the viewer. No inspection changes the proposal or submits work.
+
 ## Keep a project
 
 A `multiverse.project/2` file holds complete proposal histories, their pinned publications and any separate `multiverse.model/1` files you add. Empty projects and projects with only world models are valid. The Projects shelf’s older `multiverse.project/1` is a separate record of a visit. It does not contain the source models.

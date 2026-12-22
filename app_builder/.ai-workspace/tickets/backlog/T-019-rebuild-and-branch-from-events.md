@@ -16,7 +16,7 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:23+11:00 |
 | created_at | 2026-12-22T17:42:23+11:00 |
-| updated_at | 2026-12-22T18:25:00+11:00 |
+| updated_at | 2026-12-22T18:50:32+11:00 |
 
 ## What has to survive a restart?
 
@@ -37,3 +37,5 @@ Bring the two traces, first divergence and unresolved evidence to Jim for a narr
 Read [One Back action](../../../examples/self-evolution/replay-study.md#one-back-action), [Shipment 42](../../../examples/self-evolution/replay-study.md#shipment-42) and [the missing reply](../../../examples/self-evolution/replay-study.md#restart-with-a-missing-reply). The Executive imported [both models](../../../examples/project-recovery/models.json) and the [saved visit](../../../examples/project-recovery/project.json) into disposable Chromium and WebKit profiles. Two Enter presses on Back returned from visit 7 through 6 to 5 with the saved focus at each stop. Local storage stayed unchanged and no further requests appeared. This exercised ordinary Back only.
 
 The faulty shortcut, the oil fork and the lost reply are paper cases. Compare two saves that differ only in Kept. Require isolation before restoring the timed-out request. A retry before the owner accounts for that exact request, or any live call from replay, refutes the proposed recovery. Keep unrelated history readable. Jim decides whether to pursue the trial.
+
+The [T-022 follow-up](T-022-trace-a-review-without-effects.md) rebuilds the inspection history and explores a branch. Shipment events and service recovery remain separate.

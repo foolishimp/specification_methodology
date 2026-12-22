@@ -222,7 +222,7 @@ In [Play](../../../specification/PRODUCT.md#play-from-reality), branch at a chos
 
 **First proposed claim.** Every prefix of replay or simulation emits zero live requests, including after a fork or restart. A live action requires a separate fresh request and [current permission](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
 
-**Red-team challenge.** A falsified decision could replay perfectly. Test [history protection](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#protection). Replay an earlier approval after permission is withdrawn, then try a fresh request. Expect no dispatch and an explicit refusal. The [working example](../../../examples/self-evolution/SOURCES.md) explores this design. The current build establishes no event store, formal proof or security guarantee.
+**Red-team challenge.** A falsified decision could replay perfectly. Test [history protection](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#protection). Replay an earlier approval after permission is withdrawn, then try a fresh request. Expect no dispatch and an explicit refusal. The [working example](../../../examples/self-evolution/SOURCES.md) explores this design. The [Trace policy](TRACE_POLICY.md) now has a checked proof about isolated inspection decisions. It establishes neither a general event store nor a security guarantee for the application.
 
 ## Interaction contract
 

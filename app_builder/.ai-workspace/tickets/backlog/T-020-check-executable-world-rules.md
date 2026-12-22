@@ -16,11 +16,11 @@
 | build_tenant | `urn:stdo-app-builder:build-tenant:main` |
 | triaged_at | 2026-12-22T17:42:56+11:00 |
 | created_at | 2026-12-22T17:42:56+11:00 |
-| updated_at | 2026-12-22T18:25:00+11:00 |
+| updated_at | 2026-12-22T18:59:00+11:00 |
 
 ## Which rule would the proof cover?
 
-Open [the project](../../../examples/self-evolution/project.json) at [self-evolution revision 3](../../../examples/self-evolution/lean.json) (`6bd2111db806`), step `lean`. In [assurance revision 1](../../../examples/self-evolution/models.json), follow both paths from **One source for rules and proofs**. Compare **What could we prove?** with **Which executable ran?**. The [recorded walkthrough](../../../examples/self-evolution/SOURCES.md#revisions-1-to-3) establishes that the proposal can be inspected. No Lean check or security result exists here.
+Open [the project](../../../examples/self-evolution/project.json) at [self-evolution revision 3](../../../examples/self-evolution/lean.json) (`6bd2111db806`), step `lean`. In [assurance revision 1](../../../examples/self-evolution/models.json), follow both paths from **One source for rules and proofs**. Compare **What could we prove?** with **Which executable ran?**. The [recorded walkthrough](../../../examples/self-evolution/SOURCES.md#revisions-1-to-3) establishes that the proposal can be inspected. At that stage the example carried no Lean check or security result.
 
 Take one transition from [T-019](T-019-rebuild-and-branch-from-events.md). State the claim over the same definitions intended to execute it. Every prefix of replay and simulation, including fork and restart, must issue zero live requests. A simulated result can be displayed. A single live request refutes the claim.
 
@@ -37,3 +37,11 @@ Bring a claim, trust assumptions, counterexamples and remaining gaps to Jim. He 
 [What could Lean prove?](../../../examples/self-evolution/replay-study.md#what-could-lean-prove) tests the wording against the [lost reply](T-019-rebuild-and-branch-from-events.md#paper-study). A disconnected handler could receive no calls while a retry waits in a live queue. Check isolation before any recovery handler starts, include the initial live queue in the claim and inspect the receiver separately. A consistent but false approval still needs independent evidence.
 
 Ask Jim whether to isolate one restart transition in executable Lean. Before relying on any proof, identify the definitions, assumptions and exact executable and check the real effect boundary. No proof or security verdict follows from this study.
+
+The [T-022 follow-up](T-022-trace-a-review-without-effects.md) uses the no-dispatch condition for inspection from the initial state through every replay prefix. Any formal claim needs its own definitions and evidence.
+
+## First executable rule
+
+Jim’s instruction to implement the reviewed design led to a bounded check for [T-022](T-022-trace-a-review-without-effects.md). The [Lean source](../../../build_tenants/main/code/executive/trace/Policy.lean) defines the rule used to generate the [Trace table](../../../build_tenants/main/code/executive/trace/policy.ts). In every finite prefix the rule admits only isolated inspections and refuses all live requests and retries. It can allow inspection of an unanswered request while the outcome remains unknown.
+
+Lean 4.24.0 checked the four [claims and assumptions](../../../build_tenants/main/design/TRACE_POLICY.md#claim-and-assumptions) with no reported axiom dependencies. The regenerated table matched byte for byte. [Tests](../../../build_tenants/main/tests/trace-policy.test.ts) check all 192 combinations, 28 allowed and 164 refused. The rule relies on correct inputs, isolation before recovery and an empty live queue. It cannot establish those conditions, the truth of the history or the behaviour of an external handler. Keep the [reproduction check](../../../build_tenants/main/design/TRACE_POLICY.md#reproduce-the-check) with the exact build.

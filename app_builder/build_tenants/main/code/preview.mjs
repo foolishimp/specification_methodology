@@ -25,7 +25,7 @@ const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-l
 const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
   'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
   'code/projects/trail/style.css','code/projects/feedback/style.css','code/projects/play/style.css',
-  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+  'code/projects/play/scenario-run.css','code/projects/compare/style.css','code/executive/ui/style.css','code/executive/map/style.css','code/executive/trace/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">

@@ -18,14 +18,14 @@
       "050264864308cccf work-from-a-stable-multiverse"
     ],
     "build_tenants/main/code/executive/SKILL.md": [
-      "6d97cd13110815c9 continue-a-project",
+      "6c16bcfad6929560 continue-a-project",
       "0b660701e4166afd make-a-proposal",
       "51eea2dce1a8f0fd start-or-resume",
       "0b660701e4166afd when-the-host-already-offers-multiverse-tools"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "d6600334c5a3616a canvas-authoring",
-      "3e7ab43b867e6f4c conversation-and-successor-review",
+      "b6dec1f5a64edff5 conversation-and-successor-review",
       "66104c58471e7c9f independent-observations",
       "89565a3262361ca4 interactions",
       "d84782b2e0a58fc1 local-test-ticket",
@@ -41,7 +41,7 @@
       "34537735293c860f conversation-and-successor-review",
       "666046498dd26ded design",
       "c1cd2ea1bfe2205a embedded-review",
-      "715d07a01416d9e7 event-sourcing-in-multiverse",
+      "dc06ab571afae937 event-sourcing-in-multiverse",
       "0e30fe5cd6ae79f7 explore-the-g7-example",
       "c1dcd0a0ec3a056c interaction-contract",
       "621d44e4fa157295 local-g7-ticket-handoff",
@@ -62,6 +62,7 @@
       "4daae1581bf9d40b a-multiverse-review-inside-an-assistant",
       "284a3d19b19de965 check-the-successor",
       "d36053f774c6fb68 history-across-sessions",
+      "fa311f068788920b read-only-project-trace",
       "90cd4d660cc965a6 who-chooses-the-subject"
     ],
     "build_tenants/main/design/ONE_PROJECT.md": [
@@ -73,12 +74,21 @@
     ],
     "build_tenants/main/design/REVIEW_MAP.md": [
       "ebcd4887e3e0f8f7 inspect-a-proposal-on-the-map",
-      "828fabe06755ca16 proof"
+      "828fabe06755ca16 proof",
+      "8d66f840f53a342e selection-and-recovery",
+      "a5fe9f495904c4bc trace-an-inspection"
+    ],
+    "build_tenants/main/design/TRACE_POLICY.md": [
+      "5ff237cee6d653b8 claim-and-assumptions",
+      "b76dfe8da9852d72 contract",
+      "35e800635f8433db from-the-rule-to-trace",
+      "190e84e9b37fdf01 where-reliance-ends",
+      "6903863fc14af1de which-trace-actions-can-run"
     ],
     "build_tenants/main/tests/README.md": [
       "54a8dc67509a5cde project-review",
       "0e9a130a0c26cbf6 scoring-key-for-the-observer",
-      "8a8d04a2ce131339 test-trace",
+      "a87829b0d1e426db test-trace",
       "bc79163caf458514 tests"
     ],
     "specification/GOALS.md": [
@@ -212,6 +222,7 @@
       "keep-a-revision",
       "package-a-development-copy",
       "resume-a-history",
+      "trace-evidence",
       "try-the-supplied-briefs",
       "use-an-existing-mcp-host",
       "work-from-a-stable-multiverse",
@@ -289,6 +300,7 @@
       "check-the-successor",
       "history-across-sessions",
       "optional-display",
+      "read-only-project-trace",
       "tool-contract",
       "who-chooses-the-subject"
     ],
@@ -303,7 +315,17 @@
       "boundary",
       "enter-and-return",
       "inspect-a-proposal-on-the-map",
-      "proof"
+      "proof",
+      "selection-and-recovery",
+      "trace-an-inspection"
+    ],
+    "build_tenants/main/design/TRACE_POLICY.md": [
+      "claim-and-assumptions",
+      "contract",
+      "from-the-rule-to-trace",
+      "reproduce-the-check",
+      "where-reliance-ends",
+      "which-trace-actions-can-run"
     ],
     "build_tenants/main/tests/README.md": [
       "project-review",
