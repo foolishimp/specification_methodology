@@ -1,0 +1,365 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "workstreams",
+    "revision": "1",
+    "title": "Work streams",
+    "owner": "Multiverse",
+    "summary": "Nine proposed design streams can start independently. Arrows show selected exchanges. Each stream has its own example and a check to run with others.",
+    "items": [
+      {
+        "id": "A",
+        "title": "A · Navigation",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In A Project state and navigation, supply the saved visit at “Missing evidence”. Which item, view and keyboard focus should return when someone goes back?",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "In Project recovery, reopen without the models. Restore the exact revision and intended focus.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · A Project state and navigation"
+          },
+          {
+            "title": "What to return",
+            "detail": "Project references, saved visits and navigation actions for B and H.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · A Project state and navigation"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Restoring focus in a rendered view needs B’s named targets.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · A Project state and navigation"
+          },
+          {
+            "title": "First joint check",
+            "detail": "A supplies the saved Project recovery visit at Missing evidence. C traces the scripted observation to A shortcut for Back. E keeps that proposal unadopted.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "B · Canvas & skins",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In B Canvas and skins, compare two ways back from “Missing evidence”. Direct Back is a hypothesis. Would the existing action and a keyboard shortcut restore the same view and focus?",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "Sketch the oil scene with and without icons. Keep the operator identifiable by keyboard and text.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · B Canvas and skins"
+          },
+          {
+            "title": "What to return",
+            "detail": "Map, list, focus targets and skins for A and H.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · B Canvas and skins"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Saving a skin needs A’s view. Icons need stable category IDs from the source. Pausing needs H’s event.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · B Canvas and skins"
+          },
+          {
+            "title": "First joint check",
+            "detail": "B offers the existing action and a proposed keyboard route. H compares both from the same visit. Each returns to Open the project, focuses can reveal, restores the view, removes one visit and starts no work.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check"
+          },
+          {
+            "title": "Reading the map",
+            "detail": "Arrows show examples of what streams exchange. All nine can begin design independently with small examples.",
+            "source": "app_builder/specification/WORKSTREAMS.md · Proposed split · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "C · Evidence",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In C Evidence and induction, trace the five Tab presses behind “A shortcut for Back”. The script cannot tell us how hard people find that route.",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "From the keyboard observations, recover five Tab presses on one route. Leave human difficulty unknown.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · C Evidence and induction"
+          },
+          {
+            "title": "What to return",
+            "detail": "Sourced observations and candidate interpretations for D and E.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · C Evidence and induction"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Attaching the interpretation to a saved subject needs A’s exact reference.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · C Evidence and induction"
+          },
+          {
+            "title": "First joint check",
+            "detail": "A supplies the saved Project recovery visit at Missing evidence. C traces the scripted observation to A shortcut for Back. E keeps that proposal unadopted.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "title": "D · Composition",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In D Model composition, connect operations across model revisions. Name both ends and check units and input roles. Matching labels alone cannot establish a binding.",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "In G7, remove the fixing. Withhold the amount and preserve the due date.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · D Model composition"
+          },
+          {
+            "title": "What to return",
+            "detail": "Explicit operation bindings and composed flows for G and H.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · D Model composition"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Connecting a saved project to operations needs A’s pins and verified source contracts.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · D Model composition"
+          },
+          {
+            "title": "On paper, in parallel",
+            "detail": "Take fixed copies of E’s oil deal term and separate location rule, plus H’s sample trace. D binds the flow, F checks the calculation, G compares service locations and I refuses the prohibited location without submitting anything. This needs neither a new interface nor a shortcut decision.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "title": "E · Constraints",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In E Requirements and constraints, keep “A shortcut for Back” as a proposal. What evidence would support adopting it? Understanding and Discovery still need unaided trials.",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "In the oil case, change the cutoff event from transfer to acceptance. Remove the term and withhold the verdict.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · E Requirements and constraints"
+          },
+          {
+            "title": "What to return",
+            "detail": "Revisioned obligations, scope and conflicts for G and I.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · E Requirements and constraints"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Tracing a recovered rule needs C’s evidence. Applying it to steps needs D’s flow.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · E Requirements and constraints"
+          },
+          {
+            "title": "First joint check",
+            "detail": "A supplies the saved Project recovery visit at Missing evidence. C traces the scripted observation to A shortcut for Back. E keeps that proposal unadopted.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "F",
+        "title": "F · Calculus",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In F Computational calculus, test a calculation against permitted patterns and cost assumptions. What happens if a middle result lacks a price?",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "Apply map to three confirmations. Keep a missing price in the middle result.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · F Computational calculus"
+          },
+          {
+            "title": "What to return",
+            "detail": "Permitted patterns, laws and cost assumptions for G.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · F Computational calculus"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Checking actual business functions and bounds needs D’s operations and E’s constraints.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · F Computational calculus"
+          },
+          {
+            "title": "On paper, in parallel",
+            "detail": "Take fixed copies of E’s oil deal term and separate location rule, plus H’s sample trace. D binds the flow, F checks the calculation, G compares service locations and I refuses the prohibited location without submitting anything. This needs neither a new interface nor a shortcut decision.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "G",
+        "title": "G · Realisation",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In G Realisation, compare two technical choices for the same flow. Which choice respects the location rule as well as producing the right result?",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "Compare two stacks. Reject a prohibited service location even if the result matches.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · G Realisation"
+          },
+          {
+            "title": "What to return",
+            "detail": "Alternative blueprints and handovers for H and I.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · G Realisation"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Selecting parts for a real flow needs D’s bindings, E’s limits and F’s permitted choices.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · G Realisation"
+          },
+          {
+            "title": "On paper, in parallel",
+            "detail": "Take fixed copies of E’s oil deal term and separate location rule, plus H’s sample trace. D binds the flow, F checks the calculation, G compares service locations and I refuses the prohibited location without submitting anything. This needs neither a new interface nor a shortcut decision.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "H",
+        "title": "H · Play & replay",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In H Play and replay, compare both routes back from the same saved visit. If one skips a visit, where do the traces first differ?",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "Pause at 18:00. Hide the 18:07 entry from the reviewer. Move entry to 17:57 in a copy and leave acceptance open.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · H Play and replay"
+          },
+          {
+            "title": "What to return",
+            "detail": "Bounded event traces, branches and first divergence for B and I.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · H Play and replay"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Comparing a realised flow with history needs G’s blueprint and C’s permitted observations.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · H Play and replay"
+          },
+          {
+            "title": "First joint check",
+            "detail": "B offers the existing action and a proposed keyboard route. H compares both from the same visit. Each returns to Open the project, focuses can reveal, restores the view, removes one visit and starts no work.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check"
+          },
+          {
+            "title": "If a visit is skipped",
+            "detail": "Give H a trace that skips a visit. Flag the first mismatch. Repeat on a different trail, taking the expected destination from the prior visit each time.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      },
+      {
+        "id": "I",
+        "title": "I · Feedback",
+        "kind": "Proposed stream",
+        "basis": "interpreted",
+        "summary": "In I Build and feedback, review the proposed work and recover a lost reply. The paper exercise stops before submission. Live work needs separate authority.",
+        "evidence": [
+          {
+            "title": "Try independently",
+            "detail": "With sample receipts, lose a reply. Recover the same work or stop unresolved.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · I Build and feedback"
+          },
+          {
+            "title": "What to return",
+            "detail": "Review package, submission checks and receipt history for the owner and C.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · I Build and feedback"
+          },
+          {
+            "title": "What needs integration",
+            "detail": "Review needs E’s checks, G’s deliverables and H’s matching run. Live submission needs separate authority.",
+            "source": "app_builder/specification/WORKSTREAMS.md · What each stream owns · I Build and feedback"
+          },
+          {
+            "title": "On paper, in parallel",
+            "detail": "Take fixed copies of E’s oil deal term and separate location rule, plus H’s sample trace. D binds the flow, F checks the calculation, G compares service locations and I refuses the prohibited location without submitting anything. This needs neither a new interface nor a shortcut decision.",
+            "source": "app_builder/specification/WORKSTREAMS.md · First joint check · SHA-256 ca7d3f27c2a3c2380cee83294da9e96dce453ef50aed310f94e979494c8323c8"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "B",
+        "kind": "relation",
+        "label": "names targets",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "A"
+        }
+      },
+      {
+        "from": "B",
+        "kind": "relation",
+        "label": "shows routes",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "H"
+        }
+      },
+      {
+        "from": "A",
+        "kind": "relation",
+        "label": "pins subject",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "C"
+        }
+      },
+      {
+        "from": "A",
+        "kind": "relation",
+        "label": "pins revisions",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "D"
+        }
+      },
+      {
+        "from": "C",
+        "kind": "relation",
+        "label": "sends evidence",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "E"
+        }
+      },
+      {
+        "from": "D",
+        "kind": "relation",
+        "label": "supplies steps",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "F"
+        }
+      },
+      {
+        "from": "D",
+        "kind": "relation",
+        "label": "binds flow",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "G"
+        }
+      },
+      {
+        "from": "H",
+        "kind": "relation",
+        "label": "shares run",
+        "to": {
+          "model": "workstreams",
+          "revision": "1",
+          "item": "I"
+        }
+      }
+    ]
+  }
+]
