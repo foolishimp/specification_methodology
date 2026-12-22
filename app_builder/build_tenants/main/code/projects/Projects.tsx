@@ -13,6 +13,7 @@ import {Starters} from './starters/Starters.tsx'
 import {forProject} from './starters/catalogue.ts'
 import {Trail} from './trail/Trail.tsx'
 import {Feedback} from './feedback/Feedback.tsx'
+import {Play} from './play/Play.tsx'
 
 type Props={s:Host,send:Dispatch}
 const count=(n:number,word:string)=>n+' '+word+(n===1?'':'s')
@@ -187,6 +188,7 @@ function Toolbar({s,send}:Panel){
         <button className="pv-plain" aria-label="Show trail" title="Show trail" onClick={()=>send({type:'dialog',dialog:'trail'})}>
           <History/>Trail · {project.trail.length}
         </button>
+        <Play s={s} send={send}/>
       </div>
       <div className="pv-search">
         <Search/>
@@ -243,7 +245,7 @@ export function Projects(boundary:Boundary){
   const {s,send}=useProjects(boundary)
   const active=s.project&&{...s,project:s.project}
   return <div className={'pv'+(active?.project.members.length?' pv-open':'')} onFocusCapture={e=>{
-    if(e.target.closest('dialog.pv-feedback-dialog'))return
+    if(e.target.closest('dialog.pv-feedback-dialog,dialog.pv-play-dialog'))return
     const place=e.target.dataset.place
     if(place&&place!==s.place)send({type:'focused',place})
   }}>

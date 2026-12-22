@@ -1,18 +1,29 @@
-import {useLayoutEffect,useReducer,useRef} from 'react'
+import {useLayoutEffect,useReducer,useRef,useSyncExternalStore} from 'react'
 import {Check,Copy,MessageSquareText,TextSelect,X} from 'lucide-react'
 import type {Host} from '../host.ts'
-import {context,empty,preview,update,type Draft} from './note.ts'
+import {context,empty,preview,update,type Draft,type ReplayNote} from './note.ts'
 
-// A single tab-local draft survives a Projects remount. No browser storage.
+// Both launchers share one draft in this tab. Only the open dialog edits it.
 let retained:Draft|null=null
+const subscribers=new Set<()=>void>()
+function subscribe(notify:()=>void){
+  subscribers.add(notify)
+  return ()=>{subscribers.delete(notify)}
+}
+const read=()=>retained
 
 function useNote(){
-  const [state,send]=useReducer(update,empty,start=>({...start,draft:retained}))
+  const [state,send]=useReducer(update,empty)
+  const saved=useSyncExternalStore(subscribe,read)
   const button=useRef<HTMLButtonElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   const note=useRef<HTMLTextAreaElement>(null)
   const text=useRef<HTMLTextAreaElement>(null)
-  useLayoutEffect(()=>{retained=state.draft?.note?state.draft:null},[state.draft])
+  useLayoutEffect(()=>{
+    if(!state.here)return
+    retained=state.draft?.note?state.draft:null
+    subscribers.forEach(notify=>notify())
+  },[state.here,state.draft])
   useLayoutEffect(()=>{
     const cmd=state.cmd
     if(!cmd)return
@@ -28,11 +39,11 @@ function useNote(){
       }
     }
   },[state.cmd])
-  function open(s:Host){
+  function open(s:Host,replay?:ReplayNote){
     const build=document.querySelector('meta[name="multiverse-build"]')?.getAttribute('content')??null
-    send({type:'open',here:context(s,build)})
+    send({type:'open',here:context(s,build,replay),resume:saved})
   }
-  return {state,send,button,dialog,note,text,open}
+  return {state,send,button,dialog,note,text,open,saved}
 }
 
 const status={
@@ -40,17 +51,17 @@ const status={
   manual:'Copy manually from the selected preview.',selected:'Text selected. Use your device’s Copy command.'
 }
 
-export function Feedback({s}:{s:Host}){
-  const {state:{draft,here,outcome},send,button,dialog,note,text,open}=useNote()
+export function Feedback({s,replay,pause}:{s:Host,replay?:ReplayNote,pause?:()=>void}){
+  const {state:{draft,here,outcome},send,button,dialog,note,text,open,saved}=useNote()
   const close=()=>send({type:'close'})
   return <>
     <button ref={button} className="pv-feedback" aria-label="Feedback" aria-haspopup="dialog"
-      title={draft?.note?'Feedback · Resume draft':'Feedback'} onClick={()=>open(s)}>
+      title={saved?'Feedback · Resume draft':'Feedback'} onClick={()=>{pause?.();open(s,replay)}}>
       <MessageSquareText aria-hidden="true"/><span>Feedback</span>
-      {draft?.note&&<i aria-hidden="true"/>}
+      {saved&&<i aria-hidden="true"/>}
     </button>
     {here&&draft&&<dialog ref={dialog} className="pv-feedback-dialog" aria-labelledby="pv-feedback-title"
-      onCancel={e=>{e.preventDefault();close()}}
+      onCancel={e=>{e.preventDefault();e.stopPropagation();close()}}
       onKeyDown={e=>{
         if((e.ctrlKey||e.metaKey)&&['s','k'].includes(e.key.toLowerCase()))e.preventDefault()
         e.stopPropagation()

@@ -1,0 +1,18 @@
+.pv-replay-note{min-width:0;font-size:13px;line-height:1.45}
+.pv-compare{min-width:0;padding:13px;background:var(--surface-2);border-radius:12px;overflow-wrap:anywhere}
+.pv-compare-head{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.pv-compare-head svg{width:17px;height:17px;flex:none;color:var(--accent-dark)}
+.pv-compare p{margin:3px 0 0}
+.pv-compare dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.pv-compare dl>div{border:1px solid var(--edge);border-radius:9px;background:var(--surface);padding:10px}
+.pv-compare dt{color:var(--pv-sky);font-weight:600;font-size:12px}
+.pv-compare dl>div+div dt{color:var(--accent-dark)}
+.pv-compare dd{margin:3px 0 0;color:var(--ink)}
+.pv-compare small{display:block;margin-top:3px;font-size:12px}
+.pv-compare .pv-compare-block{color:var(--pv-ochre)}
+.pv-replay-action{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:10px;color:var(--pv-text)}
+.pv-replay-action .pv-feedback{width:auto;padding-inline:10px}
+.pv-replay-action .pv-feedback span{display:inline}
+@media(max-width:560px){
+  .pv-compare dl{grid-template-columns:minmax(0,1fr)}
+}

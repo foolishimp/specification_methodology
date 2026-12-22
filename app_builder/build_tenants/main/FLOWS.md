@@ -1,6 +1,6 @@
 # Upgrade one part of Projects
 
-Open **World Builder → Projects** or go straight to `#projects`. Try all three parts in one investigation.
+Open **World Builder → Projects** or go straight to `#projects`. Try the first three parts in one investigation.
 
 | Owner and ticket | Try it | Module and interface |
 |---|---|---|
@@ -10,11 +10,25 @@ Open **World Builder → Projects** or go straight to `#projects`. Try all three
 
 Review the preview, choose **Copy feedback** and paste into chat yourself. **Clear draft** starts a note at the new visit.
 
+## Try a branch in Play
+
+1. Open a fresh **Project recovery** copy. Choose **Play** beside **Trail**. Use **Next step** or select **5 · Project file only**. On a phone, **Steps** takes you to the list.
+2. Follow **preserves → The saved place**. Steps 1–5 match. Compare step 6 with **Open the project** on the original. Follow **proposal → A shortcut for Back**. Switch between **Original** and **Branch** at step 7. The first difference stays at step 6.
+3. From the branch, open **Feedback** to pause. If an earlier note is present, copy it before clearing it. Write a note, then close Feedback and Play. The project still shows **Missing evidence**. **Back** returns to **Open the project**. The note still identifies the branch.
+
+Play compares destinations by exact revision and item. A shorter route or missing source leaves a separate explanation. Closing Play discards the branch. The trail records visits only. [Simulating real work](../../specification/PRODUCT.md#play-from-reality) remains future work.
+
+| Owner and ticket | Module and interface |
+|---|---|
+| A + H · [T-005 Replay](../../.ai-workspace/tickets/backlog/T-005-replay-a-project-trail.md) | [route.ts](code/projects/play/route.ts) starts a `Replay` with `begin(project)`. `step` applies an action against the catalogue. |
+| B · [T-006 Play controls](../../.ai-workspace/tickets/backlog/T-006-try-another-route.md) | [Play](code/projects/play/Play.tsx) takes a `Panel`, shows visits and choices and cancels timers on pause or close. |
+| C + E · [T-007 Comparison](../../.ai-workspace/tickets/backlog/T-007-compare-project-routes.md) | [Compare](code/projects/compare/Compare.tsx) takes `s`, `replay` and `pause`. It shows the [first difference](code/projects/compare/compare.ts) and shares the Feedback draft. |
+
 ## Return a checked upgrade
 
-Each owner changes their module, style and test pair together. A integrates the [host](code/projects/Projects.tsx), shared navigation, browser effects, stylesheets and test registration. Send A a failing example first if a shared interface needs to change.
+Each owner changes their module and its tests together. A integrates the [host](code/projects/Projects.tsx), shared navigation, browser effects, stylesheets and test registration. Send A a failing example first if a shared interface needs to change.
 
-From `build_tenants/main` with [dependencies and Chromium ready](tests/README.md#tests), build in your own copy and run the pair for your part.
+From `build_tenants/main` with [dependencies and Chromium ready](tests/README.md#tests), build in your own copy and run the checks for your part. The Play pair covers both the route and controls.
 
 ```sh
 unset STDO_G7_SANDBOX
@@ -22,9 +36,11 @@ npm run build
 node --test tests/projects-starters.test.ts tests/projects-starters.mjs
 node --test tests/projects-feedback.test.ts tests/projects-feedback.mjs
 node --test tests/projects-trail.test.ts tests/projects-trail.mjs
+node --test tests/projects-play.test.ts tests/projects-play.mjs
+node --test tests/projects-compare.test.ts tests/projects-compare.mjs
 ```
 
-Return the changed files, build label from Feedback, example, expected and actual result, test results and remaining limits. A runs `node --test tests/projects-upgrade.mjs` on the combined build to check all three parts alongside an earlier project with missing sources. Run `npm test` for the offline suite.
+Return the changed files, build label from Feedback, example, expected and actual result, test results and remaining limits. A runs `node --test tests/projects-upgrade.mjs tests/projects-play-joint.mjs` on the combined build to check missing sources and replay over an earlier project. Run `npm test` for the offline suite.
 
 Before replacing a build, **Save** in the earlier version. Under **Files** export models and project. Import both in that order in a clean profile on the candidate. Reopen the saved visit and compare exact revisions, selection, kept items, view, focus and Back. Keep the previous build and exports if anything differs unexpectedly.
 

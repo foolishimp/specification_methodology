@@ -9,7 +9,8 @@ const files=await build({entryPoints:['code/browser.tsx'],bundle:true,minify:tru
 const font=await readFile('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2','base64')
 const css=(await Promise.all(['code/style.css','code/stack.css','code/explorer.css','code/canvas.css','code/timeline.css',
   'code/world.css','code/world-host.css','code/projects/projects.css','code/projects/starters/style.css',
-  'code/projects/trail/style.css','code/projects/feedback/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
+  'code/projects/trail/style.css','code/projects/feedback/style.css','code/projects/play/style.css',
+  'code/projects/compare/style.css'].map(path=>readFile(path,'utf8')))).join('\n')
 const buildId=createHash('sha256').update(files.outputFiles[0].contents).update(css).update(font,'base64').digest('hex').slice(0,12)
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
