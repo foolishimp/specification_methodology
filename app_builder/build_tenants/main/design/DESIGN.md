@@ -203,6 +203,27 @@ classDiagram
   View --> State : read
 ```
 
+### Event sourcing in Multiverse
+
+| Decision | Scope |
+|---|---|
+| Status: | active · Jim approved event sourcing for Multiverse. Implementation and red-team review remain open. |
+| Implements: | [REQ-BUILD-003](../../../specification/requirements/DELIVERY.md#req-build-003-preserve-project-history) and [REQ-RUN-002](../../../specification/requirements/DELIVERY.md#req-run-002-contain-and-reproduce-experiments) |
+| Derives from: | [Learning through Play](../../../specification/INTENT.md#purpose) and [self-hosting](../../../specification/GOALS.md#towards-self-hosting) |
+| Supersedes: | None |
+| Superseded by: | None |
+| Retained special case: | Existing [project files](ONE_PROJECT.md) carry revisions and selections. Applications modelled here choose their own storage. |
+
+The recorded domain events for each branch are authoritative for that branch. Rebuild its state, snapshots and views from its history under the applicable rule revisions. Append a correction to fix a mistake. Independent worlds can retain their own order. Pointer movements and animation frames need no permanent record.
+
+In [Play](../../../specification/PRODUCT.md#play-from-reality), branch at a chosen event and vary a decision without changing the original. Keep simulated outcomes separate. In [UX replay](#interaction-contract), compare the commands produced from recorded messages without dispatching them. A request alone leaves its outcome unknown.
+
+**Assurance goal.** Use [Lean](https://lean-lang.org/doc/reference/latest/) definitions as executable source for formal world-model rules. Check claims against those same definitions. Name the assumptions and [trusted components](https://lean-lang.org/doc/reference/latest/Axioms/). Check the compiled implementation, input evidence and external effect handlers separately.
+
+**First proposed claim.** Every prefix of replay or simulation emits zero live requests, including after a fork or restart. A live action requires a separate fresh request and [current permission](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
+
+**Red-team challenge.** A falsified decision could replay perfectly. Test [history protection](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#protection). Replay an earlier approval after permission is withdrawn, then try a fresh request. Expect no dispatch and an explicit refusal. The [working example](../../../examples/self-evolution/SOURCES.md) explores this design. The current build establishes no event store, formal proof or security guarantee.
+
 ## Interaction contract
 
 The [UX contract](../../../contracts/ux/REVIEW.md) applies to both workspaces. State describes the current revision, selection, draft, playback and pending work. View projects that state into labelled controls. Msg identifies the interaction or observed outcome. Update determines the next state and ordered commands. Cmd describes a request for an effect. Sub identifies event sources and their lifetimes. The interpreter must return the observed outcome of each effect. If a required carrier or action is missing, withhold the change and show its owner and reason. No exemptions are proposed.

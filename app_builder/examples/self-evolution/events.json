@@ -1,0 +1,146 @@
+{
+  "id": "self-evolution",
+  "revision": "2",
+  "title": "How can Multiverse improve itself safely?",
+  "request": "to safely play and learn, that means i cant break anything, i can saftely do all kinds of things",
+  "interpretation": "Jim approved event sourcing as a foundation for Multiverse. The proposed loop uses the working version to model and challenge its successor.",
+  "outcome": "Learn from a trial, keep the original intact and leave any real change to its owner.",
+  "questions": [
+    "What must a player be free to change, and what must always stay protected?",
+    "Which facts and permissions are needed to reconstruct a decision after a restart?"
+  ],
+  "constraints": [
+    "Discuss the scope and challenge it before implementation.",
+    "A trial cannot commission a build, send a live instruction or replace the original.",
+    "Keep the accepted history. Use new events for corrections and separate branches for experiments.",
+    "Never promote a play branch to live work."
+  ],
+  "checks": [
+    "Try an alternative, leave the trial and inspect the original for changes.",
+    "Rebuild twice from the same permitted events and pinned rules. Compare views and count calls to outside handlers.",
+    "Compare two return routes and two disputed delivery choices. Check the same isolation rule in both cases."
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "title": "Keep a baseline",
+      "kind": "mixed",
+      "owner": "Modeller and Executive",
+      "action": "Use the stable kit to describe one improvement. Retain the original project, inputs and prior observations.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "baseline"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "safety"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": "Separate intent from fact",
+      "kind": "program",
+      "owner": "Proposed event writer",
+      "action": "Check a request against the current revision and authority. Record accepted facts in order. A requested effect stays unconfirmed until there is evidence.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "basis"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "command"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "event"
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "title": "Rebuild the view",
+      "kind": "program",
+      "owner": "Proposed projection",
+      "action": "Use the recorded inputs and pinned rules. Report missing evidence. Rebuild without calling an outside handler.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "view"
+        },
+        {
+          "model": "stdo-ux",
+          "revision": "1",
+          "item": "proof"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Try another choice",
+      "kind": "mixed",
+      "owner": "Modeller and simulator",
+      "action": "Fork at a decision and vary one choice. Simulate responses, inspect what changes and return to the original.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "play"
+        },
+        {
+          "model": "multiverse",
+          "revision": "1",
+          "item": "play"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the two versions",
+      "kind": "mixed",
+      "owner": "Reviewer and test harness",
+      "action": "Compare the stable version with a proposed candidate on the same inputs. Locate the first difference and inspect the receiving side for unintended activity.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "cases"
+        },
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "compare"
+        },
+        {
+          "model": "oil-accounts",
+          "revision": "1",
+          "item": "batch"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Return to the owner",
+      "kind": "human",
+      "owner": "Project owner",
+      "action": "Review the evidence and any gaps. Keep the current version, ask for another proposal or decide separately whether to adopt a reviewed change.",
+      "sources": [
+        {
+          "model": "evolution",
+          "revision": "1",
+          "item": "decision"
+        }
+      ]
+    }
+  ],
+  "proposal": "Model requests, accepted events and the views they produce. Try one change in a copy and feed the comparison back into the next proposal.",
+  "feedback": "event sourcing is fundamental approved\n\nbut it is part of the self evolution we can map this out within multiverse"
+}
