@@ -564,7 +564,10 @@ current names and byte checks still decide whether to keep a live link.
 A page or section can move more than once. Search both snapshots even
 if one address still holds a different version of the page. Consider
 identical copies and matching recorded link units, and missing or changed
-Markdown pages on declared surfaces. A stub can hide a prior location.
+Markdown pages on declared surfaces. If a snapshot records the same
+unit at both the source and an unchanged neighbour, that match alone
+says nothing moved between them. An identical blob still counts.
+A stub can hide a prior location.
 The page that gave up a section may still exist. Retain Git's exact name
 and object ID. Match a heading and the path of its relative link, even
 if other links changed. Each different target found this way holds the

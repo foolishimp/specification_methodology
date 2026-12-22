@@ -367,7 +367,9 @@ occupancy, for a section as well as a page. Include matching blobs,
 matching recorded link units and changed or missing declared Markdown
 pages outside record roots. A page may remain after its section moves.
 Compare Git's blob identity to the text already read to skip unchanged
-neighbours without evidence of a copy. Retain each Git path with its
+neighbours without evidence of a copy. A recorded unit shared with the
+source in the same snapshot cannot alone identify a surviving copy.
+An identical blob still counts. Retain each Git path with its
 object ID, preserving distinct spellings. In the actual candidate text,
 look for the same heading and relative path without relying on position.
 List conflicting earlier targets in `prior_targets` and hold the whole

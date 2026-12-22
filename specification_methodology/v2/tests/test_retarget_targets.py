@@ -982,6 +982,31 @@ class HistoricalDestinations(unittest.TestCase):
                 self.assert_held(b, old, new, f"{REQ}/sub/x.md", str(Path(new).parent / "x.md"),
                                  f"{REQ}/x.md" if place == "intermediate" else None)
 
+    def test_distinct_unchanged_page_sharing_a_link_unit_is_not_a_copy(self):
+        for variant in ("ordinary", "staged", "edited"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                old = b.page("sub/fee.md", "# Fee\n\n[Tax](x.md)\n")
+                b.page("sub/x.md", "# Tax\n")
+                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+                decoy = b.page("other/fee.md", "# Fee\n\nDifferent policy.\n\n[Tax](x.md)\n")
+                b.page("other/x.md", "# Unrelated\n")
+                b.names()
+                setup.committed_pair(b.root)
+                unchanged = (b.root / decoy).read_bytes()
+                b.move(old, OLD)
+                if variant == "staged":
+                    setup.run_git(b.root, "add", "-A", "--", old, OLD)
+                if variant == "edited":
+                    b.page("fee.md", "# Fee\n\nUpdated.\n\n[Tax](x.md)\n")
+                before = setup.tree(b)
+                self.assertEqual(rt.exit_status(rt.retarget(b.definition, old, OLD)), 0)
+                self.assertEqual(setup.tree(b), before)
+                self.assertEqual(rt.exit_status(rt.retarget(b.definition, old, OLD, write=True)), 0)
+                self.assertIn("](sub/x.md)", (b.root / OLD).read_text())
+                self.assertIn("](fee.md)", (b.root / RATES).read_text())
+                self.assertEqual((b.root / decoy).read_bytes(), unchanged)
+
     def test_intermediate_copy_stub_or_staged_page(self):
         for variant in ("copy", "copy and edit", "stub", "index", "replacement"):
             with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:

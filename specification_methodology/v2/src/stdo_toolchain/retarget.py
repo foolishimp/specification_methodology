@@ -1063,10 +1063,15 @@ class _History:
         for revision, entry in ((self.head, self.entry), (None, self.staged)):
             if revision == "":
                 continue
-            # A recorded location and an exact blob remain useful for files outside
-            # the current Markdown surfaces. Only the actual Git link unit can veto.
-            recorded = {path for path, past in self.witness(entry(names)).items()
-                        if any(units.get(key) == value for key, value in past.items())}
+            # An unchanged neighbour can have the same heading and links
+            # as the source. A recorded unit is evidence of a possible copy
+            # only if that snapshot no longer places it at the source too.
+            # Exact copies and pages that changed are checked independently.
+            witness = self.witness(entry(names))
+            original = witness.get(rb._shown(self.old, self.root), {})
+            recorded = {path for path, past in witness.items()
+                        if any(units.get(key) == value and original.get(key) != value
+                               for key, value in past.items())}
             search = _SourceSearch(bound, pages, page, blob, recorded)
             found = search.candidates(revision)
             if revision is None:
