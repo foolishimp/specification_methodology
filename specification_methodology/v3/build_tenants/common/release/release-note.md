@@ -1,15 +1,18 @@
-# STDO 3.3.3
+# STDO 3.3.4
 
 Kind: release note
 
-The manager checks more evidence before rewriting a moved page's
-relative links. It can stop a move that would silently redirect a link,
-including after a second move, a prose edit or a partial restore.
+A moved link can open the wrong file even when the reference check passes.
+The manager now looks for conflicting destinations after links are inserted
+or removed, a page is copied or moved again, or a section moves between
+existing pages. A tracked folder can also supply evidence of a different
+destination. If the evidence conflicts, `stdo retarget` holds the whole
+plan for you to inspect. The standards and frame rules are unchanged.
 
-The native tag is `specification_methodology/v3.3.3`, profile `stable-v1`.
+The native tag is `specification_methodology/v3.3.4`, profile `stable-v1`.
 Its predecessor and the Method used to build it are
-`specification_methodology/v3.3.2`, native commit
-`4214b0ff9d992ad54a66c28c53e71756e462e8f9`. The construction basis
+`specification_methodology/v3.3.3`, native commit
+`1153110f91b5c43f37572524e627c455d3467745`. The construction basis
 does not select a version for an existing Product. Verify the installed
 manifest against the exact release assets before adopting this cut.
 
@@ -25,12 +28,20 @@ original links. It needs no receipt. An optional
 `--from-record` must match the old page's entry and cannot establish
 freshness or settle a target conflict.
 
-If the link can refer to another file in Git, the manager can hold the
-whole plan. It compares the paths and objects Git records, including
-different spellings of accented names. When both endpoints are missing
-in a snapshot, it can also find the same link on a missing tracked
-Markdown page despite edits to other text. Review the earlier targets
-listed in `prior_targets` and inspect the actual files before deciding.
+The manager checks the latest commit and staging area. Even a stub at
+an old path or a surviving copy at an intermediate path can matter.
+For example, a link to `x.md` on a page moved out of `sub/` and then into
+`other/` might refer to `sub/x.md`, `x.md` or `other/x.md`. Compare all
+three and any earlier locations shown in `prior_targets`. Verify the
+actual path spellings, including accented filenames. An unrelated,
+unchanged page with the same heading and link alone does not establish
+a copy. An identical page can still cause a hold.
+
+For a section move, compare the links under its heading in each page.
+For a folder link, look for tracked files inside the folder even if it is
+missing from the working tree. A rooted link such as `/specification/PRODUCT.md`
+stays rooted during a relative link repair. Check it separately and correct
+it by hand if reported.
 
 For a plain move already committed, preview it in a full clone. An
 unchanged page moved alone in the latest commit can be recognised when
@@ -39,8 +50,8 @@ A shallow clone, a changed link or a conflicting target can require a
 manual correction. These checks cover selected Git snapshots. They
 cannot recover every earlier version or infer the author's choice.
 
-If a partial restore erases all evidence of an
-uncommitted choice and its target disappears, the files can look exactly
+If a partial restore erases all evidence of an uncommitted choice and
+its target disappears, the files can look exactly
 like a first move. The manager follows the unique committed relationship.
 In preview and write, including JSON, it warns beside each rebased link
 that lost uncommitted intent cannot be recovered. Even a link to the
@@ -105,7 +116,7 @@ See the rule in
 Installation leaves the Product's selected basis intact. For an
 authorized migration, preserve existing work and verify the current
 installed basis. Select the intended source repository and
-`stdo://channels/3.3.3` in the Product's definition. Run
+`stdo://channels/3.3.4` in the Product's definition. Run
 `stdo adopt --definition FILE --dry-run` and check both identities and the
 proposed change. Apply only a reviewed plan, using
 `stdo adopt --definition FILE --accept-plan-sha256 DIGEST` with the
@@ -127,12 +138,12 @@ The native package contains the standards, declarations,
 the offline runtime. Verify the native manifest, manager wheel, pinned
 constraints and runtime against the supplied inventory. Purpose Context
 and STDO Skills require separate archives bound to this exact cut. The
-seven asset names are `stdo-v3.3.3-manifest.json`,
-`stdo_toolchain-3.3.3-py3-none-any.whl`,
-`stdo-manager-constraints-v3.3.3-python313.txt`,
-`stdo-manager-runtime-v3.3.3-macos-arm64-cp313.zip`,
-`stdo-purpose-context-v3.3.3.zip`, `stdo-skills-v3.3.3.zip` and
-`cohort-release-v3.3.3.json`. Use the release
+seven asset names are `stdo-v3.3.4-manifest.json`,
+`stdo_toolchain-3.3.4-py3-none-any.whl`,
+`stdo-manager-constraints-v3.3.4-python313.txt`,
+`stdo-manager-runtime-v3.3.4-macos-arm64-cp313.zip`,
+`stdo-purpose-context-v3.3.4.zip`, `stdo-skills-v3.3.4.zip` and
+`cohort-release-v3.3.4.json`. Use the release
 record for the exact asset hashes and verification results. Follow
 [Getting Started, New Project](../plugins/spec/references/GETTING_STARTED.md#new-project)
 for a new installation from published assets. The selected runtime

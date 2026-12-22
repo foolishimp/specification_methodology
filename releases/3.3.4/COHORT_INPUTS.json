@@ -1,0 +1,124 @@
+{
+  "profile": "stdo.release-cohort-inputs/1",
+  "version": "3.3.4",
+  "public_version": "3.3.4",
+  "cut_profile": "stable-v1",
+  "release_profile": "stable-native-manager-companions-v1",
+  "release_branch": false,
+  "repository": "https://github.com/foolishimp/specification_methodology.git",
+  "native_predecessor": "1153110f91b5c43f37572524e627c455d3467745",
+  "native_predecessor_cut": "specification_methodology/v3.3.3",
+  "native_predecessor_tag_object": "45d56388ada82802310d8dcdd5b60a56a0949c76",
+  "native_source": "specification_methodology/v3/build_tenants/common",
+  "native_subtree": "specification_methodology/v3",
+  "manager_source": "specification_methodology/v2",
+  "manager_distribution_version": "3.3.4",
+  "products": [
+    {
+      "namespace": "specification_methodology",
+      "root": "specification_methodology/v3",
+      "definition_id": "urn:stdo:product-definition:stdo-3",
+      "commit_role": "native-A"
+    },
+    {
+      "namespace": "purpose_context",
+      "root": "purpose_context",
+      "definition_id": "urn:stdo:product-definition:purpose-context",
+      "commit_role": "source-B",
+      "asset": "stdo-purpose-context-v3.3.4.zip",
+      "archive_root": "purpose_context/",
+      "selected_by": "Separate companion package bound to the installed native Method."
+    },
+    {
+      "namespace": "stdo_skills",
+      "root": "stdo_skills",
+      "definition_id": "urn:stdo:product-definition:stdo-skills",
+      "commit_role": "source-B",
+      "asset": "stdo-skills-v3.3.4.zip",
+      "archive_root": "stdo_skills/",
+      "selected_by": "Separate companion package bound to the installed native Method."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "consumer": "purpose_context",
+      "provider": "specification_methodology",
+      "relation": "Exact native-source purpose indexes; no implicit method adoption"
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "specification_methodology",
+      "relation": "Exact native workflow host bindings"
+    },
+    {
+      "consumer": "stdo_skills",
+      "provider": "purpose_context",
+      "relation": "Required single context runtime and catalog"
+    }
+  ],
+  "assets": [
+    "stdo-v3.3.4-manifest.json",
+    "stdo_toolchain-3.3.4-py3-none-any.whl",
+    "stdo-manager-constraints-v3.3.4-python313.txt",
+    "stdo-manager-runtime-v3.3.4-macos-arm64-cp313.zip",
+    "stdo-purpose-context-v3.3.4.zip",
+    "stdo-skills-v3.3.4.zip",
+    "cohort-release-v3.3.4.json"
+  ],
+  "runtime_predecessor": {
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/runtime-preparation-001",
+    "inventory": "WHEELS.json",
+    "policy": "Every third-party wheel of the predecessor keeps its bytes; the runtime additions are added, each byte-identical to its record; only the owned manager is rebuilt"
+  },
+  "runtime_additions": {
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO_3_3_RC12_2026-12-04/runtime-additions",
+    "record": "ADDED.json",
+    "wheels": [
+      {
+        "name": "markdown_it_py-4.3.0-py3-none-any.whl",
+        "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+        "licence": "MIT License"
+      },
+      {
+        "name": "mdurl-0.1.2-py3-none-any.whl",
+        "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "licence": "MIT License"
+      }
+    ],
+    "reason": "markdown-it-py and mdurl, which the reference check reads Markdown with"
+  },
+  "build_dependencies": {
+    "path": "specification_methodology/v3/.ai-workspace/work/STDO305_DELIVERY/manager/build-wheels",
+    "wheels": [
+      {
+        "name": "setuptools-75.8.0-py3-none-any.whl",
+        "sha256": "e3982f444617239225d675215d51f6ba05f845d4eec313da4418fdbb56fb27e3"
+      },
+      {
+        "name": "wheel-0.45.1-py3-none-any.whl",
+        "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248"
+      }
+    ]
+  },
+  "limits": [
+    "These inputs select a stable cut. The release record binds the actual artifacts and separate decisions.",
+    "The native Method and manager, Purpose Context, STDO Skills and cohort record form the seven-asset selection.",
+    "Each Product uses one annotated tag with the stable-v1 marker. There is no selector or release branch.",
+    "Qualification, publication and adoption by an existing Product each have their own evidence.",
+    "The successor disposition record and prepublication qualification record require exact paths and digests."
+  ],
+  "predecessor_cohort": "3.3.3",
+  "source_predecessor": "bb26f7938c2f40773e157c56283294d57330a32b",
+  "earlier_published_cuts": [
+    "3.3.2",
+    "3.3.1-rc.1",
+    "3.3.0-rc.31",
+    "3.1.0-rc.3"
+  ],
+  "native_predecessor_profile": "stable-v1",
+  "predecessor_tag_objects": {
+    "specification_methodology": "45d56388ada82802310d8dcdd5b60a56a0949c76",
+    "purpose_context": "cb21e9941675a767b063814b86d4d782958a9eb6",
+    "stdo_skills": "e18fa42dd3e32467718b32f7daf4edcf8a88c56d"
+  }
+}

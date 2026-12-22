@@ -1,8 +1,36 @@
 # Goals
 
+## Roadmap
+
+**3.3.3 · Published foundation.** The Method, manager, Purpose Context and STDO
+Skills form the public release. Builder follows a separate private track.
+
+**3.3.4 · Approved repairs and technical debt.** Three streams run in parallel.
+
+| Stream | Outcome |
+|---|---|
+| Public manager | Preserve the intended reference through edits and repeated moves. If the destination is uncertain, stop before writing and explain how to retry (B-014). |
+| Private Builder | Keep each file’s identity intact even for names containing a newline (T-027). Reject direct self-dependencies at every graph depth (T-030). Review parent paths (T-026), repeated lookups (T-028) and settings order (T-029). Share logic only where tests establish equivalent behaviour. |
+| Independent review | Prepare regression cases and controls, then check each fixed build from a clean installation. Verify actual destinations and unchanged files even when the reference checker passes. |
+
+Assemble the public candidate and verify the installed combination against the
+independent checks. The owner decides qualification and publication. After
+approval, tag the verified revision, publish its artifacts and check what users
+can download. Private Builder results stay separate from that decision.
+
+**Proposed next waves.** These proposals leave the current MVP unchanged.
+Use self-hosting as the running demonstration. Trace a reviewed change made in
+one version into its successor, then repeat with that successor.
+
+| Target | What to demonstrate |
+|---|---|
+| 3.3.5 | Reuse a published composition inside another (T-032). Inspect nested dependencies and distinguish what is ready, what runs next and who may start it (T-033). Reassess affected uses while retaining evidence that still applies (T-035). |
+| 3.3.6 | Verify reviewed inputs at admission and use (T-025). Demonstrate two successive builds with independent assessment (T-031). Verify combined results before enabling concurrent tickets (T-034). |
+| Later | Version permitted computational patterns (T-036), trace obligations through people, services and code (T-037), and reconstruct past work from permitted records without repeating actions (T-038). |
+
 ## Current release work
 
-The [current release](../../../releases/3.3.3/RELEASE.md) pairs the Method
+The [published predecessor](../../../releases/3.3.3/RELEASE.md) pairs the Method
 and manager with Purpose Context and STDO Skills. Preserve a moved link's
 intended destination, hold ambiguous repairs before any write and align
 the reference guidance with the checker. The Product owner retains
