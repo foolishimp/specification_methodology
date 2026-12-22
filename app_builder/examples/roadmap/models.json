@@ -1,0 +1,540 @@
+[
+  {
+    "format": "multiverse.model/1",
+    "id": "roadmap-milestones",
+    "revision": "1",
+    "title": "Milestones",
+    "owner": "Multiverse",
+    "summary": "One accepted round and seven proposals. Follow example connections or read Evidence for every contributing module. The roadmap suggests an order.",
+    "items": [
+      {
+        "id": "today",
+        "title": "First round",
+        "kind": "Current status",
+        "basis": "observed",
+        "summary": "Jim accepted the first T-001 round. In Projects you can follow evidence, save model references and reopen the same trail. Understanding and Discovery still await unaided trials.",
+        "evidence": [
+          {
+            "title": "What works today",
+            "source": "app_builder/specification/ROADMAP.md · Today",
+            "detail": "In Projects a modeller can save exact model references, follow connections to evidence and reopen the same view and Back trail. Models there are read-only. Authoring and simulation in the world editor are separate."
+          },
+          {
+            "title": "What remains open",
+            "source": "app_builder/specification/ROADMAP.md · Today · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Jim accepted the first T-001 round. Evidence supports four of six checks. Understanding and Discovery await three unaided trials within Phase 1. Can a modeller recover a project, navigate between models and explain a decision from evidence? Record wrong turns, help and explanations. Decide what to keep, change or discard and retest changes."
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "title": "Try direct Back",
+        "kind": "Proposed step 1",
+        "basis": "interpreted",
+        "summary": "Would a shortcut help a modeller return from saved evidence? One scripted route took five forward Tab presses. Human effort and the shortest route are still unknown.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 1. Try direct Back",
+            "detail": "Projects and canvas · Evidence and induction · Requirements and constraints · Play and replay"
+          },
+          {
+            "title": "Observation and hypothesis",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 1. Try direct Back",
+            "detail": "After T-001, choose one navigation need supported by discovery. A shortcut for Back is a hypothesis. On one scripted route, reaching Back from reopened evidence took five forward Tab presses. Human effort and the shortest route remain unknown."
+          },
+          {
+            "title": "Compare the two routes",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 1. Try direct Back",
+            "detail": "If supported, save the observation and proposed requirement in a copy of the Multiverse model. In Play, choose the shortcut or button from the saved evidence. Inspect the focus, reset and try the other route. Both must restore the same view and focus, consume one Back step and start no work."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 1 feeds step 2 in a small self-hosting cycle."
+          }
+        ]
+      },
+      {
+        "id": "change",
+        "title": "Build one change",
+        "kind": "Proposed step 2",
+        "basis": "interpreted",
+        "summary": "If discovery supports the shortcut, compare two builds that differ only in that model rule. A successor needs review and separate authorisation.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 2. Build one change",
+            "detail": "Model composition · Computational calculus · Realisation · Build and feedback"
+          },
+          {
+            "title": "Proposed demonstration",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 2. Build one change",
+            "detail": "Compose the change in Multiverse. After review and separate authorisation, use the composition to build a limited successor through STDO Builder. Record manual steps. Compare two builds from one baseline, varying only the model rule. Reopen the same project and repeat the same inputs. Only the candidate should respond to the shortcut. The Back button should work in both. Trace the difference to the model revision. Attach failures and fresh user observations to the requirement."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 1 feeds step 2 in a small self-hosting cycle."
+          }
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Model a delivery",
+        "kind": "Proposed step 3",
+        "basis": "interpreted",
+        "summary": "An oil transfer, its entry and its acceptance happen at different times. Which event counts against the 18:00 cutoff?",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 3. Model a delivery",
+            "detail": "Evidence and induction · Model composition · Requirements and constraints"
+          },
+          {
+            "title": "Proposed demonstration",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 3. Model a delivery",
+            "detail": "Use the synthetic oil case as model data. Compose transfer, recording and acceptance before choosing machinery. Which event counts? With the same record and an 18:00 cutoff, transfer is five minutes early, entry seven minutes late and acceptance fifteen minutes late. Remove the deal term and the verdict must become unknown."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 1 feeds step 2 in a small self-hosting cycle. Explore 3 and 4 alongside it on paper, using one synthetic oil case."
+          }
+        ]
+      },
+      {
+        "id": "blueprints",
+        "title": "Compare blueprints",
+        "kind": "Proposed step 4",
+        "basis": "interpreted",
+        "summary": "Could the right answer still be unacceptable? Compare a cloud service and a native library while keeping the reviewer’s authority fixed.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 4. Compare blueprints",
+            "detail": "Requirements and constraints · Computational calculus · Realisation"
+          },
+          {
+            "title": "Proposed demonstration",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 4. Compare blueprints",
+            "detail": "Map the operator, meter service, calculation and reviewer onto a blueprint. Keep the reviewer’s authority fixed. Compare a cloud service with a library running in native code. Reject the service if it computes the right value in a prohibited location. Check the alternative independently."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 1 feeds step 2 in a small self-hosting cycle. Explore 3 and 4 alongside it on paper, using one synthetic oil case."
+          }
+        ]
+      },
+      {
+        "id": "replay",
+        "title": "Replay a decision",
+        "kind": "Proposed step 5",
+        "basis": "interpreted",
+        "summary": "What could each role know at the cutoff? Reconstruct a permitted history, then try a different handover in a copy. Preserve the original decision.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 5. Replay a decision",
+            "detail": "Evidence and induction · Play and replay · Projects and canvas"
+          },
+          {
+            "title": "Reconstruct a permitted history",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 5. Replay a decision",
+            "detail": "Scripted UI replay checks supplied messages and commands. For real history, reconstruct an actual case from permitted records, such as a consenting modeller’s recorded session. Separate occurrence, recording and what each role could know. Re-enact with the original inputs and decisions. Compare predictions with observations in animation or text. Keep the first divergence or evidence gap for model review."
+          },
+          {
+            "title": "Try the oil case",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 5. Replay a decision",
+            "detail": "Test the distinction on the oil example. At 18:00 the operator knows of the 17:55 transfer. The reviewer cannot yet see the 18:07 entry. In a copy, take over a decision or redesign the handover. Moving entry to 17:57 meets the cutoff for recording but requires a fresh simulated decision. The original 18:15 acceptance stays with the original case."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 5 needs a runnable model and permitted evidence."
+          }
+        ]
+      },
+      {
+        "id": "portability",
+        "title": "Check portability",
+        "kind": "Proposed step 6",
+        "basis": "interpreted",
+        "summary": "Would the same workspaces and runtime support G7, energy and throughput? Change one cutoff and compare the result.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 6. Check portability",
+            "detail": "Model composition · Computational calculus · Realisation · Play and replay"
+          },
+          {
+            "title": "Proposed demonstration",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 6. Check portability",
+            "detail": "Use G7 for a later independent demonstration across both workspaces. Advance the cutoff to 16:10 UTC. The proposed amount rises by USD 250 and the due date stays fixed. Substitute energy and throughput models with no change to either workspace or the runtime."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 6 checks transfer to G7."
+          }
+        ]
+      },
+      {
+        "id": "commission",
+        "title": "Commission G7",
+        "kind": "Proposed step 7",
+        "basis": "interpreted",
+        "summary": "What would it take to commission a system? Review the G7 proposal, check authority and test cancellation, refusal and recovery after a lost reply.",
+        "evidence": [
+          {
+            "title": "Contributing modules",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 7. Commission a system",
+            "detail": "Requirements and constraints · Realisation · Play and replay · Build and feedback"
+          },
+          {
+            "title": "Test the handoff",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 7. Commission a system",
+            "detail": "Review the G7 software, procedures, controls and recovery together. Cancel without creating work. Refuse a stale revision or unsupported deliverable. With explicit authority and all submission conditions met, send one request to a test target. Recover a lost reply by reading Builder’s record. If uncertain, stop. Compare the result with outstanding checks before proposing another change."
+          },
+          {
+            "title": "What remains open",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · 7. Commission a system",
+            "detail": "R16 remains open across 30 requirements and 15 interaction cases. These demonstrations grant no Product acceptance, release or deployment."
+          },
+          {
+            "title": "Suggested order and dependencies",
+            "source": "app_builder/specification/ROADMAP.md · Roadmap · Suggested order and dependencies · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Step 7 needs a reviewed G7 proposal and separate authority."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "today",
+        "kind": "relation",
+        "label": "could inform",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "back"
+        }
+      },
+      {
+        "from": "today",
+        "kind": "relation",
+        "label": "later on paper",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "delivery"
+        }
+      },
+      {
+        "from": "today",
+        "kind": "relation",
+        "label": "later case",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "portability"
+        }
+      },
+      {
+        "from": "back",
+        "kind": "relation",
+        "label": "tests return in",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "canvas"
+        }
+      },
+      {
+        "from": "back",
+        "kind": "relation",
+        "label": "informs",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "change"
+        }
+      },
+      {
+        "from": "delivery",
+        "kind": "relation",
+        "label": "same case",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "blueprints"
+        }
+      },
+      {
+        "from": "delivery",
+        "kind": "relation",
+        "label": "revisit timing",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "replay"
+        }
+      },
+      {
+        "from": "replay",
+        "kind": "relation",
+        "label": "uses",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "play"
+        }
+      },
+      {
+        "from": "portability",
+        "kind": "relation",
+        "label": "review G7",
+        "to": {
+          "model": "roadmap-milestones",
+          "revision": "1",
+          "item": "commission"
+        }
+      }
+    ]
+  },
+  {
+    "format": "multiverse.model/1",
+    "id": "roadmap-modules",
+    "revision": "1",
+    "title": "Modules",
+    "owner": "Multiverse",
+    "summary": "Eight proposed capabilities for World Builder and App Builder. The links show examples of what they exchange. The roadmap leaves the code layout open.",
+    "items": [
+      {
+        "id": "canvas",
+        "title": "Projects & canvas",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Projects and canvas would share a view and return path. Try direct keyboard Back, peek without changing the trail and find uses of a revision in nested operations.",
+        "evidence": [
+          {
+            "title": "Inputs for Projects and canvas",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Projects and canvas",
+            "detail": "Revision history, references and visits."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Projects and canvas · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "A shared view and return path. Try direct keyboard Back, peek without changing the trail and find uses of a revision in nested operations."
+          }
+        ]
+      },
+      {
+        "id": "induction",
+        "title": "Induction",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Evidence and induction would turn permitted records into proposed categories, models and requirements for review, keeping gaps and conflicting accounts visible.",
+        "evidence": [
+          {
+            "title": "Inputs for Evidence and induction",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Evidence and induction",
+            "detail": "Permitted records, examples, sources and owners."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Evidence and induction · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Proposed categories, models and requirements for review. Distinguish observations from inferences and preserve exceptions, conflicts and gaps."
+          }
+        ]
+      },
+      {
+        "id": "composition",
+        "title": "Composition",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Model composition would connect exact revisions into a business flow. Check meanings, units, authority and effects at each connection.",
+        "evidence": [
+          {
+            "title": "Inputs for Model composition",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Model composition",
+            "detail": "Categories for discovery, selected peer revisions and explicit mappings."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Model composition · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Reusable operations and business flows. Check meanings, units, authority and effects at each connection. Expose broken paths."
+          }
+        ]
+      },
+      {
+        "id": "constraints",
+        "title": "Constraints",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Requirements and constraints would show which obligations apply, where they conflict and what work they add.",
+        "evidence": [
+          {
+            "title": "Inputs for Requirements and constraints",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Requirements and constraints",
+            "detail": "Stated or recovered obligations, owners and rules at each layer."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Requirements and constraints · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Applicable limits, conflicts, unresolved questions and added work. Track adoption, realisation and verification separately."
+          }
+        ]
+      },
+      {
+        "id": "calculus",
+        "title": "Calculus",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "The computational calculus would test which combinations are permitted under the chosen pattern revision, workload bounds, effects and stopping rules.",
+        "evidence": [
+          {
+            "title": "Inputs for Computational calculus",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Computational calculus",
+            "detail": "Business functions, permitted patterns at a named revision and workload bounds."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Computational calculus · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Combinations that respect the declared laws, effects and stopping rules, with resource estimates or reasons to refuse."
+          }
+        ]
+      },
+      {
+        "id": "realisation",
+        "title": "Realisation",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Who or what does the work? Compare ways to turn the same flow into procedures and technical parts.",
+        "evidence": [
+          {
+            "title": "Inputs for Realisation",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Realisation",
+            "detail": "Flow, permitted computations and inherited constraints."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Realisation · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Machinery blueprints refined into human procedures and technical parts. Compare stacks, handovers, local limits and missing proof."
+          }
+        ]
+      },
+      {
+        "id": "play",
+        "title": "Play and replay",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "How would events unfold? Play a bounded scenario or revisit permitted history. Compare branches while keeping external actions simulated.",
+        "evidence": [
+          {
+            "title": "Inputs for Play and replay",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Play and replay",
+            "detail": "Pinned model, scenario, clock, bounds and any permitted history."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Play and replay · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "Reproducible simulations, branches and comparisons. External actions stay simulated."
+          }
+        ]
+      },
+      {
+        "id": "feedback",
+        "title": "Build and feedback",
+        "kind": "Proposed module",
+        "basis": "interpreted",
+        "summary": "Is the proposal ready? Stop with a reason or seek an authorised build. Bring work records and fresh evidence back to the project.",
+        "evidence": [
+          {
+            "title": "Inputs for Build and feedback",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Build and feedback",
+            "detail": "Exact proposal, published inputs, matching run, checks, target and authority."
+          },
+          {
+            "title": "What it would return",
+            "source": "app_builder/specification/ROADMAP.md · Modules · Build and feedback · SHA-256 e7fd4777b68c35410dbf29a9c020a4f7d5490d148d550d9065ff82abb8c4e6a7",
+            "detail": "A reason to stop or an owner-authorised request through STDO Builder. Return work records and fresh evidence to the project."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "canvas",
+        "kind": "relation",
+        "label": "pins model for",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "play"
+        }
+      },
+      {
+        "from": "play",
+        "kind": "relation",
+        "label": "supplies run for",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "feedback"
+        }
+      },
+      {
+        "from": "induction",
+        "kind": "relation",
+        "label": "informs",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "constraints"
+        }
+      },
+      {
+        "from": "constraints",
+        "kind": "relation",
+        "label": "constrains",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "realisation"
+        }
+      },
+      {
+        "from": "calculus",
+        "kind": "relation",
+        "label": "limits choices",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "realisation"
+        }
+      },
+      {
+        "from": "composition",
+        "kind": "relation",
+        "label": "supplies flow",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "realisation"
+        }
+      },
+      {
+        "from": "realisation",
+        "kind": "relation",
+        "label": "defines parts for",
+        "to": {
+          "model": "roadmap-modules",
+          "revision": "1",
+          "item": "feedback"
+        }
+      }
+    ]
+  }
+]

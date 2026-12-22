@@ -1,0 +1,128 @@
+{
+  "format": "multiverse.project/1",
+  "id": "7990472e-5ed9-45fd-b8d6-4e5a6c7a3bd3",
+  "name": "Multiverse roadmap",
+  "members": [
+    {
+      "model": "roadmap-milestones",
+      "revision": "1",
+      "stamp": "ee652b1790395486"
+    },
+    {
+      "model": "roadmap-modules",
+      "revision": "1",
+      "stamp": "8928f1cd23935ba8"
+    }
+  ],
+  "kept": [
+    {
+      "model": "roadmap-milestones",
+      "revision": "1",
+      "item": "replay"
+    },
+    {
+      "model": "roadmap-milestones",
+      "revision": "1",
+      "item": "today"
+    }
+  ],
+  "view": {
+    "query": "",
+    "layer": "map",
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "scrollY": 0,
+    "focus": "location",
+    "active": {
+      "model": "roadmap-milestones",
+      "revision": "1"
+    },
+    "selection": {
+      "model": "roadmap-milestones",
+      "revision": "1",
+      "item": "back"
+    }
+  },
+  "trail": [
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"roadmap-milestones\",\"1\"]",
+      "active": null,
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "node-[\"roadmap-milestones\",\"1\",\"replay\"]",
+      "active": {
+        "model": "roadmap-milestones",
+        "revision": "1"
+      },
+      "selection": null
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"roadmap-milestones\",\"1\",\"delivery\"]-in-[\"delivery\",\"relation\",null,\"revisit timing\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"replay\\\"]\"]",
+      "active": {
+        "model": "roadmap-milestones",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "roadmap-milestones",
+        "revision": "1",
+        "item": "replay"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"roadmap-milestones\",\"1\",\"today\"]-in-[\"today\",\"relation\",null,\"later on paper\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"delivery\\\"]\"]",
+      "active": {
+        "model": "roadmap-milestones",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "roadmap-milestones",
+        "revision": "1",
+        "item": "delivery"
+      }
+    },
+    {
+      "query": "",
+      "layer": "map",
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "scrollY": 0,
+      "focus": "edge-[\"roadmap-milestones\",\"1\",\"back\"]-out-[\"today\",\"relation\",null,\"could inform\",\"[\\\"roadmap-milestones\\\",\\\"1\\\",\\\"back\\\"]\"]",
+      "active": {
+        "model": "roadmap-milestones",
+        "revision": "1"
+      },
+      "selection": {
+        "model": "roadmap-milestones",
+        "revision": "1",
+        "item": "today"
+      }
+    }
+  ]
+}

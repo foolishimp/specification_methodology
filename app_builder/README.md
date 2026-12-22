@@ -41,6 +41,16 @@ What travels with a saved project when you switch browsers? Explore Multiverseâ€
 
 To try recovery yourself, use a fresh browser profile. Import only **project.json** and open **Project recovery**. Read which revision is missing, then import **models.json** from that screen to restore the saved place.
 
+### Explore the Multiverse roadmap
+
+This data-only snapshot of the [Multiverse roadmap](specification/ROADMAP.md) lets you explore how proposed features such as replay would use different modules.
+
+1. In **Projects**, choose **Import JSON** for [models.json](examples/roadmap/models.json), then for [project.json](examples/roadmap/project.json). Open **Multiverse roadmap**.
+2. From **Try direct Back**, follow **tests return in** to **Projects & canvas**.
+3. Under **Kept**, choose **Replay a decision**. Follow **uses** to **Play and replay**.
+
+The arrows show selected relationships. **Evidence** names all the modules that contribute to each step.
+
 ### Build a world
 <a id="the-first-user-journey"></a>
 
