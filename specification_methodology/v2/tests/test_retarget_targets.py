@@ -957,7 +957,7 @@ class HistoricalDestinations(unittest.TestCase):
             if earlier:
                 self.assertIn(earlier, row["prior_targets"])
                 self.assertIn(earlier, str(held.exception))
-                self.assertIn("The Git comparison also shows", str(held.exception))
+                self.assertIn("The link's origin is uncertain", str(held.exception))
                 self.assertNotIn("prior location", str(held.exception))
             self.assertEqual(setup.tree(b), before)
 
@@ -1107,6 +1107,31 @@ class HistoricalDestinations(unittest.TestCase):
                     b.remove(OLD)
                 b.remove(f"{REQ}/x.md")
                 record.write_bytes(saved)
+                self.assert_held(b, old, new, f"{REQ}/sub/x.md", f"{REQ}/other/x.md", f"{REQ}/x.md")
+
+    def test_a_retained_link_without_its_own_matching_record_leaves_the_origin_uncertain(self):
+        # The names record agrees with the declared old address in every case.
+        # The same link also stands at a different address with a different target.
+        for variant in ("untracked", "staged", "committed", "changed links", "no Git"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                text = "# Fee\n\n[Tax](x.md)\n"
+                old = b.page("sub/fee.md", text)
+                b.page("sub/x.md", "# Local tax\n")
+                b.page("x.md", "# Main tax\n")
+                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+                if variant == "changed links":
+                    b.page("fee.md", text + "\n[Rates](rates.md)\n")
+                b.names()
+                if variant != "no Git":
+                    setup.committed_pair(b.root)
+                b.remove(old)
+                b.page("fee.md", text)
+                if variant == "staged":
+                    setup.run_git(b.root, "add", OLD)
+                elif variant == "committed":
+                    setup.committed_pair(b.root)
+                new = b.page("other/fee.md", text)
                 self.assert_held(b, old, new, f"{REQ}/sub/x.md", f"{REQ}/other/x.md", f"{REQ}/x.md")
 
     def test_a_folder_target_can_survive_in_the_index_or_head_alone(self):

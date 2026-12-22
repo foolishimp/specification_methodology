@@ -536,10 +536,25 @@ and receiving pages with the Product reader. Compare targets across the
 whole moved page or within the moved heading. A matching target can stop
 a rewrite even after links have shifted. A separate target still in Git,
 including a tracked folder, can support the current reading when the
-target is locally missing. A link removed from another page or a removed
-record entry still matching that page can show another target. An
-untouched neighbour alone cannot. Preserve Git's exact names, including
-distinct Unicode spellings. Stop on an unresolved index row.
+target is locally missing. Preserve Git's exact names, including distinct
+Unicode spellings. Stop on an unresolved index row.
+
+For a link under the same heading with the same relative path, compare
+the targets from other pages too. A page that lost the link in a local
+diff supplies its earlier reading. A page that still carries the link
+can also matter. When the record witnesses the old page, compare each
+other page's current list of links under that heading with its own entry
+in the same record. A match leaves an independent neighbour alone, even
+if the two pages are identical. A missing or different entry leaves the
+origin uncertain if the link names a different target. Show that target
+and hold the entire plan. This works on untracked pages and outside Git.
+
+Use the citations already read by `_plan`. Exclude the move's endpoints
+and pages outside the Product's editable scope. Collect alternative
+targets once per plan, keyed by heading and relative path. This adds a
+pass over current links and their headings, with storage bounded by the
+pages and citations read. Discard the observations with the plan. None
+of these comparisons can establish who copied text or why.
 
 Compare complete heading link lists. Staged text must agree with its
 staged source witness, or with the observed source unit when neither

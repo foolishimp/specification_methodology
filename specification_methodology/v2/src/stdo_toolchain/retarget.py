@@ -575,7 +575,7 @@ def _section_lines(page: Path, text: str, names: set[str], targets: Any) -> set[
 
 
 def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, member: Any, moved: Any,
-          carried: _Carried) -> _Plan:
+          carried: _Carried, recorded_links: dict[str, dict[str, str]]) -> _Plan:
     """The move's plan. `moved` is the `_Moved` the check's message decides by: the pages that hold
     each anchor, each gone page's names as the names record lists them, and the pages the
     definition declares as written, before the move rewrites its fields. `carried`: the names a
@@ -656,6 +656,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         targets_of_names = set(targets.names(move.old, move.anchor or "")[1])
     split = _split_targets(move, pages, targets, moved)
     receiving: dict[Path, set[str]] = {}
+    current: dict[Path, list[rb.Citation]] = {}
     for name, holder in split.items():
         receiving.setdefault(holder, set()).add(name)
     for path, withheld in _citing_pages(bound, pages):
@@ -668,6 +669,8 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
         whole = move.kind == "page" and path == move.new
         # a citation through a symlink below the root is the check's too, listed as not resolved
         citations, _, linked = rb._citations_through(bound, pages, path, basis_root, member, targets)
+        if not withheld and rb._markdown(path):
+            current[path] = citations
         # a label that opens with the old place's name is part of its citation, and no mention of it
         plan.cited[path] = [citation.span for citation in citations if citation.span is not None] + (
             rb._label_spans(citations, move.old, text) if move.old is not None else [])
@@ -778,7 +781,7 @@ def _plan(bound: Any, pages: Any, targets: Any, move: _Move, basis_root: Any, me
     for holder, names in receiving.items():
         plan.receivers.add(holder)
         plan.moved.setdefault(holder, set()).update(names)
-    _own_links(bound, pages, targets, move, plan, basis_root, member, moved, carried, split)
+    _own_links(bound, pages, targets, move, plan, basis_root, member, moved, carried, split, current, recorded_links)
     _mentions(bound, pages, move, plan)
     return plan
 
@@ -951,9 +954,10 @@ class _Links:
         return any(path == target and (heading is None or heading == key) for (key, _), path in self.routes.items())
 
 
-def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path], listed: Any,
+def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path],
+             current: dict[Path, list[rb.Citation]], recorded_links: dict[str, dict[str, str]],
              basis_root: Any, member: Any) -> tuple[dict[Path, tuple[_Links, _Links]], dict[_Route, set[Path]]]:
-    """Compare the supplied places and collect other readings only for links or names actually removed."""
+    """Compare the declared move with lost links and links unaccounted for by the names record."""
     def links(path: Path, obj: bytes | None = None) -> _Links:
         source = pages
         if obj is not None:
@@ -967,7 +971,9 @@ def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path
         if path not in source.texts:
             return _Links()
         text = source.texts[path]
-        citations = rb._citations_through(bound, source, path, basis_root, member, rb._Targets())[0]
+        citations = current.get(path) if obj is None else None
+        if citations is None:
+            citations = rb._citations_through(bound, source, path, basis_root, member, rb._Targets())[0]
         headings = _headings(text, citations)
         routes = {(headings[c.span], rel): c.target for c in citations if (rel := _relative(c)) is not None}
         return _Links(routes, rb._link_witness(text, citations), text == pages.texts.get(path))
@@ -979,23 +985,19 @@ def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path
         index = original if staged == head else links(path, staged) if staged is not None else _Links()
         endpoints[path] = original, index
     readings: dict[_Route, set[Path]] = {}
-    source_name = rb._shown(old, bound.root)
+    # A surviving copy need not have lost a link in either Git diff. A peer
+    # whose own heading still agrees with its record supplies no contrary evidence.
+    if rb._shown(old, bound.root) in recorded_links:
+        for path in current.keys() - endpoints.keys():
+            now = links(path)
+            known = recorded_links.get(rb._shown(path, bound.root), {})
+            for route, target in now.routes.items():
+                if known.get(route[0]) != now.units[route[0]]:
+                    readings.setdefault(route, set()).add(target)
     for path, obj in diff.changed:
-        if path == rb.names_path(bound.definition) and source_name in listed:
-            prior = diff.record(obj)
-            if source_name in prior:
-                continue
-            for name in prior.keys() - listed.keys():
-                other = bound.root / name
-                if other not in pages.texts or other in receivers:
-                    continue
-                now = links(other)
-                for route, target in now.routes.items():
-                    if prior[name].get(route[0]) == now.units[route[0]]:
-                        readings.setdefault(route, set()).add(target)
-        elif (path not in endpoints and rb._markdown(path)
-              and any(path.is_relative_to(p) for _, p in bound.surfaces)
-              and not any(path.is_relative_to(p) for p in bound.records)):
+        if (path not in endpoints and rb._markdown(path)
+                and any(path.is_relative_to(p) for _, p in bound.surfaces)
+                and not any(path.is_relative_to(p) for p in bound.records)):
             before = links(path, obj)
             if not before.unchanged:
                 for route in before.routes.keys() - links(path).routes.keys():
@@ -1027,7 +1029,8 @@ def _link_action(*, live_here: bool, competing: bool, joint: bool) -> str:
 
 
 def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, basis_root: Any, member: Any,
-               moved: Any, carried: _Carried, split: dict[str, Path]) -> None:
+               moved: Any, carried: _Carried, split: dict[str, Path], current: dict[Path, list[rb.Citation]],
+               recorded_links: dict[str, dict[str, str]]) -> None:
     """A moved page's or section's own relative links, which named their files from the old
     place, and only those: the moved page whole, or, in a page a section moved to, the moved
     section, from its heading to the next heading of the same or a higher level. A link there that
@@ -1110,8 +1113,8 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             exists = plan.observed[target] is not None
             if plan.diff is None:
                 plan.diff = _Diff(bound.root)
-                ends, alternatives = _compare(plan.diff, bound, pages, move.old, receivers, moved.listed,
-                                               basis_root, member)
+                ends, alternatives = _compare(plan.diff, bound, pages, move.old, receivers, current,
+                                              recorded_links, basis_root, member)
                 record, staged_record = plan.diff.at(rb.names_path(bound.definition))
                 witness = plan.diff.record(staged_record)
                 held = witness.get(rb._shown(move.old, bound.root), {})
@@ -1616,7 +1619,7 @@ def _hold(bound: Any, move: _Move, plan: _Plan, record: Any, origin: str, units:
         shows = ("different targets are possible" if origin == "ambiguous" else shows) + ". " + ". ".join(
             f"{row['path']}:{row['line']}: {row['text']} names {row['old_target']} from the old place "
             f"or {row['current_target']} here"
-            + (". The Git comparison also shows " + ", ".join(row["prior_targets"])
+            + (". The link's origin is uncertain. Other possible targets include " + ", ".join(row["prior_targets"])
                if row.get("prior_targets") else "") for row in plan.conflicts)
     if plan.conflicts and move.kind == "page":
         shows += (". If pages cite each other, repairing one can remove the old name needed for the next. "
@@ -1789,7 +1792,8 @@ def retarget(
                       recorded_names=record is not None and not record.problem, declared=declared,
                       listed=record.pages if record is not None and not record.problem else None)
     carried = _carried(bound, pages, targets, move, moved, record)
-    plan = _plan(bound, pages, targets, move, basis_root, member, moved, carried)
+    plan = _plan(bound, pages, targets, move, basis_root, member, moved, carried,
+                 record.links if record is not None and not record.problem and record.links else {})
     plan.readers = readers
     origin, units = _origin(bound, pages, targets, basis_root, member, record, move, plan)
     given = _given(bound, record, move, from_record)
