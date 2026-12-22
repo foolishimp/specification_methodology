@@ -957,6 +957,8 @@ class HistoricalDestinations(unittest.TestCase):
             if earlier:
                 self.assertIn(earlier, row["prior_targets"])
                 self.assertIn(earlier, str(held.exception))
+                self.assertIn("The Git comparison also shows", str(held.exception))
+                self.assertNotIn("prior location", str(held.exception))
             self.assertEqual(setup.tree(b), before)
 
     def page_history(self, b):

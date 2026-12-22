@@ -7357,6 +7357,8 @@ class SafeMoves(unittest.TestCase):
                 self.assertTrue(shown["error"].startswith("retarget: held: "), output)
                 self.assertEqual((shown["hold"], shown["names_record"]), ("completed", rb.names_path(b.definition).name))
                 self.assertIn("Keep correct links", shown["error"])
+                self.assertIn("the links match the names record at the current page", shown["error"])
+                self.assertNotIn("wrote that", shown["error"])
                 self.assertNotIn("--receipt", shown["error"])
                 self.assertEqual(tree(b), before, extra)
 
@@ -7466,8 +7468,9 @@ class SafeMoves(unittest.TestCase):
                              [("x", "obsolete"), ("part", "obsolete")])
             with self.assertRaises(rt._Held) as raised:
                 retarget(b.definition, OLD_X, NEW_X, store=b.store)
-            self.assertIn("or shows it neither there nor as it stands now: the record is older than this text",
+            self.assertIn(f"the names record has no matching links for the moved text at {OLD_X}",
                           str(raised.exception))
+            self.assertNotIn("older than", str(raised.exception))
             # the correction the message gives: the text put back, the record written there, the move again
             b.move(NEW_X, OLD_X)
             b.names()
@@ -7758,9 +7761,14 @@ class MoveBasis(unittest.TestCase):
             self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", "0" * 64)
             self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", value[:16])
             listing = self.held(b, "other-value", "other", OLD_X, NEW_X, "--from-record", other)
-            self.assertIn("the value given with --from-record", listing["error"])
+            self.assertIn(f"the value given with --from-record does not match the names record for {OLD_X}",
+                          listing["error"])
+            self.assertIn(f"record-names --write --receipt {OLD_X}", listing["error"])
+            self.assertNotIn("put back", listing["error"])
             legacy(b)  # an earlier manager's record: the same names, no witness
-            self.held(b, "missing", "other", OLD_X, NEW_X, "--from-record", value)
+            missing = self.held(b, "missing", "other", OLD_X, NEW_X, "--from-record", value)
+            self.assertIn("holds no own-link witness", missing["error"])
+            self.assertNotIn("earlier manager", missing["error"])
             self.held(b, "missing", "absent", OLD_X, NEW_X)
 
     def test_a_receipt_is_given_only_by_a_write_for_a_page_that_stands_whole(self) -> None:
