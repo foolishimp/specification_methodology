@@ -1,0 +1,151 @@
+// T-013. Use only public SDK calls against real child processes over stdio.
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {Client} from '@modelcontextprotocol/sdk/client/index.js'
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
+import {RESOURCE_MIME_TYPE} from '@modelcontextprotocol/ext-apps/server'
+import {mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
+import {execFileSync} from 'node:child_process'
+import {verifyPacket,proposalText,makeReview} from '../code/executive/review.ts'
+import {starters} from '../code/projects/starters/catalogue.ts'
+
+const server=resolve('code/executive/mcp/server.mjs')
+const mime=RESOURCE_MIME_TYPE,uri='ui://multiverse/review.html'
+const read=name=>readFileSync(name,'utf8')
+const json=name=>JSON.parse(read(name))
+const sample=resolve('../../examples/embedding')
+const packet=json(join(sample,'review.json')),receipt=json(join(sample,'receipt.json'))
+const expected=packet.review.id
+const apps={extensions:{'io.modelcontextprotocol/ui':{mimeTypes:[mime]}}}
+function scratch(t){
+  const dir=mkdtempSync(join(tmpdir(),'mv-stdio-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  return dir
+}
+async function open(t,cwd,args,capabilities={},file=server){
+  const client=new Client({name:'local-test',version:'1.0.0'},{capabilities})
+  const transport=new StdioClientTransport({command:process.execPath,args:[file,...args],cwd,stderr:'pipe',env:{}})
+  let diagnostics=''
+  transport.stderr.on('data',chunk=>diagnostics+=chunk)
+  t.after(async()=>{await client.close()})
+  try{await client.connect(transport)}catch(e){throw Error(e.message+' '+diagnostics)}
+  return client
+}
+const call=(client,name,args={})=>client.callTool({name:'multiverse_'+name,arguments:args})
+async function get(client,name,args={}){
+  const result=await call(client,name,args)
+  assert.ok(!result.isError,result.content[0]?.text)
+  assert.equal(result.content[0].type,'text')
+  return result.structuredContent
+}
+test('An ordinary client reads the exact seed proposal, cited sources and previously observed ticket',async t=>{
+  const cwd=scratch(t)
+  const client=await open(t,cwd,['--sample'])
+  const {tools}=await client.listTools()
+  assert.deepEqual(tools.map(t=>t.name).sort(),['builder_status','create','propose','review','step'].map(s=>'multiverse_'+s))
+  assert.ok(tools.every(tool=>!tool._meta?.ui&&!tool._meta?.['ui/resourceUri']))
+  assert.deepEqual((await client.listResources()).resources,[])
+  await assert.rejects(client.readResource({uri}))
+  const words=(await call(client,'review')).content[0].text
+  for(const s of [packet.review.brief.request,...packet.review.brief.checks,...packet.review.brief.questions])
+    assert.ok(words.includes(s))
+  const result=await get(client,'review')
+  assert.deepEqual(result.packet,packet)
+  assert.equal(result.id,expected)
+  assert.equal(result.intake.status,'observed')
+  assert.deepEqual(result.intake.ticket,receipt.ticket)
+  assert.equal(proposalText(result.packet.review),read(join(sample,'ticket.md')))
+  assert.deepEqual(await get(client,'builder_status',{expected}),result.intake)
+  const response=await get(client,'step',{expected,step:'embed'})
+  assert.equal(response.step.kind,'program')
+  assert.deepEqual(response.sourceDetails.map(s=>s.ref),response.step.sources)
+  assert.equal(response.sourceDetails[0].title,'The effect boundary')
+  assert.ok(response.sourceDetails[0].evidence.length)
+  assert.ok(!JSON.stringify(result).includes(receipt.origin.checkout))
+  for(const args of [{expected,step:'missing'},{expected,step:'embed',file:'../other.json'},{expected:'0'.repeat(64),step:'embed'}])
+    assert.ok((await call(client,'step',args)).isError)
+  assert.deepEqual(readdirSync(cwd),[])
+})
+test('A corrected action and a first requirement can be read back as distinct, portable proposals',async t=>{
+  const dir=scratch(t)
+  const client=await open(t,dir,['--sample'],apps)
+  const {tools}=await client.listTools()
+  assert.equal(tools.find(tool=>tool.name==='multiverse_review')._meta.ui.resourceUri,uri)
+  const resource=(await client.readResource({uri})).contents[0]
+  assert.equal(resource.mimeType,mime)
+  assert.equal(resource.text,read('dist/review.html'))
+  for(const marker of [expected,receipt.origin.checkout,packet.review.brief.title,'Shipment 42','oil-app'])
+    assert.ok(!resource.text.includes(marker))
+  const edit={expected,step:'embed',feedback:'Keep the previous view.',action:'Open beside the saved view.',revision:'2'}
+  for(const bad of [{expected:'a'.repeat(64)},{step:'wrong'},{action:''},{revision:'1'},{path:'new-file'}])
+    assert.ok((await call(client,'propose',{...edit,...bad})).isError)
+  const result=await get(client,'propose',edit)
+  const checked=await verifyPacket(result.packet)
+  assert.deepEqual(checked.previous,packet.review)
+  assert.equal(checked.review.brief.steps.find(s=>s.id===edit.step).action,edit.action)
+  assert.equal(checked.review.brief.feedback,edit.feedback)
+  assert.equal(result.intake.status,'unavailable')
+  assert.deepEqual(await get(client,'review',{expected:result.id}),result)
+  assert.deepEqual(await get(client,'propose',edit),result)
+  assert.ok((await call(client,'propose',{...edit,action:'Other action'})).isError)
+  assert.equal((await get(client,'builder_status',{expected:result.id})).status,'unavailable')
+  assert.equal((await get(client,'builder_status',{expected})).status,'observed')
+  assert.deepEqual((await get(client,'review')).packet,packet)
+  const brief={id:'orchard',revision:'A',title:'Orchard',request:'Where should we plant?',interpretation:'Name a field.',
+    outcome:'A decision',proposal:'Compare light.',steps:[],constraints:[],questions:['Who owns it?'],checks:[]}
+  const fresh=await get(client,'create',{brief})
+  assert.deepEqual(fresh.packet.review,await makeReview(brief))
+  assert.equal(fresh.intake.status,'unavailable')
+  assert.deepEqual(readdirSync(dir),[])
+  writeFileSync(join(dir,'next.json'),JSON.stringify(checked))
+  const next=await open(t,dir,['--packet','next.json','--expect',result.id])
+  assert.deepEqual(await get(next,'review'),result)
+  assert.ok((await call(next,'builder_status',{expected})).isError)
+})
+test('Wrong or changed retained evidence cannot start a trusted session',async t=>{
+  const dir=scratch(t)
+  const args=['--packet',join(sample,'review.json'),'--receipt',join(sample,'receipt.json'),'--ticket',join(sample,'ticket.md')]
+  const client=await open(t,dir,args)
+  assert.equal((await get(client,'review')).intake.status,'observed')
+  writeFileSync(join(dir,'wrong.md'),read(args[5])+'!')
+  const tampered=structuredClone(packet)
+  tampered.review.models[1].owner='Changed'
+  writeFileSync(join(dir,'wrong.json'),JSON.stringify(tampered))
+  for(const invalid of [args.slice(0,4),[...args.slice(0,5),'wrong.md'],['--packet','wrong.json'],[...args,'--expect','0'.repeat(64)]])
+    await assert.rejects(open(t,dir,invalid))
+})
+test('A copied kit serves another domain without the original subject, receipt or any checkout modules',async t=>{
+  const dir=scratch(t),kit=join(dir,'kit')
+  execFileSync(process.execPath,[resolve('code/executive/proxy.mjs'),'pack','--out',kit],{cwd:dir})
+  const brief=json('../../examples/briefs/oil.json')
+  const review=await makeReview(brief,starters.find(s=>s.key==='oil-app').data.models)
+  writeFileSync(join(dir,'other.json'),JSON.stringify({review,previous:null}))
+  const client=await open(t,dir,['--packet','other.json'],apps,join(kit,'mcp.mjs'))
+  const result=await get(client,'review')
+  assert.deepEqual(result.packet.review,review)
+  assert.ok(!JSON.stringify(result).includes(expected))
+  assert.equal(result.intake.status,'unavailable')
+  assert.ok((await call(client,'review',{expected})).isError)
+  assert.equal((await client.readResource({uri})).contents[0].mimeType,mime)
+  const edit={expected:review.id,step:brief.steps[0].id,revision:'2',feedback:'Different route.',action:'Use another route.'}
+  const changed=await get(client,'propose',edit)
+  assert.equal((await verifyPacket(changed.packet)).previous.id,review.id)
+  const demo=await open(t,dir,['--sample'],apps,join(kit,'mcp.mjs'))
+  assert.equal((await get(demo,'review')).intake.ticket.sha256,receipt.sha256)
+})
+
+test('A resumed client cannot take the visible predecessor revision for a different correction',async t=>{
+  const cwd=scratch(t)
+  const original=await open(t,cwd,['--sample'])
+  const change={expected,step:'embed',action:'Use the second version.',feedback:'Second.',revision:'2'}
+  const second=await get(original,'propose',change)
+  writeFileSync(join(cwd,'second.json'),JSON.stringify(second.packet))
+  const reopened=await open(t,cwd,['--packet','second.json'])
+  const request={...change,expected:second.id,action:'Use the new policy.',feedback:'Next.',revision:'1'}
+  assert.ok((await call(reopened,'propose',request)).isError)
+  const third=await get(reopened,'propose',{...request,revision:'3'})
+  assert.equal(third.packet.previous.id,second.id)
+  assert.deepEqual((await get(reopened,'review')).packet,second.packet)
+})

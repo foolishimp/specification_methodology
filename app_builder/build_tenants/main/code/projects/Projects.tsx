@@ -14,6 +14,7 @@ import {Starters} from './starters/Starters.tsx'
 import {forProject,scenarioFor} from './starters/catalogue.ts'
 import {Trail} from './trail/Trail.tsx'
 import {Feedback} from './feedback/Feedback.tsx'
+import {ScenarioRun} from './play/ScenarioRun.tsx'
 import {Play} from './play/Play.tsx'
 
 type Props={s:Host,send:Dispatch}
@@ -191,7 +192,7 @@ function Toolbar({s,send}:Panel){
           <History/>Trail · {project.trail.length}
         </button>
         <Play s={s} send={send}/>
-        {scenario?.data&&<Play scenario={scenario} send={send} s={{...s,project:scenario.data.project,
+        {scenario?.data&&<Play scenario={{trial:scenario.sample&&<ScenarioRun sample={scenario.sample}/>}} send={send} s={{...s,project:scenario.data.project,
           confirmed:null,shelf:{projects:[],issues:[],catalog:scenario.data.models}}}/>}
       </div>
       <div className="pv-search">

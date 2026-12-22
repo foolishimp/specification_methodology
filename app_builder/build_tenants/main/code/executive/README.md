@@ -2,6 +2,31 @@
 
 Use the [conversation guide](SKILL.md) with an existing assistant or run the local commands yourself. A kit needs Node 22.18 or later. It includes an offline viewer, two standalone command files, example briefs and a manifest. No package installation or global configuration is required.
 
+## Use an existing MCP host
+
+Open `embed.html` to try the supplied examples in a local reference host. The examples use previously obtained SDK results. This demonstration cannot read other files or contact Builder.
+
+For an interactive connection, point a host that supports local stdio MCP servers at the packed `mcp.mjs`. The operator chooses one packet at launch. For example, adapt this configuration locally to the host's format.
+
+```json
+{
+  "mcpServers": {
+    "multiverse": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/kit/mcp.mjs", "--sample"]
+    }
+  }
+}
+```
+
+- `--sample` selects the earlier Multiverse proposal with its recorded backlog observation. Use Node 22.18 or later. From a development copy, the equivalent command after building is `node code/executive/mcp/server.mjs --sample`.
+- To select your own review, replace `--sample` with `--packet /absolute/path/review.json`. Add `--expect FULL_ID` to require a particular digest. Only supply `--receipt RECEIPT.json --ticket TICKET.md` together for the recorded intake of that review. A mismatch stops the connection. The selected review includes its cited publications and any preceding review. Share it only with a permitted host.
+- Call `multiverse_review` with `{}`. A compatible host can display the proposal. Other clients get text and structured data. Ask to inspect a named step, such as `embed`, and check its evidence. The display shares a note only when requested. The host decides what it can retain.
+- Use `multiverse_propose` to correct one step. Give the full current `expected` digest, the step ID in `step`, the person's `feedback`, the replacement `action` and a new `revision` string. Invoke `multiverse_review` with the returned digest as `expected` to revisit the copy. Omitting it always opens the original. The Builder observation stays on its own review.
+- Keep the complete `structuredContent.packet` as JSON to continue after disconnect. The server keeps drafts only in memory. Run `node proxy.mjs render --packet REVIEW.json --out NEW_DIRECTORY` to make a portable page. You can also start a new connection with the retained file.
+
+The tools exchange data over the process's input and output. No account, network service or global installation is included. No client tool can select a file path, submit work or issue an owner answer.
+
 ## Write a brief
 
 Only write a person's own words in `request` and `feedback`. A minimal first example can state a requirement without choosing an implementation.

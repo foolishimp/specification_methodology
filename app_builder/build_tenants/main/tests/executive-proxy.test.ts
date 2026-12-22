@@ -108,3 +108,15 @@ test('Review digest covers exact proposal, generated route, source bytes, limits
   }
   await assert.rejects(verifyReview({...review,approved:true}))
 })
+
+test('Retained history rejects reused native identity even if a competing packet verifies in isolation',async()=>{
+  const a=await makeReview(brief,models)
+  const b=await makeReview(next,models,a)
+  const repeat={...next,revision:a.brief.revision,proposal:'A different choice.'}
+  const incompatible=await makeReview(repeat,models,b)
+  assert.equal(incompatible.project.id,a.project.id)
+  assert.notEqual(incompatible.id,a.id)
+  await assert.rejects(verifyPacket({review:incompatible,previous:b},[a]),/revision/i)
+  await assert.rejects(makeReview(repeat,models,b,[a]),/revision/i)
+  assert.deepEqual((await verifyPacket({review:b,previous:a},[a,b])).review,b)
+})

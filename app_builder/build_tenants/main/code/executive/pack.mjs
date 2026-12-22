@@ -13,9 +13,24 @@ const registry={name:'catalogue',setup(bundler){
     ()=>({loader:'json',contents:JSON.stringify(catalogue)}))
 }}
 
+// Keep the separately invoked adapter as its own entry. The tool server imports
+// its read-only verifier. Its CLI must never run during a tool connection.
+const adapter={name:'intake-verifier',setup(bundler){
+  bundler.onResolve({filter:/^\.\.\/builder\.mjs$/},()=>({path:'./builder.mjs',external:true}))
+}}
+
 export async function pack(out){
   const {html,build:buildId}=template(join(main,'dist/index.html'))
   const kit={'index.html':html}
+  for(const name of ['review.html','embed.html'])kit[name]=readFileSync(join(main,'dist',name))
+  for(const name of ['review.json','receipt.json','ticket.md']){
+    kit['embedding/'+name]=readFileSync(join(main,'../../examples/embedding',name))
+  }
+  const server=await build({absWorkingDir:main,entryPoints:['code/executive/mcp/server.mjs'],write:false,
+    platform:'node',format:'esm',target:'node22.18',bundle:true,minify:true,legalComments:'inline',
+    banner:{js:"import {createRequire} from 'node:module';const require=createRequire(import.meta.url);"},
+    define:{MULTIVERSE_SEED:'true'},plugins:[adapter]})
+  kit['mcp.mjs']=server.outputFiles[0].contents
   for(const name of ['proxy.mjs','builder.mjs']){
     const result=await build({absWorkingDir:main,entryPoints:['code/executive/'+name],write:false,
       platform:'node',format:'esm',target:'node22.18',bundle:true,minify:true,legalComments:'inline',

@@ -301,6 +301,14 @@ The standalone [intake adapter](../code/executive/builder.mjs) validates the rev
 
 Freeze the predecessor before using its output. Keep the proposal, observed receipt and later implementation separate. Compare the same task and a control on both identified builds. Record which steps a person or a Writer performed. Return the candidate for review without replacing the earlier kit.
 
+### Embedded review
+
+[T-013](../../../.ai-workspace/tickets/backlog/T-013-embed-the-builder-review.md) uses the [predecessor’s proposal](../../../examples/embedding/SOURCES.md) to add an [MCP interface](MCP.md). An operator selects the packet and optional evidence at startup. Keep file selection outside tool arguments. The tools expose the review, a selected step, the observed intake and proposed revisions. Verify the requested identity before returning a step or changing a proposal. A tool result stays useful without a graphical host.
+
+Following the [MCP Apps contract](https://modelcontextprotocol.io/extensions/apps/overview), the review tool can also identify a bundled view. The host supplies a sandbox and exchanges messages with the view. Reuse the standalone review component. **Give feedback** prepares a scoped correction. **Share with host** offers it to the host for a future turn. Retain a copy option when a host cannot take the correction. Keep the original immutable and the question of owner approval separate.
+
+Only the offline consistency check consumes the retained Builder records. The host can see which proposal the evidence supports. It cannot inspect the current board through this route, write a ticket, initiate delivery or answer a decision.
+
 ## Local G7 ticket handoff
 
 The [test target decision](../../../specification/requirements/DECISIONS.md#private-g7-test-target) covers the reviewed original G7 baseline and one explicitly enabled private loopback sandbox. Ordinary operation is disconnected. The [handoff contract](../code/handoff.ts) admits inspection, preparation of exact text and submission with a matching review token. Only separate user confirmation requests a ticket. Cancellation, stale input or a response for a different dialog cannot authorise a write. Check the original target for a receipt before any retry. A generic failure can leave completion unknown.

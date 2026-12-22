@@ -14,6 +14,17 @@ Open **Review** from Projects, or go to `#review`. The [conversation review](des
 
 Choose **Oil and power** in the examples menu to follow the same route for a fictional business design. Open its separate **Scenario** to try a change in the supplied simulation. The recorded design and original values stay intact.
 
+## Review a change inside a host
+
+Open [the local host](http://127.0.0.1:4184/embed.html) or open `dist/embed.html` offline. The host loads the same [review](code/executive/ui/ReviewView.tsx) as the standalone page, inside an isolated MCP App. The local selector plays back two tool results recorded at build time. The host and view exchange the selected result and feedback through the MCP Apps SDK. Neither an assistant account nor a Builder connection is needed.
+
+1. Expand **Builder record**. Match the proposed change and exact revision to the recorded backlog ticket. That observation grants no permission to run, approve or release.
+2. Under **Flow and sources** choose **Check the Builder record**. Open one of its sources or use **Play** to explore the proposal. Close Play to return to your selected step.
+3. Choose **Give feedback** and type a correction. Inspect the note. Only **Share with host** updates **Host context**. It carries the review identity, revision, selected step and correction for a future turn. This example keeps the note on the page. It cannot send a chat message or change the review. If sharing is unavailable use **Copy note** or select the text manually.
+4. Change **Review in host** to **Oil and power**. Check that the new review inherits neither the earlier ticket nor the note. Reopen the first review and confirm that the original proposal is intact.
+
+The [view resource](code/executive/embed/app.tsx) contains no example data. It receives a review only after the host connects and checks its identity and cited sources before display. A changed ticket digest or different revision withholds the observation. A failed review check leaves the work pane unavailable. Opening a view requests no storage or Builder operation.
+
 ## Compare two designs
 
 Start **The build chain** to inspect the real software, or **Oil and power** to explore a fictional application from production to accounting. Each card shows the route through its own models. Try the same actions on both.

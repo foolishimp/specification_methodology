@@ -1,11 +1,11 @@
 // The host supplies a verified Packet. The review never mounts a Projects session.
-import {useId,useLayoutEffect,useMemo,useReducer,useRef} from 'react'
+import {useId,useLayoutEffect,useMemo,useReducer,useRef,type ReactNode} from 'react'
 import {ArrowRight,ArrowUpRight,BookOpen,CircleHelp,ClipboardList,
   CodeXml,Download,GitCompareArrows,Layers3,MessageCircle,UserRound,UsersRound} from 'lucide-react'
-import {initial,type Active} from '../../projects/host.ts'
+import type {Active} from '../../projects/host.ts'
 import {findItem,findModel,key} from '../../projects/model.ts'
 import {Play} from '../../projects/play/Play.tsx'
-import type {Starter} from '../../projects/starters/catalogue.ts'
+import type {Embedding} from './handback.ts'
 import {compareReviews,proposalText,type Brief,type Packet,type Review} from '../review.ts'
 import {ReviewNote} from './ReviewNote.tsx'
 
@@ -16,7 +16,8 @@ type State={section:Section,step:number,cmd?:Command,notice?:string}
 type Message={type:'section',section:Section}|{type:'step',step:number}
   |{type:'download',packet:Packet}|{type:'result',ok:boolean}
 type Send=(m:Message)=>void
-type Props={packet:Packet,example?:boolean,scenario?:Starter['scenario']}
+type Data=Pick<Review,'project'|'models'>
+type Props={packet:Packet,example?:boolean,scenario?:{data:Data,trial?:ReactNode},embedding?:Embedding}
 
 function update(s:State,m:Message):State{
   switch(m.type){
@@ -27,8 +28,11 @@ function update(s:State,m:Message):State{
   }
 }
 
-function panel({project,models}:Pick<Review,'project'|'models'>):Active{
-  return {...initial,commands:[],project,confirmed:project,shelf:{catalog:models,projects:[],issues:[]}}
+// A read-only playback surface has no starter registry or persistence host.
+function panel({project,models}:Data):Active{
+  return {project,confirmed:project,shelf:{catalog:models,projects:[],issues:[]},
+    name:'',chosen:[],place:project.view.focus,dialog:null,notice:null,commands:[],pending:null,
+    uncertain:null,sequence:0,reading:false,size:{width:0,height:0}}
 }
 const icons={human:UserRound,program:CodeXml,mixed:UsersRound}
 const roles={human:'Human',program:'Program',mixed:'Human + program'}
@@ -147,7 +151,19 @@ export function ReviewView(props:Props){
   return <Review key={props.packet.review.id} {...props}/>
 }
 
-function Review({packet,example,scenario}:Props){
+function Record({embedding,review}:{embedding:Embedding,review:Review}){
+  const {ticket}=embedding
+  return <details className="mv-record">
+    <summary>Builder record · {ticket?'In backlog':'No matching backlog record'}</summary>
+    {ticket?<><p>Recorded in an isolated STDO Builder backlog. No run, approval or release follows from this entry.</p>
+      <dl><dt>Ticket</dt><dd>{ticket.path}</dd>
+        <dt>Proposal SHA-256</dt><dd>{ticket.sha256}</dd>
+        <dt>Review · Rev {review.brief.revision}</dt><dd>{review.id}</dd></dl></>:
+      <p>The host supplied no matching evidence for this revision. The actual status is unknown.</p>}
+  </details>
+}
+
+function Review({packet,example,scenario,embedding}:Props){
   const {review,previous}=packet,{brief:b}=review
   const [s,send]=useReducer(update,{section:'Overview',step:0})
   const root=useRef<HTMLElement>(null),region=useId()
@@ -170,7 +186,7 @@ function Review({packet,example,scenario}:Props){
   const sections:Section[]=['Overview','Flow and sources']
   if(previous)sections.push('Changes')
   sections.push('Builder proposal')
-  return <main ref={root} className="pv mv-review">
+  return <main ref={root} className={embedding?"pv mv-review mv-embedded":"pv mv-review"}>
     <div className="mv-body">
       <div className="mv-intro">
         <div>
@@ -179,10 +195,11 @@ function Review({packet,example,scenario}:Props){
           <p>{b.outcome}</p>
         </div>
         <div className="mv-actions">
-          <ReviewNote review={review} step={s.section==='Flow and sources'&&b.steps.length?s.step:-1}/>
-          <button className="btn" aria-label="Download review" title="Download review.json" onClick={()=>send({type:'download',packet})}><Download/></button>
+          <ReviewNote review={review} embedding={embedding} step={s.section==='Flow and sources'&&b.steps.length?s.step:-1}/>
+          {!embedding&&<button className="btn" aria-label="Download review" title="Download review.json" onClick={()=>send({type:'download',packet})}><Download/></button>}
         </div>
       </div>
+      {embedding&&<Record embedding={embedding} review={review}/>}
       <div className="mv-nav">
         <nav aria-label="Review sections">
           {sections.map(section=><button key={section} aria-controls={region}

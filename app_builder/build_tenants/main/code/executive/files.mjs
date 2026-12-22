@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto'
 import {lstatSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
-import {join,resolve} from 'node:path'
+import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {proposalText,verifyPacket} from './review.ts'
 
@@ -25,7 +25,7 @@ export function writeNew(out,files){
   try{
     for(const [name,value] of Object.entries(files)){
       const path=join(dir,name)
-      if(name.startsWith('briefs/'))mkdirSync(join(dir,'briefs'),{recursive:true,mode:0o700})
+      if(name.includes('/'))mkdirSync(dirname(path),{recursive:true,mode:0o700})
       writeFileSync(path,value,{flag:'wx',mode:0o600})
       if(!readFileSync(path).equals(Buffer.from(value)))throw Error('Readback mismatch at '+name)
     }
@@ -65,11 +65,11 @@ export async function readPacket(path,expected){
 
 export function checkKit(root){
   const manifest=readJson(join(root,'manifest.json'))
-  if(manifest.format!=='multiverse.seed/1'||!['proxy.mjs','index.html','builder.mjs','SKILL.md'].every(f=>manifest.files?.[f]))
+  if(manifest.format!=='multiverse.seed/1'||!['proxy.mjs','index.html','builder.mjs','SKILL.md','mcp.mjs','review.html','embed.html','embedding/review.json','embedding/receipt.json','embedding/ticket.md'].every(f=>manifest.files?.[f]))
     throw Error('Incomplete seed manifest.')
   for(const [file,digest] of Object.entries(manifest.files)){
     const path=join(root,file)
-    if(!/^(?:briefs\/)?[a-zA-Z0-9_-]+\.[a-z]+$/.test(file)||!lstatSync(path).isFile()||hash(readFileSync(path))!==digest)
+    if(!/^(?:(?:briefs|embedding)\/)?[a-zA-Z0-9_-]+\.[a-z]+$/.test(file)||!lstatSync(path).isFile()||hash(readFileSync(path))!==digest)
       throw Error('Seed content changed at '+file)
   }
   if(template(join(root,'index.html')).build!==manifest.build)throw Error('Changed seed identity.')

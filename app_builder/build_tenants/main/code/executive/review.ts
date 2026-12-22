@@ -106,28 +106,41 @@ function checkRevision(before:Review,after:Review){
   if(before.id!==after.previous)throw Error('The predecessor does not match this review.')
   if(a.id!==b.id||a.request!==b.request)throw Error('A revision must preserve the original request and identity.')
   if(a.revision===b.revision)throw Error('Choose a new revision.')
-  const prior=new Map(before.models.map(m=>[key(pin(m)),content(m)]))
-  for(const model of after.models){
-    const k=key(pin(model))
-    if(prior.has(k)&&prior.get(k)!==content(model))throw Error('Source changed at the same revision '+k)
+  checkKnown(after,[before])
+}
+
+// A packet carries its immediate predecessor. Hosts may retain additional
+// verified reviews. Never assign a different digest to a visible revision.
+function checkKnown(after:Review,known:readonly Review[]){
+  for(const before of known){
+    if(before.id===after.id)continue
+    if(before.project.id===after.project.id)throw Error('That proposal revision already has different content.')
+    const prior=new Map(before.models.map(m=>[key(pin(m)),content(m)]))
+    for(const model of after.models){
+      const k=key(pin(model))
+      if(prior.has(k)&&prior.get(k)!==content(model))throw Error('Source changed at the same revision '+k)
+    }
   }
 }
 
-export async function makeReview(value:unknown,sources:readonly Model[]=[],previous?:Review):Promise<Review>{
+export async function makeReview(value:unknown,sources:readonly Model[]=[],previous?:Review,known:readonly Review[]=[]):Promise<Review>{
   const brief=Brief.parse(value)
   const models=Model.array().parse(sources)
   const parent=previous&&await verifyReview(previous)
   const result=await projectReview(brief,models,parent?.id??null)
   if(parent)checkRevision(parent,result)
+  checkKnown(result,known)
   return result
 }
 
-export async function verifyPacket(value:unknown):Promise<Packet>{
+export async function verifyPacket(value:unknown,known:readonly Review[]=[]):Promise<Packet>{
   const packet=Packet.parse(value)
   const review=await verifyReview(packet.review)
   const previous=packet.previous&&await verifyReview(packet.previous)
   if(previous)checkRevision(previous,review)
   else if(review.previous)throw Error('Missing predecessor.')
+  if(previous)checkKnown(previous,known)
+  checkKnown(review,known)
   return {review,previous}
 }
 

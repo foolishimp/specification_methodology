@@ -1,4 +1,4 @@
-import {useId,useLayoutEffect,useMemo,useReducer,useRef} from 'react'
+import {useId,useLayoutEffect,useMemo,useReducer,useRef,type ReactNode} from 'react'
 import {ArrowRight,ChevronLeft,ChevronRight,GitBranch,Layers3,List,Map as MapIcon,Pause,
   Play as PlayIcon,RotateCcw,Route,Search,TriangleAlert,X} from 'lucide-react'
 import {Compare} from '../compare/Compare.tsx'
@@ -7,7 +7,6 @@ import type {Active,Panel} from '../host.ts'
 import type {Model} from '../model.ts'
 import type {Project} from '../state.ts'
 import {begin,choices,readVisits,step,type Action,type Replay} from './route.ts'
-import {ScenarioRun} from './ScenarioRun.tsx'
 
 // T-006 · Only local playback messages enter this controller. No host navigation.
 type Message=Action|{type:'open',project:Project}|{type:'close'}|{type:'timeline'}|{type:'visit',index:number}|{type:'trial'}
@@ -169,7 +168,7 @@ function Stage({s,replay:r,stop,send,selected}:Controls & {s:Active}){
   </div>
 }
 
-export function Play({s,scenario}:Panel & {scenario?:{sample?:string}}){
+export function Play({s,scenario}:Panel & {scenario?:{trial?:ReactNode}}){
   const player=usePlayer(s)
   const {launcher,dialog,replay,send,trial}=player
   const titleId=useId()
@@ -190,12 +189,12 @@ export function Play({s,scenario}:Panel & {scenario?:{sample?:string}}){
       <div className={'pv-play-head'+(scenario?' pv-record-head':'')}>
         <h2 id={titleId}>{scenario?<Layers3/>:<PlayIcon fill="currentColor"/>}{title}</h2>
         {!scenario&&<span title={s.project.name}>{s.project.name}</span>}
-        {scenario?.sample&&<button className="btn primary" onClick={()=>send({type:'trial'})}>
+        {scenario?.trial&&<button className="btn primary" onClick={()=>send({type:'trial'})}>
           {trial?'View record':'Try inputs'}</button>}
         {!trial&&<button className="pv-play-jump" onClick={()=>send({type:'timeline'})}><List/>Steps</button>}
         <button className="icon" aria-label="Close" title="Close" onClick={close}><X/></button>
       </div>
-      {trial&&scenario?.sample?<ScenarioRun sample={scenario.sample}/>:<>
+      {trial&&scenario?.trial?scenario.trial:<>
         <Transport {...player} replay={replay}/>
         <Stage {...player} replay={replay} s={s}/>
       </>}

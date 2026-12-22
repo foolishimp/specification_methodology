@@ -63,8 +63,9 @@ async function main([command,...args]){
     return inspect(selected,{model:o.model,revision:o.revision,item:o.item})
   }
   if(command==='create'||command==='revise'){
-    const parent=o.from?(await readPacket(o.from,o.expect)).review:undefined
-    const review=await makeReview(readJson(o.brief),selected??parent?.models.slice(1),parent)
+    const from=o.from?await readPacket(o.from,o.expect):undefined
+    const parent=from?.review
+    const review=await makeReview(readJson(o.brief),selected??parent?.models.slice(1),parent,from?.previous?[from.previous]:[])
     return render({review,previous:parent??null},o.out,page)
   }
   const packet=await readPacket(o.packet,o.expect)

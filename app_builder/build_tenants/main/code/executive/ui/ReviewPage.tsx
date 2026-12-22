@@ -4,6 +4,7 @@ import {useEffect,useReducer,useRef} from 'react'
 import {ArrowLeft,ChevronDown,FolderOpen,TriangleAlert} from 'lucide-react'
 import {Brand} from '../../library.tsx'
 import {ThemeToggle} from '../../theme.tsx'
+import {ScenarioRun} from '../../projects/play/ScenarioRun.tsx'
 import {starters} from '../../projects/starters/catalogue.ts'
 import {makeReview,verifyPacket,type Brief,type Packet} from '../review.ts'
 import {ReviewView} from './ReviewView.tsx'
@@ -44,6 +45,7 @@ export function ReviewPage(){
   const file=useRef<HTMLInputElement>(null)
   const example=s.index===undefined?undefined:examples[s.index]
   const starter=example&&starters.find(row=>row.key===example.starter)
+  const scenario=starter?.scenario
   const {pending}=s
   useEffect(()=>{
     if(!pending)return
@@ -78,7 +80,7 @@ export function ReviewPage(){
     </header>
     {pending&&<p className="mv-reading" role="status">Checking review…</p>}
     {s.error&&<p className="mv-reading" role="alert"><TriangleAlert/> {s.error}</p>}
-    {s.packet?<ReviewView packet={s.packet} example={!!example} scenario={starter?.scenario}/>
+    {s.packet?<ReviewView packet={s.packet} example={!!example} scenario={scenario?{data:scenario.data,trial:scenario.sample&&<ScenarioRun sample={scenario.sample}/>}:undefined}/>
       :<main>{s.error&&<h1 className="mv-reading">Open a review file or choose an example</h1>}</main>}
   </>
 }

@@ -74,6 +74,8 @@ A person can design an application in conversation with the Executive. Acting as
 
 The assistant can use Multiverse as a tool. From Multiverse a person can also select a step and take a specific question and its evidence back to the assistant. Use the existing host for conversation, delegation and coordination. The project and its decision rights stay independent of that host.
 
+A host can show the same review in the conversation as an embedded view or read it through tools. A standalone page remains available. Whichever route the person chooses, preserve the proposal identity, cited sources, unresolved questions and the distinction between an earlier Builder receipt and current work. The person chooses what to share from the selected step.
+
 On returning after an absence or in another session, reopen the project, see the result and its evidence, recover the decisions already made and identify what still needs attention. Resuming a review grants no new authority.
 
 The person can inspect the model, try a path through it and give feedback on a particular step. The Executive uses the feedback to revise the design while preserving its predecessor. An authorised request can carry the exact reviewed proposal to a separate STDO Builder backlog. Intake, implementation, verification and acceptance each have their own evidence.

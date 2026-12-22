@@ -44,6 +44,8 @@ After reviewing an experiment, an author may propose a revision and link the com
 
 For [conversational authoring](../PRODUCT.md#authoring-by-conversation), compare the original request with the proposed outcome, assumptions, open decisions and checks. Correct one step and verify the previous review is still readable. Before an authorised backlog intake, show the exact revision and text. Reject a change to either after review. Recording a proposal confers no permission to start a build.
 
+Compare the standalone review with a tool response and an [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) view for the same revision. All three must identify the same steps, sources and open decisions. Keep the tools usable when the host cannot display the view. Return the selected step, revision and correction only on request. Refuse stale selections. Accept only material the operator chose to provide.
+
 For every required deliverable identify the responsible party, supported route and acceptance check. Show all mandatory scenarios, including failed and untested ones, beside the selected run. Record which checks are due at submission and which require the built system. If the timing of a material obligation is undecided, leave readiness unresolved. An outstanding later check cannot be reported as passed.
 
 ## REQ-BUILD-002 Observe and resume Builder work
@@ -56,6 +58,8 @@ Show the resulting work identity, accepted inputs, current step, checks, finding
 Reopening one authorised request in another session must lead to the same work. Two independently authorised requests may have the same description. If reliable correlation or protection against duplicate submission is unavailable, explain the [target limitation](DECISIONS.md#r04-can-a-lost-reply-cause-a-second-request) before offering an effect. An uncertain prior result requires observation or escalation.
 
 For backlog intake, distinguish the expected proposal from the ticket and lane actually observed at the intended target. Interrupt the reply after the write. Recover the matching record by inspection alone or report the uncertainty. Repeat with an altered ticket and with an unavailable target. Neither case establishes a match.
+
+When a host has only a saved receipt and ticket, identify the observation as historical. Verify both against the exact reviewed proposal. Missing evidence, changed bytes or a successor revision must leave that match unconfirmed. Reading the record must issue no ticket, run or owner answer.
 
 ## REQ-BUILD-003 Preserve project history
 

@@ -1,0 +1,39 @@
+/* Size to the work pane. The parent supplies the theme and the available height. */
+.mv-embedded{min-height:100dvh;background:var(--surface)}
+.mv-embedded .mv-body{padding:clamp(20px,2.6vw,32px) 0;width:94%}
+.mv-embedded .mv-intro h1{font-size:clamp(24px,2.8vw,30px);letter-spacing:-.9px}
+.mv-embedded .mv-intro p{font-size:14px}
+.mv-embedded .mv-intro{align-items:start}
+.mv-embedded .mv-actions{margin-top:22px}
+.mv-embedded .mv-actions .btn{padding:8px 14px;font-size:13px}
+.mv-embedded .mv-nav{margin:10px 0 18px}
+.mv-embedded .mv-plan{margin-top:21px}
+.mv-embedded .mv-plan .mv-steps{grid-template-columns:repeat(auto-fit,minmax(min(149px,100%),1fr));gap:14px 27px}
+.mv-embedded .mv-plan .mv-steps button{padding:13px 14px;align-items:flex-start;justify-content:start;gap:8px;flex-direction:column;position:relative}
+.mv-embedded .mv-plan .mv-steps .mv-badge{width:27px;height:27px;border-radius:8px}
+.mv-embedded .mv-plan .mv-steps svg{width:16px;height:16px}
+.mv-embedded .mv-plan .mv-steps small{margin-bottom:3px}
+.mv-embedded .mv-plan .mv-steps strong{font-size:13px}
+.mv-embedded .mv-card{padding:clamp(16px,2vw,21px);box-shadow:none}
+.mv-embedded .mv-question{background:var(--stack-tint)}
+.mv-record{font-size:13px;line-height:1.5;margin-top:8px}
+.mv-record summary{width:fit-content;color:var(--accent-dark);cursor:pointer;font-weight:570;padding:6px 0}
+.mv-record[open]{background:var(--surface-2);border-radius:10px;padding:9px 15px 14px;margin-bottom:8px}
+.mv-record dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin-top:10px;font-size:12px}
+.mv-record dd{font-family:var(--mono)}
+.mv-embedded .mv-note-body .btn{margin-right:8px}
+@media(max-width:720px){
+  .mv-embedded .mv-body{width:100%;padding:20px 16px}
+  .mv-embedded .mv-record{grid-row:2;grid-column:1/-1;margin-top:5px}
+  .mv-embedded .mv-nav nav{grid-row:4}
+  .mv-embedded .mv-play,.mv-embedded .mv-actions{margin-top:7px}
+  .mv-embedded .mv-record dl{grid-template-columns:1fr;gap:5px}
+  .mv-record dd+dt{margin-top:4px}
+}
+@media(max-width:560px){
+  .mv-embedded .mv-nav nav button:last-child:nth-child(odd){grid-column:1/-1}
+  .mv-embedded .mv-plan .mv-steps{grid-template-columns:1fr;gap:9px}
+  .mv-embedded .mv-plan .mv-steps button{align-items:center;flex-direction:row;gap:12px}
+  .mv-embedded .mv-plan .mv-steps .mv-badge{width:36px;height:36px}
+  .mv-embedded .mv-note-body{padding-inline:15px}
+}

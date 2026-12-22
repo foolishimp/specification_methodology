@@ -18,11 +18,12 @@
       "050264864308cccf work-from-a-stable-multiverse"
     ],
     "build_tenants/main/code/executive/SKILL.md": [
-      "0b660701e4166afd make-a-proposal"
+      "0b660701e4166afd make-a-proposal",
+      "0b660701e4166afd when-the-host-already-offers-multiverse-tools"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "d6600334c5a3616a canvas-authoring",
-      "7002e4f4d225e5f6 conversation-and-successor-review",
+      "e4b3436be8ab63c1 conversation-and-successor-review",
       "4647a69d26843096 independent-observations",
       "89565a3262361ca4 interactions",
       "d84782b2e0a58fc1 local-test-ticket",
@@ -37,6 +38,7 @@
       "996dff7946fd5031 canvas-authoring",
       "34537735293c860f conversation-and-successor-review",
       "666046498dd26ded design",
+      "c1cd2ea1bfe2205a embedded-review",
       "0e30fe5cd6ae79f7 explore-the-g7-example",
       "c1dcd0a0ec3a056c interaction-contract",
       "621d44e4fa157295 local-g7-ticket-handoff",
@@ -50,6 +52,11 @@
       "181c0dea12777455 checks-and-limits",
       "7ea6e568ea55a247 contract",
       "bbfa4f87da761848 conversation-to-proposal"
+    ],
+    "build_tenants/main/design/MCP.md": [
+      "4daae1581bf9d40b a-multiverse-review-inside-an-assistant",
+      "284a3d19b19de965 check-the-successor",
+      "90cd4d660cc965a6 who-chooses-the-subject"
     ],
     "build_tenants/main/tests/README.md": [
       "54a8dc67509a5cde project-review",
@@ -186,6 +193,7 @@
       "keep-a-revision",
       "package-a-development-copy",
       "try-the-supplied-briefs",
+      "use-an-existing-mcp-host",
       "work-from-a-stable-multiverse",
       "write-a-brief"
     ],
@@ -193,7 +201,8 @@
       "help-the-human-design-in-conversation",
       "make-a-proposal",
       "start-or-resume",
-      "try-an-input"
+      "try-an-input",
+      "when-the-host-already-offers-multiverse-tools"
     ],
     "build_tenants/main/design/COVERAGE.md": [
       "canvas-authoring",
@@ -225,6 +234,7 @@
       "canvas-authoring",
       "conversation-and-successor-review",
       "design",
+      "embedded-review",
       "explore-the-g7-example",
       "implementation-baseline",
       "interaction-contract",
@@ -249,6 +259,13 @@
       "checks-and-limits",
       "contract",
       "conversation-to-proposal"
+    ],
+    "build_tenants/main/design/MCP.md": [
+      "a-multiverse-review-inside-an-assistant",
+      "check-the-successor",
+      "optional-display",
+      "tool-contract",
+      "who-chooses-the-subject"
     ],
     "build_tenants/main/tests/README.md": [
       "project-review",

@@ -38,9 +38,12 @@ const html=`<!DOCTYPE html>
 </head><body><div id="root"></div><script id="mv-review" type="application/octet-stream"></script><script>${files.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`
 const serve=process.argv.includes('--serve')
 const sandbox=serve&&process.env.STDO_G7_SANDBOX
+let embed
 if(!sandbox){
   await mkdir('dist',{recursive:true})
   await writeFile('dist/index.html',html)
+  const {embeddedReview}=await import('./executive/embed/build.mjs')
+  embed=await embeddedReview(font)
   console.log('Built offline application in dist/index.html')
 }
 if(serve){
@@ -60,6 +63,9 @@ if(serve){
     res.setHeader('X-Content-Type-Options','nosniff')
     if(req.method==='GET'&&(req.url==='/'||req.url==='/index.html')){
       return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(page)
+    }
+    if(embed&&req.method==='GET'&&req.url==='/embed.html'){
+      return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(embed)
     }
     if(!handoff||req.url!=='/api/handoff') return reject(404)
     if(!post) return reject(405)
