@@ -1134,6 +1134,51 @@ class HistoricalDestinations(unittest.TestCase):
                 new = b.page("other/fee.md", text)
                 self.assert_held(b, old, new, f"{REQ}/sub/x.md", f"{REQ}/other/x.md", f"{REQ}/x.md")
 
+    def test_conflicting_names_records_survive_deletion_of_the_intermediate_page(self):
+        for variant in ("deleted", "relisted", "HEAD only", "index only"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                old, record, saved = self.page_history(b)
+                setup.committed_pair(b.root)
+                b.move(old, OLD)
+                rt.retarget(b.definition, old, OLD, write=True)
+                setup.committed_pair(b.root)
+                copy = (b.root / OLD).read_text()
+                b.remove(OLD)
+                if variant == "relisted":
+                    b.page("rates.md", "# Rates\n\nNone.\n")
+                    b.names()
+                later = record.read_bytes()
+                if variant == "index only":
+                    record.write_bytes(saved)
+                setup.committed_pair(b.root)
+                if variant == "HEAD only":
+                    record.write_bytes(saved)
+                elif variant == "index only":
+                    record.write_bytes(later)
+                if variant.endswith("only"):
+                    setup.run_git(b.root, "add", record.name)
+                record.write_bytes(saved)
+                new = b.page("other/fee.md", copy)
+                self.assert_held(b, old, new, f"{REQ}/sub/x.md", f"{REQ}/other/x.md", f"{REQ}/x.md")
+
+    def test_a_peer_in_both_records_is_independent_of_a_new_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            b = setup.Bench(Path(folder))
+            text = "# Fee\n\n[Tax](x.md)\n"
+            peer = b.page("fee.md", text)
+            b.page("x.md", "# Peer tax\n")
+            b.names()
+            setup.committed_pair(b.root)
+            old = b.page("sub/fee.md", text)
+            b.page("sub/x.md", "# Local tax\n")
+            b.names()
+            b.move(old, NEW)
+            result = rt.retarget(b.definition, old, NEW, write=True)
+            self.assertEqual(rt.exit_status(result), 0)
+            self.assertIn("](../sub/x.md)", (b.root / NEW).read_text())
+            self.assertEqual(text, (b.root / peer).read_text())
+
     def test_a_folder_target_can_survive_in_the_index_or_head_alone(self):
         for place in ("HEAD", "index", "neighbour"):
             with self.subTest(place=place), tempfile.TemporaryDirectory() as folder:

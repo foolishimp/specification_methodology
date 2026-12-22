@@ -1005,6 +1005,23 @@ def _compare(diff: _Diff, bound: Any, pages: Any, old: Path, receivers: set[Path
     return endpoints, readings
 
 
+def _other_origins(old: str, working: dict[str, dict[str, str]],
+                   *records: dict[str, dict[str, str]]) -> dict[tuple[str, str], set[str]]:
+    """Find a heading's link list placed at the old path only in the working
+    record and elsewhere only in a Git record. A peer in both stays independent."""
+    origins: dict[tuple[str, str], set[str]] = {}
+    for record in records:
+        previous = record.get(old, {})
+        disputed = {key: digest for key, digest in working.get(old, {}).items() if previous.get(key) != digest}
+        if not disputed:
+            continue
+        for page, units in record.items():
+            for key, digest in units.items():
+                if disputed.get(key) == digest and working.get(page, {}).get(key) != digest:
+                    origins.setdefault((key, digest), set()).add(page)
+    return origins
+
+
 def _joint(diff: _Diff, moved: rb._Moved, old: Path, page: Path, target: Path, here: Path) -> bool:
     """The original companion has identical bytes at a new, previously absent address."""
     if not target.is_relative_to(diff.root) or not here.is_relative_to(diff.root):
@@ -1116,8 +1133,11 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
                 ends, alternatives = _compare(plan.diff, bound, pages, move.old, receivers, current,
                                               recorded_links, basis_root, member)
                 record, staged_record = plan.diff.at(rb.names_path(bound.definition))
-                witness = plan.diff.record(staged_record)
-                held = witness.get(rb._shown(move.old, bound.root), {})
+                records = {obj: plan.diff.record(obj) for obj in {record, staged_record}}
+                witness = records[staged_record]
+                old = rb._shown(move.old, bound.root)
+                held = witness.get(old, {})
+                origins = _other_origins(old, recorded_links, *records.values())
             diff = plan.diff
             originals = ends[move.old]
             committed, staged = ends[page]
@@ -1127,6 +1147,10 @@ def _own_links(bound: Any, pages: Any, targets: Any, move: _Move, plan: _Plan, b
             here = citation.target
             scope = key if inside is not None else None
             unit = units[key]
+            for source in origins.get((was, unit), ()):
+                other = _from_old(citation, bound.root / source)
+                if other is not None and other != target:
+                    prior.add(other)
             competing = bool(prior) or any(v.names(here, was if inside is not None else None) for v in originals)
             if not live and here not in (move.old, page) and diff.at(here) != (None, None):
                 competing = True
