@@ -2,7 +2,7 @@
 
 Use Skills to deliver a bounded outcome under your Product's selected STDO basis.
 The native workflow owns the work; Purpose Context supplies reusable constraints
-for the decision being made. The 3.3.3 package pins the native Method and
+for the decision being made. The 3.3.4 package pins the native Method and
 Purpose Context separately. Development source remains available through its explicit mode.
 
 ## Start or resume as Executive
@@ -130,7 +130,7 @@ The latest release-target Python entry is
 `stdo-python-pure-refactor`. A 3.0.4 or 3.0.5 consumer uses its own matching
 entry. Neither entry migrates a consumer or covers every kind of work. A task may
 need both purposes for different claims; keep their queries and coverage separate.
-Both 3.3.3 entries are unassessed: a delivery reports `covered: false`
+Both 3.3.4 entries are unassessed: a delivery reports `covered: false`
 until an applicable external assessment binds its exact index, corpus and query.
 
 For the selected purpose, follow the canonical bind → actual `QUERY.json` →

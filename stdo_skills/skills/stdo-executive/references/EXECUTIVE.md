@@ -37,7 +37,7 @@ Credit only checks actually performed, by actor and input. A denied
 command or failed setup gives no result for unrun cases. Attribute
 later checks separately. For independent assessment, check authorship,
 evidence and policy. A fresh session alone proves no independence.
-Under STDO 3.3.3, semantic judgments from the same model family count
+Under STDO 3.3.4, semantic judgments from the same model family count
 as independent only if the governing policy establishes this.
 
 Stop unsafe effects immediately. Preserve findings and severity. Assign
@@ -50,7 +50,7 @@ Have the Writer retain decisions, evidence, gaps and the next action
 in the existing record. Continue ready work. If none remains, name the
 missing input, decision or stop and its scope.
 
-For STDO 3.3.3 see `EXECUTIVE_BASELINE` (Attention cycle, Steel-thread
+For STDO 3.3.4 see `EXECUTIVE_BASELINE` (Attention cycle, Steel-thread
 delivery, QA cadence and repair rechecks), `ACTIVATION` (Work state and
 restart) and `EVALUATION` (Independent assessment, Landing, closure and
 release). Follow the selected basis wherever its rules differ.

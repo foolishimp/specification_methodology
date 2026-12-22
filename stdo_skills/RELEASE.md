@@ -1,16 +1,16 @@
-# STDO Skills 3.3.3 installation and migration
+# STDO Skills 3.3.4 installation and migration
 
-STDO Skills supplies Codex and Claude bindings for STDO 3.3.3.
+STDO Skills supplies Codex and Claude bindings for STDO 3.3.4.
 Its Product ID is `urn:stdo:product-definition:stdo-skills`.
 The two hosts use Purpose Context as their only external component.
 
-Use `cohort-release-v3.3.3.json` to identify the Method and both companion
+Use `cohort-release-v3.3.4.json` to identify the Method and both companion
 archives. Verify the record and the assets against the digests from the
 same release before extracting. Install the Method with its paired manager.
-Check the installed manifest against `stdo-v3.3.3-manifest.json`,
-SHA-256 `14b5570a16ac6060b5c75479556c4bf92899e5b3d265e6d11eba1854398df383`.
+Check the installed manifest against `stdo-v3.3.4-manifest.json`,
+SHA-256 `cbe6d4cbf4d451dde64eef5cb4ed7bd3e4546fffbc915b2fc5dda01a2ec2d256`.
 
-Extract `stdo-skills-v3.3.3.zip` and `stdo-purpose-context-v3.3.3.zip`
+Extract `stdo-skills-v3.3.4.zip` and `stdo-purpose-context-v3.3.4.zip`
 side by side. Check `stdo_skills/INVENTORY.json` and the independently
 pinned `purpose_context/PUBLIC_MANIFEST.json`. Follow the
 [installation guide](scripts/INSTALLATION.md) with those two directories
@@ -41,7 +41,7 @@ roots. Do not delete broad host directories or rewrite legacy receipts. Historic
 change global registrations or existing Product definitions.
 
 Purpose Context retains the historical catalog entries and binds its two
-current entries to the native 3.3.3 cut. Follow
+current entries to the native 3.3.4 cut. Follow
 [Getting Started](GETTING_STARTED.md) to select the actual purpose/query. Both
 entries are unassessed: a delivery reports `covered: false` until an applicable
 external assessment binds the exact index, corpus and query. A new query
@@ -52,7 +52,7 @@ Automatic host pickup and general effectiveness are claimed only where actually
 observed.
 
 The source Purpose Context manifest includes historical entries; the portable
-release manifest selects only the two 3.3.3 entries. The release package's
+release manifest selects only the two 3.3.4 entries. The release package's
 dependency declaration pins that actual portable tree. Its inventory records the
 transformation from the source dependency declaration, and Purpose Context's
 `SOURCE_RELATION.json` records its catalog projection. Use the final package pin
