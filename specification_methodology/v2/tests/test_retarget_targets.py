@@ -982,44 +982,65 @@ class HistoricalDestinations(unittest.TestCase):
                 self.assert_held(b, old, new, f"{REQ}/sub/x.md", str(Path(new).parent / "x.md"),
                                  f"{REQ}/x.md" if place == "intermediate" else None)
 
-    def test_git_page_identity_uses_the_repository_format_and_exact_bytes(self):
+    def test_the_declared_move_ignores_a_neighbour_that_keeps_its_link(self):
+        for variant in ("ordinary", "staged", "edited", "other prose", "peer edit", "staged peer",
+                        "unrelated edit", "missing", "committed", "no Git", "missing committed"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
+                b = setup.Bench(Path(folder))
+                text = "# Fee\n\n[Tax](x.md)\n"
+                old = b.page("sub/fee.md", text)
+                if not variant.startswith("missing"):
+                    b.page("sub/x.md", "# Tax\n")
+                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
+                peer = b.page("other/fee.md", text + ("\nPolicy.\n" if variant == "other prose" else ""))
+                b.page("other/x.md", "# Unrelated\n")
+                b.names()
+                if variant != "no Git":
+                    setup.committed_pair(b.root)
+                b.move(old, OLD)
+                if variant in ("peer edit", "staged peer"):
+                    b.page("other/fee.md", text + "\nUpdated.\n")
+                if variant in ("staged", "staged peer"):
+                    setup.run_git(b.root, "add", "-A")
+                if variant.endswith("committed"):
+                    setup.committed_pair(b.root)
+                if variant == "edited":
+                    b.page("fee.md", text + "\nNew detail.\n")
+                if variant == "unrelated edit":
+                    b.page("other/x.md", "# Unrelated\n\nChanged.\n")
+                unchanged = (b.root / peer).read_bytes()
+                before = setup.tree(b)
+                preview = rt.retarget(b.definition, old, OLD)
+                self.assertEqual(setup.tree(b), before)
+                written = rt.retarget(b.definition, old, OLD, write=True)
+                self.assertEqual(preview["changes"], written["changes"])
+                self.assertEqual(rt.exit_status(written), 0)
+                self.assertIn("](sub/x.md)", (b.root / OLD).read_text())
+                self.assertIn("](fee.md)", (b.root / RATES).read_text())
+                self.assertEqual((b.root / peer).read_bytes(), unchanged)
+                self.assertEqual((b.root / REQ / "sub/x.md").exists(), not variant.startswith("missing"))
+
+    def test_an_identical_neighbour_in_a_nested_product_keeps_its_own_target(self):
         for algorithm in ("sha1", "sha256"):
             with self.subTest(algorithm=algorithm), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 setup.run_git(root, "init", "-q", "--object-format=" + algorithm)
-                page = root / "fee.md"
-                text = "# Fée\r\n\r\n[Tax](x.md)\n"
-                for encoding in ("utf-8", "utf-8-sig"):
-                    page.write_bytes(text.encode(encoding))
-                    oid = setup.run_git(root, "hash-object", "--no-filters", "--", page)
-                    self.assertEqual(rt._page_blob(page, text, algorithm.encode()), oid.encode())
-                with self.assertRaises(StdoError):
-                    rt._page_blob(page, text, b"unknown")
-
-    def test_distinct_unchanged_page_sharing_a_link_unit_is_not_a_copy(self):
-        for variant in ("ordinary", "staged", "edited"):
-            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as folder:
-                b = setup.Bench(Path(folder))
-                old = b.page("sub/fee.md", "# Fee\n\n[Tax](x.md)\n")
+                b = setup.Bench(root)
+                body = b"\xef\xbb\xbf# F\xc3\xa9e\r\n\r\n[Tax](x.md)\n"
+                old = b.page("sub/fee.md", "")
+                other = b.page("other/fee.md", "")
+                for name in (old, other):
+                    (b.root / name).write_bytes(body)
                 b.page("sub/x.md", "# Tax\n")
-                b.page("rates.md", "# Rates\n\n[Fee](sub/fee.md)\n")
-                decoy = b.page("other/fee.md", "# Fee\n\nDifferent policy.\n\n[Tax](x.md)\n")
-                b.page("other/x.md", "# Unrelated\n")
+                b.page("other/x.md", "# Other\n")
                 b.names()
-                setup.committed_pair(b.root)
-                unchanged = (b.root / decoy).read_bytes()
+                setup.committed_pair(root)
                 b.move(old, OLD)
-                if variant == "staged":
-                    setup.run_git(b.root, "add", "-A", "--", old, OLD)
-                if variant == "edited":
-                    b.page("fee.md", "# Fee\n\nUpdated.\n\n[Tax](x.md)\n")
-                before = setup.tree(b)
-                self.assertEqual(rt.exit_status(rt.retarget(b.definition, old, OLD)), 0)
-                self.assertEqual(setup.tree(b), before)
-                self.assertEqual(rt.exit_status(rt.retarget(b.definition, old, OLD, write=True)), 0)
-                self.assertIn("](sub/x.md)", (b.root / OLD).read_text())
-                self.assertIn("](fee.md)", (b.root / RATES).read_text())
-                self.assertEqual((b.root / decoy).read_bytes(), unchanged)
+                setup.run_git(root, "add", "-A")
+                result = rt.retarget(b.definition, old, OLD, write=True)
+                self.assertEqual(rt.exit_status(result), 0)
+                self.assertEqual((b.root / OLD).read_bytes(), body.replace(b"(x.md)", b"(sub/x.md)"))
+                self.assertEqual((b.root / other).read_bytes(), body)
 
     def test_intermediate_copy_stub_or_staged_page(self):
         for variant in ("copy", "copy and edit", "stub", "index", "replacement"):

@@ -361,19 +361,17 @@ destination still counts unless the latest commit is a plain transfer
 as established below. Compare canonically equivalent Unicode spellings
 only within a literal Git path lookup. Keep distinct Git entries distinct.
 
-A stub at an endpoint or a surviving copy elsewhere can conceal a
-second move. Search both Product snapshots regardless of endpoint
-occupancy, for a section as well as a page. Include matching blobs,
-matching recorded link units and changed or missing declared Markdown
-pages outside record roots. A page may remain after its section moves.
-Compare Git's blob identity to the text already read to skip unchanged
-neighbours without evidence of a copy. A recorded unit shared with the
-source in the same snapshot cannot alone identify a surviving copy.
-An identical blob still counts. Retain each Git path with its
-object ID, preserving distinct spellings. In the actual candidate text,
-look for the same heading and relative path without relying on position.
-List conflicting earlier targets in `prior_targets` and hold the whole
-plan. Recheck the staged candidates and their identities before writing.
+The declared old and new places identify the move. A page that keeps
+the same link under its heading supplies no alternative origin, even
+when its bytes match the moved page exactly. Compare HEAD to the index
+and the index to the working pages. A changed or removed Markdown page
+on a declared surface outside record roots can have lost that heading's
+relative link. Its earlier destination still matters even when a stub
+occupies an endpoint. A surviving copy can also matter when a record
+returns to the declared source from a different address. Require a
+matching earlier link witness at that address. Use exact Git paths
+and object IDs in both comparisons. List competing destinations in
+`prior_targets` and hold the entire plan.
 
 A plain transfer in the latest commit can leave the old spelling awaiting
 its first repair. Require one available parent, the same regular page
@@ -382,8 +380,9 @@ HEAD, and no other Product change between them. The staged page must
 still match, the old path must be absent from the index, the working text
 unchanged and the matching old link witness preserved in HEAD and the
 index. Recheck the parent before writing. This evidence can permit the
-first adjustment of a broken link to an existing committed original in
-the Product. No other veto is lifted. Without such proof keep the hold.
+first adjustment of a broken link in the Product. If its original path
+is missing, keep that destination and let the check report the breach.
+No other veto is lifted. Without such proof keep the hold.
 Ordinary uncommitted transfers need no parent lookup.
 
 A completed repair can produce exactly that spelling too. Before
@@ -423,11 +422,11 @@ and each historical page map for that plan only. Reuse `_positions` and
 decision before liveness and `_hold_reason` combines the conflicts.
 For P paths the cost is O(P) local Git lookups at Git's own lookup cost,
 plus reading and storing the selected pages, names and companion bytes.
-For each receiver add a linear scan of Product entries and the bytes of
-declared text compared with Git. A historical blob is parsed at most
-once per path and object. The retained maps scale with the links read.
-Before writing, recheck the commit, observed index entries and file
-observations. Unreadable or unmerged inputs stop the write. The preflight
+The two diffs supply one set of changed entries for all receivers.
+Git may inspect the whole index. The manager reads each selected earlier
+page once per path and object. Its maps scale with the changed entries
+and links read. Before writing, recheck both diffs, the commit, observed
+index entries and file observations. Unreadable or unmerged inputs stop the write. The preflight
 assumes a single writer after comparison. `TargetMoves` and
 `HistoricalDestinations` test restored and staged conflicts, moves
 of whole pages and sections, ordinary transfers and drift.

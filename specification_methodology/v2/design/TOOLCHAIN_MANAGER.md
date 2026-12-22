@@ -561,46 +561,29 @@ restore follow the same original target.
 Staging cannot prove a joint move. The existing committed companion,
 current names and byte checks still decide whether to keep a live link.
 
-A page or section can move more than once. Search both snapshots even
-if one address still holds a different version of the page. Consider
-identical copies and matching recorded link units, and missing or changed
-Markdown pages on declared surfaces. If a snapshot records the same
-unit at both the source and an unchanged neighbour, that match alone
-says nothing moved between them. An identical blob still counts.
-A stub can hide a prior location.
-The page that gave up a section may still exist. Retain Git's exact name
-and object ID. Use Git's reported object format and the page reader's
-original bytes for blob comparison, including the UTF-8 byte order
-mark and line endings. Match a heading and the path of its relative link, even
-if other links changed. Each different target found this way holds the
-plan. List it alongside the old and current readings. Recheck staged
-candidate membership and identities before the first write.
+The declared paths identify the move. Even a byte-identical page in a
+different folder supplies no competing origin by remaining there.
+For a second move, compare the index with HEAD and the working files
+with the index once per plan. Use the earlier path and object ID from
+each changed row. Another declared Markdown page can contradict the
+move if it lost the same relative link under the same heading. Edits
+that keep the link there supply no such evidence. A copy can survive
+a repair when a names record is put back. In that case require the
+earlier record to identify the other address in place of the source
+and match the link unit still there. Show conflicting targets together.
 
-An unchanged move in the latest commit can still need its first repair.
-Require a single available parent, the same page blob moved alone
-within the Product, the same staged page, unchanged working text and
-the matching committed and staged old witness. Require a surviving
-committed original target and a broken link here. Any competing evidence
-still holds. No ordinary uncommitted move needs a parent search.
+An unchanged transfer committed alone can still need its first repair.
+Require one available parent, the matching page blob moved within the
+Product, unchanged staged and working text, and the committed and staged
+original witness. Preserve a broken original as a broken link to the
+same path. Competing target evidence still holds the whole plan.
 
-Compute the historical maps once per observed page version in
-`retarget._History`. Reuse the citation reader, `_positions` and
-`_from_old`. Feed the replay decision to `_link_action` before the live
-test and combine conflicts through the existing `_hold_reason`. Outside
-Git the existing names and target checks still apply. Within a plan,
-read each requested tree entry and staged file once, including absence.
-Before writing compare the commit and each observed index entry again.
-Recheck a relied-on parent and any staged candidate set, including absence.
-An unreadable or unmerged input stops the write. No Git state is written.
-For P distinct paths this adds O(P) local Git queries, each subject to
-Git's own lookup cost. Parsing and storage scale with the historical
-page and names bytes read, plus O(P) observations. Each extra location
-search reads O(N) tree or index metadata for N Product entries, with
-a transient buffer of that size. Comparing declared text to Git blobs also
-reads O(B) bytes for B bytes of that text per search. Each link adds map lookups and the
-cost of retaining and displaying any alternatives. End all reuse with the plan. The preflight assumes
-one writer after comparison. The restored and staged cases in
-`TargetMoves` and `HistoricalDestinations` check the conflict, ordinary transfer and drift.
+`retarget._History` caches each selected Git page. The two local diffs
+supply changed entries once for all receivers. Git's own lookup cost
+still applies. Before writing, recheck the changes, endpoints, observed
+targets, commit and any parent used. Keep no state beyond the plan.
+The existing single-writer limit and the checks outside Git still apply.
+`TargetMoves` and `HistoricalDestinations` exercise these controls.
 
 When conflicting targets hold a page move and the names record still
 lists the missing old page, `retarget._hold` shows how to retire that
