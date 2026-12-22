@@ -1,0 +1,427 @@
+{
+  "format": "multiverse.model/1",
+  "id": "ux-calculus",
+  "revision": "1",
+  "title": "UX interaction calculus",
+  "owner": "Multiverse discussion",
+  "summary": "A proposed specialisation of the computational calculus. Can different ways of asking produce the same safe action?",
+  "items": [
+    {
+      "id": "intent",
+      "title": "One typed intention",
+      "kind": "Proposed interaction",
+      "summary": "Identify the actor, mode, action, target and exact revision. Pin the relation and rules. Record the input route and authority to check. No gesture grants permission.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Jim’s direction",
+          "source": "Jim · Multiverse discussion",
+          "detail": "ux method -> ux interaction calculus as you suggested above"
+        },
+        {
+          "title": "How it fits",
+          "source": "specification/PRODUCT.md · The computational calculus",
+          "detail": "Specialise pure update and ordered composition for interaction. A queue composes these operations while retaining their limits. The bindings below are proposals for Multiverse."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "The STDO process model",
+      "kind": "Method requirement",
+      "summary": "The view presents state. A typed message reaches a pure update, which chooses the next state and describes commands. The runtime handles effects.",
+      "basis": "observed",
+      "evidence": [
+        {
+          "title": "Process model",
+          "source": "stdo://releases/v3.3.3/standards/UX.md · Process model",
+          "detail": "The runtime owns state and the update loop. Rendering and deciding are pure."
+        },
+        {
+          "title": "State transitions",
+          "source": "stdo://releases/v3.3.3/standards/UX.md · State transitions",
+          "detail": "Declare each command’s input, effect, target, possible outcomes and the evidence needed to connect replies."
+        },
+        {
+          "title": "Effect membrane",
+          "source": "stdo://releases/v3.3.3/standards/UX.md · Effect membrane",
+          "detail": "The boundary interprets a declared command and reports its outcome as a typed message. Decisions remain in the update."
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Three ways to ask",
+      "kind": "Proposed interaction",
+      "summary": "Try a visible safe default, keyboard controls or conversation. Show the same permitted actions for the same selection. Offer a choice if the intention or target is unclear.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Inspiration for the shortcuts",
+          "source": "Jim · Multiverse discussion",
+          "detail": "one of the powers of supreme commander is through just left/right/shift/ctrl clicking i can contextually set up chains of queues intuitively do anything from context and expected consistent actions"
+        },
+        {
+          "title": "Possible shortcuts",
+          "source": "Multiverse proposal · for discussion",
+          "detail": "Try a left click to select and Ctrl or Cmd to extend the selection. A right click could take the visible, unambiguous safe default. Otherwise offer choices. Shift-click could append to the preview. Keep named buttons and keyboard alternatives."
+        },
+        {
+          "title": "Accessibility minimum",
+          "source": "stdo://releases/v3.3.3/standards/UX.md · Accessibility minimum",
+          "detail": "Provide a keyboard or platform equivalent for pointer actions, meaningful structure, managed focus, accessible names and contrast."
+        },
+        {
+          "title": "Keyboard and conversation",
+          "source": "specification/requirements/UX.md · REQ-UX-003",
+          "detail": "Try Select, Inspect and Compare in a keyboard list or ask “Compare these alternatives”. Read back the exact target, announce any block and return focus predictably."
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "Preview the queue",
+      "kind": "Proposed interaction",
+      "summary": "Select → Inspect evidence → Compare alternatives. Show each target, dependency and possible effect. Append a step to propose a change, or cancel pending steps.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Before proceeding",
+          "source": "Multiverse proposal · for discussion",
+          "detail": "Preview the ordered operations. Recheck each when it becomes ready. A proposed revision stays a draft. Cancelling a later step cannot recall an earlier effect."
+        }
+      ]
+    },
+    {
+      "id": "stale",
+      "title": "Has the target changed?",
+      "kind": "Challenge",
+      "summary": "Move focus before Inspect. Keep the pinned target. Now revise that target, change its evidence link or withdraw permission. Pause before Inspect and explain what changed.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "A misleading match",
+          "source": "Multiverse proposal · for discussion",
+          "detail": "Give two candidates the same title. Require a choice by identity and revision. Never switch to the current selection or latest match. Preview any replacement and ask again."
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "title": "An uncertain result",
+      "kind": "Proposed interaction",
+      "summary": "Pause dependent steps if completion is unknown. Match the request to evidence from the owner before continuing or considering a retry.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "A lost reply",
+          "source": "specification/requirements/UX.md · REQ-UX-002",
+          "detail": "Distinguish a confirmed effect, confirmed absence and uncertainty. A timeout alone settles none of them."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Which way back?",
+      "kind": "Proposed interaction",
+      "summary": "Back restores a view and its focus. Undo changes an unsaved draft. Rewind moves the Play cursor. Branch creates a separate experiment from that point.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "What stays put",
+          "source": "Multiverse proposal · for discussion",
+          "detail": "None of these operations reverses a confirmed effect, changes the original history or gives a branch live authority."
+        }
+      ]
+    },
+    {
+      "id": "candidate",
+      "title": "Inspect the candidate",
+      "kind": "Multiverse example",
+      "summary": "Select the proposed navigation upgrade. Inspect the saved visit and focus evidence. Compare the candidate and baseline at their first difference. Leave adoption open.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Candidate review",
+          "source": "examples/one-project/flow.json · parallel-upgrades rev 2 · replay",
+          "detail": "Use the same visit for both versions. If the comparison target changes before inspection, stop and ask which revision to inspect."
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "title": "Inspect the adjustment",
+      "kind": "Synthetic oil example",
+      "summary": "Select the disputed adjustment. Inspect the credit and ledger rules. Compare holding the batch with setting the disputed line aside. Neither choice posts anything.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Alternatives A and B",
+          "source": "examples/one-project/alternatives.json · delivery-review · adjust",
+          "detail": "A holds the batch. B proposes other eligible lines for review. Both retain the same original. Pause if the link to the underlying evidence changes."
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "What must match?",
+      "kind": "Open proof obligation",
+      "summary": "Replay each route with the same actor, mode, target, rules and authority. Compare the intended state change and ordered effects. Preserve how each request was made.",
+      "basis": "interpreted",
+      "evidence": [
+        {
+          "title": "Msg-replay proof",
+          "source": "stdo://releases/v3.3.3/standards/UX.md · Msg-replay proof",
+          "detail": "For each route check the initial state, ordered messages, injected values and replies against the expected final state and ordered commands, including uncertainty and recovery."
+        },
+        {
+          "title": "Compare meaning across routes",
+          "source": "Multiverse proposal · for discussion",
+          "detail": "Focus and input history may differ. The selected revision, proposed change and authorised effect must agree. Replaying the messages must issue no live effects. This test remains open."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "intent",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "method"
+      },
+      "kind": "relation",
+      "label": "ground in the Method"
+    },
+    {
+      "from": "intent",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "routes"
+      },
+      "kind": "relation",
+      "label": "choose a route"
+    },
+    {
+      "from": "intent",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "queue"
+      },
+      "kind": "relation",
+      "label": "compose actions"
+    },
+    {
+      "from": "routes",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "queue"
+      },
+      "kind": "relation",
+      "label": "show the plan"
+    },
+    {
+      "from": "queue",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "stale"
+      },
+      "kind": "relation",
+      "label": "check before Inspect"
+    },
+    {
+      "from": "queue",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "candidate"
+      },
+      "kind": "relation",
+      "label": "try the upgrade"
+    },
+    {
+      "from": "queue",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "oil"
+      },
+      "kind": "relation",
+      "label": "try the oil case"
+    },
+    {
+      "from": "queue",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "return"
+      },
+      "kind": "relation",
+      "label": "navigate or edit"
+    },
+    {
+      "from": "stale",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "receipt"
+      },
+      "kind": "relation",
+      "label": "wait for evidence"
+    },
+    {
+      "from": "receipt",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "replay"
+      },
+      "kind": "relation",
+      "label": "test recovery"
+    },
+    {
+      "from": "candidate",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "replay"
+      },
+      "kind": "relation",
+      "label": "check the result"
+    },
+    {
+      "from": "oil",
+      "to": {
+        "model": "ux-calculus",
+        "revision": "1",
+        "item": "replay"
+      },
+      "kind": "relation",
+      "label": "test the same rule"
+    },
+    {
+      "from": "method",
+      "to": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "state"
+      },
+      "kind": "evidence",
+      "label": "type the state change"
+    },
+    {
+      "from": "method",
+      "to": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "effects"
+      },
+      "kind": "evidence",
+      "label": "isolate effects"
+    },
+    {
+      "from": "intent",
+      "to": {
+        "model": "calculus",
+        "revision": "1",
+        "item": "update"
+      },
+      "kind": "evidence",
+      "label": "specialise pure update"
+    },
+    {
+      "from": "queue",
+      "to": {
+        "model": "calculus",
+        "revision": "1",
+        "item": "commands"
+      },
+      "kind": "evidence",
+      "label": "route each command"
+    },
+    {
+      "from": "stale",
+      "to": {
+        "model": "assurance",
+        "revision": "1",
+        "item": "boundary"
+      },
+      "kind": "evidence",
+      "label": "verify permission"
+    },
+    {
+      "from": "receipt",
+      "to": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "receipt"
+      },
+      "kind": "evidence",
+      "label": "check a late reply"
+    },
+    {
+      "from": "return",
+      "to": {
+        "model": "evolution",
+        "revision": "1",
+        "item": "play"
+      },
+      "kind": "evidence",
+      "label": "preserve the original"
+    },
+    {
+      "from": "candidate",
+      "to": {
+        "model": "workstreams",
+        "revision": "1",
+        "item": "H"
+      },
+      "kind": "evidence",
+      "label": "compare both routes"
+    },
+    {
+      "from": "oil",
+      "to": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "credit"
+      },
+      "kind": "evidence",
+      "label": "inspect the adjustment rule"
+    },
+    {
+      "from": "oil",
+      "to": {
+        "model": "oil-accounts",
+        "revision": "1",
+        "item": "batch"
+      },
+      "kind": "evidence",
+      "label": "inspect the ledger rule"
+    },
+    {
+      "from": "replay",
+      "to": {
+        "model": "stdo-ux",
+        "revision": "1",
+        "item": "proof"
+      },
+      "kind": "evidence",
+      "label": "check ordered messages"
+    },
+    {
+      "from": "replay",
+      "to": {
+        "model": "calculus",
+        "revision": "1",
+        "item": "replay"
+      },
+      "kind": "evidence",
+      "label": "reuse the replay pattern"
+    }
+  ]
+}

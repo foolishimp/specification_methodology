@@ -6,12 +6,15 @@ Use Multiverse to review its own next change. Jim approved [event sourcing for M
 
 Save [project.json](project.json) and choose **Open file** in the assistant workspace. Under **Applications**, open **How can Multiverse improve itself safely?** The [earlier four applications](../one-project/SOURCES.md#develop-the-fourth-application) remain available.
 
-1. Revision 3 opens at **One source for rules and proofs**. Choose **Map** (accessible name **Open map**). Follow **informed by** to the first source, also called **One source for rules and proofs**.
-2. Follow **What could we prove?** then **Who can act?**. From there follow **Compare the candidate** to **Keep or change course**. Use **Back** twice to return to **Who can act?** and try **Could false history cause work?** → **Assurance still open**.
-3. **Close** returns to the step. **Changes** compares the current proposal with its parent. Use **Revision history** to revisit Jim’s request. On narrow screens reopen **Host context** to change revisions again. **Play** follows the proposed steps without proving a claim or carrying out work.
-4. Could resuming a branch repeat an action after permission was withdrawn? In revision 3, open **Flow and sources** → **Challenge the boundary**. Use **Give feedback**. **Share with host** puts the note in the local draft. **Download project** keeps a copy.
+1. Revision 4 opens at **One intention, three routes**. Choose **Map** (accessible name **Open map**). Follow **informed by** to **One typed intention** → **Preview the queue** → **Has the target changed?**. Should moving focus change the target of an earlier instruction?
+2. Use **Back**. Follow **Inspect the candidate** → **What must match?**. Go back twice and try **Inspect the adjustment**. Both lead to the same proposed [UX interaction calculus](../../specification/requirements/COMPUTATIONAL_PATTERNS.md#ux-interaction-calculus) check. The map lets you inspect the plan without executing it.
+3. **Close** returns to the step. **Changes** compares revisions. Use **Revision history** to open revision 3, then **Flow and sources** → **One source for rules and proofs**. Open **Map** and follow **informed by** to the source of the same name. On narrow screens reopen **Host context** to change revisions again.
+4. Follow **What could we prove?** → **Who can act?** → **Compare the candidate** → **Keep or change course**. Use **Back** twice to return to **Who can act?** and try **Could false history cause work?** → **Assurance still open**.
+5. Could resuming a branch repeat an action after permission was withdrawn? Close the map and choose **Challenge the boundary**. **Give feedback** → **Share with host** puts your note in the local draft. **Download project** keeps a copy.
 
 ## Reproduce the project
+
+### Revisions 1 to 3
 
 Start with the [four-application export](../one-project/SOURCES.md#develop-the-fourth-application) and [project kit](../../.ai-workspace/tickets/backlog/T-016-keep-applications-in-one-project.md#candidate-for-review) from build `050afcb49c80`. From `app_builder`, with Node 22.18 or later, add the two [model revisions](models.json) to a fresh copy.
 
@@ -43,3 +46,25 @@ node "$kit/proxy.mjs" present --project "$out/project.json" \
 Open `$out/page/index.html`. Both the page and the exported file contain all five application histories, ten reviews and fifteen source revisions. The original four histories stay unchanged.
 
 The local MCP and command line checks recovered the selected step. In Chromium at 1380 px and WebKit at 375 px, the Executive checked all three revisions, all three direct sources, **Back**, switching applications and restarting. **Play** showed eight proposal steps and four oil steps. The checks observed no outgoing requests after page load or writes to local storage. Reloading preserved the original export. These observations cover the viewer only.
+
+### Revision 4
+
+Use the export above or the same file from commit `a5f24af5c125160b4d591b67d7d606a94cffb659`. Add the [interaction model](interaction-model.json).
+
+```sh
+node "$kit/proxy.mjs" compose --project "$out/project.json" \
+  --expect-project fb3e6b331ea1732cf5c646c32485b5484a97543ae6815e9b9c4730d52e44847f \
+  --models examples/self-evolution/interaction-model.json --out "$out/interaction"
+```
+
+Start a fresh MCP session with `--project "$out/interaction/project.json"` and `--expect-project a7212586c404622c03f2ed22bcb709e68f8a248781e22f729ac09be9a1fdaf47`. Call `multiverse_revise` with [Jim’s feedback and the proposed revision](interaction.json) as `brief` and the third review ID as `expected`. Export as above with `expected` set to the new ID `83998f53ef068177618046691f9542d3f32fcf044056723164aa20208413e60e` and `step` to `interaction`. Save separately as `$out/four.json`.
+
+```sh
+node "$kit/proxy.mjs" present --project "$out/four.json" \
+  --expect-project 5dcc047c37611b2ed168124652781b3706a00e21b4bb2dc483391daec0f89905 \
+  --out "$out/four"
+```
+
+The export retained all ten earlier reviews and added one review and one source revision. In Chromium and WebKit the Executive followed both comparisons, returned with **Back**, reopened four revisions and used **Play** for nine proposal steps and four oil steps.
+
+Starting from the same selection, pointer activation, Enter and MCP `multiverse_step` followed by `multiverse_export` produced identical project bytes within each case. Chromium showed **Compare the two versions** with three sources and WebKit showed **Review the record** in Oil and power with two. This checks selection and inspection only. Conversation interpretation, queue execution and authorised effects remain untested.

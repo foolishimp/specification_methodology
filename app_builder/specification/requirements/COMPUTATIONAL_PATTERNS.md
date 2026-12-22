@@ -33,6 +33,19 @@ Higher-order patterns combine simpler entries. For example, a stream can apply `
 
 In the [G7 batch](TRADE.md#apply-a-computational-model), `map(calculatePayable)` keeps a result for each confirmation, including a missing price. Using `filter` to drop unpriced confirmations would break that obligation.
 
+## UX interaction calculus
+
+Multiverse proposes this specialisation of the shared calculus for [both workspaces](../PRODUCT.md#one-canvas-for-both-workspaces). The STDO UX Method supplies the UI patterns above. Each interaction names its typed context, the receiver that can handle it, the admissible action and its possible outcomes.
+
+- **Sequence.** Continue when a typed result satisfies the next action’s input. Recheck access, target revision and premises. Stop if any are stale. Resolve an [unknown outcome](UX.md#req-ux-002-recover-interrupted-actions) against evidence for that request before retrying or continuing dependent work.
+- **Choice.** Offer only permitted alternatives. If “open the delivery” has two matches, ask which one. Cancelling before dispatch leaves both unchanged.
+- **Queue.** Show the receiver, target revision and order of each planned action. Moving focus leaves the target fixed. Holding Shift while selecting could append an action alongside a named, accessible control. Queuing grants no permission to execute.
+- **Return.** Back restores a visit. Undo changes a draft. Reversing an external consequence requires a separate authorised action. Rewind changes playback time. Branch tries a different future and preserves the original.
+
+**Check.** Select a [Multiverse upgrade or a disputed oil adjustment](../../examples/self-evolution/SOURCES.md#explore-the-proposal), inspect its evidence and compare alternatives. Expect the same alternatives across routes within each case and zero submissions. [Replay each route’s own typed messages](UX.md#req-ux-004-prove-interaction-behaviour) and check its exact final state and ordered commands. The view shows a proposed plan. An event records what was observed. Permission to execute still comes from the responsible owner.
+
+The governing clauses are UX, Product truth and admitted carriers, State transitions, Effect membrane, Msg-replay proof and Accessibility minimum.
+
 ## Configuration across projects
 
 In this example, a trade project sets a price source and an energy project sets a sampling interval. Modules in both projects use the same Configuration revision. A project value takes precedence over a default. The shared operation validates the chosen value. A module that uses its own lookup order to favour the default breaks the rule.

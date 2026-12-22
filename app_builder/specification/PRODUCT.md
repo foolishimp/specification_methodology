@@ -19,6 +19,8 @@
 
 World Builder and App Builder share [one canvas and a common way to navigate](requirements/UX.md#req-ux-001-keep-both-views-consistent). A modeller can start from an overview or find a familiar item directly. They can see where they are, keep selected items in context, follow a named relationship to an operation, inspect its inputs and evidence and return to the same place. This works without an application.
 
+The proposed [UX interaction calculus](requirements/COMPUTATIONAL_PATTERNS.md#ux-interaction-calculus) specialises the [computational calculus](#the-computational-calculus) for human interaction. A modeller can select an item, follow its source and return using a pointer, the keyboard or conversation. For equivalent intent, context, authority and observations, the result for the modeller and the ordered domain commands must agree. Preserve the origin of each request. Focus, announcements and conversational confirmations can differ. Gestures and animation remain design choices to test.
+
 Feature subsystems use the same revision, selection and return path. The author can inspect a requirement before choosing any operation and use other features as the application takes shape.
 
 - The **requirements overlay** shows [where an obligation came from](#how-requirements-evolve), who decides, how far it is fulfilled and what has been verified. Requirements without a corresponding step remain visible.
