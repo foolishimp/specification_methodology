@@ -6,7 +6,19 @@
 - Supersedes: the reference-tooling entries of the [toolchain manager design](../../../v2/design/TOOLCHAIN_MANAGER.md): the `reference_binding.py` component and the `check-references`, `record-names` and `retarget` operations.
 - Superseded by: none
 
-The manager's reference tooling is four operations over one Product: the check (`check-references`), the citer listing (`check-references --cited`), the names record (`record-names`) and the move repair (`retarget`). They implement [PRODUCT_DEFINITION, Reference check](../common/standards/PRODUCT_DEFINITION.md#reference-check). This page declares their calculus as [SPEC_METHOD, Build-tenant binding](../common/standards/SPEC_METHOD.md#build-tenant-binding) asks: closed carrier sets, each operation as a total function, the laws that bind the operations, and the trace from requirement to test. The code is the modules `reference_binding`, `retarget`, `page`, `commonmark` and `util` of the manager's package [`stdo_toolchain`](../../../v2/src/stdo_toolchain/): `page` owns what the tooling knows of one file it reads, as the [toolchain manager design's page model](../../../v2/design/TOOLCHAIN_MANAGER.md#page-model) states, and `util` the writer. The tests are `test_reference_scope` and `test_reference_binding` in the manager's [tests](../../../v2/tests/). Code units are named `module.function`.
+The manager checks references (`check-references`), lists citers (`--cited`),
+records names (`record-names`) and repairs links after a move (`retarget`).
+These operations implement [PRODUCT_DEFINITION, Reference check](../common/standards/PRODUCT_DEFINITION.md#reference-check)
+for one Product. Following [SPEC_METHOD, Build-tenant binding](../common/standards/SPEC_METHOD.md#build-tenant-binding),
+this design binds the rules to the code and tests. The command contracts
+describe results and effects. The [move decision](#computational-calculus-for-a-move)
+states exactly which function is total.
+
+In [`stdo_toolchain`](../../../v2/src/stdo_toolchain/), `page` owns the
+[page model](../../../v2/design/TOOLCHAIN_MANAGER.md#page-model).
+`commonmark` supplies the parser, `reference_binding` the check and record,
+`retarget` the move repair and `util` the writer. The [tests](../../../v2/tests/)
+include `test_reference_scope`, `test_reference_binding` and `test_retarget_targets`.
 
 ## Operational assumptions
 
@@ -83,7 +95,7 @@ The other sets:
 | Place of a citation's text | outside every anchor-bearing element; inside one, in text no anchor is made from: a link's or an image's destination, an HTML tag; inside one, in text an anchor is made from: a heading's words, a link's or an image's label among them, and every form the check reads there, a bare path, a path in angle brackets, text written as a link, a plain form, an id and a lettered label, and a mention | one answer for every span a rewrite would replace or a remedy would edit: an anchor is made from the span where the page's anchors, as the check reads them, change when a letter is written at its end; the page's own parse gives that answer where the letter stands in a paragraph's text and changes no block, link, code span or label, and the page with the letter is read only elsewhere; `retarget` and the check's message both decide by it; neither writes an `id` or `name` value | `reference_binding._anchor_reads`, `_letter_keeps_anchors`, `_anchor_reading` |
 | Remedy | a command, `stdo retarget` or `stdo record-names`, whose placeholders `<new page>` and `<new anchor>` are the only words the author supplies; an edit at the place, `write <text>`, which replaces the citation as written; an alias, `<a id="<anchor>"></a>` on the line directly after a heading, beside any alias already there; a choice among what a page holds, such as a heading, id or label meant; a correction by hand that names no destination, where the check cannot know it; a branch for each cause the check cannot tell apart, each named by its cause (`where the page moved`); and, at a citation in text an anchor is made from, the [heading's remedy](#rewrites-inside-an-anchor-bearing-element), the alias that keeps the heading's anchor and then one of the others | a message at a dead citation is one of these or a sequence of them; no link, alias target or command argument it prints names a page, file or standard that is not there once it is applied, but where its words say the place is gone; no alias or heading's words it prints, applied, make two elements answer to one address or move an address to another element ([Proposed addresses](#proposed-addresses)); the advice of a breach or a note of a scan kind is no member: the rule's table writes it for an exact value, but a numbered heading's, which is checked as a remedy's | `reference_binding.remedy`, `_citation_remedy`, `_dead_reason`, `_heading_remedy`, `_alias_remedy`, `_dead_id_advice`, `_gone_advice`, `_address_change` |
 | Move item | each item of [Move items](#move-items), with its rule | one list of the plan for each member; the three kinds kept share one list, each with its rule and reason | `retarget._Plan`, `_record_changes`, `_planned`, `_form_rule`, `_WITHHELD` |
-| Origin | where the own links a plan re-bases are written from, as the names record's own-link witness shows it: `first`, as written at the old place; `completed`, as they stand at their page now, the old place no longer listed; `obsolete`, the old place listed with other links, or the text shown at neither place; `missing`, no witness read; `ambiguous`, units that disagree ([A re-base needs its origin shown](#a-re-base-needs-its-origin-shown)) | one origin for each unit of a page that holds a link the plan re-bases, and one for the run, from `retarget.ORIGINS`; any origin but `first` holds the run | `retarget._origin`, `ORIGINS`, `_hold`, `_Held` |
+| Origin | The [comparison with the names record](#a-re-base-needs-its-origin-shown) for each unit to rebase. `first` matches the old entry, `completed` matches only the new one with the old place no longer listed, `obsolete` matches neither rule, `missing` lacks a witness and `ambiguous` reports disagreement between units. | An empty set counts as `first`. Any other result holds the plan. | `retarget._unit_origin`, `_origin`, `ORIGINS`, `_hold`, `_Held` |
 | Move basis | the value `record-names --write --receipt <page>` gives and `retarget --from-record` takes: the full SHA-256, in hex, of the compact JSON list of `stdo.move-basis.1`, the definition and the page from the root, and the page's own-link witness as the record writes it; against the record a run reads, `absent`, none given, `matches`, the record lists the old page and the value is its, or `other` ([A re-base needs its origin shown](#a-re-base-needs-its-origin-shown)) | one value per page, given only by a write, for a page read at its place that holds every name the record keeps of it; never by `retarget`, a dry run or a hold; a supplied value must match or the plan holds `other-value`. An absent value is allowed. A match cannot establish origin or settle competing targets | `reference_binding._move_basis`, `MOVE_BASIS_KIND`, `record_names`; `retarget._given`, `FROM_RECORD`, `HOLDS` |
 
 
@@ -123,7 +135,7 @@ Each item `retarget` lists as kept or not changed has one rule, which its data g
 
 ## Operations
 
-| Operation | Signature | Totality obligation | Code | Test |
+| Operation | Signature | Required handling | Code | Test |
 |---|---|---|---|---|
 | classify | link-form destination or definition string → citation, listed unresolved or listed not checked, each with its reason | one return per outcome, no fallthrough; a destination the split cannot read raises, and the report is invalid | `reference_binding._classify` | `ScopeProperties.test_a_every_destination_is_classified_exactly_once`, `ScopeProperties.test_a_a_destination_no_reading_classifies_is_an_error` |
 | region | read page → the region of every offset | an offset is prose unless the parser places it in code or a comment, the front-matter rule in front matter, or a pair of marker lines in its writer's place and form in a generated region; every region's lines are the page's one line model's, and every pattern that reads across a line end reads the text the parser reads | `reference_binding._visible`, `_skip_lines`, `commonmark.front_matter`, `commonmark.source`, `page.Page.region`, `page.lines` | `CommonMarkCode`, `PlacesTheParserReads`, `FrontMatter`, `PageModel`, `PageModel.test_a_paragraph_ends_at_a_blank_line_whatever_line_end_the_page_writes`, `ScopeProperties.test_a_every_line_has_one_outcome_across_all_readers`, `ScopeFindings.test_a_marker_opens_a_generated_region_only_in_its_writers_place_and_form` |
@@ -133,7 +145,7 @@ Each item `retarget` lists as kept or not changed has one rule, which its data g
 | message | report, its [cause](#carrier-sets), and the state the check read before it: pages, targets, names record, basis, heading map → the report's message; at a dead citation the [remedy](#carrier-sets) that costs least, in the form of its place | total over the causes, a case for each, and a cause no case names raises; total over citation form × place: every dead citation has a remedy; outside text an anchor is made from, the correction its form and target state ask; in text an anchor is made from, at every form the check reads there, the [heading's remedy](#rewrites-inside-an-anchor-bearing-element), the alias that keeps the heading's anchor and then that correction by hand; a link a remedy prints keeps a label written in text an anchor is made from as written; a command, link or alias target is printed only where the [printed-remedy law](#laws) holds; the gone page's message lists each citation and mention of the page in a heading's words, with the alias, among the places to rewrite by hand; a citation of a Markdown page that a names record the check reads does not list names no command, only the correction by hand and that no move of it is known, since a page never there and one another run already moved look alike there and a rerun of the completed move holds on the moved page's own links, re-based already ([Writes](#writes)); a citation of a heading whose page stands, where that record lists the anchor under the one other page that holds it now and not under the cited page, names no command, only the link to write, since a rerun of the heading's completed move holds on the section's own links, re-based already; a citation of a withdrawn id says that it was withdrawn and names no command and no form that would declare it again; an alias or heading's words a remedy prints are checked against the page's addresses first, and where taken the remedy is the [one printed instead](#proposed-addresses); a message at an unreadable names record names no command that writes over it; the reason a record is not current for an id to withdraw or a name to drop gives both ways, the write and the line written back as the page's history holds it, each of which, applied, leaves the record current for that id or name | `reference_binding.remedy`, `Before`, `check_references`, `_citation_remedy`, `_located`, `_dead_reason`, `_no_move_known`, `_heading_remedy`, `_alias_remedy`, `_dead_id_advice`, `_gone_advice`, `_Moved`, `_anchor_reading`, `_lettered`, `_address_change` | `MessageFunction`, `Messages`, `ScopeProperties.test_each_command_a_message_names_runs_as_written`, `RemedyLaw`, `RetargetLaws.test_a_citation_an_anchor_is_made_from_names_no_command`, `RemedyInAHeading`, `WithdrawnIds`, `RecordStates` |
 | cited | definition, target, paths → the citations of the target the check reads; or an error, exit 2 | a target that does not exist, a page, file or folder that is not there or a heading, alias or id its page does not hold, lists the citations of it the check reads, each a dead citation, and exits 0; it is an error, never an empty list, only where it does not exist, no citation the check reads names it and the names record does not list it; an id the record lists as withdrawn is listed by its citations, an empty listing where none, exit 0; a target that is not there is named by its path from the Product's root, one that leaves the root included, as a link outside the root is a dead citation the check reports; an invalid cited page makes the listing incomplete and says so | `reference_binding.cited_by`, `_cited_target`, `_cited_page`, `_id_lines` | `CitedTargets`, `ScopeFindings.test_cited_lists_an_id_only_where_the_check_reads_it`, `ScopeFindings.test_cited_lists_the_dead_citations_of_a_target_that_does_not_exist`, `WithdrawnIds` |
 | record-names | definition, write, drops, restores, rebuild, receipts → names added, kept and dropped; ids withdrawn, restored, and declared again though withdrawn; drops and restores refused with their reasons; with write, the record; exit 1 where a drop or restore is refused or an id is declared again though withdrawn; a refusal, exit 2, where the record cannot be read and rebuild is not asked or the record can and it is | every name a read page holds is recorded, but an id the withdrawn set holds, which stays withdrawn and is listed with each line that declares it; a drop is refused unless the record lists the name, the pages no longer hold it and nothing outside a record cites it, and nothing is written; a name a read page no longer holds, and a name of a standard of the basis that the basis no longer holds, leaves the record unasked where nothing outside a record cites it, and stays while cited or while its citers cannot all be listed; a page no declared surface reads keeps its entry until `retarget` or a drop names it; an id leaves the record's ids, and joins the withdrawn set, by a drop that names it, or unasked where no page whose names the record keeps declares it and nothing outside a record cites it: its declaration removed, its page removed, its page's entry dropped by its path, or its page one whose names the record does not keep, as a superseded record; an id still cited, or whose citers cannot all be listed, stays held; without write, the same withdrawals and drops are listed and nothing is written; an id leaves the set only by a restore that names it, and a restore of an id the set does not hold is refused, and nothing is written; each [names-record state](#names-record-states) has its outcome, and a record of another shape or cut short is written over only with `--rebuild-without-withdrawn`, which lists the loss; the record's state and the bytes its write compares with, or its absence, come from the command's one read of its path, a byte order mark and bytes that are no text included, so a record another hand writes, replaces or removes after that read is never taken for the record read and only stops the write; each kept page's [own-link witness](#a-re-base-needs-its-origin-shown) is written from the page as read, a name the page no longer holds keeping its unit as the record held it and a page no longer read keeping the witness the record held; the record is current where its names are, its witnesses aside, and `witnessed` lists each page whose witness the run writes or would write; with receipts, which need write, each page named gets its [move basis](#carrier-sets) of the record as written, under `receipts`, only where it is read at its place and holds every name the record keeps of it, any other page or a receipt without write an error, exit 2, before anything is written, and a refused drop or restore gives none | `reference_binding.record_names`, `render_names`, `_read_names`, `_record_as_read`, `_unreadable_record`, `_withdrawable`, `_droppable`, `_link_witness`, `_move_basis` | `NamesRecord`, `WithdrawnIds`, `NamesAPageNoLongerHolds`, `RecordStates`, `RecordStates.test_the_preimage_is_the_one_read_of_the_record`, `SafeMoves`, `MoveBasis` |
-| retarget | definition, old place, new place or none, write, value → the plan's move items, a hold, exit 2, or a refusal, exit 2 | the [move decision](#computational-calculus-for-a-move) requires the old link witness, a matching value if supplied and no conflicting target. A hold precedes every write. every citation of the old place the check reads is changed, or kept or not changed with its rule and reason ([Move items](#move-items)); for a section, so is every citation of a name the section carried, by the declared carrier ([Names a moved section carries](#names-a-moved-section-carries)); every own link of the moved text, found by the move whether or not anything cites it ([Pages and files moved together](#pages-and-files-moved-together)), that names from the new place another target than from the old is re-based, or kept as written and listed with the old place it named where that target is gone from the old place and the link resolves from the new, a gone Markdown page the names record does not list aside while a record is read, which is re-based, and a link to a name the section carried aside, which is decided as every citation of that name is; every rewrite is read back before anything is written; a rewrite of a span an anchor is made from is not made: a label is kept as written and listed as kept, any other rewrite listed as not changed with its reason; of the names record it changes only the entries the [law on the names record](#laws) names and lists each change; the plan, its record changes included, is computed once before anything is written, from the pages as its rewrites leave them, and a dry run lists what the write writes; the write replaces each file whole, in the order [Writes](#writes) states, each compared first with the bytes the command read; a file another hand changed, a failed write and any other exception inside the writes restore what the run replaced and exit 2, listing each file; a rename it proposes in a heading's words names the words and is [checked first](#proposed-addresses) | `retarget.retarget`, `_plan`, `_carried`, `_destination`, `_verify`, `_verify_plain`, `_own_links`, `_mentions`, `_planned`, `_verify_anchors`, `_apply`, `_restore`, `_record_changes`, `_in_heading`, `_origin`, `_given`, `_hold`; `reference_binding._drop_refusal`, `_no_move_known`, `_anchor_reads`, `_letter_keeps_anchors`, `_label_spans`, `_address_change`, `_link_witness`, `_move_basis` | `SafeMoves`, `MoveBasis`, `Retarget`, `RetargetChangesOnlyThePath`, `ScopeProperties.test_b_a_rewrite_changes_only_the_path`, `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `RetargetNamesRecord`, `RetargetLaws`, `RetargetCost`, `SectionMoves`, `WriteFaults`, `ThroughASymlink`, `DeclaredPageMoves.test_a_field_rewrite_replaces_its_own_occurrence_whatever_the_line_ends` |
+| retarget | definition, old place, new place or none, write, value → the plan's move items, a hold, exit 2, or a refusal, exit 2 | The [move decision](#computational-calculus-for-a-move) applies to every proposed rewrite. A hold blocks all writes. Account for each citation in [Move items](#move-items), including [names a moved section carries](#names-a-moved-section-carries). Check [outgoing links](#pages-and-files-moved-together) even when nothing cites the page. Preserve anchor text and verify every proposed rewrite. List [permitted record changes](#laws) and preview the same plan used for [writes](#writes). Compare the bytes before replacement and report restoration on failure. A proposed address in a heading is [checked first](#proposed-addresses). | `retarget.retarget`, `_plan`, `_carried`, `_destination`, `_verify`, `_verify_plain`, `_own_links`, `_mentions`, `_planned`, `_verify_anchors`, `_apply`, `_restore`, `_record_changes`, `_in_heading`, `_origin`, `_given`, `_hold`; `reference_binding._drop_refusal`, `_no_move_known`, `_anchor_reads`, `_letter_keeps_anchors`, `_label_spans`, `_address_change`, `_link_witness`, `_move_basis` | `SafeMoves`, `MoveBasis`, `Retarget`, `RetargetChangesOnlyThePath`, `ScopeProperties.test_b_a_rewrite_changes_only_the_path`, `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `RetargetNamesRecord`, `RetargetLaws`, `RetargetCost`, `SectionMoves`, `WriteFaults`, `ThroughASymlink`, `DeclaredPageMoves.test_a_field_rewrite_replaces_its_own_occurrence_whatever_the_line_ends` |
 
 The permitted transformations are `retarget`'s rewrites: a citation's path; its fragment where the heading it names moved; a plain citation's member name; a link's label that opens with the old page's name; a moved text's own relative links, each re-based to name from the new place what it named from the old, so that one dead before the move keeps naming the same missing target (see [Pages and files moved together](#pages-and-files-moved-together) for the links left as written); a definition field that locates the old page; and, in the names record, the entries of the pages the move names, as the [law on the names record](#laws) states. None is made in text an anchor is made from ([Rewrites inside an anchor-bearing element](#rewrites-inside-an-anchor-bearing-element)). `record-names` writes the names record. Nothing else is written.
 
@@ -230,11 +242,41 @@ A page the definition declares or locates, moved without `retarget`, is gone fro
 
 ## Computational calculus for a move
 
-A page move preserves a relationship. The author supplies the old and new
-place. The algorithm preserves the intended target while changing its spelling.
-The information available is the citation and its span, the two candidate
-destinations, the names record and the files read for this plan. There is no
-general inverse from those observations to a history of edits.
+The same paths, files, names record and Git state can represent two
+different intended targets. The manager decides which edits the declared
+move permits. When a lost edit leaves no trace, the owner’s rule
+preserves the unique committed relationship unless evidence conflicts.
+Preview and write state the limit beside every rebase.
+
+Under [Traversals and functor kinds](../common/standards/AXIOMATIC_CALCULUS.md#traversals-and-functor-kinds),
+`F_D[retarget.move-decision]` is the total decision on an existing
+proposal. Its basis is this design and the [reference rule](../common/standards/PRODUCT_DEFINITION.md#reference-check)
+of the selected Method. Its input is a finite ordered list of candidate
+edits for one declared move, with paths, spans, alternative targets and
+the following values.
+
+- For each [different reading](#pages-and-files-moved-together), the
+  three flags for competing evidence, a live link and a proven joint move.
+- For each [unit to rebase](#a-re-base-needs-its-origin-shown), the four
+  flags for a witness, an old match, an old listing and a current match.
+- The receipt comparison, `absent`, `matches` or `other`.
+
+Each link and unit table is exhaustive, with a single answer for every
+combination of flags. Each pass consumes its finite list without adding
+entries. Combine the units, then check origin, receipt and conflicts in
+order. This always returns one proposal, possibly empty, or one hold
+with its reason and evidence (`indeterminate` for the target decision).
+
+The decision reads no external state. Collecting observations, checking
+for drift and applying authorised writes are separate operations. A failed
+read cannot stand in for evidence of absence.
+
+Under [ambiguity governance](../common/standards/SPEC_METHOD.md#ambiguity-governance-and-lifecycle),
+a bounded `F_P` interpretation could propose a target. This command
+invokes no such process and cannot act on a suggestion. An `F_H`
+decision requires an identified person explicitly authorised to settle
+this particular choice on its stated evidence and basis. A hand edit
+supplies new input. Editing alone confers no decision authority.
 
 ### Reusable operations
 
@@ -255,15 +297,13 @@ writes a change. A caller must supply the observations before selection.
 | Checker and repair choose the same unique holder | Exclude the old place, then select the sole remaining holder. Reuse for a moved section, a citation, a receiving page and the names to record. | `reference_binding._Moved.elsewhere`, `decisions.sole`, `retarget._carried`, `_plan`, `_own_links`, `_record_changes` |
 | Reject conflicting names after refreshing the record. Equal names alone cannot establish continuity | Apply the same name test to the citer and target. Match the two lists of recorded names. Require at least one name and exactly one current holder for every name, the corresponding new page. | `retarget._names_follow`, `reference_binding._Moved.holders`, `decisions.sole` |
 | Establish a common origin for the proposed re-bases | Classify each changed unit by priority, collect distinct origins and select the sole value. With no re-bases, skip this test. Mixed origins hold. | `reference_binding._link_witness`, `retarget._unit_origin`, `decisions.first_match`, `retarget._origin`, `decisions.sole` |
-| Preserve each target | Resolve both readings using the existing reader. Equal destinations need no edit. On different destinations use the link rules below in order. | `reference_binding._Targets.resolves`, `retarget._link_action`, `decisions.first_match` |
+| Preserve each target | Equal readings require no change. Otherwise apply the [link rule](#pages-and-files-moved-together). A conflict on any link holds the whole plan. | `reference_binding._Targets.resolves`, `retarget._link_action` |
 | Decide once for the complete plan | First failing origin, then mismatched supplied receipt, then any target conflict. Only the remaining case may proceed. | `retarget._origin`, `_given`, `_hold_reason`, `decisions.first_match` |
 | Prevent partial application on a hold | Read → decide → return a hold or continue. Dry run returns the plan. A write checks the observed dependencies and expected bytes before the first rename, then uses the existing ordered writes and restoration. | `retarget.retarget`, `_target_state`, `_apply`, `_restore`, `util.write_whole` |
 
-The last row uses the read, decide and act pattern of Builder's K6. There
-is no runtime dependency on Builder. The same first-match operation expresses
-the link, heading and plan rules. The input to the plan rule is a reduction over
-**all** relevant links. A conflict on one prevents edits to unrelated citers
-in that plan. A receipt can reject a mismatch, never override a hold.
+The manager reads, decides and acts in separate steps. Priority chooses
+which reason to report first. A receipt can expose a mismatch but cannot
+settle a conflict.
 
 A relative link inside moved text has one owner. Resolve its decoded path
 from the original directory before assigning its span. A reading at the
@@ -326,85 +366,59 @@ These are local checks for drift during a run. They are never evidence of
 the meaning of a citation and are never persisted. The single-writer
 assumption still applies after preflight.
 
-`SelectionLaws` exercises both operations, the sixteen link inputs, sixteen
-heading inputs and thirty plan inputs. `TargetMoves` checks the composition against files, including a
-changed target and opposite histories with equal inputs. `PrintedRemedyAsPrinted`
-executes both messages directly. These checks cover the named cases. They
-cannot establish an author's intent in an indistinguishable pair.
+`SelectionLaws` enumerates the inputs of the link, unit and plan rules.
+`TargetMoves` checks changed targets and distinct histories with equal
+observations. `PrintedRemedyAsPrinted` runs the reported commands.
 
 ## Pages and files moved together
 
-`retarget` of a moved page or section re-bases its own relative links, so each names from the new place what it named from the old, whether or not anything cites the page or section. The move finds the moved text, not its citers (`retarget._own_links`): the new page whole; the section under the new anchor; where no new place is named, the section under the moved anchor at the one other page that holds it now, or, for a page split, each section the names record lists under the old page at the one other page that holds its anchor now; and none where no new place is named and no move of the old page is known, the page gone and the record read not listing it ([Laws](#laws), one decision for message and move). A moved section's own link to its old page names, from the new place, the old page, save one whose fragment is the moved heading's anchor or a name the section carried and the page it went to holds ([Names a moved section carries](#names-a-moved-section-carries)): that one names the page the section went to; one to a name the section carried that the page holds under another anchor is not changed, under the rule `anchor`. A section moved within its page's folder needs no re-base. A folder's move re-bases no link of a page in it; the page's own move, which the names record's line names for the gone page, re-bases them. Where the author moved by hand both the page and a file its link names, that link resolves from the new place after the hand move, and re-basing it to the file's old place would turn it dead. An own link whose path from the new place or from the old runs through a symlink below the Product's root is not changed, under the rule `symlink`, before any row below applies: no reader follows the symlink, so nothing says whether it names from the new place what it named from the old (tests `ThroughASymlink.test_a_moved_pages_own_link_through_a_symlink`, `NoSymlinkDecides.test_a_moved_pages_own_link_through_a_symlink_from_the_old_place`). `retarget._own_links` decides each other own link whose target from the old place is gone by the predicate the check's message decides that target by: a Markdown page that the names record, where one is read, does not list is taken for no page that moved (`reference_binding._Moved.unknown`, `_dead_reason`); any other gone target, a file that is no Markdown page or a page the record lists, is one that may have moved, and the message names `stdo retarget` of it. The check's message at a citation of a page the record does not list names no command either ([Laws](#laws), one decision for message and move).
+`retarget._own_links` checks the whole moved page or the moved section,
+including its subheadings, even when nothing cites it. Without a named
+destination use the sole holder of each displaced anchor. Where the
+[Laws](#laws) establish no move, there is no moved text to inspect.
+A folder move leaves this work to the moves of the individual pages.
+
+A moved section’s link to the old page still names it unless the section
+carried the cited anchor. Apply [Names a moved section carries](#names-a-moved-section-carries)
+before the table. Skip a link crossing a symlink on either reading and
+report `symlink`. Equal targets need no edit. For different targets,
+read the same relative link from both places.
 
 | Condition in order for two different readings | Action |
 |---|---|
-| Committed or staged evidence at the original, receiving or earlier position indicates a second adjustment under the historical link test | Hold even if this target has since been deleted. |
-| The link does not resolve here | Propose the spelling for its old target. A missing old target stays missing and is reported. |
-| The link resolves here and both files satisfy the joint move test below | Keep the live reading. Report the old and new targets. |
-| Otherwise | Show both paths with the line and hold every write. |
+| Any competing evidence | Show the alternatives and hold all writes, even if the current target has disappeared. |
+| No competition, a broken link here and no joint move | Propose the old target, subject to the origin check. A missing old target stays missing and reported. |
+| No competition and the live target moved with the text | Keep the link and show both paths. |
+| Any other combination, including a joint move flag for a broken link | Show both paths and hold all writes. |
 
-Read the committed and staged original and receiving pages with
-the same citation reader and Product root. Rooted links stay outside
-the relative link evidence. The check still reports them. A link that
-already reads as a historical target can show a correction already
-made, even if other links were inserted or removed. Look across the
-moved page. For a moved section use the relevant heading at each end.
-This wider comparison can withhold a write. It gives no positive proof
-of a joint move, which needs the exact position within the heading.
+`retarget._compare` checks the declared paths and actual changes. Inside
+Git use HEAD, the index and working files. Outside Git use the names
+record and working files. An unchanged neighbour alone supplies no
+competing origin, even when byte-identical. A page that lost the same
+relative link under the same heading, or a removed record entry still
+matching its page, can supply a different target. Report the alternatives
+as `prior_targets`. Check for the current reading across the moved page
+or within the relevant heading on each side.
+A prior reading still matters when another link was removed. A tracked file
+or folder at a now broken destination also counts, except for the endpoints
+of the move itself.
 
-An ordinary staged transfer can still contain the original spelling.
-Also read the staged destination from the original directory. A staged
-spelling is consistent with a transfer when its unit matches the staged
-original witness, or when neither location has a staged witness and
-the link still names the observed original from there. A committed
-destination still counts unless the latest commit is a plain transfer
-as established below. Compare canonically equivalent Unicode spellings
-only within a literal Git path lookup. Keep distinct Git entries distinct.
+Compare the entire staged link unit with the staged source witness.
+If neither address has a staged witness, require a matching source unit
+at HEAD or in the index. A committed destination can carry an unrepaired
+link only for a broken reading inside the Product. Require an exact
+change deleting the old page and adding just that file at the new place,
+the old witness alone, and unchanged staged and working contents.
+A transfer cannot cancel other evidence against a rebase.
 
-The declared old and new places identify the move. A page that keeps
-the same link under its heading supplies no alternative origin, even
-when its bytes match the moved page exactly. Compare HEAD to the index
-and the index to the working pages. A changed or removed Markdown page
-on a declared surface outside record roots can have lost that heading's
-relative link. Its earlier destination still matters even when a stub
-occupies an endpoint. A surviving copy can also matter when a record
-returns to the declared source from a different address. Require a
-matching earlier link witness at that address. Use exact Git paths
-and object IDs in both comparisons. List competing destinations in
-`prior_targets` and hold the entire plan.
-
-A plain transfer in the latest commit can leave the old spelling awaiting
-its first repair. Require one available parent, the same regular page
-blob at the old address only in the parent and the new address only at
-HEAD, and no other Product change between them. The staged page must
-still match, the old path must be absent from the index, the working text
-unchanged and the matching old link witness preserved in HEAD and the
-index. Recheck the parent before writing. This evidence can permit the
-first adjustment of a broken link in the Product. If its original path
-is missing, keep that destination and let the check report the breach.
-No other veto is lifted. Without such proof keep the hold.
-Ordinary uncommitted transfers need no parent lookup.
-
-A completed repair can produce exactly that spelling too. Before
-re-basing a broken link, check whether the path it names here still
-has a file or folder in the index or at HEAD. A tracked descendant
-establishes the folder. That file or folder in the Product
-supports the competing reading even if it was removed locally,
-only the target was staged or the old record was restored. Hold the
-whole plan and show both paths. The moving page at its old or receiving
-address cannot itself supply that independent evidence. Without contrary
-evidence, the ordinary staged move and its indistinguishable restored
-counterpart follow the same original relationship. Staging supplies no
-positive proof of a joint move. Outside Git the existing witness and
-target checks apply.
-
-For a joint move require the original link to name the old companion,
-that file to be absent now, its committed bytes to match the new file,
-and the new place to have been absent at that revision. Require regular
-files in the Product. The existing names test can still reject a
-conflict. A replacement with matching headings but different body fails.
-An uncommitted pair with only names as evidence also holds. Inspect the
-originals and correct the citers by hand in that case.
+`retarget._joint` requires the source unit to match at the old place in HEAD.
+Its old companion must have disappeared, and the regular file at its new
+address must match the committed bytes at the old one. The new address
+must have been absent in HEAD. Both files must lie inside the Product.
+A missing Markdown page unknown to the record fails this test. If the
+record already lists the new target, check both pairs’ names and unique
+holders with `retarget._names_follow`. Matching headings alone cannot
+distinguish a move from a replacement.
 
 Each successful move can retire its page's old entry. If two pages
 cite each other, either command can remove the old name the next
@@ -415,38 +429,30 @@ targets, including apparent self-links, and fix incoming and outgoing
 links before updating the record. Drop only confirmed retired paths.
 The hold protects this plan. It does not undo an earlier command.
 
-`retarget._History` pins the commit and observed index entries, including
-absences, for one plan. Cache each tree lookup and companion comparison
-and each historical page map for that plan only. Reuse `_positions` and
-`_from_old` for constant lookups per link. `_link_action` uses the replay
-decision before liveness and `_hold_reason` combines the conflicts.
-For P paths the cost is O(P) local Git lookups at Git's own lookup cost,
-plus reading and storing the selected pages, names and companion bytes.
-The two diffs supply one set of changed entries for all receivers.
-Git may inspect the whole index. The manager reads each selected earlier
-page once per path and object. Its maps scale with the changed entries
-and links read. Before writing, recheck both diffs, the commit, observed
-index entries and file observations. Unreadable or unmerged inputs stop the write. The preflight
-assumes a single writer after comparison. `TargetMoves` and
-`HistoricalDestinations` test restored and staged conflicts, moves
-of whole pages and sections, ordinary transfers and drift.
-No tool-local history, new names record format or network is required.
-The existing symlink and scope exclusions still apply.
+`retarget._Diff` pins the commit, index entries including absences and
+observations for one plan. Recheck the diffs and their inputs before
+writing. An unreadable or unresolved index stops the write. `TargetMoves`
+and `HistoricalDestinations` exercise moves, conflicts and drift.
 
 ## A re-base needs its origin shown
 
-`retarget OLD NEW` names a routing, not a history. A completed move run again, and a first move whose text was written at the old place as the completed move left it, hold the same pages, names record, definition, store and arguments, and give the same plan, check and output; the first move needs each own link re-based, and the repeat needs it left as it stands. The fact that decides, from which place the links are written, is in no present byte, so `retarget` reads it from the names record, the method's history of the pages, written by `record-names --write` while the text stands at the old place.
+`retarget OLD NEW` checks the links in the moved text against the names
+record. The origin codes describe that comparison. A matching record can
+itself have been restored.
 
 The own-link witness (`reference_binding._link_witness`). For each page whose names it keeps and that holds a relative link, the record holds, under `links`, one entry for each unit of the page that holds one; a page it lists with no entry held none, and where no page held one the record holds no `links`: a unit is a heading's lines up to the next heading of any level, keyed by the heading's anchor, or the lines above every heading, keyed by nothing. An entry is the first 16 hex digits of SHA-256 over the JSON list of the destinations, as written, of the unit's relative links, in page order, then a space and the anchor, or the digest alone for the lines above every heading. A relative link is a link-form citation the check reads that has a span, is not rooted and has a path, the links `retarget` re-bases (`_citations_through`). Positions count: a re-base changes a link's destination, so a unit a completed move re-based differs from its witness at the old place; a set of destinations would not show it, as a page in `a/x/` linking `q.md` and `../y/q.md`, moved to `a/y/`, holds `../x/q.md` and `q.md`. Destinations as written, not targets, since that a target exists proves nothing of where the link was written from.
 
-The origin of a unit that holds a link the plan re-bases (`retarget._origin`), its key at the old place the moved anchor for the moved heading's unit and its own anchor otherwise:
+For each unit containing a proposed rebase, `retarget._unit_origin`
+compares the links with the record. Use the old anchor for a moved
+heading, and the unit’s own anchor otherwise. A heading can also match
+its unnumbered base when its new page has a namesake.
 
-| The names record | Origin | `retarget` |
+| First matching condition | Origin | Effect |
 |---|---|---|
-| holds, in its witness of the old page, the unit under its key there, or under its heading's words where the page it went to numbers them beside a namesake, equal to the unit now | `first` | re-bases it, as [Pages and files moved together](#pages-and-files-moved-together) states |
-| no longer lists the moved text at the old place, the page or the moved anchor under it, and holds the unit as it stands now at its page | `completed` | holds |
-| none of these: lists the moved text at the old place with other links, or shows it at neither place, a record older than the text or its links | `obsolete` | holds |
-| is absent, not read whole, or holds no witness | `missing` | holds |
+| No witness available | `missing` | Hold |
+| The links match the entry at the old place | `first` | Continue checking the plan |
+| The old text is no longer listed and the links match the current entry | `completed` | Hold |
+| Otherwise | `obsolete` | Hold |
 
 A single distinct origin is the plan's origin. An empty set requires no
 re-base. A mixed set is `ambiguous`. The plan can also hold with that code
@@ -457,7 +463,12 @@ the listed links by hand, use the printed names command, then check again.
 
 `record-names --write` writes each kept page's witness from the page as read; a name the page no longer holds keeps its unit as the record held it, and a page no longer read keeps its witness, the evidence of a move not yet followed by `retarget`. The record is current where its names are, its witnesses aside, so no link edited since and no older record turns a current record not current, and the check never reads a witness. `retarget --write` takes again, from the page as the write leaves it, the witness of each page the move names, that a name went to or that the plan edits, where it writes the record ([Laws](#laws), the law on the names record), so a repeat of the move finds the record showing the moved links at the new place.
 
-The record's shape changes compatibly. `links` is written after `definition` and before `withdrawn` and `pages`, where an earlier manager that repairs a merged record reads no names, and only where a page holds a relative link, so a record of pages that hold none is written as before. An earlier manager reads a record that holds it: its check reads the record as current, its `record-names` as not current, since it renders no witness, and its `--write` writes the same names, 0 added and 0 dropped, and leaves the witness out, which makes the record witness no page: this manager then holds a move that re-bases until `record-names --write` writes the witness again. Its `retarget --write` of a move by hand rewrites the citations and re-bases the moved text's own links once, refuses the record's change, since the record is not as it writes one, and exits 1, leaving the record listing the old page with the links as written there: this manager then holds that move `obsolete`, given the value or not, and writes nothing, and its check reads the record as not current until `record-names --write`. A record without `links`, or with one of another shape, witnesses no page, and a merged record's witness is not read. A witness proves only that the text equals what stood at the old place when it was taken; it proves nothing of when, so the witness alone does not rule out an older record put back. It holds no secret: a witness written by hand proves nothing, and the record is written by the manager's commands alone. Where the old place held, when the witness was taken, the very destinations a later re-base wrote, and that record is put back after the move, the witness reads as a first move's, and pages and record are byte-equal to that first move's.
+The optional `links` field follows `definition` and precedes `withdrawn`
+and `pages`. Omit it when no page has a relative link. Earlier managers
+can read the names but omit the witnesses when they write. A missing
+witness or an unreadable record prevents rebasing. A completed repair
+with an old record can also fail the comparison. The witness describes
+the recorded links alone, without a date or proof of authorship.
 
 An optional `--from-record` checks that a value supplied for the old page
 matches the record being read. A mismatch holds as `other-value`, even on
@@ -757,7 +768,7 @@ Each row's Requirement cell names items of the [Reference Binding Requirement](.
 | a move by the manager changes only the entries of the pages the move names | retarget: the names record's entries of the pages a move names, and no other | `retarget._record_changes`; `reference_binding._drop_refusal` | `RetargetNamesRecord` |
 | it changes no text an anchor is made from | retarget changes no anchor: no rewrite in text an anchor is made from, decided as the message decides | `retarget._plan`, `_own_links`, `_verify_anchors`; `reference_binding._anchor_reads`, `_text_anchors`, `_label_spans`, `_dead_reason` | `RetargetLaws`, outcome rows 40 to 51 |
 | without `--write` it lists exactly what the write would do | retarget: the dry run predicts the write, from one plan computed before anything is written | `retarget._planned`, `_record_changes`, `_apply` | `RetargetLaws.test_the_dry_run_predicts_the_write_over_every_move` |
-| in the moved text alone, each relative link, so that it names what it named before | retarget: a moved text's own links, found by the move whether or not anything cites it, decided by the message's predicate | `retarget._own_links`; `reference_binding._Moved.unknown`, `_Moved.elsewhere` | `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead`, `ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported`, `RetargetLaws.test_retarget_rewrites_enough_over_every_move`, outcome rows 73 to 80 |
+| in the moved text alone, each relative link, so that it names what it named before | retarget: a moved text's own links, found by the move whether or not anything cites it, checked for competing targets and joint movement | `retarget._own_links`, `_link_action`, `_hold_reason`, `reference_binding._Moved.unknown`, `_Moved.elsewhere` | `SelectionLaws`, `TargetMoves`, `ScopeFindings.test_a_page_and_a_file_moved_together_by_hand_keep_their_link`, `ScopeProperties.test_no_command_a_message_names_turns_a_live_citation_dead`, `SelectionLaws`, `TargetMoves`, `ScopeFindings.test_f3_a_moved_pages_dead_link_stays_dead_and_reported`, `RetargetLaws.test_retarget_rewrites_enough_over_every_move`, outcome rows 73 to 80 |
 | in the moved text alone, each relative link, so that it names what it named before | retarget: a re-base needs its origin shown, by the names record's own-link witness and the absence of conflicting targets, with any supplied receipt checked, and otherwise holds, exit 2, writing nothing | `retarget._origin`, `_given`, `_hold`, `_Held`, `_record_changes`; `reference_binding._link_witness`, `_read_witness`, `_move_basis`, `record_names` | `SafeMoves`, `MoveBasis` |
 | no item: the core values of results the [method's foundations](../common/standards/FOUNDATIONS.md#results) define | the core value of each domain outcome of the four operations, mapped once as a total function a consumer applies; no result carries one | `reference_binding.OUTCOMES`, `retarget.OUTCOMES` | `CoreValues` |
 | after a page, file, folder or heading moves, the manager rewrites, when asked, each citation of the old place that the check reads; a move by the manager changes only the entries of the pages the move names | retarget: the names a moved section carries, by the declared carrier: each citation of one the page it went to holds rewritten there and the old page's entry losing it; one that page holds under another anchor left, its citations not changed and the record keeping it, listed | `retarget._carried`, `_plan`, `_own_links`, `_record_changes` | `SectionMoves`, `RetargetLaws.test_retarget_rewrites_enough_over_every_move`, `RetargetNamesRecord.test_the_law_over_every_move_the_outcome_table_runs`, outcome rows 81 to 85 |
